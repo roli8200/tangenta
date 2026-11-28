@@ -65,7 +65,7 @@ cmake -S /src -B /build -G Ninja -DCMAKE_BUILD_TYPE=Release \
     -DCMAKE_PREFIX_PATH="$QT_DIR" -DCMAKE_INSTALL_PREFIX="$PREFIX" \
     -DCMAKE_INSTALL_RPATH='$ORIGIN/../lib' -DCMAKE_BUILD_WITH_INSTALL_RPATH=OFF
 cmake --build /build -j"$(nproc)"
-(cd /build && QT_QPA_PLATFORM=offscreen VEK_REQUIRE_TIFF=1 LD_LIBRARY_PATH="$QT_DIR/lib" ctest --output-on-failure)
+(cd /build && QT_QPA_PLATFORM=offscreen VEK_REQUIRE_TIFF=1 VEK_NO_TIMING=1 LD_LIBRARY_PATH="$QT_DIR/lib" ctest --output-on-failure)
 
 log "Paketinhalt"
 STAGE=/tmp/stage
@@ -112,6 +112,20 @@ copy_qt_deps
 for so in "$LIB"/*.so*; do patchelf --set-rpath '$ORIGIN' "$so"; done
 find "$PLUG" -name '*.so' -exec patchelf --set-rpath '$ORIGIN/../../lib' {} \;
 patchelf --set-rpath '$ORIGIN/../lib' "$STAGE$PREFIX/bin/tangenta"
+# ONNX Runtime (MIT) für «Bild freistellen» (lokal): wird zur Laufzeit geladen, aus dem offiziellen NuGet-Paket
+ORT_VERSION=1.32.0
+ORT_PKG=/cache/microsoft.ml.onnxruntime.$ORT_VERSION.nupkg
+if ! echo "a9150bc2992cbbb6722070da9910e1ffa989a8bfc67bdd5bb8e745ca755641db  $ORT_PKG" | sha256sum -c --status 2>/dev/null; then
+    python3 -c "import urllib.request,sys; urllib.request.urlretrieve(sys.argv[1], sys.argv[2])"         "https://api.nuget.org/v3-flatcontainer/microsoft.ml.onnxruntime/$ORT_VERSION/microsoft.ml.onnxruntime.$ORT_VERSION.nupkg" "$ORT_PKG"
+    echo "a9150bc2992cbbb6722070da9910e1ffa989a8bfc67bdd5bb8e745ca755641db  $ORT_PKG" | sha256sum -c
+fi
+python3 - "$ORT_PKG" "$LIB/libonnxruntime.so" "$STAGE/usr/share/doc/tangenta/ONNXRuntime-MIT.txt" <<'PY'
+import sys, zipfile
+z = zipfile.ZipFile(sys.argv[1])
+open(sys.argv[2], 'wb').write(z.read('runtimes/linux-x64/native/libonnxruntime.so'))
+open(sys.argv[3], 'wb').write(z.read('LICENSE'))
+PY
+chmod 644 "$LIB/libonnxruntime.so"
 cat > "$STAGE$PREFIX/bin/qt.conf" <<EOF
 [Paths]
 Prefix = ..

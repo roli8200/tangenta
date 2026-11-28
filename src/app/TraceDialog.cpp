@@ -14,15 +14,21 @@
 #include <QGroupBox>
 #include <QHBoxLayout>
 #include <QLabel>
+#include <QLinearGradient>
 #include <QListWidget>
 #include <QMessageBox>
 #include <QMouseEvent>
 #include <QPainter>
+#include <QPointer>
 #include <QPushButton>
 #include <QRadioButton>
+#include <QScreen>
+#include <QScrollArea>
+#include <QGuiApplication>
 #include <QSlider>
 #include <QSpinBox>
 #include <QTabWidget>
+#include <QThreadPool>
 #include <QTimer>
 #include <QToolButton>
 #include <QVBoxLayout>
@@ -98,6 +104,16 @@ public:
         m_transparency = t;
         update();
     }
+    // Neu rechnen läuft (ROKA 28.11.: sonst sieht man nicht, ob die Vorschau schon zur Einstellung passt)
+    void setBusy(bool busy, double phase)
+    {
+        if (m_busy == busy && !busy)
+            return;
+        m_busy = busy;
+        m_phase = phase;
+        update();
+    }
+    bool busy() const { return m_busy; }
     void setPicking(bool on)
     {
         m_picking = on;
@@ -134,16 +150,50 @@ protected:
         if (m_mode == Mode::Original)
             return;
         p.setRenderHint(QPainter::Antialiasing);
+        p.save();
         p.setTransform(t);
         for (const trace::Shape& shape : m_result.shapes) {
             const QPainterPath path = CurveObject::toPainterPath(shape.paths);
-            if (m_mode == Mode::Result) {
+            if (m_mode == Mode::Result && shape.strokeWidth > 0.0) {
+                p.strokePath(path, QPen(shape.color, shape.strokeWidth, Qt::SolidLine, Qt::RoundCap, Qt::RoundJoin));
+            } else if (m_mode == Mode::Result && shape.gradient) {
+                QLinearGradient g(shape.gradient->start, shape.gradient->end);
+                g.setColorAt(0.0, shape.gradient->from);
+                g.setColorAt(1.0, shape.gradient->to);
+                p.fillPath(path, g);
+            } else if (m_mode == Mode::Result) {
                 p.fillPath(path, shape.color);
             } else {
                 QPen pen(QColor(0x20, 0x20, 0x20), 1.0);
                 pen.setCosmetic(true);
                 p.strokePath(path, pen);
             }
+        }
+        p.restore();
+        if (m_busy) {
+            // alte Vorschau blasser, unten ein Schild mit laufendem Balken
+            p.resetTransform();
+            p.fillRect(rect(), QColor(255, 255, 255, 110));
+            const QRectF pill(width() / 2.0 - 130, height() - 62, 260, 46);
+            p.setPen(Qt::NoPen);
+            p.setBrush(QColor(28, 38, 58, 220));
+            p.drawRoundedRect(pill, 10, 10);
+            QFont f = font();
+            f.setBold(true);
+            p.setFont(f);
+            p.setPen(Qt::white);
+            p.drawText(pill.adjusted(0, 5, 0, -20), Qt::AlignCenter, TraceDialog::tr("Wird neu berechnet …"));
+            const QRectF track(pill.left() + 18, pill.bottom() - 15, pill.width() - 36, 6);
+            p.setPen(Qt::NoPen);
+            p.setBrush(QColor(255, 255, 255, 60));
+            p.drawRoundedRect(track, 3, 3);
+            const double segment = track.width() * 0.3;
+            const double x = track.left() + (track.width() - segment) * (0.5 + 0.5 * std::sin(m_phase));
+            QLinearGradient g(x, 0, x + segment, 0);
+            g.setColorAt(0.0, QColor(106, 162, 236));
+            g.setColorAt(1.0, QColor(47, 111, 207));
+            p.setBrush(g);
+            p.drawRoundedRect(QRectF(x, track.top(), segment, track.height()), 3, 3);
         }
     }
 
@@ -183,6 +233,8 @@ private:
     const trace::Result& m_result;
     TraceView& m_view;
     Mode m_mode = Mode::Original;
+    bool m_busy = false;
+    double m_phase = 0.0;
     int m_transparency = 80;
     bool m_picking = false;
     QPointF m_drag;
@@ -195,7 +247,7 @@ TraceDialog::TraceDialog(const QImage& image, trace::Preset preset, QWidget* par
     m_timer = new QTimer(this);
     m_timer->setSingleShot(true);
     m_timer->setInterval(200);
-    connect(m_timer, &QTimer::timeout, this, &TraceDialog::recompute);
+    connect(m_timer, &QTimer::timeout, this, &TraceDialog::recomputeInBackground);
 
     TraceView& view = *m_view;
     view.center = QPointF(m_image.width() / 2.0, m_image.height() / 2.0);
@@ -250,11 +302,14 @@ TraceDialog::TraceDialog(const QImage& image, trace::Preset preset, QWidget* par
     // Rechts: Art, Bildtyp, Register
     auto* right = new QVBoxLayout;
     auto* top = new QFormLayout;
-    auto* type = new QComboBox(this);
-    type->addItem(tr("Umriss"));
-    type->setToolTip(tr("Mittellinienvektorisierung gibt es in TANGENTA noch nicht"));
-    type->setEnabled(false);
-    top->addRow(tr("Vektorisierungstyp:"), type);
+    m_kind = new QComboBox(this);
+    m_kind->setObjectName(QStringLiteral("traceKind"));
+    m_kind->addItem(tr("Umriss (Flächen)"));
+    m_kind->addItem(tr("Mittellinie (Striche)"));
+    m_kind->addItem(tr("Konturlinien (nur Umrisse)"));
+    m_kind->setToolTip(tr("Umriss: farbige Flächen. Mittellinie: dunkle Linien werden zu Strichen in ihrer Mitte "
+                          "(Strichzeichnungen, Pläne, Handschrift). Konturlinien: nur die Umrisse der Flächen als Linien."));
+    top->addRow(tr("Vektorisierungstyp:"), m_kind);
     m_preset = new QComboBox(this);
     for (trace::Preset p : trace::presets())
         m_preset->addItem(trace::presetName(p), int(p));
@@ -290,9 +345,26 @@ TraceDialog::TraceDialog(const QImage& image, trace::Preset preset, QWidget* par
     grid->addWidget(new QLabel(tr("Kantenglättung:"), this), 4, 0, 1, 3);
     grid->addWidget(m_corners, 5, 1);
     grid->addWidget(m_cornersValue, 5, 2);
+    // Mittellinie: Schwelle und Strichbreite
+    m_thresholdLabel = new QLabel(tr("Schwelle (0 = automatisch):"), this);
+    m_threshold = new QSpinBox(this);
+    m_threshold->setRange(0, 254);
+    m_threshold->setSpecialValueText(tr("automatisch"));
+    m_threshold->setToolTip(tr("Pixel dunkler als die Schwelle gelten als Linie"));
+    m_uniformWidth = new QCheckBox(tr("Gleiche Strichbreite für alle Linien"), this);
+    m_uniformWidth->setChecked(true);
+    grid->addWidget(m_thresholdLabel, 6, 0, 1, 2);
+    grid->addWidget(m_threshold, 6, 2);
+    grid->addWidget(m_uniformWidth, 7, 0, 1, 3);
     m_detail->setToolTip(tr("Weniger Detail fasst kleine Flecken mit ihrer Umgebung zusammen"));
     m_smoothing->setToolTip(tr("Glättet die Umrisse und spart Knoten"));
     m_corners->setToolTip(tr("Höhere Werte runden Ecken ab"));
+    // Bildschirmleser: jeder Regler mit seinem Namen (sonst hiessen alle wie der Rahmen; Prüfstand 27.11.)
+    m_detail->setAccessibleName(tr("Detail"));
+    m_smoothing->setAccessibleName(tr("Glättung"));
+    m_smoothingValue->setAccessibleName(tr("Glättung"));
+    m_corners->setAccessibleName(tr("Kantenglättung"));
+    m_cornersValue->setAccessibleName(tr("Kantenglättung"));
     settingsLayout->addWidget(controls);
 
     auto* options = new QGroupBox(tr("Optionen"), settingsPage);
@@ -318,6 +390,9 @@ TraceDialog::TraceDialog(const QImage& image, trace::Preset preset, QWidget* par
     m_removeOverlap = new QCheckBox(tr("Überstand des Objekts entfernen"), this);
     m_removeOverlap->setToolTip(tr("Jede Farbfläche nur in ihrem eigenen Bereich statt übereinander gestapelt"));
     m_groupByColor = new QCheckBox(tr("Objekte farblich gruppieren"), this);
+    m_gradients = new QCheckBox(tr("Verläufe erkennen"), this);
+    m_gradients->setObjectName(QStringLiteral("traceGradients"));
+    m_gradients->setToolTip(tr("Farbverläufe werden zu echten Verlaufsfüllungen statt zu vielen Farbstufen"));
     auto* givenRow = new QHBoxLayout;
     givenRow->addWidget(m_backgroundGiven);
     givenRow->addWidget(m_backgroundSwatch);
@@ -331,9 +406,19 @@ TraceDialog::TraceDialog(const QImage& image, trace::Preset preset, QWidget* par
     optionsLayout->addWidget(m_mergeAdjacent, 5, 0, 1, 2);
     optionsLayout->addWidget(m_removeOverlap, 6, 0, 1, 2);
     optionsLayout->addWidget(m_groupByColor, 7, 1);
+    optionsLayout->addWidget(m_gradients, 8, 0, 1, 2);
     settingsLayout->addWidget(options);
     settingsLayout->addStretch(1);
-    tabs->addTab(settingsPage, tr("Einstellungen"));
+    // In einem Rollbereich: auf kleinen Bildschirmen (1366 x 768, grössere Linux-Schriften) schrumpft der Dialog
+    auto scrolled = [this](QWidget* page) {
+        auto* area = new QScrollArea(this);
+        area->setWidget(page);
+        area->setWidgetResizable(true);
+        area->setFrameShape(QFrame::NoFrame);
+        area->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
+        return area;
+    };
+    tabs->addTab(scrolled(settingsPage), tr("Einstellungen"));
 
     // --- Register Farben
     auto* colorsPage = new QWidget(this);
@@ -361,7 +446,7 @@ TraceDialog::TraceDialog(const QImage& image, trace::Preset preset, QWidget* par
     colorButtons->addWidget(m_editButton);
     colorButtons->addStretch(1);
     colorsLayout->addLayout(colorButtons);
-    tabs->addTab(colorsPage, tr("Farben"));
+    tabs->addTab(scrolled(colorsPage), tr("Farben"));
 
     auto* stats = new QGroupBox(tr("Details der Vektorisierungsergebnisse"), this);
     auto* statsForm = new QFormLayout(stats);
@@ -371,6 +456,16 @@ TraceDialog::TraceDialog(const QImage& image, trace::Preset preset, QWidget* par
     statsForm->addRow(tr("Kurven:"), m_curves);
     statsForm->addRow(tr("Knoten:"), m_nodes);
     statsForm->addRow(tr("Farben:"), m_colorCount);
+    m_state = new QLabel(this);
+    m_state->setObjectName(QStringLiteral("traceState"));
+    statsForm->addRow(tr("Vorschau:"), m_state);
+    m_busyTimer = new QTimer(this);
+    m_busyTimer->setInterval(40);
+    connect(m_busyTimer, &QTimer::timeout, this, [this] {
+        m_busyPhase += 0.12;
+        m_before->setBusy(m_before->busy(), m_busyPhase);
+        m_after->setBusy(m_after->busy(), m_busyPhase);
+    });
     right->addWidget(stats);
 
     auto* rightWidget = new QWidget(this);
@@ -397,7 +492,8 @@ TraceDialog::TraceDialog(const QImage& image, trace::Preset preset, QWidget* par
     buttons->button(QDialogButtonBox::Help)->setText(tr("Hilfe"));
     foot->addWidget(buttons);
     connect(buttons, &QDialogButtonBox::accepted, this, [this] {
-        if (m_timer->isActive())
+        // Das Ergebnis muss zu den Einstellungen passen, auch wenn der Hintergrundlauf noch rechnet
+        if (m_timer->isActive() || m_computing || !m_hasResult || !(m_resultSettings == settings()))
             recompute();
         accept();
     });
@@ -407,7 +503,10 @@ TraceDialog::TraceDialog(const QImage& image, trace::Preset preset, QWidget* par
     auto* layout = new QVBoxLayout(this);
     layout->addLayout(columns, 1);
     layout->addLayout(foot);
-    resize(1080, 660);
+    QSize start(1080, 660);
+    if (const QScreen* screen = parent ? parent->screen() : QGuiApplication::primaryScreen())
+        start = start.boundedTo(screen->availableGeometry().size() * 0.9);
+    resize(start);
 
     // Verbindungen
     connect(m_previewMode, &QComboBox::currentIndexChanged, this, &TraceDialog::setPreviewMode);
@@ -438,9 +537,14 @@ TraceDialog::TraceDialog(const QImage& image, trace::Preset preset, QWidget* par
         m_recolor.clear(); // die ermittelten Farben ändern sich
         schedule();
     });
+    connect(m_kind, &QComboBox::currentIndexChanged, this, [this] {
+        updateEnabled();
+        schedule();
+    });
+    connect(m_threshold, &QSpinBox::valueChanged, this, &TraceDialog::schedule);
     for (QAbstractButton* b : std::initializer_list<QAbstractButton*>{m_removeBackground, m_backgroundAuto, m_backgroundGiven,
                                                                        m_removeEverywhere, m_mergeAdjacent, m_removeOverlap,
-                                                                       m_groupByColor})
+                                                                       m_groupByColor, m_gradients, m_uniformWidth})
         connect(b, &QAbstractButton::toggled, this, [this] {
             updateEnabled();
             schedule();
@@ -528,7 +632,12 @@ void TraceDialog::setSettings(const trace::Settings& s)
 {
     const QSignalBlocker b1(m_detail), b2(m_smoothing), b3(m_corners), b4(m_colors), b5(m_removeBackground),
         b6(m_removeOverlap), b7(m_removeEverywhere), b8(m_mergeAdjacent), b9(m_groupByColor), b10(m_backgroundAuto),
-        b11(m_backgroundGiven), b12(m_smoothingValue), b13(m_cornersValue);
+        b11(m_backgroundGiven), b12(m_smoothingValue), b13(m_cornersValue), b14(m_kind), b15(m_gradients), b16(m_threshold),
+        b17(m_uniformWidth);
+    m_kind->setCurrentIndex(int(s.kind));
+    m_gradients->setChecked(s.gradients);
+    m_threshold->setValue(s.threshold);
+    m_uniformWidth->setChecked(s.uniformWidth);
     m_detail->setValue(s.detail);
     m_smoothing->setValue(s.smoothing);
     m_smoothingValue->setValue(s.smoothing);
@@ -564,6 +673,10 @@ trace::Settings TraceDialog::settings() const
     s.mergeAdjacent = m_mergeAdjacent->isChecked();
     s.groupByColor = m_groupByColor->isChecked();
     s.recolor = m_recolor;
+    s.kind = trace::Kind(std::clamp(m_kind->currentIndex(), 0, 2));
+    s.gradients = m_gradients->isChecked();
+    s.threshold = m_threshold->value();
+    s.uniformWidth = m_uniformWidth->isChecked();
     // Optionen > SuperTrace > Leistung: 0 = schnell (kleineres Rechenbild) .. 100 = genau
     s.maxSide = 400 + 12 * std::clamp(Options::instance().integer(QStringLiteral("ws/trace/performance")), 0, 100);
     return s;
@@ -582,11 +695,44 @@ bool TraceDialog::deleteOriginal() const
 void TraceDialog::schedule()
 {
     m_timer->start();
+    updateBusy();
+}
+
+bool TraceDialog::showsBusy() const
+{
+    return m_after->busy();
+}
+
+void TraceDialog::updateBusy()
+{
+    const bool busy = m_timer->isActive() || m_computing;
+    m_before->setBusy(false, m_busyPhase);
+    m_after->setBusy(busy, m_busyPhase);
+    if (busy && !m_busyTimer->isActive())
+        m_busyTimer->start();
+    else if (!busy)
+        m_busyTimer->stop();
+    m_state->setText(busy ? tr("<span style='color:#2f6fcf'><b>wird berechnet …</b></span>")
+                          : tr("<span style='color:#2e9d5b'><b>✓ aktuell</b></span>"));
 }
 
 void TraceDialog::updateEnabled()
 {
-    const bool background = m_removeBackground->isChecked();
+    const trace::Kind kind = trace::Kind(std::clamp(m_kind->currentIndex(), 0, 2));
+    const bool centerline = kind == trace::Kind::Centerline, outline = kind == trace::Kind::Outline;
+    m_thresholdLabel->setVisible(centerline);
+    m_threshold->setVisible(centerline);
+    m_uniformWidth->setVisible(centerline);
+    m_corners->setEnabled(!centerline);
+    m_cornersValue->setEnabled(!centerline);
+    m_colors->setEnabled(!centerline);
+    m_colorList->setEnabled(!centerline);
+    m_removeBackground->setEnabled(!centerline);
+    m_mergeAdjacent->setEnabled(outline);
+    m_removeOverlap->setEnabled(outline);
+    m_groupByColor->setEnabled(outline);
+    m_gradients->setEnabled(outline);
+    const bool background = m_removeBackground->isChecked() && !centerline;
     m_backgroundAuto->setEnabled(background);
     m_backgroundGiven->setEnabled(background);
     m_removeEverywhere->setEnabled(background);
@@ -668,7 +814,7 @@ void TraceDialog::undo()
         return;
     m_restoring = true;
     setSettings(m_history[--m_historyPos]);
-    recompute();
+    recomputeInBackground();
     m_restoring = false;
     updateEnabled();
 }
@@ -679,7 +825,7 @@ void TraceDialog::redo()
         return;
     m_restoring = true;
     setSettings(m_history[++m_historyPos]);
-    recompute();
+    recomputeInBackground();
     m_restoring = false;
     updateEnabled();
 }
@@ -690,18 +836,73 @@ void TraceDialog::reset()
     applyPreset(preset());
 }
 
-void TraceDialog::recompute()
+void TraceDialog::rememberSettings(const trace::Settings& s)
 {
-    m_timer->stop();
-    const trace::Settings s = settings();
     if (!m_restoring && (m_history.isEmpty() || !(m_history[m_historyPos] == s))) {
         m_history.resize(m_historyPos + 1);
         m_history.append(s);
         m_historyPos = int(m_history.size()) - 1;
     }
+}
+
+void TraceDialog::recompute()
+{
+    m_timer->stop();
+    const trace::Settings s = settings();
+    rememberSettings(s);
+    ++m_generation; // ein laufender Hintergrundlauf ist damit überholt
+    m_computing = false;
+    m_again = false;
     QApplication::setOverrideCursor(Qt::WaitCursor);
-    m_result = trace::run(m_image, s);
+    const trace::Result result = trace::traceImage(m_image, s);
     QApplication::restoreOverrideCursor();
+    showResult(result, s);
+}
+
+void TraceDialog::recomputeInBackground()
+{
+    m_timer->stop();
+    const trace::Settings s = settings();
+    rememberSettings(s); // sofort, auch wenn erst später gerechnet wird (Rückgängig der Einstellungen)
+    if (m_computing) {
+        m_again = true;
+        return;
+    }
+    if (m_hasResult && m_resultSettings == s) {
+        updateEnabled();
+        updateBusy();
+        return;
+    }
+    m_computing = true;
+    updateBusy();
+    const int generation = ++m_generation;
+    m_curves->setText(QStringLiteral("…"));
+    m_nodes->setText(QStringLiteral("…"));
+    m_colorCount->setText(QStringLiteral("…"));
+    QPointer<TraceDialog> self(this);
+    QThreadPool::globalInstance()->start([self, image = m_image, s, generation] {
+        const trace::Result result = trace::traceImage(image, s);
+        QMetaObject::invokeMethod(
+            qApp,
+            [self, result, s, generation] {
+                if (!self || generation != self->m_generation)
+                    return; // Fenster zu oder schon neuer gerechnet
+                self->m_computing = false;
+                self->showResult(result, s);
+                if (self->m_again) {
+                    self->m_again = false;
+                    self->recomputeInBackground();
+                }
+            },
+            Qt::QueuedConnection);
+    });
+}
+
+void TraceDialog::showResult(const trace::Result& result, const trace::Settings& s)
+{
+    m_result = result;
+    m_resultSettings = s;
+    m_hasResult = true;
     m_curves->setText(QString::number(m_result.shapes.size()));
     m_nodes->setText(QString::number(m_result.nodes));
     m_colorCount->setText(QString::number(m_result.colors));
@@ -709,6 +910,7 @@ void TraceDialog::recompute()
     m_after->update();
     updateColors();
     updateEnabled();
+    updateBusy();
 }
 
 void TraceDialog::updateColors()

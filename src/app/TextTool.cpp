@@ -1,4 +1,6 @@
 #include "TextTool.h"
+#include "Canvas.h"
+#include "TableTool.h"
 
 #include "Options.h"
 #include "Serialization.h"
@@ -29,6 +31,18 @@ Style textStyle()
 
 } // namespace
 
+namespace {
+// Neben einem Feld getippter Text darf dessen Feld-Eigenschaft nicht übernehmen
+void plainAfterField(QTextCursor& cursor)
+{
+    QTextCharFormat cf = cursor.charFormat();
+    if (cf.hasProperty(TextObject::kFieldFormatProperty)) {
+        cf.clearProperty(TextObject::kFieldFormatProperty);
+        cursor.setCharFormat(cf);
+    }
+}
+} // namespace
+
 TextTool::TextTool(Canvas& canvas) : Tool(canvas) {}
 
 TextTool::~TextTool() = default;
@@ -51,12 +65,14 @@ const TextFlow& TextTool::flow() const
     if (!m_flow) {
         QList<QSizeF> sizes;
         QList<QList<double>> grids;
+        QList<TextFlow::FrameOptions> options;
         for (const TextFrameGeometry& f : m_frames) {
             sizes << f.size;
             grids << (m_proto->followsBaselineGrid() ? f.grid : QList<double>());
+            options << f.options;
         }
         const bool paragraph = m_proto->kind() == TextObject::Kind::Paragraph;
-        m_flow = std::make_unique<TextFlow>(*m_doc, paragraph ? sizes : QList<QSizeF>(), paragraph, grids);
+        m_flow = std::make_unique<TextFlow>(*m_doc, paragraph ? sizes : QList<QSizeF>(), paragraph, grids, options);
     }
     return *m_flow;
 }
@@ -306,7 +322,10 @@ void TextTool::applyFormat(const std::function<void(CharFormat&)>& fn)
         QTextCursor c(m_doc.get());
         c.setPosition(s.from);
         c.setPosition(s.to, QTextCursor::KeepAnchor);
-        c.setCharFormat(TextObject::toQtFormat(f));
+        QTextCharFormat format = TextObject::toQtFormat(f);
+        if (s.format.hasProperty(TextObject::kFieldFormatProperty))
+            format.setProperty(TextObject::kFieldFormatProperty, s.format.property(TextObject::kFieldFormatProperty));
+        c.setCharFormat(format);
     }
     m_cursor.endEditBlock();
     changed();
@@ -372,6 +391,46 @@ void TextTool::setAlignment(TextParagraph::Align align)
     changed();
 }
 
+void TextTool::applyParagraphFormat(const std::function<void(TextParagraph&)>& fn)
+{
+    if (!editing())
+        return;
+    const int start = m_cursor.selectionStart();
+    const int end = m_cursor.selectionEnd();
+    QTextCursor c(m_doc.get());
+    for (QTextBlock block = m_doc->findBlock(start); block.isValid() && block.position() <= end; block = block.next()) {
+        TextParagraph p = TextObject::paragraphFormat(block.blockFormat());
+        fn(p);
+        c.setPosition(block.position());
+        c.setBlockFormat(TextObject::blockFormatFor(p));
+        if (block.position() + block.length() > end)
+            break;
+    }
+    changed();
+}
+
+void TextTool::applyFormatToParagraphs(const std::function<void(CharFormat&)>& fn)
+{
+    if (!editing())
+        return;
+    const QTextCursor keep = m_cursor;
+    const QTextBlock first = m_doc->findBlock(keep.selectionStart());
+    const QTextBlock last = m_doc->findBlock(keep.selectionEnd());
+    QTextCursor whole(m_doc.get());
+    whole.setPosition(first.position());
+    whole.setPosition(last.position() + last.length() - 1, QTextCursor::KeepAnchor);
+    m_cursor = whole;
+    applyFormat(fn);
+    // Nur Formate geändert: Cursor und Markierung bleiben, wo sie waren
+    m_cursor = keep;
+    changed();
+}
+
+TextParagraph TextTool::currentParagraph() const
+{
+    return editing() ? TextObject::paragraphFormat(m_cursor.blockFormat()) : TextParagraph{};
+}
+
 void TextTool::setBullet(bool on)
 {
     if (!editing())
@@ -412,6 +471,20 @@ void TextTool::mousePress(QMouseEvent* event, const QPointF& doc)
     }
     if (event->button() != Qt::LeftButton)
         return;
+    // Klick mit dem Textwerkzeug in eine Tabellenzelle: dort schreiben
+    if (!editing() || frameAt(doc) < 0) {
+        if (const auto* table = node_cast<TableObject>(m_canvas.editor().objectAt(doc, m_canvas.pixelsToDoc(3.0)));
+            table && !m_canvas.editor().isLocked(table->id())) {
+            const auto [r, c] = table->cellAt(table->transform().inverted().map(doc));
+            if (r >= 0) {
+                finishEditing();
+                const NodeId id = table->id();
+                m_canvas.setTool(ToolId::Table);
+                m_canvas.tableTool().beginEditing(id, r, c);
+                return;
+            }
+        }
+    }
     if (editing() && m_proto->kind() == TextObject::Kind::Paragraph) {
         // Untere Lasche eines Rahmens: verknüpfen
         const int tab = m_canvas.textLinkTabAt(event->position(), m_frames);
@@ -555,6 +628,7 @@ bool TextTool::keyPress(QKeyEvent* e)
         return true;
     }
     if (e->matches(QKeySequence::Paste)) {
+        plainAfterField(m_cursor);
         m_cursor.insertText(QGuiApplication::clipboard()->text());
         changed();
         return true;
@@ -582,6 +656,7 @@ bool TextTool::keyPress(QKeyEvent* e)
         typeText(QStringLiteral("\n"));
         return true;
     case Qt::Key_Tab:
+        plainAfterField(m_cursor);
         m_cursor.insertText(QStringLiteral("\t"));
         changed();
         return true;
@@ -700,10 +775,22 @@ bool TextTool::fillSpellMenu(QMenu& menu, int position)
     return true;
 }
 
+void TextTool::insertField(char16_t field)
+{
+    if (!editing())
+        return;
+    QTextCharFormat cf = m_cursor.charFormat();
+    cf.setProperty(TextObject::kFieldFormatProperty, int(field));
+    m_cursor.insertText(QStringLiteral("#"), cf);
+    plainAfterField(m_cursor);
+    changed();
+}
+
 void TextTool::typeText(const QString& text)
 {
     if (!editing())
         return;
+    plainAfterField(m_cursor);
     m_cursor.beginEditBlock();
     if (text.size() == 1 && !m_cursor.hasSelection()) {
         const QString before = m_cursor.block().text().left(m_cursor.positionInBlock());
@@ -758,7 +845,7 @@ void TextTool::paintOtherSpelling(QPainter& p) const
                 cache.lines.clear();
                 const QList<SpellChecker::Range> errors = sc.check(text);
                 if (!errors.isEmpty()) {
-                    const TextFlow f(*d, {t->frameSize()}, true, {t->baselineGridLines()});
+                    const TextFlow f(*d, {t->frameSize()}, true, {t->baselineGridLines()}, {t->flowOptions().value(0)});
                     for (const SpellChecker::Range& r : errors)
                         for (const QPolygonF& poly : f.selection(0, r.start, r.start + r.length).toSubpathPolygons()) {
                             const QRectF b = poly.boundingRect();

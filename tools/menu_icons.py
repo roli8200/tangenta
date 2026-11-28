@@ -504,3 +504,83 @@ ICONS['help-about'] = ('<circle cx="12" cy="12" r="9.5" fill="url(#blue)" ' + S 
 ICONS['help-web'] = ('<circle cx="12" cy="12" r="9.5" fill="url(#paper)" ' + S + '/>'
                      '<ellipse cx="12" cy="12" rx="4.2" ry="9.5" fill="none" ' + S + '/>'
                      '<path d="M2.5 12h19M4 7h16M4 17h16" fill="none" ' + S + '/>')
+ICONS['help-update'] = ('<circle cx="12" cy="12" r="9.5" fill="url(#paper)" ' + S + '/>'
+                        '<path d="M12 6.5v8M8.5 11l3.5 3.8 3.5-3.8" fill="none" stroke="' + GREEN + '" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>'
+                        '<path d="M7.5 17.5h9" fill="none" stroke="' + GREEN + '" stroke-width="2" stroke-linecap="round"/>')
+ICONS['help-contents'] = ('<path d="M3 5.5c3-1.3 6-1.3 9 .5v14c-3-1.8-6-1.8-9-.5z" fill="url(#paper)" ' + S + '/>'
+                          '<path d="M21 5.5c-3-1.3-6-1.3-9 .5v14c3-1.8 6-1.8 9-.5z" fill="url(#paper)" ' + S + '/>'
+                          '<circle cx="17.5" cy="16.5" r="5" fill="url(#blue)" ' + S + '/>'
+                          '<text x="17.5" y="19.3" font-family="Arial" font-size="7.5" font-weight="bold" text-anchor="middle" fill="#ffffff">?</text>')
+
+# --- Ebenen -------------------------------------------------------------
+def _sheets(color_top='url(#blue)'):
+    return ('<path d="M2.5 15.5l9.5 4.5 9.5-4.5" fill="none" ' + S + '/>'
+            '<path d="M12 3.5l9.5 4.5-9.5 4.5-9.5-4.5z" fill="' + color_top + '" ' + S + '/>'
+            '<path d="M2.5 11.5l9.5 4.5 9.5-4.5" fill="none" ' + S + '/>')
+ICONS['layer-new'] = _sheets() + plus(18.5, 18.5, 4)
+ICONS['layer-master-new'] = _sheets('url(#gold)') + plus(18.5, 18.5, 4)
+ICONS['layer-delete'] = _sheets() + cross(18.5, 18.5, 4)
+ICONS['layer-up'] = _sheets() + arrow(19, 22, 19, 13, GREEN, 1.8, 2.6)
+ICONS['layer-down'] = _sheets() + arrow(19, 12, 19, 21.5, GREEN, 1.8, 2.6)
+ICONS['layer-move-to'] = _sheets() + '<rect x="15" y="16" width="7" height="6" fill="url(#orange)" ' + S + '/>'
+ICONS['layer-visible'] = ('<path d="M2 12c2.8-4.5 6.2-6.5 10-6.5s7.2 2 10 6.5c-2.8 4.5-6.2 6.5-10 6.5S4.8 16.5 2 12z" fill="#ffffff" ' + S + '/>'
+                          '<circle cx="12" cy="12" r="3.6" fill="url(#blue)" ' + S + '/><circle cx="12" cy="12" r="1.4" fill="' + INK + '"/>')
+ICONS['layer-hidden'] = ('<path d="M2 12c2.8-4.5 6.2-6.5 10-6.5s7.2 2 10 6.5c-2.8 4.5-6.2 6.5-10 6.5S4.8 16.5 2 12z" fill="#eef1f5" stroke="#9aa4b1" stroke-width="1"/>'
+                         '<path d="M4 20L20 4" stroke="' + RED + '" stroke-width="1.8" stroke-linecap="round"/>')
+
+# --- Texteigenschaften und Stile ----------------------------------------
+ICONS['docker-text'] = (page(3, 2.5, 14, 19, 3) + lines(5.5, 8, 9, 2, 2.4) + lines(5.5, 14.5, 9, 2, 2.4)
+                        + arrow(20, 6, 20, 11.5, BLUE, 1.2, 1.8) + arrow(20, 18, 20, 12.5, BLUE, 1.2, 1.8))
+ICONS['docker-styles'] = ('<rect x="2.5" y="3" width="10" height="5" rx="1" fill="url(#blue)" ' + S + '/>'
+                          '<rect x="2.5" y="10" width="10" height="5" rx="1" fill="url(#orange)" ' + S + '/>'
+                          '<rect x="2.5" y="17" width="10" height="5" rx="1" fill="url(#gold)" ' + S + '/>'
+                          '<text x="18" y="15" font-family="Arial" font-size="11" font-weight="bold" text-anchor="middle" fill="' + INK + '">A</text>'
+                          '<path d="M14 19.5h8" stroke="' + GREEN + '" stroke-width="1.6" stroke-linecap="round"/>')
+
+# --- Seitenzahlen -------------------------------------------------------
+ICONS['page-number'] = page(3.5, 2, 14, 19, 3) + lines(6, 7, 8, 3, 2.4) + ('<rect x="12" y="14" width="10" height="8" rx="1.5" fill="url(#blue)" ' + S + '/>'
+                       '<text x="17" y="20.3" font-family="Arial" font-size="6.5" font-weight="bold" text-anchor="middle" fill="#ffffff">12</text>')
+ICONS['page-count'] = page(3.5, 2, 14, 19, 3) + lines(6, 7, 8, 3, 2.4) + ('<rect x="11" y="14" width="11.5" height="8" rx="1.5" fill="url(#orange)" ' + S + '/>'
+                      '<text x="16.75" y="20.3" font-family="Arial" font-size="6" font-weight="bold" text-anchor="middle" fill="#ffffff">n</text>')
+
+# --- Pfadeffekte --------------------------------------------------------
+ICONS['docker-path-effects'] = ('<path d="M2.5 18c3-9 6 3 9.5-6s6.5 3 9.5-6" fill="none" stroke="#9aa4b1" stroke-width="1" stroke-dasharray="1.5 1.2"/>'
+                                '<path d="M2.5 18c1.5-2 2.4-6 4-6.5s2 3 3.8 2.6 1.6-5 3.4-5.3 2.2 3.8 4 3.2 1.8-4.6 3.8-6" fill="none" stroke="' + BLUE + '" stroke-width="1.8" stroke-linecap="round"/>'
+                                + sparkle(18.5, 18.5, 3.2))
+
+# --- Seriendruck --------------------------------------------------------
+ICONS['print-merge'] = (page(7.5, 1.5, 12, 15, 3) + page(4.5, 4, 12, 15, 3) + page(1.5, 6.5, 12, 15, 3)
+                        + '<text x="7.5" y="16.5" font-family="Arial" font-size="7" font-weight="bold" text-anchor="middle" fill="' + BLUE + '">«»</text>'
+                        + '<rect x="14" y="14.5" width="8.5" height="8" rx="1" fill="url(#steel)" ' + S + '/>'
+                        + '<path d="M15.5 17h5.5M15.5 19h5.5M15.5 21h5.5" stroke="' + INK + '" stroke-width="0.6"/>')
+
+# --- Strichcode ---------------------------------------------------------
+ICONS['barcode'] = ('<rect x="2" y="4" width="20" height="16" rx="1" fill="#ffffff" ' + S + '/>'
+                    + ''.join(f'<rect x="{x}" y="6" width="{w}" height="10" fill="{INK}"/>' for x, w in [(4, 1), (5.8, 0.6), (7.2, 1.4), (9.4, 0.6), (10.8, 1), (12.6, 0.6), (13.8, 1.6), (16.2, 0.6), (17.4, 1), (19, 0.8)])
+                    + '<path d="M4.5 18.3h15" stroke="' + INK + '" stroke-width="1" stroke-dasharray="1 0.6"/>')
+ICONS['barcode-text'] = ('<rect x="3" y="3" width="18" height="9" fill="none" ' + S + '/>'
+                         + ''.join(f'<rect x="{x}" y="4" width="{w}" height="7" fill="{INK}"/>' for x, w in [(4.5, 1), (6.3, 0.6), (7.7, 1.4), (10, 0.6), (11.4, 1), (13.2, 0.6), (14.4, 1.6), (16.8, 0.6), (18, 1)])
+                         + '<text x="12" y="21" font-family="Arial" font-size="7.5" font-weight="bold" text-anchor="middle" fill="' + BLUE + '">123</text>')
+
+# --- Mittellinienvektorisierung -----------------------------------------
+ICONS['trace-centerline'] = (photo(2.5, 3, 12, 10)
+                             + '<path d="M11 21c2-6 5-9 10-9" fill="none" stroke="#9aa4b1" stroke-width="4" stroke-linecap="round"/>'
+                             + '<path d="M11 21c2-6 5-9 10-9" fill="none" stroke="' + RED + '" stroke-width="1.2" stroke-linecap="round"/>'
+                             + node_square(10, 20, 2.2) + node_square(19.8, 10.9, 2.2))
+
+# --- Kachel-Klone -------------------------------------------------------
+ICONS['tiled-clones'] = ''.join(f'<path d="M{3 + c * 6.5} {3 + r * 6.5}l2.6 5h-5.2z" fill="{"url(#blue)" if (r + c) % 2 == 0 else "url(#orange)"}" {S} transform="rotate({180 if (r + c) % 2 else 0} {3 + c * 6.5} {5.5 + r * 6.5})"/>' for r in range(3) for c in range(3))
+
+# --- Für Ausgabe sammeln ------------------------------------------------
+ICONS['collect-output'] = folder(2.5, 7, 19, 13) + page(6, 2, 8, 10, 2.5) + '<rect x="13" y="4" width="7" height="6" rx="0.8" fill="url(#orange)" ' + S + '/>' + check(18, 18, 3.6)
+
+# --- LiveSketch ---------------------------------------------------------
+ICONS['tool-livesketch'] = ('<path d="M3 17c3-6 6-8 9-6s5 2 9-4" fill="none" stroke="#9aa4b1" stroke-width="0.9"/>'
+                            '<path d="M3.5 18.5c3-6.5 6-8.5 9-6.5s5 2 8.5-4.5" fill="none" stroke="#9aa4b1" stroke-width="0.9"/>'
+                            '<path d="M3 18c3-6 6-8 9-6s5 2 9-4.5" fill="none" stroke="' + BLUE + '" stroke-width="1.8" stroke-linecap="round"/>'
+                            '<path d="M15.5 21.5l1-3.4 5-5 2.4 2.4-5 5z" fill="url(#gold)" ' + S + '/>')
+
+# --- Smart-Füllung innerhalb der Konturen --------------------------------
+ICONS['smartfill-inside'] = ('<rect x="3" y="3" width="18" height="18" rx="2" fill="none" stroke="' + INK + '" stroke-width="3.2"/>'
+                             '<rect x="5.6" y="5.6" width="12.8" height="12.8" fill="url(#gold)"/>'
+                             '<path d="M8 12h8M12 8v8" stroke="' + INK + '" stroke-width="0.8" stroke-dasharray="1 1"/>')

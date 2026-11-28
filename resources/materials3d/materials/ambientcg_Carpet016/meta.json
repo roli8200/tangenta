@@ -1,0 +1,13 @@
+{
+ "id": "ambientcg:Carpet016",
+ "names": {
+  "de": "Teppich beige",
+  "en": "Beige carpet"
+ },
+ "category": "fabric",
+ "source": "ambientCG",
+ "license": "CC0",
+ "url": "https://ambientcg.com/a/Carpet016",
+ "size_mm": 1700,
+ "kind": "material"
+}

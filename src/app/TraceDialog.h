@@ -39,8 +39,12 @@ public:
     trace::Settings settings() const;
     trace::Preset preset() const;
     bool deleteOriginal() const;
-    // Sofort rechnen (sonst kurz nach der letzten Änderung)
+    // Sofort rechnen (sonst kurz nach der letzten Änderung im Hintergrund)
     void recompute();
+    // Rechnet die Vorschau gerade im Hintergrund?
+    bool isComputing() const { return m_computing; }
+    // Zeigt die Vorschau, dass neu gerechnet wird (Änderung ausstehend oder Rechnung unterwegs)?
+    bool showsBusy() const;
 
     // Für Tests und das Register "Farben"
     void setSettings(const trace::Settings& settings);
@@ -61,6 +65,11 @@ signals:
 private:
     void applyPreset(trace::Preset preset);
     void schedule();
+    // Vorschau in einem Hintergrundfaden rechnen: das Fenster bleibt bedienbar (Prüfstand 27.11.: «Bild hoher
+    // Qualität» stand bei jedem Verstellen eines Reglers Sekunden still, nach mehreren Schritten über 25 s)
+    void recomputeInBackground();
+    void rememberSettings(const trace::Settings& settings);
+    void showResult(const trace::Result& result, const trace::Settings& settings);
     void updateEnabled();
     void updateColors();
     void showBackgroundColor();
@@ -76,6 +85,15 @@ private:
     QComboBox* m_previewMode = nullptr;
     QSlider* m_transparency = nullptr;
     QComboBox* m_preset = nullptr;
+    QComboBox* m_kind = nullptr;
+    QCheckBox* m_gradients = nullptr;
+    QSpinBox* m_threshold = nullptr;
+    QLabel* m_thresholdLabel = nullptr;
+    QCheckBox* m_uniformWidth = nullptr;
+    QLabel* m_state = nullptr;   // «aktuell» oder «wird berechnet …»
+    QTimer* m_busyTimer = nullptr;
+    double m_busyPhase = 0.0;
+    void updateBusy();
     QSlider* m_detail = nullptr;
     QSlider* m_smoothing = nullptr;
     QSlider* m_corners = nullptr;
@@ -106,6 +124,11 @@ private:
     QList<trace::Settings> m_history;
     int m_historyPos = -1;
     bool m_restoring = false;
+    trace::Settings m_resultSettings; // Einstellungen, zu denen m_result gehört
+    bool m_hasResult = false;
+    bool m_computing = false;         // Hintergrundlauf unterwegs
+    bool m_again = false;             // währenddessen geändert: danach noch einmal
+    int m_generation = 0;             // ältere Hintergrundergebnisse verwerfen
 };
 
 } // namespace vek

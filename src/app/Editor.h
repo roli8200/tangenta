@@ -1,13 +1,17 @@
 #pragma once
 
+#include "SpreadsheetImport.h"
+#include "TableObject.h"
 #include "Align.h"
 
 #include "CurveObject.h"
 #include "Document.h"
+#include "StyleSheet.h"
 #include "DrawObject.h"
 #include "EllipseObject.h"
 #include "PathOps.h"
 #include "PolygonObject.h"
+#include "Scene3D.h"
 #include "TextObject.h"
 #include "Vectorizer.h"
 
@@ -24,6 +28,7 @@
 namespace vek {
 
 class ImageObject;
+class Object3D;
 class GroupObject;
 class Transaction;
 class TableObject;
@@ -88,8 +93,45 @@ public:
     int currentPageIndex() const { return m_currentPage; }
     const Page& currentPage() const { return m_doc->page(m_currentPage); }
     void setCurrentPageIndex(int index);
-    // Ebene, in die neue Objekte kommen: oberste sichtbare, nicht gesperrte Ebene der Seite
+    // Ebene, in die neue Objekte kommen: die gewählte aktive Ebene (falls sichtbar, nicht gesperrt und
+    // auf der aktuellen Seite oder der Masterseite), sonst die oberste bearbeitbare Ebene der Seite
     NodeId activeLayer() const;
+    void setActiveLayer(NodeId layer);
+
+    // Ebenen (Objekt-Manager). master: Ebene der Masterseite (auf allen Seiten sichtbar)
+    NodeId addLayer(const QString& name, bool master = false);
+    bool deleteLayer(NodeId layer); // nicht die letzte Ebene einer Seite; Inhalt wird mitgelöscht
+    void setLayerVisible(NodeId layer, bool on);
+    void setLayerLocked(NodeId layer, bool on);
+    void setLayerPrintable(NodeId layer, bool on);
+    void moveLayer(NodeId layer, int delta); // +1 = nach oben (vor), -1 = nach unten
+    void renameNode(NodeId id, const QString& name);
+    // Gewählte Objekte zuoberst in eine andere Ebene
+    void moveSelectionToLayer(NodeId layer);
+    // Seitenzahl als Text unten in der Mitte: allPages = auf der Masterebene «Seitenzahlen» (jede Seite
+    // zeigt ihre Nummer), sonst auf der aktiven Ebene der aktuellen Seite. Gibt das Textobjekt zurück.
+    NodeId insertPageNumber(bool allPages, const CharFormat& format);
+
+    // Live-Pfadeffekte (Andockfenster "Pfadeffekte")
+    void setPathEffects(NodeId id, const QList<PathEffect>& effects);
+    // An die gewählten Objekte anhängen. Muster entlang Pfad ohne Muster: das oberste gewählte Objekt
+    // ist das Muster, die übrigen bekommen den Effekt. Symmetrie ohne Mittelpunkt: Mitte der Auswahl
+    bool addPathEffect(const PathEffect& effect);
+    // Effekt klonen > Verknüpft: Effekte von source übernehmen und künftig mit ihm nachführen
+    void linkEffectsFrom(NodeId source);
+    void unlinkEffects();
+    // Kachel-Klone aus dem gewählten Objekt (in eine Gruppe neben dem Original); gibt die Gruppe zurück
+    NodeId createTiledClones(const struct TileSettings& settings);
+    // Symmetrie-Zeichnen: neu gezeichnete Formen bekommen diesen Effekt (nullopt = aus)
+    void setDrawingSymmetry(const std::optional<PathEffect>& symmetry);
+    const std::optional<PathEffect>& drawingSymmetry() const { return m_drawingSymmetry; }
+    // Perspektivisch zeichnen: neue Formen liegen auf dieser Ebene (Effekt Perspektive; nullopt = aus)
+    void setDrawingPerspective(const std::optional<PathEffect>& plane);
+    const std::optional<PathEffect>& drawingPerspective() const { return m_drawingPerspective; }
+    // Ebene aus einem gewählten Viereck (Kurve mit vier Knoten oder Rechteck in Perspektive)
+    std::optional<PathEffect> perspectivePlaneFromSelection() const;
+    // Vorgaben: 0 Boden, 1 Wand links, 2 Wand rechts (aus der Seitengrösse)
+    PathEffect perspectivePreset(int which) const;
 
     // --- Auswahl ------------------------------------------------------------------------
     const QList<NodeId>& selection() const { return m_selection; }
@@ -153,6 +195,15 @@ public:
     NodeId importGroup(std::unique_ptr<GroupObject> group, bool centerOnPage, const QString& label);
     // Inhalt der Gruppe einzeln auf die aktive Ebene (Datei als neues Dokument öffnen)
     QList<NodeId> importObjects(std::unique_ptr<GroupObject> group, const QString& label);
+    // Seiten einer Datei (PDF, CDR …) ins Dokument: eine Seite kommt wie ein Bild auf die aktuelle Seite (mittig
+    // um at, sonst auf die Seitenmitte); mehrere werden neue Seiten nach der aktuellen, je in ihrer Grösse und mit
+    // dem Inhalt an seiner Stelle. Folgende Seiten rücken nach hinten, bestehende bleiben unberührt (nur eine
+    // leere aktuelle Seite nimmt die erste auf). Ein Rückgängig-Schritt; liefert die Indizes der gefüllten Seiten.
+    struct ImportedPage {
+        std::unique_ptr<GroupObject> group;
+        QSizeF size;
+    };
+    QList<int> importPages(std::vector<ImportedPage> pages, std::optional<QPointF> at, const QString& label);
     void transformSelection(const QTransform& m, const QString& label);
     // Eigenschaftsleiste
     void setSelectionBounds(const QRectF& target);
@@ -231,7 +282,8 @@ public:
 
     // Effekte-Menü
     // SuperClip: Auswahl in den Rahmen frame setzen (frame darf schon ein SuperClip sein)
-    NodeId placeInsideFrame(NodeId frame);
+    // replace: der bisherige Inhalt eines SuperClip-Rahmens fällt weg (Ziehen mit R)
+    NodeId placeInsideFrame(NodeId frame, bool replace = false);
     void extractContents();          // Inhalt extrahieren
     void createEmptySuperClipFrame();
     enum class ClipFit { Center, FitProportional, FillProportional, Stretch };
@@ -321,6 +373,22 @@ public:
     // Beliebiges Objekt als ein Undo-Schritt ändern (z.B. Glyphengriff einer perfekten Form)
     void modifyObject(NodeId id, const std::function<void(DrawObject&)>& fn, const QString& label);
     void modifyTable(NodeId id, const std::function<void(TableObject&)>& fn, const QString& label);
+    // Tabelle aus Tabellendaten (CSV, Excel, Calc) mittig auf der Seite; link = verknüpfte Datei (leer = Kopie)
+    // Tabelle aus einer Tabellendatei: mit Spaltenbreiten, Zeilenhöhen, Formaten, verbundenen Zellen und Regeln
+    // window: sichtbarer Ausschnitt; ohne Angabe passend zur Seite (feste Kopfzeilen aus Excel «Fenster fixieren»)
+    NodeId importTable(const sheet::Data& data, const QString& link, const QString& label, const QString& sheet = {},
+                       const std::optional<TableObject::Window>& window = std::nullopt);
+    // Vorschlag für den Ausschnitt: alle Spalten (bei sehr breiten Tabellen so viele, wie lesbar auf die Seite
+    // passen), so viele Zeilen, wie auf die Seite passen
+    TableObject::Window defaultTableWindow(const sheet::Data& data) const;
+    NodeId importTable(const QList<QStringList>& rows, const QString& link, const QString& label, const QString& sheet = {});
+    // Verknüpfte Tabellen dieser Datei (und dieses Blatts) auf den neuen Inhalt bringen; Anzahl geänderter Tabellen
+    int refreshLinkedTables(const QString& path, const sheet::Data& data, const QString& sheet = {});
+    int refreshLinkedTables(const QString& path, const QList<QStringList>& rows, const QString& sheet = {});
+    // Blätter einer verknüpften Datei, die Tabellen im Dokument zeigen
+    QStringList linkedSheets(const QString& path) const;
+    // Alle Dateien, mit denen Tabellen im Dokument verknüpft sind
+    QStringList tableLinks() const;
     // Rahmen eines Bildes (Beschneiden mit dem Formwerkzeug)
     void setImageFrame(NodeId id, const QList<SubPath>& frame, const QString& label);
     // Ausgewähltes Bild (genau eines), sonst nullptr
@@ -333,6 +401,24 @@ public:
     // Auf allen ausgewählten Text als Ganzes (Eigenschaftsleiste ohne Textbearbeitung)
     void applyTextFormat(const std::function<void(CharFormat&)>& fn, const QString& label);
     void setTextAlignment(TextParagraph::Align align);
+    // Absatzformat (Abstände, Einzüge, Stil) auf alle Absätze der gewählten Texte
+    void applyParagraphFormat(const std::function<void(TextParagraph&)>& fn, const QString& label);
+    // Spalten der gewählten Mengentextrahmen
+    void setTextColumns(int count, double gutterMm);
+    // Textumfluss der gewählten Objekte
+    void setTextWrap(DrawObject::TextWrap wrap, double offsetMm);
+
+    // Stile (Stile-Andockfenster). kind: "paragraph", "character", "object", "color"
+    StyleSheet styles() const;
+    // Stylesheet ersetzen und alle verknüpften Objekte nachführen (ein Rückgängig-Schritt)
+    void setStyles(const StyleSheet& sheet, const QString& label);
+    // Neuer Stil aus der Auswahl (bzw. Stil mit diesem Namen neu festlegen) und gleich zuweisen
+    bool defineStyleFromSelection(const QString& kind, const QString& name);
+    void defineColorStyle(const QString& name, const Color& color);
+    // Stil den gewählten Objekten zuweisen (Farbstil: fill = Füllung, sonst Kontur)
+    void applyStyle(const QString& kind, const QString& name, bool fill = true);
+    void renameStyle(const QString& kind, const QString& from, const QString& to);
+    void deleteStyle(const QString& kind, const QString& name);
     // Text > Text an Pfad anpassen / Text begradigen (Grafiktext)
     bool fitTextToPath(NodeId text, NodeId pathObject);
     bool canFitSelectedTextToPath() const;
@@ -363,6 +449,28 @@ public:
     // Verknüpfung aufheben: jeder Rahmen der betroffenen Ketten behält den Text, der darin steht
     bool canUnlinkSelectedTextFrames() const;
     void unlinkSelectedTextFrames();
+    // --- Echtes 3D (Editor3D.cpp)
+    // Auswahl in 3D umwandeln: shared = alle in einer Szene (je oberstes Objekt ein Körper, eine
+    // Gruppe ist ein Körper), sonst je Objekt ein eigenes 3D-Objekt. Liefert die neuen Objekte.
+    QList<NodeId> convertSelectionTo3D(bool shared = true);
+    // 3D-Objekte der Auswahl in ihre Ausgangsobjekte zurückverwandeln ("3D aufheben")
+    QList<NodeId> revertSelection3D();
+    bool canRevertSelection3D() const;
+    // Grundkörper bzw. OBJ/STL-Modell einfügen (Mitte: Auswahl bzw. Seitenmitte)
+    NodeId insert3DPrimitive(d3::Primitive type, std::optional<QPointF> center = std::nullopt, double size = 40.0);
+    // Flamme: in ein gewähltes 3D-Objekt auf seinen höchsten Punkt (Kerze -> Docht), sonst als eigenes 3D-Objekt
+    NodeId insert3DFire(std::optional<QPointF> center = std::nullopt);
+    // Flammen aus den Oberkanten der Profilkörper des gewählten 3D-Objekts (brennende Schrift)
+    bool burnSelection3D();
+    bool canBurnSelection3D() const;
+    NodeId import3DModel(const QString& path, QString* error = nullptr, std::optional<QPointF> center = std::nullopt,
+                         double fitSize = 60.0);
+    // Szene eines 3D-Objekts ersetzen (ein Rückgängig-Schritt)
+    void set3DScene(NodeId id, const d3::Scene& scene, const QString& label = QString());
+    // Erstes 3D-Objekt der Auswahl
+    const Object3D* selected3D() const;
+    // Wo Eingefügtes hinkommt: Mitte der Auswahl, sonst Seitenmitte
+    QPointF insertionCenter() const;
     // "In Kurven umwandeln" (Strg+Q): Grundformen werden zu Kurven gleicher Form und Lage
     void convertSelectionToCurves();
     bool canConvertSelectionToCurves() const;
@@ -397,6 +505,12 @@ public:
     bool shapeWithTarget(ShapeOp op, const QList<NodeId>& sources, NodeId target, bool keepSources, bool keepTarget);
     // Auf die Auswahl (Menü, Leiste); Ziel ist das zuletzt ausgewählte Objekt
     bool shapeSelection(ShapeOp op);
+    // Dasselbe mit 3D-Objekten (alle Beteiligten 3D, keine importierten Modelle): die Körper der Quellen
+    // kommen in die Szene des Ziels und verschmelzen echt räumlich mit ihm, schneiden es zu oder lassen nur
+    // die Schnittmenge stehen. Die Werkzeuge bleiben als unsichtbare Körper verschiebbar.
+    bool shape3D(ShapeOp op, const QList<NodeId>& sources, NodeId target, bool keepSources, bool keepTarget);
+    // 0 = keine 3D-Objekte dabei, 1 = alles 3D und verknüpfbar, -1 = gemischt oder mit Modellen
+    int shapeKind3D(const QList<NodeId>& ids) const;
     // Andockfenster "Ecken": Abrunden, Ausbuchten oder Abschrägen der spitzen Ecken der Auswahl
     // (Kurven, Rechtecke, Ellipsen, Polygone; Grundformen werden zu Kurven). Radius in mm auf der
     // Seite. nodes: nur diese Knoten, wenn genau eine Kurve gewählt ist (leer = alle Ecken)
@@ -406,6 +520,11 @@ public:
 
     void moveSelectionToMaster();
     void moveSelectionToCurrentPage();
+    // Arbeitsfläche wie in klassischen Vektorprogrammen: ganz neben die Seite geschobene Objekte kommen auf die nicht druckbare Ebene
+    // «Arbeitsfläche» der Masterseite und sind so von jeder Seite aus zu sehen; wieder auf die Seite geschoben,
+    // gehören sie der aktuellen Seite. Für die Auswahl nach dem Verschieben; true = etwas verlegt.
+    bool relocateSelectionForDesktop(const QString& label);
+    static QString desktopLayerName() { return QStringLiteral("Arbeitsfläche"); }
     void insertPage(int index);
     void deletePage(int index);
     void setPageSize(const QSizeF& size, bool allPages);
@@ -457,11 +576,22 @@ signals:
     void guideSelectionChanged(int index);
     void currentPageChanged(int index);
     void modifiedChanged(bool modified);
+    void drawingSymmetryChanged();
 
 private:
     void onDocumentChanged();
     // Oberste ausgewählte Objekte in Baumreihenfolge; gesperrte nur auf Wunsch
     QList<NodeId> topLevelSelection(bool includeLocked = false) const;
+    NodeId m_activeLayer = InvalidNodeId;
+    std::optional<PathEffect> m_drawingSymmetry;
+    std::optional<PathEffect> m_drawingPerspective;
+    bool m_syncingEffects = false;
+    // Verknüpfte Effekte nachführen (ohne eigenen Rückgängig-Schritt: sie folgen immer der Quelle)
+    void syncLinkedEffects();
+    // Seitenzahl-Felder ohne eigenen Zeichenkontext: aktuelle Seite
+    void syncFieldContext() const;
+    // Auswahl ohne Objekte auf verborgenen oder gesperrten Ebenen
+    void dropUneditableFromSelection();
     // Vor dem Löschen: Ketten um die gelöschten Rahmen herum neu schliessen; fällt der erste
     // Rahmen weg, übernimmt der nächste verbleibende den Text
     void closeTextChains(Transaction& tx, const QList<NodeId>& removed) const;

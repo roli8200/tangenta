@@ -1,4 +1,8 @@
 #include "OptionsDialog.h"
+#include "Render3DQueue.h"
+#include <QGuiApplication>
+#include <QClipboard>
+#include "ExternalMcp.h"
 #include <QDir>
 #include <QStandardPaths>
 
@@ -455,6 +459,10 @@ void OptionsDialog::buildWorkspace()
            {tr("Begrüssungsbildschirm"), tr("Nichts"), tr("Neues Dokument"), tr("Neues Dokument aus Vorlage"),
             tr("Dokument öffnen"), tr("Letztes bearbeitetes Dokument öffnen")});
     check(QStringLiteral("ws/general/newDocDialog"), tr("Dialogfeld 'Neue Dokumente' anzeigen"));
+    check(QStringLiteral("ws/general/updateCheck"), tr("Beim Start nach neuen Versionen suchen"));
+    if (auto* box = qobject_cast<QCheckBox*>(field(QStringLiteral("ws/general/updateCheck"))))
+        box->setToolTip(tr("Fragt nach dem Start bei GitHub die neueste Veröffentlichung ab (nur die öffentliche "
+                           "Release-Liste, ohne Angaben zu Ihnen) und meldet eine neuere Version."));
     note(tr("Einen Begrüssungsbildschirm hat TANGENTA nicht; dann startet es mit einem leeren Dokument."));
     endGroup();
     group(tr("Anzahl der Rückgängig-Schritte"));
@@ -1122,7 +1130,7 @@ QWidget* OptionsDialog::buildCommandsPage()
 
 void OptionsDialog::buildCustomBars(CustomToolbars* bars)
 {
-    group(tr("Eigene Symbolleisten"));
+    group(tr("Symbolleisten"));
     auto* list = new QListWidget(m_pageWidget);
     list->setObjectName(QStringLiteral("customBarList"));
     list->setMaximumHeight(120);
@@ -1131,8 +1139,8 @@ void OptionsDialog::buildCustomBars(CustomToolbars* bars)
         const QString current = list->currentItem() ? list->currentItem()->data(Qt::UserRole).toString() : QString();
         const QSignalBlocker block(list);
         list->clear();
-        for (CustomToolBar* b : bars->bars()) {
-            auto* item = new QListWidgetItem(b->windowTitle(), list);
+        for (CustomToolBar* b : bars->allBars()) {
+            auto* item = new QListWidgetItem(b->builtin() ? tr("%1 (eingebaut)").arg(b->windowTitle()) : b->windowTitle(), list);
             item->setData(Qt::UserRole, b->id());
             item->setFlags(item->flags() | Qt::ItemIsUserCheckable);
             item->setCheckState(b->isHidden() ? Qt::Unchecked : Qt::Checked);
@@ -1153,13 +1161,31 @@ void OptionsDialog::buildCustomBars(CustomToolbars* bars)
     add->setObjectName(QStringLiteral("customBarNew"));
     auto* rename = new QPushButton(tr("Umbenennen …"), m_pageWidget);
     auto* remove = new QPushButton(tr("Löschen"), m_pageWidget);
+    auto* reset = new QPushButton(tr("Zurücksetzen"), m_pageWidget);
+    reset->setObjectName(QStringLiteral("customBarReset"));
+    reset->setToolTip(tr("Stellt bei einer eingebauten Leiste den Auslieferungszustand wieder her"));
     r->addWidget(add);
     r->addWidget(rename);
     r->addWidget(remove);
+    r->addWidget(reset);
     r->addStretch(1);
     auto selected = [list, bars]() -> CustomToolBar* {
         return list->currentItem() ? bars->bar(list->currentItem()->data(Qt::UserRole).toString()) : nullptr;
     };
+    // Eingebaute Leisten lassen sich nur anpassen und zurücksetzen, nicht umbenennen oder löschen
+    auto updateButtons = [selected, rename, remove, reset] {
+        const CustomToolBar* b = selected();
+        rename->setEnabled(b && !b->builtin());
+        remove->setEnabled(b && !b->builtin());
+        reset->setEnabled(b && b->builtin() && !b->isDefault());
+    };
+    connect(list, &QListWidget::currentRowChanged, this, updateButtons);
+    connect(bars, &CustomToolbars::changed, this, updateButtons);
+    updateButtons();
+    connect(reset, &QPushButton::clicked, this, [selected] {
+        if (CustomToolBar* b = selected(); b && b->builtin())
+            b->resetToDefaults();
+    });
     connect(add, &QPushButton::clicked, this, [this, bars, list] {
         bool ok = false;
         const QString name = QInputDialog::getText(this, tr("Neue Symbolleiste"), tr("Name der Symbolleiste:"), QLineEdit::Normal,
@@ -1185,7 +1211,7 @@ void OptionsDialog::buildCustomBars(CustomToolbars* bars)
                      == QMessageBox::Yes)
             bars->remove(b);
     });
-    note(tr("Befehle unter 'Anpassung > Befehle' auf eine eigene Symbolleiste ziehen. Solange die Optionen offen sind, "
+    note(tr("Befehle unter 'Anpassung > Befehle' auf eine Symbolleiste ziehen, auch auf die Standardleiste. Solange die Optionen offen sind, "
             "lassen sich die Schaltflächen in den Leisten verschieben, in eine andere Leiste ziehen oder zum Entfernen "
             "herausziehen (sonst mit gedrückter Alt-Taste). Die Leisten selbst sind am Griff frei verschiebbar."));
     endGroup();
@@ -2160,6 +2186,87 @@ void OptionsDialog::buildGlobal()
     }
 
     // Websuche der KI
+    // MCP: TANGENTA für externe Programme (Claude Code, Claude Desktop, Agenten) steuerbar machen
+    page(base + tr("/MCP"), tr("MCP"));
+    note(tr("Über das Model Context Protocol (MCP) können Programme wie Claude Code TANGENTA steuern: Dokument "
+            "ansehen, zeichnen, Bilder einsetzen, exportieren. Die Schnittstelle hört nur auf diesem Rechner "
+            "(127.0.0.1) und verlangt den Schlüssel. Für eine einzelne Sitzung geht auch der Startparameter --mcp."));
+    check(QStringLiteral("global/mcp/enabled"), tr("MCP-Schnittstelle für externe Programme"))->setObjectName(QStringLiteral("mcp-enabled"));
+    number(QStringLiteral("global/mcp/port"), tr("Port:"), 1024, 65535, 0, QString());
+    check(QStringLiteral("global/mcp/write"), tr("Programme dürfen das Dokument ändern (sonst nur lesen)"));
+    {
+        if (current(QStringLiteral("global/mcp/token")).toString().isEmpty())
+            setPending(QStringLiteral("global/mcp/token"), ExternalMcp::newToken());
+        QBoxLayout* r = row();
+        auto* label = new QLabel(tr("Schlüssel:"), m_pageWidget);
+        label->setMinimumWidth(170);
+        r->addWidget(label);
+        auto* token = new QLineEdit(current(QStringLiteral("global/mcp/token")).toString(), m_pageWidget);
+        token->setObjectName(QStringLiteral("mcp-token"));
+        token->setReadOnly(true);
+        token->setEchoMode(QLineEdit::Password);
+        r->addWidget(token, 1);
+        auto* renew = new QPushButton(tr("Neu erzeugen"), m_pageWidget);
+        r->addWidget(renew);
+        connect(renew, &QPushButton::clicked, this, [this, token] {
+            const QString t = ExternalMcp::newToken();
+            token->setText(t);
+            setPending(QStringLiteral("global/mcp/token"), t);
+        });
+        QBoxLayout* buttons = row();
+        auto* copy = new QPushButton(tr("Befehl für Claude Code kopieren"), m_pageWidget);
+        copy->setObjectName(QStringLiteral("mcp-copy"));
+        auto* skill = new QPushButton(tr("Claude-Skill installieren"), m_pageWidget);
+        skill->setObjectName(QStringLiteral("mcp-skill"));
+        buttons->addWidget(copy);
+        buttons->addWidget(skill);
+        buttons->addStretch(1);
+        auto* status = new QLabel(m_pageWidget);
+        status->setWordWrap(true);
+        status->setTextInteractionFlags(Qt::TextSelectableByMouse);
+        m_layout->addWidget(status);
+        connect(copy, &QPushButton::clicked, this, [this, token, status] {
+            const int port = current(QStringLiteral("global/mcp/port")).toInt();
+            QGuiApplication::clipboard()->setText(
+                ExternalMcp::claudeCommand(QStringLiteral("http://127.0.0.1:%1/mcp").arg(port), token->text()));
+            status->setText(tr("Befehl kopiert. Im Terminal einfügen und ausführen; danach kennt Claude Code die Werkzeuge "
+                               "mcp__tangenta__…"));
+        });
+        connect(skill, &QPushButton::clicked, this, [status] {
+            QString path, error;
+            status->setText(ExternalMcp::installSkill(&path, &error) ? tr("Claude-Skill installiert: %1").arg(QDir::toNativeSeparators(path))
+                                                                     : error);
+        });
+        note(tr("Adresse und Schlüssel der laufenden Schnittstelle stehen in %1.").arg(QDir::toNativeSeparators(ExternalMcp::discoveryFile())));
+    }
+
+    // 3D: Rechenweg des Raytracers
+    page(base + tr("/3D"), tr("3D"));
+    note(tr("3D-Objekte rechnet ein Raytracer. Am schnellsten ist die Grafikkarte: CUDA bei NVIDIA, sonst Vulkan, "
+            "Direct3D, Metal oder OpenGL. Die CPU geht immer und rechnet genau dasselbe Bild, nur langsamer. "
+            "Automatisch nimmt den schnellsten Weg, der auf diesem Rechner läuft."));
+    choice(QStringLiteral("global/3d/backend"), tr("Rechenweg:"),
+           {tr("Automatisch"), QStringLiteral("CUDA"), QStringLiteral("Vulkan"), QStringLiteral("Direct3D 11"), QStringLiteral("OpenGL"),
+            QStringLiteral("Metal"), tr("CPU")});
+    {
+        QBoxLayout* r = row();
+        auto* check = new QPushButton(tr("Grafikkarten prüfen"), m_pageWidget);
+        check->setObjectName(QStringLiteral("d3-check-backends"));
+        r->addWidget(check);
+        r->addStretch(1);
+        auto* found = new QLabel(m_pageWidget);
+        found->setObjectName(QStringLiteral("d3-backends"));
+        found->setWordWrap(true);
+        found->setTextInteractionFlags(Qt::TextSelectableByMouse);
+        m_layout->addWidget(found);
+        connect(check, &QPushButton::clicked, this, [found] {
+            QGuiApplication::setOverrideCursor(Qt::WaitCursor);
+            const QStringList list = Render3DQueue::instance().describeBackends();
+            QGuiApplication::restoreOverrideCursor();
+            found->setText(list.join(QLatin1Char('\n')));
+        });
+    }
+
     page(base + tr("/Websuche"), tr("Websuche"));
     note(tr("Womit die KI im Web sucht. SearXNG ist eine freie Metasuchmaschine auf einem eigenen Server (in dessen "
             "settings.yml muss unter search > formats „json“ stehen). Brave Search ist ein Dienst mit eigenem "
@@ -2306,6 +2413,14 @@ bool OptionsDialog::editAiAccount(ai::Account& account)
 }
 
 // --- Seiten -----------------------------------------------------------------------------------
+
+QString OptionsDialog::currentPagePath() const
+{
+    for (auto it = m_items.begin(); it != m_items.end(); ++it)
+        if (it.value() == m_tree->currentItem())
+            return it.key();
+    return {};
+}
 
 bool OptionsDialog::selectPage(const QString& path)
 {

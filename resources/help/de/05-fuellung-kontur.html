@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Füllung und Kontur</title><style>
+body { font-size: 10pt; color: #1d1d1d; }
+h1 { font-size: 18pt; color: #1f2d3a; margin-top: 4px; margin-bottom: 10px; }
+h2 { font-size: 13pt; color: #1f2d3a; margin-top: 18px; margin-bottom: 6px; }
+h3 { font-size: 11pt; color: #1f2d3a; margin-top: 12px; margin-bottom: 4px; }
+p, li { line-height: 135%; }
+code { font-family: Consolas, 'DejaVu Sans Mono', monospace; background-color: #f2f3f5; }
+pre { font-family: Consolas, 'DejaVu Sans Mono', monospace; background-color: #f2f3f5; padding: 6px; }
+table { border-collapse: collapse; margin-top: 4px; margin-bottom: 8px; }
+th { background-color: #e4ecf6; text-align: left; padding: 3px 8px; }
+td { padding: 3px 8px; }
+blockquote { background-color: #fff6e5; margin: 6px 0px; padding: 4px 10px; }
+a { color: #1f5fae; }
+</style></head>
+<body>
+<h1 id="f-llung-und-kontur"><a name="f-llung-und-kontur"></a>Füllung und Kontur</h1>
+<p>Jedes Objekt hat eine Füllung (die Fläche) und eine Kontur (die Umrisslinie). Dieses Kapitel zeigt, wie Sie Farben wählen, Farbverläufe, Muster und Maschenfüllungen anlegen und Konturen mit Breite, Linienstil, Ecken und Pfeilspitzen einstellen.</p>
+<h2 id="berblick"><a name="berblick"></a>Überblick</h2>
+<p>Füllung und Kontur erreichen Sie auf mehreren Wegen:</p>
+<ul>
+<li><strong>Farbpalette</strong> am rechten Fensterrand: Linksklick füllt, Rechtsklick färbt die Kontur.</li>
+<li><strong>Anordnen &gt; Füllung</strong> und <strong>Anordnen &gt; Kontur</strong> mit allen Füllarten und Konturbefehlen. Dieselben Befehle liegen in den Ausklappmenüs <strong>Füllung</strong> und <strong>Kontur</strong> der Hilfsmittel-Leiste.</li>
+<li><strong>Eigenschaftsleiste</strong>: Konturbreite, Linienstil und Pfeilspitzen des ausgewählten Objekts.</li>
+<li><strong>Andockfenster Objekteigenschaften</strong> (<code>Alt+Enter</code>): Füllung, Kontur, Transparenz und Mischmodus auf einen Blick.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Befehl</th>
+<th>Tastenkürzel</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Gleichmässige Füllung …</td>
+<td><code>Umschalt+F11</code></td>
+</tr>
+<tr>
+<td>Farbverlauf …</td>
+<td><code>F11</code></td>
+</tr>
+<tr>
+<td>Konturstift …</td>
+<td><code>F12</code></td>
+</tr>
+<tr>
+<td>Konturfarbe …</td>
+<td><code>Umschalt+F12</code></td>
+</tr>
+<tr>
+<td>Interaktive Füllung (Werkzeug)</td>
+<td><code>G</code></td>
+</tr>
+<tr>
+<td>Maschenfüllung (Werkzeug)</td>
+<td><code>M</code></td>
+</tr>
+<tr>
+<td>Objekteigenschaften</td>
+<td><code>Alt+Enter</code></td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>Tipp:</strong> Ist nichts ausgewählt, wenn Sie eine Farbe wählen, gilt sie als Vorgabe für die Objekte, die Sie danach zeichnen.</p>
+</blockquote>
+<h2 id="farbpalette"><a name="farbpalette"></a>Farbpalette</h2>
+<p>Die Farbpalette zeigt die Standardfarben als Farbfelder. Das Feld <strong>Keine</strong> (durchgestrichen) entfernt Füllung oder Kontur.</p>
+<ul>
+<li><strong>Linksklick</strong> auf ein Farbfeld: Füllung der ausgewählten Objekte.</li>
+<li><strong>Rechtsklick</strong> auf ein Farbfeld: Konturfarbe der ausgewählten Objekte.</li>
+<li><strong>Farbe ziehen</strong>: Ziehen Sie ein Farbfeld mit der linken Maustaste auf ein Objekt, erhält dieses Objekt die Farbe als Füllung – auch wenn es nicht ausgewählt ist. Mit dem Werkzeug <strong>Interaktive Füllung</strong> färbt eine gezogene Farbe einen Verlaufsknoten oder fügt auf der Verlaufslinie einen neuen Knoten ein.</li>
+<li>Die Schaltfläche oben an der Palette (<strong>Farbleiste aufklappen</strong>) zeigt alle Farben in Spalten nebeneinander.</li>
+<li>Passen nicht alle Farben in die Leiste, blättern Sie mit den Pfeilen oder dem Mausrad.</li>
+<li>Fahren Sie mit der Maus über ein Farbfeld, zeigt der Tipp Name, RGB-Werte und Hex-Wert der Farbe.</li>
+</ul>
+<p>Eigene Farben fügen Sie mit der <strong>Farbpipette</strong> hinzu (siehe «Farben aufnehmen mit der Pipette» weiter unten).</p>
+<h2 id="dlg-color"><a name="dlg-color"></a>Farbe wählen</h2>
+<p>Der Farbdialog erscheint überall, wo Sie eine einzelne Farbe festlegen: bei <strong>Anordnen &gt; Füllung &gt; Gleichmässige Füllung …</strong> (<code>Umschalt+F11</code>), <strong>Anordnen &gt; Kontur &gt; Konturfarbe …</strong> (<code>Umschalt+F12</code>) und bei jedem Farbfeld in anderen Dialogen.</p>
+<p>Der Dialog hat zwei Register:</p>
+<ul>
+<li><strong>Modelle</strong>: Wählen Sie unter <strong>Modell:</strong> zwischen RGB und HSB. Im grossen Feld stellen Sie Sättigung und Helligkeit ein, im senkrechten Streifen daneben den Farbton.</li>
+<li><strong>Paletten</strong>: die <strong>Standard-RGB-Palette</strong> als Raster. Mit dem Regler <strong>Tönung:</strong> hellen Sie die gewählte Farbe auf (100 = volle Farbe).</li>
+</ul>
+<p>Rechts im Dialog:</p>
+<ul>
+<li><strong>Pipette</strong> (Symbol oben links): Klicken Sie darauf und danach irgendwo auf den Bildschirm, um eine Farbe aufzunehmen – auch ausserhalb von TANGENTA.</li>
+<li><strong>Vorschau</strong>: oben die bisherige, unten die neue Farbe.</li>
+<li><strong>Hex</strong>: der Farbwert als Hex-Zahl, z. B. <code>1F5FAE</code>. Sie können ihn direkt eintippen.</li>
+<li>Drei Zahlenfelder mit den Werten des gewählten Modells (R, G, B bzw. H, S, B).</li>
+<li><strong>Name:</strong> Wählen Sie eine benannte Farbe aus der Standardpalette.</li>
+</ul>
+<p>Bestätigen Sie mit <strong>OK</strong>.</p>
+<h2 id="gleichm-ssige-f-llung"><a name="gleichm-ssige-f-llung"></a>Gleichmässige Füllung</h2>
+<p>Eine gleichmässige Füllung ist eine einzige Farbe.</p>
+<ol>
+<li>Wählen Sie das Objekt aus.</li>
+<li>Klicken Sie eine Farbe in der Palette an – oder wählen Sie <strong>Anordnen &gt; Füllung &gt; Gleichmässige Füllung …</strong> (<code>Umschalt+F11</code>) und stellen Sie die Farbe im <a href="#dlg-color">Farbdialog</a> ein.</li>
+</ol>
+<p><strong>Anordnen &gt; Füllung &gt; Keine Füllung</strong> macht das Objekt innen durchsichtig; es bleibt nur die Kontur sichtbar.</p>
+<h2 id="dlg-gradient"><a name="dlg-gradient"></a>Farbverlauf</h2>
+<p>Ein Farbverlauf geht von einer Farbe in eine andere über, über beliebig viele Zwischenfarben. Öffnen Sie den Dialog mit <strong>Anordnen &gt; Füllung &gt; Farbverlauf …</strong> (<code>F11</code>). Hat das Objekt noch keinen Verlauf, beginnt der Dialog mit einem linearen Verlauf von der bisherigen Füllfarbe nach Weiss.</p>
+<p>Einstellungen im Dialog <strong>Farbverlauf</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>Feld</th>
+<th>Wirkung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Typ:</strong></td>
+<td><strong>Linear</strong> (geradlinig), <strong>Radial</strong> (kreisförmig von der Mitte aus) oder <strong>Konisch</strong> (rund um den Mittelpunkt)</td>
+</tr>
+<tr>
+<td><strong>Mittelpunktverschiebung</strong> – <strong>Horizontal:</strong> / <strong>Vertikal:</strong></td>
+<td>verschiebt den Mittelpunkt von radialen und konischen Verläufen, in Prozent der Objektgrösse</td>
+</tr>
+<tr>
+<td><strong>Winkel:</strong></td>
+<td>Richtung des Verlaufs in Grad</td>
+</tr>
+<tr>
+<td><strong>Randauffüllung:</strong></td>
+<td>Anteil am Anfang und Ende, der die Endfarbe unverändert zeigt (0 bis 49 %)</td>
+</tr>
+</tbody>
+</table>
+<p>Unter <strong>Farbübergang</strong> wählen Sie:</p>
+<ul>
+<li><strong>Zwei Farben</strong>: <strong>Von:</strong> und <strong>Bis:</strong> legen Anfangs- und Endfarbe fest, der Regler <strong>Mittelpunkt:</strong> verschiebt die Stelle, an der beide Farben halb gemischt sind.</li>
+<li><strong>Benutzerdefiniert</strong>: Auf der Farbleiste legen Sie beliebig viele Farbstopps an. Ein Klick wählt einen Farbstopp, Ziehen verschiebt ihn, ein Doppelklick fügt einen neuen hinzu, <code>Entf</code> löscht den gewählten. Für den gewählten Stopp stellen Sie <strong>Position:</strong> (in %) und <strong>Farbe:</strong> ein.</li>
+</ul>
+<p>Die Vorschau zeigt den Verlauf in den Proportionen des Objekts.</p>
+<p><img alt="Dialog Farbverlauf mit benutzerdefiniertem Verlauf aus drei Farbstopps" src="../img/de/dlg-gradient.png" width="720" /></p>
+<h3 id="verlauf-direkt-im-objekt-bearbeiten"><a name="verlauf-direkt-im-objekt-bearbeiten"></a>Verlauf direkt im Objekt bearbeiten</h3>
+<p>Mit dem Werkzeug <strong>Interaktive Füllung</strong> (<code>G</code>) legen Sie Verläufe direkt auf der Zeichenfläche an, siehe auch <a href="03-werkzeuge.html#tool-fill">Werkzeuge</a>.</p>
+<ol>
+<li>Wählen Sie das Objekt aus und drücken Sie <code>G</code>.</li>
+<li>Ziehen Sie über das Objekt: Es entsteht ein linearer Verlauf von der bisherigen Füllfarbe nach Weiss, entlang der gezogenen Linie.</li>
+<li>Ziehen Sie die Endpunkte, um Richtung und Länge zu ändern.</li>
+</ol>
+<p>Weitere Handgriffe:</p>
+<ul>
+<li><strong>Knoten anklicken</strong>: Neben dem Knoten erscheint ein kleines Fenster mit Farbe, Pipette, Transparenz des Knotens und – bei Zwischenknoten – seiner Position.</li>
+<li><strong>Doppelklick auf die Verlaufslinie</strong>: fügt dort einen Knoten mit der Farbe an dieser Stelle ein.</li>
+<li><strong>Rechtsklick auf einen Zwischenknoten</strong> oder <code>Entf</code>: entfernt ihn.</li>
+<li><strong>Palettenfarbe anklicken</strong>, während ein Knoten gewählt ist: färbt den Knoten.</li>
+<li><strong>Palettenfarbe auf einen Knoten oder die Linie ziehen</strong>: färbt den Knoten bzw. fügt einen neuen Knoten in dieser Farbe ein.</li>
+<li>Bei zwei Farben verschieben Sie mit dem Regler in der Mitte der Linie den Mittelpunkt.</li>
+</ul>
+<p>In der Eigenschaftsleiste stellen Sie dabei <strong>Füllart</strong> (Keine Füllung, Gleichmässig, Linear, Radial, Konisch), <strong>Anfangsfarbe</strong>, <strong>Endfarbe</strong>, <strong>Verlaufswinkel</strong> und <strong>Randauffüllung</strong> ein. <strong>Farbverlauf …</strong> öffnet den Dialog.</p>
+<p><a href="https://www.youtube.com/watch?v=kMmbYMK-XjA">Video: Buchstabe T als gefaltetes Band – Smart-Füllung und Farbverlauf</a>
+<a href="https://www.youtube.com/watch?v=WIikt-8EeLI">Video: Infografik mit gefalteten Papierbändern – Verläufe, Glanzlicht und Farbton</a>
+<a href="https://www.youtube.com/watch?v=WoF8l2iVe-w">Video: Logo gestalten: Lotus-Tropfen mit Bézier-Werkzeug und Verläufen</a></p>
+<h2 id="dlg-pattern"><a name="dlg-pattern"></a>Muster- und Texturfüllung</h2>
+<p><strong>Anordnen &gt; Füllung &gt; Musterfüllung …</strong> und <strong>Anordnen &gt; Füllung &gt; Texturfüllung …</strong> öffnen den Dialog <strong>Muster- und Texturfüllung</strong>. Oben wählen Sie die Art:</p>
+<ul>
+<li><strong>Zweifarbig</strong>: ein Muster aus der Liste in zwei Farben. <strong>Vordergrund:</strong> und <strong>Hintergrund:</strong> legen die Farben fest.</li>
+<li><strong>Bitmap</strong>: ein Bild wird gekachelt. Mit <strong>Bild laden …</strong> wählen Sie eine eigene Bilddatei (PNG, JPEG, BMP, GIF, TIFF).</li>
+<li><strong>Textur</strong>: eine erzeugte Struktur aus der Liste in zwei Farben (<strong>Farbe 1:</strong>, <strong>Farbe 2:</strong>). <strong>Neu würfeln</strong> erzeugt eine neue Variante derselben Textur.</li>
+</ul>
+<p><strong>Kachel:</strong> bestimmt die Grösse einer Musterkachel in Millimetern. Die Vorschau rechts zeigt das Ergebnis.</p>
+<h2 id="maschenf-llung"><a name="maschenf-llung"></a>Maschenfüllung</h2>
+<p>Eine Maschenfüllung legt ein Netz aus Knoten über das Objekt; jeder Knoten hat eine eigene Farbe, dazwischen gehen die Farben weich ineinander über. So entstehen Farbverläufe in mehrere Richtungen, etwa für Glanzlichter oder Stoff.</p>
+<ol>
+<li>Wählen Sie das Werkzeug <strong>Maschenfüllung</strong> (<code>M</code>), siehe auch <a href="03-werkzeuge.html#tool-mesh">Werkzeuge</a>.</li>
+<li>Klicken Sie in das Objekt. Das Netz wird mit der bisherigen Füllfarbe angelegt.</li>
+<li>Klicken Sie einen Knoten an und dann eine Farbe in der Palette.</li>
+</ol>
+<p>Weitere Handgriffe:</p>
+<ul>
+<li><strong>Knoten ziehen</strong>: verschiebt die gewählten Knoten.</li>
+<li><code>Umschalt</code>+Klick: Knoten zur Auswahl hinzufügen oder entfernen.</li>
+<li>Ziehen im Objekt neben den Knoten: Auswahlrahmen über mehrere Knoten.</li>
+<li>In der Eigenschaftsleiste stellen Sie die <strong>Spaltenanzahl des Netzes</strong> und die <strong>Anzahl Reihen des Netzes</strong> ein. <strong>Netz löschen</strong> macht wieder eine gleichmässige Füllung daraus.</li>
+</ul>
+<p>Die Vorgabe für neue Netze steht unter <strong>Extras &gt; Optionen … &gt; Arbeitsbereich &gt; Hilfsmittelpalette &gt; Maschenfüllung</strong>.</p>
+<h2 id="kontur"><a name="kontur"></a>Kontur</h2>
+<p>Die Kontur ist die Linie, die ein Objekt umrandet bzw. die eine offene Linie bildet.</p>
+<p>Schnell geht es so:</p>
+<ul>
+<li><strong>Rechtsklick</strong> auf eine Palettenfarbe: Konturfarbe.</li>
+<li><strong>Anordnen &gt; Kontur</strong>: <strong>Haarlinie</strong>, <strong>0,25 mm</strong>, <strong>0,5 mm</strong>, <strong>1 mm</strong>, <strong>2 mm</strong> setzen die Breite direkt, <strong>Keine Kontur</strong> entfernt sie.</li>
+<li><strong>Eigenschaftsleiste</strong>: Feld <strong>Konturbreite</strong> und Liste <strong>Linienstil</strong>. Bei Linien mit offenen Enden kommen <strong>Pfeilspitze am Anfang</strong> und <strong>Pfeilspitze am Ende</strong> dazu.</li>
+</ul>
+<p>Möchten Sie die Kontur als eigenes, füllbares Objekt weiterbearbeiten, wählen Sie <strong>Anordnen &gt; Umriss in Objekt umwandeln</strong> (<code>Strg+Umschalt+Q</code>).</p>
+<h3 id="dlg-outline-pen"><a name="dlg-outline-pen"></a>Konturstift</h3>
+<p>Alle Einstellungen der Kontur finden Sie im Dialog <strong>Konturstift</strong>: <strong>Anordnen &gt; Kontur &gt; Konturstift …</strong> (<code>F12</code>).</p>
+<table>
+<thead>
+<tr>
+<th>Einstellung</th>
+<th>Wirkung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Farbe:</strong></td>
+<td>Konturfarbe; <strong>Keine Kontur</strong> entfernt die Kontur</td>
+</tr>
+<tr>
+<td><strong>Breite:</strong></td>
+<td>Linienbreite in mm</td>
+</tr>
+<tr>
+<td><strong>Stil:</strong></td>
+<td>durchgehend oder gestrichelt/gepunktet</td>
+</tr>
+<tr>
+<td><strong>Ecken</strong></td>
+<td><strong>Spitz</strong>, <strong>Rund</strong> oder <strong>Abgeschrägt</strong></td>
+</tr>
+<tr>
+<td><strong>Linienenden</strong></td>
+<td><strong>Flach</strong>, <strong>Rund</strong> oder <strong>Eckig</strong></td>
+</tr>
+<tr>
+<td><strong>Konturposition</strong></td>
+<td><strong>Mittig</strong> auf dem Pfad, ganz <strong>Innen</strong> oder ganz <strong>Aussen</strong></td>
+</tr>
+<tr>
+<td><strong>Pfeilspitzen</strong> – <strong>Anfang:</strong> / <strong>Ende:</strong></td>
+<td>Pfeilspitze an den Linienenden, z. B. Pfeil offen, Dreieck, Widerhaken, Kreis, Quadrat, Raute, Querstrich, Doppelpfeil, Punkt</td>
+</tr>
+<tr>
+<td><strong>Hinter Füllung</strong></td>
+<td>die Kontur liegt hinter der Füllung; von breiten Konturen bleibt so nur die äussere Hälfte sichtbar</td>
+</tr>
+<tr>
+<td><strong>Mit Objekt skalieren</strong></td>
+<td>die Konturbreite wächst und schrumpft mit, wenn Sie das Objekt skalieren</td>
+</tr>
+<tr>
+<td><strong>Kalligrafie</strong> – <strong>Strecken:</strong> / <strong>Winkel:</strong></td>
+<td>formt die Feder zur Ellipse: unter 100 % wird die Feder flacher, der Winkel dreht sie. Die Linie wird dadurch je nach Richtung dicker oder dünner. <strong>Standard</strong> setzt auf 100 % und 0° zurück</td>
+</tr>
+<tr>
+<td><strong>Variable Breite</strong></td>
+<td>die Breite ändert sich entlang der Linie: Vorlagen wie <strong>Spitz an beiden Enden</strong>, <strong>Spitz am Ende</strong>, <strong>Bauchig</strong>, <strong>Eingeschnürt</strong> oder <strong>Pinselstrich</strong>. Im Profil darunter ziehen Sie die Punkte (Breite als Vielfaches der Konturbreite), ein Doppelklick fügt einen Punkt hinzu, ein Rechtsklick entfernt ihn</td>
+</tr>
+</tbody>
+</table>
+<p>Die <strong>Vorschau:</strong> rechts zeigt eine Fläche und eine offene Linie mit den aktuellen Einstellungen.</p>
+<p><img alt="Dialog Konturstift mit Pfeilspitzen und Kalligrafie-Feder" src="../img/de/dlg-outline-pen.png" width="589" /></p>
+<p><a href="https://www.youtube.com/watch?v=mULVFW4GiXg">Video: Text in Form biegen: Hülle aus Objekt, Goldverlauf und doppelte Kontur</a></p>
+<h2 id="docker-properties"><a name="docker-properties"></a>Objekteigenschaften</h2>
+<p>Das Andockfenster <strong>Objekteigenschaften</strong> zeigt die wichtigsten Eigenschaften der Auswahl und lässt sie direkt ändern. Öffnen Sie es mit <strong>Bearbeiten &gt; Objekteigenschaften</strong> (<code>Alt+Enter</code>) oder <strong>Fenster &gt; Andockfenster &gt; Objekteigenschaften</strong>.</p>
+<p>Oben steht, was ausgewählt ist (ein Objekt mit seiner Art oder die Anzahl der Objekte). Darunter:</p>
+<table>
+<thead>
+<tr>
+<th>Feld</th>
+<th>Wirkung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Name:</strong></td>
+<td>eigener Name des Objekts; er erscheint im Objekt-Manager und in der Statusleiste (nur bei einem einzelnen Objekt)</td>
+</tr>
+<tr>
+<td><strong>Füllung:</strong></td>
+<td>zeigt die Füllart bzw. Farbe; ein Klick öffnet den Farbdialog für eine gleichmässige Füllung</td>
+</tr>
+<tr>
+<td><strong>Kontur:</strong></td>
+<td>zeigt die Konturfarbe; ein Klick öffnet den Farbdialog</td>
+</tr>
+<tr>
+<td><strong>Konturbreite:</strong></td>
+<td>Breite in mm</td>
+</tr>
+<tr>
+<td><strong>Linienstil:</strong></td>
+<td><strong>Durchgehend</strong> oder einer der Strichstile</td>
+</tr>
+<tr>
+<td><strong>Transparenz:</strong></td>
+<td>gleichmässige Transparenz in Prozent</td>
+</tr>
+<tr>
+<td><strong>Mischmodus:</strong></td>
+<td>wie das Objekt mit dem Untergrund verrechnet wird, siehe <a href="07-effekte.html">Effekte</a></td>
+</tr>
+<tr>
+<td><strong>Unschärfe:</strong></td>
+<td>Gausssche Unschärfe in mm</td>
+</tr>
+<tr>
+<td><strong>Gesperrt</strong></td>
+<td>sperrt das Objekt gegen Auswählen und Verändern</td>
+</tr>
+</tbody>
+</table>
+<h2 id="farben-aufnehmen-mit-der-pipette"><a name="farben-aufnehmen-mit-der-pipette"></a>Farben aufnehmen mit der Pipette</h2>
+<p>Die Pipetten liegen im gemeinsamen Ausklappmenü der Hilfsmittel-Leiste, siehe auch <a href="03-werkzeuge.html#tool-eyedropper">Werkzeuge</a>.</p>
+<h3 id="farbpipette"><a name="farbpipette"></a>Farbpipette</h3>
+<ol>
+<li>Wählen Sie die <strong>Farbpipette</strong>.</li>
+<li>Klicken Sie auf eine Stelle der Zeichnung. Die Farbe wird aufgenommen und als Farbfeld neben dem Mauszeiger angezeigt; der Zeiger wird zum Farbeimer.</li>
+<li>Klicken Sie in ein Objekt, um es damit zu füllen. Ein Klick auf den Rand des Objekts (oder mit gedrückter <code>Umschalt</code>-Taste) setzt stattdessen die Konturfarbe.</li>
+</ol>
+<ul>
+<li><code>Strg</code>+Klick nimmt eine neue Farbe auf, <code>Esc</code> verwirft die aufgenommene Farbe.</li>
+<li><strong>Auswahl vom Desktop</strong> in der Eigenschaftsleiste: Nehmen Sie eine Farbe irgendwo auf dem Bildschirm auf, auch in einem anderen Programm.</li>
+<li><strong>Zur Palette hinzufügen</strong>: Die aufgenommene Farbe erscheint als eigene Farbe in der Farbpalette.</li>
+</ul>
+<h3 id="attributpipette"><a name="attributpipette"></a>Attributpipette</h3>
+<p>Die <strong>Attributpipette</strong> überträgt ganze Eigenschaften von einem Objekt auf andere.</p>
+<ol>
+<li>Wählen Sie in der Eigenschaftsleiste, was übertragen wird: <strong>Eigenschaften (Füllung, Kontur, Text)</strong>, <strong>Transformationen (Grösse, Drehung)</strong> und/oder <strong>Effekte (Transparenz, Unschärfe)</strong>.</li>
+<li>Klicken Sie das Vorlageobjekt an.</li>
+<li>Klicken Sie nacheinander die Objekte an, die die Eigenschaften erhalten sollen.</li>
+</ol>
+<p><code>Strg</code>+Klick nimmt ein neues Vorlageobjekt auf, <code>Esc</code> beendet.</p>
+<h3 id="eigenschaften-kopieren"><a name="eigenschaften-kopieren"></a>Eigenschaften kopieren</h3>
+<p><strong>Bearbeiten &gt; Eigenschaften kopieren von …</strong> überträgt gezielt auf die ausgewählten Objekte: Kreuzen Sie <strong>Umrissstift (Breite, Linienstil, Pfeile)</strong>, <strong>Umrissfarbe</strong>, <strong>Füllung</strong> und/oder <strong>Texteigenschaften</strong> an und klicken Sie danach das Objekt an, von dem die Eigenschaften stammen.</p>
+</body></html>

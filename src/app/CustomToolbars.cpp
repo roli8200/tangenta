@@ -83,6 +83,49 @@ void CustomToolBar::insertCommand(QAction* command, int index)
         insertAction(list[index], command);
 }
 
+void CustomToolBar::captureDefaults()
+{
+    m_defaults.clear();
+    for (QAction* a : actions())
+        m_defaults << (a->isSeparator() ? nullptr : a);
+}
+
+bool CustomToolBar::isDefault() const
+{
+    const QList<QAction*> list = actions();
+    if (list.size() != m_defaults.size())
+        return false;
+    for (int i = 0; i < list.size(); ++i)
+        if (list[i]->isSeparator() ? !m_defaults[i].isNull() : list[i] != m_defaults[i].data())
+            return false;
+    return true;
+}
+
+void CustomToolBar::resetToDefaults()
+{
+    {
+        const QSignalBlocker block(&m_owner);
+        while (!actions().isEmpty())
+            removeAt(0);
+        for (const QPointer<QAction>& a : std::as_const(m_defaults)) {
+            if (a.isNull())
+                addSeparator();
+            else
+                addAction(a.data());
+        }
+    }
+    m_owner.save();
+    emit m_owner.changed();
+}
+
+QAction* CustomToolBar::defaultWidgetItem(const QString& name) const
+{
+    for (const QPointer<QAction>& a : m_defaults)
+        if (a && a->objectName() == name)
+            return a.data();
+    return nullptr;
+}
+
 void CustomToolBar::insertSeparatorAt(int index)
 {
     const QList<QAction*> list = actions();
@@ -272,6 +315,11 @@ void CustomToolBar::dropEvent(QDropEvent* event)
         event->ignore();
         return;
     }
+    // Zoomfeld und «Ausrichten an» gibt es nur einmal: sie bleiben in ihrer Leiste
+    if (a->objectName().startsWith(QLatin1Char('@')) && sourceBar != m_id) {
+        event->ignore();
+        return;
+    }
     if (sourceBar == m_id && sourceIndex >= 0) {
         moveItem(sourceIndex, index);
         event->setDropAction(Qt::LinkAction);
@@ -353,6 +401,11 @@ void CustomToolBar::contextMenuEvent(QContextMenuEvent* event)
     } else {
         menu.addAction(tr("Trennlinie anfügen"), this, [this] { insertSeparatorAt(-1); });
     }
+    if (m_builtin) {
+        menu.addSeparator();
+        QAction* reset = menu.addAction(tr("Leiste zurücksetzen"), this, &CustomToolBar::resetToDefaults);
+        reset->setEnabled(!isDefault());
+    }
     menu.exec(event->globalPos());
 }
 
@@ -372,9 +425,17 @@ CustomToolbars::CustomToolbars(QMainWindow* window) : QObject(window), m_window(
     setObjectName(QStringLiteral("customToolbars"));
 }
 
+CustomToolBar* CustomToolbars::createBuiltin(const QString& id, const QString& name)
+{
+    auto* b = new CustomToolBar(*this, id, name, m_window);
+    b->m_builtin = true;
+    m_builtins.append(b);
+    return b;
+}
+
 CustomToolBar* CustomToolbars::bar(const QString& id) const
 {
-    for (CustomToolBar* b : m_bars)
+    for (CustomToolBar* b : allBars())
         if (b->id() == id)
             return b;
     return nullptr;
@@ -409,6 +470,7 @@ void CustomToolbars::remove(CustomToolBar* b)
     if (!m_bars.removeOne(b))
         return;
     m_window->removeToolBar(b);
+    m_removed << b;
     b->deleteLater();
     save();
     emit changed();
@@ -454,7 +516,7 @@ CustomToolbars::Command CustomToolbars::commandFor(QAction* action) const
 QStringList CustomToolbars::barsContaining(QAction* action) const
 {
     QStringList names;
-    for (const CustomToolBar* b : m_bars)
+    for (const CustomToolBar* b : allBars())
         if (b->actions().contains(action))
             names << b->windowTitle();
     return names;
@@ -467,6 +529,27 @@ void CustomToolbars::load()
     for (const QJsonValue& v : list) {
         const QJsonObject o = v.toObject();
         const QString id = o.value(QStringLiteral("id")).toString();
+        if (o.value(QStringLiteral("builtin")).toBool()) {
+            // Angepasste eingebaute Leiste: Inhalt neu aufbauen
+            CustomToolBar* b = bar(id);
+            if (!b || !b->builtin())
+                continue;
+            const QSignalBlocker block(this);
+            while (!b->actions().isEmpty())
+                b->removeAt(0);
+            for (const QJsonValue& item : o.value(QStringLiteral("items")).toArray()) {
+                const QJsonObject c = item.toObject();
+                if (item.toString() == QLatin1String("-")) {
+                    b->insertSeparatorAt(-1);
+                } else if (c.contains(QStringLiteral("widget"))) {
+                    if (QAction* w = b->defaultWidgetItem(c.value(QStringLiteral("widget")).toString()))
+                        b->insertCommand(w);
+                } else if (QAction* a = resolve(c.value(QStringLiteral("path")).toString(), c.value(QStringLiteral("index")).toString())) {
+                    b->insertCommand(a);
+                }
+            }
+            continue;
+        }
         if (id.isEmpty() || bar(id))
             continue;
         auto* b = new CustomToolBar(*this, id, o.value(QStringLiteral("name")).toString(), m_window);
@@ -491,8 +574,14 @@ void CustomToolbars::load()
 void CustomToolbars::shutdown()
 {
     m_loading = true;
+    // Auch die eingebauten Leisten jetzt abbauen: sie verweisen auf diese Verwaltung, die vor ihnen gelöscht wird
     qDeleteAll(m_bars);
+    qDeleteAll(m_builtins);
+    for (const QPointer<CustomToolBar>& b : std::as_const(m_removed))
+        delete b.data();
     m_bars.clear();
+    m_builtins.clear();
+    m_removed.clear();
 }
 
 void CustomToolbars::save() const
@@ -501,11 +590,18 @@ void CustomToolbars::save() const
         return;
     QJsonArray list;
     const QList<Command> all = commands();
-    for (const CustomToolBar* b : m_bars) {
+    for (const CustomToolBar* b : allBars()) {
+        // Eingebaute Leisten nur, wenn sie angepasst sind: sonst gilt der Auslieferungszustand neuer Versionen
+        if (b->builtin() && b->isDefault())
+            continue;
         QJsonArray items;
         for (QAction* a : b->actions()) {
             if (a->isSeparator()) {
                 items.append(QStringLiteral("-"));
+                continue;
+            }
+            if (a->objectName().startsWith(QLatin1Char('@'))) {
+                items.append(QJsonObject{{QStringLiteral("widget"), a->objectName()}});
                 continue;
             }
             for (const Command& c : all) {
@@ -515,8 +611,10 @@ void CustomToolbars::save() const
                 }
             }
         }
-        list.append(QJsonObject{{QStringLiteral("id"), b->id()}, {QStringLiteral("name"), b->windowTitle()},
-                                {QStringLiteral("items"), items}});
+        QJsonObject o{{QStringLiteral("id"), b->id()}, {QStringLiteral("name"), b->windowTitle()}, {QStringLiteral("items"), items}};
+        if (b->builtin())
+            o.insert(QStringLiteral("builtin"), true);
+        list.append(o);
     }
     QSettings().setValue(kSettingsKey, QJsonDocument(list).toJson(QJsonDocument::Compact));
 }
@@ -524,7 +622,7 @@ void CustomToolbars::save() const
 void CustomToolbars::setCustomizing(bool on)
 {
     m_customizing = on;
-    for (CustomToolBar* b : m_bars)
+    for (CustomToolBar* b : allBars())
         b->update();
 }
 
@@ -551,7 +649,7 @@ QAction* CustomToolbars::actionFrom(const QMimeData* mime, QString* sourceBar, i
         if (auto* owner = top->findChild<CustomToolbars*>(QStringLiteral("customToolbars"), Qt::FindDirectChildrenOnly)) {
             for (const Command& c : owner->commands())
                 known = known || c.action == a;
-            for (const CustomToolBar* b : owner->bars())
+            for (const CustomToolBar* b : owner->allBars())
                 known = known || b->actions().contains(a);
         }
     }

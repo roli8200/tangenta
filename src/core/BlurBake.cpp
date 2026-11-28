@@ -76,6 +76,26 @@ QPainterPath band(const Ramp& r, int k, int kBands, const QTransform& toPage, co
         local.closeSubpath();
         break;
     }
+    case Ramp::Type::Edge: {
+        // Ringe um das innere Rechteck mit runden Ecken (wie Ramp::parameterAt); das letzte Band reicht ins Unendliche
+        const QPointF c = b.center();
+        const QPointF in(std::abs(s.x() - c.x()), std::abs(s.y() - c.y()));
+        const QPointF fade(std::max(0.0, std::abs(e.x() - c.x()) - in.x()), std::max(0.0, std::abs(e.y() - c.y()) - in.y()));
+        auto rounded = [&](double t) {
+            QPainterPath p;
+            const double rx = t * fade.x(), ry = t * fade.y();
+            p.addRoundedRect(QRectF(c.x() - in.x() - rx, c.y() - in.y() - ry, 2 * (in.x() + rx), 2 * (in.y() + ry)), rx, ry);
+            return p;
+        };
+        if (k == kBands - 1) {
+            local.addRect(QRectF(c.x() - kFar, c.y() - kFar, 2 * kFar, 2 * kFar));
+        } else {
+            local = rounded(t1);
+        }
+        if (k > 0)
+            local = local.subtracted(rounded(t0));
+        break;
+    }
     default:
         return QPainterPath();
     }

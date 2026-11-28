@@ -1,0 +1,12 @@
+{
+ "id": "polyhaven:fireplace",
+ "names": {
+  "de": "Wohnzimmer mit Kamin",
+  "en": "Fireplace"
+ },
+ "category": "indoor",
+ "source": "Poly Haven",
+ "license": "CC0",
+ "url": "https://polyhaven.com/a/fireplace",
+ "kind": "environment"
+}

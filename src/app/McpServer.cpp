@@ -60,12 +60,12 @@ McpServer::McpServer(AiTools& tools, std::function<bool()> mayWrite, QObject* pa
 
 McpServer::~McpServer() = default;
 
-bool McpServer::start()
+bool McpServer::start(quint16 port)
 {
     if (running())
         return true;
     m_server = new QTcpServer(this);
-    if (!m_server->listen(QHostAddress::LocalHost, 0)) {
+    if (!m_server->listen(QHostAddress::LocalHost, port)) {
         delete m_server;
         m_server = nullptr;
         return false;

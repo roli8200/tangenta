@@ -4,7 +4,7 @@
 
 URL: https://tangenta.ch/it/download.html
 
-Download · versione 0.92
+Download · versione 0.93
 
 # Scaricare  TANGENTA.
 
@@ -14,20 +14,20 @@ Gratuito per Windows, macOS e Linux. Tutti i pacchetti si trovano su GitHub con 
 
 Setup con procedura guidata o MSI per la distribuzione in rete, entrambi installabili in modo silenzioso.
 
-[Scarica il setup](https://github.com/roli8200/tangenta/releases/download/v0.92/TANGENTA-0.92-x64-setup.exe)
+[Scarica il setup](https://github.com/roli8200/tangenta/releases/download/v0.93/TANGENTA-0.93-x64-setup.exe)
 
-[MSI per la distribuzione →](https://github.com/roli8200/tangenta/releases/download/v0.92/TANGENTA-0.92-x64.msi)
+[MSI per la distribuzione →](https://github.com/roli8200/tangenta/releases/download/v0.93/TANGENTA-0.93-x64.msi)
 
 ```
-TANGENTA-0.92-x64-setup.exe /quiet
-msiexec /i TANGENTA-0.92-x64.msi /qn
+TANGENTA-0.93-x64-setup.exe /quiet
+msiexec /i TANGENTA-0.93-x64.msi /qn
 ```
 
 ### macOS 13 o successivo
 
 Un programma per Mac con chip Apple e con processore Intel, come immagine disco.
 
-[Scarica l’immagine disco](https://github.com/roli8200/tangenta/releases/download/v0.92/TANGENTA-0.92-macos.dmg)
+[Scarica l’immagine disco](https://github.com/roli8200/tangenta/releases/download/v0.93/TANGENTA-0.93-macos.dmg)
 
 ```
 xattr -dr com.apple.quarantine /Applications/TANGENTA.app
@@ -37,45 +37,45 @@ xattr -dr com.apple.quarantine /Applications/TANGENTA.app
 
 Pacchetti per Debian 12, Debian 13, Ubuntu 24.04 e 26.04, con il proprio Qt 6.10.
 
-[Scarica il .deb (Debian 13)](https://github.com/roli8200/tangenta/releases/download/v0.92/tangenta_0.92-1.debian13_amd64.deb)
+[Scarica il .deb (Debian 13)](https://github.com/roli8200/tangenta/releases/download/v0.93/tangenta_0.93-1.debian13_amd64.deb)
 
 Pacchetti per sistema:
 
-- [Debian 12](https://github.com/roli8200/tangenta/releases/download/v0.92/tangenta_0.92-1.debian12_amd64.deb)
-- [Debian 13](https://github.com/roli8200/tangenta/releases/download/v0.92/tangenta_0.92-1.debian13_amd64.deb)
-- [Ubuntu 24.04](https://github.com/roli8200/tangenta/releases/download/v0.92/tangenta_0.92-1.ubuntu24.04_amd64.deb)
-- [Ubuntu 26.04](https://github.com/roli8200/tangenta/releases/download/v0.92/tangenta_0.92-1.ubuntu26.04_amd64.deb)
+- [Debian 12](https://github.com/roli8200/tangenta/releases/download/v0.93/tangenta_0.93-1.debian12_amd64.deb)
+- [Debian 13](https://github.com/roli8200/tangenta/releases/download/v0.93/tangenta_0.93-1.debian13_amd64.deb)
+- [Ubuntu 24.04](https://github.com/roli8200/tangenta/releases/download/v0.93/tangenta_0.93-1.ubuntu24.04_amd64.deb)
+- [Ubuntu 26.04](https://github.com/roli8200/tangenta/releases/download/v0.93/tangenta_0.93-1.ubuntu26.04_amd64.deb)
 
 ```
-sudo apt install ./tangenta_0.92-1.debian13_amd64.deb
+sudo apt install ./tangenta_0.93-1.debian13_amd64.deb
 ```
 
 ### Altri sistemi Linux
 
 Flatpak per Fedora, openSUSE, Arch, Mint e ogni sistema con Flatpak. Il runtime arriva da Flathub.
 
-[Scarica il Flatpak](https://github.com/roli8200/tangenta/releases/download/v0.92/TANGENTA-0.92-x86_64.flatpak)
+[Scarica il Flatpak](https://github.com/roli8200/tangenta/releases/download/v0.93/TANGENTA-0.93-x86_64.flatpak)
 
 ```
-flatpak install --user TANGENTA-0.92-x86_64.flatpak
+flatpak install --user TANGENTA-0.93-x86_64.flatpak
 flatpak run ch.tangenta.Tangenta
 ```
 
 ### GitHub
 
-[Tutti i file e i checksum →](https://github.com/roli8200/tangenta/releases/tag/v0.92)
+[Tutti i file e i checksum →](https://github.com/roli8200/tangenta/releases/tag/v0.93)
 
-[SHA256SUMS-0.92.txt](https://github.com/roli8200/tangenta/releases/download/v0.92/SHA256SUMS-0.92.txt)
+[SHA256SUMS-0.93.txt](https://github.com/roli8200/tangenta/releases/download/v0.93/SHA256SUMS-0.93.txt)
 
 ```
-sha256sum --ignore-missing -c SHA256SUMS-0.92.txt
+sha256sum --ignore-missing -c SHA256SUMS-0.93.txt
 ```
 
 **01** / Windows
 
 ## Installare su Windows
 
-1. Scaricare **TANGENTA-0.92-x64-setup.exe** e avviarlo.
+1. Scaricare **TANGENTA-0.93-x64-setup.exe** e avviarlo.
 2. Accettare la licenza e scegliere **Install**. Il setup richiede i diritti di amministratore e installa per tutti gli utenti.
 3. Aprire TANGENTA dal menu Start. I file `.vek` si aprono poi con un doppio clic.
 
@@ -86,21 +86,21 @@ Se Windows mostra «PC protetto da Windows», faccia clic su **Ulteriori informa
 ## Installare su Linux
 
 1. Scaricare il pacchetto per il proprio sistema:
-2. Installarlo in un terminale: `sudo apt install ./tangenta_0.92-1.debian12_amd64.deb` (adattare il nome del file).
+2. Installarlo in un terminale: `sudo apt install ./tangenta_0.93-1.debian12_amd64.deb` (adattare il nome del file).
 3. Aprire TANGENTA dal menu delle applicazioni o digitare `tangenta`. Rimuoverlo con `sudo apt remove tangenta`.
 
 ```
-tangenta_0.92-1.debian12_amd64.deb
-tangenta_0.92-1.debian13_amd64.deb
-tangenta_0.92-1.ubuntu24.04_amd64.deb
-tangenta_0.92-1.ubuntu26.04_amd64.deb
+tangenta_0.93-1.debian12_amd64.deb
+tangenta_0.93-1.debian13_amd64.deb
+tangenta_0.93-1.ubuntu24.04_amd64.deb
+tangenta_0.93-1.ubuntu26.04_amd64.deb
 ```
 
 **03** / macOS
 
 ## Installare su Mac
 
-1. Scaricare **TANGENTA-0.92-macos.dmg** e aprirlo.
+1. Scaricare **TANGENTA-0.93-macos.dmg** e aprirlo.
 2. Trascinare TANGENTA nella cartella **Applicazioni**.
 3. Al primo avvio macOS segnala che il programma non può essere aperto. Aprire allora **Impostazioni di Sistema › Privacy e sicurezza** e scegliere **Apri comunque** accanto a TANGENTA.
 
@@ -124,24 +124,24 @@ La versione per Mac non è ancora autenticata da Apple ed è stata provata meno 
 
 Per GPO, Intune, SCCM o script propri. Entrambi i pacchetti si installano in `C:\Program Files\TANGENTA`; una versione più recente sostituisce quella precedente.
 
-| Setup silenzioso | `TANGENTA-0.92-x64-setup.exe /quiet` |
+| Setup silenzioso | `TANGENTA-0.93-x64-setup.exe /quiet` |
 |---|---|
-| Setup con avanzamento | `TANGENTA-0.92-x64-setup.exe /passive` |
-| Cartella e collegamento sul desktop | `TANGENTA-0.92-x64-setup.exe /quiet InstallFolder="D:\Programmi\TANGENTA" DesktopShortcut=1` |
-| MSI silenzioso | `msiexec /i TANGENTA-0.92-x64.msi /qn` |
-| MSI con registro | `msiexec /i TANGENTA-0.92-x64.msi /qn /l*v C:\Temp\tangenta.log` |
-| Disinstallare | `msiexec /x TANGENTA-0.92-x64.msi /qn` |
+| Setup con avanzamento | `TANGENTA-0.93-x64-setup.exe /passive` |
+| Cartella e collegamento sul desktop | `TANGENTA-0.93-x64-setup.exe /quiet InstallFolder="D:\Programmi\TANGENTA" DesktopShortcut=1` |
+| MSI silenzioso | `msiexec /i TANGENTA-0.93-x64.msi /qn` |
+| MSI con registro | `msiexec /i TANGENTA-0.93-x64.msi /qn /l*v C:\Temp\tangenta.log` |
+| Disinstallare | `msiexec /x TANGENTA-0.93-x64.msi /qn` |
 
-**06** / Novità 0.92
+**06** / Novità 0.93
 
-## Un’IA che migliora davvero le foto.
+## 3D vero, tabelle come Excel, imposizione con ridimensionamento.
 
-- Ottimizza immagine con l’IA: un modello d’immagine ritocca la foto, TANGENTA trasferisce colori e luce sull’originale a piena risoluzione
-- Scontornare in locale o tramite OpenAI, con l’assistente di scontorno per i capelli sottili
-- Barre degli strumenti personali con trascinamento e icone su tutti i comandi di menu
-- Griglia delle linee di base per il testo in paragrafi
-- Esportazione CDR (X6 o X3) e importazione CDR migliorata con trasparenza, PowerClip e sfumature
-- Più finestre di documento, appunti con altri programmi, schermata iniziale e menu Aiuto
+- 3D vero con path tracer fisico: oro, vetro, diamante, tipi di luce, temperatura di colore, fuoco
+- Tabelle con formule, importazione o collegamento di Excel, Calc e CSV, sezione visibile scelta graficamente
+- L’imposizione ridimensiona le pagine, ad es. pagine A4 come libretto A5; tratti artistici davvero disegnati
+- Stili, colonne, scontornamento del testo, livelli, numeri di pagina, stampa unione, disegno prospettico, effetti tracciato
+- SuperTrace riconosce le sfumature, vettorizzazione a linea centrale e linee di contorno
+- Guida utente con F1, avviso di nuove versioni, molta meno memoria e aggancio più rapido
 
 **07** / Codice sorgente
 

@@ -1,5 +1,7 @@
 #include "DrawingTools.h"
 
+#include <QPainterPathStroker>
+
 #include "Canvas.h"
 #include "Editor.h"
 #include "EllipseObject.h"
@@ -399,16 +401,19 @@ void SmartFillTool::activate()
 {
     m_hover = QPainterPath();
     m_arrangement.reset();
+    m_strokes.reset();
     m_canvas.setCursor(Qt::PointingHandCursor);
     // Netz neu aufbauen, sobald sich das Dokument oder die Seite ändert
     if (!m_docConnection)
         m_docConnection = QObject::connect(&m_canvas.editor(), &Editor::documentChanged, &m_canvas, [this] {
             m_arrangement.reset();
+            m_strokes.reset();
             m_hover = QPainterPath();
         });
     if (!m_pageConnection)
         m_pageConnection = QObject::connect(&m_canvas.editor(), &Editor::currentPageChanged, &m_canvas, [this] {
             m_arrangement.reset();
+            m_strokes.reset();
             m_hover = QPainterPath();
         });
 }
@@ -442,9 +447,74 @@ const pathops::Arrangement& SmartFillTool::arrangement() const
     return *m_arrangement;
 }
 
+namespace {
+constexpr double kStrokeScale = 100.0;
+}
+
+// Flächen aller sichtbaren Konturen, in 1/100 mm (Massstab kStrokeScale)
+const QPainterPath& SmartFillTool::strokeAreas() const
+{
+    if (!m_strokes) {
+        QPainterPath all;
+        all.setFillRule(Qt::WindingFill);
+        std::function<void(const DrawObject*)> add = [&](const DrawObject* o) {
+            if (node_cast<GroupObject>(o)) {
+                for (int i = 0; i < o->childCount(); ++i)
+                    if (const auto* c = node_cast<DrawObject>(o->child(i)))
+                        add(c);
+                return;
+            }
+            const Style& s = o->style();
+            if (!s.stroke || s.strokeWidth <= 0.0 || node_cast<ImageObject>(o))
+                return;
+            // In 1/100 mm rechnen: Qt glättet Kurven auf etwa 0,25-0,5 Einheiten, in mm wären das sichtbare Ecken
+            QPainterPathStroker stroker;
+            stroker.setWidth(s.strokeWidth * kStrokeScale);
+            stroker.setJoinStyle(s.join == Style::Join::Round ? Qt::RoundJoin : s.join == Style::Join::Bevel ? Qt::BevelJoin : Qt::MiterJoin);
+            stroker.setCapStyle(s.cap == Style::Cap::Round ? Qt::RoundCap : s.cap == Style::Cap::Square ? Qt::SquareCap : Qt::FlatCap);
+            all.addPath(stroker.createStroke(QTransform::fromScale(kStrokeScale, kStrokeScale).map(o->path())));
+        };
+        for (const DrawObject* o : m_canvas.editor().pickableObjects())
+            add(o);
+        m_strokes = all;
+    }
+    return *m_strokes;
+}
+
 QList<SubPath> SmartFillTool::faceAt(const QPointF& doc) const
 {
-    return arrangement().faceAt(doc);
+    QList<SubPath> face = arrangement().faceAt(doc);
+    if (face.isEmpty() || !Options::instance().flag(QStringLiteral("ws/tools/smartFill/insideStrokes")))
+        return face;
+    // Bis an die sichtbare Innenkante der Konturen: Konturflächen abziehen, dann wieder als Kurven anpassen
+    // Alles in 1/100 mm (wie strokeAreas), sonst werden die Kurven beim Abziehen zu Polygonen mit 0,5-mm-Ecken
+    const QTransform up = QTransform::fromScale(kStrokeScale, kStrokeScale);
+    const QPointF hitPoint = up.map(doc);
+    const QPainterPath area = up.map(CurveObject::toPainterPath(face));
+    QPainterPath strokes;
+    const QRectF box = area.boundingRect();
+    for (const QPolygonF& poly : strokeAreas().toSubpathPolygons())
+        if (poly.boundingRect().intersects(box))
+            strokes.addPolygon(poly);
+    if (strokes.isEmpty())
+        return face;
+    strokes.setFillRule(Qt::WindingFill);
+    QPainterPath inner = area.subtracted(strokes.simplified());
+    if (inner.isEmpty())
+        return {};
+    // Nur das Teilstück, in das geklickt wurde
+    QPainterPath hit;
+    for (const QPolygonF& poly : inner.simplified().toSubpathPolygons()) {
+        QPainterPath p;
+        p.addPolygon(poly);
+        if (p.contains(hitPoint) || hit.isEmpty())
+            hit = p.contains(hitPoint) ? p : hit;
+    }
+    if (hit.isEmpty())
+        hit = inner;
+    // Löcher (Inseln innerhalb) wieder dazu
+    hit = inner.intersected(hit);
+    return pathops::fitRegion(QTransform::fromScale(1.0 / kStrokeScale, 1.0 / kStrokeScale).map(hit), 0.02);
 }
 
 QPainterPath SmartFillTool::regionAt(const QPointF& doc) const

@@ -1,0 +1,540 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bitmaps – Benutzerhilfe – TANGENTA</title>
+  <meta name="description" content="Benutzerhilfe: Bitmaps">
+  <link rel="canonical" href="https://tangenta.ch/hilfe/08-bitmaps.html">
+  <link rel="icon" href="../img/favicon.png">
+  <link rel="stylesheet" href="../styles.css?v=3e65514c00">
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="../index.html"><img src="../img/tangenta.svg" alt="" width="32" height="32"><span>TANGENTA</span></a>
+  <nav class="links"><a href="../features.html">Funktionen</a><a href="../tutorials.html">Tutorials</a><a href="../ai.html">KI-Assistent</a><a href="../hilfe/00-index.html" aria-current="page">Hilfe</a><a href="../download.html">Download</a><a href="https://github.com/roli8200/tangenta">GitHub</a></nav>
+  <details class="lang"><summary aria-label="Sprache">DE</summary><div class="lang-menu"><a href="../help.html" hreflang="de" lang="de" aria-current="true"><b>DE</b> Deutsch</a><a href="../en/help.html" hreflang="en" lang="en"><b>EN</b> English</a><a href="../fr/help.html" hreflang="fr" lang="fr"><b>FR</b> Français</a><a href="../it/help.html" hreflang="it" lang="it"><b>IT</b> Italiano</a></div></details>
+  <a class="btn btn-primary btn-small" href="../download.html">Herunterladen</a>
+  <details class="menu"><summary aria-label="Menü"><span></span><span></span><span></span></summary><div class="menu-panel"><a href="../features.html">Funktionen</a><a href="../tutorials.html">Tutorials</a><a href="../ai.html">KI-Assistent</a><a href="../hilfe/00-index.html" aria-current="page">Hilfe</a><a href="../download.html">Download</a><a href="https://github.com/roli8200/tangenta">GitHub</a></div></details>
+</header>
+
+<main class="help">
+  <aside class="help-toc"><h2>Inhalt</h2><ol><li><a href="00-index.html">TANGENTA-Hilfe</a></li><li><a href="01-erste-schritte.html">Erste Schritte</a></li><li><a href="02-oberflaeche.html">Die Oberfläche</a></li><li><a href="03-werkzeuge.html">Werkzeuge</a></li><li><a href="04-objekte.html">Objekte bearbeiten</a></li><li><a href="05-fuellung-kontur.html">Füllung und Kontur</a></li><li><a href="06-text.html">Text</a></li><li><a href="07-effekte.html">Effekte</a></li><li class="current"><a href="08-bitmaps.html" aria-current="page">Bitmaps</a></li><li><a href="09-ki.html">KI-Assistent und KI-Zugänge</a></li><li><a href="10-bildersuche.html">Bildersuche</a></li><li><a href="11-seiten-ebenen.html">Seiten, Ebenen und Hilfsmittel</a></li><li><a href="12-dateien.html">Dateien, Import, Export und Druck</a></li><li><a href="13-anpassen.html">Anpassen</a></li><li><a href="14-skripte.html">JavaScript-Skripte</a></li><li><a href="15-tastenkuerzel.html">Tastenkürzel</a></li><li><a href="16-fragen.html">Häufige Fragen</a></li></ol></aside>
+  <article class="help-body">
+<h1 id="bitmaps">Bitmaps</h1>
+<p>Dieses Kapitel beschreibt, wie Sie Fotos und andere Pixelbilder in TANGENTA holen, anpassen, mit Effekten versehen, in Vektoren umwandeln, mit KI verbessern und freistellen. Die meisten Befehle stehen im Menü <strong>Bitmaps</strong>; einige Farbkorrekturen finden Sie unter <strong>Effekte &gt; Anpassen</strong>.</p>
+<h2 id="bilder-importieren">Bilder importieren</h2>
+<ul>
+<li><strong>Datei &gt; Importieren …</strong> (<code>Strg+I</code>) setzt ein oder mehrere Bilder in das aktuelle Dokument.</li>
+<li><strong>Datei &gt; Öffnen …</strong> (<code>Strg+O</code>) öffnet ein Bild als neues Dokument (Seitengrösse A4).</li>
+<li><strong>Datei &gt; Bildersuche …</strong> oder <strong>Bitmaps &gt; Bildersuche …</strong> sucht freie Fotos und Symbole im Internet, siehe <a href="10-bildersuche.html#dlg-image-search">Bildersuche</a>.</li>
+</ul>
+<p>TANGENTA liest alle Bildformate, die Qt kennt (PNG, JPEG, TIFF auch mit 16 Bit, WebP, GIF, BMP …), dazu PSD und PCX.</p>
+<h3 id="kamera-rohdaten">Kamera-Rohdaten</h3>
+<p>Rohdaten von Digitalkameras öffnen und importieren Sie wie jedes andere Bild, zum Beispiel NEF, NRW, CR2, CR3, CRW, ARW, SRF, SR2, DNG, RAF, ORF, RW2, PEF, SRW, RWL, 3FR, IIQ, X3F, ERF, KDC, MRW und RAW. TANGENTA entwickelt sie beim Einlesen mit 16 Bit je Kanal, dem Weissabgleich der Kamera und im Farbraum sRGB. Danach bearbeiten Sie das Bild wie jedes andere, etwa mit dem <a href="#dlg-image-adjust">Bildanpassungseditor</a>.</p>
+<blockquote>
+<p><strong>Tipp:</strong> Unter <strong>Extras &gt; Optionen &gt; Global &gt; Filter &gt; Verknüpfen</strong> lässt sich festlegen, dass sich NEF-Dateien per Doppelklick in TANGENTA öffnen (unter Windows).</p>
+</blockquote>
+<h2 id="in-bitmap-konvertieren">In Bitmap konvertieren</h2>
+<p><strong>Bitmaps &gt; In Bitmap konvertieren …</strong> wandelt die ausgewählten Vektorobjekte in ein Pixelbild um. Im Dialog wählen Sie die <strong>Auflösung</strong> in dpi und, ob der Hintergrund transparent bleibt (<strong>Transparenter Hintergrund</strong>).</p>
+<h2 id="bitmap-zuschneiden-farbmaske-modus">Bitmap zuschneiden, Farbmaske, Modus</h2>
+<table>
+<thead>
+<tr>
+<th>Befehl</th>
+<th>Wirkung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Bitmaps &gt; Bitmap zuschneiden</strong></td>
+<td>Bei einem beschnittenen Bild (Rahmen kleiner als das Bild) werden die Pixel ausserhalb des Rahmens endgültig entfernt. Die Datei wird kleiner.</td>
+</tr>
+<tr>
+<td><strong>Bitmaps &gt; Bitmap-Farbmaske …</strong></td>
+<td>Blendet eine Farbe aus: unter <strong>Farbe ausblenden</strong> die Farbe wählen, unter <strong>Toleranz</strong> (0–100 %) festlegen, wie ähnliche Farben mitgenommen werden.</td>
+</tr>
+<tr>
+<td><strong>Bitmaps &gt; Modus</strong></td>
+<td>Wandelt das Bild in <strong>Schwarzweiss (1 Bit) …</strong> (mit <strong>Schwelle</strong>), <strong>Graustufen (8 Bit)</strong>, <strong>Graustufen (16 Bit)</strong>, <strong>Duoton (8 Bit) …</strong> oder <strong>Duoton (16 Bit) …</strong> (zwei Farben, Gewichtung der zweiten Farbe).</td>
+</tr>
+<tr>
+<td><strong>Bitmaps &gt; Bitmap neu aufbauen …</strong></td>
+<td>Rechnet das Bild auf eine neue <strong>Auflösung</strong> (dpi) um; <strong>Neue Grösse</strong> zeigt die Pixelzahl. Die Grösse auf der Seite bleibt gleich.</td>
+</tr>
+<tr>
+<td><strong>Bitmaps &gt; Bild geraderichten …</strong></td>
+<td>Dreht das Bild um einen kleinen Winkel (in 0,1°-Schritten) und schneidet auf Wunsch die schiefen Ränder weg.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="vorschaudialoge">Vorschaudialoge</h2>
+<p>Fast alle Bildbefehle öffnen einen Dialog mit Vorschau:</p>
+<ul>
+<li>Unter der Vorschau schalten Sie zwischen <strong>Nur Ergebnis</strong> und <strong>Vorher/Nachher</strong> um. Bei Vorher/Nachher zeigt die linke Hälfte das Original, die rechte das Ergebnis.</li>
+<li>Rechts neben den Reglern steht ein Histogramm des Ergebnisses.</li>
+<li>Durchsichtige Bereiche erscheinen auf einem Schachbrett.</li>
+<li><strong>OK</strong> wendet das Ergebnis auf das ganze Bild in voller Auflösung an. Jede Anwendung ist ein Rückgängig-Schritt (<code>Strg+Z</code>).</li>
+</ul>
+<p>Unter <strong>Extras &gt; Optionen &gt; Global &gt; Bitmap Effects</strong> legen Sie fest, mit welcher Vorschaumethode die Dialoge öffnen und ob sie die zuletzt verwendeten Werte zeigen.</p>
+<h2 id="dlg-image-adjust">Bildanpassungseditor</h2>
+<p><strong>Bitmaps &gt; Bildanpassungseditor …</strong> fasst die wichtigsten Fotokorrekturen in einem Dialog zusammen.</p>
+<p><img loading="lazy" alt="Bildanpassungseditor mit Vorher/Nachher-Vorschau und Reglern" src="../hilfe/img/de/dlg-image-adjust.jpg" /></p>
+<table>
+<thead>
+<tr>
+<th>Einstellung</th>
+<th>Wirkung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Automatische Anpassung</strong></td>
+<td>Schalter: streckt die Tonwerte automatisch, bevor die Regler wirken.</td>
+</tr>
+<tr>
+<td><strong>Temperatur</strong></td>
+<td>wärmer (gelblicher) oder kühler (bläulicher)</td>
+</tr>
+<tr>
+<td><strong>Tönung</strong></td>
+<td>Verschiebung zwischen Grün und Magenta, gegen Farbstiche</td>
+</tr>
+<tr>
+<td><strong>Sättigung</strong></td>
+<td>Farben kräftiger oder blasser</td>
+</tr>
+<tr>
+<td><strong>Helligkeit</strong></td>
+<td>ganzes Bild heller oder dunkler</td>
+</tr>
+<tr>
+<td><strong>Kontrast</strong></td>
+<td>Unterschied zwischen hell und dunkel</td>
+</tr>
+<tr>
+<td><strong>Glanzlichter</strong></td>
+<td>nur die hellen Bereiche</td>
+</tr>
+<tr>
+<td><strong>Schatten</strong></td>
+<td>nur die dunklen Bereiche</td>
+</tr>
+<tr>
+<td><strong>Mitteltöne</strong></td>
+<td>die mittleren Helligkeiten</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Auf Original zurücksetzen</strong> stellt alle Regler auf null und schaltet die automatische Anpassung aus.</p>
+<p><strong>Bitmaps &gt; Automatische Anpassung</strong> wendet nur die automatische Tonwertkorrektur an, ohne Dialog.</p>
+<h3 id="weitere-farbkorrekturen">Weitere Farbkorrekturen</h3>
+<p>Unter <strong>Effekte &gt; Anpassen</strong> und <strong>Effekte &gt; Korrektur</strong> stehen weitere Korrekturen mit Vorschau:</p>
+<table>
+<thead>
+<tr>
+<th>Befehl</th>
+<th>Kurzbeschreibung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Kontrastverbesserung</strong>, <strong>Lokaler Ausgleich …</strong></td>
+<td>Kontrast global oder bereichsweise verbessern</td>
+</tr>
+<tr>
+<td><strong>Proben-/Zielabgleich …</strong></td>
+<td>für Schatten, Mitteltöne und Glanzlichter je eine <strong>Probe</strong> mit der Pipette in der Vorschau aufnehmen und eine <strong>Zielfarbe</strong> zuweisen</td>
+</tr>
+<tr>
+<td><strong>Tonkurve …</strong></td>
+<td>siehe <a href="#dlg-tone-curve">Tonkurve</a></td>
+</tr>
+<tr>
+<td><strong>Helligkeit/Kontrast/Intensität …</strong> (<code>Strg+B</code>), <strong>Farbbalance …</strong> (<code>Strg+Umschalt+B</code>), <strong>Gamma …</strong></td>
+<td>klassische Regler</td>
+</tr>
+<tr>
+<td><strong>Farbton/Sättigung/Helligkeit …</strong> (<code>Strg+Umschalt+U</code>)</td>
+<td>Farben verschieben, Sättigung und Helligkeit</td>
+</tr>
+<tr>
+<td><strong>Selektive Farbe …</strong></td>
+<td>einen <strong>Farbbereich</strong> (Rottöne, Gelbtöne … Schwarztöne) in Cyan, Magenta, Gelb und Schwarz verändern, <strong>Relativ</strong> oder <strong>Absolut</strong></td>
+</tr>
+<tr>
+<td><strong>Farben ersetzen …</strong></td>
+<td>eine <strong>Alte Farbe</strong> (auch per Pipette) durch eine <strong>Neue Farbe</strong> ersetzen; <strong>Bereich</strong>, Farbton, Sättigung, Helligkeit</td>
+</tr>
+<tr>
+<td><strong>Sättigung reduzieren</strong></td>
+<td>in Graustufen umwandeln</td>
+</tr>
+<tr>
+<td><strong>Kanalmixer …</strong></td>
+<td>je <strong>Ausgabekanal</strong> die Anteile von Rot, Grün, Blau und eine Konstante mischen</td>
+</tr>
+<tr>
+<td><strong>Invertieren</strong>, <strong>Abstufen …</strong></td>
+<td>Negativ; Anzahl der Tonstufen verringern</td>
+</tr>
+</tbody>
+</table>
+<h2 id="dlg-tone-curve">Tonkurve</h2>
+<p><strong>Effekte &gt; Anpassen &gt; Tonkurve …</strong> verändert die Helligkeitsverteilung über eine Kurve. Waagrecht liegt der Eingangswert, senkrecht der Ausgangswert; die Diagonale bedeutet «keine Änderung».</p>
+<ol>
+<li>Wählen Sie unter <strong>Aktiver Kanal</strong> RGB (alle Kanäle) oder einen einzelnen Kanal (<strong>Rot</strong>, <strong>Grün</strong>, <strong>Blau</strong>).</li>
+<li>Klicken Sie auf die Kurve, um einen Punkt zu setzen, und ziehen Sie ihn. Nach oben wird heller, nach unten dunkler. Eine leichte S-Form erhöht den Kontrast.</li>
+<li>Um einen Punkt zu entfernen, ziehen Sie ihn weit aus dem Feld hinaus. Zwei Punkte bleiben immer.</li>
+<li><strong>Aktiven Kanal zurücksetzen</strong> setzt nur die Kurve des gewählten Kanals zurück.</li>
+</ol>
+<p><img loading="lazy" alt="Tonkurve mit S-Kurve im RGB-Kanal" src="../hilfe/img/de/dlg-tone-curve.jpg" /></p>
+<h2 id="dlg-bitmap-effects">Bitmap-Effekte</h2>
+<p>Im Menü <strong>Bitmaps</strong> stehen die Effekte nach Gruppen geordnet:</p>
+<table>
+<thead>
+<tr>
+<th>Gruppe</th>
+<th>Effekte</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>3D-Effekte</strong></td>
+<td>3D-Drehung, Perspektive, Sphäre, Zylinder, Seite aufrollen, Relief, Ein-/Ausbuchten</td>
+</tr>
+<tr>
+<td><strong>Künstlerische Striche</strong></td>
+<td>Posterisieren, Kohle, Impressionismus, Wasserfarben, Papierschnitzel, Wellenpapier, Skizzenblock, Ölfarbe</td>
+</tr>
+<tr>
+<td><strong>Unschärfe</strong></td>
+<td>Glätten, Weichzeichnen, Gausssche Unschärfe, Bewegungsunschärfe, Kreisförmige Unschärfe, Zoom-Unschärfe</td>
+</tr>
+<tr>
+<td><strong>Farbtransformation</strong></td>
+<td>Solarisation, Psychedelisch, Farbraster</td>
+</tr>
+<tr>
+<td><strong>Kontur</strong></td>
+<td>Kanten suchen, Kanten erkennen, Kontur verfolgen</td>
+</tr>
+<tr>
+<td><strong>Kreativ</strong></td>
+<td>Gewebe, Glasblock, Rahmen, Rauchglas, Kristallisieren, Mosaik, Vignette</td>
+</tr>
+<tr>
+<td><strong>Verzerren</strong></td>
+<td>Verpixeln, Welle, Strudel, Wind, Kacheln, Streuen</td>
+</tr>
+<tr>
+<td><strong>Rauschen</strong></td>
+<td>Rauschen hinzufügen, Rauschen entfernen</td>
+</tr>
+<tr>
+<td><strong>Schärfe</strong></td>
+<td>Schärfen, Unscharf maskieren</td>
+</tr>
+</tbody>
+</table>
+<p>Jeder Effekt mit Einstellungen öffnet einen Vorschaudialog mit Reglern. <strong>Zurücksetzen</strong> stellt die Vorgaben wieder her.</p>
+<p><strong>Auf ein Bild angewendet</strong>, ändert der Effekt die Pixel direkt.</p>
+<p><strong>Auf ein Vektorobjekt, einen Text oder eine Gruppe angewendet</strong>, wird der Effekt als Live-Effekt angehängt: Das Objekt bleibt bearbeitbar. Das Andockfenster <strong>Effekte</strong> listet die Effekte des Objekts; dort lassen sie sich ein- und ausblenden, bearbeiten, umordnen, löschen oder mit <strong>Effekte anwenden</strong> endgültig in ein Bitmap umwandeln (siehe <a href="07-effekte.html#docker-effects">Effekte</a>).</p>
+<h3 id="besondere-dialoge">Besondere Dialoge</h3>
+<ul>
+<li><strong>Zylinder</strong>: <strong>Modus</strong> Waagrecht oder Senkrecht, Stärke in <strong>Prozent</strong>.</li>
+<li><strong>Seite aufrollen</strong>: <strong>Ecke</strong> wählen, <strong>Richtung</strong> senkrecht oder waagrecht, <strong>Papier</strong> undurchsichtig oder durchsichtig, <strong>Rollenfarbe</strong>, <strong>Hintergrundfarbe</strong> (oder durchsichtig), Breite und Höhe der Rolle.</li>
+<li><strong>Rahmen</strong> (Kreativ): Wählen Sie unter <strong>Rahmenvorlage</strong> eine Randform (zum Beispiel ausgefranstes Papier, Pinselstrich, weiche Kante, Stempel). <strong>Modus</strong> <strong>Maske (Rand durchsichtig)</strong> macht den Rand transparent, <strong>Farbrand</strong> malt ihn in der <strong>Rahmenfarbe</strong>. Dazu kommen Randbreite, Deckkraft, Weichheit, Skalierung, Drehung und Variation. Auf einem SuperClip-Rahmen wird der Inhalt an der gerechneten Kante beschnitten.</li>
+</ul>
+<p><a href="https://www.youtube.com/watch?v=zhL5F3JGeNI">Video: Bitmap-Effekte im Überblick: 8 Effekte an einem Foto</a></p>
+<p><a href="https://www.youtube.com/watch?v=ErBpKuSLqDo">Video: Foto mit ausgefranstem Rahmen und roter Einfärbung – Rahmen-Effekt und Multiplizieren</a></p>
+<h2 id="dlg-trace">SuperTrace und Blitzvektorisierung</h2>
+<p>SuperTrace wandelt ein Pixelbild in Vektorkurven um, zum Beispiel ein eingescanntes Logo.</p>
+<ul>
+<li><strong>Bitmaps &gt; Blitzvektorisierung</strong> vektorisiert ohne Dialog. Welche Voreinstellung dabei gilt, wählen Sie unter <strong>Extras &gt; Optionen &gt; Arbeitsbereich &gt; SuperTrace</strong> (<strong>Blitzvektorisierung:</strong> «Zuletzt benutzt» oder ein fester Bildtyp). Dort regelt <strong>Leistung</strong> auch, wie stark das Bild vorher verkleinert wird (schneller gegenüber genauer).</li>
+<li><strong>Bitmaps &gt; Umrissvektorisierung</strong> öffnet den Dialog <strong>SuperTrace</strong> mit einer Voreinstellung: <strong>Strichgrafik</strong>, <strong>Logo</strong>, <strong>Detailliertes Logo</strong>, <strong>Clipart</strong>, <strong>Bild niedriger Qualität</strong> oder <strong>Bild hoher Qualität</strong>.</li>
+</ul>
+<p><img loading="lazy" alt="SuperTrace-Dialog mit Vorher-und-Nachher-Vorschau" src="../hilfe/img/de/dlg-trace.jpg" /></p>
+<h3 id="vorschau">Vorschau</h3>
+<p>Oben wählen Sie die <strong>Vorschau</strong>: <strong>Vorher und Nachher</strong>, <strong>Grosse Vorschau</strong> oder <strong>Drahtmodell-Überlagerung</strong> (mit einstellbarer <strong>Transparenz</strong>). Das Mausrad zoomt, mit der Maus verschieben Sie den Ausschnitt; dazu gibt es Knöpfe für Vergrössern, Verkleinern und Ganzes Bild einpassen.</p>
+<h3 id="register-einstellungen">Register Einstellungen</h3>
+<table>
+<thead>
+<tr>
+<th>Einstellung</th>
+<th>Wirkung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Bildtyp</strong></td>
+<td>Voreinstellung wie oben; setzt alle Regler passend</td>
+</tr>
+<tr>
+<td><strong>Detail</strong></td>
+<td>Wenig Detail fasst kleine Flecken mit ihrer Umgebung zusammen.</td>
+</tr>
+<tr>
+<td><strong>Glättung</strong></td>
+<td>Glättet die Umrisse und spart Knoten.</td>
+</tr>
+<tr>
+<td><strong>Kantenglättung</strong></td>
+<td>Höhere Werte runden Ecken ab.</td>
+</tr>
+<tr>
+<td><strong>Originalbild löschen</strong></td>
+<td>Das Bild wird nach dem Vektorisieren entfernt.</td>
+</tr>
+<tr>
+<td><strong>Hintergrund entfernen</strong></td>
+<td>Lässt die Hintergrundfarbe weg: <strong>Farbe automatisch wählen</strong> (häufigste Randfarbe) oder <strong>Farbe angeben:</strong> (Farbfeld oder Pipette, dann in die Vorschau klicken)</td>
+</tr>
+<tr>
+<td><strong>Farbe aus ganzem Bild entfernen</strong></td>
+<td>Ohne Häkchen verschwinden nur die Flächen dieser Farbe, die den Bildrand berühren.</td>
+</tr>
+<tr>
+<td><strong>Benachbarte gleichfarbige Objekte verbinden</strong></td>
+<td>weniger, grössere Kurven</td>
+</tr>
+<tr>
+<td><strong>Überstand des Objekts entfernen</strong></td>
+<td>Jede Farbfläche liegt nur in ihrem eigenen Bereich statt übereinander gestapelt.</td>
+</tr>
+<tr>
+<td><strong>Objekte farblich gruppieren</strong></td>
+<td>Kurven gleicher Farbe kommen in eine Gruppe.</td>
+</tr>
+</tbody>
+</table>
+<p>Als <strong>Vektorisierungstyp</strong> gibt es derzeit nur <strong>Umriss</strong>.</p>
+<h3 id="register-farben">Register Farben</h3>
+<p>Unter <strong>Anzahl der Farben</strong> legen Sie fest, mit wie vielen Farben vektorisiert wird; <strong>Sortieren nach</strong> ordnet die Liste nach <strong>Häufigkeit</strong> oder <strong>Ähnlichkeit</strong>. Markieren Sie mehrere Farben und klicken Sie <strong>Zusammenführen</strong>, um sie zu einer Farbe zu vereinen; <strong>Bearbeiten …</strong> ändert die gewählte Farbe.</p>
+<h3 id="ergebnis">Ergebnis</h3>
+<p><strong>Details der Vektorisierungsergebnisse</strong> zeigt die Zahl der Kurven, Knoten und Farben. Mit den Knöpfen <strong>Rückgängig</strong> und <strong>Wiederholen</strong> gehen Sie im Dialog Schritte zurück und vor, <strong>Zurücksetzen</strong> stellt die Voreinstellung wieder her, <strong>Optionen …</strong> öffnet die SuperTrace-Optionen, <strong>Hilfe</strong> zeigt eine Kurzanleitung. <strong>OK</strong> legt die Kurven als Gruppe an.</p>
+<p><a href="https://www.youtube.com/watch?v=NNYndGIMJc4">Video: Bild-Umriss für Laser und Folienplotter: Schneidelinie um eine Figur</a></p>
+<h2 id="trace-centerline">Mittellinienvektorisierung</h2>
+<p><strong>Bitmaps &gt; Mittellinienvektorisierung …</strong> macht aus Strichzeichnungen, Plänen, Handschrift oder Unterschriften offene Linien in der Mitte der Striche – anders als SuperTrace, das Umrisse als Flächen nachzeichnet. Die Linien bekommen die gemessene Strichbreite als Kontur und runde Enden.</p>
+<table>
+<thead>
+<tr>
+<th>Einstellung</th>
+<th>Wirkung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Schwelle (0 = automatisch):</strong></td>
+<td>ab welcher Helligkeit ein Pixel als Strich gilt; 0 bestimmt die Schwelle selbst</td>
+</tr>
+<tr>
+<td><strong>Kürzeste Linie (Pixel):</strong></td>
+<td>kürzere Stücke fallen weg (Flecken, Fransen)</td>
+</tr>
+<tr>
+<td><strong>Glätten:</strong></td>
+<td>höher = weniger Knoten, ruhigere Linien</td>
+</tr>
+<tr>
+<td><strong>Gleiche Breite (1/0):</strong></td>
+<td>1: eine gemeinsame Konturbreite in einer Kurve; 0: jede Linie mit eigener Breite als eigene Kurve</td>
+</tr>
+</tbody>
+</table>
+<p>Die Vorschau zeigt das Bild blass mit den gefundenen Linien in Rot. Das Ergebnis liegt über dem Bild; Kreuzungen teilen die Linien in einzelne Teilpfade.</p>
+<h2 id="dlg-ai-image">Bild mit KI optimieren</h2>
+<p><strong>Bitmaps &gt; Bild mit KI optimieren …</strong> verbessert ein ausgewähltes Foto mit einem KI-Dienst. Unter <strong>Verfahren</strong> wählen Sie zwischen zwei Arten:</p>
+<ul>
+<li><strong>KI bearbeitet das Bild</strong>: Ein Bildmodell (OpenAI oder Google Gemini) bearbeitet eine Kopie des Bildes. TANGENTA überträgt das Ergebnis auf das Original.</li>
+<li><strong>KI schlägt Reglerwerte vor</strong>: Die KI sieht eine verkleinerte Kopie und schlägt nur Werte für die Regler vor; gerechnet wird in TANGENTA auf dem Original. Schnell und günstig, aber auf diese Regler beschränkt.</li>
+</ul>
+<p>Beide Verfahren brauchen einen <a href="09-ki.html#dlg-ai-accounts">KI-Zugang</a> mit eigenem API-Schlüssel. <strong>Einrichten …</strong> neben dem Feld <strong>KI-Zugang</strong> öffnet direkt <strong>Extras &gt; Optionen &gt; Global &gt; KI</strong>.</p>
+<p><img loading="lazy" alt="Dialog Bild mit KI optimieren, Verfahren &quot;KI bearbeitet das Bild&quot;" src="../hilfe/img/de/dlg-ai-image.jpg" /></p>
+<h3 id="warum-das-feld-ki-zugang-grau-ist">Warum das Feld KI-Zugang grau ist</h3>
+<p>Das Feld ist gesperrt, wenn kein passender Zugang eingerichtet ist. Der Dialog zeigt dann einen Hinweis.</p>
+<ul>
+<li>Der Zugang <strong>Claude (Abo über Claude Code)</strong> kann keine Bilder übergeben und erscheint hier nie.</li>
+<li>Für <strong>KI bearbeitet das Bild</strong> erscheinen nur Zugänge zu <strong>OpenAI</strong> und <strong>Google Gemini</strong>, weil nur diese ein Bildmodell anbieten.</li>
+<li>Für <strong>KI schlägt Reglerwerte vor</strong> eignen sich auch Claude mit API-Schlüssel, DeepSeek, Ollama und LiteLLM, sofern das gewählte Modell Bilder sieht.</li>
+</ul>
+<h3 id="ki-bearbeitet-das-bild">KI bearbeitet das Bild</h3>
+<ol>
+<li>Wählen Sie den <strong>KI-Zugang</strong> und unter <strong>Bildmodell</strong> das Modell des Anbieters (bei OpenAI zum Beispiel gpt-image-2, gpt-image-1.5, gpt-image-1-mini; bei Gemini gemini-2.5-flash-image oder gemini-3-pro-image-preview). Eigene Modellnamen lassen sich eintippen. Bei OpenAI wählen Sie daneben die Qualität <strong>Hoch</strong>, <strong>Mittel</strong> oder <strong>Niedrig</strong>: höher ist genauer, dauert länger und kostet mehr.</li>
+<li>Wählen Sie unter <strong>Ziel</strong> den gewünschten Look: <strong>Natürlich und ausgewogen</strong>, <strong>Lebendig, kräftige Farben</strong>, <strong>Warm</strong>, <strong>Kühl</strong>, <strong>Hell und freundlich</strong>, <strong>Stimmungsvoll, dunkler</strong> oder <strong>Für den Druck</strong>.</li>
+<li>Kreuzen Sie unter <strong>Verbessern</strong> die Aufgaben an:
+   - <strong>Farbstich entfernen, Weissabgleich</strong>
+   - <strong>Belichtung und Kontrast</strong>
+   - <strong>Natürliche, kräftige Farben</strong>
+   - <strong>Himmel betonen</strong>
+   - <strong>Schärfen, Details herausarbeiten</strong>
+   - <strong>Rauschen entfernen</strong>
+   - <strong>Haut glätten (Porträt)</strong>
+   - <strong>Altes Foto restaurieren</strong>
+   - <strong>Schwarzweissfoto kolorieren</strong></li>
+<li>Unter <strong>Wunsch</strong> können Sie zusätzlich in eigenen Worten beschreiben, was sich ändern soll, zum Beispiel «Himmel etwas blauer, Gesichter heller».</li>
+<li>Wählen Sie unter <strong>Übernehmen</strong>, wie das Ergebnis ins Bild kommt (siehe unten).</li>
+<li>Klicken Sie <strong>KI bearbeiten lassen</strong> (Enter im Feld <strong>Wunsch</strong> wirkt gleich). Die Antwort dauert meist eine halbe bis zwei Minuten.</li>
+</ol>
+<h4 id="ubernehmen-farbe-und-licht-oder-ki-bild">Übernehmen: Farbe und Licht oder KI-Bild</h4>
+<ul>
+<li><strong>Farbe und Licht aufs Original übertragen</strong>: Das Original bleibt in voller Auflösung, Farbtiefe und Schärfe. Übernommen werden Farben, Weissabgleich, Belichtung und grossflächige Korrekturen der KI. Diese Art ist die Vorgabe.</li>
+<li><strong>KI-Bild übernehmen</strong>: Das Bild der KI ersetzt das Original. Es hat höchstens 1536 Pixel und wird auf die Originalgrösse hochgerechnet; Details können sich ändern.</li>
+</ul>
+<p>Die Aufgaben Schärfen, Rauschen entfernen, Haut glätten, Restaurieren und Kolorieren verändern Bildinhalte. Sie lassen sich nicht als Farbe und Licht übertragen: Kreuzen Sie eine davon an, stellt TANGENTA <strong>Übernehmen</strong> automatisch auf <strong>KI-Bild übernehmen</strong>.</p>
+<blockquote>
+<p><strong>Tipp:</strong> Hat die KI das Bild verschoben oder neu gezeichnet, meldet der Dialog das. Bei «Farbe und Licht» wird dann vor allem die Farbe und Helligkeit insgesamt übernommen.</p>
+</blockquote>
+<h4 id="varianten-starke-und-feinabstimmung">Varianten, Stärke und Feinabstimmung</h4>
+<p>Jeder weitere Klick auf <strong>Weitere Variante</strong> schickt eine neue Anfrage und legt eine weitere Variante an. Unter <strong>Variante</strong> vergleichen Sie alle Ergebnisse.</p>
+<table>
+<thead>
+<tr>
+<th>Regler</th>
+<th>Wirkung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Stärke (%)</strong></td>
+<td>0 % = Original, 100 % = Ergebnis der KI, bis 150 % verstärkt</td>
+</tr>
+<tr>
+<td><strong>Lokal (%)</strong></td>
+<td>nur bei «Farbe und Licht»: wie fein grossflächige Korrekturen der KI (Himmel, aufgehellte Bereiche) übernommen werden; 0 = eine einzige Farbabbildung für das ganze Bild</td>
+</tr>
+<tr>
+<td>Temperatur, Tönung, Sättigung, Helligkeit, Kontrast, Glanzlichter, Schatten, Mitteltöne</td>
+<td>Feinabstimmung wie im <a href="#dlg-image-adjust">Bildanpassungseditor</a></td>
+</tr>
+<tr>
+<td><strong>Tonwerte vorher strecken (wie Automatische Anpassung)</strong></td>
+<td>automatische Tonwertkorrektur vor den Reglern</td>
+</tr>
+</tbody>
+</table>
+<p><strong>OK</strong> übernimmt die gewählte Variante mit allen Reglern in das Bild.</p>
+<h3 id="ki-schlagt-reglerwerte-vor">KI schlägt Reglerwerte vor</h3>
+<ol>
+<li>Wählen Sie <strong>KI-Zugang</strong>, <strong>Ziel</strong> und unter <strong>Die KI darf ändern</strong> die erlaubten Bereiche: <strong>Farbstich (Temperatur, Tönung)</strong>, <strong>Belichtung und Kontrast</strong>, <strong>Sättigung</strong>.</li>
+<li>Geben Sie bei Bedarf einen <strong>Wunsch</strong> ein.</li>
+<li>Klicken Sie <strong>KI fragen</strong>. Die KI setzt die Regler; ein Kommentar der KI erscheint unter dem Knopf.</li>
+<li>Passen Sie die Regler bei Bedarf an oder klicken Sie <strong>KI erneut fragen</strong>. <strong>OK</strong> wendet die Werte an.</li>
+</ol>
+<h3 id="kosten">Kosten</h3>
+<p>Abgerechnet wird beim Anbieter nach Verbrauch, nicht von TANGENTA. Für die Bildbearbeitung schickt TANGENTA das Bild mit höchstens 1536 Pixeln, für Reglervorschläge eine verkleinerte Kopie.</p>
+<h2 id="dlg-cutout-assistant">Freistellungs-Assistent</h2>
+<p><strong>Bitmaps &gt; Freistellungs-Assistent …</strong> entfernt den Hintergrund eines Fotos. Versuchen Sie es zuerst mit KI: <strong>Mit KI freistellen</strong> sucht das Motiv und markiert es. Klappt das nicht ganz, bessern Sie von Hand nach oder markieren ganz von Hand: Sie malen ein Band über die Kante, füllen das Innere, und TANGENTA berechnet für jedes Pixel im Band die Deckkraft. Feine Haare bleiben erhalten, Farbsäume des alten Hintergrunds lassen sich entfernen.</p>
+<p><img loading="lazy" alt="Freistellungs-Assistent mit grünem Band um eine Person mit Haaren" src="../hilfe/img/de/dlg-cutout-assistant.jpg" /></p>
+<h3 id="dlg-cutout">Mit KI freistellen</h3>
+<p>Oben im Assistenten wählen Sie das <strong>Verfahren</strong> und klicken auf <strong>Mit KI freistellen</strong>:</p>
+<ul>
+<li><strong>Lokal, pixelgenau (offline)</strong>: Ein Freistellmodell sucht das Motiv auf Ihrem Rechner. Kein Bild verlässt den Rechner.</li>
+<li><strong>OpenAI (Umriss aus der Cloud)</strong>: Schickt das Bild an OpenAI (gpt-image-1.5). Übernommen wird nur der Umriss; die Farben bleiben die des Originals. Dafür braucht es einen OpenAI-Zugang mit API-Schlüssel; die Kosten rechnet OpenAI ab.</li>
+</ul>
+<p>Die KI legt das grüne Band über die Kante und füllt das Motiv; die Vorschau erscheint gleich. Prüfen Sie die Kanten mit verschiedenen Hintergründen und hineingezoomt. Wo etwas fehlt oder zu viel stehen blieb, bessern Sie mit den Werkzeugen darunter nach (siehe Vorgehen). <code>Strg+Z</code> nimmt die Markierung der KI wieder weg.</p>
+<p>Beim ersten lokalen Freistellen fragt TANGENTA, ob es das Modell <strong>BiRefNet</strong> (rund 224 MB, Lizenz MIT) einmalig herunterladen soll. Die Datei wird geprüft und im Programmdatenordner unter <code>models</code> gespeichert. Danach funktioniert das Freistellen ohne Internet.</p>
+<blockquote>
+<p><strong>Hinweis:</strong> Das lokale Freistellen braucht ONNX Runtime. Sie liegt den Paketen für Windows, Linux und Macs mit Apple-Chip bei; auf Macs mit Intel-Prozessor installieren Sie sie selbst (siehe <a href="16-fragen.html">Häufige Fragen</a>). Von Hand freistellen geht auch ohne.</p>
+</blockquote>
+<h3 id="vorgehen-von-hand">Vorgehen von Hand</h3>
+<ol>
+<li><strong>Marker</strong>: Ziehen Sie eine geschlossene Linie über die Kante des Objekts, halb auf dem Objekt, halb auf dem Hintergrund. Bei Haaren und Fell malen Sie breiter, sodass alle feinen Strähnen im grünen Band liegen. Der Bildrand schliesst die Linie ab.</li>
+<li><strong>Füllen</strong>: Klicken Sie innerhalb der Markierung (nicht auf das Band), um das Objekt zu füllen. Ist danach fast das ganze Bild gefüllt, hat die Markierung eine Lücke: Machen Sie den Schritt rückgängig, schliessen Sie die Lücke mit dem Marker und füllen Sie erneut.</li>
+<li>Klicken Sie <strong>Vorschau</strong>. TANGENTA berechnet die Kanten; ein Fortschrittsbalken zeigt den Stand. Ist die Vorschau einmal berechnet, wird nach jeder Änderung automatisch nachgerechnet.</li>
+<li>Prüfen Sie das Ergebnis auf verschiedenen Hintergründen und bessern Sie mit den Detailpinseln nach.</li>
+<li>Wählen Sie das <strong>Ergebnis</strong> und klicken Sie <strong>OK</strong>.</li>
+</ol>
+<h3 id="werkzeuge">Werkzeuge</h3>
+<table>
+<thead>
+<tr>
+<th>Werkzeug</th>
+<th>Wirkung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Marker</strong></td>
+<td>malt das grüne Band über die Kante</td>
+</tr>
+<tr>
+<td><strong>Radierer</strong></td>
+<td>entfernt Markierung, Füllung und Detailpinsel</td>
+</tr>
+<tr>
+<td><strong>Füllen</strong></td>
+<td>füllt das Innere der Markierung</td>
+</tr>
+<tr>
+<td><strong>Detail behalten</strong></td>
+<td>Malen Sie über Teile des Objekts, die in der Vorschau fehlen.</td>
+</tr>
+<tr>
+<td><strong>Detail entfernen</strong></td>
+<td>Malen Sie über Reste des Hintergrunds, die in der Vorschau stehen geblieben sind.</td>
+</tr>
+<tr>
+<td><strong>Hand</strong></td>
+<td>verschiebt das Bild; ebenso mit gedrückter <code>Leertaste</code> oder mittlerer Maustaste</td>
+</tr>
+</tbody>
+</table>
+<p>Unter <strong>Hilfsmitteloptionen</strong> stellen Sie die <strong>Spitzengrösse</strong> in Pixeln ein; die Tasten <code>[</code> und <code>]</code> verkleinern und vergrössern sie. Das Mausrad zoomt; die Knöpfe über dem Bild vergrössern, verkleinern, zeigen das Bild in <strong>Originalgrösse (1:1)</strong> oder als <strong>Ganzes Bild</strong>. Der Bereich <strong>Hinweise</strong> erklärt jeweils das gewählte Werkzeug.</p>
+<h3 id="vorschau_1">Vorschau</h3>
+<ul>
+<li><strong>Markierung anzeigen</strong>, <strong>Füllung anzeigen</strong>: Band und Füllung ein- oder ausblenden.</li>
+<li><strong>Originalbild anzeigen</strong>: das unveränderte Bild zeigen.</li>
+<li><strong>Hintergrund</strong>: <strong>Schachbrett</strong>, <strong>Weiss</strong>, <strong>Schwarz</strong>, <strong>Grau</strong> oder <strong>Grün</strong>. Prüfen Sie die Kanten auf hellem und dunklem Grund: So sehen Sie Säume und Reste.</li>
+</ul>
+<h3 id="kanten">Kanten</h3>
+<table>
+<thead>
+<tr>
+<th>Einstellung</th>
+<th>Wirkung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Farbsaum entfernen</strong></td>
+<td>Halbdurchsichtige Kanten (Haare) bekommen die Farbe des Objekts statt der des alten Hintergrunds.</td>
+</tr>
+<tr>
+<td><strong>Kante verschieben</strong></td>
+<td>Kante nach innen (−) oder aussen (+) verschieben, in Pixeln; gegen helle oder dunkle Säume</td>
+</tr>
+<tr>
+<td><strong>Weiche Kante</strong></td>
+<td>macht den Rand weicher</td>
+</tr>
+<tr>
+<td><strong>Kantenhärte</strong></td>
+<td>macht halbdurchsichtige Übergänge härter</td>
+</tr>
+</tbody>
+</table>
+<h3 id="ergebnis_1">Ergebnis</h3>
+<ul>
+<li><strong>Ausschnitt</strong>: Das Bild wird durch das freigestellte Motiv ersetzt.</li>
+<li><strong>Ausschnitt und Originalbild</strong>: Das Motiv kommt als Kopie an Ort und Stelle über das unveränderte Original.</li>
+</ul>
+<h3 id="ruckgangig">Rückgängig</h3>
+<p>Im Assistenten nimmt <code>Strg+Z</code> den letzten Schritt zurück, <code>Strg+Y</code> stellt ihn wieder her (auch über die Knöpfe unter dem Bild). <strong>Zurücksetzen</strong> löscht alle Markierungen. Nach <strong>OK</strong> ist das ganze Freistellen im Dokument ein einziger Rückgängig-Schritt.</p>
+  </article>
+</main>
+<footer class="footer">
+  <div class="footer-cols">
+    <div>
+      <a class="brand" href="../index.html"><img src="../img/tangenta.svg" alt="" width="28" height="28"><span>TANGENTA</span></a>
+      <p>Freie Vektorgrafik für Windows, macOS und Linux.</p>
+    </div>
+    <div><h4>Programm</h4><a href="../features.html">Funktionen</a><a href="../tutorials.html">Tutorials</a><a href="../ai.html">KI-Assistent</a><a href="../hilfe/00-index.html">Hilfe</a><a href="../download.html">Download</a></div>
+    <div><h4>Projekt</h4><a href="https://github.com/roli8200/tangenta">GitHub</a><a href="https://www.youtube.com/channel/UCaCO4A6aae508OXRuN7OF1g">YouTube</a><a href="https://github.com/roli8200/tangenta/blob/main/BUILD.md">Selbst bauen</a><a href="https://github.com/roli8200/tangenta/issues">Fehler melden</a></div>
+    <div><h4>Herausgeber</h4><a href="https://intersoft-networks.ch">Intersoft Networks</a><a href="https://github.com/roli8200/tangenta/blob/main/LICENSE">Lizenz GPLv3</a></div>
+  </div>
+  <p class="fine">© 2026 Intersoft Networks · TANGENTA ist freie Software unter der GPLv3. Fotos in der Bildersuche: Wikimedia Commons, Lizenzen auf den Kacheln.</p>
+</footer>
+
+</body>
+</html>

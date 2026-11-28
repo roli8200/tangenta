@@ -6,6 +6,8 @@
 
 #include <memory>
 
+class QMenu;
+
 namespace vek {
 
 // Hilfsmittel 'Tabelle': Ziehen legt eine Tabelle mit den Zeilen/Spalten aus
@@ -25,6 +27,7 @@ public:
     void mouseMove(QMouseEvent* event, const QPointF& doc) override;
     void mouseRelease(QMouseEvent* event, const QPointF& doc) override;
     bool keyPress(QKeyEvent* event) override;
+    bool wheel(QWheelEvent* event, const QPointF& doc) override;
     bool capturesKeyboard() const override { return editing(); }
     bool paletteColor(const std::optional<Color>& color, bool fill) override;
     void paintOverlay(QPainter& p) override;
@@ -38,11 +41,59 @@ public:
     // Markierter Zellbereich (Umschalt+Klick oder Ziehen erweitert)
     TableObject::Range selection() const;
     void selectRange(const TableObject::Range& range);
+    // Text der aktuellen Zelle während der Bearbeitung (Formel roh)
+    QString currentText() const;
+    // Zeigt die Formel der aktuellen Zelle gerade auf Zellen (Klick/Ziehen fügt Bezüge ein)?
+    bool pointing() const { return m_pointing; }
+    // Arbeitskopie während der Bearbeitung (für Tests und das Zellmenü)
+    TableObject* workingCopy() const { return m_proto.get(); }
+    // Zellformat für den markierten Bereich (Fett, Ausrichtung); -1 = unverändert
+    void formatSelection(int bold, int align, int valign);
+    // Befehle zum Formatieren der markierten Zellen (Rechtsklick-Menü und Menü «Tabelle»); flat: ohne Untermenüs
+    enum FormatParts { FormatNumber = 1, FormatText = 2, FormatBorders = 4, FormatColors = 8, FormatViewport = 16, FormatAll = 31 };
+    void fillFormatMenu(QMenu* menu, int parts, bool flat);
+    // Gewählte Tabelle zum Bearbeiten öffnen (Menü «Tabelle» ohne Bearbeitung); wholeTable: alles markieren
+    bool beginEditingSelected(bool wholeTable);
+
+    // Spalten- und Zeilenköpfe wie in Office (A B C … / 1 2 3 …) um die Tabelle; sel = markierter Bereich
+    static void paintHeaders(QPainter& p, const Canvas& canvas, const TableObject& table, const TableObject::Range* sel);
+    // Kopfgrössen in Bildschirmpixeln
+    static constexpr double ColumnHeaderHeight = 20.0;
+    static constexpr double RowHeaderWidth = 36.0;
 
 private:
     // Nächste/vorige Zelle in Tabulatorreihenfolge
     void step(int direction);
     QPointF snapped(const QPointF& doc);
+
+    // Formel: Klick oder Ziehen über Zellen setzt den Bezug ein (wie in Excel «=SUMME(» und Zellen markieren)
+    bool wantsReference() const;
+    void updateReference(int row, int column);
+    bool m_pointing = false;
+    QString m_pointPrefix;     // Formel vor dem eingefügten Bezug
+    QString m_lastReference;   // zuletzt eingefügter Bezug (ein neuer Klick ersetzt ihn)
+    int m_pointRow = 0, m_pointCol = 0, m_pointRow2 = 0, m_pointCol2 = 0;
+
+    // Kopfzeilen, Spaltenbreite/Zeilenhöhe, Ausschnitt
+    struct Hit {
+        enum Kind { None, ColumnHeader, RowHeader, Corner, ColumnEdge, RowEdge, Grip, Scrollbar, HScrollbar } kind = None;
+        int index = -1;
+    };
+    Hit hitTest(const QPointF& doc) const;
+    // Pixel -> lokale Tabellenmasse (x bzw. y), für Köpfe und Fangbereiche
+    double localPerPixelX() const;
+    double localPerPixelY() const;
+    QRectF scrollbarRect() const;  // lokal
+    QRectF hScrollbarRect() const; // lokal, unter der Tabelle (Spaltenausschnitt)
+    QRectF gripRect() const;       // lokal
+    // markierte Zelle in den Ausschnitt holen (Pfeiltasten, Tabulator)
+    void revealCurrent();
+    void showContextMenu(const QPoint& global);
+    void updateHoverCursor(const QPointF& doc);
+    Hit m_drag;
+    double m_dragStartLocal = 0;
+    double m_dragStartSize = 0;
+    int m_dragStartFirst = 0;
 
     std::unique_ptr<TableObject> m_proto; // Arbeitskopie während der Bearbeitung
     NodeId m_target = 0;

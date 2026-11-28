@@ -21,7 +21,7 @@ constexpr double kHandle = 5.0;
 
 void ShadowTool::activate()
 {
-    m_canvas.setCursor(QCursor(icon(QStringLiteral("tool-shadow")).pixmap(24), 3, 3));
+    m_canvas.setCursor(arrowCursor(QStringLiteral("tool-shadow")));
 }
 
 void ShadowTool::deactivate()
@@ -56,8 +56,10 @@ DropShadow ShadowTool::shadowFor(const DrawObject& o, const QPointF& press, cons
         s.stretch = std::clamp(std::abs(up) / h * 100.0, 5.0, 400.0);
         s.angle = std::clamp(qRadiansToDegrees(std::atan2(-d.x() * (top ? -1 : 1), std::max(1e-6, std::abs(up)))), -85.0, 85.0);
     } else {
+        // Flach: Ansatz ist die Objektmitte, das Ende liegt unter der Maus (auch wenn nicht genau in der Mitte
+        // angesetzt wurde; sonst lag der Endgriff um den Abstand daneben und liess sich nicht mehr greifen)
         s.perspective = false;
-        s.offset = (to - press) / kGearing;
+        s.offset = (to - b.center()) / kGearing;
     }
     return s;
 }
@@ -90,6 +92,18 @@ void ShadowTool::mousePress(QMouseEvent* event, const QPointF& doc)
             m_dragOpacity = false;
             return;
         }
+        // Anfangsgriff: neuer Ansatzpunkt (Mitte, obere oder untere Kante), das Ende bleibt, wo es ist
+        const QPointF a = m_canvas.toScreen(start);
+        if (std::abs(a.x() - m.x()) <= kHandle + 2 && std::abs(a.y() - m.y()) <= kHandle + 2) {
+            m_target = o->id();
+            m_press = doc;
+            m_fixedEnd = end;
+            m_dragging = true;
+            m_dragEnd = false;
+            m_dragOpacity = false;
+            m_dragStart = true;
+            return;
+        }
         // Deckungsregler: seine Lage auf der Linie ist die Deckung
         if (slider::hit(m, m_canvas.toScreen(start), s, std::clamp(o->shadow().opacity / 100.0, 0.0, 1.0))) {
             m_target = o->id();
@@ -113,6 +127,7 @@ void ShadowTool::mousePress(QMouseEvent* event, const QPointF& doc)
     m_dragging = true;
     m_dragEnd = false;
     m_dragOpacity = false;
+    m_dragStart = false;
     m_preview.reset();
 }
 
@@ -126,7 +141,12 @@ void ShadowTool::mouseMove(QMouseEvent*, const QPointF& doc)
     DropShadow base = o->shadow();
     if (!base.active)
         base = DropShadow();
-    if (m_dragOpacity) {
+    if (m_dragStart) {
+        m_preview = shadowFor(*o, doc, m_fixedEnd, base);
+        // flach: Ansatz bleibt die Objektmitte, das Ende bleibt stehen
+        if (!m_preview->perspective)
+            m_preview->offset = (m_fixedEnd - o->boundingRect().center()) / kGearing;
+    } else if (m_dragOpacity) {
         const auto [start, end] = handles(*o, base);
         m_preview = base;
         m_preview->opacity = std::round(slider::fraction(m_canvas.toScreen(doc), m_canvas.toScreen(start), m_canvas.toScreen(end), 0.0, 1.0) * 100.0);
@@ -156,6 +176,7 @@ void ShadowTool::mouseRelease(QMouseEvent* event, const QPointF& doc)
     else if (m_preview && std::hypot(doc.x() - m_press.x(), doc.y() - m_press.y()) > m_canvas.pixelsToDoc(2.0))
         m_canvas.editor().setObjectShadow(m_target, *m_preview, QObject::tr("Hinterlegter Schatten"));
     m_dragOpacity = false;
+    m_dragStart = false;
     m_preview.reset();
     m_canvas.update();
     m_canvas.notifyToolState();

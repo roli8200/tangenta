@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pages, Layers, and Guides – User guide – TANGENTA</title>
+  <meta name="description" content="User guide: Pages, Layers, and Guides">
+  <link rel="canonical" href="https://tangenta.ch/en/help/11-seiten-ebenen.html">
+  <link rel="icon" href="../../img/favicon.png">
+  <link rel="stylesheet" href="../../styles.css?v=3e65514c00">
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="../../en/index.html"><img src="../../img/tangenta.svg" alt="" width="32" height="32"><span>TANGENTA</span></a>
+  <nav class="links"><a href="../../en/features.html">Features</a><a href="../../en/tutorials.html">Tutorials</a><a href="../../en/ai.html">AI assistant</a><a href="../../en/help/00-index.html" aria-current="page">Help</a><a href="../../en/download.html">Download</a><a href="https://github.com/roli8200/tangenta">GitHub</a></nav>
+  <details class="lang"><summary aria-label="Language">EN</summary><div class="lang-menu"><a href="../../help.html" hreflang="de" lang="de"><b>DE</b> Deutsch</a><a href="../../en/help.html" hreflang="en" lang="en" aria-current="true"><b>EN</b> English</a><a href="../../fr/help.html" hreflang="fr" lang="fr"><b>FR</b> Français</a><a href="../../it/help.html" hreflang="it" lang="it"><b>IT</b> Italiano</a></div></details>
+  <a class="btn btn-primary btn-small" href="../../en/download.html">Download</a>
+  <details class="menu"><summary aria-label="Menu"><span></span><span></span><span></span></summary><div class="menu-panel"><a href="../../en/features.html">Features</a><a href="../../en/tutorials.html">Tutorials</a><a href="../../en/ai.html">AI assistant</a><a href="../../en/help/00-index.html" aria-current="page">Help</a><a href="../../en/download.html">Download</a><a href="https://github.com/roli8200/tangenta">GitHub</a></div></details>
+</header>
+
+<main class="help">
+  <aside class="help-toc"><h2>Contents</h2><ol><li><a href="00-index.html">TANGENTA Help</a></li><li><a href="01-erste-schritte.html">Getting Started</a></li><li><a href="02-oberflaeche.html">The User Interface</a></li><li><a href="03-werkzeuge.html">Tools</a></li><li><a href="04-objekte.html">Editing Objects</a></li><li><a href="05-fuellung-kontur.html">Fill and Outline</a></li><li><a href="06-text.html">Text</a></li><li><a href="07-effekte.html">Effects</a></li><li><a href="08-bitmaps.html">Bitmaps</a></li><li><a href="09-ki.html">AI Assistant and AI accounts</a></li><li><a href="10-bildersuche.html">Image Search</a></li><li class="current"><a href="11-seiten-ebenen.html" aria-current="page">Pages, Layers, and Guides</a></li><li><a href="12-dateien.html">Files, Import, Export, and Printing</a></li><li><a href="13-anpassen.html">Customizing</a></li><li><a href="14-skripte.html">JavaScript Scripts</a></li><li><a href="15-tastenkuerzel.html">Shortcuts</a></li><li><a href="16-fragen.html">Frequently Asked Questions</a></li></ol></aside>
+  <article class="help-body">
+<h1 id="pages-layers-and-guides">Pages, Layers, and Guides</h1>
+<p>A document can have many pages, plus a master page for everything that should appear on every page. This chapter shows how to add, arrange, and resize pages, how to work with layers and the Object Manager, and how guidelines, grids, and rulers help you place objects precisely.</p>
+<h2 id="pages">Pages</h2>
+<h3 id="switching-pages">Switching pages</h3>
+<ul>
+<li>Click the tab of a page at the bottom of the document window.</li>
+<li>Press <code>Page Up</code> / <code>Page Down</code>, or choose <strong>Layout &gt; Previous Page</strong> / <strong>Layout &gt; Next Page</strong>.</li>
+<li>Double-click a thumbnail in the <a href="#docker-pages">Pages</a> docker.</li>
+</ul>
+<h3 id="inserting-deleting-and-arranging-pages">Inserting, deleting, and arranging pages</h3>
+<p>You find the page commands in the <strong>Layout</strong> menu, in the context menu of a page tab (right-click), and in the <strong>Pages</strong> docker:</p>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Insert Page</strong></td>
+<td>opens the <strong>Insert Pages</strong> dialog: <strong>Number of pages:</strong>, <strong>Insert:</strong> <strong>Before</strong> or <strong>After</strong>, relative to <strong>Page:</strong></td>
+</tr>
+<tr>
+<td><strong>Insert Page Before</strong> / <strong>Insert Page After</strong></td>
+<td>an empty page directly next to the current one (context menu)</td>
+</tr>
+<tr>
+<td><strong>Duplicate Page …</strong></td>
+<td>copies the page; you choose <strong>Before the selected page</strong> or <strong>After the selected page</strong> and <strong>Copy layers only</strong> (empty page with the same layers) or <strong>Copy layers and contents</strong></td>
+</tr>
+<tr>
+<td><strong>Rename Page …</strong></td>
+<td>a custom <strong>Page name:</strong>; if the field stays at "Page n", the page keeps its automatic name</td>
+</tr>
+<tr>
+<td><strong>Move Page …</strong></td>
+<td>moves the page to a <strong>New position:</strong></td>
+</tr>
+<tr>
+<td><strong>Delete Page</strong></td>
+<td>removes the current page including its contents</td>
+</tr>
+<tr>
+<td><strong>Switch Page Orientation</strong></td>
+<td>switches between portrait and landscape</td>
+</tr>
+</tbody>
+</table>
+<p>The quickest way to reorder pages is to drag a page tab to a new position.</p>
+<blockquote>
+<p><strong>Tip:</strong> If you deleted a page by mistake, <strong>Edit &gt; Undo</strong> brings it back.</p>
+</blockquote>
+<h3 id="page-size">Page size</h3>
+<p>When nothing is selected, the property bar of the Pick tool shows the page settings:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Paper size</strong></td>
+<td>a standard size such as A4, or <strong>Custom</strong></td>
+</tr>
+<tr>
+<td><strong>Page width</strong>, <strong>Page height</strong></td>
+<td>custom dimensions</td>
+</tr>
+<tr>
+<td><strong>Portrait</strong>, <strong>Landscape</strong></td>
+<td>orientation</td>
+</tr>
+<tr>
+<td><strong>All pages</strong> / <strong>Current page</strong></td>
+<td>whether the size applies to all pages or only to the current one</td>
+</tr>
+<tr>
+<td><strong>Units:</strong></td>
+<td>unit of measurement for rulers and all numeric fields</td>
+</tr>
+<tr>
+<td><strong>Nudge distance (arrow keys)</strong></td>
+<td>how far one press of an arrow key moves an object</td>
+</tr>
+<tr>
+<td><strong>Horizontal duplicate distance</strong> / <strong>Vertical duplicate distance</strong></td>
+<td>offset when duplicating</td>
+</tr>
+</tbody>
+</table>
+<p>For more options, go to <strong>Tools &gt; Options … &gt; Document &gt; Page Size</strong> (<code>Ctrl+J</code>), including <strong>Apply size to current page only</strong>, <strong>Show page border</strong>, and <strong>Bleed:</strong>.</p>
+<p>In the multi-page view, you can also resize a page with the mouse (see below).</p>
+<p><a href="https://www.youtube.com/watch?v=snarzYb2rqY">Video: Managing multiple pages – Pages docker and multi-page view</a></p>
+<h2 id="docker-pages">Pages docker</h2>
+<p>The <strong>Pages</strong> docker (<strong>Window &gt; Dockers &gt; Pages</strong>) shows all pages as thumbnails.</p>
+<ul>
+<li><strong>Search</strong>: filters the pages by name.</li>
+<li><strong>Add Page</strong>: inserts an empty page after the current page.</li>
+<li><strong>Delete Page</strong>: deletes the current page.</li>
+<li><strong>Multi-Page View</strong>: turns the multi-page view on and off.</li>
+<li><strong>Multi-Page View Settings</strong> (gear icon): <strong>Layout:</strong> <strong>Grid</strong>, <strong>Horizontal</strong>, or <strong>Vertical</strong>, plus <strong>Columns:</strong> and <strong>Spacing:</strong>.</li>
+<li><strong>Options</strong>: all page commands as a menu.</li>
+<li>At the bottom, choose <strong>List View</strong> or <strong>Grid View</strong>, and use the slider to set the <strong>Thumbnail Size</strong>.</li>
+</ul>
+<p>Drag a thumbnail to another position to move the page; a blue line shows the insertion point. Double-click a thumbnail to display the page.</p>
+<p><img loading="lazy" alt="Pages docker in grid view with six thumbnails" src="../../hilfe/img/en/docker-pages.png" /></p>
+<h2 id="multi-page-view">Multi-page view</h2>
+<p><strong>View &gt; Multi-Page View</strong> shows all pages side by side; all of them remain editable. <strong>View &gt; Zoom to All Pages</strong> zooms so that all pages are visible.</p>
+<ul>
+<li>Click inside a page to make it the current page.</li>
+<li>Drag objects from one page to another.</li>
+<li>Click the name of a page to select the page; right-click it to show the page commands.</li>
+<li>When a page is selected, drag its handles to make it larger or smaller. Hold <code>Shift</code> to keep it centered.</li>
+</ul>
+<p>You set the arrangement in the <strong>Pages</strong> docker under the gear icon.</p>
+<h2 id="master-page">Master page</h2>
+<p>The master page contains everything that should appear on <strong>every</strong> page, such as a logo, header, background, or page border.</p>
+<ul>
+<li><strong>Arrange &gt; Move to Master Page</strong> moves the selected objects to the master page. They then appear on all pages.</li>
+<li><strong>Arrange &gt; Move to Current Page</strong> moves them back to the current page.</li>
+</ul>
+<p>When an object on the master page is selected, the status bar shows the suffix "(Master Page)". In the <a href="#docker-objects">Object Manager</a>, the master page is at the top.</p>
+<h2 id="layers">Layers</h2>
+<p>Each page contains objects in layers. In a new document, each page has the layer "Layer 1", and the master page has the layer "Master Layer 1". Files from other programs, such as CDR files, bring their own layers.</p>
+<p>You manage layers in the <a href="#docker-objects">Object Manager</a>:</p>
+<ul>
+<li><strong>Active layer</strong>: click the name of a layer to make it the active layer (bold). New objects go into this layer.</li>
+<li><strong>New layer</strong> creates a layer above the active one; <strong>New master layer (on all pages)</strong> creates a master page layer whose content appears on every page.</li>
+<li><strong>Rename</strong>: double-click the name. This works for objects too.</li>
+<li>The three icons on the right switch the layer between <strong>visible/hidden</strong>, <strong>printed/not printed</strong> and <strong>locked/editable</strong>. Objects on hidden or locked layers cannot be selected; non-printing layers are left out when printing and exporting.</li>
+<li><strong>Move layer up</strong> / <strong>Move layer down</strong> change the order of the layers.</li>
+<li><strong>Move selection to the active layer</strong> puts the selected objects into the active (or the clicked) layer.</li>
+<li><strong>Delete layer</strong> removes the layer together with its content. The last layer of a page remains.</li>
+</ul>
+<p>The same commands are available in the context menu (right-click) of the Object Manager.</p>
+<p>Within a layer, you arrange objects with <strong>Arrange &gt; Order</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Shortcut</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>To Front of Page</strong></td>
+<td><code>Ctrl+Home</code></td>
+</tr>
+<tr>
+<td><strong>To Back of Page</strong></td>
+<td><code>Ctrl+End</code></td>
+</tr>
+<tr>
+<td><strong>To Front of Layer</strong></td>
+<td><code>Shift+Page Up</code></td>
+</tr>
+<tr>
+<td><strong>To Back of Layer</strong></td>
+<td><code>Shift+Page Down</code></td>
+</tr>
+<tr>
+<td><strong>Forward One</strong></td>
+<td><code>Ctrl+Page Up</code></td>
+</tr>
+<tr>
+<td><strong>Back One</strong></td>
+<td><code>Ctrl+Page Down</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="docker-objects">Object Manager</h2>
+<p>The <strong>Object Manager</strong> (<strong>Window &gt; Dockers &gt; Object Manager</strong>) shows the structure of the document as a tree: the <strong>Master Page</strong> at the top, then the pages, the layers within each page, and the objects within the layers. The frontmost object is always at the top.</p>
+<ul>
+<li>The current page is shown in bold and expanded.</li>
+<li>Groups can be expanded ("Group of 3 Objects").</li>
+<li>Objects with a custom name appear under that name. You assign the name in the <a href="05-fuellung-kontur.html#docker-properties">Object Properties</a> docker.</li>
+<li>Hidden layers appear grayed out, the active layer in bold.</li>
+<li>The bar above the tree contains the commands for <a href="#layers">layers</a>.</li>
+</ul>
+<p>Click an entry to select the object; use <code>Ctrl</code>+click or <code>Shift</code>+click to select several. If the object is on another page, TANGENTA switches to that page. Conversely, the Object Manager always highlights whatever you select on the drawing area – useful for finding a hidden object.</p>
+<p><img loading="lazy" alt="Object Manager with master page, two pages, and an expanded group" src="../../hilfe/img/en/docker-objects.png" /></p>
+<h2 id="page-numbers">Page numbers</h2>
+<p><strong>Layout &gt; Insert page number</strong> adds automatically numbered page numbers:</p>
+<ul>
+<li><strong>On all pages</strong> places the page number at the bottom centre on the master layer "Page numbers". Each page shows its own number.</li>
+<li><strong>On the active layer</strong> places it on the current page only.</li>
+<li><strong>Page number as text field</strong> and <strong>Page count as text field</strong> insert a field at the cursor while you edit a text, for example "Page # of #".</li>
+</ul>
+<p>While you edit, a field appears as "#"; otherwise it shows the page number. Fields can be formatted like other text, and they are correct when printing, exporting and in the multi-page view.</p>
+<h2 id="guides">Guidelines</h2>
+<p>Guidelines are lines you use to align objects. They are neither printed nor exported.</p>
+<h3 id="creating-and-changing-guidelines">Creating and changing guidelines</h3>
+<ol>
+<li>Show the rulers (<strong>View &gt; Rulers</strong>).</li>
+<li>Drag a horizontal guideline from the top ruler or a vertical guideline from the left ruler onto the page.</li>
+</ol>
+<ul>
+<li><strong>Move</strong>: Click the guideline and drag it.</li>
+<li><strong>Delete</strong>: Drag it back into the ruler, or select it and press <code>Del</code>.</li>
+<li><strong>Rotate</strong>: Click the guideline twice. Rotation handles appear at the ends; you can move the center of rotation ⊙ freely, even off the line.</li>
+</ul>
+<p>When a guideline is selected, the property bar shows:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Anchor point x</strong> / <strong>Anchor point y</strong></td>
+<td>position of the guideline</td>
+</tr>
+<tr>
+<td><strong>Guideline angle (counterclockwise)</strong></td>
+<td>slanted guidelines</td>
+</tr>
+<tr>
+<td><strong>Make Horizontal</strong> / <strong>Make Vertical</strong></td>
+<td>sets the angle to 0° or 90°</td>
+</tr>
+<tr>
+<td><strong>Guideline on All Pages</strong> / <strong>Guideline on This Page Only</strong></td>
+<td>whether the guideline applies to all pages (default) or only to the current one</td>
+</tr>
+</tbody>
+</table>
+<h3 id="showing-and-snapping">Showing and snapping</h3>
+<ul>
+<li><strong>View &gt; Guidelines</strong> shows and hides the guidelines.</li>
+<li><strong>View &gt; Snap To &gt; Guidelines</strong> makes objects snap to guidelines when you move them.</li>
+<li><strong>View &gt; Snap To &gt; Dynamic Guides</strong> (<code>Alt+Shift+D</code>) shows temporary guidelines derived from the points of other objects while you draw and move.</li>
+<li><strong>View &gt; Snap To &gt; Alignment Guides</strong> (<code>Alt+Shift+A</code>) shows lines as soon as the edges or centers of two objects line up.</li>
+</ul>
+<h3 id="entering-guidelines-precisely">Entering guidelines precisely</h3>
+<p>Under <strong>Tools &gt; Options … &gt; Document &gt; Guidelines</strong>, you create guidelines with numbers:</p>
+<ul>
+<li><strong>Horizontal</strong> and <strong>Vertical</strong>: enter a position and click <strong>Add</strong>; <strong>Move</strong> or <strong>Delete</strong> selected entries, or <strong>Delete All</strong>. <strong>On This Page Only</strong> restricts a new guideline to the current page.</li>
+<li><strong>Guidelines</strong>: slanted guidelines with a point and an <strong>Angle:</strong>.</li>
+<li><strong>Presets</strong>: ready-made sets such as <strong>One-centimeter margins</strong>, <strong>Bleed area</strong>, <strong>Page borders</strong>, <strong>Printable area</strong>, <strong>Three-column newsletter</strong>, or <strong>Basic grid</strong>. Under <strong>User-defined presets</strong>, you set <strong>Margins:</strong>, <strong>Columns:</strong>, <strong>Gutter width:</strong>, and grid yourself. <strong>Apply Preset</strong> creates the guidelines.</li>
+</ul>
+<p>On the top-level <strong>Guidelines</strong> page, you set <strong>Show guidelines</strong>, <strong>Snap to guidelines</strong>, and the colors.</p>
+<p><a href="https://www.youtube.com/watch?v=mnA88k2pVYM">Video: Designing a book cover with a drop shape – Smart Fill and guidelines</a></p>
+<h2 id="grid">Grid</h2>
+<p>The document grid is a regular grid over the page.</p>
+<ul>
+<li><strong>View &gt; Grid</strong> shows and hides it.</li>
+<li><strong>View &gt; Snap To &gt; Grid</strong> (<code>Ctrl+Y</code>) makes objects snap to the grid.</li>
+</ul>
+<p>Settings under <strong>Tools &gt; Options … &gt; Document &gt; Grid</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Specify:</strong></td>
+<td><strong>Grid lines per millimeter</strong> or <strong>Spacing in millimeters</strong></td>
+</tr>
+<tr>
+<td><strong>Horizontal:</strong> / <strong>Vertical:</strong></td>
+<td>density or spacing in both directions</td>
+</tr>
+<tr>
+<td><strong>Snap to grid</strong>, <strong>Show grid</strong></td>
+<td>same as in the <strong>View</strong> menu</td>
+</tr>
+<tr>
+<td><strong>As lines</strong> / <strong>As dots</strong></td>
+<td>how the grid is displayed</td>
+</tr>
+</tbody>
+</table>
+<p>On the same page, you set the <a href="06-text.html#baseline-grid">Baseline grid</a> for paragraph text and the <strong>Pixel grid</strong>. The pixel grid only appears at 800% magnification or more; <strong>Snap to pixels</strong> makes objects snap to whole pixels.</p>
+<h2 id="rulers">Rulers</h2>
+<p><strong>View &gt; Rulers</strong> shows and hides the rulers at the top and left. They show measurements in the document's unit and the mouse position.</p>
+<ul>
+<li><strong>Move the origin</strong>: Drag from the corner between the two rulers onto the drawing area. The origin is then placed there.</li>
+<li><strong>Ruler options</strong>: Double-click the corner between the rulers.</li>
+<li><strong>Change the unit</strong>: With nothing selected, choose the unit in the property bar under <strong>Units:</strong>. You can also type a different unit into numeric fields, such as <code>10 pt</code> or <code>3 cm</code>; TANGENTA converts it.</li>
+</ul>
+<p>Under <strong>Tools &gt; Options … &gt; Document &gt; Rulers</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Nudge distance:</strong></td>
+<td>movement per press of an arrow key</td>
+</tr>
+<tr>
+<td><strong>Super nudge (Shift): ×</strong> / <strong>Micro nudge (Ctrl): ÷</strong></td>
+<td>factor for arrow keys with <code>Shift</code> or <code>Ctrl</code></td>
+</tr>
+<tr>
+<td><strong>Units</strong> – <strong>Horizontal:</strong> / <strong>Vertical:</strong></td>
+<td>units of measurement for the rulers</td>
+</tr>
+<tr>
+<td><strong>Origin</strong> – <strong>Horizontal:</strong> / <strong>Vertical:</strong></td>
+<td>position of the origin</td>
+</tr>
+<tr>
+<td><strong>Tick divisions per unit:</strong></td>
+<td>tick marks on the rulers</td>
+</tr>
+<tr>
+<td><strong>Show rulers</strong></td>
+<td>same as <strong>View &gt; Rulers</strong></td>
+</tr>
+<tr>
+<td><strong>Drawing scale</strong> – <strong>1 mm on the page equals (mm):</strong></td>
+<td>for scale drawings: at 100, the rulers and status bar show real-world dimensions for 1:100</td>
+</tr>
+</tbody>
+</table>
+<p>When you edit paragraph text, you set tabs in the top ruler; see <a href="06-text.html">Text</a>.</p>
+  </article>
+</main>
+<footer class="footer">
+  <div class="footer-cols">
+    <div>
+      <a class="brand" href="../../en/index.html"><img src="../../img/tangenta.svg" alt="" width="28" height="28"><span>TANGENTA</span></a>
+      <p>Free vector graphics for Windows, macOS and Linux.</p>
+    </div>
+    <div><h4>Program</h4><a href="../../en/features.html">Features</a><a href="../../en/tutorials.html">Tutorials</a><a href="../../en/ai.html">AI assistant</a><a href="../../en/help/00-index.html">Help</a><a href="../../en/download.html">Download</a></div>
+    <div><h4>Project</h4><a href="https://github.com/roli8200/tangenta">GitHub</a><a href="https://www.youtube.com/channel/UCaCO4A6aae508OXRuN7OF1g">YouTube</a><a href="https://github.com/roli8200/tangenta/blob/main/BUILD.md">Build it yourself</a><a href="https://github.com/roli8200/tangenta/issues">Report a bug</a></div>
+    <div><h4>Publisher</h4><a href="https://intersoft-networks.ch">Intersoft Networks</a><a href="https://github.com/roli8200/tangenta/blob/main/LICENSE">Licence GPLv3</a></div>
+  </div>
+  <p class="fine">© 2026 Intersoft Networks · TANGENTA is free software under the GPLv3. Photos in the image search: Wikimedia Commons, licences shown on each tile.</p>
+</footer>
+
+</body>
+</html>

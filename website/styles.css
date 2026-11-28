@@ -277,3 +277,25 @@ blockquote { margin: 14px 0 0; padding: 14px 18px; border-left: 3px solid var(--
   .cols4 { grid-template-columns: 1fr; }
   .table td:first-child { white-space: normal; }
 }
+
+/* Benutzerhilfe */
+.help { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 40px; max-width: var(--max); margin: 0 auto; padding: 48px 16px 80px; }
+.help-toc { position: sticky; top: 84px; align-self: start; max-height: calc(100vh - 100px); overflow: auto; font-size: 15px; }
+.help-toc h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin: 0 0 10px; }
+.help-toc ol { list-style: none; margin: 0; padding: 0; }
+.help-toc li a { display: block; padding: 5px 10px; border-radius: 8px; color: inherit; text-decoration: none; }
+.help-toc li a:hover { background: rgba(127, 127, 127, .12); }
+.help-toc li.current a { background: rgba(255, 140, 66, .16); font-weight: 600; }
+.help-body { min-width: 0; font-size: 17px; line-height: 1.65; }
+.help-body h1 { font-size: 38px; line-height: 1.15; margin: 0 0 18px; }
+.help-body h2 { font-size: 26px; margin: 42px 0 12px; scroll-margin-top: 84px; }
+.help-body h3 { font-size: 20px; margin: 28px 0 8px; scroll-margin-top: 84px; }
+.help-body table { border-collapse: collapse; width: 100%; margin: 12px 0 18px; font-size: 15px; display: block; overflow-x: auto; }
+.help-body th, .help-body td { text-align: left; padding: 7px 10px; border-bottom: 1px solid rgba(127, 127, 127, .25); vertical-align: top; }
+.help-body code { font-size: .9em; padding: 1px 5px; border-radius: 4px; background: rgba(127, 127, 127, .14); }
+.help-body blockquote { margin: 16px 0; padding: 10px 16px; border-left: 4px solid #ff8c42; background: rgba(255, 140, 66, .08); border-radius: 0 8px 8px 0; }
+.help-body img { border-radius: 8px; margin: 12px 0; }
+@media (max-width: 900px) {
+  .help { grid-template-columns: 1fr; gap: 20px; padding-top: 28px; }
+  .help-toc { position: static; max-height: none; }
+}

@@ -1,4 +1,5 @@
 #include "ShapingDocker.h"
+#include "Options.h"
 
 #include "Canvas.h"
 #include "PickTool.h"
@@ -44,6 +45,12 @@ ShapingDocker::ShapingDocker(Editor& editor, Canvas& canvas, QWidget* parent)
     m_keepTarget = new QCheckBox(tr("Originalzielobjekt beibehalten"), this);
     layout->addWidget(m_keepSource);
     layout->addWidget(m_keepTarget);
+    auto* thick = new QCheckBox(tr("Dicke offene Linien als Fläche (ab 0,5 mm Konturbreite)"), this);
+    thick->setObjectName(QStringLiteral("thickLines"));
+    thick->setToolTip(tr("Offene Linien schneiden mit ihrer sichtbaren Kontur statt nur mit der Mittellinie"));
+    thick->setChecked(Options::instance().flag(QStringLiteral("ws/shaping/thickLines")));
+    connect(thick, &QCheckBox::toggled, this, [](bool on) { Options::instance().set(QStringLiteral("ws/shaping/thickLines"), on); });
+    layout->addWidget(thick);
     m_apply = new QPushButton(this);
     auto* row = new QHBoxLayout;
     row->addStretch(1);

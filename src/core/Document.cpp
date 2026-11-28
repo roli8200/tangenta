@@ -1,10 +1,13 @@
 #include "Document.h"
 
+#include <functional>
+
 #include "BaselineGrid.h"
 
 #include "CloneObject.h"
 
 #include "Serialization.h"
+#include "StyleSheet.h"
 #include "TextObject.h"
 #include "ConnectorObject.h"
 
@@ -221,6 +224,24 @@ void Document::setClean()
         emit modifiedChanged(false);
 }
 
+StyleSheet Document::styles() const
+{
+    return StyleSheet::fromJson(masterPage().options().value(QStringLiteral("styles")).toObject());
+}
+
+QList<const DrawObject*> Document::allObjects() const
+{
+    QList<const DrawObject*> out;
+    std::function<void(const Node&)> walk = [&](const Node& n) {
+        if (const auto* o = dynamic_cast<const DrawObject*>(&n))
+            out << o;
+        for (int i = 0; i < n.childCount(); ++i)
+            walk(*n.child(i));
+    };
+    walk(*m_root);
+    return out;
+}
+
 void Document::updateTextFlow()
 {
     std::vector<const TextObject*> texts;
@@ -268,6 +289,36 @@ void Document::updateTextFlow()
             }
         }
         t->setBaselineGridLines(local);
+    }
+    // Textumfluss: Mengentext fliesst um Objekte mit Umfluss auf derselben Seite (Masterseite: auf allen)
+    struct Obstacle {
+        NodeId id;
+        const Page* page;
+        QPainterPath area;
+    };
+    std::vector<Obstacle> obstacles;
+    for (const auto& [id, node] : m_nodes) {
+        if (const auto* o = dynamic_cast<const DrawObject*>(node); o && o->textWrap() != DrawObject::TextWrap::None) {
+            const QPainterPath area = o->textWrapArea();
+            if (!area.isEmpty())
+                obstacles.push_back(Obstacle{id, pageOf(id), area});
+        }
+    }
+    for (const TextObject* t : texts) {
+        QPainterPath local;
+        if (t->kind() == TextObject::Kind::Paragraph && !obstacles.empty() && t->transform().isInvertible()) {
+            const Page* page = pageOf(t->id());
+            const QTransform inverse = t->transform().inverted();
+            const QRectF frame(QPointF(0, 0), t->frameSize());
+            for (const Obstacle& o : obstacles) {
+                if (o.id == t->id() || (o.page != page && o.page != master))
+                    continue;
+                const QPainterPath mapped = inverse.map(o.area);
+                if (mapped.boundingRect().intersects(frame))
+                    local = local.united(mapped);
+            }
+        }
+        t->setWrapObstacles(local);
     }
     TextObject::linkChains(std::move(texts));
     // Verbindungslinien folgen ihren Objekten

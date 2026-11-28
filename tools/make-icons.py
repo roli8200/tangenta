@@ -337,6 +337,11 @@ ICONS = {
                     f'<path d="M12 12L19.5 12V4.5H12z" fill="#ffffff"/><path d="M12 12V4.5H4.5z" fill="#c9daf0"/>'
                     f'<path d="M12 12L4.5 4.5V12z" fill="#8fb3e0"/><path d="M12 12H4.5v7.5z" fill="#5a8fd1"/>'
                     f'<rect x="4.5" y="4.5" width="15" height="15" fill="none" {S}/>',
+    # Randabfallend: innen hell, zu allen vier Rändern hin dunkler
+    'fill-edge': f'<rect x="4.5" y="4.5" width="15" height="15" fill="#575757" {S}/>'
+                 '<rect x="6" y="6" width="12" height="12" rx="1.5" fill="#8a8a8a"/>'
+                 '<rect x="7.5" y="7.5" width="9" height="9" rx="1.5" fill="#bdbdbd"/>'
+                 '<rect x="9" y="9" width="6" height="6" rx="1" fill="#ffffff"/>',
     # --- Seitennavigation -------------------------------------------------------------------
     'page-insert': f'<path d="M4.5 2.5h8l3 3v15h-11z" fill="url(#paper)" {S}/>'
                    f'<circle cx="17" cy="17" r="4.8" fill="#3fae49" stroke="#1e6e26" stroke-width="0.8"/>'

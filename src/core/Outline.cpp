@@ -1,4 +1,7 @@
 #include "Outline.h"
+#include <vector>
+#include <QPolygonF>
+#include <QLineF>
 
 #include <QCoreApplication>
 #include <QPainterPathStroker>
@@ -130,6 +133,138 @@ QPainterPath arrowShape(int index)
     }
     default: return {};
     }
+}
+
+double profileAt(const QList<QPointF>& profile, double t)
+{
+    if (profile.isEmpty())
+        return 1.0;
+    if (t <= profile.first().x())
+        return profile.first().y();
+    if (t >= profile.last().x())
+        return profile.last().y();
+    for (int i = 1; i < profile.size(); ++i) {
+        const QPointF a = profile[i - 1], b = profile[i];
+        if (t <= b.x()) {
+            const double span = b.x() - a.x();
+            const double u = span > 1e-9 ? (t - a.x()) / span : 1.0;
+            const double smooth = u * u * (3.0 - 2.0 * u); // weich ohne Knick an den Punkten
+            return a.y() + (b.y() - a.y()) * smooth;
+        }
+    }
+    return profile.last().y();
+}
+
+QPainterPath variableStroke(const QPainterPath& line, const QList<QPointF>& profileIn, double width, bool roundCaps)
+{
+    QList<QPointF> profile = profileIn;
+    std::sort(profile.begin(), profile.end(), [](const QPointF& a, const QPointF& b) { return a.x() < b.x(); });
+    QPainterPath out;
+    out.setFillRule(Qt::WindingFill);
+    const double step = std::max(0.25, width / 6.0);
+    for (const QPolygonF& raw : line.toSubpathPolygons()) {
+        // Gleichmässig fein unterteilen
+        QPolygonF poly;
+        for (int i = 0; i < raw.size(); ++i) {
+            if (i == 0) {
+                poly << raw[0];
+                continue;
+            }
+            const QLineF seg(raw[i - 1], raw[i]);
+            const int n = std::max(1, int(std::ceil(seg.length() / step)));
+            for (int k = 1; k <= n; ++k)
+                poly << seg.pointAt(double(k) / n);
+        }
+        if (poly.size() < 2)
+            continue;
+        const bool closed = poly.size() > 2 && QLineF(poly.first(), poly.last()).length() < 1e-6;
+        std::vector<double> len{0.0};
+        for (int i = 1; i < poly.size(); ++i)
+            len.push_back(len.back() + QLineF(poly[i - 1], poly[i]).length());
+        const double total = len.back();
+        if (total <= 1e-9)
+            continue;
+        QPolygonF left, right;
+        const int n = poly.size();
+        for (int i = 0; i < n; ++i) {
+            // Richtung aus den Nachbarn (bei geschlossenen über den Anfang hinweg)
+            QPointF prev = i > 0 ? poly[i - 1] : (closed ? poly[n - 2] : poly[i]);
+            QPointF next = i < n - 1 ? poly[i + 1] : (closed ? poly[1] : poly[i]);
+            QPointF d = next - prev;
+            const double l = std::hypot(d.x(), d.y());
+            if (l < 1e-12)
+                d = QPointF(1, 0);
+            else
+                d /= l;
+            const QPointF normal(-d.y(), d.x());
+            const double half = width * profileAt(profile, len[std::size_t(i)] / total) / 2.0;
+            left << poly[i] + normal * half;
+            right << poly[i] - normal * half;
+        }
+        if (closed) {
+            // Zwei Ringe mit entgegengesetztem Umlauf: dazwischen die Kontur
+            out.addPolygon(left);
+            out.closeSubpath();
+            QPolygonF inner(right.rbegin(), right.rend());
+            out.addPolygon(inner);
+            out.closeSubpath();
+            continue;
+        }
+        QPolygonF band = left;
+        for (int i = right.size() - 1; i >= 0; --i)
+            band << right[i];
+        band << band.first();
+        out.addPolygon(band);
+        out.closeSubpath();
+        if (roundCaps) {
+            const double r0 = width * profileAt(profile, 0.0) / 2.0, r1 = width * profileAt(profile, 1.0) / 2.0;
+            if (r0 > 0)
+                out.addEllipse(poly.first(), r0, r0);
+            if (r1 > 0)
+                out.addEllipse(poly.last(), r1, r1);
+        }
+    }
+    return out;
+}
+
+int widthPresetCount()
+{
+    return 7;
+}
+
+QString widthPresetName(int index)
+{
+    switch (index) {
+    case 0: return QCoreApplication::translate("vek::outline", "Gleichmässig");
+    case 1: return QCoreApplication::translate("vek::outline", "Spitz an beiden Enden");
+    case 2: return QCoreApplication::translate("vek::outline", "Spitz am Ende");
+    case 3: return QCoreApplication::translate("vek::outline", "Spitz am Anfang");
+    case 4: return QCoreApplication::translate("vek::outline", "Bauchig");
+    case 5: return QCoreApplication::translate("vek::outline", "Eingeschnürt");
+    case 6: return QCoreApplication::translate("vek::outline", "Pinselstrich");
+    }
+    return {};
+}
+
+QList<QPointF> widthPreset(int index)
+{
+    switch (index) {
+    case 1: return {QPointF(0, 0), QPointF(0.5, 1.5), QPointF(1, 0)};
+    case 2: return {QPointF(0, 1), QPointF(1, 0)};
+    case 3: return {QPointF(0, 0), QPointF(1, 1)};
+    case 4: return {QPointF(0, 0.4), QPointF(0.5, 2.0), QPointF(1, 0.4)};
+    case 5: return {QPointF(0, 1.4), QPointF(0.5, 0.3), QPointF(1, 1.4)};
+    case 6: return {QPointF(0, 0.1), QPointF(0.15, 1.6), QPointF(0.6, 1.0), QPointF(1, 0.05)};
+    }
+    return {};
+}
+
+int widthPresetIndex(const QList<QPointF>& profile)
+{
+    for (int i = 0; i < widthPresetCount(); ++i)
+        if (widthPreset(i) == profile)
+            return i;
+    return -1;
 }
 
 double arrowUnit(const Style& style)

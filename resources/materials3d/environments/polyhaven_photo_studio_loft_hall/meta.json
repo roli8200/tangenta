@@ -1,0 +1,12 @@
+{
+ "id": "polyhaven:photo_studio_loft_hall",
+ "names": {
+  "de": "Loft-Studio",
+  "en": "Photo Studio Loft Hall"
+ },
+ "category": "studio",
+ "source": "Poly Haven",
+ "license": "CC0",
+ "url": "https://polyhaven.com/a/photo_studio_loft_hall",
+ "kind": "environment"
+}

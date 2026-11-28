@@ -736,41 +736,56 @@ QPainterPath sweepArea(const QPainterPath& area, const QPointF& offset, double f
 {
     if (area.isEmpty())
         return area;
-    const QPainterPath both = area.united(area.translated(offset));
     if (std::hypot(offset.x(), offset.y()) < 1e-9)
-        return both.simplified();
-    // Kurven fein in Strecken zerlegen: Qt zerlegt in Einheiten von etwa einem halben Punkt,
-    // darum vergrössert zerlegen und zurückrechnen
+        return area.simplified();
+    // Kurven fein in Strecken zerlegen und vergrössert rechnen: Qt zerlegt in Einheiten von etwa
+    // einem halben Punkt, und seine Mengenoperationen runden in kleinen Einheiten zu grob
     const double k = 1.0 / std::max(1e-4, flatness);
     const QTransform up = QTransform::fromScale(k, k), down = QTransform::fromScale(1.0 / k, 1.0 / k);
-    QList<QPolygonF> polys = up.map(area).toSubpathPolygons();
+    const QPointF v = offset * k;
+    QPainterPath base = up.map(area).simplified();
+    QList<QPolygonF> polys = base.toSubpathPolygons();
     for (QPolygonF& poly : polys)
-        poly = down.map(poly);
-    // Jede Kante überstreicht ein Parallelogramm; vereinigt paarweise (wie ein Turnier), damit
-    // die Pfade der Mengenoperationen klein bleiben
-    QList<QPainterPath> parts;
-    for (const QPolygonF& poly : std::as_const(polys)) {
-        for (int i = 0; i < poly.size(); ++i) {
-            const QPointF a = poly[i], b = poly[(i + 1) % poly.size()];
-            const QPointF e = b - a;
-            if (std::abs(e.x() * offset.y() - e.y() * offset.x()) < 1e-12)
-                continue;
-            QPainterPath q;
-            q.addPolygon(QPolygonF{a, b, b + offset, a + offset});
-            q.closeSubpath();
-            parts << q;
+        if (poly.size() > 1 && poly.first() == poly.last())
+            poly.removeLast();
+    // Minkowski-Summe mit der Strecke 0..v als Faltungskontur (Guibas): Fläche jeweils links der
+    // Kanten (Aussenkontur positiv, Löcher negativ umlaufen). Kanten, deren Aussenseite in
+    // Richtung v zeigt, wandern um v mit; wechselt das an einer Ecke, verbindet eine Strecke der
+    // Länge v die beiden. Gefüllt ist, was die Kontur mindestens einmal umläuft. Früher: je Kante
+    // ein Parallelogramm, alle vereinigt; bei tiefen Schatten verlor Qt dabei ganze Bänder.
+    QPainterPath conv;
+    conv.setFillRule(Qt::WindingFill);
+    for (int i = 0; i < polys.size(); ++i) {
+        QPolygonF poly = polys[i];
+        if (poly.size() < 3)
+            continue;
+        int depth = 0; // in wie vielen anderen Teilpfaden liegt dieser: gerade = Aussenkontur
+        for (int j = 0; j < polys.size(); ++j)
+            if (j != i && polys[j].containsPoint(poly.first(), Qt::OddEvenFill))
+                ++depth;
+        if ((signedArea(poly) > 0) != (depth % 2 == 0))
+            std::reverse(poly.begin(), poly.end());
+        const int n = int(poly.size());
+        auto front = [&](int e) {
+            const QPointF d = poly[(e + 1) % n] - poly[e];
+            return d.y() * v.x() - d.x() * v.y() > 0.0; // Aussennormale (d.y, -d.x) zeigt nach v
+        };
+        QPolygonF out;
+        out.reserve(2 * n + 2);
+        for (int e = 0; e < n; ++e) {
+            const QPointF shift = front(e) ? v : QPointF();
+            const QPointF a = poly[e] + shift, b = poly[(e + 1) % n] + shift;
+            if (out.isEmpty() || out.last() != a)
+                out << a;
+            out << b;
+            const QPointF nextShift = front((e + 1) % n) ? v : QPointF();
+            if (nextShift != shift)
+                out << poly[(e + 1) % n] + nextShift;
         }
+        conv.addPolygon(out);
+        conv.closeSubpath();
     }
-    parts << both;
-    while (parts.size() > 1) {
-        QList<QPainterPath> next;
-        for (int i = 0; i + 1 < parts.size(); i += 2)
-            next << parts[i].united(parts[i + 1]);
-        if (parts.size() % 2)
-            next << parts.last();
-        parts = next;
-    }
-    return parts.first().simplified();
+    return down.map(conv.simplified());
 }
 
 QPainterPath blockShadowPath(const QPainterPath& area, const BlockShadow& s)

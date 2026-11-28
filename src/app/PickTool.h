@@ -65,7 +65,7 @@ public:
 
     // Mit der rechten Maustaste ziehen: beim Loslassen fragt ein Menü, was
     // passieren soll (target = Objekt unter der Maus, 0 = keines; move = Verschiebung)
-    enum class DropAction { Move, Copy, CopyFill, CopyOutline, CopyAll, SuperClipInside };
+    enum class DropAction { Move, Copy, CopyFill, CopyOutline, CopyAll, SuperClipInside, CopyText };
     void rightDrop(DropAction action, NodeId target, const QTransform& move);
 
 private:
@@ -112,6 +112,9 @@ private:
     // Kopie beim Ziehen: Rechtsklick während des Ziehens (Original bleibt), Leertaste-Stempel
     bool m_leaveCopy = false;
     QList<QTransform> m_stamps;
+    // Beim Ziehen W bzw. R gedrückt: beim Loslassen in den Rahmen unter der Maus (hinzufügen/ersetzen)
+    enum class ClipDrop { None, Add, Replace };
+    ClipDrop m_clipDrop = ClipDrop::None;
     bool transforming() const { return m_drag == Drag::Move || m_drag == Drag::Handle; }
     QString dragLabel() const;
     // Vom Benutzer verschobener Drehpunkt; sonst Mitte der Auswahl

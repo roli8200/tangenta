@@ -1,0 +1,13 @@
+{
+ "id": "ambientcg:Marble016",
+ "names": {
+  "de": "Marmor Nero",
+  "en": "Black marble"
+ },
+ "category": "stone",
+ "source": "ambientCG",
+ "license": "CC0",
+ "url": "https://ambientcg.com/a/Marble016",
+ "size_mm": 1000,
+ "kind": "material"
+}

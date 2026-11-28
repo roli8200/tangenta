@@ -1,0 +1,13 @@
+{
+ "id": "ambientcg:WoodFloor051",
+ "names": {
+  "de": "Parkett",
+  "en": "Parquet"
+ },
+ "category": "floor",
+ "source": "ambientCG",
+ "license": "CC0",
+ "url": "https://ambientcg.com/a/WoodFloor051",
+ "size_mm": 1800,
+ "kind": "material"
+}

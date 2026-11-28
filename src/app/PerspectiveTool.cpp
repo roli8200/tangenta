@@ -19,20 +19,19 @@ void PerspectiveTool::activate()
     m_target = 0;
     m_drag = -1;
     Editor& ed = m_canvas.editor();
-    QList<const DrawObject*> objects = ed.selectedObjects();
-    if (objects.size() != 1)
+    const QList<const DrawObject*> objects = ed.selectedObjects();
+    if (objects.size() != 1 || ed.isLocked(objects.first()->id()))
         return;
-    if (!node_cast<CurveObject>(objects.first())) {
-        ed.convertSelectionToCurves();
-        objects = ed.selectedObjects();
-    }
-    const auto* curve = objects.isEmpty() ? nullptr : node_cast<CurveObject>(objects.first());
-    if (!curve)
+    // Erst beim ersten Ziehen an einer Ecke in Kurven umwandeln (moveCorner): nur das Werkzeug wählen soll
+    // aus einem Rechteck keine Kurve machen
+    const DrawObject* o = objects.first();
+    const QPainterPath path = o->path();
+    if (path.isEmpty())
         return;
-    m_target = curve->id();
+    m_target = o->id();
     // Knoten in Seitenkoordinaten (die Kurve trägt ihre Transformation)
-    m_original = CurveObject::fromPath(curve->path())->subPaths();
-    m_box = curve->path().boundingRect();
+    m_original = CurveObject::fromPath(path)->subPaths();
+    m_box = path.boundingRect();
     m_quad = QPolygonF({m_box.topLeft(), m_box.topRight(), m_box.bottomRight(), m_box.bottomLeft()});
     m_canvas.setCursor(Qt::CrossCursor);
     m_canvas.update();
@@ -66,10 +65,26 @@ void PerspectiveTool::moveCorner(int corner, const QPointF& doc)
         return;
     m_quad[corner] = doc;
     const QList<SubPath> paths = mapped(m_quad);
-    m_canvas.editor().modifyCurve(m_target, [&paths](CurveObject& c) {
+    Editor& ed = m_canvas.editor();
+    const std::size_t mark = ed.document().undoMark();
+    if (!ed.document().findAs<CurveObject>(m_target)) {
+        ed.setSelection({m_target});
+        ed.convertSelectionToCurves();
+        const QList<const DrawObject*> sel = ed.selectedObjects();
+        const auto* curve = sel.size() == 1 ? node_cast<CurveObject>(sel.first()) : nullptr;
+        if (!curve) {
+            m_target = 0;
+            m_canvas.update();
+            return;
+        }
+        m_target = curve->id();
+    }
+    ed.modifyCurve(m_target, [&paths](CurveObject& c) {
         c.setTransform(QTransform());
         c.setSubPaths(paths);
     }, QObject::tr("Perspektive"));
+    // Umwandeln und Verzerren: ein Rückgängig-Schritt
+    ed.document().mergeUndo(mark, QObject::tr("Perspektive"));
     m_canvas.update();
 }
 

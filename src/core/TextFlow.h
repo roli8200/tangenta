@@ -49,7 +49,15 @@ struct TextGlyph {
 // Ein- und Ausgaben in mm, jeweils lokal zum Rahmen (0,0 = links oben).
 class TextFlow {
 public:
-    TextFlow(const QTextDocument& doc, const QList<QSizeF>& frames, bool wrap, const QList<QList<double>>& grids = {});
+    // Spalten und Textumfluss je Rahmen (mm, lokal zum Rahmen)
+    struct FrameOptions {
+        int columns = 1;
+        double gutter = 5.0;      // Abstand zwischen den Spalten
+        QPainterPath obstacles;   // Flächen, um die der Text fliesst (schon mit Abstand)
+        friend bool operator==(const FrameOptions&, const FrameOptions&) = default;
+    };
+    TextFlow(const QTextDocument& doc, const QList<QSizeF>& frames, bool wrap, const QList<QList<double>>& grids = {},
+             const QList<FrameOptions>& options = {});
     ~TextFlow();
     TextFlow(const TextFlow&) = delete;
     TextFlow& operator=(const TextFlow&) = delete;
@@ -88,7 +96,19 @@ private:
         int block;
         int index; // Zeile im Block
         int frame; // -1 = Überlauf
+        int region = -1; // Spalte (Index in m_regions)
     };
+    // Fliessbereich: eine Spalte eines Rahmens (Layout-Einheiten)
+    struct Region {
+        int frame;
+        double x;
+        double width;
+        double height;
+    };
+    std::vector<Region> m_regions;
+    std::vector<QPainterPath> m_obstacles; // je Rahmen, Layout-Einheiten
+    // Freie Strecke [x, x + w) in einem Bereich für eine Zeile von top bis bottom; leer = keine
+    std::optional<std::pair<double, double>> freeSpan(const Region& r, double top, double bottom, double minimum) const;
     int lineOf(int position) const;
     int verticalMove(int position, int delta) const;
 

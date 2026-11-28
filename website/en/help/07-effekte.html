@@ -1,0 +1,715 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Effects – User guide – TANGENTA</title>
+  <meta name="description" content="User guide: Effects">
+  <link rel="canonical" href="https://tangenta.ch/en/help/07-effekte.html">
+  <link rel="icon" href="../../img/favicon.png">
+  <link rel="stylesheet" href="../../styles.css?v=3e65514c00">
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="../../en/index.html"><img src="../../img/tangenta.svg" alt="" width="32" height="32"><span>TANGENTA</span></a>
+  <nav class="links"><a href="../../en/features.html">Features</a><a href="../../en/tutorials.html">Tutorials</a><a href="../../en/ai.html">AI assistant</a><a href="../../en/help/00-index.html" aria-current="page">Help</a><a href="../../en/download.html">Download</a><a href="https://github.com/roli8200/tangenta">GitHub</a></nav>
+  <details class="lang"><summary aria-label="Language">EN</summary><div class="lang-menu"><a href="../../help.html" hreflang="de" lang="de"><b>DE</b> Deutsch</a><a href="../../en/help.html" hreflang="en" lang="en" aria-current="true"><b>EN</b> English</a><a href="../../fr/help.html" hreflang="fr" lang="fr"><b>FR</b> Français</a><a href="../../it/help.html" hreflang="it" lang="it"><b>IT</b> Italiano</a></div></details>
+  <a class="btn btn-primary btn-small" href="../../en/download.html">Download</a>
+  <details class="menu"><summary aria-label="Menu"><span></span><span></span><span></span></summary><div class="menu-panel"><a href="../../en/features.html">Features</a><a href="../../en/tutorials.html">Tutorials</a><a href="../../en/ai.html">AI assistant</a><a href="../../en/help/00-index.html" aria-current="page">Help</a><a href="../../en/download.html">Download</a><a href="https://github.com/roli8200/tangenta">GitHub</a></div></details>
+</header>
+
+<main class="help">
+  <aside class="help-toc"><h2>Contents</h2><ol><li><a href="00-index.html">TANGENTA Help</a></li><li><a href="01-erste-schritte.html">Getting Started</a></li><li><a href="02-oberflaeche.html">The User Interface</a></li><li><a href="03-werkzeuge.html">Tools</a></li><li><a href="04-objekte.html">Editing Objects</a></li><li><a href="05-fuellung-kontur.html">Fill and Outline</a></li><li><a href="06-text.html">Text</a></li><li class="current"><a href="07-effekte.html" aria-current="page">Effects</a></li><li><a href="08-bitmaps.html">Bitmaps</a></li><li><a href="09-ki.html">AI Assistant and AI accounts</a></li><li><a href="10-bildersuche.html">Image Search</a></li><li><a href="11-seiten-ebenen.html">Pages, Layers, and Guides</a></li><li><a href="12-dateien.html">Files, Import, Export, and Printing</a></li><li><a href="13-anpassen.html">Customizing</a></li><li><a href="14-skripte.html">JavaScript Scripts</a></li><li><a href="15-tastenkuerzel.html">Shortcuts</a></li><li><a href="16-fragen.html">Frequently Asked Questions</a></li></ol></aside>
+  <article class="help-body">
+<h1 id="effects">Effects</h1>
+<p>Effects change the appearance of objects without destroying the objects themselves: blends, contour lines, shadows, extrusions, envelopes, transparency, lenses, and more. Most effects remain adjustable until you break them apart or convert them. This chapter describes all effects, SuperClip, symbols and clones, and QR codes.</p>
+<h2 id="overview">Overview</h2>
+<p>You reach the effects through the <strong>Effects</strong> menu and through the flyout of the interactive tools in the toolbox (see <a href="03-werkzeuge.html#tool-effects">Tools</a>). The property bar shows the settings of each effect.</p>
+<table>
+<thead>
+<tr>
+<th>Effect</th>
+<th>Menu / tool</th>
+<th>Shortcut</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Blend</td>
+<td><strong>Effects &gt; Blend</strong></td>
+<td></td>
+</tr>
+<tr>
+<td>Blend along a path</td>
+<td><strong>Effects &gt; Blend along path …</strong></td>
+<td></td>
+</tr>
+<tr>
+<td>Contour</td>
+<td><strong>Effects &gt; Contour</strong></td>
+<td><code>Ctrl+F9</code></td>
+</tr>
+<tr>
+<td>Envelope</td>
+<td><strong>Effects &gt; Envelope</strong></td>
+<td><code>Ctrl+F7</code></td>
+</tr>
+<tr>
+<td>Extrusion</td>
+<td><strong>Effects &gt; Extrude</strong></td>
+<td></td>
+</tr>
+<tr>
+<td>Distort</td>
+<td><strong>Effects &gt; Distort</strong></td>
+<td></td>
+</tr>
+<tr>
+<td>Bevel</td>
+<td><strong>Effects &gt; Bevel …</strong></td>
+<td></td>
+</tr>
+<tr>
+<td>Lens</td>
+<td><strong>Effects &gt; Lens …</strong></td>
+<td><code>Alt+F3</code></td>
+</tr>
+<tr>
+<td>Perspective</td>
+<td><strong>Effects &gt; Add Perspective</strong></td>
+<td></td>
+</tr>
+<tr>
+<td>Transparency</td>
+<td><strong>Effects &gt; Transparency …</strong></td>
+<td></td>
+</tr>
+<tr>
+<td>Blur</td>
+<td><strong>Effects &gt; Blur …</strong></td>
+<td></td>
+</tr>
+<tr>
+<td>Drop shadow, inner shadow</td>
+<td><strong>Drop Shadow</strong> tool</td>
+<td></td>
+</tr>
+<tr>
+<td>Block shadow</td>
+<td><strong>Block Shadow</strong> tool</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>For all effects:</p>
+<ul>
+<li><strong>Effects &gt; Clear Effect</strong> removes the effects of the selected objects.</li>
+<li><strong>Effects &gt; Copy Effect &gt; Effects From …</strong> and <strong>Effects &gt; Clone Effect &gt; Effects From …</strong>: Select the target objects, choose the command, and click the object whose effects you want to apply.</li>
+<li><strong>Effects &gt; Clone Effect &gt; Linked to …</strong> applies the effects in the same way but keeps them linked: when you later change the effects of the source, the effects of the targets change too. <strong>Unlink</strong> ends this; the effects stay as they are.</li>
+<li><strong>Arrange &gt; Break Apart</strong> (<code>Ctrl+K</code>) breaks blends, contours, extrusions, and block shadows apart into individual, ordinary objects.</li>
+</ul>
+<h2 id="blend">Blend</h2>
+<p>A blend creates a series of intermediate steps between two objects that gradually transform shape and color from one into the other.</p>
+<ol>
+<li>Draw two objects, e.g. two stars in different colors.</li>
+<li>Choose <strong>Effects &gt; Blend</strong> (or the <strong>Blend</strong> tool).</li>
+<li>Drag from the first object to the second.</li>
+</ol>
+<p>When the blend is selected, the property bar shows:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Blend Steps</strong></td>
+<td>number of intermediate steps (1 to 999, default 20)</td>
+</tr>
+<tr>
+<td><strong>Blend Direction (Rotation)</strong></td>
+<td>additionally rotates the intermediate steps, in degrees</td>
+</tr>
+<tr>
+<td><strong>New path: attach the blend to a path</strong></td>
+<td>see below</td>
+</tr>
+<tr>
+<td><strong>Reverse order (end at the bottom)</strong></td>
+<td>moves the end object to the back</td>
+</tr>
+</tbody>
+</table>
+<p>If you then change one of the two end objects (shape, color, position), the blend follows.</p>
+<h3 id="blend-along-a-path">Blend along a path</h3>
+<ol>
+<li>Select the blend and a path (e.g. a curve or a circle) and choose <strong>Effects &gt; Blend along path …</strong>.</li>
+<li>If only the blend is selected, click the path after choosing the command.</li>
+</ol>
+<p>When the blend is attached to a path, the property bar adds:</p>
+<ul>
+<li><strong>Detach from path</strong></li>
+<li><strong>Blend along full path</strong>: distributes the steps along the entire length of the path.</li>
+<li><strong>Rotate all objects (along the path direction)</strong>: aligns each step with the direction of the path.</li>
+</ul>
+<p><a href="https://www.youtube.com/watch?v=AO6bjf3GnCc">Video: Coil spring from two circles: blend along a path</a></p>
+<h2 id="contour">Contour</h2>
+<p>The Contour effect creates evenly offset copies of the outline toward the inside or outside – like contour lines on a map.</p>
+<ol>
+<li>Choose <strong>Effects &gt; Contour</strong> (<code>Ctrl+F9</code>).</li>
+<li>Drag on the object: away from the center for outward, toward the center for inward. The length of the drag determines the offset.</li>
+</ol>
+<p>Settings in the property bar:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>To Center</strong>, <strong>Inside Contour</strong>, <strong>Outside Contour</strong></td>
+<td>direction; <strong>To Center</strong> fills the object up to the center</td>
+</tr>
+<tr>
+<td><strong>Contour steps</strong></td>
+<td>number of lines</td>
+</tr>
+<tr>
+<td><strong>Contour offset</strong></td>
+<td>distance between the lines</td>
+</tr>
+<tr>
+<td><strong>Fill color</strong>, <strong>Outline color</strong></td>
+<td>color of the last step; the steps in between transition from the object's color to it</td>
+</tr>
+<tr>
+<td><strong>Clear Contour</strong></td>
+<td>removes the effect</td>
+</tr>
+</tbody>
+</table>
+<p><a href="https://www.youtube.com/watch?v=iQoI5JG7NBE">Video: Designing a school flyer – radial gradient, blend, weld, SuperClip, contour</a></p>
+<h2 id="distort">Distort</h2>
+<p>The <strong>Distort</strong> tool (<strong>Effects &gt; Distort</strong>) deforms the outline of an object. Drag away from the object; the length of the drag determines the strength. The object becomes a curve in the process.</p>
+<p>Choose the type in the property bar:</p>
+<ul>
+<li><strong>Push and Pull</strong>: pulls the edges outward or inward (flower or star shapes).</li>
+<li><strong>Zipper</strong>: adds zigzags to the outline. <strong>Zipper frequency</strong> sets their number. In addition: <strong>Random</strong> (the amplitude varies), <strong>Smooth</strong> (waves instead of zigzags), and <strong>Local</strong> (the amplitude decreases from the center outward).</li>
+<li><strong>Twister</strong>: twists the outline in a spiral around the center.</li>
+</ul>
+<h2 id="drop-shadow-and-inner-shadow">Drop shadow and inner shadow</h2>
+<p>The <strong>Drop Shadow</strong> tool (in the flyout of the interactive tools) places a soft shadow beneath the object or inside the object.</p>
+<ol>
+<li>Choose the tool and drag on the object.
+   - Drag from the center: a flat shadow, offset in the direction of the drag.
+   - Drag from the bottom or top edge: a perspective shadow that looks as if cast on the ground.</li>
+<li>Drag the end handle to change the shadow. The small slider on the line sets the opacity.</li>
+</ol>
+<p>Settings in the property bar:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Presets</strong></td>
+<td>ready-made shadows, e.g. <strong>Flat Bottom Right</strong>, <strong>Glow (Center)</strong>, <strong>Perspective Top</strong>; for inner shadows <strong>Inner Edge</strong>, <strong>Inner Glow</strong>, <strong>Inner Top Left</strong>, etc.</td>
+</tr>
+<tr>
+<td><strong>Shadow Type</strong></td>
+<td><strong>Drop Shadow</strong> (beneath the object) or <strong>Inner Shadow</strong> (inside the object, along the inner edges)</td>
+</tr>
+<tr>
+<td><strong>Shadow angle</strong>, <strong>Shadow stretch</strong></td>
+<td>slant and length of a perspective shadow</td>
+</tr>
+<tr>
+<td><strong>Horizontal shadow offset</strong> / <strong>vertical</strong></td>
+<td>offset of a flat shadow</td>
+</tr>
+<tr>
+<td><strong>Shadow opacity</strong></td>
+<td>how opaque the shadow is</td>
+</tr>
+<tr>
+<td><strong>Shadow feathering</strong></td>
+<td>how softly the edge fades out</td>
+</tr>
+<tr>
+<td><strong>Shadow fade</strong></td>
+<td>a perspective shadow becomes lighter toward its end</td>
+</tr>
+<tr>
+<td><strong>Shadow color</strong></td>
+<td>color of the shadow</td>
+</tr>
+<tr>
+<td><strong>Shadow merge mode</strong></td>
+<td>new shadows multiply with the background</td>
+</tr>
+<tr>
+<td><strong>Clear Shadow</strong></td>
+<td>removes the shadow</td>
+</tr>
+</tbody>
+</table>
+<p><a href="https://www.youtube.com/watch?v=WC3aLc3fIvE">Video: Lettering with a floral pattern and inner shadow – SuperClip in text</a></p>
+<h2 id="block-shadow">Block shadow</h2>
+<p>The <strong>Block Shadow</strong> tool creates a solid vector shadow without a soft edge, like a block pushed into depth.</p>
+<ol>
+<li>Choose the tool and drag from the object in the direction you want. With <code>Ctrl</code>, the direction snaps in 15° steps.</li>
+<li>Drag the end handle to change direction and depth.</li>
+</ol>
+<p>In the property bar: <strong>Block shadow depth</strong>, <strong>Block shadow direction</strong>, <strong>Block shadow color</strong>, <strong>Expand block shadow</strong>, <strong>Simplify: omit the part under the object</strong>, <strong>Remove holes</strong>, <strong>Include the object's outline</strong>, <strong>Break Apart Block Shadow (Ctrl+K)</strong>, and <strong>Clear Block Shadow</strong>.</p>
+<h2 id="envelope">Envelope</h2>
+<p>An envelope places a deformable frame around the object; the object adapts to the shape of the frame. Text remains editable as text.</p>
+<ol>
+<li>Select the object and choose <strong>Effects &gt; Envelope</strong> (<code>Ctrl+F7</code>). The <strong>Envelope</strong> docker opens.</li>
+<li>Click <strong>New Envelope</strong>: a rectangular envelope appears around the object.</li>
+<li>Drag the handles of the envelope to deform it.</li>
+</ol>
+<p>In the docker and in the property bar:</p>
+<ul>
+<li><strong>Choose a preset:</strong> ready-made shapes such as <strong>Arc Up</strong>, <strong>Arc Down</strong>, <strong>Bulge</strong>, <strong>Waist</strong>, <strong>Flag</strong>, <strong>Perspective</strong>, <strong>Circle</strong>, <strong>Diamond</strong>, <strong>Pillow</strong>, <strong>Barrel</strong>, <strong>Shield</strong>, <strong>Heart</strong>, or <strong>Wave</strong>.</li>
+<li><strong>Envelope from Object …</strong>: uses the shape of another object as the envelope; then click that object.</li>
+<li>Modes for dragging the handles: <strong>Straight Line Mode</strong>, <strong>Single Arc Mode</strong>, <strong>Double Arc Mode</strong>, <strong>Unconstrained Mode</strong>.</li>
+<li><strong>Mapping:</strong> how the object is mapped into the envelope: <strong>Free</strong>, <strong>Horizontal</strong>, <strong>Original</strong>, <strong>Putty</strong>, or <strong>Vertical</strong>.</li>
+<li><strong>Add New on Top of Existing Envelope</strong>: a new envelope acts in addition to the existing one.</li>
+<li><strong>Clear Envelope</strong>, <strong>Apply</strong>.</li>
+</ul>
+<p>The same settings are available with the <strong>Envelope</strong> tool in the flyout of the interactive tools.</p>
+<p><a href="https://www.youtube.com/watch?v=mULVFW4GiXg">Video: Bending text into shape: envelope from object, gold gradient, and double contour</a></p>
+<h2 id="extrusion">Extrusion</h2>
+<p>An extrusion extends the object into depth so that it looks three-dimensional.</p>
+<ol>
+<li>Choose <strong>Effects &gt; Extrude</strong> (or the <strong>Extrude</strong> tool).</li>
+<li>Drag away from the object. The side faces extend to the mouse pointer.</li>
+<li>Then drag the vanishing point handle to change direction and depth.</li>
+</ol>
+<p>Settings in the property bar:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Extrusion type</strong></td>
+<td><strong>Small Back (Vanishing Point)</strong>: the back gets smaller; <strong>Parallel Back</strong>: the back stays the same size</td>
+</tr>
+<tr>
+<td><strong>Extrusion depth</strong></td>
+<td>depth of the side faces</td>
+</tr>
+<tr>
+<td><strong>Extrusion color</strong></td>
+<td>color of the side faces</td>
+</tr>
+<tr>
+<td><strong>Lighting (shading of the sides)</strong></td>
+<td>shades the side faces lighter or darker depending on their direction</td>
+</tr>
+<tr>
+<td><strong>Clear Extrusion</strong></td>
+<td>removes the effect</td>
+</tr>
+</tbody>
+</table>
+<h3 id="rotating-the-extrusion-in-space">Rotating the extrusion in space</h3>
+<p>Under <strong>Rotate Extrusion</strong>, you find a sphere: drag it to rotate the extrusion freely in space; with <code>Shift</code>, it rotates around the viewing axis. Enter exact values in the fields:</p>
+<ul>
+<li><strong>X:</strong> rotation around the horizontal axis (tilt)</li>
+<li><strong>Y:</strong> rotation around the vertical axis (pan)</li>
+<li><strong>Z:</strong> rotation in the plane</li>
+</ul>
+<p><strong>Reset Rotation</strong> sets all angles to 0.</p>
+<h2 id="perspective">Perspective</h2>
+<p><strong>Effects &gt; Add Perspective</strong> places a quadrilateral with four corner handles over the selected object. Drag the corners to distort the object in perspective, e.g. so that it looks as if it were lying on an inclined surface. The object is converted to curves in the process. <code>Esc</code> ends the tool.</p>
+<p><a href="https://www.youtube.com/watch?v=pBJzuD48PWU">Video: Grooved 3D lettering made of lines – perspective, distort, blend</a></p>
+<h2 id="transparency">Transparency</h2>
+<p><strong>Effects &gt; Transparency …</strong> selects the <strong>Transparency</strong> tool. Drag across the object to create a transparency gradient. Choose the type in the property bar:</p>
+<ul>
+<li><strong>None</strong>, <strong>Uniform</strong>, <strong>Linear</strong>, <strong>Radial</strong>, <strong>Conical</strong>, or <strong>Pattern</strong></li>
+<li><strong>Start:</strong> and <strong>End:</strong> transparency at the start and end of the gradient (for <strong>Uniform</strong>, only <strong>Start:</strong>)</li>
+<li><strong>Merge Mode</strong>: see below</li>
+<li>for <strong>Pattern</strong>: <strong>Choose transparency pattern …</strong></li>
+</ul>
+<p>When you click a node of the gradient, a small window next to it shows the transparency of that node.</p>
+<p>You can also set a simple, uniform transparency in the <a href="05-fuellung-kontur.html#docker-properties">Object Properties</a> docker.</p>
+<h2 id="blur">Blur</h2>
+<p><strong>Effects &gt; Blur …</strong> selects the <strong>Blur</strong> tool. It works like the Transparency tool: uniformly or as a gradient dragged across the object. Blur works on any object, including groups, text, and images; the paths stay sharp and editable.</p>
+<h2 id="merge-modes">Merge modes</h2>
+<p>The merge mode determines how an object is combined with everything beneath it. You set it in the property bar of the Transparency tool or in the <strong>Object Properties</strong> docker under <strong>Merge mode:</strong>.</p>
+<p>The choices include <strong>Normal</strong>, <strong>Multiply</strong>, <strong>Screen</strong>, <strong>Overlay</strong>, <strong>Soft Light</strong>, <strong>Hard Light</strong>, <strong>Color Dodge</strong>, <strong>Color Burn</strong>, <strong>Add</strong>, <strong>Subtract</strong>, <strong>Difference</strong>, <strong>Exclusion</strong>, <strong>If Lighter</strong>, <strong>If Darker</strong>, <strong>Hue</strong>, <strong>Saturation</strong>, <strong>Color</strong>, <strong>Luminosity</strong>, and <strong>Invert</strong>.</p>
+<blockquote>
+<p><strong>Tip:</strong> <strong>Multiply</strong> tints a photo without lightening the dark areas – for example, with a red rectangle over a black-and-white image.</p>
+</blockquote>
+<p><a href="https://www.youtube.com/watch?v=ErBpKuSLqDo">Video: Photo with a frayed frame and red tint – frame effect and multiply</a></p>
+<h2 id="docker-lens">Lens</h2>
+<p>A lens changes how everything beneath it looks – the lens object acts like a filter or a magnifying glass.</p>
+<ol>
+<li>Draw a shape over the objects, e.g. a circle, and select it.</li>
+<li>Choose <strong>Effects &gt; Lens …</strong> (<code>Alt+F3</code>). The <strong>Lens</strong> docker opens.</li>
+<li>Under <strong>Type:</strong>, choose the lens, set the values, and click <strong>Apply</strong>.</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Brighten</strong></td>
+<td>lightens (or darkens)</td>
+</tr>
+<tr>
+<td><strong>Color Add</strong></td>
+<td>adds a color</td>
+</tr>
+<tr>
+<td><strong>Color Limit</strong></td>
+<td>lets only one color through</td>
+</tr>
+<tr>
+<td><strong>Custom Color Map</strong></td>
+<td>maps brightness to a range between two colors (<strong>From:</strong> / <strong>To:</strong>)</td>
+</tr>
+<tr>
+<td><strong>Fish Eye</strong></td>
+<td>bulges the image beneath the lens (<strong>Rate:</strong>)</td>
+</tr>
+<tr>
+<td><strong>Heat Map</strong></td>
+<td>false colors like a thermal camera (<strong>Palette rotation:</strong>)</td>
+</tr>
+<tr>
+<td><strong>Invert</strong></td>
+<td>inverts the colors</td>
+</tr>
+<tr>
+<td><strong>Magnify</strong></td>
+<td>magnifying glass (<strong>Amount:</strong>)</td>
+</tr>
+<tr>
+<td><strong>Tinted Grayscale</strong></td>
+<td>grayscale in one color</td>
+</tr>
+<tr>
+<td><strong>Transparency</strong></td>
+<td>makes the lens translucent</td>
+</tr>
+<tr>
+<td><strong>Wireframe</strong></td>
+<td>shows underlying objects only as outlines in their own outline and fill color</td>
+</tr>
+<tr>
+<td><strong>Bitmap Effect</strong></td>
+<td>applies a bitmap effect (<strong>Effect:</strong>) to the area beneath the lens</td>
+</tr>
+</tbody>
+</table>
+<p>More settings:</p>
+<ul>
+<li><strong>Frozen</strong>: what the lens currently shows becomes separate objects that you can move.</li>
+<li><strong>Viewpoint</strong>: the lens shows what lies around this point (<strong>x:</strong>, <strong>y:</strong>) instead of what lies directly beneath it.</li>
+</ul>
+<h2 id="bevel">Bevel</h2>
+<p><strong>Effects &gt; Bevel …</strong> gives the selected area a three-dimensionally lit edge.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Style:</strong></td>
+<td><strong>None</strong>, <strong>Soft Edge</strong>, or <strong>Emboss</strong></td>
+</tr>
+<tr>
+<td><strong>Offset:</strong></td>
+<td><strong>To center</strong> or a fixed <strong>Distance:</strong> in mm from the edge</td>
+</tr>
+<tr>
+<td><strong>Intensity:</strong></td>
+<td>strength of light and shadow</td>
+</tr>
+<tr>
+<td><strong>Light direction:</strong></td>
+<td>the direction the light comes from (0 to 360°)</td>
+</tr>
+<tr>
+<td><strong>Light elevation:</strong></td>
+<td>how high the light is (1 to 89°)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="superclip">SuperClip</h2>
+<p>With SuperClip, you place photos, patterns, or graphics inside a frame: in a shape, a circle, or even in text. Only what lies inside the frame is visible; the contents remain movable and replaceable.</p>
+<p><strong>Placing contents inside a frame:</strong></p>
+<ol>
+<li>Select the contents, e.g. a photo.</li>
+<li>Choose <strong>Effects &gt; SuperClip &gt; Place Inside Frame …</strong>.</li>
+<li>Click the frame.</li>
+</ol>
+<p>Faster by dragging: drag the content over the frame with the Pick tool and press <code>W</code> before releasing – the content goes into the frame (added to existing content). With <code>R</code> instead of <code>W</code>, it replaces the existing content.</p>
+<p><strong>More commands in the Effects &gt; SuperClip menu:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Extract Contents</strong></td>
+<td>takes the contents back out of the frame</td>
+</tr>
+<tr>
+<td><strong>Edit SuperClip</strong></td>
+<td>selects the contents so you can move, scale, or change them</td>
+</tr>
+<tr>
+<td><strong>Finish Editing</strong></td>
+<td>returns to the frame</td>
+</tr>
+<tr>
+<td><strong>Create Empty SuperClip Frame</strong></td>
+<td>turns the selected object into an empty frame for contents you add later</td>
+</tr>
+<tr>
+<td><strong>Lock Contents to SuperClip</strong></td>
+<td>the contents move along with the frame</td>
+</tr>
+<tr>
+<td><strong>Center Contents</strong>, <strong>Fit Contents Proportionally</strong>, <strong>Fill Frame Proportionally</strong>, <strong>Stretch Contents to Fit Frame</strong></td>
+<td>fits the contents to the frame</td>
+</tr>
+</tbody>
+</table>
+<p>When a SuperClip is selected, a small bar appears above the drawing with <strong>Edit SuperClip</strong>, <strong>Select SuperClip contents</strong>, <strong>Extract Contents</strong>, <strong>Lock Contents (moves with the frame)</strong>, and <strong>Fit Contents</strong>. When editing, finish with <strong>Done</strong> or <code>Esc</code>.</p>
+<p><a href="https://www.youtube.com/watch?v=2BEWZDCxU9A">Video: Designing a complete real estate flyer – photo frames, SuperClip, and typography</a></p>
+<h2 id="docker-effects">Bitmap effects on vector objects</h2>
+<p>The filters from the <strong>Bitmaps</strong> menu (blur, artistic effects, frames, etc.) also work on vector objects and text. There they do not change the objects but are attached as a <strong>live effect</strong>: the object remains editable, and the effect is recalculated with every change. On an image, by contrast, the filters change the pixels. The chapter <a href="08-bitmaps.html#dlg-bitmap-effects">Bitmaps</a> describes the individual filters.</p>
+<p>The <strong>Effects</strong> docker (<strong>Window &gt; Dockers &gt; Effects</strong>) lists the live effects of the selected object, from top to bottom in the order in which they are applied.</p>
+<table>
+<thead>
+<tr>
+<th>Control</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Checkmark (eye)</td>
+<td>turn the effect on or off</td>
+</tr>
+<tr>
+<td>Double-click an effect, <strong>Edit …</strong></td>
+<td>open the effect's settings</td>
+</tr>
+<tr>
+<td><strong>Move Up (apply earlier)</strong> / <strong>Move Down (apply later)</strong></td>
+<td>change the order</td>
+</tr>
+<tr>
+<td><strong>Delete Effect</strong></td>
+<td>remove the effect</td>
+</tr>
+<tr>
+<td><strong>Apply Effects</strong></td>
+<td>converts the object together with its effects into a bitmap</td>
+</tr>
+</tbody>
+</table>
+<p><a href="https://www.youtube.com/watch?v=zhL5F3JGeNI">Video: Bitmap effects at a glance: 8 effects on one photo</a></p>
+<h2 id="docker-path-effects">Path effects</h2>
+<p>Path effects change the shape of an object without destroying it: you keep editing the original shape (for example with the Shape tool), while the result is drawn and exported. The <strong>Path effects</strong> docker (<strong>Window &gt; Dockers &gt; Path effects</strong>) lists the effects of the selected object; they apply in order.</p>
+<table>
+<thead>
+<tr>
+<th>Effect</th>
+<th>Effect on the shape</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Roughen</strong></td>
+<td>displaces the line randomly across its direction: <strong>Spacing:</strong> between points, <strong>Strength:</strong> of the displacement, <strong>Random seed:</strong> for a different pattern, <strong>Smooth</strong> for round instead of jagged transitions</td>
+</tr>
+<tr>
+<td><strong>Round corners</strong></td>
+<td>rounds all sharp corners with the <strong>Radius:</strong></td>
+</tr>
+<tr>
+<td><strong>Bend</strong></td>
+<td>curves the shape along an arc; <strong>Bend:</strong> in % of a semicircle, negative bends downwards</td>
+</tr>
+<tr>
+<td><strong>Pattern along path</strong></td>
+<td>repeats a shape along the line (<strong>Repeat</strong>) or stretches it once over the whole length; <strong>Spacing:</strong> between repetitions, <strong>Width:</strong> across the line</td>
+</tr>
+<tr>
+<td><strong>Mirror symmetry</strong></td>
+<td>adds the mirror image across an axis through <strong>Centre X:</strong> / <strong>Centre Y:</strong> at the angle <strong>Axis:</strong></td>
+</tr>
+<tr>
+<td><strong>Rotational symmetry</strong></td>
+<td>adds <strong>Count:</strong> rotated copies around the centre</td>
+</tr>
+</tbody>
+</table>
+<p>Choose the effect in the list at the top and click <strong>Add</strong>. For <strong>Pattern along path</strong>, select the line and the pattern shape together; the topmost selected object becomes the pattern. The check box in front of an effect turns it off and on, <strong>Up</strong> / <strong>Down</strong> change the order, and <strong>Remove</strong> deletes it. <strong>Arrange &gt; Convert to Curves</strong> turns the result into a fixed curve.</p>
+<h3 id="symmetry-drawing">Symmetry drawing</h3>
+<p>With <strong>Draw new shapes symmetrically</strong>, all newly drawn curves, rectangles, ellipses and polygons automatically get a symmetry effect: <strong>Mirror</strong> across an axis (angle <strong>Axis:</strong>) or <strong>Rotate</strong> with <strong>Count:</strong> copies. Set the centre with <strong>Page centre</strong>, <strong>Selection centre</strong> or as numbers. While the mode is on, the drawing area shows the axis or the spokes as an orange dashed line.</p>
+<h3 id="perspective-drawing">Perspective drawing</h3>
+<p>In the <strong>Perspective drawing</strong> area, switch on <strong>Draw new shapes on the plane</strong> and choose the <strong>Plane:</strong> <strong>Floor</strong>, <strong>Left wall</strong>, <strong>Right wall</strong> or <strong>From selection</strong>. For the last one, first select a quadrilateral, for example a curve with four nodes, and click <strong>Use the selected quadrilateral</strong>. The plane appears as a blue grid.</p>
+<p>Whatever you now draw with the Rectangle, Ellipse, Polygon or curve tools lies on the plane: a rectangle becomes a trapezoid in the grid, a circle a perspective ellipse. The corners you drag stay where you dragged them. The shapes keep the <strong>Perspective</strong> path effect and remain editable flat; together with symmetry drawing, the copies are created on the plane.</p>
+<h2 id="docker-symbols">Symbols and clones</h2>
+<p>Symbols and clones are references to an original: when you change the original, all references change with it. This saves work with logos, icons, or decorative elements that appear multiple times.</p>
+<h3 id="clones">Clones</h3>
+<ol>
+<li>Select an object.</li>
+<li>Choose <strong>Edit &gt; Clone</strong>.</li>
+</ol>
+<p>You can move, scale, and rotate the clone. It takes its shape, color, and effects from the original.</p>
+<h3 id="dlg-tiled-clones">Tiled clones</h3>
+<p><strong>Edit &gt; Tiled clones …</strong> creates a pattern of rows and columns from a selected object. The preview shows the result immediately.</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Rows:</strong> / <strong>Columns:</strong></td>
+<td>size of the grid; the original forms the top-left tile</td>
+</tr>
+<tr>
+<td><strong>Symmetry:</strong></td>
+<td><strong>Shift</strong>, <strong>Mirror columns</strong>, <strong>Mirror columns and rows</strong>, <strong>Rotate 180° alternately</strong> or <strong>Rotate by 90° (4-fold rosette)</strong></td>
+</tr>
+<tr>
+<td><strong>Horizontal gap:</strong> / <strong>Vertical gap:</strong></td>
+<td>gap between the tiles in % of the object size (negative: overlapping)</td>
+</tr>
+<tr>
+<td><strong>Shift per row:</strong></td>
+<td>shifts each row by % of the width, for example 50 % for a brick pattern</td>
+</tr>
+<tr>
+<td><strong>Rotate:</strong> / <strong>Scale:</strong></td>
+<td>rotation in degrees and size change in % that grows from column to column (left field) or row to row (right field)</td>
+</tr>
+<tr>
+<td><strong>Linked clones (follow the original)</strong></td>
+<td>the tiles are clones: change the original, and the whole pattern changes. Without this option, independent copies are created</td>
+</tr>
+<tr>
+<td><strong>Hue (copies only):</strong></td>
+<td>for copies, rotates the hue of fill and outline per column or row by the given angle</td>
+</tr>
+</tbody>
+</table>
+<p>The tiles are placed in a group "Tiled clones" next to the original.</p>
+<h3 id="symbols">Symbols</h3>
+<ol>
+<li>Select one or more objects.</li>
+<li>Choose <strong>Edit &gt; Symbol &gt; New Symbol …</strong> and enter a name.</li>
+</ol>
+<p>The objects become the symbol definition; an instance of the symbol takes their place.</p>
+<p>The <strong>Symbol Manager</strong> docker (<strong>Edit &gt; Symbol &gt; Symbol Manager</strong>, <code>Ctrl+F3</code>) lists all symbols in the document with the number of their instances:</p>
+<ul>
+<li><strong>Insert</strong> (or double-click): places an instance in the center of the current page.</li>
+<li><strong>Rename …</strong>: gives the symbol a new name.</li>
+<li><strong>Delete</strong>: removes the symbol. This is only possible once no instance is in use.</li>
+</ul>
+<h3 id="back-to-ordinary-objects">Back to ordinary objects</h3>
+<p><strong>Edit &gt; Symbol &gt; Convert Back to Objects</strong> turns selected clones or symbol instances into independent objects that no longer follow the original.</p>
+<h2 id="dlg-qrcode">QR code</h2>
+<p><strong>Edit &gt; Insert QR code …</strong> creates a QR code as a vector object. It remains editable: when a QR code is selected, <strong>Edit QR code …</strong> in the property bar opens the same dialog.</p>
+<ol>
+<li>Under <strong>Content:</strong>, choose the type: <strong>Text</strong>, <strong>Website</strong>, <strong>Email</strong>, <strong>Phone</strong>, <strong>SMS</strong>, <strong>Wi-Fi</strong>, or <strong>Business card</strong>.</li>
+<li>Fill in the fields, e.g. the web address or, for Wi-Fi, <strong>Network name:</strong>, <strong>Password:</strong>, and <strong>Encryption:</strong>.</li>
+<li>Set the look under <strong>Appearance</strong> and click <strong>OK</strong>.</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Error correction:</strong></td>
+<td><strong>L – 7 %</strong>, <strong>M – 15 %</strong>, <strong>Q – 25 %</strong>, or <strong>H – 30 %</strong>. Higher error correction reads even when dirty or with a logo in the center, but needs more modules</td>
+</tr>
+<tr>
+<td><strong>Modules:</strong></td>
+<td><strong>Squares</strong> or <strong>Dots</strong></td>
+</tr>
+<tr>
+<td><strong>Quiet zone:</strong></td>
+<td>blank margin around the code, in modules; the standard requires 4</td>
+</tr>
+<tr>
+<td><strong>Color:</strong></td>
+<td>color of the modules</td>
+</tr>
+<tr>
+<td><strong>Background:</strong></td>
+<td>checkbox and color for a background</td>
+</tr>
+<tr>
+<td><strong>Size:</strong></td>
+<td>edge length in mm (only when inserting)</td>
+</tr>
+</tbody>
+</table>
+<p>Below the preview, the dialog shows the version, number of modules, and amount of data. If the modules become too small for printing, it warns you.</p>
+<blockquote>
+<p><strong>Tip:</strong> Always test a QR code with a mobile phone before printing.</p>
+</blockquote>
+<p><a href="https://www.youtube.com/watch?v=VYYiiuXrGNw">Video: Company flyer with photo mosaic and QR code – rotated rectangles, SuperClip, merge mode</a></p>
+<h2 id="barcode">Barcode</h2>
+<p><strong>Edit &gt; Insert barcode</strong> places a barcode in the centre of the page. It remains an editable object: in the property bar, choose the type (<strong>EAN-13</strong>, <strong>EAN-8</strong>, <strong>UPC-A</strong>, <strong>Code 128</strong> or <strong>ITF (Interleaved 2 of 5)</strong>), enter the content, and switch the human-readable text below the bars on or off.</p>
+<ul>
+<li>For EAN and UPC, the number without the check digit is enough; TANGENTA adds it. A wrong check digit is reported, and the code is then shown as an empty frame.</li>
+<li>Code 128 accepts letters, digits and punctuation (without umlauts); digit-only content of even length is encoded particularly compactly.</li>
+<li>The bars use the fill colour of the object. Scaling changes the module width and height; for printing, the EAN module width should not be below 0.26 mm (default size 0.33 mm).</li>
+</ul>
+<h2 id="photo-mosaic-and-pointillizer">Photo mosaic and pointillizer</h2>
+<p><strong>Effects &gt; Photo Mosaic …</strong> rebuilds a selected image from the images in a folder, and <strong>Effects &gt; Pointillizer …</strong> rebuilds it as a vector grid of circles, squares, or a second selected shape. The effects under <strong>Effects &gt; Adjust</strong> and <strong>Effects &gt; Correction</strong> work on images. The chapter <a href="08-bitmaps.html">Bitmaps</a> describes both.</p>
+  </article>
+</main>
+<footer class="footer">
+  <div class="footer-cols">
+    <div>
+      <a class="brand" href="../../en/index.html"><img src="../../img/tangenta.svg" alt="" width="28" height="28"><span>TANGENTA</span></a>
+      <p>Free vector graphics for Windows, macOS and Linux.</p>
+    </div>
+    <div><h4>Program</h4><a href="../../en/features.html">Features</a><a href="../../en/tutorials.html">Tutorials</a><a href="../../en/ai.html">AI assistant</a><a href="../../en/help/00-index.html">Help</a><a href="../../en/download.html">Download</a></div>
+    <div><h4>Project</h4><a href="https://github.com/roli8200/tangenta">GitHub</a><a href="https://www.youtube.com/channel/UCaCO4A6aae508OXRuN7OF1g">YouTube</a><a href="https://github.com/roli8200/tangenta/blob/main/BUILD.md">Build it yourself</a><a href="https://github.com/roli8200/tangenta/issues">Report a bug</a></div>
+    <div><h4>Publisher</h4><a href="https://intersoft-networks.ch">Intersoft Networks</a><a href="https://github.com/roli8200/tangenta/blob/main/LICENSE">Licence GPLv3</a></div>
+  </div>
+  <p class="fine">© 2026 Intersoft Networks · TANGENTA is free software under the GPLv3. Photos in the image search: Wikimedia Commons, licences shown on each tile.</p>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,13 @@
+{
+ "id": "ambientcg:Fabric026",
+ "names": {
+  "de": "Cord rot",
+  "en": "Red corduroy"
+ },
+ "category": "fabric",
+ "source": "ambientCG",
+ "license": "CC0",
+ "url": "https://ambientcg.com/a/Fabric026",
+ "size_mm": 300,
+ "kind": "material"
+}

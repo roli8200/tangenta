@@ -131,6 +131,49 @@ void DrawObject::absorbScale(QSizeF& size)
     m_transform = QTransform(ax.x() / lx, ax.y() / lx, ay.x() / ly, ay.y() / ly, t.dx(), t.dy());
 }
 
+bool DrawObject::hasPathEffects() const
+{
+    for (const PathEffect& e : m_pathEffects)
+        if (e.enabled)
+            return true;
+    return false;
+}
+
+QPainterPath DrawObject::withPathEffects(const QPainterPath& path) const
+{
+    if (!hasPathEffects())
+        return path;
+    PathEffectCache& c = m_pathEffectCache;
+    if (c.effects == m_pathEffects && c.from == path)
+        return c.to;
+    c.effects = m_pathEffects;
+    c.from = path;
+    c.to = patheffects::apply(m_pathEffects, path);
+    return c.to;
+}
+
+QPainterPath DrawObject::textWrapArea() const
+{
+    if (m_textWrap == TextWrap::None)
+        return {};
+    const QPainterPath shape = path();
+    QPainterPath area;
+    if (m_textWrap == TextWrap::Box) {
+        area.addRect(shape.boundingRect().adjusted(-m_textWrapOffset, -m_textWrapOffset, m_textWrapOffset, m_textWrapOffset));
+        return area;
+    }
+    // Kontur: Form plus Abstand ringsum (als Umriss gefüllt)
+    area = shape;
+    area.setFillRule(Qt::WindingFill);
+    if (m_textWrapOffset > 0.0) {
+        QPainterPathStroker stroker;
+        stroker.setWidth(2.0 * m_textWrapOffset);
+        stroker.setJoinStyle(Qt::RoundJoin);
+        area = area.united(stroker.createStroke(shape));
+    }
+    return area.simplified();
+}
+
 void DrawObject::writeProperties(QJsonObject& out) const
 {
     Node::writeProperties(out);
@@ -148,6 +191,20 @@ void DrawObject::writeProperties(QJsonObject& out) const
         out[QStringLiteral("blend")] = blending::id(m_blendMode);
     if (m_locked)
         out[QStringLiteral("locked")] = true;
+    if (!m_pathEffects.isEmpty())
+        out[QStringLiteral("pathEffects")] = patheffects::toJson(m_pathEffects);
+    if (m_effectSource != InvalidNodeId)
+        out[QStringLiteral("effectSource")] = QString::number(m_effectSource);
+    if (!m_objectStyle.isEmpty())
+        out[QStringLiteral("objectStyle")] = m_objectStyle;
+    if (!m_fillColorStyle.isEmpty())
+        out[QStringLiteral("fillColorStyle")] = m_fillColorStyle;
+    if (!m_strokeColorStyle.isEmpty())
+        out[QStringLiteral("strokeColorStyle")] = m_strokeColorStyle;
+    if (m_textWrap != TextWrap::None) {
+        out[QStringLiteral("textWrap")] = m_textWrap == TextWrap::Box ? QStringLiteral("box") : QStringLiteral("contour");
+        out[QStringLiteral("textWrapOffset")] = m_textWrapOffset;
+    }
     if (m_lens.isActive())
         out[QStringLiteral("lens")] = m_lens.toJson();
     if (m_bevel.isActive())
@@ -192,6 +249,16 @@ void DrawObject::readProperties(const QJsonObject& in)
                                                                   : Ramp();
     m_blendMode = blending::fromId(in.value(QStringLiteral("blend")).toString()).value_or(BlendMode::Normal);
     m_locked = in.value(QStringLiteral("locked")).toBool(false);
+    m_objectStyle = in.value(QStringLiteral("objectStyle")).toString();
+    m_pathEffects = patheffects::fromJson(in.value(QStringLiteral("pathEffects")).toArray());
+    m_effectSource = in.value(QStringLiteral("effectSource")).toString().toULongLong();
+    m_fillColorStyle = in.value(QStringLiteral("fillColorStyle")).toString();
+    m_strokeColorStyle = in.value(QStringLiteral("strokeColorStyle")).toString();
+    {
+        const QString wrap = in.value(QStringLiteral("textWrap")).toString();
+        m_textWrap = wrap == QLatin1String("box") ? TextWrap::Box : wrap == QLatin1String("contour") ? TextWrap::Contour : TextWrap::None;
+        m_textWrapOffset = in.value(QStringLiteral("textWrapOffset")).toDouble(2.0);
+    }
     m_lens = in.contains(QStringLiteral("lens")) ? Lens::fromJson(in.value(QStringLiteral("lens")).toObject()) : Lens();
     m_bevel = in.contains(QStringLiteral("bevel")) ? Bevel::fromJson(in.value(QStringLiteral("bevel")).toObject()) : Bevel();
     m_shadow = in.contains(QStringLiteral("shadow")) ? DropShadow::fromJson(in.value(QStringLiteral("shadow")).toObject()) : DropShadow();

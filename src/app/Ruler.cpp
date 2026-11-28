@@ -1,4 +1,5 @@
 #include "Ruler.h"
+#include "SnapEngine.h"
 
 #include "Canvas.h"
 #include "Options.h"
@@ -225,6 +226,15 @@ void Ruler::mousePressEvent(QMouseEvent* e)
     m_draggingGuide = true;
 }
 
+// Neue Hilfslinie aus dem Lineal: wie beim Verschieben an Objekten, Seite und Hilfslinien einrasten
+Guide Ruler::snappedGuide(double pos) const
+{
+    Guide g = makeGuide(pos);
+    if (const std::optional<double> snap = SnapEngine::snapGuide(m_canvas, g))
+        g.anchor += g.normal() * *snap;
+    return g;
+}
+
 void Ruler::mouseMoveEvent(QMouseEvent* e)
 {
     if (m_draggedTab >= 0) {
@@ -246,7 +256,7 @@ void Ruler::mouseMoveEvent(QMouseEvent* e)
         return;
     double pos = 0.0;
     if (guidePosition(e->globalPosition().toPoint(), &pos))
-        m_canvas.setGuidePreview(makeGuide(pos));
+        m_canvas.setGuidePreview(snappedGuide(pos));
     else
         m_canvas.setGuidePreview(std::nullopt);
 }
@@ -264,7 +274,7 @@ void Ruler::mouseReleaseEvent(QMouseEvent* e)
     m_canvas.setGuidePreview(std::nullopt);
     double pos = 0.0;
     if (guidePosition(e->globalPosition().toPoint(), &pos)) {
-        m_canvas.editor().addGuide(makeGuide(pos));
+        m_canvas.editor().addGuide(snappedGuide(pos));
         m_canvas.setGuidesVisible(true);
     }
 }

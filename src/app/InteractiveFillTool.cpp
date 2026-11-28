@@ -28,7 +28,7 @@ Color mix(const Color& a, const Color& b, double t)
 
 void InteractiveFillTool::activate()
 {
-    m_canvas.setCursor(QCursor(icon(QStringLiteral("tool-interactive-fill")).pixmap(24), 3, 20));
+    m_canvas.setCursor(arrowCursor(QStringLiteral("tool-interactive-fill")));
 }
 
 void InteractiveFillTool::deactivate()
@@ -402,8 +402,9 @@ void InteractiveFillTool::mouseRelease(QMouseEvent* event, const QPointF&)
     }
     m_drag = Drag::None;
     m_preview.reset();
-    // Knoten angeklickt oder verschoben: Fenster daneben
-    if (drag == Drag::Start || drag == Drag::End || drag == Drag::Stop)
+    // Knoten angeklickt (nicht verschoben): Fenster daneben; nach dem Ziehen läge es beim Weiterziehen im Weg
+    const bool moved = m_moved;
+    if ((drag == Drag::Start || drag == Drag::End || drag == Drag::Stop) && !moved)
         showPopup();
     m_canvas.update();
 }

@@ -1,6 +1,8 @@
 #include "Icons.h"
 
 #include <QFile>
+#include <QGuiApplication>
+#include <QScreen>
 #include <QHash>
 #include <QIconEngine>
 #include <QPainter>
@@ -92,6 +94,24 @@ QIcon icon(const QString& name)
     QIcon result(new SvgIconEngine(name, file.readAll()));
     cache.insert(name, result);
     return result;
+}
+
+QCursor arrowCursor(const QString& iconName)
+{
+    const QScreen* screen = QGuiApplication::primaryScreen();
+    const qreal dpr = screen ? screen->devicePixelRatio() : 1.0;
+    QPixmap pm(QSize(32, 32) * dpr);
+    pm.setDevicePixelRatio(dpr);
+    pm.fill(Qt::transparent);
+    QPainter p(&pm);
+    p.setRenderHint(QPainter::Antialiasing);
+    const QPointF arrow[] = {{0.5, 0.5}, {0.5, 17.5}, {4.5, 13.5}, {7.5, 20.0}, {10.0, 19.0}, {7.0, 12.5}, {12.0, 12.5}};
+    p.setPen(QPen(Qt::black, 1.0));
+    p.setBrush(Qt::white);
+    p.drawPolygon(arrow, 7);
+    p.drawPixmap(QPointF(14, 14), icon(iconName).pixmap(QSize(16, 16), dpr));
+    p.end();
+    return QCursor(pm, 0, 0);
 }
 
 } // namespace vek

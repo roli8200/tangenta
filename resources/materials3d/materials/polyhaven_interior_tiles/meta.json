@@ -1,0 +1,13 @@
+{
+ "id": "polyhaven:interior_tiles",
+ "names": {
+  "de": "Badfliesen",
+  "en": "Interior Tiles"
+ },
+ "category": "floor",
+ "source": "Poly Haven",
+ "license": "CC0",
+ "url": "https://polyhaven.com/a/interior_tiles",
+ "size_mm": 1900,
+ "kind": "material"
+}

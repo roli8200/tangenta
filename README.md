@@ -21,6 +21,14 @@
 
 ---
 
+## A free alternative to CorelDRAW
+
+Looking for a **free CorelDRAW alternative** for Windows, macOS or Linux? TANGENTA works the way CorelDRAW users
+are used to – menus, shortcuts, dockers, SuperClip instead of PowerClip, SuperTrace instead of PowerTRACE – opens
+**CDR and CMX** files and saves CDR. And it goes far beyond: **real 3D with a physically based path tracer**, an
+**AI assistant that draws vectors** in your document, AI image editing and local background removal, **tables
+with Excel import and live linking**, mail merge, live path effects and much more – free and open source.
+
 ## The tools you know. No subscription, no lock-in.
 
 TANGENTA is made for people who have worked with classic vector graphics software for years. Menus,
@@ -83,11 +91,37 @@ your own words.
 - **Providers**: OpenAI (gpt-image) or Google Gemini with your own API key. Alternatively the AI only
   suggests slider values and TANGENTA does the computing.
 
-**Cut out** removes backgrounds in one click, locally with a segmentation model (BiRefNet, nothing
-leaves your computer) or via OpenAI. For difficult edges there is the **Cutout Assistant**: paint a
-green band over the edge, fill the inside, and TANGENTA computes the opacity of every pixel in the band
-(closed-form matting), so fine hair stays and colour fringes are removed. Brushes to keep or remove
-details, edge shift, feather and hardness, preview on checkerboard, black, white or green.
+The **Cutout Assistant** (Bitmaps menu) removes backgrounds: **Cut out with AI** does it in one click, locally
+with a segmentation model (BiRefNet, nothing leaves your computer) or via OpenAI. For difficult edges you touch
+it up by hand: paint a green band over the edge, fill the inside, and TANGENTA computes the opacity of every
+pixel in the band (closed-form matting), so fine hair stays and colour fringes are removed. Brushes to keep or
+remove details, edge shift, feather and hardness, preview on checkerboard, black, white or green.
+
+## Real 3D with a path tracer
+
+Extrude, inflate or revolve your own shapes and lettering, add basic solids or your own OBJ models, and render them
+right in the drawing with a **physically based path tracer**: brushed metal, measured metal colours, clear coat,
+glass and diamonds with dispersion, global illumination, denoiser, bloom and star filter. Light them like in a
+photo studio – spotlight, neon tube, LED panel, sun, morning and evening light, colour temperature in Kelvin – or
+with an HDRI environment from the built-in download. Even **fire and smoke**: candle flames and burning lettering.
+Renders on the CPU, the GPU or with CUDA.
+
+## Tables that calculate – with Excel and Calc import
+
+Type into cells like in Word or Excel, write **formulas** with point-and-click references (SUM, AVERAGE, IF,
+COUNTIF, SUMIF, ROUND, PERCENTILE, P95, TRIMMEAN, SORT, DATE, WEEKDAY and many more, German and English names),
+calculate with times and dates, and format cells with number formats, colours, borders and vertical text.
+**Import or link** CSV, Excel and Calc files: linked tables update themselves when the file changes, and imported
+sheets keep their look – column widths, merged cells, fonts, fills, borders, Excel number formats and conditional
+formatting. For big sheets you pick the **visible section** in a preview by dragging a frame, with fixed header
+rows and columns; on the page you scroll through the rest.
+
+## Layout and typography for real documents
+
+Paragraph and character styles, columns, text wrap around objects, character and line spacing, indents, a
+baseline grid, automatic page numbers, a layer manager with master layers, **mail merge** from CSV data,
+**imposition** for booklets that scales pages (for example A4 pages as an A5 booklet), and **collect for output**
+with document, PDF, fonts and images in one folder.
 
 ## Millions of free images, right inside the program
 
@@ -106,19 +140,21 @@ resolution up to the original, and the credit is kept in the object name after i
 
 | | |
 |---|---|
-| **Drawing** | rectangle, ellipse and arc, polygon and star, spiral, freehand, 2-point line, Bézier, artistic media, perfect shapes, tables, dimensions, connectors |
+| **Drawing** | rectangle, ellipse and arc, polygon and star, spiral, freehand, LiveSketch, 2-point line, Bézier, artistic media, perfect shapes, perspective drawing on floor and wall planes, symmetry drawing, barcodes (EAN, UPC, Code 128, ITF), dimensions, connectors |
 | **Shaping** | Shape tool with all node types, knife, eraser, crop, weld, intersect, trim, outline to object, join curves |
-| **Fill and outline** | uniform, gradient, pattern, texture, mesh fill, interactive fill, arrowheads, line styles |
-| **Effects** | blend, contour, extrude, envelope, perspective, drop shadow, transparency, lens, bevel, blur, SuperClip |
-| **Text** | artistic and paragraph text, baseline grid that paragraph text snaps to, linked frames, text on path, bullets, drop caps, hyphenation, spell checking, QuickCorrect |
-| **Bitmaps** | import up to camera raw files (NEF, CR2, CR3, ARW, DNG …), tone curve, brightness/contrast, color balance, live bitmap effects, filters, SuperTrace, AI image editing, cut out, Cutout Assistant |
-| **Document** | pages with master page, layers, object manager, symbols and clones, guides, grid, unlimited undo |
+| **Fill and outline** | uniform, gradient, pattern, texture, mesh fill, interactive fill, arrowheads, line styles, variable stroke width with width profiles |
+| **Effects** | blend, contour, extrude, envelope, perspective, drop shadow, transparency, lens, bevel, blur, SuperClip, live path effects (roughen, round corners, bend, pattern along path, symmetry), tiling clones, linked effects, real 3D with path tracer, fire and smoke |
+| **Text** | artistic and paragraph text, paragraph/character/object/colour styles, columns, text wrap, character and line spacing, indents, baseline grid, linked frames, text on path, bullets, drop caps, automatic page numbers, hyphenation, spell checking, QuickCorrect |
+| **Bitmaps** | import up to camera raw files (NEF, CR2, CR3, ARW, DNG …), tone curve, brightness/contrast, color balance, live bitmap effects, filters, artistic strokes that are really drawn (pencil, charcoal, impressionism from Renoir to Monet, watercolour), SuperTrace with gradient detection and centerline tracing, AI image editing, Cutout Assistant with AI cut-out |
+| **Document** | pages with master page, layer manager with master layers, object manager, symbols and clones, guides, grid, tables with formulas and Excel/Calc import or link, mail merge, unlimited undo |
 | **Exchange** | open: CDR (with transparency, PowerClip, gradients and mesh fills), CMX, PDF, AI, SVG (including Inkscape), EPS/PS, DXF, images. Export: CDR (X6 or X3), PDF, SVG, EPS, DXF, PNG, JPEG, TIFF, WebP, PSD, HTML. Clipboard in both directions |
-| **Printing** | print preview, imposition for booklets and step-and-repeat |
-| **Automation** | JavaScript scripting with editor and its own API, AI assistant |
-| **Workspace** | several documents in their own windows, your own toolbars by drag & drop from Options > Customization > Commands, icons on every menu command, adjustable interface size |
+| **Printing** | print preview, imposition for booklets and step-and-repeat with page scaling (A6 to A2), collect for output |
+| **Automation** | JavaScript scripting with editor and its own API, AI assistant, MCP interface for external programs and Claude |
+| **Workspace** | several documents in their own windows, your own toolbars by drag & drop from Options > Customization > Commands, customizable standard toolbar, icons on every menu command, adjustable interface size, recent files, built-in help with F1, update notice |
 
-The most important shortcuts and moves are listed in [docs/usage.md](docs/usage.md).
+The most important shortcuts and moves are listed in [docs/usage.md](docs/usage.md); the full user help is built
+in (Help > Help Contents, F1) and online at [tangenta.ch](https://tangenta.ch/en/help/). Tutorial videos:
+Help > Tutorial Videos.
 
 ## Installation
 
@@ -132,8 +168,8 @@ packages:
 Silent installation, e.g. via GPO, Intune or a script:
 
 ```bat
-TANGENTA-0.92-x64-setup.exe /quiet
-msiexec /i TANGENTA-0.92-x64.msi /qn INSTALLFOLDER="D:\Programs\TANGENTA" DESKTOPSHORTCUT=1
+TANGENTA-0.93-x64-setup.exe /quiet
+msiexec /i TANGENTA-0.93-x64.msi /qn INSTALLFOLDER="D:\Programs\TANGENTA" DESKTOPSHORTCUT=1
 ```
 
 The packages are not signed yet. If Windows shows "Windows protected your PC", click *More info* →
@@ -141,7 +177,7 @@ The packages are not signed yet. If Windows shows "Windows protected your PC", c
 
 ### macOS 13 or newer
 
-`TANGENTA-0.92-macos.dmg` runs on Macs with Apple silicon and with Intel processors. Open the disk image
+`TANGENTA-0.93-macos.dmg` runs on Macs with Apple silicon and with Intel processors. Open the disk image
 and drag TANGENTA into *Applications*.
 
 The Mac version is not signed by Apple yet. On first start macOS refuses to open it: open
@@ -156,7 +192,7 @@ Windows and Linux versions. Feedback is welcome.
 One package each for Debian 12, Debian 13, Ubuntu 24.04 and Ubuntu 26.04. Qt 6.10 is included.
 
 ```sh
-sudo apt install ./tangenta_0.92-1.debian12_amd64.deb
+sudo apt install ./tangenta_0.93-1.debian12_amd64.deb
 ```
 
 ### Other Linux systems (Flatpak)
@@ -165,7 +201,7 @@ For Fedora, openSUSE, Arch, Mint and every other system with Flatpak. Flatpak fe
 (Qt 6.10) from Flathub during installation.
 
 ```sh
-flatpak install --user TANGENTA-0.92-x86_64.flatpak
+flatpak install --user TANGENTA-0.93-x86_64.flatpak
 flatpak run ch.tangenta.Tangenta
 ```
 
@@ -202,3 +238,6 @@ For EPS/PS import TANGENTA uses [Ghostscript](https://www.ghostscript.com/) (AGP
 
 The photos in the image search above come from Wikimedia Commons; license and author are shown on
 each tile.
+
+*CorelDRAW, PowerClip and PowerTRACE are trademarks of Corel Corporation. TANGENTA is an independent project and is
+not affiliated with or endorsed by Corel Corporation.*

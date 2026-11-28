@@ -35,7 +35,7 @@ BlockShadow defaults()
 
 void BlockShadowTool::activate()
 {
-    m_canvas.setCursor(QCursor(icon(QStringLiteral("tool-block-shadow")).pixmap(24), 3, 3));
+    m_canvas.setCursor(arrowCursor(QStringLiteral("tool-block-shadow")));
 }
 
 void BlockShadowTool::deactivate()
@@ -145,11 +145,16 @@ void BlockShadowTool::paintOverlay(QPainter& p)
     const QPointF a = m_canvas.toScreen(start), b = m_canvas.toScreen(end);
     p.setPen(QPen(QColor(0x30, 0x30, 0x30), 1.0, Qt::DashLine));
     p.drawLine(a, b);
+    // Anfang = Objektmitte, fest: als Ankerpunkt, nicht als Griff (ein Quadrat lädt zum Ziehen ein)
+    p.setPen(QPen(Qt::white, 1.0));
+    p.setBrush(QColor(0x30, 0x30, 0x30));
+    p.drawEllipse(a, 3.0, 3.0);
+    // Endgriff liegt auf dem Schatten: heller Ring und dunkler Rand, sonst ist er auf Schwarz unsichtbar
     p.setPen(QPen(Qt::black, 1.0));
     p.setBrush(Qt::white);
-    p.drawRect(QRectF(a.x() - kHandle, a.y() - kHandle, 2 * kHandle, 2 * kHandle));
+    p.drawRect(QRectF(b.x() - kHandle - 2, b.y() - kHandle - 2, 2 * kHandle + 4, 2 * kHandle + 4));
     p.setBrush(s.color.toQColor());
-    p.drawRect(QRectF(b.x() - kHandle, b.y() - kHandle, 2 * kHandle, 2 * kHandle));
+    p.drawRect(QRectF(b.x() - kHandle + 1, b.y() - kHandle + 1, 2 * kHandle - 2, 2 * kHandle - 2));
     p.restore();
 }
 

@@ -1,0 +1,172 @@
+# Frequently Asked Questions
+
+Here you find answers to common questions and help when something does not work as expected.
+
+## Installation and startup
+
+### Windows reports "Windows protected your PC"
+
+The TANGENTA installation packages are not yet signed. Windows SmartScreen therefore shows a warning the first time you run the setup.
+
+1. In the message, click **More info**.
+2. Click **Run anyway**.
+
+Download TANGENTA only from https://tangenta.ch or from the project's GitHub page. You can use the file `SHA256SUMS-<version>.txt` to check that the downloaded file has not been altered.
+
+### macOS will not open TANGENTA
+
+The Mac version has not yet been notarized by Apple. macOS therefore refuses the first launch.
+
+1. Open **System Settings > Privacy & Security**.
+2. Scroll down and click **Open Anyway** next to the notice about TANGENTA.
+
+Alternatively, remove the quarantine flag in Terminal:
+
+```sh
+xattr -dr com.apple.quarantine /Applications/TANGENTA.app
+```
+
+After that, TANGENTA starts normally. Installation is described in the [Getting Started](01-erste-schritte.md) chapter.
+
+### The interface appears in the wrong language
+
+TANGENTA follows your system language; if it does not support that language, it appears in English. Choose the language under **View > Language** (German: Ansicht > Sprache). It takes effect the next time you start the program. See [Customizing](13-anpassen.md).
+
+### Icons and bars are too small or too large
+
+Set a different level under **View > Interface Size** (80% to 200%) or choose "Fit to Screen Size". The change takes effect after a restart.
+
+### How do I find out about new versions?
+
+**Help > Check for New Version …** asks GitHub for the latest release. If the option "Check for new versions at startup" under **Tools > Options > Workspace > General** is turned on, TANGENTA checks this every time it starts. Only the public list of releases is queried, without any information about you. **Help > About TANGENTA …** shows your installed version.
+
+## AI
+
+### The AI access field is grayed out
+
+This concerns the **Bitmaps > Optimize Image with AI …** dialog. The access selection and the request button are grayed out, and below them it says "No suitable AI access yet."
+
+Cause: You have only set up the "Claude (subscription via Claude Code)" access. This access works with the AI Assistant but cannot pass images. Image editing requires an access with its own API key:
+
+- For "AI edits the image", an access to OpenAI or Google Gemini.
+- For "AI suggests slider values", any access with an API key (for example Claude, OpenAI, Gemini, or Ollama).
+
+To set one up:
+
+1. In the dialog, click **Set Up …**. This opens **Tools > Options > Global > AI**.
+2. Click **New …**, choose the provider, and enter your API key.
+3. Check the access with **Test** and close the options with OK.
+
+The provider bills you based on usage. Details are in the chapters [AI Assistant](09-ki.md#dlg-ai-accounts) and [Bitmaps](08-bitmaps.md#dlg-ai-image).
+
+> **Tip:** Local cutout in the **Cutout Assistant** (**Cut out with AI**, "Local, pixel-accurate (offline)") does not require an AI access.
+
+### The AI Assistant reports that Claude Code is not installed or not signed in
+
+The "Claude (subscription via Claude Code)" access uses the Claude Code program with your Claude subscription (Pro or Max).
+
+1. Install Claude Code (claude.com/claude-code).
+2. Open **Tools > Options > Global > AI**, select the access, and click **Sign In**. Sign-in takes place in a separate window and in the browser.
+3. Then click **Test**.
+
+If TANGENTA cannot find Claude Code, enter the path in the "Path to Claude Code:" field. If the field is empty, TANGENTA searches by itself (PATH, npm, `~/.local/bin`).
+
+[Video: Setting up and using AI in TANGENTA – logo, text, and photo on request](https://www.youtube.com/watch?v=38FLp_RBsBg)
+
+### Can I undo what the AI changed?
+
+Yes. A single `Ctrl+Z` undoes everything the AI Assistant changes in one response. If you do not want it to make changes, clear the "may edit" checkbox in the AI window. The default for this is under **Tools > Options > Global > AI**: "AI may modify the document (default in the AI window)".
+
+## Images
+
+### Local cutout reports "ONNX Runtime was not found"
+
+Local cutout requires the ONNX Runtime library (version 1.16 or later). From version 0.93 on, it is included in the packages for Windows, Linux (.deb and Flatpak), and Macs with Apple silicon. If it is missing anyway, TANGENTA reports: "ONNX Runtime was not found." This affects:
+
+- **Macs with an Intel processor**: The official ONNX Runtime package does not include a build for them. Install ONNX Runtime yourself, for example via Homebrew, so that `libonnxruntime.dylib` can be found.
+- **Self-built versions**: Install ONNX Runtime through your package manager so that `libonnxruntime.so.1` can be found.
+- **Another location**: Set the environment variable `VEK_ONNXRUNTIME` to the full path of the library before you start TANGENTA.
+
+The Cutout Assistant and AI image editing also work without ONNX Runtime.
+
+The first time you use local cutout, TANGENTA also downloads the cutout model once (about 224 MB) and asks you first. See [Bitmaps](08-bitmaps.md#dlg-cutout).
+
+### EPS or PostScript files cannot be opened
+
+For EPS, PS, and older AI files, TANGENTA uses the Ghostscript program. It is included in the Windows packages. On Linux and macOS, install Ghostscript yourself, for example with `sudo apt install ghostscript` or via Homebrew. If TANGENTA reports "Ghostscript could not be started.", it is missing or not in the search path.
+
+### A pasted screenshot is smaller than expected
+
+TANGENTA scales large images from the clipboard down to the page size when pasting. Scale the image to the size you want afterward. See [Clipboard](02-oberflaeche.md#clipboard).
+
+## Operation
+
+### A key such as Space or the arrow keys does not work
+
+These keys only work when the drawing area has focus. If the cursor is in a field of the property bar or a docker, the key belongs to that field. Click once on the drawing area and try again.
+
+While you are typing text, the keys also belong to the Text tool. Switch to the Pick tool first.
+
+### A docker has disappeared
+
+Show it again via **Window > Dockers**. If several dockers are stacked as tabs, click the vertical tab on the right edge.
+
+### A field in the options is grayed out
+
+Grayed-out fields belong to features that TANGENTA does not have yet. Their tooltip reads "Coming in a later version of TANGENTA".
+
+### The main window does not respond while the options are open
+
+This is intentional: while **Tools > Options** is open, only the custom toolbars remain usable so that you can drag commands onto them. Close the options with OK or Cancel.
+
+### How many steps can I undo?
+
+150 by default. You set the number under **Tools > Options > Workspace > General** in the "Regular:" field.
+
+## Files and settings
+
+### Where can I find my automatic backups?
+
+TANGENTA backs up changed documents every 20 minutes as `AutoBackup_of_<name>.vek`, by default in your user's temporary folder. When you save, it also places the previous version next to the file as `Backup_of_<file name>`. You set both under **Tools > Options > Workspace > Save**.
+
+### Where does TANGENTA store its settings?
+
+The settings (options, shortcuts, custom toolbars, window positions, language, interface size, AI access, and API keys) are stored per user:
+
+| System | Location |
+|---|---|
+| Windows | Registry under `HKEY_CURRENT_USER\Software\Tangenta\Tangenta` |
+| macOS | `~/Library/Preferences/com.tangenta.Tangenta.plist` |
+| Linux | `~/.config/Tangenta/Tangenta.conf` |
+| Linux, Flatpak | `~/.var/app/ch.tangenta.Tangenta/config/Tangenta/Tangenta.conf` |
+
+Other files are in the user's data folder: the script folder `Skripte`, the user dictionary `benutzerwoerterbuch.txt`, the custom strokes for Artistic Media, and the AI Assistant history.
+
+| System | Data folder |
+|---|---|
+| Windows | `%APPDATA%\Tangenta\Tangenta` |
+| macOS | `~/Library/Application Support/Tangenta/Tangenta` |
+| Linux | `~/.local/share/Tangenta/Tangenta` |
+
+The cutout model is stored in the local data folder in the `models` subfolder (on Windows `%LOCALAPPDATA%\Tangenta\Tangenta\models`).
+
+> **Caution:** API keys are stored in these settings. Do not share the settings files.
+
+### How do I reset TANGENTA to its defaults?
+
+Exit TANGENTA and delete the registry entry or settings file mentioned above. The next time it starts, TANGENTA begins with the defaults. This also deletes custom shortcuts, toolbars, and AI access.
+
+Resetting only the shortcuts is easier: **Tools > Options > Workspace > Customization > Commands**, Shortcut Keys tab, **Reset All**.
+
+### .vek files do not open when double-clicked?
+
+On Windows, you associate the file types under **Tools > Options > Global > Filters > Associate**. Checking "VEK (TANGENTA)" makes TANGENTA the default program for `.vek` files. SVG, NEF, and PNG appear in Explorer under "Open with" without replacing the existing default program. On macOS and Linux, the application bundle or the desktop file assigns the file types.
+
+### Can I open CorelDRAW files?
+
+Yes. **File > Open …** reads CDR and CMX files as editable curves and text. See [Files](12-dateien.md#cdr).
+
+## More help
+
+- Tutorial videos: https://tangenta.ch/tutorials.html
+- Report bugs and make suggestions: https://github.com/roli8200/tangenta/issues

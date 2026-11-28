@@ -17,6 +17,7 @@
 #include <QDoubleSpinBox>
 #include <QFileDialog>
 #include <QFormLayout>
+#include <QResizeEvent>
 #include <QHBoxLayout>
 #include <QLabel>
 #include <QLineEdit>
@@ -33,7 +34,41 @@ namespace vek {
 
 namespace {
 
-constexpr QSize kPreview(360, 270);
+constexpr QSize kPreview(360, 270); // kleinste Vorschau; wird das Fenster grösser, wächst sie mit
+
+// Vorschau, die beim Vergrössern des Fensters neu gerechnet wird (ROKA 27.11.: das Bild wächst, nicht die Felder)
+class GrowingPreview : public QLabel {
+public:
+    using QLabel::QLabel;
+    std::function<void()> resized;
+
+protected:
+    void resizeEvent(QResizeEvent* event) override
+    {
+        QLabel::resizeEvent(event);
+        if (resized && event->oldSize() != event->size())
+            resized();
+    }
+};
+
+QLabel* growingPreview(QWidget* parent)
+{
+    auto* preview = new GrowingPreview(parent);
+    preview->setMinimumSize(kPreview);
+    preview->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Expanding);
+    preview->setFrameShape(QFrame::StyledPanel);
+    return preview;
+}
+
+void onPreviewResized(QLabel* preview, std::function<void()> fn)
+{
+    static_cast<GrowingPreview*>(preview)->resized = std::move(fn);
+}
+
+QSize previewSize(const QLabel* preview)
+{
+    return preview->contentsRect().size().expandedTo(QSize(32, 32));
+}
 
 QDoubleSpinBox* spin(QWidget* parent, double min, double max, double value, const QString& suffix, int decimals = 1)
 {
@@ -53,16 +88,16 @@ QSpinBox* intSpin(QWidget* parent, int min, int max, int value)
     return s;
 }
 
-// Vorschaubild auf dem Schachbrett (durchsichtige Stellen sichtbar)
-QPixmap previewPixmap(const QImage& image)
+// Vorschaubild auf dem Schachbrett (durchsichtige Stellen sichtbar), so gross wie die Vorschau
+QPixmap previewPixmap(const QImage& image, const QSize& size)
 {
-    QImage out(kPreview, QImage::Format_ARGB32_Premultiplied);
+    QImage out(size, QImage::Format_ARGB32_Premultiplied);
     out.fill(QColor(0xf0, 0xf0, 0xf0));
     if (!image.isNull()) {
-        const QSize fit = image.size().scaled(kPreview, Qt::KeepAspectRatio);
+        const QSize fit = image.size().scaled(size, Qt::KeepAspectRatio);
         QPainter p(&out);
         p.setRenderHint(QPainter::SmoothPixmapTransform);
-        const QRect r(QPoint((kPreview.width() - fit.width()) / 2, (kPreview.height() - fit.height()) / 2), fit);
+        const QRect r(QPoint((size.width() - fit.width()) / 2, (size.height() - fit.height()) / 2), fit);
         p.fillRect(r, Qt::white);
         p.drawImage(r, image);
     }
@@ -184,15 +219,14 @@ PhotoMosaicDialog::PhotoMosaicDialog(Canvas& canvas, MosaicSource source, QWidge
     auto* buttons = new QDialogButtonBox(QDialogButtonBox::Ok | QDialogButtonBox::Cancel, this);
     m_ok = buttons->button(QDialogButtonBox::Ok);
     left->addWidget(buttons);
-    m_preview = new QLabel(this);
-    m_preview->setFixedSize(kPreview);
-    m_preview->setFrameShape(QFrame::StyledPanel);
-    layout->addWidget(m_preview, 0, Qt::AlignTop);
+    m_preview = growingPreview(this);
+    layout->addWidget(m_preview, 1);
 
     m_timer = new QTimer(this);
     m_timer->setSingleShot(true);
     m_timer->setInterval(120);
     connect(m_timer, &QTimer::timeout, this, &PhotoMosaicDialog::updatePreview);
+    onPreviewResized(m_preview, [this] { schedulePreview(); });
     connect(browse, &QPushButton::clicked, this, [this] {
         const QString dir = QFileDialog::getExistingDirectory(this, tr("Ordner mit Bildern"), m_folder->text());
         if (!dir.isEmpty())
@@ -253,13 +287,13 @@ void PhotoMosaicDialog::updatePreview()
 {
     m_ok->setEnabled(!m_tiles.isEmpty());
     if (m_tiles.isEmpty()) {
-        m_preview->setPixmap(previewPixmap(m_source.image));
+        m_preview->setPixmap(previewPixmap(m_source.image, previewSize(m_preview)));
         return;
     }
     const mosaics::PhotoSettings s = settings();
     const QList<mosaics::Cell> c = mosaics::matchTiles(m_source.image, m_tiles, s);
-    const int cellPx = std::max(2, kPreview.width() / std::max(1, s.columns));
-    m_preview->setPixmap(previewPixmap(mosaics::renderMosaic(m_source.image, m_tiles, c, s, cellPx)));
+    const int cellPx = std::max(2, previewSize(m_preview).width() / std::max(1, s.columns));
+    m_preview->setPixmap(previewPixmap(mosaics::renderMosaic(m_source.image, m_tiles, c, s, cellPx), previewSize(m_preview)));
 }
 
 void PhotoMosaicDialog::saveSettings() const
@@ -384,10 +418,8 @@ PointillizeDialog::PointillizeDialog(Canvas& canvas, MosaicSource source, const 
     left->addStretch();
     auto* buttons = new QDialogButtonBox(QDialogButtonBox::Ok | QDialogButtonBox::Cancel, this);
     left->addWidget(buttons);
-    m_preview = new QLabel(this);
-    m_preview->setFixedSize(kPreview);
-    m_preview->setFrameShape(QFrame::StyledPanel);
-    layout->addWidget(m_preview, 0, Qt::AlignTop);
+    m_preview = growingPreview(this);
+    layout->addWidget(m_preview, 1);
 
     auto showColor = [this] {
         m_colorButton->setText(m_color.toHex());
@@ -406,6 +438,7 @@ PointillizeDialog::PointillizeDialog(Canvas& canvas, MosaicSource source, const 
     m_timer->setSingleShot(true);
     m_timer->setInterval(120);
     connect(m_timer, &QTimer::timeout, this, &PointillizeDialog::updatePreview);
+    onPreviewResized(m_preview, [this] { schedulePreview(); });
     for (QComboBox* c : {m_shape, m_mode})
         connect(c, &QComboBox::currentIndexChanged, this, &PointillizeDialog::schedulePreview);
     for (QDoubleSpinBox* s : {m_cell, m_scale, m_minSize, m_angle, m_rotation, m_jitter})
@@ -459,7 +492,7 @@ void PointillizeDialog::updatePreview()
     const QList<mosaics::Dot> list = dots();
     m_count->setText(tr("%n Form(en)", nullptr, int(list.size())));
     // Vorschau: Formen auf Weiss, im Seitenverhältnis der Vorlage
-    const QSizeF fit = m_source.size.scaled(QSizeF(kPreview), Qt::KeepAspectRatio);
+    const QSizeF fit = m_source.size.scaled(QSizeF(previewSize(m_preview)), Qt::KeepAspectRatio);
     QImage img(fit.toSize().expandedTo(QSize(1, 1)), QImage::Format_ARGB32_Premultiplied);
     img.fill(Qt::white);
     {
@@ -471,7 +504,7 @@ void PointillizeDialog::updatePreview()
         for (const mosaics::Dot& d : list)
             p.fillPath(mosaics::dotPath(d, s.shape, m_custom), d.color.toQColor());
     }
-    m_preview->setPixmap(previewPixmap(img));
+    m_preview->setPixmap(previewPixmap(img, previewSize(m_preview)));
 }
 
 void PointillizeDialog::saveSettings() const

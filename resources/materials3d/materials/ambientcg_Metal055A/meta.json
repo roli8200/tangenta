@@ -1,0 +1,13 @@
+{
+ "id": "ambientcg:Metal055A",
+ "names": {
+  "de": "Stahl gebürstet",
+  "en": "Brushed steel"
+ },
+ "category": "metal",
+ "source": "ambientCG",
+ "license": "CC0",
+ "url": "https://ambientcg.com/a/Metal055A",
+ "size_mm": 500,
+ "kind": "material"
+}

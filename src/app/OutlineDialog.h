@@ -33,6 +33,10 @@ public:
     QCheckBox* scaleBox() const { return m_scale; }
     QDoubleSpinBox* stretchBox() const { return m_stretch; }
     QDoubleSpinBox* angleBox() const { return m_angle; }
+    // Variable Breite: Vorlage (0 = gleichmässig, letzter Eintrag = eigenes Profil) und Profil
+    QComboBox* widthProfileBox() const { return m_profileBox; }
+    QList<QPointF> widthProfile() const { return m_profile; }
+    void setWidthProfile(const QList<QPointF>& profile);
 
 private:
     Style m_style;
@@ -51,6 +55,9 @@ private:
     QCheckBox* m_scale = nullptr;
     QWidget* m_preview = nullptr;
     QWidget* m_nib = nullptr;
+    QComboBox* m_profileBox = nullptr;
+    QWidget* m_profileEdit = nullptr;
+    QList<QPointF> m_profile;
 };
 
 } // namespace vek

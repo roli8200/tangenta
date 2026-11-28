@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Image Search</title><style>
+body { font-size: 10pt; color: #1d1d1d; }
+h1 { font-size: 18pt; color: #1f2d3a; margin-top: 4px; margin-bottom: 10px; }
+h2 { font-size: 13pt; color: #1f2d3a; margin-top: 18px; margin-bottom: 6px; }
+h3 { font-size: 11pt; color: #1f2d3a; margin-top: 12px; margin-bottom: 4px; }
+p, li { line-height: 135%; }
+code { font-family: Consolas, 'DejaVu Sans Mono', monospace; background-color: #f2f3f5; }
+pre { font-family: Consolas, 'DejaVu Sans Mono', monospace; background-color: #f2f3f5; padding: 6px; }
+table { border-collapse: collapse; margin-top: 4px; margin-bottom: 8px; }
+th { background-color: #e4ecf6; text-align: left; padding: 3px 8px; }
+td { padding: 3px 8px; }
+blockquote { background-color: #fff6e5; margin: 6px 0px; padding: 4px 10px; }
+a { color: #1f5fae; }
+</style></head>
+<body>
+<h1 id="image-search"><a name="image-search"></a>Image Search</h1>
+<p>With Image Search, you find free photos and icons in several online archives and insert them directly into the document, with the author and license in the object name.</p>
+<h2 id="dlg-image-search"><a name="dlg-image-search"></a>Image Search</h2>
+<p>Open the search with <strong>File &gt; Image Search …</strong> or <strong>Bitmaps &gt; Image Search …</strong>.</p>
+<h3 id="searching"><a name="searching"></a>Searching</h3>
+<ol>
+<li>Describe the subject in the search field, not the purpose. Two or three words are enough, for example "server rack". English terms often return more results.</li>
+<li>Choose whether you are searching for <strong>Photos and Icons</strong>, <strong>Photos Only</strong>, or <strong>Icons Only</strong>.</li>
+<li>Check the archives you want to query.</li>
+<li>Click <strong>Search</strong> or press <code>Enter</code>. <strong>Load More</strong> retrieves more results.</li>
+</ol>
+<p>If <strong>free to use only</strong> is checked, only images that you are allowed to insert appear. Without the checkmark, the search also shows previews from Getty, iStock, Adobe Stock, and premium results: these help you find a subject, but you cannot insert them.</p>
+<p>After a search across several archives, you can narrow the display to individual archives under <strong>Show</strong>; <strong>All</strong> shows everything again. The search itself does not change.</p>
+<h3 id="viewing-results"><a name="viewing-results"></a>Viewing results</h3>
+<ul>
+<li>Clicking a tile shows the title, archive, <strong>Author</strong>, <strong>License</strong>, size, and the license terms below it, as well as a <strong>Page at provider</strong> link.</li>
+<li>Double-clicking opens a larger view. Use <strong>◀</strong> and <strong>▶</strong> to browse, <strong>Open in Browser</strong> shows the page at the provider, <strong>Insert</strong> inserts the image, and <code>Esc</code> or <strong>Close</strong> closes the view.</li>
+</ul>
+<h3 id="inserting-and-resolution"><a name="inserting-and-resolution"></a>Inserting and resolution</h3>
+<ol>
+<li>Choose a tile.</li>
+<li>Under <strong>Resolution</strong>, choose which version is inserted. The original is the best but also the largest file; depending on the archive, smaller levels are available. Some icons are available as <strong>SVG (vector)</strong>: these come into the document as editable curves.</li>
+<li>Click <strong>Insert</strong>.</li>
+</ol>
+<h3 id="credit-in-the-object-name"><a name="credit-in-the-object-name"></a>Credit in the object name</h3>
+<p>TANGENTA writes the credit into the name of the inserted object, for example "Matterhorn by Max Muster (Wikimedia Commons, CC BY-SA 4.0)". You find it in the Object Manager. After inserting, the status bar also shows the license terms.</p>
+<blockquote>
+<p><strong>Caution:</strong> Many free licenses require attribution. Include the credit in your finished work as the license requires.</p>
+</blockquote>
+<p><a href="https://www.youtube.com/watch?v=gYRQ35fvKL0">Video: Image Search: finding free photos and icons, setting up API keys</a></p>
+<h2 id="archives-and-keys"><a name="archives-and-keys"></a>Archives and keys</h2>
+<p>Some archives work without a key; for the others, you enter an API key for each under <strong>Tools &gt; Options &gt; Global &gt; Image Search</strong>. The <strong>Keys …</strong> button in the search dialog takes you there directly. Archives without a key are grayed out in the search dialog; the tooltip tells you where to get the key.</p>
+<table>
+<thead>
+<tr>
+<th>Archive</th>
+<th>Key</th>
+<th>Note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Wikimedia Commons</strong></td>
+<td>not required</td>
+<td>free images, usually with attribution required</td>
+</tr>
+<tr>
+<td><strong>Openverse</strong></td>
+<td>not required</td>
+<td>collects free images from many archives, including Flickr; without a key, 20 searches per minute, 200 per day</td>
+</tr>
+<tr>
+<td><strong>Icons8</strong></td>
+<td>optional</td>
+<td>without a key, only small PNGs (100 pixels) with a mandatory link to icons8.com; with a key (developers.icons8.com) as SVG</td>
+</tr>
+<tr>
+<td><strong>Flaticon</strong></td>
+<td>Magnific key</td>
+<td>runs via the Magnific interface; free icons as SVG with attribution</td>
+</tr>
+<tr>
+<td><strong>Magnific (formerly Freepik)</strong></td>
+<td>magnific.com/developers/dashboard</td>
+<td>the largest catalog; the interface is billed separately from the subscription</td>
+</tr>
+<tr>
+<td><strong>Pixabay</strong></td>
+<td>in your Pixabay account under "Documentation → API"</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Unsplash</strong></td>
+<td>"Access Key" of an application from unsplash.com/oauth/applications</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Pexels</strong></td>
+<td>pexels.com/api</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Adobe Stock</strong></td>
+<td>Adobe Developer Console</td>
+<td>watermarked previews only</td>
+</tr>
+<tr>
+<td><strong>Getty Images</strong></td>
+<td>developers.gettyimages.com</td>
+<td>watermarked previews only</td>
+</tr>
+<tr>
+<td><strong>iStock</strong></td>
+<td>separate key, same interface as Getty</td>
+<td>watermarked previews only</td>
+</tr>
+</tbody>
+</table>
+<p>Next to each key field, <strong>Test</strong> checks the key with a small test search without downloading anything. Empty fields mean: the archive is not queried. The keys remain local in your settings and are hidden even while you type.</p>
+<blockquote>
+<p><strong>Tip:</strong> The <a href="09-ki.html#docker-ai">AI Assistant</a> also uses Image Search when you ask it for a photo.</p>
+</blockquote>
+</body></html>

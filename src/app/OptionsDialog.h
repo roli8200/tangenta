@@ -43,6 +43,8 @@ public:
     QStringList pagePaths() const;
     // Feld einer Einstellung (Tests), nullptr wenn es keins gibt
     QWidget* field(const QString& key) const { return m_fields.value(key); }
+    // Pfad der angezeigten Seite (z.B. «Global/KI»), für die Hilfe (F1)
+    QString currentPagePath() const;
     // Wert vormerken wie bei einer Eingabe im Feld
     void setPending(const QString& key, const QVariant& value);
 

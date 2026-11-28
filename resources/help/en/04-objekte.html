@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Editing Objects</title><style>
+body { font-size: 10pt; color: #1d1d1d; }
+h1 { font-size: 18pt; color: #1f2d3a; margin-top: 4px; margin-bottom: 10px; }
+h2 { font-size: 13pt; color: #1f2d3a; margin-top: 18px; margin-bottom: 6px; }
+h3 { font-size: 11pt; color: #1f2d3a; margin-top: 12px; margin-bottom: 4px; }
+p, li { line-height: 135%; }
+code { font-family: Consolas, 'DejaVu Sans Mono', monospace; background-color: #f2f3f5; }
+pre { font-family: Consolas, 'DejaVu Sans Mono', monospace; background-color: #f2f3f5; padding: 6px; }
+table { border-collapse: collapse; margin-top: 4px; margin-bottom: 8px; }
+th { background-color: #e4ecf6; text-align: left; padding: 3px 8px; }
+td { padding: 3px 8px; }
+blockquote { background-color: #fff6e5; margin: 6px 0px; padding: 4px 10px; }
+a { color: #1f5fae; }
+</style></head>
+<body>
+<h1 id="editing-objects"><a name="editing-objects"></a>Editing Objects</h1>
+<p>This chapter shows how to select, move, scale, rotate, and order objects, how to align, group, and combine them into new shapes, and how to edit curves node by node.</p>
+<h2 id="selecting"><a name="selecting"></a>Selecting</h2>
+<p>Most commands act on the selection. You select with the <a href="03-werkzeuge.html#tool-pick">Pick</a> tool.</p>
+<table>
+<thead>
+<tr>
+<th>Action</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>click an object</td>
+<td>selects it</td>
+</tr>
+<tr>
+<td><code>Shift</code>+click</td>
+<td>adds an object to or removes it from the selection</td>
+</tr>
+<tr>
+<td>drag in an empty area</td>
+<td>selection marquee: selects the objects that lie completely inside it</td>
+</tr>
+<tr>
+<td><code>Shift</code>+drag in an empty area</td>
+<td>adds to the selection with the marquee</td>
+</tr>
+<tr>
+<td><code>Ctrl+A</code></td>
+<td><strong>Edit &gt; Select All &gt; Select All</strong></td>
+</tr>
+<tr>
+<td><code>Esc</code> or click in an empty area</td>
+<td>clears the selection</td>
+</tr>
+</tbody>
+</table>
+<p>Under <strong>Edit &gt; Select All</strong>, there are also <strong>Text</strong> (all text objects) and <strong>Nodes</strong> (all nodes of the curve currently being edited with Shape). <strong>Edit &gt; Find and Replace &gt; Find Objects …</strong> selects objects by their properties.</p>
+<p>The status bar shows what is selected. Locked objects show small locks instead of handles.</p>
+<h2 id="transforming"><a name="transforming"></a>Transforming</h2>
+<h3 id="moving"><a name="moving"></a>Moving</h3>
+<ul>
+<li>Drag the object. <code>Ctrl</code> constrains the movement to horizontal or vertical.</li>
+<li>While you drag, the original stays in place and the new position appears as a blue outline. An undo step is created only when you release.</li>
+<li>While moving, the selection snaps to nodes, centers, edges, guidelines, and the page (see <a href="#snapping">Snapping</a>).</li>
+<li>Type exact values into <strong>Position x (center)</strong> and <strong>Position y (center)</strong> in the property bar.</li>
+</ul>
+<h3 id="nudging-with-the-arrow-keys"><a name="nudging-with-the-arrow-keys"></a>Nudging with the arrow keys</h3>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>arrow key</td>
+<td>nudge by the page's nudge distance (default 0.1 mm)</td>
+</tr>
+<tr>
+<td><code>Shift</code>+arrow key</td>
+<td>super nudge: a multiple of the distance</td>
+</tr>
+<tr>
+<td><code>Ctrl</code>+arrow key</td>
+<td>micro nudge: a fraction of the distance</td>
+</tr>
+</tbody>
+</table>
+<p>Set the distance in the property bar when nothing is selected: <strong>Nudge distance (arrow keys)</strong>. Set the factors for super and micro nudge (default ×2 and ÷2) under <strong>Tools &gt; Options …</strong>, page <strong>Rulers</strong>, in <strong>Super nudge (Shift)</strong> and <strong>Micro nudge (Ctrl)</strong>. The arrow keys only work when the drawing area has the focus.</p>
+<h3 id="scaling-and-stretching"><a name="scaling-and-stretching"></a>Scaling and stretching</h3>
+<ul>
+<li>Drag a <strong>corner handle</strong>: scale proportionally.</li>
+<li>Drag a <strong>side handle</strong>: only wider/narrower or taller/shorter.</li>
+<li><code>Shift</code>: from the center. <code>Ctrl</code>: in 100 % steps.</li>
+<li>Exact values: <strong>Width</strong>, <strong>Height</strong>, <strong>Horizontal scale</strong>, <strong>Vertical scale</strong> in the property bar. With <strong>Lock aspect ratio</strong>, both directions change together. A scale in percent is relative to the current size; afterwards the field returns to 100 %.</li>
+</ul>
+<h3 id="rotating-and-skewing"><a name="rotating-and-skewing"></a>Rotating and skewing</h3>
+<ol>
+<li>Click the selected object a second time. The handles become double arrows, and the center of rotation ⊙ appears in the middle.</li>
+<li>Drag a <strong>corner handle</strong> to rotate (<code>Ctrl</code>: 15° steps), or a <strong>side handle</strong> to skew.</li>
+<li>You can drag the center of rotation ⊙ to another position beforehand.</li>
+</ol>
+<p>Another click switches back to scaling. You can also type the angle directly into <strong>Rotation angle (counterclockwise)</strong>. To rotate, mirror, scale, and skew freely around any point, use the <a href="03-werkzeuge.html#tool-transform">Free Transform</a> tool.</p>
+<h3 id="mirroring"><a name="mirroring"></a>Mirroring</h3>
+<ul>
+<li>Buttons <strong>Mirror Horizontally</strong> and <strong>Mirror Vertically</strong> in the property bar or in the <strong>Arrange</strong> menu.</li>
+<li>Or drag a handle with <code>Ctrl</code> past the opposite side (−100 %).</li>
+</ul>
+<p><strong>Arrange &gt; Clear Transformations</strong> removes rotation, skew, and mirroring again.</p>
+<h3 id="copying-while-dragging"><a name="copying-while-dragging"></a>Copying while dragging</h3>
+<table>
+<thead>
+<tr>
+<th>Action</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>right-click while dragging (moving, scaling, rotating, skewing)</td>
+<td>the original stays, a copy is created in the new position when you release (one undo step)</td>
+</tr>
+<tr>
+<td><code>Space</code> while dragging</td>
+<td>immediately stamps a copy in the current position, and you keep dragging</td>
+</tr>
+<tr>
+<td>drag with the right mouse button</td>
+<td>when you release, a menu asks: <strong>Move Here</strong>, <strong>Copy Here</strong>, <strong>Copy Fill Here</strong>, <strong>Copy Outline Here</strong>, <strong>Copy All Properties Here</strong>, <strong>SuperClip Inside</strong></td>
+</tr>
+</tbody>
+</table>
+<h3 id="duplicating"><a name="duplicating"></a>Duplicating</h3>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Key</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Edit &gt; Duplicate</strong></td>
+<td><code>Ctrl+D</code></td>
+<td>copy offset by the duplicate distance</td>
+</tr>
+<tr>
+<td><strong>Edit &gt; Duplicate in Place</strong></td>
+<td>numeric keypad <code>+</code></td>
+<td>copy without offset</td>
+</tr>
+<tr>
+<td><strong>Edit &gt; Step and Repeat …</strong></td>
+<td><code>Ctrl+Shift+D</code></td>
+<td>number of copies with horizontal and vertical offset</td>
+</tr>
+<tr>
+<td><strong>Edit &gt; Repeat</strong></td>
+<td><code>Ctrl+R</code></td>
+<td>repeats the last command on the current selection</td>
+</tr>
+</tbody>
+</table>
+<p>Set the duplicate distance in the property bar when nothing is selected (<strong>Horizontal duplicate distance</strong>, <strong>Vertical duplicate distance</strong>).</p>
+<p><a href="https://www.youtube.com/watch?v=NiArYGaMrtI">Video: The Pick tool – scale, mirror, rotate, skew, duplicate</a></p>
+<h2 id="docker-transform"><a name="docker-transform"></a>Transformations docker</h2>
+<p>The <strong>Transformations</strong> docker transforms the selection with exact values. Open it via <strong>Arrange &gt; Transformations</strong> or directly with a shortcut:</p>
+<table>
+<thead>
+<tr>
+<th>Page</th>
+<th>Key</th>
+<th>Fields</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Position</td>
+<td><code>Alt+F7</code></td>
+<td>H, V in mm; <strong>Relative Position</strong> moves by these values instead of to this position</td>
+</tr>
+<tr>
+<td>Rotate</td>
+<td><code>Alt+F8</code></td>
+<td>angle in degrees (counterclockwise)</td>
+</tr>
+<tr>
+<td>Scale and Mirror</td>
+<td><code>Alt+F9</code></td>
+<td>H, V in %; <strong>Mirror Horizontally</strong>, <strong>Mirror Vertically</strong>, <strong>Proportional</strong></td>
+</tr>
+<tr>
+<td>Size</td>
+<td><code>Alt+F10</code></td>
+<td>W, H in mm; <strong>Proportional</strong></td>
+</tr>
+<tr>
+<td>Skew</td>
+<td>–</td>
+<td>H, V in degrees</td>
+</tr>
+</tbody>
+</table>
+<ol>
+<li>Choose the page at the top and enter the values.</li>
+<li>In the 3×3 grid, choose the <strong>Reference Point</strong> on the bounding box of the selection (for example, the corner to rotate around).</li>
+<li>Enter a number under <strong>Copies</strong> if you want copies to be created. Each copy is transformed relative to the previous one; this creates rows or rosettes, for example.</li>
+<li>Click <strong>Apply</strong>.</li>
+</ol>
+<h2 id="order"><a name="order"></a>Order</h2>
+<p>Change the stacking order under <strong>Arrange &gt; Order</strong> or in the context menu:</p>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Key</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>To Front of Page</td>
+<td><code>Ctrl+Home</code></td>
+</tr>
+<tr>
+<td>To Back of Page</td>
+<td><code>Ctrl+End</code></td>
+</tr>
+<tr>
+<td>To Front of Layer</td>
+<td><code>Shift+Page Up</code></td>
+</tr>
+<tr>
+<td>To Back of Layer</td>
+<td><code>Shift+Page Down</code></td>
+</tr>
+<tr>
+<td>Forward One</td>
+<td><code>Ctrl+Page Up</code></td>
+</tr>
+<tr>
+<td>Back One</td>
+<td><code>Ctrl+Page Down</code></td>
+</tr>
+<tr>
+<td>In Front Of … / Behind …</td>
+<td>then click the object in front of or behind which the selection is placed (<code>Esc</code> cancels)</td>
+</tr>
+<tr>
+<td>Reverse Order</td>
+<td>–</td>
+</tr>
+</tbody>
+</table>
+<p><strong>To Front of Layer</strong> and <strong>To Back of Layer</strong> are also available as buttons in the property bar. The chapter <a href="11-seiten-ebenen.html">Pages and Layers</a> describes layers and pages.</p>
+<h2 id="docker-align"><a name="docker-align"></a>Align and Distribute</h2>
+<h3 id="quick-alignment"><a name="quick-alignment"></a>Quick alignment</h3>
+<p>For the most common cases, there are commands under <strong>Arrange &gt; Align and Distribute</strong> with a single key:</p>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Key</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Align Left / Align Right</td>
+<td><code>L</code> / <code>R</code></td>
+</tr>
+<tr>
+<td>Align Top / Align Bottom</td>
+<td><code>T</code> / <code>B</code></td>
+</tr>
+<tr>
+<td>Center Horizontally / Center Vertically</td>
+<td><code>E</code> / <code>C</code></td>
+</tr>
+<tr>
+<td>Center to Page</td>
+<td><code>P</code></td>
+</tr>
+<tr>
+<td>Center Horizontally to Page / Center Vertically to Page</td>
+<td>–</td>
+</tr>
+</tbody>
+</table>
+<p>The reference is the <strong>most recently selected object</strong> (in the order in which you clicked). If you selected with a marquee, it is the top-left object. A single object aligns to the page.</p>
+<h3 id="align-and-distribute-dialog"><a name="align-and-distribute-dialog"></a>Align and Distribute dialog</h3>
+<p><strong>Arrange &gt; Align and Distribute &gt; Align and Distribute …</strong> (<code>Ctrl+Shift+A</code>, also as a button in the property bar when several objects are selected) opens a window with two tabs. It stays open; <strong>Apply</strong> always acts on the current selection.</p>
+<p><img alt="Align and Distribute dialog, Align tab" src="../img/en/dlg-align.png" width="425" /></p>
+<ul>
+<li><strong>Align</strong> tab: <strong>Left</strong>, <strong>Center</strong>, or <strong>Right</strong> and <strong>Top</strong>, <strong>Middle</strong>, or <strong>Bottom</strong>. Under <strong>Align objects to:</strong>, choose the reference: <strong>Active Objects</strong>, <strong>Edge of Page</strong>, <strong>Center of Page</strong>, <strong>Grid</strong>, or <strong>Specified Point</strong> (with x and y in mm). Text is aligned by its bounding box.</li>
+<li><strong>Distribute</strong> tab: horizontally <strong>Left</strong>, <strong>Center</strong>, <strong>Spacing</strong>, <strong>Right</strong>, vertically <strong>Top</strong>, <strong>Middle</strong>, <strong>Spacing</strong>, <strong>Bottom</strong>. <strong>Spacing</strong> creates equal gaps between the objects. Under <strong>Distribute To</strong>, choose <strong>Extent of Selection</strong> (between the outermost objects) or <strong>Extent of Page</strong> (across the entire page).</li>
+</ul>
+<h2 id="grouping-and-combining"><a name="grouping-and-combining"></a>Grouping and combining</h2>
+<table>
+<thead>
+<tr>
+<th>Command (Arrange menu)</th>
+<th>Key</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Group</td>
+<td><code>Ctrl+G</code></td>
+<td>combines the selection into a group; the objects remain independent</td>
+</tr>
+<tr>
+<td>Ungroup</td>
+<td><code>Ctrl+U</code></td>
+<td>dissolves the selected group</td>
+</tr>
+<tr>
+<td>Ungroup All</td>
+<td>–</td>
+<td>also dissolves nested groups</td>
+</tr>
+<tr>
+<td>Combine</td>
+<td><code>Ctrl+L</code></td>
+<td>turns several objects into one curve with several subpaths</td>
+</tr>
+<tr>
+<td>Break Apart</td>
+<td><code>Ctrl+K</code></td>
+<td>splits a curve into its subpaths</td>
+</tr>
+</tbody>
+</table>
+<p><code>Ctrl+K</code> also separates blend, contour, extrude, and block shadow from the source object. Artistic text splits into lines, a single line into words, a single word into characters; the text remains text and stays in place.</p>
+<h2 id="locking"><a name="locking"></a>Locking</h2>
+<ul>
+<li><strong>Arrange &gt; Lock Object</strong>: The object can be selected, but no longer moved or changed. It shows small locks instead of handles.</li>
+<li><strong>Arrange &gt; Unlock Object</strong> removes the lock for the selection, <strong>Unlock All Objects</strong> for all objects.</li>
+</ul>
+<p>The context menu always shows the matching one of the two items.</p>
+<h2 id="shaping-weld-trim-intersect"><a name="shaping-weld-trim-intersect"></a>Shaping: weld, trim, intersect</h2>
+<p>With the shaping commands, you combine several objects into new outlines. They are available under <strong>Arrange &gt; Shaping</strong>, as buttons in the property bar (as soon as at least two objects are selected), and in the <strong>Shaping</strong> docker.</p>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Weld</td>
+<td>all objects are merged into one outline</td>
+</tr>
+<tr>
+<td>Trim</td>
+<td>the target loses what the other objects cover; the others remain</td>
+</tr>
+<tr>
+<td>Intersect</td>
+<td>new object from the common area; the originals remain</td>
+</tr>
+<tr>
+<td>Simplify</td>
+<td>each object loses what is covered by objects above it</td>
+</tr>
+<tr>
+<td>Front Minus Back</td>
+<td>the frontmost object minus all others; the others disappear</td>
+</tr>
+<tr>
+<td>Back Minus Front</td>
+<td>the backmost object minus all others; the others disappear</td>
+</tr>
+<tr>
+<td>Boundary</td>
+<td>new outline around everything, without holes and without fill, above the objects; the originals remain</td>
+</tr>
+</tbody>
+</table>
+<p>Via the menu and property bar, the <strong>target</strong> of Weld, Trim, and Intersect is the most recently selected object. The result takes on the style of the target. Open lines are kept as line segments as far as they lie within the area of the other object.</p>
+<p><a href="https://www.youtube.com/watch?v=DI_K6VM9rEI">Video: Designing a complete menu card – patterns, weld, photos, and typography</a></p>
+<h3 id="docker-shaping"><a name="docker-shaping"></a>Shaping docker</h3>
+<p><strong>Arrange &gt; Shaping &gt; Shaping …</strong> opens the <strong>Shaping</strong> docker. It shows a preview of the chosen operation and lets you decide what remains of the originals.</p>
+<ol>
+<li>Select the source objects.</li>
+<li>Choose the operation in the docker.</li>
+<li>Set or clear <strong>Leave Original Source Object</strong> and <strong>Leave Original Target Object</strong>. Default: Trim keeps the source, Intersect keeps both.</li>
+<li>Click <strong>Weld To</strong>, <strong>Trim</strong>, or <strong>Intersect With</strong>, and then click the target object. For the other operations, click <strong>Apply</strong>; they apply to the selection.</li>
+</ol>
+<p><strong>Thick open lines as areas (from 0.5 mm outline width)</strong> (on): open lines with a bold outline weld, trim and intersect with their visible width. This way you can, for example, cut lettering into stripes with thick strokes. Thinner lines, or with the option off: only the line itself, as before.</p>
+<h2 id="converting-to-curves"><a name="converting-to-curves"></a>Converting to curves</h2>
+<ul>
+<li><strong>Arrange &gt; Convert to Curves</strong> (<code>Ctrl+Q</code>) turns a rectangle, ellipse, polygon, text, and other basic shapes into a curve whose nodes you can edit freely. Artistic media strokes are split up in the process. The properties of the basic shape (for example, corner radius) can no longer be changed afterwards.</li>
+<li><strong>Arrange &gt; Convert Outline to Object</strong> (<code>Ctrl+Shift+Q</code>) turns the outline into a filled area, for example for cutting plotters.</li>
+<li><strong>Arrange &gt; Join Curves</strong> joins end points of the selected open curves that lie close together. If the end meets its own start, the curve is closed.</li>
+</ul>
+<h2 id="editing-nodes-with-shape"><a name="editing-nodes-with-shape"></a>Editing nodes with Shape</h2>
+<p>Edit curves with the <a href="03-werkzeuge.html#tool-shape">Shape</a> tool (<code>F10</code>). Select the curve and switch to Shape, or click the curve with Shape.</p>
+<h3 id="selecting-and-moving-nodes"><a name="selecting-and-moving-nodes"></a>Selecting and moving nodes</h3>
+<ul>
+<li>A click on a node selects it, <code>Shift</code>+click adds to the selection, a marquee in an empty area selects several. <strong>Edit &gt; Select All &gt; Nodes</strong> (<code>Ctrl+Shift+Alt+A</code>) selects all.</li>
+<li>Dragging moves the selected nodes; <code>Ctrl</code> constrains to horizontal or vertical.</li>
+<li>A click on a segment selects its end node. Dragging a curve segment bends it.</li>
+<li>Selected nodes show the control points of the adjacent curve segments; drag them to change the curvature.</li>
+</ul>
+<h3 id="adding-and-deleting-nodes"><a name="adding-and-deleting-nodes"></a>Adding and deleting nodes</h3>
+<ul>
+<li>Double-clicking the line adds a node there.</li>
+<li>Double-clicking a node deletes it, <code>Del</code> deletes all selected nodes.</li>
+<li><strong>Add Node</strong> in the property bar adds a new node in the middle of the segment before each selected node.</li>
+</ul>
+<h3 id="node-commands"><a name="node-commands"></a>Node commands</h3>
+<p>The commands are in the property bar and in the node menu (right-click a node):</p>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Add Node / Delete Node</td>
+<td>see above</td>
+</tr>
+<tr>
+<td>Convert to Line</td>
+<td>the segment becomes straight</td>
+</tr>
+<tr>
+<td>Convert to Curve</td>
+<td>the segment gets control points and can be bent</td>
+</tr>
+<tr>
+<td>Cusp Node</td>
+<td>the control points are independent: a corner is created</td>
+</tr>
+<tr>
+<td>Smooth Node</td>
+<td>the control points lie on one line, but can have different lengths</td>
+</tr>
+<tr>
+<td>Symmetrical Node</td>
+<td>the control points lie on one line and have the same length</td>
+</tr>
+<tr>
+<td>Close/Open Curve</td>
+<td>connects start and end, or opens the curve</td>
+</tr>
+<tr>
+<td>Reverse Direction</td>
+<td>reverses the direction of the path (important for arrowheads, for example)</td>
+</tr>
+</tbody>
+</table>
+<p>Node types only exist for nodes with segments on both sides. To join separate curves, use <strong>Arrange &gt; Join Curves</strong>; to separate subpaths, use <strong>Break Apart</strong> (<code>Ctrl+K</code>).</p>
+<h3 id="transforming-several-nodes"><a name="transforming-several-nodes"></a>Transforming several nodes</h3>
+<p>When several nodes are selected, <strong>Stretch and Scale Nodes</strong> or <strong>Rotate or Skew Nodes</strong> places a frame around them, and you transform them like objects (<code>Shift</code>: from the center, <code>Ctrl</code>: 15° steps when rotating). <strong>Mirror Nodes Horizontally</strong> and <strong>Mirror Nodes Vertically</strong> mirror the selected nodes.</p>
+<p><a href="https://www.youtube.com/watch?v=pE20JQipODE">Video: Ornamental border from a square – rotating nodes with the Shape tool</a></p>
+<h3 id="basic-shapes-without-conversion"><a name="basic-shapes-without-conversion"></a>Basic shapes without conversion</h3>
+<ul>
+<li><strong>Rectangle:</strong> dragging a corner node rounds the corners, even for rotated or skewed rectangles. If <strong>Equal corners</strong> is off, only that one corner.</li>
+<li><strong>Ellipse:</strong> dragging the node inward creates a pie, dragging it outward an arc (<code>Ctrl</code>: 15° steps).</li>
+<li><strong>Polygon and star:</strong> one node pulls all corresponding nodes with it. Dragging the corners creates a star; dragging the side midpoints creates a polygon with curved sides. <code>Ctrl</code> constrains to the radial direction.</li>
+</ul>
+<h2 id="docker-corners"><a name="docker-corners"></a>Corners docker</h2>
+<p>The <strong>Corners</strong> docker (<strong>Window &gt; Dockers &gt; Corners</strong>) edits the sharp corners of curves and basic shapes.</p>
+<ol>
+<li>Select the objects. If only certain corners should change, select those nodes with Shape.</li>
+<li>Choose <strong>Fillet</strong>, <strong>Scallop</strong>, or <strong>Chamfer</strong>.</li>
+<li>Enter the <strong>Radius</strong> (for chamfer, the <strong>Distance</strong>) in mm.</li>
+<li>Click <strong>Apply</strong>.</li>
+</ol>
+<p>The note in the docker shows what it acts on: all sharp corners of the selection or only the selected nodes. Basic shapes are converted to curves in the process; position, style, and effects remain. The radius is in mm, even for scaled objects.</p>
+<p><a href="https://www.youtube.com/watch?v=-cqhIu04bSM">Video: Cube pattern from hexagons – rounding corners and Smart Fill</a></p>
+<h2 id="snapping"><a name="snapping"></a>Snapping</h2>
+<p>When you draw, move, and scale, points snap to other objects, guidelines, the grid, and the page. A hint next to the snap location shows what it snapped to.</p>
+<p>Turn snapping on and off under <strong>View &gt; Snap To</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Key</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Guidelines</td>
+<td>–</td>
+</tr>
+<tr>
+<td>Objects</td>
+<td><code>Alt+Z</code></td>
+</tr>
+<tr>
+<td>Page</td>
+<td>–</td>
+</tr>
+<tr>
+<td>Grid</td>
+<td><code>Ctrl+Y</code></td>
+</tr>
+<tr>
+<td>Dynamic Guides</td>
+<td><code>Alt+Shift+D</code></td>
+</tr>
+<tr>
+<td>Alignment Guides</td>
+<td><code>Alt+Shift+A</code></td>
+</tr>
+<tr>
+<td>Baseline grid</td>
+<td>–</td>
+</tr>
+</tbody>
+</table>
+<p><strong>View &gt; Snap To &gt; Settings …</strong> opens the <strong>Snap to Objects</strong> page in the options. There you set:</p>
+<ul>
+<li><strong>Snap radius</strong> in pixels: how close the mouse must come.</li>
+<li><strong>Show snap location marks</strong> and <strong>Screen tip</strong>.</li>
+<li>The snap types: <strong>Node</strong>, <strong>Intersection</strong>, <strong>Midpoint</strong>, <strong>Quadrant</strong>, <strong>Tangent</strong>, <strong>Perpendicular</strong>, <strong>Edge</strong>, <strong>Center</strong>, <strong>Text baseline</strong>.</li>
+</ul>
+<p><strong>Dynamic Guides</strong> show temporary lines through snap points while you draw (with an angle and distance screen tip). <strong>Alignment Guides</strong> show when edges or centers of the dragged object line up with other objects. Their settings are on the options pages of the same name. The chapter <a href="11-seiten-ebenen.html#guides">Pages and Layers</a> describes guidelines, grid, and baseline grid.</p>
+</body></html>

@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Effekte</title><style>
+body { font-size: 10pt; color: #1d1d1d; }
+h1 { font-size: 18pt; color: #1f2d3a; margin-top: 4px; margin-bottom: 10px; }
+h2 { font-size: 13pt; color: #1f2d3a; margin-top: 18px; margin-bottom: 6px; }
+h3 { font-size: 11pt; color: #1f2d3a; margin-top: 12px; margin-bottom: 4px; }
+p, li { line-height: 135%; }
+code { font-family: Consolas, 'DejaVu Sans Mono', monospace; background-color: #f2f3f5; }
+pre { font-family: Consolas, 'DejaVu Sans Mono', monospace; background-color: #f2f3f5; padding: 6px; }
+table { border-collapse: collapse; margin-top: 4px; margin-bottom: 8px; }
+th { background-color: #e4ecf6; text-align: left; padding: 3px 8px; }
+td { padding: 3px 8px; }
+blockquote { background-color: #fff6e5; margin: 6px 0px; padding: 4px 10px; }
+a { color: #1f5fae; }
+</style></head>
+<body>
+<h1 id="effekte"><a name="effekte"></a>Effekte</h1>
+<p>Effekte verändern das Aussehen von Objekten, ohne die Objekte selbst zu zerstören: Überblendungen, Konturlinien, Schatten, Extrusionen, Hüllen, Transparenz, Linsen und mehr. Die meisten Effekte bleiben einstellbar, bis Sie sie trennen oder umwandeln. Dieses Kapitel beschreibt alle Effekte, den SuperClip, Symbole und Klone sowie QR-Codes.</p>
+<h2 id="berblick"><a name="berblick"></a>Überblick</h2>
+<p>Die Effekte erreichen Sie über das Menü <strong>Effekte</strong> und über das Ausklappmenü der interaktiven Werkzeuge in der Hilfsmittel-Leiste (siehe <a href="03-werkzeuge.html#tool-effects">Werkzeuge</a>). Die Einstellungen eines Effekts zeigt jeweils die Eigenschaftsleiste.</p>
+<table>
+<thead>
+<tr>
+<th>Effekt</th>
+<th>Menü / Werkzeug</th>
+<th>Tastenkürzel</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Überblendung</td>
+<td><strong>Effekte &gt; Überblendung</strong></td>
+<td></td>
+</tr>
+<tr>
+<td>Überblendung an einem Pfad</td>
+<td><strong>Effekte &gt; Überblendung an Pfad …</strong></td>
+<td></td>
+</tr>
+<tr>
+<td>Kontur</td>
+<td><strong>Effekte &gt; Kontur</strong></td>
+<td><code>Strg+F9</code></td>
+</tr>
+<tr>
+<td>Hülle</td>
+<td><strong>Effekte &gt; Hülle</strong></td>
+<td><code>Strg+F7</code></td>
+</tr>
+<tr>
+<td>Extrusion</td>
+<td><strong>Effekte &gt; Extrudieren</strong></td>
+<td></td>
+</tr>
+<tr>
+<td>Verzerren</td>
+<td><strong>Effekte &gt; Verzerren</strong></td>
+<td></td>
+</tr>
+<tr>
+<td>Abschrägung</td>
+<td><strong>Effekte &gt; Abschrägung …</strong></td>
+<td></td>
+</tr>
+<tr>
+<td>Linse</td>
+<td><strong>Effekte &gt; Linse …</strong></td>
+<td><code>Alt+F3</code></td>
+</tr>
+<tr>
+<td>Perspektive</td>
+<td><strong>Effekte &gt; Perspektive hinzufügen</strong></td>
+<td></td>
+</tr>
+<tr>
+<td>Transparenz</td>
+<td><strong>Effekte &gt; Transparenz …</strong></td>
+<td></td>
+</tr>
+<tr>
+<td>Unschärfe</td>
+<td><strong>Effekte &gt; Blur (Unschärfe) …</strong></td>
+<td></td>
+</tr>
+<tr>
+<td>Hinterlegter Schatten, Innenschatten</td>
+<td>Werkzeug <strong>Hinterlegter Schatten</strong></td>
+<td></td>
+</tr>
+<tr>
+<td>Blockschatten</td>
+<td>Werkzeug <strong>Blockschatten</strong></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Für alle Effekte gilt:</p>
+<ul>
+<li><strong>Effekte &gt; Effekt löschen</strong> entfernt die Effekte der ausgewählten Objekte.</li>
+<li><strong>Effekte &gt; Effekt kopieren &gt; Effekte von …</strong> und <strong>Effekte &gt; Effekt klonen &gt; Effekte von …</strong>: Wählen Sie die Zielobjekte aus, wählen Sie den Befehl und klicken Sie das Objekt an, dessen Effekte übernommen werden.</li>
+<li><strong>Effekte &gt; Effekt klonen &gt; Verknüpft mit …</strong> übernimmt die Effekte ebenso, hält sie aber verknüpft: Ändern Sie später die Effekte der Quelle, ändern sich die Effekte der Ziele mit. <strong>Verknüpfung lösen</strong> beendet das; die Effekte bleiben, wie sie sind.</li>
+<li><strong>Anordnen &gt; Kombination aufheben</strong> (<code>Strg+K</code>) trennt Überblendung, Kontur, Extrusion und Blockschatten in einzelne, normale Objekte.</li>
+</ul>
+<h2 id="berblendung"><a name="berblendung"></a>Überblendung</h2>
+<p>Eine Überblendung erzeugt zwischen zwei Objekten eine Reihe von Zwischenstufen, die Form und Farbe schrittweise vom einen ins andere überführen.</p>
+<ol>
+<li>Zeichnen Sie zwei Objekte, z. B. zwei Sterne in verschiedenen Farben.</li>
+<li>Wählen Sie <strong>Effekte &gt; Überblendung</strong> (oder das Werkzeug <strong>Überblendung</strong>).</li>
+<li>Ziehen Sie vom ersten Objekt auf das zweite.</li>
+</ol>
+<p>Ist die Überblendung ausgewählt, zeigt die Eigenschaftsleiste:</p>
+<table>
+<thead>
+<tr>
+<th>Feld</th>
+<th>Wirkung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Überblendungsschritte</strong></td>
+<td>Anzahl der Zwischenstufen (1 bis 999, Vorgabe 20)</td>
+</tr>
+<tr>
+<td><strong>Überblendungsrichtung (Drehung)</strong></td>
+<td>dreht die Zwischenstufen zusätzlich, in Grad</td>
+</tr>
+<tr>
+<td><strong>Neuer Pfad: Überblendung an einen Pfad hängen</strong></td>
+<td>siehe unten</td>
+</tr>
+<tr>
+<td><strong>Reihenfolge umkehren (Ende zuunterst)</strong></td>
+<td>legt das Endobjekt nach hinten</td>
+</tr>
+</tbody>
+</table>
+<p>Ändern Sie danach eines der beiden Endobjekte (Form, Farbe, Lage), folgt die Überblendung.</p>
+<h3 id="berblendung-an-einem-pfad"><a name="berblendung-an-einem-pfad"></a>Überblendung an einem Pfad</h3>
+<ol>
+<li>Wählen Sie die Überblendung und einen Pfad (z. B. eine Kurve oder einen Kreis) aus und wählen Sie <strong>Effekte &gt; Überblendung an Pfad …</strong>.</li>
+<li>Ist nur die Überblendung ausgewählt, klicken Sie nach dem Befehl den Pfad an.</li>
+</ol>
+<p>Hängt die Überblendung an einem Pfad, kommen in der Eigenschaftsleiste dazu:</p>
+<ul>
+<li><strong>Vom Pfad lösen</strong></li>
+<li><strong>Über den ganzen Pfad überblenden</strong>: verteilt die Stufen über die ganze Pfadlänge.</li>
+<li><strong>Alle Objekte drehen (der Pfadrichtung nach)</strong>: richtet jede Stufe nach der Richtung des Pfads aus.</li>
+</ul>
+<p><a href="https://www.youtube.com/watch?v=AO6bjf3GnCc">Video: Spiralfeder aus zwei Kreisen: Überblendung entlang eines Pfads</a></p>
+<h2 id="kontur"><a name="kontur"></a>Kontur</h2>
+<p>Der Effekt Kontur legt gleichmässig versetzte Kopien des Umrisses nach innen oder aussen – wie Höhenlinien auf einer Karte.</p>
+<ol>
+<li>Wählen Sie <strong>Effekte &gt; Kontur</strong> (<code>Strg+F9</code>).</li>
+<li>Ziehen Sie am Objekt: von der Mitte weg nach aussen, zur Mitte hin nach innen. Die Länge des Zugs bestimmt den Abstand.</li>
+</ol>
+<p>Einstellungen in der Eigenschaftsleiste:</p>
+<table>
+<thead>
+<tr>
+<th>Feld</th>
+<th>Wirkung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Zur Mitte</strong>, <strong>Konturlinie innen</strong>, <strong>Konturlinie aussen</strong></td>
+<td>Richtung; <strong>Zur Mitte</strong> füllt das Objekt bis zur Mitte</td>
+</tr>
+<tr>
+<td><strong>Konturschritte</strong></td>
+<td>Anzahl der Linien</td>
+</tr>
+<tr>
+<td><strong>Konturabstand</strong></td>
+<td>Abstand zwischen den Linien</td>
+</tr>
+<tr>
+<td><strong>Füllfarbe</strong>, <strong>Umrissfarbe</strong></td>
+<td>Farbe der letzten Stufe; die Stufen dazwischen gehen von der Farbe des Objekts dorthin über</td>
+</tr>
+<tr>
+<td><strong>Kontur löschen</strong></td>
+<td>entfernt den Effekt</td>
+</tr>
+</tbody>
+</table>
+<p><a href="https://www.youtube.com/watch?v=iQoI5JG7NBE">Video: Schul-Flyer gestalten – Radialverlauf, Überblendung, Verschmelzen, SuperClip, Kontur</a></p>
+<h2 id="verzerren"><a name="verzerren"></a>Verzerren</h2>
+<p>Das Werkzeug <strong>Verzerren</strong> (<strong>Effekte &gt; Verzerren</strong>) verformt den Umriss eines Objekts. Ziehen Sie vom Objekt weg; die Länge des Zugs bestimmt die Stärke. Das Objekt wird dabei zur Kurve.</p>
+<p>Wählen Sie in der Eigenschaftsleiste die Art:</p>
+<ul>
+<li><strong>Stossen und Ziehen</strong>: zieht die Kanten nach aussen oder innen (Blüten- oder Sternformen).</li>
+<li><strong>Zickzack</strong>: legt Zacken auf den Umriss. <strong>Zickzackfrequenz</strong> bestimmt die Anzahl. Dazu: <strong>Zufällig</strong> (die Amplitude schwankt), <strong>Glatt</strong> (Wellen statt Zacken) und <strong>Lokal</strong> (die Amplitude nimmt vom Mittelpunkt nach aussen ab).</li>
+<li><strong>Wirbel</strong>: dreht den Umriss spiralförmig um die Mitte.</li>
+</ul>
+<h2 id="hinterlegter-schatten-und-innenschatten"><a name="hinterlegter-schatten-und-innenschatten"></a>Hinterlegter Schatten und Innenschatten</h2>
+<p>Das Werkzeug <strong>Hinterlegter Schatten</strong> (im Ausklappmenü der interaktiven Werkzeuge) legt einen weichen Schatten unter das Objekt oder in das Objekt hinein.</p>
+<ol>
+<li>Wählen Sie das Werkzeug und ziehen Sie am Objekt.
+   - Ziehen Sie aus der Mitte: ein flacher Schatten, versetzt in Zugrichtung.
+   - Ziehen Sie von der Unter- oder Oberkante: ein perspektivischer Schatten, der wie auf den Boden geworfen wirkt.</li>
+<li>Ziehen Sie den Endgriff, um den Schatten zu ändern. Der kleine Regler auf der Linie stellt die Deckung ein.</li>
+</ol>
+<p>Einstellungen in der Eigenschaftsleiste:</p>
+<table>
+<thead>
+<tr>
+<th>Feld</th>
+<th>Wirkung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Voreinstellungen</strong></td>
+<td>fertige Schatten, z. B. <strong>Flach unten rechts</strong>, <strong>Leuchten (Mitte)</strong>, <strong>Perspektive oben</strong>; für Innenschatten <strong>Innenkante</strong>, <strong>Inneres Leuchten</strong>, <strong>Innen oben links</strong> usw.</td>
+</tr>
+<tr>
+<td><strong>Schattenart</strong></td>
+<td><strong>Hinterlegter Schatten</strong> (unter dem Objekt) oder <strong>Innenschatten</strong> (im Objekt, an den Innenkanten)</td>
+</tr>
+<tr>
+<td><strong>Schattenwinkel</strong>, <strong>Schattenstreckung</strong></td>
+<td>Neigung und Länge eines perspektivischen Schattens</td>
+</tr>
+<tr>
+<td><strong>Schattenversatz waagrecht</strong> / <strong>senkrecht</strong></td>
+<td>Versatz eines flachen Schattens</td>
+</tr>
+<tr>
+<td><strong>Schattendeckung</strong></td>
+<td>wie deckend der Schatten ist</td>
+</tr>
+<tr>
+<td><strong>Schattenfederung</strong></td>
+<td>wie weich der Rand ausläuft</td>
+</tr>
+<tr>
+<td><strong>Schattenausblendung</strong></td>
+<td>perspektivischer Schatten wird zum Ende hin heller</td>
+</tr>
+<tr>
+<td><strong>Schattenfarbe</strong></td>
+<td>Farbe des Schattens</td>
+</tr>
+<tr>
+<td><strong>Mischmodus des Schattens</strong></td>
+<td>neue Schatten multiplizieren mit dem Untergrund</td>
+</tr>
+<tr>
+<td><strong>Schatten löschen</strong></td>
+<td>entfernt den Schatten</td>
+</tr>
+</tbody>
+</table>
+<p><a href="https://www.youtube.com/watch?v=WC3aLc3fIvE">Video: Schriftzug mit Blumenmuster und Innenschatten – SuperClip in Text</a></p>
+<h2 id="blockschatten"><a name="blockschatten"></a>Blockschatten</h2>
+<p>Das Werkzeug <strong>Blockschatten</strong> erzeugt einen massiven Vektorschatten ohne weichen Rand, wie ein in die Tiefe geschobener Block.</p>
+<ol>
+<li>Wählen Sie das Werkzeug und ziehen Sie vom Objekt in die gewünschte Richtung. Mit <code>Strg</code> rastet die Richtung in 15°-Schritten ein.</li>
+<li>Ziehen Sie den Endgriff, um Richtung und Tiefe zu ändern.</li>
+</ol>
+<p>In der Eigenschaftsleiste: <strong>Tiefe des Blockschattens</strong>, <strong>Richtung des Blockschattens</strong>, <strong>Farbe des Blockschattens</strong>, <strong>Blockschatten vergrössern</strong>, <strong>Vereinfachen: Teil unter dem Objekt weglassen</strong>, <strong>Löcher entfernen</strong>, <strong>Kontur des Objekts einbeziehen</strong>, <strong>Blockschatten trennen (Strg+K)</strong> und <strong>Blockschatten löschen</strong>.</p>
+<h2 id="h-lle"><a name="h-lle"></a>Hülle</h2>
+<p>Eine Hülle legt einen verformbaren Rahmen um das Objekt; das Objekt passt sich der Form des Rahmens an. Text bleibt dabei als Text bearbeitbar.</p>
+<ol>
+<li>Wählen Sie das Objekt aus und wählen Sie <strong>Effekte &gt; Hülle</strong> (<code>Strg+F7</code>). Das Andockfenster <strong>Hülle</strong> öffnet sich.</li>
+<li>Klicken Sie <strong>Neue Hülle</strong>: Um das Objekt entsteht eine rechteckige Hülle.</li>
+<li>Ziehen Sie die Griffe der Hülle, um sie zu verformen.</li>
+</ol>
+<p>Im Andockfenster und in der Eigenschaftsleiste:</p>
+<ul>
+<li><strong>Vorlage wählen:</strong> fertige Formen wie <strong>Bogen nach oben</strong>, <strong>Bogen nach unten</strong>, <strong>Wölbung</strong>, <strong>Taille</strong>, <strong>Fahne</strong>, <strong>Perspektive</strong>, <strong>Kreis</strong>, <strong>Raute</strong>, <strong>Kissen</strong>, <strong>Fass</strong>, <strong>Wappen</strong>, <strong>Herz</strong> oder <strong>Welle</strong>.</li>
+<li><strong>Hülle aus Objekt …</strong>: verwendet die Form eines anderen Objekts als Hülle; klicken Sie danach das Objekt an.</li>
+<li>Modi beim Ziehen der Griffe: <strong>Modus Gerade</strong>, <strong>Modus Einfacher Bogen</strong>, <strong>Modus Doppelter Bogen</strong>, <strong>Modus Ohne Einschränkung</strong>.</li>
+<li><strong>Zuordnung:</strong> wie das Objekt in die Hülle abgebildet wird: <strong>Frei</strong>, <strong>Horizontal</strong>, <strong>Original</strong>, <strong>Kitt</strong> oder <strong>Vertikal</strong>.</li>
+<li><strong>Über bestehende Hülle legen</strong>: eine neue Hülle wirkt zusätzlich zur bisherigen.</li>
+<li><strong>Hülle löschen</strong>, <strong>Anwenden</strong>.</li>
+</ul>
+<p>Dieselben Einstellungen gibt es mit dem Werkzeug <strong>Hülle</strong> im Ausklappmenü der interaktiven Werkzeuge.</p>
+<p><a href="https://www.youtube.com/watch?v=mULVFW4GiXg">Video: Text in Form biegen: Hülle aus Objekt, Goldverlauf und doppelte Kontur</a></p>
+<h2 id="extrusion"><a name="extrusion"></a>Extrusion</h2>
+<p>Eine Extrusion verlängert das Objekt in die Tiefe, sodass es räumlich wirkt.</p>
+<ol>
+<li>Wählen Sie <strong>Effekte &gt; Extrudieren</strong> (oder das Werkzeug <strong>Extrusion</strong>).</li>
+<li>Ziehen Sie vom Objekt weg. Die Seitenflächen reichen bis zur Maus.</li>
+<li>Ziehen Sie danach den Fluchtpunkt-Griff, um Richtung und Tiefe zu ändern.</li>
+</ol>
+<p>Einstellungen in der Eigenschaftsleiste:</p>
+<table>
+<thead>
+<tr>
+<th>Feld</th>
+<th>Wirkung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Extrusionstyp</strong></td>
+<td><strong>Klein hinten (Fluchtpunkt)</strong>: die Rückseite wird kleiner; <strong>Parallel hinten</strong>: die Rückseite bleibt gleich gross</td>
+</tr>
+<tr>
+<td><strong>Extrusionstiefe</strong></td>
+<td>Tiefe der Seitenflächen</td>
+</tr>
+<tr>
+<td><strong>Extrusionsfarbe</strong></td>
+<td>Farbe der Seitenflächen</td>
+</tr>
+<tr>
+<td><strong>Beleuchtung (Schattierung der Seiten)</strong></td>
+<td>schattiert die Seitenflächen je nach Richtung heller oder dunkler</td>
+</tr>
+<tr>
+<td><strong>Extrusion löschen</strong></td>
+<td>entfernt den Effekt</td>
+</tr>
+</tbody>
+</table>
+<h3 id="extrusion-im-raum-drehen"><a name="extrusion-im-raum-drehen"></a>Extrusion im Raum drehen</h3>
+<p>Unter <strong>Extrusion drehen</strong> finden Sie eine Kugel: Ziehen Sie sie, um die Extrusion frei im Raum zu drehen; mit <code>Umschalt</code> dreht sie um die Blickachse. Genaue Werte geben Sie in den Feldern ein:</p>
+<ul>
+<li><strong>X:</strong> Drehung um die waagrechte Achse (kippen)</li>
+<li><strong>Y:</strong> Drehung um die senkrechte Achse (schwenken)</li>
+<li><strong>Z:</strong> Drehung in der Ebene</li>
+</ul>
+<p><strong>Drehung zurücksetzen</strong> stellt alle Winkel auf 0.</p>
+<h2 id="perspektive"><a name="perspektive"></a>Perspektive</h2>
+<p><strong>Effekte &gt; Perspektive hinzufügen</strong> legt ein Viereck mit vier Eckgriffen über das ausgewählte Objekt. Ziehen Sie die Ecken, um das Objekt perspektivisch zu verzerren, z. B. damit es wie auf eine schräge Fläche gelegt wirkt. Das Objekt wird dabei in Kurven umgewandelt. <code>Esc</code> beendet das Werkzeug.</p>
+<p><a href="https://www.youtube.com/watch?v=pBJzuD48PWU">Video: Gerillter 3D-Schriftzug aus Linien – Perspektive, Verzerren, Überblendung</a></p>
+<h2 id="transparenz"><a name="transparenz"></a>Transparenz</h2>
+<p>Mit <strong>Effekte &gt; Transparenz …</strong> wählen Sie das Werkzeug <strong>Transparenz</strong>. Ziehen Sie über das Objekt, um einen Transparenzverlauf anzulegen. Wählen Sie in der Eigenschaftsleiste die Art:</p>
+<ul>
+<li><strong>Keine</strong>, <strong>Gleichmässig</strong>, <strong>Linear</strong>, <strong>Radial</strong>, <strong>Konisch</strong> oder <strong>Muster</strong></li>
+<li><strong>Anfang:</strong> und <strong>Ende:</strong> Transparenz am Anfang bzw. am Ende des Verlaufs (bei <strong>Gleichmässig</strong> nur <strong>Anfang:</strong>)</li>
+<li><strong>Mischmodus</strong>: siehe unten</li>
+<li>bei <strong>Muster</strong>: <strong>Muster der Transparenz wählen …</strong></li>
+</ul>
+<p>Klicken Sie einen Knoten des Verlaufs an, erscheint daneben ein kleines Fenster mit der Transparenz dieses Knotens.</p>
+<p>Eine einfache, gleichmässige Transparenz stellen Sie auch im Andockfenster <a href="05-fuellung-kontur.html#docker-properties">Objekteigenschaften</a> ein.</p>
+<h2 id="unsch-rfe"><a name="unsch-rfe"></a>Unschärfe</h2>
+<p><strong>Effekte &gt; Blur (Unschärfe) …</strong> wählt das Werkzeug <strong>Blur (Unschärfe)</strong>. Es funktioniert wie das Transparenzwerkzeug: gleichmässig oder als Verlauf über das Objekt gezogen. Die Unschärfe wirkt auf jedes Objekt, auch auf Gruppen, Text und Bilder; die Pfade bleiben dabei scharf und bearbeitbar.</p>
+<h2 id="mischmodi"><a name="mischmodi"></a>Mischmodi</h2>
+<p>Der Mischmodus bestimmt, wie ein Objekt mit allem darunter verrechnet wird. Sie stellen ihn in der Eigenschaftsleiste des Transparenzwerkzeugs oder im Andockfenster <strong>Objekteigenschaften</strong> unter <strong>Mischmodus:</strong> ein.</p>
+<p>Zur Wahl stehen unter anderem <strong>Normal</strong>, <strong>Multiplizieren</strong>, <strong>Negativ multiplizieren</strong>, <strong>Überlagern</strong>, <strong>Weiches Licht</strong>, <strong>Hartes Licht</strong>, <strong>Farbig abwedeln</strong>, <strong>Farbig nachbelichten</strong>, <strong>Addieren</strong>, <strong>Subtrahieren</strong>, <strong>Differenz</strong>, <strong>Ausschluss</strong>, <strong>Wenn heller</strong>, <strong>Wenn dunkler</strong>, <strong>Farbton</strong>, <strong>Sättigung</strong>, <strong>Farbe</strong>, <strong>Helligkeit</strong> und <strong>Invertieren</strong>.</p>
+<blockquote>
+<p><strong>Tipp:</strong> <strong>Multiplizieren</strong> färbt ein Foto ein, ohne die dunklen Stellen aufzuhellen – etwa mit einem roten Rechteck über einem Schwarzweissbild.</p>
+</blockquote>
+<p><a href="https://www.youtube.com/watch?v=ErBpKuSLqDo">Video: Foto mit ausgefranstem Rahmen und roter Einfärbung – Rahmen-Effekt und Multiplizieren</a></p>
+<h2 id="docker-lens"><a name="docker-lens"></a>Linse</h2>
+<p>Eine Linse verändert, wie alles darunter aussieht – das Linsenobjekt wirkt wie ein Filter oder ein Vergrösserungsglas.</p>
+<ol>
+<li>Zeichnen Sie eine Form über die Objekte, z. B. einen Kreis, und wählen Sie sie aus.</li>
+<li>Wählen Sie <strong>Effekte &gt; Linse …</strong> (<code>Alt+F3</code>). Das Andockfenster <strong>Linse</strong> öffnet sich.</li>
+<li>Wählen Sie unter <strong>Art:</strong> die Linse, stellen Sie die Werte ein und klicken Sie <strong>Anwenden</strong>.</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Art</th>
+<th>Wirkung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Aufhellen</strong></td>
+<td>hellt auf (bzw. dunkelt ab)</td>
+</tr>
+<tr>
+<td><strong>Farbe addieren</strong></td>
+<td>addiert eine Farbe</td>
+</tr>
+<tr>
+<td><strong>Farbgrenze</strong></td>
+<td>lässt nur eine Farbe durch</td>
+</tr>
+<tr>
+<td><strong>Benutzerdefinierte Farbzuordnung</strong></td>
+<td>bildet die Helligkeit auf einen Bereich zwischen zwei Farben ab (<strong>Von:</strong> / <strong>Nach:</strong>)</td>
+</tr>
+<tr>
+<td><strong>Fischauge</strong></td>
+<td>wölbt das Bild unter der Linse (<strong>Rate:</strong>)</td>
+</tr>
+<tr>
+<td><strong>Wärmebild</strong></td>
+<td>Falschfarben wie bei einer Wärmebildkamera (<strong>Palettendrehung:</strong>)</td>
+</tr>
+<tr>
+<td><strong>Invertieren</strong></td>
+<td>kehrt die Farben um</td>
+</tr>
+<tr>
+<td><strong>Vergrössern</strong></td>
+<td>Lupe (<strong>Faktor:</strong>)</td>
+</tr>
+<tr>
+<td><strong>Getönte Graustufen</strong></td>
+<td>Graustufen in einer Farbe</td>
+</tr>
+<tr>
+<td><strong>Transparenz</strong></td>
+<td>macht die Linse durchscheinend</td>
+</tr>
+<tr>
+<td><strong>Drahtmodell</strong></td>
+<td>zeigt darunterliegende Objekte nur als Umrisse in eigener Kontur- und Füllfarbe</td>
+</tr>
+<tr>
+<td><strong>Bitmap-Effekt</strong></td>
+<td>wendet einen Bitmap-Effekt (<strong>Effekt:</strong>) auf den Bereich unter der Linse an</td>
+</tr>
+</tbody>
+</table>
+<p>Weitere Einstellungen:</p>
+<ul>
+<li><strong>Fixiert</strong>: Was die Linse gerade zeigt, wird zu eigenen Objekten, die Sie verschieben können.</li>
+<li><strong>Blickpunkt</strong>: Die Linse zeigt, was um diesen Punkt (<strong>x:</strong>, <strong>y:</strong>) liegt, statt was direkt darunter liegt.</li>
+</ul>
+<h2 id="abschr-gung"><a name="abschr-gung"></a>Abschrägung</h2>
+<p><strong>Effekte &gt; Abschrägung …</strong> gibt der ausgewählten Fläche eine plastisch beleuchtete Kante.</p>
+<table>
+<thead>
+<tr>
+<th>Feld</th>
+<th>Wirkung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Stil:</strong></td>
+<td><strong>Keine</strong>, <strong>Weiche Kante</strong> oder <strong>Relief</strong></td>
+</tr>
+<tr>
+<td><strong>Versatz:</strong></td>
+<td><strong>Bis Mitte</strong> oder ein fester <strong>Abstand:</strong> in mm vom Rand</td>
+</tr>
+<tr>
+<td><strong>Intensität:</strong></td>
+<td>Stärke von Licht und Schatten</td>
+</tr>
+<tr>
+<td><strong>Lichtrichtung:</strong></td>
+<td>aus welcher Richtung das Licht fällt (0 bis 360°)</td>
+</tr>
+<tr>
+<td><strong>Lichthöhe:</strong></td>
+<td>wie hoch das Licht steht (1 bis 89°)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="superclip"><a name="superclip"></a>SuperClip</h2>
+<p>Mit dem SuperClip setzen Sie Fotos, Muster oder Grafiken in einen Rahmen: in eine Form, einen Kreis oder sogar in Text. Sichtbar ist nur, was innerhalb des Rahmens liegt; der Inhalt bleibt verschiebbar und austauschbar.</p>
+<p><strong>Inhalt in einen Rahmen setzen:</strong></p>
+<ol>
+<li>Wählen Sie den Inhalt aus, z. B. ein Foto.</li>
+<li>Wählen Sie <strong>Effekte &gt; SuperClip &gt; In Rahmen platzieren …</strong>.</li>
+<li>Klicken Sie den Rahmen an.</li>
+</ol>
+<p>Schneller per Ziehen: Ziehen Sie den Inhalt mit dem Auswahlwerkzeug über den Rahmen und drücken Sie vor dem Loslassen <code>W</code> – der Inhalt kommt in den Rahmen (zu bereits vorhandenem Inhalt dazu). Mit <code>R</code> statt <code>W</code> ersetzt er den bisherigen Inhalt.</p>
+<p><strong>Weitere Befehle im Menü Effekte &gt; SuperClip:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Befehl</th>
+<th>Wirkung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Inhalt extrahieren</strong></td>
+<td>holt den Inhalt wieder aus dem Rahmen</td>
+</tr>
+<tr>
+<td><strong>SuperClip bearbeiten</strong></td>
+<td>wählt den Inhalt aus, damit Sie ihn verschieben, skalieren oder ändern können</td>
+</tr>
+<tr>
+<td><strong>Bearbeitung beenden</strong></td>
+<td>kehrt zum Rahmen zurück</td>
+</tr>
+<tr>
+<td><strong>Leeren SuperClip-Rahmen erstellen</strong></td>
+<td>macht aus dem ausgewählten Objekt einen leeren Rahmen, in den Sie später Inhalt setzen</td>
+</tr>
+<tr>
+<td><strong>Inhalt in SuperClip sperren</strong></td>
+<td>der Inhalt bewegt sich mit dem Rahmen mit</td>
+</tr>
+<tr>
+<td><strong>Inhalt zentrieren</strong>, <strong>Inhalt proportional einpassen</strong>, <strong>Rahmen proportional füllen</strong>, <strong>Inhalt auf Rahmengrösse strecken</strong></td>
+<td>passt den Inhalt an den Rahmen an</td>
+</tr>
+</tbody>
+</table>
+<p>Ist ein SuperClip ausgewählt, erscheint über der Zeichnung eine kleine Leiste mit <strong>SuperClip bearbeiten</strong>, <strong>SuperClip-Inhalt auswählen</strong>, <strong>Inhalt extrahieren</strong>, <strong>Inhalt sperren (bewegt sich mit dem Rahmen)</strong> und <strong>Inhalt einpassen</strong>. Beim Bearbeiten beenden Sie mit <strong>Fertig</strong> oder <code>Esc</code>.</p>
+<p><a href="https://www.youtube.com/watch?v=2BEWZDCxU9A">Video: Immobilien-Flyer komplett gestalten – Fotofelder, SuperClip und Typografie</a></p>
+<h2 id="docker-effects"><a name="docker-effects"></a>Bitmap-Effekte auf Vektorobjekten</h2>
+<p>Die Filter aus dem Menü <strong>Bitmaps</strong> (Weichzeichnen, künstlerische Effekte, Rahmen usw.) wirken auch auf Vektorobjekte und Text. Dort ändern sie nicht die Objekte, sondern werden als <strong>Live-Effekt</strong> angehängt: Das Objekt bleibt bearbeitbar, der Effekt rechnet sich bei jeder Änderung neu. Auf einem Bild dagegen ändern die Filter die Pixel. Die einzelnen Filter beschreibt das Kapitel <a href="08-bitmaps.html#dlg-bitmap-effects">Bitmaps</a>.</p>
+<p>Das Andockfenster <strong>Effekte</strong> (<strong>Fenster &gt; Andockfenster &gt; Effekte</strong>) listet die Live-Effekte des ausgewählten Objekts, von oben nach unten in der Reihenfolge, in der sie angewendet werden.</p>
+<table>
+<thead>
+<tr>
+<th>Bedienelement</th>
+<th>Wirkung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Häkchen (Auge)</td>
+<td>Effekt ein- oder ausschalten</td>
+</tr>
+<tr>
+<td>Doppelklick auf einen Effekt, <strong>Bearbeiten …</strong></td>
+<td>Einstellungen des Effekts öffnen</td>
+</tr>
+<tr>
+<td><strong>Nach oben (früher anwenden)</strong> / <strong>Nach unten (später anwenden)</strong></td>
+<td>Reihenfolge ändern</td>
+</tr>
+<tr>
+<td><strong>Effekt löschen</strong></td>
+<td>Effekt entfernen</td>
+</tr>
+<tr>
+<td><strong>Effekte anwenden</strong></td>
+<td>wandelt das Objekt samt Effekten in ein Bitmap um</td>
+</tr>
+</tbody>
+</table>
+<p><a href="https://www.youtube.com/watch?v=zhL5F3JGeNI">Video: Bitmap-Effekte im Überblick: 8 Effekte an einem Foto</a></p>
+<h2 id="docker-path-effects"><a name="docker-path-effects"></a>Pfadeffekte</h2>
+<p>Pfadeffekte verändern die Form eines Objekts, ohne sie zu zerstören: Sie bearbeiten weiter die ursprüngliche Form (z. B. mit dem Formwerkzeug), gezeichnet und exportiert wird das Ergebnis. Das Andockfenster <strong>Pfadeffekte</strong> (<strong>Fenster &gt; Andockfenster &gt; Pfadeffekte</strong>) listet die Effekte des gewählten Objekts; sie wirken der Reihe nach.</p>
+<table>
+<thead>
+<tr>
+<th>Effekt</th>
+<th>Wirkung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Aufrauen</strong></td>
+<td>versetzt die Linie zufällig quer zu ihrer Richtung: <strong>Abstand:</strong> zwischen den Punkten, <strong>Stärke:</strong> des Versatzes, <strong>Zufall:</strong> für ein anderes Muster, <strong>Weich</strong> für runde statt zackige Übergänge</td>
+</tr>
+<tr>
+<td><strong>Ecken abrunden</strong></td>
+<td>rundet alle spitzen Ecken mit dem <strong>Radius:</strong> ab</td>
+</tr>
+<tr>
+<td><strong>Biegen</strong></td>
+<td>krümmt die Form entlang eines Bogens; <strong>Biegung:</strong> in % eines Halbkreises, negativ nach unten</td>
+</tr>
+<tr>
+<td><strong>Muster entlang Pfad</strong></td>
+<td>wiederholt eine Form entlang der Linie (<strong>Wiederholen</strong>) oder streckt sie einmal über die ganze Länge; <strong>Abstand:</strong> zwischen den Wiederholungen, <strong>Breite:</strong> quer zur Linie</td>
+</tr>
+<tr>
+<td><strong>Spiegelsymmetrie</strong></td>
+<td>ergänzt das Spiegelbild an einer Achse durch <strong>Mitte X:</strong> / <strong>Mitte Y:</strong> mit dem Winkel <strong>Achse:</strong></td>
+</tr>
+<tr>
+<td><strong>Rotationssymmetrie</strong></td>
+<td>ergänzt <strong>Anzahl:</strong> gedrehte Kopien um die Mitte</td>
+</tr>
+</tbody>
+</table>
+<p>Wählen Sie den Effekt in der Liste oben und klicken Sie auf <strong>Hinzufügen</strong>. Für <strong>Muster entlang Pfad</strong> wählen Sie die Linie und die Musterform zusammen; das oberste gewählte Objekt wird zum Muster. Das Häkchen vor einem Effekt schaltet ihn aus und ein, <strong>Nach oben</strong> / <strong>Nach unten</strong> ändern die Reihenfolge, <strong>Entfernen</strong> löscht ihn. <strong>Anordnen &gt; In Kurven konvertieren</strong> macht das Ergebnis zu einer festen Kurve.</p>
+<h3 id="symmetrie-zeichnen"><a name="symmetrie-zeichnen"></a>Symmetrie-Zeichnen</h3>
+<p>Mit <strong>Neue Formen symmetrisch zeichnen</strong> bekommen alle neu gezeichneten Kurven, Rechtecke, Ellipsen und Vielecke automatisch einen Symmetrie-Effekt: <strong>Spiegeln</strong> an einer Achse (Winkel <strong>Achse:</strong>) oder <strong>Drehen</strong> mit <strong>Anzahl:</strong> Kopien. Die Mitte setzen Sie mit <strong>Seitenmitte</strong>, <strong>Mitte der Auswahl</strong> oder als Zahl. Solange der Modus eingeschaltet ist, zeigt die Zeichenfläche die Achse bzw. die Speichen orange gestrichelt.</p>
+<h3 id="perspektivisch-zeichnen"><a name="perspektivisch-zeichnen"></a>Perspektivisch zeichnen</h3>
+<p>Im Bereich <strong>Perspektivisch zeichnen</strong> schalten Sie <strong>Neue Formen auf die Ebene zeichnen</strong> ein und wählen die <strong>Ebene:</strong> <strong>Boden</strong>, <strong>Wand links</strong>, <strong>Wand rechts</strong> oder <strong>Aus Auswahl</strong>. Für die letzte wählen Sie zuerst ein Viereck aus, z. B. eine Kurve mit vier Knoten, und klicken auf <strong>Viereck der Auswahl übernehmen</strong>. Die Ebene erscheint als blaues Raster.</p>
+<p>Was Sie nun mit Rechteck, Ellipse, Vieleck oder den Kurvenwerkzeugen zeichnen, liegt auf der Ebene: Ein Rechteck wird zum Trapez im Raster, ein Kreis zur perspektivischen Ellipse. Gezogene Ecken bleiben dort, wo Sie sie gezogen haben. Die Formen behalten den Pfadeffekt <strong>Perspektive</strong> und bleiben flach bearbeitbar; zusammen mit Symmetrie-Zeichnen entstehen die Kopien auf der Ebene.</p>
+<h2 id="docker-symbols"><a name="docker-symbols"></a>Symbole und Klone</h2>
+<p>Symbole und Klone sind Verweise auf ein Original: Ändern Sie das Original, ändern sich alle Verweise mit. Das spart Arbeit bei Logos, Icons oder Schmuckelementen, die mehrfach vorkommen.</p>
+<h3 id="klone"><a name="klone"></a>Klone</h3>
+<ol>
+<li>Wählen Sie ein Objekt aus.</li>
+<li>Wählen Sie <strong>Bearbeiten &gt; Klonen</strong>.</li>
+</ol>
+<p>Der Klon lässt sich verschieben, skalieren und drehen. Form, Farbe und Effekte übernimmt er vom Original.</p>
+<h3 id="dlg-tiled-clones"><a name="dlg-tiled-clones"></a>Kachel-Klone</h3>
+<p><strong>Bearbeiten &gt; Kachel-Klone …</strong> erzeugt aus einem ausgewählten Objekt ein Muster aus Zeilen und Spalten. Die Vorschau zeigt das Ergebnis sofort.</p>
+<table>
+<thead>
+<tr>
+<th>Einstellung</th>
+<th>Wirkung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Zeilen:</strong> / <strong>Spalten:</strong></td>
+<td>Grösse des Rasters; das Original bildet die Kachel oben links</td>
+</tr>
+<tr>
+<td><strong>Symmetrie:</strong></td>
+<td><strong>Verschieben</strong>, <strong>Spalten spiegeln</strong>, <strong>Spalten und Zeilen spiegeln</strong>, <strong>Abwechselnd um 180° drehen</strong> oder <strong>Um 90° drehen (4er-Rosette)</strong></td>
+</tr>
+<tr>
+<td><strong>Abstand waagrecht:</strong> / <strong>Abstand senkrecht:</strong></td>
+<td>Lücke zwischen den Kacheln in % der Objektgrösse (negativ: überlappend)</td>
+</tr>
+<tr>
+<td><strong>Versatz je Zeile:</strong></td>
+<td>verschiebt jede Zeile um % der Breite, z. B. 50 % für einen Ziegelverband</td>
+</tr>
+<tr>
+<td><strong>Drehen:</strong> / <strong>Skalieren:</strong></td>
+<td>Drehung in Grad und Grössenänderung in %, die von Spalte zu Spalte (linkes Feld) bzw. Zeile zu Zeile (rechtes Feld) wächst</td>
+</tr>
+<tr>
+<td><strong>Verknüpfte Klone (folgen dem Original)</strong></td>
+<td>die Kacheln sind Klone: ändern Sie das Original, ändert sich das ganze Muster. Ohne diese Option entstehen unabhängige Kopien</td>
+</tr>
+<tr>
+<td><strong>Farbton (nur Kopien):</strong></td>
+<td>dreht bei Kopien den Farbton von Füllung und Kontur je Spalte bzw. Zeile um den angegebenen Winkel</td>
+</tr>
+</tbody>
+</table>
+<p>Die Kacheln landen in einer Gruppe «Kachel-Klone» neben dem Original.</p>
+<h3 id="symbole"><a name="symbole"></a>Symbole</h3>
+<ol>
+<li>Wählen Sie ein oder mehrere Objekte aus.</li>
+<li>Wählen Sie <strong>Bearbeiten &gt; Symbol &gt; Neues Symbol …</strong> und geben Sie einen Namen ein.</li>
+</ol>
+<p>Die Objekte werden zur Symboldefinition; an ihrer Stelle steht eine Instanz des Symbols.</p>
+<p>Das Andockfenster <strong>Symbol-Manager</strong> (<strong>Bearbeiten &gt; Symbol &gt; Symbol-Manager</strong>, <code>Strg+F3</code>) listet alle Symbole des Dokuments mit der Anzahl ihrer Instanzen:</p>
+<ul>
+<li><strong>Einfügen</strong> (oder Doppelklick): setzt eine Instanz in die Mitte der aktuellen Seite.</li>
+<li><strong>Umbenennen …</strong>: gibt dem Symbol einen neuen Namen.</li>
+<li><strong>Löschen</strong>: entfernt das Symbol. Das geht erst, wenn keine Instanz mehr verwendet wird.</li>
+</ul>
+<h3 id="zur-ck-zu-normalen-objekten"><a name="zur-ck-zu-normalen-objekten"></a>Zurück zu normalen Objekten</h3>
+<p><strong>Bearbeiten &gt; Symbol &gt; In Objekte zurückwandeln</strong> macht aus ausgewählten Klonen oder Symbolinstanzen eigenständige Objekte, die nicht mehr dem Original folgen.</p>
+<h2 id="dlg-qrcode"><a name="dlg-qrcode"></a>QR-Code</h2>
+<p><strong>Bearbeiten &gt; QR-Code einfügen …</strong> erzeugt einen QR-Code als Vektorobjekt. Er bleibt bearbeitbar: Ist ein QR-Code ausgewählt, öffnet <strong>QR-Code bearbeiten …</strong> in der Eigenschaftsleiste denselben Dialog.</p>
+<ol>
+<li>Wählen Sie unter <strong>Inhalt:</strong> die Art: <strong>Text</strong>, <strong>Webseite</strong>, <strong>E-Mail</strong>, <strong>Telefon</strong>, <strong>SMS</strong>, <strong>WLAN</strong> oder <strong>Visitenkarte</strong>.</li>
+<li>Füllen Sie die Felder aus, z. B. die Webadresse oder bei WLAN <strong>Netzwerkname:</strong>, <strong>Passwort:</strong> und <strong>Verschlüsselung:</strong>.</li>
+<li>Stellen Sie unter <strong>Darstellung</strong> das Aussehen ein und klicken Sie <strong>OK</strong>.</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Einstellung</th>
+<th>Wirkung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Fehlerkorrektur:</strong></td>
+<td><strong>L – 7 %</strong>, <strong>M – 15 %</strong>, <strong>Q – 25 %</strong> oder <strong>H – 30 %</strong>. Höhere Fehlerkorrektur liest sich auch bei Schmutz oder mit einem Logo in der Mitte, braucht aber mehr Module</td>
+</tr>
+<tr>
+<td><strong>Module:</strong></td>
+<td><strong>Quadrate</strong> oder <strong>Punkte</strong></td>
+</tr>
+<tr>
+<td><strong>Ruhezone:</strong></td>
+<td>freier Rand um den Code in Modulen; die Norm verlangt 4</td>
+</tr>
+<tr>
+<td><strong>Farbe:</strong></td>
+<td>Farbe der Module</td>
+</tr>
+<tr>
+<td><strong>Hintergrund:</strong></td>
+<td>Häkchen und Farbe für einen Hintergrund</td>
+</tr>
+<tr>
+<td><strong>Grösse:</strong></td>
+<td>Kantenlänge in mm (nur beim Einfügen)</td>
+</tr>
+</tbody>
+</table>
+<p>Unter der Vorschau zeigt der Dialog Version, Anzahl Module und Datenmenge. Werden die Module zu klein für den Druck, warnt er.</p>
+<blockquote>
+<p><strong>Tipp:</strong> Prüfen Sie einen QR-Code vor dem Druck immer mit einem Mobiltelefon.</p>
+</blockquote>
+<p><a href="https://www.youtube.com/watch?v=VYYiiuXrGNw">Video: Firmenflyer mit Fotomosaik und QR-Code – gedrehte Rechtecke, SuperClip, Mischmodus</a></p>
+<h2 id="barcode"><a name="barcode"></a>Strichcode</h2>
+<p><strong>Bearbeiten &gt; Strichcode einfügen</strong> setzt einen Strichcode in die Mitte der Seite. Er bleibt ein bearbeitbares Objekt: In der Eigenschaftsleiste wählen Sie die Art (<strong>EAN-13</strong>, <strong>EAN-8</strong>, <strong>UPC-A</strong>, <strong>Code 128</strong> oder <strong>ITF (2 aus 5 verschachtelt)</strong>), geben den Inhalt ein und schalten die Klarschrift unter den Strichen ein oder aus.</p>
+<ul>
+<li>Bei EAN und UPC genügt die Nummer ohne Prüfziffer; TANGENTA ergänzt sie. Eine falsche Prüfziffer wird gemeldet, der Code dann als leerer Rahmen gezeigt.</li>
+<li>Code 128 nimmt Buchstaben, Ziffern und Satzzeichen (ohne Umlaute); reine Ziffernfolgen gerader Länge werden besonders kompakt kodiert.</li>
+<li>Die Striche haben die Füllfarbe des Objekts. Skalieren ändert Modulbreite und Höhe; für den Druck sollte die Modulbreite bei EAN nicht unter 0,26 mm liegen (Standardgrösse 0,33 mm).</li>
+</ul>
+<h2 id="fotomosaik-und-punktraster"><a name="fotomosaik-und-punktraster"></a>Fotomosaik und Punktraster</h2>
+<p><strong>Effekte &gt; Fotomosaik …</strong> baut ein ausgewähltes Bild aus den Bildern eines Ordners neu auf, <strong>Effekte &gt; Punktraster …</strong> als Vektorraster aus Kreisen, Quadraten oder einer zweiten ausgewählten Form. Die Effekte unter <strong>Effekte &gt; Anpassen</strong> und <strong>Effekte &gt; Korrektur</strong> wirken auf Bilder. Beides beschreibt das Kapitel <a href="08-bitmaps.html">Bitmaps</a>.</p>
+</body></html>

@@ -1,0 +1,13 @@
+{
+ "id": "polyhaven:rock_face_03",
+ "names": {
+  "de": "Fels",
+  "en": "Rock Face 03"
+ },
+ "category": "nature",
+ "source": "Poly Haven",
+ "license": "CC0",
+ "url": "https://polyhaven.com/a/rock_face_03",
+ "size_mm": 2700,
+ "kind": "material"
+}

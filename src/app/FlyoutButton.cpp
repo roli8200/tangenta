@@ -1,5 +1,7 @@
 #include "FlyoutButton.h"
 
+#include <QAccessible>
+#include <QAccessibleWidget>
 #include <QAction>
 #include <QMenu>
 #include <QMouseEvent>
@@ -12,11 +14,61 @@ namespace {
 constexpr int kTriangle = 5;     // Kantenlänge des Dreiecks in px
 constexpr int kTriangleHit = 11; // Klickfläche unten rechts, die die Liste öffnet
 
+// Barrierefreiheit: Qt hängt die Liste eines Knopfs nicht an den Knopf, Bildschirmleser (und der Prüfstand) fänden die
+// Werkzeuge darin nicht. Hier ist die Liste das Kind des Knopfs, und der Knopf heisst wie sein Tooltip bzw. sein
+// aktuelles Werkzeug (Kontur und Füllung haben nur ein Symbol und hatten sonst keinen Namen).
+class FlyoutAccessible final : public QAccessibleWidget {
+public:
+    explicit FlyoutAccessible(QToolButton* button) : QAccessibleWidget(button, QAccessible::ButtonMenu) {}
+
+    QToolButton* button() const { return static_cast<QToolButton*>(widget()); }
+    int childCount() const override { return button()->menu() ? 1 : 0; }
+    QAccessibleInterface* child(int index) const override
+    {
+        return index == 0 && button()->menu() ? QAccessible::queryAccessibleInterface(button()->menu()) : nullptr;
+    }
+    int indexOfChild(const QAccessibleInterface* child) const override
+    {
+        return child && button()->menu() && child->object() == button()->menu() ? 0 : -1;
+    }
+    QString text(QAccessible::Text t) const override
+    {
+        if (t != QAccessible::Name)
+            return QAccessibleWidget::text(t);
+        QString s = button()->accessibleName();
+        if (s.isEmpty() && button()->defaultAction())
+            s = button()->defaultAction()->text();
+        if (s.isEmpty())
+            s = button()->toolTip();
+        return s.remove(QLatin1Char('&'));
+    }
+    QStringList actionNames() const override { return {pressAction(), showMenuAction()}; }
+    void doAction(const QString& name) override
+    {
+        if (name == showMenuAction())
+            button()->showMenu();
+        else if (name == pressAction())
+            button()->click();
+    }
+};
+
+QAccessibleInterface* flyoutAccessible(const QString&, QObject* object)
+{
+    if (auto* b = qobject_cast<FlyoutButton*>(object))
+        return new FlyoutAccessible(b);
+    return nullptr;
+}
+
 } // namespace
 
 FlyoutButton::FlyoutButton(Kind kind, const QList<QAction*>& actions, QWidget* parent)
     : QToolButton(parent), m_kind(kind)
 {
+    static const bool registered = [] {
+        QAccessible::installFactory(flyoutAccessible);
+        return true;
+    }();
+    Q_UNUSED(registered);
     auto* menu = new QMenu(this);
     menu->setObjectName(QStringLiteral("flyout"));
     menu->addActions(actions);

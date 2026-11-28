@@ -1,0 +1,13 @@
+{
+ "id": "ambientcg:Foil002",
+ "names": {
+  "de": "Goldfolie",
+  "en": "Gold foil"
+ },
+ "category": "metal",
+ "source": "ambientCG",
+ "license": "CC0",
+ "url": "https://ambientcg.com/a/Foil002",
+ "size_mm": 300,
+ "kind": "material"
+}

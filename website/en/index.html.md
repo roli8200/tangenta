@@ -206,20 +206,20 @@ Invitations, labels and club logos, free of charge and without a subscription.
 
 Setup with a wizard, or an MSI for network deployment. Both install silently.
 
-[Download setup](https://github.com/roli8200/tangenta/releases/download/v0.92/TANGENTA-0.92-x64-setup.exe)
+[Download setup](https://github.com/roli8200/tangenta/releases/download/v0.93/TANGENTA-0.93-x64-setup.exe)
 
-[MSI for deployment →](https://github.com/roli8200/tangenta/releases/download/v0.92/TANGENTA-0.92-x64.msi)
+[MSI for deployment →](https://github.com/roli8200/tangenta/releases/download/v0.93/TANGENTA-0.93-x64.msi)
 
 ```
-TANGENTA-0.92-x64-setup.exe /quiet
-msiexec /i TANGENTA-0.92-x64.msi /qn
+TANGENTA-0.93-x64-setup.exe /quiet
+msiexec /i TANGENTA-0.93-x64.msi /qn
 ```
 
 ### macOS 13 or newer
 
 One program for Macs with Apple silicon and with Intel processors, as a disk image.
 
-[Download disk image](https://github.com/roli8200/tangenta/releases/download/v0.92/TANGENTA-0.92-macos.dmg)
+[Download disk image](https://github.com/roli8200/tangenta/releases/download/v0.93/TANGENTA-0.93-macos.dmg)
 
 ```
 xattr -dr com.apple.quarantine /Applications/TANGENTA.app
@@ -229,38 +229,38 @@ xattr -dr com.apple.quarantine /Applications/TANGENTA.app
 
 Packages for Debian 12, Debian 13, Ubuntu 24.04 and 26.04, with their own Qt 6.10.
 
-[Download .deb (Debian 13)](https://github.com/roli8200/tangenta/releases/download/v0.92/tangenta_0.92-1.debian13_amd64.deb)
+[Download .deb (Debian 13)](https://github.com/roli8200/tangenta/releases/download/v0.93/tangenta_0.93-1.debian13_amd64.deb)
 
 Packages per system:
 
-- [Debian 12](https://github.com/roli8200/tangenta/releases/download/v0.92/tangenta_0.92-1.debian12_amd64.deb)
-- [Debian 13](https://github.com/roli8200/tangenta/releases/download/v0.92/tangenta_0.92-1.debian13_amd64.deb)
-- [Ubuntu 24.04](https://github.com/roli8200/tangenta/releases/download/v0.92/tangenta_0.92-1.ubuntu24.04_amd64.deb)
-- [Ubuntu 26.04](https://github.com/roli8200/tangenta/releases/download/v0.92/tangenta_0.92-1.ubuntu26.04_amd64.deb)
+- [Debian 12](https://github.com/roli8200/tangenta/releases/download/v0.93/tangenta_0.93-1.debian12_amd64.deb)
+- [Debian 13](https://github.com/roli8200/tangenta/releases/download/v0.93/tangenta_0.93-1.debian13_amd64.deb)
+- [Ubuntu 24.04](https://github.com/roli8200/tangenta/releases/download/v0.93/tangenta_0.93-1.ubuntu24.04_amd64.deb)
+- [Ubuntu 26.04](https://github.com/roli8200/tangenta/releases/download/v0.93/tangenta_0.93-1.ubuntu26.04_amd64.deb)
 
 ```
-sudo apt install ./tangenta_0.92-1.debian13_amd64.deb
+sudo apt install ./tangenta_0.93-1.debian13_amd64.deb
 ```
 
 ### Other Linux systems
 
 Flatpak for Fedora, openSUSE, Arch, Mint and every system with Flatpak. The runtime comes from Flathub.
 
-[Download Flatpak](https://github.com/roli8200/tangenta/releases/download/v0.92/TANGENTA-0.92-x86_64.flatpak)
+[Download Flatpak](https://github.com/roli8200/tangenta/releases/download/v0.93/TANGENTA-0.93-x86_64.flatpak)
 
 ```
-flatpak install --user TANGENTA-0.92-x86_64.flatpak
+flatpak install --user TANGENTA-0.93-x86_64.flatpak
 flatpak run ch.tangenta.Tangenta
 ```
 
 ### GitHub
 
-[All files and checksums →](https://github.com/roli8200/tangenta/releases/tag/v0.92)
+[All files and checksums →](https://github.com/roli8200/tangenta/releases/tag/v0.93)
 
-[SHA256SUMS-0.92.txt](https://github.com/roli8200/tangenta/releases/download/v0.92/SHA256SUMS-0.92.txt)
+[SHA256SUMS-0.93.txt](https://github.com/roli8200/tangenta/releases/download/v0.93/SHA256SUMS-0.93.txt)
 
 ```
-sha256sum --ignore-missing -c SHA256SUMS-0.92.txt
+sha256sum --ignore-missing -c SHA256SUMS-0.93.txt
 ```
 
 [All packages, system requirements and silent installation →](https://tangenta.ch/en/download.html)

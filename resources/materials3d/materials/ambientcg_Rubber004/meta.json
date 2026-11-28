@@ -1,0 +1,13 @@
+{
+ "id": "ambientcg:Rubber004",
+ "names": {
+  "de": "Gummi schwarz",
+  "en": "Black rubber"
+ },
+ "category": "plastic",
+ "source": "ambientCG",
+ "license": "CC0",
+ "url": "https://ambientcg.com/a/Rubber004",
+ "size_mm": 750,
+ "kind": "material"
+}

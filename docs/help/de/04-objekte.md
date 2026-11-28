@@ -1,0 +1,286 @@
+# Objekte bearbeiten
+
+Dieses Kapitel zeigt, wie Sie Objekte auswählen, verschieben, skalieren, drehen und anordnen, wie Sie sie ausrichten, gruppieren und miteinander verrechnen und wie Sie Kurven Knoten für Knoten bearbeiten.
+
+## Auswählen
+
+Die meisten Befehle wirken auf die Auswahl. Ausgewählt wird mit dem Werkzeug [Auswahl](03-werkzeuge.md#tool-pick).
+
+| Aktion | Wirkung |
+|---|---|
+| Klick auf ein Objekt | wählt es aus |
+| `Umschalt`+Klick | fügt ein Objekt hinzu oder nimmt es aus der Auswahl |
+| Ziehen im Leeren | Auswahlrahmen: wählt die Objekte, die ganz darin liegen |
+| `Umschalt`+Ziehen im Leeren | ergänzt die Auswahl mit dem Rahmen |
+| `Strg+A` | **Bearbeiten > Alles auswählen > Alles auswählen** |
+| `Esc` oder Klick ins Leere | hebt die Auswahl auf |
+
+Unter **Bearbeiten > Alles auswählen** gibt es ausserdem **Text** (alle Textobjekte) und **Knoten** (alle Knoten der Kurve, die gerade mit Form bearbeitet wird). **Bearbeiten > Suchen und ersetzen > Objekte suchen …** wählt Objekte nach Merkmalen aus.
+
+Die Statusleiste zeigt, was ausgewählt ist. Gesperrte Objekte zeigen statt der Griffe kleine Schlösser.
+
+## Transformieren
+
+<!-- Bild: Auswahl im Skaliermodus und im Dreh-/Neigemodus -->
+
+### Verschieben
+
+- Ziehen Sie das Objekt. `Strg` beschränkt die Bewegung auf waagrecht oder senkrecht.
+- Während des Ziehens bleibt das Original stehen, die neue Lage erscheint als blauer Umriss. Erst beim Loslassen entsteht ein Rückgängig-Schritt.
+- Beim Verschieben rastet die Auswahl an Knoten, Mittelpunkten, Rändern, Hilfslinien und der Seite ein (siehe [Einrasten](#snapping)).
+- Genaue Werte tippen Sie in der Eigenschaftsleiste in **Lage x (Mitte)** und **Lage y (Mitte)** ein.
+
+### Schubsen mit den Pfeiltasten
+
+| Taste | Wirkung |
+|---|---|
+| Pfeiltaste | Schubsen um den Verschiebungsabstand der Seite (Vorgabe 0,1 mm) |
+| `Umschalt`+Pfeiltaste | Super-Schubsen: ein Vielfaches des Abstands |
+| `Strg`+Pfeiltaste | Mikro-Schubsen: ein Bruchteil des Abstands |
+
+Den Abstand stellen Sie in der Eigenschaftsleiste ein, wenn nichts ausgewählt ist: **Verschiebungsabstand (Pfeiltasten)**. Die Faktoren für Super- und Mikro-Schubsen (Vorgabe ×2 bzw. ÷2) legen Sie unter **Extras > Optionen …**, Seite **Lineale**, bei **Grössere Schrittweite (Umschalt)** und **Kleinere Schrittweite (Strg)** fest. Die Pfeiltasten wirken nur, wenn die Zeichenfläche den Fokus hat.
+
+### Skalieren und Strecken
+
+- **Eckgriff** ziehen: proportional skalieren.
+- **Seitengriff** ziehen: nur breiter/schmaler oder höher/flacher.
+- `Umschalt`: vom Mittelpunkt aus. `Strg`: in 100-%-Schritten.
+- Genaue Werte: **Breite**, **Höhe**, **Skalierung waagrecht**, **Skalierung senkrecht** in der Eigenschaftsleiste. Mit **Seitenverhältnis beibehalten** ändern sich beide Richtungen gemeinsam. Eine Skalierung in Prozent wirkt relativ zur jetzigen Grösse; danach steht das Feld wieder auf 100 %.
+
+### Drehen und Neigen
+
+1. Klicken Sie ein zweites Mal auf das ausgewählte Objekt. Die Griffe werden zu Doppelpfeilen, in der Mitte erscheint der Drehpunkt ⊙.
+2. Ziehen Sie einen **Eckgriff**, um zu drehen (`Strg`: 15°-Schritte), oder einen **Seitengriff**, um zu neigen.
+3. Den Drehpunkt ⊙ können Sie vorher an eine andere Stelle ziehen.
+
+Ein weiterer Klick schaltet zurück zum Skalieren. Den Winkel tippen Sie auch direkt in **Drehwinkel (gegen den Uhrzeigersinn)** ein. Freier drehen, spiegeln, skalieren und neigen Sie um einen beliebigen Punkt mit dem Werkzeug [Freie Transformation](03-werkzeuge.md#tool-transform).
+
+### Spiegeln
+
+- Knöpfe **Waagrecht spiegeln** und **Senkrecht spiegeln** in der Eigenschaftsleiste oder im Menü **Anordnen**.
+- Oder ziehen Sie mit `Strg` einen Griff über die gegenüberliegende Seite hinaus (−100 %).
+
+**Anordnen > Änderungen zurücknehmen** entfernt Drehung, Neigung und Spiegelung wieder.
+
+### Kopieren beim Ziehen
+
+| Aktion | Wirkung |
+|---|---|
+| Rechtsklick während des Ziehens (Verschieben, Skalieren, Drehen, Neigen) | das Original bleibt, beim Loslassen entsteht eine Kopie in der neuen Lage (ein Rückgängig-Schritt) |
+| `Leertaste` während des Ziehens | stempelt sofort eine Kopie in der aktuellen Lage, Sie ziehen weiter |
+| Mit der rechten Maustaste ziehen | beim Loslassen fragt ein Menü: **Hierher verschieben**, **Hierher kopieren**, **Füllung hierher kopieren**, **Kontur hierher kopieren**, **Alle Eigenschaften hierher kopieren**, **SuperClip innen** |
+
+### Duplizieren
+
+| Befehl | Taste | Wirkung |
+|---|---|---|
+| **Bearbeiten > Duplizieren** | `Strg+D` | Kopie mit dem Duplikatabstand versetzt |
+| **Bearbeiten > An Ort und Stelle duplizieren** | Ziffernblock `+` | Kopie ohne Versatz |
+| **Bearbeiten > Vielfach duplizieren …** | `Strg+Umschalt+D` | Anzahl Kopien mit Versatz waagrecht und senkrecht |
+| **Bearbeiten > Wiederholen** | `Strg+R` | wiederholt den letzten Befehl an der aktuellen Auswahl |
+
+Den Duplikatabstand stellen Sie in der Eigenschaftsleiste ein, wenn nichts ausgewählt ist (**Duplikatabstand waagrecht**, **Duplikatabstand senkrecht**).
+
+[Video: Das Auswahlwerkzeug – skalieren, spiegeln, drehen, neigen, duplizieren](https://www.youtube.com/watch?v=NiArYGaMrtI)
+
+## Andockfenster Änderungen {#docker-transform}
+
+Das Andockfenster **Änderungen** transformiert die Auswahl mit genauen Werten. Sie öffnen es über **Anordnen > Änderungen** oder direkt mit einem Kürzel:
+
+| Seite | Taste | Felder |
+|---|---|---|
+| Position | `Alt+F7` | H, V in mm; **Relative Position** verschiebt um diese Werte statt an diese Stelle |
+| Drehen | `Alt+F8` | Winkel in Grad (gegen den Uhrzeigersinn) |
+| Skalieren und spiegeln | `Alt+F9` | H, V in %; **Waagrecht spiegeln**, **Senkrecht spiegeln**, **Proportional** |
+| Grösse | `Alt+F10` | B, H in mm; **Proportional** |
+| Neigung | – | H, V in Grad |
+
+<!-- Bild: Andockfenster Änderungen, Seite Drehen mit Bezugspunkt -->
+
+1. Wählen Sie oben die Seite und tragen Sie die Werte ein.
+2. Wählen Sie im 3×3-Raster den **Bezugspunkt** am Begrenzungsrahmen der Auswahl (z. B. die Ecke, um die gedreht wird).
+3. Tragen Sie bei **Kopien** eine Zahl ein, wenn Kopien entstehen sollen. Jede Kopie wird relativ zur vorigen transformiert; so entstehen zum Beispiel Reihen oder Rosetten.
+4. Klicken Sie auf **Zuweisen**.
+
+## Anordnung
+
+Die Stapelreihenfolge ändern Sie unter **Anordnen > Anordnung** oder im Kontextmenü:
+
+| Befehl | Taste |
+|---|---|
+| Nach vorn auf der Seite | `Strg+Pos1` |
+| Nach hinten auf der Seite | `Strg+Ende` |
+| Nach vorn auf der Ebene | `Umschalt+Bild↑` |
+| Nach hinten auf der Ebene | `Umschalt+Bild↓` |
+| Eins nach vorn | `Strg+Bild↑` |
+| Eins nach hinten | `Strg+Bild↓` |
+| Vor … / Hinter … | danach das Objekt anklicken, vor oder hinter das die Auswahl kommt (`Esc` bricht ab) |
+| Reihenfolge umkehren | – |
+
+**Nach vorn auf der Ebene** und **Nach hinten auf der Ebene** gibt es auch als Knöpfe in der Eigenschaftsleiste. Ebenen und Seiten beschreibt das Kapitel [Seiten und Ebenen](11-seiten-ebenen.md).
+
+## Ausrichten und verteilen {#docker-align}
+
+### Schnell ausrichten
+
+Für die häufigsten Fälle gibt es Befehle unter **Anordnen > Ausrichten und verteilen** mit einer Taste:
+
+| Befehl | Taste |
+|---|---|
+| Linksbündig ausrichten / Rechtsbündig ausrichten | `L` / `R` |
+| Oben ausrichten / Unten ausrichten | `T` / `B` |
+| Horizontal zentrieren / Vertikal zentrieren | `E` / `C` |
+| Mittelpunkt auf Seite | `P` |
+| Mittelpunkt horizontal auf Seite / Mittelpunkt vertikal auf Seite | – |
+
+Bezug ist das **zuletzt ausgewählte Objekt** (nach der Reihenfolge, in der Sie geklickt haben). Haben Sie mit einem Auswahlrahmen gewählt, ist es das Objekt oben links. Ein einzelnes Objekt richtet sich an der Seite aus.
+
+### Dialog Ausrichten und verteilen
+
+**Anordnen > Ausrichten und verteilen > Ausrichten und verteilen …** (`Strg+Umschalt+A`, auch als Knopf in der Eigenschaftsleiste, wenn mehrere Objekte ausgewählt sind) öffnet ein Fenster mit zwei Reitern. Es bleibt offen; **Zuweisen** wirkt jeweils auf die aktuelle Auswahl.
+
+![Dialog Ausrichten und verteilen, Reiter Ausrichten](img/dlg-align.png)
+
+- Reiter **Ausrichten:** **Links**, **Zentriert** oder **Rechts** und **Oben**, **Mitte** oder **Unten**. Unter **Objekte ausrichten an:** wählen Sie den Bezug: **Aktive Objekte**, **Seitenrand**, **Seitenmitte**, **Gitter** oder **Angegebener Punkt** (mit x und y in mm). Text wird an seinem Begrenzungsrahmen ausgerichtet.
+- Reiter **Verteilen:** waagrecht **Links**, **Zentriert**, **Abstand**, **Rechts**, senkrecht **Oben**, **Mitte**, **Abstand**, **Unten**. **Abstand** sorgt für gleiche Lücken zwischen den Objekten. Unter **Verteilen auf** wählen Sie **Auswahlumfang** (zwischen den äussersten Objekten) oder **Seitenumfang** (über die ganze Seite).
+
+## Gruppieren und kombinieren
+
+| Befehl (Menü Anordnen) | Taste | Wirkung |
+|---|---|---|
+| Gruppieren | `Strg+G` | fasst die Auswahl zu einer Gruppe zusammen; die Objekte bleiben eigenständig |
+| Gruppierung aufheben | `Strg+U` | löst die ausgewählte Gruppe auf |
+| Gruppierung aller Objekte aufheben | – | löst auch verschachtelte Gruppen auf |
+| Kombinieren | `Strg+L` | macht aus mehreren Objekten eine Kurve mit mehreren Teilpfaden |
+| Kombination aufheben | `Strg+K` | zerlegt eine Kurve in ihre Teilpfade |
+
+`Strg+K` trennt ausserdem Überblendung, Kontur, Extrusion und Blockschatten vom Ausgangsobjekt. Grafiktext zerfällt in Zeilen, eine einzelne Zeile in Wörter, ein einzelnes Wort in Zeichen; der Text bleibt dabei Text und an seiner Stelle.
+
+## Sperren
+
+- **Anordnen > Objekt sperren**: Das Objekt lässt sich auswählen, aber nicht mehr verschieben oder ändern. Statt der Griffe zeigt es kleine Schlösser.
+- **Anordnen > Objekt entsperren** hebt die Sperre für die Auswahl auf, **Alle Objekte freigeben** für alle Objekte.
+
+Im Kontextmenü steht jeweils der passende der beiden Einträge.
+
+## Formen: verschmelzen, zuschneiden, Schnittmenge
+
+Mit den Formbefehlen verrechnen Sie mehrere Objekte zu neuen Umrissen. Sie stehen unter **Anordnen > Formen**, als Knöpfe in der Eigenschaftsleiste (sobald mindestens zwei Objekte ausgewählt sind) und im Andockfenster **Formen**.
+
+<!-- Bild: Ergebnis von Verschmelzen, Zuschneiden und Schnittmenge an zwei Kreisen -->
+
+| Befehl | Ergebnis |
+|---|---|
+| Verschmelzen | alle Objekte werden zu einem Umriss vereinigt |
+| Zuschneiden | das Ziel verliert, was die anderen Objekte überdecken; die anderen bleiben |
+| Schnittmenge | neues Objekt aus der gemeinsamen Fläche; die Originale bleiben |
+| Vereinfachen | jedes Objekt verliert, was von Objekten darüber verdeckt wird |
+| Vorn minus hinten | das vorderste Objekt minus alle anderen; die anderen verschwinden |
+| Hinten minus vorn | das hinterste Objekt minus alle anderen; die anderen verschwinden |
+| Begrenzung | neuer Umriss um alles, ohne Löcher und ohne Füllung, über den Objekten; die Originale bleiben |
+
+Über Menü und Eigenschaftsleiste ist das **Ziel** von Verschmelzen, Zuschneiden und Schnittmenge das zuletzt ausgewählte Objekt. Das Ergebnis übernimmt den Stil des Ziels. Offene Linien bleiben als Linienstücke erhalten, soweit sie in der Fläche des anderen Objekts liegen.
+
+[Video: Speisekarte komplett gestalten – Muster, Verschmelzen, Fotos und Typografie](https://www.youtube.com/watch?v=DI_K6VM9rEI)
+
+### Andockfenster Formen {#docker-shaping}
+
+**Anordnen > Formen > Formen …** öffnet das Andockfenster **Formen**. Es zeigt eine Vorschau der gewählten Operation und lässt Sie bestimmen, was von den Originalen bleibt.
+
+1. Wählen Sie die Quellobjekte aus.
+2. Wählen Sie im Andockfenster die Operation.
+3. Setzen oder löschen Sie **Originalquellobjekt beibehalten** und **Originalzielobjekt beibehalten**. Vorgabe: Zuschneiden behält die Quelle, die Schnittmenge beide.
+4. Klicken Sie auf **Verschmelzen mit**, **Zuschneiden** bzw. **Schneiden mit** und danach auf das Zielobjekt. Bei den übrigen Operationen klicken Sie auf **Anwenden**; sie gelten für die Auswahl.
+
+**Dicke offene Linien als Fläche (ab 0,5 mm Konturbreite)** (eingeschaltet): Offene Linien mit kräftiger Kontur schneiden, verschmelzen und schneiden zu mit ihrer sichtbaren Breite. So zerlegen Sie z. B. einen Schriftzug mit dicken Strichen in Streifen. Dünnere Linien und ausgeschaltete Option: wie bisher nur die Linie selbst.
+
+## In Kurven umwandeln
+
+- **Anordnen > In Kurven konvertieren** (`Strg+Q`) macht aus Rechteck, Ellipse, Polygon, Text und anderen Grundformen eine Kurve, deren Knoten Sie frei bearbeiten können. Striche der künstlerischen Medien werden dabei aufgetrennt. Die Eigenschaften der Grundform (z. B. Eckenradius) lassen sich danach nicht mehr ändern.
+- **Anordnen > Umriss in Objekt umwandeln** (`Strg+Umschalt+Q`) macht aus der Kontur eine gefüllte Fläche, zum Beispiel für Schneideplotter.
+- **Anordnen > Kurven verbinden** führt nahe beieinanderliegende Endpunkte der ausgewählten offenen Kurven zusammen. Trifft das Ende auf den eigenen Anfang, wird die Kurve geschlossen.
+
+## Knoten bearbeiten mit Form
+
+Kurven bearbeiten Sie mit dem Werkzeug [Form](03-werkzeuge.md#tool-shape) (`F10`). Wählen Sie die Kurve aus und schalten Sie auf Form, oder klicken Sie mit Form auf die Kurve.
+
+<!-- Bild: Kurve mit gewählten Knoten, Steuerpunkten und Knotenmenü -->
+
+### Knoten wählen und verschieben
+
+- Klick auf einen Knoten wählt ihn, `Umschalt`+Klick ergänzt, ein Rahmen im Leeren wählt mehrere. **Bearbeiten > Alles auswählen > Knoten** (`Strg+Umschalt+Alt+A`) wählt alle.
+- Ziehen verschiebt die gewählten Knoten; `Strg` beschränkt auf waagrecht oder senkrecht.
+- Ein Klick auf ein Segment wählt seinen Endknoten. Ein Kurvensegment ziehen verbiegt es.
+- An gewählten Knoten erscheinen die Steuerpunkte der anliegenden Kurvensegmente; ziehen Sie sie, um die Krümmung zu ändern.
+
+### Knoten hinzufügen und löschen
+
+- Doppelklick auf die Linie fügt dort einen Knoten ein.
+- Doppelklick auf einen Knoten löscht ihn, `Entf` löscht alle gewählten Knoten.
+- **Knoten hinzufügen** in der Eigenschaftsleiste setzt in der Mitte des Segments vor jedem gewählten Knoten einen neuen.
+
+### Knotenbefehle
+
+Die Befehle stehen in der Eigenschaftsleiste und im Knotenmenü (Rechtsklick auf einen Knoten):
+
+| Befehl | Wirkung |
+|---|---|
+| Knoten hinzufügen / Knoten löschen | siehe oben |
+| In Linie umwandeln | das Segment wird gerade |
+| In Kurve umwandeln | das Segment bekommt Steuerpunkte und lässt sich biegen |
+| Spitzer Knoten | die Steuerpunkte sind unabhängig: es entsteht eine Ecke |
+| Glatter Knoten | die Steuerpunkte liegen auf einer Linie, können aber verschieden lang sein |
+| Symmetrischer Knoten | die Steuerpunkte liegen auf einer Linie und sind gleich lang |
+| Kurve schliessen/öffnen | verbindet Anfang und Ende bzw. öffnet die Kurve |
+| Richtung umkehren | kehrt die Laufrichtung um (wichtig z. B. für Pfeilspitzen) |
+
+Knotenarten gibt es nur bei Knoten mit Segmenten auf beiden Seiten. Getrennte Kurven fügen Sie mit **Anordnen > Kurven verbinden** zusammen, Teilpfade trennen Sie mit **Kombination aufheben** (`Strg+K`).
+
+### Mehrere Knoten transformieren
+
+Sind mehrere Knoten gewählt, legen Sie mit **Knoten strecken und skalieren** oder **Knoten drehen oder neigen** einen Rahmen um sie und transformieren sie wie Objekte (`Umschalt`: von der Mitte aus, `Strg`: 15°-Schritte beim Drehen). **Knoten waagrecht spiegeln** und **Knoten senkrecht spiegeln** spiegeln die gewählten Knoten.
+
+[Video: Ornament-Bordüre aus einem Quadrat – Knoten drehen im Form-Werkzeug](https://www.youtube.com/watch?v=pE20JQipODE)
+
+### Grundformen ohne Umwandlung
+
+- **Rechteck:** Eckknoten ziehen rundet die Ecken, auch bei gedrehten oder geneigten Rechtecken. Ist **Alle Ecken gleich** aus, nur die eine Ecke.
+- **Ellipse:** Knoten nach innen ziehen ergibt ein Kreissegment, nach aussen einen Bogen (`Strg`: 15°-Schritte).
+- **Polygon und Stern:** Ein Knoten zieht alle entsprechenden Knoten mit. Aus den Ecken wird so ein Stern, aus den Seitenmitten ein Polygon mit geschwungenen Seiten. `Strg` beschränkt auf die radiale Richtung.
+
+## Andockfenster Ecken {#docker-corners}
+
+Das Andockfenster **Ecken** (**Fenster > Andockfenster > Ecken**) bearbeitet die spitzen Ecken von Kurven und Grundformen.
+
+1. Wählen Sie die Objekte aus. Sollen nur bestimmte Ecken geändert werden, wählen Sie diese Knoten mit Form.
+2. Wählen Sie **Abrunden**, **Ausbuchten** oder **Abschrägen**.
+3. Tragen Sie den **Radius** (beim Abschrägen den **Abstand**) in mm ein.
+4. Klicken Sie auf **Anwenden**.
+
+Der Hinweis im Andockfenster zeigt, worauf es wirkt: auf alle spitzen Ecken der Auswahl oder nur auf die gewählten Knoten. Grundformen werden dabei in Kurven umgewandelt; Lage, Stil und Effekte bleiben. Der Radius gilt in mm, auch bei skalierten Objekten.
+
+[Video: Würfel-Muster aus Sechsecken – Ecken abrunden und Smart-Füllung](https://www.youtube.com/watch?v=-cqhIu04bSM)
+
+## Einrasten {#snapping}
+
+Beim Zeichnen, Verschieben und Skalieren rasten Punkte an anderen Objekten, Hilfslinien, dem Gitter und der Seite ein. Ein Hinweis neben der Einrast-Stelle zeigt, woran.
+
+Ein- und ausschalten unter **Ansicht > Ausrichten an**:
+
+| Eintrag | Taste |
+|---|---|
+| Hilfslinien | – |
+| Objekte | `Alt+Z` |
+| Seite | – |
+| Gitter | `Strg+Y` |
+| Dynamische Hilfslinien | `Alt+Umschalt+D` |
+| Ausrichtungshilfslinien | `Alt+Umschalt+A` |
+| Grundlinienraster | – |
+
+**Ansicht > Ausrichten an > Einstellungen …** öffnet in den Optionen die Seite **An Objekten ausrichten**. Dort legen Sie fest:
+
+- **Ausrichtungsradius** in Pixel: wie nahe die Maus kommen muss.
+- **Ausrichtungs-Positionsmarkierungen anzeigen** und **Bildschirmtipp**.
+- Die Einrast-Arten: **Knoten**, **Schnittpunkt**, **Mittelpunkt**, **Quadrant**, **Tangente**, **Senkrecht**, **Rand**, **Mitte**, **Textbasislinie**.
+
+**Dynamische Hilfslinien** zeigen beim Zeichnen vorübergehende Linien durch Einrast-Punkte (mit Winkel- und Abstands-Bildschirmtipp). **Ausrichtungshilfslinien** zeigen, wenn Kanten oder Mitten des gezogenen Objekts mit anderen Objekten fluchten. Ihre Einstellungen stehen auf den gleichnamigen Seiten der Optionen. Hilfslinien, Gitter und Grundlinienraster beschreibt das Kapitel [Seiten und Ebenen](11-seiten-ebenen.md#guides).

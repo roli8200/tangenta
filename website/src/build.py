@@ -27,7 +27,7 @@ GITHUB = 'https://github.com/roli8200/tangenta'
 RELEASES = GITHUB + '/releases/latest'
 # Direkte Links auf die Dateien der aktuellen Version (GitHub ersetzt ~ im Namen durch .)
 ASSETS = GITHUB + '/releases/download/v{}/'
-VERSION = '0.92'
+VERSION = '0.93'
 DEBS = ['debian12', 'debian13', 'ubuntu24.04', 'ubuntu26.04']
 DEB_NAMES = {'debian12': 'Debian 12', 'debian13': 'Debian 13', 'ubuntu24.04': 'Ubuntu 24.04', 'ubuntu26.04': 'Ubuntu 26.04'}
 PUBLISHER = {'@type': 'Organization', 'name': 'Intersoft Networks', 'url': 'https://intersoft-networks.ch'}
@@ -54,6 +54,25 @@ def load(lang):
 
 def prefix(lang):
     return '' if lang == 'de' else '../'
+
+
+# Benutzerhilfe: docs/help/<sprache>/*.md, deutsch unter /hilfe/, sonst /<sprache>/help/ (fehlt eine
+# Sprache, zeigt der Link die englische Hilfe)
+HELP_SRC = os.path.join(os.path.dirname(SITE), 'docs', 'help')
+HELP_LANGS = [l for l in ('de', 'en') if os.path.isdir(os.path.join(HELP_SRC, l))]
+
+
+def help_lang(lang):
+    return lang if lang in HELP_LANGS else ('en' if 'en' in HELP_LANGS else 'de')
+
+
+def help_dir(lang):
+    return 'hilfe' if lang == 'de' else lang + '/help'
+
+
+def help_rel(lang, chapter='00-index'):
+    """Relativer Link von einer Seite in lang auf ein Hilfe-Kapitel."""
+    return prefix(lang) + help_dir(help_lang(lang)) + '/' + chapter + '.html'
 
 
 def page_url(lang, page):
@@ -153,8 +172,9 @@ def head(t, lang, page, title, description):
 
 def nav(t, lang, page):
     n = t['nav']
-    links = [('features', n['features']), ('tutorials', n['tutorials']), ('ai', n['ai']), ('download', n['download'])]
-    items = ''.join(f'<a href="{rel(lang, lang, k)}"{" aria-current=\"page\"" if k == page else ""}>{v}</a>' for k, v in links)
+    links = [('features', n['features']), ('tutorials', n['tutorials']), ('ai', n['ai']), ('help', n['help']), ('download', n['download'])]
+    items = ''.join(f'<a href="{help_rel(lang) if k == "help" else rel(lang, lang, k)}"{" aria-current=\"page\"" if k == page else ""}>{v}</a>'
+                    for k, v in links)
     items += f'<a href="{GITHUB}">GitHub</a>'
     langs = ''.join(f'<a href="{rel(lang, l, page)}" hreflang="{l}" lang="{l}"{" aria-current=\"true\"" if l == lang else ""}>'
                     f'<b>{l.upper()}</b> {LANG_NAMES[l]}</a>' for l in LANGS)
@@ -177,7 +197,7 @@ def footer(t, lang):
       <a class="brand" href="{r('index')}"><img src="{prefix(lang)}img/tangenta.svg" alt="" width="28" height="28"><span>TANGENTA</span></a>
       <p>{f['claim']}</p>
     </div>
-    <div><h4>{f['program']}</h4><a href="{r('features')}">{t['nav']['features']}</a><a href="{r('tutorials')}">{t['nav']['tutorials']}</a><a href="{r('ai')}">{t['nav']['ai']}</a><a href="{r('download')}">{t['nav']['download']}</a></div>
+    <div><h4>{f['program']}</h4><a href="{r('features')}">{t['nav']['features']}</a><a href="{r('tutorials')}">{t['nav']['tutorials']}</a><a href="{r('ai')}">{t['nav']['ai']}</a><a href="{help_rel(lang)}">{t['nav']['help']}</a><a href="{r('download')}">{t['nav']['download']}</a></div>
     <div><h4>{f['project']}</h4><a href="{GITHUB}">GitHub</a><a href="{CHANNEL}">YouTube</a><a href="{GITHUB}/blob/main/BUILD.md">{f['build']}</a><a href="{GITHUB}/issues">{f['issues']}</a></div>
     <div><h4>{f['publisher']}</h4><a href="https://intersoft-networks.ch">Intersoft Networks</a><a href="{GITHUB}/blob/main/LICENSE">{f['license']}</a></div>
   </div>
@@ -850,6 +870,8 @@ def sitemap():
             prio = '1.0' if p == 'index' else '0.8'
             entries.append(f'  <url>\n    <loc>{page_url(l, p)}</loc>{alts}\n    <changefreq>monthly</changefreq>\n'
                            f'    <priority>{prio}</priority>\n  </url>')
+    for url in HELP_URLS:
+        entries.append(f'  <url>\n    <loc>{url}</loc>\n    <changefreq>monthly</changefreq>\n    <priority>0.6</priority>\n  </url>')
     return ('<?xml version="1.0" encoding="UTF-8"?>\n'
             '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
             + '\n'.join(entries) + '\n</urlset>\n')
@@ -860,7 +882,70 @@ def robots():
 
 
 LANG_NAMES = {}
+HELP_URLS = []
 LOCALES = {}
+
+
+def help_pages(texts):
+    """Hilfe-Seiten der Webseite aus docs/help (gleiche Quelle wie die eingebaute Hilfe)."""
+    import markdown as md_lib
+    import re as _re
+    count = 0
+    urls = []
+    for hl in HELP_LANGS:
+        t = texts['en' if hl == 'en' else 'de']
+        folder = os.path.join(SITE, *help_dir(hl).split('/'))
+        os.makedirs(folder, exist_ok=True)
+        files = sorted(f for f in os.listdir(os.path.join(HELP_SRC, hl)) if _re.match(r'\d\d-.*\.md$', f))
+        img_src = os.path.join(HELP_SRC, 'img', hl)
+        if os.path.isdir(img_src):
+            import shutil as _sh
+            img_dst = os.path.join(SITE, 'hilfe', 'img', hl)
+            _sh.rmtree(img_dst, ignore_errors=True)
+            _sh.copytree(img_src, img_dst)
+        up = '../' * len(help_dir(hl).split('/'))
+        chapters = []
+        for f in files:
+            text = open(os.path.join(HELP_SRC, hl, f), encoding='utf-8').read()
+            text = _re.sub(r'<!--.*?-->', '', text, flags=_re.S)
+            title = text.splitlines()[0].lstrip('# ').strip()
+            chapters.append((f[:-3], title, text))
+        toc = ''.join(f'<li><a href="{c[0]}.html">{esc(c[1])}</a></li>' for c in chapters)
+        for name, title, text in chapters:
+            body = md_lib.markdown(text, extensions=['attr_list', 'tables', 'fenced_code', 'sane_lists', 'toc'])
+            body = _re.sub(r'href="([0-9][0-9]-[a-z0-9-]+)\.md', r'href="\1.html', body)
+            body = body.replace('src="img/', 'src="' + up + 'hilfe/img/' + hl + '/').replace('<img ', '<img loading="lazy" ')
+            url = f'{DOMAIN}/{help_dir(hl)}/{name}.html'
+            urls.append(url)
+            nav_toc = toc.replace(f'<li><a href="{name}.html">', f'<li class="current"><a href="{name}.html" aria-current="page">')
+            page = f'''<!doctype html>
+<html lang="{hl}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{esc(title)} – {esc(t['help']['title'])} – TANGENTA</title>
+  <meta name="description" content="{esc(t['help']['title'])}: {esc(title)}">
+  <link rel="canonical" href="{url}">
+  <link rel="icon" href="{up}img/favicon.png">
+  <link rel="stylesheet" href="{up}styles.css?v={CSS_VERSION}">
+</head>
+<body>
+'''
+            # Seitenkopf und -fuss sind für Seiten eine Ebene höher gebaut: nur relative Verweise anpassen
+            def relink(html_text):
+                return _re.sub(r'(href|src)="(?!https?:|mailto:|#|/)(?:\.\./)?', lambda m: m.group(1) + '="' + up, html_text)
+            page_nav = relink(nav(t, hl, 'help'))
+            page += page_nav + f'''
+<main class="help">
+  <aside class="help-toc"><h2>{esc(t['help']['contents'])}</h2><ol>{nav_toc}</ol></aside>
+  <article class="help-body">
+{body}
+  </article>
+</main>
+''' + relink(footer(t, hl))
+            write(os.path.join(folder, name + '.html'), page)
+            count += 1
+    return count, urls
 
 
 def write(path, text):
@@ -883,10 +968,12 @@ def main():
             body = bodies[page](t, l)
             write(os.path.join(out, page + '.html'), head(t, l, page, title, description) + nav(t, l, page) + '\n' + body + '\n' + footer(t, l))
             write(os.path.join(out, page + '.html.md'), markdown(l, page, title, description, body))
+    help_count, help_urls = help_pages(texts)
+    HELP_URLS[:] = help_urls
     write(os.path.join(SITE, 'llms.txt'), llms_txt(texts))
     write(os.path.join(SITE, 'sitemap.xml'), sitemap())
     write(os.path.join(SITE, 'robots.txt'), robots())
-    print('Seiten:', len(LANGS) * len(PAGES), '+ Markdown, llms.txt, sitemap.xml, robots.txt')
+    print('Seiten:', len(LANGS) * len(PAGES), '+ Markdown, llms.txt, sitemap.xml, robots.txt, Hilfe:', help_count)
 
 
 if __name__ == '__main__':

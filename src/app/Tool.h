@@ -9,6 +9,8 @@
 
 #include <optional>
 
+class QWheelEvent;
+
 namespace vek {
 
 class Canvas;
@@ -42,6 +44,8 @@ public:
     // Zeichenfläche); true = vom Werkzeug verbraucht, sonst füllt sie das Objekt darunter
     virtual bool colorDropped(const Color& /*color*/, const QPointF& /*screen*/) { return false; }
     virtual void paintOverlay(QPainter&) {}
+    // Mausrad; true = vom Werkzeug verbraucht (z.B. Tabellenausschnitt blättern)
+    virtual bool wheel(QWheelEvent*, const QPointF& /*doc*/) { return false; }
 
 protected:
     Canvas& m_canvas;

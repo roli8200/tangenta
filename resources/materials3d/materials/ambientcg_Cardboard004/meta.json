@@ -1,0 +1,13 @@
+{
+ "id": "ambientcg:Cardboard004",
+ "names": {
+  "de": "Wellkarton",
+  "en": "Corrugated cardboard"
+ },
+ "category": "other",
+ "source": "ambientCG",
+ "license": "CC0",
+ "url": "https://ambientcg.com/a/Cardboard004",
+ "size_mm": 300,
+ "kind": "material"
+}

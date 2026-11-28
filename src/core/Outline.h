@@ -32,4 +32,15 @@ Stroke withArrows(const QPainterPath& path, const Style& style);
 // Grösse einer Einheit der Pfeilspitzen in mm
 double arrowUnit(const Style& style);
 
+// --- Variable Konturbreite -------------------------------------------------------------------
+// Fläche einer Kontur, deren Breite entlang jedes Teilpfads dem Profil folgt (Lage 0..1, Faktor der
+// Breite; dazwischen weich verbunden). width in Einheiten von line. roundCaps: runde Enden.
+QPainterPath variableStroke(const QPainterPath& line, const QList<QPointF>& profile, double width, bool roundCaps);
+double profileAt(const QList<QPointF>& profile, double t);
+// Vorlagen: 0 = gleichmässig (leeres Profil)
+int widthPresetCount();
+QString widthPresetName(int index);
+QList<QPointF> widthPreset(int index);
+int widthPresetIndex(const QList<QPointF>& profile); // -1 = eigenes Profil
+
 } // namespace vek::outline

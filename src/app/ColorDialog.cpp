@@ -33,7 +33,12 @@ class SaturationValueField : public QWidget {
 public:
     std::function<void(double s, double v)> changed;
 
-    explicit SaturationValueField(QWidget* parent) : QWidget(parent) { setFixedSize(210, 210); }
+    explicit SaturationValueField(QWidget* parent) : QWidget(parent)
+    {
+        // wächst mit dem Fenster: grösseres Feld, feinere Wahl
+        setMinimumSize(210, 210);
+        setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Expanding);
+    }
     void set(double hue, double s, double v)
     {
         m_hue = hue;
@@ -90,7 +95,12 @@ class HueStrip : public QWidget {
 public:
     std::function<void(double hue)> changed;
 
-    explicit HueStrip(QWidget* parent) : QWidget(parent) { setFixedSize(18, 210); }
+    explicit HueStrip(QWidget* parent) : QWidget(parent)
+    {
+        setFixedWidth(18);
+        setMinimumHeight(210);
+        setSizePolicy(QSizePolicy::Fixed, QSizePolicy::Expanding);
+    }
     void set(double hue)
     {
         m_hue = hue;
@@ -248,11 +258,9 @@ ColorDialog::ColorDialog(const QString& title, const Color& initial, QWidget* pa
     auto* pickers = new QHBoxLayout;
     m_field = new SaturationValueField(models);
     m_hueStrip = new HueStrip(models);
-    pickers->addWidget(m_field);
+    pickers->addWidget(m_field, 1);
     pickers->addWidget(m_hueStrip);
-    pickers->addStretch(1);
-    modelsLayout->addLayout(pickers);
-    modelsLayout->addStretch(1);
+    modelsLayout->addLayout(pickers, 1);
     tabs->addTab(models, icon(QStringLiteral("color-models")), tr("Modelle"));
 
     // Paletten
@@ -282,6 +290,7 @@ ColorDialog::ColorDialog(const QString& title, const Color& initial, QWidget* pa
     m_eyedropper->setIcon(icon(QStringLiteral("eyedropper")));
     m_eyedropper->setIconSize(QSize(20, 20));
     m_eyedropper->setToolTip(tr("Pipette: Farbe vom Bildschirm aufnehmen"));
+    m_eyedropper->setAccessibleName(tr("Pipette"));
     m_preview = new ColorPreview(this);
     side->addWidget(m_eyedropper, 0, 0, Qt::AlignTop);
     side->addWidget(m_preview, 0, 1, 1, 2);
@@ -505,6 +514,7 @@ std::optional<Color> ColorDialog::getColor(QWidget* parent, const QString& title
 ColorButton::ColorButton(const QString& dialogTitle, QWidget* parent)
     : QToolButton(parent), m_title(dialogTitle)
 {
+    setAccessibleName(dialogTitle); // zeigt nur eine Farbfläche: Name für Bildschirmleser (Prüfstand: Farben ersetzen)
     setIconSize(QSize(36, 16));
     setColor(Color());
     connect(this, &QToolButton::clicked, this, [this] {

@@ -1,0 +1,547 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Objekte bearbeiten – Benutzerhilfe – TANGENTA</title>
+  <meta name="description" content="Benutzerhilfe: Objekte bearbeiten">
+  <link rel="canonical" href="https://tangenta.ch/hilfe/04-objekte.html">
+  <link rel="icon" href="../img/favicon.png">
+  <link rel="stylesheet" href="../styles.css?v=3e65514c00">
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="../index.html"><img src="../img/tangenta.svg" alt="" width="32" height="32"><span>TANGENTA</span></a>
+  <nav class="links"><a href="../features.html">Funktionen</a><a href="../tutorials.html">Tutorials</a><a href="../ai.html">KI-Assistent</a><a href="../hilfe/00-index.html" aria-current="page">Hilfe</a><a href="../download.html">Download</a><a href="https://github.com/roli8200/tangenta">GitHub</a></nav>
+  <details class="lang"><summary aria-label="Sprache">DE</summary><div class="lang-menu"><a href="../help.html" hreflang="de" lang="de" aria-current="true"><b>DE</b> Deutsch</a><a href="../en/help.html" hreflang="en" lang="en"><b>EN</b> English</a><a href="../fr/help.html" hreflang="fr" lang="fr"><b>FR</b> Français</a><a href="../it/help.html" hreflang="it" lang="it"><b>IT</b> Italiano</a></div></details>
+  <a class="btn btn-primary btn-small" href="../download.html">Herunterladen</a>
+  <details class="menu"><summary aria-label="Menü"><span></span><span></span><span></span></summary><div class="menu-panel"><a href="../features.html">Funktionen</a><a href="../tutorials.html">Tutorials</a><a href="../ai.html">KI-Assistent</a><a href="../hilfe/00-index.html" aria-current="page">Hilfe</a><a href="../download.html">Download</a><a href="https://github.com/roli8200/tangenta">GitHub</a></div></details>
+</header>
+
+<main class="help">
+  <aside class="help-toc"><h2>Inhalt</h2><ol><li><a href="00-index.html">TANGENTA-Hilfe</a></li><li><a href="01-erste-schritte.html">Erste Schritte</a></li><li><a href="02-oberflaeche.html">Die Oberfläche</a></li><li><a href="03-werkzeuge.html">Werkzeuge</a></li><li class="current"><a href="04-objekte.html" aria-current="page">Objekte bearbeiten</a></li><li><a href="05-fuellung-kontur.html">Füllung und Kontur</a></li><li><a href="06-text.html">Text</a></li><li><a href="07-effekte.html">Effekte</a></li><li><a href="08-bitmaps.html">Bitmaps</a></li><li><a href="09-ki.html">KI-Assistent und KI-Zugänge</a></li><li><a href="10-bildersuche.html">Bildersuche</a></li><li><a href="11-seiten-ebenen.html">Seiten, Ebenen und Hilfsmittel</a></li><li><a href="12-dateien.html">Dateien, Import, Export und Druck</a></li><li><a href="13-anpassen.html">Anpassen</a></li><li><a href="14-skripte.html">JavaScript-Skripte</a></li><li><a href="15-tastenkuerzel.html">Tastenkürzel</a></li><li><a href="16-fragen.html">Häufige Fragen</a></li></ol></aside>
+  <article class="help-body">
+<h1 id="objekte-bearbeiten">Objekte bearbeiten</h1>
+<p>Dieses Kapitel zeigt, wie Sie Objekte auswählen, verschieben, skalieren, drehen und anordnen, wie Sie sie ausrichten, gruppieren und miteinander verrechnen und wie Sie Kurven Knoten für Knoten bearbeiten.</p>
+<h2 id="auswahlen">Auswählen</h2>
+<p>Die meisten Befehle wirken auf die Auswahl. Ausgewählt wird mit dem Werkzeug <a href="03-werkzeuge.html#tool-pick">Auswahl</a>.</p>
+<table>
+<thead>
+<tr>
+<th>Aktion</th>
+<th>Wirkung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Klick auf ein Objekt</td>
+<td>wählt es aus</td>
+</tr>
+<tr>
+<td><code>Umschalt</code>+Klick</td>
+<td>fügt ein Objekt hinzu oder nimmt es aus der Auswahl</td>
+</tr>
+<tr>
+<td>Ziehen im Leeren</td>
+<td>Auswahlrahmen: wählt die Objekte, die ganz darin liegen</td>
+</tr>
+<tr>
+<td><code>Umschalt</code>+Ziehen im Leeren</td>
+<td>ergänzt die Auswahl mit dem Rahmen</td>
+</tr>
+<tr>
+<td><code>Strg+A</code></td>
+<td><strong>Bearbeiten &gt; Alles auswählen &gt; Alles auswählen</strong></td>
+</tr>
+<tr>
+<td><code>Esc</code> oder Klick ins Leere</td>
+<td>hebt die Auswahl auf</td>
+</tr>
+</tbody>
+</table>
+<p>Unter <strong>Bearbeiten &gt; Alles auswählen</strong> gibt es ausserdem <strong>Text</strong> (alle Textobjekte) und <strong>Knoten</strong> (alle Knoten der Kurve, die gerade mit Form bearbeitet wird). <strong>Bearbeiten &gt; Suchen und ersetzen &gt; Objekte suchen …</strong> wählt Objekte nach Merkmalen aus.</p>
+<p>Die Statusleiste zeigt, was ausgewählt ist. Gesperrte Objekte zeigen statt der Griffe kleine Schlösser.</p>
+<h2 id="transformieren">Transformieren</h2>
+<h3 id="verschieben">Verschieben</h3>
+<ul>
+<li>Ziehen Sie das Objekt. <code>Strg</code> beschränkt die Bewegung auf waagrecht oder senkrecht.</li>
+<li>Während des Ziehens bleibt das Original stehen, die neue Lage erscheint als blauer Umriss. Erst beim Loslassen entsteht ein Rückgängig-Schritt.</li>
+<li>Beim Verschieben rastet die Auswahl an Knoten, Mittelpunkten, Rändern, Hilfslinien und der Seite ein (siehe <a href="#snapping">Einrasten</a>).</li>
+<li>Genaue Werte tippen Sie in der Eigenschaftsleiste in <strong>Lage x (Mitte)</strong> und <strong>Lage y (Mitte)</strong> ein.</li>
+</ul>
+<h3 id="schubsen-mit-den-pfeiltasten">Schubsen mit den Pfeiltasten</h3>
+<table>
+<thead>
+<tr>
+<th>Taste</th>
+<th>Wirkung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pfeiltaste</td>
+<td>Schubsen um den Verschiebungsabstand der Seite (Vorgabe 0,1 mm)</td>
+</tr>
+<tr>
+<td><code>Umschalt</code>+Pfeiltaste</td>
+<td>Super-Schubsen: ein Vielfaches des Abstands</td>
+</tr>
+<tr>
+<td><code>Strg</code>+Pfeiltaste</td>
+<td>Mikro-Schubsen: ein Bruchteil des Abstands</td>
+</tr>
+</tbody>
+</table>
+<p>Den Abstand stellen Sie in der Eigenschaftsleiste ein, wenn nichts ausgewählt ist: <strong>Verschiebungsabstand (Pfeiltasten)</strong>. Die Faktoren für Super- und Mikro-Schubsen (Vorgabe ×2 bzw. ÷2) legen Sie unter <strong>Extras &gt; Optionen …</strong>, Seite <strong>Lineale</strong>, bei <strong>Grössere Schrittweite (Umschalt)</strong> und <strong>Kleinere Schrittweite (Strg)</strong> fest. Die Pfeiltasten wirken nur, wenn die Zeichenfläche den Fokus hat.</p>
+<h3 id="skalieren-und-strecken">Skalieren und Strecken</h3>
+<ul>
+<li><strong>Eckgriff</strong> ziehen: proportional skalieren.</li>
+<li><strong>Seitengriff</strong> ziehen: nur breiter/schmaler oder höher/flacher.</li>
+<li><code>Umschalt</code>: vom Mittelpunkt aus. <code>Strg</code>: in 100-%-Schritten.</li>
+<li>Genaue Werte: <strong>Breite</strong>, <strong>Höhe</strong>, <strong>Skalierung waagrecht</strong>, <strong>Skalierung senkrecht</strong> in der Eigenschaftsleiste. Mit <strong>Seitenverhältnis beibehalten</strong> ändern sich beide Richtungen gemeinsam. Eine Skalierung in Prozent wirkt relativ zur jetzigen Grösse; danach steht das Feld wieder auf 100 %.</li>
+</ul>
+<h3 id="drehen-und-neigen">Drehen und Neigen</h3>
+<ol>
+<li>Klicken Sie ein zweites Mal auf das ausgewählte Objekt. Die Griffe werden zu Doppelpfeilen, in der Mitte erscheint der Drehpunkt ⊙.</li>
+<li>Ziehen Sie einen <strong>Eckgriff</strong>, um zu drehen (<code>Strg</code>: 15°-Schritte), oder einen <strong>Seitengriff</strong>, um zu neigen.</li>
+<li>Den Drehpunkt ⊙ können Sie vorher an eine andere Stelle ziehen.</li>
+</ol>
+<p>Ein weiterer Klick schaltet zurück zum Skalieren. Den Winkel tippen Sie auch direkt in <strong>Drehwinkel (gegen den Uhrzeigersinn)</strong> ein. Freier drehen, spiegeln, skalieren und neigen Sie um einen beliebigen Punkt mit dem Werkzeug <a href="03-werkzeuge.html#tool-transform">Freie Transformation</a>.</p>
+<h3 id="spiegeln">Spiegeln</h3>
+<ul>
+<li>Knöpfe <strong>Waagrecht spiegeln</strong> und <strong>Senkrecht spiegeln</strong> in der Eigenschaftsleiste oder im Menü <strong>Anordnen</strong>.</li>
+<li>Oder ziehen Sie mit <code>Strg</code> einen Griff über die gegenüberliegende Seite hinaus (−100 %).</li>
+</ul>
+<p><strong>Anordnen &gt; Änderungen zurücknehmen</strong> entfernt Drehung, Neigung und Spiegelung wieder.</p>
+<h3 id="kopieren-beim-ziehen">Kopieren beim Ziehen</h3>
+<table>
+<thead>
+<tr>
+<th>Aktion</th>
+<th>Wirkung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Rechtsklick während des Ziehens (Verschieben, Skalieren, Drehen, Neigen)</td>
+<td>das Original bleibt, beim Loslassen entsteht eine Kopie in der neuen Lage (ein Rückgängig-Schritt)</td>
+</tr>
+<tr>
+<td><code>Leertaste</code> während des Ziehens</td>
+<td>stempelt sofort eine Kopie in der aktuellen Lage, Sie ziehen weiter</td>
+</tr>
+<tr>
+<td>Mit der rechten Maustaste ziehen</td>
+<td>beim Loslassen fragt ein Menü: <strong>Hierher verschieben</strong>, <strong>Hierher kopieren</strong>, <strong>Füllung hierher kopieren</strong>, <strong>Kontur hierher kopieren</strong>, <strong>Alle Eigenschaften hierher kopieren</strong>, <strong>SuperClip innen</strong></td>
+</tr>
+</tbody>
+</table>
+<h3 id="duplizieren">Duplizieren</h3>
+<table>
+<thead>
+<tr>
+<th>Befehl</th>
+<th>Taste</th>
+<th>Wirkung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Bearbeiten &gt; Duplizieren</strong></td>
+<td><code>Strg+D</code></td>
+<td>Kopie mit dem Duplikatabstand versetzt</td>
+</tr>
+<tr>
+<td><strong>Bearbeiten &gt; An Ort und Stelle duplizieren</strong></td>
+<td>Ziffernblock <code>+</code></td>
+<td>Kopie ohne Versatz</td>
+</tr>
+<tr>
+<td><strong>Bearbeiten &gt; Vielfach duplizieren …</strong></td>
+<td><code>Strg+Umschalt+D</code></td>
+<td>Anzahl Kopien mit Versatz waagrecht und senkrecht</td>
+</tr>
+<tr>
+<td><strong>Bearbeiten &gt; Wiederholen</strong></td>
+<td><code>Strg+R</code></td>
+<td>wiederholt den letzten Befehl an der aktuellen Auswahl</td>
+</tr>
+</tbody>
+</table>
+<p>Den Duplikatabstand stellen Sie in der Eigenschaftsleiste ein, wenn nichts ausgewählt ist (<strong>Duplikatabstand waagrecht</strong>, <strong>Duplikatabstand senkrecht</strong>).</p>
+<p><a href="https://www.youtube.com/watch?v=NiArYGaMrtI">Video: Das Auswahlwerkzeug – skalieren, spiegeln, drehen, neigen, duplizieren</a></p>
+<h2 id="docker-transform">Andockfenster Änderungen</h2>
+<p>Das Andockfenster <strong>Änderungen</strong> transformiert die Auswahl mit genauen Werten. Sie öffnen es über <strong>Anordnen &gt; Änderungen</strong> oder direkt mit einem Kürzel:</p>
+<table>
+<thead>
+<tr>
+<th>Seite</th>
+<th>Taste</th>
+<th>Felder</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Position</td>
+<td><code>Alt+F7</code></td>
+<td>H, V in mm; <strong>Relative Position</strong> verschiebt um diese Werte statt an diese Stelle</td>
+</tr>
+<tr>
+<td>Drehen</td>
+<td><code>Alt+F8</code></td>
+<td>Winkel in Grad (gegen den Uhrzeigersinn)</td>
+</tr>
+<tr>
+<td>Skalieren und spiegeln</td>
+<td><code>Alt+F9</code></td>
+<td>H, V in %; <strong>Waagrecht spiegeln</strong>, <strong>Senkrecht spiegeln</strong>, <strong>Proportional</strong></td>
+</tr>
+<tr>
+<td>Grösse</td>
+<td><code>Alt+F10</code></td>
+<td>B, H in mm; <strong>Proportional</strong></td>
+</tr>
+<tr>
+<td>Neigung</td>
+<td>–</td>
+<td>H, V in Grad</td>
+</tr>
+</tbody>
+</table>
+<ol>
+<li>Wählen Sie oben die Seite und tragen Sie die Werte ein.</li>
+<li>Wählen Sie im 3×3-Raster den <strong>Bezugspunkt</strong> am Begrenzungsrahmen der Auswahl (z. B. die Ecke, um die gedreht wird).</li>
+<li>Tragen Sie bei <strong>Kopien</strong> eine Zahl ein, wenn Kopien entstehen sollen. Jede Kopie wird relativ zur vorigen transformiert; so entstehen zum Beispiel Reihen oder Rosetten.</li>
+<li>Klicken Sie auf <strong>Zuweisen</strong>.</li>
+</ol>
+<h2 id="anordnung">Anordnung</h2>
+<p>Die Stapelreihenfolge ändern Sie unter <strong>Anordnen &gt; Anordnung</strong> oder im Kontextmenü:</p>
+<table>
+<thead>
+<tr>
+<th>Befehl</th>
+<th>Taste</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Nach vorn auf der Seite</td>
+<td><code>Strg+Pos1</code></td>
+</tr>
+<tr>
+<td>Nach hinten auf der Seite</td>
+<td><code>Strg+Ende</code></td>
+</tr>
+<tr>
+<td>Nach vorn auf der Ebene</td>
+<td><code>Umschalt+Bild↑</code></td>
+</tr>
+<tr>
+<td>Nach hinten auf der Ebene</td>
+<td><code>Umschalt+Bild↓</code></td>
+</tr>
+<tr>
+<td>Eins nach vorn</td>
+<td><code>Strg+Bild↑</code></td>
+</tr>
+<tr>
+<td>Eins nach hinten</td>
+<td><code>Strg+Bild↓</code></td>
+</tr>
+<tr>
+<td>Vor … / Hinter …</td>
+<td>danach das Objekt anklicken, vor oder hinter das die Auswahl kommt (<code>Esc</code> bricht ab)</td>
+</tr>
+<tr>
+<td>Reihenfolge umkehren</td>
+<td>–</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Nach vorn auf der Ebene</strong> und <strong>Nach hinten auf der Ebene</strong> gibt es auch als Knöpfe in der Eigenschaftsleiste. Ebenen und Seiten beschreibt das Kapitel <a href="11-seiten-ebenen.html">Seiten und Ebenen</a>.</p>
+<h2 id="docker-align">Ausrichten und verteilen</h2>
+<h3 id="schnell-ausrichten">Schnell ausrichten</h3>
+<p>Für die häufigsten Fälle gibt es Befehle unter <strong>Anordnen &gt; Ausrichten und verteilen</strong> mit einer Taste:</p>
+<table>
+<thead>
+<tr>
+<th>Befehl</th>
+<th>Taste</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Linksbündig ausrichten / Rechtsbündig ausrichten</td>
+<td><code>L</code> / <code>R</code></td>
+</tr>
+<tr>
+<td>Oben ausrichten / Unten ausrichten</td>
+<td><code>T</code> / <code>B</code></td>
+</tr>
+<tr>
+<td>Horizontal zentrieren / Vertikal zentrieren</td>
+<td><code>E</code> / <code>C</code></td>
+</tr>
+<tr>
+<td>Mittelpunkt auf Seite</td>
+<td><code>P</code></td>
+</tr>
+<tr>
+<td>Mittelpunkt horizontal auf Seite / Mittelpunkt vertikal auf Seite</td>
+<td>–</td>
+</tr>
+</tbody>
+</table>
+<p>Bezug ist das <strong>zuletzt ausgewählte Objekt</strong> (nach der Reihenfolge, in der Sie geklickt haben). Haben Sie mit einem Auswahlrahmen gewählt, ist es das Objekt oben links. Ein einzelnes Objekt richtet sich an der Seite aus.</p>
+<h3 id="dialog-ausrichten-und-verteilen">Dialog Ausrichten und verteilen</h3>
+<p><strong>Anordnen &gt; Ausrichten und verteilen &gt; Ausrichten und verteilen …</strong> (<code>Strg+Umschalt+A</code>, auch als Knopf in der Eigenschaftsleiste, wenn mehrere Objekte ausgewählt sind) öffnet ein Fenster mit zwei Reitern. Es bleibt offen; <strong>Zuweisen</strong> wirkt jeweils auf die aktuelle Auswahl.</p>
+<p><img loading="lazy" alt="Dialog Ausrichten und verteilen, Reiter Ausrichten" src="../hilfe/img/de/dlg-align.png" /></p>
+<ul>
+<li>Reiter <strong>Ausrichten:</strong> <strong>Links</strong>, <strong>Zentriert</strong> oder <strong>Rechts</strong> und <strong>Oben</strong>, <strong>Mitte</strong> oder <strong>Unten</strong>. Unter <strong>Objekte ausrichten an:</strong> wählen Sie den Bezug: <strong>Aktive Objekte</strong>, <strong>Seitenrand</strong>, <strong>Seitenmitte</strong>, <strong>Gitter</strong> oder <strong>Angegebener Punkt</strong> (mit x und y in mm). Text wird an seinem Begrenzungsrahmen ausgerichtet.</li>
+<li>Reiter <strong>Verteilen:</strong> waagrecht <strong>Links</strong>, <strong>Zentriert</strong>, <strong>Abstand</strong>, <strong>Rechts</strong>, senkrecht <strong>Oben</strong>, <strong>Mitte</strong>, <strong>Abstand</strong>, <strong>Unten</strong>. <strong>Abstand</strong> sorgt für gleiche Lücken zwischen den Objekten. Unter <strong>Verteilen auf</strong> wählen Sie <strong>Auswahlumfang</strong> (zwischen den äussersten Objekten) oder <strong>Seitenumfang</strong> (über die ganze Seite).</li>
+</ul>
+<h2 id="gruppieren-und-kombinieren">Gruppieren und kombinieren</h2>
+<table>
+<thead>
+<tr>
+<th>Befehl (Menü Anordnen)</th>
+<th>Taste</th>
+<th>Wirkung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Gruppieren</td>
+<td><code>Strg+G</code></td>
+<td>fasst die Auswahl zu einer Gruppe zusammen; die Objekte bleiben eigenständig</td>
+</tr>
+<tr>
+<td>Gruppierung aufheben</td>
+<td><code>Strg+U</code></td>
+<td>löst die ausgewählte Gruppe auf</td>
+</tr>
+<tr>
+<td>Gruppierung aller Objekte aufheben</td>
+<td>–</td>
+<td>löst auch verschachtelte Gruppen auf</td>
+</tr>
+<tr>
+<td>Kombinieren</td>
+<td><code>Strg+L</code></td>
+<td>macht aus mehreren Objekten eine Kurve mit mehreren Teilpfaden</td>
+</tr>
+<tr>
+<td>Kombination aufheben</td>
+<td><code>Strg+K</code></td>
+<td>zerlegt eine Kurve in ihre Teilpfade</td>
+</tr>
+</tbody>
+</table>
+<p><code>Strg+K</code> trennt ausserdem Überblendung, Kontur, Extrusion und Blockschatten vom Ausgangsobjekt. Grafiktext zerfällt in Zeilen, eine einzelne Zeile in Wörter, ein einzelnes Wort in Zeichen; der Text bleibt dabei Text und an seiner Stelle.</p>
+<h2 id="sperren">Sperren</h2>
+<ul>
+<li><strong>Anordnen &gt; Objekt sperren</strong>: Das Objekt lässt sich auswählen, aber nicht mehr verschieben oder ändern. Statt der Griffe zeigt es kleine Schlösser.</li>
+<li><strong>Anordnen &gt; Objekt entsperren</strong> hebt die Sperre für die Auswahl auf, <strong>Alle Objekte freigeben</strong> für alle Objekte.</li>
+</ul>
+<p>Im Kontextmenü steht jeweils der passende der beiden Einträge.</p>
+<h2 id="formen-verschmelzen-zuschneiden-schnittmenge">Formen: verschmelzen, zuschneiden, Schnittmenge</h2>
+<p>Mit den Formbefehlen verrechnen Sie mehrere Objekte zu neuen Umrissen. Sie stehen unter <strong>Anordnen &gt; Formen</strong>, als Knöpfe in der Eigenschaftsleiste (sobald mindestens zwei Objekte ausgewählt sind) und im Andockfenster <strong>Formen</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Befehl</th>
+<th>Ergebnis</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Verschmelzen</td>
+<td>alle Objekte werden zu einem Umriss vereinigt</td>
+</tr>
+<tr>
+<td>Zuschneiden</td>
+<td>das Ziel verliert, was die anderen Objekte überdecken; die anderen bleiben</td>
+</tr>
+<tr>
+<td>Schnittmenge</td>
+<td>neues Objekt aus der gemeinsamen Fläche; die Originale bleiben</td>
+</tr>
+<tr>
+<td>Vereinfachen</td>
+<td>jedes Objekt verliert, was von Objekten darüber verdeckt wird</td>
+</tr>
+<tr>
+<td>Vorn minus hinten</td>
+<td>das vorderste Objekt minus alle anderen; die anderen verschwinden</td>
+</tr>
+<tr>
+<td>Hinten minus vorn</td>
+<td>das hinterste Objekt minus alle anderen; die anderen verschwinden</td>
+</tr>
+<tr>
+<td>Begrenzung</td>
+<td>neuer Umriss um alles, ohne Löcher und ohne Füllung, über den Objekten; die Originale bleiben</td>
+</tr>
+</tbody>
+</table>
+<p>Über Menü und Eigenschaftsleiste ist das <strong>Ziel</strong> von Verschmelzen, Zuschneiden und Schnittmenge das zuletzt ausgewählte Objekt. Das Ergebnis übernimmt den Stil des Ziels. Offene Linien bleiben als Linienstücke erhalten, soweit sie in der Fläche des anderen Objekts liegen.</p>
+<p><a href="https://www.youtube.com/watch?v=DI_K6VM9rEI">Video: Speisekarte komplett gestalten – Muster, Verschmelzen, Fotos und Typografie</a></p>
+<h3 id="docker-shaping">Andockfenster Formen</h3>
+<p><strong>Anordnen &gt; Formen &gt; Formen …</strong> öffnet das Andockfenster <strong>Formen</strong>. Es zeigt eine Vorschau der gewählten Operation und lässt Sie bestimmen, was von den Originalen bleibt.</p>
+<ol>
+<li>Wählen Sie die Quellobjekte aus.</li>
+<li>Wählen Sie im Andockfenster die Operation.</li>
+<li>Setzen oder löschen Sie <strong>Originalquellobjekt beibehalten</strong> und <strong>Originalzielobjekt beibehalten</strong>. Vorgabe: Zuschneiden behält die Quelle, die Schnittmenge beide.</li>
+<li>Klicken Sie auf <strong>Verschmelzen mit</strong>, <strong>Zuschneiden</strong> bzw. <strong>Schneiden mit</strong> und danach auf das Zielobjekt. Bei den übrigen Operationen klicken Sie auf <strong>Anwenden</strong>; sie gelten für die Auswahl.</li>
+</ol>
+<p><strong>Dicke offene Linien als Fläche (ab 0,5 mm Konturbreite)</strong> (eingeschaltet): Offene Linien mit kräftiger Kontur schneiden, verschmelzen und schneiden zu mit ihrer sichtbaren Breite. So zerlegen Sie z. B. einen Schriftzug mit dicken Strichen in Streifen. Dünnere Linien und ausgeschaltete Option: wie bisher nur die Linie selbst.</p>
+<h2 id="in-kurven-umwandeln">In Kurven umwandeln</h2>
+<ul>
+<li><strong>Anordnen &gt; In Kurven konvertieren</strong> (<code>Strg+Q</code>) macht aus Rechteck, Ellipse, Polygon, Text und anderen Grundformen eine Kurve, deren Knoten Sie frei bearbeiten können. Striche der künstlerischen Medien werden dabei aufgetrennt. Die Eigenschaften der Grundform (z. B. Eckenradius) lassen sich danach nicht mehr ändern.</li>
+<li><strong>Anordnen &gt; Umriss in Objekt umwandeln</strong> (<code>Strg+Umschalt+Q</code>) macht aus der Kontur eine gefüllte Fläche, zum Beispiel für Schneideplotter.</li>
+<li><strong>Anordnen &gt; Kurven verbinden</strong> führt nahe beieinanderliegende Endpunkte der ausgewählten offenen Kurven zusammen. Trifft das Ende auf den eigenen Anfang, wird die Kurve geschlossen.</li>
+</ul>
+<h2 id="knoten-bearbeiten-mit-form">Knoten bearbeiten mit Form</h2>
+<p>Kurven bearbeiten Sie mit dem Werkzeug <a href="03-werkzeuge.html#tool-shape">Form</a> (<code>F10</code>). Wählen Sie die Kurve aus und schalten Sie auf Form, oder klicken Sie mit Form auf die Kurve.</p>
+<h3 id="knoten-wahlen-und-verschieben">Knoten wählen und verschieben</h3>
+<ul>
+<li>Klick auf einen Knoten wählt ihn, <code>Umschalt</code>+Klick ergänzt, ein Rahmen im Leeren wählt mehrere. <strong>Bearbeiten &gt; Alles auswählen &gt; Knoten</strong> (<code>Strg+Umschalt+Alt+A</code>) wählt alle.</li>
+<li>Ziehen verschiebt die gewählten Knoten; <code>Strg</code> beschränkt auf waagrecht oder senkrecht.</li>
+<li>Ein Klick auf ein Segment wählt seinen Endknoten. Ein Kurvensegment ziehen verbiegt es.</li>
+<li>An gewählten Knoten erscheinen die Steuerpunkte der anliegenden Kurvensegmente; ziehen Sie sie, um die Krümmung zu ändern.</li>
+</ul>
+<h3 id="knoten-hinzufugen-und-loschen">Knoten hinzufügen und löschen</h3>
+<ul>
+<li>Doppelklick auf die Linie fügt dort einen Knoten ein.</li>
+<li>Doppelklick auf einen Knoten löscht ihn, <code>Entf</code> löscht alle gewählten Knoten.</li>
+<li><strong>Knoten hinzufügen</strong> in der Eigenschaftsleiste setzt in der Mitte des Segments vor jedem gewählten Knoten einen neuen.</li>
+</ul>
+<h3 id="knotenbefehle">Knotenbefehle</h3>
+<p>Die Befehle stehen in der Eigenschaftsleiste und im Knotenmenü (Rechtsklick auf einen Knoten):</p>
+<table>
+<thead>
+<tr>
+<th>Befehl</th>
+<th>Wirkung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Knoten hinzufügen / Knoten löschen</td>
+<td>siehe oben</td>
+</tr>
+<tr>
+<td>In Linie umwandeln</td>
+<td>das Segment wird gerade</td>
+</tr>
+<tr>
+<td>In Kurve umwandeln</td>
+<td>das Segment bekommt Steuerpunkte und lässt sich biegen</td>
+</tr>
+<tr>
+<td>Spitzer Knoten</td>
+<td>die Steuerpunkte sind unabhängig: es entsteht eine Ecke</td>
+</tr>
+<tr>
+<td>Glatter Knoten</td>
+<td>die Steuerpunkte liegen auf einer Linie, können aber verschieden lang sein</td>
+</tr>
+<tr>
+<td>Symmetrischer Knoten</td>
+<td>die Steuerpunkte liegen auf einer Linie und sind gleich lang</td>
+</tr>
+<tr>
+<td>Kurve schliessen/öffnen</td>
+<td>verbindet Anfang und Ende bzw. öffnet die Kurve</td>
+</tr>
+<tr>
+<td>Richtung umkehren</td>
+<td>kehrt die Laufrichtung um (wichtig z. B. für Pfeilspitzen)</td>
+</tr>
+</tbody>
+</table>
+<p>Knotenarten gibt es nur bei Knoten mit Segmenten auf beiden Seiten. Getrennte Kurven fügen Sie mit <strong>Anordnen &gt; Kurven verbinden</strong> zusammen, Teilpfade trennen Sie mit <strong>Kombination aufheben</strong> (<code>Strg+K</code>).</p>
+<h3 id="mehrere-knoten-transformieren">Mehrere Knoten transformieren</h3>
+<p>Sind mehrere Knoten gewählt, legen Sie mit <strong>Knoten strecken und skalieren</strong> oder <strong>Knoten drehen oder neigen</strong> einen Rahmen um sie und transformieren sie wie Objekte (<code>Umschalt</code>: von der Mitte aus, <code>Strg</code>: 15°-Schritte beim Drehen). <strong>Knoten waagrecht spiegeln</strong> und <strong>Knoten senkrecht spiegeln</strong> spiegeln die gewählten Knoten.</p>
+<p><a href="https://www.youtube.com/watch?v=pE20JQipODE">Video: Ornament-Bordüre aus einem Quadrat – Knoten drehen im Form-Werkzeug</a></p>
+<h3 id="grundformen-ohne-umwandlung">Grundformen ohne Umwandlung</h3>
+<ul>
+<li><strong>Rechteck:</strong> Eckknoten ziehen rundet die Ecken, auch bei gedrehten oder geneigten Rechtecken. Ist <strong>Alle Ecken gleich</strong> aus, nur die eine Ecke.</li>
+<li><strong>Ellipse:</strong> Knoten nach innen ziehen ergibt ein Kreissegment, nach aussen einen Bogen (<code>Strg</code>: 15°-Schritte).</li>
+<li><strong>Polygon und Stern:</strong> Ein Knoten zieht alle entsprechenden Knoten mit. Aus den Ecken wird so ein Stern, aus den Seitenmitten ein Polygon mit geschwungenen Seiten. <code>Strg</code> beschränkt auf die radiale Richtung.</li>
+</ul>
+<h2 id="docker-corners">Andockfenster Ecken</h2>
+<p>Das Andockfenster <strong>Ecken</strong> (<strong>Fenster &gt; Andockfenster &gt; Ecken</strong>) bearbeitet die spitzen Ecken von Kurven und Grundformen.</p>
+<ol>
+<li>Wählen Sie die Objekte aus. Sollen nur bestimmte Ecken geändert werden, wählen Sie diese Knoten mit Form.</li>
+<li>Wählen Sie <strong>Abrunden</strong>, <strong>Ausbuchten</strong> oder <strong>Abschrägen</strong>.</li>
+<li>Tragen Sie den <strong>Radius</strong> (beim Abschrägen den <strong>Abstand</strong>) in mm ein.</li>
+<li>Klicken Sie auf <strong>Anwenden</strong>.</li>
+</ol>
+<p>Der Hinweis im Andockfenster zeigt, worauf es wirkt: auf alle spitzen Ecken der Auswahl oder nur auf die gewählten Knoten. Grundformen werden dabei in Kurven umgewandelt; Lage, Stil und Effekte bleiben. Der Radius gilt in mm, auch bei skalierten Objekten.</p>
+<p><a href="https://www.youtube.com/watch?v=-cqhIu04bSM">Video: Würfel-Muster aus Sechsecken – Ecken abrunden und Smart-Füllung</a></p>
+<h2 id="snapping">Einrasten</h2>
+<p>Beim Zeichnen, Verschieben und Skalieren rasten Punkte an anderen Objekten, Hilfslinien, dem Gitter und der Seite ein. Ein Hinweis neben der Einrast-Stelle zeigt, woran.</p>
+<p>Ein- und ausschalten unter <strong>Ansicht &gt; Ausrichten an</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>Eintrag</th>
+<th>Taste</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hilfslinien</td>
+<td>–</td>
+</tr>
+<tr>
+<td>Objekte</td>
+<td><code>Alt+Z</code></td>
+</tr>
+<tr>
+<td>Seite</td>
+<td>–</td>
+</tr>
+<tr>
+<td>Gitter</td>
+<td><code>Strg+Y</code></td>
+</tr>
+<tr>
+<td>Dynamische Hilfslinien</td>
+<td><code>Alt+Umschalt+D</code></td>
+</tr>
+<tr>
+<td>Ausrichtungshilfslinien</td>
+<td><code>Alt+Umschalt+A</code></td>
+</tr>
+<tr>
+<td>Grundlinienraster</td>
+<td>–</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Ansicht &gt; Ausrichten an &gt; Einstellungen …</strong> öffnet in den Optionen die Seite <strong>An Objekten ausrichten</strong>. Dort legen Sie fest:</p>
+<ul>
+<li><strong>Ausrichtungsradius</strong> in Pixel: wie nahe die Maus kommen muss.</li>
+<li><strong>Ausrichtungs-Positionsmarkierungen anzeigen</strong> und <strong>Bildschirmtipp</strong>.</li>
+<li>Die Einrast-Arten: <strong>Knoten</strong>, <strong>Schnittpunkt</strong>, <strong>Mittelpunkt</strong>, <strong>Quadrant</strong>, <strong>Tangente</strong>, <strong>Senkrecht</strong>, <strong>Rand</strong>, <strong>Mitte</strong>, <strong>Textbasislinie</strong>.</li>
+</ul>
+<p><strong>Dynamische Hilfslinien</strong> zeigen beim Zeichnen vorübergehende Linien durch Einrast-Punkte (mit Winkel- und Abstands-Bildschirmtipp). <strong>Ausrichtungshilfslinien</strong> zeigen, wenn Kanten oder Mitten des gezogenen Objekts mit anderen Objekten fluchten. Ihre Einstellungen stehen auf den gleichnamigen Seiten der Optionen. Hilfslinien, Gitter und Grundlinienraster beschreibt das Kapitel <a href="11-seiten-ebenen.html#guides">Seiten und Ebenen</a>.</p>
+  </article>
+</main>
+<footer class="footer">
+  <div class="footer-cols">
+    <div>
+      <a class="brand" href="../index.html"><img src="../img/tangenta.svg" alt="" width="28" height="28"><span>TANGENTA</span></a>
+      <p>Freie Vektorgrafik für Windows, macOS und Linux.</p>
+    </div>
+    <div><h4>Programm</h4><a href="../features.html">Funktionen</a><a href="../tutorials.html">Tutorials</a><a href="../ai.html">KI-Assistent</a><a href="../hilfe/00-index.html">Hilfe</a><a href="../download.html">Download</a></div>
+    <div><h4>Projekt</h4><a href="https://github.com/roli8200/tangenta">GitHub</a><a href="https://www.youtube.com/channel/UCaCO4A6aae508OXRuN7OF1g">YouTube</a><a href="https://github.com/roli8200/tangenta/blob/main/BUILD.md">Selbst bauen</a><a href="https://github.com/roli8200/tangenta/issues">Fehler melden</a></div>
+    <div><h4>Herausgeber</h4><a href="https://intersoft-networks.ch">Intersoft Networks</a><a href="https://github.com/roli8200/tangenta/blob/main/LICENSE">Lizenz GPLv3</a></div>
+  </div>
+  <p class="fine">© 2026 Intersoft Networks · TANGENTA ist freie Software unter der GPLv3. Fotos in der Bildersuche: Wikimedia Commons, Lizenzen auf den Kacheln.</p>
+</footer>
+
+</body>
+</html>

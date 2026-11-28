@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JavaScript-Skripte – Benutzerhilfe – TANGENTA</title>
+  <meta name="description" content="Benutzerhilfe: JavaScript-Skripte">
+  <link rel="canonical" href="https://tangenta.ch/hilfe/14-skripte.html">
+  <link rel="icon" href="../img/favicon.png">
+  <link rel="stylesheet" href="../styles.css?v=3e65514c00">
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="../index.html"><img src="../img/tangenta.svg" alt="" width="32" height="32"><span>TANGENTA</span></a>
+  <nav class="links"><a href="../features.html">Funktionen</a><a href="../tutorials.html">Tutorials</a><a href="../ai.html">KI-Assistent</a><a href="../hilfe/00-index.html" aria-current="page">Hilfe</a><a href="../download.html">Download</a><a href="https://github.com/roli8200/tangenta">GitHub</a></nav>
+  <details class="lang"><summary aria-label="Sprache">DE</summary><div class="lang-menu"><a href="../help.html" hreflang="de" lang="de" aria-current="true"><b>DE</b> Deutsch</a><a href="../en/help.html" hreflang="en" lang="en"><b>EN</b> English</a><a href="../fr/help.html" hreflang="fr" lang="fr"><b>FR</b> Français</a><a href="../it/help.html" hreflang="it" lang="it"><b>IT</b> Italiano</a></div></details>
+  <a class="btn btn-primary btn-small" href="../download.html">Herunterladen</a>
+  <details class="menu"><summary aria-label="Menü"><span></span><span></span><span></span></summary><div class="menu-panel"><a href="../features.html">Funktionen</a><a href="../tutorials.html">Tutorials</a><a href="../ai.html">KI-Assistent</a><a href="../hilfe/00-index.html" aria-current="page">Hilfe</a><a href="../download.html">Download</a><a href="https://github.com/roli8200/tangenta">GitHub</a></div></details>
+</header>
+
+<main class="help">
+  <aside class="help-toc"><h2>Inhalt</h2><ol><li><a href="00-index.html">TANGENTA-Hilfe</a></li><li><a href="01-erste-schritte.html">Erste Schritte</a></li><li><a href="02-oberflaeche.html">Die Oberfläche</a></li><li><a href="03-werkzeuge.html">Werkzeuge</a></li><li><a href="04-objekte.html">Objekte bearbeiten</a></li><li><a href="05-fuellung-kontur.html">Füllung und Kontur</a></li><li><a href="06-text.html">Text</a></li><li><a href="07-effekte.html">Effekte</a></li><li><a href="08-bitmaps.html">Bitmaps</a></li><li><a href="09-ki.html">KI-Assistent und KI-Zugänge</a></li><li><a href="10-bildersuche.html">Bildersuche</a></li><li><a href="11-seiten-ebenen.html">Seiten, Ebenen und Hilfsmittel</a></li><li><a href="12-dateien.html">Dateien, Import, Export und Druck</a></li><li><a href="13-anpassen.html">Anpassen</a></li><li class="current"><a href="14-skripte.html" aria-current="page">JavaScript-Skripte</a></li><li><a href="15-tastenkuerzel.html">Tastenkürzel</a></li><li><a href="16-fragen.html">Häufige Fragen</a></li></ol></aside>
+  <article class="help-body">
+<h1 id="javascript-skripte">JavaScript-Skripte</h1>
+<p>Mit Skripten in JavaScript automatisieren Sie wiederkehrende Arbeiten: Formen in Rastern anlegen, viele Objekte auf einmal ändern, Werte berechnen. Dieses Kapitel zeigt das Andockfenster Skripte, den Skriptordner und die Skript-Schnittstelle.</p>
+<h2 id="docker-script">Andockfenster Skripte</h2>
+<p>Öffnen Sie das Andockfenster mit <strong>Extras &gt; Skripte &gt; Skript-Editor</strong> oder über <strong>Fenster &gt; Andockfenster &gt; Skripte</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Bereich</th>
+<th>Funktion</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Auswahlliste oben</td>
+<td><strong>(Neues Skript)</strong> oder ein Skript aus dem Skriptordner; die Auswahl lädt es in den Editor</td>
+</tr>
+<tr>
+<td>Knopf <strong>Ausführen</strong></td>
+<td>führt das Skript im Editor aus, ebenso <code>Strg+Enter</code> im Editor</td>
+</tr>
+<tr>
+<td>Knopf <strong>Im Skriptordner speichern</strong></td>
+<td>fragt nach einem Namen und speichert als <code>.js</code>-Datei</td>
+</tr>
+<tr>
+<td>Knopf <strong>Skriptordner öffnen</strong></td>
+<td>öffnet den Ordner im Dateimanager</td>
+</tr>
+<tr>
+<td>Editor</td>
+<td>der Quelltext; beim ersten Öffnen steht ein Beispielskript darin</td>
+</tr>
+<tr>
+<td>Ausgabe</td>
+<td>was das Skript mit <code>console.log</code> ausgibt; Fehlermeldungen erscheinen rot</td>
+</tr>
+</tbody>
+</table>
+<h3 id="skript-schreiben-und-ausfuhren">Skript schreiben und ausführen</h3>
+<ol>
+<li>Wählen Sie <strong>(Neues Skript)</strong> oder ein gespeichertes Skript.</li>
+<li>Schreiben oder ändern Sie den Code im Editor.</li>
+<li>Drücken Sie <code>Strg+Enter</code> oder klicken Sie <strong>Ausführen</strong>.</li>
+<li>Gefällt das Ergebnis nicht, nimmt <code>Strg+Z</code> den ganzen Lauf zurück.</li>
+</ol>
+<p>Wichtig zu wissen:</p>
+<ul>
+<li>Ein Lauf ist <strong>ein</strong> Rückgängig-Schritt.</li>
+<li>Tritt ein Fehler auf, bleibt das Dokument unverändert; die Fehlermeldung steht in der Ausgabe.</li>
+<li>Läuft ein Skript länger als die Zeitgrenze (Vorgabe 30 Sekunden), wird es abgebrochen.</li>
+<li>Skripte haben keinen Zugriff auf Dateien, das Netz oder andere Programme.</li>
+</ul>
+<h2 id="skriptordner-und-menu-skripte">Skriptordner und Menü Skripte</h2>
+<p>Gespeicherte Skripte liegen als <code>.js</code>-Dateien im Skriptordner. Das Menü <strong>Extras &gt; Skripte</strong> enthält:</p>
+<ul>
+<li><strong>Skript-Editor</strong>: öffnet das Andockfenster.</li>
+<li><strong>Skript ausführen …</strong>: wählt eine beliebige <code>.js</code>-Datei und führt sie aus.</li>
+<li>alle Skripte aus dem Skriptordner zum direkten Ausführen</li>
+<li><strong>Skriptordner öffnen</strong></li>
+</ul>
+<p>Schlägt ein Skript aus dem Menü fehl, öffnet sich das Andockfenster mit der Fehlermeldung.</p>
+<p>Unter <strong>Extras &gt; Optionen &gt; Arbeitsbereich &gt; Skripte</strong> stellen Sie ein:</p>
+<table>
+<thead>
+<tr>
+<th>Einstellung</th>
+<th>Bedeutung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Skriptordner</strong></td>
+<td>Ordner der Skripte; leer = Ordner <code>Skripte</code> im Programmdatenordner (unter Windows <code>%APPDATA%\Tangenta\Tangenta\Skripte</code>)</td>
+</tr>
+<tr>
+<td><strong>Skript abbrechen nach</strong></td>
+<td>Zeitgrenze in Sekunden (1–3600)</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>Tipp:</strong> Legen Sie Skripte, die Sie oft brauchen, im Skriptordner ab. Sie erscheinen dann direkt im Menü <strong>Extras &gt; Skripte</strong>.</p>
+</blockquote>
+<h2 id="grundregeln-der-schnittstelle">Grundregeln der Schnittstelle</h2>
+<p>Skripte sind JavaScript (ECMAScript 7) und arbeiten über das Objekt <code>tg</code> mit dem Dokument.</p>
+<ul>
+<li>Masse in <strong>Millimetern</strong>, Seitenkoordinaten: (0,0) ist links oben, y wächst nach unten.</li>
+<li>Farben als <code>"#rrggbb"</code>, <code>"#rrggbbaa"</code> oder Namen wie <code>"orange"</code> oder <code>"royalblue"</code>; <code>null</code> bedeutet keine Farbe.</li>
+<li>Neue Objekte erhalten die Standardfüllung und -kontur. Nach dem Lauf ist das zuletzt angelegte Objekt ausgewählt (oder das, was <code>tg.select</code> gesetzt hat).</li>
+</ul>
+<h2 id="das-objekt-tg">Das Objekt tg</h2>
+<table>
+<thead>
+<tr>
+<th>Eigenschaft / Funktion</th>
+<th>Bedeutung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>tg.pageCount</code></td>
+<td>Zahl der Seiten</td>
+</tr>
+<tr>
+<td><code>tg.currentPage</code></td>
+<td>aktuelle Seite (ab 1), lässt sich setzen</td>
+</tr>
+<tr>
+<td><code>tg.pageWidth</code>, <code>tg.pageHeight</code></td>
+<td>Grösse der aktuellen Seite in mm</td>
+</tr>
+<tr>
+<td><code>tg.version</code></td>
+<td>Version der Skript-Schnittstelle</td>
+</tr>
+<tr>
+<td><code>tg.rectangle(x, y, b, h, radius?)</code></td>
+<td>Rechteck, auf Wunsch mit abgerundeten Ecken</td>
+</tr>
+<tr>
+<td><code>tg.ellipse(x, y, b, h)</code></td>
+<td>Ellipse</td>
+</tr>
+<tr>
+<td><code>tg.polygon(x, y, b, h, ecken?, stern?)</code></td>
+<td>Vieleck oder Stern (Vorgabe 5 Ecken)</td>
+</tr>
+<tr>
+<td><code>tg.line(x1, y1, x2, y2)</code></td>
+<td>Linie</td>
+</tr>
+<tr>
+<td><code>tg.polyline([[x, y], …], geschlossen?)</code></td>
+<td>Linienzug</td>
+</tr>
+<tr>
+<td><code>tg.text(x, y, text, pt?, schrift?)</code></td>
+<td>Grafiktext (Vorgabe 24 pt)</td>
+</tr>
+<tr>
+<td><code>tg.selection()</code></td>
+<td>ausgewählte Objekte</td>
+</tr>
+<tr>
+<td><code>tg.select(obj)</code> oder <code>tg.select([obj, …])</code></td>
+<td>Auswahl setzen</td>
+</tr>
+<tr>
+<td><code>tg.objects()</code></td>
+<td>alle Objekte der aktuellen Seite</td>
+</tr>
+<tr>
+<td><code>tg.find(id)</code></td>
+<td>Objekt nach seiner Nummer</td>
+</tr>
+<tr>
+<td><code>console.log(…)</code>, <code>tg.print(…)</code></td>
+<td>Ausgabe im Andockfenster</td>
+</tr>
+</tbody>
+</table>
+<h2 id="objekte">Objekte</h2>
+<p>Die Funktionen von <code>tg</code> liefern Objekte mit diesen Eigenschaften und Funktionen:</p>
+<table>
+<thead>
+<tr>
+<th>Eigenschaft / Funktion</th>
+<th>Bedeutung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code>, <code>type</code></td>
+<td>Nummer und Art (<code>rectangle</code>, <code>ellipse</code>, <code>polygon</code>, <code>curve</code>, <code>text</code>, <code>table</code>, <code>image</code> …)</td>
+</tr>
+<tr>
+<td><code>x</code>, <code>y</code>, <code>width</code>, <code>height</code></td>
+<td>umschliessendes Rechteck; Setzen verschiebt oder skaliert</td>
+</tr>
+<tr>
+<td><code>fill</code>, <code>stroke</code>, <code>strokeWidth</code></td>
+<td>Füllfarbe, Konturfarbe, Konturbreite in mm</td>
+</tr>
+<tr>
+<td><code>text</code></td>
+<td>Inhalt eines Textobjekts</td>
+</tr>
+<tr>
+<td><code>name</code></td>
+<td>Name im Objekt-Manager</td>
+</tr>
+<tr>
+<td><code>move(dx, dy)</code>, <code>moveTo(x, y)</code></td>
+<td>verschieben, relativ oder an eine Position</td>
+</tr>
+<tr>
+<td><code>rotate(grad, cx?, cy?)</code></td>
+<td>gegen den Uhrzeigersinn drehen, ohne Angabe um die Mitte</td>
+</tr>
+<tr>
+<td><code>scale(sx, sy?)</code></td>
+<td>um die Mitte skalieren</td>
+</tr>
+<tr>
+<td><code>duplicate(dx?, dy?)</code></td>
+<td>kopieren; liefert das neue Objekt</td>
+</tr>
+<tr>
+<td><code>remove()</code></td>
+<td>löschen</td>
+</tr>
+<tr>
+<td><code>properties()</code>, <code>get(name)</code>, <code>set(name, wert)</code></td>
+<td>Werte der Eigenschaftsleiste lesen und setzen, z.B. <code>points</code> bei einem Vieleck, <code>rows</code>/<code>columns</code> bei einer Tabelle</td>
+</tr>
+</tbody>
+</table>
+<h2 id="beispiele">Beispiele</h2>
+<p>Raster aus Kreisen, Farbe nach Spalte:</p>
+<pre><code class="language-js">const colors = [&quot;crimson&quot;, &quot;orange&quot;, &quot;gold&quot;, &quot;seagreen&quot;, &quot;royalblue&quot;];
+for (let r = 0; r &lt; 4; r++)
+    for (let c = 0; c &lt; colors.length; c++) {
+        const k = tg.ellipse(20 + c * 30, 20 + r * 30, 24, 24);
+        k.fill = colors[c];
+        k.stroke = null;
+    }
+</code></pre>
+<p>Alle ausgewählten Objekte 5 mm nach rechts schieben und rot umranden:</p>
+<pre><code class="language-js">for (const o of tg.selection()) {
+    o.move(5, 0);
+    o.stroke = &quot;red&quot;;
+}
+</code></pre>
+<p>Seiteninformation ausgeben:</p>
+<pre><code class="language-js">console.log(tg.currentPage, &quot;/&quot;, tg.pageCount, &quot;–&quot;, tg.pageWidth, &quot;x&quot;, tg.pageHeight, &quot;mm&quot;);
+</code></pre>
+<blockquote>
+<p><strong>Tipp:</strong> Der <a href="09-ki.html#docker-ai">KI-Assistent</a> zeichnet einfache Formen selbst mit solchen Skripten.</p>
+</blockquote>
+  </article>
+</main>
+<footer class="footer">
+  <div class="footer-cols">
+    <div>
+      <a class="brand" href="../index.html"><img src="../img/tangenta.svg" alt="" width="28" height="28"><span>TANGENTA</span></a>
+      <p>Freie Vektorgrafik für Windows, macOS und Linux.</p>
+    </div>
+    <div><h4>Programm</h4><a href="../features.html">Funktionen</a><a href="../tutorials.html">Tutorials</a><a href="../ai.html">KI-Assistent</a><a href="../hilfe/00-index.html">Hilfe</a><a href="../download.html">Download</a></div>
+    <div><h4>Projekt</h4><a href="https://github.com/roli8200/tangenta">GitHub</a><a href="https://www.youtube.com/channel/UCaCO4A6aae508OXRuN7OF1g">YouTube</a><a href="https://github.com/roli8200/tangenta/blob/main/BUILD.md">Selbst bauen</a><a href="https://github.com/roli8200/tangenta/issues">Fehler melden</a></div>
+    <div><h4>Herausgeber</h4><a href="https://intersoft-networks.ch">Intersoft Networks</a><a href="https://github.com/roli8200/tangenta/blob/main/LICENSE">Lizenz GPLv3</a></div>
+  </div>
+  <p class="fine">© 2026 Intersoft Networks · TANGENTA ist freie Software unter der GPLv3. Fotos in der Bildersuche: Wikimedia Commons, Lizenzen auf den Kacheln.</p>
+</footer>
+
+</body>
+</html>

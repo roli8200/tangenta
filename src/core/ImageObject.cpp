@@ -53,6 +53,16 @@ QImage ImageObject::displayImage() const
     return imagepool::displayImage(m_key);
 }
 
+QImage ImageObject::displayImage(const QSize& needed) const
+{
+    return imagepool::displayImage(m_key, needed);
+}
+
+QSize ImageObject::pixelSize() const
+{
+    return imagepool::size(m_key);
+}
+
 void ImageObject::resetFrame()
 {
     m_frame = rectFrame(m_size);

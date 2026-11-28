@@ -105,7 +105,9 @@ namespace {
 
 // Hält die Felder der Leiste. Passen sie nicht in die Fensterbreite, lassen sie sich seitlich
 // verschieben (Rollbalken, Mausrad), statt das Hauptfenster über den Bildschirm hinaus zu
-// verbreitern: die Mindestbreite der Leiste ist sonst die Summe aller Felder.
+// verbreitern: die Mindestbreite der Leiste ist sonst die Summe aller Felder. Der Rollbalken ist
+// schmal und hat immer seinen Platz: sonst würde die Leiste beim Erscheinen höher und die
+// Zeichenfläche spränge nach unten (z.B. beim Wählen mehrerer Objekte).
 class BarScroller final : public QScrollArea {
 public:
     explicit BarScroller(QWidget* parent) : QScrollArea(parent)
@@ -114,6 +116,7 @@ public:
         setWidgetResizable(true);
         setVerticalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
         setHorizontalScrollBarPolicy(Qt::ScrollBarAsNeeded);
+        horizontalScrollBar()->setFixedHeight(kBar);
         setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Fixed);
         viewport()->setAutoFillBackground(false);
     }
@@ -121,16 +124,6 @@ public:
     QSize minimumSizeHint() const override { return {80, barHeight()}; }
 
 protected:
-    void resizeEvent(QResizeEvent* e) override
-    {
-        QScrollArea::resizeEvent(e);
-        // Rollbalken erscheint oder verschwindet: Höhe anpassen, damit nichts abgeschnitten wird
-        const bool overflow = widget() && widget()->minimumSizeHint().width() > width();
-        if (overflow != m_overflow) {
-            m_overflow = overflow;
-            updateGeometry();
-        }
-    }
     void wheelEvent(QWheelEvent* e) override
     {
         QScrollBar* bar = horizontalScrollBar();
@@ -140,14 +133,14 @@ protected:
     }
 
 private:
+    static constexpr int kBar = 6;
     int barHeight() const
     {
         if (!widget())
             return 0;
         const int content = std::max(widget()->minimumSizeHint().height(), widget()->minimumHeight());
-        return content + (m_overflow ? horizontalScrollBar()->sizeHint().height() : 0);
+        return content + kBar;
     }
-    bool m_overflow = false;
 };
 
 } // namespace
@@ -306,6 +299,12 @@ void PropertyBar::rebuild()
         m_refreshers.clear();
         buildSections();
         m_row->addStretch(1);
+        // Bildschirmleser: Felder und Knöpfe zeigen nur Symbole; ihr Name ist der Tooltip
+        // (ohne den Zusatz «– Rechnen erlaubt …»)
+        for (QWidget* w : m_host->findChildren<QWidget*>()) {
+            if (w->accessibleName().isEmpty() && !w->toolTip().isEmpty())
+                w->setAccessibleName(w->toolTip().section(QStringLiteral(" – "), 0, 0));
+        }
         m_frame->layout()->addWidget(m_host);
         m_sections.insert(m_signature, Section{m_host, m_row, m_refreshers});
     }
@@ -443,6 +442,14 @@ void PropertyBar::buildSections()
                                        [] { return Options::instance().number(QStringLiteral("ws/tools/smartFill/gap")); },
                                        [](double v) { Options::instance().set(QStringLiteral("ws/tools/smartFill/gap"), v); });
         gap->setRange(0.0, 10.0);
+        QToolButton* inside = addButton(QStringLiteral("smartfill-inside"), tr("Innerhalb der Konturen: Fläche endet an der sichtbaren Innenkante dicker Linien"), {});
+        inside->setCheckable(true);
+        inside->setChecked(Options::instance().flag(QStringLiteral("ws/tools/smartFill/insideStrokes")));
+        inside->setObjectName(QStringLiteral("insideStrokes"));
+        connect(inside, &QToolButton::toggled, this, [this](bool on) {
+            Options::instance().set(QStringLiteral("ws/tools/smartFill/insideStrokes"), on);
+            m_canvas.update();
+        });
         auto* hint = new QLabel(tr("In eine umschlossene Fläche klicken"), m_host);
         hint->setEnabled(false);
         m_row->addWidget(hint);
@@ -617,6 +624,10 @@ QDoubleSpinBox* PropertyBar::addField(QBoxLayout* into, const QString& iconName,
         if (std::abs(spin->value() - get()) > 1e-9)
             set(spin->value());
     });
+    // Nach Enter gehört die Tastatur wieder der Zeichnung: Strg+Z nimmt die Eingabe zurück, Entf löscht die Auswahl
+    // (im Feld leert Qt beim Enter den eigenen Rückgängig-Speicher, Strg+Z bewirkte dort nichts; Prüfstand 27.11.)
+    if (auto* edit = spin->findChild<QLineEdit*>())
+        connect(edit, &QLineEdit::returnPressed, this, [this] { m_canvas.setFocus(Qt::OtherFocusReason); });
     m_refreshers.append([spin, get] {
         const QSignalBlocker block(spin);
         spin->setValue(get());
@@ -2132,6 +2143,7 @@ void PropertyBar::buildEffectSection(Effect effect)
                                         std::tuple{T::Linear, QStringLiteral("fill-linear"), tr("Linear")},
                                         std::tuple{T::Radial, QStringLiteral("fill-radial"), tr("Radial")},
                                         std::tuple{T::Conical, QStringLiteral("fill-conical"), tr("Konisch")},
+                                        std::tuple{T::Edge, QStringLiteral("fill-edge"), tr("Randabfallend")},
                                         std::tuple{T::Pattern, QStringLiteral("fill-pattern"), tr("Muster")}}) {
         if (blur && type == T::Pattern)
             continue; // Unschärfe hat kein Muster
@@ -2341,7 +2353,8 @@ void PropertyBar::buildTextSection()
             const QSignalBlocker block(font);
             font->setCurrentFamily(f.family);
         }
-        {
+        // Grössenfeld: nicht überschreiben, während jemand darin tippt oder die Liste offen hat
+        if (!(size->lineEdit() && size->lineEdit()->hasFocus()) && !(size->view() && size->view()->isVisible())) {
             const QSignalBlocker block(size);
             size->setEditText(QStringLiteral("%1 pt").arg(QLocale::c().toString(f.sizePt, 'g', 4)));
         }

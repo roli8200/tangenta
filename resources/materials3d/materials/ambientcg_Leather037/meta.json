@@ -1,0 +1,13 @@
+{
+ "id": "ambientcg:Leather037",
+ "names": {
+  "de": "Leder rot",
+  "en": "Red leather"
+ },
+ "category": "fabric",
+ "source": "ambientCG",
+ "license": "CC0",
+ "url": "https://ambientcg.com/a/Leather037",
+ "size_mm": 400,
+ "kind": "material"
+}

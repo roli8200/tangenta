@@ -1,0 +1,13 @@
+{
+ "id": "ambientcg:Granite005A",
+ "names": {
+  "de": "Granit hell",
+  "en": "Light granite"
+ },
+ "category": "stone",
+ "source": "ambientCG",
+ "license": "CC0",
+ "url": "https://ambientcg.com/a/Granite005A",
+ "size_mm": 800,
+ "kind": "material"
+}

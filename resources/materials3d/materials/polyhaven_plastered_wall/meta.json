@@ -1,0 +1,13 @@
+{
+ "id": "polyhaven:plastered_wall",
+ "names": {
+  "de": "Verputzte Wand",
+  "en": "Plastered Wall"
+ },
+ "category": "wall",
+ "source": "Poly Haven",
+ "license": "CC0",
+ "url": "https://polyhaven.com/a/plastered_wall",
+ "size_mm": 2000,
+ "kind": "material"
+}

@@ -174,32 +174,131 @@ SnapEngine::SnapEngine(const Canvas& canvas, const QList<NodeId>& exclude)
         for (double y : {0.0, size.height() / 2.0, size.height()})
             m_yLines.append({y, page});
     }
+    buildIndex();
+}
+
+std::optional<double> SnapEngine::snapGuide(const Canvas& canvas, const Guide& guide, int ignoreGuide, QString* hint)
+{
+    const Editor& ed = canvas.editor();
+    const SnapSettings& s = ed.snapSettings();
+    const Options& o = Options::instance();
+    const double threshold = canvas.pixelsToDoc(o.number(QStringLiteral("ws/snap/radius")));
+    const QPointF n = guide.normal();
+    std::optional<double> best;
+    double bestDistance = threshold;
+    QString bestHint;
+    auto consider = [&](const QPointF& p, const QString& what) {
+        const double offset = QPointF::dotProduct(p - guide.anchor, n);
+        if (std::abs(offset) < bestDistance) {
+            bestDistance = std::abs(offset);
+            best = offset;
+            bestHint = what;
+        }
+    };
+    if (s.objects) {
+        const bool nodes = o.text(QStringLiteral("ws/snap/modes")).split(QLatin1Char(',')).contains(QLatin1String("node"));
+        const QString edge = QObject::tr("Rand");
+        const QString center = QObject::tr("Mittelpunkt");
+        const QString node = QObject::tr("Knoten");
+        int nodeCount = 0;
+        for (const DrawObject* obj : ed.pickableObjects()) {
+            const QRectF b = obj->boundingRect();
+            for (const QPointF& c : {b.topLeft(), b.topRight(), b.bottomLeft(), b.bottomRight()})
+                consider(c, edge);
+            consider(b.center(), center);
+            if (nodes)
+                for (const QPointF& p : pathNodes(obj->snapPath())) {
+                    if (++nodeCount > 5000)
+                        break;
+                    consider(p, node);
+                }
+        }
+    }
+    if (s.page) {
+        const QSizeF size = ed.currentPage().size();
+        const QString page = QObject::tr("Seite");
+        for (double x : {0.0, size.width() / 2.0, size.width()})
+            for (double y : {0.0, size.height() / 2.0, size.height()})
+                consider(QPointF(x, y), page);
+    }
+    if (s.guides && canvas.guidesVisible()) {
+        const QList<Guide>& guides = ed.guides();
+        const QPointF d = guide.direction();
+        for (int i = 0; i < guides.size(); ++i) {
+            const QPointF e = guides[i].direction();
+            if (i != ignoreGuide && std::abs(d.x() * e.y() - d.y() * e.x()) < 1e-6) // nur parallele
+                consider(guides[i].anchor, QObject::tr("Hilfslinie"));
+        }
+    }
+    if (hint)
+        *hint = bestHint;
+    return best;
+}
+
+void SnapEngine::buildIndex()
+{
+    m_cell = std::max(m_threshold, 0.25);
+    auto cellOf = [this](double v) { return int(std::floor(v / m_cell)); };
+    for (int i = 0; i < m_points.size(); ++i)
+        m_pointCells[cellKey(cellOf(m_points[i].point.x()), cellOf(m_points[i].point.y()))].append(i);
+    for (const QPolygonF& poly : std::as_const(m_outlines)) {
+        for (int i = 0; i + 1 < poly.size(); ++i) {
+            const int index = int(m_segments.size());
+            m_segments.append({poly[i], poly[i + 1]});
+            const int x0 = cellOf(std::min(poly[i].x(), poly[i + 1].x())), x1 = cellOf(std::max(poly[i].x(), poly[i + 1].x()));
+            const int y0 = cellOf(std::min(poly[i].y(), poly[i + 1].y())), y1 = cellOf(std::max(poly[i].y(), poly[i + 1].y()));
+            if (qint64(x1 - x0 + 1) * (y1 - y0 + 1) > 256) {
+                m_longSegments.append(index);
+                continue;
+            }
+            for (int x = x0; x <= x1; ++x)
+                for (int y = y0; y <= y1; ++y)
+                    m_segmentCells[cellKey(x, y)].append(index);
+        }
+    }
 }
 
 SnapResult SnapEngine::snapToPoints(const QPointF& p) const
 {
     SnapResult best;
     double bestDist = m_threshold;
-    for (const Target& t : m_points) {
-        const double d = distance(p, t.point);
-        if (d <= bestDist) {
-            bestDist = d;
-            best = {t.point, t.hint};
+    // nur die Zellen im Fangradius
+    const int x0 = int(std::floor((p.x() - m_threshold) / m_cell)), x1 = int(std::floor((p.x() + m_threshold) / m_cell));
+    const int y0 = int(std::floor((p.y() - m_threshold) / m_cell)), y1 = int(std::floor((p.y() + m_threshold) / m_cell));
+    for (int x = x0; x <= x1; ++x)
+        for (int y = y0; y <= y1; ++y) {
+            const auto it = m_pointCells.constFind(cellKey(x, y));
+            if (it == m_pointCells.constEnd())
+                continue;
+            for (int i : *it) {
+                const Target& t = m_points[i];
+                const double d = distance(p, t.point);
+                if (d <= bestDist) {
+                    bestDist = d;
+                    best = {t.point, t.hint};
+                }
+            }
         }
-    }
     if (best.snapped())
         return best;
 
-    for (const QPolygonF& poly : m_outlines) {
-        for (int i = 0; i + 1 < poly.size(); ++i) {
-            const QPointF q = nearestOnSegment(p, poly[i], poly[i + 1]);
-            const double d = distance(p, q);
-            if (d <= bestDist) {
-                bestDist = d;
-                best = {q, QObject::tr("Rand")};
-            }
+    auto segment = [&](int i) {
+        const QPointF q = nearestOnSegment(p, m_segments[i].a, m_segments[i].b);
+        const double d = distance(p, q);
+        if (d <= bestDist) {
+            bestDist = d;
+            best = {q, QObject::tr("Rand")};
         }
-    }
+    };
+    for (int x = x0; x <= x1; ++x)
+        for (int y = y0; y <= y1; ++y) {
+            const auto it = m_segmentCells.constFind(cellKey(x, y));
+            if (it != m_segmentCells.constEnd())
+                for (int i : *it)
+                    segment(i);
+        }
+    for (int i : m_longSegments)
+        segment(i);
     return best;
 }
 
@@ -334,6 +433,40 @@ SnapResult SnapEngine::snap(const QPointF& point) const
 
 QPointF SnapEngine::snapDelta(const QList<QPointF>& sources, const QPointF& delta, SnapResult* result) const
 {
+    // Hilfslinien zuerst ausmessen: mit mehreren gewählten Objekten gibt es so viele Quellpunkte, dass fast immer
+    // einer an irgendeinem Punkt einrastete und die Hilfslinie nie zum Zug kam (ROKA 27.11.). Eine nähere
+    // Hilfslinie gewinnt darum gegen einen Punkt.
+    QPointF guideCorrection;
+    SnapResult guideHit;
+    double guideDist = std::numeric_limits<double>::max();
+    {
+        const QString guide = QObject::tr("Hilfslinie");
+        double gx = std::numeric_limits<double>::max(), gy = std::numeric_limits<double>::max();
+        for (const QPointF& s : sources) {
+            const QPointF q = s + delta;
+            const SnapResult r = snapToLines(q);
+            if (!r.snapped() || r.hint != guide)
+                continue;
+            const QPointF c = r.point - q;
+            if (std::abs(c.x()) < gx && c.x() != 0.0) {
+                gx = std::abs(c.x());
+                guideCorrection.setX(c.x());
+                guideHit = r;
+            }
+            if (std::abs(c.y()) < gy && c.y() != 0.0) {
+                gy = std::abs(c.y());
+                guideCorrection.setY(c.y());
+                guideHit = r;
+            }
+            if (c.isNull()) {
+                guideHit = r;
+                guideCorrection = QPointF(); // liegt schon genau auf der Hilfslinie: nichts verschieben
+                gx = gy = 0.0;
+            }
+        }
+        if (guideHit.snapped())
+            guideDist = std::min(gx, gy);
+    }
     // Zuerst Punkt auf Punkt/Rand: der Quellpunkt mit der kleinsten Korrektur gewinnt
     double bestDist = std::numeric_limits<double>::max();
     SnapResult bestPoint;
@@ -347,10 +480,15 @@ QPointF SnapEngine::snapDelta(const QList<QPointF>& sources, const QPointF& delt
             bestCorrection = r.point - q;
         }
     }
-    if (bestPoint.snapped()) {
+    if (bestPoint.snapped() && bestDist <= guideDist) {
         if (result)
             *result = bestPoint;
         return delta + bestCorrection;
+    }
+    if (guideHit.snapped()) {
+        if (result)
+            *result = guideHit;
+        return delta + guideCorrection;
     }
     // Dann dynamische Hilfslinien
     for (const QPointF& s : sources) {

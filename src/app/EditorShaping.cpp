@@ -2,9 +2,13 @@
 #include "Editor.h"
 
 #include "GroupObject.h"
+#include "Object3D.h"
+#include "Options.h"
 #include "PathOps.h"
 #include "RectangleObject.h"
 #include "Transaction.h"
+
+#include <QPainterPathStroker>
 
 #include <algorithm>
 
@@ -37,6 +41,37 @@ Style shapeStyle(const DrawObject& o)
     return o.style();
 }
 
+// Fläche, mit der ein Objekt schneidet: offene Linien ab 0,5 mm Konturbreite zählen mit ihrer
+// sichtbaren Kontur als Fläche ("Dicke offene Linien als Fläche"), dünnere bleiben Linien
+pathops::Geometry cutterGeometry(const DrawObject& o)
+{
+    if (node_cast<GroupObject>(&o)) {
+        pathops::Geometry all;
+        for (int i = 0; i < o.childCount(); ++i)
+            if (const auto* c = node_cast<DrawObject>(o.child(i))) {
+                const pathops::Geometry g = cutterGeometry(*c);
+                all.area = all.area.isEmpty() ? g.area : (g.area.isEmpty() ? all.area : pathops::united(all.area, g.area));
+                all.lines << g.lines;
+            }
+        return all;
+    }
+    pathops::Geometry g = pathops::geometryOf(o);
+    const Style& s = o.style();
+    if (g.lines.isEmpty() || !s.stroke || s.strokeWidth < 0.5 || !Options::instance().flag(QStringLiteral("ws/shaping/thickLines")))
+        return g;
+    QPainterPathStroker stroker;
+    stroker.setWidth(s.strokeWidth);
+    stroker.setJoinStyle(s.join == Style::Join::Round ? Qt::RoundJoin : s.join == Style::Join::Bevel ? Qt::BevelJoin : Qt::MiterJoin);
+    stroker.setCapStyle(s.cap == Style::Cap::Round ? Qt::RoundCap : s.cap == Style::Cap::Square ? Qt::SquareCap : Qt::FlatCap);
+    QPainterPath open;
+    for (const QPolygonF& line : g.lines)
+        open.addPolygon(line);
+    QPainterPath area = stroker.createStroke(open).simplified();
+    g.area = g.area.isEmpty() ? area : pathops::united(g.area, area);
+    g.lines.clear();
+    return g;
+}
+
 std::unique_ptr<CurveObject> result(const DrawObject& styleFrom, const pathops::Geometry& g)
 {
     std::unique_ptr<CurveObject> curve = pathops::rebuild(styleFrom, g, kShapeTolerance);
@@ -64,6 +99,8 @@ QString Editor::shapeOpName(ShapeOp op)
 bool Editor::shapeWithTarget(ShapeOp op, const QList<NodeId>& sourceIds, NodeId targetId, bool keepSources,
                              bool keepTarget)
 {
+    if (m_doc->findAs<Object3D>(targetId))
+        return shape3D(op, sourceIds, targetId, keepSources, keepTarget);
     const auto* target = m_doc->findAs<DrawObject>(targetId);
     if (!target || isLocked(targetId) || op == ShapeOp::Simplify || op == ShapeOp::FrontMinusBack
         || op == ShapeOp::BackMinusFront || op == ShapeOp::Boundary)
@@ -82,7 +119,7 @@ bool Editor::shapeWithTarget(ShapeOp op, const QList<NodeId>& sourceIds, NodeId 
     QList<QPainterPath> areas;
     QList<QPolygonF> sourceLines;
     for (const DrawObject* s : sources) {
-        const pathops::Geometry g = pathops::geometryOf(*s);
+        const pathops::Geometry g = cutterGeometry(*s);
         areas << g.area;
         sourceLines << g.lines;
     }
@@ -129,7 +166,11 @@ bool Editor::shapeWithTarget(ShapeOp op, const QList<NodeId>& sourceIds, NodeId 
 
 bool Editor::canShapeSelection(ShapeOp op) const
 {
-    const int count = int(topLevelSelection().size());
+    const QList<NodeId> ids = topLevelSelection();
+    const int count = int(ids.size());
+    // 3D-Objekte: nur Verschmelzen, Zuschneiden, Schnittmenge, und nur unter sich
+    if (const int k = shapeKind3D(ids); k != 0)
+        return k > 0 && count >= 2 && (op == ShapeOp::Weld || op == ShapeOp::Trim || op == ShapeOp::Intersect);
     return op == ShapeOp::Boundary ? count >= 1 : count >= 2;
 }
 

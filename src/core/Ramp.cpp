@@ -19,6 +19,7 @@ const char* typeName(Ramp::Type t)
     case Ramp::Type::Radial: return "radial";
     case Ramp::Type::Conical: return "conical";
     case Ramp::Type::Pattern: return "pattern";
+    case Ramp::Type::Edge: return "edge";
     default: return "none";
     }
 }
@@ -87,6 +88,19 @@ double Ramp::parameterAt(const QPointF& local, const QRectF& b) const
         t = std::fmod(a + 2.0 * twoPi, twoPi) / twoPi;
         break;
     }
+    case Type::Edge: {
+        // Abstand vom inneren Rechteck, je Achse auf die Breite des Auslaufs bezogen; in den Ecken rund
+        const QPointF c = b.center();
+        auto axisT = [](double dist, double inner, double outer) {
+            if (outer <= inner + 1e-9)
+                return dist >= outer ? 1.0 : 0.0;
+            return std::max(0.0, (dist - inner) / (outer - inner));
+        };
+        const double tx = axisT(std::abs(local.x() - c.x()), std::abs(s.x() - c.x()), std::abs(e.x() - c.x()));
+        const double ty = axisT(std::abs(local.y() - c.y()), std::abs(s.y() - c.y()), std::abs(e.y() - c.y()));
+        t = std::hypot(tx, ty);
+        break;
+    }
     default:
         break;
     }
@@ -132,7 +146,7 @@ Ramp Ramp::fromJson(const QJsonValue& json)
     const QJsonObject o = json.toObject();
     Ramp r;
     const QString type = o.value(QStringLiteral("type")).toString();
-    for (Type t : {Type::Uniform, Type::Linear, Type::Radial, Type::Conical, Type::Pattern}) {
+    for (Type t : {Type::Uniform, Type::Linear, Type::Radial, Type::Conical, Type::Pattern, Type::Edge}) {
         if (type == QLatin1String(typeName(t)))
             r.type = t;
     }

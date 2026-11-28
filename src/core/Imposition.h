@@ -38,6 +38,8 @@ struct Settings {
     Flip flip = Flip::ShortEdge;
     bool nested = true;         // Falzbogen ineinander (Rückenheftung) statt hintereinander (Klebebindung)
     double creep = 0.0;         // Bundzuwachs: innerster Bogen so viel mm zum Bund verschoben
+    double scale = 1.0;         // Massstab der Seiten auf dem Bogen (1 = Originalgrösse, 0.05 bis 4)
+    bool fit = false;           // Seiten so weit verkleinern (nie vergrössern), dass sie mit Rand und Anschnitt aufs Papier passen
 };
 
 struct Placement {
@@ -68,10 +70,15 @@ struct Result {
     bool duplex = false;
     QString error;              // gesetzt, wenn die Seiten nicht auf das Papier passen
     QString warning;            // passt nur randlos
+    double scale = 1.0;         // Massstab der Seiten auf dem Bogen
+    double fitScale = 0.0;      // grösster Massstab (ganze Prozent), bei dem die Seiten mit Rand passen; 0 = nie
     bool ok() const { return error.isEmpty() && !sheets.isEmpty(); }
 };
 
 Result arrange(const Settings& settings, int pageCount, const QSizeF& page);
+// Grösster Massstab (auf ganze Prozent abgerundet, höchstens 4), bei dem die Seiten in dieser Anordnung
+// mit Papierrand und Anschnitt auf das Papier passen (Hoch- oder Querformat); 0 = gar nicht
+double fitScale(const Settings& settings, const QSizeF& page);
 
 // Name der Anordnung für Menüs und Dialoge
 QString layoutName(Layout layout);

@@ -1,0 +1,13 @@
+{
+ "id": "polyhaven:sand_01",
+ "names": {
+  "de": "Sand",
+  "en": "Sand 01"
+ },
+ "category": "nature",
+ "source": "Poly Haven",
+ "license": "CC0",
+ "url": "https://polyhaven.com/a/sand_01",
+ "size_mm": 1500,
+ "kind": "material"
+}

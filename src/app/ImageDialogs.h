@@ -6,6 +6,7 @@
 
 #include <QDialog>
 #include <QImage>
+#include <QLabel>
 #include <QWidget>
 
 #include <functional>
@@ -37,7 +38,48 @@ private:
     std::array<std::array<int, 256>, 3> m_counts{};
 };
 
-// Gemeinsame Grundlage: Vorschau links (verkleinertes Bild, live), Einstellungen rechts
+// Vorschau der Bilddialoge (ROKA 27.11.): das Bild füllt das Feld und wächst mit dem Fenster; Mausrad oder
+// Knöpfe zoomen, Ziehen verschiebt, Doppelklick passt wieder ein. Bei Vorher/Nachher trennt eine Linie mit
+// Griff Original (links) und Ergebnis (rechts); der Griff lässt sich ziehen.
+// Ein QLabel, damit pixmap() wie bisher das gezeigte Bild liefert (Prüfungen); gezeichnet wird selbst.
+class PreviewView : public QLabel {
+public:
+    explicit PreviewView(QWidget* parent);
+    void setImages(const QImage& before, const QImage& after, bool split);
+    double split() const { return m_splitAt; }
+    void setSplit(double at);
+    // 1 = eingepasst; grösser = hineingezoomt (höchstens 16)
+    double zoom() const { return m_zoom; }
+    void setZoom(double zoom, const QPointF& anchor = QPointF(-1, -1));
+    // Feldpunkt -> Bildpunkt (in der Grösse der Vorschaubilder)
+    QPointF toImage(const QPointF& widget) const;
+    // Lage der Teilungslinie im Feld (x), nur bei Vorher/Nachher sinnvoll
+    double splitX() const;
+    QSize sizeHint() const override;
+    QSize minimumSizeHint() const override;
+    std::function<void()> changed; // Teilung oder Zoom geändert
+
+protected:
+    void paintEvent(QPaintEvent* event) override;
+    void mousePressEvent(QMouseEvent* event) override;
+    void mouseMoveEvent(QMouseEvent* event) override;
+    void mouseReleaseEvent(QMouseEvent* event) override;
+    void mouseDoubleClickEvent(QMouseEvent* event) override;
+    void wheelEvent(QWheelEvent* event) override;
+
+private:
+    QRectF imageRect() const;
+    void clampCenter();
+    QImage m_before, m_after;
+    bool m_split = false;
+    double m_splitAt = 0.5;
+    double m_zoom = 1.0;
+    QPointF m_center; // Bildpunkt in der Feldmitte (beim Zoomen)
+    enum class Drag { None, Split, Pan } m_drag = Drag::None;
+    QPointF m_dragStart, m_centerStart;
+};
+
+// Gemeinsame Grundlage: Vorschau links (wächst mit dem Fenster, live), Einstellungen rechts (feste Breite)
 class ImagePreviewDialog : public QDialog {
     Q_OBJECT
 
@@ -54,6 +96,8 @@ protected:
     QWidget* settingsArea() const { return m_settings; }
     HistogramWidget* histogram() const { return m_histogram; }
     void finishLayout();
+    // Grösste Auflösung der Vorschau (Vorgabe 520 x 380; grösser = schärfer beim Zoomen, aber langsamer)
+    void setPreviewResolution(const QSize& limit);
 
     QImage m_original;
     QImage m_small;
@@ -65,6 +109,7 @@ public:
     QImage previewImage() const;
     // Pipette: Klick in die Vorschau liefert die Farbe des Originals an dieser Stelle
     QLabel* previewLabel() const { return m_preview; }
+    PreviewView* previewView() const { return m_preview; }
     bool isPicking() const { return bool(m_pick); }
     void beginPick(std::function<void(const Color&)> done);
     // Dialoge mit eigenen Bedienelementen: Werte als Effektwerte (Regler, Farben) wie in fx::Definition
@@ -90,7 +135,8 @@ private:
     QTimer* m_previewTimer = nullptr;
     QComboBox* m_mode = nullptr;
     QImage m_shown;
-    QLabel* m_preview = nullptr;
+    QImage m_result;
+    PreviewView* m_preview = nullptr;
     QWidget* m_settings = nullptr;
     HistogramWidget* m_histogram = nullptr;
 };

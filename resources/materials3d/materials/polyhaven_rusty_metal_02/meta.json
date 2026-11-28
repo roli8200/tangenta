@@ -1,0 +1,13 @@
+{
+ "id": "polyhaven:rusty_metal_02",
+ "names": {
+  "de": "Rostiges Blech",
+  "en": "Rusty Metal 02"
+ },
+ "category": "metal",
+ "source": "Poly Haven",
+ "license": "CC0",
+ "url": "https://polyhaven.com/a/rusty_metal_02",
+ "size_mm": 1000,
+ "kind": "material"
+}

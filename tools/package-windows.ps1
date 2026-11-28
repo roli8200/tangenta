@@ -38,6 +38,17 @@ if (-not $SkipBuild) {
 }
 if (-not (Test-Path (Join-Path $dist 'tangenta.exe'))) { throw "Keine Programmfassung in $dist" }
 Copy-Item (Join-Path $source 'LICENSE') (Join-Path $dist 'LICENSE.txt') -Force
+# Entrauscher Open Image Denoise (Apache 2.0) neben das Programm; ohne ihn rechnet TANGENTA ohne Entrauschen
+$oidn = if ($env:VEK_OIDN_DIR) { $env:VEK_OIDN_DIR } else { Join-Path $env:USERPROFILE 'deps\oidn-2.5.1.x64.windows' }
+if (Test-Path (Join-Path $oidn 'bin\OpenImageDenoise.dll')) {
+    foreach ($dll in 'OpenImageDenoise.dll', 'OpenImageDenoise_core.dll', 'OpenImageDenoise_device_cpu.dll', 'OpenImageDenoise_device_cuda.dll', 'tbb12.dll') {
+        Copy-Item (Join-Path $oidn "bin\$dll") $dist -Force
+    }
+    Copy-Item (Join-Path $oidn 'doc\LICENSE.txt') (Join-Path $dist 'LICENSE-OpenImageDenoise.txt') -Force
+    Copy-Item (Join-Path $oidn 'doc\third-party-programs-oneTBB.txt') (Join-Path $dist 'LICENSE-oneTBB.txt') -Force
+} else {
+    Write-Warning "Open Image Denoise fehlt ($oidn): Paket ohne Entrauscher"
+}
 
 New-Item -ItemType Directory -Force $out, $work | Out-Null
 

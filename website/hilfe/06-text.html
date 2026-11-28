@@ -1,0 +1,508 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Text – Benutzerhilfe – TANGENTA</title>
+  <meta name="description" content="Benutzerhilfe: Text">
+  <link rel="canonical" href="https://tangenta.ch/hilfe/06-text.html">
+  <link rel="icon" href="../img/favicon.png">
+  <link rel="stylesheet" href="../styles.css?v=3e65514c00">
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="../index.html"><img src="../img/tangenta.svg" alt="" width="32" height="32"><span>TANGENTA</span></a>
+  <nav class="links"><a href="../features.html">Funktionen</a><a href="../tutorials.html">Tutorials</a><a href="../ai.html">KI-Assistent</a><a href="../hilfe/00-index.html" aria-current="page">Hilfe</a><a href="../download.html">Download</a><a href="https://github.com/roli8200/tangenta">GitHub</a></nav>
+  <details class="lang"><summary aria-label="Sprache">DE</summary><div class="lang-menu"><a href="../help.html" hreflang="de" lang="de" aria-current="true"><b>DE</b> Deutsch</a><a href="../en/help.html" hreflang="en" lang="en"><b>EN</b> English</a><a href="../fr/help.html" hreflang="fr" lang="fr"><b>FR</b> Français</a><a href="../it/help.html" hreflang="it" lang="it"><b>IT</b> Italiano</a></div></details>
+  <a class="btn btn-primary btn-small" href="../download.html">Herunterladen</a>
+  <details class="menu"><summary aria-label="Menü"><span></span><span></span><span></span></summary><div class="menu-panel"><a href="../features.html">Funktionen</a><a href="../tutorials.html">Tutorials</a><a href="../ai.html">KI-Assistent</a><a href="../hilfe/00-index.html" aria-current="page">Hilfe</a><a href="../download.html">Download</a><a href="https://github.com/roli8200/tangenta">GitHub</a></div></details>
+</header>
+
+<main class="help">
+  <aside class="help-toc"><h2>Inhalt</h2><ol><li><a href="00-index.html">TANGENTA-Hilfe</a></li><li><a href="01-erste-schritte.html">Erste Schritte</a></li><li><a href="02-oberflaeche.html">Die Oberfläche</a></li><li><a href="03-werkzeuge.html">Werkzeuge</a></li><li><a href="04-objekte.html">Objekte bearbeiten</a></li><li><a href="05-fuellung-kontur.html">Füllung und Kontur</a></li><li class="current"><a href="06-text.html" aria-current="page">Text</a></li><li><a href="07-effekte.html">Effekte</a></li><li><a href="08-bitmaps.html">Bitmaps</a></li><li><a href="09-ki.html">KI-Assistent und KI-Zugänge</a></li><li><a href="10-bildersuche.html">Bildersuche</a></li><li><a href="11-seiten-ebenen.html">Seiten, Ebenen und Hilfsmittel</a></li><li><a href="12-dateien.html">Dateien, Import, Export und Druck</a></li><li><a href="13-anpassen.html">Anpassen</a></li><li><a href="14-skripte.html">JavaScript-Skripte</a></li><li><a href="15-tastenkuerzel.html">Tastenkürzel</a></li><li><a href="16-fragen.html">Häufige Fragen</a></li></ol></aside>
+  <article class="help-body">
+<h1 id="text">Text</h1>
+<p>TANGENTA kennt zwei Arten von Text: Grafiktext für Titel, Schriftzüge und kurze Beschriftungen und Mengentext für längere Texte in Rahmen. Dieses Kapitel zeigt, wie Sie Text schreiben, formatieren, an einem Pfad entlang führen, auf mehrere Rahmen verteilen, am Grundlinienraster ausrichten und die Rechtschreibung prüfen.</p>
+<h2 id="text-schreiben">Text schreiben</h2>
+<p>Wählen Sie das Werkzeug <strong>Text</strong> (<code>F8</code>), siehe auch <a href="03-werkzeuge.html#tool-text">Werkzeuge</a>.</p>
+<ul>
+<li><strong>Grafiktext</strong>: Klicken Sie auf die Zeichenfläche und tippen Sie los. Die Grundlinie der ersten Zeile liegt am Klickpunkt. Grafiktext hat keinen Rahmen; jede neue Zeile beginnen Sie mit <code>Enter</code>.</li>
+<li><strong>Mengentext</strong>: Ziehen Sie einen Rahmen auf und tippen Sie. Der Text bricht am Rahmenrand automatisch um.</li>
+</ul>
+<p>Bestehenden Text bearbeiten Sie, indem Sie ihn mit dem Textwerkzeug anklicken. <code>Esc</code> beendet die Bearbeitung. Text, aus dem Sie alle Zeichen gelöscht haben, verschwindet beim Beenden.</p>
+<p>Beim Tippen gelten diese Tasten:</p>
+<table>
+<thead>
+<tr>
+<th>Taste</th>
+<th>Wirkung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Enter</code></td>
+<td>neuer Absatz</td>
+</tr>
+<tr>
+<td><code>Tab</code></td>
+<td>Tabulator einfügen</td>
+</tr>
+<tr>
+<td><code>Strg+Pfeil links</code> / <code>Strg+Pfeil rechts</code></td>
+<td>ein Wort zurück / vor</td>
+</tr>
+<tr>
+<td><code>Pos1</code> / <code>Ende</code></td>
+<td>Zeilenanfang / Zeilenende</td>
+</tr>
+<tr>
+<td><code>Strg+Pos1</code> / <code>Strg+Ende</code></td>
+<td>Textanfang / Textende</td>
+</tr>
+<tr>
+<td><code>Strg+Rücktaste</code> / <code>Strg+Entf</code></td>
+<td>Wort links / rechts löschen</td>
+</tr>
+<tr>
+<td><code>Umschalt</code>+Klick oder Ziehen</td>
+<td>Text markieren</td>
+</tr>
+<tr>
+<td><code>Strg+B</code> / <code>Strg+I</code> / <code>Strg+U</code></td>
+<td>fett / kursiv / unterstrichen</td>
+</tr>
+<tr>
+<td><code>Esc</code></td>
+<td>Bearbeitung beenden</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>Tipp:</strong> Solange Sie tippen, gehören alle Tasten dem Text. Buchstaben-Kürzel wie <code>F</code> oder <code>T</code> wechseln dann nicht das Werkzeug.</p>
+</blockquote>
+<h2 id="zeichen-und-absatze-formatieren">Zeichen und Absätze formatieren</h2>
+<p>Die Eigenschaftsleiste zeigt beim Textwerkzeug und bei ausgewähltem Text:</p>
+<table>
+<thead>
+<tr>
+<th>Feld</th>
+<th>Wirkung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Schriftart</strong></td>
+<td>Schrift wählen oder suchen (siehe unten)</td>
+</tr>
+<tr>
+<td><strong>Schriftgrösse</strong></td>
+<td>Grösse in Punkt</td>
+</tr>
+<tr>
+<td><strong>Fett</strong>, <strong>Kursiv</strong>, <strong>Unterstrichen</strong></td>
+<td>Schriftschnitt der markierten Zeichen</td>
+</tr>
+<tr>
+<td><strong>Linksbündig</strong>, <strong>Zentriert</strong>, <strong>Rechtsbündig</strong>, <strong>Blocksatz</strong></td>
+<td>Ausrichtung der Absätze</td>
+</tr>
+<tr>
+<td><strong>Silbentrennung verwenden</strong></td>
+<td>nur Mengentext: trennt Wörter am Zeilenende</td>
+</tr>
+<tr>
+<td><strong>Am Grundlinienraster ausrichten</strong></td>
+<td>nur Mengentext, siehe <a href="#baseline-grid">Grundlinienraster</a></td>
+</tr>
+</tbody>
+</table>
+<p>Während Sie tippen, wirken Schriftart, Grösse und Schnitt auf die markierten Zeichen bzw. auf das, was Sie als Nächstes tippen. Ist das Textobjekt nur ausgewählt (nicht in Bearbeitung), gelten die Einstellungen für den ganzen Text.</p>
+<p>Die <strong>Textfarbe</strong> wählen Sie wie bei jedem Objekt: Linksklick auf eine Palettenfarbe füllt die Buchstaben, Rechtsklick gibt ihnen eine Kontur. Mehr dazu in <a href="05-fuellung-kontur.html">Füllung und Kontur</a>.</p>
+<h3 id="schrift-suchen">Schrift suchen</h3>
+<p>Tippen Sie im Feld <strong>Schriftart</strong> einen Teil des Namens, z. B. <code>pop</code>. Die Liste zeigt alle Schriften, die diesen Text irgendwo im Namen enthalten; Gross- und Kleinschreibung spielen keine Rolle. Passen mehrere Schriften, bleibt die Trefferliste offen und Sie wählen eine aus. Tippen Sie einen vollständigen Namen und drücken <code>Enter</code>, wird diese Schrift gewählt. Zuletzt benutzte Schriften stehen zuoberst in der Liste.</p>
+<p>Welche Schriften die Liste zeigt, stellen Sie unter <strong>Extras &gt; Optionen … &gt; Arbeitsbereich &gt; Text &gt; Schriften</strong> ein.</p>
+<h3 id="tabulatoren">Tabulatoren</h3>
+<p>Bearbeiten Sie Mengentext, zeigt das obere Lineal den Rahmen hell an.</p>
+<ul>
+<li>Klicken Sie ins Lineal über dem Rahmen, um einen Tabulator zu setzen.</li>
+<li>Ziehen Sie einen Tabulator seitlich, um ihn zu verschieben.</li>
+<li>Ziehen Sie ihn nach unten aus dem Lineal, um ihn zu entfernen.</li>
+</ul>
+<p>Mit <code>Tab</code> springt der Text zum nächsten Tabulator.</p>
+<h3 id="aufzahlungszeichen-und-initiale">Aufzählungszeichen und Initiale</h3>
+<p>Im Menü <strong>Text</strong> schalten Sie zwei Absatzformate ein und aus:</p>
+<ul>
+<li><strong>Text &gt; Aufzählungszeichen</strong>: setzt ein Aufzählungszeichen vor den Absatz.</li>
+<li><strong>Text &gt; Initiale</strong>: vergrössert den ersten Buchstaben des Absatzes über drei Zeilen.</li>
+</ul>
+<p>Während Sie tippen, wirken beide Befehle auf den Absatz mit der Schreibmarke bzw. auf alle markierten Absätze; ist ein Textobjekt nur ausgewählt, auf den ganzen Text.</p>
+<h3 id="grafiktext-aufteilen-und-in-kurven-umwandeln">Grafiktext aufteilen und in Kurven umwandeln</h3>
+<ul>
+<li><strong>Anordnen &gt; Kombination aufheben</strong> (<code>Strg+K</code>) teilt Grafiktext auf: mehrzeiliger Text in Zeilen, eine Zeile in Wörter, ein Wort in einzelne Zeichen. Die Teile bleiben Text und stehen an derselben Stelle.</li>
+<li><strong>Anordnen &gt; In Kurven konvertieren</strong> (<code>Strg+Q</code>) macht aus Text Kurven. Danach lässt sich der Text nicht mehr bearbeiten, aber jeder Buchstabe mit dem Formwerkzeug verformen.</li>
+</ul>
+<h3 id="text-suchen-und-ersetzen">Text suchen und ersetzen</h3>
+<ul>
+<li><strong>Bearbeiten &gt; Alles auswählen &gt; Text</strong> wählt alle Textobjekte aus.</li>
+<li><strong>Bearbeiten &gt; Suchen und ersetzen &gt; Text ersetzen …</strong> ersetzt einen Text im ganzen Dokument.</li>
+</ul>
+<p><a href="https://www.youtube.com/watch?v=2BEWZDCxU9A">Video: Immobilien-Flyer komplett gestalten – Fotofelder, SuperClip und Typografie</a></p>
+<h2 id="docker-text">Abstände, Einzüge und Spalten</h2>
+<p>Das Andockfenster <strong>Texteigenschaften</strong> (<strong>Fenster &gt; Andockfenster &gt; Texteigenschaften</strong>) stellt Abstände und Spalten ein. Beim Bearbeiten im Textwerkzeug wirkt es auf die markierten Zeichen bzw. die Absätze mit der Schreibmarke, sonst auf die ganzen gewählten Texte.</p>
+<table>
+<thead>
+<tr>
+<th>Einstellung</th>
+<th>Wirkung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Zeichen</strong> – <strong>Zeichenabstand:</strong></td>
+<td>Abstand zwischen den Buchstaben in Tausendstel der Schriftgrösse (‰ Geviert); negative Werte rücken zusammen</td>
+</tr>
+<tr>
+<td><strong>Absatz</strong> – <strong>Zeilenabstand:</strong></td>
+<td>Abstand der Zeilen in % der normalen Zeilenhöhe</td>
+</tr>
+<tr>
+<td><strong>Abstand vor:</strong> / <strong>Abstand nach:</strong></td>
+<td>Leerraum vor bzw. nach dem Absatz in Punkt (vor dem ersten Absatz eines Rahmens gilt kein Abstand)</td>
+</tr>
+<tr>
+<td><strong>Einzug links:</strong> / <strong>Einzug rechts:</strong></td>
+<td>Abstand des Absatzes vom Rahmenrand in mm</td>
+</tr>
+<tr>
+<td><strong>Erste Zeile:</strong></td>
+<td>zusätzlicher Einzug der ersten Zeile; negative Werte ergeben einen hängenden Einzug</td>
+</tr>
+<tr>
+<td><strong>Rahmen</strong> – <strong>Spalten:</strong> / <strong>Spaltenabstand:</strong></td>
+<td>teilt einen Mengentextrahmen in gleich breite Spalten; der Text fliesst von Spalte zu Spalte und danach in verknüpfte Rahmen</td>
+</tr>
+</tbody>
+</table>
+<h3 id="textumfluss">Textumfluss</h3>
+<p>Mengentext kann um andere Objekte herumfliessen. Wählen Sie das Objekt (Bild, Form, Kurve) und stellen Sie im Bereich <strong>Textumfluss</strong> des Andockfensters ein:</p>
+<ul>
+<li><strong>Umfluss:</strong> <strong>Kein</strong>, <strong>Kontur</strong> (der Text folgt der Form des Objekts) oder <strong>Rechteck</strong> (der Text weicht dem umgebenden Rechteck aus).</li>
+<li><strong>Abstand:</strong> Leerraum zwischen Objekt und Text in mm.</li>
+</ul>
+<p>Der Umfluss wirkt auf allen Mengentext derselben Seite; Objekte auf der Masterseite wirken auf allen Seiten. Verschieben Sie das Objekt, fliesst der Text sofort neu. Eine Zeile nimmt den ersten freien Platz neben dem Objekt, der breit genug ist.</p>
+<h2 id="docker-styles">Stile</h2>
+<p>Stile speichern Formatierungen unter einem Namen. Ändern Sie einen Stil, ändern sich alle Objekte, die ihn verwenden. Das Andockfenster <strong>Stile</strong> (<strong>Fenster &gt; Andockfenster &gt; Stile</strong>) verwaltet vier Arten:</p>
+<ul>
+<li><strong>Absatzstile</strong>: Schrift, Ausrichtung, Abstände und Einzüge eines Absatzes.</li>
+<li><strong>Zeichenstile</strong>: Schrift, Grösse, Schnitt, Farbe und Zeichenabstand einzelner Zeichen. Ein Zeichenstil gilt vor dem Absatzstil.</li>
+<li><strong>Objektstile</strong>: Füllung und Kontur einer Form.</li>
+<li><strong>Farbstile</strong>: eine benannte Farbe für Füllung oder Kontur.</li>
+</ul>
+<p>So arbeiten Sie mit Stilen:</p>
+<ol>
+<li>Formatieren Sie ein Objekt oder einen Text so, wie der Stil aussehen soll, und wählen Sie es aus.</li>
+<li>Wählen Sie oben die Art und klicken Sie auf <strong>Neu …</strong>. Geben Sie einen Namen ein. Der Stil wird angelegt und dem gewählten Objekt gleich zugewiesen.</li>
+<li>Weitere Objekte bekommen den Stil per Doppelklick in der Liste oder mit <strong>Zuweisen</strong>. Im Textwerkzeug wirkt das nur auf die markierten Zeichen bzw. Absätze.</li>
+<li>Um einen Stil zu ändern, formatieren Sie ein Objekt mit diesem Stil um, wählen es aus und klicken auf <strong>Neu festlegen</strong>. Alle Objekte mit diesem Stil folgen.</li>
+</ol>
+<p>Bei Farbstilen legt <strong>Neu …</strong> die Farbe über den Farbdialog fest; <strong>Als Füllung</strong> und <strong>Als Kontur</strong> weisen sie zu, <strong>Farbe ändern …</strong> ändert sie für alle Objekte. <strong>Umbenennen …</strong> und <strong>Löschen</strong> gibt es für alle Arten; nach dem Löschen behalten die Objekte ihr Aussehen, sie hängen nur nicht mehr am Stil. Stile werden im Dokument gespeichert, und jede Änderung lässt sich rückgängig machen.</p>
+<h2 id="mengentextrahmen-verknupfen">Mengentextrahmen verknüpfen</h2>
+<p>Passt ein Text nicht in seinen Rahmen, lassen Sie ihn in weitere Rahmen fliessen. Verknüpfte Rahmen bilden eine Kette; der Text läuft von einem Rahmen in den nächsten.</p>
+<p><strong>Mit der Lasche am Rahmen:</strong></p>
+<ol>
+<li>Bearbeiten Sie den Mengentext mit dem Textwerkzeug.</li>
+<li>Klicken Sie auf die Lasche am unteren Rand des Rahmens.</li>
+<li>Ziehen Sie einen neuen Rahmen auf – oder klicken Sie auf einen bestehenden Mengentextrahmen. Ein Klick ins Leere legt einen neuen Rahmen in der Grösse des bisherigen an.</li>
+</ol>
+<p><strong>Mit dem Menü:</strong></p>
+<ol>
+<li>Wählen Sie die Rahmen in der gewünschten Reihenfolge aus (der erste zuerst, weitere mit <code>Umschalt</code>+Klick).</li>
+<li>Wählen Sie <strong>Text &gt; Mengentextrahmen &gt; Verknüpfen</strong>.</li>
+</ol>
+<p><strong>Text &gt; Mengentextrahmen &gt; Verknüpfung aufheben</strong> trennt die Kette; jeder Rahmen behält den Text, der gerade darin steht.</p>
+<p>Unter <strong>Extras &gt; Optionen … &gt; Arbeitsbereich &gt; Text &gt; Mengentextrahmen</strong> schalten Sie <strong>Textrahmenverknüpfung anzeigen</strong> und <strong>Textrahmen anzeigen</strong> ein oder aus.</p>
+<h2 id="text-an-pfad">Text an Pfad</h2>
+<p>Text kann einer Linie oder dem Umriss eines Objekts folgen, etwa einem Kreis.</p>
+<ol>
+<li>Wählen Sie den Text und den Pfad aus (<code>Umschalt</code>+Klick) und wählen Sie <strong>Text &gt; Text an Pfad anpassen</strong>.</li>
+<li>Alternativ: Wählen Sie nur den Text aus, wählen Sie <strong>Text &gt; Text an Pfad anpassen</strong> und klicken Sie danach das Objekt an, an dessen Umriss der Text laufen soll.</li>
+</ol>
+<p>Ist Text an einem Pfad ausgewählt, zeigt die Eigenschaftsleiste:</p>
+<table>
+<thead>
+<tr>
+<th>Feld</th>
+<th>Wirkung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Abstand vom Pfad</strong></td>
+<td>hebt den Text vom Pfad ab (in mm)</td>
+</tr>
+<tr>
+<td><strong>Versatz entlang des Pfads</strong></td>
+<td>verschiebt den Textanfang auf dem Pfad</td>
+</tr>
+<tr>
+<td><strong>Seite spiegeln (Text auf die andere Seite)</strong></td>
+<td>setzt den Text auf die andere Seite des Pfads</td>
+</tr>
+<tr>
+<td><strong>Text begradigen</strong></td>
+<td>löst den Text wieder vom Pfad</td>
+</tr>
+<tr>
+<td><strong>In Kurven konvertieren (Strg+Q)</strong></td>
+<td>macht aus dem Text Kurven</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Text &gt; Text begradigen</strong> löst ebenfalls den Text vom Pfad.</p>
+<h2 id="dlg-spell">Rechtschreibung prüfen</h2>
+<h3 id="beim-tippen">Beim Tippen</h3>
+<p>Ist die automatische Prüfung eingeschaltet, unterstreicht TANGENTA unbekannte Wörter rot. Das Wort direkt vor der Schreibmarke wird erst geprüft, wenn Sie weitertippen.</p>
+<p>Klicken Sie mit der rechten Maustaste auf ein rot unterstrichenes Wort:</p>
+<ul>
+<li>Ein Vorschlag (fett) ersetzt das Wort.</li>
+<li><strong>Alle ignorieren</strong> übergeht das Wort im ganzen Dokument.</li>
+<li><strong>Zum Wörterbuch hinzufügen</strong> nimmt das Wort in Ihr eigenes Wörterbuch auf.</li>
+</ul>
+<h3 id="das-ganze-dokument-prufen">Das ganze Dokument prüfen</h3>
+<p><strong>Text &gt; Rechtschreibprüfung …</strong> (<code>Strg+F12</code>) prüft alle Texte der Reihe nach. Ist ein Text ausgewählt, beginnt die Prüfung dort.</p>
+<table>
+<thead>
+<tr>
+<th>Feld / Schaltfläche</th>
+<th>Wirkung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Nicht im Wörterbuch:</strong></td>
+<td>das gefundene Wort in seinem Zusammenhang</td>
+</tr>
+<tr>
+<td><strong>Ersetzen durch:</strong></td>
+<td>der Ersatz; ein Klick auf einen Vorschlag in der Liste setzt ihn hier ein, ein Doppelklick ersetzt sofort</td>
+</tr>
+<tr>
+<td><strong>Ersetzen</strong></td>
+<td>ersetzt das Wort und sucht weiter</td>
+</tr>
+<tr>
+<td><strong>Ignorieren</strong></td>
+<td>übergeht diese Stelle</td>
+</tr>
+<tr>
+<td><strong>Alle ignorieren</strong></td>
+<td>übergeht das Wort überall</td>
+</tr>
+<tr>
+<td><strong>Hinzufügen</strong></td>
+<td>nimmt das Wort ins eigene Wörterbuch auf</td>
+</tr>
+</tbody>
+</table>
+<p>Findet die Prüfung nichts mehr, meldet sie «Rechtschreibprüfung abgeschlossen.».</p>
+<h3 id="einstellungen">Einstellungen</h3>
+<p>Unter <strong>Extras &gt; Optionen … &gt; Arbeitsbereich &gt; Text &gt; Rechtschreibprüfung</strong>:</p>
+<ul>
+<li><strong>Automatische Rechtschreibprüfung durchführen</strong></li>
+<li><strong>Sichtbarkeit von Fehlern:</strong> in allen Textrahmen oder nur im ausgewählten</li>
+<li><strong>Anzeigen (Vorschläge für Schreibweise):</strong> Anzahl der Vorschläge im Kontextmenü</li>
+<li><strong>Korrekturen der Blitzkorrektur hinzufügen</strong>: Wählen Sie im Kontextmenü einen Vorschlag, wird die Korrektur als Ersatztext in die Blitzkorrektur übernommen und künftig beim Tippen automatisch angewendet.</li>
+<li><strong>Ignorierte Fehler anzeigen</strong></li>
+</ul>
+<p>Das Wörterbuch richtet sich nach der Sprache, die Sie unter <strong>Blitzkorrektur</strong> einstellen.</p>
+<h2 id="blitzkorrektur">Blitzkorrektur</h2>
+<p>Die Blitzkorrektur verbessert Text, während Sie tippen. Sie stellen sie unter <strong>Extras &gt; Optionen … &gt; Arbeitsbereich &gt; Text &gt; Blitzkorrektur</strong> ein:</p>
+<table>
+<thead>
+<tr>
+<th>Einstellung</th>
+<th>Wirkung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Ersten Buchstaben von Sätzen grossschreiben</strong></td>
+<td>macht den ersten Buchstaben nach einem Satzende gross</td>
+</tr>
+<tr>
+<td><strong>Zwei aufeinander folgende Anfangsgrossbuchstaben korrigieren</strong></td>
+<td>«TAngenta» wird zu «Tangenta»</td>
+</tr>
+<tr>
+<td><strong>Tagesnamen grossschreiben</strong></td>
+<td>Wochentage beginnen gross</td>
+</tr>
+<tr>
+<td><strong>Sprache:</strong></td>
+<td>Deutsch (Schweiz), Deutsch (Deutschland), Englisch oder Französisch; bestimmt auch das Wörterbuch der Rechtschreibprüfung</td>
+</tr>
+<tr>
+<td><strong>Gerade in typografische Anführungszeichen ändern</strong></td>
+<td>ersetzt <code>"</code> und <code>'</code> beim Tippen durch die Zeichen unter <strong>Einfache: Öffnen</strong> / <strong>Schliessen</strong> und <strong>Doppelte: Öffnen</strong> / <strong>Schliessen</strong></td>
+</tr>
+<tr>
+<td><strong>Nach Zahlen gerade Anführungszeichen verwenden</strong></td>
+<td>lässt Zoll- und Minutenzeichen nach Zahlen gerade</td>
+</tr>
+<tr>
+<td><strong>Text bei der Eingabe ersetzen</strong></td>
+<td>ersetzt Kürzel durch den Ersatztext</td>
+</tr>
+<tr>
+<td><strong>Ersatztext:</strong></td>
+<td>Einträge der Form <code>alt=neu</code>, getrennt durch Strichpunkt oder neue Zeile, z. B. <code>zb=z. B.;mfg=Mit freundlichen Grüssen</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="dlg-font-match">Schriftersetzung beim Öffnen</h2>
+<p>Öffnen oder importieren Sie eine Datei aus einem anderen Programm (z. B. CDR oder PDF), deren Schriften auf Ihrem Rechner nicht installiert sind, erscheint der Dialog <strong>Schriftersetzung</strong>. Er listet je fehlende Schrift:</p>
+<table>
+<thead>
+<tr>
+<th>Spalte</th>
+<th>Inhalt</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Schrift in der Datei</strong></td>
+<td>Name und Schnitt (fett, kursiv) und ob die Umrisse in der Datei eingebettet sind</td>
+</tr>
+<tr>
+<td><strong>So in der Datei</strong></td>
+<td>Textprobe, wie sie in der Datei aussieht (sofern eingebettet)</td>
+</tr>
+<tr>
+<td><strong>Ersetzen durch</strong></td>
+<td>die Ersatzschrift</td>
+</tr>
+<tr>
+<td><strong>So nach dem Import</strong></td>
+<td>Textprobe mit der gewählten Ersatzschrift</td>
+</tr>
+</tbody>
+</table>
+<p>Unter <strong>Ersetzen durch</strong> stehen zur Wahl:</p>
+<ul>
+<li>ähnliche installierte Schriften, mit einer Prozentzahl, wie gut sie passen. Der Text bleibt bearbeitbar.</li>
+<li><strong>Als Kurven – genau wie in der Datei</strong>: nur bei eingebetteten Umrissen. Der Text sieht genau aus wie im Original, ist aber nicht mehr als Text bearbeitbar.</li>
+<li><strong>Andere Schrift …</strong>: eine beliebige installierte Schrift.</li>
+</ul>
+<p>Mit <strong>Schrift beschaffen</strong> öffnen Sie die Schrift bei Google Fonts (wenn es sie dort gibt), freie Gegenstücke oder eine Websuche nach dem Namen. Haben Sie eine Schrift nachträglich installiert, klicken Sie <strong>Schriften neu einlesen</strong>: TANGENTA lädt die neuen Schriften und vergleicht erneut.</p>
+<p>Klicken Sie <strong>Importieren</strong>, um die Datei mit diesen Ersetzungen zu öffnen, oder <strong>Abbrechen</strong>.</p>
+<h2 id="baseline-grid">Grundlinienraster</h2>
+<p>Das Grundlinienraster ist ein Satz waagrechter Linien in gleichem Abstand über die Seite. Mengentext kann seine Zeilen darauf setzen; so stehen die Zeilen in nebeneinanderliegenden Spalten und Rahmen genau auf gleicher Höhe.</p>
+<h3 id="anzeigen-und-einrichten">Anzeigen und einrichten</h3>
+<ul>
+<li><strong>Ansicht &gt; Grundlinienraster</strong> blendet das Raster ein und aus.</li>
+<li><strong>Ansicht &gt; Ausrichten an &gt; Grundlinienraster</strong> lässt Objekte beim Verschieben an den Linien einrasten.</li>
+<li>Die Werte stellen Sie unter <strong>Extras &gt; Optionen … &gt; Dokument &gt; Gitter</strong> im Abschnitt <strong>Grundlinienraster</strong> ein:</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Einstellung</th>
+<th>Wirkung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Oberste Linie (von oben):</strong></td>
+<td>Abstand der ersten Linie von der Seitenoberkante</td>
+</tr>
+<tr>
+<td><strong>Linienabstand:</strong></td>
+<td>Abstand von Linie zu Linie (in mm)</td>
+</tr>
+<tr>
+<td><strong>Unterste Linie (von unten):</strong></td>
+<td>Mindestabstand der letzten Linie von der Seitenunterkante</td>
+</tr>
+<tr>
+<td><strong>Farbe:</strong></td>
+<td>Farbe der Linien</td>
+</tr>
+<tr>
+<td><strong>An Gitter ausrichten</strong></td>
+<td>Einrasten an den Linien (wie im Menü <strong>Ansicht &gt; Ausrichten an</strong>)</td>
+</tr>
+<tr>
+<td><strong>Gitter anzeigen</strong></td>
+<td>Raster sichtbar (wie <strong>Ansicht &gt; Grundlinienraster</strong>)</td>
+</tr>
+<tr>
+<td><strong>Mengentext am Gitter ausrichten</strong></td>
+<td>erlaubt Mengentext, seine Zeilen auf das Raster zu setzen</td>
+</tr>
+<tr>
+<td><strong>Verschobene Linien zurücksetzen (n)</strong></td>
+<td>setzt alle einzeln verschobenen Linien an ihren Platz zurück</td>
+</tr>
+</tbody>
+</table>
+<h3 id="mengentext-am-raster-ausrichten">Mengentext am Raster ausrichten</h3>
+<ol>
+<li>Schalten Sie unter <strong>Extras &gt; Optionen … &gt; Dokument &gt; Gitter</strong> die Einstellung <strong>Mengentext am Gitter ausrichten</strong> ein.</li>
+<li>Wählen Sie einen Mengentextrahmen aus oder bearbeiten Sie ihn mit dem Textwerkzeug.</li>
+<li>Klicken Sie in der Eigenschaftsleiste auf <strong>Am Grundlinienraster ausrichten</strong>.</li>
+</ol>
+<p>Die Zeilen des Rahmens stehen jetzt auf den Linien des Rasters. Bei verknüpften Rahmen gilt die Einstellung für die ganze Kette. Die Schaltfläche ist nur bei Mengentext aktiv und nur, wenn das Dokument das Ausrichten am Raster erlaubt.</p>
+<h3 id="linien-mit-der-maus-bearbeiten">Linien mit der Maus bearbeiten</h3>
+<p>Bei eingeblendetem Raster stehen neben der Seite Griffe an den Linien. Ziehen Sie sie mit dem Auswahlwerkzeug:</p>
+<table>
+<thead>
+<tr>
+<th>Handgriff</th>
+<th>Wirkung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>erste oder letzte Linie ziehen</td>
+<td>dehnt oder staucht das Raster; die andere Endlinie bleibt stehen</td>
+</tr>
+<tr>
+<td>eine andere Linie ziehen</td>
+<td>verschiebt nur diese Linie, z. B. für Titel und Untertitel</td>
+</tr>
+<tr>
+<td><code>Strg</code>+Ziehen</td>
+<td>verschiebt nur die gezogene Linie (auch die erste oder letzte)</td>
+</tr>
+<tr>
+<td><code>Umschalt</code>+Ziehen</td>
+<td>verschiebt das ganze Raster</td>
+</tr>
+<tr>
+<td>Doppelklick auf einen Griff</td>
+<td>setzt eine verschobene Linie zurück</td>
+</tr>
+<tr>
+<td>Rechtsklick auf einen Griff</td>
+<td>Menü mit <strong>Grundlinie zurücksetzen</strong>, <strong>Alle Grundlinien zurücksetzen</strong> und <strong>Grundlinienraster einrichten …</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Eine verschobene Linie behält ihren Versatz, auch wenn Sie danach Abstand oder oberste Linie des Rasters ändern.</p>
+  </article>
+</main>
+<footer class="footer">
+  <div class="footer-cols">
+    <div>
+      <a class="brand" href="../index.html"><img src="../img/tangenta.svg" alt="" width="28" height="28"><span>TANGENTA</span></a>
+      <p>Freie Vektorgrafik für Windows, macOS und Linux.</p>
+    </div>
+    <div><h4>Programm</h4><a href="../features.html">Funktionen</a><a href="../tutorials.html">Tutorials</a><a href="../ai.html">KI-Assistent</a><a href="../hilfe/00-index.html">Hilfe</a><a href="../download.html">Download</a></div>
+    <div><h4>Projekt</h4><a href="https://github.com/roli8200/tangenta">GitHub</a><a href="https://www.youtube.com/channel/UCaCO4A6aae508OXRuN7OF1g">YouTube</a><a href="https://github.com/roli8200/tangenta/blob/main/BUILD.md">Selbst bauen</a><a href="https://github.com/roli8200/tangenta/issues">Fehler melden</a></div>
+    <div><h4>Herausgeber</h4><a href="https://intersoft-networks.ch">Intersoft Networks</a><a href="https://github.com/roli8200/tangenta/blob/main/LICENSE">Lizenz GPLv3</a></div>
+  </div>
+  <p class="fine">© 2026 Intersoft Networks · TANGENTA ist freie Software unter der GPLv3. Fotos in der Bildersuche: Wikimedia Commons, Lizenzen auf den Kacheln.</p>
+</footer>
+
+</body>
+</html>

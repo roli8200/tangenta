@@ -710,6 +710,10 @@
         <translation>Nenhuma página.</translation>
     </message>
     <message>
+        <source>Das Papier ist zu klein für Rand und Anschnitt.</source>
+        <translation>O papel é pequeno demais para a margem e a sangria.</translation>
+    </message>
+    <message>
         <source>Die Seiten füllen das Papier ganz aus: Ränder, Anschnitt und Marken haben keinen Platz, und der Drucker druckt die äussersten Millimeter evtl. nicht.</source>
         <translation>As páginas ocupam o papel inteiro: não há espaço para margens, sangria e marcas, e a impressora talvez não imprima os milímetros mais externos.</translation>
     </message>
@@ -754,6 +758,14 @@
     <message>
         <source>, Bogen %1 x %2 mm</source>
         <translation>, folha %1 x %2 mm</translation>
+    </message>
+    <message>
+        <source>, Seiten auf %1 % verkleinert</source>
+        <translation>, páginas reduzidas para %1 %</translation>
+    </message>
+    <message>
+        <source>, Seiten auf %1 % vergrössert</source>
+        <translation>, páginas ampliadas para %1 %</translation>
     </message>
     <message numerus="yes">
         <source>, %n Leerseite(n) ergänzt</source>
@@ -1091,8 +1103,200 @@
         <translation>Editar tabela</translation>
     </message>
     <message>
+        <source>&amp;Fett</source>
+        <translation>&amp;Negrito</translation>
+    </message>
+    <message>
+        <source>&amp;Ausrichten</source>
+        <translation>&amp;Alinhar</translation>
+    </message>
+    <message>
+        <source>Automatisch (Zahlen rechts)</source>
+        <translation>Automático (números à direita)</translation>
+    </message>
+    <message>
+        <source>&amp;Links</source>
+        <translation>&amp;Esquerda</translation>
+    </message>
+    <message>
+        <source>&amp;Zentriert</source>
+        <translation>&amp;Centralizado</translation>
+    </message>
+    <message>
+        <source>&amp;Rechts</source>
+        <translation>&amp;Direita</translation>
+    </message>
+    <message>
+        <source>&amp;Oben</source>
+        <translation>&amp;Topo</translation>
+    </message>
+    <message>
+        <source>&amp;Mitte</source>
+        <translation>&amp;Meio</translation>
+    </message>
+    <message>
+        <source>&amp;Unten</source>
+        <translation>&amp;Base</translation>
+    </message>
+    <message>
+        <source>&amp;Zahlenformat</source>
+        <translation>Formato de &amp;número</translation>
+    </message>
+    <message>
+        <source>Zahl (1234)</source>
+        <translation>Número (1234)</translation>
+    </message>
+    <message>
+        <source>Zahl (1234.50)</source>
+        <translation>Número (1234.50)</translation>
+    </message>
+    <message>
+        <source>Zahl mit Tausendertrennzeichen (1’234.50)</source>
+        <translation>Número com separador de milhares (1’234.50)</translation>
+    </message>
+    <message>
+        <source>Prozent (15 %)</source>
+        <translation>Porcentagem (15 %)</translation>
+    </message>
+    <message>
+        <source>Prozent (15.5 %)</source>
+        <translation>Porcentagem (15.5 %)</translation>
+    </message>
+    <message>
+        <source>Währung CHF (CHF 1’234.50)</source>
+        <translation>Moeda CHF (CHF 1’234.50)</translation>
+    </message>
+    <message>
+        <source>Währung Euro (1’234.50 €)</source>
+        <translation>Moeda euro (1’234.50 €)</translation>
+    </message>
+    <message>
+        <source>Währung Dollar ($1’234.50)</source>
+        <translation>Moeda dólar ($1’234.50)</translation>
+    </message>
+    <message>
+        <source>Uhrzeit (8:45)</source>
+        <translation>Hora (8:45)</translation>
+    </message>
+    <message>
+        <source>Uhrzeit mit Sekunden (8:45:30)</source>
+        <translation>Hora com segundos (8:45:30)</translation>
+    </message>
+    <message>
+        <source>Datum (28.11.2026)</source>
+        <translation>Data (28.11.2026)</translation>
+    </message>
+    <message>
+        <source>Datum kurz (28.11.26)</source>
+        <translation>Data curta (28.11.26)</translation>
+    </message>
+    <message>
+        <source>Datum lang (28. November 2026)</source>
+        <translation>Data longa (28 de novembro de 2026)</translation>
+    </message>
+    <message>
+        <source>Datum mit Wochentag (Samstag, 28.11.2026)</source>
+        <translation>Data com dia (sábado, 28.11.2026)</translation>
+    </message>
+    <message>
+        <source>Text &amp;senkrecht</source>
+        <translation>Texto &amp;vertical</translation>
+    </message>
+    <message>
+        <source>&amp;Rahmen</source>
+        <translation>&amp;Bordas</translation>
+    </message>
+    <message>
+        <source>Aussen &amp;dünn</source>
+        <translation>Externo &amp;fino</translation>
+    </message>
+    <message>
+        <source>Aussen &amp;mittel</source>
+        <translation>Externo &amp;médio</translation>
+    </message>
+    <message>
+        <source>Aussen &amp;kräftig</source>
+        <translation>Externo &amp;grosso</translation>
+    </message>
+    <message>
+        <source>&amp;Alle Linien dünn</source>
+        <translation>&amp;Todas as linhas finas</translation>
+    </message>
+    <message>
+        <source>Alle Linien m&amp;ittel</source>
+        <translation>Todas as linhas m&amp;édias</translation>
+    </message>
+    <message>
+        <source>&amp;Oben kräftig</source>
+        <translation>&amp;Topo grosso</translation>
+    </message>
+    <message>
+        <source>&amp;Unten kräftig</source>
+        <translation>&amp;Base grossa</translation>
+    </message>
+    <message>
+        <source>&amp;Links kräftig</source>
+        <translation>&amp;Esquerda grossa</translation>
+    </message>
+    <message>
+        <source>&amp;Rechts kräftig</source>
+        <translation>&amp;Direita grossa</translation>
+    </message>
+    <message>
+        <source>&amp;Keine Linien</source>
+        <translation>&amp;Sem linhas</translation>
+    </message>
+    <message>
+        <source>&amp;Gitter wie die Tabelle</source>
+        <translation>&amp;Grade como a tabela</translation>
+    </message>
+    <message>
+        <source>&amp;Hintergrundfarbe …</source>
+        <translation>Cor de &amp;fundo …</translation>
+    </message>
+    <message>
+        <source>Hintergrundfarbe</source>
+        <translation>Cor de fundo</translation>
+    </message>
+    <message>
+        <source>&amp;Schriftfarbe …</source>
+        <translation>Cor do &amp;texto …</translation>
+    </message>
+    <message>
+        <source>Schriftfarbe</source>
+        <translation>Cor do texto</translation>
+    </message>
+    <message>
+        <source>Farben &amp;entfernen</source>
+        <translation>&amp;Remover cores</translation>
+    </message>
+    <message>
+        <source>Ausschnitt &amp;festlegen …</source>
+        <translation>&amp;Definir a seção visível …</translation>
+    </message>
+    <message>
+        <source>Nur &amp;markierten Bereich zeigen</source>
+        <translation>Mostrar só a área &amp;selecionada</translation>
+    </message>
+    <message>
+        <source>Alle Zeilen und Spalten zeigen</source>
+        <translation>Mostrar todas as linhas e colunas</translation>
+    </message>
+    <message>
+        <source>Kopfzeile beim Blättern stehen lassen</source>
+        <translation>Manter a linha de cabeçalho ao rolar</translation>
+    </message>
+    <message>
+        <source>Spalten %1–%2 von %3</source>
+        <translation>Colunas %1–%2 de %3</translation>
+    </message>
+    <message>
         <source>Tabelle erstellen</source>
         <translation>Criar tabela</translation>
+    </message>
+    <message>
+        <source>Zeilen %1–%2 von %3</source>
+        <translation>Linhas %1–%2 de %3</translation>
     </message>
     <message>
         <source>Maschenfüllung</source>
@@ -1303,12 +1507,24 @@
         <translation>Copiar c&amp;ontorno para cá</translation>
     </message>
     <message>
+        <source>&amp;Texteigenschaften hierher kopieren</source>
+        <translation>Copiar aqui as propriedades do &amp;texto</translation>
+    </message>
+    <message>
         <source>&amp;Alle Eigenschaften hierher kopieren</source>
         <translation>Copiar &amp;todas as propriedades para cá</translation>
     </message>
     <message>
         <source>&amp;SuperClip innen</source>
         <translation>&amp;SuperClip dentro</translation>
+    </message>
+    <message>
+        <source>Ausschnitt festlegen</source>
+        <translation>Definir a seção visível</translation>
+    </message>
+    <message>
+        <source>Übernehmen</source>
+        <translation>Aplicar</translation>
     </message>
     <message>
         <source>Abbrechen</source>
@@ -1325,6 +1541,14 @@
     <message>
         <source>Duplizieren</source>
         <translation>Duplicar</translation>
+    </message>
+    <message>
+        <source>Inhalt ersetzen</source>
+        <translation>Substituir conteúdo</translation>
+    </message>
+    <message>
+        <source>In Rahmen platzieren</source>
+        <translation>Colocar dentro da moldura</translation>
     </message>
     <message>
         <source>Hilfslinie verschieben</source>
@@ -1433,6 +1657,238 @@
     <message>
         <source>Kurve</source>
         <translation>Curva</translation>
+    </message>
+    <message>
+        <source>Strichcode</source>
+        <translation>Código de barras</translation>
+    </message>
+    <message>
+        <source>Überblendung</source>
+        <translation>Mistura</translation>
+    </message>
+    <message>
+        <source>Klon</source>
+        <translation>Clone</translation>
+    </message>
+    <message>
+        <source>Verbindungslinie</source>
+        <translation>Conector</translation>
+    </message>
+    <message>
+        <source>Bild</source>
+        <translation>Imagem</translation>
+    </message>
+    <message>
+        <source>Keine</source>
+        <translation>Nenhum</translation>
+    </message>
+    <message>
+        <source>Karo</source>
+        <translation>Xadrez</translation>
+    </message>
+    <message>
+        <source>Streifen</source>
+        <translation>Listras</translation>
+    </message>
+    <message>
+        <source>Rauschen</source>
+        <translation>Ruído</translation>
+    </message>
+    <message>
+        <source>Gebürstet</source>
+        <translation>Escovado</translation>
+    </message>
+    <message>
+        <source>Beton</source>
+        <translation>Concreto</translation>
+    </message>
+    <message>
+        <source>Fliesen</source>
+        <translation>Azulejos</translation>
+    </message>
+    <message>
+        <source>Sechsecke</source>
+        <translation>Hexágonos</translation>
+    </message>
+    <message>
+        <source>Terrazzo</source>
+        <translation>Terrazzo</translation>
+    </message>
+    <message>
+        <source>Kork</source>
+        <translation>Cortiça</translation>
+    </message>
+    <message>
+        <source>Leder</source>
+        <translation>Couro</translation>
+    </message>
+    <message>
+        <source>Gewebe</source>
+        <translation>Tecido</translation>
+    </message>
+    <message>
+        <source>Carbon</source>
+        <translation>Carbono</translation>
+    </message>
+    <message>
+        <source>Hammerschlag</source>
+        <translation>Martelado</translation>
+    </message>
+    <message>
+        <source>Rost</source>
+        <translation>Ferrugem</translation>
+    </message>
+    <message>
+        <source>Metallic-Flitter</source>
+        <translation>Glitter metálico</translation>
+    </message>
+    <message>
+        <source>Dielen</source>
+        <translation>Tábuas</translation>
+    </message>
+    <message>
+        <source>Riffelblech</source>
+        <translation>Chapa xadrez</translation>
+    </message>
+    <message>
+        <source>Putz</source>
+        <translation>Reboco</translation>
+    </message>
+    <message>
+        <source>Tarnmuster</source>
+        <translation>Camuflagem</translation>
+    </message>
+    <message>
+        <source>Lava</source>
+        <translation>Lava</translation>
+    </message>
+    <message>
+        <source>Fischgrät</source>
+        <translation>Espinha de peixe</translation>
+    </message>
+    <message>
+        <source>Korbgeflecht</source>
+        <translation>Vime trançado</translation>
+    </message>
+    <message>
+        <source>Lochblech</source>
+        <translation>Chapa perfurada</translation>
+    </message>
+    <message>
+        <source>Malachit</source>
+        <translation>Malaquita</translation>
+    </message>
+    <message>
+        <source>Kunststoff glänzend</source>
+        <translation>Plástico brilhante</translation>
+    </message>
+    <message>
+        <source>Kunststoff matt</source>
+        <translation>Plástico fosco</translation>
+    </message>
+    <message>
+        <source>Gummi</source>
+        <translation>Borracha</translation>
+    </message>
+    <message>
+        <source>Keramik</source>
+        <translation>Cerâmica</translation>
+    </message>
+    <message>
+        <source>Chrom</source>
+        <translation>Cromo</translation>
+    </message>
+    <message>
+        <source>Gold</source>
+        <translation>Dourado</translation>
+    </message>
+    <message>
+        <source>Kupfer</source>
+        <translation>Cobre</translation>
+    </message>
+    <message>
+        <source>Aluminium gebürstet</source>
+        <translation>Alumínio escovado</translation>
+    </message>
+    <message>
+        <source>Glas</source>
+        <translation>Vidro</translation>
+    </message>
+    <message>
+        <source>Glas getönt</source>
+        <translation>Vidro fumê</translation>
+    </message>
+    <message>
+        <source>Milchglas</source>
+        <translation>Vidro jateado</translation>
+    </message>
+    <message>
+        <source>Leuchtend</source>
+        <translation>Luminoso</translation>
+    </message>
+    <message>
+        <source>Diamant</source>
+        <translation>Diamante</translation>
+    </message>
+    <message>
+        <source>Studio-Scheinwerfer</source>
+        <translation>Refletor de estúdio</translation>
+    </message>
+    <message>
+        <source>Softbox</source>
+        <translation>Softbox</translation>
+    </message>
+    <message>
+        <source>Neonröhre</source>
+        <translation>Tubo de neon</translation>
+    </message>
+    <message>
+        <source>LED-Licht indirekt</source>
+        <translation>Luz de LED indireta</translation>
+    </message>
+    <message>
+        <source>Glühbirne</source>
+        <translation>Lâmpada incandescente</translation>
+    </message>
+    <message>
+        <source>Sonnenlicht direkt</source>
+        <translation>Luz solar direta</translation>
+    </message>
+    <message>
+        <source>Sonnenlicht bewölkt</source>
+        <translation>Luz solar nublada</translation>
+    </message>
+    <message>
+        <source>Sonne hinter Nebel</source>
+        <translation>Sol atrás da neblina</translation>
+    </message>
+    <message>
+        <source>Morgenlicht</source>
+        <translation>Luz da manhã</translation>
+    </message>
+    <message>
+        <source>Abendlicht</source>
+        <translation>Luz do entardecer</translation>
+    </message>
+    <message>
+        <source>Ebene</source>
+        <translation>Camada</translation>
+    </message>
+    <message>
+        <source>Polygon</source>
+        <translation>Polígono</translation>
+    </message>
+    <message>
+        <source>QR-Code</source>
+        <translation>Código QR</translation>
+    </message>
+    <message>
+        <source>SuperClip</source>
+        <translation>SuperClip</translation>
+    </message>
+    <message>
+        <source>Tabelle</source>
+        <translation>Tabela</translation>
     </message>
     <message>
         <source>Künstlerische Medien</source>
@@ -2074,6 +2530,430 @@
         <source>&lt;p&gt;&lt;b&gt;TANGENTA %1&lt;/b&gt; – Vektorgrafik, Layout und Bildbearbeitung.&lt;br&gt;Qt %2 · %3&lt;/p&gt;&lt;p&gt;Freie Software unter der GNU General Public License, Version 3.&lt;br&gt;© Intersoft Networks, Frauenfeld&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://tangenta.ch&quot;&gt;tangenta.ch&lt;/a&gt; · &lt;a href=&quot;https://github.com/roli8200/tangenta&quot;&gt;Quellcode auf GitHub&lt;/a&gt;&lt;/p&gt;</source>
         <translation>&lt;p&gt;&lt;b&gt;TANGENTA %1&lt;/b&gt; – gráficos vetoriais, layout e edição de imagens.&lt;br&gt;Qt %2 · %3&lt;/p&gt;&lt;p&gt;Software livre sob a GNU General Public License, versão 3.&lt;br&gt;© Intersoft Networks, Frauenfeld&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://tangenta.ch&quot;&gt;tangenta.ch&lt;/a&gt; · &lt;a href=&quot;https://github.com/roli8200/tangenta&quot;&gt;Código-fonte no GitHub&lt;/a&gt;&lt;/p&gt;</translation>
     </message>
+    <message>
+        <source>%1 lässt sich nicht lesen.</source>
+        <translation>Não é possível ler %1.</translation>
+    </message>
+    <message>
+        <source>In %1 stehen keine Daten.</source>
+        <translation>%1 não contém dados.</translation>
+    </message>
+    <message>
+        <source>Keine Datensätze.</source>
+        <translation>Nenhum registo.</translation>
+    </message>
+    <message>
+        <source>Strichcode-Art</source>
+        <translation>Tipo de código de barras</translation>
+    </message>
+    <message>
+        <source>Inhalt des Strichcodes</source>
+        <translation>Conteúdo do código de barras</translation>
+    </message>
+    <message>
+        <source>Klarschrift unter den Strichen</source>
+        <translation>Texto legível sob as barras</translation>
+    </message>
+    <message>
+        <source>Der Ordner %1 lässt sich nicht anlegen.</source>
+        <translation>Não é possível criar a pasta %1.</translation>
+    </message>
+    <message>
+        <source>Schriften</source>
+        <translation>Fontes</translation>
+    </message>
+    <message>
+        <source>Bilder</source>
+        <translation>Imagens</translation>
+    </message>
+    <message>
+        <source>Bild-%1</source>
+        <translation>Imagem-%1</translation>
+    </message>
+    <message>
+        <source>Ausgabe-Info.txt</source>
+        <translation>Info-saida.txt</translation>
+    </message>
+    <message>
+        <source>TANGENTA – Für Ausgabe gesammelt am %1</source>
+        <translation>TANGENTA – reunido para saída em %1</translation>
+    </message>
+    <message>
+        <source>Dokument: %1</source>
+        <translation>Documento: %1</translation>
+    </message>
+    <message>
+        <source>Seiten: %1</source>
+        <translation>Páginas: %1</translation>
+    </message>
+    <message>
+        <source>Schriften (Ordner «%1»):</source>
+        <translation>Fontes (pasta «%1»):</translation>
+    </message>
+    <message>
+        <source>%1 – keine Schriftdatei gefunden</source>
+        <translation>%1 – nenhum ficheiro de fonte encontrado</translation>
+    </message>
+    <message>
+        <source>Bilder (Ordner «%1»): %2</source>
+        <translation>Imagens (pasta «%1»): %2</translation>
+    </message>
+    <message>
+        <source>Achtung, geringe Auflösung für den Druck:</source>
+        <translation>Atenção, resolução baixa para impressão:</translation>
+    </message>
+    <message>
+        <source>PDF: %1</source>
+        <translation>PDF: %1</translation>
+    </message>
+    <message>
+        <source>LiveSketch</source>
+        <translation>LiveSketch</translation>
+    </message>
+    <message>
+        <source>Die Datei enthält keine Flächen.</source>
+        <translation>O arquivo não contém faces.</translation>
+    </message>
+    <message>
+        <source>Keine Radiance-HDR-Datei.</source>
+        <translation>Não é um arquivo Radiance HDR.</translation>
+    </message>
+    <message>
+        <source>HDR-Kopf unvollständig.</source>
+        <translation>Cabeçalho HDR incompleto.</translation>
+    </message>
+    <message>
+        <source>Nicht unterstütztes HDR-Format.</source>
+        <translation>Formato HDR não suportado.</translation>
+    </message>
+    <message>
+        <source>HDR-Grösse fehlt.</source>
+        <translation>Tamanho HDR ausente.</translation>
+    </message>
+    <message>
+        <source>Nicht unterstützte HDR-Ausrichtung.</source>
+        <translation>Orientação HDR não suportada.</translation>
+    </message>
+    <message>
+        <source>Ungültige HDR-Grösse.</source>
+        <translation>Tamanho HDR inválido.</translation>
+    </message>
+    <message>
+        <source>HDR-Daten unvollständig.</source>
+        <translation>Dados HDR incompletos.</translation>
+    </message>
+    <message>
+        <source>HDR-Daten beschädigt.</source>
+        <translation>Dados HDR danificados.</translation>
+    </message>
+    <message>
+        <source>Eiche</source>
+        <translation>Carvalho</translation>
+    </message>
+    <message>
+        <source>Nussbaum</source>
+        <translation>Nogueira</translation>
+    </message>
+    <message>
+        <source>Kiefer</source>
+        <translation>Pinho</translation>
+    </message>
+    <message>
+        <source>Dielenboden</source>
+        <translation>Assoalho de tábuas</translation>
+    </message>
+    <message>
+        <source>Fischgrätparkett</source>
+        <translation>Parquete espinha de peixe</translation>
+    </message>
+    <message>
+        <source>Granit grau</source>
+        <translation>Granito cinza</translation>
+    </message>
+    <message>
+        <source>Granit rot</source>
+        <translation>Granito vermelho</translation>
+    </message>
+    <message>
+        <source>Marmor weiss</source>
+        <translation>Mármore branco</translation>
+    </message>
+    <message>
+        <source>Marmor schwarz</source>
+        <translation>Mármore preto</translation>
+    </message>
+    <message>
+        <source>Backstein</source>
+        <translation>Tijolo</translation>
+    </message>
+    <message>
+        <source>Klinker gelb</source>
+        <translation>Tijolo amarelo</translation>
+    </message>
+    <message>
+        <source>Fliesen weiss</source>
+        <translation>Azulejos brancos</translation>
+    </message>
+    <message>
+        <source>Sechseckfliesen</source>
+        <translation>Ladrilhos hexagonais</translation>
+    </message>
+    <message>
+        <source>Edelstahl gebürstet</source>
+        <translation>Aço inox escovado</translation>
+    </message>
+    <message>
+        <source>Metallic-Lack rot</source>
+        <translation>Pintura metálica vermelha</translation>
+    </message>
+    <message>
+        <source>Metallic-Lack blau</source>
+        <translation>Pintura metálica azul</translation>
+    </message>
+    <message>
+        <source>Gold gebürstet</source>
+        <translation>Ouro escovado</translation>
+    </message>
+    <message>
+        <source>Leder braun</source>
+        <translation>Couro marrom</translation>
+    </message>
+    <message>
+        <source>Leder schwarz</source>
+        <translation>Couro preto</translation>
+    </message>
+    <message>
+        <source>Leinen</source>
+        <translation>Linho</translation>
+    </message>
+    <message>
+        <source>Jeans</source>
+        <translation>Jeans</translation>
+    </message>
+    <message>
+        <source>Wasseroberfläche</source>
+        <translation>Superfície da água</translation>
+    </message>
+    <message>
+        <source>Glas klar</source>
+        <translation>Vidro transparente</translation>
+    </message>
+    <message>
+        <source>Kristallglas</source>
+        <translation>Cristal</translation>
+    </message>
+    <message>
+        <source>Kerzenwachs</source>
+        <translation>Cera de vela</translation>
+    </message>
+    <message>
+        <source>Jade</source>
+        <translation>Jade</translation>
+    </message>
+    <message>
+        <source>Seife</source>
+        <translation>Sabão</translation>
+    </message>
+    <message>
+        <source>Kein Ordner für heruntergeladene Materialien.</source>
+        <translation>Nenhuma pasta para materiais baixados.</translation>
+    </message>
+    <message>
+        <source>Ordner %1 lässt sich nicht anlegen.</source>
+        <translation>Não é possível criar a pasta %1.</translation>
+    </message>
+    <message>
+        <source>Stein</source>
+        <translation>Pedra</translation>
+    </message>
+    <message>
+        <source>Wand</source>
+        <translation>Parede</translation>
+    </message>
+    <message>
+        <source>Boden</source>
+        <translation>Chão</translation>
+    </message>
+    <message>
+        <source>Metall</source>
+        <translation>Metal</translation>
+    </message>
+    <message>
+        <source>Stoff und Leder</source>
+        <translation>Tecido e couro</translation>
+    </message>
+    <message>
+        <source>Kunststoff und Lack</source>
+        <translation>Plástico e pintura</translation>
+    </message>
+    <message>
+        <source>Natur</source>
+        <translation>Natureza</translation>
+    </message>
+    <message>
+        <source>Sonstiges</source>
+        <translation>Outros</translation>
+    </message>
+    <message>
+        <source>Studio</source>
+        <translation>Estúdio</translation>
+    </message>
+    <message>
+        <source>Draussen</source>
+        <translation>Ao ar livre</translation>
+    </message>
+    <message>
+        <source>Innenraum</source>
+        <translation>Interior</translation>
+    </message>
+    <message>
+        <source>Die Farbkarte fehlt.</source>
+        <translation>O mapa de cores está ausente.</translation>
+    </message>
+    <message>
+        <source>Karte %1 lässt sich nicht lesen.</source>
+        <translation>Não é possível ler o mapa %1.</translation>
+    </message>
+    <message>
+        <source>Das heruntergeladene Archiv ist beschädigt.</source>
+        <translation>O arquivo baixado está danificado.</translation>
+    </message>
+    <message>
+        <source>Die Umgebung lässt sich nicht speichern.</source>
+        <translation>Não é possível salvar o ambiente.</translation>
+    </message>
+    <message>
+        <source>Tiefe</source>
+        <translation>Profundidade</translation>
+    </message>
+    <message>
+        <source>Drehung um x</source>
+        <translation>Rotação em torno de x</translation>
+    </message>
+    <message>
+        <source>Drehung um y</source>
+        <translation>Rotação em torno de y</translation>
+    </message>
+    <message>
+        <source>Drehung um z</source>
+        <translation>Rotação em torno de z</translation>
+    </message>
+    <message>
+        <source>Abschrägung</source>
+        <translation>Chanfro</translation>
+    </message>
+    <message>
+        <source>Flach</source>
+        <translation>Plano</translation>
+    </message>
+    <message>
+        <source>Rund</source>
+        <translation>Arredondado</translation>
+    </message>
+    <message>
+        <source>Hohlkehle</source>
+        <translation>Côncavo</translation>
+    </message>
+    <message>
+        <source>Breite der Abschrägung</source>
+        <translation>Largura do chanfro</translation>
+    </message>
+    <message>
+        <source>Qualität</source>
+        <translation>Qualidade</translation>
+    </message>
+    <message>
+        <source>Entwurf</source>
+        <translation>Rascunho</translation>
+    </message>
+    <message>
+        <source>Normal</source>
+        <translation>Normal</translation>
+    </message>
+    <message>
+        <source>Hoch</source>
+        <translation>Alta</translation>
+    </message>
+    <message>
+        <source>Automatisch</source>
+        <translation>Automático</translation>
+    </message>
+    <message>
+        <source>CPU</source>
+        <translation>CPU</translation>
+    </message>
+    <message>
+        <source>Licht verschieben</source>
+        <translation>Mover luz</translation>
+    </message>
+    <message>
+        <source>Abstand des Lichts</source>
+        <translation>Distância da luz</translation>
+    </message>
+    <message>
+        <source>Kamera führen</source>
+        <translation>Conduzir câmera</translation>
+    </message>
+    <message>
+        <source>Körper verschieben</source>
+        <translation>Mover corpo</translation>
+    </message>
+    <message>
+        <source>3D drehen</source>
+        <translation>Rodar em 3D</translation>
+    </message>
+    <message>
+        <source>Fotomaterialien und HDRIs: &lt;a href=&quot;https://ambientcg.com&quot;&gt;ambientCG&lt;/a&gt; und &lt;a href=&quot;https://polyhaven.com&quot;&gt;Poly Haven&lt;/a&gt;, frei verwendbar (CC0)</source>
+        <translation>Materiais fotográficos e HDRIs: &lt;a href=&quot;https://ambientcg.com&quot;&gt;ambientCG&lt;/a&gt; e &lt;a href=&quot;https://polyhaven.com&quot;&gt;Poly Haven&lt;/a&gt;, de uso livre (CC0)</translation>
+    </message>
+    <message>
+        <source>Diese Auflösung gibt es nicht.</source>
+        <translation>Esta resolução não existe.</translation>
+    </message>
+    <message>
+        <source>Open Image Denoise nicht gefunden</source>
+        <translation>Open Image Denoise não encontrado</translation>
+    </message>
+    <message>
+        <source>Open Image Denoise: Funktion fehlt (Version 2 nötig)</source>
+        <translation>Open Image Denoise: função ausente (é necessária a versão 2)</translation>
+    </message>
+    <message>
+        <source>Flamme</source>
+        <translation>Chama</translation>
+    </message>
+    <message>
+        <source>%1 lässt sich nicht öffnen.</source>
+        <translation>Não é possível abrir %1.</translation>
+    </message>
+    <message>
+        <source>Das Tabellenblatt «%1» gibt es in der Datei nicht.</source>
+        <translation>A planilha «%1» não existe no arquivo.</translation>
+    </message>
+    <message>
+        <source>Die Excel-Datei enthält kein lesbares Tabellenblatt.</source>
+        <translation>O arquivo do Excel não contém planilha legível.</translation>
+    </message>
+    <message>
+        <source>WAHR</source>
+        <translation>VERDADEIRO</translation>
+    </message>
+    <message>
+        <source>FALSCH</source>
+        <translation>FALSO</translation>
+    </message>
+    <message>
+        <source>Die Excel-Datei ist beschädigt.</source>
+        <translation>O arquivo do Excel está danificado.</translation>
+    </message>
+    <message>
+        <source>Die Calc-Datei enthält keinen lesbaren Inhalt.</source>
+        <translation>O arquivo do Calc não contém conteúdo legível.</translation>
+    </message>
+    <message>
+        <source>Die Calc-Datei ist beschädigt.</source>
+        <translation>O arquivo do Calc está danificado.</translation>
+    </message>
 </context>
 <context>
     <name>media</name>
@@ -2439,8 +3319,8 @@
 <context>
     <name>vek::AiImageDialog</name>
     <message>
-        <source>Bild freistellen</source>
-        <translation>Recortar imagem</translation>
+        <source>Abgebrochen.</source>
+        <translation>Cancelado.</translation>
     </message>
     <message>
         <source>Bild mit KI optimieren</source>
@@ -2639,28 +3519,20 @@
         <translation>Esticar os tons antes (como Ajuste automático)</translation>
     </message>
     <message>
-        <source>Motiv freistellen (Hintergrund entfernen)</source>
-        <translation>Recortar o motivo (remover fundo)</translation>
+        <source>Die KI schlägt Reglerwerte vor</source>
+        <translation>A IA sugere valores para os controles</translation>
     </message>
     <message>
-        <source>Lokal, pixelgenau (offline)</source>
-        <translation>Local, com precisão de pixel (offline)</translation>
+        <source>%1 · Modell %2</source>
+        <translation>%1 · modelo %2</translation>
     </message>
     <message>
-        <source>OpenAI (zeichnet das Motiv neu)</source>
-        <translation>OpenAI (redesenha o motivo)</translation>
+        <source>Anfrage an %1 (%2), Bild %3 × %4 Pixel</source>
+        <translation>Solicitação a %1 (%2), imagem de %3 × %4 pixels</translation>
     </message>
     <message>
-        <source>Ein Freistellmodell rechnet auf diesem Rechner eine Maske; das Motiv bleibt Pixel für Pixel das Original. Kein Bild verlässt den Rechner.</source>
-        <translation>Um modelo de recorte calcula uma máscara neste computador; o motivo continua sendo o original, pixel por pixel. Nenhuma imagem sai do computador.</translation>
-    </message>
-    <message>
-        <source>Schickt das Bild an OpenAI (gpt-image-1.5). Die KI liefert das Motiv neu gezeichnet auf transparentem Grund: Details, Schrift und Gesichter können sich verändern.</source>
-        <translation>Envia a imagem para a OpenAI (gpt-image-1.5). A IA devolve o motivo redesenhado sobre fundo transparente: detalhes, texto e rostos podem mudar.</translation>
-    </message>
-    <message>
-        <source>Kantenhärte:</source>
-        <translation>Dureza da borda:</translation>
+        <source>Die KI sieht sich das Bild an …</source>
+        <translation>A IA está analisando a imagem …</translation>
     </message>
     <message>
         <source>„%1“ verändert Bildinhalte, deshalb wird das KI-Bild selbst übernommen.</source>
@@ -2711,64 +3583,8 @@
         <translation>Perguntar à IA novamente</translation>
     </message>
     <message>
-        <source>Motiv wird erkannt … (einige Sekunden)</source>
-        <translation>Detectando o motivo … (alguns segundos)</translation>
-    </message>
-    <message>
-        <source>Freistellen ging nicht: %1</source>
-        <translation>Não foi possível recortar: %1</translation>
-    </message>
-    <message>
-        <source>Motiv freigestellt (%1). Kantenhärte nach Wunsch.</source>
-        <translation>Motivo recortado (%1). Ajuste a dureza da borda como desejar.</translation>
-    </message>
-    <message>
-        <source>Freistellmodell herunterladen</source>
-        <translation>Baixar modelo de recorte</translation>
-    </message>
-    <message>
-        <source>Zum Freistellen braucht TANGENTA einmalig das Modell %1 (%2 MB, Lizenz %3). Es wird von
-%4
-heruntergeladen, geprüft und unter
-%5
-gespeichert. Jetzt herunterladen?</source>
-        <translation>Para recortar, o TANGENTA precisa baixar uma única vez o modelo %1 (%2 MB, licença %3). Ele será baixado de
-%4
-verificado e salvo em
-%5
-Baixar agora?</translation>
-    </message>
-    <message>
-        <source>Kann %1 nicht schreiben.</source>
-        <translation>Não é possível gravar %1.</translation>
-    </message>
-    <message>
-        <source>Modell wird heruntergeladen: %1 von %2 MB</source>
-        <translation>Baixando o modelo: %1 de %2 MB</translation>
-    </message>
-    <message>
-        <source>Prüfsumme stimmt nicht</source>
-        <translation>A soma de verificação não confere</translation>
-    </message>
-    <message>
-        <source>Download fehlgeschlagen: %1</source>
-        <translation>Falha no download: %1</translation>
-    </message>
-    <message>
-        <source>Dafür braucht es einen OpenAI-Zugang mit API-Schlüssel (Optionen &gt; Global &gt; KI).</source>
-        <translation>Para isso, é necessário um acesso à OpenAI com chave de API (Opções &gt; Global &gt; IA).</translation>
-    </message>
-    <message>
-        <source>Bild wird an OpenAI geschickt … (bis zu einer Minute)</source>
-        <translation>Enviando a imagem para a OpenAI … (até um minuto)</translation>
-    </message>
-    <message>
         <source>OpenAI hat kein Bild geliefert.</source>
         <translation>A OpenAI não forneceu nenhuma imagem.</translation>
-    </message>
-    <message>
-        <source>Von OpenAI freigestellt. Achtung: Das Motiv ist neu gezeichnet und kann vom Original abweichen.</source>
-        <translation>Recortado pela OpenAI. Atenção: o motivo foi redesenhado e pode diferir do original.</translation>
     </message>
     <message>
         <source>Vorschlag übernommen.</source>
@@ -2783,12 +3599,48 @@ Baixar agora?</translation>
         <translation>Enviando a imagem para %1 …</translation>
     </message>
     <message>
+        <source>Die KI bearbeitet das Bild</source>
+        <translation>A IA edita a imagem</translation>
+    </message>
+    <message>
+        <source>OpenAI · Modell %1 · Bild %2 × %3 Pixel</source>
+        <translation>OpenAI · modelo %1 · imagem %2 × %3 pixels</translation>
+    </message>
+    <message>
+        <source>Anfrage an OpenAI, Modell %1, Bild %2 × %3 Pixel (%4 kB)</source>
+        <translation>Solicitação à OpenAI, modelo %1, imagem de %2 × %3 pixels (%4 kB)</translation>
+    </message>
+    <message>
+        <source>Auftrag: %1</source>
+        <translation>Tarefa: %1</translation>
+    </message>
+    <message>
         <source>Bild wird an OpenAI (%1) geschickt … das dauert meist eine halbe bis zwei Minuten.</source>
         <translation>Enviando a imagem para a OpenAI (%1) … isso costuma levar de meio a dois minutos.</translation>
     </message>
     <message>
+        <source>Dieses Modell liefert keine Zwischenbilder; neuer Versuch am Stück.</source>
+        <translation>Este modelo não fornece imagens intermediárias; nova tentativa de uma vez.</translation>
+    </message>
+    <message>
+        <source>Bild erhalten (%1 × %2 Pixel).</source>
+        <translation>Imagem recebida (%1 × %2 pixels).</translation>
+    </message>
+    <message>
+        <source>Google Gemini · Modell %1 · Bild %2 × %3 Pixel</source>
+        <translation>Google Gemini · modelo %1 · imagem %2 × %3 pixels</translation>
+    </message>
+    <message>
+        <source>Anfrage an Google Gemini, Modell %1, Bild %2 × %3 Pixel (%4 kB)</source>
+        <translation>Solicitação ao Google Gemini, modelo %1, imagem de %2 × %3 pixels (%4 kB)</translation>
+    </message>
+    <message>
         <source>Bild wird an Google Gemini (%1) geschickt … das dauert meist eine halbe Minute.</source>
         <translation>Enviando a imagem para o Google Gemini (%1) … isso costuma levar meio minuto.</translation>
+    </message>
+    <message>
+        <source>Die KI schreibt: %1</source>
+        <translation>A IA escreve: %1</translation>
     </message>
     <message>
         <source>Gemini hat kein Bild geliefert.</source>
@@ -2872,6 +3724,85 @@ Baixar agora?</translation>
     <message>
         <source>Du</source>
         <translation>Você</translation>
+    </message>
+</context>
+<context>
+    <name>vek::AiProgressWindow</name>
+    <message>
+        <source>Senden</source>
+        <translation>Enviar</translation>
+    </message>
+    <message>
+        <source>KI arbeitet</source>
+        <translation>A IA trabalha</translation>
+    </message>
+    <message>
+        <source>Übernehmen</source>
+        <translation>Aplicar</translation>
+    </message>
+    <message>
+        <source>Fortschritt</source>
+        <translation>Progresso</translation>
+    </message>
+    <message>
+        <source>Zwischenstand der KI</source>
+        <translation>Resultado intermediário da IA</translation>
+    </message>
+    <message>
+        <source>Ausgaben der KI:</source>
+        <translation>Saídas da IA:</translation>
+    </message>
+    <message>
+        <source>Ausgaben der KI</source>
+        <translation>Saídas da IA</translation>
+    </message>
+    <message>
+        <source>Abbrechen</source>
+        <translation>Cancelar</translation>
+    </message>
+    <message>
+        <source>ca. %1 %</source>
+        <translation>aprox. %1 %</translation>
+    </message>
+    <message>
+        <source>%1 %</source>
+        <translation>%1 %</translation>
+    </message>
+    <message>
+        <source>Bild hochgeladen; die KI arbeitet …</source>
+        <translation>Imagem enviada; a IA está trabalhando …</translation>
+    </message>
+    <message>
+        <source>Bild wird hochgeladen (%1 von %2 kB) …</source>
+        <translation>Enviando a imagem (%1 de %2 kB) …</translation>
+    </message>
+    <message>
+        <source>Zwischenbild %1 von %2 erhalten.</source>
+        <translation>Recebida imagem intermediária %1 de %2.</translation>
+    </message>
+    <message>
+        <source>Die KI arbeitet: Zwischenbild %1 von %2 …</source>
+        <translation>A IA trabalha: imagem intermediária %1 de %2 …</translation>
+    </message>
+    <message>
+        <source>Tokens: Auftrag ca. %1 Text-Tokens (geschätzt). Die Bild-Tokens meldet %2 erst mit dem fertigen Bild.</source>
+        <translation>Tokens: pedido aprox. %1 tokens de texto (estimado). %2 informa os tokens de imagem só com a imagem pronta.</translation>
+    </message>
+    <message>
+        <source>Verbrauchte Tokens: noch keine Angabe (der Anbieter meldet sie mit der Antwort)</source>
+        <translation>Tokens consumidos: ainda sem informação (o provedor os informa com a resposta)</translation>
+    </message>
+    <message>
+        <source>Verbrauchte Tokens: %1 (hinein %2, heraus %3)</source>
+        <translation>Tokens consumidos: %1 (entrada %2, saída %3)</translation>
+    </message>
+    <message>
+        <source>Die KI-Anfrage hat nicht geklappt.</source>
+        <translation>A solicitação à IA não deu certo.</translation>
+    </message>
+    <message>
+        <source>Schliessen</source>
+        <translation>Fechar</translation>
     </message>
 </context>
 <context>
@@ -3468,6 +4399,10 @@ Baixar agora?</translation>
         <translation>Conta-gotas: capturar uma cor da tela</translation>
     </message>
     <message>
+        <source>Pipette</source>
+        <translation>Conta-gotas</translation>
+    </message>
+    <message>
         <source>Hex</source>
         <translation>Hex</translation>
     </message>
@@ -3552,6 +4487,10 @@ Clique esquerdo: preenchimento, clique direito: contorno</translation>
         <source>Trennlinie anfügen</source>
         <translation>Adicionar separador</translation>
     </message>
+    <message>
+        <source>Leiste zurücksetzen</source>
+        <translation>Redefinir barra</translation>
+    </message>
 </context>
 <context>
     <name>vek::CutoutAssistant</name>
@@ -3592,24 +4531,48 @@ Clique esquerdo: preenchimento, clique direito: contorno</translation>
         <translation>Redefinir</translation>
     </message>
     <message>
-        <source>Marker: Band über die Kante des Objekts ziehen</source>
-        <translation>Marcador: arraste uma faixa sobre a borda do objeto</translation>
+        <source>1. Mit KI freistellen</source>
+        <translation>1. Recortar com IA</translation>
     </message>
     <message>
-        <source>Radierer: Markierung und Füllung entfernen</source>
-        <translation>Borracha: remover marcação e preenchimento</translation>
+        <source>Verfahren</source>
+        <translation>Método</translation>
     </message>
     <message>
-        <source>Füllen: innerhalb der Markierung klicken</source>
-        <translation>Preencher: clique dentro da marcação</translation>
+        <source>Lokal, pixelgenau (offline)</source>
+        <translation>Local, com precisão de pixel (offline)</translation>
     </message>
     <message>
-        <source>Detail behalten: Bereiche, die zum Objekt gehören</source>
-        <translation>Manter detalhe: áreas que pertencem ao objeto</translation>
+        <source>OpenAI (Umriss aus der Cloud)</source>
+        <translation>OpenAI (contorno pela nuvem)</translation>
     </message>
     <message>
-        <source>Detail entfernen: Bereiche, die weg sollen</source>
-        <translation>Remover detalhe: áreas que devem sair</translation>
+        <source>Ein Freistellmodell sucht das Motiv auf diesem Rechner; kein Bild verlässt den Rechner.</source>
+        <translation>Um modelo de recorte procura o motivo neste computador; nenhuma imagem sai do computador.</translation>
+    </message>
+    <message>
+        <source>Schickt das Bild an OpenAI (gpt-image-1.5); übernommen wird nur der Umriss, die Farben bleiben die des Originals.</source>
+        <translation>Envia a imagem à OpenAI (gpt-image-1.5); só o contorno é aproveitado, as cores continuam as do original.</translation>
+    </message>
+    <message>
+        <source>Mit KI freistellen</source>
+        <translation>Recortar com IA</translation>
+    </message>
+    <message>
+        <source>Die KI sucht das Motiv und legt Kantenband und Füllung an; danach bei Bedarf von Hand nachbessern</source>
+        <translation>A IA procura o motivo e cria a faixa da borda e o preenchimento; depois, se necessário, corrija à mão</translation>
+    </message>
+    <message>
+        <source>Sonst unten von Hand markieren.</source>
+        <translation>Ou então marque à mão abaixo.</translation>
+    </message>
+    <message>
+        <source>Motiv gefunden; bei Bedarf unten nachbessern.</source>
+        <translation>Motivo encontrado; se necessário, corrija abaixo.</translation>
+    </message>
+    <message>
+        <source>2. Von Hand markieren oder nachbessern</source>
+        <translation>2. Marcar ou corrigir à mão</translation>
     </message>
     <message>
         <source>Hilfsmitteloptionen</source>
@@ -3620,12 +4583,76 @@ Clique esquerdo: preenchimento, clique direito: contorno</translation>
         <translation> px</translation>
     </message>
     <message>
+        <source>Kantenbreite:</source>
+        <translation>Largura da borda:</translation>
+    </message>
+    <message>
+        <source>Kantenbreite</source>
+        <translation>Largura da borda</translation>
+    </message>
+    <message>
+        <source>So breit wird das grüne Band um das gefundene Motiv: darin sucht TANGENTA die genaue Kante. Breiter für Haare und unscharfe Ränder. Gleich wie die Spitzengrösse unten.</source>
+        <translation>Largura da faixa verde em torno do motivo encontrado: dentro dela o TANGENTA procura a borda exata. Mais larga para cabelos e bordas desfocadas. Igual ao tamanho da ponta abaixo.</translation>
+    </message>
+    <message>
+        <source>Die KI hat das Motiv gefunden.</source>
+        <translation>A IA encontrou o motivo.</translation>
+    </message>
+    <message>
+        <source>TANGENTA berechnet die Kanten …</source>
+        <translation>O TANGENTA está calculando as bordas …</translation>
+    </message>
+    <message>
+        <source>Fertig.</source>
+        <translation>Concluído.</translation>
+    </message>
+    <message>
+        <source>Die KI hat die Kante grün markiert und das Motiv gefüllt. Prüfen Sie die Kanten mit verschiedenen Hintergründen und hineingezoomt. Wo etwas fehlt oder zu viel stehen blieb: mit dem Marker die Kante nachziehen oder mit dem Radierer korrigieren, dann wieder «Vorschau».</source>
+        <translation>A IA marcou a borda em verde e preencheu o motivo. Verifique as bordas com fundos diferentes e com zoom. Onde faltar algo ou sobrar demais: refaça a borda com o marcador ou corrija com a borracha e depois clique de novo em «Visualização».</translation>
+    </message>
+    <message>
+        <source>Rand zeichnen: Band über die Kante des Objekts ziehen</source>
+        <translation>Desenhar borda: arrastar uma faixa sobre a borda do objeto</translation>
+    </message>
+    <message>
+        <source>Radierer: gezeichneten Rand (und Füllung) wieder wegradieren</source>
+        <translation>Borracha: apagar a borda desenhada (e o preenchimento)</translation>
+    </message>
+    <message>
+        <source>Füller: innerhalb des Rands klicken</source>
+        <translation>Preenchimento: clicar dentro da borda</translation>
+    </message>
+    <message>
+        <source>Rand zeichnen</source>
+        <translation>Desenhar borda</translation>
+    </message>
+    <message>
+        <source>Radierer</source>
+        <translation>Borracha</translation>
+    </message>
+    <message>
+        <source>Füller</source>
+        <translation>Preenchimento</translation>
+    </message>
+    <message>
         <source>Spitzengrösse:</source>
         <translation>Tamanho da ponta:</translation>
     </message>
     <message>
+        <source>Ansicht</source>
+        <translation>Exibição</translation>
+    </message>
+    <message>
+        <source>Zeichnen</source>
+        <translation>Desenhar</translation>
+    </message>
+    <message>
         <source>Vorschau</source>
         <translation>Visualização</translation>
+    </message>
+    <message>
+        <source>Kanten berechnen und das freigestellte Ergebnis zeigen</source>
+        <translation>Calcular as bordas e mostrar o resultado recortado</translation>
     </message>
     <message>
         <source>Markierung anzeigen</source>
@@ -3716,8 +4743,32 @@ Clique esquerdo: preenchimento, clique direito: contorno</translation>
         <translation>Clique ao lado da marcação, não sobre ela.</translation>
     </message>
     <message>
-        <source>Fast das ganze Bild ist gefüllt: Die Markierung ist vermutlich nicht geschlossen. Rückgängig machen, die Lücke mit dem Marker schliessen und erneut füllen.</source>
-        <translation>Quase a imagem inteira foi preenchida: provavelmente a marcação não está fechada. Desfaça, feche a lacuna com o marcador e preencha novamente.</translation>
+        <source>Fast das ganze Bild ist gefüllt: Die Markierung ist vermutlich nicht geschlossen. Die Lücke mit dem Marker schliessen und noch einmal innen klicken, das ersetzt diese Füllung.</source>
+        <translation>Quase a imagem inteira está preenchida: a marcação provavelmente não está fechada. Feche a lacuna com o marcador e clique de novo dentro; isso substitui este preenchimento.</translation>
+    </message>
+    <message>
+        <source>Gefüllt. Mit «Vorschau» die Kanten berechnen und das Ergebnis ansehen.</source>
+        <translation>Preenchido. Com «Visualização» calcule as bordas e veja o resultado.</translation>
+    </message>
+    <message>
+        <source>Senden</source>
+        <translation>Enviar</translation>
+    </message>
+    <message>
+        <source>KI sucht das Motiv</source>
+        <translation>A IA procura o motivo</translation>
+    </message>
+    <message>
+        <source>Kanten berechnen</source>
+        <translation>Calcular bordas</translation>
+    </message>
+    <message>
+        <source>Weg: OpenAI (das Bild wird hochgeladen)</source>
+        <translation>Via: OpenAI (a imagem é enviada)</translation>
+    </message>
+    <message>
+        <source>Weg: KI auf diesem Rechner (kein Bild verlässt ihn)</source>
+        <translation>Via: IA neste computador (nenhuma imagem sai dele)</translation>
     </message>
     <message>
         <source>Ziehen Sie mit dem Marker eine geschlossene Linie über die Kante des Objekts: halb auf dem Objekt, halb auf dem Hintergrund. Bei Haaren und Fell breiter malen, sodass alle feinen Strähnen im grünen Band liegen. Der Bildrand schliesst die Linie ab.</source>
@@ -3754,6 +4805,14 @@ Clique esquerdo: preenchimento, clique direito: contorno</translation>
     <message>
         <source>KI-Modell schätzt das Objekt …</source>
         <translation>O modelo de IA está estimando o objeto …</translation>
+    </message>
+    <message>
+        <source>Die Kanten liessen sich nicht berechnen.</source>
+        <translation>Não foi possível calcular as bordas.</translation>
+    </message>
+    <message>
+        <source>Kanten berechnet, Vorschau bereit.</source>
+        <translation>Bordas calculadas, visualização pronta.</translation>
     </message>
 </context>
 <context>
@@ -4037,6 +5096,82 @@ Clique esquerdo: preenchimento, clique direito: contorno</translation>
         <translation>Renomear</translation>
     </message>
     <message>
+        <source>Verknüpfte Effekte</source>
+        <translation>Efeitos ligados</translation>
+    </message>
+    <message>
+        <source>Effekt klonen (verknüpft)</source>
+        <translation>Clonar efeito (ligado)</translation>
+    </message>
+    <message>
+        <source>Effektverknüpfung lösen</source>
+        <translation>Desligar efeitos</translation>
+    </message>
+    <message>
+        <source>Kachel-Klone</source>
+        <translation>Clones em mosaico</translation>
+    </message>
+    <message>
+        <source>Neue Ebene</source>
+        <translation>Nova camada</translation>
+    </message>
+    <message>
+        <source>Ebene löschen</source>
+        <translation>Excluir camada</translation>
+    </message>
+    <message>
+        <source>Ebene einblenden</source>
+        <translation>Mostrar camada</translation>
+    </message>
+    <message>
+        <source>Ebene ausblenden</source>
+        <translation>Ocultar camada</translation>
+    </message>
+    <message>
+        <source>Ebene sperren</source>
+        <translation>Bloquear camada</translation>
+    </message>
+    <message>
+        <source>Ebene entsperren</source>
+        <translation>Desbloquear camada</translation>
+    </message>
+    <message>
+        <source>Ebene drucken</source>
+        <translation>Imprimir camada</translation>
+    </message>
+    <message>
+        <source>Ebene nicht drucken</source>
+        <translation>Não imprimir camada</translation>
+    </message>
+    <message>
+        <source>Ebene verschieben</source>
+        <translation>Mover camada</translation>
+    </message>
+    <message>
+        <source>Auf Ebene verschieben</source>
+        <translation>Mover para a camada</translation>
+    </message>
+    <message>
+        <source>Seitenzahlen</source>
+        <translation>Números de página</translation>
+    </message>
+    <message>
+        <source>Seitenzahl einfügen</source>
+        <translation>Inserir número de página</translation>
+    </message>
+    <message>
+        <source>Pfadeffekt</source>
+        <translation>Efeito de traçado</translation>
+    </message>
+    <message>
+        <source>Pfadeffekt hinzufügen</source>
+        <translation>Adicionar efeito de traçado</translation>
+    </message>
+    <message>
+        <source>Inhalt ersetzen</source>
+        <translation>Substituir conteúdo</translation>
+    </message>
+    <message>
         <source>Eigenschaften kopieren</source>
         <translation>Copiar propriedades</translation>
     </message>
@@ -4093,6 +5228,10 @@ Clique esquerdo: preenchimento, clique direito: contorno</translation>
         <translation>Desfoque</translation>
     </message>
     <message>
+        <source>Verknüpfte Tabelle aktualisieren</source>
+        <translation>Atualizar tabela vinculada</translation>
+    </message>
+    <message>
         <source>Bitmap vektorisieren</source>
         <translation>Traçar bitmap</translation>
     </message>
@@ -4107,6 +5246,38 @@ Clique esquerdo: preenchimento, clique direito: contorno</translation>
     <message>
         <source>Verknüpfung aufheben</source>
         <translation>Desvincular</translation>
+    </message>
+    <message>
+        <source>Spalten</source>
+        <translation>Colunas</translation>
+    </message>
+    <message>
+        <source>Textumfluss</source>
+        <translation>Contorno de texto</translation>
+    </message>
+    <message>
+        <source>Stil festlegen</source>
+        <translation>Definir estilo</translation>
+    </message>
+    <message>
+        <source>Farbstil ändern</source>
+        <translation>Alterar estilo de cor</translation>
+    </message>
+    <message>
+        <source>Farbstil anlegen</source>
+        <translation>Criar estilo de cor</translation>
+    </message>
+    <message>
+        <source>Stil zuweisen</source>
+        <translation>Aplicar estilo</translation>
+    </message>
+    <message>
+        <source>Stil umbenennen</source>
+        <translation>Renomear estilo</translation>
+    </message>
+    <message>
+        <source>Stil löschen</source>
+        <translation>Excluir estilo</translation>
     </message>
     <message>
         <source>Ausrichtung</source>
@@ -4259,6 +5430,70 @@ Clique esquerdo: preenchimento, clique direito: contorno</translation>
     <message>
         <source>Vom Pfad lösen</source>
         <translation>Separar do caminho</translation>
+    </message>
+    <message>
+        <source>In 3D umwandeln</source>
+        <translation>Converter em 3D</translation>
+    </message>
+    <message>
+        <source>3D-Objekt</source>
+        <translation>Objeto 3D</translation>
+    </message>
+    <message>
+        <source>3D aufheben</source>
+        <translation>Desfazer 3D</translation>
+    </message>
+    <message>
+        <source>Kugel</source>
+        <translation>Esfera</translation>
+    </message>
+    <message>
+        <source>Würfel</source>
+        <translation>Cubo</translation>
+    </message>
+    <message>
+        <source>Zylinder</source>
+        <translation>Cilindro</translation>
+    </message>
+    <message>
+        <source>Kegel</source>
+        <translation>Cone</translation>
+    </message>
+    <message>
+        <source>Torus</source>
+        <translation>Toro</translation>
+    </message>
+    <message>
+        <source>Kapsel</source>
+        <translation>Cápsula</translation>
+    </message>
+    <message>
+        <source>Grundkörper einfügen</source>
+        <translation>Inserir sólido básico</translation>
+    </message>
+    <message>
+        <source>Flamme einfügen</source>
+        <translation>Inserir chama</translation>
+    </message>
+    <message>
+        <source>Flamme</source>
+        <translation>Chama</translation>
+    </message>
+    <message>
+        <source>Flammen</source>
+        <translation>Chamas</translation>
+    </message>
+    <message>
+        <source>Flammen aus dem Körper</source>
+        <translation>Chamas a partir do corpo</translation>
+    </message>
+    <message>
+        <source>3D-Modell importieren</source>
+        <translation>Importar modelo 3D</translation>
+    </message>
+    <message>
+        <source>3D ändern</source>
+        <translation>Alterar 3D</translation>
     </message>
 </context>
 <context>
@@ -4428,6 +5663,36 @@ Clique esquerdo: preenchimento, clique direito: contorno</translation>
     <message>
         <source>Bereich: %1 x %2 mm</source>
         <translation>Área: %1 x %2 mm</translation>
+    </message>
+</context>
+<context>
+    <name>vek::ExternalMcp</name>
+    <message>
+        <source>Port %1 ist belegt (läuft TANGENTA schon?).</source>
+        <translation>A porta %1 está ocupada (o TANGENTA já está em execução?).</translation>
+    </message>
+    <message>
+        <source>Der Ordner %1 lässt sich nicht anlegen.</source>
+        <translation>Não é possível criar a pasta %1.</translation>
+    </message>
+    <message>
+        <source>%1 lässt sich nicht schreiben.</source>
+        <translation>Não é possível escrever %1.</translation>
+    </message>
+</context>
+<context>
+    <name>vek::FontBox</name>
+    <message>
+        <source>Schriftliste</source>
+        <translation>Lista de fontes</translation>
+    </message>
+    <message>
+        <source>Zuletzt verwendete Schriften</source>
+        <translation>Fontes usadas recentemente</translation>
+    </message>
+    <message>
+        <source>Alle Schriften</source>
+        <translation>Todas as fontes</translation>
     </message>
 </context>
 <context>
@@ -4653,6 +5918,41 @@ clique duplo adiciona uma, Del a exclui</translation>
     </message>
 </context>
 <context>
+    <name>vek::HelpWindow</name>
+    <message>
+        <source>TANGENTA-Hilfe</source>
+        <translation>Ajuda do TANGENTA</translation>
+    </message>
+    <message>
+        <source>Suchen …</source>
+        <translation>Pesquisar …</translation>
+    </message>
+    <message>
+        <source>Zurück</source>
+        <translation>Voltar</translation>
+    </message>
+    <message>
+        <source>Vorwärts</source>
+        <translation>Avançar</translation>
+    </message>
+    <message>
+        <source>Startseite</source>
+        <translation>Início</translation>
+    </message>
+    <message>
+        <source>Zur Übersicht der Hilfe</source>
+        <translation>Para a visão geral da ajuda</translation>
+    </message>
+    <message>
+        <source>TANGENTA-Hilfe – %1</source>
+        <translation>Ajuda do TANGENTA – %1</translation>
+    </message>
+    <message>
+        <source>Nichts gefunden</source>
+        <translation>Nada encontrado</translation>
+    </message>
+</context>
+<context>
     <name>vek::ImageAdjustDialog</name>
     <message>
         <source>Bildanpassungseditor</source>
@@ -4702,12 +6002,44 @@ clique duplo adiciona uma, Del a exclui</translation>
 <context>
     <name>vek::ImagePreviewDialog</name>
     <message>
+        <source>Mausrad: zoomen · Ziehen: verschieben · Doppelklick: ganzes Bild</source>
+        <translation>Roda do mouse: zoom · Arrastar: mover · Clique duplo: imagem inteira</translation>
+    </message>
+    <message>
+        <source>Vorher</source>
+        <translation>Antes</translation>
+    </message>
+    <message>
+        <source>Nachher</source>
+        <translation>Depois</translation>
+    </message>
+    <message>
+        <source>Vorschau</source>
+        <translation>Visualização</translation>
+    </message>
+    <message>
         <source>Nur Ergebnis</source>
         <translation>Somente resultado</translation>
     </message>
     <message>
         <source>Vorher/Nachher</source>
         <translation>Antes/depois</translation>
+    </message>
+    <message>
+        <source>Verkleinern</source>
+        <translation>Reduzir</translation>
+    </message>
+    <message>
+        <source>Vergrössern</source>
+        <translation>Ampliar</translation>
+    </message>
+    <message>
+        <source>Ganzes Bild</source>
+        <translation>Imagem inteira</translation>
+    </message>
+    <message>
+        <source>Ganzes Bild zeigen</source>
+        <translation>Mostrar a imagem inteira</translation>
     </message>
     <message>
         <source>Abbrechen</source>
@@ -4995,6 +6327,22 @@ clique duplo adiciona uma, Del a exclui</translation>
         <translation>Páginas:</translation>
     </message>
     <message>
+        <source>Originalgrösse (100 %)</source>
+        <translation>Tamanho original (100 %)</translation>
+    </message>
+    <message>
+        <source>Auf das Papier einpassen</source>
+        <translation>Ajustar ao papel</translation>
+    </message>
+    <message>
+        <source> %</source>
+        <translation> %</translation>
+    </message>
+    <message>
+        <source>Grösse:</source>
+        <translation>Tamanho:</translation>
+    </message>
+    <message>
         <source>an der kurzen Kante</source>
         <translation>na borda curta</translation>
     </message>
@@ -5079,6 +6427,34 @@ clique duplo adiciona uma, Del a exclui</translation>
         <translation>Fechar</translation>
     </message>
     <message>
+        <source>Zurück</source>
+        <translation>Voltar</translation>
+    </message>
+    <message>
+        <source>Weiter</source>
+        <translation>Avançar</translation>
+    </message>
+    <message>
+        <source>Vorherige Bogenseite (Bild auf)</source>
+        <translation>Lado da folha anterior (Page Up)</translation>
+    </message>
+    <message>
+        <source>Nächste Bogenseite (Bild ab)</source>
+        <translation>Próximo lado da folha (Page Down)</translation>
+    </message>
+    <message>
+        <source>Auf %1 (%2 x %3 mm): %4 %</source>
+        <translation>Para %1 (%2 x %3 mm): %4 %</translation>
+    </message>
+    <message>
+        <source>Seiten auf %1 % verkleinern, damit sie passen</source>
+        <translation>Reduzir as páginas para %1 % para caberem</translation>
+    </message>
+    <message>
+        <source>Seiten auf %1 % verkleinern, damit Rand und Marken Platz haben</source>
+        <translation>Reduzir as páginas para %1 % para deixar espaço para margem e marcas</translation>
+    </message>
+    <message>
         <source>Vorderseite</source>
         <translation>Frente</translation>
     </message>
@@ -5091,12 +6467,20 @@ clique duplo adiciona uma, Del a exclui</translation>
         <translation>.&lt;br&gt;Depois de imprimir, encaixe as folhas umas dentro das outras nesta ordem, dobre-as ao meio e grampeie.</translation>
     </message>
     <message>
+        <source>Seiten verkleinert oder vergrössert ausschiessen, z.B. A4-Seiten auf A5</source>
+        <translation>Impor as páginas reduzidas ou ampliadas, p. ex. páginas A4 para A5</translation>
+    </message>
+    <message>
         <source>.&lt;br&gt;Jeden Bogen zuerst quer (Köpfe aufeinander), dann längs falzen; Falzbogen ineinanderstecken, heften und an Kopf und Vorderkante beschneiden.</source>
         <translation>.&lt;br&gt;Dobre cada folha primeiro no sentido transversal (cabeças juntas), depois no longitudinal; encaixe os cadernos uns dentro dos outros, grampeie e refile na cabeça e na borda frontal.</translation>
     </message>
     <message>
         <source>.&lt;br&gt;Jeden Bogen zuerst quer, dann längs falzen; Falzbogen der Reihe nach stapeln, binden und beschneiden.</source>
         <translation>.&lt;br&gt;Dobre cada folha primeiro no sentido transversal, depois no longitudinal; empilhe os cadernos em ordem, encaderne e refile.</translation>
+    </message>
+    <message>
+        <source>Bogen %1 von %2, %3</source>
+        <translation>Folha %1 de %2, %3</translation>
     </message>
     <message>
         <source>Bogen %1 von %2</source>
@@ -5427,16 +6811,58 @@ clique duplo adiciona uma, Del a exclui</translation>
         <translation>&amp;Desfazer</translation>
     </message>
     <message>
-        <source>&amp;Wiederholen</source>
-        <translation>Re&amp;fazer</translation>
-    </message>
-    <message>
         <source>&amp;Ausschneiden</source>
         <translation>&amp;Recortar</translation>
     </message>
     <message>
         <source>S&amp;chliessen</source>
         <translation>&amp;Fechar</translation>
+    </message>
+    <message>
+        <source>Fortschritt</source>
+        <translation>Progresso</translation>
+    </message>
+    <message>
+        <source>Waagrecht rollen</source>
+        <translation>Rolar horizontalmente</translation>
+    </message>
+    <message>
+        <source>Senkrecht rollen</source>
+        <translation>Rolar verticalmente</translation>
+    </message>
+    <message>
+        <source>Für Ausgabe &amp;sammeln …</source>
+        <translation>Reunir para &amp;saída …</translation>
+    </message>
+    <message>
+        <source>Für Ausgabe sammeln: Zielordner</source>
+        <translation>Reunir para saída: pasta de destino</translation>
+    </message>
+    <message>
+        <source> – Ausgabe</source>
+        <translation> – Saída</translation>
+    </message>
+    <message>
+        <source>Für Ausgabe sammeln</source>
+        <translation>Reunir para saída</translation>
+    </message>
+    <message>
+        <source>Gesammelt in %1:
+%2 Schriften, %3 Bilder, PDF und Bericht.</source>
+        <translation>Reunido em %1:
+%2 fontes, %3 imagens, PDF e relatório.</translation>
+    </message>
+    <message>
+        <source>Ohne Schriftdatei: %1</source>
+        <translation>Sem ficheiro de fonte: %1</translation>
+    </message>
+    <message>
+        <source>Geringe Auflösung: %1</source>
+        <translation>Resolução baixa: %1</translation>
+    </message>
+    <message>
+        <source>Seriend&amp;ruck …</source>
+        <translation>&amp;Impressão em série …</translation>
     </message>
     <message>
         <source>A&amp;lle schliessen</source>
@@ -5477,6 +6903,26 @@ clique duplo adiciona uma, Del a exclui</translation>
     <message>
         <source>&amp;Datei</source>
         <translation>&amp;Arquivo</translation>
+    </message>
+    <message>
+        <source>&amp;Zuletzt geöffnete</source>
+        <translation>Abertos &amp;recentemente</translation>
+    </message>
+    <message>
+        <source>Zuletzt geöffnete</source>
+        <translation>Abertos recentemente</translation>
+    </message>
+    <message>
+        <source>%1 gibt es nicht mehr.</source>
+        <translation>%1 já não existe.</translation>
+    </message>
+    <message>
+        <source>(noch keine)</source>
+        <translation>(ainda nenhum)</translation>
+    </message>
+    <message>
+        <source>Liste &amp;leeren</source>
+        <translation>&amp;Limpar lista</translation>
     </message>
     <message>
         <source>&amp;Bearbeiten</source>
@@ -5523,8 +6969,24 @@ clique duplo adiciona uma, Del a exclui</translation>
         <translation>Inserir código &amp;QR …</translation>
     </message>
     <message>
+        <source>&amp;Strichcode einfügen</source>
+        <translation>Inserir código de &amp;barras</translation>
+    </message>
+    <message>
+        <source>Strichcode einfügen</source>
+        <translation>Inserir código de barras</translation>
+    </message>
+    <message>
         <source>&amp;Klonen</source>
         <translation>Cl&amp;onar</translation>
+    </message>
+    <message>
+        <source>Kachel-Klo&amp;ne …</source>
+        <translation>Clones em &amp;mosaico …</translation>
+    </message>
+    <message>
+        <source>Genau ein Objekt auswählen</source>
+        <translation>Selecione exatamente um objeto</translation>
     </message>
     <message>
         <source>&amp;Eigenschaften kopieren von …</source>
@@ -5761,6 +7223,26 @@ O TANGENTA processa imagens internamente com 16 bits por canal (dados brutos de 
     <message>
         <source>Seitenausrichtung &amp;wechseln</source>
         <translation>Alternar &amp;orientação da página</translation>
+    </message>
+    <message>
+        <source>Seiten&amp;zahl einfügen</source>
+        <translation>Inserir &amp;número de página</translation>
+    </message>
+    <message>
+        <source>Auf &amp;allen Seiten</source>
+        <translation>Em &amp;todas as páginas</translation>
+    </message>
+    <message>
+        <source>Auf der aktiven &amp;Ebene</source>
+        <translation>Na &amp;camada ativa</translation>
+    </message>
+    <message>
+        <source>Seitenzahl als &amp;Feld im Text</source>
+        <translation>Número de página como &amp;campo de texto</translation>
+    </message>
+    <message>
+        <source>Seiten&amp;anzahl als Feld im Text</source>
+        <translation>&amp;Total de páginas como campo de texto</translation>
     </message>
     <message>
         <source>An&amp;ordnen</source>
@@ -6289,6 +7771,10 @@ O TANGENTA processa imagens internamente com 16 bits por canal (dados brutos de 
     <message>
         <source>Färbung:</source>
         <translation>Coloração:</translation>
+    </message>
+    <message>
+        <source>Auflösung (detailliert – locker):</source>
+        <translation>Resolução (detalhado – solto):</translation>
     </message>
     <message>
         <source>Wasserfarben</source>
@@ -7192,10 +8678,6 @@ O TANGENTA processa imagens internamente com 16 bits por canal (dados brutos de 
         <translation>&amp;Desfazer: %1</translation>
     </message>
     <message>
-        <source>&amp;Wiederholen: %1</source>
-        <translation>Re&amp;fazer: %1</translation>
-    </message>
-    <message>
         <source>Arbeitsbereich/SuperTrace</source>
         <translation>Área de trabalho/SuperTrace</translation>
     </message>
@@ -7396,12 +8878,84 @@ O TANGENTA processa imagens internamente com 16 bits por canal (dados brutos de 
         <translation>Pesquisa de imagens</translation>
     </message>
     <message>
+        <source>&amp;Verknüpft mit …</source>
+        <translation>&amp;Ligado a …</translation>
+    </message>
+    <message>
+        <source>Objekt anklicken, dessen Effekte übernommen und künftig nachgeführt werden</source>
+        <translation>Clique no objeto cujos efeitos são copiados e acompanhados daqui em diante</translation>
+    </message>
+    <message>
+        <source>Verknüpfung &amp;lösen</source>
+        <translation>&amp;Desligar</translation>
+    </message>
+    <message>
+        <source>&amp;Mittellinienvektorisierung …</source>
+        <translation>Vetorização por &amp;linha central …</translation>
+    </message>
+    <message>
+        <source>&amp;Tutorial-Videos (YouTube)</source>
+        <translation>Vídeos &amp;tutoriais (YouTube)</translation>
+    </message>
+    <message>
+        <source>LiveSketch</source>
+        <translation>LiveSketch</translation>
+    </message>
+    <message>
+        <source>Stile</source>
+        <translation>Estilos</translation>
+    </message>
+    <message>
+        <source>Pfadeffekte</source>
+        <translation>Efeitos de traçado</translation>
+    </message>
+    <message>
+        <source>MCP-Schnittstelle: %1</source>
+        <translation>Interface MCP: %1</translation>
+    </message>
+    <message>
+        <source>Mittellinienvektorisierung</source>
+        <translation>Vetorização por linha central</translation>
+    </message>
+    <message>
+        <source>Schwelle (0 = automatisch):</source>
+        <translation>Limiar (0 = automático):</translation>
+    </message>
+    <message>
+        <source>Kürzeste Linie (Pixel):</source>
+        <translation>Linha mais curta (píxeis):</translation>
+    </message>
+    <message>
+        <source>Glätten:</source>
+        <translation>Suavização:</translation>
+    </message>
+    <message>
+        <source>Gleiche Breite (1/0):</source>
+        <translation>Mesma largura (1/0):</translation>
+    </message>
+    <message>
+        <source>Keine Linien gefunden</source>
+        <translation>Nenhuma linha encontrada</translation>
+    </message>
+    <message>
         <source>Das heruntergeladene Bild lässt sich nicht lesen.</source>
         <translation>Não é possível ler a imagem baixada.</translation>
     </message>
     <message>
-        <source>Alle unterstützten Formate (%1 %2);;Vektorgrafik (%2);;Bilder (%1)</source>
-        <translation>Todos os formatos suportados (%1 %2);;Gráficos vetoriais (%2);;Imagens (%1)</translation>
+        <source>Alle unterstützten Formate (%1 %2 %3 %4);;Vektorgrafik (%2);;Bilder (%1);;3D-Modelle (%3);;Tabellen: CSV, Excel, Calc (%4)</source>
+        <translation>Todos os formatos suportados (%1 %2 %3 %4);;Gráficos vetoriais (%2);;Imagens (%1);;Modelos 3D (%3);;Tabelas: CSV, Excel, Calc (%4)</translation>
+    </message>
+    <message>
+        <source>Tabelle importieren</source>
+        <translation>Importar tabela</translation>
+    </message>
+    <message>
+        <source>%1 enthält keine Daten.</source>
+        <translation>%1 não contém dados.</translation>
+    </message>
+    <message>
+        <source>Verknüpfte Tabelle aktualisiert: %1</source>
+        <translation>Tabela vinculada atualizada: %1</translation>
     </message>
     <message>
         <source>%1 ist kein lesbares Bild.</source>
@@ -7440,16 +8994,8 @@ O TANGENTA processa imagens internamente com 16 bits por canal (dados brutos de 
         <translation>Máscara de cor do bitmap</translation>
     </message>
     <message>
-        <source>Farbe ausblenden</source>
-        <translation>Ocultar cor</translation>
-    </message>
-    <message>
         <source>Farbe ausblenden:</source>
         <translation>Ocultar cor:</translation>
-    </message>
-    <message>
-        <source>Toleranz:</source>
-        <translation>Tolerância:</translation>
     </message>
     <message>
         <source>&amp;Modus</source>
@@ -7797,14 +9343,6 @@ O TANGENTA processa imagens internamente com 16 bits por canal (dados brutos de 
         <translation>Otimizar imagem com IA</translation>
     </message>
     <message>
-        <source>Bild &amp;freistellen …</source>
-        <translation>&amp;Recortar imagem …</translation>
-    </message>
-    <message>
-        <source>Bild freistellen</source>
-        <translation>Recortar imagem</translation>
-    </message>
-    <message>
         <source>Freistellungs-&amp;Assistent …</source>
         <translation>&amp;Assistente de recorte …</translation>
     </message>
@@ -7829,8 +9367,16 @@ O TANGENTA processa imagens internamente com 16 bits por canal (dados brutos de 
         <translation>Aj&amp;uda</translation>
     </message>
     <message>
+        <source>&amp;Hilfe-Inhalt</source>
+        <translation>Conteúdo da a&amp;juda</translation>
+    </message>
+    <message>
         <source>TANGENTA im &amp;Web (tangenta.ch)</source>
         <translation>TANGENTA na &amp;Web (tangenta.ch)</translation>
+    </message>
+    <message>
+        <source>Nach neuer &amp;Version suchen …</source>
+        <translation>Procurar nova &amp;versão …</translation>
     </message>
     <message>
         <source>Ü&amp;ber TANGENTA …</source>
@@ -7843,6 +9389,10 @@ O TANGENTA processa imagens internamente com 16 bits por canal (dados brutos de 
     <message>
         <source>Effekte</source>
         <translation>Efeitos</translation>
+    </message>
+    <message>
+        <source>Wieder&amp;herstellen: %1</source>
+        <translation>&amp;Refazer: %1</translation>
     </message>
     <message>
         <source>Freistellungs-Assistent</source>
@@ -7895,6 +9445,190 @@ O TANGENTA processa imagens internamente com 16 bits por canal (dados brutos de 
     <message>
         <source>Texteigenschaften</source>
         <translation>Propriedades do texto</translation>
+    </message>
+    <message>
+        <source>&amp;3D</source>
+        <translation>&amp;3D</translation>
+    </message>
+    <message>
+        <source>In &amp;3D umwandeln</source>
+        <translation>Converter em &amp;3D</translation>
+    </message>
+    <message>
+        <source>&amp;Einzeln in 3D umwandeln</source>
+        <translation>Converter em 3D &amp;individualmente</translation>
+    </message>
+    <message>
+        <source>3D &amp;aufheben</source>
+        <translation>&amp;Desfazer 3D</translation>
+    </message>
+    <message>
+        <source>&amp;Grundkörper einfügen</source>
+        <translation>Inserir sólido &amp;básico</translation>
+    </message>
+    <message>
+        <source>&amp;Kugel</source>
+        <translation>&amp;Esfera</translation>
+    </message>
+    <message>
+        <source>&amp;Würfel</source>
+        <translation>&amp;Cubo</translation>
+    </message>
+    <message>
+        <source>&amp;Zylinder</source>
+        <translation>C&amp;ilindro</translation>
+    </message>
+    <message>
+        <source>K&amp;egel</source>
+        <translation>C&amp;one</translation>
+    </message>
+    <message>
+        <source>&amp;Torus</source>
+        <translation>&amp;Toro</translation>
+    </message>
+    <message>
+        <source>Ka&amp;psel</source>
+        <translation>Cá&amp;psula</translation>
+    </message>
+    <message>
+        <source>3D-&amp;Modell importieren (OBJ, STL) …</source>
+        <translation>Importar &amp;modelo 3D (OBJ, STL) …</translation>
+    </message>
+    <message>
+        <source>&amp;Flamme einfügen</source>
+        <translation>Inserir &amp;chama</translation>
+    </message>
+    <message>
+        <source>Flammen aus dem &amp;Körper</source>
+        <translation>Chamas a partir do &amp;corpo</translation>
+    </message>
+    <message>
+        <source>3D &amp;drehen</source>
+        <translation>&amp;Rodar em 3D</translation>
+    </message>
+    <message>
+        <source>Andockfenster 3&amp;D</source>
+        <translation>Painel 3&amp;D</translation>
+    </message>
+    <message>
+        <source>3D drehen</source>
+        <translation>Rodar em 3D</translation>
+    </message>
+    <message>
+        <source>3D</source>
+        <translation>3D</translation>
+    </message>
+    <message>
+        <source>Effekt wird berechnet: %1 …</source>
+        <translation>Calculando efeito: %1 …</translation>
+    </message>
+    <message>
+        <source>Automatische Sicherung …</source>
+        <translation>Cópia de segurança automática …</translation>
+    </message>
+    <message>
+        <source>Datei wird gespeichert …</source>
+        <translation>Salvando arquivo …</translation>
+    </message>
+    <message>
+        <source>Seiten importieren</source>
+        <translation>Importar páginas</translation>
+    </message>
+    <message>
+        <source>%1 hat %2 Seiten. Welche sollen importiert werden?</source>
+        <translation>%1 tem %2 páginas. Quais devem ser importadas?</translation>
+    </message>
+    <message>
+        <source>Alle Seiten</source>
+        <translation>Todas as páginas</translation>
+    </message>
+    <message>
+        <source>Nur Seite:</source>
+        <translation>Somente a página:</translation>
+    </message>
+    <message>
+        <source>Seiten von:</source>
+        <translation>Páginas de:</translation>
+    </message>
+    <message>
+        <source>bis</source>
+        <translation>até</translation>
+    </message>
+    <message>
+        <source>Eine Seite kommt auf die aktuelle Seite. Mehrere werden als neue Seiten nach der aktuellen eingefügt; die folgenden Seiten rücken nach hinten, bestehende bleiben unverändert.</source>
+        <translation>Uma página vai para a página atual. Várias são inseridas como novas páginas após a atual; as páginas seguintes passam para trás, as existentes permanecem inalteradas.</translation>
+    </message>
+    <message>
+        <source>%1 als Tabelle einfügen.</source>
+        <translation>Inserir %1 como tabela.</translation>
+    </message>
+    <message>
+        <source>Tabellenblatt:</source>
+        <translation>Planilha:</translation>
+    </message>
+    <message>
+        <source>&amp;Importieren: eine Kopie der Daten, unabhängig von der Datei</source>
+        <translation>&amp;Importar: uma cópia dos dados, independente do arquivo</translation>
+    </message>
+    <message>
+        <source>&amp;Verknüpfen: ändert sich die Datei, übernimmt TANGENTA die Änderungen automatisch</source>
+        <translation>&amp;Vincular: se o arquivo mudar, o TANGENTA aplica as alterações automaticamente</translation>
+    </message>
+    <message>
+        <source>Sichtbarer Ausschnitt</source>
+        <translation>Seção visível</translation>
+    </message>
+    <message>
+        <source>Abbrechen</source>
+        <translation>Cancelar</translation>
+    </message>
+    <message>
+        <source>%1 lässt sich nicht als 3D-Modell lesen: %2</source>
+        <translation>Não é possível ler %1 como modelo 3D: %2</translation>
+    </message>
+    <message>
+        <source>3D-Modell importieren</source>
+        <translation>Importar modelo 3D</translation>
+    </message>
+    <message>
+        <source>3D-Modelle (*.obj *.stl);;Alle Dateien (*)</source>
+        <translation>Modelos 3D (*.obj *.stl);;Todos os ficheiros (*)</translation>
+    </message>
+    <message>
+        <source>Toleranz (%):</source>
+        <translation>Tolerância (%):</translation>
+    </message>
+    <message>
+        <source>Tabelle &amp;importieren (CSV, Excel, Calc) …</source>
+        <translation>&amp;Importar tabela (CSV, Excel, Calc) …</translation>
+    </message>
+    <message>
+        <source>Tabellen: CSV, Excel, Calc (%1)</source>
+        <translation>Tabelas: CSV, Excel, Calc (%1)</translation>
+    </message>
+    <message>
+        <source>&amp;Zahlenformat</source>
+        <translation>Formato de &amp;número</translation>
+    </message>
+    <message>
+        <source>Ausrichten und &amp;Schrift</source>
+        <translation>Alinhamento e &amp;fonte</translation>
+    </message>
+    <message>
+        <source>&amp;Rahmen</source>
+        <translation>&amp;Bordas</translation>
+    </message>
+    <message>
+        <source>&amp;Farben</source>
+        <translation>&amp;Cores</translation>
+    </message>
+    <message>
+        <source>&amp;Ausschnitt</source>
+        <translation>&amp;Seção</translation>
+    </message>
+    <message>
+        <source>Zuerst eine Tabelle wählen</source>
+        <translation>Selecione primeiro uma tabela</translation>
     </message>
     <message>
         <source>Objekt anklicken, von dem die Eigenschaften kopiert werden</source>
@@ -8071,6 +9805,10 @@ O TANGENTA processa imagens internamente com 16 bits por canal (dados brutos de 
         <translation>O TANGENTA não consegue gravar o formato .%1.</translation>
     </message>
     <message>
+        <source>Wird exportiert: %1 …</source>
+        <translation>Exportando: %1 …</translation>
+    </message>
+    <message>
         <source>%1 konnte nicht exportiert werden.
 
 %2</source>
@@ -8141,6 +9879,10 @@ O TANGENTA processa imagens internamente com 16 bits por canal (dados brutos de 
         </translation>
     </message>
     <message>
+        <source>PDF wird geschrieben: %1 …</source>
+        <translation>Gravando PDF: %1 …</translation>
+    </message>
+    <message>
         <source>Als PDF freigeben</source>
         <translation>Compartilhar como PDF</translation>
     </message>
@@ -8173,12 +9915,20 @@ O TANGENTA processa imagens internamente com 16 bits por canal (dados brutos de 
         <translation>Publicado: %1</translation>
     </message>
     <message>
+        <source>Wird gedruckt …</source>
+        <translation>Imprimindo …</translation>
+    </message>
+    <message>
         <source>Drucken</source>
         <translation>Imprimir</translation>
     </message>
     <message>
         <source>Druckvorschau</source>
         <translation>Visualizar impressão</translation>
+    </message>
+    <message>
+        <source>Datei wird geöffnet …</source>
+        <translation>Abrindo arquivo …</translation>
     </message>
     <message>
         <source>Öffnen fehlgeschlagen</source>
@@ -8239,7 +9989,7 @@ O TANGENTA processa imagens internamente com 16 bits por canal (dados brutos de 
         <translation>Tinta a óleo</translation>
     </message>
     <message>
-        <source>Gaußsche Unschärfe</source>
+        <source>Gausssche Unschärfe</source>
         <translation>Desfoque gaussiano</translation>
     </message>
     <message>
@@ -8424,6 +10174,148 @@ O TANGENTA processa imagens internamente com 16 bits por canal (dados brutos de 
     </message>
 </context>
 <context>
+    <name>vek::MaterialBrowser</name>
+    <message>
+        <source>Suchen</source>
+        <translation>Pesquisar</translation>
+    </message>
+    <message>
+        <source>Weitere HDRIs …</source>
+        <translation>Mais HDRIs …</translation>
+    </message>
+    <message>
+        <source>Weitere Materialien …</source>
+        <translation>Mais materiais …</translation>
+    </message>
+    <message>
+        <source>Weitere Fotomaterialien bzw. HDRI-Umgebungen von ambientCG und Poly Haven herunterladen</source>
+        <translation>Baixar mais materiais fotográficos ou ambientes HDRI do ambientCG e do Poly Haven</translation>
+    </message>
+    <message>
+        <source>Anwenden</source>
+        <translation>Aplicar</translation>
+    </message>
+    <message>
+        <source>Aus der Bibliothek entfernen</source>
+        <translation>Remover da biblioteca</translation>
+    </message>
+    <message>
+        <source>Quelle: %1</source>
+        <translation>Origem: %1</translation>
+    </message>
+    <message>
+        <source>Alle</source>
+        <translation>Todos</translation>
+    </message>
+    <message>
+        <source>Quelle: %1 (%2)</source>
+        <translation>Origem: %1 (%2)</translation>
+    </message>
+    <message>
+        <source>Gerechnetes Material, in jeder Grösse scharf</source>
+        <translation>Material calculado, nítido em qualquer tamanho</translation>
+    </message>
+    <message>
+        <source>Heruntergeladen</source>
+        <translation>Baixados</translation>
+    </message>
+</context>
+<context>
+    <name>vek::MaterialDownloadDialog</name>
+    <message>
+        <source>HDRI-Umgebungen herunterladen</source>
+        <translation>Baixar ambientes HDRI</translation>
+    </message>
+    <message>
+        <source>Materialien herunterladen</source>
+        <translation>Baixar materiais</translation>
+    </message>
+    <message>
+        <source>Suchwort (englisch, z. B. studio, sunset, forest)</source>
+        <translation>Palavra de pesquisa (em inglês, p. ex. studio, sunset, forest)</translation>
+    </message>
+    <message>
+        <source>Suchwort (englisch, z. B. wood, marble, metal)</source>
+        <translation>Palavra de pesquisa (em inglês, p. ex. wood, marble, metal)</translation>
+    </message>
+    <message>
+        <source>Suchen</source>
+        <translation>Pesquisar</translation>
+    </message>
+    <message>
+        <source>Quelle:</source>
+        <translation>Origem:</translation>
+    </message>
+    <message>
+        <source>Mehr laden</source>
+        <translation>Carregar mais</translation>
+    </message>
+    <message>
+        <source>Auflösung der Bilder: 1K reicht für die meisten Objekte auf der Seite, 4K für grosse Flächen im Druck</source>
+        <translation>Resolução das imagens: 1K basta para a maioria dos objetos na página, 4K para grandes áreas na impressão</translation>
+    </message>
+    <message>
+        <source>Herunterladen</source>
+        <translation>Baixar</translation>
+    </message>
+    <message>
+        <source>Schliessen</source>
+        <translation>Fechar</translation>
+    </message>
+    <message>
+        <source>Auflösung:</source>
+        <translation>Resolução:</translation>
+    </message>
+    <message>
+        <source>Quelle: &lt;a href=&quot;https://polyhaven.com&quot;&gt;Poly Haven&lt;/a&gt; (polyhaven.com). Alle Inhalte sind CC0 und dürfen frei verwendet werden; Poly Haven lebt von Spenden.</source>
+        <translation>Origem: &lt;a href=&quot;https://polyhaven.com&quot;&gt;Poly Haven&lt;/a&gt; (polyhaven.com). Todo o conteúdo é CC0 e pode ser usado livremente; o Poly Haven vive de doações.</translation>
+    </message>
+    <message>
+        <source>Quelle: &lt;a href=&quot;https://ambientcg.com&quot;&gt;ambientCG&lt;/a&gt; (ambientcg.com). Alle Inhalte sind CC0 und dürfen frei verwendet werden.</source>
+        <translation>Origem: &lt;a href=&quot;https://ambientcg.com&quot;&gt;ambientCG&lt;/a&gt; (ambientcg.com). Todo o conteúdo é CC0 e pode ser usado livremente.</translation>
+    </message>
+    <message>
+        <source>Katalog nicht erreichbar: %1</source>
+        <translation>Catálogo inacessível: %1</translation>
+    </message>
+    <message>
+        <source>Fehler: %1</source>
+        <translation>Erro: %1</translation>
+    </message>
+    <message>
+        <source>1 Eintrag heruntergeladen und in der Bibliothek abgelegt.</source>
+        <translation>1 item baixado e guardado na biblioteca.</translation>
+    </message>
+    <message>
+        <source>%1 Einträge heruntergeladen und in der Bibliothek abgelegt.</source>
+        <translation>%1 itens baixados e guardados na biblioteca.</translation>
+    </message>
+    <message>
+        <source>Lade 1 Eintrag herunter …</source>
+        <translation>Baixando 1 item …</translation>
+    </message>
+    <message>
+        <source>Lade %1 Einträge herunter …</source>
+        <translation>Baixando %1 itens …</translation>
+    </message>
+    <message>
+        <source>Katalog wird geladen …</source>
+        <translation>Carregando o catálogo …</translation>
+    </message>
+    <message>
+        <source>Bereits in der Bibliothek</source>
+        <translation>Já está na biblioteca</translation>
+    </message>
+    <message>
+        <source>%1 von %2 Einträgen angezeigt. Mehrere auswählen mit Strg oder Umschalt.</source>
+        <translation>%1 de %2 itens exibidos. Selecione vários com Ctrl ou Shift.</translation>
+    </message>
+    <message>
+        <source>Wählen Sie zuerst einen oder mehrere Einträge.</source>
+        <translation>Escolha primeiro um ou mais itens.</translation>
+    </message>
+</context>
+<context>
     <name>vek::MediaDocker</name>
     <message>
         <source>Zuletzt verwendet</source>
@@ -8542,6 +10434,800 @@ O TANGENTA processa imagens internamente com 16 bits por canal (dados brutos de 
     <message>
         <source>Lage des Knotens auf der Verlaufslinie</source>
         <translation>Posição do nó na linha do gradiente</translation>
+    </message>
+</context>
+<context>
+    <name>vek::Object3DDocker</name>
+    <message>
+        <source>In 3D umwandeln</source>
+        <translation>Converter em 3D</translation>
+    </message>
+    <message>
+        <source>Die Auswahl wird ein 3D-Objekt; jedes Objekt (eine Gruppe als Ganzes) wird ein Körper derselben Szene</source>
+        <translation>A seleção se torna um objeto 3D; cada objeto (um grupo como um todo) se torna um corpo da mesma cena</translation>
+    </message>
+    <message>
+        <source>Einzeln</source>
+        <translation>Individual</translation>
+    </message>
+    <message>
+        <source>Jedes ausgewählte Objekt wird ein eigenes 3D-Objekt</source>
+        <translation>Cada objeto selecionado se torna um objeto 3D próprio</translation>
+    </message>
+    <message>
+        <source>3D aufheben</source>
+        <translation>Desfazer 3D</translation>
+    </message>
+    <message>
+        <source>Zurück zu den Objekten, aus denen das 3D-Objekt entstanden ist</source>
+        <translation>Voltar aos objetos a partir dos quais o objeto 3D foi criado</translation>
+    </message>
+    <message>
+        <source>Körper:</source>
+        <translation>Corpo:</translation>
+    </message>
+    <message>
+        <source>Form</source>
+        <translation>Forma</translation>
+    </message>
+    <message>
+        <source>Material</source>
+        <translation>Material</translation>
+    </message>
+    <message>
+        <source>Licht</source>
+        <translation>Luz</translation>
+    </message>
+    <message>
+        <source>Szene</source>
+        <translation>Cena</translation>
+    </message>
+    <message>
+        <source>Art:</source>
+        <translation>Tipo:</translation>
+    </message>
+    <message>
+        <source>Extrudieren</source>
+        <translation>Extrudar</translation>
+    </message>
+    <message>
+        <source>Aufblasen</source>
+        <translation>Inflar</translation>
+    </message>
+    <message>
+        <source>Drehkörper</source>
+        <translation>Sólido de revolução</translation>
+    </message>
+    <message>
+        <source>Grundkörper:</source>
+        <translation>Sólido básico:</translation>
+    </message>
+    <message>
+        <source>Kugel</source>
+        <translation>Esfera</translation>
+    </message>
+    <message>
+        <source>Würfel</source>
+        <translation>Cubo</translation>
+    </message>
+    <message>
+        <source>Zylinder</source>
+        <translation>Cilindro</translation>
+    </message>
+    <message>
+        <source>Kegel</source>
+        <translation>Cone</translation>
+    </message>
+    <message>
+        <source>Torus</source>
+        <translation>Toro</translation>
+    </message>
+    <message>
+        <source>Kapsel</source>
+        <translation>Cápsula</translation>
+    </message>
+    <message>
+        <source>Tiefe:</source>
+        <translation>Profundidade:</translation>
+    </message>
+    <message>
+        <source>Wölbung reicht nach innen:</source>
+        <translation>Abaulamento para dentro:</translation>
+    </message>
+    <message>
+        <source>Vorn und hinten gewölbt</source>
+        <translation>Abaulado na frente e atrás</translation>
+    </message>
+    <message>
+        <source>Drehachse:</source>
+        <translation>Eixo de rotação:</translation>
+    </message>
+    <message>
+        <source>Breite:</source>
+        <translation>Largura:</translation>
+    </message>
+    <message>
+        <source>Höhe:</source>
+        <translation>Altura:</translation>
+    </message>
+    <message>
+        <source>Kanten runden:</source>
+        <translation>Arredondar bordas:</translation>
+    </message>
+    <message>
+        <source>Radius oben:</source>
+        <translation>Raio superior:</translation>
+    </message>
+    <message>
+        <source>Massstab:</source>
+        <translation>Escala:</translation>
+    </message>
+    <message>
+        <source>Feuer</source>
+        <translation>Fogo</translation>
+    </message>
+    <message>
+        <source>Höhe der Flammen:</source>
+        <translation>Altura das chamas:</translation>
+    </message>
+    <message>
+        <source>Breite der Quelle:</source>
+        <translation>Largura da fonte:</translation>
+    </message>
+    <message>
+        <source>Wirbel:</source>
+        <translation>Turbulência:</translation>
+    </message>
+    <message>
+        <source>Temperatur:</source>
+        <translation>Temperatura:</translation>
+    </message>
+    <message>
+        <source>Glut 1000 K, Kerze 1900 K, Holzfeuer 1400 K, Gasflamme 2200 K; heisser = heller und weisser</source>
+        <translation>Brasas 1000 K, vela 1900 K, fogueira 1400 K, chama de gás 2200 K; mais quente = mais claro e mais branco</translation>
+    </message>
+    <message>
+        <source>Helligkeit:</source>
+        <translation>Brilho:</translation>
+    </message>
+    <message>
+        <source>Rauch:</source>
+        <translation>Fumo:</translation>
+    </message>
+    <message>
+        <source>Zufallswert:</source>
+        <translation>Valor aleatório:</translation>
+    </message>
+    <message>
+        <source>Ein anderer Wert ergibt eine andere Flamme</source>
+        <translation>Outro valor dá outra chama</translation>
+    </message>
+    <message>
+        <source>Verknüpfung</source>
+        <translation>Combinação</translation>
+    </message>
+    <message>
+        <source>Mit den Körpern davor:</source>
+        <translation>Com os corpos à frente:</translation>
+    </message>
+    <message>
+        <source>Eigenständig</source>
+        <translation>Independente</translation>
+    </message>
+    <message>
+        <source>Verschmolzen</source>
+        <translation>Soldado</translation>
+    </message>
+    <message>
+        <source>Schneidet aus</source>
+        <translation>Recorta</translation>
+    </message>
+    <message>
+        <source>Schnittmenge</source>
+        <translation>Interseção</translation>
+    </message>
+    <message>
+        <source>Weicher Übergang:</source>
+        <translation>Transição suave:</translation>
+    </message>
+    <message>
+        <source>In Scheiben schneiden</source>
+        <translation>Fatiar</translation>
+    </message>
+    <message>
+        <source>Scheiben:</source>
+        <translation>Fatias:</translation>
+    </message>
+    <message>
+        <source>keine</source>
+        <translation>nenhuma</translation>
+    </message>
+    <message>
+        <source>Fuge:</source>
+        <translation>Junta:</translation>
+    </message>
+    <message>
+        <source>Drehung je Scheibe:</source>
+        <translation>Rotação por fatia:</translation>
+    </message>
+    <message>
+        <source>Farben:</source>
+        <translation>Cores:</translation>
+    </message>
+    <message>
+        <source>Alle gleich</source>
+        <translation>Todas iguais</translation>
+    </message>
+    <message>
+        <source>Regenbogen</source>
+        <translation>Arco-íris</translation>
+    </message>
+    <message>
+        <source>Nach unten dunkler</source>
+        <translation>Mais escuro para baixo</translation>
+    </message>
+    <message>
+        <source>Abschrägung</source>
+        <translation>Chanfro</translation>
+    </message>
+    <message>
+        <source>Abschrägung:</source>
+        <translation>Chanfro:</translation>
+    </message>
+    <message>
+        <source>Keine</source>
+        <translation>Nenhum</translation>
+    </message>
+    <message>
+        <source>Flach</source>
+        <translation>Plano</translation>
+    </message>
+    <message>
+        <source>Rund</source>
+        <translation>Arredondado</translation>
+    </message>
+    <message>
+        <source>Hohlkehle</source>
+        <translation>Côncavo</translation>
+    </message>
+    <message>
+        <source>Hinten gleich abschrägen</source>
+        <translation>Chanfrar a parte de trás igual</translation>
+    </message>
+    <message>
+        <source>Lage des Körpers</source>
+        <translation>Posição do corpo</translation>
+    </message>
+    <message>
+        <source>Drehung x:</source>
+        <translation>Rotação x:</translation>
+    </message>
+    <message>
+        <source>Drehung y:</source>
+        <translation>Rotação y:</translation>
+    </message>
+    <message>
+        <source>Drehung z:</source>
+        <translation>Rotação z:</translation>
+    </message>
+    <message>
+        <source>Verschiebung x:</source>
+        <translation>Deslocamento x:</translation>
+    </message>
+    <message>
+        <source>Verschiebung y:</source>
+        <translation>Deslocamento y:</translation>
+    </message>
+    <message>
+        <source>Verschiebung z:</source>
+        <translation>Deslocamento z:</translation>
+    </message>
+    <message>
+        <source>Wirft Schatten</source>
+        <translation>Projeta sombra</translation>
+    </message>
+    <message>
+        <source>Empfängt Schatten</source>
+        <translation>Recebe sombra</translation>
+    </message>
+    <message>
+        <source>Ganze Szene</source>
+        <translation>Cena inteira</translation>
+    </message>
+    <message>
+        <source>Körper werfen Schatten aufeinander</source>
+        <translation>Os corpos projetam sombra uns sobre os outros</translation>
+    </message>
+    <message>
+        <source>Mit dem Hilfsmittel „3D drehen“ dreht man Szene und Körper direkt mit der Maus.</source>
+        <translation>Com a ferramenta “Rodar em 3D”, você gira a cena e os corpos diretamente com o mouse.</translation>
+    </message>
+    <message>
+        <source>Teil:</source>
+        <translation>Parte:</translation>
+    </message>
+    <message>
+        <source>Bibliothek</source>
+        <translation>Biblioteca</translation>
+    </message>
+    <message>
+        <source>Oberfläche</source>
+        <translation>Superfície</translation>
+    </message>
+    <message>
+        <source>Farbe:</source>
+        <translation>Cor:</translation>
+    </message>
+    <message>
+        <source>Eigene Farbe für Seiten und Abschrägung</source>
+        <translation>Cor própria para as laterais e o chanfro</translation>
+    </message>
+    <message>
+        <source>Seitenfarbe:</source>
+        <translation>Cor das laterais:</translation>
+    </message>
+    <message>
+        <source>Glanzlichter:</source>
+        <translation>Realces:</translation>
+    </message>
+    <message>
+        <source>Rauheit:</source>
+        <translation>Rugosidade:</translation>
+    </message>
+    <message>
+        <source>Metall:</source>
+        <translation>Metal:</translation>
+    </message>
+    <message>
+        <source>Spiegelung:</source>
+        <translation>Reflexão:</translation>
+    </message>
+    <message>
+        <source>Durchsichtigkeit (Glas):</source>
+        <translation>Transparência (vidro):</translation>
+    </message>
+    <message>
+        <source>Brechzahl:</source>
+        <translation>Índice de refração:</translation>
+    </message>
+    <message>
+        <source>Durchscheinen:</source>
+        <translation>Translucidez:</translation>
+    </message>
+    <message>
+        <source>Licht dringt ein:</source>
+        <translation>Penetração da luz:</translation>
+    </message>
+    <message>
+        <source>Leuchten:</source>
+        <translation>Brilho próprio:</translation>
+    </message>
+    <message>
+        <source>Gebürstet (gerichteter Glanz):</source>
+        <translation>Escovado (brilho direcional):</translation>
+    </message>
+    <message>
+        <source>Farbzerstreuung (Feuer):</source>
+        <translation>Dispersão de cor (fogo):</translation>
+    </message>
+    <message>
+        <source>Muster</source>
+        <translation>Padrão</translation>
+    </message>
+    <message>
+        <source>Muster:</source>
+        <translation>Padrão:</translation>
+    </message>
+    <message>
+        <source>Projektion:</source>
+        <translation>Projeção:</translation>
+    </message>
+    <message>
+        <source>Eben</source>
+        <translation>Plana</translation>
+    </message>
+    <message>
+        <source>UV (Modell)</source>
+        <translation>UV (modelo)</translation>
+    </message>
+    <message>
+        <source>Grösse:</source>
+        <translation>Tamanho:</translation>
+    </message>
+    <message>
+        <source>Farbe 2:</source>
+        <translation>Cor 2:</translation>
+    </message>
+    <message>
+        <source>Farbe 3:</source>
+        <translation>Cor 3:</translation>
+    </message>
+    <message>
+        <source>Relief:</source>
+        <translation>Relevo:</translation>
+    </message>
+    <message>
+        <source>Tiefe der Struktur:</source>
+        <translation>Profundidade da textura:</translation>
+    </message>
+    <message>
+        <source>Licht hinzufügen</source>
+        <translation>Adicionar luz</translation>
+    </message>
+    <message>
+        <source>Entfernen</source>
+        <translation>Remover</translation>
+    </message>
+    <message>
+        <source>Licht entfernen</source>
+        <translation>Remover luz</translation>
+    </message>
+    <message>
+        <source>Gewähltes Licht</source>
+        <translation>Luz selecionada</translation>
+    </message>
+    <message>
+        <source>Vorlage wählen …</source>
+        <translation>Escolher predefinição …</translation>
+    </message>
+    <message>
+        <source>Lichtart:</source>
+        <translation>Tipo de luz:</translation>
+    </message>
+    <message>
+        <source>Richtung:</source>
+        <translation>Direção:</translation>
+    </message>
+    <message>
+        <source>Typ:</source>
+        <translation>Tipo:</translation>
+    </message>
+    <message>
+        <source>Sonne oder Punktlicht</source>
+        <translation>Sol ou luz pontual</translation>
+    </message>
+    <message>
+        <source>Röhre</source>
+        <translation>Tubo</translation>
+    </message>
+    <message>
+        <source>Fläche</source>
+        <translation>Área</translation>
+    </message>
+    <message>
+        <source>unendlich (Sonne)</source>
+        <translation>infinito (sol)</translation>
+    </message>
+    <message>
+        <source>Durchmesser:</source>
+        <translation>Diâmetro:</translation>
+    </message>
+    <message>
+        <source>Länge:</source>
+        <translation>Comprimento:</translation>
+    </message>
+    <message>
+        <source>Höhe der Fläche:</source>
+        <translation>Altura da área:</translation>
+    </message>
+    <message>
+        <source>Lichtkegel:</source>
+        <translation>Cone de luz:</translation>
+    </message>
+    <message>
+        <source>rundum</source>
+        <translation>em todas as direções</translation>
+    </message>
+    <message>
+        <source>Rand des Kegels weich:</source>
+        <translation>Borda suave do cone:</translation>
+    </message>
+    <message>
+        <source>Farbtemperatur:</source>
+        <translation>Temperatura de cor:</translation>
+    </message>
+    <message>
+        <source>aus (nur Farbe)</source>
+        <translation>desligada (só cor)</translation>
+    </message>
+    <message>
+        <source>Kerzenlicht 1900 K, Glühbirne 2700 K, Halogen 3200 K, Neon 4000 K, Mittagssonne 5500 K, bedeckter Himmel 6500 K</source>
+        <translation>Luz de vela 1900 K, lâmpada incandescente 2700 K, halógena 3200 K, neon 4000 K, sol do meio-dia 5500 K, céu encoberto 6500 K</translation>
+    </message>
+    <message>
+        <source>Stärke:</source>
+        <translation>Intensidade:</translation>
+    </message>
+    <message>
+        <source>Ohne HDRI (Fotostudio oder Himmel)</source>
+        <translation>Sem HDRI (estúdio fotográfico ou céu)</translation>
+    </message>
+    <message>
+        <source>Gerechnetes Fotostudio mit Softboxen oder ein Himmel zum Stand der Sonne statt eines Umgebungsfotos</source>
+        <translation>Estúdio fotográfico calculado com softboxes ou um céu conforme a posição do sol, em vez de uma foto do ambiente</translation>
+    </message>
+    <message>
+        <source>Ohne HDRI:</source>
+        <translation>Sem HDRI:</translation>
+    </message>
+    <message>
+        <source>Fotostudio</source>
+        <translation>Estúdio fotográfico</translation>
+    </message>
+    <message>
+        <source>Himmel (Stand der Sonne)</source>
+        <translation>Céu (posição do sol)</translation>
+    </message>
+    <message>
+        <source>Dunst:</source>
+        <translation>Névoa:</translation>
+    </message>
+    <message>
+        <source>Bewölkung:</source>
+        <translation>Nebulosidade:</translation>
+    </message>
+    <message>
+        <source>Wände:</source>
+        <translation>Paredes:</translation>
+    </message>
+    <message>
+        <source>Boden:</source>
+        <translation>Chão:</translation>
+    </message>
+    <message>
+        <source>Sonne</source>
+        <translation>Sol</translation>
+    </message>
+    <message>
+        <source>Scheinwerfer</source>
+        <translation>Holofote</translation>
+    </message>
+    <message>
+        <source>Punktlicht</source>
+        <translation>Luz pontual</translation>
+    </message>
+    <message>
+        <source>Licht %1: %2, %3°, Höhe %4°, %5 %</source>
+        <translation>Luz %1: %2, %3°, altura %4°, %5 %</translation>
+    </message>
+    <message>
+        <source>Umgebungslicht</source>
+        <translation>Luz ambiente</translation>
+    </message>
+    <message>
+        <source>Aufhellung:</source>
+        <translation>Preenchimento:</translation>
+    </message>
+    <message>
+        <source>Kamera</source>
+        <translation>Câmera</translation>
+    </message>
+    <message>
+        <source>Abstand:</source>
+        <translation>Distância:</translation>
+    </message>
+    <message>
+        <source>Grösse der Sonne:</source>
+        <translation>Tamanho do sol:</translation>
+    </message>
+    <message>
+        <source>Mit dem Hilfsmittel „3D drehen“ zieht man die Lichter als Sonnen über den Kreis; mit gedrückter Umschalttaste ändert man ihren Abstand (ganz hinaus = unendlich weit, wie die Sonne).</source>
+        <translation>Com a ferramenta “Rodar em 3D”, você arrasta as luzes como sóis sobre o círculo; com a tecla Shift pressionada, altera a distância delas (totalmente para fora = infinitamente longe, como o sol).</translation>
+    </message>
+    <message>
+        <source>Schwenken:</source>
+        <translation>Panorâmica:</translation>
+    </message>
+    <message>
+        <source>Neigen:</source>
+        <translation>Inclinação:</translation>
+    </message>
+    <message>
+        <source>Parallelprojektion (ohne Fluchtpunkt)</source>
+        <translation>Projeção paralela (sem ponto de fuga)</translation>
+    </message>
+    <message>
+        <source>Blende (Tiefenschärfe):</source>
+        <translation>Abertura (profundidade de campo):</translation>
+    </message>
+    <message>
+        <source>Schärfeebene:</source>
+        <translation>Plano de foco:</translation>
+    </message>
+    <message>
+        <source>Überstrahlen:</source>
+        <translation>Brilho difuso:</translation>
+    </message>
+    <message>
+        <source>Sternfilter:</source>
+        <translation>Filtro estrela:</translation>
+    </message>
+    <message>
+        <source>Umgebung</source>
+        <translation>Ambiente</translation>
+    </message>
+    <message>
+        <source>Drehung:</source>
+        <translation>Rotação:</translation>
+    </message>
+    <message>
+        <source>Seite</source>
+        <translation>Página</translation>
+    </message>
+    <message>
+        <source>Schatten auf die Seite werfen</source>
+        <translation>Projetar sombra na página</translation>
+    </message>
+    <message>
+        <source>Deckkraft:</source>
+        <translation>Opacidade:</translation>
+    </message>
+    <message>
+        <source>Abstand zur Seite:</source>
+        <translation>Distância da página:</translation>
+    </message>
+    <message>
+        <source>Rechnen</source>
+        <translation>Cálculo</translation>
+    </message>
+    <message>
+        <source>Qualität:</source>
+        <translation>Qualidade:</translation>
+    </message>
+    <message>
+        <source>Entwurf</source>
+        <translation>Rascunho</translation>
+    </message>
+    <message>
+        <source>Normal</source>
+        <translation>Normal</translation>
+    </message>
+    <message>
+        <source>Hoch</source>
+        <translation>Alta</translation>
+    </message>
+    <message>
+        <source>Den Rechenweg (Grafikkarte oder CPU) wählt man unter Extras &gt; Optionen &gt; Global &gt; 3D.</source>
+        <translation>O método de cálculo (placa gráfica ou CPU) é escolhido em Ferramentas &gt; Opções &gt; Global &gt; 3D.</translation>
+    </message>
+    <message>
+        <source>Material: %1</source>
+        <translation>Material: %1</translation>
+    </message>
+    <message>
+        <source>Studio-Umgebung</source>
+        <translation>Ambiente de estúdio</translation>
+    </message>
+    <message>
+        <source>HDRI-Umgebung</source>
+        <translation>Ambiente HDRI</translation>
+    </message>
+    <message>
+        <source>Kein 3D-Objekt gewählt</source>
+        <translation>Nenhum objeto 3D selecionado</translation>
+    </message>
+    <message>
+        <source>Die Auswahl lässt sich in ein 3D-Objekt umwandeln.</source>
+        <translation>A seleção pode ser convertida em um objeto 3D.</translation>
+    </message>
+    <message>
+        <source>Wählen Sie ein 3D-Objekt, oder fügen Sie über Effekte &gt; 3D einen Grundkörper oder ein Modell ein.</source>
+        <translation>Selecione um objeto 3D ou insira um sólido básico ou um modelo por Efeitos &gt; 3D.</translation>
+    </message>
+    <message>
+        <source>3D-Objekt</source>
+        <translation>Objeto 3D</translation>
+    </message>
+    <message>
+        <source>Alle Körper</source>
+        <translation>Todos os corpos</translation>
+    </message>
+    <message>
+        <source>Ganzes Objekt</source>
+        <translation>Objeto inteiro</translation>
+    </message>
+    <message>
+        <source>Körper %1</source>
+        <translation>Corpo %1</translation>
+    </message>
+    <message>
+        <source>Körper %1: %2</source>
+        <translation>Corpo %1: %2</translation>
+    </message>
+    <message>
+        <source> (schneidet aus)</source>
+        <translation> (recorta)</translation>
+    </message>
+    <message>
+        <source> (Schnittmenge)</source>
+        <translation> (interseção)</translation>
+    </message>
+    <message>
+        <source> (verschmolzen)</source>
+        <translation> (soldado)</translation>
+    </message>
+    <message>
+        <source>Alle Teile</source>
+        <translation>Todas as partes</translation>
+    </message>
+    <message>
+        <source>Teil %1</source>
+        <translation>Parte %1</translation>
+    </message>
+    <message>
+        <source>Wird gerechnet …</source>
+        <translation>Calculando …</translation>
+    </message>
+    <message>
+        <source>Wird gerechnet: %1 von %2 Abtastwerten</source>
+        <translation>Calculando: %1 de %2 amostras</translation>
+    </message>
+    <message>
+        <source>Gerechnet mit %1: %2 Abtastwerte, %3 s</source>
+        <translation>Calculado com %1: %2 amostras, %3 s</translation>
+    </message>
+</context>
+<context>
+    <name>vek::ObjectManager</name>
+    <message>
+        <source>Neue Ebene</source>
+        <translation>Nova camada</translation>
+    </message>
+    <message>
+        <source>Ebene %1</source>
+        <translation>Camada %1</translation>
+    </message>
+    <message>
+        <source>Neue Masterebene (auf allen Seiten)</source>
+        <translation>Nova camada mestre (em todas as páginas)</translation>
+    </message>
+    <message>
+        <source>Masterebene %1</source>
+        <translation>Camada mestre %1</translation>
+    </message>
+    <message>
+        <source>Ebene löschen</source>
+        <translation>Excluir camada</translation>
+    </message>
+    <message>
+        <source>Ebene nach oben</source>
+        <translation>Subir camada</translation>
+    </message>
+    <message>
+        <source>Ebene nach unten</source>
+        <translation>Descer camada</translation>
+    </message>
+    <message>
+        <source>Auswahl auf die aktive Ebene verschieben</source>
+        <translation>Mover a seleção para a camada ativa</translation>
+    </message>
+    <message>
+        <source>Sichtbar (klicken zum Ausblenden)</source>
+        <translation>Visível (clique para ocultar)</translation>
+    </message>
+    <message>
+        <source>Verborgen (klicken zum Einblenden)</source>
+        <translation>Oculto (clique para mostrar)</translation>
+    </message>
+    <message>
+        <source>Wird gedruckt und exportiert</source>
+        <translation>É impresso e exportado</translation>
+    </message>
+    <message>
+        <source>Wird nicht gedruckt</source>
+        <translation>Não é impresso</translation>
+    </message>
+    <message>
+        <source>Gesperrt (klicken zum Entsperren)</source>
+        <translation>Bloqueado (clique para desbloquear)</translation>
+    </message>
+    <message>
+        <source>Bearbeitbar (klicken zum Sperren)</source>
+        <translation>Editável (clique para bloquear)</translation>
+    </message>
+    <message>
+        <source>Aktive Ebene: neue Objekte kommen hierher</source>
+        <translation>Camada ativa: os novos objetos vão para cá</translation>
     </message>
 </context>
 <context>
@@ -8743,6 +11429,14 @@ O TANGENTA processa imagens internamente com 16 bits por canal (dados brutos de 
     <message>
         <source>Dialogfeld &apos;Neue Dokumente&apos; anzeigen</source>
         <translation>Mostrar a caixa de diálogo &apos;Novo documento&apos;</translation>
+    </message>
+    <message>
+        <source>Beim Start nach neuen Versionen suchen</source>
+        <translation>Procurar novas versões ao iniciar</translation>
+    </message>
+    <message>
+        <source>Fragt nach dem Start bei GitHub die neueste Veröffentlichung ab (nur die öffentliche Release-Liste, ohne Angaben zu Ihnen) und meldet eine neuere Version.</source>
+        <translation>Após iniciar, consulta o GitHub sobre a versão mais recente (apenas a lista pública de versões, sem dados sobre você) e avisa se houver uma versão mais nova.</translation>
     </message>
     <message>
         <source>Einen Begrüssungsbildschirm hat TANGENTA nicht; dann startet es mit einem leeren Dokument.</source>
@@ -10173,6 +12867,22 @@ O TANGENTA processa imagens internamente com 16 bits por canal (dados brutos de 
         <translation>Barra de menus/%1</translation>
     </message>
     <message>
+        <source>Symbolleisten</source>
+        <translation>Barras de ferramentas</translation>
+    </message>
+    <message>
+        <source>%1 (eingebaut)</source>
+        <translation>%1 (integrada)</translation>
+    </message>
+    <message>
+        <source>Stellt bei einer eingebauten Leiste den Auslieferungszustand wieder her</source>
+        <translation>Restaura o estado original de uma barra integrada</translation>
+    </message>
+    <message>
+        <source>Befehle unter &apos;Anpassung &gt; Befehle&apos; auf eine Symbolleiste ziehen, auch auf die Standardleiste. Solange die Optionen offen sind, lassen sich die Schaltflächen in den Leisten verschieben, in eine andere Leiste ziehen oder zum Entfernen herausziehen (sonst mit gedrückter Alt-Taste). Die Leisten selbst sind am Griff frei verschiebbar.</source>
+        <translation>Arraste comandos de &apos;Personalização &gt; Comandos&apos; para uma barra de ferramentas, inclusive para a barra padrão. Enquanto as opções estiverem abertas, os botões podem ser movidos nas barras, arrastados para outra barra ou removidos arrastando-os para fora (caso contrário, segurando Alt). As barras podem ser movidas livremente pela alça.</translation>
+    </message>
+    <message>
         <source>Dokument</source>
         <translation>Documento</translation>
     </message>
@@ -11118,10 +13828,6 @@ Tastaturbefehl ändern: rechts unter &apos;Tastaturbefehle&apos;</source>
 Para alterar a tecla de atalho: à direita, em &apos;Teclas de atalho&apos;</translation>
     </message>
     <message>
-        <source>Eigene Symbolleisten</source>
-        <translation>Barras de ferramentas próprias</translation>
-    </message>
-    <message>
         <source>Umbenennen …</source>
         <translation>Renomear …</translation>
     </message>
@@ -11148,10 +13854,6 @@ Para alterar a tecla de atalho: à direita, em &apos;Teclas de atalho&apos;</tra
     <message>
         <source>Symbolleiste &apos;%1&apos; löschen?</source>
         <translation>Excluir a barra de ferramentas &apos;%1&apos;?</translation>
-    </message>
-    <message>
-        <source>Befehle unter &apos;Anpassung &gt; Befehle&apos; auf eine eigene Symbolleiste ziehen. Solange die Optionen offen sind, lassen sich die Schaltflächen in den Leisten verschieben, in eine andere Leiste ziehen oder zum Entfernen herausziehen (sonst mit gedrückter Alt-Taste). Die Leisten selbst sind am Griff frei verschiebbar.</source>
-        <translation>Arraste comandos de &apos;Personalização &gt; Comandos&apos; para uma barra de ferramentas própria. Enquanto as opções estiverem abertas, os botões nas barras podem ser movidos, arrastados para outra barra ou arrastados para fora para removê-los (caso contrário, com a tecla Alt pressionada). As próprias barras podem ser movidas livremente pela alça.</translation>
     </message>
     <message>
         <source>Bearbeiten …</source>
@@ -11188,6 +13890,86 @@ Para alterar a tecla de atalho: à direita, em &apos;Teclas de atalho&apos;</tra
     <message>
         <source>Leer = automatisch suchen (PATH, npm, ~/.local/bin)</source>
         <translation>Vazio = pesquisar automaticamente (PATH, npm, ~/.local/bin)</translation>
+    </message>
+    <message>
+        <source>/MCP</source>
+        <translation>/MCP</translation>
+    </message>
+    <message>
+        <source>MCP</source>
+        <translation>MCP</translation>
+    </message>
+    <message>
+        <source>Über das Model Context Protocol (MCP) können Programme wie Claude Code TANGENTA steuern: Dokument ansehen, zeichnen, Bilder einsetzen, exportieren. Die Schnittstelle hört nur auf diesem Rechner (127.0.0.1) und verlangt den Schlüssel. Für eine einzelne Sitzung geht auch der Startparameter --mcp.</source>
+        <translation>Através do Model Context Protocol (MCP), programas como o Claude Code podem controlar o TANGENTA: ver o documento, desenhar, inserir imagens, exportar. A interface só escuta neste computador (127.0.0.1) e exige a chave. Para uma única sessão, também funciona o parâmetro de arranque --mcp.</translation>
+    </message>
+    <message>
+        <source>MCP-Schnittstelle für externe Programme</source>
+        <translation>Interface MCP para programas externos</translation>
+    </message>
+    <message>
+        <source>Port:</source>
+        <translation>Porta:</translation>
+    </message>
+    <message>
+        <source>Programme dürfen das Dokument ändern (sonst nur lesen)</source>
+        <translation>Os programas podem alterar o documento (caso contrário, só leitura)</translation>
+    </message>
+    <message>
+        <source>Schlüssel:</source>
+        <translation>Chave:</translation>
+    </message>
+    <message>
+        <source>Neu erzeugen</source>
+        <translation>Gerar nova</translation>
+    </message>
+    <message>
+        <source>Befehl für Claude Code kopieren</source>
+        <translation>Copiar comando para o Claude Code</translation>
+    </message>
+    <message>
+        <source>Claude-Skill installieren</source>
+        <translation>Instalar skill do Claude</translation>
+    </message>
+    <message>
+        <source>Befehl kopiert. Im Terminal einfügen und ausführen; danach kennt Claude Code die Werkzeuge mcp__tangenta__…</source>
+        <translation>Comando copiado. Cole-o e execute-o num terminal; depois o Claude Code conhece as ferramentas mcp__tangenta__…</translation>
+    </message>
+    <message>
+        <source>Claude-Skill installiert: %1</source>
+        <translation>Skill do Claude instalado: %1</translation>
+    </message>
+    <message>
+        <source>Adresse und Schlüssel der laufenden Schnittstelle stehen in %1.</source>
+        <translation>O endereço e a chave da interface ativa estão em %1.</translation>
+    </message>
+    <message>
+        <source>/3D</source>
+        <translation>/3D</translation>
+    </message>
+    <message>
+        <source>3D</source>
+        <translation>3D</translation>
+    </message>
+    <message>
+        <source>3D-Objekte rechnet ein Raytracer. Am schnellsten ist die Grafikkarte: CUDA bei NVIDIA, sonst Vulkan, Direct3D, Metal oder OpenGL. Die CPU geht immer und rechnet genau dasselbe Bild, nur langsamer. Automatisch nimmt den schnellsten Weg, der auf diesem Rechner läuft.</source>
+        <translation>Os objetos 3D são calculados por um traçador de raios. A placa gráfica é a mais rápida: CUDA na NVIDIA, caso contrário Vulkan, Direct3D, Metal ou OpenGL. A CPU funciona sempre e calcula exatamente a mesma imagem, apenas mais devagar. Automático usa o método mais rápido disponível neste computador.</translation>
+    </message>
+    <message>
+        <source>Rechenweg:</source>
+        <translation>Calcular com:</translation>
+    </message>
+    <message>
+        <source>Automatisch</source>
+        <translation>Automático</translation>
+    </message>
+    <message>
+        <source>CPU</source>
+        <translation>CPU</translation>
+    </message>
+    <message>
+        <source>Grafikkarten prüfen</source>
+        <translation>Verificar placas gráficas</translation>
     </message>
     <message>
         <source>/Websuche</source>
@@ -11374,6 +14156,18 @@ Para alterar a tecla de atalho: à direita, em &apos;Teclas de atalho&apos;</tra
     <message>
         <source>Mit Objekt skalieren</source>
         <translation>Dimensionar com o objeto</translation>
+    </message>
+    <message>
+        <source>Variable Breite</source>
+        <translation>Largura variável</translation>
+    </message>
+    <message>
+        <source>Eigenes Profil</source>
+        <translation>Perfil próprio</translation>
+    </message>
+    <message>
+        <source>Punkte ziehen ändert die Breite; Doppelklick fügt einen Punkt hinzu, Rechtsklick entfernt ihn.</source>
+        <translation>Arraste os pontos para alterar a largura; clique duplo adiciona um ponto, clique direito remove-o.</translation>
     </message>
     <message>
         <source>Kalligrafie</source>
@@ -11910,6 +14704,196 @@ Para alterar a tecla de atalho: à direita, em &apos;Teclas de atalho&apos;</tra
     </message>
 </context>
 <context>
+    <name>vek::PathEffect</name>
+    <message>
+        <source>Aufrauen</source>
+        <translation>Tornar áspero</translation>
+    </message>
+    <message>
+        <source>Ecken abrunden</source>
+        <translation>Arredondar cantos</translation>
+    </message>
+    <message>
+        <source>Biegen</source>
+        <translation>Curvar</translation>
+    </message>
+    <message>
+        <source>Muster entlang Pfad</source>
+        <translation>Padrão ao longo do traçado</translation>
+    </message>
+    <message>
+        <source>Spiegelsymmetrie</source>
+        <translation>Simetria espelhada</translation>
+    </message>
+    <message>
+        <source>Rotationssymmetrie</source>
+        <translation>Simetria rotacional</translation>
+    </message>
+    <message>
+        <source>Perspektive</source>
+        <translation>Perspetiva</translation>
+    </message>
+</context>
+<context>
+    <name>vek::PathEffectsDocker</name>
+    <message>
+        <source>Effekte des Objekts</source>
+        <translation>Efeitos do objeto</translation>
+    </message>
+    <message>
+        <source>Hinzufügen</source>
+        <translation>Adicionar</translation>
+    </message>
+    <message>
+        <source>Nach oben</source>
+        <translation>Subir</translation>
+    </message>
+    <message>
+        <source>Nach unten</source>
+        <translation>Descer</translation>
+    </message>
+    <message>
+        <source>Entfernen</source>
+        <translation>Remover</translation>
+    </message>
+    <message>
+        <source>Symmetrie-Zeichnen</source>
+        <translation>Desenho simétrico</translation>
+    </message>
+    <message>
+        <source>Neue Formen symmetrisch zeichnen</source>
+        <translation>Desenhar novas formas simetricamente</translation>
+    </message>
+    <message>
+        <source>Spiegeln</source>
+        <translation>Espelhar</translation>
+    </message>
+    <message>
+        <source>Drehen</source>
+        <translation>Rodar</translation>
+    </message>
+    <message>
+        <source>Art:</source>
+        <translation>Tipo:</translation>
+    </message>
+    <message>
+        <source>Anzahl:</source>
+        <translation>Quantidade:</translation>
+    </message>
+    <message>
+        <source>Achse:</source>
+        <translation>Eixo:</translation>
+    </message>
+    <message>
+        <source>Mitte X:</source>
+        <translation>Centro X:</translation>
+    </message>
+    <message>
+        <source>Mitte Y:</source>
+        <translation>Centro Y:</translation>
+    </message>
+    <message>
+        <source>Seitenmitte</source>
+        <translation>Centro da página</translation>
+    </message>
+    <message>
+        <source>Mitte der Auswahl</source>
+        <translation>Centro da seleção</translation>
+    </message>
+    <message>
+        <source>Perspektivisch zeichnen</source>
+        <translation>Desenho em perspetiva</translation>
+    </message>
+    <message>
+        <source>Neue Formen auf die Ebene zeichnen</source>
+        <translation>Desenhar novas formas no plano</translation>
+    </message>
+    <message>
+        <source>Boden</source>
+        <translation>Chão</translation>
+    </message>
+    <message>
+        <source>Wand links</source>
+        <translation>Parede esquerda</translation>
+    </message>
+    <message>
+        <source>Wand rechts</source>
+        <translation>Parede direita</translation>
+    </message>
+    <message>
+        <source>Aus Auswahl</source>
+        <translation>Da seleção</translation>
+    </message>
+    <message>
+        <source>Ebene:</source>
+        <translation>Plano:</translation>
+    </message>
+    <message>
+        <source>Viereck der Auswahl übernehmen</source>
+        <translation>Usar o quadrilátero selecionado</translation>
+    </message>
+    <message>
+        <source>Zeichnen Sie Rechtecke, Ellipsen und Kurven direkt auf die Ebene; sie bleiben flach bearbeitbar.</source>
+        <translation>Desenhe retângulos, elipses e curvas diretamente no plano; continuam editáveis em plano.</translation>
+    </message>
+    <message>
+        <source>Wählen Sie ein Viereck (z. B. eine Kurve mit vier Knoten) als Ebene.</source>
+        <translation>Selecione um quadrilátero (p. ex. uma curva com quatro nós) como plano.</translation>
+    </message>
+    <message>
+        <source>Wählen Sie die Linie und das Muster (oberstes Objekt) zusammen.</source>
+        <translation>Selecione juntos a linha e o padrão (objeto de cima).</translation>
+    </message>
+    <message>
+        <source>Wählen Sie zuerst ein Objekt.</source>
+        <translation>Selecione primeiro um objeto.</translation>
+    </message>
+    <message>
+        <source>Wählen Sie ein Objekt, um Pfadeffekte hinzuzufügen.</source>
+        <translation>Selecione um objeto para adicionar efeitos de traçado.</translation>
+    </message>
+    <message>
+        <source>Abstand:</source>
+        <translation>Distância:</translation>
+    </message>
+    <message>
+        <source>Stärke:</source>
+        <translation>Intensidade:</translation>
+    </message>
+    <message>
+        <source>Zufall:</source>
+        <translation>Semente:</translation>
+    </message>
+    <message>
+        <source>Weich</source>
+        <translation>Suave</translation>
+    </message>
+    <message>
+        <source>Radius:</source>
+        <translation>Raio:</translation>
+    </message>
+    <message>
+        <source>Biegung:</source>
+        <translation>Curvatura:</translation>
+    </message>
+    <message>
+        <source>Wiederholen</source>
+        <translation>Repetir</translation>
+    </message>
+    <message>
+        <source>Breite:</source>
+        <translation>Largura:</translation>
+    </message>
+    <message>
+        <source>Die Form liegt auf einer Perspektive-Ebene.</source>
+        <translation>A forma está num plano de perspetiva.</translation>
+    </message>
+    <message>
+        <source>Original behalten</source>
+        <translation>Manter o original</translation>
+    </message>
+</context>
+<context>
     <name>vek::PatternFillDialog</name>
     <message>
         <source>Muster- und Texturfüllung</source>
@@ -11977,6 +14961,22 @@ Para alterar a tecla de atalho: à direita, em &apos;Teclas de atalho&apos;</tra
     <message>
         <source>Als PDF freigeben</source>
         <translation>Compartilhar como PDF</translation>
+    </message>
+    <message>
+        <source>Desktop</source>
+        <translation>Área de Trabalho</translation>
+    </message>
+    <message>
+        <source>Dokumente</source>
+        <translation>Documentos</translation>
+    </message>
+    <message>
+        <source>Downloads</source>
+        <translation>Transferências</translation>
+    </message>
+    <message>
+        <source>Bilder</source>
+        <translation>Imagens</translation>
     </message>
     <message>
         <source>PDF - Portable Document Format (*.pdf)</source>
@@ -12706,6 +15706,89 @@ Para alterar a tecla de atalho: à direita, em &apos;Teclas de atalho&apos;</tra
     </message>
 </context>
 <context>
+    <name>vek::PrintMergeDialog</name>
+    <message>
+        <source>Seriendruck</source>
+        <translation>Impressão em série</translation>
+    </message>
+    <message>
+        <source>Schreiben Sie Platzhalter wie «Name» in Ihre Texte. Jede Zeile der Datentabelle ergibt einen Ausdruck des ganzen Dokuments, die Spaltenköpfe sind die Feldnamen.</source>
+        <translation>Escreva marcadores como «Name» nos seus textos. Cada linha da tabela de dados produz uma cópia do documento inteiro; os cabeçalhos das colunas são os nomes dos campos.</translation>
+    </message>
+    <message>
+        <source>Datentabelle öffnen …</source>
+        <translation>Abrir tabela de dados …</translation>
+    </message>
+    <message>
+        <source>Keine Datentabelle</source>
+        <translation>Sem tabela de dados</translation>
+    </message>
+    <message>
+        <source>Platzhalter zeigen</source>
+        <translation>Mostrar marcadores</translation>
+    </message>
+    <message>
+        <source>Vorschau Datensatz:</source>
+        <translation>Pré-visualizar registo:</translation>
+    </message>
+    <message>
+        <source>alle, oder z.B. 1-3, 7</source>
+        <translation>todos, ou p. ex. 1-3, 7</translation>
+    </message>
+    <message>
+        <source>Datensätze:</source>
+        <translation>Registos:</translation>
+    </message>
+    <message>
+        <source>Als PDF speichern …</source>
+        <translation>Guardar como PDF …</translation>
+    </message>
+    <message>
+        <source>Drucken …</source>
+        <translation>Imprimir …</translation>
+    </message>
+    <message>
+        <source>Datentabelle öffnen</source>
+        <translation>Abrir tabela de dados</translation>
+    </message>
+    <message>
+        <source>Datentabellen (*.csv *.txt *.tsv);;Alle Dateien (*)</source>
+        <translation>Tabelas de dados (*.csv *.txt *.tsv);;Todos os ficheiros (*)</translation>
+    </message>
+    <message>
+        <source>Im Dokument stehen noch keine Platzhalter.</source>
+        <translation>O documento ainda não contém marcadores.</translation>
+    </message>
+    <message>
+        <source>Platzhalter im Dokument: %1</source>
+        <translation>Marcadores no documento: %1</translation>
+    </message>
+    <message>
+        <source>Ohne Spalte in der Datentabelle: %1</source>
+        <translation>Sem coluna na tabela de dados: %1</translation>
+    </message>
+    <message>
+        <source>Datensätze: %1</source>
+        <translation>Registos: %1</translation>
+    </message>
+    <message>
+        <source>Öffnen Sie zuerst eine Datentabelle.</source>
+        <translation>Abra primeiro uma tabela de dados.</translation>
+    </message>
+    <message>
+        <source>Seriendruck als PDF</source>
+        <translation>Impressão em série como PDF</translation>
+    </message>
+    <message>
+        <source>PDF (*.pdf)</source>
+        <translation>PDF (*.pdf)</translation>
+    </message>
+    <message>
+        <source>Gespeichert: %1</source>
+        <translation>Guardado: %1</translation>
+    </message>
+</context>
+<context>
     <name>vek::PropertyBar</name>
     <message>
         <source>Keine</source>
@@ -12782,6 +15865,10 @@ Para alterar a tecla de atalho: à direita, em &apos;Teclas de atalho&apos;</tra
     <message>
         <source>Füllung:</source>
         <translation>Preenchimento:</translation>
+    </message>
+    <message>
+        <source>Innerhalb der Konturen: Fläche endet an der sichtbaren Innenkante dicker Linien</source>
+        <translation>Dentro dos contornos: a área termina na borda interior visível das linhas grossas</translation>
     </message>
     <message>
         <source>In eine umschlossene Fläche klicken</source>
@@ -13616,6 +16703,10 @@ Para alterar a tecla de atalho: à direita, em &apos;Teclas de atalho&apos;</tra
         <translation>Transparência:</translation>
     </message>
     <message>
+        <source>Randabfallend</source>
+        <translation>Esbatido para as margens</translation>
+    </message>
+    <message>
         <source>Muster</source>
         <translation>Padrão</translation>
     </message>
@@ -14174,6 +17265,14 @@ Para alterar a tecla de atalho: à direita, em &apos;Teclas de atalho&apos;</tra
         <translation>Manter o objeto de destino original</translation>
     </message>
     <message>
+        <source>Dicke offene Linien als Fläche (ab 0,5 mm Konturbreite)</source>
+        <translation>Linhas abertas grossas como áreas (a partir de 0,5 mm de contorno)</translation>
+    </message>
+    <message>
+        <source>Offene Linien schneiden mit ihrer sichtbaren Kontur statt nur mit der Mittellinie</source>
+        <translation>As linhas abertas cortam com o seu contorno visível em vez de só a linha central</translation>
+    </message>
+    <message>
         <source>Verschmelzen mit</source>
         <translation>Soldar a</translation>
     </message>
@@ -14231,6 +17330,152 @@ Para alterar a tecla de atalho: à direita, em &apos;Teclas de atalho&apos;</tra
     <message>
         <source>Rechtschreibung</source>
         <translation>Ortografia</translation>
+    </message>
+</context>
+<context>
+    <name>vek::StylesDocker</name>
+    <message>
+        <source>Absatzstile</source>
+        <translation>Estilos de parágrafo</translation>
+    </message>
+    <message>
+        <source>Zeichenstile</source>
+        <translation>Estilos de caractere</translation>
+    </message>
+    <message>
+        <source>Objektstile</source>
+        <translation>Estilos de objeto</translation>
+    </message>
+    <message>
+        <source>Farbstile</source>
+        <translation>Estilos de cor</translation>
+    </message>
+    <message>
+        <source>Neu …</source>
+        <translation>Novo …</translation>
+    </message>
+    <message>
+        <source>Neu festlegen</source>
+        <translation>Redefinir</translation>
+    </message>
+    <message>
+        <source>Zuweisen</source>
+        <translation>Aplicar</translation>
+    </message>
+    <message>
+        <source>Als Kontur</source>
+        <translation>Como contorno</translation>
+    </message>
+    <message>
+        <source>Umbenennen …</source>
+        <translation>Renomear …</translation>
+    </message>
+    <message>
+        <source>Löschen</source>
+        <translation>Excluir</translation>
+    </message>
+    <message>
+        <source>Als Füllung</source>
+        <translation>Como preenchimento</translation>
+    </message>
+    <message>
+        <source>Farbe ändern …</source>
+        <translation>Alterar cor …</translation>
+    </message>
+    <message>
+        <source>Ändern Sie die Farbe, ändern sich alle Objekte, die sie verwenden.</source>
+        <translation>Se alterar a cor, todos os objetos que a usam mudam também.</translation>
+    </message>
+    <message>
+        <source>Neu legt einen Stil aus dem gewählten Objekt an. Doppelklick weist ihn zu. Neu festlegen übernimmt das gewählte Objekt in den Stil, alle Objekte mit diesem Stil folgen.</source>
+        <translation>Novo cria um estilo a partir do objeto selecionado. Clique duplo aplica-o. Redefinir assume o objeto selecionado no estilo; todos os objetos com este estilo acompanham.</translation>
+    </message>
+    <message>
+        <source>Neuer Stil</source>
+        <translation>Novo estilo</translation>
+    </message>
+    <message>
+        <source>Name:</source>
+        <translation>Nome:</translation>
+    </message>
+    <message>
+        <source>Farbstil</source>
+        <translation>Estilo de cor</translation>
+    </message>
+    <message>
+        <source>Wählen Sie zuerst ein Objekt.</source>
+        <translation>Selecione primeiro um objeto.</translation>
+    </message>
+    <message>
+        <source>Wählen Sie zuerst einen Text.</source>
+        <translation>Selecione primeiro um texto.</translation>
+    </message>
+    <message>
+        <source>Stil umbenennen</source>
+        <translation>Renomear estilo</translation>
+    </message>
+</context>
+<context>
+    <name>vek::SubjectFinder</name>
+    <message>
+        <source>Die KI sucht das Motiv … (einige Sekunden)</source>
+        <translation>A IA está procurando o motivo … (alguns segundos)</translation>
+    </message>
+    <message>
+        <source>Abgebrochen.</source>
+        <translation>Cancelado.</translation>
+    </message>
+    <message>
+        <source>Freistellen ging nicht: %1</source>
+        <translation>Não foi possível recortar: %1</translation>
+    </message>
+    <message>
+        <source>Freistellmodell herunterladen</source>
+        <translation>Baixar modelo de recorte</translation>
+    </message>
+    <message>
+        <source>Zum Freistellen braucht TANGENTA einmalig das Modell %1 (%2 MB, Lizenz %3). Es wird von
+%4
+heruntergeladen, geprüft und unter
+%5
+gespeichert. Jetzt herunterladen?</source>
+        <translation>Para recortar, o TANGENTA precisa baixar uma única vez o modelo %1 (%2 MB, licença %3). Ele será baixado de
+%4
+verificado e salvo em
+%5
+Baixar agora?</translation>
+    </message>
+    <message>
+        <source>Ohne Modell kein Freistellen mit KI; von Hand markieren geht weiterhin.</source>
+        <translation>Sem o modelo, não há recorte com IA; marcar à mão continua funcionando.</translation>
+    </message>
+    <message>
+        <source>Kann %1 nicht schreiben.</source>
+        <translation>Não é possível gravar %1.</translation>
+    </message>
+    <message>
+        <source>Modell wird heruntergeladen: %1 von %2 MB</source>
+        <translation>Baixando o modelo: %1 de %2 MB</translation>
+    </message>
+    <message>
+        <source>Prüfsumme stimmt nicht</source>
+        <translation>A soma de verificação não confere</translation>
+    </message>
+    <message>
+        <source>Download fehlgeschlagen: %1</source>
+        <translation>Falha no download: %1</translation>
+    </message>
+    <message>
+        <source>Dafür braucht es einen OpenAI-Zugang mit API-Schlüssel (Optionen &gt; Global &gt; KI).</source>
+        <translation>Para isso, é necessário um acesso à OpenAI com chave de API (Opções &gt; Global &gt; IA).</translation>
+    </message>
+    <message>
+        <source>Bild wird an OpenAI geschickt … (bis zu einer Minute)</source>
+        <translation>Enviando a imagem para a OpenAI … (até um minuto)</translation>
+    </message>
+    <message>
+        <source>OpenAI hat kein Bild geliefert.</source>
+        <translation>A OpenAI não forneceu nenhuma imagem.</translation>
     </message>
 </context>
 <context>
@@ -14316,6 +17561,188 @@ Para alterar a tecla de atalho: à direita, em &apos;Teclas de atalho&apos;</tra
     </message>
 </context>
 <context>
+    <name>vek::TextPropertiesDocker</name>
+    <message>
+        <source>Zeichen</source>
+        <translation>Caractere</translation>
+    </message>
+    <message>
+        <source> ‰ Geviert</source>
+        <translation> ‰ em</translation>
+    </message>
+    <message>
+        <source>Zeichenabstand in Tausendstel der Schriftgrösse</source>
+        <translation>Espaçamento entre caracteres em milésimos do tamanho da fonte</translation>
+    </message>
+    <message>
+        <source>Zeichenabstand:</source>
+        <translation>Espaçamento de caracteres:</translation>
+    </message>
+    <message>
+        <source>Absatz</source>
+        <translation>Parágrafo</translation>
+    </message>
+    <message>
+        <source>Zeilenabstand:</source>
+        <translation>Espaçamento entre linhas:</translation>
+    </message>
+    <message>
+        <source>Abstand vor:</source>
+        <translation>Espaço antes:</translation>
+    </message>
+    <message>
+        <source>Abstand nach:</source>
+        <translation>Espaço depois:</translation>
+    </message>
+    <message>
+        <source>Einzug links:</source>
+        <translation>Recuo esquerdo:</translation>
+    </message>
+    <message>
+        <source>Einzug rechts:</source>
+        <translation>Recuo direito:</translation>
+    </message>
+    <message>
+        <source>Erste Zeile:</source>
+        <translation>Primeira linha:</translation>
+    </message>
+    <message>
+        <source>Rahmen</source>
+        <translation>Moldura</translation>
+    </message>
+    <message>
+        <source>Spalten:</source>
+        <translation>Colunas:</translation>
+    </message>
+    <message>
+        <source>Spaltenabstand:</source>
+        <translation>Espaço entre colunas:</translation>
+    </message>
+    <message>
+        <source>Textumfluss</source>
+        <translation>Contorno de texto</translation>
+    </message>
+    <message>
+        <source>Kein</source>
+        <translation>Nenhum</translation>
+    </message>
+    <message>
+        <source>Kontur</source>
+        <translation>Contorno</translation>
+    </message>
+    <message>
+        <source>Rechteck</source>
+        <translation>Retângulo</translation>
+    </message>
+    <message>
+        <source>Umfluss:</source>
+        <translation>Contorno:</translation>
+    </message>
+    <message>
+        <source>Abstand:</source>
+        <translation>Distância:</translation>
+    </message>
+    <message>
+        <source>Mengentext auf derselben Seite fliesst um die gewählten Objekte.</source>
+        <translation>O texto de parágrafo na mesma página contorna os objetos selecionados.</translation>
+    </message>
+    <message>
+        <source>Zeilenabstand</source>
+        <translation>Espaçamento entre linhas</translation>
+    </message>
+    <message>
+        <source>Abstand vor Absatz</source>
+        <translation>Espaço antes do parágrafo</translation>
+    </message>
+    <message>
+        <source>Abstand nach Absatz</source>
+        <translation>Espaço depois do parágrafo</translation>
+    </message>
+    <message>
+        <source>Einzug</source>
+        <translation>Recuo</translation>
+    </message>
+    <message>
+        <source>Zeichenabstand</source>
+        <translation>Espaçamento de caracteres</translation>
+    </message>
+</context>
+<context>
+    <name>vek::TiledClonesDialog</name>
+    <message>
+        <source>Kachel-Klone</source>
+        <translation>Clones em mosaico</translation>
+    </message>
+    <message>
+        <source>Raster</source>
+        <translation>Grelha</translation>
+    </message>
+    <message>
+        <source>Verschieben</source>
+        <translation>Deslocar</translation>
+    </message>
+    <message>
+        <source>Spalten spiegeln</source>
+        <translation>Espelhar colunas</translation>
+    </message>
+    <message>
+        <source>Spalten und Zeilen spiegeln</source>
+        <translation>Espelhar colunas e linhas</translation>
+    </message>
+    <message>
+        <source>Abwechselnd um 180° drehen</source>
+        <translation>Rodar 180° alternadamente</translation>
+    </message>
+    <message>
+        <source>Um 90° drehen (4er-Rosette)</source>
+        <translation>Rodar 90° (roseta de 4)</translation>
+    </message>
+    <message>
+        <source>Zeilen:</source>
+        <translation>Linhas:</translation>
+    </message>
+    <message>
+        <source>Spalten:</source>
+        <translation>Colunas:</translation>
+    </message>
+    <message>
+        <source>Symmetrie:</source>
+        <translation>Simetria:</translation>
+    </message>
+    <message>
+        <source>Abstand waagrecht:</source>
+        <translation>Espaço horizontal:</translation>
+    </message>
+    <message>
+        <source>Abstand senkrecht:</source>
+        <translation>Espaço vertical:</translation>
+    </message>
+    <message>
+        <source>Versatz je Zeile:</source>
+        <translation>Deslocamento por linha:</translation>
+    </message>
+    <message>
+        <source>Veränderung je Spalte / Zeile</source>
+        <translation>Variação por coluna / linha</translation>
+    </message>
+    <message>
+        <source>Drehen:</source>
+        <translation>Rodar:</translation>
+    </message>
+    <message>
+        <source>Skalieren:</source>
+        <translation>Escalar:</translation>
+    </message>
+    <message>
+        <source>Verknüpfte Klone (folgen dem Original)</source>
+        <translation>Clones ligados (seguem o original)</translation>
+    </message>
+    <message>
+        <source>Farbton (nur Kopien):</source>
+        <translation>Matiz (só cópias):</translation>
+    </message>
+</context>
+<context>
     <name>vek::ToneCurveDialog</name>
     <message>
         <source>Tonkurve</source>
@@ -14385,12 +17812,24 @@ Para alterar a tecla de atalho: à direita, em &apos;Teclas de atalho&apos;</tra
         <translation>Ajustar à imagem inteira</translation>
     </message>
     <message>
-        <source>Umriss</source>
-        <translation>Contorno</translation>
+        <source>Wird neu berechnet …</source>
+        <translation>Recalculando …</translation>
     </message>
     <message>
-        <source>Mittellinienvektorisierung gibt es in TANGENTA noch nicht</source>
-        <translation>O traçado de linha central ainda não está disponível no TANGENTA</translation>
+        <source>Umriss (Flächen)</source>
+        <translation>Contorno (áreas)</translation>
+    </message>
+    <message>
+        <source>Mittellinie (Striche)</source>
+        <translation>Linha central (traços)</translation>
+    </message>
+    <message>
+        <source>Konturlinien (nur Umrisse)</source>
+        <translation>Linhas de contorno (só contornos)</translation>
+    </message>
+    <message>
+        <source>Umriss: farbige Flächen. Mittellinie: dunkle Linien werden zu Strichen in ihrer Mitte (Strichzeichnungen, Pläne, Handschrift). Konturlinien: nur die Umrisse der Flächen als Linien.</source>
+        <translation>Contorno: áreas coloridas. Linha central: linhas escuras viram traços no seu meio (desenhos de linha, plantas, escrita). Linhas de contorno: só os contornos das áreas.</translation>
     </message>
     <message>
         <source>Vektorisierungstyp:</source>
@@ -14417,6 +17856,22 @@ Para alterar a tecla de atalho: à direita, em &apos;Teclas de atalho&apos;</tra
         <translation>Suavidade dos cantos:</translation>
     </message>
     <message>
+        <source>Schwelle (0 = automatisch):</source>
+        <translation>Limiar (0 = automático):</translation>
+    </message>
+    <message>
+        <source>automatisch</source>
+        <translation>automático</translation>
+    </message>
+    <message>
+        <source>Pixel dunkler als die Schwelle gelten als Linie</source>
+        <translation>Pixels mais escuros que o limiar contam como linha</translation>
+    </message>
+    <message>
+        <source>Gleiche Strichbreite für alle Linien</source>
+        <translation>Mesma espessura para todas as linhas</translation>
+    </message>
+    <message>
         <source>Weniger Detail fasst kleine Flecken mit ihrer Umgebung zusammen</source>
         <translation>Menos detalhe junta pequenas manchas com o seu entorno</translation>
     </message>
@@ -14427,6 +17882,18 @@ Para alterar a tecla de atalho: à direita, em &apos;Teclas de atalho&apos;</tra
     <message>
         <source>Höhere Werte runden Ecken ab</source>
         <translation>Valores mais altos arredondam os cantos</translation>
+    </message>
+    <message>
+        <source>Detail</source>
+        <translation>Detalhe</translation>
+    </message>
+    <message>
+        <source>Glättung</source>
+        <translation>Suavização</translation>
+    </message>
+    <message>
+        <source>Kantenglättung</source>
+        <translation>Suavidade dos cantos</translation>
     </message>
     <message>
         <source>Optionen</source>
@@ -14479,6 +17946,14 @@ Para alterar a tecla de atalho: à direita, em &apos;Teclas de atalho&apos;</tra
     <message>
         <source>Objekte farblich gruppieren</source>
         <translation>Agrupar objetos por cor</translation>
+    </message>
+    <message>
+        <source>Verläufe erkennen</source>
+        <translation>Detectar gradientes</translation>
+    </message>
+    <message>
+        <source>Farbverläufe werden zu echten Verlaufsfüllungen statt zu vielen Farbstufen</source>
+        <translation>Gradientes viram preenchimentos de gradiente reais em vez de muitos degraus de cor</translation>
     </message>
     <message>
         <source>Einstellungen</source>
@@ -14573,6 +18048,14 @@ Para alterar a tecla de atalho: à direita, em &apos;Teclas de atalho&apos;</tra
         <translation>Editar cor</translation>
     </message>
     <message>
+        <source>&lt;span style=&apos;color:#2f6fcf&apos;&gt;&lt;b&gt;wird berechnet …&lt;/b&gt;&lt;/span&gt;</source>
+        <translation>&lt;span style=&apos;color:#2f6fcf&apos;&gt;&lt;b&gt;calculando …&lt;/b&gt;&lt;/span&gt;</translation>
+    </message>
+    <message>
+        <source>&lt;span style=&apos;color:#2e9d5b&apos;&gt;&lt;b&gt;✓ aktuell&lt;/b&gt;&lt;/span&gt;</source>
+        <translation>&lt;span style=&apos;color:#2e9d5b&apos;&gt;&lt;b&gt;✓ atualizado&lt;/b&gt;&lt;/span&gt;</translation>
+    </message>
+    <message>
         <source>R %1  G %2  B %3   (%4 %)</source>
         <translation>R %1  G %2  B %3   (%4%)</translation>
     </message>
@@ -14665,6 +18148,112 @@ Para alterar a tecla de atalho: à direita, em &apos;Teclas de atalho&apos;</tra
     </message>
 </context>
 <context>
+    <name>vek::UpdateChecker</name>
+    <message>
+        <source>Nach neuer Version suchen</source>
+        <translation>Procurar nova versão</translation>
+    </message>
+    <message>
+        <source>Die Abfrage bei GitHub ging nicht: %1</source>
+        <translation>A consulta ao GitHub falhou: %1</translation>
+    </message>
+    <message>
+        <source>TANGENTA %1 ist die neueste Version.</source>
+        <translation>TANGENTA %1 é a versão mais recente.</translation>
+    </message>
+    <message>
+        <source>Neue Version</source>
+        <translation>Nova versão</translation>
+    </message>
+    <message>
+        <source>TANGENTA %1 ist erschienen. Sie verwenden Version %2.</source>
+        <translation>O TANGENTA %1 foi lançado. Você está usando a versão %2.</translation>
+    </message>
+    <message>
+        <source>Auf der Download-Seite stehen die Pakete für Windows, macOS und Linux und die Neuerungen.</source>
+        <translation>Na página de download estão os pacotes para Windows, macOS e Linux e as novidades.</translation>
+    </message>
+    <message>
+        <source>Zur Download-Seite</source>
+        <translation>Ir para a página de download</translation>
+    </message>
+    <message>
+        <source>Diese Version überspringen</source>
+        <translation>Ignorar esta versão</translation>
+    </message>
+    <message>
+        <source>Später</source>
+        <translation>Mais tarde</translation>
+    </message>
+</context>
+<context>
+    <name>vek::ViewportPicker</name>
+    <message>
+        <source>Mit der Maus den Bereich markieren, der auf der Seite sichtbar sein soll (Anfang und Ende, Zeilen und Spalten). Blau hinterlegt: feste Kopfzeilen und -spalten, die beim Blättern stehen bleiben.</source>
+        <translation>Arraste sobre a área que deve ficar visível na página (início e fim, linhas e colunas). Fundo azul: linhas e colunas de cabeçalho fixas que permanecem ao rolar.</translation>
+    </message>
+    <message>
+        <source>Den Rahmen an Ecken und Kanten ziehen, um ihn zu ändern, innen ziehen, um ihn zu verschieben. Spaltenbuchstaben oder Zeilennummern anklicken wählt ganze Spalten oder Zeilen.</source>
+        <translation>Arraste os cantos e as margens da moldura para a alterar, o interior para a mover. Clicar nas letras das colunas ou nos números das linhas seleciona colunas ou linhas inteiras.</translation>
+    </message>
+    <message>
+        <source>&amp;Alles zeigen</source>
+        <translation>Mostrar &amp;tudo</translation>
+    </message>
+    <message>
+        <source>Sichtbar von</source>
+        <translation>Visível de</translation>
+    </message>
+    <message>
+        <source>bis</source>
+        <translation>até</translation>
+    </message>
+    <message>
+        <source>Feste Kopfzeilen:</source>
+        <translation>Linhas de cabeçalho fixas:</translation>
+    </message>
+    <message>
+        <source>Feste Spalten links:</source>
+        <translation>Colunas fixas à esquerda:</translation>
+    </message>
+    <message>
+        <source>Zeilen %1–%2 von %3</source>
+        <translation>Linhas %1–%2 de %3</translation>
+    </message>
+    <message>
+        <source>alle %1 Zeilen</source>
+        <translation>todas as %1 linhas</translation>
+    </message>
+    <message>
+        <source>, dazu Kopfzeile 1</source>
+        <translation>, mais a linha de cabeçalho 1</translation>
+    </message>
+    <message>
+        <source>, dazu Kopfzeilen 1–%1</source>
+        <translation>, mais as linhas de cabeçalho 1–%1</translation>
+    </message>
+    <message>
+        <source>Spalten %1–%2 von %3</source>
+        <translation>Colunas %1–%2 de %3</translation>
+    </message>
+    <message>
+        <source>alle %1 Spalten</source>
+        <translation>todas as %1 colunas</translation>
+    </message>
+    <message>
+        <source>, dazu feste Spalten A–%1</source>
+        <translation>, mais as colunas fixas A–%1</translation>
+    </message>
+    <message>
+        <source>Sichtbar: %1; %2.</source>
+        <translation>Visível: %1; %2.</translation>
+    </message>
+    <message>
+        <source>Auf der Seite blättern: Mausrad, Umschalt+Mausrad oder die Bildlaufleisten.</source>
+        <translation>Rolar na página: roda do rato, Shift+roda ou as barras de rolagem.</translation>
+    </message>
+</context>
+<context>
     <name>vek::WebSearch</name>
     <message>
         <source>Für Brave Search ist kein Schlüssel hinterlegt (Optionen &gt; Global &gt; Websuche).</source>
@@ -14748,6 +18337,33 @@ Para alterar a tecla de atalho: à direita, em &apos;Teclas de atalho&apos;</tra
     <message>
         <source>Zugang funktioniert. %1 antwortet mit Modell %2: „%3“</source>
         <translation>O acesso funciona. %1 responde com o modelo %2: “%3”</translation>
+    </message>
+</context>
+<context>
+    <name>vek::barcode</name>
+    <message>
+        <source>Nur Ziffern erlaubt.</source>
+        <translation>Só são permitidos dígitos.</translation>
+    </message>
+    <message>
+        <source>%1 oder %2 Ziffern nötig.</source>
+        <translation>São necessários %1 ou %2 dígitos.</translation>
+    </message>
+    <message>
+        <source>Die Prüfziffer stimmt nicht (richtig wäre %1).</source>
+        <translation>O dígito de controlo está errado (deveria ser %1).</translation>
+    </message>
+    <message>
+        <source>Kein Inhalt.</source>
+        <translation>Sem conteúdo.</translation>
+    </message>
+    <message>
+        <source>Zeichen «%1» ist in Code 128 nicht möglich.</source>
+        <translation>O carácter «%1» não é possível em Code 128.</translation>
+    </message>
+    <message>
+        <source>ITF (2 aus 5 verschachtelt)</source>
+        <translation>ITF (2 de 5 intercalado)</translation>
     </message>
 </context>
 <context>
@@ -14837,6 +18453,37 @@ Para alterar a tecla de atalho: à direita, em &apos;Teclas de atalho&apos;</tra
     <message>
         <source>ONNX Runtime wurde nicht gefunden. Sie gehört neben das Programm (onnxruntime.dll bzw. libonnxruntime) oder wird als Paket installiert.</source>
         <translation>O ONNX Runtime não foi encontrado. Ele deve ficar ao lado do programa (onnxruntime.dll ou libonnxruntime) ou ser instalado como pacote.</translation>
+    </message>
+</context>
+<context>
+    <name>vek::outline</name>
+    <message>
+        <source>Gleichmässig</source>
+        <translation>Uniforme</translation>
+    </message>
+    <message>
+        <source>Spitz an beiden Enden</source>
+        <translation>Afilado nas duas pontas</translation>
+    </message>
+    <message>
+        <source>Spitz am Ende</source>
+        <translation>Afilado no fim</translation>
+    </message>
+    <message>
+        <source>Spitz am Anfang</source>
+        <translation>Afilado no início</translation>
+    </message>
+    <message>
+        <source>Bauchig</source>
+        <translation>Bojudo</translation>
+    </message>
+    <message>
+        <source>Eingeschnürt</source>
+        <translation>Estrangulado</translation>
+    </message>
+    <message>
+        <source>Pinselstrich</source>
+        <translation>Pincelada</translation>
     </message>
 </context>
 </TS>

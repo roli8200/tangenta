@@ -1,0 +1,1086 @@
+{
+ "chapters": [
+  {
+   "file": "00-index.html",
+   "title": "TANGENTA Help",
+   "sections": [
+    {
+     "id": "what-is-tangenta",
+     "title": "What is TANGENTA?"
+    },
+    {
+     "id": "how-this-help-is-organized",
+     "title": "How this help is organized"
+    },
+    {
+     "id": "tutorial-videos",
+     "title": "Tutorial videos"
+    }
+   ]
+  },
+  {
+   "file": "01-erste-schritte.html",
+   "title": "Getting Started",
+   "sections": [
+    {
+     "id": "installation",
+     "title": "Installation"
+    },
+    {
+     "id": "the-first-start",
+     "title": "The first start"
+    },
+    {
+     "id": "creating-a-new-document",
+     "title": "Creating a new document"
+    },
+    {
+     "id": "changing-the-page-size",
+     "title": "Changing the page size"
+    },
+    {
+     "id": "drawing-your-first-shape",
+     "title": "Drawing your first shape"
+    },
+    {
+     "id": "saving",
+     "title": "Saving"
+    },
+    {
+     "id": "opening",
+     "title": "Opening"
+    },
+    {
+     "id": "undo",
+     "title": "Undo"
+    },
+    {
+     "id": "closing-a-document-and-exiting",
+     "title": "Closing a document and exiting"
+    }
+   ]
+  },
+  {
+   "file": "02-oberflaeche.html",
+   "title": "The User Interface",
+   "sections": [
+    {
+     "id": "the-main-window-at-a-glance",
+     "title": "The main window at a glance"
+    },
+    {
+     "id": "menu-bar",
+     "title": "Menu bar"
+    },
+    {
+     "id": "standard-toolbar",
+     "title": "Standard toolbar"
+    },
+    {
+     "id": "property-bar",
+     "title": "Property bar"
+    },
+    {
+     "id": "toolbox",
+     "title": "Toolbox"
+    },
+    {
+     "id": "color-palette",
+     "title": "Color palette"
+    },
+    {
+     "id": "dockers",
+     "title": "Dockers"
+    },
+    {
+     "id": "drawing-area-rulers-and-page-tabs",
+     "title": "Drawing area, rulers, and page tabs"
+    },
+    {
+     "id": "status-bar",
+     "title": "Status bar"
+    },
+    {
+     "id": "zoom-and-view",
+     "title": "Zoom and view"
+    },
+    {
+     "id": "windows",
+     "title": "Multiple documents"
+    },
+    {
+     "id": "clipboard",
+     "title": "Clipboard and other programs"
+    }
+   ]
+  },
+  {
+   "file": "03-werkzeuge.html",
+   "title": "Tools",
+   "sections": [
+    {
+     "id": "the-toolbox",
+     "title": "The toolbox"
+    },
+    {
+     "id": "tool-pick",
+     "title": "Pick"
+    },
+    {
+     "id": "tool-shape",
+     "title": "Shape and shaping tools"
+    },
+    {
+     "id": "tool-transform",
+     "title": "Free Transform"
+    },
+    {
+     "id": "tool-crop",
+     "title": "Crop, Knife, Eraser"
+    },
+    {
+     "id": "tool-zoom",
+     "title": "Zoom and Pan"
+    },
+    {
+     "id": "tool-curve",
+     "title": "Drawing curves"
+    },
+    {
+     "id": "tool-artistic",
+     "title": "Artistic Media"
+    },
+    {
+     "id": "tool-rectangle",
+     "title": "Rectangle"
+    },
+    {
+     "id": "tool-ellipse",
+     "title": "Ellipse"
+    },
+    {
+     "id": "tool-polygon",
+     "title": "Polygon, Star, Spiral, Graph Paper"
+    },
+    {
+     "id": "tool-shapes",
+     "title": "Perfect Shapes"
+    },
+    {
+     "id": "tool-text",
+     "title": "Text"
+    },
+    {
+     "id": "tool-table",
+     "title": "Table"
+    },
+    {
+     "id": "tool-dimension",
+     "title": "Dimension"
+    },
+    {
+     "id": "tool-connector",
+     "title": "Connector"
+    },
+    {
+     "id": "tool-eyedropper",
+     "title": "Eyedroppers"
+    },
+    {
+     "id": "tool-outline",
+     "title": "Outline and Fill"
+    },
+    {
+     "id": "tool-fill",
+     "title": "Interactive Fill"
+    },
+    {
+     "id": "tool-mesh",
+     "title": "Mesh Fill"
+    },
+    {
+     "id": "tool-smartfill",
+     "title": "Smart Fill"
+    },
+    {
+     "id": "tool-effects",
+     "title": "Interactive effect tools"
+    }
+   ]
+  },
+  {
+   "file": "04-objekte.html",
+   "title": "Editing Objects",
+   "sections": [
+    {
+     "id": "selecting",
+     "title": "Selecting"
+    },
+    {
+     "id": "transforming",
+     "title": "Transforming"
+    },
+    {
+     "id": "docker-transform",
+     "title": "Transformations docker"
+    },
+    {
+     "id": "order",
+     "title": "Order"
+    },
+    {
+     "id": "docker-align",
+     "title": "Align and Distribute"
+    },
+    {
+     "id": "grouping-and-combining",
+     "title": "Grouping and combining"
+    },
+    {
+     "id": "locking",
+     "title": "Locking"
+    },
+    {
+     "id": "shaping-weld-trim-intersect",
+     "title": "Shaping: weld, trim, intersect"
+    },
+    {
+     "id": "converting-to-curves",
+     "title": "Converting to curves"
+    },
+    {
+     "id": "editing-nodes-with-shape",
+     "title": "Editing nodes with Shape"
+    },
+    {
+     "id": "docker-corners",
+     "title": "Corners docker"
+    },
+    {
+     "id": "snapping",
+     "title": "Snapping"
+    }
+   ]
+  },
+  {
+   "file": "05-fuellung-kontur.html",
+   "title": "Fill and Outline",
+   "sections": [
+    {
+     "id": "overview",
+     "title": "Overview"
+    },
+    {
+     "id": "color-palette",
+     "title": "Color palette"
+    },
+    {
+     "id": "dlg-color",
+     "title": "Choosing a color"
+    },
+    {
+     "id": "uniform-fill",
+     "title": "Uniform fill"
+    },
+    {
+     "id": "dlg-gradient",
+     "title": "Fountain fill"
+    },
+    {
+     "id": "dlg-pattern",
+     "title": "Pattern and texture fill"
+    },
+    {
+     "id": "mesh-fill",
+     "title": "Mesh fill"
+    },
+    {
+     "id": "outline",
+     "title": "Outline"
+    },
+    {
+     "id": "docker-properties",
+     "title": "Object Properties"
+    },
+    {
+     "id": "picking-up-colors-with-the-eyedropper",
+     "title": "Picking up colors with the eyedropper"
+    }
+   ]
+  },
+  {
+   "file": "06-text.html",
+   "title": "Text",
+   "sections": [
+    {
+     "id": "typing-text",
+     "title": "Typing text"
+    },
+    {
+     "id": "formatting-characters-and-paragraphs",
+     "title": "Formatting characters and paragraphs"
+    },
+    {
+     "id": "docker-text",
+     "title": "Spacing, indents and columns"
+    },
+    {
+     "id": "docker-styles",
+     "title": "Styles"
+    },
+    {
+     "id": "linking-paragraph-text-frames",
+     "title": "Linking paragraph text frames"
+    },
+    {
+     "id": "text-on-a-path",
+     "title": "Text on a path"
+    },
+    {
+     "id": "dlg-spell",
+     "title": "Checking spelling"
+    },
+    {
+     "id": "quickcorrect",
+     "title": "QuickCorrect"
+    },
+    {
+     "id": "dlg-font-match",
+     "title": "Font substitution when opening"
+    },
+    {
+     "id": "baseline-grid",
+     "title": "Baseline grid"
+    }
+   ]
+  },
+  {
+   "file": "07-effekte.html",
+   "title": "Effects",
+   "sections": [
+    {
+     "id": "overview",
+     "title": "Overview"
+    },
+    {
+     "id": "blend",
+     "title": "Blend"
+    },
+    {
+     "id": "contour",
+     "title": "Contour"
+    },
+    {
+     "id": "distort",
+     "title": "Distort"
+    },
+    {
+     "id": "drop-shadow-and-inner-shadow",
+     "title": "Drop shadow and inner shadow"
+    },
+    {
+     "id": "block-shadow",
+     "title": "Block shadow"
+    },
+    {
+     "id": "envelope",
+     "title": "Envelope"
+    },
+    {
+     "id": "extrusion",
+     "title": "Extrusion"
+    },
+    {
+     "id": "perspective",
+     "title": "Perspective"
+    },
+    {
+     "id": "transparency",
+     "title": "Transparency"
+    },
+    {
+     "id": "blur",
+     "title": "Blur"
+    },
+    {
+     "id": "merge-modes",
+     "title": "Merge modes"
+    },
+    {
+     "id": "docker-lens",
+     "title": "Lens"
+    },
+    {
+     "id": "bevel",
+     "title": "Bevel"
+    },
+    {
+     "id": "superclip",
+     "title": "SuperClip"
+    },
+    {
+     "id": "docker-effects",
+     "title": "Bitmap effects on vector objects"
+    },
+    {
+     "id": "docker-path-effects",
+     "title": "Path effects"
+    },
+    {
+     "id": "docker-symbols",
+     "title": "Symbols and clones"
+    },
+    {
+     "id": "dlg-qrcode",
+     "title": "QR code"
+    },
+    {
+     "id": "barcode",
+     "title": "Barcode"
+    },
+    {
+     "id": "photo-mosaic-and-pointillizer",
+     "title": "Photo mosaic and pointillizer"
+    }
+   ]
+  },
+  {
+   "file": "08-bitmaps.html",
+   "title": "Bitmaps",
+   "sections": [
+    {
+     "id": "importing-images",
+     "title": "Importing images"
+    },
+    {
+     "id": "converting-to-a-bitmap",
+     "title": "Converting to a bitmap"
+    },
+    {
+     "id": "crop-bitmap-color-mask-mode",
+     "title": "Crop bitmap, color mask, mode"
+    },
+    {
+     "id": "preview-dialogs",
+     "title": "Preview dialogs"
+    },
+    {
+     "id": "dlg-image-adjust",
+     "title": "Image Adjustment Editor"
+    },
+    {
+     "id": "dlg-tone-curve",
+     "title": "Tone curve"
+    },
+    {
+     "id": "dlg-bitmap-effects",
+     "title": "Bitmap effects"
+    },
+    {
+     "id": "dlg-trace",
+     "title": "SuperTrace and Quick Trace"
+    },
+    {
+     "id": "trace-centerline",
+     "title": "Centerline trace"
+    },
+    {
+     "id": "dlg-ai-image",
+     "title": "Optimize Image with AI"
+    },
+    {
+     "id": "dlg-cutout-assistant",
+     "title": "Cutout Assistant"
+    }
+   ]
+  },
+  {
+   "file": "09-ki.html",
+   "title": "AI Assistant and AI accounts",
+   "sections": [
+    {
+     "id": "docker-ai",
+     "title": "AI Assistant"
+    },
+    {
+     "id": "dlg-ai-accounts",
+     "title": "AI accounts"
+    },
+    {
+     "id": "dlg-mcp",
+     "title": "MCP interface for external programs"
+    },
+    {
+     "id": "web-search",
+     "title": "Web search"
+    }
+   ]
+  },
+  {
+   "file": "10-bildersuche.html",
+   "title": "Image Search",
+   "sections": [
+    {
+     "id": "dlg-image-search",
+     "title": "Image Search"
+    },
+    {
+     "id": "archives-and-keys",
+     "title": "Archives and keys"
+    }
+   ]
+  },
+  {
+   "file": "11-seiten-ebenen.html",
+   "title": "Pages, Layers, and Guides",
+   "sections": [
+    {
+     "id": "pages",
+     "title": "Pages"
+    },
+    {
+     "id": "docker-pages",
+     "title": "Pages docker"
+    },
+    {
+     "id": "multi-page-view",
+     "title": "Multi-page view"
+    },
+    {
+     "id": "master-page",
+     "title": "Master page"
+    },
+    {
+     "id": "layers",
+     "title": "Layers"
+    },
+    {
+     "id": "docker-objects",
+     "title": "Object Manager"
+    },
+    {
+     "id": "page-numbers",
+     "title": "Page numbers"
+    },
+    {
+     "id": "guides",
+     "title": "Guidelines"
+    },
+    {
+     "id": "grid",
+     "title": "Grid"
+    },
+    {
+     "id": "rulers",
+     "title": "Rulers"
+    }
+   ]
+  },
+  {
+   "file": "12-dateien.html",
+   "title": "Files, Import, Export, and Printing",
+   "sections": [
+    {
+     "id": "formats",
+     "title": "File formats"
+    },
+    {
+     "id": "saving",
+     "title": "Saving"
+    },
+    {
+     "id": "dlg-export",
+     "title": "Exporting"
+    },
+    {
+     "id": "dlg-pdf",
+     "title": "PDF"
+    },
+    {
+     "id": "dlg-print",
+     "title": "Printing"
+    },
+    {
+     "id": "dlg-print-merge",
+     "title": "Print merge"
+    },
+    {
+     "id": "collect-output",
+     "title": "Collect for output"
+    },
+    {
+     "id": "dlg-imposition",
+     "title": "Imposition"
+    }
+   ]
+  },
+  {
+   "file": "13-anpassen.html",
+   "title": "Customizing",
+   "sections": [
+    {
+     "id": "dlg-options",
+     "title": "The Options dialog"
+    },
+    {
+     "id": "dlg-customize-toolbars",
+     "title": "Custom toolbars"
+    },
+    {
+     "id": "dlg-shortcuts",
+     "title": "Changing shortcuts"
+    },
+    {
+     "id": "interface-language",
+     "title": "Interface language"
+    },
+    {
+     "id": "interface-size",
+     "title": "Interface size"
+    },
+    {
+     "id": "other-customizations",
+     "title": "Other customizations"
+    }
+   ]
+  },
+  {
+   "file": "14-skripte.html",
+   "title": "JavaScript Scripts",
+   "sections": [
+    {
+     "id": "docker-script",
+     "title": "Scripts docker"
+    },
+    {
+     "id": "script-folder-and-scripts-menu",
+     "title": "Script folder and Scripts menu"
+    },
+    {
+     "id": "interface-basics",
+     "title": "Interface basics"
+    },
+    {
+     "id": "the-tg-object",
+     "title": "The tg object"
+    },
+    {
+     "id": "objects",
+     "title": "Objects"
+    },
+    {
+     "id": "examples",
+     "title": "Examples"
+    }
+   ]
+  },
+  {
+   "file": "15-tastenkuerzel.html",
+   "title": "Shortcuts",
+   "sections": [
+    {
+     "id": "file",
+     "title": "File"
+    },
+    {
+     "id": "edit",
+     "title": "Edit"
+    },
+    {
+     "id": "view-and-zoom",
+     "title": "View and zoom"
+    },
+    {
+     "id": "pages",
+     "title": "Pages"
+    },
+    {
+     "id": "arrange",
+     "title": "Arrange"
+    },
+    {
+     "id": "fill-and-outline",
+     "title": "Fill and outline"
+    },
+    {
+     "id": "effects-and-bitmaps",
+     "title": "Effects and bitmaps"
+    },
+    {
+     "id": "text-and-table",
+     "title": "Text and table"
+    },
+    {
+     "id": "tools-and-window",
+     "title": "Tools and Window"
+    },
+    {
+     "id": "tools",
+     "title": "Tools"
+    },
+    {
+     "id": "on-the-drawing-area",
+     "title": "On the drawing area"
+    },
+    {
+     "id": "with-mouse-and-keys",
+     "title": "With mouse and keys"
+    },
+    {
+     "id": "in-dialogs-and-dockers",
+     "title": "In dialogs and dockers"
+    }
+   ]
+  },
+  {
+   "file": "16-fragen.html",
+   "title": "Frequently Asked Questions",
+   "sections": [
+    {
+     "id": "installation-and-startup",
+     "title": "Installation and startup"
+    },
+    {
+     "id": "ai",
+     "title": "AI"
+    },
+    {
+     "id": "images",
+     "title": "Images"
+    },
+    {
+     "id": "operation",
+     "title": "Operation"
+    },
+    {
+     "id": "files-and-settings",
+     "title": "Files and settings"
+    },
+    {
+     "id": "more-help",
+     "title": "More help"
+    }
+   ]
+  }
+ ],
+ "anchors": {
+  "tangenta-help": "00-index",
+  "what-is-tangenta": "00-index",
+  "how-this-help-is-organized": "00-index",
+  "opening-the-help": "00-index",
+  "conventions-in-this-help": "00-index",
+  "tutorial-videos": "00-index",
+  "getting-started": "01-erste-schritte",
+  "installation": "01-erste-schritte",
+  "windows-10-and-11": "01-erste-schritte",
+  "macos-13-or-later": "01-erste-schritte",
+  "debian-and-ubuntu": "01-erste-schritte",
+  "other-linux-systems-flatpak": "01-erste-schritte",
+  "the-first-start": "01-erste-schritte",
+  "creating-a-new-document": "01-erste-schritte",
+  "changing-the-page-size": "01-erste-schritte",
+  "drawing-your-first-shape": "01-erste-schritte",
+  "saving": "01-erste-schritte",
+  "backup-copies": "01-erste-schritte",
+  "opening": "01-erste-schritte",
+  "undo": "01-erste-schritte",
+  "closing-a-document-and-exiting": "01-erste-schritte",
+  "the-user-interface": "02-oberflaeche",
+  "the-main-window-at-a-glance": "02-oberflaeche",
+  "menu-bar": "02-oberflaeche",
+  "standard-toolbar": "02-oberflaeche",
+  "property-bar": "02-oberflaeche",
+  "toolbox": "02-oberflaeche",
+  "color-palette": "02-oberflaeche",
+  "dockers": "02-oberflaeche",
+  "drawing-area-rulers-and-page-tabs": "02-oberflaeche",
+  "status-bar": "02-oberflaeche",
+  "zoom-and-view": "02-oberflaeche",
+  "zooming-and-panning": "02-oberflaeche",
+  "view-modes": "02-oberflaeche",
+  "windows": "02-oberflaeche",
+  "clipboard": "02-oberflaeche",
+  "copying-from-tangenta": "02-oberflaeche",
+  "pasting-into-tangenta": "02-oberflaeche",
+  "tools": "03-werkzeuge",
+  "the-toolbox": "03-werkzeuge",
+  "tool-pick": "03-werkzeuge",
+  "tool-shape": "03-werkzeuge",
+  "shape": "03-werkzeuge",
+  "smear-twirl-attract-repel-smudge-roughen": "03-werkzeuge",
+  "tool-transform": "03-werkzeuge",
+  "tool-crop": "03-werkzeuge",
+  "crop": "03-werkzeuge",
+  "knife": "03-werkzeuge",
+  "eraser": "03-werkzeuge",
+  "delete-virtual-segment": "03-werkzeuge",
+  "tool-zoom": "03-werkzeuge",
+  "tool-curve": "03-werkzeuge",
+  "freehand": "03-werkzeuge",
+  "2-point-line": "03-werkzeuge",
+  "tool-livesketch": "03-werkzeuge",
+  "b-zier": "03-werkzeuge",
+  "pen": "03-werkzeuge",
+  "smart-drawing": "03-werkzeuge",
+  "b-spline": "03-werkzeuge",
+  "polyline": "03-werkzeuge",
+  "3-point-curve": "03-werkzeuge",
+  "tool-artistic": "03-werkzeuge",
+  "tool-rectangle": "03-werkzeuge",
+  "tool-ellipse": "03-werkzeuge",
+  "tool-polygon": "03-werkzeuge",
+  "tool-shapes": "03-werkzeuge",
+  "tool-text": "03-werkzeuge",
+  "tool-table": "03-werkzeuge",
+  "tool-dimension": "03-werkzeuge",
+  "tool-connector": "03-werkzeuge",
+  "tool-eyedropper": "03-werkzeuge",
+  "color-eyedropper": "03-werkzeuge",
+  "attributes-eyedropper": "03-werkzeuge",
+  "tool-outline": "03-werkzeuge",
+  "tool-fill": "03-werkzeuge",
+  "tool-mesh": "03-werkzeuge",
+  "tool-smartfill": "03-werkzeuge",
+  "tool-effects": "03-werkzeuge",
+  "blend": "03-werkzeuge",
+  "contour": "03-werkzeuge",
+  "distort": "03-werkzeuge",
+  "drop-shadow": "03-werkzeuge",
+  "block-shadow": "03-werkzeuge",
+  "envelope": "03-werkzeuge",
+  "extrude": "03-werkzeuge",
+  "transparency-and-blur": "03-werkzeuge",
+  "editing-objects": "04-objekte",
+  "selecting": "04-objekte",
+  "transforming": "04-objekte",
+  "moving": "04-objekte",
+  "nudging-with-the-arrow-keys": "04-objekte",
+  "scaling-and-stretching": "04-objekte",
+  "rotating-and-skewing": "04-objekte",
+  "mirroring": "04-objekte",
+  "copying-while-dragging": "04-objekte",
+  "duplicating": "04-objekte",
+  "docker-transform": "04-objekte",
+  "order": "04-objekte",
+  "docker-align": "04-objekte",
+  "quick-alignment": "04-objekte",
+  "align-and-distribute-dialog": "04-objekte",
+  "grouping-and-combining": "04-objekte",
+  "locking": "04-objekte",
+  "shaping-weld-trim-intersect": "04-objekte",
+  "docker-shaping": "04-objekte",
+  "converting-to-curves": "04-objekte",
+  "editing-nodes-with-shape": "04-objekte",
+  "selecting-and-moving-nodes": "04-objekte",
+  "adding-and-deleting-nodes": "04-objekte",
+  "node-commands": "04-objekte",
+  "transforming-several-nodes": "04-objekte",
+  "basic-shapes-without-conversion": "04-objekte",
+  "docker-corners": "04-objekte",
+  "snapping": "04-objekte",
+  "fill-and-outline": "05-fuellung-kontur",
+  "overview": "05-fuellung-kontur",
+  "dlg-color": "05-fuellung-kontur",
+  "uniform-fill": "05-fuellung-kontur",
+  "dlg-gradient": "05-fuellung-kontur",
+  "editing-the-fill-directly-in-the-object": "05-fuellung-kontur",
+  "dlg-pattern": "05-fuellung-kontur",
+  "mesh-fill": "05-fuellung-kontur",
+  "outline": "05-fuellung-kontur",
+  "dlg-outline-pen": "05-fuellung-kontur",
+  "docker-properties": "05-fuellung-kontur",
+  "picking-up-colors-with-the-eyedropper": "05-fuellung-kontur",
+  "copying-properties": "05-fuellung-kontur",
+  "text": "06-text",
+  "typing-text": "06-text",
+  "formatting-characters-and-paragraphs": "06-text",
+  "searching-for-a-font": "06-text",
+  "tabs": "06-text",
+  "bullets-and-drop-caps": "06-text",
+  "breaking-apart-artistic-text-and-converting-it-to-curves": "06-text",
+  "finding-and-replacing-text": "06-text",
+  "docker-text": "06-text",
+  "text-wrap": "06-text",
+  "docker-styles": "06-text",
+  "linking-paragraph-text-frames": "06-text",
+  "text-on-a-path": "06-text",
+  "dlg-spell": "06-text",
+  "while-typing": "06-text",
+  "checking-the-entire-document": "06-text",
+  "settings": "06-text",
+  "quickcorrect": "06-text",
+  "dlg-font-match": "06-text",
+  "baseline-grid": "06-text",
+  "showing-and-setting-up": "06-text",
+  "aligning-paragraph-text-to-the-grid": "06-text",
+  "editing-lines-with-the-mouse": "06-text",
+  "effects": "07-effekte",
+  "blend-along-a-path": "07-effekte",
+  "drop-shadow-and-inner-shadow": "07-effekte",
+  "extrusion": "07-effekte",
+  "rotating-the-extrusion-in-space": "07-effekte",
+  "perspective": "07-effekte",
+  "transparency": "07-effekte",
+  "blur": "07-effekte",
+  "merge-modes": "07-effekte",
+  "docker-lens": "07-effekte",
+  "bevel": "07-effekte",
+  "superclip": "07-effekte",
+  "docker-effects": "07-effekte",
+  "docker-path-effects": "07-effekte",
+  "symmetry-drawing": "07-effekte",
+  "perspective-drawing": "07-effekte",
+  "docker-symbols": "07-effekte",
+  "clones": "07-effekte",
+  "dlg-tiled-clones": "07-effekte",
+  "symbols": "07-effekte",
+  "back-to-ordinary-objects": "07-effekte",
+  "dlg-qrcode": "07-effekte",
+  "barcode": "07-effekte",
+  "photo-mosaic-and-pointillizer": "07-effekte",
+  "bitmaps": "08-bitmaps",
+  "importing-images": "08-bitmaps",
+  "camera-raw-files": "08-bitmaps",
+  "converting-to-a-bitmap": "08-bitmaps",
+  "crop-bitmap-color-mask-mode": "08-bitmaps",
+  "preview-dialogs": "08-bitmaps",
+  "dlg-image-adjust": "08-bitmaps",
+  "more-color-corrections": "08-bitmaps",
+  "dlg-tone-curve": "08-bitmaps",
+  "dlg-bitmap-effects": "08-bitmaps",
+  "special-dialogs": "08-bitmaps",
+  "dlg-trace": "08-bitmaps",
+  "preview": "08-bitmaps",
+  "settings-tab": "08-bitmaps",
+  "colors-tab": "08-bitmaps",
+  "result": "08-bitmaps",
+  "trace-centerline": "08-bitmaps",
+  "dlg-ai-image": "08-bitmaps",
+  "why-the-ai-account-field-is-grayed-out": "08-bitmaps",
+  "ai-edits-the-image": "08-bitmaps",
+  "apply-color-and-light-or-ai-image": "08-bitmaps",
+  "variants-amount-and-fine-tuning": "08-bitmaps",
+  "ai-suggests-slider-values": "08-bitmaps",
+  "costs": "08-bitmaps",
+  "dlg-cutout-assistant": "08-bitmaps",
+  "dlg-cutout": "08-bitmaps",
+  "procedure-by-hand": "08-bitmaps",
+  "preview_1": "08-bitmaps",
+  "edges": "08-bitmaps",
+  "result_1": "08-bitmaps",
+  "ai-assistant-and-ai-accounts": "09-ki",
+  "docker-ai": "09-ki",
+  "layout": "09-ki",
+  "what-the-assistant-can-do": "09-ki",
+  "writing-requests": "09-ki",
+  "may-edit": "09-ki",
+  "stopping-and-undoing": "09-ki",
+  "limits-costs-and-tokens": "09-ki",
+  "dlg-ai-accounts": "09-ki",
+  "creating-an-account": "09-ki",
+  "list-buttons": "09-ki",
+  "setting-up-claude-via-subscription": "09-ki",
+  "dlg-mcp": "09-ki",
+  "web-search": "09-ki",
+  "image-search": "10-bildersuche",
+  "dlg-image-search": "10-bildersuche",
+  "searching": "10-bildersuche",
+  "viewing-results": "10-bildersuche",
+  "inserting-and-resolution": "10-bildersuche",
+  "credit-in-the-object-name": "10-bildersuche",
+  "archives-and-keys": "10-bildersuche",
+  "pages-layers-and-guides": "11-seiten-ebenen",
+  "pages": "11-seiten-ebenen",
+  "switching-pages": "11-seiten-ebenen",
+  "inserting-deleting-and-arranging-pages": "11-seiten-ebenen",
+  "page-size": "11-seiten-ebenen",
+  "docker-pages": "11-seiten-ebenen",
+  "multi-page-view": "11-seiten-ebenen",
+  "master-page": "11-seiten-ebenen",
+  "layers": "11-seiten-ebenen",
+  "docker-objects": "11-seiten-ebenen",
+  "page-numbers": "11-seiten-ebenen",
+  "guides": "11-seiten-ebenen",
+  "creating-and-changing-guidelines": "11-seiten-ebenen",
+  "showing-and-snapping": "11-seiten-ebenen",
+  "entering-guidelines-precisely": "11-seiten-ebenen",
+  "grid": "11-seiten-ebenen",
+  "rulers": "11-seiten-ebenen",
+  "files-import-export-and-printing": "12-dateien",
+  "formats": "12-dateien",
+  "opening-and-importing": "12-dateien",
+  "cdr": "12-dateien",
+  "dlg-export": "12-dateien",
+  "vector-formats": "12-dateien",
+  "image-formats": "12-dateien",
+  "html": "12-dateien",
+  "dlg-pdf": "12-dateien",
+  "dlg-print": "12-dateien",
+  "dlg-print-merge": "12-dateien",
+  "collect-output": "12-dateien",
+  "dlg-imposition": "12-dateien",
+  "customizing": "13-anpassen",
+  "dlg-options": "13-anpassen",
+  "workspace": "13-anpassen",
+  "document": "13-anpassen",
+  "global": "13-anpassen",
+  "dlg-customize-toolbars": "13-anpassen",
+  "creating-a-toolbar": "13-anpassen",
+  "adding-commands": "13-anpassen",
+  "arranging-separators-removing": "13-anpassen",
+  "moving-bars": "13-anpassen",
+  "dlg-shortcuts": "13-anpassen",
+  "interface-language": "13-anpassen",
+  "interface-size": "13-anpassen",
+  "other-customizations": "13-anpassen",
+  "javascript-scripts": "14-skripte",
+  "docker-script": "14-skripte",
+  "writing-and-running-a-script": "14-skripte",
+  "script-folder-and-scripts-menu": "14-skripte",
+  "interface-basics": "14-skripte",
+  "the-tg-object": "14-skripte",
+  "objects": "14-skripte",
+  "examples": "14-skripte",
+  "shortcuts": "15-tastenkuerzel",
+  "file": "15-tastenkuerzel",
+  "edit": "15-tastenkuerzel",
+  "view-and-zoom": "15-tastenkuerzel",
+  "arrange": "15-tastenkuerzel",
+  "align-and-distribute": "15-tastenkuerzel",
+  "transformations-docker": "15-tastenkuerzel",
+  "effects-and-bitmaps": "15-tastenkuerzel",
+  "text-and-table": "15-tastenkuerzel",
+  "tools-and-window": "15-tastenkuerzel",
+  "on-the-drawing-area": "15-tastenkuerzel",
+  "with-mouse-and-keys": "15-tastenkuerzel",
+  "in-dialogs-and-dockers": "15-tastenkuerzel",
+  "frequently-asked-questions": "16-fragen",
+  "installation-and-startup": "16-fragen",
+  "windows-reports-windows-protected-your-pc": "16-fragen",
+  "macos-will-not-open-tangenta": "16-fragen",
+  "the-interface-appears-in-the-wrong-language": "16-fragen",
+  "icons-and-bars-are-too-small-or-too-large": "16-fragen",
+  "how-do-i-find-out-about-new-versions": "16-fragen",
+  "ai": "16-fragen",
+  "the-ai-access-field-is-grayed-out": "16-fragen",
+  "the-ai-assistant-reports-that-claude-code-is-not-installed-or-not-signed-in": "16-fragen",
+  "can-i-undo-what-the-ai-changed": "16-fragen",
+  "images": "16-fragen",
+  "local-cutout-reports-onnx-runtime-was-not-found": "16-fragen",
+  "eps-or-postscript-files-cannot-be-opened": "16-fragen",
+  "a-pasted-screenshot-is-smaller-than-expected": "16-fragen",
+  "operation": "16-fragen",
+  "a-key-such-as-space-or-the-arrow-keys-does-not-work": "16-fragen",
+  "a-docker-has-disappeared": "16-fragen",
+  "a-field-in-the-options-is-grayed-out": "16-fragen",
+  "the-main-window-does-not-respond-while-the-options-are-open": "16-fragen",
+  "how-many-steps-can-i-undo": "16-fragen",
+  "files-and-settings": "16-fragen",
+  "where-can-i-find-my-automatic-backups": "16-fragen",
+  "where-does-tangenta-store-its-settings": "16-fragen",
+  "how-do-i-reset-tangenta-to-its-defaults": "16-fragen",
+  "vek-files-do-not-open-when-double-clicked": "16-fragen",
+  "can-i-open-coreldraw-files": "16-fragen",
+  "more-help": "16-fragen"
+ }
+}

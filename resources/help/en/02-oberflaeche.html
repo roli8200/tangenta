@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>The User Interface</title><style>
+body { font-size: 10pt; color: #1d1d1d; }
+h1 { font-size: 18pt; color: #1f2d3a; margin-top: 4px; margin-bottom: 10px; }
+h2 { font-size: 13pt; color: #1f2d3a; margin-top: 18px; margin-bottom: 6px; }
+h3 { font-size: 11pt; color: #1f2d3a; margin-top: 12px; margin-bottom: 4px; }
+p, li { line-height: 135%; }
+code { font-family: Consolas, 'DejaVu Sans Mono', monospace; background-color: #f2f3f5; }
+pre { font-family: Consolas, 'DejaVu Sans Mono', monospace; background-color: #f2f3f5; padding: 6px; }
+table { border-collapse: collapse; margin-top: 4px; margin-bottom: 8px; }
+th { background-color: #e4ecf6; text-align: left; padding: 3px 8px; }
+td { padding: 3px 8px; }
+blockquote { background-color: #fff6e5; margin: 6px 0px; padding: 4px 10px; }
+a { color: #1f5fae; }
+</style></head>
+<body>
+<h1 id="the-user-interface"><a name="the-user-interface"></a>The User Interface</h1>
+<p>This chapter shows where everything is in the main window: menus, bars, toolbox, color palette, dockers, status bar, and rulers. It also covers zoom and view modes, multiple document windows, and exchange via the clipboard.</p>
+<h2 id="the-main-window-at-a-glance"><a name="the-main-window-at-a-glance"></a>The main window at a glance</h2>
+<p><img alt="main window with labeled areas (menu bar, standard toolbar, property bar, toolbox, drawing area with rulers, page tabs, dockers, color palette, status bar)" src="../img/en/main-window.png" width="760" /></p>
+<table>
+<thead>
+<tr>
+<th>Area</th>
+<th>Location</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Menu bar</td>
+<td>top</td>
+<td>all commands, sorted by topic</td>
+</tr>
+<tr>
+<td>Standard toolbar</td>
+<td>below the menu bar</td>
+<td>New, Open, Save, clipboard, Undo, Zoom Level, Snap To</td>
+</tr>
+<tr>
+<td>Property bar</td>
+<td>below that</td>
+<td>fields for the selected object or tool</td>
+</tr>
+<tr>
+<td>Toolbox</td>
+<td>left</td>
+<td>drawing and editing tools</td>
+</tr>
+<tr>
+<td>Drawing area</td>
+<td>center</td>
+<td>the page with rulers, the page tabs at the bottom</td>
+</tr>
+<tr>
+<td>Dockers</td>
+<td>right</td>
+<td>Object Manager, Object Properties, and other windows as tabs</td>
+</tr>
+<tr>
+<td>Color palette</td>
+<td>far right</td>
+<td>fill and outline color with one click</td>
+</tr>
+<tr>
+<td>Status bar</td>
+<td>bottom</td>
+<td>mouse position, information about the selection, fill, and outline</td>
+</tr>
+</tbody>
+</table>
+<p>To choose which bars are visible, use <strong>Tools &gt; Options &gt; Workspace &gt; Customization &gt; Command Bars</strong>: Menu bar, Status bar, Standard, Property bar, Toolbox, and Rulers.</p>
+<p><a href="https://www.youtube.com/watch?v=Gho-_xoUqXM">Video: TANGENTA basics for beginners – all important tools in one course</a></p>
+<h2 id="menu-bar"><a name="menu-bar"></a>Menu bar</h2>
+<table>
+<thead>
+<tr>
+<th>Menu</th>
+<th>Contents</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>File</td>
+<td>New, Open, Close, Save, Import, Image Search, Export, Share as PDF, Print, Print Preview, Imposition, Exit</td>
+</tr>
+<tr>
+<td>Edit</td>
+<td>Undo, Repeat, clipboard, Symbol, Insert QR code, Duplicate, Clone, Step and Repeat, Select All, Find and Replace, Object Properties</td>
+</tr>
+<tr>
+<td>View</td>
+<td>view modes, Multi-Page View, Full-Screen Preview, Zoom, Rulers, Guidelines, Grid, Snap To, Interface Size, Language</td>
+</tr>
+<tr>
+<td>Layout</td>
+<td>insert, duplicate, rename, delete, move, and browse pages, switch orientation</td>
+</tr>
+<tr>
+<td>Arrange</td>
+<td>Transformations, Align and Distribute, Order, Group, Convert to Curves, Combine, Shaping, Lock, Mirror, Fill, Outline</td>
+</tr>
+<tr>
+<td>Effects</td>
+<td>Blur, Transparency, Adjust, Correction, Blend, Contour, Envelope, Extrude, Lens, Perspective, SuperClip, and more</td>
+</tr>
+<tr>
+<td>Bitmaps</td>
+<td>Image Search, Optimize Image with AI, Cutout Assistant (also with AI), tracing, bitmap effects</td>
+</tr>
+<tr>
+<td>Text</td>
+<td>Fit Text to Path, Bullets, Drop Cap, Paragraph Text Frames, Spell Check</td>
+</tr>
+<tr>
+<td>Table</td>
+<td>insert, select, delete, and distribute tables, merge cells</td>
+</tr>
+<tr>
+<td>Tools</td>
+<td>Options, AI Assistant, Scripts</td>
+</tr>
+<tr>
+<td>Window</td>
+<td>arrange and switch document windows, Dockers</td>
+</tr>
+<tr>
+<td>Help</td>
+<td>Help Contents, TANGENTA on the Web, Check for Updates, About TANGENTA</td>
+</tr>
+</tbody>
+</table>
+<p>Most menu commands show an icon and, if available, the shortcut. When you right-click objects, TANGENTA shows a context menu: Group, Convert to Curves, Break Apart, Undo, Cut, Copy, Delete, Lock Object, and Order.</p>
+<h2 id="standard-toolbar"><a name="standard-toolbar"></a>Standard toolbar</h2>
+<p>From left to right, the standard toolbar contains:</p>
+<ul>
+<li><strong>New</strong>, <strong>Open</strong>, <strong>Save</strong></li>
+<li><strong>Cut</strong>, <strong>Copy</strong>, <strong>Paste</strong></li>
+<li><strong>Undo</strong> and <strong>Redo</strong></li>
+<li>the field <strong>Zoom Level</strong>: "Zoom to Page" or a fixed level from 10 % to 1600 %; you can also type a number and confirm with <code>Enter</code></li>
+<li>the button <strong>Snap To</strong> with the same switches as <strong>View &gt; Snap To</strong> (Guidelines, Objects, Page, Grid, Dynamic Guides, Alignment Guides, Baseline grid)</li>
+</ul>
+<h2 id="property-bar"><a name="property-bar"></a>Property bar</h2>
+<p>The property bar adapts: it always shows the fields that belong to the active tool and the selection.</p>
+<ul>
+<li><strong>Nothing selected</strong>: Paper size, page width and height, portrait or landscape, "All pages" or "Current page", Units, nudge distance for the arrow keys, and duplicate distance.</li>
+<li><strong>Object selected</strong>: position, size, scale, rotation angle, mirror, outline width, line style, and arrowheads, plus fields depending on the object type (for example corner radii for a rectangle or font for text).</li>
+<li><strong>Tool active</strong>: the settings of the tool, such as the number of points for the polygon.</li>
+</ul>
+<p>Number fields calculate: type <code>297/2</code> or <code>(210-20)*0.5</code>. A decimal comma also works. <code>Enter</code> or leaving the field applies the value. With a unit after the number (<code>10 pt</code>, <code>2 in</code>, <code>3 cm</code>), TANGENTA converts the value.</p>
+<h2 id="toolbox"><a name="toolbox"></a>Toolbox</h2>
+<p>The toolbox on the left edge contains the tools. A click selects a tool; many also have a shortcut, which is shown in the tooltip.</p>
+<ul>
+<li><strong>Flyouts</strong>: Buttons with a small triangle group related tools. Click the triangle or hold down the mouse button to open the flyout. The button then shows the most recently chosen tool.</li>
+<li><strong>Outline</strong> and <strong>Fill</strong>: These two buttons open a list of commands, for example Outline Pen, Outline Color, Hairline or Uniform Fill, Fountain Fill, Pattern Fill.</li>
+<li><strong>Image Search</strong>: at the very bottom; opens the search for free photos and icons.</li>
+<li><code>Space</code> on the drawing area switches between the Pick tool and the most recently used tool.</li>
+</ul>
+<p>The groups from top to bottom:</p>
+<table>
+<thead>
+<tr>
+<th>Group</th>
+<th>Tools</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pick</td>
+<td>Pick</td>
+</tr>
+<tr>
+<td>Shape</td>
+<td>Shape, Smear, Twirl, Attract, Repel, Smudge, Roughen, Free Transform</td>
+</tr>
+<tr>
+<td>Crop</td>
+<td>Crop, Knife, Eraser, Delete Virtual Segment</td>
+</tr>
+<tr>
+<td>Zoom</td>
+<td>Zoom, Pan</td>
+</tr>
+<tr>
+<td>Curves</td>
+<td>Freehand, 2-Point Line, Bézier, Artistic Media, Smart Drawing, Pen, B-Spline, Polyline, 3-Point Curve</td>
+</tr>
+<tr>
+<td>Rectangle</td>
+<td>Rectangle, 3-Point Rectangle</td>
+</tr>
+<tr>
+<td>Ellipse</td>
+<td>Ellipse, 3-Point Ellipse</td>
+</tr>
+<tr>
+<td>Polygon</td>
+<td>Polygon, Star, Complex Star, Graph Paper, Spiral</td>
+</tr>
+<tr>
+<td>Perfect Shapes</td>
+<td>Basic Shapes, Arrow Shapes, Flowchart Shapes, Banner and Star Shapes, Callout Shapes</td>
+</tr>
+<tr>
+<td>Text, Table</td>
+<td>Text, Table</td>
+</tr>
+<tr>
+<td>Dimension</td>
+<td>Parallel Dimension, Horizontal or Vertical Dimension, Angular Dimension</td>
+</tr>
+<tr>
+<td>Connector</td>
+<td>Straight-Line Connector, Right-Angle Connector, Rounded Right-Angle Connector</td>
+</tr>
+<tr>
+<td>Eyedropper</td>
+<td>Color Eyedropper, Attributes Eyedropper</td>
+</tr>
+<tr>
+<td>Interactive tools</td>
+<td>Interactive Fill, Mesh Fill, Smart Fill, Blend, Contour, Distort, Drop Shadow, Block Shadow, Envelope, Extrude, Transparency, Blur</td>
+</tr>
+</tbody>
+</table>
+<p>Each tool is described in the chapter <a href="03-werkzeuge.html">Tools</a>.</p>
+<h2 id="color-palette"><a name="color-palette"></a>Color palette</h2>
+<p>The color palette is a narrow bar on the right edge of the window, to the right of the dockers.</p>
+<ul>
+<li><strong>Left-click</strong> a color swatch: fill color of the selection.</li>
+<li><strong>Right-click</strong> a color swatch: outline color of the selection.</li>
+<li><strong>Drag</strong> a color swatch onto an object: fills this object, even if it is not selected.</li>
+<li>The button at the top of the palette expands it so that you can see more colors at once.</li>
+<li>With the interactive fill, a click on the palette colors the selected fountain fill node.</li>
+</ul>
+<p>For more about colors, see the chapter <a href="05-fuellung-kontur.html">Fill and Outline</a>.</p>
+<h2 id="dockers"><a name="dockers"></a>Dockers</h2>
+<p>Dockers are working windows that dock to the right of the drawing area. Multiple dockers are stacked as tabs; the tabs run vertically along the right edge of the docking area. A click on a tab brings that window to the front.</p>
+<p>To show or hide them: <strong>Window &gt; Dockers</strong> and the desired item. A check mark shows which windows are open.</p>
+<table>
+<thead>
+<tr>
+<th>Docker</th>
+<th>Purpose</th>
+<th>Chapter</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Object Manager</td>
+<td>pages, layers, and objects as a tree</td>
+<td><a href="11-seiten-ebenen.html">Pages and Layers</a></td>
+</tr>
+<tr>
+<td>Shaping</td>
+<td>weld, trim, intersect with preview</td>
+<td><a href="04-objekte.html">Editing Objects</a></td>
+</tr>
+<tr>
+<td>Object Properties</td>
+<td>all properties of the selection (<code>Alt+Enter</code>)</td>
+<td><a href="04-objekte.html">Editing Objects</a></td>
+</tr>
+<tr>
+<td>Symbol Manager</td>
+<td>symbols of the document (<code>Ctrl+F3</code>)</td>
+<td><a href="04-objekte.html">Editing Objects</a></td>
+</tr>
+<tr>
+<td>Transformations</td>
+<td>Position, Rotate, Scale and Mirror, Size, Skew</td>
+<td><a href="04-objekte.html">Editing Objects</a></td>
+</tr>
+<tr>
+<td>Scripts</td>
+<td>script editor for JavaScript</td>
+<td><a href="14-skripte.html">Scripts</a></td>
+</tr>
+<tr>
+<td>Lens</td>
+<td>lens effects (<code>Alt+F3</code>)</td>
+<td><a href="07-effekte.html">Effects</a></td>
+</tr>
+<tr>
+<td>Envelope</td>
+<td>envelopes with presets (<code>Ctrl+F7</code>)</td>
+<td><a href="07-effekte.html">Effects</a></td>
+</tr>
+<tr>
+<td>Corners</td>
+<td>fillet, scallop, or chamfer corners</td>
+<td><a href="04-objekte.html">Editing Objects</a></td>
+</tr>
+<tr>
+<td>Effects</td>
+<td>bitmap effects of an object as a stack</td>
+<td><a href="08-bitmaps.html">Bitmaps</a></td>
+</tr>
+<tr>
+<td>Artistic Media</td>
+<td>stroke library for brush and sprayer</td>
+<td><a href="03-werkzeuge.html">Tools</a></td>
+</tr>
+<tr>
+<td>Pages</td>
+<td>thumbnails of all pages</td>
+<td><a href="11-seiten-ebenen.html">Pages and Layers</a></td>
+</tr>
+<tr>
+<td>AI</td>
+<td>AI Assistant (<code>Ctrl+Alt+K</code>)</td>
+<td><a href="09-ki.html">AI Assistant</a></td>
+</tr>
+</tbody>
+</table>
+<p>Moving dockers:</p>
+<ul>
+<li>If you drag a docker by its title bar out of the docking area, it floats freely above the main window.</li>
+<li>If you drag it back to the right or left edge of the window, it docks again. If you release it over another docker, it becomes another tab there.</li>
+</ul>
+<p>TANGENTA remembers the position and size of the dockers when you exit.</p>
+<p><img alt="docking area with vertical tabs, Object Manager in front" src="../img/en/docker-objects.png" width="274" /></p>
+<h2 id="drawing-area-rulers-and-page-tabs"><a name="drawing-area-rulers-and-page-tabs"></a>Drawing area, rulers, and page tabs</h2>
+<p>The drawing area shows the current page. The rulers are on the left and at the top, in the unit of measurement you have set.</p>
+<ul>
+<li><strong>Drag a guideline</strong>: Drag from a ruler onto the drawing area. Dragging it back into the ruler or pressing <code>Del</code> removes the guideline (see <a href="11-seiten-ebenen.html#guides">Pages and Layers</a>).</li>
+<li><strong>Move the origin</strong>: Drag from the corner between the two rulers onto the drawing area. The new origin is then at that point.</li>
+<li><strong>Ruler settings</strong>: Double-click the corner between the rulers. This opens <strong>Tools &gt; Options &gt; Document &gt; Rulers</strong>.</li>
+<li><strong>Show or hide rulers</strong>: <strong>View &gt; Rulers</strong>.</li>
+</ul>
+<p>Below the drawing area is the page bar:</p>
+<ul>
+<li>buttons "First Page", "Previous Page", "Next Page", "Last Page" as well as "Insert Page Before" and "Insert Page After"</li>
+<li>the page number display, for example "1 of 3"</li>
+<li>one tab per page: a click switches the page, dragging reorders the pages, a right-click opens the page commands</li>
+</ul>
+<p><code>Page Up</code> and <code>Page Down</code> go to the previous and next page.</p>
+<h2 id="status-bar"><a name="status-bar"></a>Status bar</h2>
+<p>The status bar at the bottom shows:</p>
+<ul>
+<li>on the left, the position of the mouse pointer on the page</li>
+<li>in the middle, information about the selection and short messages, such as "Saved: …" or hints from the active tool</li>
+<li>on the right, the fill and outline of the selection</li>
+</ul>
+<h2 id="zoom-and-view"><a name="zoom-and-view"></a>Zoom and view</h2>
+<h3 id="zooming-and-panning"><a name="zooming-and-panning"></a>Zooming and panning</h3>
+<table>
+<thead>
+<tr>
+<th>Action</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>mouse wheel</td>
+<td>zoom</td>
+</tr>
+<tr>
+<td><code>Ctrl</code> + mouse wheel, <code>Shift</code> + mouse wheel</td>
+<td>pan the view</td>
+</tr>
+<tr>
+<td>drag with the middle mouse button</td>
+<td>pan the view</td>
+</tr>
+<tr>
+<td><strong>View &gt; Zoom In</strong> (<code>Ctrl++</code>)</td>
+<td>zoom in</td>
+</tr>
+<tr>
+<td><strong>View &gt; Zoom Out</strong> (<code>F3</code>)</td>
+<td>zoom out</td>
+</tr>
+<tr>
+<td><strong>View &gt; Zoom to Page</strong> (<code>Shift+F4</code>)</td>
+<td>show the whole page</td>
+</tr>
+<tr>
+<td><strong>View &gt; Zoom to selection</strong> (<code>Shift+F2</code>)</td>
+<td>the selection fills the window</td>
+</tr>
+<tr>
+<td><strong>View &gt; Zoom to all objects</strong> (<code>F4</code>)</td>
+<td>show all objects</td>
+</tr>
+<tr>
+<td>Zoom tool (<code>Z</code>)</td>
+<td>a click zooms in, <code>Shift</code>+click or right-click zooms out, a dragged rectangle fills the window</td>
+</tr>
+<tr>
+<td>Pan tool (<code>H</code>)</td>
+<td>pan the view with the mouse</td>
+</tr>
+</tbody>
+</table>
+<p>To choose whether the mouse wheel zooms or scrolls, use the field "Default mouse wheel action:" under <strong>Tools &gt; Options &gt; Workspace &gt; Display</strong>. More zoom and pan settings are under <strong>Tools &gt; Options &gt; Workspace &gt; Toolbox &gt; Zoom/Pan</strong>.</p>
+<h3 id="view-modes"><a name="view-modes"></a>View modes</h3>
+<p>In the <strong>View</strong> menu, you choose how precisely TANGENTA draws:</p>
+<table>
+<thead>
+<tr>
+<th>View</th>
+<th>Display</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Simple Wireframe</td>
+<td>outlines only; bitmaps appear as frames</td>
+</tr>
+<tr>
+<td>Wireframe</td>
+<td>outlines only; bitmaps appear in grayscale</td>
+</tr>
+<tr>
+<td>Draft</td>
+<td>fills and outlines without anti-aliasing, without blur, transparency, and blend modes; bitmap effects hidden</td>
+</tr>
+<tr>
+<td>Normal</td>
+<td>like Draft, but with bitmap effects</td>
+</tr>
+<tr>
+<td>Enhanced</td>
+<td>full display with anti-aliasing (default)</td>
+</tr>
+<tr>
+<td>Pixel</td>
+<td>as the page would look as a pixel image at 96 dpi, enlarged without smoothing</td>
+</tr>
+</tbody>
+</table>
+<p>You can find the same setting under <strong>Tools &gt; Options &gt; Document &gt; General</strong> in the field "View mode:".</p>
+<p>More view commands:</p>
+<ul>
+<li><strong>View &gt; Multi-Page View</strong> shows all pages side by side and editable; <strong>View &gt; Zoom to All Pages</strong> fits them all in the window.</li>
+<li><strong>View &gt; Full-Screen Preview</strong> (<code>F9</code>) shows the page without windows and bars. <strong>View &gt; Preview Selected Objects</strong> shows only the selection.</li>
+<li><strong>View &gt; Rulers</strong>, <strong>Guidelines</strong>, <strong>Grid</strong>, and <strong>Baseline grid</strong> turn these aids on and off.</li>
+<li><strong>View &gt; Snap To</strong> sets what objects snap to while drawing and moving (see <a href="04-objekte.html#snapping">Editing Objects</a>).</li>
+<li><strong>View &gt; Display Color Depth …</strong> shows how many bits per color channel your screens use.</li>
+</ul>
+<h2 id="windows"><a name="windows"></a>Multiple documents</h2>
+<p>TANGENTA opens each document in its own document window inside the main window. Initially, the document window is maximized and fills the entire drawing area; new document windows adopt this state. After <strong>Window &gt; Cascade</strong> or <strong>Window &gt; Tile</strong>, you see several documents at the same time.</p>
+<p>The <strong>Window</strong> menu contains:</p>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cascade</td>
+<td>arranges the document windows in a staggered layout</td>
+</tr>
+<tr>
+<td>Tile</td>
+<td>divides the space among all document windows</td>
+</tr>
+<tr>
+<td>Next Window (<code>Ctrl+F6</code>)</td>
+<td>switches to the next document</td>
+</tr>
+<tr>
+<td>Previous Window (<code>Ctrl+Shift+F6</code>)</td>
+<td>switches to the previous document</td>
+</tr>
+<tr>
+<td>Close (<code>Ctrl+F4</code>)</td>
+<td>closes the current document</td>
+</tr>
+<tr>
+<td>Close All</td>
+<td>closes all documents</td>
+</tr>
+<tr>
+<td>Dockers</td>
+<td>shows and hides dockers</td>
+</tr>
+<tr>
+<td>numbered list</td>
+<td>all open documents; the active one has a check mark, a click brings a document to the front</td>
+</tr>
+</tbody>
+</table>
+<p>Tips:</p>
+<ul>
+<li>If the current document is empty, untitled, and unchanged, a newly opened document replaces it instead of opening another window.</li>
+<li>To copy objects from one document to another, use <code>Ctrl+C</code> and <code>Ctrl+V</code>.</li>
+<li>When you exit, TANGENTA brings each modified document to the front and asks whether to save it.</li>
+</ul>
+<h2 id="clipboard"><a name="clipboard"></a>Clipboard and other programs</h2>
+<p>TANGENTA exchanges content with other programs via the clipboard, in both directions.</p>
+<h3 id="copying-from-tangenta"><a name="copying-from-tangenta"></a>Copying from TANGENTA</h3>
+<p><strong>Edit &gt; Copy</strong> (<code>Ctrl+C</code>) and <strong>Edit &gt; Cut</strong> (<code>Ctrl+X</code>) place the selection on the clipboard in several forms at once:</p>
+<ul>
+<li>as TANGENTA objects, for pasting into TANGENTA with all properties</li>
+<li>as SVG vector graphics, for example for Inkscape or office programs that accept SVG</li>
+<li>as PNG with transparency and as a bitmap, for image editing, word processing, and e-mail (at most 300 dpi and 4000 pixels on the long side)</li>
+<li>as text, if the selection contains text objects</li>
+</ul>
+<p>Locked objects can be copied, but not cut.</p>
+<h3 id="pasting-into-tangenta"><a name="pasting-into-tangenta"></a>Pasting into TANGENTA</h3>
+<p><strong>Edit &gt; Paste</strong> (<code>Ctrl+V</code>) takes the best available format in this order:</p>
+<ol>
+<li>TANGENTA objects</li>
+<li>files (images, vector graphics), for example copied from the file manager</li>
+<li>SVG vector graphics, pasted as editable objects</li>
+<li>image (PNG, with transparency)</li>
+<li>image (bitmap)</li>
+<li>text, pasted as artistic text in the center of the page</li>
+</ol>
+<p>TANGENTA scales large images, such as screenshots, down to the page size when pasting. Pasting and scaling together form one undo step.</p>
+<p>If you want a specific format, choose <strong>Edit &gt; Paste Special …</strong> and the desired format in the field "As:". This way you can, for example, paste text from a web page as text instead of as an image.</p>
+<blockquote>
+<p><strong>Tip:</strong> You can also drag images directly from the file manager or the browser onto the drawing area.</p>
+</blockquote>
+</body></html>

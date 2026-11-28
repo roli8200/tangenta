@@ -23,6 +23,9 @@ class Transaction;
 //
 // Von aussen ist der Baum nur lesbar. Jede Änderung läuft über eine Transaction und
 // landet als ChangeSet im Verlauf; Undo/Redo spielt diese Daten zurück bzw. erneut ab.
+struct StyleSheet;
+class DrawObject;
+
 class Document : public QObject {
     Q_OBJECT
 
@@ -44,6 +47,10 @@ public:
     const T* findAs(NodeId id) const { return node_cast<T>(find(id)); }
     // Seite, auf der ein Knoten liegt (auch die Masterseite)
     const Page* pageOf(NodeId id) const;
+    // Stile des Dokuments (Optionen der Masterseite, Schlüssel «styles»)
+    StyleSheet styles() const;
+    // Alle Zeichenobjekte (Seiten und Masterseite, auch in Gruppen)
+    QList<const DrawObject*> allObjects() const;
 
     bool canUndo() const { return m_history.canUndo(); }
     int undoCount() const { return int(m_history.undoCount()); }

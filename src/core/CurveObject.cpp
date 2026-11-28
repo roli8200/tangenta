@@ -460,8 +460,16 @@ void CurveObject::deleteNodes(QList<NodeRef> refs)
 
 void CurveObject::bendSegment(NodeRef r, double t, const QPointF& delta)
 {
-    if (!hasSegmentInto(r) || !node(r).curveIn)
+    if (!hasSegmentInto(r))
         return;
+    if (!node(r).curveIn) {
+        // Gerades Stück ziehen macht es zur Kurve (Steuerpunkte auf einem und zwei Dritteln)
+        const QPointF a = node(previous(r)).point, b = node(r).point;
+        CurveNode& n = m_paths[r.path].nodes[r.node];
+        n.curveIn = true;
+        n.c1 = a + (b - a) / 3.0;
+        n.c2 = a + (b - a) * 2.0 / 3.0;
+    }
     t = std::clamp(t, 0.01, 0.99);
     // Gewichtung wie in Inkscape: nahe einem Ende bewegt sich vor allem dessen Steuerpunkt
     double weight;

@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Frequently Asked Questions – User guide – TANGENTA</title>
+  <meta name="description" content="User guide: Frequently Asked Questions">
+  <link rel="canonical" href="https://tangenta.ch/en/help/16-fragen.html">
+  <link rel="icon" href="../../img/favicon.png">
+  <link rel="stylesheet" href="../../styles.css?v=3e65514c00">
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="../../en/index.html"><img src="../../img/tangenta.svg" alt="" width="32" height="32"><span>TANGENTA</span></a>
+  <nav class="links"><a href="../../en/features.html">Features</a><a href="../../en/tutorials.html">Tutorials</a><a href="../../en/ai.html">AI assistant</a><a href="../../en/help/00-index.html" aria-current="page">Help</a><a href="../../en/download.html">Download</a><a href="https://github.com/roli8200/tangenta">GitHub</a></nav>
+  <details class="lang"><summary aria-label="Language">EN</summary><div class="lang-menu"><a href="../../help.html" hreflang="de" lang="de"><b>DE</b> Deutsch</a><a href="../../en/help.html" hreflang="en" lang="en" aria-current="true"><b>EN</b> English</a><a href="../../fr/help.html" hreflang="fr" lang="fr"><b>FR</b> Français</a><a href="../../it/help.html" hreflang="it" lang="it"><b>IT</b> Italiano</a></div></details>
+  <a class="btn btn-primary btn-small" href="../../en/download.html">Download</a>
+  <details class="menu"><summary aria-label="Menu"><span></span><span></span><span></span></summary><div class="menu-panel"><a href="../../en/features.html">Features</a><a href="../../en/tutorials.html">Tutorials</a><a href="../../en/ai.html">AI assistant</a><a href="../../en/help/00-index.html" aria-current="page">Help</a><a href="../../en/download.html">Download</a><a href="https://github.com/roli8200/tangenta">GitHub</a></div></details>
+</header>
+
+<main class="help">
+  <aside class="help-toc"><h2>Contents</h2><ol><li><a href="00-index.html">TANGENTA Help</a></li><li><a href="01-erste-schritte.html">Getting Started</a></li><li><a href="02-oberflaeche.html">The User Interface</a></li><li><a href="03-werkzeuge.html">Tools</a></li><li><a href="04-objekte.html">Editing Objects</a></li><li><a href="05-fuellung-kontur.html">Fill and Outline</a></li><li><a href="06-text.html">Text</a></li><li><a href="07-effekte.html">Effects</a></li><li><a href="08-bitmaps.html">Bitmaps</a></li><li><a href="09-ki.html">AI Assistant and AI accounts</a></li><li><a href="10-bildersuche.html">Image Search</a></li><li><a href="11-seiten-ebenen.html">Pages, Layers, and Guides</a></li><li><a href="12-dateien.html">Files, Import, Export, and Printing</a></li><li><a href="13-anpassen.html">Customizing</a></li><li><a href="14-skripte.html">JavaScript Scripts</a></li><li><a href="15-tastenkuerzel.html">Shortcuts</a></li><li class="current"><a href="16-fragen.html" aria-current="page">Frequently Asked Questions</a></li></ol></aside>
+  <article class="help-body">
+<h1 id="frequently-asked-questions">Frequently Asked Questions</h1>
+<p>Here you find answers to common questions and help when something does not work as expected.</p>
+<h2 id="installation-and-startup">Installation and startup</h2>
+<h3 id="windows-reports-windows-protected-your-pc">Windows reports "Windows protected your PC"</h3>
+<p>The TANGENTA installation packages are not yet signed. Windows SmartScreen therefore shows a warning the first time you run the setup.</p>
+<ol>
+<li>In the message, click <strong>More info</strong>.</li>
+<li>Click <strong>Run anyway</strong>.</li>
+</ol>
+<p>Download TANGENTA only from https://tangenta.ch or from the project's GitHub page. You can use the file <code>SHA256SUMS-&lt;version&gt;.txt</code> to check that the downloaded file has not been altered.</p>
+<h3 id="macos-will-not-open-tangenta">macOS will not open TANGENTA</h3>
+<p>The Mac version has not yet been notarized by Apple. macOS therefore refuses the first launch.</p>
+<ol>
+<li>Open <strong>System Settings &gt; Privacy &amp; Security</strong>.</li>
+<li>Scroll down and click <strong>Open Anyway</strong> next to the notice about TANGENTA.</li>
+</ol>
+<p>Alternatively, remove the quarantine flag in Terminal:</p>
+<pre><code class="language-sh">xattr -dr com.apple.quarantine /Applications/TANGENTA.app
+</code></pre>
+<p>After that, TANGENTA starts normally. Installation is described in the <a href="01-erste-schritte.html">Getting Started</a> chapter.</p>
+<h3 id="the-interface-appears-in-the-wrong-language">The interface appears in the wrong language</h3>
+<p>TANGENTA follows your system language; if it does not support that language, it appears in English. Choose the language under <strong>View &gt; Language</strong> (German: Ansicht &gt; Sprache). It takes effect the next time you start the program. See <a href="13-anpassen.html">Customizing</a>.</p>
+<h3 id="icons-and-bars-are-too-small-or-too-large">Icons and bars are too small or too large</h3>
+<p>Set a different level under <strong>View &gt; Interface Size</strong> (80% to 200%) or choose "Fit to Screen Size". The change takes effect after a restart.</p>
+<h3 id="how-do-i-find-out-about-new-versions">How do I find out about new versions?</h3>
+<p><strong>Help &gt; Check for New Version …</strong> asks GitHub for the latest release. If the option "Check for new versions at startup" under <strong>Tools &gt; Options &gt; Workspace &gt; General</strong> is turned on, TANGENTA checks this every time it starts. Only the public list of releases is queried, without any information about you. <strong>Help &gt; About TANGENTA …</strong> shows your installed version.</p>
+<h2 id="ai">AI</h2>
+<h3 id="the-ai-access-field-is-grayed-out">The AI access field is grayed out</h3>
+<p>This concerns the <strong>Bitmaps &gt; Optimize Image with AI …</strong> dialog. The access selection and the request button are grayed out, and below them it says "No suitable AI access yet."</p>
+<p>Cause: You have only set up the "Claude (subscription via Claude Code)" access. This access works with the AI Assistant but cannot pass images. Image editing requires an access with its own API key:</p>
+<ul>
+<li>For "AI edits the image", an access to OpenAI or Google Gemini.</li>
+<li>For "AI suggests slider values", any access with an API key (for example Claude, OpenAI, Gemini, or Ollama).</li>
+</ul>
+<p>To set one up:</p>
+<ol>
+<li>In the dialog, click <strong>Set Up …</strong>. This opens <strong>Tools &gt; Options &gt; Global &gt; AI</strong>.</li>
+<li>Click <strong>New …</strong>, choose the provider, and enter your API key.</li>
+<li>Check the access with <strong>Test</strong> and close the options with OK.</li>
+</ol>
+<p>The provider bills you based on usage. Details are in the chapters <a href="09-ki.html#dlg-ai-accounts">AI Assistant</a> and <a href="08-bitmaps.html#dlg-ai-image">Bitmaps</a>.</p>
+<blockquote>
+<p><strong>Tip:</strong> Local cutout in the <strong>Cutout Assistant</strong> (<strong>Cut out with AI</strong>, "Local, pixel-accurate (offline)") does not require an AI access.</p>
+</blockquote>
+<h3 id="the-ai-assistant-reports-that-claude-code-is-not-installed-or-not-signed-in">The AI Assistant reports that Claude Code is not installed or not signed in</h3>
+<p>The "Claude (subscription via Claude Code)" access uses the Claude Code program with your Claude subscription (Pro or Max).</p>
+<ol>
+<li>Install Claude Code (claude.com/claude-code).</li>
+<li>Open <strong>Tools &gt; Options &gt; Global &gt; AI</strong>, select the access, and click <strong>Sign In</strong>. Sign-in takes place in a separate window and in the browser.</li>
+<li>Then click <strong>Test</strong>.</li>
+</ol>
+<p>If TANGENTA cannot find Claude Code, enter the path in the "Path to Claude Code:" field. If the field is empty, TANGENTA searches by itself (PATH, npm, <code>~/.local/bin</code>).</p>
+<p><a href="https://www.youtube.com/watch?v=38FLp_RBsBg">Video: Setting up and using AI in TANGENTA – logo, text, and photo on request</a></p>
+<h3 id="can-i-undo-what-the-ai-changed">Can I undo what the AI changed?</h3>
+<p>Yes. A single <code>Ctrl+Z</code> undoes everything the AI Assistant changes in one response. If you do not want it to make changes, clear the "may edit" checkbox in the AI window. The default for this is under <strong>Tools &gt; Options &gt; Global &gt; AI</strong>: "AI may modify the document (default in the AI window)".</p>
+<h2 id="images">Images</h2>
+<h3 id="local-cutout-reports-onnx-runtime-was-not-found">Local cutout reports "ONNX Runtime was not found"</h3>
+<p>Local cutout requires the ONNX Runtime library (version 1.16 or later). From version 0.93 on, it is included in the packages for Windows, Linux (.deb and Flatpak), and Macs with Apple silicon. If it is missing anyway, TANGENTA reports: "ONNX Runtime was not found." This affects:</p>
+<ul>
+<li><strong>Macs with an Intel processor</strong>: The official ONNX Runtime package does not include a build for them. Install ONNX Runtime yourself, for example via Homebrew, so that <code>libonnxruntime.dylib</code> can be found.</li>
+<li><strong>Self-built versions</strong>: Install ONNX Runtime through your package manager so that <code>libonnxruntime.so.1</code> can be found.</li>
+<li><strong>Another location</strong>: Set the environment variable <code>VEK_ONNXRUNTIME</code> to the full path of the library before you start TANGENTA.</li>
+</ul>
+<p>The Cutout Assistant and AI image editing also work without ONNX Runtime.</p>
+<p>The first time you use local cutout, TANGENTA also downloads the cutout model once (about 224 MB) and asks you first. See <a href="08-bitmaps.html#dlg-cutout">Bitmaps</a>.</p>
+<h3 id="eps-or-postscript-files-cannot-be-opened">EPS or PostScript files cannot be opened</h3>
+<p>For EPS, PS, and older AI files, TANGENTA uses the Ghostscript program. It is included in the Windows packages. On Linux and macOS, install Ghostscript yourself, for example with <code>sudo apt install ghostscript</code> or via Homebrew. If TANGENTA reports "Ghostscript could not be started.", it is missing or not in the search path.</p>
+<h3 id="a-pasted-screenshot-is-smaller-than-expected">A pasted screenshot is smaller than expected</h3>
+<p>TANGENTA scales large images from the clipboard down to the page size when pasting. Scale the image to the size you want afterward. See <a href="02-oberflaeche.html#clipboard">Clipboard</a>.</p>
+<h2 id="operation">Operation</h2>
+<h3 id="a-key-such-as-space-or-the-arrow-keys-does-not-work">A key such as Space or the arrow keys does not work</h3>
+<p>These keys only work when the drawing area has focus. If the cursor is in a field of the property bar or a docker, the key belongs to that field. Click once on the drawing area and try again.</p>
+<p>While you are typing text, the keys also belong to the Text tool. Switch to the Pick tool first.</p>
+<h3 id="a-docker-has-disappeared">A docker has disappeared</h3>
+<p>Show it again via <strong>Window &gt; Dockers</strong>. If several dockers are stacked as tabs, click the vertical tab on the right edge.</p>
+<h3 id="a-field-in-the-options-is-grayed-out">A field in the options is grayed out</h3>
+<p>Grayed-out fields belong to features that TANGENTA does not have yet. Their tooltip reads "Coming in a later version of TANGENTA".</p>
+<h3 id="the-main-window-does-not-respond-while-the-options-are-open">The main window does not respond while the options are open</h3>
+<p>This is intentional: while <strong>Tools &gt; Options</strong> is open, only the custom toolbars remain usable so that you can drag commands onto them. Close the options with OK or Cancel.</p>
+<h3 id="how-many-steps-can-i-undo">How many steps can I undo?</h3>
+<p>150 by default. You set the number under <strong>Tools &gt; Options &gt; Workspace &gt; General</strong> in the "Regular:" field.</p>
+<h2 id="files-and-settings">Files and settings</h2>
+<h3 id="where-can-i-find-my-automatic-backups">Where can I find my automatic backups?</h3>
+<p>TANGENTA backs up changed documents every 20 minutes as <code>AutoBackup_of_&lt;name&gt;.vek</code>, by default in your user's temporary folder. When you save, it also places the previous version next to the file as <code>Backup_of_&lt;file name&gt;</code>. You set both under <strong>Tools &gt; Options &gt; Workspace &gt; Save</strong>.</p>
+<h3 id="where-does-tangenta-store-its-settings">Where does TANGENTA store its settings?</h3>
+<p>The settings (options, shortcuts, custom toolbars, window positions, language, interface size, AI access, and API keys) are stored per user:</p>
+<table>
+<thead>
+<tr>
+<th>System</th>
+<th>Location</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Windows</td>
+<td>Registry under <code>HKEY_CURRENT_USER\Software\Tangenta\Tangenta</code></td>
+</tr>
+<tr>
+<td>macOS</td>
+<td><code>~/Library/Preferences/com.tangenta.Tangenta.plist</code></td>
+</tr>
+<tr>
+<td>Linux</td>
+<td><code>~/.config/Tangenta/Tangenta.conf</code></td>
+</tr>
+<tr>
+<td>Linux, Flatpak</td>
+<td><code>~/.var/app/ch.tangenta.Tangenta/config/Tangenta/Tangenta.conf</code></td>
+</tr>
+</tbody>
+</table>
+<p>Other files are in the user's data folder: the script folder <code>Skripte</code>, the user dictionary <code>benutzerwoerterbuch.txt</code>, the custom strokes for Artistic Media, and the AI Assistant history.</p>
+<table>
+<thead>
+<tr>
+<th>System</th>
+<th>Data folder</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Windows</td>
+<td><code>%APPDATA%\Tangenta\Tangenta</code></td>
+</tr>
+<tr>
+<td>macOS</td>
+<td><code>~/Library/Application Support/Tangenta/Tangenta</code></td>
+</tr>
+<tr>
+<td>Linux</td>
+<td><code>~/.local/share/Tangenta/Tangenta</code></td>
+</tr>
+</tbody>
+</table>
+<p>The cutout model is stored in the local data folder in the <code>models</code> subfolder (on Windows <code>%LOCALAPPDATA%\Tangenta\Tangenta\models</code>).</p>
+<blockquote>
+<p><strong>Caution:</strong> API keys are stored in these settings. Do not share the settings files.</p>
+</blockquote>
+<h3 id="how-do-i-reset-tangenta-to-its-defaults">How do I reset TANGENTA to its defaults?</h3>
+<p>Exit TANGENTA and delete the registry entry or settings file mentioned above. The next time it starts, TANGENTA begins with the defaults. This also deletes custom shortcuts, toolbars, and AI access.</p>
+<p>Resetting only the shortcuts is easier: <strong>Tools &gt; Options &gt; Workspace &gt; Customization &gt; Commands</strong>, Shortcut Keys tab, <strong>Reset All</strong>.</p>
+<h3 id="vek-files-do-not-open-when-double-clicked">.vek files do not open when double-clicked?</h3>
+<p>On Windows, you associate the file types under <strong>Tools &gt; Options &gt; Global &gt; Filters &gt; Associate</strong>. Checking "VEK (TANGENTA)" makes TANGENTA the default program for <code>.vek</code> files. SVG, NEF, and PNG appear in Explorer under "Open with" without replacing the existing default program. On macOS and Linux, the application bundle or the desktop file assigns the file types.</p>
+<h3 id="can-i-open-coreldraw-files">Can I open CorelDRAW files?</h3>
+<p>Yes. <strong>File &gt; Open …</strong> reads CDR and CMX files as editable curves and text. See <a href="12-dateien.html#cdr">Files</a>.</p>
+<h2 id="more-help">More help</h2>
+<ul>
+<li>Tutorial videos: https://tangenta.ch/tutorials.html</li>
+<li>Report bugs and make suggestions: https://github.com/roli8200/tangenta/issues</li>
+</ul>
+  </article>
+</main>
+<footer class="footer">
+  <div class="footer-cols">
+    <div>
+      <a class="brand" href="../../en/index.html"><img src="../../img/tangenta.svg" alt="" width="28" height="28"><span>TANGENTA</span></a>
+      <p>Free vector graphics for Windows, macOS and Linux.</p>
+    </div>
+    <div><h4>Program</h4><a href="../../en/features.html">Features</a><a href="../../en/tutorials.html">Tutorials</a><a href="../../en/ai.html">AI assistant</a><a href="../../en/help/00-index.html">Help</a><a href="../../en/download.html">Download</a></div>
+    <div><h4>Project</h4><a href="https://github.com/roli8200/tangenta">GitHub</a><a href="https://www.youtube.com/channel/UCaCO4A6aae508OXRuN7OF1g">YouTube</a><a href="https://github.com/roli8200/tangenta/blob/main/BUILD.md">Build it yourself</a><a href="https://github.com/roli8200/tangenta/issues">Report a bug</a></div>
+    <div><h4>Publisher</h4><a href="https://intersoft-networks.ch">Intersoft Networks</a><a href="https://github.com/roli8200/tangenta/blob/main/LICENSE">Licence GPLv3</a></div>
+  </div>
+  <p class="fine">© 2026 Intersoft Networks · TANGENTA is free software under the GPLv3. Photos in the image search: Wikimedia Commons, licences shown on each tile.</p>
+</footer>
+
+</body>
+</html>

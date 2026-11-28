@@ -3,6 +3,9 @@
 #include <QComboBox>
 #include <QStringList>
 
+class QFrame;
+class QListView;
+class QStandardItemModel;
 class QStringListModel;
 
 namespace vek {
@@ -30,6 +33,14 @@ public:
     // Gefilterte Schriftfamilien ohne die kürzlich verwendeten
     static QStringList families(const Document& document);
     static QStringList documentFamilies(const Document& document);
+    // Schriftliste im Hintergrund vorbereiten (nach dem Programmstart), damit das Textwerkzeug sofort bereit ist
+    static void prepareFamilies();
+    // Eigene Liste (ROKA 27.11.): die zuletzt benutzten Schriften fest oben, darunter alle zum Rollen, grössere Schrift
+    void showPopup() override;
+    void hidePopup() override;
+    // Für Tests: die beiden Listen der aufgeklappten Liste
+    QListView* recentList() const { return m_recentView; }
+    QListView* familyList() const { return m_allView; }
 
 signals:
     void familyActivated(const QString& family);
@@ -38,13 +49,25 @@ protected:
     bool eventFilter(QObject* watched, QEvent* event) override;
 
 private:
+    // Tippt oder blättert jemand gerade im Feld (Fokus im Feld, Liste oder Trefferliste offen)?
+    bool interacting() const;
+    // m_current im Feld zeigen und in der Liste wählen
+    void showCurrent();
     void choose(const QString& family);
     void takeTyped();
     QString exactMatch(const QString& text) const;
     QString familyIgnoringCase(const QString& name) const;
 
+    void buildPopup();
+    void fillPopup();
+
     const Editor& m_editor;
     QStringListModel* m_names = nullptr; // alle wählbaren Namen, einmal, für die Suche
+    QFrame* m_popup = nullptr;
+    QListView* m_recentView = nullptr;
+    QListView* m_allView = nullptr;
+    QStandardItemModel* m_recentModel = nullptr;
+    QStandardItemModel* m_allModel = nullptr;
     QString m_current;
 };
 

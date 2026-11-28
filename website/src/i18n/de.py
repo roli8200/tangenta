@@ -12,8 +12,9 @@ T = {
         'download': ('Download – TANGENTA',
                      'TANGENTA herunterladen: Setup und MSI für Windows 10/11, Disk-Image für macOS 13 und neuer, .deb für Debian 12/13 und Ubuntu 24.04/26.04 sowie Flatpak. Kostenlos, mit stiller Installation.'),
     },
-    'nav': {'features': 'Funktionen', 'tutorials': 'Tutorials', 'ai': 'KI-Assistent', 'download': 'Download', 'cta': 'Herunterladen',
+    'nav': {'help': 'Hilfe', 'features': 'Funktionen', 'tutorials': 'Tutorials', 'ai': 'KI-Assistent', 'download': 'Download', 'cta': 'Herunterladen',
             'language': 'Sprache', 'menu': 'Menü'},
+    'help': {'title': 'Benutzerhilfe', 'contents': 'Inhalt', 'note': 'Die Hilfe gibt es auf Deutsch und Englisch.'},
     'footer': {'claim': 'Freie Vektorgrafik für Windows, macOS und Linux.', 'program': 'Programm', 'project': 'Projekt',
                'build': 'Selbst bauen', 'issues': 'Fehler melden', 'publisher': 'Herausgeber', 'license': 'Lizenz GPLv3',
                'fine': 'TANGENTA ist freie Software unter der GPLv3. Fotos in der Bildersuche: Wikimedia Commons, Lizenzen auf den Kacheln.'},
@@ -265,21 +266,21 @@ T = {
 
     # ------------------------------------------------------------ Download
     'download': {
-        'hero': {'eyebrow': 'Download · Version 0.92', 'h1': 'TANGENTA<br><span class="grad">herunterladen.</span>',
+        'hero': {'eyebrow': 'Download · Version 0.93', 'h1': 'TANGENTA<br><span class="grad">herunterladen.</span>',
                  'lead': 'Kostenlos für Windows, macOS und Linux. Alle Pakete liegen auf GitHub bei der aktuellen Version.'},
         'win': {'h2': 'Installieren unter Windows', 'steps': [
-            '<b>TANGENTA-0.92-x64-setup.exe</b> herunterladen und starten.',
+            '<b>TANGENTA-0.93-x64-setup.exe</b> herunterladen und starten.',
             'Lizenz bestätigen und <b>Installieren</b> wählen. Das Setup braucht Administratorrechte und installiert für alle Benutzer.',
             'TANGENTA im Startmenü öffnen. <code>.vek</code>-Dateien öffnen sich danach per Doppelklick.'],
             'note': 'Zeigt Windows „Der Computer wurde durch Windows geschützt“, klicken Sie auf <b>Weitere Informationen</b> und dann <b>Trotzdem ausführen</b>. Die Pakete sind noch nicht digital signiert.'},
         'mac': {'h2': 'Installieren auf dem Mac', 'steps': [
-            '<b>TANGENTA-0.92-macos.dmg</b> herunterladen und öffnen.',
+            '<b>TANGENTA-0.93-macos.dmg</b> herunterladen und öffnen.',
             'TANGENTA in den Ordner <b>Programme</b> ziehen.',
             'Beim ersten Start meldet macOS, dass sich das Programm nicht öffnen lässt. Dann <b>Systemeinstellungen › Datenschutz &amp; Sicherheit</b> öffnen und bei TANGENTA <b>Dennoch öffnen</b> wählen.'],
             'note': 'Die Mac-Fassung ist noch nicht von Apple beglaubigt und weniger erprobt als die Fassungen für Windows und Linux; Rückmeldungen sind willkommen. Freigeben geht auch im Terminal: <code>xattr -dr com.apple.quarantine /Applications/TANGENTA.app</code>'},
         'lin': {'h2': 'Installieren unter Linux', 'steps': [
             'Das Paket für Ihr System herunterladen:',
-            'Im Terminal installieren: <code>sudo apt install ./tangenta_0.92-1.debian12_amd64.deb</code> (Dateiname anpassen).',
+            'Im Terminal installieren: <code>sudo apt install ./tangenta_0.93-1.debian12_amd64.deb</code> (Dateiname anpassen).',
             'TANGENTA im Startmenü öffnen oder <code>tangenta</code> eingeben. Entfernen mit <code>sudo apt remove tangenta</code>.']},
         'req': {'label': 'Systemanforderungen', 'h2': 'Was Ihr Rechner braucht.', 'th': ['', 'Mindestens', 'Empfohlen'],
                 'rows': [('System', 'Windows 10 (64 Bit), Debian 12, Ubuntu 24.04, macOS 13', 'Windows 11, Debian 13, Ubuntu 26.04, macOS 15'),
@@ -295,13 +296,13 @@ T = {
                             ('MSI still', 'msiexec /i TANGENTA-{v}-x64.msi /qn'),
                             ('MSI mit Protokoll', 'msiexec /i TANGENTA-{v}-x64.msi /qn /l*v C:\\Temp\\tangenta.log'),
                             ('Entfernen', 'msiexec /x TANGENTA-{v}-x64.msi /qn')]},
-        'notes': {'label': 'Neu in 0.92', 'h2': 'KI, die Fotos wirklich verbessert.', 'items': [
-            'Bild mit KI optimieren: ein Bildmodell bearbeitet das Foto, TANGENTA überträgt Farbe und Licht aufs Original in voller Auflösung',
-            'Bild freistellen lokal oder über OpenAI, dazu der Freistellungs-Assistent für feine Haare',
-            'Eigene Symbolleisten per Drag & Drop und Symbole an allen Menübefehlen',
-            'Grundlinienraster für Mengentext',
-            'CDR-Export (X6 oder X3) und besserer CDR-Import mit Transparenz, PowerClip und Verläufen',
-            'Mehrere Dokumentfenster, Zwischenablage mit anderen Programmen, Startbild und Hilfe-Menü']},
+        'notes': {'label': 'Neu in 0.93', 'h2': 'Echtes 3D, Tabellen wie Excel, Ausschiessen mit Skalierung.', 'items': [
+            'Echtes 3D mit physikalisch rechnendem Pfadverfolger: Gold, Glas, Diamant, Lichtarten, Farbtemperatur, Feuer',
+            'Tabellen mit Formeln, Import oder Verknüpfung von Excel, Calc und CSV, Ausschnitt grafisch festlegen',
+            'Ausschiessen skaliert Seiten, z. B. A4-Seiten als A5-Heft; Künstlerische Striche wirklich gezeichnet',
+            'Stile, Spalten, Textumfluss, Ebenen, Seitenzahlen, Seriendruck, Perspektivisch zeichnen, Pfadeffekte',
+            'SuperTrace erkennt Verläufe, Mittellinien- und Konturlinien-Vektorisierung',
+            'Benutzerhilfe mit F1, Hinweis auf neue Versionen, viel weniger Speicher und schnelleres Einrasten']},
         'source': {'label': 'Quellcode', 'h2': 'Lieber selbst bauen?',
                    'sub': 'Die Bauanleitung führt Schritt für Schritt vom leeren Rechner zum eigenen Build, unter Windows und Linux.',
                    'more': 'Zur Bauanleitung'},

@@ -1,6 +1,17 @@
 #include "TangentaStyle.h"
 
+#include <QActionGroup>
+#include <QCoreApplication>
+#include <QAbstractScrollArea>
+#include <QAbstractSpinBox>
+#include <QComboBox>
+#include <QDialogButtonBox>
+#include <QLineEdit>
+#include <QPaintEvent>
+#include <QPainterPath>
+
 #include <QIconEngine>
+#include <QMenu>
 #include <QMenuBar>
 #include <QPainter>
 #include <QStyleOption>
@@ -10,6 +21,8 @@ namespace vek {
 namespace {
 
 constexpr int MdiButtonWidth = 28;
+// Eigenschaft der Menüs mit Kästchenspalte, für das Stylesheet des Hauptfensters
+constexpr char CheckColumnProperty[] = "checkColumn";
 constexpr int MdiButtonHeight = 20;
 
 // Liefert das Symbol unverändert, nur in der Menüleiste (angefragt mit MenuBarIconWidth) links eingerückt
@@ -136,6 +149,14 @@ QIcon TangentaStyle::documentIcon(const QIcon& icon)
     return QIcon(new InsetIconEngine(icon));
 }
 
+int TangentaStyle::styleHint(StyleHint hint, const QStyleOption* option, const QWidget* widget, QStyleHintReturn* returnData) const
+{
+    // Hauptaktion ganz rechts, Abbrechen davor, Zusatzknöpfe links (Entscheid für alle Dialoge)
+    if (hint == SH_DialogButtonLayout)
+        return QDialogButtonBox::MacLayout;
+    return QProxyStyle::styleHint(hint, option, widget, returnData);
+}
+
 int TangentaStyle::pixelMetric(PixelMetric metric, const QStyleOption* option, const QWidget* widget) const
 {
     switch (metric) {
@@ -219,9 +240,198 @@ QStyle::SubControl TangentaStyle::hitTestComplexControl(ComplexControl control, 
     return QProxyStyle::hitTestComplexControl(control, option, pos, widget);
 }
 
+bool TangentaStyle::menuNeedsCheckColumn(const QWidget* widget)
+{
+    const auto* menu = qobject_cast<const QMenu*>(widget);
+    // Ausklappmenüs der Werkzeugleiste (flyout) zeigen den gewählten Eintrag mit einem Rahmen ums Symbol
+    if (!menu || QCoreApplication::testAttribute(Qt::AA_DontShowIconsInMenus) || menu->objectName() == QLatin1String("flyout"))
+        return false;
+    for (const QAction* a : menu->actions())
+        if (a->isVisible() && a->isCheckable() && !a->icon().isNull() && a->isIconVisibleInMenu())
+            return true;
+    return false;
+}
+
+namespace {
+
+// Kästchen bzw. Auswahlpunkt einer Menüzeile, selbst gezeichnet. Der Windows-11-Stil malt sein Kästchen mit
+// Akzentfarbe und dem Häkchen aus einem Symbolzeichensatz; im Menü kam so nur ein graues Feld ohne Häkchen
+// (ROKA 27.11., «Ausrichten an > Hilfslinien»). So sieht es in jedem Stil gleich aus.
+void drawMenuCheck(QPainter* painter, const QRect& rect, bool checked, bool exclusive, bool enabled, const QPalette& palette)
+{
+    painter->save();
+    painter->setRenderHint(QPainter::Antialiasing);
+    const QColor ink = palette.color(enabled ? QPalette::Active : QPalette::Disabled, QPalette::WindowText);
+    QColor frame = ink;
+    frame.setAlphaF(enabled ? 0.7f : 0.35f);
+    const QRectF box = QRectF(rect).adjusted(0.5, 0.5, -0.5, -0.5);
+    painter->setPen(QPen(frame, 1));
+    painter->setBrush(palette.color(QPalette::Base));
+    if (exclusive)
+        painter->drawEllipse(box);
+    else
+        painter->drawRoundedRect(box, 2, 2);
+    if (checked) {
+        if (exclusive) {
+            painter->setPen(Qt::NoPen);
+            painter->setBrush(ink);
+            painter->drawEllipse(box.center(), box.width() * 0.22, box.height() * 0.22);
+        } else {
+            QPainterPath tick;
+            tick.moveTo(box.left() + box.width() * 0.2, box.top() + box.height() * 0.52);
+            tick.lineTo(box.left() + box.width() * 0.42, box.top() + box.height() * 0.74);
+            tick.lineTo(box.left() + box.width() * 0.82, box.top() + box.height() * 0.26);
+            painter->setPen(QPen(ink, 1.8, Qt::SolidLine, Qt::RoundCap, Qt::RoundJoin));
+            painter->setBrush(Qt::NoBrush);
+            painter->drawPath(tick);
+        }
+    }
+    painter->restore();
+}
+
+} // namespace
+
+void TangentaStyle::drawControl(ControlElement element, const QStyleOption* option, QPainter* painter, const QWidget* widget) const
+{
+    const auto* item = qstyleoption_cast<const QStyleOptionMenuItem*>(option);
+    if (element != CE_MenuItem || !item || item->menuItemType == QStyleOptionMenuItem::Separator || !menuNeedsCheckColumn(widget)) {
+        QProxyStyle::drawControl(element, option, painter, widget);
+        return;
+    }
+    const bool selected = item->state & State_Selected;
+    if (selected) {
+        // Hervorhebung über die ganze Zeile (auch die Kästchenspalte)
+        QStyleOptionMenuItem band = *item;
+        band.text.clear();
+        band.icon = QIcon();
+        band.checkType = QStyleOptionMenuItem::NotCheckable;
+        band.menuItemType = QStyleOptionMenuItem::Normal;
+        QProxyStyle::drawControl(element, &band, painter, widget);
+    }
+    // Der Eintrag selbst rechts neben der Spalte, ohne den (unsichtbaren) Haken des Systemstils
+    QStyleOptionMenuItem shifted = *item;
+    shifted.rect = item->rect.adjusted(MenuCheckColumn, 0, 0, 0);
+    shifted.checkType = item->icon.isNull() ? item->checkType : QStyleOptionMenuItem::NotCheckable;
+    if (!item->icon.isNull())
+        shifted.checked = false;
+    if (selected)
+        shifted.state &= ~State_Selected;
+    QProxyStyle::drawControl(element, &shifted, painter, widget);
+    if (item->checkType == QStyleOptionMenuItem::NotCheckable || item->icon.isNull())
+        return;
+    // Kästchen (bzw. Auswahlpunkt bei Auswahlgruppen) in der Spalte
+    const int side = 13;
+    drawMenuCheck(painter, QRect(item->rect.left() + (MenuCheckColumn - side) / 2 + 2, item->rect.center().y() - side / 2, side, side),
+                  item->checked, item->checkType == QStyleOptionMenuItem::Exclusive, item->state & State_Enabled, item->palette);
+}
+
+// ROKA 28.11.: unter dem Windows-11-Stil verschwand markierter Text in Ausgabe- und Eingabefeldern
+// (Markierung und Schrift fast gleich hell). Die Markierungsfarben setzt TANGENTA darum selbst.
+bool TangentaStyle::fixSelection(QPalette& palette)
+{
+    bool changed = false;
+    auto set = [&](QPalette::ColorGroup group, QPalette::ColorRole role, const QColor& color) {
+        if (palette.color(group, role) != color) {
+            palette.setColor(group, role, color);
+            changed = true;
+        }
+    };
+    set(QPalette::Active, QPalette::Highlight, QColor(0x3d, 0x7b, 0xd6));
+    set(QPalette::Active, QPalette::HighlightedText, Qt::white);
+    set(QPalette::Inactive, QPalette::Highlight, QColor(0xc5, 0xd7, 0xee));
+    set(QPalette::Inactive, QPalette::HighlightedText, QColor(0x1d, 0x1d, 0x1d));
+    return changed;
+}
+
+void TangentaStyle::polish(QPalette& palette)
+{
+    QProxyStyle::polish(palette);
+    fixSelection(palette);
+}
+
+void TangentaStyle::polish(QWidget* widget)
+{
+    QProxyStyle::polish(widget);
+    // Text- und Eingabefelder, denen der Systemstil eine eigene Palette gibt, ebenfalls
+    if (qobject_cast<QLineEdit*>(widget) || qobject_cast<QAbstractScrollArea*>(widget) || qobject_cast<QAbstractSpinBox*>(widget)
+        || qobject_cast<QComboBox*>(widget)) {
+        QPalette palette = widget->palette();
+        if (fixSelection(palette))
+            widget->setPalette(palette);
+    }
+    if (qobject_cast<QMenu*>(widget)) {
+        // vor dem Stylesheet gesetzt: das Stylesheet liest die Eigenschaft gleich danach
+        widget->setProperty(CheckColumnProperty, menuNeedsCheckColumn(widget));
+        widget->installEventFilter(this);
+    }
+}
+
+void TangentaStyle::unpolish(QWidget* widget)
+{
+    if (qobject_cast<QMenu*>(widget))
+        widget->removeEventFilter(this);
+    QProxyStyle::unpolish(widget);
+}
+
+bool TangentaStyle::eventFilter(QObject* watched, QEvent* event)
+{
+    auto* menu = qobject_cast<QMenu*>(watched);
+    if (!menu)
+        return QProxyStyle::eventFilter(watched, event);
+    switch (event->type()) {
+    case QEvent::ActionAdded:
+    case QEvent::ActionChanged:
+    case QEvent::ActionRemoved:
+        if (const bool need = menuNeedsCheckColumn(menu); menu->property(CheckColumnProperty).toBool() != need) {
+            menu->setProperty(CheckColumnProperty, need);
+            if (QStyle* style = menu->style(); style != this) {
+                style->unpolish(menu); // Stylesheet neu anwenden (Einzug für die Spalte)
+                style->polish(menu);
+            }
+        }
+        break;
+    case QEvent::Paint:
+        // Unter einem Stylesheet zeichnet Qt die Zeilen ohne diesen Stil: erst das Menü, dann die Kästchen darüber
+        if (menu->style() != this && menu->property(CheckColumnProperty).toBool()) {
+            static_cast<QObject*>(menu)->event(event);
+            paintMenuCheckBoxes(menu, static_cast<QPaintEvent*>(event)->rect());
+            return true;
+        }
+        break;
+    default:
+        break;
+    }
+    return QProxyStyle::eventFilter(watched, event);
+}
+
+void TangentaStyle::paintMenuCheckBoxes(QWidget* widget, const QRect& area) const
+{
+    auto* menu = qobject_cast<QMenu*>(widget);
+    QPainter painter(widget);
+    painter.setClipRect(area);
+    const int side = 13;
+    for (QAction* a : menu->actions()) {
+        if (!a->isVisible() || a->isSeparator() || !a->isCheckable() || a->icon().isNull() || !a->isIconVisibleInMenu())
+            continue;
+        const QRect row = menu->actionGeometry(a);
+        if (!row.intersects(area))
+            continue;
+        const bool exclusive = a->actionGroup() && a->actionGroup()->isExclusive();
+        drawMenuCheck(&painter, QRect(row.left() + 9, row.center().y() - side / 2 + 1, side, side), a->isChecked(), exclusive,
+                      a->isEnabled() && menu->isEnabled(), menu->palette());
+    }
+}
+
 QSize TangentaStyle::sizeFromContents(ContentsType type, const QStyleOption* option, const QSize& size,
                                       const QWidget* widget) const
 {
+    if (type == CT_MenuItem && menuNeedsCheckColumn(widget)) {
+        const auto* item = qstyleoption_cast<const QStyleOptionMenuItem*>(option);
+        QSize s = QProxyStyle::sizeFromContents(type, option, size, widget);
+        if (item && item->menuItemType != QStyleOptionMenuItem::Separator)
+            s.rwidth() += MenuCheckColumn;
+        return s;
+    }
     if (type == CT_MdiControls) {
         int count = 0;
         if (const auto* complex = qstyleoption_cast<const QStyleOptionComplex*>(option)) {

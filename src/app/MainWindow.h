@@ -4,7 +4,10 @@
 
 #include "PdfSettings.h"
 
+#include <optional>
+
 #include <QMainWindow>
+#include <QPointer>
 
 #include <functional>
 
@@ -15,9 +18,13 @@ class QLabel;
 class QMdiArea;
 class QMdiSubWindow;
 class QMenu;
+class QProgressBar;
+class QScrollBar;
 class QTabBar;
 class QToolBar;
 class QToolButton;
+
+class QFileSystemWatcher;
 
 namespace vek {
 
@@ -38,6 +45,8 @@ class MainWindow : public QMainWindow {
     Q_OBJECT
 
 public:
+    // Startparameter --mcp[=PORT]: MCP-Schnittstelle für externe Programme einschalten
+    void enableMcp(int port);
     explicit MainWindow(QWidget* parent = nullptr);
     ~MainWindow() override;
 
@@ -46,6 +55,11 @@ public:
     static QString openFilter();
     // Optionen > Allgemein > "Beim Starten von TANGENTA" (nur ohne Datei in der Befehlszeile)
     void applyStartup();
+    // Hilfe > Nach neuer Version suchen (manual) bzw. beim Start (still, nur bei neuer Version)
+    void checkForUpdates(bool manual);
+    // Hilfe (F1): Kennung der Stelle, die zum Fenster mit dem Fokus passt (Dialog, Andockfenster, Werkzeug)
+    QString helpTopic() const;
+    void showHelp(const QString& topic);
     // Neues Dokument mit Seitengrösse/Seitenzahl (Dialog "Neues Dokument erstellen" je nach Option)
     // multiPageView: Mehrseitenansicht (Dialog "Neues Dokument")
     void createDocument(const QSizeF& pageSize, int pages, bool multiPageView = false);
@@ -99,6 +113,11 @@ private:
     void importFiles();
     // Bilder und Vektorgrafik aus Dateien in das aktive Dokument
     void importPaths(const QStringList& paths);
+    // Tabellen (CSV, Excel, Calc): importieren oder verknüpfen; verknüpfte Dateien beobachten
+    void importSpreadsheet(const QString& path);
+    void watchTableLinks();
+    void refreshTableLink(const QString& path);
+    void import3DModels();
     // Zwischenablage: eigenes Format plus SVG, PNG/Bitmap und Text für andere Programme
     void copyToClipboard(bool cut);
     // format leer = bestes vorhandenes Format (eigenes, Dateien, SVG, Bild, Text)
@@ -128,7 +147,10 @@ private:
     void editOutlinePen();
     // Vektorformate (SVG, DXF, PDF, AI, EPS): importieren bzw. als neues Dokument öffnen
     static QStringList vectorImportSuffixes();
-    bool importVectorFile(const QString& path, bool asNewDocument);
+    // at: abgelegt an dieser Stelle der Seite (Ziehen und Ablegen)
+    bool importVectorFile(const QString& path, bool asNewDocument, std::optional<QPointF> at = std::nullopt);
+    // Welche Seiten einer mehrseitigen Datei importieren (1-basiert, von/bis); nullopt = Abbrechen
+    std::optional<std::pair<int, int>> askImportPages(const QString& path, int count);
     void editPatternFill(PatternFill::Kind kind);
     void showFullPreview(bool selectedOnly);
     void createTableMenu();
@@ -149,6 +171,13 @@ private:
     class EnvelopeDocker* m_envelopeDocker = nullptr;
     QDockWidget* m_envelopeDock = nullptr;
     QDockWidget* m_cornersDock = nullptr;
+    QDockWidget* m_textPropsDock = nullptr;
+    QAction* m_insertPageNumberField = nullptr;
+    QAction* m_insertPageCountField = nullptr;
+    QDockWidget* m_stylesDock = nullptr;
+    QDockWidget* m_pathEffectsDock = nullptr;
+    QDockWidget* m_3dDock = nullptr;
+    class ExternalMcp* m_externalMcp = nullptr;
     class BitmapEffectsDocker* m_fxDocker = nullptr;
     QDockWidget* m_fxDock = nullptr;
     class MediaDocker* m_mediaDocker = nullptr;
@@ -163,6 +192,11 @@ public:
     MediaDocker* mediaDocker() const { return m_mediaDocker; }
 private:
     void rememberLastFile(const QString& path);
+    void forgetRecentFile(const QString& path);
+public:
+    // Zuletzt geöffnete Zeichnungen (QSettings files/recent), neueste zuerst
+    static QStringList recentFiles();
+private:
     // Optionen > Global > Filter > Verknüpfen (Windows, Benutzer-Registry)
     void registerFileTypes(const QStringList& suffixes);
     void publishHtml();
@@ -172,6 +206,8 @@ private:
     // Bitmaps: vektorisieren (quick = Blitzvektorisierung ohne Dialog)
     void traceImage(int preset, bool quick);
     void editBitmap();
+    // Bitmaps > Mittellinienvektorisierung: Strichzeichnung zu offenen Linien
+    void traceCenterline();
     // Effekt auf das ausgewählte Bild: direkt (fn) oder über einen Dialog
     void applyImageEffect(const QString& label, const std::function<QImage(const QImage&)>& fn);
     void runImageDialog(const QString& label, class ImagePreviewDialog& dialog);
@@ -202,17 +238,24 @@ private:
     Ruler* m_hRuler = nullptr;
     Ruler* m_vRuler = nullptr;
     RulerCorner* m_rulerCorner = nullptr;
+    // Rollbalken der Zeichenfläche (ROKA 27.11.: fehlten, nur die Lineale waren da)
+    QScrollBar* m_hScroll = nullptr;
+    QScrollBar* m_vScroll = nullptr;
+    void syncScrollBars();
     QTabBar* m_pageTabs = nullptr;
     QLabel* m_pageLabel = nullptr;
     QLabel* m_positionLabel = nullptr;
     QLabel* m_infoLabel = nullptr;
+    // Fortschritt langer Vorgänge unten rechts (busy::Scope)
+    QLabel* m_busyLabel = nullptr;
+    QProgressBar* m_busyBar = nullptr;
     StyleIndicator* m_styleIndicator = nullptr;
     QComboBox* m_zoomCombo = nullptr;
     QMenu* m_dockerMenu = nullptr;
     QAction* m_rulersAction = nullptr;
     QAction* m_guidesAction = nullptr;
     QList<QAction*> m_snapActions; // Hilfslinien, Objekte, Seite
-    QToolBar* m_standardBar = nullptr;
+    QPointer<QToolBar> m_standardBar;
     QToolBar* m_propertyBar = nullptr;
     QToolBar* m_toolbox = nullptr;
     class CustomToolbars* m_customBars = nullptr;
@@ -250,6 +293,7 @@ private:
     QList<QAction*> m_placeActions;        // Vor..., Hinter...
     QList<QAction*> m_fillActions;
     QList<QAction*> m_outlineActions;
+    QFileSystemWatcher* m_linkWatcher = nullptr;
 };
 
 } // namespace vek

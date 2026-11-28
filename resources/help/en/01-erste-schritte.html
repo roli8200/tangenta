@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Getting Started</title><style>
+body { font-size: 10pt; color: #1d1d1d; }
+h1 { font-size: 18pt; color: #1f2d3a; margin-top: 4px; margin-bottom: 10px; }
+h2 { font-size: 13pt; color: #1f2d3a; margin-top: 18px; margin-bottom: 6px; }
+h3 { font-size: 11pt; color: #1f2d3a; margin-top: 12px; margin-bottom: 4px; }
+p, li { line-height: 135%; }
+code { font-family: Consolas, 'DejaVu Sans Mono', monospace; background-color: #f2f3f5; }
+pre { font-family: Consolas, 'DejaVu Sans Mono', monospace; background-color: #f2f3f5; padding: 6px; }
+table { border-collapse: collapse; margin-top: 4px; margin-bottom: 8px; }
+th { background-color: #e4ecf6; text-align: left; padding: 3px 8px; }
+td { padding: 3px 8px; }
+blockquote { background-color: #fff6e5; margin: 6px 0px; padding: 4px 10px; }
+a { color: #1f5fae; }
+</style></head>
+<body>
+<h1 id="getting-started"><a name="getting-started"></a>Getting Started</h1>
+<p>This chapter takes you from installation to your first saved drawing: set up TANGENTA, create a document, draw a shape, save it, open it again, and undo steps.</p>
+<h2 id="installation"><a name="installation"></a>Installation</h2>
+<p>You can find the installation packages on the download page (https://tangenta.ch/download.html) and on GitHub (https://github.com/roli8200/tangenta/releases/latest). In the following examples, <code>0.92</code> stands for the version number; use the number of your file.</p>
+<h3 id="windows-10-and-11"><a name="windows-10-and-11"></a>Windows 10 and 11</h3>
+<p>There are two packages:</p>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>TANGENTA-0.92-x64-setup.exe</code></td>
+<td>Installation with a wizard, for a single computer</td>
+</tr>
+<tr>
+<td><code>TANGENTA-0.92-x64.msi</code></td>
+<td>Network deployment, for example via GPO, Intune, or a script</td>
+</tr>
+</tbody>
+</table>
+<ol>
+<li>Download <code>TANGENTA-0.92-x64-setup.exe</code>.</li>
+<li>Double-click the file and follow the wizard.</li>
+<li>Start TANGENTA from the Start menu.</li>
+</ol>
+<p>The packages are not signed yet. If Windows shows the message "Windows protected your PC", click <strong>More info</strong> and then <strong>Run anyway</strong>.</p>
+<p>Silent installation for administrators:</p>
+<table>
+<thead>
+<tr>
+<th>Task</th>
+<th>Command</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Setup, no prompts</td>
+<td><code>TANGENTA-0.92-x64-setup.exe /quiet</code></td>
+</tr>
+<tr>
+<td>Setup with progress display</td>
+<td><code>TANGENTA-0.92-x64-setup.exe /passive</code></td>
+</tr>
+<tr>
+<td>Target folder and desktop shortcut</td>
+<td><code>TANGENTA-0.92-x64-setup.exe /quiet InstallFolder="D:\Programme\TANGENTA" DesktopShortcut=1</code></td>
+</tr>
+<tr>
+<td>Uninstall setup</td>
+<td><code>TANGENTA-0.92-x64-setup.exe /uninstall /quiet</code></td>
+</tr>
+<tr>
+<td>MSI, no prompts</td>
+<td><code>msiexec /i TANGENTA-0.92-x64.msi /qn</code></td>
+</tr>
+<tr>
+<td>MSI with target folder</td>
+<td><code>msiexec /i TANGENTA-0.92-x64.msi /qn INSTALLFOLDER="D:\Programme\TANGENTA" DESKTOPSHORTCUT=1</code></td>
+</tr>
+<tr>
+<td>MSI with log file</td>
+<td><code>msiexec /i TANGENTA-0.92-x64.msi /qn /l*v C:\Temp\tangenta.log</code></td>
+</tr>
+<tr>
+<td>Uninstall MSI</td>
+<td><code>msiexec /x TANGENTA-0.92-x64.msi /qn</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="macos-13-or-later"><a name="macos-13-or-later"></a>macOS 13 or later</h3>
+<p><code>TANGENTA-0.92-macos.dmg</code> runs on Macs with Apple silicon and with Intel processors.</p>
+<ol>
+<li>Double-click the disk image to open it.</li>
+<li>Drag TANGENTA to the <strong>Applications</strong> folder.</li>
+<li>Start TANGENTA from the Applications folder.</li>
+</ol>
+<p>The Mac version is not yet notarized by Apple. macOS therefore refuses to open it the first time:</p>
+<ol>
+<li>Open <strong>System Settings &gt; Privacy &amp; Security</strong>.</li>
+<li>Scroll down and click <strong>Open Anyway</strong> next to the note about TANGENTA.</li>
+</ol>
+<p>Alternatively, remove the quarantine flag in Terminal:</p>
+<pre><code class="language-sh">xattr -dr com.apple.quarantine /Applications/TANGENTA.app
+</code></pre>
+<h3 id="debian-and-ubuntu"><a name="debian-and-ubuntu"></a>Debian and Ubuntu</h3>
+<p>There is one package each for Debian 12, Debian 13, Ubuntu 24.04, and Ubuntu 26.04. Qt 6.10 is included in the package. Choose the package for your system and install it in the terminal:</p>
+<pre><code class="language-sh">sudo apt install ./tangenta_0.92-1.debian12_amd64.deb
+</code></pre>
+<p>Uninstall: <code>sudo apt remove tangenta</code></p>
+<h3 id="other-linux-systems-flatpak"><a name="other-linux-systems-flatpak"></a>Other Linux systems (Flatpak)</h3>
+<p>For Fedora, openSUSE, Arch, Mint, and all other systems with Flatpak. Flatpak fetches the KDE runtime (Qt 6.10) from Flathub during installation.</p>
+<pre><code class="language-sh">flatpak install --user TANGENTA-0.92-x86_64.flatpak
+flatpak run ch.tangenta.Tangenta
+</code></pre>
+<blockquote>
+<p><strong>Tip:</strong> To check that the downloaded files are unchanged, use the checksum file <code>SHA256SUMS-0.92.txt</code>: <code>sha256sum --ignore-missing -c SHA256SUMS-0.92.txt</code></p>
+</blockquote>
+<h2 id="the-first-start"><a name="the-first-start"></a>The first start</h2>
+<p>At startup, TANGENTA briefly shows a splash screen with the version number. Then the main window opens with an empty A4 portrait document.</p>
+<p>The user interface follows the language of your system. To choose a different language, use <strong>View &gt; Language</strong>; it takes effect at the next start (see <a href="13-anpassen.html">Customizing</a>).</p>
+<p>What happens at startup is set under <strong>Tools &gt; Options &gt; Workspace &gt; General</strong>, in the field "On TANGENTA startup:":</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>New Document</td>
+<td>empty document (default)</td>
+</tr>
+<tr>
+<td>New Document from Template</td>
+<td>asks for a file and opens it as a new, untitled document</td>
+</tr>
+<tr>
+<td>Open Document</td>
+<td>shows the Open dialog</td>
+</tr>
+<tr>
+<td>Open Last Edited Document</td>
+<td>opens the most recently saved or opened file</td>
+</tr>
+<tr>
+<td>Nothing / Welcome Screen</td>
+<td>empty document; TANGENTA has no Welcome screen</td>
+</tr>
+</tbody>
+</table>
+<p>For an overview of menus, bars, and dockers, see the chapter <a href="02-oberflaeche.html">The User Interface</a>.</p>
+<h2 id="creating-a-new-document"><a name="creating-a-new-document"></a>Creating a new document</h2>
+<p>Choose <strong>File &gt; New</strong> (<code>Ctrl+N</code>). TANGENTA creates a new document with an A4 page in its own document window.</p>
+<p>If you want to choose the size and number of pages when creating the document, turn on the option "Show 'New Document' dialog box" under <strong>Tools &gt; Options &gt; Workspace &gt; General</strong>. <strong>File &gt; New</strong> then opens the dialog "Create a New Document":</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Page size</td>
+<td>A3, A4, A5, A6, Letter, Legal, or Custom</td>
+</tr>
+<tr>
+<td>Width, Height</td>
+<td>page size in mm; the fields calculate (<code>297/2</code>)</td>
+</tr>
+<tr>
+<td>Landscape</td>
+<td>swaps width and height</td>
+</tr>
+<tr>
+<td>Number of pages</td>
+<td>number of pages in the new document</td>
+</tr>
+<tr>
+<td>Page view</td>
+<td>Single-Page View or Multi-Page View (all pages side by side)</td>
+</tr>
+<tr>
+<td>Always show this dialog</td>
+<td>when turned off, the dialog no longer appears next time</td>
+</tr>
+</tbody>
+</table>
+<h2 id="changing-the-page-size"><a name="changing-the-page-size"></a>Changing the page size</h2>
+<p>You can change the page size at any time in the property bar:</p>
+<ol>
+<li>Choose the Pick tool and click an empty area so that nothing is selected.</li>
+<li>The property bar now shows the page fields: "Paper size", "Page width", "Page height", the buttons "Portrait" and "Landscape", and "All pages" or "Current page".</li>
+<li>Choose a size or type the width and height and confirm with <code>Enter</code>.</li>
+</ol>
+<p>In the same state, set the unit of measurement for the rulers and all length fields under "Units:". If you type a unit into a length field (<code>10 pt</code>, <code>2 in</code>, <code>3 cm</code>), TANGENTA converts the value.</p>
+<p>Other ways:</p>
+<ul>
+<li><strong>Layout &gt; Switch Page Orientation</strong> switches the current page between portrait and landscape.</li>
+<li><strong>Tools &gt; Options &gt; Document &gt; Page Size</strong> contains size, orientation, bleed, and resolution.</li>
+</ul>
+<p>For more about pages, see the chapter <a href="11-seiten-ebenen.html#pages">Pages and Layers</a>.</p>
+<h2 id="drawing-your-first-shape"><a name="drawing-your-first-shape"></a>Drawing your first shape</h2>
+<ol>
+<li>Press <code>F6</code> or click the rectangle in the toolbox on the left.</li>
+<li>Hold down the mouse button and drag a rectangle on the page.
+   - With <code>Ctrl</code>, it becomes a square.
+   - With <code>Shift</code>, it grows from the center.</li>
+<li>Release the mouse button. The rectangle stays selected.</li>
+<li>Left-click a color swatch in the color palette on the right edge: the rectangle gets this fill.</li>
+<li>Right-click a color swatch: this changes the outline color.</li>
+<li>Press <code>Space</code> to switch to the Pick tool. Now you can move the rectangle or scale it with the handles. Pressing <code>Space</code> again takes you back to the Rectangle tool.</li>
+</ol>
+<p>Use <code>F7</code> to draw ellipses, <code>Y</code> for polygons, and <code>F5</code> for freehand. The chapter <a href="03-werkzeuge.html">Tools</a> explains all tools.</p>
+<p><a href="https://www.youtube.com/watch?v=Gho-_xoUqXM">Video: TANGENTA basics for beginners – all important tools in one course</a></p>
+<h2 id="saving"><a name="saving"></a>Saving</h2>
+<p>TANGENTA saves drawings in its own format "TANGENTA Document" with the extension <code>.vek</code>.</p>
+<ol>
+<li>Choose <strong>File &gt; Save</strong> (<code>Ctrl+S</code>).</li>
+<li>The first time you save, TANGENTA asks for a folder and file name. The extension <code>.vek</code> is added if you do not enter one.</li>
+<li>After that, <code>Ctrl+S</code> saves to the same file without asking. The status bar reports "Saved: …".</li>
+</ol>
+<p>Use <strong>File &gt; Save As …</strong> (on Linux and macOS <code>Ctrl+Shift+S</code>) to save under a new name or in a different location.</p>
+<h3 id="backup-copies"><a name="backup-copies"></a>Backup copies</h3>
+<p>TANGENTA protects your work in two ways. You set both under <strong>Tools &gt; Options &gt; Workspace &gt; Save</strong>.</p>
+<ul>
+<li><strong>Make backup copy on save</strong> (on): Before overwriting, TANGENTA puts the previous version as <code>Backup_of_&lt;file name&gt;</code> in the same folder.</li>
+<li><strong>Back up automatically</strong> (on, every 20 minutes): Modified documents are saved as <code>AutoBackup_of_&lt;name&gt;.vek</code>, by default in the user's temporary folder. Under "Default folder:" you can choose a specific folder instead.</li>
+</ul>
+<blockquote>
+<p><strong>Tip:</strong> To create other formats such as PDF, SVG, or PNG, use <strong>File &gt; Export …</strong> (<code>Ctrl+E</code>). See <a href="12-dateien.html">Files</a>.</p>
+</blockquote>
+<h2 id="opening"><a name="opening"></a>Opening</h2>
+<ol>
+<li>Choose <strong>File &gt; Open …</strong> (<code>Ctrl+O</code>).</li>
+<li>Choose the file. The list "All supported files" shows TANGENTA documents, drawings from other programs (CDR, CMX), PDF and Illustrator, SVG, PostScript, and DXF, as well as images.</li>
+</ol>
+<p>Each opened file appears in its own document window. If the current document is still empty and unchanged, the opened file replaces it. To switch between open documents, use <code>Ctrl+F6</code> or the <strong>Window</strong> menu (see <a href="02-oberflaeche.html#windows">Multiple documents</a>).</p>
+<ul>
+<li>If you open an image file, TANGENTA creates a new document and places the image in it.</li>
+<li>Foreign formats such as CDR, PDF, or SVG are converted into editable objects. Each page of the file becomes a page of the document. If fonts are missing, TANGENTA asks how to replace them.</li>
+<li>Use <strong>File &gt; Import …</strong> (<code>Ctrl+I</code>) to bring images and vector graphics into the current document instead of opening a new one.</li>
+<li>You can drag images from the file manager or the browser directly onto the drawing area.</li>
+</ul>
+<p>On Windows, you can associate <code>.vek</code> files with TANGENTA so that they open with a double-click: <strong>Tools &gt; Options &gt; Global &gt; Filters &gt; Associate</strong>.</p>
+<p>For more about formats, import, and export, see the chapter <a href="12-dateien.html#formats">Files</a>.</p>
+<h2 id="undo"><a name="undo"></a>Undo</h2>
+<ul>
+<li><strong>Edit &gt; Undo</strong> (<code>Ctrl+Z</code>) reverses the last step. The menu item names the step, for example "Undo: Fill".</li>
+<li><code>Ctrl+Shift+Z</code> restores the undone step (second item in the <strong>Edit</strong> menu).</li>
+<li><strong>Edit &gt; Repeat</strong> (<code>Ctrl+R</code>) applies the last command again to the current selection.</li>
+</ul>
+<p>You can also find the buttons for Undo and Redo in the standard toolbar. To set how many steps TANGENTA keeps, use the field "Regular:" under <strong>Tools &gt; Options &gt; Workspace &gt; General</strong> (default: 150).</p>
+<blockquote>
+<p><strong>Tip:</strong> Whatever the AI Assistant changes in one reply or a script does in one run is reversed by a single <code>Ctrl+Z</code>.</p>
+</blockquote>
+<h2 id="closing-a-document-and-exiting"><a name="closing-a-document-and-exiting"></a>Closing a document and exiting</h2>
+<ul>
+<li><strong>File &gt; Close</strong> (<code>Ctrl+F4</code>) closes the current document, <strong>File &gt; Close All</strong> closes all documents.</li>
+<li><strong>File &gt; Exit</strong> (<code>Alt+F4</code>) exits TANGENTA.</li>
+</ul>
+<p>If a document has unsaved changes, TANGENTA asks first: "The document has been modified. Save changes?" Choose Save, Discard, or Cancel.</p>
+</body></html>

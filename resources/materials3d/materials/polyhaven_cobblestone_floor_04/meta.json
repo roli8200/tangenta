@@ -1,0 +1,13 @@
+{
+ "id": "polyhaven:cobblestone_floor_04",
+ "names": {
+  "de": "Kopfsteinpflaster",
+  "en": "Cobblestone Floor 04"
+ },
+ "category": "floor",
+ "source": "Poly Haven",
+ "license": "CC0",
+ "url": "https://polyhaven.com/a/cobblestone_floor_04",
+ "size_mm": 1500,
+ "kind": "material"
+}

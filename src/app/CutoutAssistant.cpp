@@ -1,8 +1,10 @@
 #include "CutoutAssistant.h"
+#include "AiImageDialog.h"
 
 #include "Cutout.h"
 #include "Icons.h"
 #include "Matting.h"
+#include "SubjectFinder.h"
 
 #include <QApplication>
 #include <QButtonGroup>
@@ -23,13 +25,22 @@
 #include <QPushButton>
 #include <QRadioButton>
 #include <QScrollArea>
+#include <QScreen>
+#include <QGuiApplication>
 #include <QSettings>
 #include <QShortcut>
+#include <QGridLayout>
+#include <QScrollBar>
 #include <QSlider>
 #include <QSpinBox>
 #include <QThread>
 #include <QTimer>
 #include <QToolButton>
+
+#include <memory>
+#include <tuple>
+
+#include <vector>
 #include <QVBoxLayout>
 #include <QWheelEvent>
 
@@ -100,6 +111,16 @@ void CutoutView::fitToWindow()
     m_zoom = std::min(width() / size.width(), height() / size.height()) * 0.98;
     m_offset = QPointF(size.width() / 2 - width() / 2.0 / m_zoom, size.height() / 2 - height() / 2.0 / m_zoom);
     update();
+    emit viewChanged();
+}
+
+void CutoutView::setOffset(const QPointF& imagePoint)
+{
+    if (imagePoint == m_offset)
+        return;
+    m_offset = imagePoint;
+    update();
+    emit viewChanged();
 }
 
 void CutoutView::setZoom(double zoom, const QPointF& anchorWidget)
@@ -110,6 +131,7 @@ void CutoutView::setZoom(double zoom, const QPointF& anchorWidget)
     m_zoom = zoom;
     m_offset = fixed - anchor / m_zoom;
     update();
+    emit viewChanged();
 }
 
 void CutoutView::resizeEvent(QResizeEvent* event)
@@ -119,6 +141,7 @@ void CutoutView::resizeEvent(QResizeEvent* event)
         fitToWindow();
         m_fitted = true;
     }
+    emit viewChanged();
 }
 
 void CutoutView::updateOverlay(const QRect& imageRect)
@@ -228,8 +251,7 @@ void CutoutView::mouseMoveEvent(QMouseEvent* event)
     const QPointF pos = event->position();
     m_mouse = pos;
     if (m_panning) {
-        m_offset = m_panOffset - (pos - QPointF(m_panStart)) / m_zoom;
-        update();
+        setOffset(m_panOffset - (pos - QPointF(m_panStart)) / m_zoom);
         return;
     }
     if (!m_stroke.isEmpty()) {
@@ -332,7 +354,48 @@ CutoutAssistant::CutoutAssistant(const QImage& image, QWidget* parent) : QDialog
     zoomButton(QStringLiteral("zoom-page"), tr("Ganzes Bild"), [this] { m_view->fitToWindow(); });
     zoomRow->addStretch(1);
     left->addLayout(zoomRow);
-    left->addWidget(m_view, 1);
+    // Bild mit Rollbalken rechts und unten (sichtbar, sobald das Bild grösser ist als das Fenster)
+    auto* viewGrid = new QGridLayout;
+    viewGrid->setSpacing(0);
+    viewGrid->addWidget(m_view, 0, 0);
+    auto* hBar = new QScrollBar(Qt::Horizontal, this);
+    auto* vBar = new QScrollBar(Qt::Vertical, this);
+    hBar->setObjectName(QStringLiteral("cutoutHScroll"));
+    vBar->setObjectName(QStringLiteral("cutoutVScroll"));
+    viewGrid->addWidget(vBar, 0, 1);
+    viewGrid->addWidget(hBar, 1, 0);
+    left->addLayout(viewGrid, 1);
+    auto syncing = std::make_shared<bool>(false);
+    auto sync = [this, hBar, vBar, syncing] {
+        // in Bildschirmpunkten: Wert = linke bzw. obere Kante des Ausschnitts im vergrösserten Bild
+        const double z = m_view->zoom();
+        const QSize img = m_view->imageSize();
+        const QPointF off = m_view->offset() * z;
+        *syncing = true;
+        for (auto [bar, content, viewport, value] : {std::tuple{hBar, img.width() * z, double(m_view->width()), off.x()},
+                                                     std::tuple{vBar, img.height() * z, double(m_view->height()), off.y()}}) {
+            const bool needed = content > viewport + 1.0;
+            bar->setVisible(needed);
+            if (!needed)
+                continue;
+            bar->setRange(int(std::floor(std::min(0.0, value))), int(std::ceil(std::max(content - viewport, value))));
+            bar->setPageStep(std::max(1, int(viewport)));
+            bar->setSingleStep(std::max(1, int(viewport / 20)));
+            bar->setValue(int(std::lround(value)));
+        }
+        *syncing = false;
+    };
+    connect(m_view, &CutoutView::viewChanged, this, sync);
+    connect(hBar, &QScrollBar::valueChanged, this, [this, syncing](int v) {
+        if (!*syncing)
+            m_view->setOffset(QPointF(v / m_view->zoom(), m_view->offset().y()));
+    });
+    connect(vBar, &QScrollBar::valueChanged, this, [this, syncing](int v) {
+        if (!*syncing)
+            m_view->setOffset(QPointF(m_view->offset().x(), v / m_view->zoom()));
+    });
+    hBar->hide();
+    vBar->hide();
     auto* bottom = new QHBoxLayout;
     m_undoButton = new QToolButton(this);
     m_undoButton->setIcon(icon(QStringLiteral("edit-undo")));
@@ -364,29 +427,126 @@ CutoutAssistant::CutoutAssistant(const QImage& image, QWidget* parent) : QDialog
     auto* redoKey = new QShortcut(QKeySequence(Qt::CTRL | Qt::Key_Y), this);
     connect(redoKey, &QShortcut::activated, this, &CutoutAssistant::redo);
 
-    // rechts: Werkzeuge und Einstellungen
+    // rechts: zuerst mit KI, dann Werkzeuge und Einstellungen
     auto* panel = new QWidget(this);
     auto* pl = new QVBoxLayout(panel);
     pl->setContentsMargins(0, 0, 0, 0);
+    auto* automatic = new QGroupBox(tr("1. Mit KI freistellen"), panel);
+    auto* al = new QVBoxLayout(automatic);
+    m_findMethod = new QComboBox(automatic);
+    m_findMethod->setObjectName(QStringLiteral("cutoutFindMethod"));
+    m_findMethod->setAccessibleName(tr("Verfahren"));
+    m_findMethod->addItem(tr("Lokal, pixelgenau (offline)"));
+    m_findMethod->addItem(tr("OpenAI (Umriss aus der Cloud)"));
+    m_findMethod->setItemData(0, tr("Ein Freistellmodell sucht das Motiv auf diesem Rechner; kein Bild verlässt den Rechner."),
+                              Qt::ToolTipRole);
+    m_findMethod->setItemData(1, tr("Schickt das Bild an OpenAI (gpt-image-1.5); übernommen wird nur der Umriss, die Farben "
+                                    "bleiben die des Originals."), Qt::ToolTipRole);
+    m_findMethod->setCurrentIndex(std::clamp(settings.value(QStringLiteral("cutoutAssistant/findMethod"), 0).toInt(), 0, 1));
+    al->addWidget(m_findMethod);
+    m_findButton = new QPushButton(icon(QStringLiteral("bitmap-cutout")), tr("Mit KI freistellen"), automatic);
+    m_findButton->setObjectName(QStringLiteral("cutoutFind"));
+    QFont strong = m_findButton->font();
+    strong.setBold(true);
+    strong.setPointSizeF(strong.pointSizeF() * 1.1);
+    m_findButton->setFont(strong);
+    m_findButton->setMinimumHeight(34);
+    m_findButton->setToolTip(tr("Die KI sucht das Motiv und legt Kantenband und Füllung an; danach bei Bedarf von Hand nachbessern"));
+    al->addWidget(m_findButton);
+    // Die Breite des grünen Kantenbands um das gefundene Motiv ist die Spitzengrösse (ROKA 27.11.: war nicht ersichtlich)
+    auto* bandRow = new QHBoxLayout;
+    bandRow->addWidget(new QLabel(tr("Kantenbreite:"), automatic));
+    m_bandWidth = new QSpinBox(automatic);
+    m_bandWidth->setObjectName(QStringLiteral("cutoutBandWidth"));
+    m_bandWidth->setAccessibleName(tr("Kantenbreite"));
+    m_bandWidth->setRange(1, 999);
+    m_bandWidth->setSuffix(tr(" px"));
+    m_bandWidth->setToolTip(tr("So breit wird das grüne Band um das gefundene Motiv: darin sucht TANGENTA die genaue Kante. "
+                               "Breiter für Haare und unscharfe Ränder. Gleich wie die Spitzengrösse unten."));
+    bandRow->addWidget(m_bandWidth);
+    bandRow->addStretch(1);
+    al->addLayout(bandRow);
+    m_findStatus = new QLabel(tr("Sonst unten von Hand markieren."), automatic);
+    m_findStatus->setObjectName(QStringLiteral("cutoutFindStatus"));
+    m_findStatus->setWordWrap(true);
+    al->addWidget(m_findStatus);
+    pl->addWidget(automatic);
+    m_finder = new SubjectFinder(this);
+    connect(m_findMethod, &QComboBox::currentIndexChanged, this,
+            [](int i) { QSettings().setValue(QStringLiteral("cutoutAssistant/findMethod"), i); });
+    connect(m_findButton, &QPushButton::clicked, this, &CutoutAssistant::findSubject);
+    connect(m_finder, &SubjectFinder::status, this, [this](const QString& text) {
+        m_findStatus->setText(text);
+        m_status->setText(text);
+        m_progress->setRange(0, 0); // läuft, Dauer unbekannt
+        m_progress->show();
+        if (m_findProgress)
+            m_findProgress->setWaiting(text);
+    });
+    connect(m_finder, &SubjectFinder::upload, this, [this](qint64 sent, qint64 total) {
+        if (m_findProgress)
+            m_findProgress->setUpload(sent, total);
+    });
+    connect(m_finder, &SubjectFinder::tokens, this, [this](int in, int out) {
+        if (m_findProgress)
+            m_findProgress->setTokens(in, out);
+    });
+    connect(m_finder, &SubjectFinder::failed, this, [this](const QString& message) {
+        m_progress->hide();
+        m_progress->setRange(0, 100);
+        m_status->clear();
+        m_findStatus->setText(message);
+        if (m_findProgress)
+            m_findProgress->finish(false, message);
+        m_findProgress = nullptr;
+        updateButtons();
+    });
+    connect(m_finder, &SubjectFinder::found, this, [this](const QImage& mask) {
+        m_progress->hide();
+        m_progress->setRange(0, 100);
+        m_status->clear();
+        if (m_findProgress)
+            m_findProgress->log(tr("Die KI hat das Motiv gefunden."));
+        applySubjectMask(mask);
+        // gleich die Kanten berechnen, der Fortschritt läuft im selben Fenster weiter
+        if (m_findProgress) {
+            m_findProgress->setStep(tr("TANGENTA berechnet die Kanten …"), 0);
+            showPreview();
+            if (!m_busy) {
+                m_findProgress->finish(true, tr("Fertig."));
+                m_findProgress = nullptr;
+            }
+        }
+        m_findStatus->setText(tr("Motiv gefunden; bei Bedarf unten nachbessern."));
+        updateHint(tr("Die KI hat die Kante grün markiert und das Motiv gefüllt. Prüfen Sie die Kanten mit verschiedenen "
+                      "Hintergründen und hineingezoomt. Wo etwas fehlt oder zu viel stehen blieb: mit dem Marker die Kante "
+                      "nachziehen oder mit dem Radierer korrigieren, dann wieder «Vorschau»."));
+    });
+
+    auto* manualTitle = new QLabel(QStringLiteral("<b>%1</b>").arg(tr("2. Von Hand markieren oder nachbessern")), panel);
+    pl->addWidget(manualTitle);
     auto* toolRow = new QHBoxLayout;
     struct ToolDef {
         Tool tool;
         const char* icon;
         QString tip;
     };
+    // Drei Werkzeuge (ROKA 27.11.): Rand zeichnen, Radierer, Füller
     const ToolDef tools[] = {
-        {Tool::Marker, "cutout-marker", tr("Marker: Band über die Kante des Objekts ziehen")},
-        {Tool::Eraser, "tool-eraser", tr("Radierer: Markierung und Füllung entfernen")},
-        {Tool::Fill, "tool-fill", tr("Füllen: innerhalb der Markierung klicken")},
-        {Tool::Keep, "cutout-keep", tr("Detail behalten: Bereiche, die zum Objekt gehören")},
-        {Tool::Remove, "cutout-remove", tr("Detail entfernen: Bereiche, die weg sollen")},
+        {Tool::Marker, "cutout-marker", tr("Rand zeichnen: Band über die Kante des Objekts ziehen")},
+        {Tool::Eraser, "tool-eraser", tr("Radierer: gezeichneten Rand (und Füllung) wieder wegradieren")},
+        {Tool::Fill, "tool-fill", tr("Füller: innerhalb des Rands klicken")},
     };
+    const QString names[] = {tr("Rand zeichnen"), tr("Radierer"), tr("Füller")};
+    int nameIndex = 0;
     auto* group = new QButtonGroup(this);
     for (const ToolDef& def : tools) {
         auto* b = new QToolButton(panel);
         b->setIcon(icon(QString::fromLatin1(def.icon)));
         b->setIconSize(QSize(24, 24));
         b->setToolTip(def.tip);
+        b->setText(names[nameIndex++]);
+        b->setToolButtonStyle(Qt::ToolButtonTextUnderIcon);
         b->setCheckable(true);
         b->setAutoRaise(true);
         b->setProperty("tool", int(def.tool));
@@ -423,13 +583,47 @@ CutoutAssistant::CutoutAssistant(const QImage& image, QWidget* parent) : QDialog
     connect(m_sizeSlider, &QSlider::valueChanged, m_size, &QSpinBox::setValue);
     const int defaultSize = std::clamp(std::max(size.width(), size.height()) / 60, 6, 120);
     m_size->setValue(settings.value(QStringLiteral("cutoutAssistant/brush"), defaultSize).toInt());
+    m_bandWidth->setValue(m_size->value());
+    connect(m_size, &QSpinBox::valueChanged, m_bandWidth, [this](int v) {
+        const QSignalBlocker block(m_bandWidth);
+        m_bandWidth->setValue(v);
+    });
+    connect(m_bandWidth, &QSpinBox::valueChanged, this, [this](int v) {
+        m_size->setValue(v);
+        // Seit der KI noch nichts von Hand geändert: Band gleich mit der neuen Breite neu anlegen (ohne neue Anfrage)
+        // Ersetzt nur das KI-Ergebnis: ein Rückgängig nimmt danach die ganze KI-Markierung weg
+        if (!m_subjectMask.isNull() && !m_editedSinceSubject && !m_busy && !m_undo.isEmpty()) {
+            const auto beforeSubject = m_undo.takeLast();
+            applySubjectMask(m_subjectMask);
+            if (!m_undo.isEmpty())
+                m_undo.last() = beforeSubject;
+        }
+    });
     pl->addWidget(options);
 
-    auto* look = new QGroupBox(tr("Vorschau"), panel);
+    auto* look = new QGroupBox(tr("Ansicht"), panel);
     auto* ll = new QVBoxLayout(look);
+    // Deutlich umschalten (ROKA 27.11.): Zeichnen zeigt Bild und Markierung, Vorschau das freigestellte Ergebnis.
+    // Gerechnet wird nur mit «Vorschau».
+    auto* modeRow = new QHBoxLayout;
+    modeRow->setSpacing(0);
+    m_drawButton = new QPushButton(tr("Zeichnen"), look);
+    m_drawButton->setObjectName(QStringLiteral("cutoutDraw"));
     m_previewButton = new QPushButton(tr("Vorschau"), look);
     m_previewButton->setObjectName(QStringLiteral("cutoutPreview"));
-    ll->addWidget(m_previewButton);
+    m_previewButton->setToolTip(tr("Kanten berechnen und das freigestellte Ergebnis zeigen"));
+    auto* modes = new QButtonGroup(look);
+    for (QPushButton* b : {m_drawButton, m_previewButton}) {
+        b->setCheckable(true);
+        QFont strong = b->font();
+        strong.setBold(true);
+        b->setFont(strong);
+        b->setMinimumHeight(32);
+        modes->addButton(b);
+        modeRow->addWidget(b, 1);
+    }
+    m_drawButton->setChecked(true);
+    ll->addLayout(modeRow);
     m_showMarker = new QCheckBox(tr("Markierung anzeigen"), look);
     m_showMarker->setChecked(true);
     m_showFill = new QCheckBox(tr("Füllung anzeigen"), look);
@@ -437,7 +631,9 @@ CutoutAssistant::CutoutAssistant(const QImage& image, QWidget* parent) : QDialog
     m_showOriginal = new QCheckBox(tr("Originalbild anzeigen"), look);
     ll->addWidget(m_showMarker);
     ll->addWidget(m_showFill);
-    ll->addWidget(m_showOriginal);
+    // «Originalbild anzeigen» steuern jetzt die Knöpfe Zeichnen/Vorschau
+    m_showOriginal->setChecked(true);
+    m_showOriginal->hide();
     auto* bgRow = new QHBoxLayout;
     bgRow->addWidget(new QLabel(tr("Hintergrund:"), look));
     m_background = new QComboBox(look);
@@ -446,7 +642,8 @@ CutoutAssistant::CutoutAssistant(const QImage& image, QWidget* parent) : QDialog
     bgRow->addWidget(m_background, 1);
     ll->addLayout(bgRow);
     pl->addWidget(look);
-    connect(m_previewButton, &QPushButton::clicked, this, [this] { preview(); });
+    connect(m_previewButton, &QPushButton::clicked, this, [this] { showPreview(); });
+    connect(m_drawButton, &QPushButton::clicked, this, [this] { showDrawing(); });
     for (QCheckBox* c : {m_showMarker, m_showFill})
         connect(c, &QCheckBox::toggled, this, [this] { m_view->rebuildOverlay(); });
     connect(m_showOriginal, &QCheckBox::toggled, this, [this] { m_view->rebuildOverlay(); });
@@ -509,16 +706,30 @@ CutoutAssistant::CutoutAssistant(const QImage& image, QWidget* parent) : QDialog
     m_ok = buttons->button(QDialogButtonBox::Ok);
     connect(buttons, &QDialogButtonBox::accepted, this, &QDialog::accept);
     connect(buttons, &QDialogButtonBox::rejected, this, &QDialog::reject);
-    pl->addWidget(buttons);
+    // Bedienspalte rollbar, damit der Assistent auch auf 1366 x 768 passt; OK/Abbrechen bleiben darunter stehen
     panel->setFixedWidth(300);
-    outer->addWidget(panel);
+    auto* scroll = new QScrollArea(this);
+    scroll->setObjectName(QStringLiteral("cutoutPanelScroll"));
+    scroll->setWidget(panel);
+    scroll->setWidgetResizable(true);
+    scroll->setFrameShape(QFrame::NoFrame);
+    scroll->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
+    scroll->setFixedWidth(300 + scroll->verticalScrollBar()->sizeHint().width() + 2);
+    auto* rightColumn = new QVBoxLayout;
+    rightColumn->addWidget(scroll, 1);
+    rightColumn->addWidget(buttons);
+    outer->addLayout(rightColumn);
 
     m_autoPreview = new QTimer(this);
     m_autoPreview->setSingleShot(true);
     m_autoPreview->setInterval(300);
     connect(m_autoPreview, &QTimer::timeout, this, [this] { preview(); });
 
-    resize(1180, 780);
+    // Gross, aber nie über den Bildschirm hinaus (Laptop 1366 x 768)
+    QSize start(1180, 780);
+    if (const QScreen* screen = parent ? parent->screen() : QGuiApplication::primaryScreen())
+        start = start.boundedTo(screen->availableGeometry().size() * 0.9);
+    resize(start);
     setTool(Tool::Marker);
     updateButtons();
 }
@@ -637,10 +848,39 @@ void CutoutAssistant::fillAt(const QPoint& imagePoint)
         return;
     }
     pushUndo();
+    // Neu füllen ersetzt die bisherige Füllung, die mit der neuen Fläche zusammenhängt: War versehentlich das
+    // ganze Bild gefüllt, die Lücke mit dem Marker schliessen und noch einmal füllen. Andere Inseln bleiben.
+    QImage& fill = m_layers.fill;
+    const int w = fill.width(), h = fill.height();
+    std::vector<int> todo;
+    for (int y = 0; y < h; ++y) {
+        const uchar* src = region.constScanLine(y);
+        uchar* dst = fill.scanLine(y);
+        for (int x = 0; x < w; ++x)
+            if (src[x] && dst[x]) {
+                dst[x] = 0;
+                todo.push_back(y * w + x);
+            }
+    }
+    while (!todo.empty()) {
+        const int i = todo.back();
+        todo.pop_back();
+        const int x = i % w, y = i / w;
+        const int next[4][2] = {{x - 1, y}, {x + 1, y}, {x, y - 1}, {x, y + 1}};
+        for (const auto& n : next) {
+            if (n[0] < 0 || n[1] < 0 || n[0] >= w || n[1] >= h)
+                continue;
+            uchar& v = fill.scanLine(n[1])[n[0]];
+            if (v) {
+                v = 0;
+                todo.push_back(n[1] * w + n[0]);
+            }
+        }
+    }
     qint64 count = 0;
     for (int y = 0; y < region.height(); ++y) {
         const uchar* src = region.constScanLine(y);
-        uchar* dst = m_layers.fill.scanLine(y);
+        uchar* dst = fill.scanLine(y);
         for (int x = 0; x < region.width(); ++x) {
             if (src[x]) {
                 dst[x] = 255;
@@ -652,19 +892,41 @@ void CutoutAssistant::fillAt(const QPoint& imagePoint)
     const qint64 total = qint64(region.width()) * region.height();
     layersChanged({});
     // Fast alles gefüllt: Die Markierung ist wohl nicht geschlossen
-    if (count > total * 85 / 100)
+    if (count > total * 85 / 100) {
         updateHint(tr("Fast das ganze Bild ist gefüllt: Die Markierung ist vermutlich nicht geschlossen. "
-                      "Rückgängig machen, die Lücke mit dem Marker schliessen und erneut füllen."));
+                      "Die Lücke mit dem Marker schliessen und noch einmal innen klicken, das ersetzt diese Füllung."));
+        return;
+    }
+    // Gerechnet wird erst mit «Vorschau» (ROKA 27.11.)
+    updateHint(tr("Gefüllt. Mit «Vorschau» die Kanten berechnen und das Ergebnis ansehen."));
 }
 
 void CutoutAssistant::layersChanged(const QRect&)
 {
     m_alphaStale = true;
+    m_editedSinceSubject = true;
+    // Gezeichnet: zurück zur Ansicht «Zeichnen»; neu gerechnet wird erst mit «Vorschau» (ROKA 27.11.)
+    if (m_drawButton && !m_drawButton->isChecked())
+        showDrawing();
     updateButtons();
     updateHint();
-    // Vorschau ist an: gleich nachrechnen
-    if (!m_composite.isNull())
-        m_autoPreview->start();
+}
+
+void CutoutAssistant::showDrawing()
+{
+    m_drawButton->setChecked(true);
+    m_showOriginal->setChecked(true);
+    m_view->rebuildOverlay();
+    m_view->update();
+}
+
+void CutoutAssistant::showPreview()
+{
+    m_previewButton->setChecked(true);
+    m_showOriginal->setChecked(false);
+    preview(); // rechnet nur, wenn sich etwas geändert hat
+    m_view->rebuildOverlay();
+    m_view->update();
 }
 
 CutoutAssistant::Layers CutoutAssistant::snapshot() const
@@ -732,12 +994,131 @@ void CutoutAssistant::reset()
     layersChanged({});
 }
 
+void CutoutAssistant::findSubject()
+{
+    if (m_finder->busy())
+        return;
+    m_findButton->setEnabled(false);
+    // Deutlich sichtbarer Fortschritt (ROKA 27.11.): erst die KI (Ausgaben, Hochladen, Tokens), dann TANGENTA
+    if (m_findProgress)
+        m_findProgress->close();
+    auto* window = new AiProgressWindow(tr("Mit KI freistellen"), this);
+    window->setAttribute(Qt::WA_DeleteOnClose);
+    window->setStageNames({tr("Senden"), tr("KI sucht das Motiv"), tr("Kanten berechnen")});
+    window->onCancel = [this] {
+        m_finder->cancel();
+        if (m_cancel)
+            m_cancel->store(true);
+    };
+    m_findProgress = window;
+    window->show();
+    window->log(m_findMethod->currentIndex() == 1 ? tr("Weg: OpenAI (das Bild wird hochgeladen)") : tr("Weg: KI auf diesem Rechner (kein Bild verlässt ihn)"));
+    m_finder->find(m_image, m_findMethod->currentIndex() == 1 ? SubjectFinder::Method::Cloud : SubjectFinder::Method::Local);
+    updateButtons();
+}
+
+bool CutoutAssistant::findingSubject() const
+{
+    return m_finder->busy();
+}
+
+QImage CutoutAssistant::edgeBand(const QImage& mask, int radius)
+{
+    const QImage m = mask.convertToFormat(QImage::Format_Grayscale8);
+    const int w = m.width(), h = m.height();
+    QImage band(m.size(), QImage::Format_Grayscale8);
+    band.fill(0);
+    if (w == 0 || h == 0)
+        return band;
+    // Abstand (Chamfer 3-4, in Dritteln eines Bildpunkts) zum nächsten Randpunkt der Maske
+    constexpr int Far = 1 << 28;
+    std::vector<int> dist(std::size_t(w) * std::size_t(h), Far);
+    auto inside = [&m](int x, int y) { return m.constScanLine(y)[x] >= 128; };
+    for (int y = 0; y < h; ++y)
+        for (int x = 0; x < w; ++x) {
+            const bool in = inside(x, y);
+            if ((x > 0 && inside(x - 1, y) != in) || (x + 1 < w && inside(x + 1, y) != in) || (y > 0 && inside(x, y - 1) != in)
+                || (y + 1 < h && inside(x, y + 1) != in))
+                dist[std::size_t(y) * w + x] = 0;
+        }
+    auto at = [&dist, w](int x, int y) -> int& { return dist[std::size_t(y) * w + x]; };
+    for (int y = 0; y < h; ++y)
+        for (int x = 0; x < w; ++x) {
+            int& d = at(x, y);
+            if (x > 0)
+                d = std::min(d, at(x - 1, y) + 3);
+            if (y > 0) {
+                d = std::min(d, at(x, y - 1) + 3);
+                if (x > 0)
+                    d = std::min(d, at(x - 1, y - 1) + 4);
+                if (x + 1 < w)
+                    d = std::min(d, at(x + 1, y - 1) + 4);
+            }
+        }
+    for (int y = h - 1; y >= 0; --y)
+        for (int x = w - 1; x >= 0; --x) {
+            int& d = at(x, y);
+            if (x + 1 < w)
+                d = std::min(d, at(x + 1, y) + 3);
+            if (y + 1 < h) {
+                d = std::min(d, at(x, y + 1) + 3);
+                if (x + 1 < w)
+                    d = std::min(d, at(x + 1, y + 1) + 4);
+                if (x > 0)
+                    d = std::min(d, at(x - 1, y + 1) + 4);
+            }
+        }
+    const int limit = radius * 3;
+    for (int y = 0; y < h; ++y) {
+        const uchar* src = m.constScanLine(y);
+        uchar* out = band.scanLine(y);
+        for (int x = 0; x < w; ++x)
+            out[x] = (at(x, y) <= limit || (src[x] > 8 && src[x] < 247)) ? 255 : 0;
+    }
+    return band;
+}
+
+void CutoutAssistant::applySubjectMask(const QImage& mask)
+{
+    m_findButton->setEnabled(true);
+    if (mask.isNull())
+        return;
+    m_subjectMask = mask;
+    const QImage m = mask.convertToFormat(QImage::Format_Grayscale8).scaled(m_image.size());
+    pushUndo();
+    // Band so breit, wie man es mit dem Marker malen würde (halbe Spitzengrösse auf jeder Seite der Kante)
+    const QImage band = edgeBand(m, std::max(2, brushSize() / 2));
+    QImage fill = emptyLayer(m_image.size());
+    for (int y = 0; y < m.height(); ++y) {
+        const uchar* src = m.constScanLine(y);
+        const uchar* b = band.constScanLine(y);
+        uchar* f = fill.scanLine(y);
+        for (int x = 0; x < m.width(); ++x)
+            f[x] = (src[x] >= 128 && !b[x]) ? 255 : 0;
+    }
+    const QSize size = m_image.size();
+    m_layers = {band, fill, emptyLayer(size), emptyLayer(size)};
+    m_alpha = QImage();
+    m_alphaTrimap = QImage();
+    m_composite = QImage();
+    m_view->rebuildOverlay();
+    m_alphaStale = true;
+    m_editedSinceSubject = false;
+    if (m_drawButton && !m_drawButton->isChecked())
+        showDrawing();
+    updateButtons();
+    updateHint();
+    // gerechnet wird mit «Vorschau» (nach «Mit KI freistellen» geschieht das gleich, mit Fortschrittsfenster)
+}
+
 void CutoutAssistant::updateButtons()
 {
+    if (m_findButton)
+        m_findButton->setEnabled(!m_finder->busy());
     m_undoButton->setEnabled(!m_undo.isEmpty());
     m_redoButton->setEnabled(!m_redo.isEmpty());
     const bool hasFill = anySet(m_layers.fill) || anySet(m_layers.keep);
-    m_previewButton->setEnabled(hasFill && !m_busy);
+    m_previewButton->setEnabled(hasFill || !m_composite.isNull());
     // OK auch während der Berechnung: result() wartet sie ab
     m_ok->setEnabled(hasFill);
 }
@@ -844,6 +1225,8 @@ void CutoutAssistant::startSolve()
                 if (self && self->m_generation == generation) {
                     self->m_progress->setValue(percent);
                     self->m_status->setText(tr("Kanten werden berechnet …"));
+                    if (self->m_findProgress)
+                        self->m_findProgress->setStep(tr("TANGENTA berechnet die Kanten …"), percent);
                 }
             });
         };
@@ -864,6 +1247,11 @@ void CutoutAssistant::startSolve()
             self->m_busy = false;
             self->m_progress->hide();
             self->m_status->clear();
+            if (self->m_findProgress) {
+                self->m_findProgress->finish(!alpha.isNull(), alpha.isNull() ? tr("Die Kanten liessen sich nicht berechnen.")
+                                                                           : tr("Kanten berechnet, Vorschau bereit."));
+                self->m_findProgress = nullptr;
+            }
             if (!alpha.isNull()) {
                 const bool first = self->m_composite.isNull();
                 self->m_alpha = alpha;

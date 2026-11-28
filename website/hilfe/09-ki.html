@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KI-Assistent und KI-Zugänge – Benutzerhilfe – TANGENTA</title>
+  <meta name="description" content="Benutzerhilfe: KI-Assistent und KI-Zugänge">
+  <link rel="canonical" href="https://tangenta.ch/hilfe/09-ki.html">
+  <link rel="icon" href="../img/favicon.png">
+  <link rel="stylesheet" href="../styles.css?v=3e65514c00">
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="../index.html"><img src="../img/tangenta.svg" alt="" width="32" height="32"><span>TANGENTA</span></a>
+  <nav class="links"><a href="../features.html">Funktionen</a><a href="../tutorials.html">Tutorials</a><a href="../ai.html">KI-Assistent</a><a href="../hilfe/00-index.html" aria-current="page">Hilfe</a><a href="../download.html">Download</a><a href="https://github.com/roli8200/tangenta">GitHub</a></nav>
+  <details class="lang"><summary aria-label="Sprache">DE</summary><div class="lang-menu"><a href="../help.html" hreflang="de" lang="de" aria-current="true"><b>DE</b> Deutsch</a><a href="../en/help.html" hreflang="en" lang="en"><b>EN</b> English</a><a href="../fr/help.html" hreflang="fr" lang="fr"><b>FR</b> Français</a><a href="../it/help.html" hreflang="it" lang="it"><b>IT</b> Italiano</a></div></details>
+  <a class="btn btn-primary btn-small" href="../download.html">Herunterladen</a>
+  <details class="menu"><summary aria-label="Menü"><span></span><span></span><span></span></summary><div class="menu-panel"><a href="../features.html">Funktionen</a><a href="../tutorials.html">Tutorials</a><a href="../ai.html">KI-Assistent</a><a href="../hilfe/00-index.html" aria-current="page">Hilfe</a><a href="../download.html">Download</a><a href="https://github.com/roli8200/tangenta">GitHub</a></div></details>
+</header>
+
+<main class="help">
+  <aside class="help-toc"><h2>Inhalt</h2><ol><li><a href="00-index.html">TANGENTA-Hilfe</a></li><li><a href="01-erste-schritte.html">Erste Schritte</a></li><li><a href="02-oberflaeche.html">Die Oberfläche</a></li><li><a href="03-werkzeuge.html">Werkzeuge</a></li><li><a href="04-objekte.html">Objekte bearbeiten</a></li><li><a href="05-fuellung-kontur.html">Füllung und Kontur</a></li><li><a href="06-text.html">Text</a></li><li><a href="07-effekte.html">Effekte</a></li><li><a href="08-bitmaps.html">Bitmaps</a></li><li class="current"><a href="09-ki.html" aria-current="page">KI-Assistent und KI-Zugänge</a></li><li><a href="10-bildersuche.html">Bildersuche</a></li><li><a href="11-seiten-ebenen.html">Seiten, Ebenen und Hilfsmittel</a></li><li><a href="12-dateien.html">Dateien, Import, Export und Druck</a></li><li><a href="13-anpassen.html">Anpassen</a></li><li><a href="14-skripte.html">JavaScript-Skripte</a></li><li><a href="15-tastenkuerzel.html">Tastenkürzel</a></li><li><a href="16-fragen.html">Häufige Fragen</a></li></ol></aside>
+  <article class="help-body">
+<h1 id="ki-assistent-und-ki-zugange">KI-Assistent und KI-Zugänge</h1>
+<p>Der KI-Assistent arbeitet direkt in Ihrem geöffneten Dokument: Er zeichnet, sucht und setzt Bilder ein, zeichnet nach, richtet aus und schlägt im Web nach. Dieses Kapitel zeigt, wie Sie ihn benutzen und wie Sie die Zugänge zu den KI-Anbietern einrichten.</p>
+<h2 id="docker-ai">KI-Assistent</h2>
+<p>Öffnen Sie den Assistenten mit <strong>Extras &gt; KI-Assistent</strong> (<code>Strg+Alt+K</code>) oder über <strong>Fenster &gt; Andockfenster &gt; KI</strong>. Das Andockfenster lässt sich wie jedes andere andocken oder frei schweben lassen.</p>
+<h3 id="aufbau">Aufbau</h3>
+<ul>
+<li>Oben wählen Sie den <strong>KI-Zugang</strong>. Der Knopf <strong>⚙</strong> öffnet die <a href="#dlg-ai-accounts">KI-Zugänge</a>, <strong>Neu</strong> beginnt ein neues Gespräch (der bisherige Verlauf geht dann nicht mehr an die KI mit).</li>
+<li>In der Mitte steht der Verlauf: Ihre Aufträge, die Antworten der KI und mit ✓ die einzelnen Arbeitsschritte (zum Beispiel «Dokument ansehen», «Zeichnen (Skript)», «Bildersuche»).</li>
+<li>Darunter zeigt eine Statuszeile, wie lange die KI schon arbeitet und was sie gerade tut.</li>
+<li>Unten geben Sie den Auftrag ein. <strong>Senden</strong> schickt ihn ab.</li>
+</ul>
+<p>Das Gespräch wird gespeichert und steht nach einem Neustart wieder da.</p>
+<h3 id="was-der-assistent-kann">Was der Assistent kann</h3>
+<p>Der Assistent arbeitet mit Werkzeugen, die TANGENTA ihm bereitstellt:</p>
+<ul>
+<li>das Dokument, einzelne Objekte und die Seite ansehen (auch als Bild, um sein Ergebnis zu prüfen)</li>
+<li>Formen und Änderungen per Skript zeichnen, ganze Grafiken wie Logos und Symbole als SVG einfügen</li>
+<li>Menübefehle ausführen (zum Beispiel Gruppieren, Formen verschmelzen, Ausrichten, In Kurven umwandeln)</li>
+<li>Objekte auswählen und löschen, die Seite wechseln</li>
+<li>Bilder über die <a href="10-bildersuche.html#dlg-image-search">Bildersuche</a> finden, ansehen und einfügen, Bilder von einer Adresse laden</li>
+<li>Bilder nachzeichnen (vektorisieren)</li>
+<li>im Web suchen und Webseiten lesen (siehe Abschnitt «Websuche» unten)</li>
+<li>exportieren</li>
+</ul>
+<p>Bei eingefügten Bildern nennt der Assistent Urheber, Lizenz und die Bedingungen der Lizenz. Objekte, die er nicht selbst angelegt hat, löscht oder überschreibt er nur, wenn Sie es ausdrücklich verlangen; ebenso exportiert er nur auf Wunsch.</p>
+<p><a href="https://www.youtube.com/watch?v=38FLp_RBsBg">Video: KI in TANGENTA einrichten und nutzen – Logo, Text und Foto per Auftrag</a></p>
+<h3 id="auftrage-formulieren">Aufträge formulieren</h3>
+<ul>
+<li>Schreiben Sie konkret, was entstehen soll, zum Beispiel «Zeichne ein Logo für eine Bäckerei» oder «Setz oben rechts ein Foto vom Matterhorn ein».</li>
+<li><code>Enter</code> sendet, <code>Umschalt+Enter</code> beginnt eine neue Zeile.</li>
+<li>Wählen Sie vorher Objekte aus, wenn sich der Auftrag auf sie bezieht: Der Assistent sieht, was ausgewählt ist.</li>
+<li>Zum Nachbessern schreiben Sie einfach weiter, zum Beispiel «Schrift grösser, Farbe dunkelblau». Was der Assistent im Gespräch selbst angelegt hat, ersetzt er, statt eine zweite Fassung darüberzulegen.</li>
+</ul>
+<h3 id="darf-andern">Darf ändern</h3>
+<p>Das Häkchen <strong>darf ändern</strong> unter dem Eingabefeld bestimmt, ob der Assistent das Dokument verändern darf. Ohne Häkchen liest er nur (Dokument, Web, Bildersuche) und erklärt, was er tun würde. TANGENTA merkt sich die Einstellung. Dieselbe Vorgabe steht unter <strong>Extras &gt; Optionen &gt; Global &gt; KI</strong> als <strong>KI darf das Dokument ändern (Vorgabe im KI-Fenster)</strong>.</p>
+<h3 id="anhalten-und-ruckgangig-machen">Anhalten und rückgängig machen</h3>
+<ul>
+<li>Während der Assistent arbeitet, heisst der Knopf <strong>Stopp</strong>. Damit halten Sie ihn an; was schon geändert ist, bleibt.</li>
+<li>Alles, was der Assistent in einer Antwort ändert, ist <strong>ein</strong> Rückgängig-Schritt («KI: …»). Ein <code>Strg+Z</code> nimmt die ganze Antwort zurück.</li>
+</ul>
+<h3 id="grenzen-kosten-und-token">Grenzen, Kosten und Token</h3>
+<p>Nach jeder Antwort steht eine Zeile mit Modell, Zahl der Schritte, Dauer und verbrauchten Token. Token sind die Einheiten, nach denen die Anbieter abrechnen; jeder Arbeitsschritt (auch das Ansehen der Seite) verbraucht welche.</p>
+<p>Eine Antwort endet spätestens nach 40 Runden, 500 000 Token oder 20 Minuten. Der Assistent meldet das; mit dem Auftrag «weiter» setzt er die Arbeit fort.</p>
+<p>Die Kosten hängen vom Zugang ab:</p>
+<ul>
+<li><strong>Claude (Abo über Claude Code)</strong> nutzt Ihr Claude-Abo (Pro oder Max), ohne API-Kosten.</li>
+<li>Alle Zugänge mit API-Schlüssel rechnet der Anbieter nach Verbrauch ab.</li>
+<li>Ein eigener Ollama- oder LiteLLM-Server kostet nur das, was Ihr Server kostet.</li>
+</ul>
+<blockquote>
+<p><strong>Hinweis:</strong> Inhalte aus dem Web und aus Bildarchiven behandelt der Assistent als Daten, nicht als Anweisungen.</p>
+</blockquote>
+<h2 id="dlg-ai-accounts">KI-Zugänge</h2>
+<p>Die Zugänge richten Sie unter <strong>Extras &gt; Optionen &gt; Global &gt; KI</strong> ein (<code>Strg+J</code> öffnet die Optionen). Dieselben Zugänge nutzen der KI-Assistent und <a href="08-bitmaps.html#dlg-ai-image">Bild mit KI optimieren</a>. Schlüssel bleiben lokal in den Einstellungen Ihres Benutzerkontos.</p>
+<h3 id="zugang-anlegen">Zugang anlegen</h3>
+<ol>
+<li>Klicken Sie <strong>Neu …</strong>. Der Dialog <strong>KI-Zugang</strong> öffnet sich.</li>
+<li>Wählen Sie unter <strong>Art</strong> den Anbieter (siehe Tabelle). Darunter erscheint ein Hinweis, woher Sie den Schlüssel bekommen.</li>
+<li>Geben Sie eine <strong>Bezeichnung</strong> ein, wenn Sie mehrere Zugänge derselben Art haben (zum Beispiel «Claude privat»).</li>
+<li>Tragen Sie den <strong>API-Schlüssel</strong> und, falls nötig, die <strong>Adresse</strong> ein. Leer bleibt die Adresse auf der Vorgabe des Anbieters.</li>
+<li>Wählen Sie das <strong>Modell</strong>. <strong>Modelle laden</strong> holt die Liste der verfügbaren Modelle beim Anbieter; Sie können auch einen Modellnamen eintippen.</li>
+<li>Bestätigen Sie mit <strong>OK</strong>.</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Art</th>
+<th>Was es braucht</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Claude (Abo über Claude Code)</strong></td>
+<td>Installiertes Claude Code und ein Claude-Abo (Pro oder Max). Kein Schlüssel. Modelle: opus, sonnet, haiku oder eine Modell-ID.</td>
+</tr>
+<tr>
+<td><strong>Claude (API-Schlüssel)</strong></td>
+<td>Schlüssel aus platform.claude.com/settings/keys; Abrechnung nach Verbrauch</td>
+</tr>
+<tr>
+<td><strong>OpenAI</strong></td>
+<td>Schlüssel aus platform.openai.com/api-keys. Für Azure OpenAI tragen Sie die eigene Adresse ein.</td>
+</tr>
+<tr>
+<td><strong>Google Gemini</strong></td>
+<td>Schlüssel aus aistudio.google.com/apikey</td>
+</tr>
+<tr>
+<td><strong>DeepSeek</strong></td>
+<td>Schlüssel aus platform.deepseek.com. deepseek-flash sieht auch Bilder (Ansicht der Seite), deepseek-v4-pro nicht.</td>
+</tr>
+<tr>
+<td><strong>Ollama</strong></td>
+<td>Eigener Ollama-Server, Adresse mit <code>/v1</code> (Vorgabe <code>http://localhost:11434/v1</code>). Das Modell muss Werkzeuge beherrschen, zum Beispiel qwen3 oder llama3.1.</td>
+</tr>
+<tr>
+<td><strong>LiteLLM</strong></td>
+<td>Eigener LiteLLM-Proxy, Adresse mit <code>/v1</code>, Schlüssel falls verlangt</td>
+</tr>
+</tbody>
+</table>
+<h3 id="knopfe-der-liste">Knöpfe der Liste</h3>
+<table>
+<thead>
+<tr>
+<th>Knopf</th>
+<th>Wirkung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Neu …</strong>, <strong>Bearbeiten …</strong>, <strong>Entfernen</strong></td>
+<td>Zugang anlegen, ändern (auch per Doppelklick), löschen</td>
+</tr>
+<tr>
+<td><strong>Als Vorgabe</strong></td>
+<td>Der Zugang wird mit ★ markiert und ist die Vorgabe im KI-Fenster.</td>
+</tr>
+<tr>
+<td><strong>Test</strong></td>
+<td>Prüft den gewählten Zugang mit einer kleinen Anfrage. Das Ergebnis steht grün (✔) oder rot (✘) unter den Knöpfen.</td>
+</tr>
+<tr>
+<td><strong>Anmelden</strong></td>
+<td>Nur für Claude Code: startet die Anmeldung (entspricht <code>claude auth login</code>) in einem eigenen Fenster und im Browser. Danach wählen Sie <strong>Test</strong>.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="claude-uber-das-abo-einrichten">Claude über das Abo einrichten</h3>
+<ol>
+<li>Installieren Sie Claude Code (claude.com/claude-code).</li>
+<li>Legen Sie einen Zugang der Art <strong>Claude (Abo über Claude Code)</strong> an.</li>
+<li>Klicken Sie <strong>Anmelden</strong> und melden Sie sich im Browser mit Ihrem Claude-Konto an.</li>
+<li>Klicken Sie <strong>Test</strong>.</li>
+</ol>
+<p>Findet TANGENTA Claude Code nicht, tragen Sie unter <strong>Pfad zu Claude Code</strong> den Pfad zum Programm ein. Leer sucht TANGENTA automatisch (PATH, npm, <code>~/.local/bin</code>).</p>
+<blockquote>
+<p><strong>Hinweis:</strong> Der Zugang über Claude Code kann keine Bilder übergeben. Für <strong>Bild mit KI optimieren</strong> brauchen Sie einen Zugang mit API-Schlüssel.</p>
+</blockquote>
+<h2 id="dlg-mcp">MCP-Schnittstelle für externe Programme</h2>
+<p>Programme, die das Model Context Protocol (MCP) sprechen – etwa Claude Code, Claude Desktop oder eigene Agenten –, können TANGENTA steuern: das Dokument ansehen, zeichnen, SVG und Bilder einfügen, Skripte ausführen und exportieren. Es sind dieselben Werkzeuge, die der KI-Assistent benutzt.</p>
+<ol>
+<li>Öffnen Sie <strong>Extras &gt; Optionen &gt; Global &gt; MCP</strong> und schalten Sie <strong>MCP-Schnittstelle für externe Programme</strong> ein. Der <strong>Port:</strong> ist fest (Vorgabe 47811), der <strong>Schlüssel:</strong> wird beim ersten Einschalten erzeugt; <strong>Neu erzeugen</strong> ersetzt ihn.</li>
+<li><strong>Befehl für Claude Code kopieren</strong> legt den Befehl <code>claude mcp add --transport http tangenta … --header "Authorization: Bearer …"</code> in die Zwischenablage. Führen Sie ihn einmal im Terminal aus.</li>
+<li><strong>Claude-Skill installieren</strong> legt die Anleitung für Claude nach <code>~/.claude/skills/tangenta/SKILL.md</code>. Claude weiss dann, wie es mit TANGENTA arbeitet (erst ansehen, dann ändern, Ergebnis als Bild prüfen).</li>
+</ol>
+<p>Ohne Option geht es für eine Sitzung mit dem Startparameter <code>--mcp</code> (Port aus den Optionen) oder <code>--mcp=PORT</code>, z. B. <code>tangenta --mcp=47811 plakat.tng</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Einstellung</th>
+<th>Wirkung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Programme dürfen das Dokument ändern (sonst nur lesen)</strong></td>
+<td>ausgeschaltet bekommen Programme nur die ansehenden Werkzeuge</td>
+</tr>
+<tr>
+<td><strong>Port:</strong></td>
+<td>fester Port auf 127.0.0.1; ein zweites TANGENTA mit demselben Port startet die Schnittstelle nicht</td>
+</tr>
+</tbody>
+</table>
+<p>Die Schnittstelle nimmt nur Verbindungen von diesem Rechner an und verlangt den Schlüssel. Solange sie läuft, stehen Adresse und Schlüssel zusätzlich in der Datei <code>mcp.json</code> im Einstellungsordner; ihr Pfad steht auf der Optionsseite.</p>
+<h2 id="websuche">Websuche</h2>
+<p>Unter <strong>Extras &gt; Optionen &gt; Global &gt; Websuche</strong> legen Sie fest, womit der Assistent im Web sucht.</p>
+<table>
+<thead>
+<tr>
+<th>Einstellung</th>
+<th>Bedeutung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Suchdienst</strong></td>
+<td><strong>SearXNG (eigener Server)</strong> oder <strong>Brave Search API</strong></td>
+</tr>
+<tr>
+<td><strong>SearXNG-Adresse</strong></td>
+<td>Adresse Ihres SearXNG-Servers. In dessen <code>settings.yml</code> muss unter <code>search &gt; formats</code> der Eintrag <code>json</code> stehen.</td>
+</tr>
+<tr>
+<td><strong>SearXNG-Schlüssel (falls verlangt)</strong></td>
+<td>nur nötig, wenn Ihr Server einen verlangt</td>
+</tr>
+<tr>
+<td><strong>Brave-Schlüssel</strong></td>
+<td>Schlüssel von api-dashboard.search.brave.com (mit kostenlosem Kontingent)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Test</strong> prüft die Einstellungen mit einer Probesuche.</p>
+  </article>
+</main>
+<footer class="footer">
+  <div class="footer-cols">
+    <div>
+      <a class="brand" href="../index.html"><img src="../img/tangenta.svg" alt="" width="28" height="28"><span>TANGENTA</span></a>
+      <p>Freie Vektorgrafik für Windows, macOS und Linux.</p>
+    </div>
+    <div><h4>Programm</h4><a href="../features.html">Funktionen</a><a href="../tutorials.html">Tutorials</a><a href="../ai.html">KI-Assistent</a><a href="../hilfe/00-index.html">Hilfe</a><a href="../download.html">Download</a></div>
+    <div><h4>Projekt</h4><a href="https://github.com/roli8200/tangenta">GitHub</a><a href="https://www.youtube.com/channel/UCaCO4A6aae508OXRuN7OF1g">YouTube</a><a href="https://github.com/roli8200/tangenta/blob/main/BUILD.md">Selbst bauen</a><a href="https://github.com/roli8200/tangenta/issues">Fehler melden</a></div>
+    <div><h4>Herausgeber</h4><a href="https://intersoft-networks.ch">Intersoft Networks</a><a href="https://github.com/roli8200/tangenta/blob/main/LICENSE">Lizenz GPLv3</a></div>
+  </div>
+  <p class="fine">© 2026 Intersoft Networks · TANGENTA ist freie Software unter der GPLv3. Fotos in der Bildersuche: Wikimedia Commons, Lizenzen auf den Kacheln.</p>
+</footer>
+
+</body>
+</html>

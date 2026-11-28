@@ -5,14 +5,19 @@
 #include "TextFlow.h"
 
 #include <QList>
+#include <QStringList>
+#include <QHash>
 #include <QSizeF>
 #include <QString>
 #include <QTextCharFormat>
+#include <QTextBlockFormat>
 
 #include <functional>
+#include <map>
 #include <memory>
 #include <optional>
 #include <vector>
+#include <tuple>
 
 class QTextDocument;
 
@@ -34,6 +39,8 @@ struct CharFormat {
     bool italic = false;
     bool underline = false;
     std::optional<Color> color; // leer = Füllung des Objekts
+    double tracking = 0.0;      // Zeichenabstand in 1/1000 Geviert (0 = normal)
+    QString style;              // Zeichenstil (Name), leer = keiner
 
     friend bool operator==(const CharFormat&, const CharFormat&) = default;
 };
@@ -53,6 +60,13 @@ struct TextParagraph {
     QList<double> tabs; // Tabulatoren in mm ab dem linken Rand
     bool bullet = false; // Aufzählungszeichen (hängender Einzug)
     int dropCap = 0;     // Initiale über so viele Zeilen (0 = keine)
+    double lineSpacing = 100.0; // Zeilenabstand in % des natürlichen
+    double spaceBefore = 0.0;   // Abstand vor dem Absatz (pt)
+    double spaceAfter = 0.0;    // Abstand nach dem Absatz (pt)
+    double indentLeft = 0.0;    // Einzug links (mm)
+    double indentRight = 0.0;   // Einzug rechts (mm)
+    double indentFirst = 0.0;   // Einzug der ersten Zeile, relativ zu links (mm, negativ = hängend)
+    QString style;              // Absatzstil (Name), leer = keiner
 
     friend bool operator==(const TextParagraph&, const TextParagraph&) = default;
 };
@@ -113,6 +127,7 @@ public:
 
     // Format auf den ganzen Text anwenden (Eigenschaftsleiste ohne Textbearbeitung)
     void applyToAll(const std::function<void(CharFormat&)>& fn);
+    void applyToParagraphs(const std::function<void(TextParagraph&)>& fn);
     void setAlignment(TextParagraph::Align align);
     // Silbentrennung (Mengentext): weiche Trennstriche nur beim Setzen, nie im gespeicherten Text
     bool hyphenate() const { return m_hyphenate; }
@@ -123,6 +138,15 @@ public:
     // Rasterlinien in mm lokal zum Rahmen; setzt Document::updateTextFlow, leer = kein Raster
     const QList<double>& baselineGridLines() const { return m_grid; }
     void setBaselineGridLines(const QList<double>& lines) const;
+    // Spalten im Mengentextrahmen
+    int columns() const { return m_columns; }
+    double columnGutter() const { return m_gutter; }
+    void setColumns(int count, double gutterMm);
+    // Textumfluss: Flächen anderer Objekte (lokal zum Rahmen, mm); setzt das Dokument
+    const QPainterPath& wrapObstacles() const { return m_wrap; }
+    void setWrapObstacles(const QPainterPath& area) const;
+    // Spalten und Umfluss aller Rahmen der Kette, für TextFlow
+    QList<TextFlow::FrameOptions> flowOptions() const;
 
     // Gefärbte Glyphenpfade, lokal in mm (bei Folgerahmen der Teil des Kettentextes, der hier steht)
     const QList<Piece>& pieces() const;
@@ -165,12 +189,62 @@ public:
     // Arbeitskopie zum Bearbeiten und zurück. Das Dokument ist schon gesetzt (Breite, Umbruch).
     // withHyphens: Text mit weichen Trennstrichen für die Anzeige (nicht zum Bearbeiten)
     std::unique_ptr<QTextDocument> toDocument(bool withHyphens = false) const;
+
+    // Felder im Text: Seitenzahl und Seitenanzahl. Im Satz (Zeichnen, Export) steht die Nummer der
+    // Seite, die gerade gezeichnet wird (FieldScope), beim Bearbeiten ein «#».
+    static constexpr char16_t kPageNumberField = 0xE100;
+    static constexpr char16_t kPageCountField = 0xE101;
+    // Eigenschaft des «#» im QTextDocument beim Bearbeiten (Wert: Feldzeichen)
+    static constexpr int kFieldFormatProperty = QTextFormat::UserProperty + 5;
+    struct FieldContext {
+        int page = 1;  // 1-basiert
+        int count = 1;
+    };
+    // Für Zeichnen ohne FieldScope (aktuelle Seite des Editors)
+    static void setDefaultFieldContext(const FieldContext& context);
+    static FieldContext fieldContext();
+    class FieldScope {
+    public:
+        FieldScope(int page, int count);
+        ~FieldScope();
+        FieldScope(const FieldScope&) = delete;
+        FieldScope& operator=(const FieldScope&) = delete;
+
+    private:
+        FieldContext m_context;
+        const FieldContext* m_saved;
+    };
+    bool hasFields() const;
+    // Seriendruck: «Feldname» im Text wird im Satz durch den Wert des aktuellen Datensatzes ersetzt
+    // (MergeScope beim Ausgeben, setDefaultMergeRecord für die Vorschau; id 0 = kein Datensatz)
+    struct MergeRecord {
+        int id = 0;
+        QHash<QString, QString> values;
+    };
+    static void setDefaultMergeRecord(const MergeRecord& record);
+    static const MergeRecord& mergeRecord();
+    class MergeScope {
+    public:
+        explicit MergeScope(const MergeRecord& record);
+        ~MergeScope();
+        MergeScope(const MergeScope&) = delete;
+        MergeScope& operator=(const MergeScope&) = delete;
+
+    private:
+        const MergeRecord* m_saved;
+    };
+    // «Feldnamen» in einem Text
+    static QStringList mergeFieldNames(const QString& text);
+    static QString applyMerge(const QString& text, const MergeRecord& record);
     void setFromDocument(const QTextDocument& doc);
     // Setzt ein Dokument so, wie dieses Objekt es setzen würde (Breite bei Mengentext)
     void prepareLayout(QTextDocument& doc) const;
     static QTextCharFormat toQtFormat(const CharFormat& format);
     static CharFormat fromQtFormat(const QTextCharFormat& format);
     static Qt::Alignment toQtAlignment(TextParagraph::Align align);
+    // Absatzeigenschaften (ohne Läufe) <-> Blockformat des QTextDocument
+    static TextParagraph paragraphFormat(const QTextBlockFormat& format);
+    static QTextBlockFormat blockFormatFor(const TextParagraph& paragraph);
     static TextParagraph::Align fromQtAlignment(Qt::Alignment align);
 
     // Kombination aufheben (Grafiktext): mehrere Zeilen -> ein Objekt je Zeile, sonst je Wort,
@@ -196,7 +270,13 @@ private:
     const FrameContent& fittedContent() const;
     const Cache& cache() const;
     const FrameContent* content() const;
-    void invalidate() const { m_cache.reset(); }
+    void invalidate() const
+    {
+        m_cache.reset();
+        m_fieldCaches.clear();
+        m_hasFields = -1;
+    }
+    std::shared_ptr<const Cache> buildCache() const;
     void clearChain() const;
 
     Kind m_kind = Kind::Artistic;
@@ -206,6 +286,11 @@ private:
     bool m_followGrid = true;
     mutable QList<double> m_grid;
     mutable QList<QList<double>> m_followerGrids;
+    int m_columns = 1;
+    double m_gutter = 5.0;
+    mutable QPainterPath m_wrap;
+    mutable QList<TextFlow::FrameOptions> m_followerOptions;
+    TextFlow::FrameOptions ownOptions() const;
     QList<QList<double>> flowGrids() const;
     NodeId m_next = 0;
     NodeId m_pathId = 0;
@@ -222,6 +307,8 @@ private:
     };
     mutable FitCache m_fit;
     mutable std::shared_ptr<const Cache> m_cache;
+    mutable std::map<std::tuple<int, int, int>, std::shared_ptr<const Cache>> m_fieldCaches;
+    mutable int m_hasFields = -1;
     // Von linkChains gesetzt: Kette, eigene Stelle darin, Grössen der Folgerahmen (nur erster
     // Rahmen) und dessen Satz (nur Folgerahmen)
     mutable std::shared_ptr<const QList<NodeId>> m_chain;

@@ -1,5 +1,7 @@
+#include "FontBox.h"
 #include "Language.h"
 #include "MainWindow.h"
+#include "Options.h"
 #include "Splash.h"
 #include "TangentaStyle.h"
 #include "UiScale.h"
@@ -40,11 +42,28 @@ int main(int argc, char* argv[])
     splash.show();
     splash.setStatus(QObject::tr("Wird gestartet …"));
     vek::MainWindow window;
-    const QStringList args = QApplication::arguments();
+    // Startparameter: --mcp[=PORT] schaltet die MCP-Schnittstelle ein; übrige Argumente sind Dateien
+    QStringList args;
+    int mcpPort = -1;
+    for (const QString& a : QApplication::arguments()) {
+        if (a == QLatin1String("--mcp"))
+            mcpPort = 0;
+        else if (a.startsWith(QLatin1String("--mcp=")))
+            mcpPort = a.mid(6).toInt();
+        else
+            args << a;
+    }
+    if (mcpPort >= 0)
+        window.enableMcp(mcpPort);
     if (args.size() > 1)
         splash.setStatus(QObject::tr("Öffne %1 …").arg(QFileInfo(args.at(1)).fileName()));
     window.show();
     QTimer::singleShot(std::max<qint64>(0, 1200 - started.elapsed()), &splash, [&splash, &window] { splash.finish(&window); });
+    // Neue Version? Erst nach dem Start nachfragen, still und nur wenn eingeschaltet
+    QTimer::singleShot(6000, &window, [&window] {
+        if (vek::Options::instance().flag(QStringLiteral("ws/general/updateCheck")))
+            window.checkForUpdates(false);
+    });
 #ifdef Q_OS_MACOS
     // Finder übergibt Dateien (Doppelklick, aufs Dock-Symbol ziehen) als Ereignis statt als Argument
     struct FileOpenFilter : QObject {
@@ -62,6 +81,8 @@ int main(int argc, char* argv[])
     fileOpen.window = &window;
     app.installEventFilter(&fileOpen);
 #endif
+    // Schriftliste im Hintergrund vorbereiten: das erste Umschalten aufs Textwerkzeug ist dann sofort bereit
+    vek::FontBox::prepareFamilies();
     if (args.size() > 1)
         window.openFile(args.at(1));
     else

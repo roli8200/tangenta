@@ -17,8 +17,10 @@
 #include "TextObject.h"
 
 #include "GroupObject.h"
+#include "RectangleObject.h"
 #include "PathOps.h"
 #include "Serialization.h"
+#include "TiledClones.h"
 #include "Transaction.h"
 
 #include <QClipboard>
@@ -31,6 +33,7 @@
 #include <QSet>
 
 #include <algorithm>
+#include <numeric>
 
 namespace vek {
 
@@ -137,8 +140,125 @@ void Editor::closeActiveDocument()
         --m_active;
 }
 
+void Editor::syncLinkedEffects()
+{
+    if (m_syncingEffects)
+        return;
+    QList<std::pair<NodeId, NodeId>> stale; // Ziel, Quelle
+    for (const DrawObject* o : m_doc->allObjects()) {
+        const NodeId source = o->effectSource();
+        if (source == InvalidNodeId)
+            continue;
+        const auto* src = m_doc->findAs<DrawObject>(source);
+        if (!src || src == o)
+            continue;
+        std::unique_ptr<Node> probe = serial::fromJson(serial::toJson(*o));
+        auto* copy = dynamic_cast<DrawObject*>(probe.get());
+        if (!copy)
+            continue;
+        copy->copyEffects(*src);
+        if (serial::properties(*copy) != serial::properties(*o))
+            stale << std::pair{o->id(), source};
+    }
+    if (stale.isEmpty())
+        return;
+    m_syncingEffects = true;
+    Transaction tx(*m_doc, tr("Verknüpfte Effekte"));
+    for (const auto& [target, source] : stale) {
+        const DrawObject* src = m_doc->findAs<DrawObject>(source);
+        tx.modify<DrawObject>(target, [src](DrawObject& d) { d.copyEffects(*src); });
+    }
+    tx.commitWithoutUndo();
+    m_syncingEffects = false;
+}
+
+void Editor::linkEffectsFrom(NodeId source)
+{
+    const DrawObject* src = m_doc->findAs<DrawObject>(source);
+    if (!src)
+        return;
+    Transaction tx(*m_doc, tr("Effekt klonen (verknüpft)"));
+    for (NodeId id : topLevelSelection())
+        if (id != source && !isLocked(id))
+            tx.modify<DrawObject>(id, [src, source](DrawObject& o) {
+                o.copyEffects(*src);
+                o.setEffectSource(source);
+            });
+    if (!tx.isEmpty())
+        tx.commit();
+}
+
+void Editor::unlinkEffects()
+{
+    Transaction tx(*m_doc, tr("Effektverknüpfung lösen"));
+    for (NodeId id : topLevelSelection())
+        if (m_doc->findAs<DrawObject>(id)->effectSource() != InvalidNodeId)
+            tx.modify<DrawObject>(id, [](DrawObject& o) { o.setEffectSource(InvalidNodeId); });
+    if (!tx.isEmpty())
+        tx.commit();
+}
+
+NodeId Editor::createTiledClones(const TileSettings& s)
+{
+    const QList<NodeId> ids = topLevelSelection();
+    if (ids.size() != 1)
+        return InvalidNodeId;
+    const auto* original = m_doc->findAs<DrawObject>(ids.first());
+    if (!original || node_cast<CloneObject>(original))
+        return InvalidNodeId;
+    const QRectF box = original->boundingRect();
+    Transaction tx(*m_doc, tr("Kachel-Klone"));
+    auto group = std::make_unique<GroupObject>();
+    group->setName(tr("Kachel-Klone"));
+    const NodeId groupId = tx.insert(original->parent()->id(), original->indexInParent() + 1, std::move(group));
+    for (int r = 0; r < s.rows; ++r)
+        for (int c = 0; c < s.columns; ++c) {
+            if (r == 0 && c == 0)
+                continue; // dort steht das Original
+            const QTransform t = tiles::tileTransform(s, box, r, c);
+            if (s.linked) {
+                auto clone = std::make_unique<CloneObject>(original->id(), false);
+                clone->setTransform(t);
+                tx.insert(groupId, -1, std::move(clone));
+                continue;
+            }
+            std::unique_ptr<Node> copy = serial::fromJson(serial::toJson(*original, serial::Ids::Drop), serial::Ids::Drop);
+            auto* d = dynamic_cast<DrawObject*>(copy.get());
+            if (!d)
+                continue;
+            d->applyTransform(t);
+            // Farbton je Spalte/Zeile drehen (einfarbige Füllung und Kontur)
+            if (const double hue = c * s.hueColumn + r * s.hueRow; hue != 0.0) {
+                auto shift = [hue](const Color& col) {
+                    QColor q = col.toQColor();
+                    float h, sat, v, a;
+                    q.getHsvF(&h, &sat, &v, &a);
+                    q.setHsvF(std::fmod(std::max(0.0f, h) + float(hue / 360.0) + 10.0f, 1.0f), sat, v, a);
+                    return Color::fromQColor(q);
+                };
+                Style st = d->style();
+                if (st.fill.type == Fill::Type::Solid)
+                    st.fill.color = shift(st.fill.color);
+                if (st.stroke)
+                    st.stroke = shift(*st.stroke);
+                d->setStyle(st);
+            }
+            tx.insert(groupId, -1, std::move(copy));
+        }
+    tx.commit();
+    setSelection({groupId});
+    return groupId;
+}
+
+void Editor::syncFieldContext() const
+{
+    TextObject::setDefaultFieldContext({m_currentPage + 1, m_doc->pageCount()});
+}
+
 void Editor::onDocumentChanged()
 {
+    syncFieldContext();
+    syncLinkedEffects();
     // Nach Undo/Redo können ausgewählte Objekte verschwunden oder auf eine andere Seite
     // gewandert sein.
     const int pageCount = m_doc->pageCount();
@@ -173,6 +293,7 @@ void Editor::setCurrentPageIndex(int index)
     if (index == m_currentPage)
         return;
     m_currentPage = index;
+    syncFieldContext();
     // Die Liste der sichtbaren Hilfslinien wechselt mit der Seite
     if (m_selectedGuide >= 0) {
         m_selectedGuide = -1;
@@ -191,7 +312,300 @@ void Editor::setCurrentPageIndex(int index)
 
 NodeId Editor::activeLayer() const
 {
+    if (const auto* layer = m_doc->findAs<Layer>(m_activeLayer); layer && layer->visible() && !layer->locked()) {
+        const Page* page = m_doc->pageOf(m_activeLayer);
+        if (page && (page == &currentPage() || page->master()) && layer->name() != QLatin1String("Symbole"))
+            return m_activeLayer;
+    }
     return topEditableLayer(currentPage());
+}
+
+void Editor::setActiveLayer(NodeId layer)
+{
+    if (m_activeLayer == layer)
+        return;
+    m_activeLayer = layer;
+    emit documentChanged(); // Objekt-Manager zeigt die aktive Ebene fett
+}
+
+NodeId Editor::addLayer(const QString& name, bool master)
+{
+    const Page& page = master ? m_doc->masterPage() : currentPage();
+    // Über der aktiven Ebene, sonst zuoberst
+    int index = page.childCount();
+    if (const Node* active = m_doc->find(m_activeLayer); active && active->parent() == &page)
+        index = active->indexInParent() + 1;
+    auto layer = std::make_unique<Layer>();
+    layer->setName(name);
+    Transaction tx(*m_doc, tr("Neue Ebene"));
+    const NodeId id = tx.insert(page.id(), index, std::move(layer));
+    tx.commit();
+    m_activeLayer = id;
+    emit documentChanged();
+    return id;
+}
+
+bool Editor::deleteLayer(NodeId id)
+{
+    const auto* layer = m_doc->findAs<Layer>(id);
+    if (!layer)
+        return false;
+    const Node* page = layer->parent();
+    int layers = 0;
+    for (int i = 0; i < page->childCount(); ++i)
+        layers += node_cast<Layer>(page->child(i)) ? 1 : 0;
+    if (layers <= 1)
+        return false;
+    QList<NodeId> keep;
+    for (NodeId s : m_selection)
+        if (!layer->isAncestorOf(m_doc->find(s)))
+            keep << s;
+    setSelection(keep);
+    Transaction tx(*m_doc, tr("Ebene löschen"));
+    tx.remove(id);
+    tx.commit();
+    if (m_activeLayer == id)
+        m_activeLayer = InvalidNodeId;
+    return true;
+}
+
+void Editor::setLayerVisible(NodeId id, bool on)
+{
+    Transaction tx(*m_doc, on ? tr("Ebene einblenden") : tr("Ebene ausblenden"));
+    tx.modify<Layer>(id, [on](Layer& l) { l.setVisible(on); });
+    tx.commit();
+    dropUneditableFromSelection();
+}
+
+void Editor::setLayerLocked(NodeId id, bool on)
+{
+    Transaction tx(*m_doc, on ? tr("Ebene sperren") : tr("Ebene entsperren"));
+    tx.modify<Layer>(id, [on](Layer& l) { l.setLocked(on); });
+    tx.commit();
+    dropUneditableFromSelection();
+}
+
+void Editor::setLayerPrintable(NodeId id, bool on)
+{
+    Transaction tx(*m_doc, on ? tr("Ebene drucken") : tr("Ebene nicht drucken"));
+    tx.modify<Layer>(id, [on](Layer& l) { l.setPrintable(on); });
+    tx.commit();
+}
+
+void Editor::moveLayer(NodeId id, int delta)
+{
+    const auto* layer = m_doc->findAs<Layer>(id);
+    if (!layer)
+        return;
+    const Node* page = layer->parent();
+    const int from = layer->indexInParent();
+    const int to = std::clamp(from + delta, 0, page->childCount() - 1);
+    if (to == from)
+        return;
+    Transaction tx(*m_doc, tr("Ebene verschieben"));
+    tx.move(id, page->id(), to);
+    tx.commit();
+}
+
+void Editor::renameNode(NodeId id, const QString& name)
+{
+    const Node* node = m_doc->find(id);
+    if (!node || node->name() == name)
+        return;
+    Transaction tx(*m_doc, tr("Umbenennen"));
+    tx.modify<Node>(id, [&name](Node& n) { n.setName(name); });
+    tx.commit();
+}
+
+void Editor::moveSelectionToLayer(NodeId id)
+{
+    const auto* layer = m_doc->findAs<Layer>(id);
+    if (!layer || layer->locked())
+        return;
+    const QList<NodeId> ids = topLevelSelection();
+    if (ids.isEmpty())
+        return;
+    Transaction tx(*m_doc, tr("Auf Ebene verschieben"));
+    for (NodeId o : ids)
+        if (m_doc->find(o)->parent() != layer)
+            tx.move(o, id, m_doc->find(id)->childCount());
+    tx.commit();
+    if (!layer->visible())
+        dropUneditableFromSelection();
+}
+
+NodeId Editor::insertPageNumber(bool allPages, const CharFormat& format)
+{
+    NodeId layer = activeLayer();
+    const QString layerName = tr("Seitenzahlen");
+    if (allPages) {
+        layer = InvalidNodeId;
+        const Page& master = m_doc->masterPage();
+        for (int i = 0; i < master.childCount(); ++i)
+            if (const auto* l = node_cast<Layer>(master.child(i)); l && l->name() == layerName)
+                layer = l->id();
+        if (layer == InvalidNodeId)
+            layer = addLayer(layerName, true);
+    }
+    if (layer == InvalidNodeId)
+        return InvalidNodeId;
+    const std::size_t mark = m_doc->undoMark();
+    auto text = std::make_unique<TextObject>(TextObject::Kind::Artistic);
+    text->setPlainText(QString(QChar(TextObject::kPageNumberField)), format);
+    text->setAlignment(TextParagraph::Align::Center);
+    // Wie neuer Text aus dem Textwerkzeug: schwarz gefüllt, ohne Kontur (sonst unsichtbar)
+    Style st;
+    st.fill = Fill::solid(Color(0, 0, 0));
+    st.stroke.reset();
+    text->setStyle(st);
+    const QSizeF page = currentPage().size();
+    const QRectF box = text->localPath().boundingRect();
+    text->setTransform(QTransform::fromTranslate(page.width() / 2.0 - box.center().x(), page.height() - 10.0 - box.bottom()));
+    Transaction tx(*m_doc, tr("Seitenzahl einfügen"));
+    const NodeId id = tx.insert(layer, m_doc->find(layer)->childCount(), std::move(text));
+    tx.commit();
+    m_doc->mergeUndo(mark, tr("Seitenzahl einfügen"));
+    setSelection({id});
+    return id;
+}
+
+void Editor::setDrawingPerspective(const std::optional<PathEffect>& plane)
+{
+    m_drawingPerspective = plane;
+    emit drawingSymmetryChanged();
+}
+
+std::optional<PathEffect> Editor::perspectivePlaneFromSelection() const
+{
+    const QList<const DrawObject*> sel = selectedObjects();
+    if (sel.size() != 1)
+        return std::nullopt;
+    QPolygonF quad;
+    if (const auto* curve = node_cast<CurveObject>(sel.first());
+        curve && curve->subPaths().size() == 1 && curve->subPaths().first().nodes.size() == 4) {
+        for (const CurveNode& n : curve->subPaths().first().nodes)
+            quad << curve->transform().map(n.point);
+    } else if (sel.first()->path().toSubpathPolygons().size() == 1) {
+        // Sonst: die vier Punkte, die den Ecken des Rahmens am nächsten liegen
+        const QPolygonF poly = sel.first()->path().toSubpathPolygons().first();
+        const QRectF b = poly.boundingRect();
+        for (const QPointF& corner : {b.topLeft(), b.topRight(), b.bottomRight(), b.bottomLeft()}) {
+            QPointF best = poly.first();
+            for (const QPointF& p : poly)
+                if (QLineF(p, corner).length() < QLineF(best, corner).length())
+                    best = p;
+            quad << best;
+        }
+    } else {
+        return std::nullopt;
+    }
+    // Reihenfolge: oben links, oben rechts, unten rechts, unten links (nach Winkel um die Mitte)
+    QPointF c;
+    for (const QPointF& p : quad)
+        c += p / 4.0;
+    std::sort(quad.begin(), quad.end(), [c](const QPointF& a, const QPointF& b) {
+        return std::atan2(a.y() - c.y(), a.x() - c.x()) < std::atan2(b.y() - c.y(), b.x() - c.x());
+    });
+    // atan2 aufsteigend beginnt links (–180°); oben links ist der Punkt mit kleinstem x + y
+    int start = 0;
+    for (int i = 1; i < 4; ++i)
+        if (quad[i].x() + quad[i].y() < quad[start].x() + quad[start].y())
+            start = i;
+    QPolygonF ordered;
+    for (int i = 0; i < 4; ++i)
+        ordered << quad[(start + i) % 4];
+    PathEffect e;
+    e.type = PathEffect::Type::Perspective;
+    e.quad = ordered;
+    e.reference = ordered.boundingRect();
+    if (e.homography().isIdentity())
+        return std::nullopt;
+    return e;
+}
+
+PathEffect Editor::perspectivePreset(int which) const
+{
+    const QSizeF s = currentPage().size();
+    const double w = s.width(), h = s.height();
+    PathEffect e;
+    e.type = PathEffect::Type::Perspective;
+    switch (which) {
+    case 1: // Wand links: rechte Kante kürzer (fluchtet nach rechts)
+        e.quad = QPolygonF{QPointF(0.08 * w, 0.15 * h), QPointF(0.5 * w, 0.32 * h), QPointF(0.5 * w, 0.68 * h), QPointF(0.08 * w, 0.85 * h)};
+        break;
+    case 2: // Wand rechts
+        e.quad = QPolygonF{QPointF(0.5 * w, 0.32 * h), QPointF(0.92 * w, 0.15 * h), QPointF(0.92 * w, 0.85 * h), QPointF(0.5 * w, 0.68 * h)};
+        break;
+    default: // Boden: hinten schmal, vorn breit
+        e.quad = QPolygonF{QPointF(0.3 * w, 0.5 * h), QPointF(0.7 * w, 0.5 * h), QPointF(0.98 * w, 0.92 * h), QPointF(0.02 * w, 0.92 * h)};
+        break;
+    }
+    e.reference = e.quad.boundingRect();
+    return e;
+}
+
+void Editor::setDrawingSymmetry(const std::optional<PathEffect>& symmetry)
+{
+    m_drawingSymmetry = symmetry;
+    emit drawingSymmetryChanged();
+}
+
+void Editor::setPathEffects(NodeId id, const QList<PathEffect>& effects)
+{
+    const auto* o = m_doc->findAs<DrawObject>(id);
+    if (!o || isLocked(id) || o->pathEffects() == effects)
+        return;
+    Transaction tx(*m_doc, tr("Pfadeffekt"));
+    tx.modify<DrawObject>(id, [&effects](DrawObject& d) { d.setPathEffects(effects); });
+    tx.commit();
+}
+
+bool Editor::addPathEffect(const PathEffect& effect)
+{
+    QList<NodeId> targets = topLevelSelection();
+    PathEffect e = effect;
+    // Muster entlang Pfad mit zwei oder mehr Objekten: das oberste ist das Muster
+    if (e.type == PathEffect::Type::PatternAlongPath && e.pattern.isEmpty()) {
+        if (targets.size() < 2)
+            return false;
+        // Baumreihenfolge: das letzte liegt zuoberst
+        const DrawObject* top = m_doc->findAs<DrawObject>(targets.last());
+        e.pattern = top->path();
+        targets.removeAll(top->id());
+    }
+    // Symmetrie ohne Mittelpunkt: Mitte der Auswahl
+    if ((e.type == PathEffect::Type::Mirror || e.type == PathEffect::Type::RotateCopies) && e.center.isNull())
+        e.center = selectionBounds().center();
+    Transaction tx(*m_doc, tr("Pfadeffekt hinzufügen"));
+    for (NodeId id : targets) {
+        if (isLocked(id) || node_cast<GroupObject>(m_doc->find(id)))
+            continue;
+        tx.modify<DrawObject>(id, [&e](DrawObject& d) {
+            QList<PathEffect> list = d.pathEffects();
+            list << e;
+            d.setPathEffects(list);
+        });
+    }
+    if (tx.isEmpty())
+        return false;
+    tx.commit();
+    setSelection(targets);
+    return true;
+}
+
+void Editor::dropUneditableFromSelection()
+{
+    QList<NodeId> keep;
+    for (NodeId s : m_selection) {
+        bool ok = true;
+        for (const Node* n = m_doc->find(s); n && ok; n = n->parent())
+            if (const auto* l = node_cast<Layer>(n))
+                ok = l->visible() && !l->locked();
+        if (ok)
+            keep << s;
+    }
+    if (keep.size() != m_selection.size())
+        setSelection(keep);
 }
 
 QList<const DrawObject*> Editor::selectedObjects() const
@@ -379,6 +793,54 @@ NodeId Editor::addObject(std::unique_ptr<DrawObject> object, const QString& labe
     const NodeId layer = activeLayer();
     if (layer == InvalidNodeId)
         return InvalidNodeId;
+    const bool shape = node_cast<CurveObject>(object.get()) || node_cast<RectangleObject>(object.get())
+                       || node_cast<EllipseObject>(object.get()) || node_cast<PolygonObject>(object.get());
+    // Perspektivisch zeichnen: die Form in flache Ebenenkoordinaten zurückrechnen, damit sie mit dem
+    // Effekt genau dort erscheint, wo sie gezeichnet wurde (Rechteck: gezogene Ecken bleiben die Ecken)
+    if (m_drawingPerspective && shape) {
+        const QTransform h = m_drawingPerspective->homography();
+        bool invertible = false;
+        const QTransform flat = h.inverted(&invertible);
+        if (invertible && !h.isIdentity()) {
+            if (auto* curve = node_cast<CurveObject>(object.get())) {
+                const QTransform t = curve->transform();
+                QList<SubPath> paths = curve->subPaths();
+                for (SubPath& sp : paths)
+                    for (CurveNode& n : sp.nodes) {
+                        n.point = flat.map(t.map(n.point));
+                        n.c1 = flat.map(t.map(n.c1));
+                        n.c2 = flat.map(t.map(n.c2));
+                    }
+                curve->setSubPaths(paths);
+                curve->setTransform(QTransform());
+            } else {
+                const QRectF box = object->path().boundingRect();
+                const QRectF target = QRectF(flat.map(box.topLeft()), flat.map(box.bottomRight())).normalized();
+                if (box.width() > 0 && box.height() > 0) {
+                    QTransform fit;
+                    fit.translate(target.left(), target.top());
+                    fit.scale(target.width() / box.width(), target.height() / box.height());
+                    fit.translate(-box.left(), -box.top());
+                    object->applyTransform(fit);
+                }
+            }
+        }
+    }
+    // Symmetrie-Zeichnen: neue Formen bekommen den Symmetrie-Effekt (vor der Perspektive: Kopien auf der Ebene)
+    if ((m_drawingSymmetry || m_drawingPerspective) && shape) {
+        QList<PathEffect> effects = object->pathEffects();
+        if (m_drawingSymmetry) {
+            PathEffect sym = *m_drawingSymmetry;
+            if (m_drawingPerspective) {
+                bool ok = false;
+                sym.center = m_drawingPerspective->homography().inverted(&ok).map(sym.center);
+            }
+            effects << sym;
+        }
+        if (m_drawingPerspective)
+            effects << *m_drawingPerspective;
+        object->setPathEffects(effects);
+    }
     Transaction tx(*m_doc, label);
     const NodeId id = tx.insert(layer, -1, std::move(object));
     tx.commit();
@@ -394,9 +856,10 @@ NodeId Editor::importImage(const QByteArray& encoded, std::optional<QPointF> cen
     QGuiApplication::restoreOverrideCursor();
     if (key.isEmpty())
         return InvalidNodeId;
-    const QImage image = imagepool::image(key);
-    const double dpm = image.dotsPerMeterX() > 0 ? image.dotsPerMeterX() : 96.0 / 0.0254;
-    const QSizeF size(image.width() / dpm * 1000.0, image.height() / dpm * 1000.0);
+    // Grösse ohne das Bild zu dekodieren (bei 8-Bit-Fotos wäre image() eine 16-Bit-Kopie)
+    const QSize pixels = imagepool::size(key);
+    const double dpm = imagepool::dotsPerMeterX(key) > 0 ? imagepool::dotsPerMeterX(key) : 96.0 / 0.0254;
+    const QSizeF size(pixels.width() / dpm * 1000.0, pixels.height() / dpm * 1000.0);
     const QPointF c = center.value_or(QRectF(QPointF(0, 0), currentPage().size()).center());
     auto object = std::make_unique<ImageObject>(key, size);
     object->setTransform(QTransform::fromTranslate(c.x() - size.width() / 2.0, c.y() - size.height() / 2.0));
@@ -422,6 +885,56 @@ NodeId Editor::importGroup(std::unique_ptr<GroupObject> group, bool centerOnPage
         }
     }
     return addObject(std::move(group), label);
+}
+
+QList<int> Editor::importPages(std::vector<ImportedPage> pages, std::optional<QPointF> at, const QString& label)
+{
+    std::erase_if(pages, [](const ImportedPage& p) { return !p.group || p.group->childCount() == 0; });
+    if (pages.empty())
+        return {};
+    const int index = currentPageIndex();
+    if (pages.size() == 1) {
+        std::unique_ptr<GroupObject> group = std::move(pages.front().group);
+        if (at) {
+            const QPointF d = *at - group->boundingRect().center();
+            group->applyTransform(QTransform::fromTranslate(d.x(), d.y()));
+        }
+        return importGroup(std::move(group), !at, label) != InvalidNodeId ? QList<int>{index} : QList<int>{};
+    }
+    // Leere aktuelle Seite: nimmt die erste Seite auf
+    const Page& current = currentPage();
+    bool currentEmpty = !current.master() && topEditableLayer(current) != InvalidNodeId;
+    for (int i = 0; currentEmpty && i < current.childCount(); ++i)
+        if (const auto* layer = node_cast<Layer>(current.child(i)); layer && layer->childCount() > 0)
+            currentEmpty = false;
+    clearSelection();
+    Transaction tx(*m_doc, label);
+    QList<int> filled;
+    int last = index;
+    for (std::size_t k = 0; k < pages.size(); ++k) {
+        NodeId layer = InvalidNodeId;
+        if (k == 0 && currentEmpty) {
+            layer = topEditableLayer(currentPage());
+            filled << index;
+        } else {
+            ++last;
+            const QSizeF size = pages[k].size.isValid() && pages[k].size.width() > 1 ? pages[k].size : currentPage().size();
+            // +1: Kind 0 der Wurzel ist die Masterseite
+            const NodeId page = tx.insert(m_doc->root().id(), last + 1, createPage(size, tr("Ebene 1")));
+            layer = m_doc->find(page)->child(0)->id();
+            filled << last;
+        }
+        // wie Gruppierung aufheben: die Objekte einzeln auf die Ebene
+        const NodeId groupId = tx.insert(layer, -1, std::move(pages[k].group));
+        const Node* inserted = m_doc->find(groupId);
+        int pos = inserted->indexInParent();
+        while (inserted->childCount() > 0)
+            tx.move(inserted->child(0)->id(), layer, pos++);
+        tx.remove(groupId);
+    }
+    tx.commit();
+    setCurrentPageIndex(filled.first());
+    return filled;
 }
 
 QList<NodeId> Editor::importObjects(std::unique_ptr<GroupObject> group, const QString& label)
@@ -1521,7 +2034,7 @@ void Editor::renameSymbol(NodeId symbol, const QString& name)
     tx.commit();
 }
 
-NodeId Editor::placeInsideFrame(NodeId frameId)
+NodeId Editor::placeInsideFrame(NodeId frameId, bool replace)
 {
     const DrawObject* frameObj = m_doc->findAs<DrawObject>(frameId);
     QList<NodeId> contents;
@@ -1530,8 +2043,16 @@ NodeId Editor::placeInsideFrame(NodeId frameId)
             contents << id;
     if (!frameObj || contents.isEmpty() || isLocked(frameId))
         return InvalidNodeId;
-    Transaction tx(*m_doc, tr("In Rahmen platzieren"));
+    Transaction tx(*m_doc, replace ? tr("Inhalt ersetzen") : tr("In Rahmen platzieren"));
     NodeId clip = frameId;
+    if (const auto* existing = node_cast<SuperClipObject>(frameObj); existing && replace) {
+        // Alles ausser dem Rahmen (erstes Kind) entfernen
+        QList<NodeId> old;
+        for (int i = 1; i < existing->childCount(); ++i)
+            old << existing->child(i)->id();
+        for (NodeId id : old)
+            tx.remove(id);
+    }
     if (!node_cast<SuperClipObject>(frameObj)) {
         const NodeId parent = frameObj->parent()->id();
         const int index = frameObj->indexInParent();
@@ -2013,7 +2534,7 @@ bool Editor::cropBitmapToFrame(NodeId id)
     const QImage cropped = pixels.copy(px);
     const QSizeF newSize(px.width() / sx, px.height() / sy);
     const QPointF shift(px.left() / sx, px.top() / sy);
-    const QString key = imagepool::addImage(cropped);
+    const QString key = imagepool::addImage(cropped, imagepool::sourceBits(image->key()));
     QList<SubPath> frame = image->frame();
     for (SubPath& sp : frame)
         for (CurveNode& n : sp.nodes) {
@@ -2191,8 +2712,11 @@ void Editor::copyProperties(const DrawObject& src, const QList<NodeId>& targets,
 {
     const Style from = src.style();
     std::optional<CharFormat> textFormat;
-    if (const auto* t = node_cast<TextObject>(&src); t && !t->paragraphs().isEmpty() && !t->paragraphs().first().runs.isEmpty())
+    std::optional<TextParagraph> paragraphFormat; // Ausrichtung, Abstände, Einzüge … des ersten Absatzes
+    if (const auto* t = node_cast<TextObject>(&src); t && !t->paragraphs().isEmpty() && !t->paragraphs().first().runs.isEmpty()) {
         textFormat = t->paragraphs().first().runs.first().format;
+        paragraphFormat = t->paragraphs().first();
+    }
     Transaction tx(*m_doc, tr("Eigenschaften kopieren"));
     for (NodeId id : targets) {
         tx.modifySubtree<DrawObject>(id, [&](DrawObject& o) {
@@ -2211,9 +2735,14 @@ void Editor::copyProperties(const DrawObject& src, const QList<NodeId>& targets,
             if ((what & CopyText) && textFormat) {
                 if (auto* t = node_cast<TextObject>(&o)) {
                     QList<TextParagraph> paragraphs = t->paragraphs();
-                    for (TextParagraph& p : paragraphs)
-                        for (TextRun& r : p.runs)
+                    for (TextParagraph& p : paragraphs) {
+                        // Absatzformat übernehmen, den eigenen Text behalten
+                        QList<TextRun> runs = p.runs;
+                        for (TextRun& r : runs)
                             r.format = *textFormat;
+                        p = *paragraphFormat;
+                        p.runs = runs;
+                    }
                     t->setParagraphs(paragraphs);
                 }
             }
@@ -2570,6 +3099,19 @@ void Editor::setSelectionFill(const Fill& fill)
     for (NodeId id : ids) {
         tx.modifySubtree<DrawObject>(id, [&fill](DrawObject& o) {
             o.editStyle([&](Style& s) { s.fill = fill; });
+            // Ganzer Text gewählt: eigene Zeichenfarben weichen der neuen Füllung, sonst bleibt der Text unverändert
+            if (auto* text = dynamic_cast<TextObject*>(&o)) {
+                QList<TextParagraph> paragraphs = text->paragraphs();
+                bool changed = false;
+                for (TextParagraph& p : paragraphs)
+                    for (TextRun& r : p.runs)
+                        if (r.format.color) {
+                            r.format.color.reset();
+                            changed = true;
+                        }
+                if (changed)
+                    text->setParagraphs(paragraphs);
+            }
         });
     }
     tx.commit();
@@ -2649,6 +3191,184 @@ void Editor::modifyText(NodeId id, const std::function<void(TextObject&)>& fn, c
     tx.commit();
 }
 
+NodeId Editor::importTable(const QList<QStringList>& rows, const QString& link, const QString& label, const QString& sheet)
+{
+    sheet::Data d;
+    d.rows = rows;
+    return importTable(d, link, label, sheet);
+}
+
+namespace {
+// fehlende Masse (CSV): Spaltenbreite nach dem längsten Text (10 pt: rund 2 mm je Zeichen), Zeilen 7 mm
+void completeMeasures(sheet::Data& d)
+{
+    int cols = 0;
+    for (const QStringList& r : d.rows)
+        cols = std::max(cols, int(r.size()));
+    if (d.columnWidths.isEmpty())
+        for (int c = 0; c < cols; ++c) {
+            int chars = 2;
+            for (const QStringList& r : d.rows)
+                for (const QString& line : r.value(c).split(QLatin1Char('\n')))
+                    chars = std::max(chars, int(line.startsWith(u'=') ? 8 : line.size()));
+            d.columnWidths << std::clamp(chars * 2.0 + 4.0, 12.0, 60.0);
+        }
+    if (d.rowHeights.isEmpty())
+        for (int r = 0; r < d.rows.size(); ++r)
+            d.rowHeights << 7.0;
+}
+
+bool inWindow(int i, int first, int count, int heads)
+{
+    return count <= 0 || i < heads || (i >= first && i < first + count);
+}
+} // namespace
+
+TableObject::Window Editor::defaultTableWindow(const sheet::Data& source) const
+{
+    sheet::Data d = source;
+    completeMeasures(d);
+    const int rows = int(d.rows.size()), cols = int(d.columnWidths.size());
+    TableObject::Window w;
+    w.headRows = d.frozenRows > 0 ? d.frozenRows : (rows > 1 ? 1 : 0);
+    w.headCols = d.frozenCols;
+    const QSizeF page = currentPage().size();
+    const double maxWidth = std::max(40.0, page.width() - 20.0), maxHeight = std::max(40.0, page.height() - 20.0);
+    // Spalten: höchstens auf 60 % verkleinern, sonst nur so viele zeigen, wie dann Platz haben
+    double total = 0;
+    for (double x : d.columnWidths)
+        total += x;
+    if (total > maxWidth / 0.6) {
+        double used = 0;
+        for (int c = 0; c < std::min(w.headCols, cols); ++c)
+            used += d.columnWidths[c];
+        w.firstCol = std::min(w.headCols, cols - 1);
+        int count = 0;
+        for (int c = w.firstCol; c < cols && used + d.columnWidths[c] <= maxWidth / 0.6; ++c, ++count)
+            used += d.columnWidths[c];
+        w.colCount = std::max(1, count);
+        total = used;
+    }
+    const double scale = total > maxWidth ? maxWidth / total : 1.0;
+    // Zeilen: so viele, wie unter die Kopfzeilen auf die Seite passen
+    double height = 0;
+    for (double h : d.rowHeights)
+        height += h * scale;
+    if (height > maxHeight) {
+        double used = 0;
+        for (int r = 0; r < std::min(w.headRows, rows); ++r)
+            used += d.rowHeights[r] * scale;
+        w.firstRow = std::min(w.headRows, rows - 1);
+        int count = 0;
+        for (int r = w.firstRow; r < rows && used + d.rowHeights[r] * scale <= maxHeight; ++r, ++count)
+            used += d.rowHeights[r] * scale;
+        w.rowCount = std::max(1, count);
+    }
+    return w;
+}
+
+NodeId Editor::importTable(const sheet::Data& source, const QString& link, const QString& label, const QString& sheet,
+                           const std::optional<TableObject::Window>& chosen)
+{
+    sheet::Data d = source;
+    int cols = 0;
+    for (const QStringList& r : d.rows)
+        cols = std::max(cols, int(r.size()));
+    const int rows = int(d.rows.size());
+    if (rows == 0 || cols == 0)
+        return InvalidNodeId;
+    const TableObject::Window window = chosen ? *chosen : defaultTableWindow(d);
+    completeMeasures(d);
+    // Masse des sichtbaren Ausschnitts; breiter als die Seite: Masse und Schrift gemeinsam verkleinern
+    double total = 0, height = 0;
+    for (int c = 0; c < cols; ++c)
+        if (inWindow(c, window.firstCol, window.colCount, window.headCols))
+            total += d.columnWidths.value(c, 15.0);
+    for (int r = 0; r < rows; ++r)
+        if (inWindow(r, window.firstRow, window.rowCount, window.headRows))
+            height += d.rowHeights.value(r, 7.0);
+    const QSizeF page = currentPage().size();
+    const double maxWidth = std::max(40.0, page.width() - 20.0);
+    const double scale = total > maxWidth ? maxWidth / total : 1.0;
+    auto table = std::make_unique<TableObject>(QSizeF(std::max(1.0, total * scale), std::max(1.0, height * scale)), rows, cols);
+    table->applySheet(d, scale);
+    table->setWindow(window);
+    table->setLink(link, link.isEmpty() ? QString() : sheet);
+    const QSizeF shown = table->size();
+    table->setTransform(QTransform::fromTranslate(page.width() / 2 - shown.width() / 2, std::max(10.0, page.height() / 2 - shown.height() / 2)));
+    return addObject(std::move(table), label);
+}
+
+QStringList Editor::linkedSheets(const QString& path) const
+{
+    QStringList sheets;
+    for (const DrawObject* o : m_doc->allObjects())
+        if (const auto* t = node_cast<TableObject>(o); t && t->link() == path && !sheets.contains(t->linkSheet()))
+            sheets << t->linkSheet();
+    return sheets;
+}
+
+int Editor::refreshLinkedTables(const QString& path, const QList<QStringList>& rows, const QString& sheet)
+{
+    sheet::Data d;
+    d.rows = rows;
+    return refreshLinkedTables(path, d, sheet);
+}
+
+int Editor::refreshLinkedTables(const QString& path, const sheet::Data& data, const QString& sheet)
+{
+    QList<NodeId> targets;
+    for (const DrawObject* o : m_doc->allObjects())
+        if (const auto* t = node_cast<TableObject>(o); t && t->link() == path && t->linkSheet() == sheet) {
+            // nur wenn sich Inhalt oder Ergebnisse geändert haben (sonst kein Rückgängig-Schritt beim Öffnen)
+            const QList<QStringList>& rows = data.rows;
+            bool same = t->rows() == std::max<int>(1, int(rows.size()));
+            for (int r = 0; same && r < t->rows(); ++r)
+                for (int c = 0; same && c < t->columns(); ++c) {
+                    const TableObject::Cell cell = t->cell(r, c);
+                    same = t->isCovered(r, c) || (cell.text == rows.value(r).value(c)
+                                                  && cell.cached == data.cached.value(sheet::Data::key(r, c))
+                                                  && cell.hasCached == data.cached.contains(sheet::Data::key(r, c)));
+                }
+            int cols = 0;
+            for (const QStringList& row : rows)
+                cols = std::max(cols, int(row.size()));
+            same = same && t->columns() == std::max(1, cols);
+            if (!same && !isLocked(t->id()))
+                targets << t->id();
+        }
+    if (targets.isEmpty())
+        return 0;
+    Transaction tx(*m_doc, tr("Verknüpfte Tabelle aktualisieren"));
+    for (NodeId id : targets)
+        tx.modify<TableObject>(id, [&data](TableObject& t) {
+            if (data.columnWidths.isEmpty() && data.styles.isEmpty()) {
+                t.setData(data.rows); // CSV: nur Inhalt
+                return;
+            }
+            // Grösse der Tabelle beibehalten: Masse aus der Datei im bisherigen Verhältnis
+            double fileWidth = 0;
+            for (double w : data.columnWidths)
+                fileWidth += w;
+            double current = 0;
+            for (double w : t.columnWidths())
+                current += w;
+            const double scale = fileWidth > 0 ? current / fileWidth : 1.0;
+            t.applySheet(data, scale);
+        });
+    tx.commit();
+    return int(targets.size());
+}
+
+QStringList Editor::tableLinks() const
+{
+    QStringList links;
+    for (const DrawObject* o : m_doc->allObjects())
+        if (const auto* t = node_cast<TableObject>(o); t && !t->link().isEmpty() && !links.contains(t->link()))
+            links << t->link();
+    return links;
+}
+
 void Editor::modifyTable(NodeId id, const std::function<void(TableObject&)>& fn, const QString& label)
 {
     if (!m_doc->findAs<TableObject>(id) || isLocked(id))
@@ -2694,8 +3414,28 @@ NodeId Editor::vectorizeImage(NodeId id, const trace::Result& result, bool delet
         auto curve = std::make_unique<CurveObject>(paths);
         curve->setTransform(image->transform());
         Style s;
-        s.fill = Fill::solid(Color::fromQColor(shape.color));
-        s.stroke.reset();
+        if (shape.strokeWidth > 0.0) {
+            // Mittellinie: Kontur in der gemessenen Strichbreite, runde Enden
+            s.fill = Fill();
+            s.stroke = Color::fromQColor(shape.color);
+            s.strokeWidth = shape.strokeWidth * toMm.m11();
+            s.cap = Style::Cap::Round;
+            s.join = Style::Join::Round;
+        } else if (shape.gradient) {
+            // Verläufe erkennen: Verlaufsachse relativ zum Begrenzungsrechteck der Kurve
+            s.fill = Fill::gradient(Fill::Type::Linear, Color::fromQColor(shape.gradient->from), Color::fromQColor(shape.gradient->to));
+            const QRectF b = curve->localPath().boundingRect();
+            auto relative = [&](const QPointF& px) {
+                const QPointF mm = toMm.map(px);
+                return QPointF(b.width() > 0 ? (mm.x() - b.left()) / b.width() : 0.5, b.height() > 0 ? (mm.y() - b.top()) / b.height() : 0.5);
+            };
+            s.fill.start = relative(shape.gradient->start);
+            s.fill.end = relative(shape.gradient->end);
+            s.stroke.reset();
+        } else {
+            s.fill = Fill::solid(Color::fromQColor(shape.color));
+            s.stroke.reset();
+        }
         curve->setStyle(s);
         return curve;
     };
@@ -2733,7 +3473,11 @@ void Editor::setImagePixels(NodeId id, const QImage& pixels, const QString& labe
     const auto* image = m_doc->findAs<ImageObject>(id);
     if (!image || isLocked(id) || pixels.isNull())
         return;
-    const QString key = imagepool::addImage(pixels);
+    // Ein Effekt auf einem 8-Bit-Foto bleibt 8 Bit (sonst je Effekt ein 16-Bit-Bild: doppelt so viel Speicher)
+    const QString key = imagepool::addImage(pixels, imagepool::sourceBits(image->key()));
+    if (qEnvironmentVariableIsSet("VEK_POOL_DEBUG"))
+        qInfo("setImagePixels %s: %s %dx%d -> %s", qPrintable(label), qPrintable(image->key().left(8)), pixels.width(), pixels.height(),
+              qPrintable(key.left(8)));
     if (key.isEmpty() || key == image->key())
         return;
     Transaction tx(*m_doc, label);
@@ -2984,6 +3728,240 @@ void Editor::applyTextFormat(const std::function<void(CharFormat&)>& fn, const Q
         tx.commit();
 }
 
+void Editor::applyParagraphFormat(const std::function<void(TextParagraph&)>& fn, const QString& label)
+{
+    Transaction tx(*m_doc, label);
+    for (const TextObject* t : selectedTexts()) {
+        if (!isLocked(t->id()))
+            tx.modify<TextObject>(t->id(), [&fn](TextObject& o) { o.applyToParagraphs(fn); });
+    }
+    if (!tx.isEmpty())
+        tx.commit();
+}
+
+void Editor::setTextColumns(int count, double gutterMm)
+{
+    Transaction tx(*m_doc, tr("Spalten"));
+    for (const TextObject* t : selectedTexts()) {
+        if (!isLocked(t->id()) && t->kind() == TextObject::Kind::Paragraph)
+            tx.modify<TextObject>(t->id(), [count, gutterMm](TextObject& o) { o.setColumns(count, gutterMm); });
+    }
+    if (!tx.isEmpty())
+        tx.commit();
+}
+
+void Editor::setTextWrap(DrawObject::TextWrap wrap, double offsetMm)
+{
+    Transaction tx(*m_doc, tr("Textumfluss"));
+    for (const DrawObject* o : selectedObjects()) {
+        if (!isLocked(o->id()))
+            tx.modify<DrawObject>(o->id(), [wrap, offsetMm](DrawObject& d) { d.setTextWrap(wrap, offsetMm); });
+    }
+    if (!tx.isEmpty())
+        tx.commit();
+}
+
+namespace {
+// Hängt das Objekt an irgendeinem Stil? (spart das Durchrechnen aller übrigen)
+bool usesStyles(const DrawObject& o)
+{
+    if (!o.objectStyle().isEmpty() || !o.fillColorStyle().isEmpty() || !o.strokeColorStyle().isEmpty())
+        return true;
+    if (const auto* t = dynamic_cast<const TextObject*>(&o))
+        for (const TextParagraph& p : t->paragraphs()) {
+            if (!p.style.isEmpty())
+                return true;
+            for (const TextRun& r : p.runs)
+                if (!r.format.style.isEmpty())
+                    return true;
+        }
+    return false;
+}
+} // namespace
+
+StyleSheet Editor::styles() const
+{
+    return m_doc->styles();
+}
+
+void Editor::setStyles(const StyleSheet& sheet, const QString& label)
+{
+    Transaction tx(*m_doc, label);
+    const QJsonObject json = sheet.toJson();
+    tx.modify<Page>(m_doc->masterPage().id(), [&json](Page& p) {
+        QJsonObject o = p.options();
+        if (json.isEmpty())
+            o.remove(QStringLiteral("styles"));
+        else
+            o[QStringLiteral("styles")] = json;
+        p.setOptions(o);
+    });
+    // Alles, was an einem Stil hängt, bekommt dessen Werte
+    for (const DrawObject* o : m_doc->allObjects()) {
+        if (!usesStyles(*o))
+            continue;
+        std::unique_ptr<Node> probe = serial::fromJson(serial::toJson(*o));
+        auto* copy = dynamic_cast<DrawObject*>(probe.get());
+        if (copy && sheet.restyle(*copy))
+            tx.modify<DrawObject>(o->id(), [&sheet](DrawObject& d) { sheet.restyle(d); });
+    }
+    tx.commit();
+}
+
+bool Editor::defineStyleFromSelection(const QString& kind, const QString& name)
+{
+    const QList<const DrawObject*> selection = selectedObjects();
+    if (selection.isEmpty() || name.trimmed().isEmpty())
+        return false;
+    StyleSheet sheet = styles();
+    const DrawObject* first = selection.first();
+    const auto* text = dynamic_cast<const TextObject*>(first);
+    auto put = [](auto& list, auto item) {
+        for (auto& s : list)
+            if (s.name == item.name) {
+                s = item;
+                return;
+            }
+        list << item;
+    };
+    if (kind == QLatin1String("paragraph") || kind == QLatin1String("character")) {
+        if (!text || text->paragraphs().isEmpty())
+            return false;
+        const TextParagraph& p = text->paragraphs().first();
+        CharFormat chars = p.runs.isEmpty() ? CharFormat() : p.runs.first().format;
+        chars.style.clear();
+        if (kind == QLatin1String("paragraph")) {
+            TextParagraph layout = p;
+            layout.runs.clear();
+            layout.style.clear();
+            put(sheet.paragraphs, ParagraphStyle{name, chars, layout});
+        } else {
+            put(sheet.characters, CharacterStyle{name, chars});
+        }
+    } else if (kind == QLatin1String("object")) {
+        put(sheet.objects, ObjectStyle{name, first->style()});
+    } else {
+        return false;
+    }
+    setStyles(sheet, tr("Stil festlegen"));
+    applyStyle(kind, name);
+    return true;
+}
+
+void Editor::defineColorStyle(const QString& name, const Color& color)
+{
+    StyleSheet sheet = styles();
+    for (ColorStyle& c : sheet.colors)
+        if (c.name == name) {
+            c.color = color;
+            setStyles(sheet, tr("Farbstil ändern"));
+            return;
+        }
+    sheet.colors << ColorStyle{name, color};
+    setStyles(sheet, tr("Farbstil anlegen"));
+}
+
+void Editor::applyStyle(const QString& kind, const QString& name, bool fill)
+{
+    const StyleSheet sheet = styles();
+    Transaction tx(*m_doc, tr("Stil zuweisen"));
+    for (const DrawObject* o : selectedObjects()) {
+        if (isLocked(o->id()))
+            continue;
+        tx.modify<DrawObject>(o->id(), [&](DrawObject& d) {
+            if (kind == QLatin1String("object")) {
+                d.setObjectStyle(name);
+            } else if (kind == QLatin1String("color")) {
+                if (fill)
+                    d.setFillColorStyle(name);
+                else
+                    d.setStrokeColorStyle(name);
+            } else if (auto* t = dynamic_cast<TextObject*>(&d)) {
+                t->applyToParagraphs([&](TextParagraph& p) {
+                    if (kind == QLatin1String("paragraph")) {
+                        p.style = name;
+                    } else {
+                        for (TextRun& r : p.runs)
+                            r.format.style = name;
+                    }
+                });
+            }
+            sheet.restyle(d);
+        });
+    }
+    if (!tx.isEmpty())
+        tx.commit();
+}
+
+void Editor::renameStyle(const QString& kind, const QString& from, const QString& to)
+{
+    if (from == to || to.trimmed().isEmpty())
+        return;
+    StyleSheet sheet = styles();
+    auto rename = [&](auto& list) {
+        for (auto& s : list)
+            if (s.name == from)
+                s.name = to;
+    };
+    if (kind == QLatin1String("paragraph"))
+        rename(sheet.paragraphs);
+    else if (kind == QLatin1String("character"))
+        rename(sheet.characters);
+    else if (kind == QLatin1String("object"))
+        rename(sheet.objects);
+    else
+        rename(sheet.colors);
+    Transaction tx(*m_doc, tr("Stil umbenennen"));
+    const QJsonObject json = sheet.toJson();
+    tx.modify<Page>(m_doc->masterPage().id(), [&json](Page& p) {
+        QJsonObject o = p.options();
+        o[QStringLiteral("styles")] = json;
+        p.setOptions(o);
+    });
+    for (const DrawObject* o : m_doc->allObjects()) {
+        if (!usesStyles(*o))
+            continue;
+        std::unique_ptr<Node> probe = serial::fromJson(serial::toJson(*o));
+        auto* copy = dynamic_cast<DrawObject*>(probe.get());
+        if (copy && StyleSheet::renameReferences(*copy, kind, from, to))
+            tx.modify<DrawObject>(o->id(), [&](DrawObject& d) { StyleSheet::renameReferences(d, kind, from, to); });
+    }
+    tx.commit();
+}
+
+void Editor::deleteStyle(const QString& kind, const QString& name)
+{
+    StyleSheet sheet = styles();
+    auto drop = [&](auto& list) {
+        list.erase(std::remove_if(list.begin(), list.end(), [&](const auto& s) { return s.name == name; }), list.end());
+    };
+    if (kind == QLatin1String("paragraph"))
+        drop(sheet.paragraphs);
+    else if (kind == QLatin1String("character"))
+        drop(sheet.characters);
+    else if (kind == QLatin1String("object"))
+        drop(sheet.objects);
+    else
+        drop(sheet.colors);
+    Transaction tx(*m_doc, tr("Stil löschen"));
+    const QJsonObject json = sheet.toJson();
+    tx.modify<Page>(m_doc->masterPage().id(), [&json](Page& p) {
+        QJsonObject o = p.options();
+        o[QStringLiteral("styles")] = json;
+        p.setOptions(o);
+    });
+    // Verweise lösen, die Werte bleiben am Objekt
+    for (const DrawObject* o : m_doc->allObjects()) {
+        if (!usesStyles(*o))
+            continue;
+        std::unique_ptr<Node> probe = serial::fromJson(serial::toJson(*o));
+        auto* copy = dynamic_cast<DrawObject*>(probe.get());
+        if (copy && StyleSheet::renameReferences(*copy, kind, name, QString()))
+            tx.modify<DrawObject>(o->id(), [&](DrawObject& d) { StyleSheet::renameReferences(d, kind, name, QString()); });
+    }
+    tx.commit();
+}
+
 void Editor::setTextAlignment(TextParagraph::Align align)
 {
     Transaction tx(*m_doc, tr("Ausrichtung"));
@@ -3045,6 +4023,21 @@ void Editor::convertSelectionToCurves()
     QList<NodeId> result;
     for (NodeId id : ids) {
         const DrawObject* o = m_doc->findAs<DrawObject>(id);
+        // Live-Pfadeffekte werden dauerhaft: Kurve aus dem Ergebnis, übrige Effekte bleiben
+        if (o && o->hasPathEffects() && !node_cast<GroupObject>(o) && !node_cast<TextObject>(o)) {
+            std::unique_ptr<CurveObject> curve = CurveObject::fromPath(o->path());
+            if (curve) {
+                curve->setStyle(o->style());
+                curve->copyEffects(*o);
+                curve->setPathEffects({});
+                curve->setName(o->name());
+                const NodeId parent = o->parent()->id();
+                const int index = o->indexInParent();
+                tx.remove(id);
+                result.append(tx.insert(parent, index, std::move(curve)));
+                continue;
+            }
+        }
         const auto* existing = node_cast<CurveObject>(o);
         if (!o || (existing && !existing->media().isActive()) || node_cast<GroupObject>(o)) {
             result.append(id);
@@ -3199,6 +4192,47 @@ void Editor::moveSelectionToMaster()
     for (NodeId id : ids)
         tx.move(id, layer, -1);
     tx.commit();
+}
+
+bool Editor::relocateSelectionForDesktop(const QString& label)
+{
+    const QRectF pageRect(QPointF(0, 0), currentPage().size());
+    const Page& master = m_doc->masterPage();
+    const Layer* desktop = nullptr;
+    for (int i = 0; i < master.childCount(); ++i)
+        if (auto* l = node_cast<Layer>(master.child(i)); l && l->name() == desktopLayerName())
+            desktop = l;
+    QList<NodeId> toDesktop, toPage;
+    for (NodeId id : topLevelSelection()) {
+        const auto* o = m_doc->findAs<DrawObject>(id);
+        if (!o || isLocked(id) || !node_cast<Layer>(o->parent()))
+            continue;
+        const bool onDesktop = desktop && o->parent() == desktop;
+        const Page* page = m_doc->pageOf(id);
+        const bool outside = !o->boundingRect().intersects(pageRect);
+        if (outside && !onDesktop && page && !page->master())
+            toDesktop << id;
+        else if (!outside && onDesktop)
+            toPage << id;
+    }
+    const NodeId pageLayer = activeLayer();
+    if (toDesktop.isEmpty() && (toPage.isEmpty() || pageLayer == InvalidNodeId))
+        return false;
+    Transaction tx(*m_doc, label);
+    NodeId desktopId = desktop ? desktop->id() : InvalidNodeId;
+    if (!toDesktop.isEmpty() && desktopId == InvalidNodeId) {
+        auto layer = std::make_unique<Layer>();
+        layer->setName(desktopLayerName());
+        layer->setPrintable(false);
+        desktopId = tx.insert(master.id(), -1, std::move(layer));
+    }
+    for (NodeId id : std::as_const(toDesktop))
+        tx.move(id, desktopId, -1);
+    if (pageLayer != InvalidNodeId)
+        for (NodeId id : std::as_const(toPage))
+            tx.move(id, pageLayer, -1);
+    tx.commit();
+    return true;
 }
 
 void Editor::moveSelectionToCurrentPage()

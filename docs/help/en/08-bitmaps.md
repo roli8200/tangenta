@@ -1,0 +1,311 @@
+# Bitmaps
+
+This chapter describes how you bring photos and other pixel images into TANGENTA, adjust them, apply effects, convert them to vectors, improve them with AI, and cut them out. Most commands are in the **Bitmaps** menu; you find some color corrections under **Effects > Adjust**.
+
+## Importing images
+
+- **File > Import …** (`Ctrl+I`) places one or more images in the current document.
+- **File > Open …** (`Ctrl+O`) opens an image as a new document (page size A4).
+- **File > Image Search …** or **Bitmaps > Image Search …** searches the internet for free photos and icons, see [Image Search](10-bildersuche.md#dlg-image-search).
+
+TANGENTA reads all image formats that Qt supports (PNG, JPEG, TIFF including 16-bit, WebP, GIF, BMP …), plus PSD and PCX.
+
+### Camera raw files
+
+You open and import raw files from digital cameras like any other image, for example NEF, NRW, CR2, CR3, CRW, ARW, SRF, SR2, DNG, RAF, ORF, RW2, PEF, SRW, RWL, 3FR, IIQ, X3F, ERF, KDC, MRW, and RAW. TANGENTA develops them on import with 16 bits per channel, the camera's white balance, and the sRGB color space. After that, you edit the image like any other, for example with the [Image Adjustment Editor](#dlg-image-adjust).
+
+> **Tip:** Under **Tools > Options > Global > Filters > Associate**, you can specify that NEF files open in TANGENTA when double-clicked (on Windows).
+
+## Converting to a bitmap
+
+**Bitmaps > Convert to Bitmap …** converts the selected vector objects into a pixel image. In the dialog, you choose the **Resolution** in dpi and whether the background stays transparent (**Transparent Background**).
+
+## Crop bitmap, color mask, mode
+
+| Command | Effect |
+|---|---|
+| **Bitmaps > Crop Bitmap** | For a cropped image (frame smaller than the image), the pixels outside the frame are removed permanently. The file becomes smaller. |
+| **Bitmaps > Bitmap Color Mask …** | Hides a color: choose the color under **Hide Color**, and under **Tolerance** (0–100 %) set how far similar colors are included. |
+| **Bitmaps > Mode** | Converts the image to **Black and White (1-bit) …** (with **Threshold**), **Grayscale (8-bit)**, **Grayscale (16-bit)**, **Duotone (8-bit) …**, or **Duotone (16-bit) …** (two colors, weighting of the second color). |
+| **Bitmaps > Resample …** | Recalculates the image to a new **Resolution** (dpi); **New size** shows the pixel count. The size on the page stays the same. |
+| **Bitmaps > Straighten Image …** | Rotates the image by a small angle (in 0.1° steps) and, if you wish, trims off the slanted edges. |
+
+## Preview dialogs
+
+Almost all image commands open a dialog with a preview:
+
+- Below the preview, you switch between **Result Only** and **Before/After**. In Before/After, the left half shows the original and the right half the result.
+- To the right of the sliders is a histogram of the result.
+- Transparent areas appear on a checkerboard.
+- **OK** applies the result to the entire image at full resolution. Each application is one undo step (`Ctrl+Z`).
+
+Under **Tools > Options > Global > Bitmap Effects**, you specify which preview method the dialogs open with and whether they show the most recently used values.
+
+## Image Adjustment Editor {#dlg-image-adjust}
+
+**Bitmaps > Image Adjustment Editor …** combines the most important photo corrections in one dialog.
+
+![Image Adjustment Editor with before/after preview and sliders](img/dlg-image-adjust.jpg)
+
+| Setting | Effect |
+|---|---|
+| **Auto Adjust** | Switch: stretches the tonal range automatically before the sliders take effect. |
+| **Temperature** | warmer (more yellow) or cooler (more blue) |
+| **Tint** | shift between green and magenta, against color casts |
+| **Saturation** | stronger or paler colors |
+| **Brightness** | entire image lighter or darker |
+| **Contrast** | difference between light and dark |
+| **Highlights** | only the light areas |
+| **Shadows** | only the dark areas |
+| **Midtones** | the middle brightness levels |
+
+**Reset to Original** sets all sliders to zero and turns automatic adjustment off.
+
+**Bitmaps > Auto Adjust** applies only the automatic tonal correction, without a dialog.
+
+### More color corrections
+
+Under **Effects > Adjust** and **Effects > Correction**, more corrections with preview are available:
+
+| Command | Brief description |
+|---|---|
+| **Contrast Enhancement**, **Local Equalization …** | improve contrast globally or by area |
+| **Sample/Target Balance …** | for shadows, midtones, and highlights, take a **Sample** with the eyedropper in the preview and assign a **Target color** to each |
+| **Tone Curve …** | see [Tone curve](#dlg-tone-curve) |
+| **Brightness/Contrast/Intensity …** (`Ctrl+B`), **Color Balance …** (`Ctrl+Shift+B`), **Gamma …** | classic sliders |
+| **Hue/Saturation/Brightness …** (`Ctrl+Shift+U`) | shift colors, saturation, and brightness |
+| **Selective Color …** | change a **Colors** range (Reds, Yellows … Blacks) in cyan, magenta, yellow, and black, **Relative** or **Absolute** |
+| **Replace Colors …** | replace an **Old color** (also with the eyedropper) with a **New color**; **Range**, hue, saturation, brightness |
+| **Desaturate** | convert to grayscale |
+| **Channel Mixer …** | for each **Output channel**, mix the proportions of red, green, blue, and a constant |
+| **Invert**, **Posterize …** | negative; reduce the number of tone levels |
+
+## Tone curve {#dlg-tone-curve}
+
+**Effects > Adjust > Tone Curve …** changes the brightness distribution with a curve. The input value runs horizontally, the output value vertically; the diagonal means "no change".
+
+1. Under **Active channel**, choose RGB (all channels) or a single channel (**Red**, **Green**, **Blue**).
+2. Click the curve to set a point and drag it. Up makes it lighter, down darker. A slight S shape increases contrast.
+3. To remove a point, drag it far out of the field. Two points always remain.
+4. **Reset Active Channel** resets only the curve of the selected channel.
+
+![tone curve with an S curve in the RGB channel](img/dlg-tone-curve.jpg)
+
+## Bitmap effects {#dlg-bitmap-effects}
+
+In the **Bitmaps** menu, the effects are arranged in groups:
+
+| Group | Effects |
+|---|---|
+| **3D Effects** | 3D Rotate, Perspective, Sphere, Cylinder, Page Curl, Emboss, Pinch/Punch |
+| **Art Strokes** | Posterize, Charcoal, Impressionist, Watercolor, Scraperboard, Wavy Paper, Sketch pad, Oil Paint |
+| **Blur** | Smooth, Soften, Gaussian blur, Motion blur, Radial blur, Zoom blur |
+| **Color transform** | Solarize, Psychedelic, Halftone |
+| **Contour** | Find edges, Edge detect, Trace contour |
+| **Creative** | Fabric, Glass Block, Frame, Smoked Glass, Crystallize, Mosaic, Vignette |
+| **Distort** | Pixelate, Ripple, Swirl, Wind, Tile, Diffuse |
+| **Noise** | Add noise, Remove noise |
+| **Sharpen** | Sharpen, Unsharp mask |
+
+Every effect with settings opens a preview dialog with sliders. **Reset** restores the defaults.
+
+**Applied to an image**, the effect changes the pixels directly.
+
+**Applied to a vector object, a text, or a group**, the effect is attached as a live effect: the object remains editable. The **Effects** docker lists the object's effects; there you can show and hide, edit, reorder, or delete them, or convert them permanently into a bitmap with **Apply Effects** (see [Effects](07-effekte.md#docker-effects)).
+
+### Special dialogs
+
+- **Cylinder**: **Mode** horizontal or vertical, strength in **Percent**.
+- **Page Curl**: choose the **Corner**, **Direction** vertical or horizontal, **Paper** opaque or transparent, **Curl color**, **Background color** (or transparent), width and height of the curl.
+- **Frame** (Creative): Under **Frame template**, choose an edge shape (for example frayed paper, brushstroke, soft edge, stamp). **Mode** **Mask (transparent edge)** makes the edge transparent, **Colored edge** paints it in the **Frame color**. In addition, there are edge width, opacity, softness, scale, rotation, and variation. On a SuperClip frame, the contents are clipped at the calculated edge.
+
+[Video: Bitmap effects at a glance: 8 effects on one photo](https://www.youtube.com/watch?v=zhL5F3JGeNI)
+
+[Video: Photo with a frayed frame and red tint – frame effect and multiply](https://www.youtube.com/watch?v=ErBpKuSLqDo)
+
+## SuperTrace and Quick Trace {#dlg-trace}
+
+SuperTrace converts a pixel image into vector curves, for example a scanned logo.
+
+- **Bitmaps > Quick Trace** traces without a dialog. You choose which preset it uses under **Tools > Options > Workspace > SuperTrace** (**Quick Trace:** "Last used" or a fixed image type). There, **Performance** also controls how much the image is reduced beforehand (faster versus more accurate).
+- **Bitmaps > Outline Trace** opens the **SuperTrace** dialog with a preset: **Line Art**, **Logo**, **Detailed Logo**, **Clipart**, **Low-Quality Image**, or **High-Quality Image**.
+
+![SuperTrace dialog with before-and-after preview](img/dlg-trace.jpg)
+
+### Preview
+
+At the top, you choose the **Preview**: **Before and After**, **Large Preview**, or **Wireframe Overlay** (with adjustable **Transparency**). The mouse wheel zooms, and you pan the view with the mouse; there are also buttons for Zoom In, Zoom Out, and Fit Whole Image.
+
+### Settings tab
+
+| Setting | Effect |
+|---|---|
+| **Type of image** | preset as above; sets all sliders accordingly |
+| **Detail** | Low detail merges small spots with their surroundings. |
+| **Smoothing** | Smooths the outlines and saves nodes. |
+| **Corner smoothness** | Higher values round off corners. |
+| **Delete original image** | The image is removed after tracing. |
+| **Remove background** | Leaves out the background color: **Automatically choose color** (most frequent edge color) or **Specify color:** (color swatch or eyedropper, then click in the preview) |
+| **Remove color from entire image** | Without the checkmark, only the areas of this color that touch the image edge disappear. |
+| **Merge adjacent objects of the same color** | fewer, larger curves |
+| **Remove object overlap** | Each color area lies only in its own region instead of being stacked on top of each other. |
+| **Group objects by color** | Curves of the same color go into one group. |
+
+The only **Trace type** currently available is **Outline**.
+
+### Colors tab
+
+Under **Number of colors**, you set how many colors are used for tracing; **Sort by** orders the list by **Frequency** or **Similarity**. Select several colors and click **Merge** to combine them into one color; **Edit …** changes the selected color.
+
+### Result
+
+**Trace Result Details** shows the number of curves, nodes, and colors. With the **Undo** and **Redo** buttons, you step back and forward within the dialog, **Reset** restores the preset, **Options …** opens the SuperTrace options, and **Help** shows brief instructions. **OK** creates the curves as a group.
+
+[Video: Image outline for laser and vinyl cutters: cut line around a figure](https://www.youtube.com/watch?v=NNYndGIMJc4)
+
+## Centerline trace {#trace-centerline}
+
+**Bitmaps > Centerline trace …** turns line drawings, plans, handwriting or signatures into open lines along the middle of the strokes – unlike SuperTrace, which traces outlines as areas. The lines get the measured stroke width as outline and round ends.
+
+| Setting | Effect |
+|---|---|
+| **Threshold (0 = automatic):** | from which brightness a pixel counts as a stroke; 0 determines the threshold automatically |
+| **Shortest line (pixels):** | shorter pieces are dropped (specks, frays) |
+| **Smoothing:** | higher = fewer nodes, calmer lines |
+| **Same width (1/0):** | 1: one common outline width in one curve; 0: each line with its own width as its own curve |
+
+The preview shows the image faded with the lines found in red. The result is placed above the image; crossings split the lines into separate subpaths.
+
+## Optimize Image with AI {#dlg-ai-image}
+
+**Bitmaps > Optimize Image with AI …** improves a selected photo with an AI service. Under **Method**, you choose between two approaches:
+
+- **AI edits the image**: An image model (OpenAI or Google Gemini) edits a copy of the image. TANGENTA transfers the result to the original.
+- **AI suggests slider values**: The AI sees a reduced copy and only suggests values for the sliders; the calculation is done in TANGENTA on the original. Fast and inexpensive, but limited to these sliders.
+
+Both methods require an [AI account](09-ki.md#dlg-ai-accounts) with your own API key. **Set Up …** next to the **AI Account** field opens **Tools > Options > Global > AI** directly.
+
+![Optimize Image with AI dialog, method "AI edits the image"](img/dlg-ai-image.jpg)
+
+### Why the AI Account field is grayed out
+
+The field is locked if no suitable account is set up. The dialog then shows a note.
+
+- The **Claude (subscription via Claude Code)** account cannot pass images and never appears here.
+- For **AI edits the image**, only **OpenAI** and **Google Gemini** accounts appear, because only these offer an image model.
+- For **AI suggests slider values**, Claude with an API key, DeepSeek, Ollama, and LiteLLM are also suitable, provided the selected model can see images.
+
+### AI edits the image
+
+1. Choose the **AI Account** and, under **Image model**, the provider's model (for OpenAI, for example, gpt-image-2, gpt-image-1.5, gpt-image-1-mini; for Gemini, gemini-2.5-flash-image or gemini-3-pro-image-preview). You can type in your own model names. For OpenAI, you also choose the quality **High**, **Medium**, or **Low**: higher is more accurate, takes longer, and costs more.
+2. Under **Target**, choose the look you want: **Natural and balanced**, **Vivid, strong colors**, **Warm**, **Cool**, **Bright and friendly**, **Atmospheric, darker**, or **For print**.
+3. Under **Improve**, check the tasks:
+   - **Remove color cast, white balance**
+   - **Exposure and contrast**
+   - **Natural, vivid colors**
+   - **Enhance the sky**
+   - **Sharpen, bring out details**
+   - **Remove noise**
+   - **Smooth skin (portrait)**
+   - **Restore old photo**
+   - **Colorize black-and-white photo**
+4. Under **Request**, you can also describe in your own words what should change, for example "sky a bit bluer, faces brighter".
+5. Under **Apply**, choose how the result gets into the image (see below).
+6. Click **Let AI Edit** (Enter in the **Request** field does the same). The response usually takes half a minute to two minutes.
+
+#### Apply: color and light or AI image
+
+- **Apply color and light to the original**: The original keeps its full resolution, color depth, and sharpness. The AI's colors, white balance, exposure, and large-area corrections are transferred. This is the default.
+- **Use AI Image**: The AI's image replaces the original. It has at most 1536 pixels and is upscaled to the original size; details may change.
+
+The tasks sharpen, remove noise, smooth skin, restore, and colorize change image content. They cannot be transferred as color and light: if you check one of them, TANGENTA automatically sets **Apply** to **Use AI Image**.
+
+> **Tip:** If the AI has shifted or redrawn the image, the dialog reports it. With "color and light", mainly the overall color and brightness are then transferred.
+
+#### Variants, amount, and fine-tuning
+
+Each further click on **Another Variant** sends a new request and creates another variant. Under **Variant**, you compare all results.
+
+| Slider | Effect |
+|---|---|
+| **Amount (%)** | 0 % = original, 100 % = the AI's result, up to 150 % amplified |
+| **Local (%)** | only with "color and light": how finely the AI's large-area corrections (sky, brightened areas) are transferred; 0 = a single color mapping for the whole image |
+| Temperature, Tint, Saturation, Brightness, Contrast, Highlights, Shadows, Midtones | fine-tuning as in the [Image Adjustment Editor](#dlg-image-adjust) |
+| **Stretch tonal range first (like Auto Adjust)** | automatic tonal correction before the sliders |
+
+**OK** applies the selected variant with all sliders to the image.
+
+### AI suggests slider values
+
+1. Choose the **AI Account**, **Target**, and, under **The AI may change**, the permitted areas: **Color cast (temperature, tint)**, **Exposure and contrast**, **Saturation**.
+2. Enter a **Request** if needed.
+3. Click **Ask AI**. The AI sets the sliders; a comment from the AI appears below the button.
+4. Adjust the sliders if needed or click **Ask AI Again**. **OK** applies the values.
+
+### Costs
+
+Billing is by usage with the provider, not by TANGENTA. For image editing, TANGENTA sends the image at a maximum of 1536 pixels; for slider suggestions, a reduced copy.
+
+## Cutout Assistant {#dlg-cutout-assistant}
+
+**Bitmaps > Cutout Assistant …** removes the background of a photo. Try AI first: **Cut out with AI** finds the subject and marks it. If that is not quite right, touch it up by hand or mark everything by hand: you paint a band over the edge, fill the inside, and TANGENTA calculates the opacity of each pixel in the band. Fine hair is preserved, and color fringes from the old background can be removed.
+
+![Cutout Assistant with a green band around a person with hair](img/dlg-cutout-assistant.jpg)
+
+### Cut out with AI {#dlg-cutout}
+
+At the top of the assistant, choose the **Method** and click **Cut out with AI**:
+
+- **Local, pixel-accurate (offline)**: A cutout model finds the subject on your computer. No image leaves the computer.
+- **OpenAI (outline from the cloud)**: Sends the image to OpenAI (gpt-image-1.5). Only the outline is used; the colors remain those of the original. This requires an OpenAI account with an API key; OpenAI bills the costs.
+
+The AI lays the green band over the edge and fills the subject; the preview appears right away. Check the edges against different backgrounds and zoomed in. Where something is missing or too much remains, touch it up with the tools below (see the steps). `Ctrl+Z` removes the AI marking again.
+
+The first time you cut out locally, TANGENTA asks whether it should download the **BiRefNet** model (about 224 MB, MIT license) once. The file is verified and saved in the program data folder under `models`. After that, cutting out works without the internet.
+
+> **Note:** Local cutout requires ONNX Runtime. It is included in the packages for Windows, Linux, and Macs with Apple silicon; on Macs with an Intel processor, you install it yourself (see [Frequently asked questions](16-fragen.md)). Cutting out by hand works without it.
+
+### Procedure by hand
+
+1. **Marker**: Draw a closed line over the edge of the object, half on the object, half on the background. For hair and fur, paint wider so that all fine strands lie within the green band. The image border closes the line.
+2. **Fill**: Click inside the marking (not on the band) to fill the object. If almost the entire image is filled afterward, the marking has a gap: undo the step, close the gap with the marker, and fill again.
+3. Click **Preview**. TANGENTA calculates the edges; a progress bar shows the status. Once the preview has been calculated, it is recalculated automatically after every change.
+4. Check the result on different backgrounds and touch it up with the detail brushes.
+5. Choose the **Result** and click **OK**.
+
+### Tools
+
+| Tool | Effect |
+|---|---|
+| **Marker** | paints the green band over the edge |
+| **Eraser** | removes marking, fill, and detail brush strokes |
+| **Fill** | fills the inside of the marking |
+| **Keep detail** | Paint over parts of the object that are missing in the preview. |
+| **Remove detail** | Paint over remnants of the background that remain in the preview. |
+| **Hand** | pans the image; also with the `Space` bar held down or the middle mouse button |
+
+Under **Tool Options**, you set the **Nib size** in pixels; the `[` and `]` keys decrease and increase it. The mouse wheel zooms; the buttons above the image zoom in, zoom out, and show the image at **Actual Size (1:1)** or as the **Whole Image**. The **Tips** area explains the currently selected tool.
+
+### Preview
+
+- **Show marking**, **Show fill**: show or hide the band and the fill.
+- **Show original image**: show the unchanged image.
+- **Background**: **Checkerboard**, **White**, **Black**, **Gray**, or **Green**. Check the edges on light and dark backgrounds: this reveals fringes and remnants.
+
+### Edges
+
+| Setting | Effect |
+|---|---|
+| **Remove color fringe** | Semi-transparent edges (hair) take on the color of the object instead of that of the old background. |
+| **Shift edge** | shift the edge inward (−) or outward (+), in pixels; against light or dark fringes |
+| **Soft Edge** | makes the edge softer |
+| **Edge hardness** | makes semi-transparent transitions harder |
+
+### Result
+
+- **Cutout**: The image is replaced by the cut-out subject.
+- **Cutout and original image**: The subject is placed as a copy in the same position above the unchanged original.
+
+### Undo
+
+In the assistant, `Ctrl+Z` undoes the last step and `Ctrl+Y` redoes it (also via the buttons below the image). **Reset** deletes all markings. After **OK**, the entire cutout is a single undo step in the document.

@@ -4,9 +4,16 @@
 #include "ImageAdjust.h"
 #include "ImageDialogs.h"
 
+#include <QDialog>
+#include <QElapsedTimer>
 #include <QPointer>
 
+#include <functional>
+
 class QCheckBox;
+class QPlainTextEdit;
+class QProgressBar;
+class QTimer;
 class QComboBox;
 class QLabel;
 class QLineEdit;
@@ -28,9 +35,7 @@ namespace vek {
 //   schlägt Werte für den Bildanpassungseditor vor. TANGENTA rechnet selbst auf dem Original.
 // Die Regler dienen in beiden Verfahren der Feinabstimmung.
 //
-// Freistellen: lokal mit einem Segmentierungsmodell (matting, Standard: pixelgenau auf dem
-// Original, offline) oder über OpenAI (gpt-image-1.5, Hintergrund transparent; die KI zeichnet das
-// Motiv dabei neu, deshalb nur als ausdrückliche Wahl).
+// Freistellen steht seit 27.11. im Freistellungs-Assistenten («Mit KI freistellen», SubjectFinder).
 namespace aiopt {
 
 enum class Goal { Natural, Vivid, Warm, Cool, Bright, Moody, Print };
@@ -79,7 +84,7 @@ struct TaskInfo {
     const char* prompt;
     bool changesContent; // nur mit dem KI-Bild selbst übertragbar
 };
-const QList<TaskInfo>& tasks();
+QList<TaskInfo> tasks();
 bool changesContent(int tasks);
 
 struct EditSettings {
@@ -101,8 +106,82 @@ QString geminiEndpoint(const QString& baseUrl, const QString& model);
 QSize cloudSize(const QSize& image);
 QImage padForCloud(const QImage& image, QRect* content);
 QImage unpadFromCloud(const QImage& result, const QRect& content, const QSize& original);
+// Server-Sent Events: fertige Ereignisse («data: {…}» bis Leerzeile) aus dem Puffer nehmen und als JSON liefern;
+// ein angefangenes Ereignis bleibt im Puffer
+QList<QJsonObject> takeSseEvents(QByteArray& buffer);
+// Grobe Schätzung der Text-Tokens (rund 4 Zeichen je Token)
+int estimateTokens(const QString& text);
 
 } // namespace aiopt
+
+// Fortschrittsfenster, solange die KI arbeitet (ROKA 27.11.): laufender Balken (beim Hochladen mit Prozent),
+// verstrichene Zeit, die Ausgaben der KI und die verbrauchten Tokens; «Abbrechen» bricht die Anfrage ab.
+// Bei Erfolg schliesst es sich, bei einem Fehler bleibt es mit der Meldung offen.
+// Gestaltung (ROKA 28.11.): Kopf mit Titel und Anbieter, drei Schritte (Senden, KI arbeitet, Übernehmen),
+// breiter Balken mit Prozent (während die KI arbeitet geschätzt, mit Zwischenbildern genauer), Vorschau des
+// entstehenden Bildes, Tokens (vorher geschätzt, nachher wie gemeldet).
+class AiStepIndicator;
+
+class AiProgressWindow : public QDialog {
+    Q_OBJECT
+
+public:
+    AiProgressWindow(const QString& title, QWidget* parent);
+    void log(const QString& line);
+    // Text der KI, Stück für Stück (gestreamt)
+    void appendText(const QString& piece);
+    void setUpload(qint64 sent, qint64 total);
+    void setWaiting(const QString& what);
+    // Schritt mit bekanntem Fortschritt (z.B. TANGENTA rechnet nach der KI weiter): Balken mit Prozent
+    void setStep(const QString& what, int percent);
+    void setTokens(int in, int out);
+    // Vor der Antwort: geschätzte Text-Tokens des Auftrags; die Bild-Tokens meldet der Anbieter erst am Schluss
+    void setTokenEstimate(int textTokens, const QString& provider);
+    // Zwischenbild der KI (OpenAI liefert es schrittweise): Vorschau und genauerer Fortschritt
+    void setPartialImage(const QImage& image, int index, int total);
+    // Typische Dauer der KI-Arbeit in Sekunden (für den geschätzten Fortschritt)
+    void setExpectedSeconds(int seconds);
+    // Unterzeile im Kopf (Anbieter, Modell)
+    void setDetail(const QString& detail);
+    // Namen der drei Schritte (Vorgabe: Senden, KI arbeitet, Übernehmen)
+    void setStageNames(const QStringList& names);
+    int stage() const { return m_stage; }
+    int percent() const;
+    QString tokensText() const;
+    void finish(bool ok, const QString& message = {});
+    std::function<void()> onCancel;
+    QString logText() const;
+
+private:
+    void setStage(int stage);
+    void updateBar();
+
+    QLabel* m_title = nullptr;
+    QLabel* m_detail = nullptr;
+    AiStepIndicator* m_steps = nullptr;
+    QLabel* m_what = nullptr;
+    QProgressBar* m_bar = nullptr;
+    QLabel* m_percent = nullptr;
+    QLabel* m_time = nullptr;
+    QLabel* m_preview = nullptr;
+    QPlainTextEdit* m_log = nullptr;
+    QLabel* m_tokens = nullptr;
+    QPushButton* m_button = nullptr;
+    QTimer* m_clock = nullptr;
+    QElapsedTimer m_elapsed;
+    QElapsedTimer m_stageClock;
+    int m_stage = 0;
+    double m_upload = 0.0;   // Anteil hochgeladen
+    double m_partial = 0.0;  // Anteil aus Zwischenbildern
+    int m_stepPercent = 0;   // Schritt 3 (TANGENTA rechnet)
+    int m_expected = 60;
+    bool m_estimated = false; // Prozent geschätzt (Zeit), nicht gemessen
+    int m_in = -1, m_out = -1;
+    int m_estimate = -1;
+    QString m_provider;
+    bool m_finished = false;
+    bool m_midLine = false;
+};
 
 class AiImageDialog : public ImagePreviewDialog {
     Q_OBJECT
@@ -111,8 +190,7 @@ public:
     enum class Method { Edit, Values };
     enum class Apply { Transfer, Replace };
 
-    // cutout: Freistellen gleich eingeschaltet (Bitmaps > Bild freistellen)
-    explicit AiImageDialog(const QImage& image, QWidget* parent = nullptr, bool cutout = false);
+    explicit AiImageDialog(const QImage& image, QWidget* parent = nullptr);
     ~AiImageDialog() override;
 
     Method method() const;
@@ -132,17 +210,10 @@ public:
     // KI fragen (Knopf); läuft im Hintergrund, Ergebnis landet in den Reglern
     void ask();
     bool asking() const;
-    // Freistellen
-    enum class CutoutMethod { Local, Cloud };
-    void setCutout(bool on);
-    bool cutout() const;
-    CutoutMethod cutoutMethod() const;
-    // Für Tests: fertige Maske bzw. Cloud-Ergebnis setzen
-    void setCutoutMask(const QImage& mask);
-    void setCloudCutout(const QImage& rgba);
-    bool cutoutWorking() const { return m_cutoutBusy; }
     // Zugänge neu einlesen (nach Optionen > Global > KI)
     void reloadAccounts();
+    // Fortschrittsfenster der laufenden Anfrage (sonst nullptr)
+    AiProgressWindow* progressWindow() const { return m_progress; }
 
 signals:
     // Knopf „Einrichten …“: Hauptfenster öffnet Optionen > Global > KI
@@ -153,16 +224,11 @@ protected:
 
 private:
     void setBusy(bool busy, const QString& status = {});
-    void startCutout();
-    void runLocalCutout();
-    void downloadModel();
-    void runCloudCutout();
-    void cutoutStatus(const QString& text);
     void saveSettings() const;
     void updateMode();
     void fillImageModels();
     const ai::Account* selectedAccount() const;
-    void requestOpenAiEdit(const ai::Account& account, const QString& prompt);
+    void requestOpenAiEdit(const ai::Account& account, const QString& prompt, bool retry = false);
     void requestGeminiEdit(const ai::Account& account, const QString& prompt);
     void editFailed(const QString& message);
     QImage editedBase(const QImage& image) const;
@@ -178,6 +244,9 @@ private:
     QSlider* m_local = nullptr;
     QList<QImage> m_edits;
     QPointer<QNetworkReply> m_editReply;
+    QPointer<AiProgressWindow> m_progress;
+    AiProgressWindow* openProgress(const QString& title);
+    void watchReply(QNetworkReply* reply);
     mutable QList<std::pair<QString, QImage>> m_baseCache;
     QFormLayout* m_form = nullptr;
     QFormLayout* m_values = nullptr;
@@ -194,14 +263,8 @@ private:
     QList<QSlider*> m_sliders;
     QPointer<ai::Provider> m_provider;
 
-    QCheckBox* m_cutout = nullptr;
-    QComboBox* m_cutoutMethod = nullptr;
-    QSlider* m_hardness = nullptr;
-    QLabel* m_cutoutStatus = nullptr;
-    QImage m_mask;        // lokal: Maske in Originalgrösse
-    QImage m_cloudCutout; // Cloud: freigestelltes Bild in Originalgrösse
-    bool m_cutoutBusy = false;
     QNetworkAccessManager* m_net = nullptr;
+    bool m_openAiNoStream = false; // der Anbieter kann keine Zwischenbilder (dann wie früher am Stück)
 };
 
 } // namespace vek

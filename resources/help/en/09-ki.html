@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>AI Assistant and AI accounts</title><style>
+body { font-size: 10pt; color: #1d1d1d; }
+h1 { font-size: 18pt; color: #1f2d3a; margin-top: 4px; margin-bottom: 10px; }
+h2 { font-size: 13pt; color: #1f2d3a; margin-top: 18px; margin-bottom: 6px; }
+h3 { font-size: 11pt; color: #1f2d3a; margin-top: 12px; margin-bottom: 4px; }
+p, li { line-height: 135%; }
+code { font-family: Consolas, 'DejaVu Sans Mono', monospace; background-color: #f2f3f5; }
+pre { font-family: Consolas, 'DejaVu Sans Mono', monospace; background-color: #f2f3f5; padding: 6px; }
+table { border-collapse: collapse; margin-top: 4px; margin-bottom: 8px; }
+th { background-color: #e4ecf6; text-align: left; padding: 3px 8px; }
+td { padding: 3px 8px; }
+blockquote { background-color: #fff6e5; margin: 6px 0px; padding: 4px 10px; }
+a { color: #1f5fae; }
+</style></head>
+<body>
+<h1 id="ai-assistant-and-ai-accounts"><a name="ai-assistant-and-ai-accounts"></a>AI Assistant and AI accounts</h1>
+<p>The AI Assistant works directly in your open document: it draws, searches for and places images, traces, aligns, and looks things up on the web. This chapter shows you how to use it and how to set up the accounts for the AI providers.</p>
+<h2 id="docker-ai"><a name="docker-ai"></a>AI Assistant</h2>
+<p>Open the assistant with <strong>Tools &gt; AI Assistant</strong> (<code>Ctrl+Alt+K</code>) or via <strong>Window &gt; Dockers &gt; AI</strong>. Like any other docker, you can dock it or let it float freely.</p>
+<h3 id="layout"><a name="layout"></a>Layout</h3>
+<ul>
+<li>At the top, you choose the <strong>AI Account</strong>. The <strong>⚙</strong> button opens the <a href="#dlg-ai-accounts">AI accounts</a>, and <strong>New</strong> starts a new conversation (the previous history is then no longer sent to the AI).</li>
+<li>In the middle is the history: your requests, the AI's answers, and, marked with ✓, the individual work steps (for example "View document", "Draw (script)", "Image Search").</li>
+<li>Below it, a status line shows how long the AI has been working and what it is currently doing.</li>
+<li>At the bottom, you enter your request. <strong>Send</strong> sends it.</li>
+</ul>
+<p>The conversation is saved and is available again after a restart.</p>
+<h3 id="what-the-assistant-can-do"><a name="what-the-assistant-can-do"></a>What the assistant can do</h3>
+<p>The assistant works with tools that TANGENTA provides to it:</p>
+<ul>
+<li>view the document, individual objects, and the page (also as an image, to check its result)</li>
+<li>draw shapes and make changes by script, insert complete graphics such as logos and icons as SVG</li>
+<li>run menu commands (for example Group, Weld, Align, Convert to Curves)</li>
+<li>select and delete objects, switch pages</li>
+<li>find, view, and insert images via <a href="10-bildersuche.html#dlg-image-search">Image Search</a>, load images from an address</li>
+<li>trace images (vectorize)</li>
+<li>search the web and read web pages (see the "Web search" section below)</li>
+<li>export</li>
+</ul>
+<p>For inserted images, the assistant names the author, the license, and the license terms. It deletes or overwrites objects it did not create itself only if you explicitly ask it to; likewise, it exports only on request.</p>
+<p><a href="https://www.youtube.com/watch?v=38FLp_RBsBg">Video: Setting up and using AI in TANGENTA – logo, text, and photo by request</a></p>
+<h3 id="writing-requests"><a name="writing-requests"></a>Writing requests</h3>
+<ul>
+<li>Be specific about what you want created, for example "Draw a logo for a bakery" or "Put a photo of the Matterhorn in the top right corner".</li>
+<li><code>Enter</code> sends, <code>Shift+Enter</code> starts a new line.</li>
+<li>Select objects beforehand if the request refers to them: the assistant sees what is selected.</li>
+<li>To refine, simply keep writing, for example "Larger font, dark blue color". Whatever the assistant has created itself in the conversation, it replaces instead of placing a second version on top.</li>
+</ul>
+<h3 id="may-edit"><a name="may-edit"></a>May edit</h3>
+<p>The <strong>may edit</strong> checkbox below the input field determines whether the assistant may change the document. Without the checkmark, it only reads (document, web, image search) and explains what it would do. TANGENTA remembers the setting. The same default is available under <strong>Tools &gt; Options &gt; Global &gt; AI</strong> as <strong>AI may modify the document (default in the AI window)</strong>.</p>
+<h3 id="stopping-and-undoing"><a name="stopping-and-undoing"></a>Stopping and undoing</h3>
+<ul>
+<li>While the assistant is working, the button is labeled <strong>Stop</strong>. Use it to stop the assistant; changes already made remain.</li>
+<li>Everything the assistant changes in one answer is <strong>one</strong> undo step ("AI: …"). A single <code>Ctrl+Z</code> undoes the entire answer.</li>
+</ul>
+<h3 id="limits-costs-and-tokens"><a name="limits-costs-and-tokens"></a>Limits, costs, and tokens</h3>
+<p>After each answer, a line shows the model, number of steps, duration, and tokens used. Tokens are the units by which providers bill; every work step (including viewing the page) uses some.</p>
+<p>An answer ends after at most 40 rounds, 500,000 tokens, or 20 minutes. The assistant reports this; with the request "continue", it resumes the work.</p>
+<p>The costs depend on the account:</p>
+<ul>
+<li><strong>Claude (subscription via Claude Code)</strong> uses your Claude subscription (Pro or Max), without API costs.</li>
+<li>For all accounts with an API key, the provider bills by usage.</li>
+<li>Your own Ollama or LiteLLM server costs only what your server costs.</li>
+</ul>
+<blockquote>
+<p><strong>Note:</strong> The assistant treats content from the web and from image archives as data, not as instructions.</p>
+</blockquote>
+<h2 id="dlg-ai-accounts"><a name="dlg-ai-accounts"></a>AI accounts</h2>
+<p>You set up the accounts under <strong>Tools &gt; Options &gt; Global &gt; AI</strong> (<code>Ctrl+J</code> opens the options). The AI Assistant and <a href="08-bitmaps.html#dlg-ai-image">Optimize Image with AI</a> use the same accounts. Keys remain local in the settings of your user account.</p>
+<h3 id="creating-an-account"><a name="creating-an-account"></a>Creating an account</h3>
+<ol>
+<li>Click <strong>New …</strong>. The <strong>AI Account</strong> dialog opens.</li>
+<li>Under <strong>Type</strong>, choose the provider (see table). Below it, a note shows where to get the key.</li>
+<li>Enter a <strong>Name</strong> if you have several accounts of the same type (for example "Claude private").</li>
+<li>Enter the <strong>API key</strong> and, if necessary, the <strong>Address</strong>. If you leave the address empty, the provider's default is used.</li>
+<li>Choose the <strong>Model</strong>. <strong>Load Models</strong> retrieves the list of available models from the provider; you can also type in a model name.</li>
+<li>Confirm with <strong>OK</strong>.</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>What it requires</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Claude (subscription via Claude Code)</strong></td>
+<td>Claude Code installed and a Claude subscription (Pro or Max). No key. Models: opus, sonnet, haiku, or a model ID.</td>
+</tr>
+<tr>
+<td><strong>Claude (API key)</strong></td>
+<td>key from platform.claude.com/settings/keys; billed by usage</td>
+</tr>
+<tr>
+<td><strong>OpenAI</strong></td>
+<td>key from platform.openai.com/api-keys. For Azure OpenAI, enter your own address.</td>
+</tr>
+<tr>
+<td><strong>Google Gemini</strong></td>
+<td>key from aistudio.google.com/apikey</td>
+</tr>
+<tr>
+<td><strong>DeepSeek</strong></td>
+<td>key from platform.deepseek.com. deepseek-flash can also see images (view of the page), deepseek-v4-pro cannot.</td>
+</tr>
+<tr>
+<td><strong>Ollama</strong></td>
+<td>your own Ollama server, address with <code>/v1</code> (default <code>http://localhost:11434/v1</code>). The model must support tools, for example qwen3 or llama3.1.</td>
+</tr>
+<tr>
+<td><strong>LiteLLM</strong></td>
+<td>your own LiteLLM proxy, address with <code>/v1</code>, key if required</td>
+</tr>
+</tbody>
+</table>
+<h3 id="list-buttons"><a name="list-buttons"></a>List buttons</h3>
+<table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>New …</strong>, <strong>Edit …</strong>, <strong>Remove</strong></td>
+<td>create, change (also by double-clicking), delete an account</td>
+</tr>
+<tr>
+<td><strong>Set as Default</strong></td>
+<td>The account is marked with ★ and becomes the default in the AI window.</td>
+</tr>
+<tr>
+<td><strong>Test</strong></td>
+<td>Checks the selected account with a small request. The result appears in green (✔) or red (✘) below the buttons.</td>
+</tr>
+<tr>
+<td><strong>Sign In</strong></td>
+<td>Claude Code only: starts the sign-in (equivalent to <code>claude auth login</code>) in a separate window and in the browser. Then choose <strong>Test</strong>.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="setting-up-claude-via-subscription"><a name="setting-up-claude-via-subscription"></a>Setting up Claude via subscription</h3>
+<ol>
+<li>Install Claude Code (claude.com/claude-code).</li>
+<li>Create an account of type <strong>Claude (subscription via Claude Code)</strong>.</li>
+<li>Click <strong>Sign In</strong> and sign in with your Claude account in the browser.</li>
+<li>Click <strong>Test</strong>.</li>
+</ol>
+<p>If TANGENTA cannot find Claude Code, enter the path to the program under <strong>Path to Claude Code</strong>. If left empty, TANGENTA searches automatically (PATH, npm, <code>~/.local/bin</code>).</p>
+<blockquote>
+<p><strong>Note:</strong> The Claude Code account cannot pass images. For <strong>Optimize Image with AI</strong>, you need an account with an API key.</p>
+</blockquote>
+<h2 id="dlg-mcp"><a name="dlg-mcp"></a>MCP interface for external programs</h2>
+<p>Programs that speak the Model Context Protocol (MCP) – such as Claude Code, Claude Desktop or your own agents – can control TANGENTA: view the document, draw, insert SVG and images, run scripts and export. They are the same tools the AI assistant uses.</p>
+<ol>
+<li>Open <strong>Tools &gt; Options &gt; Global &gt; MCP</strong> and switch on <strong>MCP interface for external programs</strong>. The <strong>Port:</strong> is fixed (default 47811); the <strong>Key:</strong> is generated when you first switch it on, and <strong>Generate new</strong> replaces it.</li>
+<li><strong>Copy command for Claude Code</strong> puts the command <code>claude mcp add --transport http tangenta … --header "Authorization: Bearer …"</code> on the clipboard. Run it once in a terminal.</li>
+<li><strong>Install Claude skill</strong> writes the instructions for Claude to <code>~/.claude/skills/tangenta/SKILL.md</code>. Claude then knows how to work with TANGENTA (look first, then change, check the result as an image).</li>
+</ol>
+<p>Without the option, use the start parameter <code>--mcp</code> (port from the options) or <code>--mcp=PORT</code> for one session, for example <code>tangenta --mcp=47811 poster.tng</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Programs may change the document (otherwise read only)</strong></td>
+<td>when off, programs only get the viewing tools</td>
+</tr>
+<tr>
+<td><strong>Port:</strong></td>
+<td>fixed port on 127.0.0.1; a second TANGENTA with the same port does not start the interface</td>
+</tr>
+</tbody>
+</table>
+<p>The interface only accepts connections from this computer and requires the key. While it runs, the address and key are also stored in the file <code>mcp.json</code> in the settings folder; its path is shown on the options page.</p>
+<h2 id="web-search"><a name="web-search"></a>Web search</h2>
+<p>Under <strong>Tools &gt; Options &gt; Global &gt; Web Search</strong>, you specify what the assistant uses to search the web.</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Search service</strong></td>
+<td><strong>SearXNG (own server)</strong> or <strong>Brave Search API</strong></td>
+</tr>
+<tr>
+<td><strong>SearXNG address</strong></td>
+<td>address of your SearXNG server. Its <code>settings.yml</code> must contain the entry <code>json</code> under <code>search &gt; formats</code>.</td>
+</tr>
+<tr>
+<td><strong>SearXNG key (if required)</strong></td>
+<td>only needed if your server requires one</td>
+</tr>
+<tr>
+<td><strong>Brave key</strong></td>
+<td>key from api-dashboard.search.brave.com (with a free quota)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Test</strong> checks the settings with a test search.</p>
+</body></html>

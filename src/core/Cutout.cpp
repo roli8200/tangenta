@@ -246,9 +246,9 @@ bool solve(const RgbD& I, const std::vector<uchar>& tri, const PlaneD* prior, co
         diag[size_t(u)] = row[12] + lam;
     }
 
-    // Je Schritt nur wenig Arbeit: viele kurze Parallelabschnitte kosten mehr als sie bringen, besonders
-    // wenn der Rechner ausgelastet ist (Threads warten aufeinander). Erst bei grossen Bändern parallel.
-    const bool parallel = U > 300'000;
+    // Je Schritt nur wenig Arbeit: viele kurze Parallelabschnitte kosten bei kleinen Bändern mehr als sie bringen.
+    // Ab s.parallelFrom unbekannten Pixeln lohnt es sich (gemessen, tst_core cutoutSolveUsesAllCores).
+    const bool parallel = U > s.parallelFrom;
     auto apply = [&](const std::vector<double>& v, std::vector<double>& out) {
 #pragma omp parallel for schedule(static) if (parallel)
         for (int u = 0; u < U; ++u) {

@@ -1,0 +1,13 @@
+{
+ "id": "polyhaven:clay_roof_tiles_02",
+ "names": {
+  "de": "Dachziegel",
+  "en": "Clay Roof Tiles 02"
+ },
+ "category": "wall",
+ "source": "Poly Haven",
+ "license": "CC0",
+ "url": "https://polyhaven.com/a/clay_roof_tiles_02",
+ "size_mm": 2500,
+ "kind": "material"
+}

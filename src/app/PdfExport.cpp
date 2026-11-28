@@ -1,4 +1,5 @@
 #include "PdfExport.h"
+#include "Busy.h"
 
 #include "Canvas.h"
 #include "Document.h"
@@ -94,6 +95,7 @@ void forEachObject(const Document& doc, const OutPage& page, const std::function
                 walk(*d);
             }
     };
+    const TextObject::FieldScope fields(page.page + 1, doc.pageCount());
     for (const Page* p : {&doc.masterPage(), &doc.page(page.page)})
         for (int l = 0; l < p->childCount(); ++l) {
             const auto* layer = node_cast<Layer>(p->child(l));
@@ -294,7 +296,7 @@ QList<Issue> preflight(const Canvas& canvas, const PdfSettings& s)
         const QRectF pageRect(QPointF(0, 0), doc.page(page.page).size());
         forEachObject(doc, page, [&](const DrawObject& o) {
             if (const auto* img = node_cast<ImageObject>(&o)) {
-                const QSizeF pixels = imagepool::image(img->key()).size();
+                const QSizeF pixels = imagepool::size(img->key());
                 const QRectF mm = o.transform().mapRect(QRectF(QPointF(0, 0), img->size()));
                 if (mm.width() > 0 && pixels.width() > 0) {
                     const double dpi = pixels.width() / (mm.width() / 25.4);
@@ -401,6 +403,7 @@ bool exportPdf(const Canvas& canvas, const QString& path, const PdfSettings& s, 
         const double pxPerMm = writer.resolution() / 25.4;
         const QString base = QFileInfo(path).fileName();
         for (int i = 0; i < pages.size(); ++i) {
+            busy::step(i, int(pages.size()));
             const OutPage& op = pages[i];
             if (i > 0) {
                 writer.setPageLayout(layoutFor(op.trim));

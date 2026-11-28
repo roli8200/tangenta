@@ -31,6 +31,9 @@ public:
     QImage image() const;
     // 8 Bit fürs Zeichnen am Bildschirm
     QImage displayImage() const;
+    // Nur so gross wie am Ausgabegerät nötig (Gerätepixel), siehe imagepool::displayImage
+    QImage displayImage(const QSize& needed) const;
+    QSize pixelSize() const;
     QSizeF size() const { return m_size; }
     void setSize(const QSizeF& size) { m_size = size; }
 

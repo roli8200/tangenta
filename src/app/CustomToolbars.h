@@ -34,6 +34,16 @@ public:
     // Schaltfläche an Position index (Tests, Video)
     QWidget* itemWidget(int index) const;
 
+    // Eingebaute Leiste (z.B. Standard): anpassbar wie eine eigene, aber nicht umbenennbar oder
+    // löschbar; «Zurücksetzen» stellt den Auslieferungszustand wieder her. Elemente mit eigenem
+    // Widget (Zoomfeld, «Ausrichten an») tragen einen Objektnamen «@…» und bleiben in dieser Leiste.
+    bool builtin() const { return m_builtin; }
+    void captureDefaults();
+    void resetToDefaults();
+    bool isDefault() const;
+    // Widget-Element mit Objektnamen name aus dem Auslieferungszustand
+    QAction* defaultWidgetItem(const QString& name) const;
+
 protected:
     void actionEvent(QActionEvent* event) override;
     bool eventFilter(QObject* watched, QEvent* event) override;
@@ -48,8 +58,11 @@ private:
     bool editing() const;
     void startDrag(int index);
     void updateMinimumSize();
+    friend class CustomToolbars;
     CustomToolbars& m_owner;
     QString m_id;
+    bool m_builtin = false;
+    QList<QPointer<QAction>> m_defaults; // nullptr = Trennlinie
     int m_dropIndex = -1;
     QPoint m_pressPos;
     QPointer<QWidget> m_pressed;
@@ -69,6 +82,11 @@ public:
 
     QMainWindow* window() const { return m_window; }
     QList<CustomToolBar*> bars() const { return m_bars; }
+    // Eingebaute Leisten (Standard) und alle zusammen
+    QList<CustomToolBar*> builtinBars() const { return m_builtins; }
+    QList<CustomToolBar*> allBars() const { return m_builtins + m_bars; }
+    // Eingebaute Leiste anlegen; der Aufrufer füllt sie, setzt sie ins Fenster und ruft danach captureDefaults()
+    CustomToolBar* createBuiltin(const QString& id, const QString& name);
     CustomToolBar* bar(const QString& id) const;
     // Neue, leere Leiste in einer eigenen Zeile oben
     CustomToolBar* create(const QString& name);
@@ -106,8 +124,12 @@ signals:
 private:
     QMainWindow* m_window;
     QList<CustomToolBar*> m_bars;
+    QList<CustomToolBar*> m_builtins;
+    // Entfernte Leisten bis zum Löschen (deleteLater): beim Beenden sofort abbauen, sie verweisen auf diese Verwaltung
+    QList<QPointer<CustomToolBar>> m_removed;
     bool m_customizing = false;
-    bool m_loading = false;
+    // bis load() gelaufen ist nichts speichern: sonst überschreibt der Aufbau des Fensters die Leisten
+    bool m_loading = true;
 };
 
 } // namespace vek

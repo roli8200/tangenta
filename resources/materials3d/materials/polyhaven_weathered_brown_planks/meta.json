@@ -1,0 +1,13 @@
+{
+ "id": "polyhaven:weathered_brown_planks",
+ "names": {
+  "de": "Bretter verwittert",
+  "en": "Weathered Brown Planks"
+ },
+ "category": "wood",
+ "source": "Poly Haven",
+ "license": "CC0",
+ "url": "https://polyhaven.com/a/weathered_brown_planks",
+ "size_mm": 1800,
+ "kind": "material"
+}

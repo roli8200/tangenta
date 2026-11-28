@@ -11,11 +11,13 @@
 #include "TextObject.h"
 #include "DimensionObject.h"
 #include "QrCodeObject.h"
+#include "BarcodeObject.h"
 #include "TableObject.h"
 #include "CloneObject.h"
 #include "SuperClipObject.h"
 #include "BlendObject.h"
 #include "ConnectorObject.h"
+#include "Object3D.h"
 
 #include <QHash>
 #include <QJsonArray>
@@ -47,6 +49,7 @@ QHash<QString, Factory>& registry()
         t.insert(QStringLiteral("text"), [] { return std::make_unique<TextObject>(); });
         t.insert(QStringLiteral("dimension"), [] { return std::make_unique<DimensionObject>(); });
         t.insert(QStringLiteral("qrcode"), [] { return std::make_unique<QrCodeObject>(); });
+        t.insert(QStringLiteral("barcode"), [] { return std::make_unique<BarcodeObject>(); });
         t.insert(QStringLiteral("table"), [] { return std::make_unique<TableObject>(); });
         t.insert(QStringLiteral("clone"), [] { return std::make_unique<CloneObject>(); });
         t.insert(QStringLiteral("superclip"), [] { return std::make_unique<SuperClipObject>(); });
@@ -55,6 +58,7 @@ QHash<QString, Factory>& registry()
         t.insert(QStringLiteral("blend"), [] { return std::make_unique<BlendObject>(); });
         t.insert(QStringLiteral("connector"), [] { return std::make_unique<ConnectorObject>(); });
         t.insert(QStringLiteral("image"), [] { return std::make_unique<ImageObject>(); });
+        t.insert(QStringLiteral("object3d"), [] { return std::make_unique<Object3D>(); });
         return t;
     }();
     return types;

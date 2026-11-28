@@ -59,6 +59,9 @@ jobs:
           chmod +x packaging/macos/package-macos.sh
           packaging/macos/package-macos.sh build "$QT_DIR"
           lipo -info build/TANGENTA.app/Contents/MacOS/TANGENTA
+          # ONNX Runtime für das lokale Freistellen: im Paket und ladbar (Runner hat einen Apple-Chip)
+          file build/TANGENTA.app/Contents/Frameworks/libonnxruntime.dylib
+          python3 -c "import ctypes; l = ctypes.CDLL('build/TANGENTA.app/Contents/Frameworks/libonnxruntime.dylib'); print('OrtGetApiBase', bool(l.OrtGetApiBase))"
 
       - name: Startprobe
         # Startet das fertige Paket und prüft, dass es nicht sofort abstürzt; das Paket enthält

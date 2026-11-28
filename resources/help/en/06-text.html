@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Text</title><style>
+body { font-size: 10pt; color: #1d1d1d; }
+h1 { font-size: 18pt; color: #1f2d3a; margin-top: 4px; margin-bottom: 10px; }
+h2 { font-size: 13pt; color: #1f2d3a; margin-top: 18px; margin-bottom: 6px; }
+h3 { font-size: 11pt; color: #1f2d3a; margin-top: 12px; margin-bottom: 4px; }
+p, li { line-height: 135%; }
+code { font-family: Consolas, 'DejaVu Sans Mono', monospace; background-color: #f2f3f5; }
+pre { font-family: Consolas, 'DejaVu Sans Mono', monospace; background-color: #f2f3f5; padding: 6px; }
+table { border-collapse: collapse; margin-top: 4px; margin-bottom: 8px; }
+th { background-color: #e4ecf6; text-align: left; padding: 3px 8px; }
+td { padding: 3px 8px; }
+blockquote { background-color: #fff6e5; margin: 6px 0px; padding: 4px 10px; }
+a { color: #1f5fae; }
+</style></head>
+<body>
+<h1 id="text"><a name="text"></a>Text</h1>
+<p>TANGENTA has two kinds of text: artistic text for titles, lettering, and short labels, and paragraph text for longer text in frames. This chapter shows you how to type text, format it, fit it to a path, flow it across several frames, align it to the baseline grid, and check its spelling.</p>
+<h2 id="typing-text"><a name="typing-text"></a>Typing text</h2>
+<p>Choose the <strong>Text</strong> tool (<code>F8</code>), see also <a href="03-werkzeuge.html#tool-text">Tools</a>.</p>
+<ul>
+<li><strong>Artistic text</strong>: Click on the drawing area and start typing. The baseline of the first line sits at the click point. Artistic text has no frame; you start each new line with <code>Enter</code>.</li>
+<li><strong>Paragraph text</strong>: Drag out a frame and type. The text wraps automatically at the edge of the frame.</li>
+</ul>
+<p>To edit existing text, click it with the Text tool. <code>Esc</code> ends editing. Text from which you have deleted all characters disappears when you end editing.</p>
+<p>While you type, these keys apply:</p>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Enter</code></td>
+<td>new paragraph</td>
+</tr>
+<tr>
+<td><code>Tab</code></td>
+<td>insert a tab</td>
+</tr>
+<tr>
+<td><code>Ctrl+Left arrow</code> / <code>Ctrl+Right arrow</code></td>
+<td>one word back / forward</td>
+</tr>
+<tr>
+<td><code>Home</code> / <code>End</code></td>
+<td>start of line / end of line</td>
+</tr>
+<tr>
+<td><code>Ctrl+Home</code> / <code>Ctrl+End</code></td>
+<td>start of text / end of text</td>
+</tr>
+<tr>
+<td><code>Ctrl+Backspace</code> / <code>Ctrl+Del</code></td>
+<td>delete word to the left / right</td>
+</tr>
+<tr>
+<td><code>Shift</code>+click or drag</td>
+<td>select text</td>
+</tr>
+<tr>
+<td><code>Ctrl+B</code> / <code>Ctrl+I</code> / <code>Ctrl+U</code></td>
+<td>bold / italic / underline</td>
+</tr>
+<tr>
+<td><code>Esc</code></td>
+<td>end editing</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>Tip:</strong> While you are typing, all keys belong to the text. Letter shortcuts such as <code>F</code> or <code>T</code> do not switch tools then.</p>
+</blockquote>
+<h2 id="formatting-characters-and-paragraphs"><a name="formatting-characters-and-paragraphs"></a>Formatting characters and paragraphs</h2>
+<p>With the Text tool and with text selected, the property bar shows:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Font</strong></td>
+<td>choose or search for a font (see below)</td>
+</tr>
+<tr>
+<td><strong>Font size</strong></td>
+<td>size in points</td>
+</tr>
+<tr>
+<td><strong>Bold</strong>, <strong>Italic</strong>, <strong>Underline</strong></td>
+<td>style of the selected characters</td>
+</tr>
+<tr>
+<td><strong>Align Left</strong>, <strong>Center</strong>, <strong>Align Right</strong>, <strong>Justify</strong></td>
+<td>alignment of the paragraphs</td>
+</tr>
+<tr>
+<td><strong>Use hyphenation</strong></td>
+<td>paragraph text only: hyphenates words at the end of a line</td>
+</tr>
+<tr>
+<td><strong>Snap to baseline grid</strong></td>
+<td>paragraph text only, see <a href="#baseline-grid">Baseline grid</a></td>
+</tr>
+</tbody>
+</table>
+<p>While you type, font, size, and style apply to the selected characters or to what you type next. If the text object is only selected (not being edited), the settings apply to the entire text.</p>
+<p>You choose the <strong>text color</strong> as for any object: left-click a palette color to fill the letters, right-click to give them an outline. For more, see <a href="05-fuellung-kontur.html">Fill and outline</a>.</p>
+<h3 id="searching-for-a-font"><a name="searching-for-a-font"></a>Searching for a font</h3>
+<p>In the <strong>Font</strong> field, type part of the name, e.g. <code>pop</code>. The list shows all fonts that contain this text anywhere in their name; upper and lower case do not matter. If several fonts match, the list of matches stays open and you pick one. If you type a complete name and press <code>Enter</code>, that font is selected. Recently used fonts appear at the top of the list.</p>
+<p>You set which fonts the list shows under <strong>Tools &gt; Options … &gt; Workspace &gt; Text &gt; Fonts</strong>.</p>
+<h3 id="tabs"><a name="tabs"></a>Tabs</h3>
+<p>When you edit paragraph text, the top ruler highlights the frame.</p>
+<ul>
+<li>Click in the ruler above the frame to set a tab.</li>
+<li>Drag a tab sideways to move it.</li>
+<li>Drag it down out of the ruler to remove it.</li>
+</ul>
+<p><code>Tab</code> moves the text to the next tab stop.</p>
+<h3 id="bullets-and-drop-caps"><a name="bullets-and-drop-caps"></a>Bullets and drop caps</h3>
+<p>In the <strong>Text</strong> menu, you turn two paragraph formats on and off:</p>
+<ul>
+<li><strong>Text &gt; Bullets</strong>: puts a bullet in front of the paragraph.</li>
+<li><strong>Text &gt; Drop Cap</strong>: enlarges the first letter of the paragraph across three lines.</li>
+</ul>
+<p>While you type, both commands apply to the paragraph containing the cursor or to all selected paragraphs; if a text object is only selected, they apply to the entire text.</p>
+<h3 id="breaking-apart-artistic-text-and-converting-it-to-curves"><a name="breaking-apart-artistic-text-and-converting-it-to-curves"></a>Breaking apart artistic text and converting it to curves</h3>
+<ul>
+<li><strong>Arrange &gt; Break Apart</strong> (<code>Ctrl+K</code>) splits artistic text: multi-line text into lines, one line into words, one word into individual characters. The parts remain text and stay in the same place.</li>
+<li><strong>Arrange &gt; Convert to Curves</strong> (<code>Ctrl+Q</code>) turns text into curves. After that, you can no longer edit the text, but you can reshape each letter with the Shape tool.</li>
+</ul>
+<h3 id="finding-and-replacing-text"><a name="finding-and-replacing-text"></a>Finding and replacing text</h3>
+<ul>
+<li><strong>Edit &gt; Select All &gt; Text</strong> selects all text objects.</li>
+<li><strong>Edit &gt; Find and Replace &gt; Replace Text …</strong> replaces a text in the entire document.</li>
+</ul>
+<p><a href="https://www.youtube.com/watch?v=2BEWZDCxU9A">Video: Designing a complete real estate flyer – photo frames, SuperClip, and typography</a></p>
+<h2 id="docker-text"><a name="docker-text"></a>Spacing, indents and columns</h2>
+<p>The <strong>Text properties</strong> docker (<strong>Window &gt; Dockers &gt; Text properties</strong>) sets spacing and columns. While you edit with the Text tool, it acts on the selected characters or the paragraphs containing the cursor; otherwise it acts on the whole selected texts.</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Character</strong> – <strong>Letter spacing:</strong></td>
+<td>space between letters in thousandths of the font size (‰ em); negative values move letters closer</td>
+</tr>
+<tr>
+<td><strong>Paragraph</strong> – <strong>Line spacing:</strong></td>
+<td>distance between lines in % of the normal line height</td>
+</tr>
+<tr>
+<td><strong>Space before:</strong> / <strong>Space after:</strong></td>
+<td>space before or after the paragraph in points (no space is added before the first paragraph of a frame)</td>
+</tr>
+<tr>
+<td><strong>Left indent:</strong> / <strong>Right indent:</strong></td>
+<td>distance of the paragraph from the frame edge in mm</td>
+</tr>
+<tr>
+<td><strong>First line:</strong></td>
+<td>additional indent of the first line; negative values give a hanging indent</td>
+</tr>
+<tr>
+<td><strong>Frame</strong> – <strong>Columns:</strong> / <strong>Column gap:</strong></td>
+<td>divides a paragraph text frame into columns of equal width; text flows from column to column and then into linked frames</td>
+</tr>
+</tbody>
+</table>
+<h3 id="text-wrap"><a name="text-wrap"></a>Text wrap</h3>
+<p>Paragraph text can flow around other objects. Select the object (image, shape, curve) and set the <strong>Text wrap</strong> area of the docker:</p>
+<ul>
+<li><strong>Wrap:</strong> <strong>None</strong>, <strong>Contour</strong> (the text follows the shape of the object) or <strong>Rectangle</strong> (the text avoids the surrounding rectangle).</li>
+<li><strong>Offset:</strong> space between the object and the text in mm.</li>
+</ul>
+<p>The wrap affects all paragraph text on the same page; objects on the master page affect all pages. When you move the object, the text reflows immediately. A line takes the first free space next to the object that is wide enough.</p>
+<h2 id="docker-styles"><a name="docker-styles"></a>Styles</h2>
+<p>Styles store formatting under a name. When you change a style, every object that uses it changes too. The <strong>Styles</strong> docker (<strong>Window &gt; Dockers &gt; Styles</strong>) manages four kinds:</p>
+<ul>
+<li><strong>Paragraph styles</strong>: font, alignment, spacing and indents of a paragraph.</li>
+<li><strong>Character styles</strong>: font, size, style, colour and letter spacing of individual characters. A character style takes precedence over the paragraph style.</li>
+<li><strong>Object styles</strong>: fill and outline of a shape.</li>
+<li><strong>Colour styles</strong>: a named colour for fill or outline.</li>
+</ul>
+<p>How to work with styles:</p>
+<ol>
+<li>Format an object or a text the way the style should look and select it.</li>
+<li>Choose the kind at the top and click <strong>New …</strong>. Enter a name. The style is created and applied to the selected object at once.</li>
+<li>Apply the style to other objects by double-clicking it in the list or with <strong>Apply</strong>. In the Text tool, this affects only the selected characters or paragraphs.</li>
+<li>To change a style, reformat an object that uses it, select it and click <strong>Redefine</strong>. All objects with this style follow.</li>
+</ol>
+<p>For colour styles, <strong>New …</strong> sets the colour in the colour dialog; <strong>As fill</strong> and <strong>As outline</strong> apply it, and <strong>Change colour …</strong> changes it for all objects. <strong>Rename …</strong> and <strong>Delete</strong> exist for all kinds; after deleting, objects keep their look but are no longer linked to the style. Styles are saved in the document, and every change can be undone.</p>
+<h2 id="linking-paragraph-text-frames"><a name="linking-paragraph-text-frames"></a>Linking paragraph text frames</h2>
+<p>If a text does not fit in its frame, let it flow into additional frames. Linked frames form a chain; the text runs from one frame into the next.</p>
+<p><strong>With the tab on the frame:</strong></p>
+<ol>
+<li>Edit the paragraph text with the Text tool.</li>
+<li>Click the tab at the bottom edge of the frame.</li>
+<li>Drag out a new frame – or click an existing paragraph text frame. Clicking an empty area creates a new frame the size of the current one.</li>
+</ol>
+<p><strong>With the menu:</strong></p>
+<ol>
+<li>Select the frames in the order you want (the first one first, more with <code>Shift</code>+click).</li>
+<li>Choose <strong>Text &gt; Paragraph Text Frames &gt; Link</strong>.</li>
+</ol>
+<p><strong>Text &gt; Paragraph Text Frames &gt; Unlink</strong> breaks the chain; each frame keeps the text it currently contains.</p>
+<p>Under <strong>Tools &gt; Options … &gt; Workspace &gt; Text &gt; Paragraph Text Frames</strong>, you turn <strong>Show text frame linking</strong> and <strong>Show text frames</strong> on or off.</p>
+<h2 id="text-on-a-path"><a name="text-on-a-path"></a>Text on a path</h2>
+<p>Text can follow a line or the outline of an object, such as a circle.</p>
+<ol>
+<li>Select the text and the path (<code>Shift</code>+click) and choose <strong>Text &gt; Fit Text to Path</strong>.</li>
+<li>Alternatively: Select only the text, choose <strong>Text &gt; Fit Text to Path</strong>, and then click the object whose outline the text should follow.</li>
+</ol>
+<p>When text on a path is selected, the property bar shows:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Distance from path</strong></td>
+<td>lifts the text off the path (in mm)</td>
+</tr>
+<tr>
+<td><strong>Offset along path</strong></td>
+<td>moves the start of the text along the path</td>
+</tr>
+<tr>
+<td><strong>Mirror Side (text on the other side)</strong></td>
+<td>puts the text on the other side of the path</td>
+</tr>
+<tr>
+<td><strong>Straighten Text</strong></td>
+<td>detaches the text from the path again</td>
+</tr>
+<tr>
+<td><strong>Convert to Curves (Ctrl+Q)</strong></td>
+<td>turns the text into curves</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Text &gt; Straighten Text</strong> also detaches the text from the path.</p>
+<h2 id="dlg-spell"><a name="dlg-spell"></a>Checking spelling</h2>
+<h3 id="while-typing"><a name="while-typing"></a>While typing</h3>
+<p>If automatic checking is on, TANGENTA underlines unknown words in red. The word directly before the cursor is checked only once you continue typing.</p>
+<p>Right-click a word underlined in red:</p>
+<ul>
+<li>A suggestion (bold) replaces the word.</li>
+<li><strong>Ignore All</strong> skips the word in the entire document.</li>
+<li><strong>Add to Dictionary</strong> adds the word to your own dictionary.</li>
+</ul>
+<h3 id="checking-the-entire-document"><a name="checking-the-entire-document"></a>Checking the entire document</h3>
+<p><strong>Text &gt; Spell Check …</strong> (<code>Ctrl+F12</code>) checks all texts one after another. If a text is selected, the check starts there.</p>
+<table>
+<thead>
+<tr>
+<th>Field / button</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Not in dictionary:</strong></td>
+<td>the word found, in its context</td>
+</tr>
+<tr>
+<td><strong>Replace with:</strong></td>
+<td>the replacement; clicking a suggestion in the list puts it here, double-clicking replaces immediately</td>
+</tr>
+<tr>
+<td><strong>Replace</strong></td>
+<td>replaces the word and continues searching</td>
+</tr>
+<tr>
+<td><strong>Ignore</strong></td>
+<td>skips this occurrence</td>
+</tr>
+<tr>
+<td><strong>Ignore All</strong></td>
+<td>skips the word everywhere</td>
+</tr>
+<tr>
+<td><strong>Add</strong></td>
+<td>adds the word to your own dictionary</td>
+</tr>
+</tbody>
+</table>
+<p>When the check finds nothing more, it reports "Spell check complete.".</p>
+<h3 id="settings"><a name="settings"></a>Settings</h3>
+<p>Under <strong>Tools &gt; Options … &gt; Workspace &gt; Text &gt; Spell Check</strong>:</p>
+<ul>
+<li><strong>Perform automatic spell checking</strong></li>
+<li><strong>Error visibility:</strong> in all text frames or only in the selected one</li>
+<li><strong>Show (spelling suggestions):</strong> number of suggestions in the context menu</li>
+<li><strong>Add corrections to QuickCorrect</strong>: When you choose a suggestion in the context menu, the correction is added to QuickCorrect as replacement text and applied automatically as you type from then on.</li>
+<li><strong>Show ignored errors</strong></li>
+</ul>
+<p>The dictionary follows the language you set under <strong>QuickCorrect</strong>.</p>
+<h2 id="quickcorrect"><a name="quickcorrect"></a>QuickCorrect</h2>
+<p>QuickCorrect improves text as you type. You set it up under <strong>Tools &gt; Options … &gt; Workspace &gt; Text &gt; QuickCorrect</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Capitalize first letter of sentences</strong></td>
+<td>capitalizes the first letter after the end of a sentence</td>
+</tr>
+<tr>
+<td><strong>Correct two initial, consecutive capitals</strong></td>
+<td>"TAngenta" becomes "Tangenta"</td>
+</tr>
+<tr>
+<td><strong>Capitalize names of days</strong></td>
+<td>days of the week start with a capital letter</td>
+</tr>
+<tr>
+<td><strong>Language:</strong></td>
+<td>German (Switzerland), German (Germany), English, or French; also determines the spell check dictionary</td>
+</tr>
+<tr>
+<td><strong>Change straight quotes to typographic quotes</strong></td>
+<td>replaces <code>"</code> and <code>'</code> as you type with the characters under <strong>Single: Open</strong> / <strong>Close</strong> and <strong>Double: Open</strong> / <strong>Close</strong></td>
+</tr>
+<tr>
+<td><strong>Use straight quotes after numbers</strong></td>
+<td>keeps inch and minute marks straight after numbers</td>
+</tr>
+<tr>
+<td><strong>Replace text while typing</strong></td>
+<td>replaces abbreviations with the replacement text</td>
+</tr>
+<tr>
+<td><strong>Replacement text:</strong></td>
+<td>entries of the form <code>old=new</code>, separated by semicolons or new lines, e.g. <code>eg=e.g.;br=Best regards</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="dlg-font-match"><a name="dlg-font-match"></a>Font substitution when opening</h2>
+<p>When you open or import a file from another program (e.g. CDR or PDF) whose fonts are not installed on your computer, the <strong>Font Substitution</strong> dialog appears. For each missing font, it lists:</p>
+<table>
+<thead>
+<tr>
+<th>Column</th>
+<th>Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Font in the file</strong></td>
+<td>name and style (bold, italic), and whether the outlines are embedded in the file</td>
+</tr>
+<tr>
+<td><strong>As in the file</strong></td>
+<td>text sample as it looks in the file (if embedded)</td>
+</tr>
+<tr>
+<td><strong>Replace With</strong></td>
+<td>the substitute font</td>
+</tr>
+<tr>
+<td><strong>As Imported</strong></td>
+<td>text sample with the selected substitute font</td>
+</tr>
+</tbody>
+</table>
+<p>Under <strong>Replace With</strong>, you can choose:</p>
+<ul>
+<li>similar installed fonts, with a percentage showing how well they match. The text remains editable.</li>
+<li><strong>As curves – exactly as in the file</strong>: only with embedded outlines. The text looks exactly like the original but can no longer be edited as text.</li>
+<li><strong>Other Font …</strong>: any installed font.</li>
+</ul>
+<p><strong>Get Font</strong> opens the font on Google Fonts (if it is available there), free alternatives, or a web search for the name. If you have installed a font in the meantime, click <strong>Reload Fonts</strong>: TANGENTA loads the new fonts and compares again.</p>
+<p>Click <strong>Import</strong> to open the file with these substitutions, or <strong>Cancel</strong>.</p>
+<h2 id="baseline-grid"><a name="baseline-grid"></a>Baseline grid</h2>
+<p>The baseline grid is a set of evenly spaced horizontal lines across the page. Paragraph text can place its lines on it, so lines in adjacent columns and frames sit at exactly the same height.</p>
+<h3 id="showing-and-setting-up"><a name="showing-and-setting-up"></a>Showing and setting up</h3>
+<ul>
+<li><strong>View &gt; Baseline grid</strong> shows and hides the grid.</li>
+<li><strong>View &gt; Snap To &gt; Baseline grid</strong> makes objects snap to the lines when you move them.</li>
+<li>You set the values under <strong>Tools &gt; Options … &gt; Document &gt; Grid</strong> in the <strong>Baseline grid</strong> section:</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Top line (from top):</strong></td>
+<td>distance of the first line from the top edge of the page</td>
+</tr>
+<tr>
+<td><strong>Line spacing:</strong></td>
+<td>distance from line to line (in mm)</td>
+</tr>
+<tr>
+<td><strong>Bottom line (from bottom):</strong></td>
+<td>minimum distance of the last line from the bottom edge of the page</td>
+</tr>
+<tr>
+<td><strong>Color:</strong></td>
+<td>color of the lines</td>
+</tr>
+<tr>
+<td><strong>Snap to grid</strong></td>
+<td>snapping to the lines (as in the <strong>View &gt; Snap To</strong> menu)</td>
+</tr>
+<tr>
+<td><strong>Show grid</strong></td>
+<td>grid visible (as with <strong>View &gt; Baseline grid</strong>)</td>
+</tr>
+<tr>
+<td><strong>Snap paragraph text to grid</strong></td>
+<td>allows paragraph text to place its lines on the grid</td>
+</tr>
+<tr>
+<td><strong>Reset moved lines (n)</strong></td>
+<td>returns all individually moved lines to their places</td>
+</tr>
+</tbody>
+</table>
+<h3 id="aligning-paragraph-text-to-the-grid"><a name="aligning-paragraph-text-to-the-grid"></a>Aligning paragraph text to the grid</h3>
+<ol>
+<li>Under <strong>Tools &gt; Options … &gt; Document &gt; Grid</strong>, turn on <strong>Snap paragraph text to grid</strong>.</li>
+<li>Select a paragraph text frame or edit it with the Text tool.</li>
+<li>In the property bar, click <strong>Snap to baseline grid</strong>.</li>
+</ol>
+<p>The lines of the frame now sit on the lines of the grid. For linked frames, the setting applies to the entire chain. The button is only active for paragraph text and only if the document allows snapping to the grid.</p>
+<h3 id="editing-lines-with-the-mouse"><a name="editing-lines-with-the-mouse"></a>Editing lines with the mouse</h3>
+<p>When the grid is shown, handles appear on the lines beside the page. Drag them with the Pick tool:</p>
+<table>
+<thead>
+<tr>
+<th>Handle</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>drag the first or last line</td>
+<td>stretches or compresses the grid; the other end line stays put</td>
+</tr>
+<tr>
+<td>drag any other line</td>
+<td>moves only this line, e.g. for titles and subtitles</td>
+</tr>
+<tr>
+<td><code>Ctrl</code>+drag</td>
+<td>moves only the dragged line (including the first or last)</td>
+</tr>
+<tr>
+<td><code>Shift</code>+drag</td>
+<td>moves the entire grid</td>
+</tr>
+<tr>
+<td>double-click a handle</td>
+<td>resets a moved line</td>
+</tr>
+<tr>
+<td>right-click a handle</td>
+<td>menu with <strong>Reset baseline</strong>, <strong>Reset all baselines</strong>, and <strong>Set up baseline grid …</strong></td>
+</tr>
+</tbody>
+</table>
+<p>A moved line keeps its offset even if you later change the spacing or the top line of the grid.</p>
+</body></html>

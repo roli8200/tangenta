@@ -1,0 +1,13 @@
+{
+ "id": "polyhaven:concrete_floor_02",
+ "names": {
+  "de": "Betonboden",
+  "en": "Concrete Floor 02"
+ },
+ "category": "floor",
+ "source": "Poly Haven",
+ "license": "CC0",
+ "url": "https://polyhaven.com/a/concrete_floor_02",
+ "size_mm": 2000,
+ "kind": "material"
+}

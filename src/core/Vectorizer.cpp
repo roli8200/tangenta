@@ -10,7 +10,10 @@
 #include <algorithm>
 #include <cmath>
 #include <cstdlib>
+#include <functional>
+#include <limits>
 #include <map>
+#include <optional>
 #include <random>
 #include <vector>
 
@@ -389,6 +392,225 @@ SubPath fitLoop(const std::vector<QPoint>& loop, const Settings& s, double grow,
         }
     }
     return path;
+}
+
+// --- Verläufe erkennen ----------------------------------------------------------------------
+// Summen für eine Ausgleichsebene c = a + bx*x + by*y je Farbkanal; addierbar, damit das Zusammenlegen zweier
+// Flächen nur die Summen braucht
+struct PlaneSums {
+    double n = 0, sx = 0, sy = 0, sxx = 0, sxy = 0, syy = 0;
+    double sc[3] = {0, 0, 0}, sxc[3] = {0, 0, 0}, syc[3] = {0, 0, 0}, scc[3] = {0, 0, 0};
+    void add(double x, double y, const float c[3])
+    {
+        n += 1;
+        sx += x;
+        sy += y;
+        sxx += x * x;
+        sxy += x * y;
+        syy += y * y;
+        for (int k = 0; k < 3; ++k) {
+            sc[k] += c[k];
+            sxc[k] += x * c[k];
+            syc[k] += y * c[k];
+            scc[k] += double(c[k]) * c[k];
+        }
+    }
+    PlaneSums operator+(const PlaneSums& o) const
+    {
+        PlaneSums r = *this;
+        r.n += o.n;
+        r.sx += o.sx;
+        r.sy += o.sy;
+        r.sxx += o.sxx;
+        r.sxy += o.sxy;
+        r.syy += o.syy;
+        for (int k = 0; k < 3; ++k) {
+            r.sc[k] += o.sc[k];
+            r.sxc[k] += o.sxc[k];
+            r.syc[k] += o.syc[k];
+            r.scc[k] += o.scc[k];
+        }
+        return r;
+    }
+};
+
+struct PlaneFit {
+    double mx = 0, my = 0;
+    double mean[3] = {0, 0, 0};
+    double bx[3] = {0, 0, 0}, by[3] = {0, 0, 0};
+    double rms = 0; // mittlere Abweichung der Pixel von der Ebene (0..255)
+    QColor at(double x, double y) const
+    {
+        auto ch = [&](int k) { return std::clamp(int(std::lround(mean[k] + bx[k] * (x - mx) + by[k] * (y - my))), 0, 255); };
+        return QColor(ch(0), ch(1), ch(2));
+    }
+};
+
+PlaneFit fitPlane(const PlaneSums& s)
+{
+    PlaneFit f;
+    if (s.n < 1)
+        return f;
+    f.mx = s.sx / s.n;
+    f.my = s.sy / s.n;
+    const double cxx = s.sxx / s.n - f.mx * f.mx, cxy = s.sxy / s.n - f.mx * f.my, cyy = s.syy / s.n - f.my * f.my;
+    const double det = cxx * cyy - cxy * cxy;
+    double residual = 0;
+    for (int k = 0; k < 3; ++k) {
+        f.mean[k] = s.sc[k] / s.n;
+        const double cxc = s.sxc[k] / s.n - f.mx * f.mean[k], cyc = s.syc[k] / s.n - f.my * f.mean[k];
+        const double ccc = s.scc[k] / s.n - f.mean[k] * f.mean[k];
+        if (det > 1e-6 * std::max(1.0, cxx * cyy)) {
+            f.bx[k] = (cxc * cyy - cyc * cxy) / det;
+            f.by[k] = (cyc * cxx - cxc * cxy) / det;
+        }
+        residual += std::max(0.0, ccc - (f.bx[k] * cxc + f.by[k] * cyc));
+    }
+    f.rms = std::sqrt(residual / 3.0);
+    return f;
+}
+
+// Benachbarte Flächen (zusammenhängende Pixel einer Farbe), die zusammen einer Ausgleichsebene folgen, zu einer
+// Fläche mit Verlauf zusammenlegen. Neue Flächen bekommen neue Farbnummern (hinten an centers usw.); der Verlauf
+// steht in Pixeln des Eingabebilds (scale).
+void detectGradients(std::vector<int>& labels, int w, int h, const std::vector<QRgba64>& pixels, std::vector<Rgb>& centers,
+                     std::vector<QRgb>& sourceRgb, std::vector<QColor>& outColor, std::vector<std::optional<LinearGradient>>& gradients,
+                     double scale)
+{
+    const std::size_t n = labels.size();
+    std::vector<int> comp(n, -1);
+    std::vector<PlaneSums> sums;
+    std::vector<int> stack;
+    for (std::size_t start = 0; start < n; ++start) {
+        if (labels[start] < 0 || comp[start] >= 0)
+            continue;
+        const int id = int(sums.size());
+        sums.emplace_back();
+        comp[start] = id;
+        stack.push_back(int(start));
+        while (!stack.empty()) {
+            const int i = stack.back();
+            stack.pop_back();
+            const int x = i % w, y = i / w;
+            const Rgb c = toRgb(pixels[std::size_t(i)]);
+            const float rgb[3] = {c.r, c.g, c.b};
+            sums[std::size_t(id)].add(x, y, rgb);
+            auto visit = [&](int j) {
+                if (comp[std::size_t(j)] < 0 && labels[std::size_t(j)] == labels[std::size_t(i)]) {
+                    comp[std::size_t(j)] = id;
+                    stack.push_back(j);
+                }
+            };
+            if (x > 0)
+                visit(i - 1);
+            if (x + 1 < w)
+                visit(i + 1);
+            if (y > 0)
+                visit(i - w);
+            if (y + 1 < h)
+                visit(i + w);
+        }
+    }
+    const int comps = int(sums.size());
+    if (comps < 2)
+        return;
+    // Nachbarpaare
+    std::vector<quint64> pairs;
+    for (int y = 0; y < h; ++y)
+        for (int x = 0; x < w; ++x) {
+            const int a = comp[std::size_t(y * w + x)];
+            if (a < 0)
+                continue;
+            for (const int j : {x + 1 < w ? y * w + x + 1 : -1, y + 1 < h ? (y + 1) * w + x : -1}) {
+                const int b = j >= 0 ? comp[std::size_t(j)] : -1;
+                if (b >= 0 && b != a)
+                    pairs.push_back((quint64(quint32(std::min(a, b))) << 32) | quint32(std::max(a, b)));
+            }
+        }
+    std::sort(pairs.begin(), pairs.end());
+    pairs.erase(std::unique(pairs.begin(), pairs.end()), pairs.end());
+    // Ähnlichste Nachbarn zuerst
+    auto meanOf = [&](const PlaneSums& s) { return Rgb{float(s.sc[0] / s.n), float(s.sc[1] / s.n), float(s.sc[2] / s.n)}; };
+    std::vector<std::pair<float, quint64>> order;
+    order.reserve(pairs.size());
+    for (quint64 p : pairs)
+        order.emplace_back(distance2(meanOf(sums[std::size_t(p >> 32)]), meanOf(sums[std::size_t(p & 0xffffffffu)])), p);
+    std::sort(order.begin(), order.end(), [](const auto& a, const auto& b) { return a.first < b.first; });
+    std::vector<int> parent(static_cast<std::size_t>(comps));
+    std::vector<int> members(static_cast<std::size_t>(comps), 1);
+    for (int i = 0; i < comps; ++i)
+        parent[std::size_t(i)] = i;
+    std::function<int(int)> find = [&](int i) { return parent[std::size_t(i)] == i ? i : parent[std::size_t(i)] = find(parent[std::size_t(i)]); };
+    std::vector<PlaneSums> group = sums;
+    for (int pass = 0; pass < 4; ++pass) {
+        bool merged = false;
+        for (const auto& [d, p] : order) {
+            const int a = find(int(p >> 32)), b = find(int(p & 0xffffffffu));
+            if (a == b || d > 90.0f * 90.0f) // ganz verschiedene Farben gehören nicht zum selben Verlauf
+                continue;
+            const PlaneSums both = group[std::size_t(a)] + group[std::size_t(b)];
+            const double rmsBoth = fitPlane(both).rms;
+            const double rmsParts = std::max(fitPlane(group[std::size_t(a)]).rms, fitPlane(group[std::size_t(b)]).rms);
+            // Eine Kante zwischen zwei Flächen passt nicht auf eine Ebene (Abweichung etwa die halbe Stufe)
+            if (rmsBoth > std::max(7.0, 1.3 * rmsParts + 2.0))
+                continue;
+            parent[std::size_t(b)] = a;
+            group[std::size_t(a)] = both;
+            members[std::size_t(a)] += members[std::size_t(b)];
+            merged = true;
+        }
+        if (!merged)
+            break;
+    }
+    // Verlaufsrichtung je Gruppe: Anstieg der Helligkeit; Ausdehnung der Pixel entlang dieser Richtung
+    std::vector<int> newLabel(static_cast<std::size_t>(comps), -1);
+    std::vector<PlaneFit> fits(static_cast<std::size_t>(comps));
+    std::vector<QPointF> dir(static_cast<std::size_t>(comps));
+    std::vector<double> tMin(static_cast<std::size_t>(comps), std::numeric_limits<double>::max());
+    std::vector<double> tMax(static_cast<std::size_t>(comps), std::numeric_limits<double>::lowest());
+    for (int c = 0; c < comps; ++c) {
+        if (find(c) != c || members[std::size_t(c)] < 2)
+            continue;
+        const PlaneFit f = fitPlane(group[std::size_t(c)]);
+        fits[std::size_t(c)] = f;
+        const double gx = 0.3 * f.bx[0] + 0.59 * f.bx[1] + 0.11 * f.bx[2];
+        const double gy = 0.3 * f.by[0] + 0.59 * f.by[1] + 0.11 * f.by[2];
+        const double len = std::hypot(gx, gy);
+        dir[std::size_t(c)] = len > 1e-9 ? QPointF(gx / len, gy / len) : QPointF(1, 0);
+        newLabel[std::size_t(c)] = int(centers.size());
+        const Rgb mean = meanOf(group[std::size_t(c)]);
+        centers.push_back(mean);
+        const QRgb rgb = qRgb(int(std::lround(mean.r)), int(std::lround(mean.g)), int(std::lround(mean.b)));
+        sourceRgb.push_back(rgb);
+        outColor.push_back(QColor::fromRgb(rgb));
+        gradients.emplace_back();
+    }
+    for (std::size_t i = 0; i < n; ++i) {
+        if (comp[i] < 0)
+            continue;
+        const int g = find(comp[i]);
+        if (newLabel[std::size_t(g)] < 0)
+            continue;
+        labels[i] = newLabel[std::size_t(g)];
+        const double t = QPointF::dotProduct(QPointF(double(i % std::size_t(w)) + 0.5, double(i / std::size_t(w)) + 0.5), dir[std::size_t(g)]);
+        tMin[std::size_t(g)] = std::min(tMin[std::size_t(g)], t);
+        tMax[std::size_t(g)] = std::max(tMax[std::size_t(g)], t);
+    }
+    for (int c = 0; c < comps; ++c) {
+        const int l = newLabel[std::size_t(c)];
+        if (l < 0)
+            continue;
+        const PlaneFit& f = fits[std::size_t(c)];
+        const QPointF u = dir[std::size_t(c)];
+        const QPointF centre(f.mx + 0.5, f.my + 0.5);
+        const double t0 = QPointF::dotProduct(centre, u);
+        const QPointF a = centre + u * (tMin[std::size_t(c)] - t0), b = centre + u * (tMax[std::size_t(c)] - t0);
+        const QColor from = f.at(a.x() - 0.5, a.y() - 0.5), to = f.at(b.x() - 0.5, b.y() - 0.5);
+        // Kaum Unterschied: gleichmässige Farbe (Mittelwert), die Stufen sind trotzdem zu einer Fläche verschmolzen
+        const int change = std::max({std::abs(from.red() - to.red()), std::abs(from.green() - to.green()), std::abs(from.blue() - to.blue())});
+        if (change >= 12)
+            gradients[std::size_t(l)] = LinearGradient{a * scale, b * scale, from, to};
+    }
 }
 
 int countNodes(const QList<SubPath>& paths)
@@ -920,6 +1142,11 @@ Result run(const QImage& source, const Settings& s)
         }
     }
 
+    // Verläufe erkennen (ROKA 28.11., wie VectorCraft «Gradients»)
+    std::vector<std::optional<LinearGradient>> gradients(centers.size());
+    if (s.gradients)
+        detectGradients(labels, w, h, pixels, centers, sourceRgb, outColor, gradients, scale);
+
     // Pixel links der ersten Kante eines Umrisses (bei Löchern: im Loch)
     // Zurück auf die Auflösung zum Nachzeichnen, sonst bekämen glatte Formen unnötig viele Knoten.
     // Je Block zählt die Mehrheit, bei Gleichstand die häufigere Farbe (sonst wird Schrift zu fett).
@@ -1008,6 +1235,7 @@ Result run(const QImage& source, const Settings& s)
                 polygon << QPointF(pt);
             outers.push_back(Outer{polygon, int(shapes.size())});
             shapes.append(Shape{{scaled(path)}, color, area * scale * scale});
+            shapes.last().gradient = gradients[std::size_t(k)];
         }
         for (const std::vector<QPoint>& hole : holes) {
             // Gestapelt füllen kleinere Flächen darüber die Löcher; offen bleiben nur Löcher
@@ -1042,7 +1270,7 @@ Result run(const QImage& source, const Settings& s)
             const QRectF b = pathBounds(shape.paths);
             int target = -1;
             for (int j = int(merged.size()) - 1; j >= 0; --j) {
-                if (merged[j].color == shape.color) {
+                if (merged[j].color == shape.color && !merged[j].gradient && !shape.gradient) {
                     if (!bounds[j].intersects(b))
                         target = j;
                     break;
@@ -1068,6 +1296,36 @@ Result run(const QImage& source, const Settings& s)
     result.colors = int(result.palette.size());
     result.shapes = shapes;
     return result;
+}
+
+Result traceImage(const QImage& image, const Settings& s)
+{
+    if (s.kind == Kind::Centerline) {
+        CenterlineSettings c;
+        c.threshold = s.threshold;
+        // Detail: 100 = auch kurze Linien bleiben, 0 = nur lange
+        c.minLength = 2 + int(std::lround((100 - std::clamp(s.detail, 0, 100)) * 0.25));
+        c.smoothing = s.smoothing;
+        c.uniformWidth = s.uniformWidth;
+        c.maxSide = std::max(s.maxSide, 1200);
+        return centerline(image, c);
+    }
+    if (s.kind == Kind::Contours) {
+        // Konturlinien: die Umrisse der Flächen als dünne Linien, ohne Füllung
+        Settings outline = s;
+        outline.kind = Kind::Outline;
+        outline.removeOverlap = true;
+        outline.gradients = false;
+        Result r = run(image, outline);
+        const double width = std::max(1.0, std::max(image.width(), image.height()) / 700.0);
+        for (Shape& shape : r.shapes) {
+            shape.strokeWidth = width;
+            shape.color = QColor(0x22, 0x22, 0x22);
+            shape.gradient.reset();
+        }
+        return r;
+    }
+    return run(image, s);
 }
 
 } // namespace vek::trace

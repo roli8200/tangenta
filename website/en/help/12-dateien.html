@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Files, Import, Export, and Printing – User guide – TANGENTA</title>
+  <meta name="description" content="User guide: Files, Import, Export, and Printing">
+  <link rel="canonical" href="https://tangenta.ch/en/help/12-dateien.html">
+  <link rel="icon" href="../../img/favicon.png">
+  <link rel="stylesheet" href="../../styles.css?v=3e65514c00">
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="../../en/index.html"><img src="../../img/tangenta.svg" alt="" width="32" height="32"><span>TANGENTA</span></a>
+  <nav class="links"><a href="../../en/features.html">Features</a><a href="../../en/tutorials.html">Tutorials</a><a href="../../en/ai.html">AI assistant</a><a href="../../en/help/00-index.html" aria-current="page">Help</a><a href="../../en/download.html">Download</a><a href="https://github.com/roli8200/tangenta">GitHub</a></nav>
+  <details class="lang"><summary aria-label="Language">EN</summary><div class="lang-menu"><a href="../../help.html" hreflang="de" lang="de"><b>DE</b> Deutsch</a><a href="../../en/help.html" hreflang="en" lang="en" aria-current="true"><b>EN</b> English</a><a href="../../fr/help.html" hreflang="fr" lang="fr"><b>FR</b> Français</a><a href="../../it/help.html" hreflang="it" lang="it"><b>IT</b> Italiano</a></div></details>
+  <a class="btn btn-primary btn-small" href="../../en/download.html">Download</a>
+  <details class="menu"><summary aria-label="Menu"><span></span><span></span><span></span></summary><div class="menu-panel"><a href="../../en/features.html">Features</a><a href="../../en/tutorials.html">Tutorials</a><a href="../../en/ai.html">AI assistant</a><a href="../../en/help/00-index.html" aria-current="page">Help</a><a href="../../en/download.html">Download</a><a href="https://github.com/roli8200/tangenta">GitHub</a></div></details>
+</header>
+
+<main class="help">
+  <aside class="help-toc"><h2>Contents</h2><ol><li><a href="00-index.html">TANGENTA Help</a></li><li><a href="01-erste-schritte.html">Getting Started</a></li><li><a href="02-oberflaeche.html">The User Interface</a></li><li><a href="03-werkzeuge.html">Tools</a></li><li><a href="04-objekte.html">Editing Objects</a></li><li><a href="05-fuellung-kontur.html">Fill and Outline</a></li><li><a href="06-text.html">Text</a></li><li><a href="07-effekte.html">Effects</a></li><li><a href="08-bitmaps.html">Bitmaps</a></li><li><a href="09-ki.html">AI Assistant and AI accounts</a></li><li><a href="10-bildersuche.html">Image Search</a></li><li><a href="11-seiten-ebenen.html">Pages, Layers, and Guides</a></li><li class="current"><a href="12-dateien.html" aria-current="page">Files, Import, Export, and Printing</a></li><li><a href="13-anpassen.html">Customizing</a></li><li><a href="14-skripte.html">JavaScript Scripts</a></li><li><a href="15-tastenkuerzel.html">Shortcuts</a></li><li><a href="16-fragen.html">Frequently Asked Questions</a></li></ol></aside>
+  <article class="help-body">
+<h1 id="files-import-export-and-printing">Files, Import, Export, and Printing</h1>
+<p>This chapter describes which file formats TANGENTA reads and writes, and how you save, export, output as PDF, print, and impose documents for printing.</p>
+<h2 id="formats">File formats</h2>
+<table>
+<thead>
+<tr>
+<th>Format</th>
+<th>Open / Import</th>
+<th>Export</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>VEK (TANGENTA document)</td>
+<td>yes</td>
+<td>Save</td>
+</tr>
+<tr>
+<td>CDR, CMX</td>
+<td>yes</td>
+<td>CDR (version 16/X6 and 13/X3)</td>
+</tr>
+<tr>
+<td>PDF</td>
+<td>yes</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>AI (Adobe Illustrator)</td>
+<td>yes</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>SVG</td>
+<td>yes</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>EPS, PS</td>
+<td>yes (via Ghostscript)</td>
+<td>EPS</td>
+</tr>
+<tr>
+<td>DXF</td>
+<td>yes</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>PNG, JPEG, TIFF, WebP, BMP, GIF</td>
+<td>yes</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>PSD, PCX</td>
+<td>yes</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>ICO</td>
+<td>yes</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Camera raw data (NEF, CR2, CR3, ARW, DNG, RAF, ORF …)</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td>HTML</td>
+<td></td>
+<td>yes</td>
+</tr>
+<tr>
+<td>TTF (font glyphs)</td>
+<td></td>
+<td>yes</td>
+</tr>
+</tbody>
+</table>
+<h3 id="opening-and-importing">Opening and importing</h3>
+<ul>
+<li><strong>File &gt; Open …</strong> (<code>Ctrl+O</code>) opens a file as a separate document. Vector files (CDR, CMX, PDF, AI, SVG, EPS, PS, DXF) get a new document in their page size; each page of the file becomes a page of the document. Images open in a new A4 document.</li>
+<li><strong>File &gt; Import …</strong> (<code>Ctrl+I</code>) places one or more files into the current document. A vector file arrives as a group on the current page.</li>
+</ul>
+<p>Vector files are read as editable curves and text. If fonts used in the file are missing, TANGENTA asks whether to substitute them or convert them to curves (see <a href="06-text.html#dlg-font-match">Font substitution when opening</a>).</p>
+<table>
+<thead>
+<tr>
+<th>Format</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PDF, AI</td>
+<td>TANGENTA reads PDF and PDF-compatible AI files directly; older AI files via Ghostscript.</td>
+</tr>
+<tr>
+<td>EPS, PS</td>
+<td>are converted to PDF via Ghostscript and then read</td>
+</tr>
+<tr>
+<td>SVG</td>
+<td>including files from Inkscape</td>
+</tr>
+<tr>
+<td>DXF</td>
+<td>drawings from CAD programs</td>
+</tr>
+<tr>
+<td>Images</td>
+<td>see <a href="08-bitmaps.html">Bitmaps</a></td>
+</tr>
+</tbody>
+</table>
+<h3 id="cdr">CorelDRAW files (CDR, CMX)</h3>
+<p>TANGENTA opens CDR and CMX files directly, without any additional program. It imports curves, fills (including fountain fills and mesh fills), outlines, transparency, PowerClip contents (as SuperClip in TANGENTA), text, layers, and all pages.</p>
+<p>When exporting, choose between <strong>CDR – vector drawing (version 16, X6)</strong> and <strong>CDR – vector drawing (version 13, X3)</strong> as the file type. Curves, fills, outlines, layers, and pages are written.</p>
+<h2 id="saving">Saving</h2>
+<ul>
+<li><strong>File &gt; Save</strong> (<code>Ctrl+S</code>) saves in TANGENTA format <code>.vek</code>.</li>
+<li><strong>File &gt; Save As …</strong> (<code>Ctrl+Shift+S</code>) saves under a new name.</li>
+</ul>
+<p>TANGENTA files (<code>.vek</code>) are ZIP archives; inserted images are stored in them unchanged. Under <strong>Tools &gt; Options &gt; Workspace &gt; Save</strong>, turn on <strong>Make backup copy on save</strong>.</p>
+<p>On Windows, you can set <code>.vek</code> files to open in TANGENTA when you double-click them under <strong>Tools &gt; Options &gt; Global &gt; Filters &gt; Associate</strong>.</p>
+<h2 id="dlg-export">Exporting</h2>
+<p><strong>File &gt; Export …</strong> (<code>Ctrl+E</code>) writes the document or the selection to another format.</p>
+<ol>
+<li>In the file dialog, choose the <strong>file type</strong> and the name. If you do not type an extension, TANGENTA adds the one for the selected type. TANGENTA remembers the folder and format.</li>
+<li>Depending on the format, an <strong>Export – …</strong> dialog with settings follows.</li>
+<li>Click <strong>Export</strong>.</li>
+</ol>
+<p><img loading="lazy" alt="Export – PNG dialog with resolution, width, and height" src="../../hilfe/img/en/dlg-export.png" /></p>
+<p><strong>Selected Objects Only</strong> outputs only the selection (a rectangle around the selected objects). If something is selected, the checkbox is already checked. The size of the area in mm is shown below it.</p>
+<h3 id="vector-formats">Vector formats</h3>
+<table>
+<thead>
+<tr>
+<th>Format</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>SVG – Scalable Vector Graphics</strong></td>
+<td>for websites and other vector programs</td>
+</tr>
+<tr>
+<td><strong>AI – Adobe Illustrator</strong></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>EPS – Encapsulated PostScript</strong></td>
+<td>The format cannot represent transparency, shadows, blur, or lenses. These areas are inserted together with what lies beneath them as an image in exactly their shape; everything opaque stays vector. You choose the resolution for this under <strong>Rasterize transparencies at:</strong>.</td>
+</tr>
+<tr>
+<td><strong>DXF – AutoCAD</strong></td>
+<td>for CAD, lasers, and plotters; transparency as with EPS</td>
+</tr>
+<tr>
+<td><strong>CDR – vector drawing</strong></td>
+<td>version 16 (X6) or 13 (X3), see <a href="#cdr">CDR</a></td>
+</tr>
+<tr>
+<td><strong>TTF – TrueType font (selection as glyph)</strong></td>
+<td>The selected objects become a glyph of a font. You specify <strong>Font name:</strong>, <strong>Character:</strong>, <strong>Object height:</strong>, <strong>Bottom edge (baseline = 0):</strong>, and <strong>Left and right spacing:</strong> in font units (one em = 1000 units). An existing TANGENTA font is extended.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="image-formats">Image formats</h3>
+<p>PNG, JPEG, TIFF, WebP, BMP, GIF, ICO, PSD, and PCX:</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Resolution</strong></td>
+<td>in dpi; the pixel size results from the area and resolution</td>
+</tr>
+<tr>
+<td><strong>Width</strong>, <strong>Height</strong></td>
+<td>in pixels; changing them changes the resolution, the aspect ratio is kept</td>
+</tr>
+<tr>
+<td><strong>Color mode:</strong></td>
+<td><strong>RGB Color (24-bit)</strong>, <strong>Grayscale (8-bit)</strong>, or <strong>Black and White (1-bit)</strong></td>
+</tr>
+<tr>
+<td><strong>Transparent background</strong></td>
+<td>only for formats with transparency (PNG, TIFF, WebP, GIF, ICO, PSD)</td>
+</tr>
+<tr>
+<td><strong>Quality:</strong></td>
+<td>for JPEG and WebP, 1–100% (default 90%)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="html">HTML</h3>
+<p><strong>HTML – all pages</strong> as the file type, or <strong>File &gt; Publish to the Web: HTML …</strong>, writes all pages of the document as a web page.</p>
+<h2 id="dlg-pdf">PDF</h2>
+<p>You can create a PDF in two ways:</p>
+<ul>
+<li><strong>File &gt; Share as PDF …</strong>: In the save dialog, choose a preset under <strong>PDF preset:</strong>; <strong>Settings …</strong> opens all settings.</li>
+<li><strong>File &gt; Export …</strong> with the PDF file type opens the <strong>PDF Settings</strong> dialog directly. If something is selected, the export range is set to <strong>Selection</strong>.</li>
+</ul>
+<p>The built-in presets are <strong>Prepress</strong>, <strong>Web</strong>, <strong>Document Distribution</strong>, <strong>Editing</strong>, <strong>PDF/X-1a</strong>, <strong>PDF/X-3</strong>, <strong>Archive (CMYK)</strong>, and <strong>Archive (RGB)</strong>. Use <strong>+</strong> to save the current settings as a custom preset and <strong>−</strong> to delete a custom preset. TANGENTA remembers the last preset used.</p>
+<p><img loading="lazy" alt="PDF Settings, General tab" src="../../hilfe/img/en/dlg-pdf.png" /></p>
+<table>
+<thead>
+<tr>
+<th>Tab</th>
+<th>Key settings</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>General</strong></td>
+<td><strong>Export Range</strong> (<strong>Current Document</strong>, <strong>Selection</strong>, <strong>Current Page</strong>, <strong>Pages:</strong> e.g. <code>1-3, 5</code>), <strong>Page Size</strong> (<strong>As defined in TANGENTA</strong> or <strong>Determined by selected objects</strong>), <strong>PDF preset:</strong>, <strong>Compatibility:</strong> (Acrobat 4.0 to 9.0, PDF/X-1a, PDF/X-3, PDF/A-1b, PDF/A-2b)</td>
+</tr>
+<tr>
+<td><strong>Color</strong></td>
+<td><strong>Output colors as:</strong> <strong>Native</strong> (as in the document, RGB), <strong>RGB</strong>, <strong>CMYK</strong>, or <strong>Grayscale</strong>; <strong>Embed color profile: sRGB IEC61966-2.1</strong>; <strong>Preserve document overprints</strong></td>
+</tr>
+<tr>
+<td><strong>Document</strong></td>
+<td><strong>Author:</strong>, <strong>Keywords:</strong>, <strong>Subject:</strong>, <strong>Optimize for fast web view</strong>, <strong>Generate bookmarks</strong> (one per page with its name), <strong>Generate thumbnails</strong>, <strong>On start, display:</strong>, <strong>Encoding</strong> ASCII 85 or Binary</td>
+</tr>
+<tr>
+<td><strong>Objects</strong></td>
+<td><strong>Bitmap Compression</strong> (None, ZIP, JPEG with JPEG quality), <strong>Bitmap Downsampling</strong> for color, grayscale, and monochrome, <strong>Compress text and line art</strong>, <strong>Export all text as curves</strong>, <strong>Embed fonts in document</strong>, <strong>Embed Base 14 fonts</strong>, <strong>Subset fonts</strong>, <strong>Render complex fills as bitmaps</strong> (for older imagesetters)</td>
+</tr>
+<tr>
+<td><strong>Prepress</strong></td>
+<td><strong>Bleed limit:</strong> in mm, <strong>Printer's Marks</strong>: <strong>Crop marks</strong>, <strong>Registration marks</strong>, <strong>File information</strong>, <strong>Densitometer scales</strong>. With bleed or marks, the PDF page becomes larger; the final format (TrimBox) and bleed (BleedBox) are stored in the PDF.</td>
+</tr>
+<tr>
+<td><strong>Security</strong></td>
+<td><strong>Password to open the document</strong>, <strong>Permissions password</strong>, <strong>Printing allowed:</strong>, <strong>Changes allowed:</strong>, <strong>Enable copying of text, images and other content</strong></td>
+</tr>
+<tr>
+<td><strong>No Issues</strong> / <strong>Issues</strong></td>
+<td>Preflight: lists possible problems with an explanation. <strong>Don't check again</strong> turns it off. If it reports errors, TANGENTA asks before writing the file.</td>
+</tr>
+</tbody>
+</table>
+<p>Some settings require Ghostscript: CMYK and grayscale output, PDF/X, PDF/A-2b, password protection, author and keywords, bookmarks, thumbnails, and fast web view. If Ghostscript is missing, TANGENTA still writes the PDF and reports what is missing. Preflight warns you beforehand.</p>
+<h2 id="dlg-print">Printing</h2>
+<ul>
+<li><strong>File &gt; Print …</strong> (<code>Ctrl+P</code>) opens the system print dialog. You can print all pages, the current page, or a range of pages.</li>
+<li><strong>File &gt; Print Preview …</strong> shows the pages before printing.</li>
+</ul>
+<p>Under <strong>Tools &gt; Options &gt; Global &gt; Print</strong>, you specify whether only the current page is printed by default. Under <strong>Driver Compatibility</strong>, <strong>Printer can adjust document page sizes</strong> determines how the page is placed on the paper: without this option, the sheet is centered on the paper and reduced if necessary. Text is always printed as curves.</p>
+<p>Labels and layouts such as "Book" from the document options are distributed across the sheets when printing.</p>
+<h2 id="dlg-print-merge">Print merge</h2>
+<p>Print merge prints a document several times with changing details, for example name badges, invitations or vouchers.</p>
+<ol>
+<li>Write placeholders in your texts, for example "Dear «FirstName» «Name»". Placeholders are enclosed in the quotation marks « ».</li>
+<li>Create a data table as a CSV file, for example in a spreadsheet. The first row contains the field names (FirstName, Name …), every further row one record. TANGENTA recognises the separator (semicolon, comma, tab) by itself.</li>
+<li>Choose <strong>File &gt; Print merge …</strong> and <strong>Open data table …</strong>.</li>
+<li>With <strong>Preview record:</strong> or a click in the table, the drawing area shows what a record looks like. <strong>Show placeholders</strong> shows the fields again.</li>
+<li>If needed, limit the output under <strong>Records:</strong>, for example "1-3, 7". Empty means all.</li>
+<li><strong>Save as PDF …</strong> writes all records into one PDF (each record with all pages), <strong>Print …</strong> sends them to the printer.</li>
+</ol>
+<p>The dialog shows which placeholders the document contains and which of them have no column in the table. Placeholders without a column stay unchanged.</p>
+<h2 id="collect-output">Collect for output</h2>
+<p><strong>File &gt; Collect for output …</strong> puts everything a print shop or another computer needs into a new folder "‹Name› – Output" in the chosen target folder:</p>
+<ul>
+<li>a copy of the document (.tng) and a PDF of all pages,</li>
+<li>in the folder "Fonts", the font files of all fonts used in the document,</li>
+<li>in the folder "Images", the images in their original form,</li>
+<li>the report "Output-Info.txt" with page sizes, fonts, images and their effective resolution.</li>
+</ul>
+<p>Fonts without a font file and images below 200 dpi are reported at the end and in the report.</p>
+<blockquote>
+<p><strong>Warning:</strong> Check the licence of a font before passing on font files.</p>
+</blockquote>
+<h2 id="dlg-imposition">Imposition</h2>
+<p><strong>File &gt; Imposition …</strong> arranges the pages on larger sheets for printing, for example for a booklet or for several business cards on one sheet. On the right, you see a preview of each sheet with front and back.</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Layout:</strong></td>
+<td><strong>Booklet – saddle stitching (2 pages per sheet side)</strong>, <strong>8-page signature – right-angle fold (4 pages per sheet side)</strong>, <strong>Multiple-up (pages in sequence)</strong>, <strong>Repeat the layout (e.g. business cards)</strong>, <strong>Single pages (with bleed and marks)</strong></td>
+</tr>
+<tr>
+<td><strong>Paper:</strong></td>
+<td>A4, A3, SRA3, A5, SRA4, A2, Letter, Tabloid, or <strong>Custom</strong> with your own width and height</td>
+</tr>
+<tr>
+<td><strong>Pages:</strong></td>
+<td>which pages of the document (from … <strong>to</strong> …)</td>
+</tr>
+<tr>
+<td><strong>Duplex flip:</strong></td>
+<td><strong>on the short edge</strong> or <strong>on the long edge</strong>, matching how the printer turns the sheet in duplex printing (booklet and signature only). For a booklet on landscape A4: short edge.</td>
+</tr>
+<tr>
+<td><strong>Signatures:</strong></td>
+<td><strong>nested (saddle stitch)</strong> or <strong>stacked (perfect binding)</strong> (8-page signature only)</td>
+</tr>
+<tr>
+<td><strong>Columns / rows:</strong></td>
+<td>number of copies per sheet; <strong>auto</strong> fits as many as possible (multiple-up, repeat the layout)</td>
+</tr>
+<tr>
+<td><strong>Spacing:</strong></td>
+<td>between the copies; for signatures, the head trim</td>
+</tr>
+<tr>
+<td><strong>Bleed:</strong></td>
+<td>margin printed beyond the final format</td>
+</tr>
+<tr>
+<td><strong>Creep:</strong></td>
+<td>The pages of the inner sheets move toward the spine so that they do not shift outward after folding (booklet and signature only).</td>
+</tr>
+<tr>
+<td><strong>Marks:</strong></td>
+<td><strong>Crop Marks</strong>, <strong>Fold Marks</strong>, <strong>File Information</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Below the preview, TANGENTA describes the result and, for booklets and signatures, how to gather, fold, and staple the sheets after printing.</p>
+<p><strong>Print …</strong> prints the imposed sheets; <strong>Save as PDF …</strong> writes them to a PDF file.</p>
+  </article>
+</main>
+<footer class="footer">
+  <div class="footer-cols">
+    <div>
+      <a class="brand" href="../../en/index.html"><img src="../../img/tangenta.svg" alt="" width="28" height="28"><span>TANGENTA</span></a>
+      <p>Free vector graphics for Windows, macOS and Linux.</p>
+    </div>
+    <div><h4>Program</h4><a href="../../en/features.html">Features</a><a href="../../en/tutorials.html">Tutorials</a><a href="../../en/ai.html">AI assistant</a><a href="../../en/help/00-index.html">Help</a><a href="../../en/download.html">Download</a></div>
+    <div><h4>Project</h4><a href="https://github.com/roli8200/tangenta">GitHub</a><a href="https://www.youtube.com/channel/UCaCO4A6aae508OXRuN7OF1g">YouTube</a><a href="https://github.com/roli8200/tangenta/blob/main/BUILD.md">Build it yourself</a><a href="https://github.com/roli8200/tangenta/issues">Report a bug</a></div>
+    <div><h4>Publisher</h4><a href="https://intersoft-networks.ch">Intersoft Networks</a><a href="https://github.com/roli8200/tangenta/blob/main/LICENSE">Licence GPLv3</a></div>
+  </div>
+  <p class="fine">© 2026 Intersoft Networks · TANGENTA is free software under the GPLv3. Photos in the image search: Wikimedia Commons, licences shown on each tile.</p>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,13 @@
+{
+ "id": "polyhaven:plywood",
+ "names": {
+  "de": "Sperrholz",
+  "en": "Plywood"
+ },
+ "category": "wood",
+ "source": "Poly Haven",
+ "license": "CC0",
+ "url": "https://polyhaven.com/a/plywood",
+ "size_mm": 500,
+ "kind": "material"
+}

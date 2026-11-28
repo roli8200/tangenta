@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Seiten, Ebenen und Hilfsmittel</title><style>
+body { font-size: 10pt; color: #1d1d1d; }
+h1 { font-size: 18pt; color: #1f2d3a; margin-top: 4px; margin-bottom: 10px; }
+h2 { font-size: 13pt; color: #1f2d3a; margin-top: 18px; margin-bottom: 6px; }
+h3 { font-size: 11pt; color: #1f2d3a; margin-top: 12px; margin-bottom: 4px; }
+p, li { line-height: 135%; }
+code { font-family: Consolas, 'DejaVu Sans Mono', monospace; background-color: #f2f3f5; }
+pre { font-family: Consolas, 'DejaVu Sans Mono', monospace; background-color: #f2f3f5; padding: 6px; }
+table { border-collapse: collapse; margin-top: 4px; margin-bottom: 8px; }
+th { background-color: #e4ecf6; text-align: left; padding: 3px 8px; }
+td { padding: 3px 8px; }
+blockquote { background-color: #fff6e5; margin: 6px 0px; padding: 4px 10px; }
+a { color: #1f5fae; }
+</style></head>
+<body>
+<h1 id="seiten-ebenen-und-hilfsmittel"><a name="seiten-ebenen-und-hilfsmittel"></a>Seiten, Ebenen und Hilfsmittel</h1>
+<p>Ein Dokument kann viele Seiten haben, dazu eine Masterseite für alles, was auf jeder Seite erscheinen soll. Dieses Kapitel zeigt, wie Sie Seiten anlegen, ordnen und in der Grösse ändern, wie Sie mit Ebenen und dem Objekt-Manager arbeiten und wie Hilfslinien, Gitter und Lineale beim genauen Platzieren helfen.</p>
+<h2 id="pages"><a name="pages"></a>Seiten</h2>
+<h3 id="seiten-wechseln"><a name="seiten-wechseln"></a>Seiten wechseln</h3>
+<ul>
+<li>Klicken Sie unten im Dokumentfenster auf den Reiter einer Seite.</li>
+<li><code>Bild↑</code> / <code>Bild↓</code> oder <strong>Layout &gt; Vorige Seite</strong> / <strong>Layout &gt; Nächste Seite</strong>.</li>
+<li>Doppelklick auf eine Miniatur im Andockfenster <a href="#docker-pages">Seiten</a>.</li>
+</ul>
+<h3 id="seiten-einf-gen-l-schen-und-ordnen"><a name="seiten-einf-gen-l-schen-und-ordnen"></a>Seiten einfügen, löschen und ordnen</h3>
+<p>Die Seitenbefehle finden Sie im Menü <strong>Layout</strong>, im Kontextmenü eines Seitenreiters (Rechtsklick) und im Andockfenster <strong>Seiten</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>Befehl</th>
+<th>Wirkung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Seite einfügen</strong></td>
+<td>öffnet den Dialog <strong>Seiten einfügen</strong>: <strong>Anzahl Seiten:</strong>, <strong>Einfügen:</strong> <strong>Davor</strong> oder <strong>Danach</strong>, bezogen auf <strong>Seite:</strong></td>
+</tr>
+<tr>
+<td><strong>Seite davor einfügen</strong> / <strong>Seite danach einfügen</strong></td>
+<td>eine leere Seite direkt neben der aktuellen (Kontextmenü)</td>
+</tr>
+<tr>
+<td><strong>Seite duplizieren …</strong></td>
+<td>kopiert die Seite; Sie wählen <strong>Vor der ausgewählten Seite</strong> oder <strong>Nach der ausgewählten Seite</strong> und <strong>Nur Ebenen kopieren</strong> (leere Seite mit gleichen Ebenen) oder <strong>Ebenen und Inhalt kopieren</strong></td>
+</tr>
+<tr>
+<td><strong>Seite umbenennen …</strong></td>
+<td>eigener <strong>Seitenname:</strong>; bleibt das Feld bei «Seite n», behält die Seite ihren automatischen Namen</td>
+</tr>
+<tr>
+<td><strong>Seite verschieben …</strong></td>
+<td>setzt die Seite an eine <strong>Neue Position:</strong></td>
+</tr>
+<tr>
+<td><strong>Seite löschen</strong></td>
+<td>entfernt die aktuelle Seite samt Inhalt</td>
+</tr>
+<tr>
+<td><strong>Seitenausrichtung wechseln</strong></td>
+<td>wechselt zwischen Hoch- und Querformat</td>
+</tr>
+</tbody>
+</table>
+<p>Am schnellsten ordnen Sie Seiten um, indem Sie einen Seitenreiter an eine neue Stelle ziehen.</p>
+<blockquote>
+<p><strong>Tipp:</strong> Haben Sie versehentlich eine Seite gelöscht, holt <strong>Bearbeiten &gt; Rückgängig</strong> sie zurück.</p>
+</blockquote>
+<h3 id="seitengr-sse"><a name="seitengr-sse"></a>Seitengrösse</h3>
+<p>Ist nichts ausgewählt, zeigt die Eigenschaftsleiste beim Auswahlwerkzeug die Seiteneinstellungen:</p>
+<table>
+<thead>
+<tr>
+<th>Feld</th>
+<th>Wirkung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Papierformat</strong></td>
+<td>Normformat wie A4 oder <strong>Benutzerdefiniert</strong></td>
+</tr>
+<tr>
+<td><strong>Seitenbreite</strong>, <strong>Seitenhöhe</strong></td>
+<td>eigene Masse</td>
+</tr>
+<tr>
+<td><strong>Hochformat</strong>, <strong>Querformat</strong></td>
+<td>Ausrichtung</td>
+</tr>
+<tr>
+<td><strong>Alle Seiten</strong> / <strong>Aktuelle Seite</strong></td>
+<td>ob die Grösse für alle Seiten oder nur für die aktuelle gilt</td>
+</tr>
+<tr>
+<td><strong>Einheiten:</strong></td>
+<td>Masseinheit für Lineale und alle Zahlenfelder</td>
+</tr>
+<tr>
+<td><strong>Verschiebungsabstand (Pfeiltasten)</strong></td>
+<td>wie weit ein Druck auf eine Pfeiltaste ein Objekt verschiebt</td>
+</tr>
+<tr>
+<td><strong>Duplikatabstand waagrecht</strong> / <strong>senkrecht</strong></td>
+<td>Versatz beim Duplizieren</td>
+</tr>
+</tbody>
+</table>
+<p>Ausführlicher geht es unter <strong>Extras &gt; Optionen … &gt; Dokument &gt; Seitengrösse</strong> (<code>Strg+J</code>), u. a. mit <strong>Grösse nur auf aktuelle Seite anwenden</strong>, <strong>Seitenrand anzeigen</strong> und <strong>Randanschnitt:</strong>.</p>
+<p>In der Mehrseitenansicht ändern Sie die Grösse einer Seite auch mit der Maus (siehe unten).</p>
+<p><a href="https://www.youtube.com/watch?v=snarzYb2rqY">Video: Mehrere Seiten verwalten – Seiten-Andockfenster und Mehrseitenansicht</a></p>
+<h2 id="docker-pages"><a name="docker-pages"></a>Andockfenster Seiten</h2>
+<p>Das Andockfenster <strong>Seiten</strong> (<strong>Fenster &gt; Andockfenster &gt; Seiten</strong>) zeigt alle Seiten als Miniaturen.</p>
+<ul>
+<li><strong>Suchen</strong>: filtert die Seiten nach ihrem Namen.</li>
+<li><strong>Seite hinzufügen</strong>: fügt hinter der aktuellen Seite eine leere Seite ein.</li>
+<li><strong>Seite löschen</strong>: löscht die aktuelle Seite.</li>
+<li><strong>Mehrseitenansicht</strong>: schaltet die Mehrseitenansicht ein und aus.</li>
+<li><strong>Einstellungen der Mehrseitenansicht</strong> (Zahnrad): <strong>Layout:</strong> <strong>Raster</strong>, <strong>Waagrecht</strong> oder <strong>Senkrecht</strong>, dazu <strong>Spalten:</strong> und <strong>Abstand:</strong>.</li>
+<li><strong>Optionen</strong>: alle Seitenbefehle als Menü.</li>
+<li>Unten wählen Sie <strong>Listenansicht</strong> oder <strong>Rasteransicht</strong> und mit dem Regler die <strong>Miniaturgrösse</strong>.</li>
+</ul>
+<p>Ziehen Sie eine Miniatur an eine andere Stelle, um die Seite zu verschieben; eine blaue Linie zeigt die Einfügestelle. Ein Doppelklick zeigt die Seite.</p>
+<p><img alt="Andockfenster Seiten in der Rasteransicht mit sechs Miniaturen" src="../img/de/docker-pages.png" width="287" /></p>
+<h2 id="mehrseitenansicht"><a name="mehrseitenansicht"></a>Mehrseitenansicht</h2>
+<p><strong>Ansicht &gt; Mehrseitenansicht</strong> zeigt alle Seiten nebeneinander; alle bleiben bearbeitbar. <strong>Ansicht &gt; Alle Seiten einpassen</strong> zoomt so, dass alle Seiten sichtbar sind.</p>
+<ul>
+<li>Klicken Sie in eine Seite, um sie zur aktuellen Seite zu machen.</li>
+<li>Ziehen Sie Objekte von einer Seite auf eine andere.</li>
+<li>Klicken Sie auf den Namen einer Seite, um die Seite auszuwählen; ein Rechtsklick darauf zeigt die Seitenbefehle.</li>
+<li>Ist eine Seite ausgewählt, ziehen Sie an ihren Griffen, um sie grösser oder kleiner zu machen. Mit <code>Umschalt</code> bleibt sie dabei zentriert.</li>
+</ul>
+<p>Die Anordnung stellen Sie im Andockfenster <strong>Seiten</strong> unter dem Zahnrad ein.</p>
+<h2 id="masterseite"><a name="masterseite"></a>Masterseite</h2>
+<p>Die Masterseite enthält alles, was auf <strong>jeder</strong> Seite erscheinen soll, etwa Logo, Kopfzeile, Hintergrund oder Seitenrand.</p>
+<ul>
+<li><strong>Anordnen &gt; Auf Masterseite verschieben</strong> verschiebt die ausgewählten Objekte auf die Masterseite. Sie erscheinen danach auf allen Seiten.</li>
+<li><strong>Anordnen &gt; Auf aktuelle Seite verschieben</strong> holt sie zurück auf die aktuelle Seite.</li>
+</ul>
+<p>Ist ein Objekt der Masterseite ausgewählt, zeigt die Statusleiste den Zusatz «(Masterseite)». Im <a href="#docker-objects">Objekt-Manager</a> steht die Masterseite zuoberst.</p>
+<h2 id="layers"><a name="layers"></a>Ebenen</h2>
+<p>Jede Seite enthält Objekte in Ebenen. Ein neues Dokument hat auf jeder Seite die Ebene «Ebene 1», die Masterseite die Ebene «Master-Ebene 1». Dateien aus anderen Programmen, etwa CDR-Dateien, bringen ihre eigenen Ebenen mit.</p>
+<p>Ebenen verwalten Sie im <a href="#docker-objects">Objekt-Manager</a>:</p>
+<ul>
+<li><strong>Aktive Ebene</strong>: Ein Klick auf den Namen einer Ebene macht sie zur aktiven Ebene (fett). Neue Objekte kommen in diese Ebene.</li>
+<li><strong>Neue Ebene</strong> legt eine Ebene über der aktiven an, <strong>Neue Masterebene (auf allen Seiten)</strong> eine Ebene der Masterseite, deren Inhalt auf allen Seiten erscheint.</li>
+<li><strong>Umbenennen</strong>: Doppelklick auf den Namen. Das geht auch für Objekte.</li>
+<li>Die drei Symbole rechts schalten die Ebene <strong>sichtbar/verborgen</strong>, <strong>drucken/nicht drucken</strong> und <strong>gesperrt/bearbeitbar</strong>. Objekte verborgener oder gesperrter Ebenen lassen sich nicht auswählen; nicht druckbare Ebenen fehlen beim Drucken und Exportieren.</li>
+<li><strong>Ebene nach oben</strong> / <strong>Ebene nach unten</strong> ändern die Reihenfolge der Ebenen.</li>
+<li><strong>Auswahl auf die aktive Ebene verschieben</strong> legt die gewählten Objekte in die aktive (bzw. die angeklickte) Ebene.</li>
+<li><strong>Ebene löschen</strong> entfernt die Ebene mit ihrem Inhalt. Die letzte Ebene einer Seite bleibt.</li>
+</ul>
+<p>Dieselben Befehle stehen im Kontextmenü (Rechtsklick) des Objekt-Managers.</p>
+<p>Innerhalb einer Ebene ordnen Sie Objekte mit <strong>Anordnen &gt; Anordnung</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>Befehl</th>
+<th>Tastenkürzel</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Nach vorn auf der Seite</strong></td>
+<td><code>Strg+Pos1</code></td>
+</tr>
+<tr>
+<td><strong>Nach hinten auf der Seite</strong></td>
+<td><code>Strg+Ende</code></td>
+</tr>
+<tr>
+<td><strong>Nach vorn auf der Ebene</strong></td>
+<td><code>Umschalt+Bild↑</code></td>
+</tr>
+<tr>
+<td><strong>Nach hinten auf der Ebene</strong></td>
+<td><code>Umschalt+Bild↓</code></td>
+</tr>
+<tr>
+<td><strong>Eins nach vorn</strong></td>
+<td><code>Strg+Bild↑</code></td>
+</tr>
+<tr>
+<td><strong>Eins nach hinten</strong></td>
+<td><code>Strg+Bild↓</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="docker-objects"><a name="docker-objects"></a>Objekt-Manager</h2>
+<p>Der <strong>Objekt-Manager</strong> (<strong>Fenster &gt; Andockfenster &gt; Objekt-Manager</strong>) zeigt den Aufbau des Dokuments als Baum: zuoberst die <strong>Masterseite</strong>, darunter die Seiten, in jeder Seite die Ebenen und darin die Objekte. Das vorderste Objekt steht jeweils oben.</p>
+<ul>
+<li>Die aktuelle Seite ist fett und aufgeklappt.</li>
+<li>Gruppen lassen sich aufklappen («Gruppe aus 3 Objekten»).</li>
+<li>Objekte mit eigenem Namen erscheinen unter diesem Namen. Den Namen vergeben Sie im Andockfenster <a href="05-fuellung-kontur.html#docker-properties">Objekteigenschaften</a>.</li>
+<li>Ausgeblendete Ebenen erscheinen grau, die aktive Ebene fett.</li>
+<li>Die Leiste über dem Baum enthält die Befehle für <a href="#layers">Ebenen</a>.</li>
+</ul>
+<p>Ein Klick auf einen Eintrag wählt das Objekt aus; mit <code>Strg</code>+Klick oder <code>Umschalt</code>+Klick wählen Sie mehrere. Liegt das Objekt auf einer anderen Seite, wechselt TANGENTA dorthin. Umgekehrt markiert der Objekt-Manager immer, was Sie auf der Zeichenfläche auswählen – praktisch, um ein verdecktes Objekt zu finden.</p>
+<p><img alt="Objekt-Manager mit Masterseite, zwei Seiten und aufgeklappter Gruppe" src="../img/de/docker-objects.png" width="287" /></p>
+<h2 id="page-numbers"><a name="page-numbers"></a>Seitenzahlen</h2>
+<p><strong>Layout &gt; Seitenzahl einfügen</strong> setzt automatisch nummerierte Seitenzahlen:</p>
+<ul>
+<li><strong>Auf allen Seiten</strong> legt die Seitenzahl unten in der Mitte auf die Masterebene «Seitenzahlen». Jede Seite zeigt ihre eigene Nummer.</li>
+<li><strong>Auf der aktiven Ebene</strong> setzt sie nur auf die aktuelle Seite.</li>
+<li><strong>Seitenzahl als Feld im Text</strong> und <strong>Seitenanzahl als Feld im Text</strong> fügen beim Bearbeiten eines Textes ein Feld an der Schreibmarke ein, z. B. «Seite # von #».</li>
+</ul>
+<p>Beim Bearbeiten steht ein Feld als «#», sonst zeigt es die Nummer der Seite. Felder lassen sich formatieren wie anderer Text, und sie stimmen auch beim Drucken, Exportieren und in der Mehrseitenansicht.</p>
+<h2 id="guides"><a name="guides"></a>Hilfslinien</h2>
+<p>Hilfslinien sind Linien, an denen Sie Objekte ausrichten. Sie werden weder gedruckt noch exportiert.</p>
+<h3 id="hilfslinien-setzen-und-ndern"><a name="hilfslinien-setzen-und-ndern"></a>Hilfslinien setzen und ändern</h3>
+<ol>
+<li>Blenden Sie die Lineale ein (<strong>Ansicht &gt; Lineale</strong>).</li>
+<li>Ziehen Sie aus dem oberen Lineal eine waagrechte, aus dem linken Lineal eine senkrechte Hilfslinie auf die Seite.</li>
+</ol>
+<ul>
+<li><strong>Verschieben</strong>: Klicken Sie die Hilfslinie an und ziehen Sie sie.</li>
+<li><strong>Löschen</strong>: Ziehen Sie sie zurück ins Lineal, oder wählen Sie sie aus und drücken <code>Entf</code>.</li>
+<li><strong>Drehen</strong>: Klicken Sie die Hilfslinie zweimal an. An den Enden erscheinen Drehgriffe; den Drehpunkt ⊙ können Sie frei verschieben, auch neben die Linie.</li>
+</ul>
+<p>Ist eine Hilfslinie ausgewählt, zeigt die Eigenschaftsleiste:</p>
+<table>
+<thead>
+<tr>
+<th>Feld</th>
+<th>Wirkung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Ankerpunkt x</strong> / <strong>Ankerpunkt y</strong></td>
+<td>Lage der Hilfslinie</td>
+</tr>
+<tr>
+<td><strong>Winkel der Hilfslinie (gegen den Uhrzeigersinn)</strong></td>
+<td>schräge Hilfslinien</td>
+</tr>
+<tr>
+<td><strong>Waagrecht stellen</strong> / <strong>Senkrecht stellen</strong></td>
+<td>setzt den Winkel auf 0° bzw. 90°</td>
+</tr>
+<tr>
+<td><strong>Hilfslinie auf allen Seiten</strong> / <strong>Hilfslinie nur auf dieser Seite</strong></td>
+<td>ob die Hilfslinie auf allen Seiten gilt (Vorgabe) oder nur auf der aktuellen</td>
+</tr>
+</tbody>
+</table>
+<h3 id="anzeigen-und-einrasten"><a name="anzeigen-und-einrasten"></a>Anzeigen und einrasten</h3>
+<ul>
+<li><strong>Ansicht &gt; Hilfslinien</strong> blendet die Hilfslinien ein und aus.</li>
+<li><strong>Ansicht &gt; Ausrichten an &gt; Hilfslinien</strong> lässt Objekte beim Verschieben an den Hilfslinien einrasten.</li>
+<li><strong>Ansicht &gt; Ausrichten an &gt; Dynamische Hilfslinien</strong> (<code>Alt+Umschalt+D</code>) zeigt beim Zeichnen und Verschieben vorübergehende Hilfslinien aus den Punkten anderer Objekte.</li>
+<li><strong>Ansicht &gt; Ausrichten an &gt; Ausrichtungshilfslinien</strong> (<code>Alt+Umschalt+A</code>) zeigt Linien, sobald Kanten oder Mitten zweier Objekte auf gleicher Höhe liegen.</li>
+</ul>
+<h3 id="hilfslinien-genau-eingeben"><a name="hilfslinien-genau-eingeben"></a>Hilfslinien genau eingeben</h3>
+<p>Unter <strong>Extras &gt; Optionen … &gt; Dokument &gt; Hilfslinien</strong> legen Sie Hilfslinien mit Zahlen an:</p>
+<ul>
+<li><strong>Horizontal</strong> und <strong>Vertikal</strong>: Position eingeben, <strong>Hinzufügen</strong>; ausgewählte Einträge <strong>Verschieben</strong> oder <strong>Löschen</strong>, <strong>Alle löschen</strong>. <strong>Nur auf dieser Seite</strong> beschränkt eine neue Hilfslinie auf die aktuelle Seite.</li>
+<li><strong>Hilfslinien</strong>: schräge Hilfslinien mit Punkt und <strong>Winkel:</strong>.</li>
+<li><strong>Voreinstellungen</strong>: fertige Sätze wie <strong>Ein-Zentimeter-Ränder</strong>, <strong>Randanschnittbereich</strong>, <strong>Seitenränder</strong>, <strong>Druckbarer Bereich</strong>, <strong>Dreispaltiges Rundschreiben</strong> oder <strong>Grundgitter</strong>. Unter <strong>Benutzerdefinierte Voreinstellungen</strong> bestimmen Sie <strong>Ränder:</strong>, <strong>Spalten:</strong>, <strong>Spaltenabstand:</strong> und Raster selbst. <strong>Voreinstellung zuweisen</strong> legt die Hilfslinien an.</li>
+</ul>
+<p>Auf der obersten Seite <strong>Hilfslinien</strong> stellen Sie <strong>Hilfslinien anzeigen</strong>, <strong>An Hilfslinien ausrichten</strong> und die Farben ein.</p>
+<p><a href="https://www.youtube.com/watch?v=mnA88k2pVYM">Video: Buchumschlag mit Tropfenform gestalten – Smart-Füllung und Hilfslinien</a></p>
+<h2 id="gitter"><a name="gitter"></a>Gitter</h2>
+<p>Das Dokumentgitter ist ein regelmässiges Raster über der Seite.</p>
+<ul>
+<li><strong>Ansicht &gt; Gitter</strong> blendet es ein und aus.</li>
+<li><strong>Ansicht &gt; Ausrichten an &gt; Gitter</strong> (<code>Strg+Y</code>) lässt Objekte am Gitter einrasten.</li>
+</ul>
+<p>Einstellungen unter <strong>Extras &gt; Optionen … &gt; Dokument &gt; Gitter</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>Einstellung</th>
+<th>Wirkung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Angabe:</strong></td>
+<td><strong>Gitterlinien pro Millimeter</strong> oder <strong>Abstand in Millimetern</strong></td>
+</tr>
+<tr>
+<td><strong>Horizontal:</strong> / <strong>Vertikal:</strong></td>
+<td>Dichte bzw. Abstand in beiden Richtungen</td>
+</tr>
+<tr>
+<td><strong>An Gitter ausrichten</strong>, <strong>Gitter anzeigen</strong></td>
+<td>wie im Menü <strong>Ansicht</strong></td>
+</tr>
+<tr>
+<td><strong>Als Linien</strong> / <strong>Als Punkte</strong></td>
+<td>Darstellung des Gitters</td>
+</tr>
+</tbody>
+</table>
+<p>Auf derselben Seite stellen Sie das <a href="06-text.html#baseline-grid">Grundlinienraster</a> für Mengentext und das <strong>Pixelgitter</strong> ein. Das Pixelgitter erscheint erst ab 800 % Vergrösserung; <strong>An Pixel ausrichten</strong> lässt Objekte an ganzen Pixeln einrasten.</p>
+<h2 id="lineale"><a name="lineale"></a>Lineale</h2>
+<p><strong>Ansicht &gt; Lineale</strong> blendet die Lineale oben und links ein und aus. Sie zeigen die Masse in der Einheit des Dokuments und die Mausposition.</p>
+<ul>
+<li><strong>Nullpunkt verschieben</strong>: Ziehen Sie aus der Ecke zwischen den beiden Linealen auf die Zeichenfläche. Dort liegt danach der Nullpunkt.</li>
+<li><strong>Lineal-Optionen</strong>: Doppelklicken Sie auf die Ecke zwischen den Linealen.</li>
+<li><strong>Einheit wechseln</strong>: Ist nichts ausgewählt, wählen Sie die Einheit in der Eigenschaftsleiste unter <strong>Einheiten:</strong>. In Zahlenfelder können Sie auch eine andere Einheit tippen, etwa <code>10 pt</code> oder <code>3 cm</code>; TANGENTA rechnet um.</li>
+</ul>
+<p>Unter <strong>Extras &gt; Optionen … &gt; Dokument &gt; Lineale</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>Einstellung</th>
+<th>Wirkung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Schrittweite:</strong></td>
+<td>Verschiebung pro Druck auf eine Pfeiltaste</td>
+</tr>
+<tr>
+<td><strong>Grössere Schrittweite (Umschalt): ×</strong> / <strong>Kleinere Schrittweite (Strg): ÷</strong></td>
+<td>Faktor für Pfeiltaste mit <code>Umschalt</code> bzw. <code>Strg</code></td>
+</tr>
+<tr>
+<td><strong>Einheiten</strong> – <strong>Horizontal:</strong> / <strong>Vertikal:</strong></td>
+<td>Masseinheiten der Lineale</td>
+</tr>
+<tr>
+<td><strong>Ursprung</strong> – <strong>Horizontal:</strong> / <strong>Vertikal:</strong></td>
+<td>Lage des Nullpunkts</td>
+</tr>
+<tr>
+<td><strong>Unterteilungen pro Einheit:</strong></td>
+<td>Teilstriche der Lineale</td>
+</tr>
+<tr>
+<td><strong>Lineale anzeigen</strong></td>
+<td>wie <strong>Ansicht &gt; Lineale</strong></td>
+</tr>
+<tr>
+<td><strong>Zeichnungsmassstab</strong> – <strong>1 mm auf der Seite entspricht (mm):</strong></td>
+<td>für Pläne im Massstab: bei 100 zeigen Lineale und Statusleiste die wirklichen Masse für 1:100</td>
+</tr>
+</tbody>
+</table>
+<p>Bearbeiten Sie Mengentext, setzen Sie im oberen Lineal Tabulatoren, siehe <a href="06-text.html">Text</a>.</p>
+</body></html>

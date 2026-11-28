@@ -1,0 +1,13 @@
+{
+ "id": "ambientcg:Metal049A",
+ "names": {
+  "de": "Edelstahl poliert",
+  "en": "Polished stainless steel"
+ },
+ "category": "metal",
+ "source": "ambientCG",
+ "license": "CC0",
+ "url": "https://ambientcg.com/a/Metal049A",
+ "size_mm": 500,
+ "kind": "material"
+}

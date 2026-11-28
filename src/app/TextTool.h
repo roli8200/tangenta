@@ -45,6 +45,8 @@ public:
     bool keyPress(QKeyEvent* event) override;
     // Text an der Schreibmarke einfügen, mit Blitzkorrektur (ein Zeichen; '\n' = Absatzende)
     void typeText(const QString& text);
+    // Feld (TextObject::kPageNumberField / kPageCountField) an der Schreibmarke
+    void insertField(char16_t field);
     bool capturesKeyboard() const override { return editing() || linking(); }
     void paintOverlay(QPainter& p) override;
 
@@ -69,6 +71,11 @@ public:
     // Auf die Markierung anwenden, ohne Markierung auf das, was als Nächstes getippt wird
     void applyFormat(const std::function<void(CharFormat&)>& fn);
     void setAlignment(TextParagraph::Align align);
+    // Absatzformat der markierten Absätze (bzw. des Absatzes mit der Schreibmarke)
+    void applyParagraphFormat(const std::function<void(TextParagraph&)>& fn);
+    // Zeichenformat auf die ganzen Absätze unter Cursor bzw. Markierung (Absatzstil ohne Markierung)
+    void applyFormatToParagraphs(const std::function<void(CharFormat&)>& fn);
+    TextParagraph currentParagraph() const;
     // Absatz an der Schreibmarke: Aufzählungszeichen bzw. Initiale über lines Zeilen (0 = aus)
     void setBullet(bool on);
     void setDropCap(int lines);

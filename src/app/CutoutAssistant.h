@@ -1,5 +1,7 @@
 #pragma once
 
+#include <QPointer>
+
 #include <QDialog>
 #include <QImage>
 #include <QList>
@@ -21,12 +23,17 @@ class QToolButton;
 
 namespace vek {
 
-class CutoutView;
+class AiProgressWindow;
 
-// Freistellungs-Assistent (Bitmaps > Freistellungs-Assistent): Mit dem grünen Marker ein Band über
-// die Kante des Motivs ziehen, das Innere füllen, Vorschau. Die Kante rechnet cutout::solveAlpha
+class CutoutView;
+class SubjectFinder;
+
+// Freistellungs-Assistent (Bitmaps > Freistellungs-Assistent). Zuerst mit KI: «Mit KI freistellen» lässt ein
+// Freistellmodell das Motiv suchen; daraus werden das grüne Kantenband und die blaue Füllung, und die Vorschau
+// erscheint gleich (ROKA 27.11.: erst KI versuchen, sonst von Hand). Von Hand: mit dem grünen Marker ein Band
+// über die Kante des Motivs ziehen, das Innere füllen, Vorschau. Die Kante rechnet cutout::solveAlpha
 // pixelgenau aus den Farben (auch Haare und Fell); mit den Pinseln "Detail behalten/entfernen"
-// lässt sich das Ergebnis nachbessern. Alles läuft lokal.
+// lässt sich das Ergebnis nachbessern.
 class CutoutAssistant : public QDialog {
     Q_OBJECT
 
@@ -58,6 +65,14 @@ public:
     bool working() const { return m_busy; }
     QImage alpha() const { return m_alpha; }
     QImage trimapImage() const;
+    // Mit KI freistellen (Knopf): Verfahren 0 = lokal, 1 = OpenAI
+    void findSubject();
+    bool findingSubject() const;
+    // Maske der KI (Grayscale8, Bildgrösse, 255 = Motiv) als Kantenband und Füllung übernehmen; auch für Tests
+    void applySubjectMask(const QImage& mask);
+    // Kantenband: alle Bildpunkte höchstens radius vom Rand der Maske (Schwelle 50 %) entfernt, dazu die weichen
+    // Bildpunkte der Maske
+    static QImage edgeBand(const QImage& mask, int radius);
 
 signals:
     void previewReady();
@@ -95,10 +110,19 @@ private:
     int m_generation = 0;
     std::shared_ptr<std::atomic_bool> m_cancel;
     QImage m_prior;        // Modell (BiRefNet), einmal je Bild
+    SubjectFinder* m_finder = nullptr;
+    // «Mit KI freistellen»: Fortschritt der KI und danach der Kantenberechnung (ROKA 27.11.)
+    QPointer<AiProgressWindow> m_findProgress;
+    QComboBox* m_findMethod = nullptr;
+    QPushButton* m_findButton = nullptr;
+    QLabel* m_findStatus = nullptr;
 
     CutoutView* m_view = nullptr;
     QList<QToolButton*> m_toolButtons;
     QSpinBox* m_size = nullptr;
+    QSpinBox* m_bandWidth = nullptr; // «1. Mit KI freistellen»: Breite des Kantenbands (= Spitzengrösse)
+    QImage m_subjectMask;            // letzte Maske der KI, für eine neue Kantenbreite ohne neue Anfrage
+    bool m_editedSinceSubject = false;
     QSlider* m_sizeSlider = nullptr;
     QCheckBox* m_showMarker = nullptr;
     QCheckBox* m_showFill = nullptr;
@@ -110,7 +134,10 @@ private:
     QSlider* m_hardness = nullptr;
     QRadioButton* m_resultCutout = nullptr;
     QRadioButton* m_resultBoth = nullptr;
-    QPushButton* m_previewButton = nullptr;
+    QPushButton* m_previewButton = nullptr; // Ansicht «Vorschau» (rechnet, wenn etwas geändert wurde)
+    QPushButton* m_drawButton = nullptr;    // Ansicht «Zeichnen»
+    void showDrawing();
+    void showPreview();
     QPushButton* m_ok = nullptr;
     QToolButton* m_undoButton = nullptr;
     QToolButton* m_redoButton = nullptr;
@@ -137,6 +164,15 @@ public:
     QPointF toWidget(const QPointF& image) const;
     void updateOverlay(const QRect& imageRect);
     void rebuildOverlay();
+    QPointF offset() const { return m_offset; }
+    void setOffset(const QPointF& imagePoint);
+    QSize imageSize() const { return m_display.size(); }
+
+signals:
+    // Zoom oder Ausschnitt geändert (für die Rollbalken)
+    void viewChanged();
+
+public:
     QColor markerColor = QColor(40, 220, 60);
     QColor fillColor = QColor(30, 80, 230);
 

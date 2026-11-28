@@ -1,0 +1,540 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bitmaps – User guide – TANGENTA</title>
+  <meta name="description" content="User guide: Bitmaps">
+  <link rel="canonical" href="https://tangenta.ch/en/help/08-bitmaps.html">
+  <link rel="icon" href="../../img/favicon.png">
+  <link rel="stylesheet" href="../../styles.css?v=3e65514c00">
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="../../en/index.html"><img src="../../img/tangenta.svg" alt="" width="32" height="32"><span>TANGENTA</span></a>
+  <nav class="links"><a href="../../en/features.html">Features</a><a href="../../en/tutorials.html">Tutorials</a><a href="../../en/ai.html">AI assistant</a><a href="../../en/help/00-index.html" aria-current="page">Help</a><a href="../../en/download.html">Download</a><a href="https://github.com/roli8200/tangenta">GitHub</a></nav>
+  <details class="lang"><summary aria-label="Language">EN</summary><div class="lang-menu"><a href="../../help.html" hreflang="de" lang="de"><b>DE</b> Deutsch</a><a href="../../en/help.html" hreflang="en" lang="en" aria-current="true"><b>EN</b> English</a><a href="../../fr/help.html" hreflang="fr" lang="fr"><b>FR</b> Français</a><a href="../../it/help.html" hreflang="it" lang="it"><b>IT</b> Italiano</a></div></details>
+  <a class="btn btn-primary btn-small" href="../../en/download.html">Download</a>
+  <details class="menu"><summary aria-label="Menu"><span></span><span></span><span></span></summary><div class="menu-panel"><a href="../../en/features.html">Features</a><a href="../../en/tutorials.html">Tutorials</a><a href="../../en/ai.html">AI assistant</a><a href="../../en/help/00-index.html" aria-current="page">Help</a><a href="../../en/download.html">Download</a><a href="https://github.com/roli8200/tangenta">GitHub</a></div></details>
+</header>
+
+<main class="help">
+  <aside class="help-toc"><h2>Contents</h2><ol><li><a href="00-index.html">TANGENTA Help</a></li><li><a href="01-erste-schritte.html">Getting Started</a></li><li><a href="02-oberflaeche.html">The User Interface</a></li><li><a href="03-werkzeuge.html">Tools</a></li><li><a href="04-objekte.html">Editing Objects</a></li><li><a href="05-fuellung-kontur.html">Fill and Outline</a></li><li><a href="06-text.html">Text</a></li><li><a href="07-effekte.html">Effects</a></li><li class="current"><a href="08-bitmaps.html" aria-current="page">Bitmaps</a></li><li><a href="09-ki.html">AI Assistant and AI accounts</a></li><li><a href="10-bildersuche.html">Image Search</a></li><li><a href="11-seiten-ebenen.html">Pages, Layers, and Guides</a></li><li><a href="12-dateien.html">Files, Import, Export, and Printing</a></li><li><a href="13-anpassen.html">Customizing</a></li><li><a href="14-skripte.html">JavaScript Scripts</a></li><li><a href="15-tastenkuerzel.html">Shortcuts</a></li><li><a href="16-fragen.html">Frequently Asked Questions</a></li></ol></aside>
+  <article class="help-body">
+<h1 id="bitmaps">Bitmaps</h1>
+<p>This chapter describes how you bring photos and other pixel images into TANGENTA, adjust them, apply effects, convert them to vectors, improve them with AI, and cut them out. Most commands are in the <strong>Bitmaps</strong> menu; you find some color corrections under <strong>Effects &gt; Adjust</strong>.</p>
+<h2 id="importing-images">Importing images</h2>
+<ul>
+<li><strong>File &gt; Import …</strong> (<code>Ctrl+I</code>) places one or more images in the current document.</li>
+<li><strong>File &gt; Open …</strong> (<code>Ctrl+O</code>) opens an image as a new document (page size A4).</li>
+<li><strong>File &gt; Image Search …</strong> or <strong>Bitmaps &gt; Image Search …</strong> searches the internet for free photos and icons, see <a href="10-bildersuche.html#dlg-image-search">Image Search</a>.</li>
+</ul>
+<p>TANGENTA reads all image formats that Qt supports (PNG, JPEG, TIFF including 16-bit, WebP, GIF, BMP …), plus PSD and PCX.</p>
+<h3 id="camera-raw-files">Camera raw files</h3>
+<p>You open and import raw files from digital cameras like any other image, for example NEF, NRW, CR2, CR3, CRW, ARW, SRF, SR2, DNG, RAF, ORF, RW2, PEF, SRW, RWL, 3FR, IIQ, X3F, ERF, KDC, MRW, and RAW. TANGENTA develops them on import with 16 bits per channel, the camera's white balance, and the sRGB color space. After that, you edit the image like any other, for example with the <a href="#dlg-image-adjust">Image Adjustment Editor</a>.</p>
+<blockquote>
+<p><strong>Tip:</strong> Under <strong>Tools &gt; Options &gt; Global &gt; Filters &gt; Associate</strong>, you can specify that NEF files open in TANGENTA when double-clicked (on Windows).</p>
+</blockquote>
+<h2 id="converting-to-a-bitmap">Converting to a bitmap</h2>
+<p><strong>Bitmaps &gt; Convert to Bitmap …</strong> converts the selected vector objects into a pixel image. In the dialog, you choose the <strong>Resolution</strong> in dpi and whether the background stays transparent (<strong>Transparent Background</strong>).</p>
+<h2 id="crop-bitmap-color-mask-mode">Crop bitmap, color mask, mode</h2>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Bitmaps &gt; Crop Bitmap</strong></td>
+<td>For a cropped image (frame smaller than the image), the pixels outside the frame are removed permanently. The file becomes smaller.</td>
+</tr>
+<tr>
+<td><strong>Bitmaps &gt; Bitmap Color Mask …</strong></td>
+<td>Hides a color: choose the color under <strong>Hide Color</strong>, and under <strong>Tolerance</strong> (0–100 %) set how far similar colors are included.</td>
+</tr>
+<tr>
+<td><strong>Bitmaps &gt; Mode</strong></td>
+<td>Converts the image to <strong>Black and White (1-bit) …</strong> (with <strong>Threshold</strong>), <strong>Grayscale (8-bit)</strong>, <strong>Grayscale (16-bit)</strong>, <strong>Duotone (8-bit) …</strong>, or <strong>Duotone (16-bit) …</strong> (two colors, weighting of the second color).</td>
+</tr>
+<tr>
+<td><strong>Bitmaps &gt; Resample …</strong></td>
+<td>Recalculates the image to a new <strong>Resolution</strong> (dpi); <strong>New size</strong> shows the pixel count. The size on the page stays the same.</td>
+</tr>
+<tr>
+<td><strong>Bitmaps &gt; Straighten Image …</strong></td>
+<td>Rotates the image by a small angle (in 0.1° steps) and, if you wish, trims off the slanted edges.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="preview-dialogs">Preview dialogs</h2>
+<p>Almost all image commands open a dialog with a preview:</p>
+<ul>
+<li>Below the preview, you switch between <strong>Result Only</strong> and <strong>Before/After</strong>. In Before/After, the left half shows the original and the right half the result.</li>
+<li>To the right of the sliders is a histogram of the result.</li>
+<li>Transparent areas appear on a checkerboard.</li>
+<li><strong>OK</strong> applies the result to the entire image at full resolution. Each application is one undo step (<code>Ctrl+Z</code>).</li>
+</ul>
+<p>Under <strong>Tools &gt; Options &gt; Global &gt; Bitmap Effects</strong>, you specify which preview method the dialogs open with and whether they show the most recently used values.</p>
+<h2 id="dlg-image-adjust">Image Adjustment Editor</h2>
+<p><strong>Bitmaps &gt; Image Adjustment Editor …</strong> combines the most important photo corrections in one dialog.</p>
+<p><img loading="lazy" alt="Image Adjustment Editor with before/after preview and sliders" src="../../hilfe/img/en/dlg-image-adjust.jpg" /></p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Auto Adjust</strong></td>
+<td>Switch: stretches the tonal range automatically before the sliders take effect.</td>
+</tr>
+<tr>
+<td><strong>Temperature</strong></td>
+<td>warmer (more yellow) or cooler (more blue)</td>
+</tr>
+<tr>
+<td><strong>Tint</strong></td>
+<td>shift between green and magenta, against color casts</td>
+</tr>
+<tr>
+<td><strong>Saturation</strong></td>
+<td>stronger or paler colors</td>
+</tr>
+<tr>
+<td><strong>Brightness</strong></td>
+<td>entire image lighter or darker</td>
+</tr>
+<tr>
+<td><strong>Contrast</strong></td>
+<td>difference between light and dark</td>
+</tr>
+<tr>
+<td><strong>Highlights</strong></td>
+<td>only the light areas</td>
+</tr>
+<tr>
+<td><strong>Shadows</strong></td>
+<td>only the dark areas</td>
+</tr>
+<tr>
+<td><strong>Midtones</strong></td>
+<td>the middle brightness levels</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Reset to Original</strong> sets all sliders to zero and turns automatic adjustment off.</p>
+<p><strong>Bitmaps &gt; Auto Adjust</strong> applies only the automatic tonal correction, without a dialog.</p>
+<h3 id="more-color-corrections">More color corrections</h3>
+<p>Under <strong>Effects &gt; Adjust</strong> and <strong>Effects &gt; Correction</strong>, more corrections with preview are available:</p>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Brief description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Contrast Enhancement</strong>, <strong>Local Equalization …</strong></td>
+<td>improve contrast globally or by area</td>
+</tr>
+<tr>
+<td><strong>Sample/Target Balance …</strong></td>
+<td>for shadows, midtones, and highlights, take a <strong>Sample</strong> with the eyedropper in the preview and assign a <strong>Target color</strong> to each</td>
+</tr>
+<tr>
+<td><strong>Tone Curve …</strong></td>
+<td>see <a href="#dlg-tone-curve">Tone curve</a></td>
+</tr>
+<tr>
+<td><strong>Brightness/Contrast/Intensity …</strong> (<code>Ctrl+B</code>), <strong>Color Balance …</strong> (<code>Ctrl+Shift+B</code>), <strong>Gamma …</strong></td>
+<td>classic sliders</td>
+</tr>
+<tr>
+<td><strong>Hue/Saturation/Brightness …</strong> (<code>Ctrl+Shift+U</code>)</td>
+<td>shift colors, saturation, and brightness</td>
+</tr>
+<tr>
+<td><strong>Selective Color …</strong></td>
+<td>change a <strong>Colors</strong> range (Reds, Yellows … Blacks) in cyan, magenta, yellow, and black, <strong>Relative</strong> or <strong>Absolute</strong></td>
+</tr>
+<tr>
+<td><strong>Replace Colors …</strong></td>
+<td>replace an <strong>Old color</strong> (also with the eyedropper) with a <strong>New color</strong>; <strong>Range</strong>, hue, saturation, brightness</td>
+</tr>
+<tr>
+<td><strong>Desaturate</strong></td>
+<td>convert to grayscale</td>
+</tr>
+<tr>
+<td><strong>Channel Mixer …</strong></td>
+<td>for each <strong>Output channel</strong>, mix the proportions of red, green, blue, and a constant</td>
+</tr>
+<tr>
+<td><strong>Invert</strong>, <strong>Posterize …</strong></td>
+<td>negative; reduce the number of tone levels</td>
+</tr>
+</tbody>
+</table>
+<h2 id="dlg-tone-curve">Tone curve</h2>
+<p><strong>Effects &gt; Adjust &gt; Tone Curve …</strong> changes the brightness distribution with a curve. The input value runs horizontally, the output value vertically; the diagonal means "no change".</p>
+<ol>
+<li>Under <strong>Active channel</strong>, choose RGB (all channels) or a single channel (<strong>Red</strong>, <strong>Green</strong>, <strong>Blue</strong>).</li>
+<li>Click the curve to set a point and drag it. Up makes it lighter, down darker. A slight S shape increases contrast.</li>
+<li>To remove a point, drag it far out of the field. Two points always remain.</li>
+<li><strong>Reset Active Channel</strong> resets only the curve of the selected channel.</li>
+</ol>
+<p><img loading="lazy" alt="tone curve with an S curve in the RGB channel" src="../../hilfe/img/en/dlg-tone-curve.jpg" /></p>
+<h2 id="dlg-bitmap-effects">Bitmap effects</h2>
+<p>In the <strong>Bitmaps</strong> menu, the effects are arranged in groups:</p>
+<table>
+<thead>
+<tr>
+<th>Group</th>
+<th>Effects</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>3D Effects</strong></td>
+<td>3D Rotate, Perspective, Sphere, Cylinder, Page Curl, Emboss, Pinch/Punch</td>
+</tr>
+<tr>
+<td><strong>Art Strokes</strong></td>
+<td>Posterize, Charcoal, Impressionist, Watercolor, Scraperboard, Wavy Paper, Sketch pad, Oil Paint</td>
+</tr>
+<tr>
+<td><strong>Blur</strong></td>
+<td>Smooth, Soften, Gaussian blur, Motion blur, Radial blur, Zoom blur</td>
+</tr>
+<tr>
+<td><strong>Color transform</strong></td>
+<td>Solarize, Psychedelic, Halftone</td>
+</tr>
+<tr>
+<td><strong>Contour</strong></td>
+<td>Find edges, Edge detect, Trace contour</td>
+</tr>
+<tr>
+<td><strong>Creative</strong></td>
+<td>Fabric, Glass Block, Frame, Smoked Glass, Crystallize, Mosaic, Vignette</td>
+</tr>
+<tr>
+<td><strong>Distort</strong></td>
+<td>Pixelate, Ripple, Swirl, Wind, Tile, Diffuse</td>
+</tr>
+<tr>
+<td><strong>Noise</strong></td>
+<td>Add noise, Remove noise</td>
+</tr>
+<tr>
+<td><strong>Sharpen</strong></td>
+<td>Sharpen, Unsharp mask</td>
+</tr>
+</tbody>
+</table>
+<p>Every effect with settings opens a preview dialog with sliders. <strong>Reset</strong> restores the defaults.</p>
+<p><strong>Applied to an image</strong>, the effect changes the pixels directly.</p>
+<p><strong>Applied to a vector object, a text, or a group</strong>, the effect is attached as a live effect: the object remains editable. The <strong>Effects</strong> docker lists the object's effects; there you can show and hide, edit, reorder, or delete them, or convert them permanently into a bitmap with <strong>Apply Effects</strong> (see <a href="07-effekte.html#docker-effects">Effects</a>).</p>
+<h3 id="special-dialogs">Special dialogs</h3>
+<ul>
+<li><strong>Cylinder</strong>: <strong>Mode</strong> horizontal or vertical, strength in <strong>Percent</strong>.</li>
+<li><strong>Page Curl</strong>: choose the <strong>Corner</strong>, <strong>Direction</strong> vertical or horizontal, <strong>Paper</strong> opaque or transparent, <strong>Curl color</strong>, <strong>Background color</strong> (or transparent), width and height of the curl.</li>
+<li><strong>Frame</strong> (Creative): Under <strong>Frame template</strong>, choose an edge shape (for example frayed paper, brushstroke, soft edge, stamp). <strong>Mode</strong> <strong>Mask (transparent edge)</strong> makes the edge transparent, <strong>Colored edge</strong> paints it in the <strong>Frame color</strong>. In addition, there are edge width, opacity, softness, scale, rotation, and variation. On a SuperClip frame, the contents are clipped at the calculated edge.</li>
+</ul>
+<p><a href="https://www.youtube.com/watch?v=zhL5F3JGeNI">Video: Bitmap effects at a glance: 8 effects on one photo</a></p>
+<p><a href="https://www.youtube.com/watch?v=ErBpKuSLqDo">Video: Photo with a frayed frame and red tint – frame effect and multiply</a></p>
+<h2 id="dlg-trace">SuperTrace and Quick Trace</h2>
+<p>SuperTrace converts a pixel image into vector curves, for example a scanned logo.</p>
+<ul>
+<li><strong>Bitmaps &gt; Quick Trace</strong> traces without a dialog. You choose which preset it uses under <strong>Tools &gt; Options &gt; Workspace &gt; SuperTrace</strong> (<strong>Quick Trace:</strong> "Last used" or a fixed image type). There, <strong>Performance</strong> also controls how much the image is reduced beforehand (faster versus more accurate).</li>
+<li><strong>Bitmaps &gt; Outline Trace</strong> opens the <strong>SuperTrace</strong> dialog with a preset: <strong>Line Art</strong>, <strong>Logo</strong>, <strong>Detailed Logo</strong>, <strong>Clipart</strong>, <strong>Low-Quality Image</strong>, or <strong>High-Quality Image</strong>.</li>
+</ul>
+<p><img loading="lazy" alt="SuperTrace dialog with before-and-after preview" src="../../hilfe/img/en/dlg-trace.jpg" /></p>
+<h3 id="preview">Preview</h3>
+<p>At the top, you choose the <strong>Preview</strong>: <strong>Before and After</strong>, <strong>Large Preview</strong>, or <strong>Wireframe Overlay</strong> (with adjustable <strong>Transparency</strong>). The mouse wheel zooms, and you pan the view with the mouse; there are also buttons for Zoom In, Zoom Out, and Fit Whole Image.</p>
+<h3 id="settings-tab">Settings tab</h3>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Type of image</strong></td>
+<td>preset as above; sets all sliders accordingly</td>
+</tr>
+<tr>
+<td><strong>Detail</strong></td>
+<td>Low detail merges small spots with their surroundings.</td>
+</tr>
+<tr>
+<td><strong>Smoothing</strong></td>
+<td>Smooths the outlines and saves nodes.</td>
+</tr>
+<tr>
+<td><strong>Corner smoothness</strong></td>
+<td>Higher values round off corners.</td>
+</tr>
+<tr>
+<td><strong>Delete original image</strong></td>
+<td>The image is removed after tracing.</td>
+</tr>
+<tr>
+<td><strong>Remove background</strong></td>
+<td>Leaves out the background color: <strong>Automatically choose color</strong> (most frequent edge color) or <strong>Specify color:</strong> (color swatch or eyedropper, then click in the preview)</td>
+</tr>
+<tr>
+<td><strong>Remove color from entire image</strong></td>
+<td>Without the checkmark, only the areas of this color that touch the image edge disappear.</td>
+</tr>
+<tr>
+<td><strong>Merge adjacent objects of the same color</strong></td>
+<td>fewer, larger curves</td>
+</tr>
+<tr>
+<td><strong>Remove object overlap</strong></td>
+<td>Each color area lies only in its own region instead of being stacked on top of each other.</td>
+</tr>
+<tr>
+<td><strong>Group objects by color</strong></td>
+<td>Curves of the same color go into one group.</td>
+</tr>
+</tbody>
+</table>
+<p>The only <strong>Trace type</strong> currently available is <strong>Outline</strong>.</p>
+<h3 id="colors-tab">Colors tab</h3>
+<p>Under <strong>Number of colors</strong>, you set how many colors are used for tracing; <strong>Sort by</strong> orders the list by <strong>Frequency</strong> or <strong>Similarity</strong>. Select several colors and click <strong>Merge</strong> to combine them into one color; <strong>Edit …</strong> changes the selected color.</p>
+<h3 id="result">Result</h3>
+<p><strong>Trace Result Details</strong> shows the number of curves, nodes, and colors. With the <strong>Undo</strong> and <strong>Redo</strong> buttons, you step back and forward within the dialog, <strong>Reset</strong> restores the preset, <strong>Options …</strong> opens the SuperTrace options, and <strong>Help</strong> shows brief instructions. <strong>OK</strong> creates the curves as a group.</p>
+<p><a href="https://www.youtube.com/watch?v=NNYndGIMJc4">Video: Image outline for laser and vinyl cutters: cut line around a figure</a></p>
+<h2 id="trace-centerline">Centerline trace</h2>
+<p><strong>Bitmaps &gt; Centerline trace …</strong> turns line drawings, plans, handwriting or signatures into open lines along the middle of the strokes – unlike SuperTrace, which traces outlines as areas. The lines get the measured stroke width as outline and round ends.</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Threshold (0 = automatic):</strong></td>
+<td>from which brightness a pixel counts as a stroke; 0 determines the threshold automatically</td>
+</tr>
+<tr>
+<td><strong>Shortest line (pixels):</strong></td>
+<td>shorter pieces are dropped (specks, frays)</td>
+</tr>
+<tr>
+<td><strong>Smoothing:</strong></td>
+<td>higher = fewer nodes, calmer lines</td>
+</tr>
+<tr>
+<td><strong>Same width (1/0):</strong></td>
+<td>1: one common outline width in one curve; 0: each line with its own width as its own curve</td>
+</tr>
+</tbody>
+</table>
+<p>The preview shows the image faded with the lines found in red. The result is placed above the image; crossings split the lines into separate subpaths.</p>
+<h2 id="dlg-ai-image">Optimize Image with AI</h2>
+<p><strong>Bitmaps &gt; Optimize Image with AI …</strong> improves a selected photo with an AI service. Under <strong>Method</strong>, you choose between two approaches:</p>
+<ul>
+<li><strong>AI edits the image</strong>: An image model (OpenAI or Google Gemini) edits a copy of the image. TANGENTA transfers the result to the original.</li>
+<li><strong>AI suggests slider values</strong>: The AI sees a reduced copy and only suggests values for the sliders; the calculation is done in TANGENTA on the original. Fast and inexpensive, but limited to these sliders.</li>
+</ul>
+<p>Both methods require an <a href="09-ki.html#dlg-ai-accounts">AI account</a> with your own API key. <strong>Set Up …</strong> next to the <strong>AI Account</strong> field opens <strong>Tools &gt; Options &gt; Global &gt; AI</strong> directly.</p>
+<p><img loading="lazy" alt="Optimize Image with AI dialog, method &quot;AI edits the image&quot;" src="../../hilfe/img/en/dlg-ai-image.jpg" /></p>
+<h3 id="why-the-ai-account-field-is-grayed-out">Why the AI Account field is grayed out</h3>
+<p>The field is locked if no suitable account is set up. The dialog then shows a note.</p>
+<ul>
+<li>The <strong>Claude (subscription via Claude Code)</strong> account cannot pass images and never appears here.</li>
+<li>For <strong>AI edits the image</strong>, only <strong>OpenAI</strong> and <strong>Google Gemini</strong> accounts appear, because only these offer an image model.</li>
+<li>For <strong>AI suggests slider values</strong>, Claude with an API key, DeepSeek, Ollama, and LiteLLM are also suitable, provided the selected model can see images.</li>
+</ul>
+<h3 id="ai-edits-the-image">AI edits the image</h3>
+<ol>
+<li>Choose the <strong>AI Account</strong> and, under <strong>Image model</strong>, the provider's model (for OpenAI, for example, gpt-image-2, gpt-image-1.5, gpt-image-1-mini; for Gemini, gemini-2.5-flash-image or gemini-3-pro-image-preview). You can type in your own model names. For OpenAI, you also choose the quality <strong>High</strong>, <strong>Medium</strong>, or <strong>Low</strong>: higher is more accurate, takes longer, and costs more.</li>
+<li>Under <strong>Target</strong>, choose the look you want: <strong>Natural and balanced</strong>, <strong>Vivid, strong colors</strong>, <strong>Warm</strong>, <strong>Cool</strong>, <strong>Bright and friendly</strong>, <strong>Atmospheric, darker</strong>, or <strong>For print</strong>.</li>
+<li>Under <strong>Improve</strong>, check the tasks:
+   - <strong>Remove color cast, white balance</strong>
+   - <strong>Exposure and contrast</strong>
+   - <strong>Natural, vivid colors</strong>
+   - <strong>Enhance the sky</strong>
+   - <strong>Sharpen, bring out details</strong>
+   - <strong>Remove noise</strong>
+   - <strong>Smooth skin (portrait)</strong>
+   - <strong>Restore old photo</strong>
+   - <strong>Colorize black-and-white photo</strong></li>
+<li>Under <strong>Request</strong>, you can also describe in your own words what should change, for example "sky a bit bluer, faces brighter".</li>
+<li>Under <strong>Apply</strong>, choose how the result gets into the image (see below).</li>
+<li>Click <strong>Let AI Edit</strong> (Enter in the <strong>Request</strong> field does the same). The response usually takes half a minute to two minutes.</li>
+</ol>
+<h4 id="apply-color-and-light-or-ai-image">Apply: color and light or AI image</h4>
+<ul>
+<li><strong>Apply color and light to the original</strong>: The original keeps its full resolution, color depth, and sharpness. The AI's colors, white balance, exposure, and large-area corrections are transferred. This is the default.</li>
+<li><strong>Use AI Image</strong>: The AI's image replaces the original. It has at most 1536 pixels and is upscaled to the original size; details may change.</li>
+</ul>
+<p>The tasks sharpen, remove noise, smooth skin, restore, and colorize change image content. They cannot be transferred as color and light: if you check one of them, TANGENTA automatically sets <strong>Apply</strong> to <strong>Use AI Image</strong>.</p>
+<blockquote>
+<p><strong>Tip:</strong> If the AI has shifted or redrawn the image, the dialog reports it. With "color and light", mainly the overall color and brightness are then transferred.</p>
+</blockquote>
+<h4 id="variants-amount-and-fine-tuning">Variants, amount, and fine-tuning</h4>
+<p>Each further click on <strong>Another Variant</strong> sends a new request and creates another variant. Under <strong>Variant</strong>, you compare all results.</p>
+<table>
+<thead>
+<tr>
+<th>Slider</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Amount (%)</strong></td>
+<td>0 % = original, 100 % = the AI's result, up to 150 % amplified</td>
+</tr>
+<tr>
+<td><strong>Local (%)</strong></td>
+<td>only with "color and light": how finely the AI's large-area corrections (sky, brightened areas) are transferred; 0 = a single color mapping for the whole image</td>
+</tr>
+<tr>
+<td>Temperature, Tint, Saturation, Brightness, Contrast, Highlights, Shadows, Midtones</td>
+<td>fine-tuning as in the <a href="#dlg-image-adjust">Image Adjustment Editor</a></td>
+</tr>
+<tr>
+<td><strong>Stretch tonal range first (like Auto Adjust)</strong></td>
+<td>automatic tonal correction before the sliders</td>
+</tr>
+</tbody>
+</table>
+<p><strong>OK</strong> applies the selected variant with all sliders to the image.</p>
+<h3 id="ai-suggests-slider-values">AI suggests slider values</h3>
+<ol>
+<li>Choose the <strong>AI Account</strong>, <strong>Target</strong>, and, under <strong>The AI may change</strong>, the permitted areas: <strong>Color cast (temperature, tint)</strong>, <strong>Exposure and contrast</strong>, <strong>Saturation</strong>.</li>
+<li>Enter a <strong>Request</strong> if needed.</li>
+<li>Click <strong>Ask AI</strong>. The AI sets the sliders; a comment from the AI appears below the button.</li>
+<li>Adjust the sliders if needed or click <strong>Ask AI Again</strong>. <strong>OK</strong> applies the values.</li>
+</ol>
+<h3 id="costs">Costs</h3>
+<p>Billing is by usage with the provider, not by TANGENTA. For image editing, TANGENTA sends the image at a maximum of 1536 pixels; for slider suggestions, a reduced copy.</p>
+<h2 id="dlg-cutout-assistant">Cutout Assistant</h2>
+<p><strong>Bitmaps &gt; Cutout Assistant …</strong> removes the background of a photo. Try AI first: <strong>Cut out with AI</strong> finds the subject and marks it. If that is not quite right, touch it up by hand or mark everything by hand: you paint a band over the edge, fill the inside, and TANGENTA calculates the opacity of each pixel in the band. Fine hair is preserved, and color fringes from the old background can be removed.</p>
+<p><img loading="lazy" alt="Cutout Assistant with a green band around a person with hair" src="../../hilfe/img/en/dlg-cutout-assistant.jpg" /></p>
+<h3 id="dlg-cutout">Cut out with AI</h3>
+<p>At the top of the assistant, choose the <strong>Method</strong> and click <strong>Cut out with AI</strong>:</p>
+<ul>
+<li><strong>Local, pixel-accurate (offline)</strong>: A cutout model finds the subject on your computer. No image leaves the computer.</li>
+<li><strong>OpenAI (outline from the cloud)</strong>: Sends the image to OpenAI (gpt-image-1.5). Only the outline is used; the colors remain those of the original. This requires an OpenAI account with an API key; OpenAI bills the costs.</li>
+</ul>
+<p>The AI lays the green band over the edge and fills the subject; the preview appears right away. Check the edges against different backgrounds and zoomed in. Where something is missing or too much remains, touch it up with the tools below (see the steps). <code>Ctrl+Z</code> removes the AI marking again.</p>
+<p>The first time you cut out locally, TANGENTA asks whether it should download the <strong>BiRefNet</strong> model (about 224 MB, MIT license) once. The file is verified and saved in the program data folder under <code>models</code>. After that, cutting out works without the internet.</p>
+<blockquote>
+<p><strong>Note:</strong> Local cutout requires ONNX Runtime. It is included in the packages for Windows, Linux, and Macs with Apple silicon; on Macs with an Intel processor, you install it yourself (see <a href="16-fragen.html">Frequently asked questions</a>). Cutting out by hand works without it.</p>
+</blockquote>
+<h3 id="procedure-by-hand">Procedure by hand</h3>
+<ol>
+<li><strong>Marker</strong>: Draw a closed line over the edge of the object, half on the object, half on the background. For hair and fur, paint wider so that all fine strands lie within the green band. The image border closes the line.</li>
+<li><strong>Fill</strong>: Click inside the marking (not on the band) to fill the object. If almost the entire image is filled afterward, the marking has a gap: undo the step, close the gap with the marker, and fill again.</li>
+<li>Click <strong>Preview</strong>. TANGENTA calculates the edges; a progress bar shows the status. Once the preview has been calculated, it is recalculated automatically after every change.</li>
+<li>Check the result on different backgrounds and touch it up with the detail brushes.</li>
+<li>Choose the <strong>Result</strong> and click <strong>OK</strong>.</li>
+</ol>
+<h3 id="tools">Tools</h3>
+<table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Marker</strong></td>
+<td>paints the green band over the edge</td>
+</tr>
+<tr>
+<td><strong>Eraser</strong></td>
+<td>removes marking, fill, and detail brush strokes</td>
+</tr>
+<tr>
+<td><strong>Fill</strong></td>
+<td>fills the inside of the marking</td>
+</tr>
+<tr>
+<td><strong>Keep detail</strong></td>
+<td>Paint over parts of the object that are missing in the preview.</td>
+</tr>
+<tr>
+<td><strong>Remove detail</strong></td>
+<td>Paint over remnants of the background that remain in the preview.</td>
+</tr>
+<tr>
+<td><strong>Hand</strong></td>
+<td>pans the image; also with the <code>Space</code> bar held down or the middle mouse button</td>
+</tr>
+</tbody>
+</table>
+<p>Under <strong>Tool Options</strong>, you set the <strong>Nib size</strong> in pixels; the <code>[</code> and <code>]</code> keys decrease and increase it. The mouse wheel zooms; the buttons above the image zoom in, zoom out, and show the image at <strong>Actual Size (1:1)</strong> or as the <strong>Whole Image</strong>. The <strong>Tips</strong> area explains the currently selected tool.</p>
+<h3 id="preview_1">Preview</h3>
+<ul>
+<li><strong>Show marking</strong>, <strong>Show fill</strong>: show or hide the band and the fill.</li>
+<li><strong>Show original image</strong>: show the unchanged image.</li>
+<li><strong>Background</strong>: <strong>Checkerboard</strong>, <strong>White</strong>, <strong>Black</strong>, <strong>Gray</strong>, or <strong>Green</strong>. Check the edges on light and dark backgrounds: this reveals fringes and remnants.</li>
+</ul>
+<h3 id="edges">Edges</h3>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Remove color fringe</strong></td>
+<td>Semi-transparent edges (hair) take on the color of the object instead of that of the old background.</td>
+</tr>
+<tr>
+<td><strong>Shift edge</strong></td>
+<td>shift the edge inward (−) or outward (+), in pixels; against light or dark fringes</td>
+</tr>
+<tr>
+<td><strong>Soft Edge</strong></td>
+<td>makes the edge softer</td>
+</tr>
+<tr>
+<td><strong>Edge hardness</strong></td>
+<td>makes semi-transparent transitions harder</td>
+</tr>
+</tbody>
+</table>
+<h3 id="result_1">Result</h3>
+<ul>
+<li><strong>Cutout</strong>: The image is replaced by the cut-out subject.</li>
+<li><strong>Cutout and original image</strong>: The subject is placed as a copy in the same position above the unchanged original.</li>
+</ul>
+<h3 id="undo">Undo</h3>
+<p>In the assistant, <code>Ctrl+Z</code> undoes the last step and <code>Ctrl+Y</code> redoes it (also via the buttons below the image). <strong>Reset</strong> deletes all markings. After <strong>OK</strong>, the entire cutout is a single undo step in the document.</p>
+  </article>
+</main>
+<footer class="footer">
+  <div class="footer-cols">
+    <div>
+      <a class="brand" href="../../en/index.html"><img src="../../img/tangenta.svg" alt="" width="28" height="28"><span>TANGENTA</span></a>
+      <p>Free vector graphics for Windows, macOS and Linux.</p>
+    </div>
+    <div><h4>Program</h4><a href="../../en/features.html">Features</a><a href="../../en/tutorials.html">Tutorials</a><a href="../../en/ai.html">AI assistant</a><a href="../../en/help/00-index.html">Help</a><a href="../../en/download.html">Download</a></div>
+    <div><h4>Project</h4><a href="https://github.com/roli8200/tangenta">GitHub</a><a href="https://www.youtube.com/channel/UCaCO4A6aae508OXRuN7OF1g">YouTube</a><a href="https://github.com/roli8200/tangenta/blob/main/BUILD.md">Build it yourself</a><a href="https://github.com/roli8200/tangenta/issues">Report a bug</a></div>
+    <div><h4>Publisher</h4><a href="https://intersoft-networks.ch">Intersoft Networks</a><a href="https://github.com/roli8200/tangenta/blob/main/LICENSE">Licence GPLv3</a></div>
+  </div>
+  <p class="fine">© 2026 Intersoft Networks · TANGENTA is free software under the GPLv3. Photos in the image search: Wikimedia Commons, licences shown on each tile.</p>
+</footer>
+
+</body>
+</html>

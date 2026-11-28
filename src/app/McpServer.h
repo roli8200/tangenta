@@ -25,7 +25,9 @@ public:
     McpServer(AiTools& tools, std::function<bool()> mayWrite, QObject* parent = nullptr);
     ~McpServer() override;
 
-    bool start();
+    // port 0 = frei gewählter Port
+    bool start(quint16 port = 0);
+    void setToken(const QString& token) { m_token = token; }
     bool running() const;
     QString url() const;
     QString token() const { return m_token; }

@@ -19,7 +19,11 @@
 #include <QSlider>
 #include <QSpinBox>
 #include <QTimer>
+#include <QToolButton>
 #include <QVBoxLayout>
+#include <QWheelEvent>
+
+#include <cmath>
 
 #include <algorithm>
 
@@ -41,6 +45,13 @@ QSlider* addSlider(QFormLayout* form, const SliderSpec& spec, QWidget* parent)
     spin->setValue(spec.value);
     QObject::connect(slider, &QSlider::valueChanged, spin, &QSpinBox::setValue);
     QObject::connect(spin, &QSpinBox::valueChanged, slider, &QSlider::setValue);
+    // Die Beschriftung gehört zur Zeile, nicht zu Regler und Zahlenfeld: Namen für Bildschirmleser und Prüfstand
+    QString name = spec.label;
+    name.remove(QLatin1Char('&'));
+    while (name.endsWith(QLatin1Char(':')) || name.endsWith(QLatin1Char(' ')))
+        name.chop(1);
+    slider->setAccessibleName(name);
+    spin->setAccessibleName(name);
     auto* row = new QHBoxLayout;
     row->addWidget(slider, 1);
     row->addWidget(spin);
@@ -90,6 +101,248 @@ void HistogramWidget::paintEvent(QPaintEvent*)
     }
 }
 
+// --- Vorschaufeld --------------------------------------------------------------------------
+
+namespace {
+
+void drawChecker(QPainter& p, const QRectF& area)
+{
+    p.save();
+    p.setClipRect(area);
+    const int step = 8;
+    for (int y = int(area.top()); y < area.bottom(); y += step)
+        for (int x = int(area.left()); x < area.right(); x += step)
+            p.fillRect(x, y, step, step, (((x - int(area.left())) + (y - int(area.top()))) / step) % 2 ? QColor(204, 204, 204)
+                                                                                                     : QColor(255, 255, 255));
+    p.restore();
+}
+
+} // namespace
+
+PreviewView::PreviewView(QWidget* parent) : QLabel(parent)
+{
+    setFrameShape(QFrame::StyledPanel);
+    setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Expanding);
+    setMouseTracking(true);
+    setToolTip(QCoreApplication::translate("vek::ImagePreviewDialog",
+                                           "Mausrad: zoomen · Ziehen: verschieben · Doppelklick: ganzes Bild"));
+}
+
+QSize PreviewView::sizeHint() const
+{
+    return QSize(528, 388);
+}
+
+QSize PreviewView::minimumSizeHint() const
+{
+    return QSize(320, 240);
+}
+
+void PreviewView::setImages(const QImage& before, const QImage& after, bool split)
+{
+    const bool sizeChanged = after.size() != m_after.size();
+    m_before = before;
+    m_after = after;
+    m_split = split;
+    if (sizeChanged)
+        m_center = QPointF(after.width() / 2.0, after.height() / 2.0);
+    update();
+}
+
+void PreviewView::setSplit(double at)
+{
+    m_splitAt = std::clamp(at, 0.0, 1.0);
+    update();
+    if (changed)
+        changed();
+}
+
+QRectF PreviewView::imageRect() const
+{
+    const QRectF area = contentsRect().adjusted(2, 2, -2, -2);
+    if (m_after.isNull() || area.isEmpty())
+        return {};
+    const double fit = std::min(area.width() / m_after.width(), area.height() / m_after.height());
+    const double scale = fit * m_zoom;
+    const QSizeF size(m_after.width() * scale, m_after.height() * scale);
+    if (m_zoom <= 1.0)
+        return QRectF(area.center() - QPointF(size.width() / 2, size.height() / 2), size);
+    return QRectF(area.center() - m_center * scale, size);
+}
+
+void PreviewView::clampCenter()
+{
+    const QRectF area = contentsRect().adjusted(2, 2, -2, -2);
+    if (m_after.isNull() || area.isEmpty())
+        return;
+    const double fit = std::min(area.width() / m_after.width(), area.height() / m_after.height());
+    const double scale = fit * m_zoom;
+    // die Mitte so begrenzen, dass kein unnötiger Rand entsteht
+    const double halfW = area.width() / 2 / scale, halfH = area.height() / 2 / scale;
+    const double w = m_after.width(), h = m_after.height();
+    m_center.setX(halfW * 2 >= w ? w / 2 : std::clamp(m_center.x(), halfW, w - halfW));
+    m_center.setY(halfH * 2 >= h ? h / 2 : std::clamp(m_center.y(), halfH, h - halfH));
+}
+
+void PreviewView::setZoom(double zoom, const QPointF& anchor)
+{
+    zoom = std::clamp(zoom, 1.0, 16.0);
+    if (m_after.isNull()) {
+        m_zoom = zoom;
+        return;
+    }
+    // der Bildpunkt unter dem Anker (sonst unter der Mitte) bleibt stehen
+    const QRectF area = contentsRect().adjusted(2, 2, -2, -2);
+    const QPointF at = anchor.x() < 0 ? area.center() : anchor;
+    const QPointF image = toImage(at);
+    m_zoom = zoom;
+    const double fit = std::min(area.width() / m_after.width(), area.height() / m_after.height());
+    const double scale = fit * m_zoom;
+    m_center = image - (at - area.center()) / scale;
+    clampCenter();
+    update();
+    if (changed)
+        changed();
+}
+
+QPointF PreviewView::toImage(const QPointF& widget) const
+{
+    const QRectF r = imageRect();
+    if (r.isEmpty())
+        return {-1, -1};
+    return QPointF((widget.x() - r.left()) / r.width() * m_after.width(), (widget.y() - r.top()) / r.height() * m_after.height());
+}
+
+double PreviewView::splitX() const
+{
+    const QRectF r = imageRect();
+    return r.left() + m_splitAt * r.width();
+}
+
+void PreviewView::paintEvent(QPaintEvent*)
+{
+    QPainter p(this);
+    drawFrame(&p);
+    const QRectF area = contentsRect();
+    p.fillRect(area, palette().color(QPalette::Mid).lighter(150));
+    const QRectF r = imageRect();
+    if (r.isEmpty())
+        return;
+    p.setClipRect(area.adjusted(1, 1, -1, -1));
+    if (m_after.hasAlphaChannel() || (m_split && m_before.hasAlphaChannel()))
+        drawChecker(p, r);
+    p.setRenderHint(QPainter::SmoothPixmapTransform, m_zoom < 3.0);
+    p.drawImage(r, m_after);
+    if (!m_split || m_before.isNull())
+        return;
+    const double x = splitX();
+    p.save();
+    p.setClipRect(QRectF(r.left(), r.top(), std::max(0.0, x - r.left()), r.height()).intersected(area));
+    p.drawImage(r, m_before);
+    p.restore();
+    // Teilungslinie mit Griff (mittig im sichtbaren Teil)
+    p.setRenderHint(QPainter::Antialiasing);
+    const QRectF visible = r.intersected(area);
+    p.setPen(QPen(QColor(0, 0, 0, 120), 3));
+    p.drawLine(QPointF(x, visible.top()), QPointF(x, visible.bottom()));
+    p.setPen(QPen(Qt::white, 1.5));
+    p.drawLine(QPointF(x, visible.top()), QPointF(x, visible.bottom()));
+    const QPointF c(x, visible.center().y());
+    p.setBrush(Qt::white);
+    p.setPen(QPen(QColor(0, 0, 0, 150), 1));
+    p.drawEllipse(c, 11, 11);
+    p.setBrush(QColor(60, 60, 60));
+    p.setPen(Qt::NoPen);
+    p.drawPolygon(QPolygonF({c + QPointF(-8, 0), c + QPointF(-3, -4.5), c + QPointF(-3, 4.5)}));
+    p.drawPolygon(QPolygonF({c + QPointF(8, 0), c + QPointF(3, -4.5), c + QPointF(3, 4.5)}));
+    // Beschriftung oben
+    QFont f = font();
+    f.setPointSizeF(f.pointSizeF() * 0.9);
+    p.setFont(f);
+    const QString before = QCoreApplication::translate("vek::ImagePreviewDialog", "Vorher");
+    const QString after = QCoreApplication::translate("vek::ImagePreviewDialog", "Nachher");
+    const QFontMetrics fm(f);
+    auto tag = [&](const QString& text, double left) {
+        const QRectF box(left, visible.top() + 6, fm.horizontalAdvance(text) + 10, fm.height() + 4);
+        p.setBrush(QColor(0, 0, 0, 140));
+        p.setPen(Qt::NoPen);
+        p.drawRoundedRect(box, 3, 3);
+        p.setPen(Qt::white);
+        p.drawText(box, Qt::AlignCenter, text);
+    };
+    if (x - visible.left() > fm.horizontalAdvance(before) + 24)
+        tag(before, std::max(visible.left() + 6, x - fm.horizontalAdvance(before) - 22));
+    if (visible.right() - x > fm.horizontalAdvance(after) + 24)
+        tag(after, x + 8);
+}
+
+void PreviewView::mousePressEvent(QMouseEvent* event)
+{
+    if (event->button() != Qt::LeftButton)
+        return QLabel::mousePressEvent(event);
+    const QPointF pos = event->position();
+    if (m_split && std::abs(pos.x() - splitX()) <= 12) {
+        m_drag = Drag::Split;
+    } else if (m_zoom > 1.0) {
+        m_drag = Drag::Pan;
+        setCursor(Qt::ClosedHandCursor);
+    } else {
+        // Klick ins Bild bei Vorher/Nachher: Teilung dorthin
+        if (m_split) {
+            const QRectF r = imageRect();
+            setSplit((pos.x() - r.left()) / r.width());
+            m_drag = Drag::Split;
+        }
+        return;
+    }
+    m_dragStart = pos;
+    m_centerStart = m_center;
+}
+
+void PreviewView::mouseMoveEvent(QMouseEvent* event)
+{
+    const QPointF pos = event->position();
+    if (m_drag == Drag::Split) {
+        const QRectF r = imageRect();
+        setSplit((pos.x() - r.left()) / r.width());
+        return;
+    }
+    if (m_drag == Drag::Pan) {
+        const QRectF r = imageRect();
+        const double scale = r.width() / m_after.width();
+        m_center = m_centerStart - (pos - m_dragStart) / scale;
+        clampCenter();
+        update();
+        return;
+    }
+    if (cursor().shape() != Qt::CrossCursor || !testAttribute(Qt::WA_SetCursor))
+        setCursor(m_split && std::abs(pos.x() - splitX()) <= 12 ? Qt::SplitHCursor
+                  : m_zoom > 1.0                                 ? Qt::OpenHandCursor
+                                                                 : Qt::ArrowCursor);
+}
+
+void PreviewView::mouseReleaseEvent(QMouseEvent* event)
+{
+    if (m_drag == Drag::Pan)
+        setCursor(Qt::OpenHandCursor);
+    m_drag = Drag::None;
+    QLabel::mouseReleaseEvent(event);
+}
+
+void PreviewView::mouseDoubleClickEvent(QMouseEvent*)
+{
+    setZoom(m_zoom > 1.0 ? 1.0 : 3.0);
+}
+
+void PreviewView::wheelEvent(QWheelEvent* event)
+{
+    const double steps = event->angleDelta().y() / 120.0;
+    if (steps == 0)
+        return;
+    setZoom(m_zoom * std::pow(1.25, steps), event->position());
+    event->accept();
+}
+
 // --- Grundlage mit Vorschau ----------------------------------------------------------------
 
 ImagePreviewDialog::ImagePreviewDialog(const QString& title, const QImage& image, QWidget* parent)
@@ -97,13 +350,10 @@ ImagePreviewDialog::ImagePreviewDialog(const QString& title, const QImage& image
 {
     setWindowTitle(title);
     // Vorschau auf einer verkleinerten Kopie, damit die Regler flüssig bleiben
-    m_small = m_original.width() > kPreview.width() || m_original.height() > kPreview.height()
-                  ? m_original.scaled(kPreview, Qt::KeepAspectRatio, Qt::SmoothTransformation)
-                  : m_original;
-    m_preview = new QLabel(this);
-    m_preview->setFixedSize(kPreview + QSize(8, 8));
-    m_preview->setAlignment(Qt::AlignCenter);
-    m_preview->setFrameShape(QFrame::StyledPanel);
+    setPreviewResolution(kPreview);
+    m_preview = new PreviewView(this);
+    m_preview->setObjectName(QStringLiteral("livePreview"));
+    m_preview->setAccessibleName(tr("Vorschau"));
     m_preview->installEventFilter(this);
     // Vorschau gebündelt kurz nach der letzten Änderung rechnen: ein Klick auf OK direkt nach einer
     // Eingabe wird so nicht von der Rechnung aufgehalten (und geht nicht verloren)
@@ -113,6 +363,15 @@ ImagePreviewDialog::ImagePreviewDialog(const QString& title, const QImage& image
     connect(m_previewTimer, &QTimer::timeout, this, &ImagePreviewDialog::renderPreview);
     m_settings = new QWidget(this);
     m_histogram = new HistogramWidget(this);
+}
+
+void ImagePreviewDialog::setPreviewResolution(const QSize& limit)
+{
+    m_small = m_original.width() > limit.width() || m_original.height() > limit.height()
+                  ? m_original.scaled(limit, Qt::KeepAspectRatio, Qt::SmoothTransformation)
+                  : m_original;
+    if (m_previewTimer)
+        refreshPreview();
 }
 
 void ImagePreviewDialog::finishLayout()
@@ -146,16 +405,38 @@ void ImagePreviewDialog::finishLayout()
         QSettings().setValue(key, values);
     });
 
+    // links die Vorschau (wächst mit dem Fenster), darunter Vorschauart und Zoom
     auto* left = new QVBoxLayout;
-    left->addWidget(m_preview);
-    left->addWidget(m_mode);
-    auto* right = new QVBoxLayout;
+    left->addWidget(m_preview, 1);
+    auto* under = new QHBoxLayout;
+    under->addWidget(m_mode);
+    under->addStretch(1);
+    auto zoomButton = [this, under](const QString& text, const QString& tip, std::function<void()> fn) {
+        auto* b = new QToolButton(this);
+        b->setText(text);
+        b->setToolTip(tip);
+        b->setAccessibleName(tip);
+        b->setAutoRaise(true);
+        connect(b, &QToolButton::clicked, this, fn);
+        under->addWidget(b);
+        return b;
+    };
+    zoomButton(QStringLiteral("−"), tr("Verkleinern"), [this] { m_preview->setZoom(m_preview->zoom() / 1.5); });
+    zoomButton(QStringLiteral("+"), tr("Vergrössern"), [this] { m_preview->setZoom(m_preview->zoom() * 1.5); });
+    zoomButton(tr("Ganzes Bild"), tr("Ganzes Bild zeigen"), [this] { m_preview->setZoom(1.0); });
+    left->addLayout(under);
+    // rechts die Einstellungen in fester Breite: beim Verbreitern wächst nur das Bild
+    auto* rightPanel = new QWidget(this);
+    rightPanel->setObjectName(QStringLiteral("settingsPanel"));
+    auto* right = new QVBoxLayout(rightPanel);
+    right->setContentsMargins(0, 0, 0, 0);
     right->addWidget(m_settings);
     right->addWidget(m_histogram);
     right->addStretch(1);
+    rightPanel->setSizePolicy(QSizePolicy::Fixed, QSizePolicy::Preferred);
     auto* columns = new QHBoxLayout;
-    columns->addLayout(left);
-    columns->addLayout(right);
+    columns->addLayout(left, 1);
+    columns->addWidget(rightPanel, 0);
     auto* buttons = new QDialogButtonBox(QDialogButtonBox::Ok | QDialogButtonBox::Cancel, this);
     buttons->button(QDialogButtonBox::Cancel)->setText(tr("Abbrechen"));
     connect(buttons, &QDialogButtonBox::accepted, this, &QDialog::accept);
@@ -197,10 +478,8 @@ bool ImagePreviewDialog::eventFilter(QObject* watched, QEvent* event)
         if (m_previewTimer->isActive())
             renderPreview();
         const auto* e = static_cast<QMouseEvent*>(event);
-        // Vorschau liegt mittig im Feld; gemessen wird immer im Original (auch bei Vorher/Nachher)
-        const QRect area = m_preview->contentsRect();
-        const QPoint offset = area.topLeft() + QPoint((area.width() - m_shown.width()) / 2, (area.height() - m_shown.height()) / 2);
-        const QPoint at = e->position().toPoint() - offset;
+        // gemessen wird immer im Original (auch bei Vorher/Nachher und gezoomt)
+        const QPoint at = m_preview->toImage(e->position()).toPoint();
         if (e->button() != Qt::LeftButton || !QRect(QPoint(0, 0), m_small.size()).contains(at))
             return true;
         const QColor c = m_small.pixelColor(at);
@@ -224,11 +503,13 @@ void ImagePreviewDialog::renderPreview()
     const QImage result = process(m_small);
     m_histogram->setImage(result);
     m_shown = result;
+    m_result = result;
+    m_preview->setImages(m_small, result, previewMode() == 1);
     if (previewMode() == 1) {
-        // Vorher/Nachher: links das Original, rechts das Ergebnis, dazwischen eine Linie
+        // Vorher/Nachher: links das Original, rechts das Ergebnis, an der Teilung des Vorschaufelds
         QImage split = m_small.convertToFormat(QImage::Format_ARGB32_Premultiplied);
         QPainter p(&split);
-        const int half = split.width() / 2;
+        const int half = int(std::lround(split.width() * m_preview->split()));
         p.drawImage(QRect(half, 0, split.width() - half, split.height()), result,
                     QRect(half, 0, split.width() - half, split.height()));
         p.setPen(QPen(Qt::white, 1));

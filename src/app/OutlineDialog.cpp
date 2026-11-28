@@ -1,4 +1,6 @@
 #include "OutlineDialog.h"
+#include <QSignalBlocker>
+#include <QMouseEvent>
 
 #include "Canvas.h"
 #include "ColorDialog.h"
@@ -113,6 +115,114 @@ QIcon dashIcon(int index)
 
 } // namespace
 
+namespace {
+
+// Breitenprofil zeichnen und bearbeiten: waagrecht die Lage entlang der Linie, senkrecht die Breite
+class ProfileEdit final : public QWidget {
+public:
+    explicit ProfileEdit(QWidget* parent)
+        : QWidget(parent)
+    {
+        setMinimumSize(220, 70);
+        setMouseTracking(true);
+    }
+    std::function<void(const QList<QPointF>&)> changed;
+    void setProfile(const QList<QPointF>& profile)
+    {
+        m_points = profile.size() >= 2 ? profile : QList<QPointF>{QPointF(0, 1), QPointF(1, 1)};
+        update();
+    }
+
+protected:
+    static constexpr double kMax = 2.0; // grösster Faktor
+    QRectF area() const { return QRectF(rect()).adjusted(8, 6, -8, -6); }
+    QPointF toScreen(const QPointF& p) const
+    {
+        const QRectF a = area();
+        return QPointF(a.left() + p.x() * a.width(), a.center().y() - p.y() / kMax * a.height() / 2.0);
+    }
+    QPointF fromScreen(const QPointF& s) const
+    {
+        const QRectF a = area();
+        return QPointF(std::clamp((s.x() - a.left()) / a.width(), 0.0, 1.0),
+                       std::clamp(std::abs(a.center().y() - s.y()) * 2.0 / a.height() * kMax, 0.0, kMax));
+    }
+    void paintEvent(QPaintEvent*) override
+    {
+        QPainter p(this);
+        p.setRenderHint(QPainter::Antialiasing);
+        p.fillRect(rect(), palette().base());
+        const QRectF a = area();
+        QPainterPath line;
+        line.moveTo(a.left(), a.center().y());
+        line.lineTo(a.right(), a.center().y());
+        // Breite 1 = ein Viertel der halben Höhe
+        const double unit = a.height() / 2.0 / kMax * 2.0;
+        p.fillPath(outline::variableStroke(line, m_points, unit, false), palette().text());
+        p.setPen(QPen(palette().mid().color(), 1, Qt::DotLine));
+        p.drawLine(QPointF(a.left(), a.center().y()), QPointF(a.right(), a.center().y()));
+        p.setPen(QPen(QColor(226, 116, 12), 1.2));
+        p.setBrush(Qt::white);
+        for (const QPointF& pt : m_points)
+            p.drawEllipse(toScreen(pt), 4, 4);
+    }
+    int hit(const QPointF& pos) const
+    {
+        for (int i = 0; i < m_points.size(); ++i) {
+            const QPointF s = toScreen(m_points[i]);
+            // auch der gespiegelte Punkt unter der Mittellinie
+            const QPointF mirrored(s.x(), 2 * area().center().y() - s.y());
+            if (QLineF(s, pos).length() < 7 || QLineF(mirrored, pos).length() < 7)
+                return i;
+        }
+        return -1;
+    }
+    void mousePressEvent(QMouseEvent* e) override
+    {
+        m_drag = hit(e->position());
+        if (e->button() == Qt::RightButton && m_drag >= 0 && m_points.size() > 2) {
+            m_points.removeAt(m_drag);
+            m_drag = -1;
+            emitChanged();
+        }
+    }
+    void mouseDoubleClickEvent(QMouseEvent* e) override
+    {
+        const QPointF p = fromScreen(e->position());
+        m_points << p;
+        std::sort(m_points.begin(), m_points.end(), [](const QPointF& a, const QPointF& b) { return a.x() < b.x(); });
+        emitChanged();
+    }
+    void mouseMoveEvent(QMouseEvent* e) override
+    {
+        if (m_drag < 0 || !(e->buttons() & Qt::LeftButton))
+            return;
+        QPointF p = fromScreen(e->position());
+        // Endpunkte bleiben an den Enden, die übrigen zwischen ihren Nachbarn
+        if (m_drag == 0)
+            p.setX(0.0);
+        else if (m_drag == m_points.size() - 1)
+            p.setX(1.0);
+        else
+            p.setX(std::clamp(p.x(), m_points[m_drag - 1].x() + 0.01, m_points[m_drag + 1].x() - 0.01));
+        m_points[m_drag] = QPointF(std::round(p.x() * 100) / 100, std::round(p.y() * 100) / 100);
+        emitChanged();
+    }
+    void mouseReleaseEvent(QMouseEvent*) override { m_drag = -1; }
+    void emitChanged()
+    {
+        update();
+        if (changed)
+            changed(m_points);
+    }
+
+private:
+    QList<QPointF> m_points{QPointF(0, 1), QPointF(1, 1)};
+    int m_drag = -1;
+};
+
+} // namespace
+
 OutlinePenDialog::OutlinePenDialog(const Style& style, QWidget* parent)
     : QDialog(parent), m_style(style)
 {
@@ -201,6 +311,33 @@ OutlinePenDialog::OutlinePenDialog(const Style& style, QWidget* parent)
     m_scale->setChecked(style.scaleWithObject);
     left->addWidget(m_behind);
     left->addWidget(m_scale);
+
+    // Variable Breite: Vorlage und Profil (Punkte ziehen, Doppelklick fügt hinzu, Rechtsklick entfernt)
+    auto* variable = new QGroupBox(tr("Variable Breite"), this);
+    auto* vcol = new QVBoxLayout(variable);
+    m_profileBox = new QComboBox(variable);
+    for (int i = 0; i < outline::widthPresetCount(); ++i)
+        m_profileBox->addItem(outline::widthPresetName(i));
+    m_profileBox->addItem(tr("Eigenes Profil"));
+    vcol->addWidget(m_profileBox);
+    auto* editor = new ProfileEdit(variable);
+    editor->setToolTip(tr("Punkte ziehen ändert die Breite; Doppelklick fügt einen Punkt hinzu, Rechtsklick entfernt ihn."));
+    m_profileEdit = editor;
+    vcol->addWidget(editor);
+    left->addWidget(variable);
+    editor->changed = [this](const QList<QPointF>& profile) {
+        m_profile = profile;
+        QSignalBlocker block(m_profileBox);
+        const int preset = outline::widthPresetIndex(profile);
+        m_profileBox->setCurrentIndex(preset >= 0 ? preset : m_profileBox->count() - 1);
+        if (m_preview)
+            m_preview->update();
+    };
+    connect(m_profileBox, &QComboBox::currentIndexChanged, this, [this](int index) {
+        if (index < outline::widthPresetCount())
+            setWidthProfile(outline::widthPreset(index));
+    });
+    setWidthProfile(style.widthProfile);
 
     // Kalligrafie: Strecken, Winkel, Feder als Vorschau
     auto* calli = new QGroupBox(tr("Kalligrafie"), this);
@@ -295,7 +432,19 @@ Style OutlinePenDialog::style() const
     s.scaleWithObject = m_scale->isChecked();
     s.nibStretch = m_stretch->value();
     s.nibAngle = m_angle->value();
+    s.widthProfile = m_profile.size() >= 2 ? m_profile : QList<QPointF>();
     return s;
+}
+
+void OutlinePenDialog::setWidthProfile(const QList<QPointF>& profile)
+{
+    m_profile = profile;
+    static_cast<ProfileEdit*>(m_profileEdit)->setProfile(profile);
+    QSignalBlocker block(m_profileBox);
+    const int preset = outline::widthPresetIndex(profile);
+    m_profileBox->setCurrentIndex(preset >= 0 ? preset : m_profileBox->count() - 1);
+    if (m_preview)
+        m_preview->update();
 }
 
 } // namespace vek

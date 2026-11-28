@@ -1,0 +1,13 @@
+{
+ "id": "ambientcg:Metal034",
+ "names": {
+  "de": "Gold poliert",
+  "en": "Polished gold"
+ },
+ "category": "metal",
+ "source": "ambientCG",
+ "license": "CC0",
+ "url": "https://ambientcg.com/a/Metal034",
+ "size_mm": 500,
+ "kind": "material"
+}

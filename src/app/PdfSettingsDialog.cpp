@@ -17,6 +17,7 @@
 #include <QInputDialog>
 #include <QLabel>
 #include <QLineEdit>
+#include <QListView>
 #include <QListWidget>
 #include <QMessageBox>
 #include <QPlainTextEdit>
@@ -24,6 +25,7 @@
 #include <QRadioButton>
 #include <QSlider>
 #include <QSpinBox>
+#include <QStandardPaths>
 #include <QStyle>
 #include <QTabWidget>
 #include <QToolButton>
@@ -615,6 +617,51 @@ PdfSaveDialog::PdfSaveDialog(Canvas& canvas, const QString& suggested, QWidget* 
 {
     setWindowTitle(tr("Als PDF freigeben"));
     setOption(QFileDialog::DontUseNativeDialog, true); // nur so lassen sich Voreinstellung und Knopf einfügen
+    // Seitenleiste wie im Explorer: die üblichen Ordner und alle Laufwerke (ROKA 28.11.: nur «Mein Computer»
+    // und ein abgeschnittener Benutzerordner ohne Symbol)
+    struct Place {
+        QStandardPaths::StandardLocation location;
+        QString name;
+    };
+    const Place known[] = {{QStandardPaths::DesktopLocation, tr("Desktop")},
+                           {QStandardPaths::DocumentsLocation, tr("Dokumente")},
+                           {QStandardPaths::DownloadLocation, tr("Downloads")},
+                           {QStandardPaths::PicturesLocation, tr("Bilder")},
+                           {QStandardPaths::HomeLocation, QString()}};
+    QList<QUrl> places{QUrl(QStringLiteral("file:"))};
+    QHash<QUrl, QString> names;
+    for (const Place& place : known) {
+        const QString path = QStandardPaths::writableLocation(place.location);
+        const QUrl url = QUrl::fromLocalFile(path);
+        if (path.isEmpty() || !QFileInfo(path).isDir() || places.contains(url))
+            continue;
+        places << url;
+        if (!place.name.isEmpty())
+            names.insert(url, place.name);
+    }
+    for (const QFileInfo& drive : QDir::drives()) {
+        const QUrl url = QUrl::fromLocalFile(drive.absolutePath());
+        if (!places.contains(url))
+            places << url;
+    }
+    setSidebarUrls(places);
+    if (auto* sidebar = findChild<QListView*>(QStringLiteral("sidebar"))) {
+        sidebar->setMinimumWidth(190);
+        // Ordnernamen wie im Explorer (Documents -> Dokumente); die URL steht in Qt::UserRole + 1. Qt schreibt
+        // den Namen neu, sobald der Ordner geladen ist -> danach jedes Mal wieder setzen
+        auto rename = [sidebar, names] {
+            QAbstractItemModel* model = sidebar->model();
+            for (int row = 0; model && row < model->rowCount(); ++row) {
+                const QModelIndex index = model->index(row, 0);
+                const QString name = names.value(index.data(Qt::UserRole + 1).toUrl());
+                if (!name.isEmpty() && index.data(Qt::DisplayRole).toString() != name)
+                    model->setData(index, name, Qt::DisplayRole);
+            }
+        };
+        rename();
+        if (sidebar->model())
+            connect(sidebar->model(), &QAbstractItemModel::dataChanged, sidebar, rename);
+    }
     setAcceptMode(QFileDialog::AcceptSave);
     setFileMode(QFileDialog::AnyFile);
     setNameFilter(tr("PDF - Portable Document Format (*.pdf)"));

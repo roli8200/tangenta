@@ -27,12 +27,51 @@ int frameOrder(int frame)
 
 } // namespace
 
-TextFlow::TextFlow(const QTextDocument& doc, const QList<QSizeF>& frames, bool wrap, const QList<QList<double>>& grids)
+std::optional<std::pair<double, double>> TextFlow::freeSpan(const Region& r, double top, double bottom, double minimum) const
+{
+    const QPainterPath& obstacles = std::size_t(r.frame) < m_obstacles.size() ? m_obstacles[std::size_t(r.frame)] : QPainterPath();
+    if (obstacles.isEmpty())
+        return std::pair{r.x, r.width};
+    // Besetzte Strecken: Teile der Hindernisse in diesem Streifen
+    QPainterPath band;
+    band.addRect(QRectF(r.x, top, r.width, std::max(1.0, bottom - top)));
+    const QPainterPath hit = obstacles.intersected(band);
+    std::vector<std::pair<double, double>> used;
+    for (const QPolygonF& poly : hit.toSubpathPolygons()) {
+        const QRectF b = poly.boundingRect();
+        if (b.width() > 0.0)
+            used.emplace_back(b.left(), b.right());
+    }
+    std::sort(used.begin(), used.end());
+    double x = r.x;
+    for (const auto& [a, b] : used) {
+        if (a - x >= minimum)
+            return std::pair{x, a - x};
+        x = std::max(x, b);
+    }
+    if (r.x + r.width - x >= minimum)
+        return std::pair{x, r.x + r.width - x};
+    return std::nullopt;
+}
+
+TextFlow::TextFlow(const QTextDocument& doc, const QList<QSizeF>& frames, bool wrap, const QList<QList<double>>& grids,
+                   const QList<FrameOptions>& options)
 {
     const double u = TextObject::kUnitsPerMm;
     if (wrap) {
         for (const QSizeF& f : frames)
             m_frameSizes.emplace_back(std::max(1.0, f.width() * u), f.height() * u);
+        // Spalten: jeder Rahmen wird in gleich breite Bereiche geteilt
+        for (int i = 0; i < int(m_frameSizes.size()); ++i) {
+            const FrameOptions o = options.value(i);
+            const int n = std::clamp(o.columns, 1, 20);
+            const double gutter = n > 1 ? std::max(0.0, o.gutter * u) : 0.0;
+            const QSizeF& s = m_frameSizes[std::size_t(i)];
+            const double w = std::max(1.0, (s.width() - gutter * (n - 1)) / n);
+            for (int c = 0; c < n; ++c)
+                m_regions.push_back(Region{i, c * (w + gutter), w, s.height()});
+            m_obstacles.push_back(QTransform::fromScale(u, u).map(o.obstacles));
+        }
         for (int i = 0; i < frames.size(); ++i) {
             std::vector<double> lines;
             for (const double y : grids.value(i))
@@ -43,6 +82,8 @@ TextFlow::TextFlow(const QTextDocument& doc, const QList<QSizeF>& frames, bool w
     }
     if (m_frameSizes.empty())
         m_frameSizes.emplace_back(kUnbounded, kUnbounded);
+    if (m_regions.empty())
+        m_regions.push_back(Region{0, 0.0, m_frameSizes.front().width(), m_frameSizes.front().height()});
     m_endPosition = std::max(0, doc.characterCount() - 1);
 
     // Ohne Umbruch zweimal: erst die breiteste Zeile messen, dann darin ausrichten
@@ -54,7 +95,7 @@ TextFlow::TextFlow(const QTextDocument& doc, const QList<QSizeF>& frames, bool w
         m_lines.clear();
         m_overflow = false;
         m_width = 0.0;
-        int frame = 0;
+        int region = 0;
         double y = 0.0;
         int blockIndex = 0;
         for (QTextBlock block = doc.begin(); block.isValid(); block = block.next(), ++blockIndex) {
@@ -103,37 +144,67 @@ TextFlow::TextFlow(const QTextDocument& doc, const QList<QSizeF>& frames, bool w
             }
             m_blockStart.push_back(block.position());
             m_firstLine.push_back(int(m_lines.size()));
+            // Absatzformat: Einzüge, Abstand davor/danach, Zeilenabstand (in Layout-Einheiten)
+            const double leftIndent = bf.leftMargin();
+            const double rightIndent = bf.rightMargin();
+            const double firstIndent = bf.textIndent();
+            const double before = blockIndex > 0 ? bf.topMargin() : 0.0;
+            const double after = bf.bottomMargin();
+            const double spacing = bf.lineHeightType() == QTextBlockFormat::ProportionalHeight && bf.lineHeight() > 0
+                                       ? bf.lineHeight() / 100.0
+                                       : 1.0;
             layout->beginLayout();
             for (int index = 0;; ++index) {
                 QTextLine line = layout->createLine();
                 if (!line.isValid())
                     break;
                 line.setLeadingIncluded(true);
-                // Einzug: Aufzählung hängend, Initiale für ihre Zeilen
-                const double indent = extra.bulletIndent + (index < extra.dropLines ? extra.capIndent : 0.0);
+                // Einzug: Absatzeinzug, Aufzählung hängend, Initiale für ihre Zeilen
+                const double indent = leftIndent + (index == 0 ? firstIndent : 0.0) + extra.bulletIndent
+                                      + (index < extra.dropLines ? extra.capIndent : 0.0);
+                // Abstand vor dem Absatz, ausser ganz oben in einem Rahmen
+                if (index == 0 && y > 0.0)
+                    y += before;
                 int placed = 0;
+                int placedRegion = 0;
+                double x = 0.0;
                 if (!wrap) {
                     line.setLineWidth(artisticWidth);
-                    m_width = std::max(m_width, line.naturalTextWidth() + indent);
+                    m_width = std::max(m_width, line.naturalTextWidth() + indent + rightIndent);
                 } else {
                     placed = -1;
-                    while (frame < frameCount()) {
-                        const QSizeF& size = m_frameSizes[std::size_t(frame)];
-                        line.setLineWidth(std::max(1.0, size.width() - indent));
+                    placedRegion = -1;
+                    while (region < int(m_regions.size())) {
+                        const Region& r = m_regions[std::size_t(region)];
+                        line.setLineWidth(std::max(1.0, r.width - indent - rightIndent));
                         // Grundlinienraster: Zeile auf die nächste Linie unter ihrer Grundlinie
                         double top = y;
-                        if (std::size_t(frame) < m_grids.size()) {
-                            const std::vector<double>& grid = m_grids[std::size_t(frame)];
+                        if (std::size_t(r.frame) < m_grids.size()) {
+                            const std::vector<double>& grid = m_grids[std::size_t(r.frame)];
                             const auto it = std::lower_bound(grid.begin(), grid.end(), y + line.ascent() - kFitTolerance);
                             if (it != grid.end())
                                 top = *it - line.ascent();
                         }
-                        if (top + line.height() <= size.height() + kFitTolerance) {
-                            placed = frame;
+                        // Textumfluss: freie Strecke neben den Hindernissen, sonst ein Stück tiefer
+                        bool fits = false;
+                        const double minimum = std::max(indent + rightIndent + 3.0 * u, r.width * 0.15);
+                        while (top + line.height() <= r.height + kFitTolerance) {
+                            if (const auto span = freeSpan(r, top, top + line.height(), minimum)) {
+                                if (span->first != r.x || span->second != r.width)
+                                    line.setLineWidth(std::max(1.0, span->second - indent - rightIndent));
+                                x = span->first;
+                                fits = true;
+                                break;
+                            }
+                            top += std::max(1.0 * u, line.height() / 4.0);
+                        }
+                        if (fits) {
+                            placed = r.frame;
+                            placedRegion = region;
                             y = top;
                             break;
                         }
-                        ++frame;
+                        ++region;
                         y = 0.0;
                     }
                     if (placed < 0)
@@ -141,11 +212,12 @@ TextFlow::TextFlow(const QTextDocument& doc, const QList<QSizeF>& frames, bool w
                 }
                 // Erstes Zeichen einer Initiale wird nicht gezeichnet: Zeile um seine Breite nach links
                 const double hidden = index == 0 && extra.dropLines > 0 ? line.cursorToX(1) - line.cursorToX(0) : 0.0;
-                line.setPosition(QPointF(indent - hidden, y));
-                y += line.height();
-                m_lines.push_back(Line{blockIndex, index, placed});
+                line.setPosition(QPointF(x + indent - hidden, y));
+                y += line.height() * spacing;
+                m_lines.push_back(Line{blockIndex, index, placed, placedRegion});
             }
             layout->endLayout();
+            y += after;
             m_layouts.push_back(std::move(layout));
             m_extras.push_back(extra);
         }
@@ -185,17 +257,18 @@ QList<TextPiece> TextFlow::pieces(int frame) const
         const BlockExtra& extra = m_extras[std::size_t(l.block)];
         if (l.index == 0) {
             const double baseline = line.y() + line.ascent();
+            const double rx = l.region >= 0 && std::size_t(l.region) < m_regions.size() ? m_regions[std::size_t(l.region)].x : 0.0;
             if (!extra.bullet.isEmpty()) {
                 TextPiece& piece = pieceFor(extra.color);
-                piece.path.addPath(extra.bullet.translated(extra.bulletX, baseline));
-                piece.extras.addPath(extra.bullet.translated(extra.bulletX, baseline));
+                piece.path.addPath(extra.bullet.translated(rx + extra.bulletX, baseline));
+                piece.extras.addPath(extra.bullet.translated(rx + extra.bulletX, baseline));
             }
             if (extra.dropLines > 0) {
                 // Grundlinie der letzten Zeile, über die die Initiale reicht
                 const QTextLine last = layout.lineAt(std::min(extra.dropLines, layout.lineCount()) - 1);
                 TextPiece& piece = pieceFor(extra.color);
-                piece.path.addPath(extra.cap.translated(extra.bulletIndent, last.y() + last.ascent()));
-                piece.extras.addPath(extra.cap.translated(extra.bulletIndent, last.y() + last.ascent()));
+                piece.path.addPath(extra.cap.translated(rx + extra.bulletIndent, last.y() + last.ascent()));
+                piece.extras.addPath(extra.cap.translated(rx + extra.bulletIndent, last.y() + last.ascent()));
             }
         }
         for (const QTextLayout::FormatRange& range : layout.formats()) {
@@ -332,7 +405,13 @@ int TextFlow::positionAt(int frame, const QPointF& local) const
         if (m_lines[i].frame != frame)
             continue;
         const QTextLine line = m_layouts[std::size_t(m_lines[i].block)]->lineAt(m_lines[i].index);
-        const double d = p.y() < line.y() ? line.y() - p.y() : std::max(0.0, p.y() - line.y() - line.height());
+        double d = p.y() < line.y() ? line.y() - p.y() : std::max(0.0, p.y() - line.y() - line.height());
+        // Spalten: Zeilen anderer Spalten zählen als weit weg
+        if (const int r = m_lines[i].region; r >= 0 && std::size_t(r) < m_regions.size()) {
+            const Region& reg = m_regions[std::size_t(r)];
+            if (p.x() < reg.x - 1.0 * TextObject::kUnitsPerMm || p.x() > reg.x + reg.width + 1.0 * TextObject::kUnitsPerMm)
+                d += 1e6;
+        }
         if (best < 0 || d < bestDistance) {
             best = int(i);
             bestDistance = d;

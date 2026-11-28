@@ -1,0 +1,68 @@
+# Benutzerhilfe – Aufbau und Schreibregeln
+
+Die Hilfe entsteht aus Markdown-Dateien in `docs/help/<sprache>/`. `tools/build-help.py` macht daraus
+
+- die eingebaute Hilfe (`resources/help/<sprache>/*.html`, Qt-Ressource `:/help/…`, Hilfe > Hilfe-Inhalt, F1)
+- die Hilfe-Seiten der Webseite (`website/hilfe/…`)
+
+## Dateien
+
+Ein Kapitel = eine Datei, Name `NN-kurzname.md` (Reihenfolge = Inhaltsverzeichnis). `00-index.md` ist die Startseite.
+
+```
+00-index.md            Übersicht, Wegweiser
+01-erste-schritte.md   Installation, erstes Dokument, speichern, öffnen
+02-oberflaeche.md      Hauptfenster, Leisten, Andockfenster, Palette, Ansicht, Zoom, Dokumentfenster
+03-werkzeuge.md        alle Werkzeuge der Hilfsmittel-Leiste
+04-objekte.md          auswählen, transformieren, anordnen, ausrichten, gruppieren, formen, Kurven bearbeiten
+05-fuellung-kontur.md  Füllungen, Konturen, Farben, Palette
+06-text.md             Grafiktext, Mengentext, Grundlinienraster, Rechtschreibung
+07-effekte.md          Überblendung, Kontur, Extrusion, Hülle, Schatten, Transparenz, Linse, SuperClip …
+08-bitmaps.md          Bilder importieren, anpassen, Effekte, SuperTrace, KI-Bildbearbeitung, Freistellen
+09-ki.md               KI-Assistent und KI-Zugänge
+10-bildersuche.md      Bildersuche
+11-seiten-ebenen.md    Seiten, Masterseite, Ebenen, Objekt-Manager, Hilfslinien, Raster
+12-dateien.md          Formate, Import/Export, CDR, PDF, Drucken, Ausschiessen
+13-anpassen.md         Optionen, Symbolleisten, Tastenkürzel, Sprache, Oberflächengrösse
+14-skripte.md          JavaScript-Skripte
+15-tastenkuerzel.md    Tastenkürzel nach Bereichen
+16-fragen.md           Häufige Fragen und Probleme
+```
+
+## Format
+
+- Erste Zeile `# Kapiteltitel`. Darunter ein bis zwei Sätze, worum es geht.
+- Abschnitte mit `##`, Unterabschnitte mit `###`. Tiefer nicht.
+- Abschnitte, zu denen F1 springen soll, tragen eine Kennung: `## Freistellungs-Assistent {#dlg-cutout-assistant}`.
+  Kennungen klein, mit Bindestrich, eindeutig über alle Kapitel. Vergebene Kennungen stehen unten.
+- Verweise auf andere Stellen: `[Text](08-bitmaps.md#dlg-cutout-assistant)`.
+- Bilder: `![Beschreibung](img/name.png)`, Dateien in `docs/help/img/` (für alle Sprachen gemeinsam).
+- Videos: `[Video: Titel](https://www.youtube.com/watch?v=…)`.
+- Menüpfade fett mit Pfeil: **Bitmaps > Bild mit KI optimieren**. Tasten als `Strg+Z`, `Umschalt`, `Alt`, `F1`.
+- Tabellen für Tastenkürzel und Einstellungen, Aufzählungen für Schritte (nummeriert) und Optionen.
+- Hinweise als Zitat: `> **Tipp:** …` oder `> **Achtung:** …`.
+
+## Sprache (Deutsch)
+
+- Leser mit «Sie» anreden, aktiv und direkt: «Wählen Sie …», «Ziehen Sie …».
+- Schweizer Schreibung: «ss» statt «ß». Keine Gendersprache.
+- Menü- und Feldnamen genau so, wie sie im Programm stehen (aus `src/app/*.cpp`, `tr("…")`; das `&` weglassen).
+- Kurz und konkret: was die Funktion tut, wie man sie benutzt, was die Einstellungen bewirken. Keine Werbesprache.
+- Nichts erfinden: nur beschreiben, was im Quellcode nachweisbar ist.
+
+## Vergebene Kennungen (F1)
+
+Werkzeuge: `tool-pick`, `tool-shape`, `tool-transform`, `tool-crop`, `tool-zoom`, `tool-curve`, `tool-artistic`,
+`tool-rectangle`, `tool-ellipse`, `tool-polygon`, `tool-shapes`, `tool-text`, `tool-table`, `tool-dimension`,
+`tool-connector`, `tool-livesketch`, `tool-effects`, `tool-fill`, `tool-mesh`, `tool-smartfill`, `tool-eyedropper`, `tool-outline`
+
+Andockfenster: `docker-objects`, `docker-properties`, `docker-transform`, `docker-shaping`, `docker-align`,
+`docker-pages`, `docker-symbols`, `docker-effects`, `docker-lens`, `docker-corners`, `docker-script`,
+`docker-ai`, `docker-artistic`, `docker-changes`, `docker-text`, `docker-styles`, `docker-path-effects`
+
+Dialoge: `dlg-options`, `dlg-customize-toolbars`, `dlg-shortcuts`, `dlg-ai-image`, `dlg-cutout`,
+`dlg-cutout-assistant`, `dlg-trace`, `dlg-image-adjust`, `dlg-tone-curve`, `dlg-bitmap-effects`,
+`dlg-image-search`, `dlg-export`, `dlg-pdf`, `dlg-print`, `dlg-imposition`, `dlg-color`, `dlg-gradient`,
+`dlg-pattern`, `dlg-outline-pen`, `dlg-spell`, `dlg-qrcode`, `dlg-font-match`, `dlg-ai-accounts`, `dlg-print-merge`, `dlg-tiled-clones`, `dlg-mcp`
+
+Themen: `baseline-grid`, `pages`, `layers`, `guides`, `snapping`, `cdr`, `formats`, `clipboard`, `windows`, `page-numbers`, `barcode`, `trace-centerline`, `collect-output`

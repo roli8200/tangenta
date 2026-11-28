@@ -120,6 +120,9 @@ struct Style {
     bool scaleWithObject = false; // Konturbreite wächst beim Skalieren mit
     double nibStretch = 100.0;    // Kalligrafie: Breite der Spitze in % (100 = rund)
     double nibAngle = 0.0;        // Kalligrafie: Winkel der Spitze in Grad gegen den Uhrzeigersinn
+    // Variable Konturbreite: Punkte (Lage 0..1 entlang der Linie, Breite als Faktor der Konturbreite),
+    // leer = gleichmässig (outline::variableStroke)
+    QList<QPointF> widthProfile;
 
     QJsonObject toJson() const;
     static Style fromJson(const QJsonObject& json);

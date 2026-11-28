@@ -1,0 +1,13 @@
+{
+ "id": "ambientcg:Plastic012A",
+ "names": {
+  "de": "Kunststoff schwarz matt",
+  "en": "Matte black plastic"
+ },
+ "category": "plastic",
+ "source": "ambientCG",
+ "license": "CC0",
+ "url": "https://ambientcg.com/a/Plastic012A",
+ "size_mm": 300,
+ "kind": "material"
+}

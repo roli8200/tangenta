@@ -1,4 +1,4 @@
-# Baut TANGENTA als Release unter Windows (Qt/MinGW aus aqtinstall) und legt eine
+﻿# Baut TANGENTA als Release unter Windows (Qt/MinGW aus aqtinstall) und legt eine
 # startfähige Fassung samt Qt-DLLs nach %USERPROFILE%\Tangenta.
 #
 #   powershell -ExecutionPolicy Bypass -File tools\build-windows.ps1
@@ -46,6 +46,10 @@ foreach ($dll in 'libgcc_s_seh-1.dll', 'libstdc++-6.dll', 'libwinpthread-1.dll',
 $dictTarget = Join-Path $target 'dictionaries'
 New-Item -ItemType Directory -Force $dictTarget | Out-Null
 Copy-Item (Join-Path $source 'resources\dictionaries\*') $dictTarget -Force
+# 3D-Materialbibliothek (Fotomaterialien und HDRI-Umgebungen, CC0)
+$matTarget = Join-Path $target 'materials3d'
+if (Test-Path $matTarget) { Remove-Item -Recurse -Force $matTarget }
+Copy-Item (Join-Path $source 'resources\materials3d') $matTarget -Recurse -Force
 # Ghostscript (EPS/PS-Import) als Bibliothek im Programmordner, läuft im TANGENTA-Prozess.
 # Quelle: offizielles Windows-Paket, einmalig nach %USERPROFILE%\ghostscript entpackt (7-Zip).
 $gsVersion = '10.08.0'

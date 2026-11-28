@@ -1,0 +1,12 @@
+{
+ "id": "polyhaven:canary_wharf",
+ "names": {
+  "de": "Stadt",
+  "en": "Canary Wharf"
+ },
+ "category": "outdoor",
+ "source": "Poly Haven",
+ "license": "CC0",
+ "url": "https://polyhaven.com/a/canary_wharf",
+ "kind": "environment"
+}

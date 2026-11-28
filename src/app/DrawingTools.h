@@ -4,6 +4,7 @@
 #include "PathOps.h"
 #include "Tool.h"
 
+#include <optional>
 #include <memory>
 
 #include <QList>
@@ -117,6 +118,9 @@ private:
     QPainterPath m_hover;
     mutable std::unique_ptr<pathops::Arrangement> m_arrangement; // bis zur nächsten Änderung
     mutable double m_arrangementGap = -1.0;
+    // "Innerhalb der Konturen": sichtbare Konturflächen aller Objekte (zwischengespeichert wie das Netz)
+    const QPainterPath& strokeAreas() const;
+    mutable std::optional<QPainterPath> m_strokes;
     QMetaObject::Connection m_docConnection, m_pageConnection;
 };
 

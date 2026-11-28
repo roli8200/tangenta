@@ -1,0 +1,13 @@
+{
+ "id": "polyhaven:stone_brick_wall_001",
+ "names": {
+  "de": "Natursteinmauer",
+  "en": "Stone Brick Wall 001"
+ },
+ "category": "wall",
+ "source": "Poly Haven",
+ "license": "CC0",
+ "url": "https://polyhaven.com/a/stone_brick_wall_001",
+ "size_mm": 2500,
+ "kind": "material"
+}

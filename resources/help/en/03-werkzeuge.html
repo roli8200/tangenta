@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Tools</title><style>
+body { font-size: 10pt; color: #1d1d1d; }
+h1 { font-size: 18pt; color: #1f2d3a; margin-top: 4px; margin-bottom: 10px; }
+h2 { font-size: 13pt; color: #1f2d3a; margin-top: 18px; margin-bottom: 6px; }
+h3 { font-size: 11pt; color: #1f2d3a; margin-top: 12px; margin-bottom: 4px; }
+p, li { line-height: 135%; }
+code { font-family: Consolas, 'DejaVu Sans Mono', monospace; background-color: #f2f3f5; }
+pre { font-family: Consolas, 'DejaVu Sans Mono', monospace; background-color: #f2f3f5; padding: 6px; }
+table { border-collapse: collapse; margin-top: 4px; margin-bottom: 8px; }
+th { background-color: #e4ecf6; text-align: left; padding: 3px 8px; }
+td { padding: 3px 8px; }
+blockquote { background-color: #fff6e5; margin: 6px 0px; padding: 4px 10px; }
+a { color: #1f5fae; }
+</style></head>
+<body>
+<h1 id="tools"><a name="tools"></a>Tools</h1>
+<p>This chapter describes all tools in the <strong>Toolbox</strong> on the left edge of the window: what they do, how you operate them with the mouse and modifier keys, and which settings the property bar offers for them.</p>
+<p><a href="https://www.youtube.com/watch?v=Gho-_xoUqXM">Video: TANGENTA basics for beginners – all important tools in one course</a></p>
+<h2 id="the-toolbox"><a name="the-toolbox"></a>The toolbox</h2>
+<ul>
+<li>A button with a small triangle is a <strong>flyout</strong>: click the triangle or hold down the mouse button to see the other tools in the group. The button then shows the most recently chosen tool.</li>
+<li>Most tools have a shortcut (see table). You can assign more shortcuts under <strong>Tools &gt; Options …</strong> in the commands of the "Toolbox" group.</li>
+<li>On the drawing area, <code>Space</code> switches between <strong>Pick</strong> and the most recently used drawing tool (Rectangle, Ellipse, Polygon, Star, Complex Star, Spiral, Graph Paper, Freehand, 2-Point Line, Bézier, Artistic Media).</li>
+<li>The <strong>property bar</strong> at the top adapts to the active tool and the selection. Most settings apply to new objects and, if something is selected, also to the selection.</li>
+<li>At the very bottom of the toolbox, the <strong>Image Search</strong> button opens the search for free photos and icons (see <a href="10-bildersuche.html">Image Search</a>). It is not a tool.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>Key</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pick</td>
+<td><code>Space</code> (toggle)</td>
+</tr>
+<tr>
+<td>Shape</td>
+<td><code>F10</code></td>
+</tr>
+<tr>
+<td>Eraser</td>
+<td><code>X</code></td>
+</tr>
+<tr>
+<td>Zoom / Pan</td>
+<td><code>Z</code> / <code>H</code></td>
+</tr>
+<tr>
+<td>Freehand</td>
+<td><code>F5</code></td>
+</tr>
+<tr>
+<td>Artistic Media</td>
+<td><code>I</code></td>
+</tr>
+<tr>
+<td>Smart Drawing</td>
+<td><code>Shift+S</code></td>
+</tr>
+<tr>
+<td>Rectangle / Ellipse</td>
+<td><code>F6</code> / <code>F7</code></td>
+</tr>
+<tr>
+<td>Polygon / Graph Paper / Spiral</td>
+<td><code>Y</code> / <code>D</code> / <code>A</code></td>
+</tr>
+<tr>
+<td>Text</td>
+<td><code>F8</code></td>
+</tr>
+<tr>
+<td>Interactive Fill / Mesh Fill</td>
+<td><code>G</code> / <code>M</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="tool-pick"><a name="tool-pick"></a>Pick</h2>
+<p>Use the <strong>Pick</strong> tool to select, move, scale, rotate, and skew objects.</p>
+<ul>
+<li><strong>Click</strong> an object to select it; <code>Shift</code>+click adds it to or removes it from the selection.</li>
+<li><strong>Dragging in an empty area</strong> draws a selection marquee. Only objects that lie completely inside the marquee are selected. With <code>Shift</code>, they are added to the existing selection.</li>
+<li><strong>Dragging an object</strong> moves the selection. While you drag, the original stays in place and the new position appears as a blue outline.</li>
+<li><strong>Corner handles</strong> scale proportionally, <strong>side handles</strong> in one direction only.</li>
+<li>A <strong>second click</strong> on the selection switches to rotate and skew mode: corner handles rotate around the center of rotation ⊙ (movable), side handles skew.</li>
+<li><code>Esc</code> clears the selection. Double-clicking text opens it with the Text tool.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Modifier</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Ctrl</code> while moving</td>
+<td>only horizontally or vertically</td>
+</tr>
+<tr>
+<td><code>Shift</code> while scaling</td>
+<td>from the center</td>
+</tr>
+<tr>
+<td><code>Ctrl</code> while scaling</td>
+<td>in 100 % steps (dragged across the opposite side: mirror)</td>
+</tr>
+<tr>
+<td><code>Ctrl</code> while rotating</td>
+<td>in 15° steps</td>
+</tr>
+<tr>
+<td>right-click while dragging</td>
+<td>the original stays, a copy is created when you release</td>
+</tr>
+<tr>
+<td><code>Space</code> while dragging</td>
+<td>stamps a copy immediately and keeps dragging</td>
+</tr>
+</tbody>
+</table>
+<p>Click an object with the <strong>right mouse button</strong> to open the context menu. If you instead drag with the right mouse button held down, a menu appears when you release: <strong>Move Here</strong>, <strong>Copy Here</strong>, <strong>Copy Fill Here</strong>, <strong>Copy Outline Here</strong>, <strong>Copy All Properties Here</strong>, <strong>SuperClip Inside</strong>, or <strong>Cancel</strong>.</p>
+<p>With nothing selected, the property bar shows the page (paper size, orientation, units, nudge and duplicate distance); with a selection, it shows position, size, scale, rotation angle, mirror, and the fields of the object type. Everything else about selecting and transforming is in the chapter <a href="04-objekte.html">Objects</a>.</p>
+<blockquote>
+<p><strong>Tip:</strong> Under <strong>Tools &gt; Options …</strong>, page <strong>Workspace &gt; Toolbox &gt; Pick Tool</strong>, you can change the behavior of <code>Ctrl</code> and <code>Shift</code>: "Classic" (<code>Ctrl</code> = constrain, <code>Shift</code> = from the center) or "Windows standard" (<code>Ctrl</code> = duplicate original, <code>Shift</code> = constrain, <code>Alt</code> = from the center). There you also find the cross hair cursor and "Treat all objects as filled".</p>
+</blockquote>
+<p><a href="https://www.youtube.com/watch?v=NiArYGaMrtI">Video: The Pick tool – scale, mirror, rotate, skew, duplicate</a></p>
+<h2 id="tool-shape"><a name="tool-shape"></a>Shape and shaping tools</h2>
+<h3 id="shape"><a name="shape"></a>Shape</h3>
+<p>The <strong>Shape</strong> tool (<code>F10</code>) edits the nodes of a curve. Select a curve and switch to Shape, or click an object directly with Shape.</p>
+<ul>
+<li>Click and drag a node to move it; <code>Shift</code> adds to the selection, a marquee in an empty area selects several nodes. <code>Ctrl</code> constrains to horizontal/vertical.</li>
+<li>Selected nodes show their control points; drag them to shape the curve.</li>
+<li>Dragging a segment bends it; a straight segment becomes a curve. This also works for the outline of an image: double-click the edge to add a node, drag the edge to crop the image along a wave or an arc.</li>
+<li>Double-clicking the line adds a node, double-clicking a node deletes it. <code>Del</code> deletes the selected nodes.</li>
+<li>Right-clicking a node opens the node menu.</li>
+<li><strong>Edit &gt; Select All &gt; Nodes</strong> (<code>Ctrl+Shift+Alt+A</code>) selects all nodes of the curve.</li>
+</ul>
+<p>The property bar shows the node commands: <strong>Add Node</strong>, <strong>Delete Node</strong>, <strong>Convert to Line</strong>, <strong>Convert to Curve</strong>, <strong>Cusp Node</strong>, <strong>Smooth Node</strong>, <strong>Symmetrical Node</strong>, <strong>Close/Open Curve</strong>, <strong>Reverse Direction</strong>, plus <strong>Stretch and Scale Nodes</strong>, <strong>Rotate or Skew Nodes</strong>, <strong>Mirror Nodes Horizontally</strong>, and <strong>Mirror Nodes Vertically</strong>, as well as the display "… of … nodes selected".</p>
+<p>Shape edits basic shapes directly, without converting them to curves:</p>
+<ul>
+<li><strong>Rectangle:</strong> dragging a corner node rounds the corners (all of them, or only one if "Equal corners" is off).</li>
+<li><strong>Ellipse:</strong> dragging the node inward creates a pie, dragging it outward an arc (<code>Ctrl</code>: 15° steps).</li>
+<li><strong>Polygon and star:</strong> dragging one node moves all corresponding nodes with it.</li>
+</ul>
+<p>For an image, Shape edits the frame of the image; this crops the image. Details are in the chapter <a href="04-objekte.html">Objects</a>, section "Editing nodes with Shape".</p>
+<p><a href="https://www.youtube.com/watch?v=pE20JQipODE">Video: Ornamental border from a square – rotating nodes with the Shape tool</a></p>
+<h3 id="smear-twirl-attract-repel-smudge-roughen"><a name="smear-twirl-attract-repel-smudge-roughen"></a>Smear, Twirl, Attract, Repel, Smudge, Roughen</h3>
+<p>These tools in the Shape flyout deform the selected objects with a round nib as long as you drag or hold down the mouse button. Without a selection, they act on the object under the mouse. Basic shapes and text become curves in the process.</p>
+<table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Smear</td>
+<td>the outline follows the mouse movement, tapering off softly</td>
+</tr>
+<tr>
+<td>Smudge</td>
+<td>like Smear, but with a hard nib: pulls out bulges</td>
+</tr>
+<tr>
+<td>Twirl</td>
+<td>twists the outline under the nib as long as you hold the button</td>
+</tr>
+<tr>
+<td>Attract</td>
+<td>pulls the outline toward the center of the nib</td>
+</tr>
+<tr>
+<td>Repel</td>
+<td>pushes the outline away from the center of the nib</td>
+</tr>
+<tr>
+<td>Roughen</td>
+<td>makes the edge under the nib jagged</td>
+</tr>
+</tbody>
+</table>
+<p>In the property bar, set <strong>Nib size (radius)</strong> in mm and <strong>Strength</strong> in %. Each stroke is one undo step.</p>
+<h2 id="tool-transform"><a name="tool-transform"></a>Free Transform</h2>
+<p><strong>Free Transform</strong> is also in the Shape flyout. Select the objects first. A click sets the center of rotation, dragging transforms the selection around this point. Choose the mode in the property bar:</p>
+<ul>
+<li><strong>Free Rotate</strong></li>
+<li><strong>Free Mirror</strong> – across the line through the center of rotation in the drag direction</li>
+<li><strong>Free Scale</strong></li>
+<li><strong>Free Skew</strong></li>
+</ul>
+<h2 id="tool-crop"><a name="tool-crop"></a>Crop, Knife, Eraser</h2>
+<h3 id="crop"><a name="crop"></a>Crop</h3>
+<ol>
+<li>Select the objects you want to crop (without a selection, it applies to everything on the page).</li>
+<li>Drag a rectangle with <strong>Crop</strong>. Move it or change it with the handles; the area outside is darkened.</li>
+<li>Double-click inside the rectangle or press <code>Enter</code>. Everything that lies completely outside disappears.</li>
+</ol>
+<p><code>Esc</code> removes the rectangle. The property bar shows the position and size of the crop marquee and the button <strong>Clear Crop Marquee</strong>.</p>
+<h3 id="knife"><a name="knife"></a>Knife</h3>
+<p><strong>Knife</strong> splits objects along a line: click, click cuts straight, dragging cuts freely. Every object the line crosses (with a selection, only the selected ones) falls into two parts. Under <strong>Tools &gt; Options …</strong>, page <strong>Knife</strong>, you set whether the parts are kept with <strong>Leave as one object</strong> and whether the tool should <strong>Automatically close object</strong>.</p>
+<h3 id="eraser"><a name="eraser"></a>Eraser</h3>
+<p><strong>Eraser</strong> (<code>X</code>) removes everything under the nib along the mouse path from the selected objects (without a selection, from all objects it touches). Areas remain one object. In the property bar: <strong>Eraser thickness</strong>, <strong>Round Nib</strong>, <strong>Square Nib</strong>. The options (page <strong>Eraser Tool</strong>) also offer <strong>Automatically reduce nodes of resulting objects</strong>.</p>
+<h3 id="delete-virtual-segment"><a name="delete-virtual-segment"></a>Delete Virtual Segment</h3>
+<p>Clicking a line segment deletes it up to the nearest intersections with other objects or with itself. A dragged marquee deletes all segments that lie completely inside it. The tool works on lines and areas made of nodes, not on groups, images, or text.</p>
+<p><a href="https://www.youtube.com/watch?v=EVehL4Kwtvc">Video: Pinwheel logo from a circle and pills – Delete Virtual Segment and Smart Fill</a></p>
+<h2 id="tool-zoom"><a name="tool-zoom"></a>Zoom and Pan</h2>
+<ul>
+<li><strong>Zoom</strong> (<code>Z</code>): a click zooms in, <code>Shift</code>+click or right-click zooms out, a dragged rectangle zooms to that area.</li>
+<li><strong>Pan</strong> (<code>H</code>): dragging moves the view.</li>
+</ul>
+<p>Regardless of the tool, the mouse wheel zooms and the middle mouse button pans the view. Under <strong>Tools &gt; Options …</strong>, page <strong>Zoom/Pan</strong>, you set whether the right mouse button zooms out or shows a context menu (<strong>Zoom In</strong>, <strong>Zoom Out</strong>, <strong>Zoom to Page</strong>, <strong>Zoom 100%</strong>). For more about the view, see the chapter <a href="02-oberflaeche.html">User Interface</a>.</p>
+<h2 id="tool-curve"><a name="tool-curve"></a>Drawing curves</h2>
+<p>The flyout with <strong>Freehand</strong> contains all tools for lines and curves. You edit finished curves with <a href="#tool-shape">Shape</a>.</p>
+<h3 id="freehand"><a name="freehand"></a>Freehand</h3>
+<p><strong>Freehand</strong> (<code>F5</code>):</p>
+<ul>
+<li>Click, click draws a straight line from the first to the second point.</li>
+<li>Dragging draws a free line following the mouse.</li>
+<li>A double-click at the end of a line immediately starts the next segment.</li>
+<li>A click on one end of the selected curve continues it; if the continuation ends on the other end, the curve closes.</li>
+<li><code>Ctrl</code> snaps the direction in 15° steps, <code>Esc</code> cancels.</li>
+</ul>
+<p>Set smoothing and thresholds under <strong>Tools &gt; Options …</strong>, page <strong>Freehand/Bézier</strong>: <strong>Freehand smoothing</strong>, <strong>Corner threshold</strong>, <strong>Straight line threshold</strong>, <strong>Auto-join</strong>.</p>
+<p><a href="https://www.youtube.com/watch?v=Qrj84PMCOR0">Video: Smooth freehand lines with one setting – Freehand smoothing</a></p>
+<h3 id="2-point-line"><a name="2-point-line"></a>2-Point Line</h3>
+<p>Dragging draws a straight line segment. <code>Ctrl</code> snaps in 15° steps. As with Freehand, a click on one end of the selected curve continues it.</p>
+<h3 id="tool-livesketch"><a name="tool-livesketch"></a>LiveSketch</h3>
+<p>Draw as with a pencil, in several strokes. A stroke drawn within about four seconds close to the last line improves it: drawing over it averages the line between the old and the new stroke, and drawing on from one end extends it. After a pause, or far away from the last line, a new curve begins. Every improvement is its own undo step.</p>
+<h3 id="b-zier"><a name="b-zier"></a>Bézier</h3>
+<p><strong>Bézier</strong> places nodes one by one:</p>
+<ul>
+<li>A click places a cusp node; the segment to it is straight.</li>
+<li>Click and drag places a symmetrical node; the segment becomes a curve.</li>
+<li>A click on the first node closes the curve.</li>
+<li>Double-click, <code>Enter</code>, or switching tools finishes the curve, <code>Esc</code> discards it. <code>Space</code> finishes the curve and switches to Pick.</li>
+<li>If the first click starts on one end of the selected curve, the curve is continued.</li>
+</ul>
+<p><a href="https://www.youtube.com/watch?v=WoF8l2iVe-w">Video: Logo design: lotus drop with the Bézier tool and fountain fills</a></p>
+<h3 id="pen"><a name="pen"></a>Pen</h3>
+<p><strong>Pen</strong> works like Bézier, but shows the line being created while you draw, in the color and width of the default outline.</p>
+<h3 id="smart-drawing"><a name="smart-drawing"></a>Smart Drawing</h3>
+<p><strong>Smart Drawing</strong> (<code>Shift+S</code>) recognizes shapes: draw freely. After a short delay, the stroke becomes a recognized basic shape (line, rectangle, ellipse, triangle, quadrilateral) or a smoothed curve. As long as the delay is running, you can keep drawing. Set the delay under <strong>Tools &gt; Options …</strong>, page <strong>Shape Recognition</strong>.</p>
+<h3 id="b-spline"><a name="b-spline"></a>B-Spline</h3>
+<p>Clicks place control points; the curve runs smoothly past them. Double-click or <code>Enter</code> finishes, a click on the first point closes, <code>Esc</code> discards.</p>
+<p><a href="https://www.youtube.com/watch?v=76vrZ5WbWgU">Video: Designing a travel flyer – ribbon from B-splines, Smart Fill, photo in SuperClip</a></p>
+<h3 id="polyline"><a name="polyline"></a>Polyline</h3>
+<p>Clicks place straight segments, dragging draws freely in between. Double-click or <code>Enter</code> finishes, a click on the start closes, <code>Esc</code> discards.</p>
+<h3 id="3-point-curve"><a name="3-point-curve"></a>3-Point Curve</h3>
+<ol>
+<li>Drag a line from the start to the end of the curve (<code>Ctrl</code>: 15° steps).</li>
+<li>Move the mouse to set the curvature, and click.</li>
+</ol>
+<h2 id="tool-artistic"><a name="tool-artistic"></a>Artistic Media</h2>
+<p><strong>Artistic Media</strong> (<code>I</code>, in the Freehand flyout) draws a smoothed stroke with variable width. The curve remains editable with Shape, and the stroke follows it. The settings apply to new strokes and to selected media strokes.</p>
+<p>Choose the type in the property bar:</p>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Preset</td>
+<td>stroke with a width profile; shape under <strong>Stroke shape</strong></td>
+</tr>
+<tr>
+<td>Brush</td>
+<td>an artwork is stretched along the path (<strong>Brushstroke</strong>, <strong>Repeat the artwork instead of stretching it</strong>)</td>
+</tr>
+<tr>
+<td>Sprayer</td>
+<td>objects are sprayed along the path (<strong>Spray list</strong>, <strong>Size variation</strong>, <strong>Spacing of the dabs</strong>, <strong>Objects per dab</strong>, <strong>Rotate randomly (otherwise along the path)</strong>, <strong>Offset across the path</strong>, <strong>Order of the objects</strong>)</td>
+</tr>
+<tr>
+<td>Calligraphic</td>
+<td>fixed nib with <strong>Nib angle</strong></td>
+</tr>
+<tr>
+<td>Pressure</td>
+<td>width according to the pressure of the graphics pen; with the mouse, you change the width while drawing with the up/down arrow keys</td>
+</tr>
+</tbody>
+</table>
+<p>All types have <strong>Freehand smoothing</strong> and <strong>Stroke width</strong> (for the sprayer, <strong>Object size</strong>).</p>
+<p>Open the library with thumbnails under <strong>Window &gt; Dockers &gt; Artistic Media</strong>: a click applies a stroke to the selection; with "Save" you store selected objects as your own brushstroke or as a spray list. <code>Ctrl+K</code> (<strong>Break Apart</strong>) splits a brush or spray stroke into the colored parts and the path.</p>
+<h2 id="tool-rectangle"><a name="tool-rectangle"></a>Rectangle</h2>
+<ul>
+<li><strong>Rectangle</strong> (<code>F6</code>): Drag the rectangle. <code>Ctrl</code> creates a square, <code>Shift</code> draws from the center. Start and end points snap. Afterwards, the Pick tool is active again and the new rectangle is selected.</li>
+<li><strong>3-Point Rectangle</strong>: First drag a base side (<code>Ctrl</code>: 15° steps), then set the height with the mouse and click. This also lets you create rotated rectangles.</li>
+</ul>
+<p>For a selected rectangle, the property bar shows <strong>Corner Type</strong> (Round Corner, Scalloped Corner, or Chamfered Corner), the four corner radii, and <strong>Equal corners</strong>. Set defaults for new rectangles under <strong>Tools &gt; Options …</strong>, page <strong>Rectangle Tool</strong> (corner type, rectangle corners, scale corners).</p>
+<h2 id="tool-ellipse"><a name="tool-ellipse"></a>Ellipse</h2>
+<ul>
+<li><strong>Ellipse</strong> (<code>F7</code>): Drag as with the rectangle; <code>Ctrl</code> creates a circle, <code>Shift</code> draws from the center.</li>
+<li><strong>3-Point Ellipse</strong>: First drag an axis through the center, then set half of the other axis and click.</li>
+</ul>
+<p>With nothing selected, set the type of new ellipses in the property bar: <strong>Ellipse</strong>, <strong>Pie</strong>, or <strong>Arc</strong>, plus <strong>Start angle</strong>, <strong>End angle</strong>, and <strong>Change direction (clockwise)</strong>. The same fields appear for a selected ellipse.</p>
+<h2 id="tool-polygon"><a name="tool-polygon"></a>Polygon, Star, Spiral, Graph Paper</h2>
+<p>You drag all tools in this flyout like a rectangle (<code>Ctrl</code> = equal width and height, <code>Shift</code> = from the center). As with Rectangle and Ellipse, the Pick tool is active again afterwards; <code>Space</code> takes you back to the drawing tool. Without a selection, the settings in the property bar apply to new objects.</p>
+<table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>What is created</th>
+<th>Property bar</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Polygon (<code>Y</code>)</td>
+<td>regular polygon</td>
+<td>Points or sides of the polygon</td>
+</tr>
+<tr>
+<td>Star</td>
+<td>alternating points and indentations</td>
+<td>Points of the star, Sharpness of the points</td>
+</tr>
+<tr>
+<td>Complex Star</td>
+<td>star polygon: each corner is connected to a more distant one</td>
+<td>Points of the star, Sharpness of the points</td>
+</tr>
+<tr>
+<td>Graph Paper (<code>D</code>)</td>
+<td>group of cells (rectangles)</td>
+<td>Columns, Rows</td>
+</tr>
+<tr>
+<td>Spiral (<code>A</code>)</td>
+<td>spiral that fills the dragged rectangle</td>
+<td>Spiral revolutions, Symmetrical Spiral, Logarithmic Spiral, Spiral expansion (logarithmic)</td>
+</tr>
+</tbody>
+</table>
+<p>Polygons and stars remain polygons even after scaling. With <a href="#tool-shape">Shape</a>, you can pull a star or a polygon with curved sides out of a polygon.</p>
+<h2 id="tool-shapes"><a name="tool-shapes"></a>Perfect Shapes</h2>
+<p>Five tools create ready-made shapes that you can adjust afterwards:</p>
+<table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>Shapes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Basic Shapes</td>
+<td>Parallelogram, Trapezoid, Triangle, Right Triangle, Diamond, Hexagon, Octagon, Cross, Ring, Cylinder, Cube, Heart, Lightning Bolt, Frame</td>
+</tr>
+<tr>
+<td>Arrow Shapes</td>
+<td>arrows to the right, left, up, down, double arrows, quad arrow</td>
+</tr>
+<tr>
+<td>Flowchart Shapes</td>
+<td>Process, Alternate Process, Decision, Data, Predefined Process, Document, Terminator, Preparation, Manual Input, Connector, Database, Off-Page Connector</td>
+</tr>
+<tr>
+<td>Banner and Star Shapes</td>
+<td>Ribbon, Wave Ribbon, stars with 5 and 8 points, Explosion, Seal</td>
+</tr>
+<tr>
+<td>Callout Shapes</td>
+<td>Rectangular, Rounded, and Oval Callout, Thought Bubble</td>
+</tr>
+</tbody>
+</table>
+<ol>
+<li>Choose the tool and the shape in the property bar.</li>
+<li>Drag the shape.</li>
+<li>Drag the red handle to change it (indent, thickness, callout tip, etc.).</li>
+</ol>
+<p>If you choose a different shape from the list while a shape is selected, the shape is replaced.</p>
+<h2 id="tool-text"><a name="tool-text"></a>Text</h2>
+<p>The <strong>Text</strong> tool (<code>F8</code>):</p>
+<ul>
+<li><strong>Click</strong> places artistic text; the baseline of the first line is at the click point.</li>
+<li><strong>Drag</strong> draws a frame for paragraph text.</li>
+<li><strong>Click in existing text</strong> edits it at that position.</li>
+</ul>
+<p><code>Esc</code>, a click outside, or switching tools ends editing; only then is an undo step created. The property bar shows font, font size, bold, italic, underline, and alignment. Everything else, including linking frames, is in the chapter <a href="06-text.html">Text</a>.</p>
+<h2 id="tool-table"><a name="tool-table"></a>Table</h2>
+<ul>
+<li>Drag a table with <strong>Table</strong>. Rows and columns come from <strong>Tools &gt; Options …</strong>, page <strong>Table Tool</strong>.</li>
+<li>A click in a cell starts editing; type the text.</li>
+<li>Depending on the option, <code>Tab</code> jumps to the next cell or inserts a tab character; <code>Shift+Tab</code> jumps back. The arrow keys switch cells if the cell is empty.</li>
+<li><code>Shift</code>+click or dragging across cells selects a range.</li>
+<li>A palette color (left-click) colors the background of the current cell.</li>
+<li><code>Esc</code> or a click outside ends editing.</li>
+</ul>
+<p>In the <strong>Table</strong> menu, you find <strong>Create New Table …</strong>, <strong>Convert Text to Table …</strong>, inserting, selecting, and deleting rows and columns, <strong>Distribute Rows Evenly</strong>, <strong>Distribute Columns Evenly</strong>, and <strong>Merge Cells</strong> (<code>Ctrl+M</code>).</p>
+<h2 id="tool-dimension"><a name="tool-dimension"></a>Dimension</h2>
+<p>Three tools in the flyout: <strong>Parallel Dimension</strong>, <strong>Horizontal or Vertical Dimension</strong>, and <strong>Angular Dimension</strong>.</p>
+<ol>
+<li>Click the first and the second point (for the angular dimension, the vertex and the two legs). The points snap.</li>
+<li>Set the position of the dimension line with the mouse and click. For the horizontal or vertical dimension, the direction you drag decides between horizontal and vertical.</li>
+</ol>
+<p><code>Esc</code> cancels. Set the style, precision, units, prefix, and suffix of the dimension text under <strong>Tools &gt; Options …</strong>, pages <strong>Dimension</strong> and <strong>Angular Dimension</strong>. The font matches the default for artistic text.</p>
+<h2 id="tool-connector"><a name="tool-connector"></a>Connector</h2>
+<p><strong>Straight-Line Connector</strong>, <strong>Right-Angle Connector</strong>, and <strong>Rounded Right-Angle Connector</strong> connect two objects, for example in flowcharts.</p>
+<ul>
+<li>Drag from the first to the second object. The ends snap to corners, side midpoints, and the center. Outside of objects, an end remains free.</li>
+<li>If you move the objects later, the connector follows.</li>
+<li><strong>Arrange &gt; Break Connector</strong> (also in the context menu) detaches the connector from the objects.</li>
+</ul>
+<p>Under <strong>Tools &gt; Options …</strong>, page <strong>Connector Tool</strong>, turn on <strong>Use geometric anchor points as snap points</strong> (then the ends also snap to nodes) and set the <strong>Line distance from objects</strong>.</p>
+<h2 id="tool-eyedropper"><a name="tool-eyedropper"></a>Eyedroppers</h2>
+<h3 id="color-eyedropper"><a name="color-eyedropper"></a>Color Eyedropper</h3>
+<ol>
+<li>Click a point in the drawing. The color is picked up as it is drawn (including background and transparency).</li>
+<li>Then click inside an object to set its fill, or on its edge (or with <code>Shift</code>) to set the outline color.</li>
+<li><code>Ctrl</code>+click or <code>Esc</code> picks up a new color.</li>
+</ol>
+<p>In the property bar: <strong>Pick from Desktop</strong> (pick up a color anywhere on the screen) and <strong>Add to Palette</strong>.</p>
+<h3 id="attributes-eyedropper"><a name="attributes-eyedropper"></a>Attributes Eyedropper</h3>
+<p>A click on an object picks up its attributes; after that, each click applies them to the clicked object (<code>Ctrl</code> = pick up again, <code>Esc</code>). In the property bar, choose what is applied: <strong>Properties (fill, outline, text)</strong>, <strong>Transformations (size, rotation)</strong>, <strong>Effects (transparency, blur)</strong>.</p>
+<h2 id="tool-outline"><a name="tool-outline"></a>Outline and Fill</h2>
+<p>The two buttons <strong>Outline</strong> and <strong>Fill</strong> are not tools, but flyouts with commands for the selection. The same commands are under <strong>Arrange &gt; Outline</strong> and <strong>Arrange &gt; Fill</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Outline</th>
+<th>Fill</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Outline Pen … (<code>F12</code>)</td>
+<td>Uniform Fill … (<code>Shift+F11</code>)</td>
+</tr>
+<tr>
+<td>Outline Color … (<code>Shift+F12</code>)</td>
+<td>Fountain Fill … (<code>F11</code>)</td>
+</tr>
+<tr>
+<td>No Outline</td>
+<td>Pattern Fill …</td>
+</tr>
+<tr>
+<td>Hairline, 0.25 mm, 0.5 mm, 1 mm, 2 mm</td>
+<td>Texture Fill …</td>
+</tr>
+<tr>
+<td></td>
+<td>No Fill</td>
+</tr>
+</tbody>
+</table>
+<p>It is often easier with the color palette: left-click sets the fill, right-click the outline. More in the chapter <a href="05-fuellung-kontur.html">Fill and Outline</a>.</p>
+<h2 id="tool-fill"><a name="tool-fill"></a>Interactive Fill</h2>
+<p><strong>Interactive Fill</strong> (<code>G</code>) is in the last flyout of the toolbox and creates fountain fills directly on the object.</p>
+<ul>
+<li>Drag across an object: a fountain fill from the start point to the end point is created. You can move the end points afterwards. <code>Ctrl</code> snaps the angle in 15° steps.</li>
+<li>Click a node: a small window with color, eyedropper, transparency, and position appears next to the node. A click on a palette color colors the selected node.</li>
+<li>Double-clicking the gradient line adds a node, right-clicking an intermediate node removes it.</li>
+<li>Drag a palette color onto a node or onto the line to color it or to add a node.</li>
+</ul>
+<p>In the property bar: <strong>Fill type</strong> (No Fill, Uniform, Linear, Radial, Conical), <strong>Start color</strong>, <strong>End color</strong>, <strong>Gradient angle</strong>, <strong>Edge pad</strong>, and <strong>Edit Fountain Fill … (F11)</strong>.</p>
+<h2 id="tool-mesh"><a name="tool-mesh"></a>Mesh Fill</h2>
+<p><strong>Mesh Fill</strong> (<code>M</code>) colors an object using a grid of nodes.</p>
+<ol>
+<li>Select an object and click inside it with the tool. A mesh is created with the columns and rows from the options (page <strong>Mesh Fill</strong>).</li>
+<li>Click nodes (<code>Shift</code> adds, a marquee selects several) and drag them.</li>
+<li>Click a palette color: it colors the selected nodes (without a selection, all of them).</li>
+</ol>
+<p><code>Ctrl+A</code> selects all nodes, <code>Del</code> deletes the mesh, <code>Esc</code> clears the node selection. In the property bar: <strong>Number of mesh columns</strong>, <strong>Number of mesh rows</strong> (the colors are kept), and <strong>Clear Mesh Fill</strong>.</p>
+<h2 id="tool-smartfill"><a name="tool-smartfill"></a>Smart Fill</h2>
+<p><strong>Smart Fill</strong> turns an enclosed area into a separate object. Click inside an area enclosed by any lines: closed shapes, open lines and curves, even in groups. TANGENTA creates a new closed curve object in exactly this shape, on top. The originals remain.</p>
+<p>In the property bar:</p>
+<ul>
+<li><strong>Fill:</strong> Default, Specify (with fill color), or None.</li>
+<li><strong>Outline:</strong> Default, Specify (with outline width and outline color), or None.</li>
+<li><strong>Gap:</strong> gaps up to this width count as closed.</li>
+<li><strong>Inside outlines</strong> (button): the new area ends at the visible inner edge of thick lines instead of their centre line – useful for logos made of bold strokes.</li>
+</ul>
+<p><a href="https://www.youtube.com/watch?v=kMmbYMK-XjA">Video: Letter T as a folded ribbon – Smart Fill and fountain fill</a>
+<a href="https://www.youtube.com/watch?v=jchlvRJj8hI">Video: Four-color ring monogram: Smart Fill with open guide lines</a></p>
+<h2 id="tool-effects"><a name="tool-effects"></a>Interactive effect tools</h2>
+<p>The effect tools are in the same flyout as Interactive Fill. They act on the object where you start dragging. The chapter <a href="07-effekte.html">Effects</a> describes the effects themselves.</p>
+<h3 id="blend"><a name="blend"></a>Blend</h3>
+<p>Drag from one object to another. Intermediate steps are created in between that evenly blend shape, fill, and outline. If you change the start or end, the steps follow. In the property bar: <strong>Blend Steps</strong>, <strong>Blend Direction (Rotation)</strong>, <strong>New path: attach the blend to a path</strong>, <strong>Reverse order (end at the bottom)</strong>; for a blend on a path also <strong>Detach from path</strong>, <strong>Blend along full path</strong>, and <strong>Rotate all objects (along the path direction)</strong>.</p>
+<p><a href="https://www.youtube.com/watch?v=AO6bjf3GnCc">Video: Coil spring from two circles: blend along a path</a></p>
+<h3 id="contour"><a name="contour"></a>Contour</h3>
+<p>Drag from the edge of the object outward or inward. In the property bar: <strong>To Center</strong>, <strong>Inside Contour</strong>, <strong>Outside Contour</strong>, <strong>Contour steps</strong>, <strong>Contour offset</strong>, <strong>Contour fill color</strong>, <strong>Contour outline color</strong>, and <strong>Clear Contour</strong>.</p>
+<h3 id="distort"><a name="distort"></a>Distort</h3>
+<p>Drag away from the object; the length of the drag determines the strength. Choose the type in the property bar:</p>
+<ul>
+<li><strong>Push and Pull</strong> – dragged outward, the outline bulges outward; dragged inward, it bulges inward.</li>
+<li><strong>Zipper</strong> – with <strong>Zipper frequency</strong> and the options <strong>Random</strong>, <strong>Smooth</strong> (waves instead of zigzags), and <strong>Local</strong> (the amplitude decreases from the center outward).</li>
+<li><strong>Twister</strong></li>
+</ul>
+<p><a href="https://www.youtube.com/watch?v=pBJzuD48PWU">Video: Grooved 3D lettering from lines – Perspective, Distort, Blend</a></p>
+<h3 id="drop-shadow"><a name="drop-shadow"></a>Drop Shadow</h3>
+<p>Drag away from the object: a flat shadow with this offset is created. If you start at the bottom or top edge, a perspective shadow is created. Existing shadows show a start and an end handle; you can move the end handle. In the property bar: <strong>Presets</strong> (for example Flat Bottom Right, Glow (Center), Perspective Top, Inner Edge, Inner Glow), <strong>Shadow Type</strong> (Drop Shadow or Inner Shadow), angle, stretch, fade, offset, <strong>Shadow opacity</strong>, <strong>Shadow feathering</strong>, <strong>Shadow color</strong>, <strong>Shadow merge mode</strong>, and <strong>Clear Shadow</strong>.</p>
+<h3 id="block-shadow"><a name="block-shadow"></a>Block Shadow</h3>
+<p>Drag from the object in one direction: a solid, flat shadow is created. You can move the end handle to change direction and depth. In the property bar: <strong>Block shadow depth</strong>, <strong>Block shadow direction</strong>, <strong>Block shadow color</strong>, <strong>Expand block shadow</strong>, <strong>Simplify: omit the part under the object</strong>, <strong>Remove holes</strong>, <strong>Include the object's outline</strong>, <strong>Break Apart Block Shadow (Ctrl+K)</strong>, and <strong>Clear Block Shadow</strong>.</p>
+<h3 id="envelope"><a name="envelope"></a>Envelope</h3>
+<p>Eight handles (corners and side midpoints) deform the envelope of the object. The object itself is preserved; text remains text. In the property bar: <strong>Presets</strong> (Arc Up, Bulge, Flag, Perspective, Circle, Heart, Wave …), the modes <strong>Straight Line Mode</strong>, <strong>Single Arc Mode</strong>, <strong>Double Arc Mode</strong>, <strong>Unconstrained Mode</strong>, the <strong>Mapping mode</strong> (Free, Horizontal, Original, Putty, Vertical), as well as <strong>Add New Envelope</strong>, <strong>Create Envelope from Object</strong>, and <strong>Clear Envelope</strong>.</p>
+<p><a href="https://www.youtube.com/watch?v=mULVFW4GiXg">Video: Bending text into shape: envelope from object, gold gradient, and double outline</a></p>
+<h3 id="extrude"><a name="extrude"></a>Extrude</h3>
+<p>Drag from the object toward the vanishing point. For an existing extrusion, move the vanishing point (cross). In the property bar: <strong>Extrusion type</strong> (Small Back (Vanishing Point) or Parallel Back), <strong>Extrusion depth</strong>, <strong>Extrusion color</strong>, <strong>Lighting (shading of the sides)</strong>, <strong>Rotate Extrusion</strong> (drag the sphere, with <code>Shift</code> around the viewing axis, or enter the angles X, Y, Z), <strong>Reset Rotation</strong>, and <strong>Clear Extrusion</strong>.</p>
+<h3 id="transparency-and-blur"><a name="transparency-and-blur"></a>Transparency and Blur</h3>
+<p><strong>Transparency</strong> and <strong>Blur</strong> work the same way: drag across an object to create a linear gradient (opaque to transparent or sharp to blurred). You can move the end points afterwards; <code>Ctrl</code> snaps the angle in 15° steps. A click on an end point of the transparency shows a window with its value.</p>
+<p>In the property bar, choose the type (None, Uniform, Linear, Radial, Conical, and for transparency also Pattern), the values <strong>Start</strong> and <strong>End</strong>, and for transparency the <strong>Merge mode</strong>.</p>
+<blockquote>
+<p><strong>Tip:</strong> <strong>Effects &gt; Add Perspective</strong> starts another interactive tool: four corner handles distort the object in perspective. The object is converted to curves for this; <code>Esc</code> finishes.</p>
+</blockquote>
+</body></html>

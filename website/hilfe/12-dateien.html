@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dateien, Import, Export und Druck – Benutzerhilfe – TANGENTA</title>
+  <meta name="description" content="Benutzerhilfe: Dateien, Import, Export und Druck">
+  <link rel="canonical" href="https://tangenta.ch/hilfe/12-dateien.html">
+  <link rel="icon" href="../img/favicon.png">
+  <link rel="stylesheet" href="../styles.css?v=3e65514c00">
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="../index.html"><img src="../img/tangenta.svg" alt="" width="32" height="32"><span>TANGENTA</span></a>
+  <nav class="links"><a href="../features.html">Funktionen</a><a href="../tutorials.html">Tutorials</a><a href="../ai.html">KI-Assistent</a><a href="../hilfe/00-index.html" aria-current="page">Hilfe</a><a href="../download.html">Download</a><a href="https://github.com/roli8200/tangenta">GitHub</a></nav>
+  <details class="lang"><summary aria-label="Sprache">DE</summary><div class="lang-menu"><a href="../help.html" hreflang="de" lang="de" aria-current="true"><b>DE</b> Deutsch</a><a href="../en/help.html" hreflang="en" lang="en"><b>EN</b> English</a><a href="../fr/help.html" hreflang="fr" lang="fr"><b>FR</b> Français</a><a href="../it/help.html" hreflang="it" lang="it"><b>IT</b> Italiano</a></div></details>
+  <a class="btn btn-primary btn-small" href="../download.html">Herunterladen</a>
+  <details class="menu"><summary aria-label="Menü"><span></span><span></span><span></span></summary><div class="menu-panel"><a href="../features.html">Funktionen</a><a href="../tutorials.html">Tutorials</a><a href="../ai.html">KI-Assistent</a><a href="../hilfe/00-index.html" aria-current="page">Hilfe</a><a href="../download.html">Download</a><a href="https://github.com/roli8200/tangenta">GitHub</a></div></details>
+</header>
+
+<main class="help">
+  <aside class="help-toc"><h2>Inhalt</h2><ol><li><a href="00-index.html">TANGENTA-Hilfe</a></li><li><a href="01-erste-schritte.html">Erste Schritte</a></li><li><a href="02-oberflaeche.html">Die Oberfläche</a></li><li><a href="03-werkzeuge.html">Werkzeuge</a></li><li><a href="04-objekte.html">Objekte bearbeiten</a></li><li><a href="05-fuellung-kontur.html">Füllung und Kontur</a></li><li><a href="06-text.html">Text</a></li><li><a href="07-effekte.html">Effekte</a></li><li><a href="08-bitmaps.html">Bitmaps</a></li><li><a href="09-ki.html">KI-Assistent und KI-Zugänge</a></li><li><a href="10-bildersuche.html">Bildersuche</a></li><li><a href="11-seiten-ebenen.html">Seiten, Ebenen und Hilfsmittel</a></li><li class="current"><a href="12-dateien.html" aria-current="page">Dateien, Import, Export und Druck</a></li><li><a href="13-anpassen.html">Anpassen</a></li><li><a href="14-skripte.html">JavaScript-Skripte</a></li><li><a href="15-tastenkuerzel.html">Tastenkürzel</a></li><li><a href="16-fragen.html">Häufige Fragen</a></li></ol></aside>
+  <article class="help-body">
+<h1 id="dateien-import-export-und-druck">Dateien, Import, Export und Druck</h1>
+<p>Dieses Kapitel beschreibt, welche Dateiformate TANGENTA liest und schreibt, wie Sie Dokumente speichern, exportieren, als PDF ausgeben, drucken und für den Druck ausschiessen.</p>
+<h2 id="formats">Dateiformate</h2>
+<table>
+<thead>
+<tr>
+<th>Format</th>
+<th>Öffnen / Importieren</th>
+<th>Exportieren</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>VEK (TANGENTA-Dokument)</td>
+<td>ja</td>
+<td>Speichern</td>
+</tr>
+<tr>
+<td>CDR, CMX</td>
+<td>ja</td>
+<td>CDR (Version 16/X6 und 13/X3)</td>
+</tr>
+<tr>
+<td>PDF</td>
+<td>ja</td>
+<td>ja</td>
+</tr>
+<tr>
+<td>AI (Adobe Illustrator)</td>
+<td>ja</td>
+<td>ja</td>
+</tr>
+<tr>
+<td>SVG</td>
+<td>ja</td>
+<td>ja</td>
+</tr>
+<tr>
+<td>EPS, PS</td>
+<td>ja (über Ghostscript)</td>
+<td>EPS</td>
+</tr>
+<tr>
+<td>DXF</td>
+<td>ja</td>
+<td>ja</td>
+</tr>
+<tr>
+<td>PNG, JPEG, TIFF, WebP, BMP, GIF</td>
+<td>ja</td>
+<td>ja</td>
+</tr>
+<tr>
+<td>PSD, PCX</td>
+<td>ja</td>
+<td>ja</td>
+</tr>
+<tr>
+<td>ICO</td>
+<td>ja</td>
+<td>ja</td>
+</tr>
+<tr>
+<td>Kamera-Rohdaten (NEF, CR2, CR3, ARW, DNG, RAF, ORF …)</td>
+<td>ja</td>
+<td></td>
+</tr>
+<tr>
+<td>HTML</td>
+<td></td>
+<td>ja</td>
+</tr>
+<tr>
+<td>TTF (Schriftzeichen)</td>
+<td></td>
+<td>ja</td>
+</tr>
+</tbody>
+</table>
+<h3 id="offnen-und-importieren">Öffnen und Importieren</h3>
+<ul>
+<li><strong>Datei &gt; Öffnen …</strong> (<code>Strg+O</code>) öffnet eine Datei als eigenes Dokument. Vektordateien (CDR, CMX, PDF, AI, SVG, EPS, PS, DXF) erhalten ein neues Dokument in ihrer Seitengrösse; jede Seite der Datei wird eine Seite des Dokuments. Bilder öffnen sich in einem neuen A4-Dokument.</li>
+<li><strong>Datei &gt; Importieren …</strong> (<code>Strg+I</code>) setzt eine oder mehrere Dateien in das aktuelle Dokument. Eine Vektordatei kommt dabei als Gruppe auf die aktuelle Seite.</li>
+</ul>
+<p>Vektordateien werden als bearbeitbare Kurven und Texte eingelesen. Fehlen Schriften, die in der Datei verwendet werden, fragt TANGENTA, ob sie ersetzt oder als Kurven übernommen werden sollen (siehe <a href="06-text.html#dlg-font-match">Schriftersetzung beim Öffnen</a>).</p>
+<table>
+<thead>
+<tr>
+<th>Format</th>
+<th>Hinweise</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PDF, AI</td>
+<td>PDF und PDF-kompatible AI-Dateien liest TANGENTA direkt; ältere AI-Dateien über Ghostscript.</td>
+</tr>
+<tr>
+<td>EPS, PS</td>
+<td>werden über Ghostscript in PDF umgewandelt und dann gelesen</td>
+</tr>
+<tr>
+<td>SVG</td>
+<td>auch Dateien aus Inkscape</td>
+</tr>
+<tr>
+<td>DXF</td>
+<td>Zeichnungen aus CAD-Programmen</td>
+</tr>
+<tr>
+<td>Bilder</td>
+<td>siehe <a href="08-bitmaps.html">Bitmaps</a></td>
+</tr>
+</tbody>
+</table>
+<h3 id="cdr">CorelDRAW-Dateien (CDR, CMX)</h3>
+<p>TANGENTA öffnet CDR- und CMX-Dateien direkt, ohne Zusatzprogramm. Übernommen werden Kurven, Füllungen (auch Farbverläufe und Maschenfüllungen), Konturen, Transparenz, PowerClip-Inhalte (in TANGENTA als SuperClip), Texte, Ebenen und alle Seiten.</p>
+<p>Beim Export wählen Sie im Dateityp zwischen <strong>CDR – Vektorzeichnung (Version 16, X6)</strong> und <strong>CDR – Vektorzeichnung (Version 13, X3)</strong>. Geschrieben werden Kurven, Füllungen, Konturen, Ebenen und Seiten.</p>
+<h2 id="speichern">Speichern</h2>
+<ul>
+<li><strong>Datei &gt; Speichern</strong> (<code>Strg+S</code>) speichert im TANGENTA-Format <code>.vek</code>.</li>
+<li><strong>Datei &gt; Speichern unter …</strong> (<code>Strg+Umschalt+S</code>) speichert unter einem neuen Namen.</li>
+</ul>
+<p>TANGENTA-Dateien (<code>.vek</code>) sind ZIP-Archive; eingefügte Bilder werden darin unverändert abgelegt. Unter <strong>Extras &gt; Optionen &gt; Arbeitsbereich &gt; Speichern</strong> schalten Sie <strong>Sicherungskopie beim Speichern erstellen</strong> ein.</p>
+<p>Unter Windows lässt sich unter <strong>Extras &gt; Optionen &gt; Global &gt; Filter &gt; Verknüpfen</strong> festlegen, dass sich <code>.vek</code>-Dateien per Doppelklick in TANGENTA öffnen.</p>
+<h2 id="dlg-export">Exportieren</h2>
+<p><strong>Datei &gt; Exportieren …</strong> (<code>Strg+E</code>) schreibt das Dokument oder die Auswahl in ein anderes Format.</p>
+<ol>
+<li>Wählen Sie im Dateidialog den <strong>Dateityp</strong> und den Namen. Tippen Sie keine Endung ein, setzt TANGENTA die des gewählten Typs. TANGENTA merkt sich Ordner und Format.</li>
+<li>Je nach Format folgt ein Dialog <strong>Exportieren – …</strong> mit den Einstellungen.</li>
+<li>Klicken Sie <strong>Exportieren</strong>.</li>
+</ol>
+<p><img loading="lazy" alt="Dialog Exportieren – PNG mit Auflösung, Breite und Höhe" src="../hilfe/img/de/dlg-export.png" /></p>
+<p><strong>Nur markierte Objekte</strong> gibt nur die Auswahl aus (ein Rechteck um die markierten Objekte). Ist etwas ausgewählt, ist das Häkchen bereits gesetzt. Darunter steht die Grösse des Bereichs in mm.</p>
+<h3 id="vektorformate">Vektorformate</h3>
+<table>
+<thead>
+<tr>
+<th>Format</th>
+<th>Hinweise</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>SVG – Scalable Vector Graphics</strong></td>
+<td>für Webseiten und andere Vektorprogramme</td>
+</tr>
+<tr>
+<td><strong>AI – Adobe Illustrator</strong></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>EPS – Encapsulated PostScript</strong></td>
+<td>Transparenzen, Schatten, Unschärfe und Linsen kann das Format nicht darstellen. Diese Stellen werden mit dem Untergrund als Bild in genau ihrer Form eingesetzt; alles Deckende bleibt Vektor. Die Auflösung dafür wählen Sie unter <strong>Transparenzen rastern mit</strong>.</td>
+</tr>
+<tr>
+<td><strong>DXF – AutoCAD</strong></td>
+<td>für CAD, Laser und Plotter; Transparenzen wie bei EPS</td>
+</tr>
+<tr>
+<td><strong>CDR – Vektorzeichnung</strong></td>
+<td>Version 16 (X6) oder 13 (X3), siehe <a href="#cdr">CDR</a></td>
+</tr>
+<tr>
+<td><strong>TTF – TrueType-Schrift (Auswahl als Zeichen)</strong></td>
+<td>Die ausgewählten Objekte werden ein Zeichen einer Schrift. Sie geben <strong>Schriftname</strong>, <strong>Zeichen</strong>, <strong>Höhe des Objekts</strong>, <strong>Unterkante (Grundlinie = 0)</strong> und <strong>Abstand links und rechts</strong> in Schrifteinheiten an (ein Geviert = 1000 Einheiten). Eine bestehende TANGENTA-Schrift wird ergänzt.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="bildformate">Bildformate</h3>
+<p>PNG, JPEG, TIFF, WebP, BMP, GIF, ICO, PSD und PCX:</p>
+<table>
+<thead>
+<tr>
+<th>Einstellung</th>
+<th>Wirkung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Auflösung</strong></td>
+<td>in dpi; die Pixelgrösse ergibt sich aus Bereich und Auflösung</td>
+</tr>
+<tr>
+<td><strong>Breite</strong>, <strong>Höhe</strong></td>
+<td>in Pixeln; ändern die Auflösung, das Seitenverhältnis bleibt</td>
+</tr>
+<tr>
+<td><strong>Farbmodus</strong></td>
+<td><strong>RGB-Farbe (24 Bit)</strong>, <strong>Graustufen (8 Bit)</strong> oder <strong>Schwarzweiss (1 Bit)</strong></td>
+</tr>
+<tr>
+<td><strong>Transparenter Hintergrund</strong></td>
+<td>nur bei Formaten mit Transparenz (PNG, TIFF, WebP, GIF, ICO, PSD)</td>
+</tr>
+<tr>
+<td><strong>Qualität</strong></td>
+<td>bei JPEG und WebP, 1–100 % (Vorgabe 90 %)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="html">HTML</h3>
+<p><strong>HTML – alle Seiten</strong> als Dateityp oder <strong>Datei &gt; Im Web veröffentlichen: HTML …</strong> schreibt alle Seiten des Dokuments als Webseite.</p>
+<h2 id="dlg-pdf">PDF</h2>
+<p>Ein PDF erzeugen Sie auf zwei Wegen:</p>
+<ul>
+<li><strong>Datei &gt; Als PDF freigeben …</strong>: Im Speicherdialog wählen Sie unter <strong>PDF-Voreinst.</strong> eine Voreinstellung; <strong>Einstellungen …</strong> öffnet alle Einstellungen.</li>
+<li><strong>Datei &gt; Exportieren …</strong> mit dem Dateityp PDF öffnet direkt den Dialog <strong>PDF-Einstellungen</strong>. Ist etwas ausgewählt, steht der Exportbereich auf <strong>Auswahl</strong>.</li>
+</ul>
+<p>Eingebaute Voreinstellungen sind <strong>Druckvorstufe</strong>, <strong>Web</strong>, <strong>Dokumentverteilung</strong>, <strong>Bearbeitung</strong>, <strong>PDF/X-1a</strong>, <strong>PDF/X-3</strong>, <strong>Archivieren (CMYK)</strong> und <strong>Archivieren (RGB)</strong>. Mit <strong>+</strong> speichern Sie die aktuellen Einstellungen als eigene Voreinstellung, mit <strong>−</strong> löschen Sie eine eigene. TANGENTA merkt sich die zuletzt verwendete Voreinstellung.</p>
+<p><img loading="lazy" alt="PDF-Einstellungen, Register Allgemein" src="../hilfe/img/de/dlg-pdf.png" /></p>
+<table>
+<thead>
+<tr>
+<th>Register</th>
+<th>Wichtigste Einstellungen</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Allgemein</strong></td>
+<td><strong>Exportbereich</strong> (<strong>Aktuelles Dokument</strong>, <strong>Auswahl</strong>, <strong>Aktuelle Seite</strong>, <strong>Seiten:</strong> z.B. <code>1-3, 5</code>), <strong>Seitengrösse</strong> (<strong>Wie in TANGENTA definiert</strong> oder <strong>Durch die ausgewählten Objekte festgelegt</strong>), <strong>PDF-Voreinst.</strong>, <strong>Kompatibilität</strong> (Acrobat 4.0 bis 9.0, PDF/X-1a, PDF/X-3, PDF/A-1b, PDF/A-2b)</td>
+</tr>
+<tr>
+<td><strong>Farbe</strong></td>
+<td><strong>Farben ausgeben als</strong> <strong>Programmeigen</strong> (wie im Dokument, RGB), <strong>RGB</strong>, <strong>CMYK</strong> oder <strong>Graustufen</strong>; <strong>Farbprofil einbetten: sRGB IEC61966-2.1</strong>; <strong>Dokument-Überdruckung beibehalten</strong></td>
+</tr>
+<tr>
+<td><strong>Dokument</strong></td>
+<td><strong>Autor</strong>, <strong>Stichwörter</strong>, <strong>Betreff</strong>, <strong>Für schnelle Webanzeige optimieren</strong>, <strong>Lesezeichen erstellen</strong> (eines je Seite mit ihrem Namen), <strong>Skizzen erstellen</strong>, <strong>Beim Start anzeigen</strong>, <strong>Kodierung</strong> ASCII 85 oder Binär</td>
+</tr>
+<tr>
+<td><strong>Objekte</strong></td>
+<td><strong>Bitmap-Komprimierung</strong> (Keine, ZIP, JPEG mit JPEG-Qualität), <strong>Bitmap herunterskalieren</strong> für Farbe, Graustufen und Monochrom, <strong>Text und Strichgrafiken komprimieren</strong>, <strong>Allen Text als Kurven exportieren</strong>, <strong>Schriften im Dokument einbetten</strong>, <strong>Base 14-Schriften einbetten</strong>, <strong>Schriftart-Teilmengen</strong>, <strong>Komplexe Füllungen als Bitmaps wiedergeben</strong> (für ältere Belichter)</td>
+</tr>
+<tr>
+<td><strong>Druckvorstufe</strong></td>
+<td><strong>Randanschnittgrenze</strong> in mm, <strong>Druckermarkierungen</strong>: <strong>Schneidemarken</strong>, <strong>Registriermarken</strong>, <strong>Dateiinformationen</strong>, <strong>Densitometerskalen</strong>. Mit Anschnitt oder Marken wird die PDF-Seite grösser; Endformat (TrimBox) und Anschnitt (BleedBox) stehen im PDF.</td>
+</tr>
+<tr>
+<td><strong>Sicherheit</strong></td>
+<td><strong>Kennwort zum Öffnen des Dokuments</strong>, <strong>Berechtigungskennwort</strong>, <strong>Zulässiges Drucken</strong>, <strong>Zulässige Änderungen</strong>, <strong>Kopieren von Text, Bildern und anderem Inhalt zulassen</strong></td>
+</tr>
+<tr>
+<td><strong>Keine Probleme</strong> / <strong>Problem(e)</strong></td>
+<td>Vorabkontrolle: listet mögliche Probleme mit Erklärung. <strong>Nicht mehr überprüfen</strong> schaltet sie ab. Meldet sie Fehler, fragt TANGENTA vor dem Schreiben nach.</td>
+</tr>
+</tbody>
+</table>
+<p>Einige Einstellungen brauchen Ghostscript: CMYK- und Graustufen-Ausgabe, PDF/X, PDF/A-2b, Kennwortschutz, Autor und Stichwörter, Lesezeichen, Skizzen und schnelle Webanzeige. Fehlt Ghostscript, schreibt TANGENTA das PDF trotzdem und meldet, was fehlt. Die Vorabkontrolle warnt bereits vorher.</p>
+<h2 id="dlg-print">Drucken</h2>
+<ul>
+<li><strong>Datei &gt; Drucken …</strong> (<code>Strg+P</code>) öffnet den Druckdialog des Systems. Sie drucken alle Seiten, die aktuelle Seite oder einen Seitenbereich.</li>
+<li><strong>Datei &gt; Druckvorschau …</strong> zeigt die Seiten vor dem Druck.</li>
+</ul>
+<p>Unter <strong>Extras &gt; Optionen &gt; Global &gt; Drucken</strong> legen Sie fest, ob standardmässig nur die aktuelle Seite gedruckt wird. Unter <strong>Treiberkompatibilität</strong> bestimmt <strong>Drucker kann Dokumentseitengrössen anpassen</strong>, wie die Seite aufs Papier kommt: Ohne diese Option wird der Bogen mittig auf das Papier gesetzt und wenn nötig verkleinert. Text wird immer als Kurven gedruckt.</p>
+<p>Etiketten und Layouts wie «Buch» aus den Dokumentoptionen werden beim Drucken auf die Bogen verteilt.</p>
+<h2 id="dlg-print-merge">Seriendruck</h2>
+<p>Mit dem Seriendruck drucken Sie ein Dokument mehrmals mit wechselnden Angaben, etwa Namensschilder, Einladungen oder Gutscheine.</p>
+<ol>
+<li>Schreiben Sie Platzhalter in Ihre Texte, z. B. «Liebe «Vorname» «Name»». Die Platzhalter stehen in Anführungszeichen « ».</li>
+<li>Erstellen Sie eine Datentabelle als CSV-Datei, z. B. in einer Tabellenkalkulation. Die erste Zeile enthält die Feldnamen (Vorname, Name …), jede weitere Zeile einen Datensatz. Trennzeichen (Semikolon, Komma, Tabulator) erkennt TANGENTA selbst.</li>
+<li>Wählen Sie <strong>Datei &gt; Seriendruck …</strong> und <strong>Datentabelle öffnen …</strong>.</li>
+<li>Mit <strong>Vorschau Datensatz:</strong> oder einem Klick in die Tabelle sehen Sie auf der Zeichenfläche, wie ein Datensatz aussieht. <strong>Platzhalter zeigen</strong> zeigt wieder die Felder.</li>
+<li>Unter <strong>Datensätze:</strong> schränken Sie bei Bedarf ein, z. B. «1-3, 7». Leer bedeutet alle.</li>
+<li><strong>Als PDF speichern …</strong> schreibt alle Datensätze in ein PDF (jeder Datensatz mit allen Seiten), <strong>Drucken …</strong> schickt sie an den Drucker.</li>
+</ol>
+<p>Der Dialog zeigt, welche Platzhalter im Dokument stehen und für welche es keine Spalte in der Tabelle gibt. Platzhalter ohne Spalte bleiben unverändert stehen.</p>
+<h2 id="collect-output">Für Ausgabe sammeln</h2>
+<p><strong>Datei &gt; Für Ausgabe sammeln …</strong> legt alles, was eine Druckerei oder ein anderer Rechner braucht, in einen neuen Ordner «‹Name› – Ausgabe» im gewählten Zielordner:</p>
+<ul>
+<li>eine Kopie des Dokuments (.tng) und ein PDF aller Seiten,</li>
+<li>im Ordner «Schriften» die Schriftdateien aller im Dokument benutzten Schriften,</li>
+<li>im Ordner «Bilder» die Bilder in ihrer ursprünglichen Form,</li>
+<li>den Bericht «Ausgabe-Info.txt» mit Seitengrössen, Schriften, Bildern und deren wirksamer Auflösung.</li>
+</ul>
+<p>Schriften ohne auffindbare Datei und Bilder unter 200 dpi meldet TANGENTA am Schluss und im Bericht.</p>
+<blockquote>
+<p><strong>Achtung:</strong> Prüfen Sie die Lizenz einer Schrift, bevor Sie Schriftdateien weitergeben.</p>
+</blockquote>
+<h2 id="dlg-imposition">Ausschiessen</h2>
+<p><strong>Datei &gt; Ausschiessen …</strong> ordnet die Seiten für den Druck auf grössere Bogen an, etwa für ein Heft oder für mehrere Visitenkarten auf einem Blatt. Rechts sehen Sie eine Vorschau jedes Bogens mit Vorder- und Rückseite.</p>
+<table>
+<thead>
+<tr>
+<th>Einstellung</th>
+<th>Bedeutung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Anordnung</strong></td>
+<td><strong>Heft – Rückendrahtheftung (2 Seiten je Bogenseite)</strong>, <strong>Falzbogen 8 Seiten – Kreuzbruch (4 Seiten je Bogenseite)</strong>, <strong>Mehrfachnutzen (Seiten der Reihe nach)</strong>, <strong>Nutzen wiederholen (z.B. Visitenkarten)</strong>, <strong>Einzelseiten (mit Anschnitt und Marken)</strong></td>
+</tr>
+<tr>
+<td><strong>Papier</strong></td>
+<td>A4, A3, SRA3, A5, SRA4, A2, Letter, Tabloid oder <strong>Benutzerdefiniert</strong> mit eigener Breite und Höhe</td>
+</tr>
+<tr>
+<td><strong>Seiten</strong></td>
+<td>welche Seiten des Dokuments (von … <strong>bis</strong> …)</td>
+</tr>
+<tr>
+<td><strong>Beidseitig wenden</strong></td>
+<td><strong>an der kurzen Kante</strong> oder <strong>an der langen Kante</strong>, so wie der Drucker das Blatt beim beidseitigen Druck wendet (nur Heft und Falzbogen). Beim Heft auf A4 quer: kurze Kante.</td>
+</tr>
+<tr>
+<td><strong>Falzbogen</strong></td>
+<td><strong>ineinander (Rückenheftung)</strong> oder <strong>hintereinander (Klebebindung)</strong> (nur Falzbogen 8 Seiten)</td>
+</tr>
+<tr>
+<td><strong>Spalten / Zeilen</strong></td>
+<td>Zahl der Nutzen je Bogen, <strong>auto</strong> passt so viele ein wie möglich (Mehrfachnutzen, Nutzen wiederholen)</td>
+</tr>
+<tr>
+<td><strong>Abstand</strong></td>
+<td>zwischen den Nutzen; beim Falzbogen der Kopfbeschnitt</td>
+</tr>
+<tr>
+<td><strong>Anschnitt</strong></td>
+<td>Rand, der über das Endformat hinausgedruckt wird</td>
+</tr>
+<tr>
+<td><strong>Bundzuwachs</strong></td>
+<td>Die Seiten der inneren Bogen rücken zum Bund, damit sie nach dem Falzen nicht nach aussen wandern (nur Heft und Falzbogen).</td>
+</tr>
+<tr>
+<td><strong>Marken</strong></td>
+<td><strong>Schnittmarken</strong>, <strong>Falzmarken</strong>, <strong>Dateiinformation</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Unter der Vorschau beschreibt TANGENTA das Ergebnis und, beim Heft und Falzbogen, wie Sie die Bogen nach dem Druck zusammenlegen, falzen und heften.</p>
+<p><strong>Drucken …</strong> druckt die ausgeschossenen Bogen, <strong>Als PDF speichern …</strong> schreibt sie in eine PDF-Datei.</p>
+  </article>
+</main>
+<footer class="footer">
+  <div class="footer-cols">
+    <div>
+      <a class="brand" href="../index.html"><img src="../img/tangenta.svg" alt="" width="28" height="28"><span>TANGENTA</span></a>
+      <p>Freie Vektorgrafik für Windows, macOS und Linux.</p>
+    </div>
+    <div><h4>Programm</h4><a href="../features.html">Funktionen</a><a href="../tutorials.html">Tutorials</a><a href="../ai.html">KI-Assistent</a><a href="../hilfe/00-index.html">Hilfe</a><a href="../download.html">Download</a></div>
+    <div><h4>Projekt</h4><a href="https://github.com/roli8200/tangenta">GitHub</a><a href="https://www.youtube.com/channel/UCaCO4A6aae508OXRuN7OF1g">YouTube</a><a href="https://github.com/roli8200/tangenta/blob/main/BUILD.md">Selbst bauen</a><a href="https://github.com/roli8200/tangenta/issues">Fehler melden</a></div>
+    <div><h4>Herausgeber</h4><a href="https://intersoft-networks.ch">Intersoft Networks</a><a href="https://github.com/roli8200/tangenta/blob/main/LICENSE">Lizenz GPLv3</a></div>
+  </div>
+  <p class="fine">© 2026 Intersoft Networks · TANGENTA ist freie Software unter der GPLv3. Fotos in der Bildersuche: Wikimedia Commons, Lizenzen auf den Kacheln.</p>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Bildersuche</title><style>
+body { font-size: 10pt; color: #1d1d1d; }
+h1 { font-size: 18pt; color: #1f2d3a; margin-top: 4px; margin-bottom: 10px; }
+h2 { font-size: 13pt; color: #1f2d3a; margin-top: 18px; margin-bottom: 6px; }
+h3 { font-size: 11pt; color: #1f2d3a; margin-top: 12px; margin-bottom: 4px; }
+p, li { line-height: 135%; }
+code { font-family: Consolas, 'DejaVu Sans Mono', monospace; background-color: #f2f3f5; }
+pre { font-family: Consolas, 'DejaVu Sans Mono', monospace; background-color: #f2f3f5; padding: 6px; }
+table { border-collapse: collapse; margin-top: 4px; margin-bottom: 8px; }
+th { background-color: #e4ecf6; text-align: left; padding: 3px 8px; }
+td { padding: 3px 8px; }
+blockquote { background-color: #fff6e5; margin: 6px 0px; padding: 4px 10px; }
+a { color: #1f5fae; }
+</style></head>
+<body>
+<h1 id="bildersuche"><a name="bildersuche"></a>Bildersuche</h1>
+<p>Mit der Bildersuche finden Sie freie Fotos und Symbole in mehreren Online-Archiven und setzen sie direkt ins Dokument ein, mit Urheber und Lizenz im Objektnamen.</p>
+<h2 id="dlg-image-search"><a name="dlg-image-search"></a>Bildersuche</h2>
+<p>Öffnen Sie die Suche mit <strong>Datei &gt; Bildersuche …</strong> oder <strong>Bitmaps &gt; Bildersuche …</strong>.</p>
+<h3 id="suchen"><a name="suchen"></a>Suchen</h3>
+<ol>
+<li>Beschreiben Sie das Motiv im Suchfeld, nicht den Zweck. Zwei bis drei Wörter genügen, zum Beispiel «Serverschrank». Englische Begriffe bringen oft mehr Treffer.</li>
+<li>Wählen Sie, ob Sie <strong>Fotos und Symbole</strong>, <strong>Nur Fotos</strong> oder <strong>Nur Symbole</strong> suchen.</li>
+<li>Kreuzen Sie die Archive an, die gefragt werden sollen.</li>
+<li>Klicken Sie <strong>Suchen</strong> oder drücken Sie <code>Enter</code>. <strong>Mehr laden</strong> holt weitere Treffer.</li>
+</ol>
+<p>Ist <strong>nur frei verwendbare</strong> angekreuzt, erscheinen nur Bilder, die Sie einfügen dürfen. Ohne Häkchen zeigt die Suche auch Vorschauen von Getty, iStock, Adobe Stock und Premium-Treffer: Diese helfen beim Finden eines Motivs, einfügen lassen sie sich nicht.</p>
+<p>Nach einer Suche über mehrere Archive können Sie die Anzeige unter <strong>Anzeigen</strong> auf einzelne Archive eingrenzen; <strong>Alle</strong> zeigt wieder alles. Die Suche selbst ändert sich dabei nicht.</p>
+<h3 id="treffer-ansehen"><a name="treffer-ansehen"></a>Treffer ansehen</h3>
+<ul>
+<li>Ein Klick auf eine Kachel zeigt darunter Titel, Archiv, <strong>Urheber</strong>, <strong>Lizenz</strong>, Grösse und die Bedingung der Lizenz sowie einen Link <strong>Seite beim Anbieter</strong>.</li>
+<li>Ein Doppelklick öffnet eine grössere Ansicht. Mit <strong>◀</strong> und <strong>▶</strong> blättern Sie, <strong>Im Browser öffnen</strong> zeigt die Seite beim Anbieter, <strong>Einfügen</strong> setzt das Bild ein, <code>Esc</code> oder <strong>Schliessen</strong> schliesst die Ansicht.</li>
+</ul>
+<h3 id="einf-gen-und-aufl-sung"><a name="einf-gen-und-aufl-sung"></a>Einfügen und Auflösung</h3>
+<ol>
+<li>Wählen Sie eine Kachel.</li>
+<li>Wählen Sie unter <strong>Auflösung</strong>, welche Fassung eingefügt wird. Das Original ist die beste, aber auch die grösste Datei; je nach Archiv gibt es kleinere Stufen. Symbole gibt es teils als <strong>SVG (Vektor)</strong>: Diese kommen als bearbeitbare Kurven ins Dokument.</li>
+<li>Klicken Sie <strong>Einfügen</strong>.</li>
+</ol>
+<h3 id="nachweis-im-objektnamen"><a name="nachweis-im-objektnamen"></a>Nachweis im Objektnamen</h3>
+<p>TANGENTA schreibt den Nachweis in den Namen des eingefügten Objekts, zum Beispiel «Matterhorn von Max Muster (Wikimedia Commons, CC BY-SA 4.0)». Sie finden ihn im Objekt-Manager. Die Statusleiste zeigt nach dem Einfügen zusätzlich die Bedingung der Lizenz an.</p>
+<blockquote>
+<p><strong>Achtung:</strong> Viele freie Lizenzen verlangen eine Namensnennung. Setzen Sie den Nachweis in Ihr fertiges Werk, wie es die Lizenz verlangt.</p>
+</blockquote>
+<p><a href="https://www.youtube.com/watch?v=gYRQ35fvKL0">Video: Bildersuche: freie Fotos und Symbole finden, API-Schlüssel einrichten</a></p>
+<h2 id="archive-und-schl-ssel"><a name="archive-und-schl-ssel"></a>Archive und Schlüssel</h2>
+<p>Einige Archive funktionieren ohne Schlüssel, für die übrigen tragen Sie unter <strong>Extras &gt; Optionen &gt; Global &gt; Bildersuche</strong> je einen API-Schlüssel ein. Der Knopf <strong>Schlüssel …</strong> im Suchdialog führt direkt dorthin. Archive ohne Schlüssel sind im Suchdialog ausgegraut; der Tooltip sagt, woher der Schlüssel kommt.</p>
+<table>
+<thead>
+<tr>
+<th>Archiv</th>
+<th>Schlüssel</th>
+<th>Hinweis</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Wikimedia Commons</strong></td>
+<td>nicht nötig</td>
+<td>freie Bilder, meist mit Namensnennungspflicht</td>
+</tr>
+<tr>
+<td><strong>Openverse</strong></td>
+<td>nicht nötig</td>
+<td>sammelt freie Bilder aus vielen Archiven, darunter Flickr; ohne Schlüssel 20 Suchen je Minute, 200 je Tag</td>
+</tr>
+<tr>
+<td><strong>Icons8</strong></td>
+<td>optional</td>
+<td>ohne Schlüssel nur kleine PNG (100 Pixel) mit Pflicht-Link auf icons8.com; mit Schlüssel (developers.icons8.com) als SVG</td>
+</tr>
+<tr>
+<td><strong>Flaticon</strong></td>
+<td>Magnific-Schlüssel</td>
+<td>läuft über die Magnific-Schnittstelle; freie Symbole als SVG mit Namensnennung</td>
+</tr>
+<tr>
+<td><strong>Magnific (früher Freepik)</strong></td>
+<td>magnific.com/developers/dashboard</td>
+<td>der grösste Katalog; die Schnittstelle wird getrennt vom Abonnement abgerechnet</td>
+</tr>
+<tr>
+<td><strong>Pixabay</strong></td>
+<td>im Pixabay-Konto unter «Dokumentation → API»</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Unsplash</strong></td>
+<td>«Access Key» einer Anwendung aus unsplash.com/oauth/applications</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Pexels</strong></td>
+<td>pexels.com/api</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Adobe Stock</strong></td>
+<td>Adobe Developer Console</td>
+<td>nur Vorschauen mit Wasserzeichen</td>
+</tr>
+<tr>
+<td><strong>Getty Images</strong></td>
+<td>developers.gettyimages.com</td>
+<td>nur Vorschauen mit Wasserzeichen</td>
+</tr>
+<tr>
+<td><strong>iStock</strong></td>
+<td>eigener Schlüssel, Schnittstelle wie Getty</td>
+<td>nur Vorschauen mit Wasserzeichen</td>
+</tr>
+</tbody>
+</table>
+<p>Neben jedem Schlüsselfeld prüft <strong>Test</strong> den Schlüssel mit einer kleinen Probesuche, ohne etwas herunterzuladen. Leere Felder bedeuten: Das Archiv wird nicht gefragt. Die Schlüssel bleiben lokal in Ihren Einstellungen und sind auch beim Tippen verdeckt.</p>
+<blockquote>
+<p><strong>Tipp:</strong> Auch der <a href="09-ki.html#docker-ai">KI-Assistent</a> nutzt die Bildersuche, wenn Sie ihn um ein Foto bitten.</p>
+</blockquote>
+</body></html>

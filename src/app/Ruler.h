@@ -32,6 +32,7 @@ private:
     double toPx(double mm) const;
     bool guidePosition(const QPoint& globalPos, double* position) const;
     Guide makeGuide(double position) const;
+    Guide snappedGuide(double position) const;
     // Tabulatoren beim Bearbeiten von Mengentext (nur waagrechtes Lineal)
     bool textFrame(double* left, double* right, QList<double>* tabs) const;
     int tabAt(double px, const QList<double>& tabs, double frameLeft) const;

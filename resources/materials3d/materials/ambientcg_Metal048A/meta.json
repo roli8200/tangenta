@@ -1,0 +1,13 @@
+{
+ "id": "ambientcg:Metal048A",
+ "names": {
+  "de": "Messing",
+  "en": "Brass"
+ },
+ "category": "metal",
+ "source": "ambientCG",
+ "license": "CC0",
+ "url": "https://ambientcg.com/a/Metal048A",
+ "size_mm": 500,
+ "kind": "material"
+}

@@ -1,0 +1,13 @@
+{
+ "id": "ambientcg:Leather034C",
+ "names": {
+  "de": "Leder gesteppt",
+  "en": "Quilted leather"
+ },
+ "category": "fabric",
+ "source": "ambientCG",
+ "license": "CC0",
+ "url": "https://ambientcg.com/a/Leather034C",
+ "size_mm": 300,
+ "kind": "material"
+}

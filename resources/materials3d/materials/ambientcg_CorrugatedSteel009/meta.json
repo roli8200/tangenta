@@ -1,0 +1,13 @@
+{
+ "id": "ambientcg:CorrugatedSteel009",
+ "names": {
+  "de": "Wellblech",
+  "en": "Corrugated steel"
+ },
+ "category": "metal",
+ "source": "ambientCG",
+ "license": "CC0",
+ "url": "https://ambientcg.com/a/CorrugatedSteel009",
+ "size_mm": 1000,
+ "kind": "material"
+}

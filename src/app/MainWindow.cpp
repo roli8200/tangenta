@@ -1,5 +1,12 @@
 #include "MainWindow.h"
+#include "ViewportDialog.h"
+#include <QFileSystemWatcher>
+#include "SpreadsheetImport.h"
+#include "Busy.h"
+#include "MaterialLibrary.h"
+#include "HelpWindow.h"
 #include "Splash.h"
+#include "UpdateCheck.h"
 #include "TangentaStyle.h"
 
 #include "Canvas.h"
@@ -28,11 +35,21 @@
 #include "CutTools.h"
 #include "ShapingDocker.h"
 #include "CornersDocker.h"
+#include "TextDockers.h"
+#include "PathEffectsDocker.h"
+#include "Docker3D.h"
+#include "Object3D.h"
+#include "Render3DQueue.h"
+#include "PrintMerge.h"
+#include "TiledClones.h"
+#include "CollectOutput.h"
+#include "ExternalMcp.h"
 #include "MediaDocker.h"
 #include "EffectDockers.h"
 #include "OutlineDialog.h"
 #include "PatternDialog.h"
 #include "QrCodeDialog.h"
+#include "BarcodeObject.h"
 #include "ExportDialog.h"
 #include "SvgImport.h"
 #include "PdfImport.h"
@@ -81,6 +98,7 @@
 #include <QDesktopServices>
 #include <QCheckBox>
 #include <QDialogButtonBox>
+#include <QGroupBox>
 #include <QFormLayout>
 #include <QPrintDialog>
 #include <QPrintPreviewDialog>
@@ -96,7 +114,10 @@
 #include <QFileDialog>
 #include <QImageReader>
 #include <QFileInfo>
+#include <QElapsedTimer>
 #include <QGridLayout>
+#include <QProgressBar>
+#include <QScrollBar>
 #include <QHBoxLayout>
 #include <QLabel>
 #include <QLineEdit>
@@ -109,6 +130,7 @@
 #include <QPainter>
 #include <QScreen>
 #include <QScrollArea>
+#include <QStyle>
 #include <QSettings>
 #include <QDir>
 #include <QStandardPaths>
@@ -254,6 +276,13 @@ MainWindow::MainWindow(QWidget* parent)
                                app + QStringLiteral("/../Resources/dictionaries"), QStringLiteral(VEK_DICTIONARY_SOURCE)});
         sc.setUserDictionary(QStandardPaths::writableLocation(QStandardPaths::AppDataLocation)
                              + QStringLiteral("/benutzerwoerterbuch.txt"));
+        // 3D-Materialbibliothek: mitgeliefert wie die Wörterbücher, Heruntergeladenes im Benutzerordner
+        if (d3::library::searchPaths().isEmpty())
+            d3::library::setSearchPaths({app + QStringLiteral("/materials3d"), app + QStringLiteral("/../share/tangenta/materials3d"),
+                                         app + QStringLiteral("/../Resources/materials3d"), QStringLiteral(VEK_MATERIALS3D_SOURCE)});
+        if (d3::library::userDirectory().isEmpty())
+            d3::library::setUserDirectory(QStandardPaths::writableLocation(QStandardPaths::AppLocalDataLocation) + QStringLiteral("/materials3d"));
+        d3::library::setLanguage(activeLanguage());
     }
     setDockOptions(QMainWindow::AllowTabbedDocks | QMainWindow::AnimatedDocks);
     // Leisten im klassischen Stil: flach, feine Trennlinien, kompakte Felder mit dünnem Rand.
@@ -285,11 +314,17 @@ MainWindow::MainWindow(QWidget* parent)
         QToolBar QAbstractSpinBox::up-arrow { image: url(:/icons/arrow-up.svg); width: 10px; height: 10px; }
         QToolBar QAbstractSpinBox::down-arrow { image: url(:/icons/arrow-down.svg); width: 10px; height: 10px; }
         QToolBar QToolButton::menu-indicator { image: none; width: 0px; }
+        QToolBar QToolButton#snapButton { border: 1px solid #c3c8ce; background: #ffffff; padding: 2px 18px 2px 6px; }
+        QToolBar QToolButton#snapButton:hover { background: #e4ecf6; border-color: #b8cbe2; }
+        QToolBar QToolButton#snapButton::menu-indicator { image: url(:/icons/arrow-down.svg); width: 12px; height: 12px;
+            subcontrol-origin: padding; subcontrol-position: right center; right: 3px; }
         QMenu { background: #ffffff; border: 1px solid #a9b0b9; padding: 3px 0px; }
         QMenu::item { padding: 4px 26px 4px 8px; color: #1d1d1d; border: 1px solid transparent; margin: 0px 3px; }
         QMenu::item:selected { background: #dfeaf7; border-color: #a9c3e3; border-radius: 2px; }
         QMenu::item:disabled { color: #9aa0a8; }
         QMenu::icon { padding-left: 6px; }
+        QMenu[checkColumn="true"]::item { padding-left: 30px; }
+        QMenu[checkColumn="true"]::icon { padding-left: 50px; }
         QMenu::separator { height: 1px; background: #e1e4e8; margin: 3px 8px; }
         QMenu#flyout::item { padding: 5px 30px 5px 8px; }
         QMenu#flyout::indicator { width: 0px; }
@@ -308,6 +343,7 @@ MainWindow::MainWindow(QWidget* parent)
         first->showMaximized();
     }
     connect(m_mdi, &QMdiArea::subWindowActivated, this, &MainWindow::onSubWindowActivated);
+    m_customBars = new CustomToolbars(this); // vor den Leisten: die Standardleiste gehört dazu
     createMenusAndToolbars();
     createToolbox();
     createDockers();
@@ -327,7 +363,6 @@ MainWindow::MainWindow(QWidget* parent)
     paletteBar->addWidget(colors);
     addToolBar(Qt::RightToolBarArea, paletteBar);
     // Eigene Symbolleisten (Optionen > Anpassung): vor restoreState, damit ihre Lage zurückkommt
-    m_customBars = new CustomToolbars(this);
     m_customBars->load();
     // Erst dem Werkzeug anbieten (z.B. Farbstopp der interaktiven Füllung), sonst auf die Auswahl
     connect(colors, &ColorPalette::fillChosen, this, [this](std::optional<Color> c) {
@@ -347,7 +382,55 @@ MainWindow::MainWindow(QWidget* parent)
     m_styleIndicator = new StyleIndicator(this);
     statusBar()->addWidget(m_positionLabel);
     statusBar()->addWidget(m_infoLabel, 1);
+    // Lange Vorgänge (Speichern, PDF, Drucken, Export): Text und Balken unten rechts (ROKA 27.11.)
+    m_busyLabel = new QLabel(this);
+    m_busyLabel->setObjectName(QStringLiteral("busyLabel"));
+    m_busyBar = new QProgressBar(this);
+    m_busyBar->setObjectName(QStringLiteral("busyBar"));
+    m_busyBar->setAccessibleName(tr("Fortschritt"));
+    m_busyBar->setMaximumWidth(200);
+    m_busyBar->setMaximumHeight(16);
+    m_busyBar->setTextVisible(false);
+    // Platz behalten, auch wenn sie unsichtbar sind: sonst ändert das Ein- und Ausblenden die Höhe der Statusleiste und
+    // damit die Zeichenfläche, und eine gerade eingepasste Seite sass danach verschoben (Prüfstand 27.11.)
+    for (QWidget* w : std::initializer_list<QWidget*>{m_busyLabel, m_busyBar}) {
+        QSizePolicy policy = w->sizePolicy();
+        policy.setRetainSizeWhenHidden(true);
+        w->setSizePolicy(policy);
+    }
+    m_busyLabel->setMinimumWidth(m_busyLabel->fontMetrics().horizontalAdvance(QStringLiteral("Datei wird gespeichert …  ")));
+    m_busyLabel->hide();
+    m_busyBar->hide();
+    statusBar()->addPermanentWidget(m_busyLabel);
+    statusBar()->addPermanentWidget(m_busyBar);
     statusBar()->addPermanentWidget(m_styleIndicator);
+    {
+        auto clock = std::make_shared<QElapsedTimer>();
+        busy::setHandler({[this, clock](const QString& what) {
+                              m_busyLabel->setText(what);
+                              m_busyBar->setRange(0, 0);
+                              m_busyLabel->show();
+                              m_busyBar->show();
+                              clock->start();
+                              // gleich zeigen, bevor die Arbeit beginnt
+                              QCoreApplication::processEvents(QEventLoop::ExcludeUserInputEvents);
+                          },
+                          [this, clock](int done, int total) {
+                              if (total > 0) {
+                                  m_busyBar->setRange(0, total);
+                                  m_busyBar->setValue(std::clamp(done, 0, total));
+                              }
+                              // höchstens zehnmal je Sekunde neu zeichnen
+                              if (clock->elapsed() >= 100) {
+                                  clock->restart();
+                                  QCoreApplication::processEvents(QEventLoop::ExcludeUserInputEvents);
+                              }
+                          },
+                          [this] {
+                              m_busyLabel->hide();
+                              m_busyBar->hide();
+                          }});
+    }
 
     connect(m_canvas, &Canvas::cursorMoved, this, [this](const QPointF& doc) {
         if (std::isnan(doc.x()))
@@ -361,6 +444,10 @@ MainWindow::MainWindow(QWidget* parent)
     connect(m_canvas, &Canvas::baselineContextMenuRequested, this, &MainWindow::showBaselineContextMenu);
     connect(m_canvas, &Canvas::pageContextMenuRequested, this, &MainWindow::showPageContextMenu);
     connect(m_canvas, &Canvas::objectEditRequested, this, &MainWindow::editQrCode);
+    connect(m_canvas, &Canvas::vectorFilesDropped, this, [this](const QStringList& paths, const QPointF& at) {
+        for (const QString& path : paths)
+            importVectorFile(path, false, at);
+    });
     connect(&m_editor, &Editor::documentChanged, this, [this] {
         rebuildPageTabs();
         updateActions();
@@ -371,6 +458,13 @@ MainWindow::MainWindow(QWidget* parent)
         updateActions();
         updateTitle();
         updateStatus();
+        // verknüpfte Tabellen: Datei kann sich geändert haben, seit das Dokument zu war; weiter beobachten
+        QTimer::singleShot(0, this, [this] {
+            for (const QString& path : m_editor.tableLinks())
+                if (QFileInfo::exists(path))
+                    refreshTableLink(path);
+            watchTableLinks();
+        });
     });
     connect(&m_editor, &Editor::selectionChanged, this, [this] {
         updateActions();
@@ -408,6 +502,7 @@ MainWindow::MainWindow(QWidget* parent)
 
 MainWindow::~MainWindow()
 {
+    busy::setHandler({});
     // Ein Feld der Eigenschaftsleiste übernimmt seine Eingabe beim Fokusverlust und schreibt dabei
     // in m_editor. Das muss jetzt geschehen: Beim Schliessen in ~QWidget gibt es m_editor nicht mehr.
     if (QWidget* f = QApplication::focusWidget(); f && isAncestorOf(f))
@@ -431,6 +526,16 @@ QWidget* MainWindow::createCanvasArea()
         dialog.exec();
     });
 
+    m_hScroll = new QScrollBar(Qt::Horizontal, this);
+    m_vScroll = new QScrollBar(Qt::Vertical, this);
+    m_hScroll->setAccessibleName(tr("Waagrecht rollen"));
+    m_vScroll->setAccessibleName(tr("Senkrecht rollen"));
+    // Wert = linker bzw. oberer Rand der Ansicht in Bildschirmpunkten (= -Lage des Seitenursprungs)
+    connect(m_hScroll, &QScrollBar::valueChanged, this, [this](int v) { m_canvas->setOrigin(QPointF(-v, m_canvas->origin().y())); });
+    connect(m_vScroll, &QScrollBar::valueChanged, this, [this](int v) { m_canvas->setOrigin(QPointF(m_canvas->origin().x(), -v)); });
+    connect(m_canvas, &Canvas::viewChanged, this, &MainWindow::syncScrollBars);
+    connect(&m_editor, &Editor::documentChanged, this, &MainWindow::syncScrollBars);
+
     auto* area = new QWidget(this);
     auto* grid = new QGridLayout(area);
     grid->setContentsMargins(0, 0, 0, 0);
@@ -439,10 +544,32 @@ QWidget* MainWindow::createCanvasArea()
     grid->addWidget(m_hRuler, 0, 1);
     grid->addWidget(m_vRuler, 1, 0);
     grid->addWidget(m_canvas, 1, 1);
-    grid->addWidget(createPageNavigator(), 2, 0, 1, 2);
+    grid->addWidget(m_vScroll, 1, 2);
+    grid->addWidget(m_hScroll, 2, 1);
+    grid->addWidget(createPageNavigator(), 3, 0, 1, 3);
     grid->setRowStretch(1, 1);
     grid->setColumnStretch(1, 1);
     return area;
+}
+
+void MainWindow::syncScrollBars()
+{
+    if (!m_hScroll || !m_vScroll || m_canvas->width() <= 0 || m_canvas->height() <= 0)
+        return;
+    // Bereich: Seite(n), Objekte und Arbeitsfläche; dazu immer das gerade Sichtbare (sonst spränge die Ansicht)
+    const double z = m_canvas->zoom();
+    const QRectF visible(m_canvas->toDoc(QPointF(0, 0)), m_canvas->toDoc(QPointF(m_canvas->width(), m_canvas->height())));
+    const QRectF extent = m_canvas->scrollExtent().united(visible.normalized());
+    const QSignalBlocker bh(m_hScroll), bv(m_vScroll);
+    const int w = m_canvas->width(), h = m_canvas->height();
+    m_hScroll->setRange(int(std::floor(extent.left() * z)), std::max(int(std::floor(extent.left() * z)), int(std::ceil(extent.right() * z)) - w));
+    m_hScroll->setPageStep(w);
+    m_hScroll->setSingleStep(std::max(1, w / 20));
+    m_hScroll->setValue(int(std::lround(-m_canvas->origin().x())));
+    m_vScroll->setRange(int(std::floor(extent.top() * z)), std::max(int(std::floor(extent.top() * z)), int(std::ceil(extent.bottom() * z)) - h));
+    m_vScroll->setPageStep(h);
+    m_vScroll->setSingleStep(std::max(1, h / 20));
+    m_vScroll->setValue(int(std::lround(-m_canvas->origin().y())));
 }
 
 namespace {
@@ -551,6 +678,31 @@ void MainWindow::createMenusAndToolbars()
     QAction* pdf = action(QStringLiteral("doc-pdf"), tr("Als &PDF freigeben …"), QKeySequence(), [this] { sharePdf(); });
     QAction* printDoc = action(QStringLiteral("doc-print"), tr("&Drucken …"), QKeySequence::Print, [this] { printDocument(); });
     QAction* preview = action(QString(), tr("Druck&vorschau …"), QKeySequence(), [this] { printPreview(); });
+    QAction* collectDoc = action(QStringLiteral("collect-output"), tr("Für Ausgabe &sammeln …"), QKeySequence(), [this] {
+        const QString base = m_editor.filePath().isEmpty() ? tr("Unbenannt") : QFileInfo(m_editor.filePath()).completeBaseName();
+        const QString parent = QFileDialog::getExistingDirectory(this, tr("Für Ausgabe sammeln: Zielordner"),
+                                                                 m_editor.filePath().isEmpty() ? QDir::homePath() : QFileInfo(m_editor.filePath()).absolutePath());
+        if (parent.isEmpty())
+            return;
+        QApplication::setOverrideCursor(Qt::WaitCursor);
+        const collect::Report report = collect::run(*m_canvas, QDir(parent).filePath(base + tr(" – Ausgabe")), base);
+        QApplication::restoreOverrideCursor();
+        if (!report.ok) {
+            QMessageBox::warning(this, tr("Für Ausgabe sammeln"), report.error);
+            return;
+        }
+        QString text = tr("Gesammelt in %1:\n%2 Schriften, %3 Bilder, PDF und Bericht.").arg(QDir::toNativeSeparators(report.folder))
+                           .arg(report.fontsCopied.size()).arg(report.images);
+        if (!report.fontsMissing.isEmpty())
+            text += QLatin1Char('\n') + tr("Ohne Schriftdatei: %1").arg(report.fontsMissing.join(QStringLiteral(", ")));
+        if (!report.lowResolution.isEmpty())
+            text += QLatin1Char('\n') + tr("Geringe Auflösung: %1").arg(report.lowResolution.join(QStringLiteral(", ")));
+        QMessageBox::information(this, tr("Für Ausgabe sammeln"), text);
+    });
+    QAction* mergeDoc = action(QStringLiteral("print-merge"), tr("Seriend&ruck …"), QKeySequence(), [this] {
+        PrintMergeDialog dialog(m_editor, *m_canvas, this);
+        dialog.exec();
+    });
     QAction* imposeDoc = action(QStringLiteral("doc-impose"), tr("&Ausschiessen …"), QKeySequence(), [this] {
         ImpositionDialog dialog(*m_canvas, m_editor.filePath().isEmpty() ? tr("Unbenannt") : QFileInfo(m_editor.filePath()).completeBaseName(), this);
         dialog.exec();
@@ -590,11 +742,42 @@ void MainWindow::createMenusAndToolbars()
 
     // --- Menüs ---
     QMenu* file = menuBar()->addMenu(tr("&Datei"));
-    file->addActions({newDoc, openDoc, closeDoc, closeAll, saveDoc, saveDocAs});
+    file->addActions({newDoc, openDoc});
+    // Zuletzt geöffnete Zeichnungen (neueste zuerst); beim Aufklappen frisch, fehlende Dateien grau
+    QMenu* recent = file->addMenu(icon(QStringLiteral("doc-open")), tr("&Zuletzt geöffnete"));
+    recent->setObjectName(QStringLiteral("menu-recent"));
+    connect(recent, &QMenu::aboutToShow, this, [this, recent] {
+        recent->clear();
+        const QStringList files = recentFiles();
+        int n = 0;
+        for (const QString& path : files) {
+            ++n;
+            const QFileInfo fi(path);
+            const QString label = (n < 10 ? QStringLiteral("&%1 ").arg(n) : QStringLiteral("%1 ").arg(n)) + fi.fileName().replace(QLatin1Char('&'), QStringLiteral("&&"));
+            QAction* a = recent->addAction(icon(QStringLiteral("doc-new")), label, this, [this, path] {
+                if (!QFileInfo::exists(path)) {
+                    QMessageBox::warning(this, tr("Zuletzt geöffnete"), tr("%1 gibt es nicht mehr.").arg(QDir::toNativeSeparators(path)));
+                    forgetRecentFile(path);
+                    return;
+                }
+                openFile(path);
+            });
+            a->setToolTip(QDir::toNativeSeparators(path));
+            a->setStatusTip(QDir::toNativeSeparators(path));
+            a->setEnabled(fi.exists());
+        }
+        if (files.isEmpty()) {
+            recent->addAction(icon(QStringLiteral("doc-new")), tr("(noch keine)"))->setEnabled(false);
+            return;
+        }
+        recent->addSeparator();
+        recent->addAction(icon(QStringLiteral("doc-close-all")), tr("Liste &leeren"), this, [] { QSettings().remove(QStringLiteral("files/recent")); });
+    });
+    file->addActions({closeDoc, closeAll, saveDoc, saveDocAs});
     file->addSeparator();
     file->addActions({importDoc, imageSearch, exportDoc, html, pdf});
     file->addSeparator();
-    file->addActions({printDoc, preview, imposeDoc});
+    file->addActions({printDoc, preview, mergeDoc, imposeDoc, collectDoc});
     file->addSeparator();
     file->addAction(quit);
 
@@ -624,10 +807,28 @@ void MainWindow::createMenusAndToolbars()
         m_symbolDock->raise();
     });
     edit->addAction(icon(QStringLiteral("qr-code")), tr("&QR-Code einfügen …"), this, [this] { insertQrCode(); });
+    edit->addAction(icon(QStringLiteral("barcode")), tr("&Strichcode einfügen"), this, [this] {
+        // EAN-13 mit Beispielnummer; Art, Inhalt und Klarschrift in der Eigenschaftsleiste
+        auto code = std::make_unique<BarcodeObject>();
+        code->setNaturalSize();
+        const QPointF c = QRectF(QPointF(0, 0), m_editor.currentPage().size()).center();
+        code->setTransform(QTransform::fromTranslate(c.x() - code->size().width() / 2.0, c.y() - code->size().height() / 2.0));
+        m_editor.addObject(std::move(code), tr("Strichcode einfügen"));
+    });
     edit->addSeparator();
     edit->addAction(duplicate);
     edit->addAction(duplicateInPlace);
     m_selectionActions << edit->addAction(icon(QStringLiteral("edit-clone")), tr("&Klonen"), this, [this] { m_editor.cloneSelection(); });
+    m_selectionActions << edit->addAction(icon(QStringLiteral("tiled-clones")), tr("Kachel-Klo&ne …"), this, [this] {
+        const QList<const DrawObject*> sel = m_editor.selectedObjects();
+        if (sel.size() != 1) {
+            statusBar()->showMessage(tr("Genau ein Objekt auswählen"), 6000);
+            return;
+        }
+        TiledClonesDialog dialog(*sel.first(), this);
+        if (dialog.exec() == QDialog::Accepted)
+            m_editor.createTiledClones(dialog.settings());
+    });
     m_selectionActions << edit->addAction(tr("&Eigenschaften kopieren von …"), this, [this] { copyPropertiesDialog(); });
     QAction* multi = edit->addAction(tr("&Vielfach duplizieren …"), QKeySequence(Qt::CTRL | Qt::SHIFT | Qt::Key_D), this,
                                      [this] { multiDuplicate(); });
@@ -851,6 +1052,21 @@ void MainWindow::createMenusAndToolbars()
     layoutMenu->addSeparator();
     layoutMenu->addAction(tr("Seitenausrichtung &wechseln"), this,
                           [this] { pagecommands::toggleOrientation(m_editor, m_editor.currentPageIndex()); });
+    layoutMenu->addSeparator();
+    // Seitenzahlen: als Text unten in der Mitte (alle Seiten über die Masterseite) oder als Feld im Text
+    QMenu* numbers = layoutMenu->addMenu(icon(QStringLiteral("page-number")), tr("Seiten&zahl einfügen"));
+    numbers->addAction(tr("Auf &allen Seiten"), this, [this] { m_editor.insertPageNumber(true, m_editor.shapeDefaults().artisticText); });
+    numbers->addAction(tr("Auf der aktiven &Ebene"), this, [this] { m_editor.insertPageNumber(false, m_editor.shapeDefaults().artisticText); });
+    numbers->addSeparator();
+    m_insertPageNumberField = numbers->addAction(tr("Seitenzahl als &Feld im Text"), this,
+                                                 [this] { m_canvas->textTool().insertField(TextObject::kPageNumberField); });
+    m_insertPageCountField = numbers->addAction(tr("Seiten&anzahl als Feld im Text"), this,
+                                                [this] { m_canvas->textTool().insertField(TextObject::kPageCountField); });
+    connect(numbers, &QMenu::aboutToShow, this, [this] {
+        const bool editing = m_canvas->textTool().editing() && m_canvas->currentTool() == &m_canvas->textTool();
+        m_insertPageNumberField->setEnabled(editing);
+        m_insertPageCountField->setEnabled(editing);
+    });
 
     // Menü "Anordnen"
     QMenu* object = menuBar()->addMenu(tr("An&ordnen"));
@@ -1106,6 +1322,56 @@ void MainWindow::createMenusAndToolbars()
         m_envelopeDock->raise();
     });
     effects->addAction(icon(QStringLiteral("tool-extrude")), tr("E&xtrudieren"), this, [this] { m_canvas->setTool(ToolId::Extrude); });
+    {
+        // Echtes 3D: Körper im Raum, gerechnet vom Raytracer (Grafikkarte oder CPU)
+        QMenu* d3menu = effects->addMenu(icon(QStringLiteral("docker-3d")), tr("&3D"));
+        d3menu->setObjectName(QStringLiteral("menu-3d"));
+        m_selectionActions << d3menu->addAction(icon(QStringLiteral("d3-convert")), tr("In &3D umwandeln"), QKeySequence(Qt::CTRL | Qt::ALT | Qt::Key_3),
+                                                this, [this] {
+                                                    if (!m_editor.convertSelectionTo3D(true).isEmpty()) {
+                                                        m_3dDock->show();
+                                                        m_3dDock->raise();
+                                                    }
+                                                });
+        m_selectionActions << d3menu->addAction(icon(QStringLiteral("d3-convert")), tr("&Einzeln in 3D umwandeln"), this, [this] { m_editor.convertSelectionTo3D(false); });
+        QAction* revert3d = d3menu->addAction(icon(QStringLiteral("d3-revert")), tr("3D &aufheben"), this, [this] { m_editor.revertSelection3D(); });
+        m_selectionActions << revert3d;
+        d3menu->addSeparator();
+        QMenu* primitives = d3menu->addMenu(icon(QStringLiteral("d3-sphere")), tr("&Grundkörper einfügen"));
+        const QList<std::tuple<d3::Primitive, QString, QString>> kinds{
+            {d3::Primitive::Sphere, QStringLiteral("d3-sphere"), tr("&Kugel")},
+            {d3::Primitive::Box, QStringLiteral("d3-box"), tr("&Würfel")},
+            {d3::Primitive::Cylinder, QStringLiteral("d3-cylinder"), tr("&Zylinder")},
+            {d3::Primitive::Cone, QStringLiteral("d3-cone"), tr("K&egel")},
+            {d3::Primitive::Torus, QStringLiteral("d3-torus"), tr("&Torus")},
+            {d3::Primitive::Capsule, QStringLiteral("d3-capsule"), tr("Ka&psel")}};
+        for (const auto& [kind, iconName, text] : kinds)
+            primitives->addAction(icon(iconName), text, this, [this, k = kind] {
+                m_editor.insert3DPrimitive(k);
+                m_3dDock->show();
+                m_3dDock->raise();
+            });
+        d3menu->addAction(icon(QStringLiteral("d3-import")), tr("3D-&Modell importieren (OBJ, STL) …"), this, [this] { import3DModels(); });
+        // Feuer: auf ein gewähltes 3D-Objekt setzen (Kerze) oder allein; brennende Schrift aus Profilkörpern
+        d3menu->addAction(icon(QStringLiteral("d3-fire")), tr("&Flamme einfügen"), this, [this] {
+            if (m_editor.insert3DFire() != InvalidNodeId) {
+                m_3dDock->show();
+                m_3dDock->raise();
+            }
+        });
+        QAction* burn = d3menu->addAction(icon(QStringLiteral("d3-burn")), tr("Flammen aus dem &Körper"), this, [this] { m_editor.burnSelection3D(); });
+        m_selectionActions << burn;
+        d3menu->addSeparator();
+        d3menu->addAction(icon(QStringLiteral("tool-3d-rotate")), tr("3D &drehen"), this, [this] { m_canvas->setTool(ToolId::Rotate3D); });
+        d3menu->addAction(icon(QStringLiteral("docker-3d")), tr("Andockfenster 3&D"), this, [this] {
+            m_3dDock->show();
+            m_3dDock->raise();
+        });
+        connect(d3menu, &QMenu::aboutToShow, this, [this, revert3d, burn] {
+            revert3d->setEnabled(m_editor.canRevertSelection3D());
+            burn->setEnabled(m_editor.canBurnSelection3D());
+        });
+    }
     effects->addAction(icon(QStringLiteral("tool-distort")), tr("&Verzerren"), this, [this] { m_canvas->setTool(ToolId::Distort); });
     m_selectionActions << effects->addAction(icon(QStringLiteral("fx-bevel")), tr("Ab&schrägung …"), this, [this] { bevelDialog(); });
     QAction* lens = effects->addAction(icon(QStringLiteral("fx-lens")), tr("&Linse …"), QKeySequence(Qt::ALT | Qt::Key_F3), this,
@@ -1179,6 +1445,12 @@ void MainWindow::createMenusAndToolbars()
     m_selectionActions << copyFx->addAction(tr("Effekte von …"), this, [pickEffects] { pickEffects(tr("Effekt kopieren")); });
     QMenu* cloneFx = effects->addMenu(tr("Effekt kl&onen"));
     m_selectionActions << cloneFx->addAction(tr("Effekte von …"), this, [pickEffects] { pickEffects(tr("Effekt klonen")); });
+    m_selectionActions << cloneFx->addAction(tr("&Verknüpft mit …"), this, [this] {
+        m_canvas->setTool(ToolId::Pick);
+        m_canvas->pickTool().beginPickTarget([this](NodeId source) { m_editor.linkEffectsFrom(source); });
+        statusBar()->showMessage(tr("Objekt anklicken, dessen Effekte übernommen und künftig nachgeführt werden"), 8000);
+    });
+    m_selectionActions << cloneFx->addAction(tr("Verknüpfung &lösen"), this, [this] { m_editor.unlinkEffects(); });
 
     QMenu* bitmaps = menuBar()->addMenu(tr("&Bitmaps"));
     // Bildersuche auch hier, wo man Bilder bearbeitet (zusätzlich zu Datei)
@@ -1196,19 +1468,6 @@ void MainWindow::createMenusAndToolbars()
                 m_aiPanel->reloadAccounts();
             });
             runImageDialog(tr("Bild mit KI optimieren"), dialog);
-        }
-    });
-    m_bitmapActions << bitmaps->addAction(icon(QStringLiteral("bitmap-cutout")), tr("Bild &freistellen …"), this, [this] {
-        if (const ImageObject* image = m_editor.selectedImage()) {
-            AiImageDialog dialog(image->image(), this, true);
-            connect(&dialog, &AiImageDialog::accountSetupRequested, this, [this, &dialog] {
-                OptionsDialog options(m_editor, this, &dialog);
-                options.selectPage(tr("Global/KI"));
-                options.exec();
-                dialog.reloadAccounts();
-                m_aiPanel->reloadAccounts();
-            });
-            runImageDialog(tr("Bild freistellen"), dialog);
         }
     });
     m_bitmapActions << bitmaps->addAction(icon(QStringLiteral("bitmap-cutout-lab")), tr("Freistellungs-&Assistent …"), this,
@@ -1231,6 +1490,8 @@ void MainWindow::createMenusAndToolbars()
     for (trace::Preset p : trace::presets())
         m_bitmapActions << outlineTrace->addAction(icon(QString::fromLatin1(traceIcons[int(p)])), trace::presetName(p) + QStringLiteral(" …"),
                                                    this, [this, p] { traceImage(int(p), false); });
+    m_bitmapActions << bitmaps->addAction(icon(QStringLiteral("trace-centerline")), tr("&Mittellinienvektorisierung …"), this,
+                                          [this] { traceCenterline(); });
     addBitmapCommands(bitmaps);
 
     // Text: Mengentextrahmen verketten
@@ -1360,16 +1621,44 @@ void MainWindow::createMenusAndToolbars()
             addAction(a);
     fillWindowMenu();
 
+    // F1 in Dialogen: das Kürzel des Menüs greift dort nicht, deshalb ein Filter auf das Programm
+    struct HelpKeyFilter : QObject {
+        MainWindow* window;
+        explicit HelpKeyFilter(MainWindow* w) : QObject(w), window(w) {}
+        bool eventFilter(QObject* watched, QEvent* event) override
+        {
+            if (event->type() == QEvent::KeyPress && static_cast<QKeyEvent*>(event)->key() == Qt::Key_F1
+                && QApplication::activeModalWidget() && watched == QApplication::focusWidget()) {
+                window->showHelp(window->helpTopic());
+                return true;
+            }
+            return QObject::eventFilter(watched, event);
+        }
+    };
+    qApp->installEventFilter(new HelpKeyFilter(this));
     QMenu* help = menuBar()->addMenu(tr("&Hilfe"));
+    QAction* contents = help->addAction(icon(QStringLiteral("help-contents")), tr("&Hilfe-Inhalt"), this,
+                                        [this] { showHelp(helpTopic()); });
+    contents->setObjectName(QStringLiteral("helpContents"));
+    contents->setShortcut(QKeySequence::HelpContents);
+    contents->setShortcutContext(Qt::ApplicationShortcut);
+    help->addSeparator();
     help->addAction(icon(QStringLiteral("help-web")), tr("TANGENTA im &Web (tangenta.ch)"), this,
                     [] { QDesktopServices::openUrl(QUrl(QStringLiteral("https://tangenta.ch"))); });
+    // Tutorial-Videos auf ROKAs YouTube-Kanal (28.11.)
+    QAction* videos = help->addAction(icon(QStringLiteral("help-video")), tr("&Tutorial-Videos (YouTube)"), this, [] {
+        QDesktopServices::openUrl(QUrl(QStringLiteral("https://www.youtube.com/channel/UCaCO4A6aae508OXRuN7OF1g")));
+    });
+    videos->setObjectName(QStringLiteral("tutorialVideos"));
+    help->addAction(icon(QStringLiteral("help-update")), tr("Nach neuer &Version suchen …"), this, [this] { checkForUpdates(true); });
     help->addSeparator();
     QAction* about = help->addAction(icon(QStringLiteral("help-about")), tr("Ü&ber TANGENTA …"), this, [this] { showAbout(this); });
     about->setObjectName(QStringLiteral("about"));
     about->setMenuRole(QAction::AboutRole);
 
     // --- Standardleiste ---
-    QToolBar* standard = addToolBar(tr("Standard"));
+    CustomToolBar* standard = m_customBars->createBuiltin(QStringLiteral("standard"), tr("Standard"));
+    addToolBar(standard);
     m_standardBar = standard;
     standard->setObjectName(QStringLiteral("standard"));
     standard->setMovable(false);
@@ -1389,7 +1678,7 @@ void MainWindow::createMenusAndToolbars()
     m_zoomCombo->addItem(tr("Seite einpassen"), -1.0);
     for (double z : {10.0, 25.0, 50.0, 75.0, 100.0, 200.0, 400.0, 800.0, 1600.0})
         m_zoomCombo->addItem(QStringLiteral("%1 %").arg(z), z);
-    standard->addWidget(m_zoomCombo);
+    standard->addWidget(m_zoomCombo)->setObjectName(QStringLiteral("@zoom"));
     connect(m_zoomCombo, &QComboBox::activated, this, [this](int index) {
         const double z = m_zoomCombo->itemData(index).toDouble();
         if (z < 0)
@@ -1409,13 +1698,15 @@ void MainWindow::createMenusAndToolbars()
     });
 
     standard->addSeparator();
+    // Wie ein Auswahlfeld: Text und Pfeil, ohne Symbol (ROKA 27.11.)
     auto* snapButton = new QToolButton(standard);
+    snapButton->setObjectName(QStringLiteral("snapButton"));
     snapButton->setText(tr("Ausrichten an"));
-    snapButton->setIcon(icon(QStringLiteral("snap")));
-    snapButton->setToolButtonStyle(Qt::ToolButtonTextBesideIcon);
+    snapButton->setToolButtonStyle(Qt::ToolButtonTextOnly);
     snapButton->setPopupMode(QToolButton::InstantPopup);
     snapButton->setMenu(snapMenu);
-    standard->addWidget(snapButton);
+    standard->addWidget(snapButton)->setObjectName(QStringLiteral("@snap"));
+    standard->captureDefaults();
 
     // --- Eigenschaftsleiste in eigener Zeile ---
     addToolBarBreak();
@@ -1487,6 +1778,7 @@ void MainWindow::createToolbox()
             tool(ToolId::Pan, QStringLiteral("tool-pan"), tr("Schwenken"), QKeySequence(Qt::Key_H))});
     flyout({tool(ToolId::Freehand, QStringLiteral("tool-freehand"), tr("Freihand"), QKeySequence(Qt::Key_F5)),
             tool(ToolId::Line, QStringLiteral("tool-line"), tr("2-Punkt-Linie")),
+            tool(ToolId::LiveSketch, QStringLiteral("tool-livesketch"), tr("LiveSketch")),
             tool(ToolId::Bezier, QStringLiteral("tool-bezier"), tr("Bézier")),
             tool(ToolId::ArtisticMedia, QStringLiteral("tool-media"), tr("Künstlerische Medien"), QKeySequence(Qt::Key_I)),
             tool(ToolId::SmartDrawing, QStringLiteral("tool-smart"), tr("Smart-Zeichnen"), QKeySequence(Qt::SHIFT | Qt::Key_S)),
@@ -1533,6 +1825,7 @@ void MainWindow::createToolbox()
             tool(ToolId::BlockShadow, QStringLiteral("tool-block-shadow"), tr("Blockschatten")),
             tool(ToolId::Envelope, QStringLiteral("tool-envelope"), tr("Hülle")),
             tool(ToolId::Extrude, QStringLiteral("tool-extrude"), tr("Extrusion")),
+            tool(ToolId::Rotate3D, QStringLiteral("tool-3d-rotate"), tr("3D drehen")),
             tool(ToolId::Transparency, QStringLiteral("tool-transparency"), tr("Transparenz")),
             tool(ToolId::Blur, QStringLiteral("tool-blur"), tr("Blur (Unschärfe)"))});
     // Kein Werkzeug, sondern ein Befehl: freie Fotos und Symbole suchen und einfügen
@@ -1634,6 +1927,26 @@ void MainWindow::editOutlineColor()
         m_editor.setSelectionStroke(*c);
 }
 
+namespace {
+
+// Ruft bei jeder Layout-Anfrage des beobachteten Widgets eine Funktion auf
+class LayoutWatcher : public QObject
+{
+public:
+    LayoutWatcher(std::function<void()> fn, QObject* parent) : QObject(parent), m_fn(std::move(fn)) {}
+    bool eventFilter(QObject*, QEvent* e) override
+    {
+        if (e->type() == QEvent::LayoutRequest)
+            m_fn();
+        return false;
+    }
+
+private:
+    std::function<void()> m_fn;
+};
+
+} // namespace
+
 QDockWidget* MainWindow::addDocker(const QString& title, const QString& objectName, QWidget* content)
 {
     auto* dock = new QDockWidget(title, this);
@@ -1644,11 +1957,23 @@ QDockWidget* MainWindow::addDocker(const QString& title, const QString& objectNa
     scroll->setWidget(content);
     scroll->setWidgetResizable(true);
     scroll->setFrameShape(QFrame::NoFrame);
-    scroll->setMinimumSize(content->minimumSizeHint().width(), 80);
+    // Breite samt senkrechtem Rollbalken: sonst ist der Inhalt schmaler als seine Mindestbreite, es erscheint ein
+    // waagrechter Rollbalken und umbrochene Hinweise werden rechts abgeschnitten
+    // (wächst mit, wenn der Inhalt später breiter wird, z. B. ein anderer Reiter oder längere Namen)
+    auto fitWidth = [scroll, content] {
+        scroll->setMinimumSize(content->minimumSizeHint().width() + scroll->style()->pixelMetric(QStyle::PM_ScrollBarExtent, nullptr, scroll), 80);
+    };
+    fitWidth();
+    content->installEventFilter(new LayoutWatcher(fitWidth, scroll));
     dock->setWidget(scroll);
     dock->setAllowedAreas(Qt::LeftDockWidgetArea | Qt::RightDockWidgetArea);
     addDockWidget(Qt::RightDockWidgetArea, dock);
     m_dockerMenu->addAction(dock->toggleViewAction());
+    // Über das Menü eingeblendet: als Reiter nach vorn holen, nicht hinter dem bisherigen verstecken
+    connect(dock->toggleViewAction(), &QAction::triggered, dock, [dock](bool on) {
+        if (on)
+            dock->raise();
+    });
     return dock;
 }
 
@@ -1658,7 +1983,7 @@ void MainWindow::createDockers()
     setDockOptions(QMainWindow::AnimatedDocks | QMainWindow::AllowTabbedDocks);
     setTabPosition(Qt::RightDockWidgetArea, QTabWidget::East);
     setTabPosition(Qt::LeftDockWidgetArea, QTabWidget::West);
-    m_firstDocker = addDocker(tr("Objekt-Manager"), QStringLiteral("objectManager"), new ObjectManager(m_editor, this));
+    m_firstDocker = addDocker(tr("Objekt-Manager"), QStringLiteral("objectManager"), createObjectManagerPanel(m_editor, this));
     m_shapingDock = addDocker(tr("Formen"), QStringLiteral("shaping"), new ShapingDocker(m_editor, *m_canvas, this));
     m_propertiesDock = addDocker(tr("Objekteigenschaften"), QStringLiteral("objectProperties"), new ObjectPropertiesDocker(m_editor, this));
     m_symbolDock = addDocker(tr("Symbol-Manager"), QStringLiteral("symbols"), new SymbolDocker(m_editor, this));
@@ -1671,6 +1996,10 @@ void MainWindow::createDockers()
     m_envelopeDocker = new EnvelopeDocker(m_editor, *m_canvas, this);
     m_envelopeDock = addDocker(tr("Hülle"), QStringLiteral("envelope"), m_envelopeDocker);
     m_cornersDock = addDocker(tr("Ecken"), QStringLiteral("corners"), new CornersDocker(m_editor, *m_canvas, this));
+    m_textPropsDock = addDocker(tr("Texteigenschaften"), QStringLiteral("textProperties"), new TextPropertiesDocker(m_editor, *m_canvas, this));
+    m_stylesDock = addDocker(tr("Stile"), QStringLiteral("styles"), new StylesDocker(m_editor, *m_canvas, this));
+    m_pathEffectsDock = addDocker(tr("Pfadeffekte"), QStringLiteral("pathEffects"), new PathEffectsDocker(m_editor, this));
+    m_3dDock = addDocker(tr("3D"), QStringLiteral("object3d"), new Object3DDocker(m_editor, *m_canvas, this));
     m_fxDocker = new BitmapEffectsDocker(m_editor, *m_canvas, this);
     m_fxDock = addDocker(tr("Effekte"), QStringLiteral("bitmapEffects"), m_fxDocker);
     m_mediaDocker = new MediaDocker(m_editor, *m_canvas, this);
@@ -1679,6 +2008,7 @@ void MainWindow::createDockers()
     m_pagesDock = addDocker(tr("Seiten"), QStringLiteral("pages"), m_pagesDocker);
     // KI-Assistent (Extras > KI-Assistent)
     m_aiPanel = new AiPanel(m_editor, *m_canvas, this, this);
+    m_externalMcp = new ExternalMcp(m_editor, *m_canvas, this, this);
     m_aiDock = addDocker(tr("KI"), QStringLiteral("ai"), m_aiPanel);
     connect(m_aiPanel, &AiPanel::optionsRequested, this, [this] {
         OptionsDialog dialog(m_editor, this);
@@ -1694,6 +2024,14 @@ void MainWindow::createDockers()
     tabifyDockWidget(m_firstDocker, m_envelopeDock);
     tabifyDockWidget(m_firstDocker, m_cornersDock);
     m_cornersDock->hide();
+    tabifyDockWidget(m_firstDocker, m_textPropsDock);
+    m_textPropsDock->hide();
+    tabifyDockWidget(m_firstDocker, m_stylesDock);
+    m_stylesDock->hide();
+    tabifyDockWidget(m_firstDocker, m_pathEffectsDock);
+    m_pathEffectsDock->hide();
+    tabifyDockWidget(m_firstDocker, m_3dDock);
+    m_3dDock->hide();
     tabifyDockWidget(m_firstDocker, m_fxDock);
     m_fxDock->hide();
     tabifyDockWidget(m_firstDocker, m_mediaDock);
@@ -1731,7 +2069,7 @@ void MainWindow::updateActions()
     m_undo->setEnabled(doc.canUndo());
     m_redo->setEnabled(doc.canRedo());
     m_undo->setText(doc.canUndo() ? tr("&Rückgängig: %1").arg(doc.undoText()) : tr("&Rückgängig"));
-    m_redo->setText(doc.canRedo() ? tr("&Wiederholen: %1").arg(doc.redoText()) : tr("&Wiederholen"));
+    m_redo->setText(doc.canRedo() ? tr("Wieder&herstellen: %1").arg(doc.redoText()) : tr("Wieder&herstellen"));
     m_paste->setEnabled(Editor::canPaste());
     m_pasteSpecial->setEnabled(Editor::canPaste());
     const bool hasSelection = !m_editor.selection().isEmpty();
@@ -1795,6 +2133,65 @@ void MainWindow::traceImage(int preset, bool quick)
     }
 }
 
+void MainWindow::enableMcp(int port)
+{
+    m_externalMcp->forceOn(port);
+    if (!m_externalMcp->error().isEmpty())
+        statusBar()->showMessage(m_externalMcp->error(), 10000);
+    else
+        statusBar()->showMessage(tr("MCP-Schnittstelle: %1").arg(m_externalMcp->url()), 10000);
+}
+
+void MainWindow::traceCenterline()
+{
+    const ImageObject* image = m_editor.selectedImage();
+    if (!image)
+        return;
+    const NodeId id = image->id();
+    auto settingsFor = [](const QList<int>& v) {
+        trace::CenterlineSettings s;
+        s.threshold = v.value(0);
+        s.minLength = v.value(1);
+        s.smoothing = v.value(2);
+        s.uniformWidth = v.value(3) == 1;
+        s.maxSide = 1200; // Vorschau schneller
+        return s;
+    };
+    // Vorschau: Bild blass, die gefundenen Mittellinien rot darüber
+    EffectDialog dialog(tr("Mittellinienvektorisierung"), image->image(),
+                        {SliderSpec{tr("Schwelle (0 = automatisch):"), 0, 254, 0}, SliderSpec{tr("Kürzeste Linie (Pixel):"), 1, 200, 8},
+                         SliderSpec{tr("Glätten:"), 0, 100, 50}, SliderSpec{tr("Gleiche Breite (1/0):"), 0, 1, 1}},
+                        [settingsFor](const QImage& img, const QList<int>& v) {
+                            const trace::Result r = trace::centerline(img, settingsFor(v));
+                            QImage out(img.size(), QImage::Format_ARGB32_Premultiplied);
+                            out.fill(Qt::white);
+                            QPainter p(&out);
+                            p.setOpacity(0.3);
+                            p.drawImage(0, 0, img);
+                            p.setOpacity(1.0);
+                            p.setRenderHint(QPainter::Antialiasing);
+                            for (const trace::Shape& shape : r.shapes) {
+                                QPen pen(QColor(220, 40, 40), std::max(1.0, shape.strokeWidth), Qt::SolidLine, Qt::RoundCap, Qt::RoundJoin);
+                                p.strokePath(CurveObject::toPainterPath(shape.paths), pen);
+                            }
+                            return out;
+                        },
+                        this);
+    dialog.setProperty("helpTopic", QStringLiteral("trace-centerline"));
+    if (dialog.exec() != QDialog::Accepted)
+        return;
+    trace::CenterlineSettings settings = settingsFor(dialog.values());
+    settings.maxSide = 2000;
+    QApplication::setOverrideCursor(Qt::WaitCursor);
+    const trace::Result result = trace::centerline(m_editor.document().findAs<ImageObject>(id)->image(), settings);
+    QApplication::restoreOverrideCursor();
+    if (result.shapes.isEmpty()) {
+        statusBar()->showMessage(tr("Keine Linien gefunden"), 6000);
+        return;
+    }
+    m_editor.vectorizeImage(id, result, false);
+}
+
 void MainWindow::editBitmap()
 {
     runBitmapEffect(QStringLiteral("adjust.lab"));
@@ -1805,9 +2202,14 @@ void MainWindow::applyImageEffect(const QString& label, const std::function<QIma
     const ImageObject* image = m_editor.selectedImage();
     if (!image)
         return;
+    busy::Scope busy(tr("Effekt wird berechnet: %1 …").arg(label));
     QApplication::setOverrideCursor(Qt::WaitCursor);
-    const QImage result = fn(image->image());
+    const QImage source = image->image();
+    const QImage result = fn(source);
     QApplication::restoreOverrideCursor();
+    if (qEnvironmentVariableIsSet("VEK_POOL_DEBUG"))
+        qInfo("applyImageEffect %s: Quelle %dx%d fmt %d, Ergebnis %dx%d fmt %d", qPrintable(label), source.width(), source.height(),
+              int(source.format()), result.width(), result.height(), int(result.format()));
     m_editor.setImagePixels(image->id(), result, label);
 }
 
@@ -1819,6 +2221,7 @@ void MainWindow::runImageDialog(const QString& label, ImagePreviewDialog& dialog
     const NodeId id = image->id();
     if (dialog.exec() != QDialog::Accepted)
         return;
+    busy::Scope busy(tr("Effekt wird berechnet: %1 …").arg(label));
     QApplication::setOverrideCursor(Qt::WaitCursor);
     const QImage result = dialog.result();
     QApplication::restoreOverrideCursor();
@@ -1996,6 +2399,12 @@ void MainWindow::applyShortcuts()
 void MainWindow::applyOptions()
 {
     const Options& o = Options::instance();
+    {
+        // 3D: Rechenweg (Optionen > Global > 3D)
+        static const QList<d3::Backend> kBackends{d3::Backend::Auto, d3::Backend::Cuda, d3::Backend::Vulkan, d3::Backend::D3D11,
+                                                  d3::Backend::OpenGL, d3::Backend::Metal, d3::Backend::Cpu};
+        Render3DQueue::instance().setBackend(kBackends.value(o.integer(QStringLiteral("global/3d/backend")), d3::Backend::Auto));
+    }
     m_editor.document().setUndoLimit(o.integer(QStringLiteral("ws/general/undo")));
     RectangleObject::setScaleCorners(o.flag(QStringLiteral("ws/tools/rect/scaleCorners")));
     {
@@ -2093,6 +2502,7 @@ void MainWindow::autosaveDocument(Document& document, const QString& filePath)
     const QString name = filePath.isEmpty() ? tr("Unbenannt") : QFileInfo(filePath).completeBaseName();
     const QString path = QDir(folder).filePath(QStringLiteral("AutoBackup_of_%1.%2").arg(name, QLatin1String(io::FileSuffix)));
     QString error;
+    busy::Scope busy(tr("Automatische Sicherung …"));
     if (io::save(document, path, &error))
         statusBar()->showMessage(tr("Automatische Sicherung: %1").arg(path), 3000);
 }
@@ -2166,7 +2576,12 @@ bool MainWindow::save()
         QFile::copy(info.absoluteFilePath(), backup);
     }
     QString error;
-    if (!io::save(m_editor.document(), m_editor.filePath(), &error)) {
+    bool saved = false;
+    {
+        busy::Scope busy(tr("Datei wird gespeichert …"));
+        saved = io::save(m_editor.document(), m_editor.filePath(), &error);
+    }
+    if (!saved) {
         QMessageBox::critical(this, tr("Speichern fehlgeschlagen"), error);
         return false;
     }
@@ -2362,8 +2777,31 @@ void MainWindow::registerFileTypes(const QStringList& suffixes)
 
 void MainWindow::rememberLastFile(const QString& path)
 {
-    if (!path.isEmpty())
-        QSettings().setValue(QStringLiteral("files/lastFile"), QFileInfo(path).absoluteFilePath());
+    if (path.isEmpty())
+        return;
+    const QString abs = QFileInfo(path).absoluteFilePath();
+    QSettings settings;
+    settings.setValue(QStringLiteral("files/lastFile"), abs);
+    // Zuletzt geöffnete: neueste zuerst, jede Datei einmal, höchstens zehn
+    QStringList list = settings.value(QStringLiteral("files/recent")).toStringList();
+    list.removeIf([&abs](const QString& p) { return QFileInfo(p) == QFileInfo(abs); });
+    list.prepend(abs);
+    while (list.size() > 10)
+        list.removeLast();
+    settings.setValue(QStringLiteral("files/recent"), list);
+}
+
+QStringList MainWindow::recentFiles()
+{
+    return QSettings().value(QStringLiteral("files/recent")).toStringList();
+}
+
+void MainWindow::forgetRecentFile(const QString& path)
+{
+    QSettings settings;
+    QStringList list = settings.value(QStringLiteral("files/recent")).toStringList();
+    list.removeAll(path);
+    settings.setValue(QStringLiteral("files/recent"), list);
 }
 
 void MainWindow::open()
@@ -2408,7 +2846,67 @@ QStringList MainWindow::vectorImportSuffixes()
             QStringLiteral("cdr"), QStringLiteral("cmx")};
 }
 
-bool MainWindow::importVectorFile(const QString& path, bool asNewDocument)
+std::optional<std::pair<int, int>> MainWindow::askImportPages(const QString& path, int count)
+{
+    QDialog dialog(this);
+    dialog.setObjectName(QStringLiteral("importPagesDialog"));
+    dialog.setWindowTitle(tr("Seiten importieren"));
+    auto* v = new QVBoxLayout(&dialog);
+    v->addWidget(new QLabel(tr("%1 hat %2 Seiten. Welche sollen importiert werden?").arg(QFileInfo(path).fileName()).arg(count), &dialog));
+    auto* all = new QRadioButton(tr("Alle Seiten"), &dialog);
+    all->setObjectName(QStringLiteral("allPages"));
+    auto* one = new QRadioButton(tr("Nur Seite:"), &dialog);
+    one->setObjectName(QStringLiteral("onePage"));
+    auto* range = new QRadioButton(tr("Seiten von:"), &dialog);
+    range->setObjectName(QStringLiteral("pageRange"));
+    auto spin = [&](int value, const QString& name) {
+        auto* s = new QSpinBox(&dialog);
+        s->setRange(1, count);
+        s->setValue(value);
+        s->setObjectName(name);
+        return s;
+    };
+    QSpinBox* page = spin(1, QStringLiteral("page"));
+    QSpinBox* from = spin(1, QStringLiteral("from"));
+    QSpinBox* to = spin(count, QStringLiteral("to"));
+    one->setChecked(true);
+    auto* grid = new QGridLayout;
+    grid->addWidget(all, 0, 0, 1, 4);
+    grid->addWidget(one, 1, 0);
+    grid->addWidget(page, 1, 1);
+    grid->addWidget(range, 2, 0);
+    grid->addWidget(from, 2, 1);
+    grid->addWidget(new QLabel(tr("bis"), &dialog), 2, 2);
+    grid->addWidget(to, 2, 3);
+    v->addLayout(grid);
+    auto* note = new QLabel(tr("Eine Seite kommt auf die aktuelle Seite. Mehrere werden als neue Seiten nach der aktuellen "
+                               "eingefügt; die folgenden Seiten rücken nach hinten, bestehende bleiben unverändert."),
+                            &dialog);
+    note->setWordWrap(true);
+    v->addWidget(note);
+    connect(page, &QSpinBox::valueChanged, one, [one] { one->setChecked(true); });
+    connect(from, &QSpinBox::valueChanged, range, [range, from, to] {
+        range->setChecked(true);
+        to->setValue(std::max(to->value(), from->value()));
+    });
+    connect(to, &QSpinBox::valueChanged, range, [range, from, to] {
+        range->setChecked(true);
+        from->setValue(std::min(to->value(), from->value()));
+    });
+    auto* buttons = new QDialogButtonBox(QDialogButtonBox::Ok | QDialogButtonBox::Cancel, &dialog);
+    connect(buttons, &QDialogButtonBox::accepted, &dialog, &QDialog::accept);
+    connect(buttons, &QDialogButtonBox::rejected, &dialog, &QDialog::reject);
+    v->addWidget(buttons);
+    if (dialog.exec() != QDialog::Accepted)
+        return std::nullopt;
+    if (all->isChecked())
+        return std::pair<int, int>(1, count);
+    if (one->isChecked())
+        return std::pair<int, int>(page->value(), page->value());
+    return std::pair<int, int>(std::min(from->value(), to->value()), std::max(from->value(), to->value()));
+}
+
+bool MainWindow::importVectorFile(const QString& path, bool asNewDocument, std::optional<QPointF> at)
 {
     QFile file(path);
     if (!file.open(QIODevice::ReadOnly))
@@ -2455,7 +2953,19 @@ bool MainWindow::importVectorFile(const QString& path, bool asNewDocument)
         }
         m_editor.setCurrentPageIndex(0);
     } else {
-        m_editor.importGroup(std::move(pages.front().group), true, tr("Importieren"));
+        // Wie ein Bild: eine Seite auf die aktuelle, mehrere als neue Seiten dahinter; nichts Bestehendes ändert sich
+        std::pair<int, int> chosen(1, 1);
+        if (pages.size() > 1) {
+            const auto asked = askImportPages(path, int(pages.size()));
+            if (!asked)
+                return false;
+            chosen = *asked;
+        }
+        std::vector<Editor::ImportedPage> list;
+        for (int i = chosen.first; i <= chosen.second; ++i)
+            list.push_back({std::move(pages[std::size_t(i - 1)].group), pages[std::size_t(i - 1)].size});
+        if (m_editor.importPages(std::move(list), at, tr("Importieren")).isEmpty())
+            return false;
     }
     return true;
 }
@@ -2487,18 +2997,157 @@ void MainWindow::importFiles()
             images << QStringLiteral("*.") + suffix;
     for (const QString& suffix : vectorImportSuffixes())
         vectors << QStringLiteral("*.") + suffix;
+    const QString models = QStringLiteral("*.obj *.stl");
+    QStringList sheets;
+    for (const QString& suffix : sheet::suffixes())
+        sheets << QStringLiteral("*.") + suffix;
     const QStringList paths = QFileDialog::getOpenFileNames(
         this, tr("Importieren"), settings.value(QStringLiteral("files/importDir")).toString(),
-        tr("Alle unterstützten Formate (%1 %2);;Vektorgrafik (%2);;Bilder (%1)").arg(images.join(QLatin1Char(' ')), vectors.join(QLatin1Char(' '))));
+        tr("Alle unterstützten Formate (%1 %2 %3 %4);;Vektorgrafik (%2);;Bilder (%1);;3D-Modelle (%3);;Tabellen: CSV, Excel, Calc (%4)")
+            .arg(images.join(QLatin1Char(' ')), vectors.join(QLatin1Char(' ')), models, sheets.join(QLatin1Char(' '))));
     if (paths.isEmpty())
         return;
     settings.setValue(QStringLiteral("files/importDir"), QFileInfo(paths.first()).absolutePath());
     importPaths(paths);
 }
 
+// Tabellendatei: als Kopie importieren oder verknüpfen (Änderungen der Datei erscheinen in TANGENTA)
+void MainWindow::importSpreadsheet(const QString& path)
+{
+    bool linked = false;
+    const QStringList sheets = sheet::sheetNames(path);
+    QString chosen = sheets.value(0);
+    sheet::Data data;
+    std::optional<TableObject::Window> window;
+    auto noData = [this, &path](const sheet::Data& d) {
+        QMessageBox::warning(this, tr("Importieren"), d.error.isEmpty() ? tr("%1 enthält keine Daten.").arg(QFileInfo(path).fileName()) : d.error);
+    };
+    if (qEnvironmentVariableIsSet("VEK_SHEET_LINK")) { // Tests: ohne Rückfrage (1 = verknüpfen), Blatt aus VEK_SHEET_NAME
+        linked = qEnvironmentVariable("VEK_SHEET_LINK") == QLatin1String("1");
+        if (qEnvironmentVariableIsSet("VEK_SHEET_NAME"))
+            chosen = qEnvironmentVariable("VEK_SHEET_NAME");
+        data = sheet::read(path, chosen);
+    } else {
+        // Dialog: Tabellenblatt (bei mehreren), Kopie oder Verknüpfung, sichtbarer Ausschnitt in der Vorschau
+        QDialog ask(this);
+        ask.setWindowTitle(tr("Tabelle importieren"));
+        ask.resize(820, 640);
+        auto* layout = new QVBoxLayout(&ask);
+        layout->addWidget(new QLabel(tr("%1 als Tabelle einfügen.").arg(QFileInfo(path).fileName()), &ask));
+        QComboBox* sheetBox = nullptr;
+        if (sheets.size() > 1) {
+            auto* row = new QHBoxLayout;
+            row->addWidget(new QLabel(tr("Tabellenblatt:"), &ask));
+            sheetBox = new QComboBox(&ask);
+            sheetBox->addItems(sheets);
+            row->addWidget(sheetBox, 1);
+            layout->addLayout(row);
+        }
+        auto* copy = new QRadioButton(tr("&Importieren: eine Kopie der Daten, unabhängig von der Datei"), &ask);
+        auto* link = new QRadioButton(tr("&Verknüpfen: ändert sich die Datei, übernimmt TANGENTA die Änderungen automatisch"), &ask);
+        copy->setChecked(true);
+        layout->addWidget(copy);
+        layout->addWidget(link);
+        auto* box = new QGroupBox(tr("Sichtbarer Ausschnitt"), &ask);
+        auto* boxLayout = new QVBoxLayout(box);
+        auto* picker = new ViewportPicker(box);
+        picker->setObjectName(QStringLiteral("viewportPicker"));
+        boxLayout->addWidget(picker);
+        layout->addWidget(box, 1);
+        // Vorschau: das Blatt mit Formaten, wie es eingefügt würde (ganzes Blatt, auch bei Ausschnitt)
+        std::unique_ptr<TableObject> preview;
+        auto load = [&](const QString& name) {
+            data = sheet::read(path, name);
+            picker->setTable(nullptr);
+            preview.reset();
+            if (!data.error.isEmpty() || data.rows.isEmpty())
+                return;
+            preview = std::make_unique<TableObject>(QSizeF(10, 10), 1, 1);
+            preview->applySheet(data);
+            picker->setTable(preview.get());
+            picker->setWindow(m_editor.defaultTableWindow(data));
+        };
+        load(chosen);
+        if (sheetBox)
+            connect(sheetBox, &QComboBox::currentTextChanged, &ask, [&](const QString& name) {
+                chosen = name;
+                load(name);
+            });
+        auto* buttons = new QDialogButtonBox(QDialogButtonBox::Ok | QDialogButtonBox::Cancel, &ask);
+        buttons->button(QDialogButtonBox::Ok)->setText(tr("Einfügen"));
+        buttons->button(QDialogButtonBox::Cancel)->setText(tr("Abbrechen"));
+        connect(buttons, &QDialogButtonBox::accepted, &ask, &QDialog::accept);
+        connect(buttons, &QDialogButtonBox::rejected, &ask, &QDialog::reject);
+        layout->addWidget(buttons);
+        if (ask.exec() != QDialog::Accepted)
+            return;
+        linked = link->isChecked();
+        if (sheetBox)
+            chosen = sheetBox->currentText();
+        if (preview)
+            window = picker->window();
+    }
+    if (!data.error.isEmpty() || data.rows.isEmpty()) {
+        noData(data);
+        return;
+    }
+    const QString absolute = QFileInfo(path).absoluteFilePath();
+    // Blatt nur merken, wenn die Datei mehrere hat (sonst bleibt «erstes Blatt», auch nach dem Umbenennen)
+    if (m_editor.importTable(data, linked ? absolute : QString(), tr("Tabelle importieren"), sheets.size() > 1 ? chosen : QString(), window)
+            != InvalidNodeId
+        && linked)
+        watchTableLinks();
+}
+
+void MainWindow::watchTableLinks()
+{
+    if (!m_linkWatcher) {
+        m_linkWatcher = new QFileSystemWatcher(this);
+        connect(m_linkWatcher, &QFileSystemWatcher::fileChanged, this, [this](const QString& path) {
+            // Excel und Calc speichern über eine Zwischendatei: kurz warten, dann neu lesen und wieder beobachten
+            QTimer::singleShot(500, this, [this, path] {
+                refreshTableLink(path);
+                if (QFileInfo::exists(path) && !m_linkWatcher->files().contains(path))
+                    m_linkWatcher->addPath(path);
+            });
+        });
+    }
+    const QStringList links = m_editor.tableLinks();
+    const QStringList watched = m_linkWatcher->files();
+    for (const QString& path : watched)
+        if (!links.contains(path))
+            m_linkWatcher->removePath(path);
+    for (const QString& path : links)
+        if (QFileInfo::exists(path) && !watched.contains(path))
+            m_linkWatcher->addPath(path);
+}
+
+void MainWindow::refreshTableLink(const QString& path)
+{
+    // je Tabellenblatt, das eine Tabelle im Dokument zeigt
+    int changed = 0;
+    for (const QString& sheetName : m_editor.linkedSheets(path)) {
+        const sheet::Data data = sheet::read(path, sheetName);
+        if (data.error.isEmpty() && !data.rows.isEmpty())
+            changed += m_editor.refreshLinkedTables(path, data, sheetName);
+    }
+    if (changed > 0)
+        statusBar()->showMessage(tr("Verknüpfte Tabelle aktualisiert: %1").arg(QFileInfo(path).fileName()), 6000);
+}
+
 void MainWindow::importPaths(const QStringList& paths)
 {
     for (const QString& path : paths) {
+        if (sheet::isSpreadsheet(path)) {
+            importSpreadsheet(path);
+            continue;
+        }
+        if (const QString suffix = QFileInfo(path).suffix().toLower(); suffix == QLatin1String("obj") || suffix == QLatin1String("stl")) {
+            QString error;
+            if (m_editor.import3DModel(path, &error) == InvalidNodeId)
+                QMessageBox::warning(this, tr("Importieren"), tr("%1 lässt sich nicht als 3D-Modell lesen: %2").arg(path, error));
+            continue;
+        }
         if (vectorImportSuffixes().contains(QFileInfo(path).suffix().toLower())) {
             importVectorFile(path, false);
             continue;
@@ -2506,6 +3155,22 @@ void MainWindow::importPaths(const QStringList& paths)
         QFile file(path);
         if (!file.open(QIODevice::ReadOnly) || m_editor.importImage(file.readAll()) == InvalidNodeId)
             QMessageBox::warning(this, tr("Importieren"), tr("%1 ist kein lesbares Bild.").arg(path));
+    }
+}
+
+void MainWindow::import3DModels()
+{
+    QSettings settings;
+    const QStringList paths = QFileDialog::getOpenFileNames(this, tr("3D-Modell importieren"),
+                                                            settings.value(QStringLiteral("files/importDir")).toString(),
+                                                            tr("3D-Modelle (*.obj *.stl);;Alle Dateien (*)"));
+    if (paths.isEmpty())
+        return;
+    settings.setValue(QStringLiteral("files/importDir"), QFileInfo(paths.first()).absolutePath());
+    importPaths(paths);
+    if (m_editor.selected3D()) {
+        m_3dDock->show();
+        m_3dDock->raise();
     }
 }
 
@@ -2661,34 +3326,14 @@ void MainWindow::addBitmapCommands(QMenu* bitmaps)
         const ImageObject* image = m_editor.selectedImage();
         if (!image)
             return;
-        QDialog dialog(this);
-        dialog.setWindowTitle(tr("Bitmap-Farbmaske"));
-        auto* form = new QFormLayout(&dialog);
-        auto* colorButton = new QPushButton(&dialog);
-        Color color(255, 255, 255);
-        auto show = [colorButton](const Color& c) {
-            colorButton->setText(c.toHex());
-            colorButton->setStyleSheet(QStringLiteral("background:%1").arg(c.toQColor().name()));
+        // Mit Live-Vorschau wie die übrigen Bildeffekte
+        auto mask = [](const QImage& i, const QList<int>& v, const QList<Color>& c) {
+            return filters::colorMask(i, {c.value(0, Color(255, 255, 255))}, v.value(0, 10));
         };
-        show(color);
-        connect(colorButton, &QPushButton::clicked, &dialog, [&] {
-            if (const std::optional<Color> c = ColorDialog::getColor(&dialog, tr("Farbe ausblenden"), color)) {
-                color = *c;
-                show(color);
-            }
-        });
-        auto* tolerance = new QSpinBox(&dialog);
-        tolerance->setRange(0, 100);
-        tolerance->setSuffix(QStringLiteral(" %"));
-        tolerance->setValue(10);
-        form->addRow(tr("Farbe ausblenden:"), colorButton);
-        form->addRow(tr("Toleranz:"), tolerance);
-        auto* buttons = new QDialogButtonBox(QDialogButtonBox::Ok | QDialogButtonBox::Cancel, &dialog);
-        connect(buttons, &QDialogButtonBox::accepted, &dialog, &QDialog::accept);
-        connect(buttons, &QDialogButtonBox::rejected, &dialog, &QDialog::reject);
-        form->addRow(buttons);
+        EffectDialog dialog(tr("Bitmap-Farbmaske"), image->image(), {ColorSpec{tr("Farbe ausblenden:"), Color(255, 255, 255)}},
+                            {SliderSpec{tr("Toleranz (%):"), 0, 100, 10}}, mask, this);
         if (dialog.exec() == QDialog::Accepted)
-            applyImageEffect(tr("Bitmap-Farbmaske"), [color, t = tolerance->value()](const QImage& i) { return filters::colorMask(i, {color}, t); });
+            applyImageEffect(tr("Bitmap-Farbmaske"), [mask, v = dialog.values(), c = dialog.colors()](const QImage& i) { return mask(i, v, c); });
     });
     QMenu* mode = bitmaps->addMenu(tr("&Modus"));
     m_fxActions << mode->menuAction();
@@ -2863,6 +3508,19 @@ void MainWindow::createTableMenu()
         if (const auto sep = separatorChoice(tr("Text in Tabelle konvertieren")))
             m_editor.textToTable(*sep);
     });
+    // Tabelle aus CSV, Excel oder Calc (Kopie oder verknüpft, mit Blattwahl)
+    menu->addAction(icon(QStringLiteral("table-insert")), tr("Tabelle &importieren (CSV, Excel, Calc) …"), this, [this] {
+        QSettings settings;
+        QStringList patterns;
+        for (const QString& suffix : sheet::suffixes())
+            patterns << QStringLiteral("*.") + suffix;
+        const QString path = QFileDialog::getOpenFileName(this, tr("Tabelle importieren"), settings.value(QStringLiteral("files/importDir")).toString(),
+                                                          tr("Tabellen: CSV, Excel, Calc (%1)").arg(patterns.join(QLatin1Char(' '))));
+        if (path.isEmpty())
+            return;
+        settings.setValue(QStringLiteral("files/importDir"), QFileInfo(path).absolutePath());
+        importSpreadsheet(path);
+    });
     menu->addSeparator();
 
     using T = TableObject;
@@ -2932,6 +3590,30 @@ void MainWindow::createTableMenu()
         m_editor.deleteSelection();
     });
 
+    // Zellen formatieren wie in Excel: wirkt auf die markierten Zellen, ohne Bearbeitung auf die ganze Tabelle
+    menu->addSeparator();
+    struct FormatMenu {
+        QMenu* menu;
+        int parts;
+    };
+    const QList<FormatMenu> formatMenus{{menu->addMenu(icon(QStringLiteral("page-number")), tr("&Zahlenformat")), TableTool::FormatNumber},
+                                        {menu->addMenu(icon(QStringLiteral("align-left")), tr("Ausrichten und &Schrift")), TableTool::FormatText},
+                                        {menu->addMenu(icon(QStringLiteral("outline-pen")), tr("&Rahmen")), TableTool::FormatBorders},
+                                        {menu->addMenu(icon(QStringLiteral("fill-uniform")), tr("&Farben")), TableTool::FormatColors},
+                                        {menu->addMenu(icon(QStringLiteral("graph-rows")), tr("&Ausschnitt")), TableTool::FormatViewport}};
+    for (const FormatMenu& f : formatMenus) {
+        f.menu->setProperty("dynamicMenu", true); // füllt sich beim Öffnen mit den Befehlen für die gewählte Tabelle
+        connect(f.menu, &QMenu::aboutToShow, this, [this, f] {
+            f.menu->clear();
+            TableTool& tool = m_canvas->tableTool();
+            if (!tool.editing() && !tool.beginEditingSelected(true)) {
+                f.menu->addAction(tr("Zuerst eine Tabelle wählen"))->setEnabled(false);
+                return;
+            }
+            tool.fillFormatMenu(f.menu, f.parts, true);
+        });
+    }
+    menu->addSeparator();
     QMenu* distribute = menu->addMenu(tr("&Verteilen"));
     distribute->addAction(tr("Zeilen &gleichmässig verteilen"), this, [this] {
         tableCommand(tr("Zeilen verteilen"), [](T& t, const TableRange& r) {
@@ -2972,7 +3654,7 @@ void MainWindow::createTableMenu()
         if (const auto sep = separatorChoice(tr("Tabelle in Text konvertieren")))
             m_editor.tableToText(*sep);
     });
-    connect(menu, &QMenu::aboutToShow, this, [this, toTable, toText, insert, select, remove, distribute] {
+    connect(menu, &QMenu::aboutToShow, this, [this, toTable, toText, insert, select, remove, distribute, formatMenus] {
         const QList<const DrawObject*> objects = m_editor.selectedObjects();
         const bool text = objects.size() == 1 && node_cast<TextObject>(objects.first());
         const bool table = (objects.size() == 1 && node_cast<TableObject>(objects.first()))
@@ -2981,6 +3663,8 @@ void MainWindow::createTableMenu()
         toText->setEnabled(table);
         for (QMenu* m : {insert, select, remove, distribute})
             m->setEnabled(table);
+        for (const FormatMenu& f : formatMenus)
+            f.menu->setEnabled(table);
     });
 }
 
@@ -3278,6 +3962,7 @@ void MainWindow::exportFile()
         if (dialog.exec() != QDialog::Accepted)
             return;
         const output::ExportOptions options = dialog.options();
+        busy::Scope busy(tr("Wird exportiert: %1 …").arg(QFileInfo(path).fileName()));
         QApplication::setOverrideCursor(Qt::WaitCursor);
         if (kind == ExportDialog::Kind::Pdf)
             ok = output::exportPdf(*m_canvas, path, options, &error);
@@ -3381,7 +4066,10 @@ void MainWindow::sharePdf()
 {
     QSettings settings;
     const QString base = m_editor.filePath().isEmpty() ? tr("Unbenannt") : QFileInfo(m_editor.filePath()).completeBaseName();
-    const QString dir = settings.value(QStringLiteral("files/exportDir"), QDir::homePath()).toString();
+    // Ordner: zuletzt verwendet, sonst der Ordner der Zeichnung, sonst «Dokumente» (nicht der Benutzerordner mit .cache usw.)
+    QString dir = settings.value(QStringLiteral("files/exportDir")).toString();
+    if (dir.isEmpty() || !QFileInfo(dir).isDir())
+        dir = m_editor.filePath().isEmpty() ? QStandardPaths::writableLocation(QStandardPaths::DocumentsLocation) : QFileInfo(m_editor.filePath()).absolutePath();
     PdfSaveDialog dialog(*m_canvas, QDir(dir).filePath(base + QStringLiteral(".pdf")), this);
     if (dialog.exec() != QDialog::Accepted || dialog.selectedFiles().isEmpty())
         return;
@@ -3397,6 +4085,7 @@ bool MainWindow::writePdf(const QString& path, const PdfSettings& settings)
 {
     QString error;
     QStringList notes;
+    busy::Scope busy(tr("PDF wird geschrieben: %1 …").arg(QFileInfo(path).fileName()));
     QApplication::setOverrideCursor(Qt::WaitCursor);
     const bool ok = pdfexport::exportPdf(*m_canvas, path, settings, &error, &notes);
     QApplication::restoreOverrideCursor();
@@ -3458,6 +4147,7 @@ void MainWindow::printDocument()
         break;
     }
     QString error;
+    busy::Scope busy(tr("Wird gedruckt …"));
     QApplication::setOverrideCursor(Qt::WaitCursor);
     const bool ok = output::print(*m_canvas, printer, pages, &error);
     QApplication::restoreOverrideCursor();
@@ -3506,7 +4196,11 @@ bool MainWindow::openFile(const QString& path)
         return true;
     }
     QString error;
-    std::unique_ptr<Document> doc = io::load(path, &error);
+    std::unique_ptr<Document> doc;
+    {
+        busy::Scope busy(tr("Datei wird geöffnet …"));
+        doc = io::load(path, &error);
+    }
     if (!doc) {
         QMessageBox::critical(this, tr("Öffnen fehlgeschlagen"), tr("%1\n\n%2").arg(path, error));
         return false;
@@ -3720,6 +4414,130 @@ void MainWindow::attachCanvas(DocumentWindow* window)
     window->widget()->layout()->addWidget(m_canvasArea);
     m_canvasArea->show();
     window->widget()->update();
+}
+
+void MainWindow::showHelp(const QString& topic)
+{
+    HelpWindow::open(this, topic);
+}
+
+QString MainWindow::helpTopic() const
+{
+    // Dialoge nach Klasse, Andockfenster nach Name, sonst das Werkzeug der Zeichenfläche
+    static const QHash<QString, QString> dialogs{
+        {QStringLiteral("vek::CutoutAssistant"), QStringLiteral("dlg-cutout-assistant")},
+        {QStringLiteral("vek::TraceDialog"), QStringLiteral("dlg-trace")},
+        {QStringLiteral("vek::ImageSearchDialog"), QStringLiteral("dlg-image-search")},
+        {QStringLiteral("vek::ExportDialog"), QStringLiteral("dlg-export")},
+        {QStringLiteral("vek::PdfSettingsDialog"), QStringLiteral("dlg-pdf")},
+        {QStringLiteral("vek::PdfSaveDialog"), QStringLiteral("dlg-pdf")},
+        {QStringLiteral("vek::ImpositionDialog"), QStringLiteral("dlg-imposition")},
+        {QStringLiteral("vek::ColorDialog"), QStringLiteral("dlg-color")},
+        {QStringLiteral("vek::GradientDialog"), QStringLiteral("dlg-gradient")},
+        {QStringLiteral("vek::PatternFillDialog"), QStringLiteral("dlg-pattern")},
+        {QStringLiteral("vek::OutlinePenDialog"), QStringLiteral("dlg-outline-pen")},
+        {QStringLiteral("vek::SpellDialog"), QStringLiteral("dlg-spell")},
+        {QStringLiteral("vek::QrCodeDialog"), QStringLiteral("dlg-qrcode")},
+        {QStringLiteral("vek::FontMatchDialog"), QStringLiteral("dlg-font-match")},
+        {QStringLiteral("vek::ImageAdjustDialog"), QStringLiteral("dlg-image-adjust")},
+        {QStringLiteral("vek::ToneCurveDialog"), QStringLiteral("dlg-tone-curve")},
+        {QStringLiteral("vek::EffectDialog"), QStringLiteral("dlg-bitmap-effects")},
+        {QStringLiteral("vek::AlignDialog"), QStringLiteral("docker-align")},
+        {QStringLiteral("vek::PrintMergeDialog"), QStringLiteral("dlg-print-merge")},
+        {QStringLiteral("vek::TiledClonesDialog"), QStringLiteral("dlg-tiled-clones")},
+    };
+    static const QHash<QString, QString> dockers{
+        {QStringLiteral("objectManager"), QStringLiteral("docker-objects")},
+        {QStringLiteral("shaping"), QStringLiteral("docker-shaping")},
+        {QStringLiteral("objectProperties"), QStringLiteral("docker-properties")},
+        {QStringLiteral("symbols"), QStringLiteral("docker-symbols")},
+        {QStringLiteral("transform"), QStringLiteral("docker-transform")},
+        {QStringLiteral("scripts"), QStringLiteral("docker-script")},
+        {QStringLiteral("lens"), QStringLiteral("docker-lens")},
+        {QStringLiteral("envelope"), QStringLiteral("tool-effects")},
+        {QStringLiteral("corners"), QStringLiteral("docker-corners")},
+        {QStringLiteral("textProperties"), QStringLiteral("docker-text")},
+        {QStringLiteral("styles"), QStringLiteral("docker-styles")},
+        {QStringLiteral("pathEffects"), QStringLiteral("docker-path-effects")},
+        {QStringLiteral("object3d"), QStringLiteral("docker-3d")},
+        {QStringLiteral("bitmapEffects"), QStringLiteral("docker-effects")},
+        {QStringLiteral("artisticMedia"), QStringLiteral("tool-artistic")},
+        {QStringLiteral("pages"), QStringLiteral("docker-pages")},
+        {QStringLiteral("ai"), QStringLiteral("docker-ai")},
+    };
+    QWidget* w = QApplication::focusWidget();
+    if (!w)
+        w = QApplication::activeModalWidget() ? QApplication::activeModalWidget() : QApplication::activeWindow();
+    for (QWidget* p = w; p; p = p->parentWidget()) {
+        if (qobject_cast<HelpWindow*>(p))
+            return {};
+        if (const QString t = p->property("helpTopic").toString(); !t.isEmpty())
+            return t;
+        if (auto* options = qobject_cast<OptionsDialog*>(p)) {
+            // Seitennamen in der Übersetzung des Optionen-Dialogs vergleichen
+            const QString path = options->currentPagePath();
+            auto page = [](const char* name) { return QCoreApplication::translate("vek::OptionsDialog", name); };
+            if (path.endsWith(page("/MCP")))
+                return QStringLiteral("dlg-mcp");
+            if (path.endsWith(page("/KI")))
+                return QStringLiteral("dlg-ai-accounts");
+            if (path.endsWith(page("/Befehlsleisten")))
+                return QStringLiteral("dlg-customize-toolbars");
+            if (path.endsWith(page("/Befehle")))
+                return QStringLiteral("dlg-shortcuts");
+            return QStringLiteral("dlg-options");
+        }
+        if (const QString t = dialogs.value(QString::fromLatin1(p->metaObject()->className())); !t.isEmpty())
+            return t;
+        if (auto* dock = qobject_cast<QDockWidget*>(p))
+            return dockers.value(dock->objectName());
+        if (p->isWindow())
+            break; // anderes Fenster ohne eigenes Thema: das Werkzeug
+    }
+    static const QHash<int, QString> tools{
+        {int(ToolId::Pick), QStringLiteral("tool-pick")}, {int(ToolId::Shape), QStringLiteral("tool-shape")},
+        {int(ToolId::Smear), QStringLiteral("tool-shape")}, {int(ToolId::Smudge), QStringLiteral("tool-shape")},
+        {int(ToolId::Roughen), QStringLiteral("tool-shape")}, {int(ToolId::Twirl), QStringLiteral("tool-shape")},
+        {int(ToolId::Attract), QStringLiteral("tool-shape")}, {int(ToolId::Repel), QStringLiteral("tool-shape")},
+        {int(ToolId::FreeTransform), QStringLiteral("tool-transform")}, {int(ToolId::Crop), QStringLiteral("tool-crop")},
+        {int(ToolId::Knife), QStringLiteral("tool-crop")}, {int(ToolId::Eraser), QStringLiteral("tool-crop")},
+        {int(ToolId::VirtualDelete), QStringLiteral("tool-crop")}, {int(ToolId::Zoom), QStringLiteral("tool-zoom")},
+        {int(ToolId::Pan), QStringLiteral("tool-zoom")}, {int(ToolId::Freehand), QStringLiteral("tool-curve")},
+        {int(ToolId::Line), QStringLiteral("tool-curve")}, {int(ToolId::Bezier), QStringLiteral("tool-curve")},
+        {int(ToolId::LiveSketch), QStringLiteral("tool-livesketch")},
+        {int(ToolId::Rotate3D), QStringLiteral("tool-3d-rotate")},
+        {int(ToolId::SmartDrawing), QStringLiteral("tool-curve")}, {int(ToolId::Pen), QStringLiteral("tool-curve")},
+        {int(ToolId::BSpline), QStringLiteral("tool-curve")}, {int(ToolId::Polyline), QStringLiteral("tool-curve")},
+        {int(ToolId::ThreePointCurve), QStringLiteral("tool-curve")}, {int(ToolId::ArtisticMedia), QStringLiteral("tool-artistic")},
+        {int(ToolId::Rectangle), QStringLiteral("tool-rectangle")}, {int(ToolId::ThreePointRectangle), QStringLiteral("tool-rectangle")},
+        {int(ToolId::Ellipse), QStringLiteral("tool-ellipse")}, {int(ToolId::ThreePointEllipse), QStringLiteral("tool-ellipse")},
+        {int(ToolId::Polygon), QStringLiteral("tool-polygon")}, {int(ToolId::Star), QStringLiteral("tool-polygon")},
+        {int(ToolId::ComplexStar), QStringLiteral("tool-polygon")}, {int(ToolId::GraphPaper), QStringLiteral("tool-polygon")},
+        {int(ToolId::Spiral), QStringLiteral("tool-polygon")}, {int(ToolId::PerfectBasic), QStringLiteral("tool-shapes")},
+        {int(ToolId::PerfectArrow), QStringLiteral("tool-shapes")}, {int(ToolId::PerfectFlowchart), QStringLiteral("tool-shapes")},
+        {int(ToolId::PerfectBanner), QStringLiteral("tool-shapes")}, {int(ToolId::PerfectCallout), QStringLiteral("tool-shapes")},
+        {int(ToolId::Text), QStringLiteral("tool-text")}, {int(ToolId::Table), QStringLiteral("tool-table")},
+        {int(ToolId::DimensionParallel), QStringLiteral("tool-dimension")}, {int(ToolId::DimensionHV), QStringLiteral("tool-dimension")},
+        {int(ToolId::DimensionAngle), QStringLiteral("tool-dimension")}, {int(ToolId::Connector), QStringLiteral("tool-connector")},
+        {int(ToolId::ConnectorAngle), QStringLiteral("tool-connector")}, {int(ToolId::ConnectorRound), QStringLiteral("tool-connector")},
+        {int(ToolId::Blend), QStringLiteral("tool-effects")}, {int(ToolId::Contour), QStringLiteral("tool-effects")},
+        {int(ToolId::Distort), QStringLiteral("tool-effects")}, {int(ToolId::DropShadow), QStringLiteral("tool-effects")},
+        {int(ToolId::BlockShadow), QStringLiteral("tool-effects")}, {int(ToolId::Envelope), QStringLiteral("tool-effects")},
+        {int(ToolId::Extrude), QStringLiteral("tool-effects")}, {int(ToolId::Transparency), QStringLiteral("tool-effects")},
+        {int(ToolId::Blur), QStringLiteral("tool-effects")}, {int(ToolId::Perspective), QStringLiteral("tool-effects")},
+        {int(ToolId::InteractiveFill), QStringLiteral("tool-fill")}, {int(ToolId::Mesh), QStringLiteral("tool-mesh")},
+        {int(ToolId::SmartFill), QStringLiteral("tool-smartfill")}, {int(ToolId::ColorPipette), QStringLiteral("tool-eyedropper")},
+        {int(ToolId::AttributePipette), QStringLiteral("tool-eyedropper")},
+    };
+    return m_canvas ? tools.value(int(m_canvas->toolId())) : QString();
+}
+
+void MainWindow::checkForUpdates(bool manual)
+{
+    auto* checker = findChild<UpdateChecker*>();
+    if (!checker)
+        checker = new UpdateChecker(this);
+    checker->check(manual);
 }
 
 void MainWindow::onSubWindowActivated(QMdiSubWindow* sub)

@@ -3,6 +3,7 @@
 #include "Node.h"
 #include "Page.h"
 
+#include <QHash>
 #include <QList>
 #include <QColor>
 #include <QLineF>
@@ -42,6 +43,11 @@ public:
 
     static constexpr double ThresholdPx = 8.0;
 
+    // Hilfslinie beim Ziehen (ROKA 28.11.): je nach «Ausrichten an» an Objekten (Ecken, Mitten, Knoten), an der
+    // Seite (Ränder, Mitte) und an parallelen Hilfslinien einrasten. Liefert die Verschiebung entlang der
+    // Normalen der Linie, damit sie eingerastet ist (nichts = nichts im Fangradius); ignoreGuide = die gezogene
+    static std::optional<double> snapGuide(const Canvas& canvas, const Guide& guide, int ignoreGuide = -1, QString* hint = nullptr);
+
 private:
     struct Target {
         QPointF point;
@@ -62,11 +68,23 @@ private:
 
     SnapResult snapToPoints(const QPointF& p) const;
     SnapResult snapToLines(const QPointF& p) const;
+    // Rasterverzeichnis für Knoten und Randstücke: beim Ziehen vieler Objekte über viele andere (Liedtexte,
+    // Noten) sonst Millionen Abstände je Mausbewegung
+    void buildIndex();
+    quint64 cellKey(int ix, int iy) const { return (quint64(quint32(ix)) << 32) | quint32(iy); }
 
     double m_threshold; // mm
     QSizeF m_grid;      // Gitterabstand in mm, leer = nicht am Gitter
     QList<Target> m_points;
     QList<QPolygonF> m_outlines;
+    struct Segment {
+        QPointF a, b;
+    };
+    double m_cell = 1.0;                     // Zellweite des Verzeichnisses, mm
+    QHash<quint64, QList<int>> m_pointCells; // Zelle -> Index in m_points
+    QList<Segment> m_segments;               // alle Randstücke
+    QHash<quint64, QList<int>> m_segmentCells;
+    QList<int> m_longSegments;               // über sehr viele Zellen: immer prüfen
     QList<Line> m_xLines; // senkrechte Linien x = value
     QList<Line> m_yLines; // waagrechte Linien y = value
     QList<double> m_baselineGrid; // Linien des Grundlinienrasters (auch in m_yLines)

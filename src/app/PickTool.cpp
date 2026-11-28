@@ -1,5 +1,6 @@
 #include "PickTool.h"
 
+#include "TableTool.h"
 #include "Canvas.h"
 #include "Editor.h"
 #include "GroupObject.h"
@@ -471,6 +472,9 @@ void PickTool::mouseMove(QMouseEvent* event, const QPointF& doc)
         const QPointF n = m_guideStart.normal();
         m_guideCurrent = m_guideStart;
         m_guideCurrent.anchor += n * QPointF::dotProduct(doc - m_pressDoc, n);
+        // an Objekten, Seite und anderen Hilfslinien einrasten (Ausrichten an)
+        if (const std::optional<double> snap = SnapEngine::snapGuide(m_canvas, m_guideCurrent, m_guide))
+            m_guideCurrent.anchor += n * *snap;
         m_canvas.setGuidePreview(m_guideCurrent);
         return;
     }
@@ -526,6 +530,18 @@ void PickTool::mouseDoubleClick(QMouseEvent* event, const QPointF& doc)
         emit m_canvas.objectEditRequested(code->id());
         return;
     }
+    // Tabelle: Doppelklick in eine Zelle schreibt hinein (wie in Word)
+    if (const auto* table = node_cast<TableObject>(editor().objectAt(doc, m_canvas.pixelsToDoc(3.0)));
+        table && !editor().isLocked(table->id())) {
+        const auto [r, c] = table->cellAt(table->transform().inverted().map(doc));
+        if (r >= 0) {
+            m_drag = Drag::None;
+            const NodeId id = table->id();
+            m_canvas.setTool(ToolId::Table);
+            m_canvas.tableTool().beginEditing(id, r, c);
+            return;
+        }
+    }
     const auto* text = node_cast<TextObject>(editor().objectAt(doc, m_canvas.pixelsToDoc(3.0)));
     if (!text || editor().isLocked(text->id()))
         return;
@@ -565,12 +581,19 @@ void PickTool::rightRelease(QMouseEvent* event, const QPointF& doc)
         QAction* a = menu.addAction(text);
         a->setData(int(action));
         a->setEnabled(!needsTarget || target != 0);
+        return a;
     };
     add(QObject::tr("Hierher &verschieben"), DropAction::Move, false);
     add(QObject::tr("Hierher &kopieren"), DropAction::Copy, false);
     menu.addSeparator();
     add(QObject::tr("&Füllung hierher kopieren"), DropAction::CopyFill, true);
     add(QObject::tr("K&ontur hierher kopieren"), DropAction::CopyOutline, true);
+    // Textbaustein gezogen: auch nur die Texteigenschaften (Schrift, Grösse, Absatz; ROKA 27.11.)
+    const QList<NodeId> dragged = ed.selection();
+    if (!dragged.isEmpty() && ed.document().findAs<TextObject>(dragged.first())) {
+        QAction* text = add(QObject::tr("&Texteigenschaften hierher kopieren"), DropAction::CopyText, true);
+        text->setEnabled(target != 0 && ed.document().findAs<TextObject>(target));
+    }
     add(QObject::tr("&Alle Eigenschaften hierher kopieren"), DropAction::CopyAll, true);
     menu.addSeparator();
     add(QObject::tr("&SuperClip innen"), DropAction::SuperClipInside, true);
@@ -597,6 +620,7 @@ void PickTool::rightDrop(DropAction action, NodeId target, const QTransform& mov
     case DropAction::CopyOutline: ed.copyPropertiesTo(sel.first(), target, pen); break;
     case DropAction::CopyAll: ed.copyPropertiesTo(sel.first(), target, pen | Editor::CopyFill | Editor::CopyText); break;
     case DropAction::SuperClipInside: ed.placeInsideFrame(target); break;
+    case DropAction::CopyText: ed.copyPropertiesTo(sel.first(), target, Editor::CopyText); break;
     }
 }
 
@@ -627,6 +651,22 @@ void PickTool::mouseRelease(QMouseEvent* event, const QPointF& doc)
             ed.transformSelectionStamped(m_stamps, m_preview, m_leaveCopy, m_leaveCopy ? QObject::tr("Kopieren") : dragLabel());
         else
             commitPreview();
+        if (m_clipDrop != ClipDrop::None && m_drag == Drag::Move) {
+            // Rahmen: oberstes nicht gewähltes Objekt unter der Maus
+            NodeId frame = 0;
+            const QList<const DrawObject*> objects = ed.pickableObjects();
+            for (auto it = objects.rbegin(); it != objects.rend(); ++it)
+                if (!ed.isSelected((*it)->id()) && (*it)->hitTest(doc, m_canvas.pixelsToDoc(4.0), true)) {
+                    frame = (*it)->id();
+                    break;
+                }
+            if (frame != 0) {
+                const std::size_t mark = ed.document().undoMark();
+                if (ed.placeInsideFrame(frame, m_clipDrop == ClipDrop::Replace) != InvalidNodeId)
+                    ed.document().mergeUndo(mark, m_clipDrop == ClipDrop::Replace ? QObject::tr("Inhalt ersetzen") : QObject::tr("In Rahmen platzieren"));
+            }
+        }
+        m_clipDrop = ClipDrop::None;
         break;
     case Drag::Marquee: {
         // Nur vollständig umschlossene Objekte
@@ -883,6 +923,12 @@ void PickTool::updateHoverCursor(const QPointF& screen, const QPointF& doc)
 bool PickTool::keyPress(QKeyEvent* event)
 {
     Editor& ed = editor();
+    if ((event->key() == Qt::Key_W || event->key() == Qt::Key_R) && m_drag == Drag::Move && !event->isAutoRepeat()) {
+        // SuperClip beim Ziehen: W fügt hinzu, R ersetzt den Inhalt des Rahmens unter der Maus
+        m_clipDrop = event->key() == Qt::Key_W ? ClipDrop::Add : ClipDrop::Replace;
+        m_canvas.update();
+        return true;
+    }
     if (event->key() == Qt::Key_Space && transforming()) {
         // Leertaste während des Ziehens: Kopie in der aktuellen Lage stempeln und weiterziehen
         if (!event->isAutoRepeat() && !m_preview.isIdentity())
@@ -912,7 +958,7 @@ bool PickTool::keyPress(QKeyEvent* event)
 
 bool PickTool::claimsKey(const QKeyEvent* event) const
 {
-    return event->key() == Qt::Key_Space && transforming();
+    return ((event->key() == Qt::Key_Space && transforming()) || ((event->key() == Qt::Key_W || event->key() == Qt::Key_R) && m_drag == Drag::Move));
 }
 
 bool PickTool::nudge(const QPointF& delta)
@@ -966,6 +1012,10 @@ void PickTool::paintOverlay(QPainter& p)
     const Editor& ed = editor();
     const QTransform view = m_canvas.viewTransform();
     p.save();
+    // Eine Tabelle gewählt: Spalten- und Zeilenköpfe wie in Office
+    if (ed.selection().size() == 1 && m_drag == Drag::None)
+        if (const auto* table = ed.document().findAs<TableObject>(ed.selection().first()))
+            TableTool::paintHeaders(p, m_canvas, *table, nullptr);
 
     // Grundlinienraster ziehen: Masse neben der Maus
     if (m_drag == Drag::Baseline && m_baselineMoved) {

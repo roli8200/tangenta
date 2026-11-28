@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Fill and Outline</title><style>
+body { font-size: 10pt; color: #1d1d1d; }
+h1 { font-size: 18pt; color: #1f2d3a; margin-top: 4px; margin-bottom: 10px; }
+h2 { font-size: 13pt; color: #1f2d3a; margin-top: 18px; margin-bottom: 6px; }
+h3 { font-size: 11pt; color: #1f2d3a; margin-top: 12px; margin-bottom: 4px; }
+p, li { line-height: 135%; }
+code { font-family: Consolas, 'DejaVu Sans Mono', monospace; background-color: #f2f3f5; }
+pre { font-family: Consolas, 'DejaVu Sans Mono', monospace; background-color: #f2f3f5; padding: 6px; }
+table { border-collapse: collapse; margin-top: 4px; margin-bottom: 8px; }
+th { background-color: #e4ecf6; text-align: left; padding: 3px 8px; }
+td { padding: 3px 8px; }
+blockquote { background-color: #fff6e5; margin: 6px 0px; padding: 4px 10px; }
+a { color: #1f5fae; }
+</style></head>
+<body>
+<h1 id="fill-and-outline"><a name="fill-and-outline"></a>Fill and Outline</h1>
+<p>Every object has a fill (the area) and an outline (the border line). This chapter shows how to choose colors, create fountain fills, patterns, and mesh fills, and set outlines with width, line style, corners, and arrowheads.</p>
+<h2 id="overview"><a name="overview"></a>Overview</h2>
+<p>You can reach fill and outline in several ways:</p>
+<ul>
+<li><strong>Color palette</strong> on the right edge of the window: left-click fills, right-click colors the outline.</li>
+<li><strong>Arrange &gt; Fill</strong> and <strong>Arrange &gt; Outline</strong> with all fill types and outline commands. The same commands are in the <strong>Fill</strong> and <strong>Outline</strong> flyouts of the toolbox.</li>
+<li><strong>Property bar</strong>: outline width, line style, and arrowheads of the selected object.</li>
+<li><strong>Object Properties docker</strong> (<code>Alt+Enter</code>): fill, outline, transparency, and merge mode at a glance.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Shortcut</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Uniform Fill …</td>
+<td><code>Shift+F11</code></td>
+</tr>
+<tr>
+<td>Fountain Fill …</td>
+<td><code>F11</code></td>
+</tr>
+<tr>
+<td>Outline Pen …</td>
+<td><code>F12</code></td>
+</tr>
+<tr>
+<td>Outline Color …</td>
+<td><code>Shift+F12</code></td>
+</tr>
+<tr>
+<td>Interactive Fill (tool)</td>
+<td><code>G</code></td>
+</tr>
+<tr>
+<td>Mesh Fill (tool)</td>
+<td><code>M</code></td>
+</tr>
+<tr>
+<td>Object Properties</td>
+<td><code>Alt+Enter</code></td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>Tip:</strong> If nothing is selected when you choose a color, it becomes the default for the objects you draw afterwards.</p>
+</blockquote>
+<h2 id="color-palette"><a name="color-palette"></a>Color palette</h2>
+<p>The color palette shows the standard colors as color swatches. The <strong>None</strong> swatch (crossed out) removes the fill or outline.</p>
+<ul>
+<li><strong>Left-click</strong> a color swatch: fill of the selected objects.</li>
+<li><strong>Right-click</strong> a color swatch: outline color of the selected objects.</li>
+<li><strong>Drag a color</strong>: If you drag a color swatch with the left mouse button onto an object, that object gets the color as its fill – even if it is not selected. With the <strong>Interactive Fill</strong> tool, a dragged color colors a fountain fill node or adds a new node on the gradient line.</li>
+<li>The button at the top of the palette (<strong>Expand color palette</strong>) shows all colors in columns side by side.</li>
+<li>If not all colors fit in the bar, scroll with the arrows or the mouse wheel.</li>
+<li>When you move the mouse over a color swatch, the tooltip shows the name, RGB values, and hex value of the color.</li>
+</ul>
+<p>You add your own colors with the <strong>Color Eyedropper</strong> (see "Picking up colors with the eyedropper" below).</p>
+<h2 id="dlg-color"><a name="dlg-color"></a>Choosing a color</h2>
+<p>The color dialog appears wherever you set a single color: with <strong>Arrange &gt; Fill &gt; Uniform Fill …</strong> (<code>Shift+F11</code>), <strong>Arrange &gt; Outline &gt; Outline Color …</strong> (<code>Shift+F12</code>), and with every color field in other dialogs.</p>
+<p>The dialog has two tabs:</p>
+<ul>
+<li><strong>Models</strong>: Under <strong>Model:</strong>, choose between RGB and HSB. In the large field, you set saturation and brightness; in the vertical strip next to it, the hue.</li>
+<li><strong>Palettes</strong>: the <strong>Default RGB Palette</strong> as a grid. With the <strong>Tint:</strong> slider, you lighten the chosen color (100 = full color).</li>
+</ul>
+<p>On the right side of the dialog:</p>
+<ul>
+<li><strong>Eyedropper</strong> (icon at the top left): Click it and then anywhere on the screen to pick up a color – even outside TANGENTA.</li>
+<li><strong>Preview</strong>: the previous color at the top, the new color at the bottom.</li>
+<li><strong>Hex</strong>: the color value as a hex number, for example <code>1F5FAE</code>. You can type it directly.</li>
+<li>Three number fields with the values of the chosen model (R, G, B or H, S, B).</li>
+<li><strong>Name:</strong> Choose a named color from the standard palette.</li>
+</ul>
+<p>Confirm with <strong>OK</strong>.</p>
+<h2 id="uniform-fill"><a name="uniform-fill"></a>Uniform fill</h2>
+<p>A uniform fill is a single color.</p>
+<ol>
+<li>Select the object.</li>
+<li>Click a color in the palette – or choose <strong>Arrange &gt; Fill &gt; Uniform Fill …</strong> (<code>Shift+F11</code>) and set the color in the <a href="#dlg-color">color dialog</a>.</li>
+</ol>
+<p><strong>Arrange &gt; Fill &gt; No Fill</strong> makes the inside of the object transparent; only the outline remains visible.</p>
+<h2 id="dlg-gradient"><a name="dlg-gradient"></a>Fountain fill</h2>
+<p>A fountain fill changes from one color to another, through any number of intermediate colors. Open the dialog with <strong>Arrange &gt; Fill &gt; Fountain Fill …</strong> (<code>F11</code>). If the object does not have a fountain fill yet, the dialog starts with a linear fill from the previous fill color to white.</p>
+<p>Settings in the <strong>Fountain Fill</strong> dialog:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Type:</strong></td>
+<td><strong>Linear</strong> (straight), <strong>Radial</strong> (circular from the center), or <strong>Conical</strong> (around the center point)</td>
+</tr>
+<tr>
+<td><strong>Center Offset</strong> – <strong>Horizontal:</strong> / <strong>Vertical:</strong></td>
+<td>moves the center of radial and conical fills, in percent of the object size</td>
+</tr>
+<tr>
+<td><strong>Angle:</strong></td>
+<td>direction of the fill in degrees</td>
+</tr>
+<tr>
+<td><strong>Edge pad:</strong></td>
+<td>portion at the start and end that shows the end color unchanged (0 to 49 %)</td>
+</tr>
+</tbody>
+</table>
+<p>Under <strong>Color Blend</strong>, choose:</p>
+<ul>
+<li><strong>Two Color</strong>: <strong>From:</strong> and <strong>To:</strong> set the start and end color; the <strong>Midpoint:</strong> slider moves the point where both colors are mixed half and half.</li>
+<li><strong>Custom</strong>: On the color bar, you add as many color stops as you like. A click selects a color stop, dragging moves it, a double-click adds a new one, <code>Del</code> deletes the selected one. For the selected stop, set <strong>Position:</strong> (in %) and <strong>Color:</strong>.</li>
+</ul>
+<p>The preview shows the fill in the proportions of the object.</p>
+<p><img alt="Fountain Fill dialog with a custom fill made of three color stops" src="../img/en/dlg-gradient.png" width="720" /></p>
+<h3 id="editing-the-fill-directly-in-the-object"><a name="editing-the-fill-directly-in-the-object"></a>Editing the fill directly in the object</h3>
+<p>With the <strong>Interactive Fill</strong> tool (<code>G</code>), you create fountain fills directly on the drawing area; see also <a href="03-werkzeuge.html#tool-fill">Tools</a>.</p>
+<ol>
+<li>Select the object and press <code>G</code>.</li>
+<li>Drag across the object: a linear fill from the previous fill color to white is created along the dragged line.</li>
+<li>Drag the end points to change direction and length.</li>
+</ol>
+<p>More actions:</p>
+<ul>
+<li><strong>Click a node</strong>: a small window appears next to the node with the color, eyedropper, transparency of the node, and – for intermediate nodes – its position.</li>
+<li><strong>Double-click the gradient line</strong>: adds a node there with the color at that point.</li>
+<li><strong>Right-click an intermediate node</strong> or press <code>Del</code>: removes it.</li>
+<li><strong>Click a palette color</strong> while a node is selected: colors the node.</li>
+<li><strong>Drag a palette color onto a node or the line</strong>: colors the node or adds a new node in this color.</li>
+<li>With two colors, move the midpoint with the slider in the middle of the line.</li>
+</ul>
+<p>In the property bar, you set <strong>Fill type</strong> (No Fill, Uniform, Linear, Radial, Conical), <strong>Start color</strong>, <strong>End color</strong>, <strong>Gradient angle</strong>, and <strong>Edge pad</strong>. <strong>Fountain Fill …</strong> opens the dialog.</p>
+<p><a href="https://www.youtube.com/watch?v=kMmbYMK-XjA">Video: Letter T as a folded ribbon – Smart Fill and fountain fill</a>
+<a href="https://www.youtube.com/watch?v=WIikt-8EeLI">Video: Infographic with folded paper ribbons – fountain fills, highlight, and hue</a>
+<a href="https://www.youtube.com/watch?v=WoF8l2iVe-w">Video: Logo design: lotus drop with the Bézier tool and fountain fills</a></p>
+<h2 id="dlg-pattern"><a name="dlg-pattern"></a>Pattern and texture fill</h2>
+<p><strong>Arrange &gt; Fill &gt; Pattern Fill …</strong> and <strong>Arrange &gt; Fill &gt; Texture Fill …</strong> open the <strong>Pattern and Texture Fill</strong> dialog. At the top, choose the type:</p>
+<ul>
+<li><strong>Two-Color</strong>: a pattern from the list in two colors. <strong>Foreground:</strong> and <strong>Background:</strong> set the colors.</li>
+<li><strong>Bitmap</strong>: an image is tiled. With <strong>Load Image …</strong>, choose your own image file (PNG, JPEG, BMP, GIF, TIFF).</li>
+<li><strong>Texture</strong>: a generated structure from the list in two colors (<strong>Color 1:</strong>, <strong>Color 2:</strong>). <strong>Randomize</strong> creates a new variant of the same texture.</li>
+</ul>
+<p><strong>Tile:</strong> sets the size of a pattern tile in millimeters. The preview on the right shows the result.</p>
+<h2 id="mesh-fill"><a name="mesh-fill"></a>Mesh fill</h2>
+<p>A mesh fill places a grid of nodes over the object; each node has its own color, and the colors blend smoothly in between. This creates color transitions in several directions, for example for highlights or fabric.</p>
+<ol>
+<li>Choose the <strong>Mesh Fill</strong> tool (<code>M</code>); see also <a href="03-werkzeuge.html#tool-mesh">Tools</a>.</li>
+<li>Click inside the object. The mesh is created with the previous fill color.</li>
+<li>Click a node and then a color in the palette.</li>
+</ol>
+<p>More actions:</p>
+<ul>
+<li><strong>Drag nodes</strong>: moves the selected nodes.</li>
+<li><code>Shift</code>+click: add nodes to or remove them from the selection.</li>
+<li>Drag inside the object next to the nodes: selection marquee over several nodes.</li>
+<li>In the property bar, set the <strong>Number of mesh columns</strong> and the <strong>Number of mesh rows</strong>. <strong>Clear Mesh</strong> turns it back into a uniform fill.</li>
+</ul>
+<p>The default for new meshes is under <strong>Tools &gt; Options … &gt; Workspace &gt; Toolbox &gt; Mesh Fill</strong>.</p>
+<h2 id="outline"><a name="outline"></a>Outline</h2>
+<p>The outline is the line that borders an object or that forms an open line.</p>
+<p>The quick way:</p>
+<ul>
+<li><strong>Right-click</strong> a palette color: outline color.</li>
+<li><strong>Arrange &gt; Outline</strong>: <strong>Hairline</strong>, <strong>0.25 mm</strong>, <strong>0.5 mm</strong>, <strong>1 mm</strong>, <strong>2 mm</strong> set the width directly; <strong>No Outline</strong> removes it.</li>
+<li><strong>Property bar</strong>: the <strong>Outline Width</strong> field and the <strong>Line Style</strong> list. For lines with open ends, <strong>Arrowhead at start</strong> and <strong>Arrowhead at end</strong> are added.</li>
+</ul>
+<p>If you want to keep editing the outline as a separate, fillable object, choose <strong>Arrange &gt; Convert Outline to Object</strong> (<code>Ctrl+Shift+Q</code>).</p>
+<h3 id="dlg-outline-pen"><a name="dlg-outline-pen"></a>Outline Pen</h3>
+<p>You find all outline settings in the <strong>Outline Pen</strong> dialog: <strong>Arrange &gt; Outline &gt; Outline Pen …</strong> (<code>F12</code>).</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Color:</strong></td>
+<td>outline color; <strong>No Outline</strong> removes the outline</td>
+</tr>
+<tr>
+<td><strong>Width:</strong></td>
+<td>line width in mm</td>
+</tr>
+<tr>
+<td><strong>Style:</strong></td>
+<td>solid or dashed/dotted</td>
+</tr>
+<tr>
+<td><strong>Corners</strong></td>
+<td><strong>Miter</strong>, <strong>Round</strong>, or <strong>Bevel</strong></td>
+</tr>
+<tr>
+<td><strong>Line Caps</strong></td>
+<td><strong>Flat</strong>, <strong>Round</strong>, or <strong>Square</strong></td>
+</tr>
+<tr>
+<td><strong>Outline Position</strong></td>
+<td><strong>Centered</strong> on the path, completely <strong>Inside</strong>, or completely <strong>Outside</strong></td>
+</tr>
+<tr>
+<td><strong>Arrowheads</strong> – <strong>Start:</strong> / <strong>End:</strong></td>
+<td>arrowhead at the line ends, for example Open Arrow, Triangle, Barbed, Circle, Square, Diamond, Bar, Double Arrow, Dot</td>
+</tr>
+<tr>
+<td><strong>Behind Fill</strong></td>
+<td>the outline lies behind the fill; of wide outlines, only the outer half remains visible</td>
+</tr>
+<tr>
+<td><strong>Scale with Object</strong></td>
+<td>the outline width grows and shrinks when you scale the object</td>
+</tr>
+<tr>
+<td><strong>Calligraphy</strong> – <strong>Stretch:</strong> / <strong>Angle:</strong></td>
+<td>shapes the nib into an ellipse: below 100 %, the nib becomes flatter, and the angle rotates it. This makes the line thicker or thinner depending on its direction. <strong>Default</strong> resets to 100 % and 0°</td>
+</tr>
+<tr>
+<td><strong>Variable width</strong></td>
+<td>the width changes along the line: presets such as <strong>Tapered at both ends</strong>, <strong>Tapered at the end</strong>, <strong>Bulging</strong>, <strong>Pinched</strong> or <strong>Brush stroke</strong>. In the profile below, drag the points (width as a multiple of the outline width); double-click adds a point, right-click removes it</td>
+</tr>
+</tbody>
+</table>
+<p>The <strong>Preview:</strong> on the right shows an area and an open line with the current settings.</p>
+<p><img alt="Outline Pen dialog with arrowheads and calligraphy nib" src="../img/en/dlg-outline-pen.png" width="568" /></p>
+<p><a href="https://www.youtube.com/watch?v=mULVFW4GiXg">Video: Bending text into shape: envelope from object, gold gradient, and double outline</a></p>
+<h2 id="docker-properties"><a name="docker-properties"></a>Object Properties</h2>
+<p>The <strong>Object Properties</strong> docker shows the most important properties of the selection and lets you change them directly. Open it with <strong>Edit &gt; Object Properties</strong> (<code>Alt+Enter</code>) or <strong>Window &gt; Dockers &gt; Object Properties</strong>.</p>
+<p>The top shows what is selected (one object with its type, or the number of objects). Below that:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Name:</strong></td>
+<td>custom name of the object; it appears in the Object Manager and in the status bar (only for a single object)</td>
+</tr>
+<tr>
+<td><strong>Fill:</strong></td>
+<td>shows the fill type or color; a click opens the color dialog for a uniform fill</td>
+</tr>
+<tr>
+<td><strong>Outline:</strong></td>
+<td>shows the outline color; a click opens the color dialog</td>
+</tr>
+<tr>
+<td><strong>Outline width:</strong></td>
+<td>width in mm</td>
+</tr>
+<tr>
+<td><strong>Line style:</strong></td>
+<td><strong>Solid</strong> or one of the dash styles</td>
+</tr>
+<tr>
+<td><strong>Transparency:</strong></td>
+<td>uniform transparency in percent</td>
+</tr>
+<tr>
+<td><strong>Merge mode:</strong></td>
+<td>how the object is combined with what lies beneath it; see <a href="07-effekte.html">Effects</a></td>
+</tr>
+<tr>
+<td><strong>Blur:</strong></td>
+<td>Gaussian blur in mm</td>
+</tr>
+<tr>
+<td><strong>Locked</strong></td>
+<td>locks the object against selection and changes</td>
+</tr>
+</tbody>
+</table>
+<h2 id="picking-up-colors-with-the-eyedropper"><a name="picking-up-colors-with-the-eyedropper"></a>Picking up colors with the eyedropper</h2>
+<p>The eyedroppers share a flyout in the toolbox; see also <a href="03-werkzeuge.html#tool-eyedropper">Tools</a>.</p>
+<h3 id="color-eyedropper"><a name="color-eyedropper"></a>Color Eyedropper</h3>
+<ol>
+<li>Choose the <strong>Color Eyedropper</strong>.</li>
+<li>Click a point in the drawing. The color is picked up and shown as a color swatch next to the mouse pointer; the pointer becomes a paint bucket.</li>
+<li>Click inside an object to fill it with the color. A click on the edge of the object (or with the <code>Shift</code> key held down) sets the outline color instead.</li>
+</ol>
+<ul>
+<li><code>Ctrl</code>+click picks up a new color, <code>Esc</code> discards the picked-up color.</li>
+<li><strong>Pick from Desktop</strong> in the property bar: pick up a color anywhere on the screen, even in another program.</li>
+<li><strong>Add to Palette</strong>: the picked-up color appears as a custom color in the color palette.</li>
+</ul>
+<h3 id="attributes-eyedropper"><a name="attributes-eyedropper"></a>Attributes Eyedropper</h3>
+<p>The <strong>Attributes Eyedropper</strong> transfers entire properties from one object to others.</p>
+<ol>
+<li>In the property bar, choose what is transferred: <strong>Properties (fill, outline, text)</strong>, <strong>Transformations (size, rotation)</strong>, and/or <strong>Effects (transparency, blur)</strong>.</li>
+<li>Click the source object.</li>
+<li>Click the objects that should receive the properties, one after the other.</li>
+</ol>
+<p><code>Ctrl</code>+click picks up a new source object, <code>Esc</code> finishes.</p>
+<h3 id="copying-properties"><a name="copying-properties"></a>Copying properties</h3>
+<p><strong>Edit &gt; Copy Properties From …</strong> transfers properties specifically to the selected objects: check <strong>Outline pen (width, line style, arrows)</strong>, <strong>Outline color</strong>, <strong>Fill</strong>, and/or <strong>Text properties</strong>, and then click the object the properties come from.</p>
+</body></html>

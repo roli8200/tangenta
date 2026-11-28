@@ -129,13 +129,16 @@ QList<Definition> makeDefinitions()
          {{QT_TRANSLATE_NOOP("vek::MainWindow", "Stufen:"), 2, 32, 6}}, {}, [](const QImage& i, V v, C) { return filters::posterize(i, v[0]); }});
     add({QStringLiteral("art.charcoal"), QStringLiteral("art"), QT_TRANSLATE_NOOP("vek::MainWindow", "Kohle"), QT_TRANSLATE_NOOP("vek::MainWindow", "Kohle"), Dialog::Sliders,
          {{QT_TRANSLATE_NOOP("vek::MainWindow", "Grösse:"), 1, 20, 3, true}, {QT_TRANSLATE_NOOP("vek::MainWindow", "Kante:"), 0, 100, 50}}, {},
-         [](const QImage& i, V v, C) { return filters::charcoal(i, v[0], v[1]); }});
+         [](const QImage& i, V v, C) { return filters::charcoalDrawing(i, v[0], v[1]); }});
     add({QStringLiteral("art.impressionism"), QStringLiteral("art"), QT_TRANSLATE_NOOP("vek::MainWindow", "Impressionismus"), QT_TRANSLATE_NOOP("vek::MainWindow", "Impressionismus"), Dialog::Sliders,
-         {{QT_TRANSLATE_NOOP("vek::MainWindow", "Strichgrösse (Pixel):"), 3, 100, 16, true}, {QT_TRANSLATE_NOOP("vek::MainWindow", "Färbung:"), 0, 100, 30}, {QT_TRANSLATE_NOOP("vek::MainWindow", "Helligkeit:"), -100, 100, 0}}, {},
-         [](const QImage& i, V v, C) { return filters::impressionism(i, v[0], v[1], v[2]); }});
+         {{QT_TRANSLATE_NOOP("vek::MainWindow", "Strichgrösse (Pixel):"), 3, 100, 16, true}, {QT_TRANSLATE_NOOP("vek::MainWindow", "Färbung:"), 0, 100, 30}, {QT_TRANSLATE_NOOP("vek::MainWindow", "Helligkeit:"), -100, 100, 0},
+          {QT_TRANSLATE_NOOP("vek::MainWindow", "Auflösung (detailliert – locker):"), 0, 100, 40}}, {},
+         // ältere Dateien haben nur drei Werte: Auflösung dann wie vorgegeben
+         [](const QImage& i, V v, C) { return filters::impressionismStrokes(i, v[0], v[1], v[2], v.value(3, 40)); }});
     add({QStringLiteral("art.watercolor"), QStringLiteral("art"), QT_TRANSLATE_NOOP("vek::MainWindow", "Wasserfarben"), QT_TRANSLATE_NOOP("vek::MainWindow", "Wasserfarben"), Dialog::Sliders,
-         {{QT_TRANSLATE_NOOP("vek::MainWindow", "Pinselgrösse:"), 1, 50, 5, true}, {QT_TRANSLATE_NOOP("vek::MainWindow", "Körnung:"), 0, 100, 50}, {QT_TRANSLATE_NOOP("vek::MainWindow", "Wassermenge:"), 0, 100, 50}, {QT_TRANSLATE_NOOP("vek::MainWindow", "Helligkeit:"), -100, 100, 0}},
-         {}, [](const QImage& i, V v, C) { return filters::watercolor(i, v[0], v[1], v[2], v[3]); }});
+         {{QT_TRANSLATE_NOOP("vek::MainWindow", "Pinselgrösse:"), 1, 50, 5, true}, {QT_TRANSLATE_NOOP("vek::MainWindow", "Körnung:"), 0, 100, 50}, {QT_TRANSLATE_NOOP("vek::MainWindow", "Wassermenge:"), 0, 100, 50}, {QT_TRANSLATE_NOOP("vek::MainWindow", "Helligkeit:"), -100, 100, 0},
+          {QT_TRANSLATE_NOOP("vek::MainWindow", "Auflösung (detailliert – locker):"), 0, 100, 40}},
+         {}, [](const QImage& i, V v, C) { return filters::watercolorStrokes(i, v[0], v[1], v[2], v[3], v.value(4, 40)); }});
     add({QStringLiteral("art.scraperboard"), QStringLiteral("art"), QT_TRANSLATE_NOOP("vek::MainWindow", "Papierschnitzel"), QT_TRANSLATE_NOOP("vek::MainWindow", "Papierschnitzel"), Dialog::Sliders,
          {{QT_TRANSLATE_NOOP("vek::MainWindow", "Dichte:"), 1, 100, 50}, {QT_TRANSLATE_NOOP("vek::MainWindow", "Strichbreite:"), 1, 100, 50}, {QT_TRANSLATE_NOOP("vek::MainWindow", "Farbig (1/0):"), 0, 1, 0}}, {},
          [](const QImage& i, V v, C) { return filters::scraperboard(i, v[0], v[1], v[2] == 1); }});
@@ -192,12 +195,12 @@ QList<Definition> makeDefinitions()
     // Künstlerische Striche (Fortsetzung)
     add({QStringLiteral("art.sketch"), QStringLiteral("art"), QT_TRANSLATE_NOOP("vek::MainWindow", "Skizzenblock"), QT_TRANSLATE_NOOP("vek::MainWindow", "Skizzenblock"), Dialog::Sliders,
          {{QT_TRANSLATE_NOOP("vek::MainWindow", "Strichbreite (Pixel):"), 1, 20, 3, true}}, {},
-         [](const QImage& i, V v, C) { return filters::pencil(i, v[0]); }, 2.0});
+         [](const QImage& i, V v, C) { return filters::pencilSketch(i, v[0]); }, 2.0});
     add({QStringLiteral("art.oilpaint"), QStringLiteral("art"), QT_TRANSLATE_NOOP("vek::MainWindow", "Ölfarbe"), QT_TRANSLATE_NOOP("vek::MainWindow", "Ölfarbe"), Dialog::Sliders,
          {{QT_TRANSLATE_NOOP("vek::MainWindow", "Pinselgrösse:"), 1, 8, 3}, {QT_TRANSLATE_NOOP("vek::MainWindow", "Farbstufen:"), 2, 64, 20}}, {},
          [](const QImage& i, V v, C) { return filters::oilPaint(i, v[0], v[1]); }, 4.0});
     // Unschärfe (Fortsetzung)
-    add({QStringLiteral("blur.gaussian"), QStringLiteral("blur"), QT_TRANSLATE_NOOP("vek::MainWindow", "Gaußsche Unschärfe"), QT_TRANSLATE_NOOP("vek::MainWindow", "Gaußsche Unschärfe"), Dialog::Sliders,
+    add({QStringLiteral("blur.gaussian"), QStringLiteral("blur"), QT_TRANSLATE_NOOP("vek::MainWindow", "Gausssche Unschärfe"), QT_TRANSLATE_NOOP("vek::MainWindow", "Gausssche Unschärfe"), Dialog::Sliders,
          {{QT_TRANSLATE_NOOP("vek::MainWindow", "Radius (Pixel):"), 1, 200, 10, true}}, {},
          [](const QImage& i, V v, C) { return filters::gaussian(i, v[0]); }, 40.0});
     // Gauss mit Sigma = Radius/2 reicht etwa 3 Sigma weit; sonst wird der Rand hart abgeschnitten

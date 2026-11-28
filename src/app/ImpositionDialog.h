@@ -28,6 +28,8 @@ public:
     explicit ImpositionPreview(Canvas& canvas, QWidget* parent = nullptr);
     void setResult(const impose::Result& result, const QList<int>& pages);
     void setSheet(int sheet, bool back);
+    int sheet() const { return m_sheet; }
+    bool back() const { return m_back; }
     QSize sizeHint() const override { return {520, 520}; }
 
 protected:
@@ -58,10 +60,18 @@ public:
     ImpositionPreview* preview() const { return m_preview; }
     QComboBox* layoutBox() const { return m_layout; }
     QComboBox* paperBox() const { return m_paper; }
+    QComboBox* scaleBox() const { return m_scaleMode; }
+    QPushButton* shrinkButton() const { return m_shrink; }
+    QPushButton* nextSideButton() const { return m_next; }
+    QPushButton* previousSideButton() const { return m_prev; }
 
     void update();
 
+protected:
+    bool eventFilter(QObject* watched, QEvent* event) override;
+
 private:
+    void layoutPreview();
     void print();
     void savePdf();
     void loadSettings();
@@ -75,6 +85,9 @@ private:
     QDoubleSpinBox* m_paperH = nullptr;
     QSpinBox* m_from = nullptr;
     QSpinBox* m_to = nullptr;
+    QComboBox* m_scaleMode = nullptr;
+    QSpinBox* m_scalePercent = nullptr;
+    QPushButton* m_shrink = nullptr;
     QComboBox* m_flip = nullptr;
     QSpinBox* m_columns = nullptr;
     QSpinBox* m_rows = nullptr;
@@ -89,13 +102,15 @@ private:
     QLabel* m_sheetLabel = nullptr;
     QPushButton* m_prev = nullptr;
     QPushButton* m_next = nullptr;
-    QComboBox* m_side = nullptr;
     QPushButton* m_printButton = nullptr;
     QPushButton* m_pdfButton = nullptr;
     ImpositionPreview* m_preview = nullptr;
+    QWidget* m_previewArea = nullptr; // Vorschau und Blätterer, gemeinsam mittig
+    QWidget* m_pager = nullptr;
     impose::Result m_result;
     QList<int> m_pages;
-    int m_sheet = 0;
+    int m_sideIndex = 0; // Blätterer: Bogenseiten der Reihe nach (Bogen 1 vorn, Bogen 1 hinten, …)
+    int m_sideCount = 0;
     bool m_loading = false;
 };
 

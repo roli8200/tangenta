@@ -1,0 +1,13 @@
+{
+ "id": "ambientcg:Plastic010",
+ "names": {
+  "de": "Kunststoff weiss",
+  "en": "White plastic"
+ },
+ "category": "plastic",
+ "source": "ambientCG",
+ "license": "CC0",
+ "url": "https://ambientcg.com/a/Plastic010",
+ "size_mm": 300,
+ "kind": "material"
+}

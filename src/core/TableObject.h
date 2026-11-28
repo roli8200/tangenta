@@ -2,12 +2,21 @@
 
 #include "DrawObject.h"
 #include "TextObject.h"
+#include "SpreadsheetImport.h"
+#include "TableFormula.h"
 
+#include <QHash>
+#include <QPainterPath>
+#include <array>
 #include <QList>
+#include <QRect>
 #include <QSizeF>
 #include <QString>
 
+#include <functional>
+#include <memory>
 #include <optional>
+#include <vector>
 
 namespace vek {
 
@@ -21,6 +30,20 @@ public:
     struct Cell {
         QString text;
         std::optional<Color> fill;
+        std::optional<Color> textColor; // leer = Füllfarbe der Schrift wie die übrige Tabelle
+        bool bold = false;
+        int align = 0;  // 0 automatisch (Zahlen und Zeiten rechts, Text links), 1 links, 2 mittig, 3 rechts
+        int valign = 0; // 0 oben, 1 Mitte, 2 unten
+        int rotate = 0; // 0 waagrecht, 90 senkrecht (von unten nach oben lesen, wie «Code» in Excel)
+        QString numberFormat; // Zahlenformat (TableFormula.h formatValue), leer = Standard
+        // Ergebnis der Formel, wie Excel/Calc es gespeichert hat (Rückfall für Funktionen, die TANGENTA nicht kennt)
+        QString cached;
+        bool hasCached = false;
+        double sizePt = 0;  // eigene Schriftgrösse, 0 = Schrift der Tabelle
+        bool wrap = true;   // umbrechen; sonst (Excel) einzeilig, Text ragt in leere Nachbarzellen
+        // Rahmen je Seite (oben, rechts, unten, links): 0 Gitter wie die Tabelle, 1 keine Linie, 2 dünn, 3 mittel, 4 kräftig,
+        // 5 Haarlinie; dazu auf Wunsch eine Farbe (borderCode/borderColor, aus Excel)
+        std::array<int, 4> borders{0, 0, 0, 0};
         int rowSpan = 1;
         int colSpan = 1;
         friend bool operator==(const Cell&, const Cell&) = default;
@@ -67,13 +90,103 @@ public:
 
     Cell cell(int row, int column) const;
     void setCellText(int row, int column, const QString& text);
+    // Angezeigter Text: Formeln («=SUMME(A1:A3)») ausgewertet, sonst der Zelltext (TableFormula.h)
+    QString displayText(int row, int column) const;
+    // Während der Bearbeitung zeigt diese Zelle ihre Formel statt des Ergebnisses (-1 = keine); nicht gespeichert
+    void setRawCell(int row, int column);
     void setCellFill(int row, int column, std::optional<Color> fill);
+    void setCellTextColor(int row, int column, std::optional<Color> color);
+    // Fett und Ausrichtung einer Zelle
+    void setCellFormat(int row, int column, bool bold, int align, int valign);
+    void setCellRotation(int row, int column, int degrees);
+    void setCellNumberFormat(int row, int column, const QString& format);
+    // Wert der Zelle ist eine Zahl (Zahl, Zeit, Datum, auch aus einer Formel): automatisch rechtsbündig
+    bool isNumericCell(int row, int column) const;
+    // Rahmen einer Seite (0 oben, 1 rechts, 2 unten, 3 links); code wie Cell::borders
+    void setCellBorder(int row, int column, int side, int code);
+    // Linien der Tabelle: je Linienstärke (Code wie Cell::borders, 0 = Gitter mit der Kontur des Objekts)
+    // die Strecken, lokal. Zwischen zwei Zellen gilt die kräftigere Angabe.
+    QHash<int, QPainterPath> borderPaths() const;
+    // Linienstärke eines Codes in mm (0: Kontur des Objekts)
+    static double borderWidth(int code);
+    static int borderStyle(int code) { return code & 0xF; }
+    static std::optional<Color> borderColor(int code);
+    static int borderCode(int style, const std::optional<Color>& color);
+    // Stärke zum Vergleich zweier Nachbarn (die kräftigere Linie gewinnt): keine < Haar < dünn < mittel < kräftig
+    static int borderRank(int code);
+    // Spaltenbreite/Zeilenhöhe von Hand (wie in Excel): die Tabelle wird breiter bzw. höher
+    void setColumnWidth(int column, double width);
+    void setRowHeight(int row, double height);
+    // Ausschnitt: nur count Zeilen ab first zeigen (count 0 = alle); die ersten headerRows Zeilen bleiben stehen
+    // (wie «Fenster fixieren» in Excel); ebenso für Spalten
+    int viewFirst() const { return m_viewFirst; }
+    int viewCount() const { return m_viewCount; }
+    int headerRows() const { return m_headRows; }
+    bool viewHeader() const { return m_headRows > 0; }
+    void setViewport(int first, int count, bool header); // header: Kopfzeilen behalten (mind. eine) bzw. keine
+    void setRowView(int first, int count, int headerRows);
+    bool rowVisible(int row) const;
+    int viewFirstColumn() const { return m_viewFirstCol; }
+    int viewColumnCount() const { return m_viewColCount; }
+    int headerColumns() const { return m_headCols; }
+    void setColumnView(int first, int count, int headerColumns);
+    bool columnVisible(int column) const;
+    // Breite/Höhe der Kopfzeilen bzw. -spalten, die beim Blättern stehen bleiben
+    double headerHeight() const;
+    double headerWidth() const;
+    // Ausschnitt in einem Stück (Import, Dialog «Ausschnitt festlegen»)
+    struct Window {
+        int firstRow = 0, rowCount = 0, headRows = 1; // rowCount 0 = alle Zeilen
+        int firstCol = 0, colCount = 0, headCols = 0; // colCount 0 = alle Spalten
+        friend bool operator==(const Window&, const Window&) = default;
+    };
+    Window window() const;
+    void setWindow(const Window& w);
+    // wie setWindow die Regeln anwendet (Fenster hinter den Köpfen, ganz = 0), ohne Tabelle
+    static Window normalized(Window w, int rows, int columns);
+    // Angezeigter Text mit einem Rechner für viele Zellen (Vorschau, Aufbau)
+    std::unique_ptr<tablecalc::Calculator> calculator() const;
+    QString displayText(tablecalc::Calculator& calc, int row, int column) const { return displayWith(calc, row, column); }
+    // Bedingte Formatierung (aus Excel): für die Zellen in range gilt style, wenn formula (für die Zelle oben links
+    // geschrieben, Bezüge ohne $ wandern mit) wahr ist
+    struct Rule {
+        QRect range; // x = Spalte, y = Zeile
+        QString formula;
+        std::optional<Color> fill;
+        std::optional<Color> color;
+        bool bold = false;
+        friend bool operator==(const Rule&, const Rule&) = default;
+    };
+    const QList<Rule>& rules() const { return m_rules; }
+    void setRules(const QList<Rule>& rules);
+    // Tabellendaten mit Formaten, Massen, verbundenen Zellen und Regeln übernehmen (Import, Verknüpfung);
+    // scale verkleinert Masse und Schrift (Tabelle breiter als die Seite)
+    void applySheet(const sheet::Data& data, double scale = 1.0);
+    // Darstellung einer Zelle nach bedingter Formatierung und Zahlenformat
+    std::optional<Color> shownFill(int row, int column) const;
+    // Inhalt (Zellen, Masse, Schrift, Ausschnitt, Verknüpfung) von einer anderen Tabelle übernehmen bzw. vergleichen
+    void copyContentFrom(const TableObject& other);
+    bool sameContent(const TableObject& other) const;
+    // Verknüpfte Tabellendatei (CSV, Excel, Calc): Änderungen der Datei erscheinen in der Tabelle; leer = keine
+    QString link() const { return m_link; }
+    // Tabellenblatt der verknüpften Datei (leer = erstes)
+    QString linkSheet() const { return m_linkSheet; }
+    void setLink(const QString& path, const QString& sheet = {})
+    {
+        m_link = path;
+        m_linkSheet = sheet;
+    }
+    // Zellen aus Daten übernehmen (Zeilen/Spalten wachsen oder schrumpfen am Ende mit)
+    void setData(const QList<QStringList>& rows);
     // Zelle, die (row, column) abdeckt (bei verbundenen Zellen die oben links)
     std::pair<int, int> anchorOf(int row, int column) const;
     bool isCovered(int row, int column) const;
     // Zellrechteck lokal (verbundene Zellen über ihre ganze Fläche); Zelle an einer lokalen
     // Stelle (-1 = keine), immer die Ankerzelle
     QRectF cellRect(int row, int column) const;
+    // alle sichtbaren Zellen (verbundene einmal, mit ihrer ganzen Fläche) samt Rechteck, schnell auch bei
+    // grossen Tabellen (Positionen fortlaufend statt je Zelle neu gerechnet)
+    void forEachShownCell(const std::function<void(int row, int column, const QRectF& rect)>& fn) const;
     std::pair<int, int> cellAt(const QPointF& local) const;
 
     // Gitterlinien (lokal) und Text je Zelle (lokal, gefärbt)
@@ -82,7 +195,9 @@ public:
     CharFormat textFormat() const { return m_format; }
     void setTextFormat(const CharFormat& f);
 
-    static constexpr double kCellMargin = 1.0; // mm Innenabstand
+    static constexpr double kCellMargin = 1.0; // mm Innenabstand (Vorgabe)
+    double cellMargin() const { return m_margin; }
+    void setCellMargin(double mm);
 
     QList<PropertyDescriptor> propertyDescriptors() const override;
     QVariant propertyValue(const QString& id) const override;
@@ -94,13 +209,60 @@ public:
 private:
     int index(int row, int column) const { return row * columns() + column; }
     void invalidate() { m_cache.reset(); }
+    // Zeilen, Spalten oder verbundene Zellen geändert: Verzeichnis der verbundenen Zellen neu (nicht bei Text)
+    void spansChanged()
+    {
+        m_anchorsDirty = true;
+        invalidate();
+    }
+    // je Zelle der Index der verbundenen Zelle, die sie überdeckt (-1 = keine); nach Änderungen neu
+    mutable std::vector<int> m_anchors;
+    mutable bool m_anchorsDirty = true;
+    void rebuildAnchors() const;
     QRectF spanRect(int row, int column, int rowSpan, int colSpan) const;
 
     QList<double> m_colWidths;  // mm
     QList<double> m_rowHeights; // mm
     QList<Cell> m_cells;        // zeilenweise
     CharFormat m_format{QStringLiteral("Arial"), 10.0};
+    int m_rawRow = -1, m_rawCol = -1;
+    QString m_link;
+    QString m_linkSheet;
+    QList<Rule> m_rules;
+    double m_margin = kCellMargin;
+    // je Zelle beim Aufbau der Textstücke bestimmt: Hintergrund, Schriftfarbe, fett (bedingte Formatierung)
+    struct Shown {
+        std::optional<Color> fill;
+        std::optional<Color> color;
+        bool bold = false;
+    };
+    mutable std::vector<Shown> m_shown;
+    Shown computeShown(int row, int column, const tablecalc::Value& value, tablecalc::Calculator& calc) const;
+    QString displayWith(tablecalc::Calculator& calc, int row, int column) const;
+    tablecalc::Value cellValue(int row, int column) const;
+    tablecalc::CachedFn cachedFn() const;
+    std::function<QString(int, int)> rawFn() const;
+    mutable bool m_hasSpill = true; // irgendwo SORTIEREN (beim Zeichnen bestimmt)
+    int m_viewFirst = 0, m_viewCount = 0;
+    int m_headRows = 1;
+    int m_viewFirstCol = 0, m_viewColCount = 0;
+    int m_headCols = 0;
+    double shownHeight(int row) const { return rowVisible(row) ? m_rowHeights.value(row) : 0.0; }
+    double shownWidth(int column) const { return columnVisible(column) ? m_colWidths.value(column) : 0.0; }
     mutable std::shared_ptr<const QList<TextObject::Piece>> m_cache;
+    // gesetzter Text je Zelle: beim nächsten Aufbau wiederverwendet, wenn Text, Format und Rahmen gleich sind
+    // (Tippen in einer grossen Tabelle setzt nur die geänderten Zellen neu)
+    struct CellLayout {
+        bool valid = false;
+        QString text;
+        CharFormat format;
+        QRectF frame;
+        int align = 0, valign = 0;
+        bool vertical = false;
+        double margin = 0;
+        QList<TextObject::Piece> pieces;
+    };
+    mutable QHash<int, CellLayout> m_layouts; // nur gesetzte (sichtbare) Zellen; Stücke relativ zum Textrahmen
 };
 
 } // namespace vek

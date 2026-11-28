@@ -38,7 +38,8 @@ class GradientPreview : public QWidget {
 public:
     GradientPreview(const Fill* fill, const QSizeF& size, QWidget* parent) : QWidget(parent), m_fill(fill), m_size(size)
     {
-        setFixedSize(150, 150);
+        setMinimumSize(150, 150);
+        setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Expanding);
     }
 
 protected:
@@ -301,7 +302,7 @@ GradientDialog::GradientDialog(const Fill& initial, const QSizeF& objectSize, QW
     left->addWidget(optionsBox);
     left->addStretch(1);
     top->addLayout(left);
-    top->addWidget(m_preview, 0, Qt::AlignTop);
+    top->addWidget(m_preview, 1); // die Vorschau wächst mit dem Fenster, die Felder links nicht
     auto* layout = new QVBoxLayout(this);
     layout->addLayout(top);
     layout->addWidget(blendBox);

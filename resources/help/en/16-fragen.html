@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Frequently Asked Questions</title><style>
+body { font-size: 10pt; color: #1d1d1d; }
+h1 { font-size: 18pt; color: #1f2d3a; margin-top: 4px; margin-bottom: 10px; }
+h2 { font-size: 13pt; color: #1f2d3a; margin-top: 18px; margin-bottom: 6px; }
+h3 { font-size: 11pt; color: #1f2d3a; margin-top: 12px; margin-bottom: 4px; }
+p, li { line-height: 135%; }
+code { font-family: Consolas, 'DejaVu Sans Mono', monospace; background-color: #f2f3f5; }
+pre { font-family: Consolas, 'DejaVu Sans Mono', monospace; background-color: #f2f3f5; padding: 6px; }
+table { border-collapse: collapse; margin-top: 4px; margin-bottom: 8px; }
+th { background-color: #e4ecf6; text-align: left; padding: 3px 8px; }
+td { padding: 3px 8px; }
+blockquote { background-color: #fff6e5; margin: 6px 0px; padding: 4px 10px; }
+a { color: #1f5fae; }
+</style></head>
+<body>
+<h1 id="frequently-asked-questions"><a name="frequently-asked-questions"></a>Frequently Asked Questions</h1>
+<p>Here you find answers to common questions and help when something does not work as expected.</p>
+<h2 id="installation-and-startup"><a name="installation-and-startup"></a>Installation and startup</h2>
+<h3 id="windows-reports-windows-protected-your-pc"><a name="windows-reports-windows-protected-your-pc"></a>Windows reports "Windows protected your PC"</h3>
+<p>The TANGENTA installation packages are not yet signed. Windows SmartScreen therefore shows a warning the first time you run the setup.</p>
+<ol>
+<li>In the message, click <strong>More info</strong>.</li>
+<li>Click <strong>Run anyway</strong>.</li>
+</ol>
+<p>Download TANGENTA only from https://tangenta.ch or from the project's GitHub page. You can use the file <code>SHA256SUMS-&lt;version&gt;.txt</code> to check that the downloaded file has not been altered.</p>
+<h3 id="macos-will-not-open-tangenta"><a name="macos-will-not-open-tangenta"></a>macOS will not open TANGENTA</h3>
+<p>The Mac version has not yet been notarized by Apple. macOS therefore refuses the first launch.</p>
+<ol>
+<li>Open <strong>System Settings &gt; Privacy &amp; Security</strong>.</li>
+<li>Scroll down and click <strong>Open Anyway</strong> next to the notice about TANGENTA.</li>
+</ol>
+<p>Alternatively, remove the quarantine flag in Terminal:</p>
+<pre><code class="language-sh">xattr -dr com.apple.quarantine /Applications/TANGENTA.app
+</code></pre>
+<p>After that, TANGENTA starts normally. Installation is described in the <a href="01-erste-schritte.html">Getting Started</a> chapter.</p>
+<h3 id="the-interface-appears-in-the-wrong-language"><a name="the-interface-appears-in-the-wrong-language"></a>The interface appears in the wrong language</h3>
+<p>TANGENTA follows your system language; if it does not support that language, it appears in English. Choose the language under <strong>View &gt; Language</strong> (German: Ansicht &gt; Sprache). It takes effect the next time you start the program. See <a href="13-anpassen.html">Customizing</a>.</p>
+<h3 id="icons-and-bars-are-too-small-or-too-large"><a name="icons-and-bars-are-too-small-or-too-large"></a>Icons and bars are too small or too large</h3>
+<p>Set a different level under <strong>View &gt; Interface Size</strong> (80% to 200%) or choose "Fit to Screen Size". The change takes effect after a restart.</p>
+<h3 id="how-do-i-find-out-about-new-versions"><a name="how-do-i-find-out-about-new-versions"></a>How do I find out about new versions?</h3>
+<p><strong>Help &gt; Check for New Version …</strong> asks GitHub for the latest release. If the option "Check for new versions at startup" under <strong>Tools &gt; Options &gt; Workspace &gt; General</strong> is turned on, TANGENTA checks this every time it starts. Only the public list of releases is queried, without any information about you. <strong>Help &gt; About TANGENTA …</strong> shows your installed version.</p>
+<h2 id="ai"><a name="ai"></a>AI</h2>
+<h3 id="the-ai-access-field-is-grayed-out"><a name="the-ai-access-field-is-grayed-out"></a>The AI access field is grayed out</h3>
+<p>This concerns the <strong>Bitmaps &gt; Optimize Image with AI …</strong> dialog. The access selection and the request button are grayed out, and below them it says "No suitable AI access yet."</p>
+<p>Cause: You have only set up the "Claude (subscription via Claude Code)" access. This access works with the AI Assistant but cannot pass images. Image editing requires an access with its own API key:</p>
+<ul>
+<li>For "AI edits the image", an access to OpenAI or Google Gemini.</li>
+<li>For "AI suggests slider values", any access with an API key (for example Claude, OpenAI, Gemini, or Ollama).</li>
+</ul>
+<p>To set one up:</p>
+<ol>
+<li>In the dialog, click <strong>Set Up …</strong>. This opens <strong>Tools &gt; Options &gt; Global &gt; AI</strong>.</li>
+<li>Click <strong>New …</strong>, choose the provider, and enter your API key.</li>
+<li>Check the access with <strong>Test</strong> and close the options with OK.</li>
+</ol>
+<p>The provider bills you based on usage. Details are in the chapters <a href="09-ki.html#dlg-ai-accounts">AI Assistant</a> and <a href="08-bitmaps.html#dlg-ai-image">Bitmaps</a>.</p>
+<blockquote>
+<p><strong>Tip:</strong> Local cutout in the <strong>Cutout Assistant</strong> (<strong>Cut out with AI</strong>, "Local, pixel-accurate (offline)") does not require an AI access.</p>
+</blockquote>
+<h3 id="the-ai-assistant-reports-that-claude-code-is-not-installed-or-not-signed-in"><a name="the-ai-assistant-reports-that-claude-code-is-not-installed-or-not-signed-in"></a>The AI Assistant reports that Claude Code is not installed or not signed in</h3>
+<p>The "Claude (subscription via Claude Code)" access uses the Claude Code program with your Claude subscription (Pro or Max).</p>
+<ol>
+<li>Install Claude Code (claude.com/claude-code).</li>
+<li>Open <strong>Tools &gt; Options &gt; Global &gt; AI</strong>, select the access, and click <strong>Sign In</strong>. Sign-in takes place in a separate window and in the browser.</li>
+<li>Then click <strong>Test</strong>.</li>
+</ol>
+<p>If TANGENTA cannot find Claude Code, enter the path in the "Path to Claude Code:" field. If the field is empty, TANGENTA searches by itself (PATH, npm, <code>~/.local/bin</code>).</p>
+<p><a href="https://www.youtube.com/watch?v=38FLp_RBsBg">Video: Setting up and using AI in TANGENTA – logo, text, and photo on request</a></p>
+<h3 id="can-i-undo-what-the-ai-changed"><a name="can-i-undo-what-the-ai-changed"></a>Can I undo what the AI changed?</h3>
+<p>Yes. A single <code>Ctrl+Z</code> undoes everything the AI Assistant changes in one response. If you do not want it to make changes, clear the "may edit" checkbox in the AI window. The default for this is under <strong>Tools &gt; Options &gt; Global &gt; AI</strong>: "AI may modify the document (default in the AI window)".</p>
+<h2 id="images"><a name="images"></a>Images</h2>
+<h3 id="local-cutout-reports-onnx-runtime-was-not-found"><a name="local-cutout-reports-onnx-runtime-was-not-found"></a>Local cutout reports "ONNX Runtime was not found"</h3>
+<p>Local cutout requires the ONNX Runtime library (version 1.16 or later). From version 0.93 on, it is included in the packages for Windows, Linux (.deb and Flatpak), and Macs with Apple silicon. If it is missing anyway, TANGENTA reports: "ONNX Runtime was not found." This affects:</p>
+<ul>
+<li><strong>Macs with an Intel processor</strong>: The official ONNX Runtime package does not include a build for them. Install ONNX Runtime yourself, for example via Homebrew, so that <code>libonnxruntime.dylib</code> can be found.</li>
+<li><strong>Self-built versions</strong>: Install ONNX Runtime through your package manager so that <code>libonnxruntime.so.1</code> can be found.</li>
+<li><strong>Another location</strong>: Set the environment variable <code>VEK_ONNXRUNTIME</code> to the full path of the library before you start TANGENTA.</li>
+</ul>
+<p>The Cutout Assistant and AI image editing also work without ONNX Runtime.</p>
+<p>The first time you use local cutout, TANGENTA also downloads the cutout model once (about 224 MB) and asks you first. See <a href="08-bitmaps.html#dlg-cutout">Bitmaps</a>.</p>
+<h3 id="eps-or-postscript-files-cannot-be-opened"><a name="eps-or-postscript-files-cannot-be-opened"></a>EPS or PostScript files cannot be opened</h3>
+<p>For EPS, PS, and older AI files, TANGENTA uses the Ghostscript program. It is included in the Windows packages. On Linux and macOS, install Ghostscript yourself, for example with <code>sudo apt install ghostscript</code> or via Homebrew. If TANGENTA reports "Ghostscript could not be started.", it is missing or not in the search path.</p>
+<h3 id="a-pasted-screenshot-is-smaller-than-expected"><a name="a-pasted-screenshot-is-smaller-than-expected"></a>A pasted screenshot is smaller than expected</h3>
+<p>TANGENTA scales large images from the clipboard down to the page size when pasting. Scale the image to the size you want afterward. See <a href="02-oberflaeche.html#clipboard">Clipboard</a>.</p>
+<h2 id="operation"><a name="operation"></a>Operation</h2>
+<h3 id="a-key-such-as-space-or-the-arrow-keys-does-not-work"><a name="a-key-such-as-space-or-the-arrow-keys-does-not-work"></a>A key such as Space or the arrow keys does not work</h3>
+<p>These keys only work when the drawing area has focus. If the cursor is in a field of the property bar or a docker, the key belongs to that field. Click once on the drawing area and try again.</p>
+<p>While you are typing text, the keys also belong to the Text tool. Switch to the Pick tool first.</p>
+<h3 id="a-docker-has-disappeared"><a name="a-docker-has-disappeared"></a>A docker has disappeared</h3>
+<p>Show it again via <strong>Window &gt; Dockers</strong>. If several dockers are stacked as tabs, click the vertical tab on the right edge.</p>
+<h3 id="a-field-in-the-options-is-grayed-out"><a name="a-field-in-the-options-is-grayed-out"></a>A field in the options is grayed out</h3>
+<p>Grayed-out fields belong to features that TANGENTA does not have yet. Their tooltip reads "Coming in a later version of TANGENTA".</p>
+<h3 id="the-main-window-does-not-respond-while-the-options-are-open"><a name="the-main-window-does-not-respond-while-the-options-are-open"></a>The main window does not respond while the options are open</h3>
+<p>This is intentional: while <strong>Tools &gt; Options</strong> is open, only the custom toolbars remain usable so that you can drag commands onto them. Close the options with OK or Cancel.</p>
+<h3 id="how-many-steps-can-i-undo"><a name="how-many-steps-can-i-undo"></a>How many steps can I undo?</h3>
+<p>150 by default. You set the number under <strong>Tools &gt; Options &gt; Workspace &gt; General</strong> in the "Regular:" field.</p>
+<h2 id="files-and-settings"><a name="files-and-settings"></a>Files and settings</h2>
+<h3 id="where-can-i-find-my-automatic-backups"><a name="where-can-i-find-my-automatic-backups"></a>Where can I find my automatic backups?</h3>
+<p>TANGENTA backs up changed documents every 20 minutes as <code>AutoBackup_of_&lt;name&gt;.vek</code>, by default in your user's temporary folder. When you save, it also places the previous version next to the file as <code>Backup_of_&lt;file name&gt;</code>. You set both under <strong>Tools &gt; Options &gt; Workspace &gt; Save</strong>.</p>
+<h3 id="where-does-tangenta-store-its-settings"><a name="where-does-tangenta-store-its-settings"></a>Where does TANGENTA store its settings?</h3>
+<p>The settings (options, shortcuts, custom toolbars, window positions, language, interface size, AI access, and API keys) are stored per user:</p>
+<table>
+<thead>
+<tr>
+<th>System</th>
+<th>Location</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Windows</td>
+<td>Registry under <code>HKEY_CURRENT_USER\Software\Tangenta\Tangenta</code></td>
+</tr>
+<tr>
+<td>macOS</td>
+<td><code>~/Library/Preferences/com.tangenta.Tangenta.plist</code></td>
+</tr>
+<tr>
+<td>Linux</td>
+<td><code>~/.config/Tangenta/Tangenta.conf</code></td>
+</tr>
+<tr>
+<td>Linux, Flatpak</td>
+<td><code>~/.var/app/ch.tangenta.Tangenta/config/Tangenta/Tangenta.conf</code></td>
+</tr>
+</tbody>
+</table>
+<p>Other files are in the user's data folder: the script folder <code>Skripte</code>, the user dictionary <code>benutzerwoerterbuch.txt</code>, the custom strokes for Artistic Media, and the AI Assistant history.</p>
+<table>
+<thead>
+<tr>
+<th>System</th>
+<th>Data folder</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Windows</td>
+<td><code>%APPDATA%\Tangenta\Tangenta</code></td>
+</tr>
+<tr>
+<td>macOS</td>
+<td><code>~/Library/Application Support/Tangenta/Tangenta</code></td>
+</tr>
+<tr>
+<td>Linux</td>
+<td><code>~/.local/share/Tangenta/Tangenta</code></td>
+</tr>
+</tbody>
+</table>
+<p>The cutout model is stored in the local data folder in the <code>models</code> subfolder (on Windows <code>%LOCALAPPDATA%\Tangenta\Tangenta\models</code>).</p>
+<blockquote>
+<p><strong>Caution:</strong> API keys are stored in these settings. Do not share the settings files.</p>
+</blockquote>
+<h3 id="how-do-i-reset-tangenta-to-its-defaults"><a name="how-do-i-reset-tangenta-to-its-defaults"></a>How do I reset TANGENTA to its defaults?</h3>
+<p>Exit TANGENTA and delete the registry entry or settings file mentioned above. The next time it starts, TANGENTA begins with the defaults. This also deletes custom shortcuts, toolbars, and AI access.</p>
+<p>Resetting only the shortcuts is easier: <strong>Tools &gt; Options &gt; Workspace &gt; Customization &gt; Commands</strong>, Shortcut Keys tab, <strong>Reset All</strong>.</p>
+<h3 id="vek-files-do-not-open-when-double-clicked"><a name="vek-files-do-not-open-when-double-clicked"></a>.vek files do not open when double-clicked?</h3>
+<p>On Windows, you associate the file types under <strong>Tools &gt; Options &gt; Global &gt; Filters &gt; Associate</strong>. Checking "VEK (TANGENTA)" makes TANGENTA the default program for <code>.vek</code> files. SVG, NEF, and PNG appear in Explorer under "Open with" without replacing the existing default program. On macOS and Linux, the application bundle or the desktop file assigns the file types.</p>
+<h3 id="can-i-open-coreldraw-files"><a name="can-i-open-coreldraw-files"></a>Can I open CorelDRAW files?</h3>
+<p>Yes. <strong>File &gt; Open …</strong> reads CDR and CMX files as editable curves and text. See <a href="12-dateien.html#cdr">Files</a>.</p>
+<h2 id="more-help"><a name="more-help"></a>More help</h2>
+<ul>
+<li>Tutorial videos: https://tangenta.ch/tutorials.html</li>
+<li>Report bugs and make suggestions: https://github.com/roli8200/tangenta/issues</li>
+</ul>
+</body></html>

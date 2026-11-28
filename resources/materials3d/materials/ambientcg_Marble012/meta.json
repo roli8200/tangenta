@@ -1,0 +1,13 @@
+{
+ "id": "ambientcg:Marble012",
+ "names": {
+  "de": "Marmor Carrara",
+  "en": "Carrara marble"
+ },
+ "category": "stone",
+ "source": "ambientCG",
+ "license": "CC0",
+ "url": "https://ambientcg.com/a/Marble012",
+ "size_mm": 1000,
+ "kind": "material"
+}

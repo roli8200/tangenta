@@ -1,6 +1,8 @@
 #pragma once
 
 #include "BaselineGrid.h"
+#include "Scene3D.h"
+#include "TextFlow.h"
 #include "Editor.h"
 #include "SnapEngine.h"
 #include "Tool.h"
@@ -15,12 +17,17 @@
 
 namespace vek {
 
+class TableObject;
+
+class Object3D;
+class Rotate3DTool;
+
 enum class ToolId {
     Pick, Shape, Crop, Knife, Eraser, Zoom, Freehand, Line, Bezier, ArtisticMedia, Rectangle, Ellipse, Polygon,
     Star, ComplexStar, InteractiveFill, Text, Transparency, Blur, Spiral, GraphPaper, Pan, DimensionParallel,
     DimensionHV, DimensionAngle, Connector, ConnectorAngle, ConnectorRound, SmartDrawing, Table, Mesh, ColorPipette, AttributePipette, Perspective, DropShadow, Blend, Contour, Distort, Envelope, Extrude, BSpline, VirtualDelete, Pen, Polyline, ThreePointCurve,
     ThreePointRectangle, ThreePointEllipse, Smear, Smudge, Roughen, Twirl, Attract, Repel, FreeTransform, SmartFill, PerfectBasic, PerfectArrow,
-    PerfectFlowchart, PerfectBanner, PerfectCallout, BlockShadow, Count
+    PerfectFlowchart, PerfectBanner, PerfectCallout, BlockShadow, LiveSketch, Rotate3D, Count
 };
 
 // Lage eines Mengentextrahmens (für Ketten): lokal 0..size, transform = lokal -> Seite
@@ -30,6 +37,7 @@ struct TextFrameGeometry {
     QSizeF size;
     bool visible = true; // liegt auf der angezeigten Seite oder der Masterseite
     QList<double> grid;  // Grundlinienraster lokal zum Rahmen (mm), leer = keins
+    TextFlow::FrameOptions options; // Spalten und Textumfluss
 };
 
 class ArtisticMediaTool;
@@ -63,7 +71,14 @@ public:
     MeshTool& meshTool() const;
     TableTool& tableTool() const;
     Tool* currentTool() const { return tool(); }
+    // Griffe und Hilfslinien des Werkzeugs zeichnen (aus: Release-Prüfung vergleicht Bilder mit und ohne)
+    void setToolOverlayVisible(bool on)
+    {
+        m_toolOverlay = on;
+        update();
+    }
     PickTool& pickTool() const;
+    Rotate3DTool& rotate3DTool() const;
     CropTool& cropTool() const;
     EraserTool& eraserTool() const;
     ArtisticMediaTool& mediaTool() const;
@@ -85,6 +100,12 @@ public:
     void notifyToolState() { emit toolStateChanged(); }
 
     double zoom() const { return m_zoom; }
+    // Bildschirmlage von Seitenpunkt (0,0); setOrigin verschiebt die Ansicht (Rollbalken)
+    QPointF origin() const { return m_origin; }
+    void setOrigin(const QPointF& origin);
+    // Bereich für die Rollbalken (Koordinaten der aktuellen Seite): Seite(n) und alle Objekte, ringsum eine
+    // halbe Seite Arbeitsfläche
+    QRectF scrollExtent() const;
     // Zoom und Lage zum Merken je Dokumentfenster; ungültig = Seite einpassen
     QVariant viewState() const { return QVariantList{m_zoom, m_origin}; }
     void setViewState(const QVariant& state);
@@ -188,6 +209,8 @@ signals:
     void pageContextMenuRequested(int index, const QPoint& globalPos);
     // Doppelklick mit dem Auswahlwerkzeug auf ein Objekt mit eigenem Dialog (QR-Code)
     void objectEditRequested(vek::NodeId id);
+    // Vektordateien (PDF, SVG, EPS, AI, DXF, CDR …) auf die Seite gezogen; at = Stelle auf der Seite
+    void vectorFilesDropped(const QStringList& paths, const QPointF& at);
     void viewChanged();
 
 protected:
@@ -303,6 +326,8 @@ public:
     // closed: die Form ist eine Fläche (innen/aussen gelten nur dann)
     static void strokeStyled(QPainter& p, const QPainterPath& screenPath, const Style& s, double zoom, bool closed,
                              const QPainterPath& arrowsPage = {}, const QTransform& view = {});
+    // Tabelle zeichnen (Hintergründe, Text, Linien), nur der sichtbare Ausschnitt; auch für Vorschauen
+    static void paintTable(QPainter& p, const TableObject& table, const QTransform& toScreen, double zoom);
 private:
     void paintWireframe(QPainter& p, const DrawObject& o, bool simple) const;
 public:
@@ -352,6 +377,7 @@ private:
 
     Editor& m_editor;
     std::array<std::unique_ptr<Tool>, static_cast<std::size_t>(ToolId::Count)> m_tools;
+    bool m_toolOverlay = true;
     ToolId m_toolId = ToolId::Pick;
     ToolId m_lastDrawingTool = ToolId::Rectangle;
     double m_zoom = 2.0;
@@ -386,6 +412,15 @@ private:
         qreal dpr = 1.0;
     };
     mutable QHash<NodeId, EffectCache> m_effectCache;
+    // Gerasterte Überblendungen mit vielen Stufen, gültig solange Inhalt (fxKey) und Ansicht gleich bleiben
+    struct BlendCache {
+        QByteArray key;
+        QImage image;
+        QRect target;
+        QTransform view;
+        qreal dpr = 1.0;
+    };
+    mutable QHash<NodeId, BlendCache> m_blendCache;
     // Gerasterte Bitmap-Effekte je Objekt: gültig, solange sich das Objekt (Inhalt laut
     // Serialisierung) und die Zoomstufe (Zweierpotenz) nicht ändern; Verschieben der Ansicht
     // rechnet nichts neu
@@ -397,6 +432,27 @@ private:
     mutable QHash<quint64, FxCache> m_fxCache;
     mutable QHash<NodeId, QByteArray> m_fxKeys; // Inhaltsschlüssel bis zur nächsten Dokumentänderung
     QByteArray fxKey(const DrawObject& o) const;
+public:
+    // 3D-Objekte: Szene statt der gespeicherten zeigen (Werkzeug "3D drehen" beim Ziehen);
+    // interactive = gröber und mit wenigen Abtastwerten rechnen, damit es flüssig bleibt
+    void set3DPreview(NodeId id, const std::optional<d3::Scene>& scene, bool interactive = true);
+    const d3::Scene* preview3D(NodeId id) const;
+    // Rechnet gerade ein 3D-Objekt der Ansicht (Fortschritt für die Statusleiste); done/total Abtastwerte
+    bool rendering3D(int* done = nullptr, int* total = nullptr) const;
+private:
+    void paint3D(QPainter& p, const Object3D& o) const;
+    QHash<NodeId, d3::Scene> m_3dPreview;
+    bool m_3dInteractive = false;
+    // Was unter einem 3D-Objekt mit Glas oder Spiegel liegt (gültig bis zur nächsten Dokumentänderung)
+    struct Backdrop3D {
+        double pxPerMm = 0.0;
+        QRectF area;
+        QImage image;
+        QByteArray key;
+    };
+    mutable QHash<NodeId, Backdrop3D> m_3dBackdrop;
+    mutable QHash<NodeId, std::pair<int, int>> m_3dProgress;
+    mutable QHash<NodeId, QByteArray> m_3dSceneKeys; // Szenen-Hash bis zur nächsten Dokumentänderung
 };
 
 } // namespace vek

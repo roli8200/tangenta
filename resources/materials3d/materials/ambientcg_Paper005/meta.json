@@ -1,0 +1,13 @@
+{
+ "id": "ambientcg:Paper005",
+ "names": {
+  "de": "Papier zerknittert",
+  "en": "Crumpled paper"
+ },
+ "category": "other",
+ "source": "ambientCG",
+ "license": "CC0",
+ "url": "https://ambientcg.com/a/Paper005",
+ "size_mm": 400,
+ "kind": "material"
+}

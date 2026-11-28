@@ -43,6 +43,8 @@ private:
     bool m_dragging = false;
     bool m_dragEnd = false;     // vorhandenen Endgriff ziehen
     bool m_dragOpacity = false; // Deckungsregler auf der Linie ziehen
+    bool m_dragStart = false;   // Anfangsgriff ziehen: das Ende bleibt stehen
+    QPointF m_fixedEnd;
     std::optional<DropShadow> m_preview;
 };
 

@@ -1,0 +1,13 @@
+{
+ "id": "ambientcg:Metal007",
+ "names": {
+  "de": "Bronze",
+  "en": "Bronze"
+ },
+ "category": "metal",
+ "source": "ambientCG",
+ "license": "CC0",
+ "url": "https://ambientcg.com/a/Metal007",
+ "size_mm": 500,
+ "kind": "material"
+}

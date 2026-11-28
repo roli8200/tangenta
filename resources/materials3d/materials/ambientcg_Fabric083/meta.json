@@ -1,0 +1,13 @@
+{
+ "id": "ambientcg:Fabric083",
+ "names": {
+  "de": "Karostoff",
+  "en": "Checked fabric"
+ },
+ "category": "fabric",
+ "source": "ambientCG",
+ "license": "CC0",
+ "url": "https://ambientcg.com/a/Fabric083",
+ "size_mm": 200,
+ "kind": "material"
+}

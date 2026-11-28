@@ -1,0 +1,13 @@
+{
+ "id": "polyhaven:oak_veneer_01",
+ "names": {
+  "de": "Eichenfurnier",
+  "en": "Oak Veneer 01"
+ },
+ "category": "wood",
+ "source": "Poly Haven",
+ "license": "CC0",
+ "url": "https://polyhaven.com/a/oak_veneer_01",
+ "size_mm": 1830,
+ "kind": "material"
+}

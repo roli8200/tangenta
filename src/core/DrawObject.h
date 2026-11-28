@@ -5,6 +5,7 @@
 #include "Node.h"
 #include "Property.h"
 #include "Effects.h"
+#include "PathEffects.h"
 #include "Ramp.h"
 #include "Style.h"
 
@@ -32,7 +33,12 @@ public:
     virtual QPainterPath localPath() const = 0;
 
     // Umriss in Seitenkoordinaten (samt Hülle)
-    virtual QPainterPath path() const { return m_transform.map(m_envelopes.isEmpty() ? localPath() : enveloped(localPath())); }
+    virtual QPainterPath path() const { return withPathEffects(m_transform.map(m_envelopes.isEmpty() ? localPath() : enveloped(localPath()))); }
+    // Live-Pfadeffekte (Dokumentkoordinaten), der Reihe nach; zwischengespeichert
+    const QList<PathEffect>& pathEffects() const { return m_pathEffects; }
+    void setPathEffects(const QList<PathEffect>& effects) { m_pathEffects = effects; }
+    bool hasPathEffects() const;
+    QPainterPath withPathEffects(const QPainterPath& path) const;
     // Umriss zum Einrasten und für die Ziehvorschau (Seite). Objekte aus sehr vielen Knoten
     // (Text) liefern hier ihren Rahmen, sonst müsste jede Mausbewegung tausende Glyphenknoten
     // durchsuchen.
@@ -85,6 +91,7 @@ public:
         m_blockShadow = other.m_blockShadow;
         m_envelopes = other.m_envelopes;
         m_bitmapEffects = other.m_bitmapEffects;
+        m_pathEffects = other.m_pathEffects;
     }
     // Hüllen (Effekte > Hülle), nacheinander auf die lokale Geometrie angewendet; die letzte ist
     // die, die man bearbeitet ("Neue Hülle" legt eine weitere darüber)
@@ -126,11 +133,33 @@ public:
         m_blockShadow = BlockShadow();
         m_envelopes.clear();
         m_bitmapEffects.clear();
+        m_pathEffects.clear();
     }
-    bool hasEffects() const { return !m_bitmapEffects.isEmpty() || m_blur.isActive() || m_transparency.type != Ramp::Type::None || m_blendMode != BlendMode::Normal || m_lens.isActive() || m_bevel.isActive() || m_shadow.active || m_contour.active || m_extrusion.active || m_blockShadow.active || !m_envelopes.isEmpty(); }
+    bool hasEffects() const { return !m_bitmapEffects.isEmpty() || m_blur.isActive() || m_transparency.type != Ramp::Type::None || m_blendMode != BlendMode::Normal || m_lens.isActive() || m_bevel.isActive() || m_shadow.active || m_contour.active || m_extrusion.active || m_blockShadow.active || !m_envelopes.isEmpty() || !m_pathEffects.isEmpty(); }
     // Gesperrt: lässt sich auswählen, aber weder verschieben noch ändern
     bool locked() const { return m_locked; }
     void setLocked(bool locked) { m_locked = locked; }
+    // Textumfluss: Mengentext auf derselben Seite fliesst um dieses Objekt
+    enum class TextWrap { None, Contour, Box };
+    TextWrap textWrap() const { return m_textWrap; }
+    double textWrapOffset() const { return m_textWrapOffset; }
+    void setTextWrap(TextWrap wrap, double offsetMm)
+    {
+        m_textWrap = wrap;
+        m_textWrapOffset = offsetMm;
+    }
+    // Fläche, um die der Text fliesst (Dokumentkoordinaten, mit Abstand), leer = keine
+    QPainterPath textWrapArea() const;
+    // Stile (StyleSheet): Name des Objektstils und der Farbstile für Füllung und Kontur, leer = keiner
+    // Verknüpfte Effekte (Effekt klonen > Verknüpft): die Effekte folgen denen dieses Objekts
+    NodeId effectSource() const { return m_effectSource; }
+    void setEffectSource(NodeId id) { m_effectSource = id; }
+    const QString& objectStyle() const { return m_objectStyle; }
+    void setObjectStyle(const QString& name) { m_objectStyle = name; }
+    const QString& fillColorStyle() const { return m_fillColorStyle; }
+    void setFillColorStyle(const QString& name) { m_fillColorStyle = name; }
+    const QString& strokeColorStyle() const { return m_strokeColorStyle; }
+    void setStrokeColorStyle(const QString& name) { m_strokeColorStyle = name; }
 
     // --- Grundfunktionen ---------------------------------------------------------------
     // m wird nach der bestehenden Transformation angewendet (also in Seitenkoordinaten).
@@ -192,7 +221,19 @@ private:
         QList<std::pair<QPainterPath, QPainterPath>> paths; // lokal -> verformt
     };
     mutable EnvelopeCache m_envelopeCache;
+    QList<PathEffect> m_pathEffects;
+    struct PathEffectCache {
+        QList<PathEffect> effects;
+        QPainterPath from, to;
+    };
+    mutable PathEffectCache m_pathEffectCache;
     bool m_locked = false;
+    TextWrap m_textWrap = TextWrap::None;
+    NodeId m_effectSource = InvalidNodeId;
+    QString m_objectStyle;
+    QString m_fillColorStyle;
+    QString m_strokeColorStyle;
+    double m_textWrapOffset = 2.0;
 };
 
 // Matrizen für die Grundfunktionen, jeweils in Seitenkoordinaten

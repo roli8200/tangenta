@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Customizing</title><style>
+body { font-size: 10pt; color: #1d1d1d; }
+h1 { font-size: 18pt; color: #1f2d3a; margin-top: 4px; margin-bottom: 10px; }
+h2 { font-size: 13pt; color: #1f2d3a; margin-top: 18px; margin-bottom: 6px; }
+h3 { font-size: 11pt; color: #1f2d3a; margin-top: 12px; margin-bottom: 4px; }
+p, li { line-height: 135%; }
+code { font-family: Consolas, 'DejaVu Sans Mono', monospace; background-color: #f2f3f5; }
+pre { font-family: Consolas, 'DejaVu Sans Mono', monospace; background-color: #f2f3f5; padding: 6px; }
+table { border-collapse: collapse; margin-top: 4px; margin-bottom: 8px; }
+th { background-color: #e4ecf6; text-align: left; padding: 3px 8px; }
+td { padding: 3px 8px; }
+blockquote { background-color: #fff6e5; margin: 6px 0px; padding: 4px 10px; }
+a { color: #1f5fae; }
+</style></head>
+<body>
+<h1 id="customizing"><a name="customizing"></a>Customizing</h1>
+<p>You can adapt TANGENTA to the way you work: settings in the Options dialog, custom toolbars, custom shortcuts, the interface language, and the size of icons and bars.</p>
+<h2 id="dlg-options"><a name="dlg-options"></a>The Options dialog</h2>
+<p>Open <strong>Tools &gt; Options …</strong> (<code>Ctrl+J</code>). On the left is a tree of pages; on the right, the selected page with a blue title. At the bottom are the OK, Cancel, and Help buttons.</p>
+<ul>
+<li><strong>OK</strong> applies all changes; <strong>Cancel</strong> discards them.</li>
+<li>Grayed-out fields belong to features that TANGENTA does not have yet. Their tooltip reads "Coming in a later version of TANGENTA".</li>
+<li>Many places in the program open the options directly on the matching page, for example <strong>View &gt; Snap To &gt; Settings …</strong>, a double-click on the corner between the rulers, or the ⚙ button in the AI window.</li>
+</ul>
+<p>The tree has three main areas.</p>
+<h3 id="workspace"><a name="workspace"></a>Workspace</h3>
+<p>Settings that apply to your work with TANGENTA, regardless of the document.</p>
+<table>
+<thead>
+<tr>
+<th>Page</th>
+<th>Contents</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>General</td>
+<td>startup behavior, 'New Document' dialog box, number of undo levels, Language, center dialog boxes, check for new versions at startup</td>
+</tr>
+<tr>
+<td>Display</td>
+<td>tooltips, full-screen preview with page border, default mouse wheel action (zoom or scroll)</td>
+</tr>
+<tr>
+<td>Edit</td>
+<td>constrain angle (default 15 degrees), edit bitmaps by double-clicking, behavior of new SuperClip frames</td>
+</tr>
+<tr>
+<td>Snap to Objects</td>
+<td>snapping on and off (<code>Alt+Z</code>), snap radius, markers, screen tip, snap to page, snap modes node, edge, and center</td>
+</tr>
+<tr>
+<td>Dynamic Guides</td>
+<td>on and off (<code>Alt+Shift+D</code>), tick marks, spacing, list of angles</td>
+</tr>
+<tr>
+<td>Alignment Guides</td>
+<td>on and off (<code>Alt+Shift+A</code>), color, groups or individual objects, margins</td>
+</tr>
+<tr>
+<td>Warnings</td>
+<td>list of warning messages</td>
+</tr>
+<tr>
+<td>Scripts</td>
+<td>script folder and time limit for scripts (see <a href="14-skripte.html">Scripts</a>)</td>
+</tr>
+<tr>
+<td>Save</td>
+<td>automatic backup and interval, folder for backups, backup copy on save</td>
+</tr>
+<tr>
+<td>SuperTrace</td>
+<td>image type for quick tracing, performance or quality, merge colors (see <a href="08-bitmaps.html#dlg-trace">Bitmaps</a>)</td>
+</tr>
+<tr>
+<td>Plug-ins</td>
+<td>reserved for plug-in folders</td>
+</tr>
+<tr>
+<td>Text</td>
+<td>paragraph text frames, fonts, spell checking, QuickCorrect (see <a href="06-text.html">Text</a>)</td>
+</tr>
+<tr>
+<td>Toolbox</td>
+<td>tool settings: Dimension, Shape Recognition, Freehand/Bézier, Pick Tool, Ellipse Tool, Eraser Tool, Rectangle Tool, Table Tool, Connector Tool, Mesh Fill, Knife, Graph Paper, Spiral, Angular Dimension, Zoom/Pan</td>
+</tr>
+<tr>
+<td>Customization</td>
+<td>Command Bars, Commands (shortcuts), Color Palette, Application</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>Tip:</strong> Under <strong>Toolbox &gt; Pick Tool</strong>, you choose how <code>Ctrl</code> and <code>Shift</code> behave when dragging: "Classic" (Ctrl = constrain, Shift = from the center) or "Windows standard" (Ctrl = duplicate original, Shift = constrain).</p>
+</blockquote>
+<h3 id="document"><a name="document"></a>Document</h3>
+<p>Settings that belong to the current document.</p>
+<table>
+<thead>
+<tr>
+<th>Page</th>
+<th>Contents</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>General</td>
+<td>fill open curves, view mode, duplicate distance</td>
+</tr>
+<tr>
+<td>Page Size</td>
+<td>size and orientation, page border, rendering resolution, bleed</td>
+</tr>
+<tr>
+<td>Layout</td>
+<td>Full Page, Book, Booklet, Tent Card, Side-Fold or Top-Fold, Parallel Fold; facing pages</td>
+</tr>
+<tr>
+<td>Label</td>
+<td>normal paper or label sheet</td>
+</tr>
+<tr>
+<td>Background</td>
+<td>no background, solid color, or bitmap</td>
+</tr>
+<tr>
+<td>Guidelines</td>
+<td>show and snap to guidelines, colors; subpages Horizontal, Vertical, Guidelines (slanted), and Presets</td>
+</tr>
+<tr>
+<td>Grid</td>
+<td>document grid, baseline grid, pixel grid</td>
+</tr>
+<tr>
+<td>Rulers</td>
+<td>arrow-key nudge distance (larger with <code>Shift</code>, smaller with <code>Ctrl</code>), units, origin, tick divisions, drawing scale</td>
+</tr>
+<tr>
+<td>Save</td>
+<td>optimization of the saved file</td>
+</tr>
+<tr>
+<td>HTML Export</td>
+<td>settings for <strong>File &gt; Publish to the Web: HTML …</strong></td>
+</tr>
+</tbody>
+</table>
+<p>For more information, see the chapters <a href="11-seiten-ebenen.html">Pages and Layers</a> and <a href="12-dateien.html">Files</a>.</p>
+<h3 id="global"><a name="global"></a>Global</h3>
+<p>Settings for the entire program.</p>
+<table>
+<thead>
+<tr>
+<th>Page</th>
+<th>Contents</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Print</td>
+<td>default print style, print current page only; subpage Driver Compatibility</td>
+</tr>
+<tr>
+<td>Bitmap Effects</td>
+<td>preview method for bitmap effects, last used values</td>
+</tr>
+<tr>
+<td>Filters</td>
+<td>supported image formats; subpage Associate (associate file types with TANGENTA, on Windows)</td>
+</tr>
+<tr>
+<td>Color</td>
+<td>spot colors (planned)</td>
+</tr>
+<tr>
+<td>Image Search</td>
+<td>API keys for the image archives, with test (see <a href="10-bildersuche.html">Image Search</a>)</td>
+</tr>
+<tr>
+<td>AI</td>
+<td>AI access, default for "may edit", path to Claude Code (see <a href="09-ki.html#dlg-ai-accounts">AI Assistant</a>)</td>
+</tr>
+<tr>
+<td>Web Search</td>
+<td>the AI's search service: SearXNG or Brave Search</td>
+</tr>
+</tbody>
+</table>
+<h2 id="dlg-customize-toolbars"><a name="dlg-customize-toolbars"></a>Custom toolbars</h2>
+<p>Put frequently used commands on your own toolbars. Every menu command can be placed there, including tools.</p>
+<p><a href="https://www.youtube.com/watch?v=Gho-_xoUqXM">Video: TANGENTA basics for beginners – all the important tools in one course</a></p>
+<h3 id="creating-a-toolbar"><a name="creating-a-toolbar"></a>Creating a toolbar</h3>
+<ol>
+<li>Open <strong>Tools &gt; Options &gt; Workspace &gt; Customization &gt; Command Bars</strong>.</li>
+<li>In the "Custom Toolbars" area, click <strong>New …</strong>.</li>
+<li>Enter a name and confirm with OK.</li>
+</ol>
+<p>The new bar appears at the top of the main window in its own row. As long as it is empty, it shows the hint "Drag commands here".</p>
+<p>In the "Custom Toolbars" area, you can also:</p>
+<ul>
+<li>show or hide a bar with its checkbox</li>
+<li>rename a bar with <strong>Rename …</strong></li>
+<li>remove a bar with <strong>Delete</strong> (with confirmation)</li>
+</ul>
+<h3 id="adding-commands"><a name="adding-commands"></a>Adding commands</h3>
+<ol>
+<li>With the options open, switch to the <strong>Workspace &gt; Customization &gt; Commands</strong> page.</li>
+<li>At the top left, choose the group: a menu such as "File" or "Arrange", "Toolbox" for the tools, or "Nudge" for the arrow-key commands.</li>
+<li>Drag a command from the list onto your toolbar. A black line shows where it will be inserted.</li>
+</ol>
+<p>A command appears at most once on the same bar. If you drag it in a second time, TANGENTA just moves it.</p>
+<p><img alt="Options, Commands page, a command being dragged onto a custom toolbar" src="../img/en/dlg-options-commands.png" width="760" /></p>
+<h3 id="arranging-separators-removing"><a name="arranging-separators-removing"></a>Arranging, separators, removing</h3>
+<p>While the Options dialog is open, the custom toolbars are in edit mode and outlined with a dashed blue border. The rest of the main window is locked during this time.</p>
+<ul>
+<li><strong>Move</strong>: Drag a button to another position on the same bar or to another custom bar.</li>
+<li><strong>Remove</strong>: Drag the button out of the bar and drop it anywhere.</li>
+<li><strong>Right-click a button</strong>: "Insert Separator Before" or "Remove from Toolbar".</li>
+<li><strong>Right-click an empty area of the bar</strong>: "Append Separator".</li>
+</ul>
+<p>When the options are not open, the buttons work normally. Hold down <code>Alt</code> to move a button or drag it out.</p>
+<h3 id="moving-bars"><a name="moving-bars"></a>Moving bars</h3>
+<p>Each custom toolbar has a handle at its start. Drag the handle to dock the bar to another edge of the window or to let it float freely. TANGENTA remembers the contents and position of the bars.</p>
+<h2 id="dlg-shortcuts"><a name="dlg-shortcuts"></a>Changing shortcuts</h2>
+<p>Every menu command, every tool, and the arrow-key nudge commands can have their own shortcut. The default assignments are listed in the <a href="15-tastenkuerzel.html">Shortcuts</a> chapter.</p>
+<ol>
+<li>Open <strong>Tools &gt; Options &gt; Workspace &gt; Customization &gt; Commands</strong>.</li>
+<li>At the top left, choose the group, then the command in the list.</li>
+<li>On the right, switch to the <strong>Shortcut Keys</strong> tab.</li>
+<li>Click in the "New shortcut key:" field and press the key combination you want.</li>
+<li>Under "Currently assigned to:", you can see whether the shortcut already belongs to another command.</li>
+<li>Click <strong>Assign</strong>.</li>
+<li>Close the options with OK.</li>
+</ol>
+<p>A shortcut always belongs to only one command. If you assign a shortcut that is already in use, the previous command loses it.</p>
+<p>Other buttons on the Shortcut Keys tab:</p>
+<ul>
+<li><strong>Delete</strong> removes the shortcut of the selected command. The "Current shortcut keys:" list shows the current shortcut.</li>
+<li><strong>Reset All</strong> restores all shortcuts to their defaults.</li>
+</ul>
+<p>The other tabs:</p>
+<ul>
+<li><strong>General</strong> shows the short description of the command ("Tooltip help:") and where it can be found ("Currently available in:"), including your custom toolbars.</li>
+<li><strong>Appearance</strong> shows the title and icon of the command.</li>
+</ul>
+<blockquote>
+<p><strong>Caution:</strong> Drawing-area shortcuts such as <code>Space</code> and the arrow keys only work when the drawing area has focus. In fields and lists of the dockers, these keys keep their normal meaning.</p>
+</blockquote>
+<h2 id="interface-language"><a name="interface-language"></a>Interface language</h2>
+<p>TANGENTA speaks Deutsch, English, Français, Italiano, Español, Português, and 简体中文 (Simplified Chinese). Unless you choose otherwise, it follows your system language; if TANGENTA does not support that language, it appears in English.</p>
+<ol>
+<li>Choose <strong>View &gt; Language</strong>. In every language, the menu name also includes "(Language)" so that you can find it even in an unfamiliar language.</li>
+<li>Choose a language or "Same as system".</li>
+<li>The new language takes effect the next time you start the program. TANGENTA asks whether to restart right away. If there are unsaved changes, it asks before restarting.</li>
+</ol>
+<p>You find the same choice under <strong>Tools &gt; Options &gt; Workspace &gt; General</strong> in the "Language:" field.</p>
+<blockquote>
+<p><strong>Tip:</strong> The spell-check language is independent of this. It is set under <strong>Tools &gt; Options &gt; Workspace &gt; Text &gt; QuickCorrect</strong> in the "Language:" field.</p>
+</blockquote>
+<h2 id="interface-size"><a name="interface-size"></a>Interface size</h2>
+<p>If icons, bars, and text are too small or too large, set the size under <strong>View &gt; Interface Size</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>Entry</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>80% to 200%</td>
+<td>enlarges or reduces the entire interface in steps (80, 90, 100, 110, 125, 150, 175, 200%)</td>
+</tr>
+<tr>
+<td>Fit to Screen Size (currently …%)</td>
+<td>icons, bars, and the color palette are the same size on every screen, regardless of the system scaling</td>
+</tr>
+</tbody>
+</table>
+<p>The default is 100% without fitting to the screen size; TANGENTA then follows the system scaling like other programs. The new size takes effect the next time you start the program; TANGENTA offers to restart right away.</p>
+<h2 id="other-customizations"><a name="other-customizations"></a>Other customizations</h2>
+<ul>
+<li><strong>Show and hide bars</strong>: <strong>Tools &gt; Options &gt; Workspace &gt; Customization &gt; Command Bars</strong>: Menu bar, Status bar, Standard, Property bar, Toolbox, Rulers.</li>
+<li><strong>Dockers</strong>: show and hide them via <strong>Window &gt; Dockers</strong>, move them by their title bar (see <a href="02-oberflaeche.html">The interface</a>).</li>
+<li><strong>Window positions</strong>: When you exit, TANGENTA remembers the size and position of the main window, the dockers, and the custom toolbars.</li>
+<li><strong>Calibrated rulers</strong>: Under <strong>Tools &gt; Options &gt; Workspace &gt; Toolbox &gt; Zoom/Pan</strong>, <strong>Calibrate Rulers …</strong> matches the on-screen ruler to a real ruler so that 100% zoom corresponds to actual size.</li>
+</ul>
+</body></html>

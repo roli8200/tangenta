@@ -3,14 +3,16 @@ cmake_minimum_required(VERSION 3.21)
 if(APPLE AND NOT CMAKE_OSX_DEPLOYMENT_TARGET)
     set(CMAKE_OSX_DEPLOYMENT_TARGET 13.0 CACHE STRING "Älteste unterstützte macOS-Version")
 endif()
-project(Tangenta VERSION 0.92 LANGUAGES C CXX)
+project(Tangenta VERSION 0.93 LANGUAGES C CXX)
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 set(CMAKE_AUTOMOC ON)
 
-find_package(Qt6 6.7 REQUIRED COMPONENTS Core Gui Widgets Svg PrintSupport Qml Network Test)
+# Qt RHI (Raytracer auf der GPU) liegt in GuiPrivate; TANGENTA liefert Qt unter Windows/macOS selbst mit
+set(QT_NO_PRIVATE_MODULE_WARNING ON)
+find_package(Qt6 6.7 REQUIRED COMPONENTS Core Gui GuiPrivate Widgets Svg PrintSupport Qml Network Test)
 # Übersetzungen der Oberfläche; ohne Linguist-Werkzeuge (Debian: qt6-tools-dev) nur deutsch
 find_package(Qt6 QUIET COMPONENTS LinguistTools)
 if(NOT Qt6LinguistTools_FOUND)
@@ -87,6 +89,8 @@ include(third_party/cdr-support/cdr.cmake)
 # Wörterbücher: neben das Programm (Windows), nach share/tangenta (Linux); Entwicklungs-
 # fassungen finden sie zusätzlich im Quellbaum
 set(VEK_DICTIONARY_SOURCE ${CMAKE_CURRENT_SOURCE_DIR}/resources/dictionaries)
+# 3D-Materialbibliothek (tools/fetch-material-library.py): neben das Programm bzw. nach share/tangenta
+set(VEK_MATERIALS3D_SOURCE ${CMAKE_CURRENT_SOURCE_DIR}/resources/materials3d)
 
 # --- Dokumentkern: kennt keine Widgets ----------------------------------------
 add_library(vekcore STATIC
@@ -108,6 +112,9 @@ add_library(vekcore STATIC
     src/core/Mosaic.cpp
     src/core/BitmapFilters.cpp
     src/core/BitmapArt.cpp
+    src/core/BitmapDrawing.cpp
+    src/core/TableFormula.cpp
+    src/core/SpreadsheetImport.cpp
     src/core/BitmapFrame.cpp
     src/core/BitmapEffect.cpp
     src/core/SuperClipObject.cpp
@@ -129,6 +136,10 @@ add_library(vekcore STATIC
     src/core/Matting.cpp
     src/core/Cutout.cpp
     src/core/ColorTransfer.cpp
+    src/core/StyleSheet.cpp
+    src/core/PathEffects.cpp
+    src/core/BarcodeObject.cpp
+    src/core/Centerline.cpp
     src/core/TextObject.cpp
     src/core/Hyphenator.cpp
     src/core/ImageObject.cpp
@@ -153,23 +164,40 @@ add_library(vekcore STATIC
     src/core/FontMatch.cpp
     src/core/Imposition.cpp
     src/core/DocumentIO.cpp
+    src/core/Busy.cpp
     src/core/CdrImport.cpp
     src/core/CdrExport.cpp
+    src/core/Scene3D.cpp
+    src/core/Mesh3D.cpp
+    src/core/Fire3D.cpp
+    src/core/Hdri3D.cpp
+    src/core/MaterialLibrary.cpp
+    src/core/Object3D.cpp
+    src/core/Render3D.cpp
+    src/core/Denoise3D.cpp
+    src/core/rt/RtCpu.cpp
+    src/core/rt/RtRhi.cpp
+    src/core/rt/RtCuda.cpp
 )
 target_include_directories(vekcore PUBLIC src/core)
 # ONNX Runtime (MIT): nur der C-Header; die Bibliothek wird zur Laufzeit geladen (Matting.cpp)
 target_include_directories(vekcore PRIVATE third_party/onnxruntime/include)
-target_link_libraries(vekcore PUBLIC Qt6::Core Qt6::Gui PRIVATE miniz libraw hunspell potrace qrcodegen vek_cdr)
+# Vulkan-Header (Khronos, Apache 2.0) für den Raytracer über Qt RHI; die Bibliothek lädt Qt zur Laufzeit
+target_include_directories(vekcore PRIVATE third_party/vulkan-headers/include)
+target_link_libraries(vekcore PUBLIC Qt6::Core Qt6::Gui PRIVATE Qt6::GuiPrivate miniz libraw hunspell potrace qrcodegen vek_cdr)
 # Freistellungs-Assistent rechnet auf allen Kernen
 if(OpenMP_CXX_FOUND)
     target_link_libraries(vekcore PRIVATE OpenMP::OpenMP_CXX)
 endif()
 target_compile_definitions(vekcore PUBLIC VEK_DICTIONARY_SOURCE="${VEK_DICTIONARY_SOURCE}")
+target_compile_definitions(vekcore PUBLIC VEK_MATERIALS3D_SOURCE="${VEK_MATERIALS3D_SOURCE}")
 # Deutsche Trennmuster (hyph-utf8, MIT) für die Silbentrennung im Mengentext
 qt_add_resources(vekcore "hyphenation" PREFIX "/hyphenation" BASE resources/hyphenation
     FILES resources/hyphenation/hyph-de-1996.pat)
 # Google-Fonts-Familien (tools/google-fonts-list.py) für die Schriftersetzung beim PDF-Import
 qt_add_resources(vekcore "fonts" PREFIX "/fonts" BASE resources/fonts FILES resources/fonts/googlefonts.tsv)
+# Raytracer-Kern für die GPU (tools/build-rt-kernels.py): Compute-Shader für Qt RHI und CUDA-PTX
+qt_add_resources(vekcore "rt" PREFIX "/rt" BASE resources/rt FILES resources/rt/raytrace.qsb resources/rt/raytrace.ptx)
 # Voreinstellungen für den CDR-Export (tools/cdr-template.py)
 qt_add_resources(vekcore "cdr" PREFIX "/cdr" BASE resources/cdr FILES resources/cdr/x3-template.riff
     resources/cdr/x6-template.riff)
@@ -181,6 +209,11 @@ if(VEK_BUILD_APP)
         src/app/Editor.cpp
         src/app/EditorShaping.cpp
         src/app/EditorEffects.cpp
+        src/app/Editor3D.cpp
+        src/app/Render3DQueue.cpp
+        src/app/Rotate3DTool.cpp
+        src/app/Docker3D.cpp
+        src/app/MaterialBrowser.cpp
         src/app/EffectDockers.cpp
         src/app/SuperClipBar.cpp
         src/app/DrawingTools.cpp
@@ -203,6 +236,7 @@ if(VEK_BUILD_APP)
         src/app/ConnectorTool.cpp
         src/app/SmartDrawingTool.cpp
         src/app/TableTool.cpp
+        src/app/ViewportDialog.cpp
         src/app/MeshTool.cpp
         src/app/Output.cpp
         src/app/SpellDialog.cpp
@@ -220,6 +254,13 @@ if(VEK_BUILD_APP)
         src/app/InteractiveTools.cpp
         src/app/ShapingDocker.cpp
         src/app/CornersDocker.cpp
+        src/app/TextDockers.cpp
+        src/app/PathEffectsDocker.cpp
+        src/app/PrintMerge.cpp
+        src/app/TiledClones.cpp
+        src/app/CollectOutput.cpp
+        src/app/LiveSketchTool.cpp
+        src/app/ExternalMcp.cpp
         src/app/MediaDocker.cpp
         src/app/MainWindow.cpp
         src/app/Canvas.cpp
@@ -249,6 +290,7 @@ if(VEK_BUILD_APP)
         src/app/MenuIcons.cpp
         src/app/CustomToolbars.cpp
         src/app/CutoutAssistant.cpp
+        src/app/SubjectFinder.cpp
         src/app/McpServer.cpp
         src/app/ClaudeCode.cpp
         src/app/WebSearch.cpp
@@ -262,6 +304,9 @@ if(VEK_BUILD_APP)
         src/app/UiScale.cpp
         src/app/TangentaStyle.cpp
         src/app/Splash.cpp
+        src/app/UpdateCheck.cpp
+        src/app/MaterialDownloader.cpp
+        src/app/HelpWindow.cpp
         src/app/Language.cpp
         src/app/FreehandTool.cpp
         src/app/ShapeTool.cpp
@@ -293,7 +338,11 @@ if(VEK_BUILD_APP)
         RESOURCE_PREFIX /i18n
         LUPDATE_OPTIONS -source-language de -locations none -no-obsolete)
     endif()
+    # Benutzerhilfe (tools/build-help.py aus docs/help)
+    file(GLOB_RECURSE VEK_HELP RELATIVE ${CMAKE_CURRENT_SOURCE_DIR} resources/help/*.html resources/help/*.json resources/help/img/*)
+    qt_add_resources(vekapp "help" PREFIX "/help" BASE resources/help FILES ${VEK_HELP})
     qt_add_resources(vekapp "dxf" PREFIX "/dxf" BASE resources/dxf FILES resources/dxf/acad2004.dxf)
+    qt_add_resources(vekapp "claude-skill" PREFIX "/claude-skill" BASE resources/claude-skill FILES resources/claude-skill/SKILL.md)
     qt_add_resources(vekapp "brand" PREFIX "/brand" BASE resources/brand FILES
         resources/brand/tangenta.svg resources/brand/tangenta-mark.svg
         resources/brand/tangenta-16.png resources/brand/tangenta-24.png
@@ -306,6 +355,28 @@ if(VEK_BUILD_APP)
     elseif(APPLE)
         set(TANGENTA_RC ${CMAKE_CURRENT_SOURCE_DIR}/resources/brand/tangenta.icns)
         set_source_files_properties(${TANGENTA_RC} PROPERTIES MACOSX_PACKAGE_LOCATION Resources)
+    endif()
+    # Entrauscher Intel Open Image Denoise (Apache 2.0): entpackte Ausgabe von github.com/RenderKit/oidn/releases;
+    # TANGENTA lädt die Bibliothek zur Laufzeit (src/core/Denoise3D.cpp), ohne sie bleibt das Bild unverändert
+    set(VEK_OIDN_DIR "" CACHE PATH "Open Image Denoise 2.x (Ordner mit bin/ bzw. lib/)")
+    if(NOT VEK_OIDN_DIR AND EXISTS "$ENV{USERPROFILE}/deps/oidn-2.5.1.x64.windows")
+        set(VEK_OIDN_DIR "$ENV{USERPROFILE}/deps/oidn-2.5.1.x64.windows")
+    endif()
+    if(NOT VEK_OIDN_DIR AND EXISTS "$ENV{HOME}/deps/oidn-2.5.1.x86_64.linux")
+        set(VEK_OIDN_DIR "$ENV{HOME}/deps/oidn-2.5.1.x86_64.linux")
+    endif()
+    if(VEK_OIDN_DIR)
+        if(WIN32)
+            file(GLOB VEK_OIDN_RUNTIME "${VEK_OIDN_DIR}/bin/OpenImageDenoise.dll" "${VEK_OIDN_DIR}/bin/OpenImageDenoise_core.dll"
+                 "${VEK_OIDN_DIR}/bin/OpenImageDenoise_device_cpu.dll" "${VEK_OIDN_DIR}/bin/OpenImageDenoise_device_cuda.dll"
+                 "${VEK_OIDN_DIR}/bin/tbb12.dll")
+        else()
+            file(GLOB VEK_OIDN_RUNTIME "${VEK_OIDN_DIR}/lib/libOpenImageDenoise.so*" "${VEK_OIDN_DIR}/lib/libOpenImageDenoise_core.so*"
+                 "${VEK_OIDN_DIR}/lib/libOpenImageDenoise_device_cpu.so*" "${VEK_OIDN_DIR}/lib/libOpenImageDenoise_device_cuda.so*"
+                 "${VEK_OIDN_DIR}/lib/libtbb.so*")
+        endif()
+        file(COPY ${VEK_OIDN_RUNTIME} DESTINATION ${CMAKE_BINARY_DIR} FOLLOW_SYMLINK_CHAIN)
+        message(STATUS "Open Image Denoise: ${VEK_OIDN_DIR}")
     endif()
     qt_add_executable(tangenta src/app/main.cpp ${TANGENTA_RC})
     target_link_libraries(tangenta PRIVATE vekapp)
@@ -325,14 +396,20 @@ if(VEK_BUILD_APP)
             MACOSX_BUNDLE_BUNDLE_VERSION ${PROJECT_VERSION})
         add_custom_command(TARGET tangenta POST_BUILD
             COMMAND ${CMAKE_COMMAND} -E copy_directory ${VEK_DICTIONARY_SOURCE}
-                    $<TARGET_BUNDLE_CONTENT_DIR:tangenta>/Resources/dictionaries)
+                    $<TARGET_BUNDLE_CONTENT_DIR:tangenta>/Resources/dictionaries
+            COMMAND ${CMAKE_COMMAND} -E copy_directory ${VEK_MATERIALS3D_SOURCE}
+                    $<TARGET_BUNDLE_CONTENT_DIR:tangenta>/Resources/materials3d)
     endif()
 
     if(UNIX AND NOT APPLE)
         include(GNUInstallDirs)
         install(TARGETS tangenta RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
+        if(VEK_OIDN_RUNTIME)
+            install(FILES ${VEK_OIDN_RUNTIME} DESTINATION lib/tangenta)
+        endif()
         install(FILES resources/brand/tangenta.desktop DESTINATION ${CMAKE_INSTALL_DATADIR}/applications)
         install(DIRECTORY resources/dictionaries/ DESTINATION ${CMAKE_INSTALL_DATADIR}/tangenta/dictionaries)
+        install(DIRECTORY resources/materials3d/ DESTINATION ${CMAKE_INSTALL_DATADIR}/tangenta/materials3d)
         install(FILES resources/brand/tangenta.svg
                 DESTINATION ${CMAKE_INSTALL_DATADIR}/icons/hicolor/scalable/apps)
         foreach(size 16 24 32 48 64 128 256 512)
@@ -346,7 +423,7 @@ endif()
 if(VEK_BUILD_TESTS)
     enable_testing()
     qt_add_executable(tst_core tests/tst_core.cpp)
-    target_link_libraries(tst_core PRIVATE vekcore Qt6::Test)
+    target_link_libraries(tst_core PRIVATE vekcore Qt6::Test miniz)
     add_test(NAME tst_core COMMAND tst_core)
     # offscreen findet unter Windows ohne Schriftverzeichnis keine Systemschriften
     set(VEK_TEST_ENV "QT_QPA_PLATFORM=offscreen")
@@ -354,6 +431,12 @@ if(VEK_BUILD_TESTS)
         list(APPEND VEK_TEST_ENV "QT_QPA_FONTDIR=$ENV{SystemRoot}/Fonts")
     endif()
     set_tests_properties(tst_core PROPERTIES ENVIRONMENT "${VEK_TEST_ENV}")
+    # Echtes 3D: Raytracer auf CPU und GPU (Vulkan/Direct3D/OpenGL/CUDA, soweit vorhanden)
+    qt_add_executable(tst_render tests/tst_render.cpp)
+    target_link_libraries(tst_render PRIVATE vekcore Qt6::Test Qt6::GuiPrivate)
+    target_compile_definitions(tst_render PRIVATE VEK_SOURCE_DIR="${CMAKE_CURRENT_SOURCE_DIR}")
+    add_test(NAME tst_render COMMAND tst_render)
+    set_tests_properties(tst_render PROPERTIES ENVIRONMENT "${VEK_TEST_ENV}")
 
     if(VEK_BUILD_APP)
         qt_add_executable(tst_tools tests/tst_tools.cpp)
@@ -365,5 +448,11 @@ if(VEK_BUILD_TESTS)
         target_compile_definitions(tst_tools PRIVATE VEK_SOURCE_DIR="${CMAKE_CURRENT_SOURCE_DIR}")
         add_test(NAME tst_tools COMMAND tst_tools)
         set_tests_properties(tst_tools PROPERTIES ENVIRONMENT "${VEK_TEST_ENV}")
+        # Release-Prüfung: alle Menübefehle, Dialoge und Werkzeuge im Hauptfenster (docs/release-tests.md)
+        qt_add_executable(tst_release tests/tst_release.cpp)
+        target_link_libraries(tst_release PRIVATE vekapp Qt6::Test)
+        target_compile_definitions(tst_release PRIVATE VEK_SOURCE_DIR="${CMAKE_CURRENT_SOURCE_DIR}")
+        add_test(NAME tst_release COMMAND tst_release)
+        set_tests_properties(tst_release PROPERTIES ENVIRONMENT "${VEK_TEST_ENV}")
     endif()
 endif()

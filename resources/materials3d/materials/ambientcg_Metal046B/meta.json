@@ -1,0 +1,13 @@
+{
+ "id": "ambientcg:Metal046B",
+ "names": {
+  "de": "Schwarzstahl",
+  "en": "Black steel"
+ },
+ "category": "metal",
+ "source": "ambientCG",
+ "license": "CC0",
+ "url": "https://ambientcg.com/a/Metal046B",
+ "size_mm": 500,
+ "kind": "material"
+}

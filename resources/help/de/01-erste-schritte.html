@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Erste Schritte</title><style>
+body { font-size: 10pt; color: #1d1d1d; }
+h1 { font-size: 18pt; color: #1f2d3a; margin-top: 4px; margin-bottom: 10px; }
+h2 { font-size: 13pt; color: #1f2d3a; margin-top: 18px; margin-bottom: 6px; }
+h3 { font-size: 11pt; color: #1f2d3a; margin-top: 12px; margin-bottom: 4px; }
+p, li { line-height: 135%; }
+code { font-family: Consolas, 'DejaVu Sans Mono', monospace; background-color: #f2f3f5; }
+pre { font-family: Consolas, 'DejaVu Sans Mono', monospace; background-color: #f2f3f5; padding: 6px; }
+table { border-collapse: collapse; margin-top: 4px; margin-bottom: 8px; }
+th { background-color: #e4ecf6; text-align: left; padding: 3px 8px; }
+td { padding: 3px 8px; }
+blockquote { background-color: #fff6e5; margin: 6px 0px; padding: 4px 10px; }
+a { color: #1f5fae; }
+</style></head>
+<body>
+<h1 id="erste-schritte"><a name="erste-schritte"></a>Erste Schritte</h1>
+<p>Dieses Kapitel führt Sie von der Installation bis zur ersten gespeicherten Zeichnung: TANGENTA einrichten, ein Dokument anlegen, eine Form zeichnen, speichern, wieder öffnen und Schritte rückgängig machen.</p>
+<h2 id="installation"><a name="installation"></a>Installation</h2>
+<p>Die Installationspakete finden Sie auf der Download-Seite (https://tangenta.ch/download.html) und auf GitHub (https://github.com/roli8200/tangenta/releases/latest). In den folgenden Beispielen steht <code>0.92</code> für die Versionsnummer; setzen Sie die Nummer Ihrer Datei ein.</p>
+<h3 id="windows-10-und-11"><a name="windows-10-und-11"></a>Windows 10 und 11</h3>
+<p>Es gibt zwei Pakete:</p>
+<table>
+<thead>
+<tr>
+<th>Datei</th>
+<th>Wofür</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>TANGENTA-0.92-x64-setup.exe</code></td>
+<td>Installation mit Assistent, für den einzelnen Rechner</td>
+</tr>
+<tr>
+<td><code>TANGENTA-0.92-x64.msi</code></td>
+<td>Verteilung im Netzwerk, zum Beispiel über GPO, Intune oder ein Skript</td>
+</tr>
+</tbody>
+</table>
+<ol>
+<li>Laden Sie <code>TANGENTA-0.92-x64-setup.exe</code> herunter.</li>
+<li>Doppelklicken Sie die Datei und folgen Sie dem Assistenten.</li>
+<li>Starten Sie TANGENTA über das Startmenü.</li>
+</ol>
+<p>Die Pakete sind noch nicht signiert. Zeigt Windows die Meldung «Der Computer wurde durch Windows geschützt», klicken Sie auf <strong>Weitere Informationen</strong> und dann auf <strong>Trotzdem ausführen</strong>.</p>
+<p>Stille Installation für Administratoren:</p>
+<table>
+<thead>
+<tr>
+<th>Aufgabe</th>
+<th>Befehl</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Setup, ohne Fragen</td>
+<td><code>TANGENTA-0.92-x64-setup.exe /quiet</code></td>
+</tr>
+<tr>
+<td>Setup mit Fortschrittsanzeige</td>
+<td><code>TANGENTA-0.92-x64-setup.exe /passive</code></td>
+</tr>
+<tr>
+<td>Zielordner und Desktopverknüpfung</td>
+<td><code>TANGENTA-0.92-x64-setup.exe /quiet InstallFolder="D:\Programme\TANGENTA" DesktopShortcut=1</code></td>
+</tr>
+<tr>
+<td>Setup entfernen</td>
+<td><code>TANGENTA-0.92-x64-setup.exe /uninstall /quiet</code></td>
+</tr>
+<tr>
+<td>MSI, ohne Fragen</td>
+<td><code>msiexec /i TANGENTA-0.92-x64.msi /qn</code></td>
+</tr>
+<tr>
+<td>MSI mit Zielordner</td>
+<td><code>msiexec /i TANGENTA-0.92-x64.msi /qn INSTALLFOLDER="D:\Programme\TANGENTA" DESKTOPSHORTCUT=1</code></td>
+</tr>
+<tr>
+<td>MSI mit Protokolldatei</td>
+<td><code>msiexec /i TANGENTA-0.92-x64.msi /qn /l*v C:\Temp\tangenta.log</code></td>
+</tr>
+<tr>
+<td>MSI entfernen</td>
+<td><code>msiexec /x TANGENTA-0.92-x64.msi /qn</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="macos-13-oder-neuer"><a name="macos-13-oder-neuer"></a>macOS 13 oder neuer</h3>
+<p><code>TANGENTA-0.92-macos.dmg</code> läuft auf Macs mit Apple-Chip und mit Intel-Prozessor.</p>
+<ol>
+<li>Öffnen Sie das Disk-Image mit einem Doppelklick.</li>
+<li>Ziehen Sie TANGENTA in den Ordner <strong>Programme</strong>.</li>
+<li>Starten Sie TANGENTA aus dem Ordner Programme.</li>
+</ol>
+<p>Die Mac-Fassung ist noch nicht von Apple beglaubigt. Beim ersten Start verweigert macOS deshalb das Öffnen:</p>
+<ol>
+<li>Öffnen Sie <strong>Systemeinstellungen &gt; Datenschutz &amp; Sicherheit</strong>.</li>
+<li>Scrollen Sie nach unten und klicken Sie neben dem Hinweis zu TANGENTA auf <strong>Dennoch öffnen</strong>.</li>
+</ol>
+<p>Alternativ entfernen Sie die Quarantäne-Markierung im Terminal:</p>
+<pre><code class="language-sh">xattr -dr com.apple.quarantine /Applications/TANGENTA.app
+</code></pre>
+<h3 id="debian-und-ubuntu"><a name="debian-und-ubuntu"></a>Debian und Ubuntu</h3>
+<p>Es gibt je ein Paket für Debian 12, Debian 13, Ubuntu 24.04 und Ubuntu 26.04. Qt 6.10 ist im Paket enthalten. Wählen Sie das Paket für Ihr System und installieren Sie es im Terminal:</p>
+<pre><code class="language-sh">sudo apt install ./tangenta_0.92-1.debian12_amd64.deb
+</code></pre>
+<p>Entfernen: <code>sudo apt remove tangenta</code></p>
+<h3 id="andere-linux-systeme-flatpak"><a name="andere-linux-systeme-flatpak"></a>Andere Linux-Systeme (Flatpak)</h3>
+<p>Für Fedora, openSUSE, Arch, Mint und alle anderen Systeme mit Flatpak. Flatpak holt die KDE-Laufzeit (Qt 6.10) bei der Installation von Flathub.</p>
+<pre><code class="language-sh">flatpak install --user TANGENTA-0.92-x86_64.flatpak
+flatpak run ch.tangenta.Tangenta
+</code></pre>
+<blockquote>
+<p><strong>Tipp:</strong> Ob die heruntergeladenen Dateien unverändert sind, prüfen Sie mit der Prüfsummendatei <code>SHA256SUMS-0.92.txt</code>: <code>sha256sum --ignore-missing -c SHA256SUMS-0.92.txt</code></p>
+</blockquote>
+<h2 id="der-erste-start"><a name="der-erste-start"></a>Der erste Start</h2>
+<p>Beim Start zeigt TANGENTA kurz ein Startbild mit der Versionsnummer. Danach öffnet sich das Hauptfenster mit einem leeren Dokument im Format A4 hoch.</p>
+<p>Die Oberfläche folgt der Sprache Ihres Systems. Eine andere Sprache wählen Sie unter <strong>Ansicht &gt; Sprache</strong>; sie gilt ab dem nächsten Start (siehe <a href="13-anpassen.html">Anpassen</a>).</p>
+<p>Was beim Start geschieht, legen Sie unter <strong>Extras &gt; Optionen &gt; Arbeitsbereich &gt; Allgemein</strong> fest, im Feld «Beim Starten von TANGENTA:»:</p>
+<table>
+<thead>
+<tr>
+<th>Einstellung</th>
+<th>Wirkung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Neues Dokument</td>
+<td>leeres Dokument (Vorgabe)</td>
+</tr>
+<tr>
+<td>Neues Dokument aus Vorlage</td>
+<td>fragt nach einer Datei und öffnet sie als neues, unbenanntes Dokument</td>
+</tr>
+<tr>
+<td>Dokument öffnen</td>
+<td>zeigt den Dialog zum Öffnen</td>
+</tr>
+<tr>
+<td>Letztes bearbeitetes Dokument öffnen</td>
+<td>öffnet die zuletzt gespeicherte oder geöffnete Datei</td>
+</tr>
+<tr>
+<td>Nichts / Begrüssungsbildschirm</td>
+<td>leeres Dokument; einen Begrüssungsbildschirm hat TANGENTA nicht</td>
+</tr>
+</tbody>
+</table>
+<p>Einen Überblick über Menüs, Leisten und Andockfenster gibt das Kapitel <a href="02-oberflaeche.html">Die Oberfläche</a>.</p>
+<h2 id="ein-neues-dokument-anlegen"><a name="ein-neues-dokument-anlegen"></a>Ein neues Dokument anlegen</h2>
+<p>Wählen Sie <strong>Datei &gt; Neu</strong> (<code>Strg+N</code>). TANGENTA legt ein neues Dokument mit einer A4-Seite in einem eigenen Dokumentfenster an.</p>
+<p>Möchten Sie Format und Seitenzahl schon beim Anlegen wählen, schalten Sie unter <strong>Extras &gt; Optionen &gt; Arbeitsbereich &gt; Allgemein</strong> die Option «Dialogfeld 'Neue Dokumente' anzeigen» ein. <strong>Datei &gt; Neu</strong> öffnet dann den Dialog «Neues Dokument erstellen»:</p>
+<table>
+<thead>
+<tr>
+<th>Feld</th>
+<th>Bedeutung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Seitenformat</td>
+<td>A3, A4, A5, A6, Letter, Legal oder Eigene</td>
+</tr>
+<tr>
+<td>Breite, Höhe</td>
+<td>Seitengrösse in mm; die Felder rechnen (<code>297/2</code>)</td>
+</tr>
+<tr>
+<td>Querformat</td>
+<td>vertauscht Breite und Höhe</td>
+</tr>
+<tr>
+<td>Seitenanzahl</td>
+<td>Anzahl Seiten des neuen Dokuments</td>
+</tr>
+<tr>
+<td>Seitenansicht</td>
+<td>Einzelseitenansicht oder Mehrseitenansicht (alle Seiten nebeneinander)</td>
+</tr>
+<tr>
+<td>Dieses Dialogfeld immer anzeigen</td>
+<td>ausgeschaltet erscheint der Dialog beim nächsten Mal nicht mehr</td>
+</tr>
+</tbody>
+</table>
+<h2 id="die-seitengr-sse-ndern"><a name="die-seitengr-sse-ndern"></a>Die Seitengrösse ändern</h2>
+<p>Die Seitengrösse ändern Sie jederzeit in der Eigenschaftsleiste:</p>
+<ol>
+<li>Wählen Sie das Auswahlwerkzeug und klicken Sie auf eine leere Stelle, damit nichts ausgewählt ist.</li>
+<li>Die Eigenschaftsleiste zeigt jetzt die Seitenfelder: «Papierformat», «Seitenbreite», «Seitenhöhe», die Schaltflächen «Hochformat» und «Querformat» sowie «Alle Seiten» oder «Aktuelle Seite».</li>
+<li>Wählen Sie ein Format oder tippen Sie Breite und Höhe ein und bestätigen Sie mit <code>Eingabe</code>.</li>
+</ol>
+<p>Im selben Zustand stellen Sie unter «Einheiten:» die Masseinheit für Lineale und alle Längenfelder ein. Tippen Sie in ein Längenfeld eine Einheit mit (<code>10 pt</code>, <code>2 in</code>, <code>3 cm</code>), rechnet TANGENTA den Wert um.</p>
+<p>Weitere Wege:</p>
+<ul>
+<li><strong>Layout &gt; Seitenausrichtung wechseln</strong> dreht die aktuelle Seite zwischen Hoch- und Querformat.</li>
+<li><strong>Extras &gt; Optionen &gt; Dokument &gt; Seitengrösse</strong> enthält Grösse, Ausrichtung, Anschnitt und die Auflösung.</li>
+</ul>
+<p>Mehr zu Seiten finden Sie im Kapitel <a href="11-seiten-ebenen.html#pages">Seiten und Ebenen</a>.</p>
+<h2 id="die-erste-form-zeichnen"><a name="die-erste-form-zeichnen"></a>Die erste Form zeichnen</h2>
+<ol>
+<li>Drücken Sie <code>F6</code> oder klicken Sie in der Hilfsmittelpalette links auf das Rechteck.</li>
+<li>Ziehen Sie mit gedrückter Maustaste auf der Seite ein Rechteck auf.
+   - Mit <code>Strg</code> wird es ein Quadrat.
+   - Mit <code>Umschalt</code> wächst es von der Mitte aus.</li>
+<li>Lassen Sie die Maustaste los. Das Rechteck bleibt ausgewählt.</li>
+<li>Klicken Sie mit der linken Maustaste auf ein Farbfeld der Farbpalette am rechten Rand: Das Rechteck erhält diese Füllung.</li>
+<li>Klicken Sie mit der rechten Maustaste auf ein Farbfeld: Das ändert die Konturfarbe.</li>
+<li>Drücken Sie die <code>Leertaste</code>, um zum Auswahlwerkzeug zu wechseln. Jetzt können Sie das Rechteck verschieben oder an den Griffen skalieren. Ein zweites <code>Leertaste</code> bringt Sie zurück zum Rechteck-Werkzeug.</li>
+</ol>
+<p>Mit <code>F7</code> zeichnen Sie Ellipsen, mit <code>Y</code> Polygone, mit <code>F5</code> freihändig. Alle Werkzeuge erklärt das Kapitel <a href="03-werkzeuge.html">Werkzeuge</a>.</p>
+<p><a href="https://www.youtube.com/watch?v=Gho-_xoUqXM">Video: TANGENTA Grundlagen für Einsteiger – alle wichtigen Werkzeuge in einem Kurs</a></p>
+<h2 id="speichern"><a name="speichern"></a>Speichern</h2>
+<p>TANGENTA speichert Zeichnungen im eigenen Format «TANGENTA-Dokument» mit der Endung <code>.vek</code>.</p>
+<ol>
+<li>Wählen Sie <strong>Datei &gt; Speichern</strong> (<code>Strg+S</code>).</li>
+<li>Beim ersten Speichern fragt TANGENTA nach Ordner und Dateiname. Die Endung <code>.vek</code> wird ergänzt, wenn Sie keine angeben.</li>
+<li>Danach speichert <code>Strg+S</code> ohne Rückfrage in dieselbe Datei. Die Statusleiste meldet «Gespeichert: …».</li>
+</ol>
+<p>Mit <strong>Datei &gt; Speichern unter …</strong> (unter Linux und macOS <code>Strg+Umschalt+S</code>) speichern Sie unter einem neuen Namen oder an einem anderen Ort.</p>
+<h3 id="sicherungskopien"><a name="sicherungskopien"></a>Sicherungskopien</h3>
+<p>TANGENTA schützt Ihre Arbeit auf zwei Arten. Beides stellen Sie unter <strong>Extras &gt; Optionen &gt; Arbeitsbereich &gt; Speichern</strong> ein.</p>
+<ul>
+<li><strong>Sicherungskopie beim Speichern erstellen</strong> (eingeschaltet): Vor dem Überschreiben legt TANGENTA die bisherige Fassung als <code>Backup_of_&lt;Dateiname&gt;</code> in denselben Ordner.</li>
+<li><strong>Automatische Sicherung</strong> (eingeschaltet, alle 20 Minuten): Geänderte Dokumente werden als <code>AutoBackup_of_&lt;Name&gt;.vek</code> gesichert, standardmässig im temporären Ordner des Benutzers. Unter «Standardordner:» wählen Sie stattdessen einen bestimmten Ordner.</li>
+</ul>
+<blockquote>
+<p><strong>Tipp:</strong> Andere Formate wie PDF, SVG oder PNG erzeugen Sie mit <strong>Datei &gt; Exportieren …</strong> (<code>Strg+E</code>). Siehe <a href="12-dateien.html">Dateien</a>.</p>
+</blockquote>
+<h2 id="ffnen"><a name="ffnen"></a>Öffnen</h2>
+<ol>
+<li>Wählen Sie <strong>Datei &gt; Öffnen …</strong> (<code>Strg+O</code>).</li>
+<li>Wählen Sie die Datei. Die Liste «Alle unterstützten Dateien» zeigt TANGENTA-Dokumente, Zeichnungen aus anderen Programmen (CDR, CMX), PDF und Illustrator, SVG, PostScript und DXF sowie Bilder.</li>
+</ol>
+<p>Jede geöffnete Datei erscheint in einem eigenen Dokumentfenster. Ist das aktuelle Dokument noch leer und unverändert, ersetzt die geöffnete Datei es. Zwischen offenen Dokumenten wechseln Sie mit <code>Strg+F6</code> oder über das Menü <strong>Fenster</strong> (siehe <a href="02-oberflaeche.html#windows">Mehrere Dokumente</a>).</p>
+<ul>
+<li>Öffnen Sie eine Bilddatei, legt TANGENTA ein neues Dokument an und setzt das Bild hinein.</li>
+<li>Fremde Formate wie CDR, PDF oder SVG werden in bearbeitbare Objekte umgewandelt. Jede Seite der Datei wird eine Seite des Dokuments. Fehlen Schriften, fragt TANGENTA, wie sie ersetzt werden sollen.</li>
+<li>Mit <strong>Datei &gt; Importieren …</strong> (<code>Strg+I</code>) holen Sie Bilder und Vektorgrafiken in das aktuelle Dokument, statt ein neues zu öffnen.</li>
+<li>Bilder aus dem Dateimanager oder dem Browser können Sie direkt auf die Zeichenfläche ziehen.</li>
+</ul>
+<p>Unter Windows können Sie <code>.vek</code>-Dateien mit TANGENTA verknüpfen, damit sie sich per Doppelklick öffnen: <strong>Extras &gt; Optionen &gt; Global &gt; Filter &gt; Verknüpfen</strong>.</p>
+<p>Mehr zu Formaten, Import und Export steht im Kapitel <a href="12-dateien.html#formats">Dateien</a>.</p>
+<h2 id="r-ckg-ngig-machen"><a name="r-ckg-ngig-machen"></a>Rückgängig machen</h2>
+<ul>
+<li><strong>Bearbeiten &gt; Rückgängig</strong> (<code>Strg+Z</code>) nimmt den letzten Schritt zurück. Der Menüeintrag nennt den Schritt, zum Beispiel «Rückgängig: Füllung».</li>
+<li><code>Strg+Umschalt+Z</code> stellt den zurückgenommenen Schritt wieder her (zweiter Eintrag im Menü <strong>Bearbeiten</strong>).</li>
+<li><strong>Bearbeiten &gt; Wiederholen</strong> (<code>Strg+R</code>) wendet den letzten Befehl noch einmal auf die aktuelle Auswahl an.</li>
+</ul>
+<p>Die Schaltflächen für Rückgängig und Wiederherstellen finden Sie auch in der Standardleiste. Wie viele Schritte TANGENTA aufbewahrt, legen Sie unter <strong>Extras &gt; Optionen &gt; Arbeitsbereich &gt; Allgemein</strong> im Feld «Normal:» fest (Vorgabe: 150).</p>
+<blockquote>
+<p><strong>Tipp:</strong> Was der KI-Assistent in einer Antwort ändert oder ein Skript in einem Lauf erledigt, nimmt ein einziges <code>Strg+Z</code> zurück.</p>
+</blockquote>
+<h2 id="dokument-schliessen-und-beenden"><a name="dokument-schliessen-und-beenden"></a>Dokument schliessen und beenden</h2>
+<ul>
+<li><strong>Datei &gt; Schliessen</strong> (<code>Strg+F4</code>) schliesst das aktuelle Dokument, <strong>Datei &gt; Alle schliessen</strong> alle Dokumente.</li>
+<li><strong>Datei &gt; Beenden</strong> (<code>Alt+F4</code>) beendet TANGENTA.</li>
+</ul>
+<p>Hat ein Dokument ungespeicherte Änderungen, fragt TANGENTA vorher: «Das Dokument wurde geändert. Änderungen speichern?» Wählen Sie Speichern, Verwerfen oder Abbrechen.</p>
+</body></html>

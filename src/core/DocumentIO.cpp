@@ -1,6 +1,10 @@
 #include "DocumentIO.h"
+#include "Busy.h"
 
 #include "ImageObject.h"
+#include "Hdri3D.h"
+#include "Mesh3D.h"
+#include "Object3D.h"
 #include "Page.h"
 #include "ImagePool.h"
 #include "Serialization.h"
@@ -20,6 +24,48 @@ const char* const kMimetypeEntry = "mimetype";
 const char* const kManifestEntry = "manifest.json";
 const char* const kDocumentEntry = "document.json";
 const QString kImagePrefix = QStringLiteral("images/");
+const QString kMeshPrefix = QStringLiteral("meshes/");
+
+// Bilder in gespeicherten Ausgangsobjekten eines 3D-Objekts (JSON)
+void collectJsonImages(const QJsonValue& v, QStringList& keys)
+{
+    if (v.isArray()) {
+        for (const QJsonValue& c : v.toArray())
+            collectJsonImages(c, keys);
+    } else if (v.isObject()) {
+        const QJsonObject o = v.toObject();
+        if (o.value(QStringLiteral("type")).toString() == QLatin1String("image")) {
+            const QString key = o.value(QStringLiteral("image")).toString();
+            if (!key.isEmpty() && !keys.contains(key))
+                keys << key;
+        }
+        for (auto it = o.begin(); it != o.end(); ++it)
+            if (it->isArray() || it->isObject())
+                collectJsonImages(*it, keys);
+    }
+}
+
+const QString kEnvironmentPrefix = QStringLiteral("environments/");
+
+// HDRI-Umgebungen der 3D-Objekte
+void collectHdris(const Node& node, QStringList& keys)
+{
+    if (const auto* o = node_cast<Object3D>(&node); o && !o->scene().environment.hdri.isEmpty() && !keys.contains(o->scene().environment.hdri))
+        keys << o->scene().environment.hdri;
+    for (int i = 0; i < node.childCount(); ++i)
+        collectHdris(*node.child(i), keys);
+}
+
+// Netze der 3D-Objekte
+void collectMeshes(const Node& node, QStringList& keys)
+{
+    if (const auto* o = node_cast<Object3D>(&node))
+        for (const d3::Body& b : o->scene().bodies)
+            if (b.geometry.shape == d3::Shape::Mesh && !b.geometry.mesh.isEmpty() && !keys.contains(b.geometry.mesh))
+                keys << b.geometry.mesh;
+    for (int i = 0; i < node.childCount(); ++i)
+        collectMeshes(*node.child(i), keys);
+}
 
 // Schlüssel aller Bilder im Baum, jeder nur einmal
 void collectImages(const Node& node, QStringList& keys)
@@ -31,6 +77,19 @@ void collectImages(const Node& node, QStringList& keys)
         for (const PatternFill* p : {&o->style().fill.pattern, &o->transparency().pattern})
             if (p->kind == PatternFill::Kind::Bitmap && !p->imageKey.isEmpty() && !keys.contains(p->imageKey))
                 keys << p->imageKey;
+    }
+    // Texturen und Bilder der Ausgangsobjekte von 3D-Objekten
+    if (const auto* o3 = node_cast<Object3D>(&node)) {
+        for (const d3::Body& b : o3->scene().bodies)
+            for (const d3::Part& p : b.parts) {
+                const d3::Texture& t = p.material.texture;
+                if (t.kind != d3::Texture::Kind::Image)
+                    continue;
+                for (const QString& key : {t.image, t.normalMap, t.roughnessMap, t.metalMap})
+                    if (!key.isEmpty() && !keys.contains(key))
+                        keys << key;
+            }
+        collectJsonImages(o3->sources(), keys);
     }
     // Eingebettetes Hintergrundbild (Optionen > Dokument > Hintergrund)
     if (const auto* page = node_cast<Page>(&node)) {
@@ -125,13 +184,36 @@ QByteArray saveToBytes(const Document& doc, QString* error)
     // Bilder unverändert (JPEG bleibt JPEG) und ohne erneute Kompression
     QStringList images;
     collectImages(doc.root(), images);
-    for (const QString& key : std::as_const(images)) {
+    for (int i = 0; i < images.size(); ++i) {
+        const QString& key = images[i];
+        busy::step(i, int(images.size()));
         const QByteArray bytes = imagepool::encoded(key);
         if (bytes.isEmpty())
             continue;
         const QByteArray name = (kImagePrefix + key + QLatin1Char('.') + imagepool::suffix(key)).toUtf8();
         ok = ok && mz_zip_writer_add_mem(&zip, name.constData(), bytes.constData(), static_cast<size_t>(bytes.size()),
                                          MZ_NO_COMPRESSION);
+    }
+    // Netze der 3D-Objekte als OBJ
+    QStringList meshes;
+    collectMeshes(doc.root(), meshes);
+    for (const QString& key : std::as_const(meshes)) {
+        const QByteArray bytes = d3::meshpool::encoded(key);
+        if (bytes.isEmpty())
+            continue;
+        const QByteArray name = (kMeshPrefix + key + QStringLiteral(".obj")).toUtf8();
+        ok = ok && mz_zip_writer_add_mem(&zip, name.constData(), bytes.constData(), static_cast<size_t>(bytes.size()),
+                                         MZ_DEFAULT_COMPRESSION);
+    }
+    // HDRI-Umgebungen (Radiance-Dateien, schon komprimiert)
+    QStringList hdris;
+    collectHdris(doc.root(), hdris);
+    for (const QString& key : std::as_const(hdris)) {
+        const QByteArray bytes = d3::hdrpool::encoded(key);
+        if (bytes.isEmpty())
+            continue;
+        const QByteArray name = (kEnvironmentPrefix + key + QStringLiteral(".hdr")).toUtf8();
+        ok = ok && mz_zip_writer_add_mem(&zip, name.constData(), bytes.constData(), static_cast<size_t>(bytes.size()), MZ_NO_COMPRESSION);
     }
     void* buffer = nullptr;
     size_t size = 0;
@@ -182,7 +264,11 @@ std::unique_ptr<Document> loadFromBytes(const QByteArray& data, QString* error)
     for (const QString& name : zip.names()) {
         QByteArray bytes;
         if (name.startsWith(kImagePrefix) && zip.read(name.toUtf8().constData(), bytes))
-            imagepool::add(bytes);
+            imagepool::add(bytes, false); // erst dekodieren, wenn die Seite zu sehen ist
+        else if (name.startsWith(kMeshPrefix) && zip.read(name.toUtf8().constData(), bytes))
+            d3::meshpool::addEncoded(bytes);
+        else if (name.startsWith(kEnvironmentPrefix) && zip.read(name.toUtf8().constData(), bytes))
+            d3::hdrpool::add(bytes);
     }
 
     QString treeError;

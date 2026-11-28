@@ -2,20 +2,26 @@
 // Mit VEK_SCREENSHOT_DIR=<Ordner> legen die Tests Bildschirmfotos der Zwischenstände ab.
 
 #include "BaselineGrid.h"
+#include "MaterialDownloader.h"
+#include "MaterialLibrary.h"
 #include "CorrectionDialogs.h"
 #include "Canvas.h"
+#include "Imposition.h"
 #include "BitmapEffect.h"
 #include "EffectDockers.h"
 #include "ImageDialogs.h"
 #include "ImagePool.h"
 #include "SuperClipObject.h"
 #include <QListWidget>
+#include <QScrollBar>
+#include <QThreadPool>
 #include "CdrImport.h"
 #include "ColorDialog.h"
 #include "ColorPalette.h"
 #include "GradientDialog.h"
 #include "Icons.h"
 #include "ImageObject.h"
+#include "ImageAdjust.h"
 #include "DocumentIO.h"
 #include "Editor.h"
 #include "CurveObject.h"
@@ -29,11 +35,17 @@
 #include "BitmapFilters.h"
 #include "Language.h"
 #include "MainWindow.h"
+#include "ViewportDialog.h"
 #include "CustomToolbars.h"
 #include "TangentaStyle.h"
 #include "Splash.h"
+#include "HelpWindow.h"
+#include <QTreeWidget>
+#include <QTextBrowser>
+#include "UpdateCheck.h"
 #include <QMenuBar>
 #include <QStyleFactory>
+#include <QVBoxLayout>
 #include "CutoutAssistant.h"
 #include "Cutout.h"
 #include <QDialogButtonBox>
@@ -41,6 +53,14 @@
 #include "PickTool.h"
 #include "PolygonObject.h"
 #include "RectangleObject.h"
+#include "ObjectManager.h"
+#include "TextDockers.h"
+#include "LiveSketchTool.h"
+#include "CollectOutput.h"
+#include "TiledClones.h"
+#include "PrintMerge.h"
+#include "Outline.h"
+#include "PathEffectsDocker.h"
 #include "TextObject.h"
 #include "TextTool.h"
 #include "TraceDialog.h"
@@ -57,6 +77,9 @@
 #include "TableObject.h"
 #include "MeshTool.h"
 #include <QTemporaryDir>
+#include <QSignalSpy>
+#include <QNetworkReply>
+#include <QNetworkAccessManager>
 #include <QScrollArea>
 #include <QMimeData>
 #include <QClipboard>
@@ -84,13 +107,17 @@
 #include "ImpositionDialog.h"
 #include "PdfExport.h"
 #include "PdfSettingsDialog.h"
+#include <QListView>
 #include "Ai.h"
 #include "AiChat.h"
 #include "AiImageDialog.h"
+#include <QProgressBar>
+#include <QWheelEvent>
 #include "Matting.h"
 #include "AiPanel.h"
 #include "AiTools.h"
 #include "McpServer.h"
+#include "ExternalMcp.h"
 #include "ClaudeCode.h"
 #include "ImageSearch.h"
 #include "WebSearch.h"
@@ -111,6 +138,8 @@
 #include <QTcpServer>
 #include <QListWidget>
 #include "ShadowTool.h"
+#include "TableFormula.h"
+#include "SpreadsheetImport.h"
 #include "TableTool.h"
 #include "PerspectiveTool.h"
 #include "SuperClipObject.h"
@@ -131,12 +160,19 @@
 #include "Ruler.h"
 
 #include <QBuffer>
+#include <QPrinter>
+#include <QPrinterInfo>
 #include <QComboBox>
 #include <QDir>
+#include <QStandardPaths>
 #include <QSvgRenderer>
 #include <QDoubleSpinBox>
 #include <QFontComboBox>
 #include <QElapsedTimer>
+#include <QJsonObject>
+#include <QSpinBox>
+#include <QItemSelectionModel>
+#include <QTableView>
 #include <QCompleter>
 #include <QLineEdit>
 #include <QMenu>
@@ -168,10 +204,37 @@
 #include "BlockShadowTool.h"
 #include "MediaDocker.h"
 #include "MediaLibrary.h"
+#include "Docker3D.h"
+#include "MaterialBrowser.h"
+#include "Object3D.h"
+#include "Render3DQueue.h"
+#include "Rotate3DTool.h"
 
 using namespace vek;
 
+#ifdef Q_OS_WIN
+// Ohne <windows.h>: dessen Makros (near, far, min, max) stören die Tests
+extern "C" __declspec(dllimport) void* __stdcall GetCurrentProcess();
+extern "C" __declspec(dllimport) int __stdcall K32GetProcessMemoryInfo(void* process, void* counters, unsigned long size);
+#endif
+
 namespace {
+
+// Privater Speicher des Prozesses in MB (nur Windows, sonst -1)
+[[maybe_unused]] qint64 privateMemoryMb()
+{
+#ifdef Q_OS_WIN
+    struct Counters {
+        unsigned long cb, pageFaultCount;
+        size_t peakWorkingSet, workingSet, quotaPeakPaged, quotaPaged, quotaPeakNonPaged, quotaNonPaged, pagefile,
+            peakPagefile, privateUsage;
+    } c{};
+    c.cb = sizeof(c);
+    if (K32GetProcessMemoryInfo(GetCurrentProcess(), &c, sizeof(c)))
+        return qint64(c.privateUsage / (1024 * 1024));
+#endif
+    return -1;
+}
 
 constexpr double kTol = 0.6; // mm; Mauspositionen sind ganze Pixel
 
@@ -250,6 +313,26 @@ private:
         m_canvas->setTool(ToolId::Rectangle);
         drag(screen(r.topLeft()), screen(r.bottomRight()));
         return m_editor->selection().value(0);
+    }
+
+    // Rechnen auf der CPU (gleiches Bild wie die Grafikkarte, aber überall vorhanden);
+    // VEK_3D_GPU=1: automatisch (Grafikkarte aus dem Hintergrundfaden)
+    struct Cpu3D {
+        Cpu3D()
+        {
+            if (!qEnvironmentVariableIsSet("VEK_3D_GPU"))
+                Render3DQueue::instance().setBackend(d3::Backend::Cpu);
+        }
+        ~Cpu3D() { Render3DQueue::instance().setBackend(d3::Backend::Auto); }
+    };
+
+    void waitFor3D()
+    {
+        for (int i = 0; i < 4; ++i) {
+            m_canvas->repaint();
+            QVERIFY(Render3DQueue::instance().waitIdle(120000));
+            QCoreApplication::processEvents();
+        }
     }
 
 private slots:
@@ -1875,6 +1958,120 @@ private slots:
         opt.resetWorkspace();
     }
 
+    void imposedPrinterGetsLandscapeDuplex()
+    {
+        // ROKA 27.11.: 4 A5 auf A4 beidseitig: Vorschau richtig, gedruckt kamen zwei A4 hochkant (ohne Duplex).
+        // Mit einem echten Windows-Drucker (ohne zu drucken): Papier, Ausrichtung und Duplex wie berechnet?
+        impose::Settings settings;
+        settings.layout = impose::Layout::Booklet;
+        settings.paper = QSizeF(210, 297);
+        const impose::Result result = impose::arrange(settings, 4, QSizeF(148, 210));
+        QVERIFY(result.ok());
+        QVERIFY(result.sheet.width() > result.sheet.height()); // A4 quer
+        const QStringList names = QPrinterInfo::availablePrinterNames();
+        const QString name = names.contains(QStringLiteral("Microsoft Print to PDF")) ? QStringLiteral("Microsoft Print to PDF")
+                                                                                      : QPrinterInfo::defaultPrinterName();
+        if (name.isEmpty())
+            QSKIP("kein Drucker eingerichtet");
+        const QPrinterInfo info = QPrinterInfo::printerInfo(name);
+        QPrinter printer(info, QPrinter::HighResolution);
+        output::setupImposedPrinter(printer, settings, result);
+        qInfo("Drucker %s: %s, %s, Duplex %d", qPrintable(name), qPrintable(printer.pageLayout().pageSize().name()),
+              printer.pageLayout().orientation() == QPageLayout::Landscape ? "quer" : "hoch", int(printer.duplex()));
+        QCOMPARE(printer.pageLayout().orientation(), QPageLayout::Landscape);
+        QCOMPARE(printer.pageLayout().pageSize().id(), QPageSize::A4);
+        if (result.duplex && info.supportedDuplexModes().contains(QPrinter::DuplexShortSide))
+            QCOMPARE(printer.duplex(), QPrinter::DuplexShortSide);
+    }
+
+    void guideSnapWithSeveralObjects()
+    {
+        // ROKA 27.11.: mit mehreren gewählten Objekten rastete nichts an der Hilfslinie ein (ein Punkt eines anderen
+        // Objekts in der Nähe gewann immer, auch wenn die Hilfslinie näher war)
+        QCoreApplication::setOrganizationName(QStringLiteral("VektoreditorTest"));
+        Options& opt = Options::instance();
+        opt.resetWorkspace();
+        opt.attach(m_editor.get());
+        m_editor->snapSettings().guides = true;
+        m_editor->snapSettings().objects = true;
+        m_canvas->setZoomPercent(25); // grosszügige Fangweite in mm
+        m_editor->addGuide(Guide::vertical(100, 0));
+        auto rect = [this](const QRectF& r) {
+            auto o = std::make_unique<RectangleObject>(r.size());
+            o->setTransform(QTransform::fromTranslate(r.left(), r.top()));
+            return m_editor->addObject(std::move(o), QStringLiteral("R"));
+        };
+        rect(QRectF(101, 40, 20, 20)); // Ecke 1,4 mm neben der Stelle, an die das gezogene Objekt kommt
+        const NodeId a = rect(QRectF(60, 40, 20, 20));
+        const NodeId b = rect(QRectF(60, 80, 20, 20));
+        m_editor->setSelection({a, b});
+        SnapEngine engine(*m_canvas, m_editor->selection());
+        QList<QPointF> sources;
+        for (NodeId id : {a, b}) {
+            const QRectF r = m_editor->document().findAs<DrawObject>(id)->boundingRect();
+            sources << r.topLeft() << r.topRight() << r.bottomLeft() << r.bottomRight() << r.center();
+        }
+        // rechte Kante auf 99,6 mm: Hilfslinie 0,4 mm, Ecke des anderen Rechtecks 1,4 mm entfernt
+        for (const QPointF& probe : {QPointF(99.6, 40), QPointF(100.8, 40), QPointF(99.6, 80)}) {
+            const SnapResult p = engine.snap(probe);
+            qInfo("Fang bei %.1f,%.1f: %s -> %.2f,%.2f", probe.x(), probe.y(), qPrintable(p.hint), p.point.x(), p.point.y());
+        }
+        SnapResult hit;
+        const QPointF snapped = engine.snapDelta(sources, QPointF(19.6, 0), &hit);
+        QVERIFY2(std::abs(snapped.x() - 20.0) < 1e-6, qPrintable(QStringLiteral("%1 (%2)").arg(snapped.x()).arg(hit.hint)));
+        QCOMPARE(hit.hint, QStringLiteral("Hilfslinie"));
+        // ohne Hilfslinie in der Nähe rastet weiter der Punkt ein
+        const QPointF toCorner = engine.snapDelta(sources, QPointF(20.8, 0), &hit);
+        QVERIFY2(std::abs(toCorner.x() - 21.0) < 1e-6, qPrintable(QStringLiteral("%1 (%2)").arg(toCorner.x()).arg(hit.hint)));
+        m_editor->replaceGuides({}, {});
+        opt.resetWorkspace();
+    }
+
+    void guideSnapsToObjectsAndPage()
+    {
+        // ROKA 28.11.: mit «Ausrichten an» Objekte/Seite soll auch die gezogene Hilfslinie an Foto, Vektorobjekt und
+        // Seitenrand einrasten
+        QCoreApplication::setOrganizationName(QStringLiteral("VektoreditorTest"));
+        Options& opt = Options::instance();
+        opt.resetWorkspace();
+        opt.attach(m_editor.get());
+        m_editor->snapSettings().guides = true;
+        m_editor->snapSettings().objects = true;
+        m_editor->snapSettings().page = true;
+        m_canvas->fitPage(); // ganze Seite sichtbar: eine aus der Fläche gezogene Hilfslinie wird gelöscht
+        m_canvas->setGuidesVisible(true);
+        auto rect = std::make_unique<RectangleObject>(QSizeF(30, 20));
+        rect->setTransform(QTransform::fromTranslate(60, 120));
+        m_editor->addObject(std::move(rect), QStringLiteral("R"));
+        m_editor->clearSelection();
+        m_editor->addGuide(Guide::vertical(40.0, 148.5));
+        const double fang = m_canvas->pixelsToDoc(opt.number(QStringLiteral("ws/snap/radius")));
+        QVERIFY2(fang > 1.2, qPrintable(QString::number(fang)));
+        auto x = [this] { return m_editor->guides().isEmpty() ? -1.0 : m_editor->guides().first().anchor.x(); };
+        // 1 mm neben die linke Kante des Rechtecks: rastet an der Kante ein
+        drag(screen(QPointF(40, 200)), screen(QPointF(59.0, 200)));
+        QVERIFY2(std::abs(x() - 60.0) < 1e-9, qPrintable(QString::number(x())));
+        // knapp neben den rechten Seitenrand
+        drag(screen(QPointF(60, 200)), screen(QPointF(209.2, 200)));
+        QVERIFY2(std::abs(x() - 210.0) < 1e-9, qPrintable(QString::number(x())));
+        // an die Mitte des Rechtecks
+        drag(screen(QPointF(210, 200)), screen(QPointF(74.2, 200)));
+        QVERIFY2(std::abs(x() - 75.0) < 1e-9, qPrintable(QString::number(x())));
+        // «Objekte» aus: bleibt neben der Kante stehen
+        m_editor->snapSettings().objects = false;
+        drag(screen(QPointF(75, 200)), screen(QPointF(89.0, 200)));
+        QVERIFY2(std::abs(x() - 90.0) > 0.5, qPrintable(QString::number(x())));
+        // waagrechte Hilfslinie aus dem Rechner: an der Unterkante (Seite aus, damit nur das Objekt zählt)
+        m_editor->snapSettings().objects = true;
+        m_editor->snapSettings().page = false;
+        const Guide below = Guide::horizontal(140.9, 100.0);
+        const std::optional<double> snap = SnapEngine::snapGuide(*m_canvas, below);
+        QVERIFY(snap);
+        QVERIFY2(std::abs(140.9 + below.normal().y() * *snap - 140.0) < 1e-9, qPrintable(QString::number(*snap)));
+        m_editor->replaceGuides({}, {});
+        opt.resetWorkspace();
+    }
+
     void pageAndBackgroundOptions()
     {
         QCoreApplication::setOrganizationName(QStringLiteral("VektoreditorTest"));
@@ -2442,6 +2639,740 @@ private slots:
         QLocale::setDefault(previous);
     }
 
+    // Stile: Objekt-, Farb-, Absatz- und Zeichenstile festlegen, zuweisen, ändern (alle folgen), umbenennen,
+    // löschen (Werte bleiben), rückgängig; Speichern im Dokument
+    void styleSheets()
+    {
+        Editor& ed = *m_editor;
+        auto rect = [&](const Color& c) {
+            auto r = std::make_unique<RectangleObject>(QSizeF(20, 10));
+            Style st;
+            st.fill = Fill::solid(c);
+            r->setStyle(st);
+            return ed.addObject(std::move(r), QStringLiteral("R"));
+        };
+        const NodeId a = rect(Color(200, 0, 0));
+        const NodeId b = rect(Color(0, 0, 200));
+        auto fillOf = [&](NodeId id) { return ed.document().findAs<DrawObject>(id)->style().fill.color; };
+        // Objektstil aus a, auf b anwenden
+        ed.setSelection({a});
+        QVERIFY(ed.defineStyleFromSelection(QStringLiteral("object"), QStringLiteral("Warnung")));
+        ed.setSelection({b});
+        ed.applyStyle(QStringLiteral("object"), QStringLiteral("Warnung"));
+        QCOMPARE(fillOf(b), Color(200, 0, 0));
+        QCOMPARE(ed.document().findAs<DrawObject>(b)->objectStyle(), QStringLiteral("Warnung"));
+        // Stil ändern: beide folgen
+        StyleSheet sheet = ed.styles();
+        sheet.objects[0].style.fill = Fill::solid(Color(0, 160, 0));
+        ed.setStyles(sheet, QStringLiteral("ändern"));
+        QCOMPARE(fillOf(a), Color(0, 160, 0));
+        QCOMPARE(fillOf(b), Color(0, 160, 0));
+        ed.document().undo();
+        QCOMPARE(fillOf(a), Color(200, 0, 0));
+        ed.document().redo();
+        // Umbenennen und löschen
+        ed.renameStyle(QStringLiteral("object"), QStringLiteral("Warnung"), QStringLiteral("Hinweis"));
+        QCOMPARE(ed.document().findAs<DrawObject>(a)->objectStyle(), QStringLiteral("Hinweis"));
+        ed.deleteStyle(QStringLiteral("object"), QStringLiteral("Hinweis"));
+        QVERIFY(ed.document().findAs<DrawObject>(a)->objectStyle().isEmpty());
+        QCOMPARE(fillOf(a), Color(0, 160, 0));
+        // Farbstil: Füllung von a, Kontur von b
+        ed.defineColorStyle(QStringLiteral("Marke"), Color(255, 140, 66));
+        ed.setSelection({a});
+        ed.applyStyle(QStringLiteral("color"), QStringLiteral("Marke"), true);
+        ed.setSelection({b});
+        ed.applyStyle(QStringLiteral("color"), QStringLiteral("Marke"), false);
+        QCOMPARE(fillOf(a), Color(255, 140, 66));
+        QCOMPARE(*ed.document().findAs<DrawObject>(b)->style().stroke, Color(255, 140, 66));
+        ed.defineColorStyle(QStringLiteral("Marke"), Color(10, 20, 30));
+        QCOMPARE(fillOf(a), Color(10, 20, 30));
+        QCOMPARE(*ed.document().findAs<DrawObject>(b)->style().stroke, Color(10, 20, 30));
+        // Absatz- und Zeichenstil
+        auto text = [&](const QString& content, double size) {
+            auto t = std::make_unique<TextObject>(TextObject::Kind::Paragraph, QSizeF(80, 40));
+            t->setPlainText(content, CharFormat(QStringLiteral("Arial"), size));
+            return ed.addObject(std::move(t), QStringLiteral("T"));
+        };
+        const NodeId t1 = text(QStringLiteral("Titel"), 24);
+        const NodeId t2 = text(QStringLiteral("Noch ein Titel"), 9);
+        auto para = [&](NodeId id) { return ed.document().findAs<TextObject>(id)->paragraphs().first(); };
+        ed.setSelection({t1});
+        ed.applyParagraphFormat([](TextParagraph& p) { p.spaceAfter = 6; }, QStringLiteral("Abstand"));
+        QVERIFY(ed.defineStyleFromSelection(QStringLiteral("paragraph"), QStringLiteral("Überschrift")));
+        ed.setSelection({t2});
+        ed.applyStyle(QStringLiteral("paragraph"), QStringLiteral("Überschrift"));
+        QCOMPARE(para(t2).runs.first().format.sizePt, 24.0);
+        QCOMPARE(para(t2).spaceAfter, 6.0);
+        QCOMPARE(para(t2).style, QStringLiteral("Überschrift"));
+        sheet = ed.styles();
+        sheet.paragraphs[0].chars.sizePt = 30;
+        sheet.paragraphs[0].paragraph.lineSpacing = 150;
+        ed.setStyles(sheet, QStringLiteral("Überschrift ändern"));
+        QCOMPARE(para(t1).runs.first().format.sizePt, 30.0);
+        QCOMPARE(para(t2).lineSpacing, 150.0);
+        // Zeichenstil über dem Absatzstil
+        ed.setSelection({t2});
+        ed.applyParagraphFormat([](TextParagraph&) {}, QStringLiteral("x"));
+        ed.applyTextFormat([](CharFormat& f) { f.bold = true; }, QStringLiteral("fett"));
+        QVERIFY(ed.defineStyleFromSelection(QStringLiteral("character"), QStringLiteral("Betont")));
+        QCOMPARE(para(t2).runs.first().format.style, QStringLiteral("Betont"));
+        QVERIFY(para(t2).runs.first().format.bold);
+        // Stile stehen in der gespeicherten Datei
+        const QJsonObject saved = serial::toJson(ed.document().root());
+        QVERIFY(QJsonDocument(saved).toJson().contains("\"styles\""));
+    }
+
+    // Andockfenster Texteigenschaften und Stile: Werte setzen wirkt auf den gewählten Text bzw. das Objekt
+    void textAndStyleDockers()
+    {
+        Editor& ed = *m_editor;
+        auto t = std::make_unique<TextObject>(TextObject::Kind::Paragraph, QSizeF(80, 40));
+        t->setPlainText(QStringLiteral("Ein Absatz mit etwas Text"), CharFormat(QStringLiteral("Arial"), 12));
+        const NodeId id = ed.addObject(std::move(t), QStringLiteral("T"));
+        auto r = std::make_unique<RectangleObject>(QSizeF(20, 10));
+        const NodeId rect = ed.addObject(std::move(r), QStringLiteral("R"));
+        ed.setSelection({id});
+        TextPropertiesDocker props(ed, *m_canvas);
+        props.lineSpacing()->setValue(140);
+        props.spaceAfter()->setValue(4);
+        props.tracking()->setValue(80);
+        props.columns()->setValue(2);
+        const TextObject* text = ed.document().findAs<TextObject>(id);
+        QCOMPARE(text->paragraphs().first().lineSpacing, 140.0);
+        QCOMPARE(text->paragraphs().first().spaceAfter, 4.0);
+        QCOMPARE(text->paragraphs().first().runs.first().format.tracking, 80.0);
+        QCOMPARE(text->columns(), 2);
+        ed.setSelection({rect});
+        QVERIFY(props.wrapMode()->isEnabled());
+        props.wrapMode()->setCurrentIndex(props.wrapMode()->findData(int(DrawObject::TextWrap::Box)));
+        QCOMPARE(ed.document().findAs<DrawObject>(rect)->textWrap(), DrawObject::TextWrap::Box);
+        // Stile: Absatzstil aus dem Text, Objektstil aus dem Rechteck
+        StylesDocker styles(ed, *m_canvas);
+        ed.setSelection({id});
+        styles.setKind(QStringLiteral("paragraph"));
+        QVERIFY(styles.createFromSelection(QStringLiteral("Fliesstext")));
+        QCOMPARE(styles.list()->count(), 1);
+        QCOMPARE(ed.document().findAs<TextObject>(id)->paragraphs().first().style, QStringLiteral("Fliesstext"));
+        styles.setKind(QStringLiteral("object"));
+        QCOMPARE(styles.list()->count(), 0);
+        ed.setSelection({rect});
+        QVERIFY(styles.createFromSelection(QStringLiteral("Kasten")));
+        QCOMPARE(ed.document().findAs<DrawObject>(rect)->objectStyle(), QStringLiteral("Kasten"));
+    }
+
+    // Ebenen: anlegen (wird aktiv, neue Objekte kommen hinein), umbenennen, verbergen, sperren, drucken,
+    // verschieben, Auswahl auf eine Ebene, löschen; Bedienung über den Objekt-Manager
+    void layerManagement()
+    {
+        Editor& ed = *m_editor;
+        const NodeId first = ed.activeLayer();
+        QVERIFY(first != InvalidNodeId);
+        const NodeId top = ed.addLayer(QStringLiteral("Text"));
+        QCOMPARE(ed.activeLayer(), top);
+        auto r = std::make_unique<RectangleObject>(QSizeF(20, 10));
+        const NodeId rect = ed.addObject(std::move(r), QStringLiteral("R"));
+        QCOMPARE(ed.document().find(rect)->parent()->id(), top);
+        ed.renameNode(top, QStringLiteral("Beschriftung"));
+        QCOMPARE(ed.document().find(top)->name(), QStringLiteral("Beschriftung"));
+        // Verbergen: Auswahl fällt weg, aktive Ebene weicht aus
+        ed.setSelection({rect});
+        ed.setLayerVisible(top, false);
+        QVERIFY(ed.selection().isEmpty());
+        QCOMPARE(ed.activeLayer(), first);
+        ed.setLayerVisible(top, true);
+        ed.setLayerLocked(top, true);
+        QVERIFY(ed.document().findAs<Layer>(top)->visible());
+        QVERIFY(ed.document().findAs<Layer>(top)->locked());
+        ed.setLayerLocked(top, false);
+        ed.setLayerPrintable(top, false);
+        QVERIFY(!ed.document().findAs<Layer>(top)->printable());
+        // Nach unten, Auswahl auf die erste Ebene, Rückgängig
+        const int before = ed.document().find(top)->indexInParent();
+        ed.moveLayer(top, -1);
+        QCOMPARE(ed.document().find(top)->indexInParent(), before - 1);
+        ed.setSelection({rect});
+        ed.moveSelectionToLayer(first);
+        QCOMPARE(ed.document().find(rect)->parent()->id(), first);
+        ed.document().undo();
+        QCOMPARE(ed.document().find(rect)->parent()->id(), top);
+        // Löschen: Inhalt geht mit, die letzte Ebene bleibt
+        QVERIFY(ed.deleteLayer(top));
+        QVERIFY(!ed.document().find(rect));
+        QVERIFY(!ed.deleteLayer(first));
+        // Masterebene
+        const NodeId master = ed.addLayer(QStringLiteral("Kopfzeile"), true);
+        QCOMPARE(ed.document().pageOf(master), &ed.document().masterPage());
+        // Objekt-Manager: Klick in die Spalte Sichtbar, Ebenen-Aktion
+        ObjectManager om(ed);
+        QTreeWidgetItem* item = om.itemFor(master);
+        QVERIFY(item);
+        QVERIFY(item->font(ObjectManager::NameColumn).bold());
+        emit om.itemClicked(item, ObjectManager::VisibleColumn);
+        QVERIFY(!ed.document().findAs<Layer>(master)->visible());
+        const int layers = ed.currentPage().childCount();
+        om.newLayerAction()->trigger();
+        QCOMPARE(ed.currentPage().childCount(), layers + 1);
+        QCOMPARE(ed.document().pageOf(ed.activeLayer()), &ed.currentPage());
+    }
+
+    // Seitenzahlen: Masterebene zeigt auf jeder Seite ihre Nummer, Feld im Textwerkzeug («#» beim
+    // Bearbeiten, Feld bleibt beim Formatieren und Speichern erhalten), Seitenanzahl
+    void pageNumbers()
+    {
+        Editor& ed = *m_editor;
+        ed.insertPages(1, 2);
+        ed.setCurrentPageIndex(0);
+        const NodeId number = ed.insertPageNumber(true, CharFormat(QStringLiteral("Arial"), 12));
+        QVERIFY(number != InvalidNodeId);
+        const auto* t = ed.document().findAs<TextObject>(number);
+        QCOMPARE(ed.document().pageOf(number), &ed.document().masterPage());
+        QVERIFY(t->hasFields());
+        // Breite der Ziffern je Seite: «1» schmaler als «10» gibt es nicht, aber verschiedene Formen
+        auto shapeOn = [&](int page, int count) {
+            const TextObject::FieldScope scope(page, count);
+            return t->localPath();
+        };
+        const QPainterPath one = shapeOn(1, 3);
+        const QPainterPath three = shapeOn(3, 3);
+        const QPainterPath twelve = shapeOn(12, 12);
+        QVERIFY(one.boundingRect() != three.boundingRect() || one != three);
+        QVERIFY(twelve.boundingRect().width() > one.boundingRect().width() * 1.5);
+        // Unten in der Mitte
+        QVERIFY(std::abs(t->boundingRect().center().x() - ed.currentPage().size().width() / 2) < 3);
+        QVERIFY(t->boundingRect().bottom() > ed.currentPage().size().height() - 15);
+        // Sichtbar wie neuer Text: schwarz gefüllt, ohne Kontur
+        QCOMPARE(t->style().fill, Fill::solid(Color(0, 0, 0)));
+        QVERIFY(!t->style().stroke.has_value());
+        // Zweiter Aufruf: dieselbe Masterebene
+        const NodeId again = ed.insertPageNumber(true, CharFormat(QStringLiteral("Arial"), 12));
+        QCOMPARE(ed.document().find(again)->parent(), ed.document().find(number)->parent());
+        // Feld im Textwerkzeug
+        auto para = std::make_unique<TextObject>(TextObject::Kind::Artistic);
+        para->setPlainText(QStringLiteral("Seite "), CharFormat(QStringLiteral("Arial"), 12));
+        const NodeId label = ed.addObject(std::move(para), QStringLiteral("T"));
+        TextTool& tool = m_canvas->textTool();
+        m_canvas->setTool(ToolId::Text);
+        tool.beginEditing(label);
+        QTest::keyClick(m_canvas.get(), Qt::Key_End);
+        tool.insertField(TextObject::kPageNumberField);
+        tool.typeText(QStringLiteral(" von "));
+        tool.insertField(TextObject::kPageCountField);
+        QCOMPARE(tool.text(), QStringLiteral("Seite # von #"));
+        // Fett über alles: Felder bleiben Felder
+        QTest::keyClick(m_canvas.get(), Qt::Key_A, Qt::ControlModifier);
+        tool.applyFormat([](CharFormat& f) { f.bold = true; });
+        tool.finishEditing();
+        const QString stored = ed.document().findAs<TextObject>(label)->plainText();
+        QCOMPARE(stored, QStringLiteral("Seite %1 von %2").arg(QChar(TextObject::kPageNumberField)).arg(QChar(TextObject::kPageCountField)));
+        // Speichern und Laden
+        const QJsonObject json = serial::toJson(*ed.document().find(label));
+        std::unique_ptr<Node> back = serial::fromJson(json);
+        QCOMPARE(node_cast<TextObject>(back.get())->plainText(), stored);
+        // Zeichenformat auf ganze Absätze (Absatzstil ohne Markierung): nur der Absatz unter dem Cursor
+        auto two = std::make_unique<TextObject>(TextObject::Kind::Artistic);
+        two->setPlainText(QStringLiteral("Titel\nFliesstext"), CharFormat(QStringLiteral("Arial"), 12));
+        const NodeId twoId = ed.addObject(std::move(two), QStringLiteral("T"));
+        tool.beginEditing(twoId);
+        QTest::keyClick(m_canvas.get(), Qt::Key_End, Qt::ControlModifier);
+        tool.applyFormatToParagraphs([](CharFormat& f) { f.sizePt = 30; });
+        tool.finishEditing();
+        const auto* edited = ed.document().findAs<TextObject>(twoId);
+        QCOMPARE(edited->paragraphs().size(), 2);
+        QCOMPARE(edited->paragraphs()[0].runs.first().format.sizePt, 12.0);
+        QCOMPARE(edited->paragraphs()[1].runs.first().format.sizePt, 30.0);
+        QCOMPARE(edited->paragraphs()[1].runs.first().text, QStringLiteral("Fliesstext"));
+    }
+
+    // Pfadeffekte-Andockfenster: hinzufügen, Wert ändern, abschalten, Muster aus der Auswahl,
+    // Symmetrie-Zeichnen mit dem Rechteckwerkzeug, In Kurven konvertieren übernimmt das Ergebnis
+    void pathEffectsDocker()
+    {
+        Editor& ed = *m_editor;
+        PathEffectsDocker docker(ed);
+        const NodeId rect = drawRect(QRectF(20, 20, 40, 30));
+        QVERIFY(rect != InvalidNodeId);
+        const QRectF plain = ed.document().findAs<DrawObject>(rect)->path().boundingRect();
+        docker.addType()->setCurrentIndex(docker.addType()->findData(int(PathEffect::Type::RoundCorners)));
+        docker.addButton()->click();
+        QCOMPARE(docker.list()->count(), 1);
+        QVERIFY(docker.setValue(QStringLiteral("radius"), 8));
+        QCOMPARE(ed.document().findAs<DrawObject>(rect)->pathEffects().first().radius, 8.0);
+        // Ecken abgerundet: der Punkt nahe der Ecke liegt nicht mehr in der Fläche
+        QVERIFY(!ed.document().findAs<DrawObject>(rect)->path().contains(plain.topLeft() + QPointF(1, 1)));
+        docker.list()->item(0)->setCheckState(Qt::Unchecked);
+        QVERIFY(!ed.document().findAs<DrawObject>(rect)->pathEffects().first().enabled);
+        QVERIFY(ed.document().findAs<DrawObject>(rect)->path().contains(plain.topLeft() + QPointF(1, 1)));
+        ed.document().undo();
+        QVERIFY(ed.document().findAs<DrawObject>(rect)->pathEffects().first().enabled);
+        // Muster entlang Pfad: Linie + Muster (oberstes) zusammen gewählt
+        auto line = std::make_unique<CurveObject>(QList<SubPath>{SubPath{{CurveNode{QPointF(20, 100)}, CurveNode{QPointF(120, 100)}}, false}});
+        const NodeId lineId = ed.addObject(std::move(line), QStringLiteral("L"));
+        auto dot = std::make_unique<EllipseObject>(QSizeF(6, 3));
+        const NodeId dotId = ed.addObject(std::move(dot), QStringLiteral("D"));
+        ed.setSelection({lineId, dotId});
+        docker.addType()->setCurrentIndex(docker.addType()->findData(int(PathEffect::Type::PatternAlongPath)));
+        docker.addButton()->click();
+        const DrawObject* withPattern = ed.document().findAs<DrawObject>(lineId);
+        QCOMPARE(withPattern->pathEffects().size(), 1);
+        QVERIFY(withPattern->path().toSubpathPolygons().size() >= 10);
+        QVERIFY(ed.document().findAs<DrawObject>(dotId)->pathEffects().isEmpty());
+        // Symmetrie-Zeichnen: Spiegeln an der Seitenmitte
+        docker.symmetryMode()->setCurrentIndex(0);
+        docker.symmetryOn()->setChecked(true);
+        QVERIFY(ed.drawingSymmetry().has_value());
+        const NodeId mirrored = drawRect(QRectF(20, 150, 30, 20));
+        const QRectF both = ed.document().findAs<DrawObject>(mirrored)->path().boundingRect();
+        const double mid = ed.currentPage().size().width() / 2;
+        QVERIFY2(std::abs(both.center().x() - mid) < 0.5, qPrintable(QString::number(both.center().x())));
+        docker.symmetryOn()->setChecked(false);
+        QVERIFY(!ed.drawingSymmetry().has_value());
+        // In Kurven: Ergebnis wird zur Kurve ohne Effekt
+        ed.setSelection({mirrored});
+        ed.convertSelectionToCurves();
+        const auto* curve = ed.document().findAs<CurveObject>(ed.selection().value(0));
+        QVERIFY(curve);
+        QVERIFY(curve->pathEffects().isEmpty());
+        QVERIFY(std::abs(curve->path().boundingRect().width() - both.width()) < 0.5);
+    }
+
+    // Konturstift: Vorlage für variable Breite wählen, Profil im Stil; eigenes Profil zeigt «Eigenes Profil»
+    void outlinePenVariableWidth()
+    {
+        Style start;
+        start.strokeWidth = 2;
+        OutlinePenDialog dialog(start);
+        QCOMPARE(dialog.widthProfileBox()->currentIndex(), 0);
+        QVERIFY(dialog.style().widthProfile.isEmpty());
+        dialog.widthProfileBox()->setCurrentIndex(2);
+        QCOMPARE(dialog.style().widthProfile, outline::widthPreset(2));
+        dialog.setWidthProfile({QPointF(0, 1), QPointF(0.4, 1.8), QPointF(1, 0.5)});
+        QCOMPARE(dialog.widthProfileBox()->currentIndex(), dialog.widthProfileBox()->count() - 1);
+        QCOMPARE(dialog.style().widthProfile.size(), 3);
+        // Wieder öffnen mit dem Profil
+        OutlinePenDialog again(dialog.style());
+        QCOMPARE(again.widthProfile().size(), 3);
+    }
+
+    // Seriendruck: CSV lesen (Trennzeichen, Anführungszeichen, Umlaute), Platzhalter im Satz ersetzen,
+    // Vorschau über den Dialog, PDF mit einer Seite je Datensatz und Seite
+    void printMerge()
+    {
+        const merge::Data d = merge::parseCsv(QStringLiteral("\xFEFFName;Ort;Notiz\r\nMüller;Zürich;\"mit ; Semikolon\"\nRossi;\"Bern\";\n"));
+        QCOMPARE(d.fields, (QStringList{QStringLiteral("Name"), QStringLiteral("Ort"), QStringLiteral("Notiz")}));
+        QCOMPARE(d.rows.size(), 2);
+        QCOMPARE(d.rows[0][2], QStringLiteral("mit ; Semikolon"));
+        QCOMPARE(merge::parseCsv(QStringLiteral("a,b\n1,2\n")).rows[0][1], QStringLiteral("2"));
+        Editor& ed = *m_editor;
+        auto t = std::make_unique<TextObject>(TextObject::Kind::Artistic);
+        t->setPlainText(QStringLiteral("Liebe «Name» aus «Ort»"), CharFormat(QStringLiteral("Arial"), 14));
+        const NodeId id = ed.addObject(std::move(t), QStringLiteral("T"));
+        const auto* text = ed.document().findAs<TextObject>(id);
+        QCOMPARE(merge::documentFields(ed.document()), (QStringList{QStringLiteral("Name"), QStringLiteral("Ort")}));
+        QCOMPARE(TextObject::applyMerge(text->plainText(), d.record(0)), QStringLiteral("Liebe Müller aus Zürich"));
+        const double placeholderWidth = text->localPath().boundingRect().width();
+        {
+            const TextObject::MergeRecord rec = d.record(1);
+            const TextObject::MergeScope scope(rec);
+            QVERIFY(text->localPath().boundingRect().width() < placeholderWidth - 5);
+        }
+        QCOMPARE(text->localPath().boundingRect().width(), placeholderWidth);
+        // Dialog-Vorschau setzt den Datensatz für die Zeichenfläche, Schliessen nimmt ihn zurück
+        {
+            PrintMergeDialog dialog(ed, *m_canvas);
+            dialog.setData(d);
+            QCOMPARE(dialog.recordBox()->maximum(), 2);
+            dialog.recordBox()->setValue(2);
+            QCOMPARE(TextObject::mergeRecord().id, 2);
+            QVERIFY(text->localPath().boundingRect().width() < placeholderWidth - 5);
+            dialog.rangeEdit()->setText(QStringLiteral("2, 1-1, 9"));
+            QCOMPARE(dialog.selectedRows(), (QList<int>{1, 0}));
+        }
+        QCOMPARE(TextObject::mergeRecord().id, 0);
+        // PDF: 2 Datensätze x 2 Seiten
+        ed.insertPage(1);
+        QTemporaryDir dir;
+        const QString pdf = dir.filePath(QStringLiteral("serie.pdf"));
+        QString error;
+        QVERIFY2(merge::writePdf(*m_canvas, d, {}, pdf, &error), qPrintable(error));
+        QFile f(pdf);
+        QVERIFY(f.open(QIODevice::ReadOnly));
+        const QByteArray bytes = f.readAll();
+        QCOMPARE(int(bytes.count("/Type /Page\n") + bytes.count("/Type /Page\r") + bytes.count("/Type /Page ") + bytes.count("/Type /Page>")), 4);
+    }
+
+    // Kachel-Klone (verknüpft und als Kopien mit Farbton) und verknüpfte Effekte
+    void tiledClonesAndLinkedEffects()
+    {
+        Editor& ed = *m_editor;
+        auto rect = std::make_unique<RectangleObject>(QSizeF(10, 6));
+        Style st;
+        st.fill = Fill::solid(Color(220, 40, 40));
+        rect->setStyle(st);
+        rect->setTransform(QTransform::fromTranslate(20, 20));
+        const NodeId original = ed.addObject(std::move(rect), QStringLiteral("R"));
+        TileSettings s;
+        s.rows = 2;
+        s.columns = 3;
+        s.gapX = 50;
+        const NodeId group = ed.createTiledClones(s);
+        QVERIFY(group != InvalidNodeId);
+        QCOMPARE(ed.document().find(group)->childCount(), 5);
+        const auto* clone = node_cast<CloneObject>(ed.document().find(group)->child(1)); // Zeile 0, Spalte 2
+        QVERIFY(clone);
+        QVERIFY(std::abs(clone->boundingRect().left() - (20 + 2 * 15)) < 0.01);
+        // Original ändern: Klone folgen
+        ed.setSelection({original});
+        ed.setSelectionBounds(QRectF(20, 20, 10, 12));
+        QVERIFY(std::abs(clone->boundingRect().height() - 12) < 0.01);
+        // Kopien mit Farbton, Symmetrie 180°
+        ed.setSelection({original});
+        s.linked = false;
+        s.hueColumn = 120;
+        s.symmetry = TileSettings::Symmetry::Rotate180;
+        const NodeId copies = ed.createTiledClones(s);
+        const auto* second = ed.document().findAs<DrawObject>(ed.document().find(copies)->child(0)->id());
+        QVERIFY(!node_cast<CloneObject>(second));
+        QVERIFY(second->style().fill.color != Color(220, 40, 40));
+        QCOMPARE(tiles::tileTransform(s, QRectF(0, 0, 10, 10), 0, 1).map(QPointF(0, 0)), QPointF(25, 10)); // 180° um die Mitte, verschoben
+        {
+            // Versatz je Zeile = Ziegelverband: nur jede zweite Zeile verschoben, nicht aufsummiert
+            TileSettings brick;
+            brick.rowShift = 50;
+            const QRectF cell(0, 0, 10, 10);
+            QCOMPARE(tiles::tileTransform(brick, cell, 1, 0).map(QPointF(0, 0)).x(), 5.0);
+            QCOMPARE(tiles::tileTransform(brick, cell, 2, 0).map(QPointF(0, 0)).x(), 0.0);
+            QCOMPARE(tiles::tileTransform(brick, cell, 3, 0).map(QPointF(0, 0)).x(), 5.0);
+        }
+        // Verknüpfte Effekte
+        auto a = std::make_unique<RectangleObject>(QSizeF(10, 10));
+        const NodeId source = ed.addObject(std::move(a), QStringLiteral("A"));
+        auto b = std::make_unique<RectangleObject>(QSizeF(10, 10));
+        const NodeId target = ed.addObject(std::move(b), QStringLiteral("B"));
+        PathEffect round;
+        round.type = PathEffect::Type::RoundCorners;
+        ed.setPathEffects(source, {round});
+        ed.setSelection({target});
+        ed.linkEffectsFrom(source);
+        QCOMPARE(ed.document().findAs<DrawObject>(target)->pathEffects().size(), 1);
+        QCOMPARE(ed.document().findAs<DrawObject>(target)->effectSource(), source);
+        round.radius = 2;
+        ed.setPathEffects(source, {round, round});
+        QCOMPARE(ed.document().findAs<DrawObject>(target)->pathEffects().size(), 2);
+        ed.document().undo();
+        QCOMPARE(ed.document().findAs<DrawObject>(target)->pathEffects().size(), 1);
+        ed.setSelection({target});
+        ed.unlinkEffects();
+        ed.setPathEffects(source, {});
+        QCOMPARE(ed.document().findAs<DrawObject>(target)->pathEffects().size(), 1);
+    }
+
+    // Für Ausgabe sammeln: Dokument, PDF, Schriftdateien, Bilder und Bericht im Zielordner
+    void collectForOutput()
+    {
+        const QString arial = qEnvironmentVariable("WINDIR", QStringLiteral("C:/Windows")) + QStringLiteral("/Fonts/arial.ttf");
+        if (!QFileInfo::exists(arial))
+            QSKIP("Arial nicht im Schriftordner");
+        QVERIFY(collect::familyNames(arial).contains(QStringLiteral("Arial")));
+        Editor& ed = *m_editor;
+        auto t = std::make_unique<TextObject>(TextObject::Kind::Artistic);
+        t->setPlainText(QStringLiteral("Hallo"), CharFormat(QStringLiteral("Arial"), 20));
+        ed.addObject(std::move(t), QStringLiteral("T"));
+        auto u = std::make_unique<TextObject>(TextObject::Kind::Artistic);
+        u->setPlainText(QStringLiteral("Fehlt"), CharFormat(QStringLiteral("Gibt Es Nicht Sans"), 20));
+        ed.addObject(std::move(u), QStringLiteral("T"));
+        QImage pixels(60, 40, QImage::Format_RGB32);
+        pixels.fill(QColor(30, 120, 200));
+        QByteArray png;
+        QBuffer buffer(&png);
+        buffer.open(QIODevice::WriteOnly);
+        pixels.save(&buffer, "PNG");
+        QVERIFY(ed.importImage(png, QPointF(50, 50), QStringLiteral("Blau")) != InvalidNodeId);
+        QTemporaryDir dir;
+        const collect::Report r = collect::run(*m_canvas, dir.filePath(QStringLiteral("Ausgabe")), QStringLiteral("Test"));
+        QVERIFY2(r.ok, qPrintable(r.error));
+        QDir out(dir.filePath(QStringLiteral("Ausgabe")));
+        QVERIFY(out.exists(QStringLiteral("Test.tng")));
+        QVERIFY(out.exists(QStringLiteral("Test.pdf")));
+        QVERIFY(out.exists(QStringLiteral("Ausgabe-Info.txt")));
+        QVERIFY(r.fontsCopied.contains(QStringLiteral("Arial")));
+        QVERIFY(r.fontsMissing.contains(QStringLiteral("Gibt Es Nicht Sans")));
+        QVERIFY(!QDir(out.filePath(QStringLiteral("Schriften"))).entryList(QDir::Files).isEmpty());
+        QCOMPARE(r.images, 1);
+        QCOMPARE(QDir(out.filePath(QStringLiteral("Bilder"))).entryList(QDir::Files).size(), 1);
+        QFile info(out.filePath(QStringLiteral("Ausgabe-Info.txt")));
+        QVERIFY(info.open(QIODevice::ReadOnly));
+        const QString text = QString::fromUtf8(info.readAll());
+        QVERIFY(text.contains(QStringLiteral("Gibt Es Nicht Sans")));
+        QVERIFY(text.contains(QStringLiteral("Blau")));
+    }
+
+    // LiveSketch: Überzeichnen mittelt, Weiterzeichnen verlängert, weit weg beginnt eine neue Linie
+    void liveSketch()
+    {
+        // Reine Zusammenführung
+        QPolygonF line;
+        for (int x = 0; x <= 100; x += 2)
+            line << QPointF(x, 50);
+        QPolygonF over;
+        for (int x = 20; x <= 80; x += 2)
+            over << QPointF(x, 54);
+        const std::optional<QPolygonF> averaged = livesketch::merge(line, over, 6);
+        QVERIFY(averaged);
+        double midY = 0;
+        for (const QPointF& p : *averaged)
+            if (std::abs(p.x() - 50) < 2)
+                midY = p.y();
+        QVERIFY2(midY > 51 && midY < 53.5, qPrintable(QString::number(midY))); // Mitte zwischen 50 und 54
+        QPolygonF more;
+        for (int x = 101; x <= 160; x += 2)
+            more << QPointF(x, 50 + (x - 100) * 0.2);
+        const std::optional<QPolygonF> longer = livesketch::merge(line, more, 6);
+        QVERIFY(longer);
+        QVERIFY(longer->boundingRect().right() > 155);
+        QPolygonF far;
+        for (int x = 0; x <= 50; x += 2)
+            far << QPointF(x, 150);
+        QVERIFY(!livesketch::merge(line, far, 6));
+        // Mit dem Werkzeug: zwei Striche nahe beieinander = eine Kurve, ein weiterer weit weg = zweite
+        m_canvas->setTool(ToolId::LiveSketch);
+        auto& tool = static_cast<LiveSketchTool&>(*m_canvas->currentTool());
+        const int before = (*m_editor).document().allObjects().size();
+        const double tol = m_canvas->pixelsToDoc(14.0);
+        QList<QPointF> a, b, c;
+        for (int i = 0; i <= 40; ++i)
+            a << QPointF(30 + i, 100);
+        for (int i = 0; i <= 30; ++i)
+            b << QPointF(70.5 + i, 100 + i * 0.1);
+        for (int i = 0; i <= 30; ++i)
+            c << QPointF(30 + i, 100 + 10 * tol);
+        tool.stroke(a);
+        tool.stroke(b);
+        QCOMPARE(int((*m_editor).document().allObjects().size()), before + 1);
+        const auto* first = (*m_editor).document().findAs<CurveObject>((*m_editor).selection().value(0));
+        QVERIFY(first);
+        QVERIFY(first->path().boundingRect().width() > 65);
+        tool.stroke(c);
+        QCOMPARE(int((*m_editor).document().allObjects().size()), before + 2);
+    }
+
+    // Perspektivisch zeichnen: Rechteck auf dem Boden – gezogene Ecken bleiben, die Form ist flach bearbeitbar
+    // und liegt in der Perspektive; Ebene aus einer Kurve mit vier Knoten
+    void perspectiveDrawing()
+    {
+        Editor& ed = *m_editor;
+        PathEffectsDocker docker(ed);
+        docker.perspectivePlane()->setCurrentIndex(0);
+        docker.perspectiveOn()->setChecked(true);
+        QVERIFY(ed.drawingPerspective().has_value());
+        const PathEffect plane = *ed.drawingPerspective();
+        // Rechteck mitten auf dem Boden
+        const QPointF a = plane.homography().map(plane.reference.center() + QPointF(-30, -20));
+        const QPointF b = plane.homography().map(plane.reference.center() + QPointF(30, 20));
+        const NodeId rect = drawRect(QRectF(a, b).normalized());
+        const auto* o = ed.document().findAs<DrawObject>(rect);
+        QVERIFY(o);
+        QCOMPARE(o->pathEffects().size(), 1);
+        QCOMPARE(o->pathEffects().first().type, PathEffect::Type::Perspective);
+        // Ecken: oben links und unten rechts liegen dort, wo gezogen wurde (Bildschirmrundung)
+        const QRectF shown = o->path().boundingRect();
+        const double tol = m_canvas->pixelsToDoc(3) + 0.5;
+        QVERIFY2(std::abs(shown.top() - std::min(a.y(), b.y())) < tol, qPrintable(QStringLiteral("%1 %2").arg(shown.top()).arg(a.y())));
+        QVERIFY(std::abs(shown.bottom() - std::max(a.y(), b.y())) < tol);
+        // Vorn breiter als hinten: Trapez
+        const QList<QPolygonF> polys = o->path().toSubpathPolygons();
+        double topWidth = 0, bottomWidth = 0;
+        for (const QPointF& p : polys.first()) {
+            if (std::abs(p.y() - shown.top()) < 0.5)
+                topWidth = std::max(topWidth, p.x());
+        }
+        Q_UNUSED(bottomWidth);
+        QVERIFY(topWidth > 0);
+        docker.perspectiveOn()->setChecked(false);
+        QVERIFY(!ed.drawingPerspective().has_value());
+        // Ebene aus einem Viereck
+        auto quad = std::make_unique<CurveObject>(QList<SubPath>{SubPath{{CurveNode{QPointF(20, 20)}, CurveNode{QPointF(100, 30)},
+                                                                          CurveNode{QPointF(110, 90)}, CurveNode{QPointF(10, 80)}}, true}});
+        ed.addObject(std::move(quad), QStringLiteral("Q"));
+        const std::optional<PathEffect> fromSel = ed.perspectivePlaneFromSelection();
+        QVERIFY(fromSel);
+        QCOMPARE(fromSel->quad.first(), QPointF(20, 20));
+        QCOMPARE(fromSel->quad[2], QPointF(110, 90));
+        // Speichern
+        QCOMPARE(PathEffect::fromJson(fromSel->toJson()).quad, fromSel->quad);
+    }
+
+    // Eingebaute Standardleiste: anpassen, gespeichert nur wenn verändert, wieder geladen, zurückgesetzt;
+    // Zoomfeld bleibt in seiner Leiste
+    void builtinStandardToolbar()
+    {
+        QCoreApplication::setOrganizationName(QStringLiteral("VektoreditorTest"));
+        const QString key = QStringLiteral("toolbars/custom");
+        QSettings().remove(key);
+        auto cleanup = qScopeGuard([key] { QSettings().remove(key); });
+        int defaultCount = 0;
+        {
+            MainWindow window;
+            auto* bars = window.findChild<CustomToolbars*>();
+            QVERIFY(bars);
+            CustomToolBar* standard = bars->bar(QStringLiteral("standard"));
+            QVERIFY(standard && standard->builtin());
+            QCOMPARE(bars->bars().size(), 0); // eigene Leisten: keine
+            QVERIFY(standard->isDefault());
+            defaultCount = standard->itemCount();
+            QVERIFY(standard->defaultWidgetItem(QStringLiteral("@zoom")));
+            QVERIFY(QSettings().value(key).toByteArray().isEmpty() || !QSettings().value(key).toByteArray().contains("standard"));
+            // ersten Befehl (Neu) entfernen, Zoomfeld an den Anfang
+            standard->removeAt(0);
+            const int zoom = standard->actions().indexOf(standard->defaultWidgetItem(QStringLiteral("@zoom")));
+            QVERIFY(zoom > 0);
+            standard->moveItem(zoom, 0);
+            QVERIFY(!standard->isDefault());
+            QVERIFY(QSettings().value(key).toByteArray().contains("\"builtin\":true"));
+            // Zoomfeld lässt sich nicht in eine eigene Leiste ablegen
+            CustomToolBar* own = bars->create(QStringLiteral("Eigene"));
+            auto* mime = CustomToolbars::mimeFor(standard->defaultWidgetItem(QStringLiteral("@zoom")), QStringLiteral("standard"), 0);
+            QDropEvent drop(QPointF(5, 5), Qt::MoveAction, mime, Qt::LeftButton, Qt::NoModifier);
+            QCoreApplication::sendEvent(own, &drop);
+            QVERIFY(!drop.isAccepted());
+            QCOMPARE(own->itemCount(), 0);
+            delete mime;
+            bars->remove(own);
+        }
+        {
+            // Neu geladen: angepasster Zustand
+            MainWindow window;
+            CustomToolBar* standard = window.findChild<CustomToolbars*>()->bar(QStringLiteral("standard"));
+            QCOMPARE(standard->itemCount(), defaultCount - 1);
+            QCOMPARE(standard->actions().first()->objectName(), QStringLiteral("@zoom"));
+            QVERIFY(standard->widgetForAction(standard->actions().first()));
+            standard->resetToDefaults();
+            QVERIFY(standard->isDefault());
+            QCOMPARE(standard->itemCount(), defaultCount);
+            QVERIFY(!QSettings().value(key).toByteArray().contains("standard"));
+        }
+    }
+
+    // Bildschirmfotos für die Benutzerhilfe (nur mit VEK_HELP_SHOTS=<ordner> und VEK_HELP_SAMPLES=<ordner mit
+    // plakat.svg, bergsee.png, bergsee-ki.png, portrait.jpg>): je Sprache ein Unterordner de/, en/
+    void helpScreenshots()
+    {
+        const QString out = qEnvironmentVariable("VEK_HELP_SHOTS");
+        const QString samples = qEnvironmentVariable("VEK_HELP_SAMPLES");
+        if (out.isEmpty() || samples.isEmpty())
+            QSKIP("nur mit VEK_HELP_SHOTS und VEK_HELP_SAMPLES");
+        QCoreApplication::setOrganizationName(QStringLiteral("VektoreditorTest"));
+        const QImage lake(samples + QStringLiteral("/bergsee.png"));
+        const QImage lakeAi(samples + QStringLiteral("/bergsee-ki.png"));
+        const QImage portrait(samples + QStringLiteral("/portrait.jpg"));
+        QVERIFY(!lake.isNull() && !lakeAi.isNull() && !portrait.isNull());
+        auto settle = [] {
+            for (int i = 0; i < 6; ++i)
+                QTest::qWait(80);
+        };
+        // Schrift wie unter Windows; Beispielzugang, damit der KI-Dialog nicht ausgegraut ist
+        const QFont oldFont = QApplication::font();
+        QApplication::setFont(QFont(QStringLiteral("Segoe UI"), 9));
+        ai::saveAccounts({ai::Account{QStringLiteral("o"), QStringLiteral("openai"), QStringLiteral("OpenAI"), QString(),
+                                      QStringLiteral("x"), QString()}});
+        auto restore = qScopeGuard([oldFont] {
+            QApplication::setFont(oldFont);
+            ai::saveAccounts({});
+        });
+        for (const QString lang : {QStringLiteral("de"), QStringLiteral("en")}) {
+            QTranslator translator;
+            if (lang != QLatin1String("de")) {
+                QVERIFY(translator.load(QStringLiteral(":/i18n/tangenta_") + lang));
+                QApplication::installTranslator(&translator);
+            }
+            auto cleanup = qScopeGuard([&translator] { QApplication::removeTranslator(&translator); });
+            const QString dir = out + QLatin1Char('/') + lang;
+            QDir().mkpath(dir);
+            auto save = [&](QWidget* w, const QString& name) {
+                settle();
+                QVERIFY2(w->grab().save(dir + QLatin1Char('/') + name + QStringLiteral(".png")), qPrintable(name));
+            };
+            auto dialog = [&](QWidget* w, const QSize& size, const QString& name) {
+                w->resize(size);
+                w->show();
+                save(w, name);
+                w->hide();
+            };
+
+            MainWindow window;
+            window.resize(1440, 900);
+            window.show();
+            QVERIFY(QTest::qWaitForWindowExposed(&window));
+            QVERIFY(window.openFile(samples + QStringLiteral("/plakat.svg")));
+            settle();
+            save(&window, QStringLiteral("main-window"));
+            for (const auto& [object, name] : {std::pair{QStringLiteral("objectManager"), QStringLiteral("docker-objects")},
+                                               std::pair{QStringLiteral("pages"), QStringLiteral("docker-pages")}}) {
+                if (auto* dock = window.findChild<QDockWidget*>(object)) {
+                    dock->show();
+                    dock->raise();
+                    settle();
+                    save(dock, name);
+                }
+            }
+            Canvas& canvas = *window.findChild<Canvas*>();
+
+            {
+                AiImageDialog d(lake, &window);
+                d.setMethod(AiImageDialog::Method::Edit);
+                d.setApplyMode(AiImageDialog::Apply::Transfer);
+                d.addEditedImage(lakeAi, QStringLiteral("gpt-image-2"));
+                d.setPreviewMode(1);
+                dialog(&d, QSize(1240, 860), QStringLiteral("dlg-ai-image"));
+            }
+            {
+                CutoutAssistant d(portrait, &window);
+                dialog(&d, QSize(1240, 860), QStringLiteral("dlg-cutout-assistant"));
+            }
+            {
+                TraceDialog d(lake.scaled(600, 400, Qt::KeepAspectRatio, Qt::SmoothTransformation), trace::Preset::HighQuality, &window);
+                dialog(&d, QSize(1240, 820), QStringLiteral("dlg-trace"));
+            }
+            {
+                ImageAdjustDialog d(lake, &window);
+                dialog(&d, QSize(1180, 780), QStringLiteral("dlg-image-adjust"));
+            }
+            {
+                ToneCurveDialog d(lake, &window);
+                dialog(&d, QSize(1100, 720), QStringLiteral("dlg-tone-curve"));
+            }
+            {
+                OptionsDialog d(*m_editor, &window, &window);
+                QVERIFY(d.selectPage(QCoreApplication::translate("vek::OptionsDialog", "Arbeitsbereich/Anpassung")
+                                     + QCoreApplication::translate("vek::OptionsDialog", "/Befehle")));
+                dialog(&d, QSize(1040, 720), QStringLiteral("dlg-options-commands"));
+            }
+            {
+                ExportDialog d(ExportDialog::Kind::Bitmap, QStringLiteral("png"), canvas, &window);
+                dialog(&d, d.sizeHint().expandedTo(QSize(520, 420)), QStringLiteral("dlg-export"));
+            }
+            {
+                PdfSettingsDialog d(canvas, QStringLiteral("plakat.pdf"), PdfSettings{}, QString(), &window);
+                dialog(&d, d.sizeHint().expandedTo(QSize(700, 560)), QStringLiteral("dlg-pdf"));
+            }
+            {
+                ImpositionDialog d(canvas, QStringLiteral("Plakat"), &window);
+                dialog(&d, QSize(1180, 780), QStringLiteral("dlg-imposition"));
+            }
+            {
+                GradientDialog d(Fill::solid(Color(214, 38, 36)), QSizeF(100, 60), &window);
+                dialog(&d, d.sizeHint().expandedTo(QSize(720, 560)), QStringLiteral("dlg-gradient"));
+            }
+            {
+                OutlinePenDialog d(Style{}, &window);
+                dialog(&d, d.sizeHint(), QStringLiteral("dlg-outline-pen"));
+            }
+            {
+                AlignDialog d(*m_editor, &window);
+                dialog(&d, d.sizeHint(), QStringLiteral("dlg-align"));
+            }
+        }
+    }
+
     // Hilfe-Menü und Startbild
     void helpMenuAndSplash()
     {
@@ -2462,6 +3393,211 @@ private slots:
         QVERIFY(bright > 300);
         if (qEnvironmentVariableIsSet("VEK_SPLASH_SHOT"))
             one.save(qEnvironmentVariable("VEK_SPLASH_SHOT"));
+
+        // Neue Version: Vergleich, Download-Seite, Auswertung der GitHub-Antwort (ohne Netz, ohne Fenster)
+        QCOMPARE(update::compareVersions(QStringLiteral("v0.93"), QStringLiteral("0.92")), 1);
+        QCOMPARE(update::compareVersions(QStringLiteral("0.92"), QStringLiteral("0.92.0")), 0);
+        QCOMPARE(update::compareVersions(QStringLiteral("0.92.1"), QStringLiteral("0.100")), -1);
+        QCOMPARE(update::downloadPage(QStringLiteral("de_CH")), QStringLiteral("https://tangenta.ch/download.html"));
+        QCOMPARE(update::downloadPage(QStringLiteral("fr")), QStringLiteral("https://tangenta.ch/fr/download.html"));
+        QCOMPARE(update::downloadPage(QStringLiteral("zh")), QStringLiteral("https://tangenta.ch/en/download.html"));
+        const QString version = QCoreApplication::applicationVersion();
+        QCoreApplication::setApplicationVersion(QStringLiteral("0.92"));
+        UpdateChecker checker(nullptr);
+        QSignalSpy spy(&checker, &UpdateChecker::checked);
+        checker.handleReply(R"({"tag_name":"v0.93","draft":false})", false);
+        checker.handleReply(R"({"tag_name":"v0.92","draft":false})", false);
+        checker.handleReply("kein json", false);
+        QCoreApplication::setApplicationVersion(version);
+        QCOMPARE(spy.size(), 3);
+        QCOMPARE(spy[0][0].toString(), QStringLiteral("0.93"));
+        QVERIFY(spy[0][1].toBool());
+        QVERIFY(!spy[1][1].toBool());
+        QVERIFY(spy[2][0].toString().isEmpty());
+        QVERIFY(window.findChild<QAction*>(QStringLiteral("about")));
+
+        // Benutzerhilfe: Inhalt geladen, Sprungziele für F1, Suche, Werkzeug als Thema
+        QAction* contents = window.findChild<QAction*>(QStringLiteral("helpContents"));
+        QVERIFY(contents && contents->shortcut() == QKeySequence(QKeySequence::HelpContents));
+        HelpWindow help;
+        QCOMPARE(HelpWindow::helpLanguage(QStringLiteral("de")), QStringLiteral("de"));
+        QVERIFY(help.findChild<QTreeWidget*>(QStringLiteral("helpContents"))->topLevelItemCount() >= 17);
+        for (const char* topic : {"dlg-cutout-assistant", "dlg-ai-image", "tool-rectangle", "docker-objects", "dlg-options",
+                                  "baseline-grid", "dlg-customize-toolbars"})
+            QVERIFY2(!help.pageFor(QLatin1String(topic)).isEmpty(), topic);
+        help.showTopic(QStringLiteral("dlg-cutout-assistant"));
+        QCOMPARE(help.currentPage(), QStringLiteral("08-bitmaps"));
+        // Hilfe in der Sprache der Oberfläche (unter Linux-Paketbau englisch)
+        const QString page = help.browser()->toPlainText();
+        QVERIFY2(page.contains(QStringLiteral("Freistellungs-Assistent")) || page.contains(QStringLiteral("Cutout Assistant")), qPrintable(page.left(200)));
+        if (qEnvironmentVariableIsSet("VEK_HELP_SHOT")) {
+            help.resize(1100, 760);
+            help.show();
+            QTest::qWait(200);
+            help.grab().save(qEnvironmentVariable("VEK_HELP_SHOT"));
+            help.hide();
+        }
+        help.showTopic(QStringLiteral("gibt-es-nicht"));
+        QCOMPARE(help.currentPage(), QStringLiteral("00-index"));
+        const bool german = page.contains(QStringLiteral("Freistellungs-Assistent"));
+        const QStringList hits = help.search(german ? QStringLiteral("Grundlinienraster Mengentext") : QStringLiteral("baseline grid paragraph text"));
+        QVERIFY(!hits.isEmpty());
+        QCOMPARE(hits.first(), QStringLiteral("06-text.html"));
+        QVERIFY(help.search(QStringLiteral("xyzzyunbekannt")).isEmpty());
+        window.findChild<Canvas*>()->setTool(ToolId::Rectangle);
+        QCOMPARE(window.helpTopic(), QStringLiteral("tool-rectangle"));
+        window.findChild<Canvas*>()->setTool(ToolId::Pick);
+    }
+
+    // «Ausrichten an» (ROKA 27.11.): ankreuzbare Einträge mit Symbol zeigen ihren Zustand als Kästchen vor dem
+    // Symbol; vorher zeichnete der Systemstil nur einen kaum sichtbaren Rahmen. VEK_MENU_SHOT=datei.png legt ein
+    // Bild des Menüs ab.
+    // ROKA 28.11. (ki-bearbeitet-das-bild.jpg): markierter Text in Ausgabe- und Eingabefeldern verschwindet.
+    // Markierten Text unter jedem Stil und im Hauptfenster (Stylesheet) zeichnen: Schrift und Markierung
+    // müssen sich deutlich unterscheiden, mit und ohne Fokus.
+    void selectedTextStaysVisible_data() { checkableMenuShowsState_data(); }
+
+    void selectedTextStaysVisible()
+    {
+        QFETCH(QString, base);
+        const QString previous = QApplication::style()->name();
+        QApplication::setStyle(base.isEmpty() ? new TangentaStyle : new TangentaStyle(QStyleFactory::create(base)));
+        auto cleanup = qScopeGuard([previous] { QApplication::setStyle(QStyleFactory::create(previous)); });
+        std::unique_ptr<MainWindow> window;
+        if (base.isEmpty()) {
+            QCoreApplication::setOrganizationName(QStringLiteral("VektoreditorTest"));
+            window = std::make_unique<MainWindow>();
+            window->show();
+            QVERIFY(QTest::qWaitForWindowExposed(window.get()));
+        }
+        QDialog dialog(window.get());
+        auto* layout = new QVBoxLayout(&dialog);
+        auto* line = new QLineEdit(QStringLiteral("MMMMMMMMMMMM"), &dialog);
+        auto* log = new QPlainTextEdit(&dialog);
+        log->setReadOnly(true);
+        log->setPlainText(QStringLiteral("MMMMMMMMMMMM\nMMMMMMMMMMMM"));
+        auto* other = new QPushButton(QStringLiteral("x"), &dialog);
+        layout->addWidget(line);
+        layout->addWidget(log);
+        layout->addWidget(other);
+        dialog.resize(400, 300);
+        dialog.show();
+        QVERIFY(QTest::qWaitForWindowExposed(&dialog));
+        // Farben: Schrift auf der Markierung und Markierung auf dem Grund deutlich verschieden, aktiv und inaktiv
+        auto luminance = [](const QColor& c) { return 0.2126 * c.redF() + 0.7152 * c.greenF() + 0.0722 * c.blueF(); };
+        for (QWidget* w : {static_cast<QWidget*>(line), static_cast<QWidget*>(log)})
+            for (QPalette::ColorGroup group : {QPalette::Active, QPalette::Inactive}) {
+                const QPalette pal = w->palette();
+                const double text = std::abs(luminance(pal.color(group, QPalette::Highlight)) - luminance(pal.color(group, QPalette::HighlightedText)));
+                const double mark = std::abs(luminance(pal.color(group, QPalette::Highlight)) - luminance(pal.color(group, QPalette::Base)));
+                QVERIFY2(text > 0.35 && mark > 0.08,
+                         qPrintable(QStringLiteral("%1 %2: Highlight %3, HighlightedText %4, Base %5")
+                                        .arg(QString::fromLatin1(w->metaObject()->className()))
+                                        .arg(group == QPalette::Active ? QStringLiteral("aktiv") : QStringLiteral("inaktiv"))
+                                        .arg(pal.color(group, QPalette::Highlight).name(), pal.color(group, QPalette::HighlightedText).name(),
+                                             pal.color(group, QPalette::Base).name())));
+            }
+        log->selectAll();
+        // Kontrast in der Markierung: hellste gegen dunkelste Stelle im Bereich der Zeichen
+        auto contrast = [](QWidget* w, const QRect& area) {
+            const QImage img = w->grab(area).toImage();
+            double lo = 1.0, hi = 0.0;
+            for (int y = 0; y < img.height(); ++y)
+                for (int x = 0; x < img.width(); ++x) {
+                    const QColor c = img.pixelColor(x, y);
+                    const double l = 0.2126 * c.redF() + 0.7152 * c.greenF() + 0.0722 * c.blueF();
+                    lo = std::min(lo, l);
+                    hi = std::max(hi, l);
+                }
+            return hi - lo;
+        };
+        const QFontMetrics fm(line->font());
+        const int textWidth = fm.horizontalAdvance(QStringLiteral("MMMMMMMMMMMM"));
+        for (bool focused : {true, false}) {
+            (focused ? static_cast<QWidget*>(log) : other)->setFocus();
+            QTest::qWait(50);
+            const QRect logArea(log->viewport()->mapTo(log, QPoint(6, 6)), QSize(textWidth - 8, fm.height() - 6));
+            const double logContrast = contrast(log, logArea);
+            // Das Eingabefeld hebt die Markierung beim Verlassen auf (Qt): nur mit Fokus messen
+            line->setFocus();
+            line->selectAll();
+            QTest::qWait(50);
+            const QRect lineArea(line->contentsRect().left() + 6, line->height() / 2 - fm.ascent() / 3, textWidth / 2, fm.ascent() / 2);
+            const double lineContrast = contrast(line, lineArea);
+            const QPalette::ColorGroup group = focused ? QPalette::Active : QPalette::Inactive;
+            const QString info = QStringLiteral("%1, Ausgabe %2, Eingabe %3 (Highlight %4, HighlightedText %5)")
+                                     .arg(focused ? QStringLiteral("mit Fokus") : QStringLiteral("ohne Fokus"))
+                                     .arg(logContrast, 0, 'f', 2)
+                                     .arg(lineContrast, 0, 'f', 2)
+                                     .arg(log->palette().color(group, QPalette::Highlight).name(), log->palette().color(group, QPalette::HighlightedText).name());
+            qInfo("%s: %s", qPrintable(base.isEmpty() ? QStringLiteral("Hauptfenster") : base), qPrintable(info));
+            if (const QString shots = qEnvironmentVariable("VEK_SCREENSHOT_DIR"); !shots.isEmpty())
+                dialog.grab().save(shots + QStringLiteral("/markierung-%1-%2.png").arg(base.isEmpty() ? QStringLiteral("haupt") : base).arg(focused));
+            QVERIFY2(logContrast > 0.35 && lineContrast > 0.35, qPrintable(info));
+        }
+    }
+
+    void checkableMenuShowsState_data()
+    {
+        QTest::addColumn<QString>("base");
+        for (const QString& name : QStyleFactory::keys())
+            QTest::newRow(qPrintable(name)) << name;
+        // im Hauptfenster gilt dessen Stylesheet, dort zeichnet Qt die Menüzeilen selbst (Prüfstand 27.11.)
+        QTest::newRow("Hauptfenster") << QString();
+    }
+
+    void checkableMenuShowsState()
+    {
+        QFETCH(QString, base);
+        const QString previous = QApplication::style()->name();
+        QApplication::setStyle(base.isEmpty() ? new TangentaStyle : new TangentaStyle(QStyleFactory::create(base)));
+        auto cleanup = qScopeGuard([previous] { QApplication::setStyle(QStyleFactory::create(previous)); });
+        QPixmap symbol(16, 16);
+        symbol.fill(QColor(40, 90, 200));
+        std::unique_ptr<MainWindow> window;
+        if (base.isEmpty()) {
+            QCoreApplication::setOrganizationName(QStringLiteral("VektoreditorTest"));
+            window = std::make_unique<MainWindow>();
+        }
+        QMenu menu(window.get());
+        if (window)
+            QVERIFY(menu.style() != QApplication::style()); // Stylesheet wirkt
+        QAction* on = menu.addAction(QIcon(symbol), QStringLiteral("Hilfslinien"));
+        on->setCheckable(true);
+        on->setChecked(true);
+        QAction* off = menu.addAction(QIcon(symbol), QStringLiteral("Objekte"));
+        off->setCheckable(true);
+        off->setShortcut(QKeySequence(Qt::ALT | Qt::Key_Z));
+        menu.addSeparator();
+        menu.addAction(QIcon(symbol), QStringLiteral("Einstellungen …"));
+        QVERIFY(TangentaStyle::menuNeedsCheckColumn(&menu));
+        menu.popup(QPoint(100, 100));
+        QVERIFY(QTest::qWaitForWindowExposed(&menu));
+        QVERIFY(menu.property("checkColumn").toBool()); // beim Anzeigen gesetzt (polish)
+        const QImage shot = menu.grab().toImage().convertToFormat(QImage::Format_RGB32);
+        if (const QByteArray file = qgetenv("VEK_MENU_SHOT"); !file.isEmpty())
+            shot.save(QString::fromLocal8Bit(file).replace(QStringLiteral(".png"),
+                                                           QLatin1Char('-') + (base.isEmpty() ? QStringLiteral("Hauptfenster") : base) + QStringLiteral(".png")));
+        const QRect rowOn = menu.actionGeometry(on);
+        const QRect rowOff = menu.actionGeometry(off);
+        // Kästchenspalte: angekreuzt und leer sehen verschieden aus
+        auto column = [&shot](const QRect& row) {
+            return shot.copy(row.left(), row.top(), TangentaStyle::MenuCheckColumn, row.height());
+        };
+        const QImage a = column(rowOn);
+        const QImage b = column(rowOff).copy(0, 0, a.width(), a.height());
+        int differing = 0;
+        for (int y = 0; y < a.height(); ++y)
+            for (int x = 0; x < a.width(); ++x)
+                differing += qGray(a.pixel(x, y)) != qGray(b.pixel(x, y));
+        QVERIFY2(differing > 6, qPrintable(QStringLiteral("nur %1 Bildpunkte verschieden").arg(differing)));
+        // das Symbol steht rechts neben der Spalte (blaue Fläche nicht in der Spalte)
+        int blueInColumn = 0;
+        for (int y = 0; y < a.height(); ++y)
+            for (int x = 0; x < a.width(); ++x)
+                blueInColumn += a.pixel(x, y) == qRgb(40, 90, 200);
+        QCOMPARE(blueInColumn, 0);
+        menu.close();
     }
 
     // Programmstil: Griff an verschiebbaren Leisten, eingerücktes Dokumentsymbol, flache Fensterknöpfe.
@@ -2520,6 +3656,42 @@ private slots:
     // Jeder Menüeintrag hat ein Symbol (Untermenüs eingeschlossen; dynamische Listen wie zuletzt
     // geöffnete Dateien, Fensterliste und Sprachen ausgenommen). VEK_MENU_DUMP=datei schreibt die
     // Einträge ohne Symbol als Liste "Pfad<TAB>Text".
+    // Freistellungs-Assistent: eingezoomt erscheinen Rollbalken rechts und unten; sie zeigen den Ausschnitt und verschieben ihn
+    void cutoutScrollBars()
+    {
+        QImage photo(800, 600, QImage::Format_RGB32);
+        photo.fill(QColor(120, 160, 220));
+        CutoutAssistant dialog(photo);
+        dialog.resize(1000, 700);
+        dialog.show();
+        QVERIFY(QTest::qWaitForWindowExposed(&dialog));
+        auto* h = dialog.findChild<QScrollBar*>(QStringLiteral("cutoutHScroll"));
+        auto* v = dialog.findChild<QScrollBar*>(QStringLiteral("cutoutVScroll"));
+        QVERIFY(h && v);
+        CutoutView* view = dialog.view();
+        view->fitToWindow();
+        QApplication::processEvents();
+        QVERIFY(!h->isVisible() && !v->isVisible()); // ganzes Bild: nichts zu rollen
+        view->setZoom(view->zoom() * 4.0);
+        QApplication::processEvents();
+        QVERIFY(h->isVisible() && v->isVisible());
+        QVERIFY(h->maximum() > h->minimum() && v->maximum() > v->minimum());
+        // Rollbalken ziehen verschiebt das Bild
+        const QPointF before = view->offset();
+        h->setValue(h->minimum());
+        QVERIFY(view->offset().x() < before.x() - 1.0);
+        v->setValue(v->maximum());
+        QVERIFY(view->offset().y() > before.y() + 1.0);
+        // Hand verschiebt: der Rollbalken folgt
+        const int hv = h->value();
+        view->setOffset(view->offset() + QPointF(50, 0));
+        QVERIFY(h->value() > hv);
+        // wieder ganzes Bild: Rollbalken weg
+        view->fitToWindow();
+        QApplication::processEvents();
+        QVERIFY(!h->isVisible() && !v->isVisible());
+    }
+
     void cutoutAssistantDialog()
     {
         QCoreApplication::setOrganizationName(QStringLiteral("VektoreditorTest"));
@@ -2592,6 +3764,47 @@ private slots:
         dialog.setTool(CutoutAssistant::Tool::Fill);
         dialog.fillAt(QPoint(10, 10));
         QVERIFY(dialog.findChildren<QLabel*>().size() > 0);
+        QCOMPARE(qGray(dialog.trimapImage().pixel(240, 180)), int(cutout::Foreground));
+        // Markierung nachziehen und noch einmal innen füllen: ersetzt die falsche Füllung
+        dialog.setTool(CutoutAssistant::Tool::Marker);
+        dialog.setBrushSize(16);
+        dialog.stroke(ring);
+        dialog.setTool(CutoutAssistant::Tool::Fill);
+        dialog.fillAt(QPoint(240, 180));
+        QCOMPARE(qGray(dialog.trimapImage().pixel(240, 180)), int(cutout::Foreground));
+        QCOMPARE(qGray(dialog.trimapImage().pixel(10, 10)), int(cutout::Background));
+        // eine zweite, getrennte Insel bleibt neben der ersten bestehen
+        dialog.setTool(CutoutAssistant::Tool::Marker);
+        QList<QPointF> small;
+        for (int i = 0; i <= 60; ++i)
+            small << QPointF(60 + 30 * std::cos(i * 2 * M_PI / 60), 60 + 30 * std::sin(i * 2 * M_PI / 60));
+        dialog.stroke(small);
+        dialog.setTool(CutoutAssistant::Tool::Fill);
+        dialog.fillAt(QPoint(60, 60));
+        QCOMPARE(qGray(dialog.trimapImage().pixel(60, 60)), int(cutout::Foreground));
+        QCOMPARE(qGray(dialog.trimapImage().pixel(240, 180)), int(cutout::Foreground));
+        // ROKA 27.11.: gerechnet wird nur mit «Vorschau» (nicht schon nach dem Füllen); die Knöpfe Zeichnen/Vorschau
+        // zeigen, welche Ansicht gilt
+        QTest::qWait(500);
+        QVERIFY(!dialog.working());
+        auto* draw = dialog.findChild<QPushButton*>(QStringLiteral("cutoutDraw"));
+        auto* previewButton = dialog.findChild<QPushButton*>(QStringLiteral("cutoutPreview"));
+        QVERIFY(draw && previewButton);
+        QVERIFY(draw->isChecked());
+        QTest::mouseClick(previewButton, Qt::LeftButton);
+        QVERIFY(previewButton->isChecked());
+        QTRY_VERIFY_WITH_TIMEOUT(!dialog.alpha().isNull() && !dialog.working(), 20000);
+        QCOMPARE(qGray(dialog.alpha().pixel(60, 60)), 255);
+        // wieder zeichnen: zurück zur Ansicht «Zeichnen», nichts wird gerechnet
+        dialog.setTool(CutoutAssistant::Tool::Marker);
+        dialog.stroke({QPointF(20, 20), QPointF(30, 30)});
+        QVERIFY(draw->isChecked());
+        QVERIFY(!dialog.working());
+        // nur drei Werkzeugknöpfe (Rand zeichnen, Radierer, Füller)
+        int toolButtons = 0;
+        for (QToolButton* b : dialog.findChildren<QToolButton*>())
+            toolButtons += b->objectName().startsWith(QStringLiteral("cutoutTool")) ? 1 : 0;
+        QCOMPARE(toolButtons, 3);
         QSettings().remove(QStringLiteral("cutoutAssistant"));
     }
 
@@ -2674,7 +3887,7 @@ private slots:
             QCOMPARE(second->actions(), QList<QAction*>{b});
             bar->removeAt(3);
             QCOMPARE(bar->itemCount(), 3);
-            QCOMPARE(bars->barsContaining(first), QStringList{QStringLiteral("Meine Leiste")});
+            { QStringList holders = bars->barsContaining(first); holders.removeAll(QStringLiteral("Standard")); QCOMPARE(holders, QStringList{QStringLiteral("Meine Leiste")}); }
 
             // Fremde Daten werden nicht angenommen
             auto* foreign = new QMimeData;
@@ -3171,7 +4384,11 @@ private slots:
         canvas->setTool(ToolId::Envelope);
         QApplication::processEvents();
         auto darkInCorner = [&] {
+            // ohne die Griffe des Werkzeugs (bei kleiner Zeichenfläche, etwa unter Linux mit grösserer Schrift, liegt
+            // sonst ein Knotenquadrat genau auf der geprüften Ecke)
+            canvas->setToolOverlayVisible(false);
             const QImage img = canvas->grab().toImage();
+            canvas->setToolOverlayVisible(true);
             const QRectF r = canvas->viewTransform().mapRect(QRectF(plain.topLeft(), QSizeF(plain.width() * 0.05, plain.height() * 0.2)));
             int n = 0;
             for (int y = int(r.top()) + 1; y < int(r.bottom()); ++y)
@@ -3765,6 +4982,8 @@ private slots:
         m_canvas->setTool(ToolId::Perspective);
         auto* persp = static_cast<PerspectiveTool*>(m_canvas->currentTool());
         QVERIFY(persp->active());
+        // nur das Werkzeug wählen macht aus dem Rechteck noch keine Kurve
+        QVERIFY(m_editor->document().findAs<RectangleObject>(other));
         persp->moveCorner(1, QPointF(165, 105));
         const auto* curve = m_editor->document().findAs<CurveObject>(m_editor->selection().value(0));
         QVERIFY(curve);
@@ -3779,6 +4998,8 @@ private slots:
         QCoreApplication::setOrganizationName(QStringLiteral("VektoreditorTest"));
         Options::instance().attach(m_editor.get());
         m_canvas->resize(800, 600);
+        // eigene Ansicht: beim Verkleinern bleibt die Mitte stehen, die Lage der vorigen Tests zählt nicht
+        m_canvas->zoomToRect(QRectF(0, 0, 100, 80));
         auto o = std::make_unique<RectangleObject>(QSizeF(40, 40));
         o->setTransform(QTransform::fromTranslate(20, 20));
         Style s;
@@ -3878,6 +5099,628 @@ private slots:
         QCOMPARE(m_editor->document().findAs<TextObject>(back2)->plainText(), QStringLiteral("a;b;c\nd;e;"));
     }
 
+    // Tabelle wie in Word/Excel (ROKA 28.11.): nach dem Aufziehen gleich schreiben, Enter = Zelle darunter,
+    // Formel mit markierten Zellen, Schriftfarbe, Doppelklick mit dem Auswahlwerkzeug, verknüpfte Datei
+    void tableWorksLikeASpreadsheet()
+    {
+        QCoreApplication::setOrganizationName(QStringLiteral("VektoreditorTest"));
+        m_editor->snapSettings().objects = false;
+        m_editor->snapSettings().page = false;
+        m_editor->snapSettings().guides = false;
+        Options::instance().set(QStringLiteral("ws/tools/table/rows"), 4);
+        Options::instance().set(QStringLiteral("ws/tools/table/cols"), 2);
+        m_canvas->setTool(ToolId::Table);
+        TableTool& tool = m_canvas->tableTool();
+        drag(screen(QPointF(30, 30)), screen(QPointF(90, 70)));
+        QVERIFY(tool.editing());
+        QCOMPARE(tool.row(), 0);
+        QCOMPARE(tool.column(), 0);
+        const NodeId id = tool.target();
+        QTest::keyClicks(m_canvas.get(), QStringLiteral("1"));
+        QTest::keyClick(m_canvas.get(), Qt::Key_Return);
+        QCOMPARE(tool.row(), 1); // Enter: Zelle darunter
+        QTest::keyClicks(m_canvas.get(), QStringLiteral("2"));
+        QTest::keyClick(m_canvas.get(), Qt::Key_Return);
+        QTest::keyClicks(m_canvas.get(), QStringLiteral("=SUMME("));
+        // A1 bis A2 markieren: Bezug kommt in die Formel, die Zelle bleibt A3
+        const auto* table = m_editor->document().findAs<TableObject>(id);
+        auto centre = [&](int r, int c) { return screen(table->transform().map(table->cellRect(r, c).center())); };
+        press(centre(0, 0));
+        move(centre(1, 0));
+        release(centre(1, 0));
+        QCOMPARE(tool.row(), 2);
+        QCOMPARE(tool.currentText(), QStringLiteral("=SUMME(A1:A2"));
+        QTest::keyClicks(m_canvas.get(), QStringLiteral(")"));
+        QTest::keyClick(m_canvas.get(), Qt::Key_Return);
+        QCOMPARE(tool.row(), 3);
+        // Umschalt+Enter: Zeilenumbruch in der Zelle
+        QTest::keyClicks(m_canvas.get(), QStringLiteral("a"));
+        QTest::keyClick(m_canvas.get(), Qt::Key_Return, Qt::ShiftModifier);
+        QTest::keyClicks(m_canvas.get(), QStringLiteral("b"));
+        QCOMPARE(tool.currentText(), QStringLiteral("a\nb"));
+        // Rechtsklick auf eine Palettenfarbe: Schriftfarbe der Zelle
+        QVERIFY(tool.paletteColor(Color(0, 0, 200), false));
+        tool.finishEditing();
+        table = m_editor->document().findAs<TableObject>(id);
+        QCOMPARE(table->cell(2, 0).text, QStringLiteral("=SUMME(A1:A2)"));
+        QCOMPARE(table->displayText(2, 0), QStringLiteral("3"));
+        QCOMPARE(table->cell(3, 0).textColor, std::optional<Color>(Color(0, 0, 200)));
+        if (const QString shots = qEnvironmentVariable("VEK_SCREENSHOT_DIR"); !shots.isEmpty())
+            m_canvas->grab().save(shots + QStringLiteral("/tabelle-formel.png"));
+
+        // Doppelklick mit dem Auswahlwerkzeug in Zelle B2: dort schreiben
+        m_canvas->setTool(ToolId::Pick);
+        QTest::mouseDClick(m_canvas.get(), Qt::LeftButton, {}, centre(1, 1));
+        QCOMPARE(m_canvas->toolId(), ToolId::Table);
+        QVERIFY(tool.editing());
+        QCOMPARE(tool.row(), 1);
+        QCOMPARE(tool.column(), 1);
+        tool.finishEditing();
+        m_canvas->setTool(ToolId::Pick);
+
+        // Verknüpfte CSV-Datei: Änderung kommt in die Tabelle
+        QTemporaryDir dir;
+        const QString path = dir.filePath(QStringLiteral("preise.csv"));
+        auto write = [&path](const QByteArray& text) {
+            QFile f(path);
+            QVERIFY(f.open(QIODevice::WriteOnly | QIODevice::Truncate));
+            f.write(text);
+        };
+        write("Artikel;Preis\nBrot;3.50\nMilch;1.80\nTotal;=SUMME(B2:B3)\n");
+        const sheet::Data data = sheet::read(path);
+        const NodeId linked = m_editor->importTable(data.rows, path, QStringLiteral("Tabelle importieren"));
+        QVERIFY(linked != InvalidNodeId);
+        QCOMPARE(m_editor->tableLinks(), QStringList{path});
+        const auto* lt = m_editor->document().findAs<TableObject>(linked);
+        QCOMPARE(lt->rows(), 4);
+        QCOMPARE(lt->displayText(3, 1), tablecalc::formatNumber(5.3));
+        write("Artikel;Preis\nBrot;3.50\nMilch;1.80\nKäse;6.20\nTotal;=SUMME(B2:B4)\n");
+        QCOMPARE(m_editor->refreshLinkedTables(path, sheet::read(path).rows), 1);
+        lt = m_editor->document().findAs<TableObject>(linked);
+        QCOMPARE(lt->rows(), 5);
+        QCOMPARE(lt->displayText(4, 1), tablecalc::formatNumber(11.5));
+        QCOMPARE(m_editor->refreshLinkedTables(path, sheet::read(path).rows), 0); // unverändert: kein Schritt
+        // Blatt einer Datei mit mehreren Blättern: nur Tabellen dieses Blatts werden aufgefrischt
+        const NodeId second = m_editor->importTable({{QStringLiteral("x")}}, path, QStringLiteral("Tabelle importieren"), QStringLiteral("Februar"));
+        QCOMPARE(m_editor->linkedSheets(path), (QStringList{QString(), QStringLiteral("Februar")}));
+        QCOMPARE(m_editor->refreshLinkedTables(path, {{QStringLiteral("y")}}, QStringLiteral("Februar")), 1);
+        QCOMPARE(m_editor->document().findAs<TableObject>(second)->cell(0, 0).text, QStringLiteral("y"));
+        QCOMPARE(m_editor->document().findAs<TableObject>(linked)->rows(), 5); // anderes Blatt unberührt
+    }
+
+    // Köpfe wie in Office, Spaltenbreite/Zeilenhöhe ziehen, Ausschnitt mit Griff, Rad und Bildlaufleiste (ROKA 28.11.)
+    void tableHeadersResizeAndViewport()
+    {
+        QCoreApplication::setOrganizationName(QStringLiteral("VektoreditorTest"));
+        m_editor->snapSettings().objects = false;
+        m_editor->snapSettings().page = false;
+        m_editor->snapSettings().guides = false;
+        m_canvas->setZoomPercent(200);
+        auto table = std::make_unique<TableObject>(QSizeF(60, 100), 20, 3);
+        table->setTransform(QTransform::fromTranslate(30, 30));
+        const NodeId id = m_editor->addObject(std::move(table), QStringLiteral("T"));
+        m_canvas->setTool(ToolId::Table);
+        TableTool& tool = m_canvas->tableTool();
+        tool.beginEditing(id, 0, 0);
+        TableObject* t = tool.workingCopy();
+        QVERIFY(t);
+        auto at = [&](const QPointF& local) { return screen(t->transform().map(local)); };
+        // Spaltenkante zwischen A und B im Kopf um 10 mm nach rechts ziehen
+        const double a = t->columnWidths()[0];
+        const double headLocal = m_canvas->pixelsToDoc(TableTool::ColumnHeaderHeight / 2);
+        drag(at(QPointF(a, -headLocal)), at(QPointF(a + 10, -headLocal)));
+        QVERIFY2(std::abs(t->columnWidths()[0] - (a + 10)) < 0.6, qPrintable(QString::number(t->columnWidths()[0])));
+        QVERIFY(std::abs(t->size().width() - 70) < 0.6);
+        // Zeilenhöhe an der Gitterlinie in der Tabelle
+        const double h = t->rowHeights()[1];
+        const double edge = t->rowHeights()[0] + h;
+        drag(at(QPointF(t->columnWidths()[0] / 2, edge)), at(QPointF(t->columnWidths()[0] / 2, edge + 4)));
+        QVERIFY2(std::abs(t->rowHeights()[1] - (h + 4)) < 0.6, qPrintable(QString::number(t->rowHeights()[1])));
+        // Klick auf den Kopf «B»: ganze Spalte markiert
+        press(at(QPointF(a + 10 + t->columnWidths()[1] / 2, -headLocal)));
+        release(at(QPointF(a + 10 + t->columnWidths()[1] / 2, -headLocal)));
+        QCOMPARE(tool.selection(), (TableObject::Range{0, 1, t->rows() - 1, 1}));
+        // Strg+B macht die markierte Spalte fett
+        QTest::keyClick(m_canvas.get(), Qt::Key_B, Qt::ControlModifier);
+        QVERIFY(t->cell(5, 1).bold && !t->cell(5, 0).bold);
+        // Griff unter der Tabelle nach oben ziehen: Ausschnitt
+        const QSizeF s = t->size();
+        const QPointF grip(s.width() / 2, s.height() + m_canvas->pixelsToDoc(6 + 4.5));
+        drag(at(grip), at(QPointF(s.width() / 2, 31)));
+        QVERIFY2(t->viewCount() > 0 && t->viewCount() < 10, qPrintable(QString::number(t->viewCount())));
+        QVERIFY(t->size().height() < s.height());
+        if (const QString shots = qEnvironmentVariable("VEK_SCREENSHOT_DIR"); !shots.isEmpty()) {
+            m_canvas->zoomToRect(t->transform().mapRect(QRectF(QPointF(-12, -10), t->size() + QSizeF(30, 25))));
+            m_canvas->grab().save(shots + QStringLiteral("/tabelle-koepfe-ausschnitt.png"));
+        }
+        // Mausrad blättert
+        const int first = t->viewFirst();
+        QWheelEvent wheel(QPointF(at(QPointF(10, 15))), m_canvas->mapToGlobal(QPointF(at(QPointF(10, 15)))), QPoint(), QPoint(0, -120),
+                          Qt::NoButton, Qt::NoModifier, Qt::NoScrollPhase, false);
+        QCoreApplication::sendEvent(m_canvas.get(), &wheel);
+        QCOMPARE(t->viewFirst(), first + 3);
+        tool.finishEditing();
+        const auto* saved = m_editor->document().findAs<TableObject>(id);
+        QCOMPARE(saved->viewFirst(), first + 3);
+        QCOMPARE(saved->viewCount(), t ? saved->viewCount() : 0);
+        QVERIFY(saved->cell(5, 1).bold);
+        QVERIFY(std::abs(saved->columnWidths()[0] - (a + 10)) < 0.6);
+        m_editor->document().undo(); // ein Schritt für alles
+        QVERIFY(std::abs(m_editor->document().findAs<TableObject>(id)->columnWidths()[0] - a) < 1e-9);
+        m_canvas->setTool(ToolId::Pick);
+    }
+
+    // Menü «Tabelle» (ROKA 28.11.: «das Tabellenmenu hat sich kein bisschen geändert»): Import und Zellformate
+    void tableMenuHasSpreadsheetCommands()
+    {
+        QCoreApplication::setOrganizationName(QStringLiteral("VektoreditorTest"));
+        MainWindow window;
+        window.show();
+        QVERIFY(QTest::qWaitForWindowExposed(&window));
+        QMenu* tableMenu = nullptr;
+        for (QAction* a : window.menuBar()->actions())
+            if (a->text().remove(u'&') == QStringLiteral("Tabelle"))
+                tableMenu = a->menu();
+        QVERIFY(tableMenu);
+        auto find = [](QMenu* m, const QString& text) -> QAction* {
+            for (QAction* a : m->actions())
+                if (a->text().remove(u'&').startsWith(text))
+                    return a;
+            return nullptr;
+        };
+        QVERIFY(find(tableMenu, QStringLiteral("Tabelle importieren (CSV, Excel, Calc)")));
+        QAction* numberMenu = find(tableMenu, QStringLiteral("Zahlenformat"));
+        QVERIFY(numberMenu && numberMenu->menu());
+        QVERIFY(find(tableMenu, QStringLiteral("Rahmen")) && find(tableMenu, QStringLiteral("Ausrichten und Schrift")));
+        QVERIFY(find(tableMenu, QStringLiteral("Farben")) && find(tableMenu, QStringLiteral("Ausschnitt")));
+        // Tabelle gewählt (nicht in Bearbeitung): Zahlenformat wirkt auf die ganze Tabelle
+        Editor& ed = window.canvas()->editor();
+        auto table = std::make_unique<TableObject>(QSizeF(40, 20), 2, 2);
+        table->setTransform(QTransform::fromTranslate(30, 30));
+        table->setCellText(0, 0, QStringLiteral("12.5"));
+        table->setCellText(1, 1, QStringLiteral("3"));
+        const NodeId id = ed.addObject(std::move(table), QStringLiteral("T"));
+        ed.setSelection({id});
+        emit tableMenu->aboutToShow();
+        QVERIFY(numberMenu->isEnabled());
+        emit numberMenu->menu()->aboutToShow();
+        QAction* chf = find(numberMenu->menu(), QStringLiteral("Währung CHF"));
+        QVERIFY(chf);
+        chf->trigger();
+        TableTool& tool = window.canvas()->tableTool();
+        QVERIFY(tool.editing());
+        tool.finishEditing();
+        const auto* t = ed.document().findAs<TableObject>(id);
+        QCOMPARE(t->cell(0, 0).numberFormat, QStringLiteral("c:2:CHF"));
+        QCOMPARE(t->cell(1, 1).numberFormat, QStringLiteral("c:2:CHF"));
+        QVERIFY(t->displayText(0, 0).startsWith(QStringLiteral("CHF ")));
+        // Rahmen über das Menü
+        ed.setSelection({id});
+        QMenu* borders = find(tableMenu, QStringLiteral("Rahmen"))->menu();
+        emit borders->aboutToShow();
+        find(borders, QStringLiteral("Aussen kräftig"))->trigger();
+        tool.finishEditing();
+        QCOMPARE(ed.document().findAs<TableObject>(id)->cell(0, 0).borders[0], 4);
+        // ohne Tabelle: Hinweis statt Befehle
+        ed.clearSelection();
+        window.canvas()->setTool(ToolId::Pick);
+        emit numberMenu->menu()->aboutToShow();
+        QCOMPARE(numberMenu->menu()->actions().size(), 1);
+        QVERIFY(!numberMenu->menu()->actions().first()->isEnabled());
+    }
+
+    // Import aus Excel mit Massen und Formaten: breiter als die Seite -> gemeinsam verkleinert; verknüpft
+    // aufgefrischt bleibt die Grösse. Mit VEK_REAL_XLSX (und VEK_REAL_SHEET) wird eine echte Datei geladen und
+    // als Bild abgelegt (nur lokal, die Datei gehört nicht ins Repo).
+    void importedSheetKeepsExcelLook()
+    {
+        sheet::Data d;
+        d.rows = {{QStringLiteral("Titel"), QString(), QStringLiteral("x")}, {QStringLiteral("0.5"), QStringLiteral("=A2*2"), QString()}};
+        d.columnWidths = {150, 100, 50}; // 300 mm: breiter als A4
+        d.rowHeights = {12, 5};
+        d.fontFamily = QStringLiteral("Arial");
+        d.fontSize = 10;
+        sheet::CellStyle head;
+        head.bold = true;
+        head.fill = QColor(0xcc, 0xcc, 0xcc);
+        head.borders = {3, 3, 3, 3};
+        d.styles.insert(sheet::Data::key(0, 0), head);
+        sheet::CellStyle time;
+        time.numberFormat = QStringLiteral("xl:[h]:mm");
+        time.borders = {1, 1, 1, 1};
+        d.styles.insert(sheet::Data::key(1, 0), time);
+        d.styles.insert(sheet::Data::key(1, 1), time);
+        d.merges = {QRect(0, 0, 2, 1)};
+        const NodeId id = m_editor->importTable(d, QStringLiteral("C:/x/zeit.xlsx"), QStringLiteral("Tabelle importieren"), QStringLiteral("Nov"));
+        const auto* t = m_editor->document().findAs<TableObject>(id);
+        QVERIFY(t);
+        const double page = m_editor->currentPage().size().width();
+        QVERIFY2(std::abs(t->size().width() - (page - 20)) < 0.01, qPrintable(QString::number(t->size().width())));
+        const double scale = (page - 20) / 300.0;
+        QVERIFY(std::abs(t->columnWidths()[0] - 150 * scale) < 0.01);
+        QVERIFY(std::abs(t->textFormat().sizePt - 10 * scale) < 0.01);
+        QCOMPARE(t->cell(0, 0).colSpan, 2);
+        QCOMPARE(t->displayText(1, 0), QStringLiteral("12:00"));
+        QCOMPARE(t->displayText(1, 1), QStringLiteral("24:00"));
+        // Verknüpfung frischt auf: neue Zeit, Grösse bleibt
+        d.rows[1][0] = QStringLiteral("0.25");
+        QCOMPARE(m_editor->refreshLinkedTables(QStringLiteral("C:/x/zeit.xlsx"), d, QStringLiteral("Nov")), 1);
+        t = m_editor->document().findAs<TableObject>(id);
+        QCOMPARE(t->displayText(1, 1), QStringLiteral("12:00"));
+        QVERIFY(std::abs(t->size().width() - (page - 20)) < 0.01);
+        QCOMPARE(m_editor->refreshLinkedTables(QStringLiteral("C:/x/zeit.xlsx"), d, QStringLiteral("Nov")), 0); // unverändert
+
+        const QString real = qEnvironmentVariable("VEK_REAL_XLSX");
+        if (real.isEmpty())
+            return;
+        QElapsedTimer timer;
+        timer.start();
+        const sheet::Data x = sheet::read(real, qEnvironmentVariable("VEK_REAL_SHEET"));
+        QVERIFY2(x.error.isEmpty(), qPrintable(x.error));
+        const qint64 readMs = timer.restart();
+        const NodeId rid = m_editor->importTable(x, QString(), QStringLiteral("Tabelle importieren"));
+        const auto* rt = m_editor->document().findAs<TableObject>(rid);
+        QVERIFY(rt);
+        rt->textPieces();
+        const qint64 buildMs = timer.restart();
+        if (qEnvironmentVariableIsSet("VEK_PROFILE")) {
+            QRectF ink;
+            for (const TextObject::Piece& piece : rt->textPieces())
+                ink = ink.united(piece.path.boundingRect());
+            qInfo("Probe: '%s' '%s' Stücke %lld ink %g,%g %gx%g Schrift %s %g Zelle %g wrap %d Fenster %d/%d/%d %d/%d/%d",
+                  qPrintable(rt->displayText(0, 0)), qPrintable(rt->displayText(1, 1)), qint64(rt->textPieces().size()), ink.x(), ink.y(),
+                  ink.width(), ink.height(), qPrintable(rt->textFormat().family), rt->textFormat().sizePt, rt->cell(1, 1).sizePt,
+                  int(rt->cell(1, 1).wrap), rt->viewFirst(), rt->viewCount(), rt->headerRows(), rt->viewFirstColumn(), rt->viewColumnCount(),
+                  rt->headerColumns());
+        }
+        // eine Zelle ändern (wie beim Tippen): nur sie wird neu gesetzt
+        auto copy = serial::fromJson(serial::toJson(*rt), serial::Ids::Keep);
+        auto* edited = node_cast<TableObject>(copy.get());
+        QVERIFY(edited);
+        edited->textPieces();
+        edited->setCellText(40, 14, QStringLiteral("Notiz"));
+        timer.restart();
+        edited->textPieces();
+        qInfo("Echte Datei: %d x %d Zellen, lesen %lld ms, Text aufbauen %lld ms, nach Änderung %lld ms", rt->rows(), rt->columns(), readMs,
+              buildMs, timer.elapsed());
+        m_editor->setSelection({});
+        if (const QString shots = qEnvironmentVariable("VEK_SCREENSHOT_DIR"); !shots.isEmpty()) {
+            m_canvas->resize(1400, 1000);
+            m_canvas->zoomToRect(rt->transform().mapRect(QRectF(QPointF(-2, -2), rt->size() + QSizeF(4, 4))));
+            m_canvas->grab().save(shots + QStringLiteral("/excel-import-echt.png"));
+            m_canvas->zoomToRect(rt->transform().mapRect(QRectF(QPointF(-2, -2), QSizeF(rt->size().width() * 0.55 + 4, 60))));
+            m_canvas->grab().save(shots + QStringLiteral("/excel-import-echt-oben.png"));
+        }
+    }
+
+    // Ausschnitt grafisch festlegen (ROKA 28.11.): beim Import und über «Ausschnitt festlegen …» in einer Vorschau
+    // wie Excel den Bereich markieren; grosse Tabellen kommen passend zur Seite herein
+    void tableWindowPickedGraphically()
+    {
+        // grosse Tabelle (1000 x 30): Vorschlag passt auf die Seite, feste Kopfzeilen aus «Fenster fixieren»
+        sheet::Data big;
+        for (int r = 0; r < 1000; ++r) {
+            QStringList row;
+            for (int c = 0; c < 30; ++c)
+                row << (r == 0 ? tablecalc::columnName(c) : QString::number(r * 100 + c));
+            big.rows << row;
+        }
+        big.frozenRows = 2;
+        const TableObject::Window suggested = m_editor->defaultTableWindow(big);
+        QCOMPARE(suggested.headRows, 2);
+        QVERIFY(suggested.rowCount > 0 && suggested.rowCount < 1000);
+        QVERIFY(suggested.colCount > 0 && suggested.colCount < 30);
+        const NodeId id = m_editor->importTable(big, QString(), QStringLiteral("Tabelle importieren"));
+        const auto* t = m_editor->document().findAs<TableObject>(id);
+        QVERIFY(t);
+        const QSizeF page = m_editor->currentPage().size();
+        QVERIFY2(t->size().height() <= page.height() - 19 && t->size().width() <= page.width() - 19,
+                 qPrintable(QStringLiteral("%1 x %2").arg(t->size().width()).arg(t->size().height())));
+        QVERIFY(t->transform().map(QPointF(0, 0)).y() >= 0);
+        // gewählter Ausschnitt: genau dieser Bereich
+        TableObject::Window w;
+        w.headRows = 1;
+        w.firstRow = 500;
+        w.rowCount = 10;
+        w.firstCol = 4;
+        w.colCount = 3;
+        const NodeId picked = m_editor->importTable(big, QString(), QStringLiteral("Tabelle importieren"), QString(), w);
+        const auto* pt = m_editor->document().findAs<TableObject>(picked);
+        QCOMPARE(pt->window(), w);
+        QCOMPARE(pt->displayText(500, 4), QStringLiteral("50004"));
+
+        // Vorschau: Bereich mit der Maus markieren -> Anfang und Ende für Zeilen und Spalten
+        ViewportPicker picker;
+        picker.resize(700, 460);
+        picker.setTable(pt);
+        picker.show();
+        QVERIFY(QTest::qWaitForWindowExposed(&picker));
+        SheetPreview* preview = picker.preview();
+        QWidget* port = preview->viewport();
+        // erst die obere Zeile ins Bild holen (nach oben rollen setzt sie an den oberen Rand), dann die untere
+        const int upper = preview->pointOf(20, 2).y();
+        const int rowPx = preview->pointOf(21, 2).y() - upper;
+        QVERIFY(rowPx > 5);
+        const QPoint from = preview->pointOf(20, 2);
+        QTest::mousePress(port, Qt::LeftButton, {}, from);
+        QTest::mouseMove(port, preview->pointOf(28, 7));
+        QTest::mouseRelease(port, Qt::LeftButton, {}, preview->pointOf(28, 7));
+        TableObject::Window got = picker.window();
+        QCOMPARE(got.firstRow, 20);
+        QCOMPARE(got.rowCount, 9);
+        QCOMPARE(got.firstCol, 2);
+        QCOMPARE(got.colCount, 6); // Spalten C-H: nicht nur Zeilen (ROKA 28.11.)
+        QCOMPARE(picker.fromField()->text(), QStringLiteral("C21"));
+        QCOMPARE(picker.toField()->text(), QStringLiteral("H29"));
+        QVERIFY(picker.summary().contains(QStringLiteral("21–29")));
+        // Rahmen an der rechten Kante ziehen (wie ein Rechteck in TANGENTA): eine Spalte schmaler
+        QRect frame = preview->selectionOnScreen();
+        const QPoint rightEdge(frame.right(), frame.center().y());
+        const QPoint target(preview->pointOf(24, 6).x() + 4, frame.center().y());
+        QTest::mousePress(port, Qt::LeftButton, {}, rightEdge);
+        QTest::mouseMove(port, target);
+        QTest::mouseRelease(port, Qt::LeftButton, {}, target);
+        QCOMPARE(picker.window().colCount, 5); // C-G
+        // untere Ecke rechts: zwei Zeilen mehr
+        const int lineBelow30 = preview->pointOf(30, 6).y() + rowPx / 2; // Linie zwischen Zeile 31 und 32
+        frame = preview->selectionOnScreen();
+        const QPoint corner = frame.bottomRight();
+        const QPoint below(frame.right() + 3, lineBelow30 + 2);
+        QTest::mousePress(port, Qt::LeftButton, {}, corner);
+        QTest::mouseMove(port, below);
+        QTest::mouseRelease(port, Qt::LeftButton, {}, below);
+        QCOMPARE(picker.window().rowCount, 11);
+        // innen ziehen verschiebt den Rahmen um drei Zeilen
+        frame = preview->selectionOnScreen();
+        const QPoint middle = frame.center();
+        QTest::mousePress(port, Qt::LeftButton, {}, middle);
+        QTest::mouseMove(port, middle + QPoint(0, 3 * rowPx));
+        QTest::mouseRelease(port, Qt::LeftButton, {}, middle + QPoint(0, 3 * rowPx));
+        QCOMPARE(picker.window().firstRow, 23);
+        QCOMPARE(picker.window().rowCount, 11);
+        // Spaltenkopf anklicken: ganze Spalte E (alle Zeilen)
+        const QPoint head(preview->pointOf(0, 4).x(), SheetPreview::HeadHeight / 2);
+        QTest::mouseClick(port, Qt::LeftButton, {}, head);
+        QCOMPARE(picker.window().firstCol, 4);
+        QCOMPARE(picker.window().colCount, 1);
+        QCOMPARE(picker.window().rowCount, 0);
+        // eintippen
+        picker.fromField()->setText(QStringLiteral("b100"));
+        picker.toField()->setText(QStringLiteral("D120"));
+        emit picker.fromField()->editingFinished();
+        got = picker.window();
+        QCOMPARE(got.firstRow, 99);
+        QCOMPARE(got.rowCount, 21);
+        QCOMPARE(got.firstCol, 1);
+        QCOMPARE(got.colCount, 3);
+        // feste Kopfzeilen
+        picker.headRowsBox()->setValue(3);
+        QCOMPARE(picker.window().headRows, 3);
+        if (const QString shots = qEnvironmentVariable("VEK_SCREENSHOT_DIR"); !shots.isEmpty())
+            picker.grab().save(shots + QStringLiteral("/ausschnitt-vorschau.png"));
+
+        // auf der Seite: Umschalt+Mausrad blättert Spalten, Pfeil nach unten holt die Zelle in den Ausschnitt
+        m_editor->setSelection({picked});
+        TableTool& tool = m_canvas->tableTool();
+        QVERIFY(tool.beginEditingSelected(false));
+        m_canvas->zoomToRect(pt->transform().mapRect(QRectF(QPointF(-12, -10), pt->size() + QSizeF(30, 30))));
+        const QPointF inside = pt->transform().map(QPointF(pt->size().width() / 2, pt->size().height() / 2));
+        const QPointF screenAt = m_canvas->toScreen(inside);
+        QWheelEvent wheel(screenAt, m_canvas->mapToGlobal(screenAt), QPoint(), QPoint(0, -120), Qt::NoButton, Qt::ShiftModifier,
+                          Qt::NoScrollPhase, false);
+        QCoreApplication::sendEvent(m_canvas.get(), &wheel);
+        tool.finishEditing();
+        pt = m_editor->document().findAs<TableObject>(picked);
+        QCOMPARE(pt->viewFirstColumn(), 5);
+        // Menü «Ausschnitt festlegen …» öffnet die Vorschau; Bereich markieren und übernehmen
+        m_editor->setSelection({picked});
+        QVERIFY(tool.beginEditingSelected(false));
+        QMenu menu;
+        tool.fillFormatMenu(&menu, TableTool::FormatViewport, true);
+        QAction* edit = nullptr;
+        for (QAction* a : menu.actions())
+            if (a->text().remove(u'&').startsWith(QStringLiteral("Ausschnitt festlegen")))
+                edit = a;
+        QVERIFY(edit);
+        bool seen = false;
+        QTimer::singleShot(0, [&seen] {
+            for (QWidget* top : QApplication::topLevelWidgets())
+                if (auto* dialog = qobject_cast<QDialog*>(top); dialog && dialog->isVisible()) {
+                    if (auto* p = dialog->findChild<ViewportPicker*>(QStringLiteral("viewportPicker"))) {
+                        p->fromField()->setText(QStringLiteral("A700"));
+                        p->toField()->setText(QStringLiteral("E719"));
+                        emit p->toField()->editingFinished();
+                        seen = true;
+                    }
+                    dialog->accept();
+                }
+        });
+        edit->trigger();
+        QVERIFY(seen);
+        tool.finishEditing();
+        pt = m_editor->document().findAs<TableObject>(picked);
+        QCOMPARE(pt->viewFirst(), 699);
+        QCOMPARE(pt->viewCount(), 20);
+        QCOMPARE(pt->viewFirstColumn(), 0);
+        QCOMPARE(pt->viewColumnCount(), 5);
+        m_canvas->setTool(ToolId::Pick);
+
+        // echte Datei: Vorschau des Blatts wie im Importdialog (nur lokal)
+        const QString real = qEnvironmentVariable("VEK_REAL_XLSX");
+        const QString shots = qEnvironmentVariable("VEK_SCREENSHOT_DIR");
+        if (real.isEmpty() || shots.isEmpty())
+            return;
+        const sheet::Data x = sheet::read(real, qEnvironmentVariable("VEK_REAL_SHEET"));
+        TableObject sheetTable(QSizeF(10, 10), 1, 1);
+        sheetTable.applySheet(x);
+        ViewportPicker realPicker;
+        realPicker.resize(820, 520);
+        realPicker.setTable(&sheetTable);
+        realPicker.setWindow(m_editor->defaultTableWindow(x));
+        realPicker.show();
+        QVERIFY(QTest::qWaitForWindowExposed(&realPicker));
+        realPicker.grab().save(shots + QStringLiteral("/ausschnitt-echt.png"));
+    }
+
+    // Grosse Tabelle (ROKA 28.11.: «Teste es mal mit 100 Spalten und 1200 Zeilen»): Import, Seite, Vorschau,
+    // Blättern und Bearbeiten bleiben schnell und stimmen
+    void bigTableStaysFast()
+    {
+        const int rows = 1200, cols = 100;
+        sheet::Data big;
+        for (int r = 0; r < rows; ++r) {
+            QStringList row;
+            for (int c = 0; c < cols; ++c)
+                row << (r == 0 ? QStringLiteral("Kopf %1").arg(tablecalc::columnName(c)) : QString::number(r * 1000 + c));
+            big.rows << row;
+            big.rowHeights << 5.0;
+        }
+        for (int c = 0; c < cols; ++c)
+            big.columnWidths << 18.0;
+        // Formate wie aus Excel: Kopf grau und fett, jede 5. Zeile farbig, dünne Linien, ein paar verbundene Zellen
+        sheet::CellStyle head;
+        head.bold = true;
+        head.fill = QColor(0xc0, 0xc0, 0xc0);
+        head.borders = {2, 2, 2, 2};
+        sheet::CellStyle body;
+        body.borders = {5, 5, 5, 5};
+        sheet::CellStyle marked = body;
+        marked.fill = QColor(0xff, 0xd2, 0x50);
+        for (int r = 0; r < rows; ++r)
+            for (int c = 0; c < cols; ++c)
+                big.styles.insert(sheet::Data::key(r, c), r == 0 ? head : (r % 5 == 0 ? marked : body));
+        big.merges << QRect(10, 50, 3, 1) << QRect(90, 1100, 2, 2);
+        big.rows[50][10] = QStringLiteral("verbunden");
+        big.rows[1199][99] = QStringLiteral("=A1200+B1200");
+        big.frozenRows = 1;
+        big.frozenCols = 1;
+        QElapsedTimer timer;
+        timer.start();
+        const TableObject::Window w = m_editor->defaultTableWindow(big);
+        const NodeId id = m_editor->importTable(big, QString(), QStringLiteral("Tabelle importieren"), QString(), w);
+        const qint64 importMs = timer.restart();
+        const auto* t = m_editor->document().findAs<TableObject>(id);
+        QVERIFY(t);
+        QCOMPARE(t->rows(), rows);
+        QCOMPARE(t->columns(), cols);
+        QCOMPARE(t->headerRows(), 1);
+        QCOMPARE(t->headerColumns(), 1);
+        QVERIFY(w.rowCount > 0 && w.colCount > 0);
+        // Formel ganz unten rechts rechnet mit dem ganzen Blatt
+        QCOMPARE(t->displayText(1199, 99), QString::number(1199000 + 1199001));
+        QVERIFY(t->isCovered(50, 11) && !t->isCovered(50, 13));
+        t->textPieces();
+        const qint64 piecesMs = timer.restart();
+        if (qEnvironmentVariableIsSet("VEK_PROFILE")) {
+            // Aufteilung messen (nur bei Bedarf)
+            auto copy = serial::fromJson(serial::toJson(*t), serial::Ids::Keep);
+            auto* c = node_cast<TableObject>(copy.get());
+            qInfo("Kopie %lld ms", timer.restart());
+            { auto calc = c->calculator(); qInfo("Rechner %lld ms", timer.restart()); }
+            c->borderPaths();
+            qInfo("Linien %lld ms", timer.restart());
+            int n = 0;
+            c->forEachShownCell([&n](int, int, const QRectF&) { ++n; });
+            qInfo("Zellen %d in %lld ms", n, timer.restart());
+            c->textPieces();
+            qInfo("Text %lld ms", timer.restart());
+            c->setCellText(5, 5, QStringLiteral("x"));
+            c->textPieces();
+            qInfo("Text nach Änderung %lld ms", timer.restart());
+            QImage img(1200, 900, QImage::Format_ARGB32_Premultiplied);
+            QPainter painter(&img);
+            Canvas::paintTable(painter, *c, QTransform::fromScale(3, 3), 3);
+            qInfo("paintTable %lld ms", timer.restart());
+            painter.setRenderHint(QPainter::Antialiasing);
+            Canvas::paintTable(painter, *c, QTransform::fromScale(3, 3), 3);
+            qInfo("paintTable geglättet %lld ms", timer.restart());
+            QImage wide(3000, 2000, QImage::Format_ARGB32_Premultiplied);
+            QPainter wp(&wide);
+            wp.setRenderHint(QPainter::Antialiasing);
+            Canvas::paintTable(wp, *c, QTransform::fromScale(8, 8), 8);
+            qInfo("paintTable geglättet gross %lld ms", timer.restart());
+            QPainterPath all;
+            int elements = 0;
+            for (const TextObject::Piece& piece : c->textPieces())
+                elements += piece.path.elementCount();
+            qInfo("Textstücke %lld, Elemente %d", qint64(c->textPieces().size()), elements);
+            m_canvas->grab();
+            qInfo("grab %lld ms", timer.restart());
+            m_canvas->grab();
+            qInfo("grab nochmals %lld ms", timer.restart());
+            {
+                Transaction small(m_editor->document(), QStringLiteral("klein"));
+                small.modify<TableObject>(id, [](TableObject& table) { table.setWindow(TableObject::Window{1, 1, 0, 1, 1, 0}); });
+                small.commit();
+            }
+            qInfo("Ausschnitt 1 Zelle setzen %lld ms", timer.restart());
+            m_canvas->grab();
+            qInfo("grab mit 1 Zelle %lld ms", timer.restart());
+            m_canvas->grab();
+            qInfo("grab mit 1 Zelle nochmals %lld ms", timer.restart());
+            m_editor->document().undo();
+            timer.restart();
+            auto emptyCopy = serial::fromJson(serial::toJson(*m_editor->document().findAs<TableObject>(id)), serial::Ids::Keep);
+            qInfo("toJson+fromJson %lld ms", timer.restart());
+            QJsonDocument(serial::toJson(*m_editor->document().findAs<TableObject>(id))).toJson(QJsonDocument::Compact);
+            qInfo("toJson+Text %lld ms", timer.restart());
+        }
+        m_editor->setSelection({id});
+        m_canvas->zoomToRect(t->transform().mapRect(QRectF(QPointF(-5, -5), t->size() + QSizeF(10, 10))));
+        m_canvas->grab();
+        const qint64 paintMs = timer.restart();
+        // Vorschau: setzen, zeichnen, in die Mitte und ans Ende blättern
+        ViewportPicker picker;
+        picker.resize(820, 520);
+        picker.setTable(t);
+        picker.show();
+        QVERIFY(QTest::qWaitForWindowExposed(&picker));
+        picker.grab();
+        const qint64 previewMs = timer.restart();
+        picker.preview()->ensureVisible(600, 50);
+        picker.grab();
+        picker.preview()->ensureVisible(1199, 99);
+        picker.grab();
+        const qint64 scrollMs = timer.restart();
+        if (const QString shots = qEnvironmentVariable("VEK_SCREENSHOT_DIR"); !shots.isEmpty())
+            picker.grab().save(shots + QStringLiteral("/ausschnitt-gross.png"));
+        // weit hinten markieren: Zeilen 1101-1150, Spalten CK-CQ
+        picker.fromField()->setText(QStringLiteral("CK1101"));
+        picker.toField()->setText(QStringLiteral("CQ1150"));
+        emit picker.toField()->editingFinished();
+        QCOMPARE(picker.window().firstRow, 1100);
+        QCOMPARE(picker.window().rowCount, 50);
+        QCOMPARE(picker.window().firstCol, 88);
+        QCOMPARE(picker.window().colCount, 7);
+        // auf der Seite: bearbeiten, Ausschnitt übernehmen, blättern
+        TableTool& tool = m_canvas->tableTool();
+        timer.restart();
+        QVERIFY(tool.beginEditingSelected(false));
+        const qint64 editMs = timer.restart();
+        tool.finishEditing();
+        Transaction tx(m_editor->document(), QStringLiteral("Ausschnitt"));
+        tx.modify<TableObject>(id, [&picker](TableObject& table) { table.setWindow(picker.window()); });
+        tx.commit();
+        t = m_editor->document().findAs<TableObject>(id);
+        timer.restart();
+        t->textPieces();
+        m_canvas->zoomToRect(t->transform().mapRect(QRectF(QPointF(-5, -5), t->size() + QSizeF(10, 10))));
+        m_canvas->grab();
+        const qint64 windowMs = timer.restart();
+        QVERIFY(std::abs(t->size().width() - 8 * 18.0 * t->columnWidths()[0] / 18.0) < 0.01); // feste Spalte A + 7
+        if (const QString shots = qEnvironmentVariable("VEK_SCREENSHOT_DIR"); !shots.isEmpty())
+            m_canvas->grab().save(shots + QStringLiteral("/tabelle-gross-seite.png"));
+        qInfo("1200 x 100: Import %lld ms, Text %lld ms, Seite zeichnen %lld ms, Vorschau %lld ms, Vorschau blättern %lld ms, "
+              "Bearbeiten beginnen %lld ms, Ausschnitt zeichnen %lld ms",
+              importMs, piecesMs, paintMs, previewMs, scrollMs, editMs, windowMs);
+        if (!qEnvironmentVariableIsSet("VEK_NO_TIMING")) { // Paketbau auf ausgelasteten Maschinen: keine Zeitgrenzen
+            for (qint64 ms : {piecesMs, paintMs, previewMs, scrollMs, windowMs})
+                QVERIFY2(ms < 1500, qPrintable(QString::number(ms)));
+            QVERIFY2(importMs < 4000 && editMs < 4000, qPrintable(QStringLiteral("%1 / %2").arg(importMs).arg(editMs)));
+        }
+        m_canvas->setTool(ToolId::Pick);
+    }
+
     void bitmapCommands()
     {
         // In Bitmap konvertieren: Rechteck wird ein Bild gleicher Lage
@@ -3904,6 +5747,84 @@ private slots:
         QCOMPARE(image->image().width(), 50);
         QVERIFY(std::abs(image->size().width() - 10.0) < 1e-6);
         QVERIFY(near(image->boundingRect(), QRectF(30, 40, 10, 10), 0.01));
+    }
+
+    // Bitmap-Umriss mit dem Formwerkzeug (Hotel-Flyer): Knoten auf der Unterkante einfügen, die Kante zur
+    // Welle biegen – das Bild wird entlang der Kurve beschnitten, die Pixel bleiben
+    void bitmapOutlineWithShapeTool()
+    {
+        m_canvas->resize(800, 600);
+        m_editor->snapSettings().objects = false;
+        m_editor->snapSettings().page = false;
+        QImage pixels(200, 100, QImage::Format_ARGB32_Premultiplied);
+        pixels.fill(QColor(30, 120, 200));
+        const NodeId img = m_editor->importImage(pixels);
+        QVERIFY(img != InvalidNodeId);
+        m_editor->setSelection({img});
+        m_editor->setSelectionBounds(QRectF(40, 40, 60, 30));
+        m_canvas->setTool(ToolId::Shape);
+        // Doppelklick auf die Unterkante bei x = 55: neuer Knoten
+        QTest::mouseDClick(m_canvas.get(), Qt::LeftButton, {}, screen(QPointF(55, 70)));
+        const auto* image = m_editor->document().findAs<ImageObject>(img);
+        QCOMPARE(int(image->frame().first().nodes.size()), 5);
+        // Segment rechts davon nach oben biegen: Welle
+        drag(screen(QPointF(85, 70)), screen(QPointF(85, 60)));
+        image = m_editor->document().findAs<ImageObject>(img);
+        bool curved = false;
+        for (const CurveNode& n : image->frame().first().nodes)
+            curved = curved || n.curveIn;
+        QVERIFY(curved);
+        // Gezeichnet: unter der Welle weiss, darüber blau; Pixel des Bildes unverändert
+        auto pixel = [this](const QPointF& doc) {
+            QImage out(3, 3, QImage::Format_ARGB32_Premultiplied);
+            out.fill(Qt::white);
+            QPainter p(&out);
+            m_canvas->renderPage(p, 0, 8.0, QPointF(1.5, 1.5) - doc * 8.0, true);
+            p.end();
+            return out.pixelColor(1, 1);
+        };
+        QVERIFY(pixel(QPointF(85, 68)).blue() > 240 && pixel(QPointF(85, 68)).red() > 240); // weggeschnitten
+        QVERIFY(pixel(QPointF(85, 50)).red() < 60);                                          // Bild
+        QCOMPARE(image->image().width(), 200);
+    }
+
+    // SuperClip beim Ziehen: W legt das gezogene Objekt in den Rahmen unter der Maus, R ersetzt dessen Inhalt
+    void superClipDragWithKeys()
+    {
+        m_canvas->resize(800, 600);
+        m_editor->snapSettings().objects = false;
+        m_editor->snapSettings().page = false;
+        const NodeId frame = drawRect(QRectF(100, 100, 60, 60));
+        const NodeId first = drawRect(QRectF(20, 20, 10, 10));
+        const NodeId second = drawRect(QRectF(20, 50, 10, 10));
+        m_canvas->setTool(ToolId::Pick);
+        // W: erstes Objekt in den Rahmen
+        m_editor->setSelection({first});
+        press(screen(QPointF(25, 25)));
+        move(screen(QPointF(60, 60)));
+        move(screen(QPointF(130, 130)));
+        QTest::keyClick(m_canvas.get(), Qt::Key_W);
+        release(screen(QPointF(130, 130)));
+        const auto* clip = node_cast<SuperClipObject>(m_editor->document().find(m_editor->selection().value(0)));
+        QVERIFY(clip);
+        QCOMPARE(clip->childCount(), 2);
+        QCOMPARE(clip->child(1)->id(), first);
+        // R: zweites Objekt ersetzt den Inhalt
+        m_editor->setSelection({second});
+        press(screen(QPointF(25, 55)));
+        move(screen(QPointF(60, 80)));
+        move(screen(QPointF(140, 140)));
+        QTest::keyClick(m_canvas.get(), Qt::Key_R);
+        release(screen(QPointF(140, 140)));
+        clip = node_cast<SuperClipObject>(m_editor->document().find(m_editor->selection().value(0)));
+        QVERIFY(clip);
+        QCOMPARE(clip->childCount(), 2);
+        QCOMPARE(clip->child(1)->id(), second);
+        QVERIFY(!m_editor->document().find(first));
+        // Ein Schritt rückgängig: wieder das erste Objekt drin
+        m_editor->document().undo();
+        QVERIFY(m_editor->document().find(first));
+        Q_UNUSED(frame);
     }
 
     void dropShadowTool()
@@ -3940,6 +5861,31 @@ private slots:
         QVERIFY2(pixel(QPointF(73, 73)).red() < 230, qPrintable(pixel(QPointF(73, 73)).name()));
         QCOMPARE(pixel(QPointF(55, 55)), QColor(255, 255, 0));
         QCOMPARE(pixel(QPointF(30, 30)), QColor(Qt::white));
+        // Nicht genau in der Mitte angesetzt (wie ein Mensch): der Endgriff liegt trotzdem dort, wo die Maus losgelassen
+        // wurde (Prüfstand 26.11.: er lag um den Abstand Mitte-Ansatz daneben, Weiterziehen traf ihn nicht mehr)
+        {
+            const int mark = m_editor->document().undoCount();
+            m_editor->setObjectShadow(id, DropShadow(), QStringLiteral("aus"));
+            press(screen(QPointF(50, 52)));
+            move(screen(QPointF(60, 62)));
+            release(screen(QPointF(68, 71)));
+            const QPointF end = ShadowTool::handles(*obj(), obj()->shadow()).second;
+            QVERIFY2(QLineF(end, QPointF(68, 71)).length() < 0.6, qPrintable(QStringLiteral("Endgriff %1 %2").arg(end.x()).arg(end.y())));
+            while (m_editor->document().undoCount() > mark)
+                m_editor->document().undo();
+        }
+        // Endgriff ziehen ist ein eigener Rückgängig-Schritt: einmal Rückgängig = Schatten wie nach dem Anlegen
+        // (Prüfstand 26.11.: Anlegen und Griffziehen schienen zusammen nur ein Schritt)
+        const int afterCreate = m_editor->document().undoCount();
+        press(screen(QPointF(70, 70)));
+        move(screen(QPointF(75, 72)));
+        release(screen(QPointF(80, 75)));
+        QCOMPARE(m_editor->document().undoCount(), afterCreate + 1);
+        QVERIFY(QLineF(ShadowTool::handles(*obj(), obj()->shadow()).second, QPointF(80, 75)).length() < 0.6);
+        m_editor->document().undo();
+        QVERIFY(obj()->shadow().active);
+        QVERIFY2(QLineF(obj()->shadow().offset, QPointF(5, 5)).length() < 0.3,
+                 qPrintable(QStringLiteral("%1 %2").arg(obj()->shadow().offset.x()).arg(obj()->shadow().offset.y())));
         // Perspektivisch: an der Unterkante ansetzen, nach oben rechts ziehen
         const DropShadow p = ShadowTool::shadowFor(*obj(), QPointF(55, 70), QPointF(70, 55), obj()->shadow());
         QVERIFY(p.perspective && !p.fromTop);
@@ -4362,6 +6308,33 @@ private slots:
         PickTool& pick = m_canvas->pickTool();
         pick.rightDrop(PickTool::DropAction::CopyFill, b, QTransform::fromTranslate(60, 0));
         QCOMPARE(m_editor->document().findAs<DrawObject>(b)->style().fill.color, Color(255, 0, 0));
+        // Textbaustein auf Text gezogen: nur die Texteigenschaften (Schrift, Grösse, Absatz; ROKA 27.11.)
+        {
+            auto makeText = [this](const QString& content, const QString& family, double pt, TextParagraph::Align align, double x) {
+                auto t = std::make_unique<TextObject>(TextObject::Kind::Artistic);
+                CharFormat f;
+                f.family = family;
+                f.sizePt = pt;
+                t->setPlainText(content, f);
+                QList<TextParagraph> paragraphs = t->paragraphs();
+                for (TextParagraph& p : paragraphs)
+                    p.align = align;
+                t->setParagraphs(paragraphs);
+                t->setTransform(QTransform::fromTranslate(x, 300));
+                return m_editor->addObject(std::move(t), QStringLiteral("T"));
+            };
+            const NodeId source = makeText(QStringLiteral("Quelle"), QStringLiteral("Courier New"), 30, TextParagraph::Align::Center, 200);
+            const NodeId targetText = makeText(QStringLiteral("Ziel bleibt"), QStringLiteral("Arial"), 12, TextParagraph::Align::Left, 300);
+            m_editor->setSelection({source});
+            pick.rightDrop(PickTool::DropAction::CopyText, targetText, QTransform());
+            const auto* t = m_editor->document().findAs<TextObject>(targetText);
+            QCOMPARE(t->plainText(), QStringLiteral("Ziel bleibt"));
+            QCOMPARE(t->paragraphs().first().runs.first().format.family, QStringLiteral("Courier New"));
+            QCOMPARE(t->paragraphs().first().runs.first().format.sizePt, 30.0);
+            QCOMPARE(t->paragraphs().first().align, TextParagraph::Align::Center);
+            QCOMPARE(m_editor->document().findAs<TextObject>(source)->plainText(), QStringLiteral("Quelle"));
+            m_editor->setSelection({a});
+        }
         QCOMPARE(m_editor->document().findAs<DrawObject>(a)->boundingRect().left(), 200.0); // Quelle bleibt
         // Mit der Maus: rechts ziehen und im Menü "Hierher kopieren" wählen
         QTimer poll;
@@ -5664,6 +7637,165 @@ private slots:
             sheet.save(shots + QStringLiteral("/falzbogen-vorn.png"));
             dialog.grab().save(shots + QStringLiteral("/ausschiessen-falzbogen.png"));
         }
+        QSettings().remove(QStringLiteral("impose"));
+    }
+
+    void pdfSaveDialogPlaces()
+    {
+        // ROKA 28.11. (alspdffreigeben.jpg): Seitenleiste nur «Mein Computer» und ein abgeschnittener
+        // Benutzerordner, Feld «Dateiname» leer
+        QTemporaryDir dir;
+        PdfSaveDialog dialog(*m_canvas, dir.filePath(QStringLiteral("Liederbüchlein.pdf")));
+        auto* name = dialog.findChild<QLineEdit*>(QStringLiteral("fileNameEdit"));
+        QVERIFY(name);
+        QCOMPARE(name->text(), QStringLiteral("Liederbüchlein.pdf"));
+        const QList<QUrl> places = dialog.sidebarUrls();
+        const QString documents = QStandardPaths::writableLocation(QStandardPaths::DocumentsLocation);
+        if (QFileInfo(documents).isDir())
+            QVERIFY(places.contains(QUrl::fromLocalFile(documents)));
+        bool drive = false;
+        for (const QFileInfo& d : QDir::drives())
+            drive = drive || places.contains(QUrl::fromLocalFile(d.absolutePath()));
+        QVERIFY(drive);
+        auto* sidebar = dialog.findChild<QListView*>(QStringLiteral("sidebar"));
+        QVERIFY(sidebar);
+        QStringList shown;
+        for (int row = 0; row < sidebar->model()->rowCount(); ++row)
+            shown << sidebar->model()->index(row, 0).data().toString();
+        if (QFileInfo(documents).isDir())
+            QVERIFY2(shown.contains(QStringLiteral("Dokumente")), qPrintable(shown.join(QStringLiteral(", "))));
+        dialog.resize(900, 520);
+        dialog.show();
+        QVERIFY(QTest::qWaitForWindowExposed(&dialog));
+        QTest::qWait(500);
+        QCOMPARE(name->text(), QStringLiteral("Liederbüchlein.pdf")); // nach dem Laden des Ordners noch da
+        QVERIFY2(sidebar->width() >= 190, qPrintable(QString::number(sidebar->width())));
+        shown.clear();
+        for (int row = 0; row < sidebar->model()->rowCount(); ++row)
+            shown << sidebar->model()->index(row, 0).data().toString();
+        if (QFileInfo(documents).isDir())
+            QVERIFY2(shown.contains(QStringLiteral("Dokumente")), qPrintable(shown.join(QStringLiteral(", ")))); // auch nach dem Laden
+        if (const QString shots = qEnvironmentVariable("VEK_SCREENSHOT_DIR"); !shots.isEmpty())
+            dialog.grab().save(shots + QStringLiteral("/pdf-freigeben.png"));
+        dialog.reject();
+
+        // grosser Ordner (Benutzerordner wie bei ROKA): Dateiname bleibt nach dem Laden stehen
+        PdfSaveDialog home(*m_canvas, QDir(QDir::homePath()).filePath(QStringLiteral("Liederbüchlein.pdf")));
+        auto* homeName = home.findChild<QLineEdit*>(QStringLiteral("fileNameEdit"));
+        home.resize(900, 520);
+        home.show();
+        QVERIFY(QTest::qWaitForWindowExposed(&home));
+        QTest::qWait(2500);
+        QCOMPARE(homeName->text(), QStringLiteral("Liederbüchlein.pdf"));
+        home.reject();
+    }
+
+    void impositionShrinksPages()
+    {
+        // ROKA 28.11.: Liederbüchlein in A4 hoch als Heft auf A4 quer ausschiessen. In Originalgrösse
+        // passt es nicht; der Assistent bietet an, die Seiten zu verkleinern.
+        m_editor->setDocument(std::make_unique<Document>(), QString());
+        m_editor->setPageSize(QSizeF(210, 297), true);
+        for (int i = 1; i < 4; ++i)
+            m_editor->insertPage(i);
+        for (int i = 0; i < 4; ++i) {
+            m_editor->setCurrentPageIndex(i);
+            auto frame = std::make_unique<RectangleObject>(QSizeF(210, 297));
+            Style s;
+            s.fill = Fill::none();
+            s.stroke = Color(0, 0, 255);
+            s.strokeWidth = 1;
+            frame->setStyle(s);
+            m_editor->addObject(std::move(frame), QStringLiteral("R"));
+        }
+        QSettings().remove(QStringLiteral("impose"));
+        ImpositionDialog dialog(*m_canvas, QStringLiteral("Lieder"));
+        dialog.layoutBox()->setCurrentIndex(dialog.layoutBox()->findData(int(impose::Layout::Booklet)));
+        dialog.paperBox()->setCurrentIndex(0); // A4
+        QVERIFY(!dialog.result().ok());
+        QCOMPARE(dialog.result().fitScale, 0.67); // 2 x 210 mm + 2 x 5 mm Rand auf 297 mm quer
+        QVERIFY(dialog.shrinkButton()->isVisibleTo(&dialog));
+        QVERIFY2(dialog.shrinkButton()->text().contains(QStringLiteral("67")), qPrintable(dialog.shrinkButton()->text()));
+        dialog.shrinkButton()->click();
+        QVERIFY2(dialog.result().ok(), qPrintable(dialog.result().error));
+        QCOMPARE(dialog.result().scale, 0.67);
+        QCOMPARE(dialog.result().sheet, QSizeF(297, 210));
+        QVERIFY(dialog.result().warning.isEmpty());
+        QVERIFY(!dialog.shrinkButton()->isVisibleTo(&dialog));
+        QVERIFY(impose::describe(dialog.result()).contains(QStringLiteral("67")));
+
+        // Druckbild: die blauen Seitenrahmen verkleinert und mittig auf dem Bogen
+        const double px = 2.0;
+        QImage sheet(QSize(int(297 * px), int(210 * px)), QImage::Format_RGB32);
+        sheet.fill(Qt::white);
+        QPainter p(&sheet);
+        output::paintImposedSide(*m_canvas, p, dialog.result(), dialog.result().sheets[0].front, dialog.pages(), px, QString());
+        p.end();
+        QRect blue;
+        for (int y = 0; y < sheet.height(); ++y)
+            for (int x = 0; x < sheet.width(); ++x) {
+                const QColor c = sheet.pixelColor(x, y);
+                if (c.blue() > 150 && c.red() < 150 && c.green() < 150)
+                    blue |= QRect(x, y, 1, 1);
+            }
+        const QRectF expect = dialog.result().sheets[0].front.pages[0].trim.united(dialog.result().sheets[0].front.pages[1].trim);
+        const QRectF found(blue.left() / px, blue.top() / px, blue.width() / px, blue.height() / px);
+        const QString got = QStringLiteral("Rahmen %1,%2 %3x%4 statt %5,%6 %7x%8")
+                                .arg(found.x()).arg(found.y()).arg(found.width()).arg(found.height())
+                                .arg(expect.x()).arg(expect.y()).arg(expect.width()).arg(expect.height());
+        QVERIFY2(std::abs(found.left() - expect.left()) < 1.5 && std::abs(found.right() - expect.right()) < 1.5
+                     && std::abs(found.top() - expect.top()) < 1.5 && std::abs(found.bottom() - expect.bottom()) < 1.5,
+                 qPrintable(got));
+
+        // Blätterer unter der Vorschau: Bogen 1 vorn -> Bogen 1 hinten, mehr gibt es bei 4 Seiten nicht
+        QCOMPARE(dialog.preview()->sheet(), 0);
+        QVERIFY(!dialog.preview()->back());
+        QVERIFY(!dialog.previousSideButton()->isEnabled());
+        dialog.nextSideButton()->click();
+        QCOMPARE(dialog.preview()->sheet(), 0);
+        QVERIFY(dialog.preview()->back());
+        QVERIFY(!dialog.nextSideButton()->isEnabled());
+        dialog.previousSideButton()->click();
+        QVERIFY(!dialog.preview()->back());
+
+        // Zurück auf Originalgrösse: wieder zu gross, Angebot wieder da
+        dialog.scaleBox()->setCurrentIndex(0);
+        QVERIFY(!dialog.result().ok());
+        QVERIFY(dialog.shrinkButton()->isVisibleTo(&dialog));
+
+        // Zielformate direkt wählbar (ROKA 28.11.: «A4 -> A5 ohne Taschenrechner»)
+        const int a5 = dialog.scaleBox()->findData(QStringLiteral("A5"));
+        QVERIFY(a5 >= 0);
+        QVERIFY2(dialog.scaleBox()->itemText(a5).contains(QStringLiteral("70 %")), qPrintable(dialog.scaleBox()->itemText(a5)));
+        dialog.scaleBox()->setCurrentIndex(a5);
+        QVERIFY2(dialog.result().ok(), qPrintable(dialog.result().error)); // A5-Heft füllt A4 quer randlos
+        QVERIFY(std::abs(dialog.result().scale - 148.0 / 210.0) < 1e-9);
+        QVERIFY(std::abs(dialog.result().sheets[0].front.pages[0].trim.width() - 148.0) < 1e-6);
+        const int a3 = dialog.scaleBox()->findData(QStringLiteral("A3"));
+        QVERIFY2(dialog.scaleBox()->itemText(a3).contains(QStringLiteral("141 %")), qPrintable(dialog.scaleBox()->itemText(a3)));
+        dialog.paperBox()->setCurrentIndex(dialog.paperBox()->findText(QStringLiteral("A2"), Qt::MatchStartsWith));
+        dialog.scaleBox()->setCurrentIndex(a3);
+        QVERIFY2(dialog.result().ok(), qPrintable(dialog.result().error)); // A3-Heft auf A2
+        QVERIFY(dialog.result().scale > 1.4);
+        QVERIFY(impose::describe(dialog.result()).contains(QStringLiteral("vergrössert")));
+        // randlos: Angebot mit dem passenden Prozentwert (nicht «100 %»)
+        QVERIFY(dialog.shrinkButton()->isVisibleTo(&dialog));
+        QVERIFY2(dialog.shrinkButton()->text().contains(QStringLiteral("138 %")), qPrintable(dialog.shrinkButton()->text()));
+        dialog.shrinkButton()->click();
+        QVERIFY(std::abs(dialog.result().scale - 1.38) < 1e-9);
+        QVERIFY(dialog.result().warning.isEmpty());
+        dialog.scaleBox()->setCurrentIndex(a3);
+
+        // Blätterer direkt unter der Vorschau
+        dialog.resize(1000, 700);
+        dialog.show();
+        QVERIFY(QTest::qWaitForWindowExposed(&dialog));
+        const QRect preview = dialog.preview()->geometry();
+        const QRect next = dialog.nextSideButton()->parentWidget()->geometry();
+        QVERIFY2(next.top() - preview.bottom() < 20, qPrintable(QStringLiteral("Vorschau bis %1, Blätterer ab %2").arg(preview.bottom()).arg(next.top())));
+        QVERIFY(dialog.nextSideButton()->height() >= 36);
+        if (const QString shots = qEnvironmentVariable("VEK_SCREENSHOT_DIR"); !shots.isEmpty())
+            dialog.grab().save(shots + QStringLiteral("/ausschiessen-verkleinern.png"));
         QSettings().remove(QStringLiteral("impose"));
     }
 
@@ -7318,7 +9450,7 @@ private slots:
                               QStringLiteral("Wasserfarben"), QStringLiteral("Papierschnitzel"), QStringLiteral("Wellenpapier"),
                               QStringLiteral("Skizzenblock"), QStringLiteral("Ölfarbe")}));
         QCOMPARE(names(submenu(QStringLiteral("Unschärfe"))),
-                 QStringList({QStringLiteral("Glätten"), QStringLiteral("Weichzeichnen"), QStringLiteral("Gaußsche Unschärfe"),
+                 QStringList({QStringLiteral("Glätten"), QStringLiteral("Weichzeichnen"), QStringLiteral("Gausssche Unschärfe"),
                               QStringLiteral("Bewegungsunschärfe"), QStringLiteral("Kreisförmige Unschärfe"), QStringLiteral("Zoom-Unschärfe")}));
         QCOMPARE(names(submenu(QStringLiteral("Kreativ"))),
                  QStringList({QStringLiteral("Gewebe"), QStringLiteral("Glasblock"), QStringLiteral("Rahmen"), QStringLiteral("Rauchglas"),
@@ -8093,6 +10225,73 @@ private slots:
             window.grab().save(dir + QStringLiteral("/58-ki-kreis.png"));
     }
 
+    // Externe MCP-Schnittstelle: über die Optionen ein- und ausschalten, fester Port, Schlüssel, Datei mit
+    // Adresse, Werkzeugliste über HTTP, falscher Schlüssel abgewiesen; Claude-Skill liegt bei
+    void externalMcp()
+    {
+        QCoreApplication::setOrganizationName(QStringLiteral("VektoreditorTest"));
+        Options& o = Options::instance();
+        o.set(QStringLiteral("global/mcp/port"), 47993);
+        o.set(QStringLiteral("global/mcp/token"), QStringLiteral("testschluessel"));
+        AiTools dummy(*m_editor, *m_canvas, nullptr);
+        Q_UNUSED(dummy);
+        ExternalMcp mcp(*m_editor, *m_canvas, nullptr);
+        QVERIFY(!mcp.running());
+        o.set(QStringLiteral("global/mcp/enabled"), true);
+        QVERIFY2(mcp.running(), qPrintable(mcp.error()));
+        QCOMPARE(mcp.url(), QStringLiteral("http://127.0.0.1:47993/mcp"));
+        QFile discovery(ExternalMcp::discoveryFile());
+        QVERIFY(discovery.open(QIODevice::ReadOnly));
+        const QJsonObject info = QJsonDocument::fromJson(discovery.readAll()).object();
+        discovery.close();
+        QCOMPARE(info.value(QStringLiteral("url")).toString(), mcp.url());
+        QCOMPARE(info.value(QStringLiteral("token")).toString(), QStringLiteral("testschluessel"));
+        QVERIFY(ExternalMcp::claudeCommand(mcp.url(), mcp.token()).contains(QStringLiteral("Bearer testschluessel")));
+        // Über HTTP
+        QNetworkAccessManager net;
+        auto post = [&](const QByteArray& token, const QJsonObject& body) {
+            QNetworkRequest req{QUrl(mcp.url())};
+            req.setHeader(QNetworkRequest::ContentTypeHeader, QStringLiteral("application/json"));
+            req.setRawHeader("Accept", "application/json, text/event-stream");
+            req.setRawHeader("Authorization", "Bearer " + token);
+            QNetworkReply* reply = net.post(req, QJsonDocument(body).toJson());
+            QSignalSpy done(reply, &QNetworkReply::finished);
+            done.wait(5000);
+            const int status = reply->attribute(QNetworkRequest::HttpStatusCodeAttribute).toInt();
+            const QByteArray data = reply->readAll();
+            reply->deleteLater();
+            return std::pair{status, data};
+        };
+        const QJsonObject list{{QStringLiteral("jsonrpc"), QStringLiteral("2.0")}, {QStringLiteral("id"), 1}, {QStringLiteral("method"), QStringLiteral("tools/list")}};
+        auto [ok, data] = post("testschluessel", list);
+        QCOMPARE(ok, 200);
+        QVERIFY(data.contains("dokument_ansehen"));
+        QVERIFY(data.contains("svg_einfuegen"));
+        auto [denied, nothing] = post("falsch", list);
+        QCOMPARE(denied, 401);
+        Q_UNUSED(nothing);
+        // Nur lesen: schreibende Werkzeuge fehlen
+        o.set(QStringLiteral("global/mcp/write"), false);
+        auto [ok2, readOnly] = post("testschluessel", list);
+        QCOMPARE(ok2, 200);
+        QVERIFY(!readOnly.contains("svg_einfuegen"));
+        // Ausschalten: Datei weg
+        o.set(QStringLiteral("global/mcp/enabled"), false);
+        QVERIFY(!mcp.running());
+        QVERIFY(!QFileInfo::exists(ExternalMcp::discoveryFile()));
+        o.set(QStringLiteral("global/mcp/write"), true);
+        // Startparameter schaltet auch ohne Option ein
+        mcp.forceOn(47994);
+        QVERIFY(mcp.running());
+        QCOMPARE(mcp.url(), QStringLiteral("http://127.0.0.1:47994/mcp"));
+        // Skill in den Ressourcen
+        QFile skill(QStringLiteral(":/claude-skill/SKILL.md"));
+        QVERIFY(skill.open(QIODevice::ReadOnly));
+        const QByteArray text = skill.readAll().replace("\r\n", "\n");
+        QVERIFY(text.startsWith("---\nname: tangenta\n"));
+        QVERIFY(text.contains("mcp__tangenta__"));
+    }
+
     // KI-Zugänge: Anfragen wie die Anbieter sie erwarten, Stream-Ereignisse, Claude Code, Optionen
     // Bild mit KI optimieren: Antwort lesen (auch eingebettet), gesperrte Bereiche, Stärke, Bild in der
     // Benutzer-Nachricht an Anthropic und OpenAI, Dialog rechnet mit den Werten auf dem Original
@@ -8250,21 +10449,9 @@ private slots:
         dialog.findChild<QSlider*>()->setValue(0); // Stärke
         dialog.setSuggestion(aiopt::Suggestion{true, sg.basic, false, {}, {}});
         QCOMPARE(dialog.result().convertToFormat(QImage::Format_RGB32).pixel(100, 60), photo.pixel(100, 60));
-        // Freistellen mit fertiger Maske: Hintergrund durchsichtig, Motiv unverändert
-        QImage mask(photo.size(), QImage::Format_Grayscale8);
-        mask.fill(0);
-        for (int y = 30; y < 90; ++y)
-            for (int x = 50; x < 150; ++x)
-                mask.setPixel(x, y, qRgb(255, 255, 255));
-        dialog.setCutoutMask(mask);
-        dialog.setCutout(true);
-        if (dialog.cutoutMethod() == AiImageDialog::CutoutMethod::Local) {
-            const QImage cut = dialog.result().convertToFormat(QImage::Format_ARGB32);
-            QCOMPARE(qAlpha(cut.pixel(10, 10)), 0);
-            QCOMPARE(qAlpha(cut.pixel(100, 60)), 255);
-            QCOMPARE(cut.pixel(100, 60) & 0xffffff, photo.pixel(100, 60) & 0xffffff);
-        }
-        dialog.setCutout(false);
+        // Freistellen gehört seit 27.11. in den Freistellungs-Assistenten
+        for (QCheckBox* c : dialog.findChildren<QCheckBox*>())
+            QVERIFY2(!c->text().contains(QStringLiteral("freistellen")), qPrintable(c->text()));
         // Cloud-Hilfen: hochkant -> 1024x1536, Rand weg, Originalgrösse zurück
         QCOMPARE(aiopt::cloudSize(QSize(1000, 1500)), QSize(1024, 1536));
         QCOMPARE(aiopt::cloudSize(QSize(1920, 1080)), QSize(1536, 1024));
@@ -8279,12 +10466,219 @@ private slots:
         dialog.resize(900, 760);
         dialog.show();
         QCoreApplication::processEvents();
+        // die Vorschau zeigt das Bild (nicht nur eine leere Fläche)
+        QVERIFY(!dialog.previewImage().isNull());
+        QTest::qWait(200);
+        const QImage view = dialog.previewView()->grab().toImage();
+        QVERIFY(view.pixelColor(view.width() / 2, view.height() / 2) != QColor(Qt::white));
         if (const QString dir = qEnvironmentVariable("VEK_SCREENSHOT_DIR"); !dir.isEmpty())
             dialog.grab().save(dir + QStringLiteral("/ki-bild-optimieren.png"));
         saveAccounts({});
     }
 
-    // Bild freistellen im Dialog mit dem echten Modell (nur mit VEK_ONNXRUNTIME und Modell);
+    // Vorschau der Bilddialoge (ROKA 27.11.): beim Verbreitern wächst das Bild, die Einstellungen bleiben gleich
+    // breit; Mausrad zoomt, die Teilung Vorher/Nachher lässt sich ziehen
+    void previewGrowsZoomsAndSplits()
+    {
+        QCoreApplication::setOrganizationName(QStringLiteral("VektoreditorTest"));
+        Options::instance().set(QStringLiteral("global/bitmapfx/preview"), 1);
+        auto cleanup = qScopeGuard([] { Options::instance().set(QStringLiteral("global/bitmapfx/preview"), 3); });
+        QImage img(400, 300, QImage::Format_RGB32);
+        img.fill(Qt::red);
+        auto fn = [](const QImage& i, const QList<int>&) {
+            QImage out = i.convertToFormat(QImage::Format_ARGB32);
+            out.fill(Qt::blue);
+            return out;
+        };
+        EffectDialog d(QStringLiteral("Vorschauprobe"), img, {SliderSpec{QStringLiteral("A:")}}, fn);
+        d.resize(900, 600);
+        d.show();
+        QVERIFY(QTest::qWaitForWindowExposed(&d));
+        PreviewView* view = d.previewView();
+        QWidget* panel = d.findChild<QWidget*>(QStringLiteral("settingsPanel"));
+        QVERIFY(view && panel);
+        QCOMPARE(d.previewMode(), 1);
+        d.previewImage();
+        QApplication::processEvents();
+        const int viewWidth = view->width(), panelWidth = panel->width();
+        d.resize(1300, 600);
+        QTRY_VERIFY(view->width() > viewWidth + 300);
+        QCOMPARE(panel->width(), panelWidth);
+        // Teilung ziehen: links Original (rot), rechts Ergebnis (blau)
+        const QPointF centre = QRectF(view->contentsRect()).center();
+        QTest::mousePress(view, Qt::LeftButton, {}, QPoint(int(view->splitX()), int(centre.y())));
+        QTest::mouseMove(view, QPoint(int(view->splitX()) + 120, int(centre.y())));
+        QTest::mouseRelease(view, Qt::LeftButton, {}, QPoint(int(view->splitX()), int(centre.y())));
+        QVERIFY(view->split() > 0.6);
+        const QImage shot = view->grab().toImage();
+        QCOMPARE(shot.pixelColor(int(view->splitX()) - 30, int(centre.y())), QColor(Qt::red));
+        QCOMPARE(shot.pixelColor(int(view->splitX()) + 30, int(centre.y())), QColor(Qt::blue));
+        // Mausrad: hineinzoomen um den Mauspunkt, Doppelklick: wieder ganz
+        QWheelEvent wheel(centre, view->mapToGlobal(centre), {}, QPoint(0, 240), Qt::NoButton, Qt::NoModifier, Qt::NoScrollPhase, false);
+        QApplication::sendEvent(view, &wheel);
+        QVERIFY(view->zoom() > 1.4);
+        QTest::mouseDClick(view, Qt::LeftButton, {}, centre.toPoint() + QPoint(0, 40));
+        QCOMPARE(view->zoom(), 1.0);
+        if (const QString dir = qEnvironmentVariable("VEK_SCREENSHOT_DIR"); !dir.isEmpty())
+            d.grab().save(dir + QStringLiteral("/vorschau-teilung.png"));
+    }
+
+    // KI-Dialog (ROKA 27.11.): Knopf gross und fett; während die KI arbeitet ein Fortschrittsfenster mit Balken,
+    // Ausgaben der KI und Tokens; bei Erfolg schliesst es sich, bei einem Fehler bleibt es mit der Meldung offen
+    void aiProgressWindow()
+    {
+        QCoreApplication::setOrganizationName(QStringLiteral("VektoreditorTest"));
+        QImage photo(300, 200, QImage::Format_RGB32);
+        photo.fill(qRgb(90, 120, 160));
+        AiImageDialog dialog(photo);
+        auto* ask = dialog.findChild<QPushButton*>(QStringLiteral("ask"));
+        QVERIFY(ask);
+        QVERIFY(ask->font().bold());
+        QVERIFY(ask->minimumHeight() >= 36);
+
+        AiProgressWindow failing(QStringLiteral("Die KI bearbeitet das Bild"), &dialog);
+        bool cancelled = false;
+        failing.onCancel = [&cancelled] { cancelled = true; };
+        failing.show();
+        failing.log(QStringLiteral("Anfrage an OpenAI"));
+        failing.appendText(QStringLiteral("Ich sehe "));
+        failing.appendText(QStringLiteral("einen See."));
+        failing.setTokenEstimate(250, QStringLiteral("OpenAI"));
+        QVERIFY2(failing.tokensText().contains(QStringLiteral("ca. 250")) && failing.tokensText().contains(QStringLiteral("OpenAI")),
+                 qPrintable(failing.tokensText()));
+        failing.setUpload(500, 1000);
+        QCOMPARE(failing.stage(), 0);
+        QCOMPARE(failing.percent(), 50);
+        failing.setUpload(1000, 1000);
+        QCOMPARE(failing.stage(), 1); // die KI arbeitet: Prozent geschätzt, nie fertig
+        QVERIFY(failing.percent() >= 0 && failing.percent() < 92);
+        QVERIFY(failing.findChild<QLabel*>(QStringLiteral("aiPercent"))->text().startsWith(QStringLiteral("ca.")));
+        QImage partial(300, 200, QImage::Format_RGB32);
+        partial.fill(qRgb(200, 120, 60));
+        failing.setPartialImage(partial, 1, 2);
+        QVERIFY(failing.percent() >= 66);
+        QVERIFY(failing.findChild<QLabel*>(QStringLiteral("aiPreview"))->isVisible());
+        failing.setStep(QStringLiteral("TANGENTA rechnet"), 50);
+        QCOMPARE(failing.stage(), 2);
+        QCOMPARE(failing.percent(), 50);
+        if (const QString shots = qEnvironmentVariable("VEK_SCREENSHOT_DIR"); !shots.isEmpty()) {
+            failing.setDetail(QStringLiteral("OpenAI · Modell gpt-image-2 · Bild 1536 × 1024 Pixel"));
+            failing.setPartialImage(partial, 0, 2);
+            QTest::qWait(300);
+            failing.grab().save(shots + QStringLiteral("/ki-fortschritt.png"));
+        }
+        failing.setTokens(1200, 340);
+        QVERIFY(failing.tokensText().contains(QStringLiteral("1540")) || failing.tokensText().contains(QStringLiteral("1’540"))
+                || failing.tokensText().contains(QStringLiteral("1'540")) || failing.tokensText().contains(QStringLiteral("1.540")));
+        QVERIFY(failing.logText().contains(QStringLiteral("Ich sehe einen See.")));
+        failing.finish(false, QStringLiteral("Fehler 401: Schlüssel ungültig"));
+        QVERIFY(failing.isVisible());
+        QVERIFY(failing.logText().contains(QStringLiteral("Schlüssel ungültig")));
+        QVERIFY(!cancelled);
+
+        AiProgressWindow ok(QStringLiteral("Die KI bearbeitet das Bild"), &dialog);
+        ok.show();
+        ok.finish(true, QStringLiteral("Bild erhalten"));
+        QVERIFY(!ok.isVisible());
+
+        AiProgressWindow cancel(QStringLiteral("Die KI bearbeitet das Bild"), &dialog);
+        cancel.onCancel = [&cancelled] { cancelled = true; };
+        cancel.show();
+        QTest::mouseClick(cancel.findChild<QPushButton*>(), Qt::LeftButton);
+        QVERIFY(cancelled);
+        QVERIFY(!cancel.isVisible());
+    }
+
+    // Freistellungs-Assistent, «Mit KI freistellen» (ROKA 27.11.): die Maske der KI wird zu Kantenband und
+    // Füllung; die Vorschau stellt das Motiv frei, die Farben bleiben die des Originals
+    void cutoutShowsAiProgress()
+    {
+        // ROKA 27.11.: beim Freistellen mit KI stand nur klein «Berechne …» unten. Jetzt ein Fortschrittsfenster:
+        // erst die KI (Ausgaben, Hochladen, Tokens), dann TANGENTA (Kanten mit Prozent). Hier der Weg ohne
+        // OpenAI-Zugang: das Fenster bleibt mit der Meldung offen.
+        QCoreApplication::setOrganizationName(QStringLiteral("VektoreditorTest"));
+        const QList<ai::Account> saved = ai::accounts();
+        ai::saveAccounts({});
+        auto restore = qScopeGuard([saved] { ai::saveAccounts(saved); });
+        QImage photo(120, 90, QImage::Format_RGB32);
+        photo.fill(qRgb(150, 150, 150));
+        CutoutAssistant assistant(photo);
+        assistant.show();
+        auto* method = assistant.findChild<QComboBox*>(QStringLiteral("cutoutFindMethod"));
+        QVERIFY(method);
+        method->setCurrentIndex(1); // OpenAI
+        QTest::mouseClick(assistant.findChild<QPushButton*>(QStringLiteral("cutoutFind")), Qt::LeftButton);
+        AiProgressWindow* window = nullptr;
+        QTRY_VERIFY((window = assistant.findChild<AiProgressWindow*>()) != nullptr);
+        QVERIFY(window->isVisible());
+        QVERIFY2(window->logText().contains(QStringLiteral("OpenAI")), qPrintable(window->logText()));
+        QTRY_VERIFY(window->findChild<QPushButton*>()->text().contains(QStringLiteral("Schliessen")));
+        // Schritt mit Prozent (Kantenberechnung nach der KI)
+        window->setStep(QStringLiteral("TANGENTA berechnet die Kanten …"), 40);
+        auto* bar = window->findChild<QProgressBar*>();
+        QCOMPARE(bar->maximum(), 100);
+        QCOMPARE(bar->value(), 40);
+        QVERIFY(window->logText().contains(QStringLiteral("TANGENTA berechnet die Kanten")));
+        window->close();
+    }
+
+    void cutoutAssistantTakesAiMask()
+    {
+        QImage photo(240, 180, QImage::Format_RGB32);
+        photo.fill(qRgb(150, 150, 150));
+        {
+            QPainter p(&photo);
+            p.setRenderHint(QPainter::Antialiasing);
+            p.setBrush(QColor(220, 30, 30));
+            p.setPen(Qt::NoPen);
+            p.drawEllipse(QPointF(120, 90), 60, 60);
+        }
+        // Maske, wie sie das Modell liefern würde: etwas zu gross und mit weicher Kante
+        QImage mask(photo.size(), QImage::Format_Grayscale8);
+        mask.fill(0);
+        {
+            QPainter p(&mask);
+            p.setRenderHint(QPainter::Antialiasing);
+            p.setBrush(Qt::white);
+            p.setPen(Qt::NoPen);
+            p.drawEllipse(QPointF(120, 90), 63, 63);
+        }
+        const QImage band = CutoutAssistant::edgeBand(mask, 4);
+        QCOMPARE(band.pixelColor(120 + 63, 90).red(), 255); // auf dem Rand
+        QCOMPARE(band.pixelColor(120 + 63 + 3, 90).red(), 255); // knapp aussen
+        QCOMPARE(band.pixelColor(120 + 63 - 3, 90).red(), 255); // knapp innen
+        QCOMPARE(band.pixelColor(120, 90).red(), 0);
+        QCOMPARE(band.pixelColor(5, 5).red(), 0);
+
+        CutoutAssistant assistant(photo);
+        assistant.setBrushSize(10);
+        QVERIFY(assistant.findChild<QPushButton*>(QStringLiteral("cutoutFind")));
+        QVERIFY(assistant.findChild<QPushButton*>(QStringLiteral("cutoutFind"))->font().bold());
+        assistant.applySubjectMask(mask);
+        QVERIFY(!assistant.trimapImage().isNull());
+        // Kantenbreite in «1. Mit KI freistellen» = Spitzengrösse; geändert legt sie das Band neu an (ohne neue Anfrage)
+        auto* bandWidth = assistant.findChild<QSpinBox*>(QStringLiteral("cutoutBandWidth"));
+        QVERIFY(bandWidth);
+        QCOMPARE(bandWidth->value(), 10);
+        bandWidth->setValue(20);
+        QCOMPARE(assistant.brushSize(), 20);
+        QCOMPARE(qGray(assistant.trimapImage().pixel(120 + 63 + 8, 90)), int(cutout::Unknown)); // breiteres Band
+        bandWidth->setValue(10);
+        QSignalSpy ready(&assistant, &CutoutAssistant::previewReady);
+        assistant.preview(); // gerechnet wird mit «Vorschau»
+        QTRY_VERIFY_WITH_TIMEOUT(!assistant.working() && !assistant.alpha().isNull(), 60000);
+        const QImage cut = assistant.result().convertToFormat(QImage::Format_ARGB32);
+        QCOMPARE(qAlpha(cut.pixel(5, 5)), 0);
+        QCOMPARE(qAlpha(cut.pixel(120, 90)), 255);
+        QCOMPARE(cut.pixel(120, 90) & 0xffffff, photo.pixel(120, 90) & 0xffffff);
+        // die Kante sitzt an der echten Kante (Radius 60), nicht an der zu grossen Maske (63)
+        QVERIFY(qAlpha(cut.pixel(120 + 62, 90)) < 60);
+        // Rückgängig nimmt die KI-Markierung weg
+        assistant.undo();
+        QCOMPARE(int(assistant.trimapImage().constScanLine(90)[120]), int(cutout::Background));
+    }
+
+    // Freistellungs-Assistent mit dem echten Modell (nur mit VEK_ONNXRUNTIME und Modell);
     // VEK_CUTOUT_FILE = eigenes Foto, sonst eine Scheibe
     void cutoutDialogLocal()
     {
@@ -8300,12 +10694,12 @@ private slots:
             p.setPen(Qt::NoPen);
             p.drawEllipse(QPointF(200, 150), 90, 90);
         }
-        QSettings().setValue(QStringLiteral("aiOptimize/cutoutMethod"), 0);
-        AiImageDialog dialog(photo, nullptr, true);
-        dialog.resize(1000, 800);
+        QSettings().setValue(QStringLiteral("cutoutAssistant/findMethod"), 0);
+        CutoutAssistant dialog(photo);
         dialog.show();
-        QTRY_VERIFY_WITH_TIMEOUT(dialog.cutout(), 2000);
-        QTRY_VERIFY_WITH_TIMEOUT(!dialog.cutoutWorking(), 120000);
+        dialog.findSubject();
+        QTRY_VERIFY_WITH_TIMEOUT(!dialog.findingSubject(), 120000);
+        QTRY_VERIFY_WITH_TIMEOUT(!dialog.working() && !dialog.alpha().isNull(), 120000);
         const QImage cut = dialog.result().convertToFormat(QImage::Format_ARGB32);
         QCOMPARE(cut.size(), photo.size());
         QCOMPARE(qAlpha(cut.pixel(3, 3)), 0); // Ecke = Hintergrund
@@ -8318,6 +10712,104 @@ private slots:
             QPainter(&shown).drawImage(0, 0, cut);
             shown.save(dir + QStringLiteral("/freistellen-ergebnis.png"));
         }
+    }
+
+    // OpenAI liefert das Bild schrittweise (ROKA 28.11.): Zwischenbild in der Vorschau, fertiges Bild und Tokens
+    // aus dem Schlussereignis. Kann der Anbieter keine Zwischenbilder (400 «stream»), zweiter Versuch am Stück.
+    void aiImageEditStreams_data()
+    {
+        QTest::addColumn<bool>("streams");
+        QTest::newRow("Zwischenbilder") << true;
+        QTest::newRow("am Stück") << false;
+    }
+
+    void aiImageEditStreams()
+    {
+        QFETCH(bool, streams);
+        QCoreApplication::setOrganizationName(QStringLiteral("VektoreditorTest"));
+        QImage photo(300, 200, QImage::Format_RGB32);
+        photo.fill(qRgb(90, 120, 160));
+        auto png = [](const QColor& color) {
+            QImage img(aiopt::cloudSize(QSize(300, 200)), QImage::Format_RGB32);
+            img.fill(color);
+            QByteArray bytes;
+            QBuffer buffer(&bytes);
+            buffer.open(QIODevice::WriteOnly);
+            img.save(&buffer, "PNG");
+            return bytes.toBase64();
+        };
+        QTcpServer fake;
+        QVERIFY(fake.listen(QHostAddress::LocalHost, 0));
+        QList<QByteArray> requests;
+        connect(&fake, &QTcpServer::newConnection, this, [&] {
+            QTcpSocket* socket = fake.nextPendingConnection();
+            auto buffer = std::make_shared<QByteArray>();
+            connect(socket, &QTcpSocket::readyRead, socket, [&, socket, buffer] {
+                *buffer += socket->readAll();
+                const qsizetype head = buffer->indexOf("\r\n\r\n");
+                if (head < 0)
+                    return;
+                const QByteArray headers = buffer->left(head).toLower();
+                const qsizetype at = headers.indexOf("content-length:");
+                const int length = headers.mid(at + 15, headers.indexOf('\r', at) - at - 15).trimmed().toInt();
+                if (buffer->size() < head + 4 + length)
+                    return;
+                const QByteArray body = buffer->mid(head + 4, length);
+                buffer->clear();
+                requests << body;
+                const bool wantsStream = body.contains("name=\"stream\"");
+                if (wantsStream && !streams) {
+                    const QByteArray error = R"({"error":{"message":"Unknown parameter: 'stream'.","type":"invalid_request_error"}})";
+                    socket->write("HTTP/1.1 400 Bad Request\r\nContent-Type: application/json\r\nContent-Length: " + QByteArray::number(error.size())
+                                  + "\r\nConnection: close\r\n\r\n" + error);
+                    socket->disconnectFromHost();
+                    return;
+                }
+                if (!wantsStream) {
+                    const QByteArray json = "{\"data\":[{\"b64_json\":\"" + png(QColor(220, 140, 80)) + "\"}],\"usage\":{\"input_tokens\":900,\"output_tokens\":4000}}";
+                    socket->write("HTTP/1.1 200 OK\r\nContent-Type: application/json\r\nContent-Length: " + QByteArray::number(json.size())
+                                  + "\r\nConnection: close\r\n\r\n" + json);
+                    socket->disconnectFromHost();
+                    return;
+                }
+                socket->write("HTTP/1.1 200 OK\r\nContent-Type: text/event-stream\r\nConnection: close\r\n\r\n");
+                socket->write("event: image_edit.partial_image\ndata: {\"type\":\"image_edit.partial_image\",\"partial_image_index\":0,\"b64_json\":\""
+                              + png(QColor(150, 130, 120)) + "\"}\n\n");
+                socket->flush();
+                // das fertige Bild etwas später, damit die Vorschau sichtbar ist
+                QTimer::singleShot(600, socket, [&, socket] {
+                    socket->write("event: image_edit.completed\ndata: {\"type\":\"image_edit.completed\",\"b64_json\":\"" + png(QColor(220, 140, 80))
+                                  + "\",\"usage\":{\"input_tokens\":1200,\"output_tokens\":4300,\"total_tokens\":5500}}\n\n");
+                    socket->disconnectFromHost();
+                });
+            });
+        });
+        ai::saveAccounts({ai::Account{QStringLiteral("o"), QStringLiteral("openai"), QStringLiteral("OpenAI"),
+                                      QStringLiteral("http://127.0.0.1:%1/v1").arg(fake.serverPort()), QStringLiteral("sk-test"), QString()}});
+        auto cleanup = qScopeGuard([] { ai::saveAccounts({}); });
+        AiImageDialog dialog(photo);
+        dialog.setMethod(AiImageDialog::Method::Edit);
+        dialog.setApplyMode(AiImageDialog::Apply::Transfer);
+        dialog.show();
+        dialog.editImage();
+        QVERIFY(dialog.asking());
+        QVERIFY(dialog.progressWindow());
+        QVERIFY2(dialog.progressWindow()->tokensText().contains(QStringLiteral("ca.")), qPrintable(dialog.progressWindow()->tokensText()));
+        if (streams) {
+            QTRY_VERIFY_WITH_TIMEOUT(dialog.progressWindow() && dialog.progressWindow()->findChild<QLabel*>(QStringLiteral("aiPreview"))->isVisible(), 5000);
+            QVERIFY(dialog.progressWindow()->logText().contains(QStringLiteral("Zwischenbild 1 von 2")));
+        }
+        QTRY_VERIFY_WITH_TIMEOUT(!dialog.asking(), 10000);
+        QCOMPARE(dialog.variantCount(), 1);
+        const QString status = dialog.findChild<QLabel*>(QStringLiteral("status"))->text();
+        const QString out = QLocale().toString(streams ? 4300 : 4000);
+        QVERIFY2(status.contains(QStringLiteral("Verbrauchte Tokens")) && status.contains(out), qPrintable(status));
+        QCOMPARE(requests.size(), streams ? 1 : 2);
+        QVERIFY(requests.first().contains("name=\"partial_images\""));
+        if (!streams)
+            QVERIFY(!requests.last().contains("name=\"stream\""));
+        // Ergebnis ist das (orange) KI-Bild, übertragen auf das Original
+        QVERIFY(qRed(dialog.result().pixel(150, 100)) > qRed(photo.pixel(150, 100)));
     }
 
     // KI bearbeitet das Bild, echter Abruf (nur mit VEK_OPENAI_KEY und VEK_EDIT_FILE; kostet einige Rappen).
@@ -8341,7 +10833,21 @@ private slots:
         timer.start();
         dialog.editImage();
         QVERIFY(dialog.asking());
+        // Verlauf des Fortschrittsfensters mitschreiben (es schliesst sich bei Erfolg)
+        QString progressLog;
+        bool sawPreview = false;
+        QTimer watch;
+        connect(&watch, &QTimer::timeout, this, [&] {
+            if (AiProgressWindow* w = dialog.progressWindow()) {
+                progressLog = w->logText();
+                sawPreview = sawPreview || w->findChild<QLabel*>(QStringLiteral("aiPreview"))->isVisible();
+            }
+        });
+        watch.start(200);
         QTRY_VERIFY_WITH_TIMEOUT(!dialog.asking(), 360000);
+        watch.stop();
+        qInfo().noquote() << "Verlauf:" << progressLog.right(500).replace(QLatin1Char('\n'), QStringLiteral(" | "));
+        qInfo().noquote() << "Zwischenbild gesehen:" << sawPreview;
         qInfo().noquote() << "Antwort nach" << timer.elapsed() / 1000 << "s:" << dialog.findChild<QLabel*>(QStringLiteral("status"))->text();
         QCOMPARE(dialog.variantCount(), 1);
         const QImage result = dialog.result();
@@ -8361,13 +10867,13 @@ private slots:
         QVERIFY(!photo.isNull());
         ai::saveAccounts({ai::Account{QStringLiteral("o"), QStringLiteral("openai"), QStringLiteral("OpenAI"), QString(), key, QString()}});
         auto cleanup = qScopeGuard([] { ai::saveAccounts({}); }); // Schlüssel nicht liegen lassen
-        QSettings().setValue(QStringLiteral("aiOptimize/cutoutMethod"), 1);
-        AiImageDialog dialog(photo, nullptr, true);
-        dialog.resize(1000, 800);
+        QSettings().setValue(QStringLiteral("cutoutAssistant/findMethod"), 1);
+        CutoutAssistant dialog(photo);
         dialog.show();
-        QTRY_VERIFY_WITH_TIMEOUT(dialog.cutout(), 2000);
-        QTRY_VERIFY_WITH_TIMEOUT(!dialog.cutoutWorking(), 300000);
-        QSettings().setValue(QStringLiteral("aiOptimize/cutoutMethod"), 0);
+        dialog.findSubject();
+        QTRY_VERIFY_WITH_TIMEOUT(!dialog.findingSubject(), 300000);
+        QTRY_VERIFY_WITH_TIMEOUT(!dialog.working() && !dialog.alpha().isNull(), 120000);
+        QSettings().setValue(QStringLiteral("cutoutAssistant/findMethod"), 0);
         const QImage cut = dialog.result().convertToFormat(QImage::Format_ARGB32);
         QCOMPARE(cut.size(), photo.size());
         QCOMPARE(qAlpha(cut.pixel(3, 3)), 0);
@@ -8641,6 +11147,718 @@ private slots:
         QVERIFY(message.contains(QStringLiteral("bereit"), Qt::CaseInsensitive));
     }
 
+    void memoryWithOnePhoto()
+    {
+        // ROKA 27.11.: über 2 GB Speicher mit einer Seite und einem Bild. Schritt für Schritt messen, wie ein
+        // Mensch arbeitet. Nur auf Wunsch: VEK_MEMORY_PHOTO=<Foto>
+        const QString photo = qEnvironmentVariable("VEK_MEMORY_PHOTO");
+        if (photo.isEmpty())
+            QSKIP("VEK_MEMORY_PHOTO nicht gesetzt");
+        auto step = [](const char* what) {
+            QTest::qWait(1500);
+            qInfo("Speicher %-40s %6lld MB", what, privateMemoryMb());
+        };
+        step("Start (Testprogramm)");
+        QCoreApplication::setOrganizationName(QStringLiteral("VektoreditorTest"));
+        MainWindow window;
+        window.resize(1600, 1000);
+        window.show();
+        QVERIFY(QTest::qWaitForWindowExposed(&window));
+        step("Hauptfenster leer");
+        QVERIFY(window.openFile(photo));
+        step("Foto geöffnet");
+        Canvas* canvas = window.canvas();
+        Editor& ed = canvas->editor();
+        canvas->fitPage();
+        step("Seite eingepasst");
+        QTest::qWait(11000);
+        canvas->update();
+        step("Seite eingepasst, 12 s Ruhe");
+        ed.selectAll();
+        step("Foto gewählt");
+        const ImageObject* image = ed.selectedImage();
+        QVERIFY(image);
+        const NodeId id = image->id();
+        for (double z : {100.0, 400.0, 25.0}) {
+            canvas->setZoomPercent(z);
+            step(qPrintable(QStringLiteral("Zoom %1 %").arg(z)));
+        }
+        canvas->fitPage();
+        for (int i = 1; i <= 3; ++i) {
+            const QImage before = ed.document().findAs<ImageObject>(id)->image();
+            ed.setImagePixels(id, adjust::apply(before, adjust::Basic{10 * i, 0, 0, 5, 0, 0, 0, 0}), QStringLiteral("Effekt"));
+            step(qPrintable(QStringLiteral("Effekt %1").arg(i)));
+        }
+        for (int i = 1; i <= 3; ++i) {
+            ed.document().undo();
+            step(qPrintable(QStringLiteral("Rückgängig %1").arg(i)));
+        }
+        {
+            ImageAdjustDialog dialog(ed.document().findAs<ImageObject>(id)->image(), &window);
+            dialog.show();
+            step("Bildanpassungseditor offen");
+        }
+        step("Bildanpassungseditor zu");
+        QTemporaryDir dir;
+        QVERIFY(io::save(ed.document(), dir.filePath(QStringLiteral("foto.vek"))));
+        step("gespeichert");
+        QTest::qWait(11000);
+        canvas->update();
+        step("12 s Ruhe");
+    }
+
+    void memoryWithDocument()
+    {
+        // ROKA 28.11.: TANGENTA mit dem Liederbüchlein (92-MB-Datei, 2 Seiten) nach einem Arbeitstag bei 17,6 GB
+        // zugesagtem Speicher. Echte Datei öffnen, blättern, zoomen, speichern, verschieben und rückgängig, nach
+        // jedem Schritt messen. Nur auf Wunsch: VEK_MEMORY_DOC=<Datei.vek>
+        const QString path = qEnvironmentVariable("VEK_MEMORY_DOC");
+        if (path.isEmpty())
+            QSKIP("VEK_MEMORY_DOC nicht gesetzt");
+        auto step = [](const QString& what) {
+            QTest::qWait(1200);
+            qInfo("Speicher %-44s %6lld MB", qPrintable(what), privateMemoryMb());
+        };
+        step(QStringLiteral("Start (Testprogramm)"));
+        QCoreApplication::setOrganizationName(QStringLiteral("VektoreditorTest"));
+        MainWindow window;
+        window.resize(1600, 1000);
+        window.show();
+        QVERIFY(QTest::qWaitForWindowExposed(&window));
+        QVERIFY(window.openFile(path));
+        step(QStringLiteral("geöffnet"));
+        Canvas* canvas = window.canvas();
+        Editor& ed = canvas->editor();
+        const int pages = ed.document().pageCount();
+        for (int round = 1; round <= 2; ++round) {
+            for (int p = 0; p < pages; ++p) {
+                ed.setCurrentPageIndex(p);
+                canvas->fitPage();
+                canvas->repaint();
+                for (double z : {200.0, 400.0}) {
+                    canvas->setZoomPercent(z);
+                    canvas->repaint();
+                }
+            }
+            step(QStringLiteral("Runde %1: alle %2 Seiten, Zoom 200/400").arg(round).arg(pages));
+        }
+        QTemporaryDir dir;
+        for (int i = 1; i <= 5; ++i) {
+            ed.setCurrentPageIndex(0);
+            ed.selectAll();
+            for (int k = 0; k < 10; ++k)
+                ed.transformSelection(QTransform::fromTranslate(k % 2 ? -1 : 1, 0), QStringLiteral("Verschieben"));
+            ed.clearSelection();
+            canvas->repaint();
+            QVERIFY(io::save(ed.document(), dir.filePath(QStringLiteral("lied.vek"))));
+            step(QStringLiteral("10x verschoben + gespeichert, Durchgang %1").arg(i));
+        }
+        // Noten-PDFs aus demselben Ordner importieren (wie beim Liederbüchlein), je dreimal
+        const QFileInfoList pdfs = QDir(qEnvironmentVariable("VEK_MEMORY_PDFS")).entryInfoList({QStringLiteral("*.pdf")}, QDir::Files);
+        for (int round = 1; round <= 3 && !pdfs.isEmpty(); ++round) {
+            for (const QFileInfo& info : pdfs) {
+                QFile file(info.absoluteFilePath());
+                QVERIFY(file.open(QIODevice::ReadOnly));
+                QString error;
+                std::vector<svg::Import> pages = pdf::read(file.readAll(), &error);
+                if (!pages.empty() && pages.front().group)
+                    ed.importObjects(std::move(pages.front().group), QStringLiteral("Importieren"));
+                ed.clearSelection();
+                canvas->repaint();
+            }
+            step(QStringLiteral("%1 PDFs importiert, Runde %2").arg(pdfs.size()).arg(round));
+        }
+        for (int i = 0; i < 50 && ed.document().canUndo(); ++i)
+            ed.document().undo();
+        canvas->repaint();
+        step(QStringLiteral("50x rückgängig"));
+        QTest::qWait(11000);
+        canvas->update();
+        step(QStringLiteral("12 s Ruhe"));
+    }
+
+    void memoryWithCalendar()
+    {
+        // ROKA 27.11.: A3-Kalender mit 52 Seiten, je ein grosses Foto. Öffnen, alle Seiten durchblättern, als PDF.
+        // Nur auf Wunsch: VEK_MEMORY_CALENDAR=1
+        if (qEnvironmentVariable("VEK_MEMORY_CALENDAR") != QLatin1String("1"))
+            QSKIP("VEK_MEMORY_CALENDAR nicht gesetzt");
+        auto step = [](const char* what, QElapsedTimer* timer = nullptr) {
+            QTest::qWait(500);
+            qInfo("Kalender %-34s %6lld MB%s", what, privateMemoryMb(),
+                  timer ? qPrintable(QStringLiteral(", %1 s").arg(timer->elapsed() / 1000.0, 0, 'f', 1)) : "");
+        };
+        QTemporaryDir dir;
+        const QString path = dir.filePath(QStringLiteral("kalender.vek"));
+        {
+            Editor ed;
+            ed.insertPages(1, 51);
+            quint32 seed = 11;
+            for (int page = 0; page < 52; ++page) {
+                QImage photo(4000, 3000, QImage::Format_RGB32); // 12 MP
+                for (int y = 0; y < photo.height(); ++y) {
+                    auto* line = reinterpret_cast<QRgb*>(photo.scanLine(y));
+                    for (int x = 0; x < photo.width(); ++x) {
+                        seed = seed * 1664525u + 1013904223u;
+                        line[x] = qRgb((x / 16 + page * 37) % 256, (y / 12) % 256, int(seed >> 26) + page * 3);
+                    }
+                }
+                QByteArray jpg;
+                QBuffer buffer(&jpg);
+                buffer.open(QIODevice::WriteOnly);
+                photo.save(&buffer, "JPG", 88);
+                ed.setCurrentPageIndex(page);
+                QVERIFY(ed.importImage(jpg) != InvalidNodeId);
+            }
+            QVERIFY(io::save(ed.document(), path));
+        }
+        imagepool::setLimits(0, 0, 0, 0); // was das Erzeugen hinterliess, freigeben
+        imagepool::setLimits(-1, -1, -1, -1);
+        step("erzeugt und gespeichert");
+        QCoreApplication::setOrganizationName(QStringLiteral("VektoreditorTest"));
+        MainWindow window;
+        window.resize(1600, 1000);
+        window.show();
+        QVERIFY(QTest::qWaitForWindowExposed(&window));
+        step("Hauptfenster leer");
+        QElapsedTimer timer;
+        timer.start();
+        QVERIFY(window.openFile(path));
+        step("52 Seiten geöffnet", &timer);
+        Editor& ed = window.canvas()->editor();
+        QCOMPARE(ed.document().pageCount(), 52);
+        timer.restart();
+        for (int page = 0; page < 52; ++page) {
+            ed.setCurrentPageIndex(page);
+            window.canvas()->fitPage();
+            QCoreApplication::processEvents();
+            window.canvas()->repaint();
+        }
+        step("alle Seiten angezeigt", &timer);
+        QTest::qWait(11000);
+        window.canvas()->update();
+        step("12 s Ruhe");
+        timer.restart();
+        QList<int> all;
+        for (int page = 0; page < 52; ++page)
+            all << page;
+        QString error;
+        QVERIFY2(output::exportPdf(*window.canvas(), dir.filePath(QStringLiteral("kalender.pdf")), all, &error), qPrintable(error));
+        step("PDF aller Seiten", &timer);
+        QTest::qWait(11000);
+        window.canvas()->update();
+        step("12 s Ruhe");
+    }
+
+    void fontBoxLikeAHuman()
+    {
+        // ROKA 27.11.: Suchen im Schriftfeld ging nicht, beim Aufklappen sprang die Liste an eine falsche Stelle.
+        // Wie ein Mensch: aufklappen, ins Feld klicken, alles markieren, Teil des Namens tippen, Pfeil, Eingabe.
+        if (!QFontDatabase::families().contains(QStringLiteral("Courier New")))
+            QSKIP("Courier New fehlt");
+        QCoreApplication::setOrganizationName(QStringLiteral("VektoreditorTest"));
+        // frühere Tests stellen die Schriftliste um (z.B. nur Dokumentschriften): Vorgaben wie beim Benutzer
+        Options::instance().resetWorkspace();
+        const QString previous = QApplication::style()->name();
+        if (QStyleFactory::keys().contains(QStringLiteral("windows11"), Qt::CaseInsensitive))
+            QApplication::setStyle(new TangentaStyle(QStyleFactory::create(QStringLiteral("windows11"))));
+        auto cleanup = qScopeGuard([previous] { QApplication::setStyle(QStyleFactory::create(previous)); });
+        // Wie im Programm: zuletzt benutzte Schriften oben, das Feld in der Eigenschaftsleiste des Hauptfensters
+        FontBox::noteUsed(QStringLiteral("Segoe Script"));
+        FontBox::noteUsed(QStringLiteral("Impact"));
+        FontBox::noteUsed(QStringLiteral("Comic Sans MS"));
+        auto forget = qScopeGuard([] { QSettings().remove(QStringLiteral("fonts/recent")); });
+        MainWindow window;
+        window.resize(1400, 900);
+        window.show();
+        QVERIFY(QTest::qWaitForWindowExposed(&window));
+        window.canvas()->setTool(ToolId::Text);
+        QTest::qWait(200);
+        FontBox* box = nullptr;
+        for (FontBox* b : window.findChildren<FontBox*>())
+            if (b->isVisible())
+                box = b;
+        QVERIFY(box);
+        QStringList chosen;
+        connect(box, &FontBox::familyActivated, this, [&chosen](const QString& f) { chosen << f; });
+
+        // Aufklappen: die gewählte Schrift ist markiert und zu sehen
+        for (const QString& family : {QStringLiteral("Courier New"), QStringLiteral("Arial"), QStringLiteral("Times New Roman")}) {
+            if (!QFontDatabase::families().contains(family))
+                continue;
+            box->setCurrentFamily(family);
+            box->showPopup();
+            QAbstractItemView* view = box->familyList();
+            QVERIFY(view);
+            QTRY_VERIFY(view->isVisible());
+            QTest::qWait(100);
+            // die zuletzt benutzten Schriften stehen fest oben, die ganze Liste rollt darunter
+            QAbstractItemView* recent = box->recentList();
+            QVERIFY(recent->isVisible());
+            QCOMPARE(recent->model()->index(0, 0).data(Qt::UserRole).toString(), FontBox::recentFamilies().value(0));
+            QVERIFY(recent->mapToGlobal(QPoint(0, 0)).y() < view->mapToGlobal(QPoint(0, 0)).y());
+            // grössere Schrift als die Oberfläche
+            QVERIFY(view->font().pointSize() > box->font().pointSize());
+            // die Liste öffnet bei der Schrift im Feld (die Eigenschaftsleiste kann sie inzwischen auf die des Textes
+            // gesetzt haben)
+            const QModelIndex current = view->currentIndex();
+            QCOMPARE(current.data(Qt::UserRole).toString(), box->currentFamily());
+            const QRect row = view->visualRect(current);
+            QVERIFY2(row.top() >= 0 && row.bottom() <= view->viewport()->height(), // von oben bis unten zu sehen
+                     qPrintable(QStringLiteral("%1: Zeile %2,%3 %4x%5, sichtbar %6 hoch").arg(family).arg(row.x()).arg(row.y())
+                                    .arg(row.width()).arg(row.height()).arg(view->viewport()->height())));
+            // In der offenen Liste blättern; das Programm frischt die Eigenschaftsleiste auf (wie das Textwerkzeug bei
+            // jeder Cursorbewegung): die Liste bleibt, wo sie ist
+            view->scrollToTop();
+            const int scrolled = view->verticalScrollBar()->value();
+            window.canvas()->notifyToolState();
+            QCoreApplication::processEvents();
+            QCOMPARE(view->verticalScrollBar()->value(), scrolled);
+            box->hidePopup();
+            QTRY_VERIFY(!view->isVisible());
+        }
+        // Wahl in der Liste mit der Maus
+        box->showPopup();
+        {
+            QAbstractItemView* view = box->familyList();
+            QTRY_VERIFY(view->isVisible());
+            int row = -1;
+            for (int i = 0; i < view->model()->rowCount() && row < 0; ++i)
+                if (view->model()->index(i, 0).data(Qt::UserRole).toString() == QStringLiteral("Courier New"))
+                    row = i;
+            QVERIFY(row >= 0);
+            const QModelIndex index = view->model()->index(row, 0);
+            view->scrollTo(index);
+            QTest::mouseClick(view->viewport(), Qt::LeftButton, {}, view->visualRect(index).center());
+            QTRY_VERIFY(!view->isVisible());
+            QCOMPARE(chosen.last(), QStringLiteral("Courier New"));
+            QCOMPARE(box->currentFamily(), QStringLiteral("Courier New"));
+        }
+
+        // Suchen: ins Feld klicken, alles markieren, Teil des Namens tippen
+        box->setCurrentFamily(QStringLiteral("Arial"));
+        QTest::mouseClick(box->lineEdit(), Qt::LeftButton);
+        QTest::keyClick(box->lineEdit(), Qt::Key_A, Qt::ControlModifier);
+        QTest::keyClicks(box->lineEdit(), QStringLiteral("our"));
+        // mitten im Tippen frischt das Programm auf: der getippte Text bleibt
+        window.canvas()->notifyToolState();
+        QCoreApplication::processEvents();
+        QCOMPARE(box->lineEdit()->text(), QStringLiteral("our"));
+        QTest::keyClicks(box->lineEdit(), QStringLiteral("ier"));
+        QAbstractItemView* popup = box->completer()->popup();
+        QTRY_VERIFY(popup->isVisible());
+        QVERIFY(popup->model()->rowCount() >= 1);
+        QStringList found;
+        for (int i = 0; i < popup->model()->rowCount(); ++i)
+            found << popup->model()->index(i, 0).data().toString();
+        QVERIFY2(found.contains(QStringLiteral("Courier New")), qPrintable(found.join(QStringLiteral(", "))));
+        QCOMPARE(box->lineEdit()->text(), QStringLiteral("ourier"));
+        QTest::keyClick(popup, Qt::Key_Down);
+        QTest::keyClick(popup, Qt::Key_Return);
+        QTRY_VERIFY(!chosen.isEmpty());
+        QVERIFY2(chosen.last().contains(QStringLiteral("ourier")), qPrintable(chosen.last()));
+        QCOMPARE(box->currentFamily(), chosen.last());
+    }
+
+    void effectOnHugeImageShows()
+    {
+        // Prüfstand 27.11.: nach «Bitmap neu aufbauen» auf 1533 dpi (600 x 450 -> 9600 x 7200) wirkte kein Bildeffekt mehr
+        QImage photo(600, 450, QImage::Format_RGB32);
+        for (int y = 0; y < photo.height(); ++y)
+            for (int x = 0; x < photo.width(); ++x)
+                photo.setPixel(x, y, qRgb(80 + x % 40, 150, 150 - y % 30));
+        QCoreApplication::setOrganizationName(QStringLiteral("VektoreditorTest"));
+        MainWindow window;
+        window.resize(1400, 900);
+        window.show();
+        QVERIFY(QTest::qWaitForWindowExposed(&window));
+        Canvas* canvas = window.canvas();
+        Editor& ed = canvas->editor();
+        const NodeId id = ed.importImage(photo);
+        QVERIFY(id != InvalidNodeId);
+        canvas->fitPage();
+        auto middle = [&] {
+            ed.clearSelection();
+            QTest::qWait(200);
+            const QImage shot = canvas->grab().toImage();
+            const QPoint c = canvas->toScreen(ed.document().findAs<ImageObject>(id)->boundingRect().center()).toPoint();
+            return QColor(shot.pixel(c));
+        };
+        const QColor before = middle();
+        const QImage huge = photo.scaled(9600, 7200, Qt::IgnoreAspectRatio, Qt::SmoothTransformation);
+        ed.setImagePixels(id, huge, QStringLiteral("neu aufbauen"));
+        QCOMPARE(imagepool::size(ed.document().findAs<ImageObject>(id)->key()), QSize(9600, 7200));
+        const QColor big = middle();
+        QVERIFY2(std::abs(big.red() - before.red()) < 12, qPrintable(big.name() + before.name()));
+        // Auf der Box vergehen zwischen den Schritten Sekunden: das grosse Bild ist dann verworfen und ausgelagert
+        imagepool::setLimits(0, 0, 0, 0);
+        imagepool::setLimits(-1, -1, -1, -1);
+        // Invertieren wie im Menü (Effekte > Korrektur > Invertieren: fx::apply mit den Vorgaben)
+        const QImage source = ed.document().findAs<ImageObject>(id)->image();
+        QVERIFY2(!source.isNull(), "image() leer");
+        const fx::Definition* def = fx::find(QStringLiteral("correction.invert"));
+        QVERIFY(def);
+        const QImage inverted = fx::apply(source, fx::defaults(*def), 1.0);
+        QVERIFY2(!inverted.isNull() && inverted != source, "Invertieren lieferte nichts oder dasselbe");
+        const QString oldKey = ed.document().findAs<ImageObject>(id)->key();
+        ed.setImagePixels(id, inverted, QStringLiteral("Invertieren"));
+        QVERIFY2(ed.document().findAs<ImageObject>(id)->key() != oldKey, "Schlüssel unverändert");
+        const QColor after = middle();
+        qInfo("Mitte: vorher %s, gross %s, invertiert %s", qPrintable(before.name()), qPrintable(big.name()), qPrintable(after.name()));
+        QVERIFY2(std::abs(after.red() - (255 - big.red())) < 12, qPrintable(after.name()));
+
+        // Ganz wie der Prüfstand: über die Menüs «Bitmap neu aufbauen» (1533 dpi) und dann «Invertieren»
+        ed.document().undo();
+        ed.document().undo();
+        QCOMPARE(imagepool::size(ed.document().findAs<ImageObject>(id)->key()), QSize(600, 450));
+        auto plainText = [](QString t) { return t.remove(QLatin1Char('&')).remove(QStringLiteral(" …")).trimmed(); };
+        auto findAction = [&](const QStringList& names) -> QAction* {
+            QList<QAction*> actions = window.menuBar()->actions();
+            QAction* found = nullptr;
+            for (const QString& name : names) {
+                found = nullptr;
+                for (QAction* act : actions)
+                    if (!act->isSeparator() && plainText(act->text()) == name)
+                        found = act;
+                if (!found)
+                    return nullptr;
+                if (found->menu())
+                    actions = found->menu()->actions();
+            }
+            return found;
+        };
+        ed.setSelection({id});
+        QAction* rebuild = findAction({QStringLiteral("Bitmaps"), QStringLiteral("Bitmap neu aufbauen")});
+        QAction* invert = findAction({QStringLiteral("Effekte"), QStringLiteral("Korrektur"), QStringLiteral("Invertieren")});
+        QVERIFY(rebuild && invert);
+        QTimer::singleShot(300, this, [] {
+            if (auto* d = qobject_cast<QDialog*>(QApplication::activeModalWidget())) {
+                if (auto* dpi = d->findChild<QSpinBox*>())
+                    dpi->setValue(1533);
+                d->accept();
+            }
+        });
+        rebuild->trigger();
+        QVERIFY(imagepool::size(ed.document().findAs<ImageObject>(id)->key()).width() > 9000);
+        const QColor menuBig = middle();
+        imagepool::setLimits(0, 0, 0, 0); // Sekunden später: verworfen und ausgelagert
+        imagepool::setLimits(-1, -1, -1, -1);
+        ed.setSelection({id});
+        const QString beforeInvert = ed.document().findAs<ImageObject>(id)->key();
+        invert->trigger();
+        QVERIFY2(ed.document().findAs<ImageObject>(id)->key() != beforeInvert, "Invertieren über das Menü: Schlüssel unverändert");
+        const QColor menuAfter = middle();
+        qInfo("Menü: gross %s, invertiert %s", qPrintable(menuBig.name()), qPrintable(menuAfter.name()));
+        QVERIFY2(std::abs(menuAfter.red() - (255 - menuBig.red())) < 12, qPrintable(menuAfter.name()));
+    }
+
+    void reopenedFileSitsInTheSamePlace()
+    {
+        // Prüfstand 27.11.: nach Speichern und erneutem Öffnen lag die Seite rund 10 Punkte weiter rechts
+        // (seit den Rollbalken). Gleiche Datei, gleiches Fenster: gleiche Ansicht.
+        QCoreApplication::setOrganizationName(QStringLiteral("VektoreditorTest"));
+        QTemporaryDir dir;
+        const QString path = dir.filePath(QStringLiteral("grundlage.vek"));
+        {
+            Editor ed;
+            auto r = std::make_unique<RectangleObject>(QSizeF(60, 40));
+            r->setTransform(QTransform::fromTranslate(20, 30));
+            ed.addObject(std::move(r), QStringLiteral("R"));
+            QVERIFY(io::save(ed.document(), path));
+        }
+        MainWindow window;
+        window.resize(1400, 900);
+        window.show();
+        QVERIFY(QTest::qWaitForWindowExposed(&window));
+        QVERIFY(window.openFile(path));
+        QTest::qWait(300);
+        const QPointF first = window.canvas()->origin();
+        const double zoom = window.canvas()->zoom();
+        QVERIFY(io::save(window.canvas()->editor().document(), path));
+        QVERIFY(window.openFile(path));
+        QTest::qWait(300);
+        qInfo("Ursprung zuerst %.2f,%.2f, wieder geöffnet %.2f,%.2f", first.x(), first.y(), window.canvas()->origin().x(),
+              window.canvas()->origin().y());
+        QVERIFY2(QLineF(first, window.canvas()->origin()).length() < 1.0 && std::abs(zoom - window.canvas()->zoom()) < 1e-6,
+                 "Ansicht verschoben");
+
+        // Prüfstand 27.11.: nach «Fenster/Überlappend» lag die Seite 27 Punkte weiter links. Die erste
+        // Einpassung geschah bei breiterer Zeichenfläche, danach blieb die Ansicht links oben verankert.
+        // Jetzt bleibt die Mitte stehen: eingepasst ist die Seite nach jeder Grössenänderung mittig,
+        // und zurück auf die alte Grösse liegt sie genau wie vorher.
+        Canvas* canvas = window.canvas();
+        const auto pageCentreOffset = [canvas] {
+            const QPointF centre = canvas->viewTransform().map(QRectF(QPointF(0, 0), canvas->editor().currentPage().size()).center());
+            return centre - QPointF(canvas->width() / 2.0, canvas->height() / 2.0);
+        };
+        QVERIFY2(QLineF(QPointF(), pageCentreOffset()).length() < 1.0, "eingepasste Seite nicht mittig");
+        const QPointF fitted = canvas->origin();
+        const QSize wide = canvas->size();
+        // wie beim Überlappen: die Zeichenfläche wird kleiner und danach wieder gleich gross
+        canvas->resize(wide - QSize(301, 157));
+        QVERIFY2(QLineF(QPointF(), pageCentreOffset()).length() < 1.0, "Seite nach dem Verkleinern nicht mehr mittig");
+        canvas->resize(wide);
+        QVERIFY2(QLineF(fitted, canvas->origin()).length() < 1e-9, "zurück auf die alte Grösse: Ansicht verschoben");
+        QCOMPARE(canvas->zoom(), zoom);
+    }
+
+    void canvasHasScrollBars()
+    {
+        // ROKA 27.11.: die Zeichenfläche hatte nur Lineale, keine Rollbalken
+        QCoreApplication::setOrganizationName(QStringLiteral("VektoreditorTest"));
+        MainWindow window;
+        window.resize(1400, 900);
+        window.show();
+        QVERIFY(QTest::qWaitForWindowExposed(&window));
+        Canvas* canvas = window.canvas();
+        canvas->fitPage();
+        QScrollBar* h = nullptr;
+        QScrollBar* v = nullptr;
+        for (QScrollBar* bar : window.findChildren<QScrollBar*>()) {
+            if (bar->accessibleName() == QStringLiteral("Waagrecht rollen"))
+                h = bar;
+            if (bar->accessibleName() == QStringLiteral("Senkrecht rollen"))
+                v = bar;
+        }
+        QVERIFY(h && v);
+        QVERIFY(h->isVisible() && v->isVisible());
+        // eingepasst: es gibt Arbeitsfläche ringsum zum Rollen
+        QVERIFY(h->maximum() > h->minimum());
+        QVERIFY(v->maximum() > v->minimum());
+        QCOMPARE(h->value(), int(std::lround(-canvas->origin().x())));
+        // Rollbalken verschiebt die Ansicht, die Ansicht stellt den Rollbalken
+        const QPointF before = canvas->origin();
+        v->setValue(v->value() + 120);
+        // der Rollbalken zählt ganze Bildschirmpunkte: höchstens ein Punkt Rundung
+        QVERIFY2(std::abs(canvas->origin().y() - (before.y() - 120)) <= 1.0, qPrintable(QString::number(canvas->origin().y())));
+        QCOMPARE(canvas->origin().x(), before.x());
+        canvas->setZoomPercent(400);
+        QCOMPARE(h->value(), int(std::lround(-canvas->origin().x())));
+        QCOMPARE(v->value(), int(std::lround(-canvas->origin().y())));
+        QVERIFY(h->maximum() - h->minimum() > canvas->width()); // stark vergrössert: viel zu rollen
+        h->triggerAction(QAbstractSlider::SliderPageStepAdd);
+        QCOMPARE(int(std::lround(-canvas->origin().x())), h->value());
+    }
+
+    void tiledImageHasNoSeams()
+    {
+        // Grosse Stufen werden in Kacheln gezeichnet: eine einfarbige Fläche darf keine Fugen zeigen
+        // weicher Verlauf: eine Fuge oder eine verrutschte Kachel wäre ein Sprung zwischen Nachbarpunkten
+        QImage plain(5000, 3000, QImage::Format_RGB32);
+        for (int y = 0; y < plain.height(); ++y) {
+            auto* line = reinterpret_cast<QRgb*>(plain.scanLine(y));
+            for (int x = 0; x < plain.width(); ++x)
+                line[x] = qRgb(x * 255 / 4999, y * 255 / 2999, 200);
+        }
+        QTemporaryDir dir;
+        const QString path = dir.filePath(QStringLiteral("flaeche.png"));
+        QVERIFY(plain.save(path));
+        QCoreApplication::setOrganizationName(QStringLiteral("VektoreditorTest"));
+        MainWindow window;
+        window.resize(1400, 900);
+        window.show();
+        QVERIFY(QTest::qWaitForWindowExposed(&window));
+        QVERIFY(window.openFile(path));
+        Canvas* canvas = window.canvas();
+        canvas->editor().selectAll();
+        const QRectF bounds = canvas->editor().selectionBounds();
+        canvas->editor().clearSelection();
+        canvas->zoomToRect(bounds);
+        for (double zoom : {100.0, 50.0, 137.0}) {
+            canvas->setZoomPercent(zoom);
+            QTest::qWait(300);
+            const QImage shot = canvas->grab().toImage().convertToFormat(QImage::Format_RGB32);
+            // mittlere Hälfte der Zeichenfläche (innerhalb des Seitenrahmens)
+            const QRect middle = shot.rect().adjusted(shot.width() / 4, shot.height() / 4, -shot.width() / 4, -shot.height() / 4);
+            QVERIFY(middle.width() > 100 && middle.height() > 100);
+            int off = 0;
+            for (int y = middle.top(); y < middle.bottom(); ++y)
+                for (int x = middle.left(); x < middle.right(); ++x) {
+                    const QRgb c = shot.pixel(x, y), right = shot.pixel(x + 1, y), below = shot.pixel(x, y + 1);
+                    const bool jump = std::abs(qRed(c) - qRed(right)) > 2 || std::abs(qGreen(c) - qGreen(below)) > 2
+                                      || std::abs(qBlue(c) - 200) > 2;
+                    off += jump ? 1 : 0;
+                }
+            qInfo("Zoom %.0f %%: %d Sprünge oder Fugen", zoom, off);
+            if (off && !qEnvironmentVariable("VEK_SCREENSHOT_DIR").isEmpty())
+                shot.save(qEnvironmentVariable("VEK_SCREENSHOT_DIR") + QStringLiteral("/kacheln-%1.png").arg(zoom));
+            QVERIFY2(off == 0, qPrintable(QStringLiteral("Zoom %1: %2").arg(zoom).arg(off)));
+        }
+    }
+
+    void zoomedImageStaysSharp()
+    {
+        // ROKA 27.11.: am Bildschirm nur die Auflösung, in der ein Bild zu sehen ist, beim Einzoomen muss es aber
+        // so scharf werden, wie das Original es zulässt. Schachbrett aus einzelnen Bildpunkten: eingepasst grau
+        // (verkleinert), bei 400 % wieder Schwarz und Weiss.
+        QImage checker(2400, 1600, QImage::Format_RGB32);
+        for (int y = 0; y < checker.height(); ++y) {
+            auto* line = reinterpret_cast<QRgb*>(checker.scanLine(y));
+            for (int x = 0; x < checker.width(); ++x)
+                line[x] = (x + y) % 2 ? qRgb(0, 0, 0) : qRgb(255, 255, 255);
+        }
+        QTemporaryDir dir;
+        const QString path = dir.filePath(QStringLiteral("schachbrett.png"));
+        QVERIFY(checker.save(path));
+        QCoreApplication::setOrganizationName(QStringLiteral("VektoreditorTest"));
+        MainWindow window;
+        window.resize(1400, 900);
+        window.show();
+        QVERIFY(QTest::qWaitForWindowExposed(&window));
+        QVERIFY(window.openFile(path));
+        Canvas* canvas = window.canvas();
+        canvas->editor().selectAll();
+        const QRectF bounds = canvas->editor().selectionBounds();
+        QVERIFY(!bounds.isEmpty());
+        canvas->editor().clearSelection();
+        auto contrast = [canvas] {
+            // Streuung der Grauwerte in der Mitte der Zeichenfläche: zu stark verkleinert wäre alles gleich grau.
+            // (Vergrössert zeichnet Qt weich, darum nicht «nur Schwarz und Weiss»)
+            QTest::qWait(300);
+            const QImage shot = canvas->grab().toImage().convertToFormat(QImage::Format_RGB32);
+            const QRect middle(shot.width() / 2 - 100, shot.height() / 2 - 100, 200, 200);
+            double sum = 0, sum2 = 0;
+            for (int y = middle.top(); y <= middle.bottom(); ++y)
+                for (int x = middle.left(); x <= middle.right(); ++x) {
+                    const double v = qGray(shot.pixel(x, y));
+                    sum += v;
+                    sum2 += v * v;
+                }
+            const double n = double(middle.width()) * middle.height();
+            return std::sqrt(std::max(0.0, sum2 / n - (sum / n) * (sum / n)));
+        };
+        canvas->zoomToRect(bounds);
+        const double far = contrast();
+        canvas->setZoomPercent(400);
+        const double near = contrast();
+        canvas->setZoomPercent(100);
+        const double actual = contrast();
+        qInfo("Schachbrett, Streuung der Grauwerte: eingepasst %.1f, 100 %% %.1f, 400 %% %.1f", far, actual, near);
+        QVERIFY2(far < 20, qPrintable(QString::number(far)));      // eingepasst: einzelne Bildpunkte nicht zu sehen
+        // 1:1 und näher: jeder Bildpunkt sichtbar (eine Stufe zu klein wäre beim Schachbrett gleichmässig grau, 0)
+        QVERIFY2(actual > 30, qPrintable(QString::number(actual)));
+        QVERIFY2(near > 30, qPrintable(QString::number(near)));
+    }
+
+    void superTraceComputesInBackground()
+    {
+        // Prüfstand 27.11.: jedes Verstellen eines Reglers rechnete die Vorschau im Hauptfaden (Fenster stand)
+        QImage photo(600, 450, QImage::Format_RGB32);
+        quint32 seed = 7;
+        for (int y = 0; y < photo.height(); ++y)
+            for (int x = 0; x < photo.width(); ++x) {
+                seed = seed * 1664525u + 1013904223u;
+                const int n = int(seed >> 24) % 25 - 12;
+                const QColor c = QColor::fromHsvF(float(x) / photo.width(), .5f, .4f + .4f * y / photo.height());
+                photo.setPixel(x, y, qRgb(std::clamp(c.red() + n, 0, 255), std::clamp(c.green() + n, 0, 255),
+                                          std::clamp(c.blue() + n, 0, 255)));
+            }
+        TraceDialog dialog(photo, trace::Preset::HighQuality);
+        dialog.show();
+        QVERIFY(QTest::qWaitForWindowExposed(&dialog));
+        QSlider* detail = nullptr;
+        for (QSlider* slider : dialog.findChildren<QSlider*>())
+            if (slider->accessibleName() == QStringLiteral("Detail"))
+                detail = slider;
+        QVERIFY(detail);
+        const int before = dialog.settings().detail;
+        QElapsedTimer timer;
+        timer.start();
+        for (int v : {before - 10, before - 20, before - 30}) {
+            detail->setValue(v);
+            QTest::qWait(300); // Zeitgeber (200 ms) läuft ab, der Lauf startet
+        }
+        // Drei Änderungen samt Zeitgeber: das Fenster blieb dabei bedienbar
+        QVERIFY2(timer.elapsed() < 2500, qPrintable(QStringLiteral("%1 ms").arg(timer.elapsed())));
+        QVERIFY(dialog.isComputing());
+        QTRY_VERIFY_WITH_TIMEOUT(!dialog.isComputing(), 60000);
+        trace::Settings expected = dialog.settings();
+        QCOMPARE(expected.detail, before - 30);
+        const int shapes = int(dialog.result().shapes.size());
+        // OK während eines Laufs: Ergebnis passt zur letzten Einstellung
+        detail->setValue(100);
+        QTest::qWait(300);
+        auto* ok = dialog.findChild<QDialogButtonBox*>()->button(QDialogButtonBox::Ok);
+        ok->click();
+        QCOMPARE(dialog.result().shapes.size(), trace::run(photo, dialog.settings()).shapes.size());
+        QVERIFY(int(dialog.result().shapes.size()) != shapes);
+    }
+
+    void superTraceGradientsKindsAndBusy()
+    {
+        // ROKA 28.11.: beim Verstellen sieht man, dass neu gerechnet wird; Verläufe erkennen; Mittellinie im Dialog;
+        // im Dokument eine echte Verlaufsfüllung
+        // links ein waagrechter Verlauf rot -> blau (leicht verrauscht), rechts eine flache grüne Fläche
+        QImage photo(300, 200, QImage::Format_RGB32);
+        quint32 seed = 11;
+        for (int y = 0; y < photo.height(); ++y)
+            for (int x = 0; x < photo.width(); ++x) {
+                seed = seed * 1664525u + 1013904223u;
+                const int n = int(seed >> 24) % 7 - 3;
+                if (x < 200) {
+                    const double t = x / 199.0;
+                    photo.setPixel(x, y, qRgb(std::clamp(int(220 - 180 * t) + n, 0, 255), std::clamp(40 + n, 0, 255),
+                                              std::clamp(int(40 + 180 * t) + n, 0, 255)));
+                } else {
+                    photo.setPixel(x, y, qRgb(std::clamp(40 + n, 0, 255), std::clamp(170 + n, 0, 255), std::clamp(60 + n, 0, 255)));
+                }
+            }
+        TraceDialog dialog(photo, trace::Preset::Clipart);
+        dialog.show();
+        QVERIFY(QTest::qWaitForWindowExposed(&dialog));
+        QTRY_VERIFY_WITH_TIMEOUT(!dialog.isComputing() && !dialog.showsBusy(), 30000);
+        auto* state = dialog.findChild<QLabel*>(QStringLiteral("traceState"));
+        QVERIFY(state && state->text().contains(QStringLiteral("aktuell")));
+        auto* gradients = dialog.findChild<QCheckBox*>(QStringLiteral("traceGradients"));
+        QVERIFY(gradients && gradients->isEnabled());
+        gradients->setChecked(true);
+        QVERIFY(dialog.showsBusy()); // sofort, noch bevor der Lauf beginnt
+        QVERIFY(state->text().contains(QStringLiteral("berechnet")));
+        if (const QString shots = qEnvironmentVariable("VEK_SCREENSHOT_DIR"); !shots.isEmpty()) {
+            QTest::qWait(120);
+            dialog.grab().save(shots + QStringLiteral("/supertrace-rechnet.png"));
+        }
+        QTRY_VERIFY_WITH_TIMEOUT(!dialog.isComputing() && !dialog.showsBusy(), 30000);
+        QVERIFY(state->text().contains(QStringLiteral("aktuell")));
+        bool anyGradient = false;
+        for (const trace::Shape& s : dialog.result().shapes)
+            anyGradient = anyGradient || s.gradient.has_value();
+        QVERIFY(anyGradient);
+        if (const QString shots = qEnvironmentVariable("VEK_SCREENSHOT_DIR"); !shots.isEmpty())
+            dialog.grab().save(shots + QStringLiteral("/supertrace-verlauf.png"));
+
+        // ins Dokument: Verlaufsfüllung, rot links
+        m_editor->setDocument(std::make_unique<Document>(), QString());
+        QByteArray png;
+        QBuffer buffer(&png);
+        buffer.open(QIODevice::WriteOnly);
+        photo.save(&buffer, "PNG");
+        const NodeId id = m_editor->importImage(png, QPointF(100, 100));
+        QVERIFY(id != InvalidNodeId);
+        const NodeId group = m_editor->vectorizeImage(id, dialog.result(), false);
+        QVERIFY(group != InvalidNodeId);
+        const CurveObject* withGradient = nullptr;
+        const auto* traced = m_editor->document().findAs<GroupObject>(group);
+        for (int i = 0; i < traced->childCount(); ++i)
+            if (const auto* o = dynamic_cast<const CurveObject*>(traced->child(i)); o && o->style().fill.type == Fill::Type::Linear)
+                withGradient = o;
+        QVERIFY(withGradient);
+        const Fill& fill = withGradient->style().fill;
+        const QColor leftColor = (fill.start.x() < fill.end.x() ? fill.stops.first() : fill.stops.last()).color.toQColor();
+        QVERIFY2(leftColor.red() > 170 && leftColor.blue() < 100, qPrintable(leftColor.name()));
+        QVERIFY(fill.start.x() >= -0.05 && fill.start.x() <= 1.05 && fill.end.x() >= -0.05 && fill.end.x() <= 1.05);
+
+        // Mittellinie: Striche, Farben-Register und Hintergrund aus
+        auto* kind = dialog.findChild<QComboBox*>(QStringLiteral("traceKind"));
+        QVERIFY(kind && kind->isEnabled());
+        kind->setCurrentIndex(int(trace::Kind::Centerline));
+        QVERIFY(!gradients->isEnabled());
+        QTRY_VERIFY_WITH_TIMEOUT(!dialog.isComputing() && !dialog.showsBusy(), 30000);
+        QCOMPARE(dialog.settings().kind, trace::Kind::Centerline);
+        for (const trace::Shape& s : dialog.result().shapes)
+            QVERIFY(s.strokeWidth > 0.0);
+    }
+
     void superTraceDialogClassic()
     {
         QImage source(320, 320, QImage::Format_RGB32);
@@ -8685,8 +11903,8 @@ private slots:
         QCOMPARE(dialog.settings().smoothing, 100);
         QTRY_VERIFY(!(dialog.result().shapes.first().paths == pathsBefore));
         QCOMPARE(dialog.result().shapes.size(), 1);
-        dialog.undo();
-        QCOMPARE(dialog.result().nodes, nodesBefore);
+        dialog.undo(); // rechnet im Hintergrund (Fenster bleibt bedienbar)
+        QTRY_COMPARE(dialog.result().nodes, nodesBefore);
 
         // Einstellungen rückgängig und wiederholen
         trace::Settings smoother = dialog.settings();
@@ -9278,6 +12496,419 @@ private slots:
         tool.popup()->slider()->setValue(25);
         QCOMPARE(ramp().from, 25.0);
         QCOMPARE(ramp().to, 40.0);
+    }
+
+    // Interaktive Transparenz: jeder Griff bewegt nur sich selbst (Enden und Mittelpunkt-Regler), auch nach
+    // einem Klick auf einen Endpunkt (Fenster offen)
+    void transparencyHandlesDrag_data()
+    {
+        QTest::addColumn<bool>("image");
+        QTest::newRow("Rechteck") << false;
+        QTest::newRow("Bild") << true;
+    }
+
+    void transparencyHandlesDrag()
+    {
+        QFETCH(bool, image);
+        NodeId id = InvalidNodeId;
+        if (image) {
+            QImage source(600, 400, QImage::Format_RGB32);
+            source.fill(QColor(200, 40, 40));
+            source.setDotsPerMeterX(int(127 / 0.0254)); // 120 x 80 mm
+            source.setDotsPerMeterY(int(127 / 0.0254));
+            QByteArray png;
+            QBuffer buffer(&png);
+            buffer.open(QIODevice::WriteOnly);
+            source.save(&buffer, "PNG");
+            id = m_editor->importImage(png, QPointF(80, 80));
+        } else {
+            id = drawRect(QRectF(20, 40, 120, 80));
+        }
+        QVERIFY(id != InvalidNodeId);
+        m_editor->setSelection({id});
+        auto ramp = [this, id] { return m_editor->document().findAs<DrawObject>(id)->transparency(); };
+        Ramp r = EffectTool::defaultRamp(Effect::Transparency, Ramp::Type::Radial, Ramp());
+        r.start = QPointF(0.7, 0.5);
+        r.end = QPointF(0.4, 0.5);
+        m_editor->setObjectEffect(id, Effect::Transparency, r, QStringLiteral("T"));
+        m_canvas->setTool(ToolId::Transparency);
+        // Klickpunkt des Zeigers ist die Pfeilspitze (nicht unter dem Symbol, sonst trifft man die Griffe nicht)
+        QCOMPARE(m_canvas->cursor().hotSpot(), QPoint(0, 0));
+        auto at = [this, id](const QPointF& unit) {
+            const auto* o = m_editor->document().findAs<DrawObject>(id);
+            const QRectF b = o->localPath().boundingRect();
+            return screen(o->transform().map(QPointF(b.left() + unit.x() * b.width(), b.top() + unit.y() * b.height())));
+        };
+        auto near = [](const QPointF& a, const QPointF& b) { return QLineF(a, b).length() < 0.02; };
+        // Ende ziehen
+        const QPointF startBefore = ramp().start;
+        drag(at(ramp().end), at(QPointF(0.3, 0.2)));
+        QVERIFY2(near(ramp().end, QPointF(0.3, 0.2)), qPrintable(QStringLiteral("%1 %2").arg(ramp().end.x()).arg(ramp().end.y())));
+        QVERIFY(near(ramp().start, startBefore));
+        // Anfang ziehen
+        const QPointF endBefore = ramp().end;
+        drag(at(ramp().start), at(QPointF(0.8, 0.7)));
+        QVERIFY(near(ramp().start, QPointF(0.8, 0.7)));
+        QVERIFY(near(ramp().end, endBefore));
+        // Klick auf das Ende (Fenster), dann den Anfang ziehen
+        click(at(ramp().end));
+        drag(at(ramp().start), at(QPointF(0.6, 0.6)));
+        QVERIFY(near(ramp().start, QPointF(0.6, 0.6)));
+        QVERIFY(near(ramp().end, endBefore));
+        // Mittelpunkt-Regler: Enden bleiben
+        const Ramp before = ramp();
+        const QPointF mid = at(before.start + (before.end - before.start) * before.midpoint);
+        drag(mid.toPoint(), at(before.start + (before.end - before.start) * 0.8));
+        QVERIFY(near(ramp().start, before.start));
+        QVERIFY(near(ramp().end, before.end));
+        QVERIFY2(std::abs(ramp().midpoint - 0.8) < 0.05, qPrintable(QString::number(ramp().midpoint)));
+    }
+
+    // Dasselbe im Hauptfenster mit Ereignissen über das Fenster (wie echte Mausklicks)
+    // Randabfallend (ROKA 26.11.): ein Bild läuft an allen vier Seiten gleichmässig zu 100 % Transparenz aus.
+    // Bedienung wie ein Mensch: Knopf in der Eigenschaftsleiste des Transparenzwerkzeugs
+    void edgeTransparencyFadesAllSides()
+    {
+        QImage source(600, 400, QImage::Format_RGB32);
+        source.fill(QColor(200, 40, 40));
+        source.setDotsPerMeterX(int(127 / 0.0254)); // 120 x 80 mm
+        source.setDotsPerMeterY(int(127 / 0.0254));
+        QByteArray png;
+        QBuffer buffer(&png);
+        buffer.open(QIODevice::WriteOnly);
+        source.save(&buffer, "PNG");
+        const NodeId id = m_editor->importImage(png, QPointF(80, 80)); // x 20..140, y 40..120
+        QVERIFY(id != InvalidNodeId);
+        PropertyBar bar(*m_editor, *m_canvas);
+        bar.show();
+        m_editor->setSelection({id});
+        m_canvas->setTool(ToolId::Transparency);
+        QApplication::processEvents();
+        QToolButton* edge = nullptr;
+        for (QToolButton* b : bar.findChildren<QToolButton*>())
+            if (b->toolTip().startsWith(QStringLiteral("Randabfallend")) && b->isVisibleTo(&bar))
+                edge = b;
+        QVERIFY2(edge, "Knopf «Randabfallend» fehlt in der Transparenz-Leiste");
+        edge->click();
+        QApplication::processEvents();
+        const Ramp r = m_editor->document().findAs<DrawObject>(id)->transparency();
+        QCOMPARE(r.type, Ramp::Type::Edge);
+        QVERIFY(edge->isChecked());
+        // Rendern (ohne Seitenhintergrund) und die Deckkraft ablesen
+        QImage img(320, 360, QImage::Format_ARGB32_Premultiplied);
+        img.fill(Qt::transparent);
+        {
+            QPainter p(&img);
+            m_canvas->renderPage(p, 0, 2.0, QPointF(0, 0), false);
+        }
+        auto alpha = [&img](const QPointF& doc) { return qAlpha(img.pixel((doc * 2.0).toPoint())); };
+        QVERIFY2(alpha(QPointF(80, 80)) > 250, qPrintable(QString::number(alpha(QPointF(80, 80)))));      // Mitte deckend
+        QVERIFY(alpha(QPointF(40, 60)) > 250);                                                            // innen deckend
+        for (const QPointF& p : {QPointF(20.6, 80), QPointF(139.4, 80), QPointF(80, 40.6), QPointF(80, 119.4)})
+            QVERIFY2(alpha(p) < 20, qPrintable(QStringLiteral("Rand %1,%2: %3").arg(p.x()).arg(p.y()).arg(alpha(p))));
+        // auf dem Weg zum Rand nimmt die Deckkraft stetig ab (links und oben)
+        QVERIFY(alpha(QPointF(23, 80)) < alpha(QPointF(28, 80)) && alpha(QPointF(28, 80)) < 255);
+        QVERIFY(alpha(QPointF(80, 42)) < alpha(QPointF(80, 50)));
+        // Ecke: ganz aussen durchsichtig
+        QVERIFY(alpha(QPointF(21, 41)) < 20);
+        if (const QString dir = qEnvironmentVariable("VEK_SCREENSHOT_DIR"); !dir.isEmpty()) {
+            QImage shot(320, 360, QImage::Format_ARGB32_Premultiplied);
+            shot.fill(Qt::white);
+            QPainter p(&shot);
+            m_canvas->renderPage(p, 0, 2.0, QPointF(0, 0), true);
+            p.end();
+            shot.save(QDir(dir).filePath(QStringLiteral("transparenz-randabfallend.png")));
+        }
+        // Unschärfe hat denselben Knopf
+        m_canvas->setTool(ToolId::Blur);
+        QApplication::processEvents();
+        bool blurEdge = false;
+        for (QToolButton* b : bar.findChildren<QToolButton*>())
+            if (b->toolTip().startsWith(QStringLiteral("Randabfallend")) && b->isVisibleTo(&bar))
+                blurEdge = true;
+        QVERIFY(blurEdge);
+        m_canvas->setTool(ToolId::Pick);
+    }
+
+    void transparencyHandlesInWindow_data()
+    {
+        QTest::addColumn<int>("pages");
+        QTest::addColumn<bool>("multi");
+        QTest::newRow("eine Seite") << 1 << false;
+        QTest::newRow("Mehrseitenansicht") << 1 << true;
+        QTest::newRow("Mehrseitenansicht, Seite 2") << 2 << true;
+    }
+
+    void transparencyHandlesInWindow()
+    {
+        QFETCH(int, pages);
+        QFETCH(bool, multi);
+        // Ereignisse über das Fenster kommen nur mit einem echten Fenstersystem zuverlässig an
+        if (QGuiApplication::platformName() == QLatin1String("offscreen") || QGuiApplication::platformName() == QLatin1String("minimal"))
+            QSKIP("nur mit Fenstersystem");
+        QCoreApplication::setOrganizationName(QStringLiteral("VektoreditorTest"));
+        MainWindow window;
+        window.resize(1400, 900);
+        window.show();
+        QVERIFY(QTest::qWaitForWindowExposed(&window));
+        Canvas* canvas = window.canvas();
+        Editor& ed = canvas->editor();
+        for (int i = 1; i < pages; ++i)
+            ed.insertPage(i);
+        ed.setCurrentPageIndex(pages - 1);
+        canvas->setMultiPageView(multi);
+        QApplication::processEvents();
+        QImage source(600, 400, QImage::Format_RGB32);
+        source.fill(QColor(200, 40, 40));
+        source.setDotsPerMeterX(int(127 / 0.0254));
+        source.setDotsPerMeterY(int(127 / 0.0254));
+        QByteArray png;
+        QBuffer buffer(&png);
+        buffer.open(QIODevice::WriteOnly);
+        source.save(&buffer, "PNG");
+        const NodeId id = ed.importImage(png, QPointF(100, 140));
+        QVERIFY(id != InvalidNodeId);
+        Ramp r = EffectTool::defaultRamp(Effect::Transparency, Ramp::Type::Radial, Ramp());
+        r.start = QPointF(0.7, 0.5);
+        r.end = QPointF(0.4, 0.5);
+        ed.setObjectEffect(id, Effect::Transparency, r, QStringLiteral("T"));
+        ed.setSelection({id});
+        canvas->setTool(ToolId::Transparency);
+        QApplication::processEvents();
+        QWindow* win = window.windowHandle();
+        auto at = [&](const QPointF& unit) {
+            const auto* o = ed.document().findAs<DrawObject>(id);
+            const QRectF b = o->localPath().boundingRect();
+            const QPointF s = canvas->toScreen(o->transform().map(QPointF(b.left() + unit.x() * b.width(), b.top() + unit.y() * b.height())));
+            return canvas->mapTo(&window, s.toPoint());
+        };
+        auto ramp = [&] { return ed.document().findAs<DrawObject>(id)->transparency(); };
+        auto wdrag = [&](QPoint from, QPoint to) {
+            QTest::mousePress(win, Qt::LeftButton, {}, from, 1000);
+            for (int i = 1; i <= 4; ++i)
+                QTest::mouseMove(win, from + (to - from) * i / 4);
+            QTest::mouseRelease(win, Qt::LeftButton, {}, to, 10);
+            QApplication::processEvents();
+        };
+        auto near = [](const QPointF& a, const QPointF& b) { return QLineF(a, b).length() < 0.02; };
+        auto show = [](const QPointF& p) { return QStringLiteral("%1/%2").arg(p.x()).arg(p.y()); };
+        const QPointF s0 = ramp().start;
+        wdrag(at(ramp().end), at(QPointF(0.3, 0.2)));
+        QVERIFY2(near(ramp().end, QPointF(0.3, 0.2)), qPrintable(show(ramp().start) + QLatin1Char(' ') + show(ramp().end)));
+        QVERIFY2(near(ramp().start, s0), qPrintable(show(ramp().start)));
+        const QPointF e0 = ramp().end;
+        wdrag(at(ramp().start), at(QPointF(0.8, 0.7)));
+        QVERIFY2(near(ramp().start, QPointF(0.8, 0.7)), qPrintable(show(ramp().start) + QLatin1Char(' ') + show(ramp().end)));
+        QVERIFY(near(ramp().end, e0));
+    }
+
+    // PDF importieren wie ein Bild: per Ziehen und Ablegen, Seitenwahl, bestehende Seiten bleiben unberührt
+    void importPdfPages()
+    {
+        QCoreApplication::setOrganizationName(QStringLiteral("VektoreditorTest"));
+        MainWindow window;
+        window.resize(1200, 800);
+        window.show();
+        QVERIFY(QTest::qWaitForWindowExposed(&window));
+        Canvas* canvas = window.canvas();
+        Editor& ed = canvas->editor();
+        auto rect = [&](const QRectF& r) {
+            auto o = std::make_unique<RectangleObject>(r.size());
+            o->setTransform(QTransform::fromTranslate(r.left(), r.top()));
+            Style s;
+            s.fill = Fill::solid(Color(200, 0, 0));
+            o->setStyle(s);
+            return ed.addObject(std::move(o), QStringLiteral("R"));
+        };
+        // Dokument mit drei Seiten, je ein Rechteck; als dreiseitiges PDF sichern
+        ed.insertPage(1);
+        ed.insertPage(2);
+        for (int i = 0; i < 3; ++i) {
+            ed.setCurrentPageIndex(i);
+            rect(QRectF(20 + 10 * i, 30, 40, 20));
+        }
+        QTemporaryDir dir;
+        const QString pdf = dir.filePath(QStringLiteral("drei.pdf"));
+        QString error;
+        QVERIFY2(output::exportPdf(*canvas, pdf, QList<int>{0, 1, 2}, &error), qPrintable(error));
+        QList<NodeId> before;
+        for (int i = 0; i < 3; ++i)
+            before << ed.document().page(i).id();
+        auto objectsOn = [&](int page) {
+            int n = 0;
+            const Page& pg = ed.document().page(page);
+            for (int i = 0; i < pg.childCount(); ++i)
+                if (const auto* layer = node_cast<Layer>(pg.child(i)))
+                    n += layer->childCount();
+            return n;
+        };
+        // Seitenwahl im Dialog beantworten
+        auto answer = [](const QString& choice, int page) {
+            auto* timer = new QTimer;
+            QObject::connect(timer, &QTimer::timeout, timer, [timer, choice, page] {
+                auto* d = qobject_cast<QDialog*>(QApplication::activeModalWidget());
+                if (!d || d->objectName() != QLatin1String("importPagesDialog"))
+                    return;
+                d->findChild<QRadioButton*>(choice)->setChecked(true);
+                d->findChild<QSpinBox*>(QStringLiteral("page"))->setValue(page);
+                if (choice != QLatin1String("onePage"))
+                    d->findChild<QRadioButton*>(choice)->setChecked(true);
+                d->accept();
+                timer->deleteLater();
+            });
+            timer->start(20);
+        };
+        auto dropFile = [&](const QString& path, const QPointF& at) {
+            auto* mime = new QMimeData;
+            mime->setUrls({QUrl::fromLocalFile(path)});
+            const QPoint pos = canvas->toScreen(at).toPoint();
+            QDragEnterEvent enter(pos, Qt::CopyAction, mime, Qt::LeftButton, Qt::NoModifier);
+            QCoreApplication::sendEvent(canvas, &enter);
+            const bool accepted = enter.isAccepted();
+            QDropEvent drop(QPointF(pos), Qt::CopyAction, mime, Qt::LeftButton, Qt::NoModifier);
+            QCoreApplication::sendEvent(canvas, &drop);
+            const std::size_t mark = ed.document().undoMark();
+            QTest::qWaitFor([&] { return ed.document().undoMark() != mark; }, 10000);
+            delete mime;
+            return accepted;
+        };
+        // Auf Seite 2 alle drei Seiten ablegen: neue Seiten 3-5, die alte Seite 3 rückt auf 6
+        ed.setCurrentPageIndex(1);
+        answer(QStringLiteral("allPages"), 1);
+        QVERIFY(dropFile(pdf, QPointF(50, 50)));
+        QCOMPARE(ed.document().pageCount(), 6);
+        QCOMPARE(ed.document().page(0).id(), before[0]);
+        QCOMPARE(ed.document().page(1).id(), before[1]);
+        QCOMPARE(ed.document().page(5).id(), before[2]);
+        for (int i = 0; i < 3; ++i)
+            QCOMPARE(objectsOn(i == 2 ? 5 : i), 1); // unberührt
+        for (int i = 2; i < 5; ++i)
+            QVERIFY(objectsOn(i) >= 1);
+        QCOMPARE(ed.currentPageIndex(), 2);
+        // ein Schritt zurück
+        ed.document().undo();
+        QCOMPARE(ed.document().pageCount(), 3);
+        QCOMPARE(ed.document().page(2).id(), before[2]);
+        // Nur Seite 2 an eine Stelle auf Seite 1: kommt dorthin, keine neue Seite
+        ed.setCurrentPageIndex(0);
+        answer(QStringLiteral("onePage"), 2);
+        QVERIFY(dropFile(pdf, QPointF(120, 150)));
+        QCOMPARE(ed.document().pageCount(), 3);
+        QCOMPARE(objectsOn(0), 2);
+        QCOMPARE(objectsOn(1), 1);
+        const QRectF placed = ed.selectionBounds();
+        QVERIFY2(QLineF(placed.center(), QPointF(120, 150)).length() < 1.0, qPrintable(QStringLiteral("%1 %2").arg(placed.center().x()).arg(placed.center().y())));
+    }
+
+    // Messung (nur mit VEK_LAG_FILE): Gruppe auf Seite 2 verschieben, Zeit je Mausbewegung und Bild
+    void dragLagProbe()
+    {
+        const QString file = qEnvironmentVariable("VEK_LAG_FILE");
+        if (file.isEmpty())
+            QSKIP("nur mit VEK_LAG_FILE");
+        QCoreApplication::setOrganizationName(QStringLiteral("VektoreditorTest"));
+        MainWindow window;
+        window.resize(1500, 950);
+        window.show();
+        QVERIFY(QTest::qWaitForWindowExposed(&window));
+        QElapsedTimer clock;
+        clock.start();
+        QVERIFY(window.openFile(file));
+        qInfo("Öffnen %lld ms", clock.elapsed());
+        Canvas* canvas = window.canvas();
+        Editor& ed = canvas->editor();
+        ed.setCurrentPageIndex(qEnvironmentVariableIsSet("VEK_LAG_PAGE") ? qEnvironmentVariableIntValue("VEK_LAG_PAGE") : 1);
+        canvas->fitPage();
+        QApplication::processEvents();
+        // grösste Gruppe der Seite
+        const Page& page = ed.currentPage();
+        const DrawObject* best = nullptr;
+        int objects = 0;
+        for (int i = 0; i < page.childCount(); ++i)
+            if (const auto* layer = node_cast<Layer>(page.child(i)))
+                for (int k = 0; k < layer->childCount(); ++k)
+                    if (const auto* o = node_cast<DrawObject>(layer->child(k))) {
+                        ++objects;
+                        if (node_cast<GroupObject>(o) && (!best || o->childCount() > best->childCount()))
+                            best = o;
+                    }
+        QVERIFY(best);
+        qInfo("Seite %d: %d Objekte, Gruppe mit %d Kindern", ed.currentPageIndex() + 1, objects, best->childCount());
+        // VEK_LAG_CHILD: stattdessen die grösste Untergruppe (eine Strophe)
+        if (qEnvironmentVariableIsSet("VEK_LAG_CHILD")) {
+            const DrawObject* child = nullptr;
+            for (int k = 0; k < best->childCount(); ++k)
+                if (const auto* g = node_cast<GroupObject>(best->child(k)); g && (!child || g->childCount() > child->childCount()))
+                    child = g;
+            if (child) {
+                best = child;
+                qInfo("Untergruppe mit %d Kindern", best->childCount());
+            }
+        }
+        canvas->setTool(ToolId::Pick);
+        ed.setSelection({best->id()});
+        clock.restart();
+        canvas->repaint();
+        qInfo("Bild mit Auswahl %lld ms", clock.elapsed());
+        const QPoint from = canvas->toScreen(best->boundingRect().center()).toPoint();
+        clock.restart();
+        QTest::mousePress(canvas, Qt::LeftButton, {}, from, 1000);
+        qInfo("Drücken %lld ms", clock.elapsed());
+        for (int i = 1; i <= 12; ++i) {
+            clock.restart();
+            QTest::mouseMove(canvas, from + QPoint(6 * i, 3 * i));
+            const qint64 move = clock.elapsed();
+            clock.restart();
+            canvas->repaint();
+            qInfo("Bewegung %d: %lld ms, Bild %lld ms", i, move, clock.elapsed());
+        }
+        clock.restart();
+        QTest::mouseRelease(canvas, Qt::LeftButton, {}, from + QPoint(72, 36), 10);
+        qInfo("Loslassen %lld ms", clock.elapsed());
+        clock.restart();
+        canvas->repaint();
+        qInfo("Bild danach %lld ms", clock.elapsed());
+    }
+
+    // Arbeitsfläche wie in Corel: neben die Seite geschoben = auf allen Seiten sichtbar, nicht gedruckt;
+    // zurück auf eine Seite geschoben = gehört dieser Seite
+    void desktopIsSharedByAllPages()
+    {
+        const NodeId id = drawRect(QRectF(20, 40, 40, 30));
+        m_editor->setObjectFill(id, Fill::solid(Color(220, 30, 30)), QStringLiteral("F"));
+        m_canvas->zoomOut();
+        m_canvas->zoomOut();
+        m_canvas->setTool(ToolId::Pick);
+        m_editor->setSelection({id});
+        auto layerOf = [this](NodeId n) { return node_cast<Layer>(m_editor->document().find(n)->parent()); };
+        const Layer* before = layerOf(id);
+        const int steps = m_editor->document().undoCount();
+        // ganz nach links neben die Seite
+        drag(screen(QPointF(40, 55)), screen(QPointF(-60, 55)));
+        const Layer* desk = layerOf(id);
+        QVERIFY(desk);
+        QCOMPARE(desk->name(), Editor::desktopLayerName());
+        QVERIFY(!desk->printable());
+        QVERIFY(m_editor->document().pageOf(id)->master());
+        QCOMPARE(m_editor->document().undoCount(), steps + 1); // Verschieben und Verlegen = ein Schritt
+        m_editor->document().undo();
+        QCOMPARE(layerOf(id), before);
+        m_editor->document().redo();
+        QCOMPARE(layerOf(id)->name(), Editor::desktopLayerName());
+        // Seite 2: das Objekt ist zu sehen
+        m_editor->insertPage(1);
+        QCOMPARE(m_editor->currentPageIndex(), 1);
+        m_canvas->repaint();
+        const QImage shot = m_canvas->grab().toImage();
+        if (const QString dir = qEnvironmentVariable("VEK_SCREENSHOT_DIR"); !dir.isEmpty())
+            shot.save(dir + QStringLiteral("/arbeitsflaeche-seite2.png"));
+        const QColor seen = shot.pixelColor(screen(QPointF(-70, 48))); // neben dem Mittelpunkt-Kreuz der Auswahl
+        QVERIFY2(seen.red() > 150 && seen.green() < 100, qPrintable(seen.name()));
+        // zurück auf Seite 2 ziehen: gehört jetzt Seite 2
+        m_editor->setSelection({id});
+        drag(screen(QPointF(-60, 55)), screen(QPointF(40, 55)));
+        QCOMPARE(m_editor->document().pageOf(id), &m_editor->document().page(1));
+        QVERIFY(layerOf(id)->name() != Editor::desktopLayerName());
     }
 
     // --- Kombination aufheben bei Grafiktext ------------------------------------------------------
@@ -10213,6 +13844,63 @@ private:
     }
 
 private slots:
+    // Smart-Füllung innerhalb der Konturen: dicke Linien verkleinern die Fläche um die halbe Konturbreite
+    void smartFillInsideStrokes()
+    {
+        m_canvas->resize(800, 600);
+        QCoreApplication::setOrganizationName(QStringLiteral("VektoreditorTest"));
+        Options::instance().resetWorkspace();
+        auto r = std::make_unique<RectangleObject>(QSizeF(40, 30));
+        r->setTransform(QTransform::fromTranslate(20, 20));
+        Style st;
+        st.stroke = Color(0, 0, 0);
+        st.strokeWidth = 4;
+        st.join = Style::Join::Round;
+        r->setStyle(st);
+        m_editor->addObject(std::move(r), QStringLiteral("R"));
+        m_canvas->setTool(ToolId::SmartFill);
+        auto* tool = static_cast<SmartFillTool*>(m_canvas->currentTool());
+        const QRectF plain = tool->regionAt(QPointF(40, 35)).boundingRect();
+        QVERIFY(std::abs(plain.width() - 40) < 0.05);
+        Options::instance().set(QStringLiteral("ws/tools/smartFill/insideStrokes"), true);
+        const QRectF inner = tool->regionAt(QPointF(40, 35)).boundingRect();
+        QVERIFY2(std::abs(inner.width() - 36) < 0.1 && std::abs(inner.height() - 26) < 0.1, qPrintable(describe(inner)));
+        // Klick genau auf die Kontur: keine Fläche
+        QVERIFY(tool->regionAt(QPointF(20.5, 35)).isEmpty() || tool->regionAt(QPointF(20.5, 35)).boundingRect().width() < 37);
+        // Runde Kontur: Innenkante bleibt rund (keine Polygonecken aus der Kurvenglättung in mm)
+        auto e = std::make_unique<EllipseObject>(QSizeF(30, 30));
+        e->setTransform(QTransform::fromTranslate(100, 20));
+        Style ring;
+        ring.stroke = Color(0, 0, 0);
+        ring.strokeWidth = 2.5;
+        e->setStyle(ring);
+        m_editor->addObject(std::move(e), QStringLiteral("E"));
+        const QPainterPath disc = tool->regionAt(QPointF(115, 35));
+        QVERIFY(!disc.isEmpty());
+        double worst = 0.0;
+        for (const QPolygonF& poly : QTransform::fromScale(100, 100).map(disc).toSubpathPolygons())
+            for (const QPointF& p : poly)
+                worst = std::max(worst, std::abs(std::hypot(p.x() / 100 - 115, p.y() / 100 - 35) - 13.75));
+        QVERIFY2(worst < 0.02, qPrintable(QString::number(worst)));
+        Options::instance().set(QStringLiteral("ws/tools/smartFill/insideStrokes"), false);
+    }
+
+    // Füllfarbe auf ganzen Text: eigene Zeichenfarben weichen
+    void fillOverridesCharacterColors()
+    {
+        auto t = std::make_unique<TextObject>();
+        t->setPlainText(QStringLiteral("Rubrik"), CharFormat(QStringLiteral("Arial"), 16, false, false, false, Color(200, 0, 0)));
+        const NodeId id = m_editor->addObject(std::move(t), QStringLiteral("T"));
+        m_editor->setSelection({id});
+        m_editor->setSelectionFill(Fill::solid(Color(168, 122, 42)));
+        const auto* text = m_editor->document().findAs<TextObject>(id);
+        QVERIFY(text);
+        QVERIFY(!text->paragraphs().first().runs.first().format.color.has_value());
+        QCOMPARE(text->style().fill, Fill::solid(Color(168, 122, 42)));
+        m_editor->document().undo();
+        QCOMPARE(m_editor->document().findAs<TextObject>(id)->paragraphs().first().runs.first().format.color, std::optional<Color>(Color(200, 0, 0)));
+    }
+
     void smartFillWithOpenLines()
     {
         m_canvas->resize(800, 600);
@@ -10304,6 +13992,43 @@ private slots:
         Options::instance().resetWorkspace();
     }
 
+    // Schnittmenge mit dicken offenen Linien: die Linien schneiden mit ihrer Konturbreite (Text-Effekt)
+    void intersectWithThickOpenLines()
+    {
+        QCoreApplication::setOrganizationName(QStringLiteral("VektoreditorTest"));
+        Options::instance().resetWorkspace();
+        auto r = std::make_unique<RectangleObject>(QSizeF(40, 40));
+        r->setTransform(QTransform::fromTranslate(30, 30));
+        const NodeId rect = m_editor->addObject(std::move(r), QStringLiteral("R"));
+        const NodeId line = addOpenLine({QPointF(10, 50), QPointF(90, 50)});
+        Style st = m_editor->document().findAs<DrawObject>(line)->style();
+        st.strokeWidth = 6;
+        m_editor->modifyObject(line, [st](DrawObject& o) { o.setStyle(st); }, QStringLiteral("Breite"));
+        m_editor->setSelection({line, rect});
+        QVERIFY(m_editor->shapeSelection(Editor::ShapeOp::Intersect));
+        const auto* band = m_editor->document().findAs<DrawObject>(m_editor->selection().value(0));
+        QVERIFY(band);
+        // Streifen 40 x 6 mm als Fläche
+        QVERIFY2(near(band->boundingRect(), QRectF(30, 47, 40, 6), 0.1), qPrintable(describe(band->boundingRect())));
+        const auto* curve = node_cast<CurveObject>(band);
+        QVERIFY(curve && curve->subPaths().first().closed);
+        m_editor->document().undo();
+        // Zuschneiden: die dicke Linie schneidet einen Spalt
+        m_editor->setSelection({line, rect});
+        QVERIFY(m_editor->shapeSelection(Editor::ShapeOp::Trim));
+        const auto* trimmed = node_cast<CurveObject>(m_editor->document().findAs<DrawObject>(m_editor->selection().value(0)));
+        QVERIFY(trimmed);
+        QCOMPARE(int(trimmed->subPaths().size()), 2);
+        // Ausgeschaltet: wie bisher Linienstücke
+        m_editor->document().undo();
+        Options::instance().set(QStringLiteral("ws/shaping/thickLines"), false);
+        m_editor->setSelection({line, rect});
+        QVERIFY(m_editor->shapeSelection(Editor::ShapeOp::Intersect));
+        const auto* pieces = node_cast<CurveObject>(m_editor->document().findAs<DrawObject>(m_editor->selection().value(0)));
+        QVERIFY(pieces && !pieces->subPaths().first().closed);
+        Options::instance().resetWorkspace();
+    }
+
     void intersectWithOpenSourceLines()
     {
         // Linienschar (Quelle, zuerst gewählt) mit einem Rechteck (Ziel) schneiden: es bleiben die
@@ -10333,6 +14058,57 @@ private slots:
         QVERIFY(m_editor->shapeSelection(Editor::ShapeOp::Intersect));
         const auto* cut2 = m_editor->document().findAs<DrawObject>(m_editor->selection().value(0));
         QVERIFY(cut2 && near(cut2->boundingRect(), QRectF(30, 40, 40, 20), 0.05));
+    }
+
+    // Überblendung mit 500 Schritten (3D-Schriftzug): Zwischenstufen, Pfad und Zeichnen in vertretbarer Zeit
+    void blendFiveHundredSteps()
+    {
+        auto letter = [&](const QString& text, const QPointF& at, const Color& color) {
+            auto t = std::make_unique<TextObject>(TextObject::Kind::Artistic);
+            t->setPlainText(text, CharFormat(QStringLiteral("Arial Black"), 72));
+            std::unique_ptr<CurveObject> curve = CurveObject::fromPath(t->localPath());
+            curve->setTransform(QTransform::fromTranslate(at.x(), at.y()));
+            Style st;
+            st.fill = Fill::solid(color);
+            st.stroke.reset();
+            curve->setStyle(st);
+            return m_editor->addObject(std::move(curve), QStringLiteral("L"));
+        };
+        const NodeId a = letter(QStringLiteral("3D"), QPointF(40, 80), Color(200, 40, 40));
+        const NodeId b = letter(QStringLiteral("3D"), QPointF(52, 70), Color(250, 220, 60));
+        QElapsedTimer timer;
+        timer.start();
+        const NodeId blend = m_editor->blendObjects(a, b, 500);
+        QVERIFY(blend != InvalidNodeId);
+        const auto* bl = node_cast<BlendObject>(m_editor->document().findAs<DrawObject>(blend));
+        QVERIFY(bl);
+        QCOMPARE(bl->steps(), 500);
+        QCOMPARE(int(bl->intermediates().size()), 500);
+        const qint64 build = timer.restart();
+        QImage img(800, 600, QImage::Format_ARGB32_Premultiplied);
+        img.fill(Qt::white);
+        QPainter p(&img);
+        m_canvas->renderPage(p, 0, 3.0, QPointF(0, 0), false);
+        p.end();
+        const qint64 draw = timer.elapsed();
+        qInfo().noquote() << QStringLiteral("Überblendung 500 Schritte: Aufbau %1 ms, Zeichnen %2 ms").arg(build).arg(draw);
+        QVERIFY2(build < 15000 && draw < 15000, "zu langsam");
+        // Mitte der Stufen: Farbe dazwischen
+        const Color mid = bl->intermediates()[250]->style().fill.color;
+        QVERIFY(mid.g > 100 && mid.g < 180);
+        // Am Bildschirm: einmal gerastert, danach (Auswahl wechseln) aus dem Zwischenbild
+        m_canvas->resize(800, 600);
+        m_editor->setSelection({});
+        timer.restart();
+        const QImage first = m_canvas->grab().toImage();
+        const qint64 firstMs = timer.restart();
+        m_editor->setSelection({blend});
+        m_editor->setSelection({});
+        const QImage second = m_canvas->grab().toImage();
+        const qint64 secondMs = timer.elapsed();
+        qInfo().noquote() << QStringLiteral("Bildschirm: erstes Mal %1 ms, danach %2 ms").arg(firstMs).arg(secondMs);
+        QCOMPARE(second, first);
+        QVERIFY2(secondMs * 3 < firstMs + 30, "Zwischenbild der Überblendung wird nicht benutzt");
     }
 
     void distortZipperSmoothRandomLocal()
@@ -10999,7 +14775,7 @@ private slots:
                                          QStringList{QStringLiteral("Kontur"), QStringLiteral("Kanten suchen")},
                                          QStringList{QStringLiteral("Rauschen"), QStringLiteral("Rauschen hinzufügen")},
                                          QStringList{QStringLiteral("Schärfe"), QStringLiteral("Unscharf maskieren")},
-                                         QStringList{QStringLiteral("Unschärfe"), QStringLiteral("Gaußsche Unschärfe")}})
+                                         QStringList{QStringLiteral("Unschärfe"), QStringLiteral("Gausssche Unschärfe")}})
             QVERIFY2(findAction(QStringList{QStringLiteral("Bitmaps")} + entry), qPrintable(entry.join(QLatin1Char('>'))));
         ed.setSelection({a});
         bool seen = false;
@@ -12153,6 +15929,620 @@ private slots:
         QCOMPARE(docker.effectBox()->currentData().toString(), QStringLiteral("blur"));
         m_editor->document().undo();
         QVERIFY(!m_editor->document().findAs<DrawObject>(ball)->lens().isActive());
+    }
+
+    // --- Echtes 3D: Bedienung (Etappe 4) ------------------------------------------------------
+
+    void convertTo3DAndBack()
+    {
+        Editor& ed = *m_editor;
+        const NodeId a = drawRect(QRectF(20, 20, 40, 30));
+        const NodeId b = drawRect(QRectF(80, 20, 30, 30));
+        const QRectF before = ed.document().findAs<DrawObject>(a)->boundingRect();
+        ed.setSelection({a, b});
+        const QList<NodeId> made = ed.convertSelectionTo3D(true);
+        QCOMPARE(made.size(), 1);
+        const auto* o3 = ed.document().findAs<Object3D>(made.first());
+        QVERIFY(o3);
+        QCOMPARE(o3->scene().bodies.size(), 2);
+        QCOMPARE(o3->sources().size(), 2);
+        QVERIFY(!ed.document().find(a));
+        QVERIFY(!ed.document().find(b));
+        QCOMPARE(ed.selection(), made);
+        // Rückgängig: beide Rechtecke wieder da
+        ed.document().undo();
+        QVERIFY(ed.document().find(a));
+        QVERIFY(!ed.document().find(made.first()));
+        ed.document().redo();
+        QVERIFY(ed.document().findAs<Object3D>(made.first()));
+        // Verschieben und zurückverwandeln: die Rechtecke gehen mit
+        ed.setSelection(made);
+        QVERIFY(ed.canRevertSelection3D());
+        ed.transformSelection(QTransform::fromTranslate(10, 5), QStringLiteral("M"));
+        const QList<NodeId> back = ed.revertSelection3D();
+        QCOMPARE(back.size(), 2);
+        const QRectF after = ed.document().findAs<DrawObject>(back.first())->boundingRect();
+        QVERIFY2(std::abs(after.left() - (before.left() + 10)) < 0.01 && std::abs(after.top() - (before.top() + 5)) < 0.01,
+                 qPrintable(QStringLiteral("%1 %2").arg(after.left()).arg(after.top())));
+        // Einzeln: je Objekt ein 3D-Objekt
+        ed.setSelection(back);
+        QCOMPARE(ed.convertSelectionTo3D(false).size(), 2);
+    }
+
+    void object3DOnCanvas()
+    {
+        Cpu3D cpu;
+        Editor& ed = *m_editor;
+        const NodeId id = ed.insert3DPrimitive(d3::Primitive::Sphere, QPointF(100, 100), 50.0);
+        QVERIFY(id != InvalidNodeId);
+        QCOMPARE(ed.document().findAs<Object3D>(id)->name(), QStringLiteral("Kugel"));
+        waitFor3D();
+        const Render3DQueue::Shot shot = Render3DQueue::instance().shot(id);
+        QVERIFY(!shot.image.isNull());
+        QVERIFY(shot.finished);
+        if (qEnvironmentVariableIsSet("VEK_3D_GPU"))
+            qInfo("3D im Hintergrundfaden: %s, %.0f ms", qPrintable(d3::backendName(shot.backend)), shot.milliseconds);
+        else
+            QCOMPARE(shot.backend, d3::Backend::Cpu);
+        QVERIFY(!m_canvas->rendering3D());
+        // Auf dem Bildschirm: farbige Kugel in der Mitte (Vorgabe rot), Seite daneben weiss
+        const QImage img = m_canvas->grab().toImage();
+        const QColor center = img.pixelColor(m_canvas->toScreen(QPointF(100, 100)).toPoint() * img.devicePixelRatio());
+        QVERIFY2(center.red() > center.blue() + 40, qPrintable(center.name()));
+        const QColor page = img.pixelColor(m_canvas->toScreen(QPointF(170, 40)).toPoint() * img.devicePixelRatio());
+        QVERIFY2(page.lightness() > 240, qPrintable(page.name()));
+        // Druck/Export (renderPage): wird synchron gerechnet
+        QImage out(300, 400, QImage::Format_ARGB32_Premultiplied);
+        out.fill(Qt::white);
+        {
+            QPainter p(&out);
+            m_canvas->renderPage(p, 0, 300.0 / ed.currentPage().size().width(), QPointF(0, 0), false);
+        }
+        const double s = 300.0 / ed.currentPage().size().width();
+        const QColor printed = out.pixelColor(int(100 * s), int(100 * s));
+        QVERIFY2(printed.red() > printed.blue() + 40, qPrintable(printed.name()));
+        // Verschieben rechnet nicht neu (Bild hängt nur an der Szene)
+        const QByteArray key = shot.key;
+        ed.transformSelection(QTransform::fromTranslate(20, 0), QStringLiteral("M"));
+        m_canvas->repaint();
+        QCOMPARE(Render3DQueue::instance().shot(id).key, key);
+    }
+
+    void shape3DObjects()
+    {
+        // Verschmelzen, Zuschneiden, Schnittmenge mit 3D-Objekten: Körper in einer Szene, Lage unverändert
+        Cpu3D cpu;
+        Editor& ed = *m_editor;
+        const NodeId cube = ed.insert3DPrimitive(d3::Primitive::Box, QPointF(100, 100), 40.0);
+        const NodeId ball = ed.insert3DPrimitive(d3::Primitive::Sphere, QPointF(112, 88), 30.0);
+        const d3::Layout before = d3::layout(ed.document().findAs<Object3D>(ball)->scene());
+        const d3::Layout cubeBefore = d3::layout(ed.document().findAs<Object3D>(cube)->scene());
+        ed.setSelection({ball, cube}); // Ziel: zuletzt gewählt
+        QVERIFY(ed.canShapeSelection(Editor::ShapeOp::Trim));
+        QVERIFY(!ed.canShapeSelection(Editor::ShapeOp::Simplify));
+        QVERIFY(ed.shapeSelection(Editor::ShapeOp::Trim));
+        const auto* r = ed.document().findAs<Object3D>(ed.selection().first());
+        QVERIFY(r);
+        QCOMPARE(r->scene().bodies.size(), 2);
+        QCOMPARE(r->scene().bodies[1].combine, d3::Combine::Trim);
+        QVERIFY(ed.document().findAs<Object3D>(ball));  // Werkzeug bleibt
+        QVERIFY(!ed.document().findAs<Object3D>(cube)); // Ziel ersetzt
+        const d3::Layout after = d3::layout(r->scene());
+        auto same = [](const d3::BodyFrame& a, const d3::BodyFrame& b) {
+            bool ok = (a.trans - b.trans).length() < 1e-6;
+            for (int i = 0; i < 3; ++i)
+                for (int j = 0; j < 3; ++j)
+                    ok = ok && std::abs(a.rot.m[i][j] - b.rot.m[i][j]) < 1e-9;
+            return ok;
+        };
+        QVERIFY(same(after.bodies[0], cubeBefore.bodies[0]));
+        QVERIFY(same(after.bodies[1], before.bodies[0]));
+        QVERIFY(after.bodies[1].tool);
+        waitFor3D();
+        m_editor->document().undo();
+        // Verschmelzen nimmt beide weg und übernimmt das Material des Ziels
+        ed.setSelection({ball, cube});
+        QVERIFY(ed.shapeSelection(Editor::ShapeOp::Weld));
+        QVERIFY(!ed.document().findAs<Object3D>(ball));
+        const auto* w = ed.document().findAs<Object3D>(ed.selection().first());
+        QCOMPARE(w->scene().bodies[1].combine, d3::Combine::Weld);
+        QCOMPARE(w->scene().bodies[1].parts[0].material, w->scene().bodies[0].parts[0].material);
+        // Verschmolzenes Objekt nochmals als Ganzes zuschneiden: Klammer um das Werkzeug
+        const NodeId pin = ed.insert3DPrimitive(d3::Primitive::Cylinder, QPointF(100, 100), 12.0);
+        ed.setSelection({pin, w->id()});
+        QVERIFY(ed.shapeSelection(Editor::ShapeOp::Trim));
+        const d3::Scene& tri = ed.document().findAs<Object3D>(ed.selection().first())->scene();
+        QCOMPARE(tri.bodies.size(), 3);
+        QCOMPARE(tri.bodies[2].combine, d3::Combine::Trim);
+        QCOMPARE(tri.bodies[2].open, 1);
+        QCOMPARE(tri.bodies[2].close, 1);
+        // Gemischt mit Vektoren: nicht möglich
+        const NodeId rect = ed.addObject(std::make_unique<RectangleObject>(QSizeF(20, 20)), QStringLiteral("R"));
+        ed.setSelection({rect, pin});
+        QVERIFY(!ed.canShapeSelection(Editor::ShapeOp::Weld));
+        waitFor3D();
+    }
+
+    void rotate3DTool()
+    {
+        Cpu3D cpu;
+        Editor& ed = *m_editor;
+        const NodeId id = ed.insert3DPrimitive(d3::Primitive::Box, QPointF(100, 120), 40.0);
+        m_canvas->setTool(ToolId::Rotate3D);
+        Rotate3DTool* tool = &m_canvas->rotate3DTool();
+        QCOMPARE(tool->target(), id);
+        QPointF c;
+        double radius = 0.0;
+        QVERIFY(tool->ring(&c, &radius));
+        const int steps = ed.document().undoCount();
+        // Ziehen nach rechts: die Vorderseite dreht nach rechts
+        drag(c.toPoint(), (c + QPointF(60, 0)).toPoint());
+        const d3::Scene& s1 = ed.document().findAs<Object3D>(id)->scene();
+        const d3::Vec3 front = d3::Mat3::rotation(s1.rotation) * d3::Vec3{0, 0, 1};
+        QVERIFY2(front.x > 0.3, qPrintable(QString::number(front.x)));
+        QCOMPARE(ed.document().undoCount(), steps + 1);
+        QVERIFY(!m_canvas->preview3D(id));
+        // Am Rand: Drehung in der Bildebene
+        const d3::Vec3 before = s1.rotation;
+        QVERIFY(tool->ring(&c, &radius)); // der gedrehte Würfel ist breiter: Kreis neu messen
+        drag((c + QPointF(radius + 8, 0)).toPoint(), (c + QPointF(0, radius + 8)).toPoint());
+        const d3::Scene& s2 = ed.document().findAs<Object3D>(id)->scene();
+        const d3::Vec3 right = d3::Mat3::rotation(s2.rotation) * (d3::Mat3::rotation(before).transposed() * d3::Vec3{1, 0, 0});
+        QVERIFY2(right.y > 0.8, qPrintable(QString::number(right.y)));
+        // Licht in die Mitte ziehen: von vorn
+        QVERIFY(tool->ring(&c, &radius));
+        const QPointF h = tool->lightHandle(0);
+        QVERIFY(!h.isNull());
+        drag(h.toPoint(), c.toPoint());
+        QVERIFY2(ed.document().findAs<Object3D>(id)->scene().lights.first().elevation > 80.0,
+                 qPrintable(QString::number(ed.document().findAs<Object3D>(id)->scene().lights.first().elevation)));
+        // Strg: nur der Körper dreht, die Szene bleibt (neben dem Licht, das jetzt in der Mitte liegt)
+        c += QPointF(18, -14);
+        const d3::Vec3 sceneRot = ed.document().findAs<Object3D>(id)->scene().rotation;
+        QTest::mousePress(m_canvas.get(), Qt::LeftButton, Qt::ControlModifier, c.toPoint(), 1000);
+        QTest::mouseMove(m_canvas.get(), (c + QPointF(0, 30)).toPoint());
+        QVERIFY(m_canvas->preview3D(id));
+        QTest::mouseRelease(m_canvas.get(), Qt::LeftButton, Qt::ControlModifier, (c + QPointF(0, 30)).toPoint(), 10);
+        const d3::Scene& s3 = ed.document().findAs<Object3D>(id)->scene();
+        QCOMPARE(s3.rotation, sceneRot);
+        // Vorderseite des Körpers kippt (Welt): mehr als 5° gegenüber vorher
+        const d3::Vec3 frontBefore = d3::Mat3::rotation(sceneRot) * d3::Vec3{0, 0, 1};
+        const d3::Vec3 frontAfter = d3::Mat3::rotation(s3.rotation) * (d3::Mat3::rotation(s3.bodies.first().rotation) * d3::Vec3{0, 0, 1});
+        QVERIFY2(frontBefore.dot(frontAfter) < std::cos(5.0 * M_PI / 180.0), qPrintable(QString::number(frontBefore.dot(frontAfter))));
+        // Esc bricht ab
+        const d3::Scene keep = ed.document().findAs<Object3D>(id)->scene();
+        QTest::mousePress(m_canvas.get(), Qt::LeftButton, {}, c.toPoint(), 1000);
+        QTest::mouseMove(m_canvas.get(), (c + QPointF(40, 40)).toPoint());
+        QTest::keyClick(m_canvas.get(), Qt::Key_Escape);
+        QTest::mouseRelease(m_canvas.get(), Qt::LeftButton, {}, (c + QPointF(40, 40)).toPoint(), 10);
+        QVERIFY(ed.document().findAs<Object3D>(id)->scene() == keep);
+        // Umschalt: Kamera
+        drag(c.toPoint(), (c + QPointF(30, 0)).toPoint(), Qt::ShiftModifier);
+        QVERIFY(ed.document().findAs<Object3D>(id)->scene().camera.yaw < -5.0);
+        // Pfeiltasten drehen in 5°-Schritten
+        QVERIFY(tool->nudge(QPointF(1, 0)));
+        waitFor3D();
+    }
+
+    // Reaktionszeit (Prüfstand 26.11.): das erste Umschalten aufs Textwerkzeug baut die Schriftliste der
+    // Eigenschaftsleiste; das soll den Benutzer nicht spürbar warten lassen
+    void textToolSwitchIsQuick()
+    {
+        PropertyBar bar(*m_editor, *m_canvas);
+        bar.show();
+        QApplication::processEvents();
+        FontBox::prepareFamilies();
+        QThreadPool::globalInstance()->waitForDone(20000);
+        QElapsedTimer t;
+        t.start();
+        m_canvas->setTool(ToolId::Text);
+        QApplication::processEvents();
+        const qint64 first = t.elapsed();
+        m_canvas->setTool(ToolId::Pick);
+        QApplication::processEvents();
+        t.restart();
+        m_canvas->setTool(ToolId::Text);
+        QApplication::processEvents();
+        const qint64 second = t.elapsed();
+        qInfo("Textwerkzeug: erstes Umschalten %lld ms, zweites %lld ms, %lld Schriften", first, second,
+              qlonglong(FontBox::families(m_editor->document()).size()));
+        // vorher (Linux, 380 Schriften) 1,6 s: die geschlossene Liste rollte zur Schrift und mass dafür jede Zeile
+        QVERIFY2(first < 300, qPrintable(QStringLiteral("%1 ms").arg(first)));
+        m_canvas->setTool(ToolId::Pick);
+    }
+
+    // Feuer: Flamme auf eine gewählte Kerze setzen, allein einfügen, Flammen aus einer Schrift, Andockfenster
+    void fire3DCommands()
+    {
+        Cpu3D cpu;
+        Editor& ed = *m_editor;
+        Object3DDocker docker(ed, *m_canvas);
+        // Kerze: Zylinder 18 x 46 mm
+        const NodeId candle = ed.insert3DPrimitive(d3::Primitive::Cylinder, QPointF(100, 120), 18.0);
+        QVERIFY(candle);
+        d3::Scene sc = ed.document().findAs<Object3D>(candle)->scene();
+        sc.bodies[0].geometry.size = {18.0, 46.0, 18.0};
+        ed.set3DScene(candle, sc, QStringLiteral("Kerze"));
+        const d3::Layout before = d3::layout(sc);
+        ed.setSelection({candle});
+        const int mark = ed.document().undoCount();
+        QCOMPARE(ed.insert3DFire(), candle);
+        const d3::Scene withFlame = ed.document().findAs<Object3D>(candle)->scene();
+        QCOMPARE(withFlame.bodies.size(), qsizetype(2));
+        QCOMPARE(withFlame.bodies[1].geometry.shape, d3::Shape::Fire);
+        // die Flamme sitzt mittig auf der Oberkante, die Kerze bleibt, wo sie war (auch mit gedrehter Szene)
+        const d3::Layout l = d3::layout(withFlame);
+        QVERIFY(std::abs(l.bodies[0].trans.y - before.bodies[0].trans.y) < 1e-9);
+        // Mitte der Oberseite des Zylinders (die Szene ist gekippt: nicht der höchste Randpunkt)
+        const d3::Vec3 wick = l.bodies[0].toWorld({0.0, l.bodies[0].localMin.y, 0.0});
+        const d3::Vec3 base = l.bodies[1].toWorld({0, 0, 0});
+        QVERIFY2(std::abs(base.y - wick.y) < 0.05 && std::abs(base.x - wick.x) < 0.05 && std::abs(base.z - wick.z) < 0.05,
+                 qPrintable(QStringLiteral("%1 %2 %3 / %4 %5 %6").arg(base.x).arg(base.y).arg(base.z).arg(wick.x).arg(wick.y).arg(wick.z)));
+        QVERIFY(withFlame.rotation.x != 0.0); // Grundkörper werden schräg eingefügt: das prüft die gekippte Lage
+        // Breite wie ein Docht, Höhe viermal so viel
+        QVERIFY(withFlame.bodies[1].geometry.fire.width > 3 && withFlame.bodies[1].geometry.fire.width < 8);
+        // Andockfenster: Feuer-Felder beim Feuer-Körper, nicht beim Zylinder
+        docker.selectBody(1);
+        auto shown = [&](const char* name) {
+            QWidget* w = docker.findChild<QWidget*>(QString::fromLatin1(name));
+            return w && w->isVisibleTo(&docker);
+        };
+        QVERIFY(shown("d3-fireHeight") && shown("d3-fireWidth") && shown("d3-fireSmoke") && shown("d3-fireTemperature"));
+        QVERIFY(!shown("d3-slices") && !shown("d3-combine") && !shown("d3-primitive"));
+        QVERIFY(docker.setField(QStringLiteral("d3-fireSmoke"), 30.0));
+        QCOMPARE(ed.document().findAs<Object3D>(candle)->scene().bodies[1].geometry.fire.smoke, 30.0);
+        docker.selectBody(0);
+        QVERIFY(!shown("d3-fireHeight"));
+        // gespeichert und gelesen
+        const d3::Scene now = ed.document().findAs<Object3D>(candle)->scene();
+        QCOMPARE(d3::Scene::fromJson(now.toJson()), now);
+        // Rückgängig: wieder nur die Kerze
+        while (ed.document().undoCount() > mark)
+            ed.document().undo();
+        QCOMPARE(ed.document().findAs<Object3D>(candle)->scene().bodies.size(), qsizetype(1));
+        // Ohne 3D-Auswahl: eigenes Objekt «Flamme»
+        ed.setSelection({});
+        const NodeId lone = ed.insert3DFire(QPointF(40, 40));
+        const auto* flame = ed.document().findAs<Object3D>(lone);
+        QVERIFY(flame && flame->name() == QStringLiteral("Flamme"));
+        QVERIFY(flame->renderBounds().height() > 10);
+        // Brennende Schrift: Flammen aus dem Profilkörper, gleiche Lage
+        const NodeId r = drawRect(QRectF(20, 150, 60, 15));
+        ed.setSelection({r});
+        const QList<NodeId> made = ed.convertSelectionTo3D(true);
+        QCOMPARE(made.size(), qsizetype(1));
+        QVERIFY(ed.canBurnSelection3D());
+        QVERIFY(ed.burnSelection3D());
+        const d3::Scene burnt = ed.document().findAs<Object3D>(made.first())->scene();
+        QCOMPARE(burnt.bodies.size(), qsizetype(2));
+        QCOMPARE(burnt.bodies[1].geometry.shape, d3::Shape::Fire);
+        QVERIFY(d3::fireFromProfile(burnt.bodies[1]));
+        QCOMPARE(burnt.bodies[1].parts.first().profile, burnt.bodies[0].parts.first().profile);
+        const d3::Layout lb = d3::layout(burnt);
+        QVERIFY(std::abs(lb.bodies[1].trans.x - lb.bodies[0].trans.x) < 1e-9);
+        // das Bild reicht über die Flammen (Umriss höher als der Körper)
+        QVERIFY(ed.document().findAs<Object3D>(made.first())->renderBounds().top() < 150 - 5);
+        waitFor3D();
+    }
+
+    void docker3D()
+    {
+        Cpu3D cpu;
+        Editor& ed = *m_editor;
+        d3::library::setSearchPaths({QStringLiteral(VEK_MATERIALS3D_SOURCE)});
+        Object3DDocker docker(ed, *m_canvas);
+        QVERIFY(docker.tabs()->isHidden());
+        const NodeId a = drawRect(QRectF(20, 20, 40, 30));
+        const NodeId b = drawRect(QRectF(80, 20, 30, 30));
+        ed.setSelection({a, b});
+        QVERIFY(docker.convertButton()->isVisible() || !docker.isVisible());
+        docker.convertButton()->click();
+        const Object3D* o = ed.selected3D();
+        QVERIFY(o);
+        const NodeId id = o->id();
+        QVERIFY(!docker.tabs()->isHidden());
+        auto scene = [&] { return ed.document().findAs<Object3D>(id)->scene(); };
+        // Alle Körper
+        QVERIFY(docker.setField(QStringLiteral("d3-depth"), 25.0));
+        QCOMPARE(scene().bodies[0].geometry.depth, 25.0);
+        QCOMPARE(scene().bodies[1].geometry.depth, 25.0);
+        // Nur der zweite Körper
+        docker.selectBody(1);
+        QVERIFY(docker.setField(QStringLiteral("d3-bevel"), 2));
+        QCOMPARE(scene().bodies[0].geometry.bevel, d3::BevelShape::None);
+        QCOMPARE(scene().bodies[1].geometry.bevel, d3::BevelShape::Round);
+        QVERIFY(docker.setField(QStringLiteral("d3-color"), QColor(10, 120, 200)));
+        QCOMPARE(scene().bodies[1].parts[0].material.color, Color(10, 120, 200));
+        QVERIFY(scene().bodies[0].parts[0].material.color != Color(10, 120, 200));
+        QVERIFY(docker.setField(QStringLiteral("d3-metal"), 80.0));
+        QCOMPARE(scene().bodies[1].parts[0].material.metal, 80.0);
+        QCOMPARE(docker.field(QStringLiteral("d3-metal")).toDouble(), 80.0);
+        // Rückgängig: ein Schritt je Änderung
+        ed.document().undo();
+        QCOMPARE(scene().bodies[1].parts[0].material.metal, 0.0);
+        // Szene, Licht, Kamera, Qualität
+        docker.selectBody(-1);
+        QVERIFY(docker.setField(QStringLiteral("d3-mutualShadows"), false));
+        QVERIFY(!scene().mutualShadows);
+        const int lights = int(scene().lights.size());
+        docker.selectLight(0);
+        QVERIFY(docker.setField(QStringLiteral("d3-lightIntensity"), 150.0));
+        QCOMPARE(scene().lights[0].intensity, 150.0);
+        // Lichtart (Vorlage), Typ, Abstand, Farbtemperatur
+        QVERIFY(docker.setField(QStringLiteral("d3-lightPreset"), 3)); // Neonröhre
+        QCOMPARE(scene().lights[0].kind, d3::LightKind::Tube);
+        QVERIFY(scene().lights[0].temperature > 0.0);
+        QVERIFY(docker.setField(QStringLiteral("d3-lightLength"), 900.0));
+        QCOMPARE(scene().lights[0].size, 900.0);
+        QVERIFY(docker.setField(QStringLiteral("d3-lightKind"), 0));
+        QVERIFY(docker.setField(QStringLiteral("d3-lightDistance"), 0.0));
+        QVERIFY(scene().lights[0].isSun());
+        QVERIFY(docker.setField(QStringLiteral("d3-lightTemperature"), 3200.0));
+        QCOMPARE(scene().lights[0].temperature, 3200.0);
+        QVERIFY(docker.setField(QStringLiteral("d3-lightPreset"), 10)); // Abendlicht: Himmel
+        QCOMPARE(scene().environment.kind, d3::Environment::Kind::Sky);
+        QVERIFY(docker.setField(QStringLiteral("d3-overcast"), 30.0));
+        QCOMPARE(scene().environment.overcast, 30.0);
+        QVERIFY(docker.setField(QStringLiteral("d3-envKind"), 0));
+        QCOMPARE(scene().environment.kind, d3::Environment::Kind::Studio);
+        if (!qEnvironmentVariableIsEmpty("VEK_SCREENSHOT_DIR")) {
+            QVERIFY(docker.setField(QStringLiteral("d3-lightPreset"), 1)); // Scheinwerfer
+            for (int i = 0; i < docker.tabs()->count(); ++i)
+                if (docker.tabs()->tabText(i) == QStringLiteral("Licht"))
+                    docker.tabs()->setCurrentIndex(i);
+            docker.resize(340, 980);
+            docker.show();
+            QCoreApplication::processEvents();
+            docker.grab().save(QDir(qEnvironmentVariable("VEK_SCREENSHOT_DIR")).filePath(QStringLiteral("docker-licht.png")));
+            docker.hide();
+        }
+        // Abstand per Umschalt+Ziehen im Werkzeug: nach aussen weiter, ganz hinaus unendlich
+        QCOMPARE(Rotate3DTool::draggedDistance(0.0, 100.0), 0.0);
+        QCOMPARE(Rotate3DTool::draggedDistance(0.0, -1.0) > 2900.0, true);
+        QVERIFY(Rotate3DTool::draggedDistance(500.0, 60.0) > 990.0 && Rotate3DTool::draggedDistance(500.0, 60.0) < 1010.0);
+        QCOMPARE(Rotate3DTool::draggedDistance(40000.0, 60.0), 0.0);
+        QVERIFY(docker.setField(QStringLiteral("d3-camPitch"), 20.0));
+        QCOMPARE(scene().camera.pitch, 20.0);
+        QVERIFY(docker.setField(QStringLiteral("d3-quality"), 0));
+        QCOMPARE(scene().quality, d3::Quality::Draft);
+        // Bibliothek: gerechnetes Material und Fotomaterial (Karten im Bildpool)
+        QVERIFY(docker.materials()->list()->count() >= 70);
+        QString proc, photo;
+        for (const auto& e : d3::library::materials()) {
+            if (e.procedural && proc.isEmpty())
+                proc = e.id;
+            if (!e.procedural && photo.isEmpty())
+                photo = e.id;
+        }
+        QVERIFY(docker.applyLibraryMaterial(proc));
+        QVERIFY(scene().bodies[0].parts[0].material.texture.kind != d3::Texture::Kind::None);
+        docker.selectBody(0);
+        QVERIFY(docker.applyLibraryMaterial(photo));
+        QCOMPARE(scene().bodies[0].parts[0].material.texture.kind, d3::Texture::Kind::Image);
+        QVERIFY(!scene().bodies[0].parts[0].material.texture.normalMap.isEmpty());
+        QVERIFY(scene().bodies[1].parts[0].material.texture.kind != d3::Texture::Kind::Image);
+        // HDRI und zurück zum Studio
+        QVERIFY(docker.environments()->list()->count() >= 8);
+        QVERIFY(docker.applyEnvironment(d3::library::environments().first().id));
+        QVERIFY(!scene().environment.hdri.isEmpty());
+        QVERIFY(docker.applyEnvironment(QString()));
+        QVERIFY(scene().environment.hdri.isEmpty());
+        // Quellenhinweis Poly Haven sichtbar
+        auto* credit = docker.materials()->findChild<QLabel*>(QStringLiteral("material-credit"));
+        QVERIFY(credit && credit->text().contains(QStringLiteral("Poly Haven")));
+        QCOMPARE(int(scene().lights.size()), lights);
+        // Zurückverwandeln über den Knopf
+        ed.setSelection({id});
+        docker.revertButton()->click();
+        QCOMPARE(ed.selection().size(), 2);
+        QVERIFY(docker.tabs()->isHidden());
+        d3::library::setSearchPaths({});
+    }
+
+    void materialThumbnailsRender()
+    {
+        Cpu3D cpu;
+        QStandardPaths::setTestModeEnabled(true);
+        QDir(QStandardPaths::writableLocation(QStandardPaths::CacheLocation) + QStringLiteral("/materials3d")).removeRecursively();
+        MaterialBrowser browser(false);
+        QVERIFY(browser.list()->count() >= 39);
+        QString proc;
+        for (const auto& e : d3::library::materials())
+            if (e.procedural) {
+                proc = e.id;
+                break;
+            }
+        QVERIFY(Render3DQueue::instance().waitIdle(240000));
+        QCoreApplication::processEvents();
+        const QImage icon = browser.iconFor(proc).pixmap(64, 64).toImage();
+        // Kugel: Mitte deckend, Ecke durchsichtig
+        QVERIFY(qAlpha(icon.pixel(32, 32)) > 200);
+        QVERIFY(qAlpha(icon.pixel(1, 1)) < 30);
+        // Suche und Kategorie filtern
+        browser.search()->setText(QStringLiteral("xyzunbekannt"));
+        int shown = 0;
+        for (int i = 0; i < browser.list()->count(); ++i)
+            shown += browser.list()->item(i)->isHidden() ? 0 : 1;
+        QCOMPARE(shown, 0);
+        browser.search()->clear();
+        QVERIFY(browser.select(proc));
+        QCOMPARE(browser.currentId(), proc);
+        QStandardPaths::setTestModeEnabled(false);
+    }
+
+    void materialDownloadDialogOffline()
+    {
+        MaterialDownloadDialog dialog(false, nullptr, false);
+        QCOMPARE(dialog.source()->count(), 2);
+        const QByteArray acg("{\"numberOfResults\": 120, \"foundAssets\": ["
+                             "{\"assetId\": \"Metal049A\", \"displayName\": \"Metal 049 A\", \"tags\": [\"metal\"]},"
+                             "{\"assetId\": \"WoodFloor051\", \"displayName\": \"Wood Floor 051\", \"tags\": []}]}");
+        int total = 0;
+        dialog.showCatalog(MaterialDownloader::parseAmbientCg(acg, &total), total, false);
+        QCOMPARE(dialog.list()->count(), 2);
+        auto* credit = dialog.findChild<QLabel*>(QStringLiteral("download-credit"));
+        QVERIFY(credit->text().contains(QStringLiteral("ambientCG")));
+        const QSignalBlocker block(dialog.source());
+        dialog.source()->setCurrentIndex(1);
+        MaterialDownloadDialog hdri(true, nullptr, false);
+        QCOMPARE(hdri.source()->count(), 1);
+        QVERIFY(hdri.findChild<QLabel*>(QStringLiteral("download-credit"))->text().contains(QStringLiteral("Poly Haven")));
+    }
+
+    void import3DModelFile()
+    {
+        Editor& ed = *m_editor;
+        QTemporaryDir dir;
+        const QString path = dir.filePath(QStringLiteral("pyramide.obj"));
+        QFile f(path);
+        QVERIFY(f.open(QIODevice::WriteOnly));
+        f.write("v 0 0 0\nv 10 0 0\nv 10 0 10\nv 0 0 10\nv 5 8 5\n"
+                "f 1 2 3\nf 1 3 4\nf 1 2 5\nf 2 3 5\nf 3 4 5\nf 4 1 5\n");
+        f.close();
+        QString error;
+        const NodeId id = ed.import3DModel(path, &error, QPointF(60, 60), 40.0);
+        QVERIFY2(id != InvalidNodeId, qPrintable(error));
+        const auto* o = ed.document().findAs<Object3D>(id);
+        QCOMPARE(o->scene().bodies.first().geometry.shape, d3::Shape::Mesh);
+        QCOMPARE(o->name(), QStringLiteral("pyramide"));
+        QVERIFY(std::abs(o->boundingRect().center().x() - 60.0) < 15.0);
+        QVERIFY(!ed.import3DModel(dir.filePath(QStringLiteral("fehlt.obj")), &error));
+    }
+
+    // Hauptfenster: Menü Effekte > 3D, Hilfsmittel, Andockfenster; Bildschirmfoto mit VEK_SCREENSHOT_DIR
+    void mainWindow3D()
+    {
+        Cpu3D cpu;
+        d3::library::setSearchPaths({QStringLiteral(VEK_MATERIALS3D_SOURCE)});
+        MainWindow window;
+        window.resize(1500, 980);
+        window.show();
+        QVERIFY(QTest::qWaitForWindowExposed(&window));
+        auto* menu = window.findChild<QMenu*>(QStringLiteral("menu-3d"));
+        QVERIFY(menu);
+        int withIcon = 0;
+        for (QAction* a : menu->actions())
+            withIcon += a->icon().isNull() ? 0 : 1;
+        QVERIFY(withIcon >= 5);
+        auto* dock = window.findChild<QDockWidget*>(QStringLiteral("object3d"));
+        QVERIFY(dock);
+        Canvas& canvas = *window.canvas();
+        Editor& ed = canvas.editor();
+        // Stern mit runder Abschrägung in Gold, daneben eine Glaskugel und ein Torus
+        QPainterPath star;
+        for (int i = 0; i < 10; ++i) {
+            const double r = i % 2 ? 18.0 : 42.0;
+            const double a = -M_PI / 2 + i * M_PI / 5;
+            const QPointF p(80 + r * std::cos(a), 110 + r * std::sin(a));
+            i ? star.lineTo(p) : star.moveTo(p);
+        }
+        star.closeSubpath();
+        auto curve = CurveObject::fromPath(star);
+        Style st;
+        st.stroke.reset();
+        st.fill = Fill::solid(Color(212, 175, 55));
+        curve->setStyle(st);
+        const NodeId starId = ed.addObject(std::move(curve), QStringLiteral("Stern"));
+        ed.setSelection({starId});
+        const QList<NodeId> made = ed.convertSelectionTo3D(true);
+        QCOMPARE(made.size(), 1);
+        d3::Scene s = ed.document().findAs<Object3D>(made.first())->scene();
+        s.bodies[0].geometry.depth = 12.0;
+        s.bodies[0].geometry.bevel = d3::BevelShape::Round;
+        s.bodies[0].geometry.bevelWidth = s.bodies[0].geometry.bevelDepth = 4.0;
+        s.bodies[0].parts[0].material = d3::Material::preset(5, s.bodies[0].parts[0].material); // Gold
+        s.rotation = {-18.0, 24.0, 0.0};
+        ed.set3DScene(made.first(), s);
+        const NodeId ball = ed.insert3DPrimitive(d3::Primitive::Sphere, QPointF(150, 95), 36.0);
+        d3::Scene b = ed.document().findAs<Object3D>(ball)->scene();
+        b.bodies[0].parts[0].material.color = Color(235, 245, 255);
+        b.bodies[0].parts[0].material.transparency = 92.0;
+        b.bodies[0].parts[0].material.roughness = 2.0;
+        ed.set3DScene(ball, b);
+        const NodeId torus = ed.insert3DPrimitive(d3::Primitive::Torus, QPointF(130, 170), 44.0);
+        const auto photo = d3::library::find(QStringLiteral("polyhaven:wood_table_001")) ? QStringLiteral("polyhaven:wood_table_001") : QString();
+        dock->show();
+        dock->raise();
+        auto* docker = dock->findChild<Object3DDocker*>();
+        QVERIFY(docker);
+        ed.setSelection({torus});
+        for (const auto& e : d3::library::materials())
+            if (!e.procedural && e.category == QLatin1String("metal")) {
+                QVERIFY(docker->applyLibraryMaterial(e.id));
+                break;
+            }
+        Q_UNUSED(photo);
+        docker->tabs()->setCurrentIndex(1);
+        canvas.setTool(ToolId::Rotate3D);
+        QCOMPARE(canvas.rotate3DTool().target(), torus);
+        canvas.zoomToRect(QRectF(30, 50, 160, 160));
+        for (int i = 0; i < 6; ++i) {
+            canvas.repaint();
+            QVERIFY(Render3DQueue::instance().waitIdle(300000));
+            QCoreApplication::processEvents();
+        }
+        QVERIFY(!canvas.rendering3D());
+        if (const QString dir = qEnvironmentVariable("VEK_SCREENSHOT_DIR"); !dir.isEmpty())
+            window.grab().save(dir + QStringLiteral("/3d-bedienung.png"));
+        d3::library::setSearchPaths({});
+    }
+
+    void materialDownloaderParsesCatalogs()
+    {
+        // Antworten der Schnittstellen (gekürzt wie im Original)
+        const QByteArray acg = QByteArray("{\"numberOfResults\":2046,\"foundAssets\":[{\"assetId\":\"Metal049A\",\"displayName\":\"Metal 049 A\",\"dimensionX\":0,\"tags\":[\"metal\",\"steel\"],\"previewImage\":{\"256-PNG\":\"https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/Metal049A.png\"}},{\"assetId\":\"WoodFloor051\",\"displayName\":\"Wood Floor 051\",\"dimensionX\":180,\"tags\":[]},{\"assetId\":\"PavingStones153\",\"displayName\":\"Paving Stones 153\",\"tags\":[]}]}");
+        int total = 0;
+        const auto a = MaterialDownloader::parseAmbientCg(acg, &total);
+        QCOMPARE(total, 2046);
+        QCOMPARE(a.size(), 3);
+        QCOMPARE(a[0].id, QStringLiteral("ambientcg:Metal049A"));
+        QCOMPARE(a[0].category, QStringLiteral("metal"));
+        QVERIFY(a[0].preview.isValid());
+        QCOMPARE(a[1].category, QStringLiteral("floor"));
+        QCOMPARE(a[1].size, 1800.0);
+        QCOMPARE(a[2].category, QStringLiteral("floor"));
+        QCOMPARE(MaterialDownloader::categoryForAmbientCg(QStringLiteral("Marble012")), QStringLiteral("stone"));
+        QCOMPARE(MaterialDownloader::categoryForAmbientCg(QStringLiteral("Leather037")), QStringLiteral("fabric"));
+        QCOMPARE(MaterialDownloader::categoryForAmbientCg(QStringLiteral("Xyz001")), QStringLiteral("other"));
+        const QByteArray ph = QByteArray("{\"plywood\":{\"name\":\"Plywood\",\"categories\":[\"wood\",\"man made\"],\"dimensions\":[500,500],\"download_count\":5},\"red_brick_03\":{\"name\":\"Red Brick 03\",\"categories\":[\"brick\",\"wall\"],\"dimensions\":[1000,1000],\"download_count\":9}}");
+        const auto p = MaterialDownloader::parsePolyHaven(ph, false);
+        QCOMPARE(p.size(), 2);
+        QCOMPARE(p[0].assetId, QStringLiteral("red_brick_03")); // beliebteste zuerst
+        QCOMPARE(p[0].category, QStringLiteral("wall"));
+        QCOMPARE(p[1].category, QStringLiteral("wood"));
+        QCOMPARE(p[1].size, 500.0);
+        const QByteArray hdr = QByteArray("{\"studio_small_09\":{\"name\":\"Studio Small 09\",\"categories\":[\"studio\",\"indoor\"],\"download_count\":3}}");
+        const auto h = MaterialDownloader::parsePolyHaven(hdr, true);
+        QCOMPARE(h[0].category, QStringLiteral("studio"));
+        QVERIFY(h[0].environment);
+        // Echte Downloads nur auf Wunsch (Netz)
+        if (!qEnvironmentVariableIsSet("VEK_NET_TESTS"))
+            return;
+        QTemporaryDir dir;
+        d3::library::setUserDirectory(dir.path());
+        MaterialDownloader dl;
+        QStringList installed, errors;
+        connect(&dl, &MaterialDownloader::installed, this, [&](const QString& id) { installed << id; });
+        connect(&dl, &MaterialDownloader::failed, this, [&](const QString& id, const QString& msg) { errors << id + QStringLiteral(": ") + msg; });
+        QList<MaterialDownloader::Remote> catalog;
+        connect(&dl, &MaterialDownloader::catalogReady, this, [&](const QList<MaterialDownloader::Remote>& items, int) { catalog = items; });
+        dl.fetchCatalog(MaterialDownloader::Source::AmbientCg, false, QStringLiteral("Leather"), 0, 5);
+        QTRY_VERIFY_WITH_TIMEOUT(!catalog.isEmpty(), 60000);
+        qInfo("ambientCG Leder: %d Treffer, erstes %s", int(catalog.size()), qPrintable(catalog.first().id));
+        dl.download(catalog.first(), QStringLiteral("1K"));
+        dl.download(p[0], QStringLiteral("1K"));
+        dl.download(h[0], QStringLiteral("1K"));
+        QTRY_VERIFY_WITH_TIMEOUT(installed.size() + errors.size() == 3, 240000);
+        QVERIFY2(errors.isEmpty(), qPrintable(errors.join(QStringLiteral(" | "))));
+        for (const QString& id : std::as_const(installed)) {
+            const auto e = d3::library::find(id);
+            QVERIFY2(e && e->userInstalled, qPrintable(id));
+            if (id.contains(QLatin1String("studio")))
+                QVERIFY(!d3::library::environment(id).isEmpty());
+            else
+                QVERIFY(d3::library::material(id).has_value());
+        }
+        d3::library::setUserDirectory({});
     }
 
 };

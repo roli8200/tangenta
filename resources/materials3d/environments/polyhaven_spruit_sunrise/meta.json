@@ -1,0 +1,12 @@
+{
+ "id": "polyhaven:spruit_sunrise",
+ "names": {
+  "de": "Sonnenaufgang",
+  "en": "Spruit Sunrise"
+ },
+ "category": "outdoor",
+ "source": "Poly Haven",
+ "license": "CC0",
+ "url": "https://polyhaven.com/a/spruit_sunrise",
+ "kind": "environment"
+}

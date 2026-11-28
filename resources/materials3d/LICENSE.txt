@@ -1,0 +1,3 @@
+Materials and HDRI environments in this folder come from ambientCG (https://ambientcg.com) and
+Poly Haven (https://polyhaven.com) and are released under CC0 1.0 Universal (public domain).
+Source of each item: meta.json ("source", "url").

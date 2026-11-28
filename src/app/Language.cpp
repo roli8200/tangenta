@@ -13,6 +13,19 @@ namespace {
 
 const QString kSettingsKey = QStringLiteral("ui/language");
 
+// Qts eigene deutsche Texte (Schliessen-Knopf der Andockfenster, Dateidialog …) in Schweizer Schreibweise: ss statt ß
+class SwissQtTranslator : public QTranslator
+{
+public:
+    QString translate(const char* context, const char* sourceText, const char* disambiguation = nullptr, int n = -1) const override
+    {
+        QString text = QTranslator::translate(context, sourceText, disambiguation, n);
+        text.replace(QChar(0x00DF), QStringLiteral("ss"));
+        text.replace(QChar(0x1E9E), QStringLiteral("SS"));
+        return text;
+    }
+};
+
 bool supported(const QString& code)
 {
     for (const Language& l : languages())
@@ -91,7 +104,7 @@ void installTranslations()
     }
     // Qt-eigene Texte (Abbrechen, Ja/Nein, Dateidialog): erst neben der Anwendung
     // (Windows-Fassung) bzw. im App-Paket (macOS), sonst aus der Qt-Installation (Linux)
-    static QTranslator qt;
+    static SwissQtTranslator qt;
     // Qt führt Chinesisch als zh_CN und Portugiesisch als pt_BR
     const QString qtCode = code == QLatin1String("zh") ? QStringLiteral("zh_CN") : code == QLatin1String("pt") ? QStringLiteral("pt_BR") : code;
     const QString name = QStringLiteral("qt_") + qtCode;

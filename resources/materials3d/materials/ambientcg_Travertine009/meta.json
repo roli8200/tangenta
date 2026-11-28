@@ -1,0 +1,13 @@
+{
+ "id": "ambientcg:Travertine009",
+ "names": {
+  "de": "Travertin",
+  "en": "Travertine"
+ },
+ "category": "stone",
+ "source": "ambientCG",
+ "license": "CC0",
+ "url": "https://ambientcg.com/a/Travertine009",
+ "size_mm": 1200,
+ "kind": "material"
+}

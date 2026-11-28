@@ -57,7 +57,8 @@ Runtime& runtime()
     candidates << appDir + QStringLiteral("/../Frameworks/libonnxruntime.dylib") << appDir + QStringLiteral("/libonnxruntime.dylib")
                << QStringLiteral("libonnxruntime");
 #else
-    candidates << appDir + QStringLiteral("/libonnxruntime.so") << appDir + QStringLiteral("/../lib/tangenta/libonnxruntime.so")
+    candidates << appDir + QStringLiteral("/libonnxruntime.so") << appDir + QStringLiteral("/../lib/libonnxruntime.so")
+               << appDir + QStringLiteral("/../lib/tangenta/libonnxruntime.so")
                << QStringLiteral("libonnxruntime.so.1") << QStringLiteral("onnxruntime");
 #endif
     using GetApiBase = const OrtApiBase* (*)();

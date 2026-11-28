@@ -1,0 +1,13 @@
+{
+ "id": "polyhaven:red_brick_03",
+ "names": {
+  "de": "Backsteinmauer",
+  "en": "Red Brick 03"
+ },
+ "category": "wall",
+ "source": "Poly Haven",
+ "license": "CC0",
+ "url": "https://polyhaven.com/a/red_brick_03",
+ "size_mm": 1000,
+ "kind": "material"
+}

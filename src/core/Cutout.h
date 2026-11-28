@@ -35,6 +35,9 @@ struct Settings {
     // Grössere Bereiche werden verkleinert gerechnet und geführt hochskaliert
     qint64 workPixels = 8'000'000;
     qint64 maxUnknown = 100'000; // gemessen: gleiche Qualität, 2–4 s für ein Porträt
+    // Ab so vielen unbekannten Pixeln rechnet das Lösungsverfahren auf allen Kernen (vorher 300 000: wegen
+    // maxUnknown lief es so immer auf einem Kern; ROKA 27.11.: «Ränder neu zeichnen ist ziemlich langsam»)
+    qint64 parallelFrom = 20'000;
 };
 
 struct Progress {

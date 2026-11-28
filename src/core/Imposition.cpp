@@ -169,13 +169,58 @@ int maxFit(double available, double cell, double gap)
 
 } // namespace
 
-Result arrange(const Settings& s, int pageCount, const QSizeF& page)
+double fitScale(const Settings& s, const QSizeF& page)
+{
+    if (page.isEmpty())
+        return 0.0;
+    int cols = 1, rows = 1;
+    double colGaps = 0.0, rowGaps = 0.0;
+    switch (s.layout) {
+    case Layout::Single:
+        break;
+    case Layout::NUp:
+    case Layout::StepRepeat:
+        // automatisch: mindestens ein Nutzen
+        cols = std::max(1, s.columns);
+        rows = std::max(1, s.rows);
+        colGaps = (cols - 1) * s.gap;
+        rowGaps = (rows - 1) * s.gap;
+        break;
+    case Layout::Booklet:
+        cols = 2;
+        break;
+    case Layout::Signature8:
+        cols = 2;
+        rows = 2;
+        rowGaps = s.gap;
+        break;
+    }
+    const double extra = 2 * (s.bleed + s.margin);
+    const double shortSide = std::min(s.paper.width(), s.paper.height()), longSide = std::max(s.paper.width(), s.paper.height());
+    double best = 0.0;
+    for (const QSizeF& sheet : {QSizeF(shortSide, longSide), QSizeF(longSide, shortSide)}) {
+        const double sx = (sheet.width() - extra - colGaps) / (cols * page.width());
+        const double sy = (sheet.height() - extra - rowGaps) / (rows * page.height());
+        best = std::max(best, std::min(sx, sy));
+    }
+    return std::clamp(std::floor(best * 100 + 1e-6) / 100, 0.0, 4.0);
+}
+
+Result arrange(const Settings& s, int pageCount, const QSizeF& original)
 {
     Result res;
-    if (pageCount <= 0 || page.isEmpty()) {
+    if (pageCount <= 0 || original.isEmpty()) {
         res.error = QObject::tr("Keine Seiten.");
         return res;
     }
+    // Verkleinern: Die Seiten liegen im Massstab auf dem Bogen, gerechnet wird mit dem verkleinerten Format
+    res.fitScale = fitScale(s, original);
+    res.scale = s.fit ? std::min(res.fitScale, 1.0) : std::clamp(s.scale, 0.05, 4.0);
+    if (res.scale <= 0.0) {
+        res.error = QObject::tr("Das Papier ist zu klein für Rand und Anschnitt.");
+        return res;
+    }
+    const QSizeF page = original * res.scale;
     Grid g;
     g.cell = page;
     int perSide = 1;
@@ -349,6 +394,10 @@ QString describe(const Result& r)
         return r.error;
     QString text = r.duplex ? QObject::tr("%n Bogen beidseitig", nullptr, int(r.sheets.size())) : QObject::tr("%n Bogen einseitig", nullptr, int(r.sheets.size()));
     text += QObject::tr(", Bogen %1 x %2 mm").arg(r.sheet.width(), 0, 'f', 0).arg(r.sheet.height(), 0, 'f', 0);
+    if (r.scale < 0.9999)
+        text += QObject::tr(", Seiten auf %1 % verkleinert").arg(std::lround(r.scale * 100));
+    else if (r.scale > 1.0001)
+        text += QObject::tr(", Seiten auf %1 % vergrössert").arg(std::lround(r.scale * 100));
     if (r.blankPages > 0)
         text += QObject::tr(", %n Leerseite(n) ergänzt", nullptr, r.blankPages);
     return text;

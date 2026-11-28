@@ -470,6 +470,12 @@ QJsonObject Style::toJson() const
         o[QStringLiteral("nibStretch")] = nibStretch;
     if (nibAngle != 0.0)
         o[QStringLiteral("nibAngle")] = nibAngle;
+    if (!widthProfile.isEmpty()) {
+        QJsonArray profile;
+        for (const QPointF& p : widthProfile)
+            profile << QJsonArray{p.x(), p.y()};
+        o[QStringLiteral("widthProfile")] = profile;
+    }
     return o;
 }
 
@@ -489,6 +495,11 @@ Style Style::fromJson(const QJsonObject& json)
     s.scaleWithObject = json.value(QStringLiteral("scaleWithObject")).toBool();
     s.nibStretch = std::clamp(json.value(QStringLiteral("nibStretch")).toDouble(100.0), 1.0, 100.0);
     s.nibAngle = json.value(QStringLiteral("nibAngle")).toDouble();
+    for (const QJsonValue& v : json.value(QStringLiteral("widthProfile")).toArray()) {
+        const QJsonArray p = v.toArray();
+        if (p.size() == 2)
+            s.widthProfile << QPointF(std::clamp(p[0].toDouble(), 0.0, 1.0), std::max(0.0, p[1].toDouble()));
+    }
     return s;
 }
 

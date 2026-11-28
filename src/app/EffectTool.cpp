@@ -6,6 +6,7 @@
 #include "NodePopup.h"
 #include "Options.h"
 
+#include <QFontMetricsF>
 #include <QComboBox>
 #include <QLineF>
 #include <QtMath>
@@ -51,7 +52,9 @@ EffectTool::EffectTool(Canvas& canvas, Effect effect) : Tool(canvas), m_effect(e
 void EffectTool::activate()
 {
     const QString name = m_effect == Effect::Blur ? QStringLiteral("tool-blur") : QStringLiteral("tool-transparency");
-    m_canvas.setCursor(QCursor(icon(name).pixmap(24), 3, 20));
+    // Pfeil mit Symbol: der Klickpunkt ist die Spitze (beim Symbol allein lag er unter dem Verlaufsquadrat,
+    // ein Klick auf einen Griff traf daneben und legte einen neuen Verlauf an)
+    m_canvas.setCursor(arrowCursor(name));
 }
 
 void EffectTool::deactivate()
@@ -124,6 +127,17 @@ Ramp EffectTool::defaultRamp(Effect effect, Ramp::Type type, const Ramp& current
             r.to = 100.0;
             r.pattern = PatternFill();
             r.pattern.tile = 5.0;
+        }
+        r.type = type;
+        return r;
+    case Ramp::Type::Edge:
+        // Randabfallend: innen der Anfangswert, auf den letzten 15 % zu jedem Rand hin der Endwert
+        if (current.type != Ramp::Type::Edge) {
+            r.from = 0.0;
+            r.to = blur ? (current.isActive() ? current.maximum() : 2.0) : 100.0;
+            r.start = QPointF(0.85, 0.85);
+            r.end = QPointF(1.0, 1.0);
+            r.midpoint = 0.5;
         }
         r.type = type;
         return r;
@@ -270,7 +284,8 @@ void EffectTool::mouseRelease(QMouseEvent* event, const QPointF&)
     m_drag = Drag::None;
     m_preview.reset();
     m_canvas.clearEffectPreview();
-    if (drag == Drag::Start || drag == Drag::End)
+    // Nur nach einem Klick (nicht nach dem Ziehen): sonst liegt das Fenster beim Weiterziehen im Weg
+    if ((drag == Drag::Start || drag == Drag::End) && !m_moved)
         showPopup();
 }
 
@@ -325,8 +340,15 @@ void EffectTool::paintOverlay(QPainter& p)
             p.drawRect(box);
             const QString text = blur ? QStringLiteral("%1 mm").arg(values[i], 0, 'f', 1)
                                       : QStringLiteral("%1 %").arg(std::lround(values[i]));
-            // Mit weissem Rand, damit der Wert auch auf dunklem Grund lesbar bleibt
-            const QPointF at = box.bottomRight() + QPointF(5, 10);
+            // Aussen neben den Griff (weg vom anderen Ende), sonst läuft die Schrift bei kurzer Linie in den
+            // anderen Griff; mit weissem Rand, damit der Wert auch auf dunklem Grund lesbar bleibt
+            QPointF out = i == 0 ? s - e : e - s;
+            const double len = std::hypot(out.x(), out.y());
+            out = len > 0 ? out / len : QPointF(1, 0);
+            const QFontMetricsF fm(p.font());
+            const QRectF textBox = fm.boundingRect(text);
+            const QPointF c = ends[i] + out * (kHandle + 6 + 0.5 * std::abs(out.x()) * textBox.width());
+            const QPointF at = c - QPointF(textBox.width() / 2.0, -fm.ascent() / 2.0 - (std::abs(out.y()) > 0.7 ? (out.y() > 0 ? 4.0 : -4.0) : 0.0));
             p.setPen(Qt::white);
             for (const QPointF& d : {QPointF(-1, 0), QPointF(1, 0), QPointF(0, -1), QPointF(0, 1)})
                 p.drawText(at + d, text);

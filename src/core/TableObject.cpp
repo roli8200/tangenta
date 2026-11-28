@@ -1,5 +1,10 @@
 #include "TableObject.h"
 
+#include <QFont>
+#include <QFontMetricsF>
+
+#include "TableFormula.h"
+
 #include <QJsonArray>
 #include <QObject>
 #include <QPolygonF>
@@ -35,7 +40,305 @@ TableObject::TableObject(const QSizeF& size, int rows, int columns)
 
 QSizeF TableObject::size() const
 {
-    return QSizeF(sum(m_colWidths), sum(m_rowHeights));
+    double h = 0, w = 0;
+    for (int r = 0; r < rows(); ++r)
+        h += shownHeight(r);
+    for (int c = 0; c < columns(); ++c)
+        w += shownWidth(c);
+    return QSizeF(w, h);
+}
+
+bool TableObject::rowVisible(int row) const
+{
+    if (m_viewCount <= 0 || row < m_headRows)
+        return true;
+    return row >= m_viewFirst && row < m_viewFirst + m_viewCount;
+}
+
+bool TableObject::columnVisible(int column) const
+{
+    if (m_viewColCount <= 0 || column < m_headCols)
+        return true;
+    return column >= m_viewFirstCol && column < m_viewFirstCol + m_viewColCount;
+}
+
+double TableObject::headerHeight() const
+{
+    double h = 0;
+    for (int r = 0; r < std::min(m_headRows, rows()); ++r)
+        h += m_rowHeights.value(r);
+    return m_viewCount > 0 ? h : 0.0;
+}
+
+double TableObject::headerWidth() const
+{
+    double w = 0;
+    for (int c = 0; c < std::min(m_headCols, columns()); ++c)
+        w += m_colWidths.value(c);
+    return m_viewColCount > 0 ? w : 0.0;
+}
+
+namespace {
+// Fenster first..first+count-1 hinter den festen Köpfen; alles sichtbar -> 0
+void clampView(int total, int head, int& first, int& count)
+{
+    head = std::clamp(head, 0, std::max(0, total - 1));
+    count = std::max(0, count);
+    if (count > 0)
+        count = std::min(count, total - head);
+    if (count <= 0 || (count >= total - head)) {
+        first = 0;
+        count = 0; // alles sichtbar: kein Ausschnitt
+        return;
+    }
+    first = std::clamp(first, head, std::max(head, total - count));
+}
+} // namespace
+
+TableObject::Window TableObject::window() const
+{
+    return {m_viewFirst, m_viewCount, m_headRows, m_viewFirstCol, m_viewColCount, m_headCols};
+}
+
+void TableObject::setWindow(const Window& w)
+{
+    setRowView(w.firstRow, w.rowCount, w.headRows);
+    setColumnView(w.firstCol, w.colCount, w.headCols);
+}
+
+std::unique_ptr<tablecalc::Calculator> TableObject::calculator() const
+{
+    return std::make_unique<tablecalc::Calculator>(rawFn(), rows(), columns(), cachedFn());
+}
+
+TableObject::Window TableObject::normalized(Window w, int rows, int columns)
+{
+    w.headRows = std::clamp(w.headRows, 0, std::max(0, rows - 1));
+    w.headCols = std::clamp(w.headCols, 0, std::max(0, columns - 1));
+    clampView(rows, w.headRows, w.firstRow, w.rowCount);
+    clampView(columns, w.headCols, w.firstCol, w.colCount);
+    return w;
+}
+
+void TableObject::setViewport(int first, int count, bool header)
+{
+    setRowView(first, count, header ? std::max(1, m_headRows) : 0);
+}
+
+void TableObject::setRowView(int first, int count, int headerRows)
+{
+    m_headRows = std::clamp(headerRows, 0, std::max(0, rows() - 1));
+    clampView(rows(), m_headRows, first, count);
+    m_viewFirst = first;
+    m_viewCount = count;
+    invalidate();
+}
+
+void TableObject::setColumnView(int first, int count, int headerColumns)
+{
+    m_headCols = std::clamp(headerColumns, 0, std::max(0, columns() - 1));
+    clampView(columns(), m_headCols, first, count);
+    m_viewFirstCol = first;
+    m_viewColCount = count;
+    invalidate();
+}
+
+void TableObject::setColumnWidth(int column, double width)
+{
+    if (column < 0 || column >= columns())
+        return;
+    m_colWidths[column] = std::max(1.0, width);
+    invalidate();
+}
+
+void TableObject::setRowHeight(int row, double height)
+{
+    if (row < 0 || row >= rows())
+        return;
+    m_rowHeights[row] = std::max(1.0, height);
+    invalidate();
+}
+
+void TableObject::setCellFormat(int row, int column, bool bold, int align, int valign)
+{
+    if (row < 0 || column < 0 || row >= rows() || column >= columns())
+        return;
+    const auto [r, c] = anchorOf(row, column);
+    Cell& cell = m_cells[index(r, c)];
+    cell.bold = bold;
+    cell.align = std::clamp(align, 0, 3);
+    cell.valign = std::clamp(valign, 0, 2);
+    invalidate();
+}
+
+void TableObject::setCellNumberFormat(int row, int column, const QString& format)
+{
+    if (row < 0 || column < 0 || row >= rows() || column >= columns())
+        return;
+    const auto [r, c] = anchorOf(row, column);
+    m_cells[index(r, c)].numberFormat = format;
+    invalidate();
+}
+
+bool TableObject::isNumericCell(int row, int column) const
+{
+    if (row < 0 || column < 0 || row >= rows() || column >= columns())
+        return false;
+    const QString text = m_cells[index(row, column)].text;
+    if (m_cells[index(row, column)].numberFormat == QLatin1String("x"))
+        return false;
+    if (!text.startsWith(u'='))
+        return tablecalc::looksNumeric(text);
+    return cellValue(row, column).kind == tablecalc::Value::Kind::Number;
+}
+
+void TableObject::setCellRotation(int row, int column, int degrees)
+{
+    if (row < 0 || column < 0 || row >= rows() || column >= columns())
+        return;
+    const auto [r, c] = anchorOf(row, column);
+    m_cells[index(r, c)].rotate = degrees == 90 ? 90 : 0;
+    invalidate();
+}
+
+void TableObject::setCellBorder(int row, int column, int side, int code)
+{
+    if (row < 0 || column < 0 || row >= rows() || column >= columns() || side < 0 || side > 3)
+        return;
+    const auto [r, c] = anchorOf(row, column);
+    m_cells[index(r, c)].borders[std::size_t(side)] = std::clamp(code, 0, 4);
+    invalidate();
+}
+
+std::optional<Color> TableObject::borderColor(int code)
+{
+    if (!(code & 0x10))
+        return std::nullopt;
+    const quint32 v = quint32(code);
+    return Color(std::uint8_t(v >> 24), std::uint8_t(v >> 16), std::uint8_t(v >> 8), 255);
+}
+
+int TableObject::borderCode(int style, const std::optional<Color>& color)
+{
+    // Schwarz ist die Vorgabe: ohne Farbe speichern
+    if (!color || style <= 1 || (color->r == 0 && color->g == 0 && color->b == 0))
+        return style;
+    return int((quint32(color->r) << 24) | (quint32(color->g) << 16) | (quint32(color->b) << 8) | 0x10u | quint32(style));
+}
+
+int TableObject::borderRank(int code)
+{
+    switch (borderStyle(code)) {
+    case 0: return 0;
+    case 1: return 1;
+    case 5: return 2;
+    case 2: return 3;
+    case 3: return 4;
+    case 4: return 5;
+    default: return 0;
+    }
+}
+
+double TableObject::borderWidth(int code)
+{
+    switch (borderStyle(code)) {
+    case 5:
+        return 0.25 * 25.4 / 72.0;
+    case 2:
+        return 0.75 * 25.4 / 72.0;
+    case 3:
+        return 1.5 * 25.4 / 72.0;
+    case 4:
+        return 2.5 * 25.4 / 72.0;
+    default:
+        return 0.0;
+    }
+}
+
+QHash<int, QPainterPath> TableObject::borderPaths() const
+{
+    // Einzelstrecken des Rasters; verbundene Zellen haben keine Linien im Innern, ausgeblendete Zeilen keine
+    QHash<int, QPainterPath> out;
+    QList<int> shownCols;
+    QList<double> xs{0.0};
+    for (int c = 0; c < columns(); ++c)
+        if (columnVisible(c)) {
+            shownCols << c;
+            xs << xs.last() + m_colWidths[c];
+        }
+    QList<int> shown;
+    QList<double> ys{0.0};
+    for (int r = 0; r < rows(); ++r)
+        if (rowVisible(r)) {
+            shown << r;
+            ys << ys.last() + m_rowHeights[r];
+        }
+    auto resolve = [](int a, int b) { return (a == 0 && b == 0) ? 0 : borderRank(a) >= borderRank(b) ? a : b; };
+    // verbundene Zellen: Rahmen der Zelle oben links und der eigene (Excel speichert ihn je Randzelle)
+    auto code = [this, resolve](int r, int c, int side) {
+        const auto [ar, ac] = anchorOf(r, c);
+        const int anchor = m_cells[index(ar, ac)].borders[std::size_t(side)];
+        if (ar == r && ac == c)
+            return anchor;
+        return resolve(anchor, m_cells[index(r, c)].borders[std::size_t(side)]);
+    };
+    auto add = [&out](int c, const QPointF& p1, const QPointF& p2) {
+        if (borderStyle(c) == 1)
+            return; // keine Linie
+        QPainterPath& path = out[c];
+        path.moveTo(p1);
+        path.lineTo(p2);
+    };
+    for (int i = 0; i < shown.size(); ++i) {
+        const int r = shown[i];
+        const double y0 = ys[i], y1 = ys[i + 1];
+        for (int j = 0; j < shownCols.size(); ++j) {
+            const int c = shownCols[j];
+            const double x0 = xs[j], x1 = xs[j + 1];
+            // links
+            if (j == 0)
+                add(code(r, c, 3), QPointF(x0, y0), QPointF(x0, y1));
+            else if (anchorOf(r, shownCols[j - 1]) != anchorOf(r, c))
+                add(resolve(code(r, shownCols[j - 1], 1), code(r, c, 3)), QPointF(x0, y0), QPointF(x0, y1));
+            if (j == shownCols.size() - 1)
+                add(code(r, c, 1), QPointF(x1, y0), QPointF(x1, y1));
+            // oben
+            if (i == 0)
+                add(code(r, c, 0), QPointF(x0, y0), QPointF(x1, y0));
+            else if (anchorOf(shown[i - 1], c) != anchorOf(r, c))
+                add(resolve(code(shown[i - 1], c, 2), code(r, c, 0)), QPointF(x0, y0), QPointF(x1, y0));
+            if (i == shown.size() - 1)
+                add(code(r, c, 2), QPointF(x0, y1), QPointF(x1, y1));
+        }
+    }
+    return out;
+}
+
+void TableObject::copyContentFrom(const TableObject& o)
+{
+    m_colWidths = o.m_colWidths;
+    m_rowHeights = o.m_rowHeights;
+    m_cells = o.m_cells;
+    m_format = o.m_format;
+    m_link = o.m_link;
+    m_linkSheet = o.m_linkSheet;
+    m_rules = o.m_rules;
+    m_margin = o.m_margin;
+    m_viewFirst = o.m_viewFirst;
+    m_viewCount = o.m_viewCount;
+    m_headRows = o.m_headRows;
+    m_viewFirstCol = o.m_viewFirstCol;
+    m_viewColCount = o.m_viewColCount;
+    m_headCols = o.m_headCols;
+    spansChanged();
+}
+
+bool TableObject::sameContent(const TableObject& o) const
+{
+    return m_colWidths == o.m_colWidths && m_rowHeights == o.m_rowHeights && m_cells == o.m_cells && m_link == o.m_link && m_linkSheet == o.m_linkSheet && m_rules == o.m_rules && m_margin == o.m_margin
+           && m_viewFirst == o.m_viewFirst && m_viewCount == o.m_viewCount && m_headRows == o.m_headRows && m_viewFirstCol == o.m_viewFirstCol
+           && m_viewColCount == o.m_viewColCount && m_headCols == o.m_headCols
+           && m_format.family == o.m_format.family && m_format.sizePt == o.m_format.sizePt;
 }
 
 QPainterPath TableObject::localPath() const
@@ -58,6 +361,7 @@ void TableObject::applyTransform(const QTransform& m)
     const QSizeF before = s;
     absorbScale(s);
     if (s != before && before.width() > 0 && before.height() > 0) {
+        // auch die Zeilen ausserhalb des Ausschnitts, damit sie im gleichen Verhältnis bleiben
         for (double& w : m_colWidths)
             w *= s.width() / before.width();
         for (double& h : m_rowHeights)
@@ -82,7 +386,7 @@ void TableObject::setRows(int rows)
     for (int r = 0; r < rows; ++r)
         for (int c = 0; c < cols; ++c)
             m_cells[r * cols + c].rowSpan = std::min(m_cells[r * cols + c].rowSpan, rows - r);
-    invalidate();
+    spansChanged();
 }
 
 void TableObject::setColumns(int columns)
@@ -100,7 +404,7 @@ void TableObject::setColumns(int columns)
     for (int r = 0; r < rows(); ++r)
         for (int c = 0; c < columns; ++c)
             m_cells[r * columns + c].colSpan = std::min(m_cells[r * columns + c].colSpan, columns - c);
-    invalidate();
+    spansChanged();
 }
 
 TableObject::Cell TableObject::cell(int row, int column) const
@@ -135,13 +439,13 @@ QRectF TableObject::spanRect(int row, int column, int rowSpan, int colSpan) cons
 {
     double x = 0, y = 0, w = 0, h = 0;
     for (int c = 0; c < column; ++c)
-        x += m_colWidths.value(c);
+        x += shownWidth(c);
     for (int r = 0; r < row; ++r)
-        y += m_rowHeights.value(r);
+        y += shownHeight(r);
     for (int c = column; c < column + colSpan; ++c)
-        w += m_colWidths.value(c);
+        w += shownWidth(c);
     for (int r = row; r < row + rowSpan; ++r)
-        h += m_rowHeights.value(r);
+        h += shownHeight(r);
     return QRectF(x, y, w, h);
 }
 
@@ -154,21 +458,69 @@ QRectF TableObject::cellRect(int row, int column) const
     return spanRect(ar, ac, a.rowSpan, a.colSpan);
 }
 
+void TableObject::rebuildAnchors() const
+{
+    const int n = int(m_cells.size()), cols = columns();
+    m_anchors.assign(std::size_t(n), -1);
+    for (int i = 0; i < n; ++i) {
+        const Cell& k = m_cells[i];
+        if (k.rowSpan <= 1 && k.colSpan <= 1)
+            continue;
+        const int r = i / cols, c = i % cols;
+        for (int rr = r; rr < std::min(rows(), r + k.rowSpan); ++rr)
+            for (int cc = c; cc < std::min(cols, c + k.colSpan); ++cc) {
+                const int j = rr * cols + cc;
+                if (j != i && m_anchors[std::size_t(j)] < 0)
+                    m_anchors[std::size_t(j)] = i;
+            }
+    }
+    m_anchorsDirty = false;
+}
+
 std::pair<int, int> TableObject::anchorOf(int row, int column) const
 {
     if (row < 0 || column < 0 || row >= rows() || column >= columns())
         return {-1, -1};
-    // Eine verbundene Zelle weiter oben/links, die bis hierher reicht?
-    for (int r = row; r >= 0; --r) {
-        for (int c = column; c >= 0; --c) {
-            if (r == row && c == column)
-                continue;
-            const Cell& k = m_cells[index(r, c)];
-            if ((k.rowSpan > 1 || k.colSpan > 1) && r + k.rowSpan > row && c + k.colSpan > column)
-                return {r, c};
+    // Eine verbundene Zelle weiter oben/links, die bis hierher reicht? (Verzeichnis statt Suche: grosse Tabellen)
+    if (m_anchorsDirty || m_anchors.size() != std::size_t(m_cells.size()))
+        rebuildAnchors();
+    const int a = m_anchors[std::size_t(index(row, column))];
+    return a < 0 ? std::pair{row, column} : std::pair{a / columns(), a % columns()};
+}
+
+void TableObject::forEachShownCell(const std::function<void(int, int, const QRectF&)>& fn) const
+{
+    std::vector<int> shownCols;
+    std::vector<double> xs; // linke Kante je Spalte (sichtbare fortlaufend)
+    xs.resize(std::size_t(columns()) + 1, 0.0);
+    double x = 0;
+    for (int c = 0; c < columns(); ++c) {
+        xs[std::size_t(c)] = x;
+        if (columnVisible(c)) {
+            shownCols.push_back(c);
+            x += m_colWidths[c];
         }
     }
-    return {row, column};
+    xs[std::size_t(columns())] = x;
+    std::vector<double> ys(std::size_t(rows()) + 1, 0.0);
+    double y = 0;
+    for (int r = 0; r < rows(); ++r) {
+        ys[std::size_t(r)] = y;
+        y += shownHeight(r);
+    }
+    ys[std::size_t(rows())] = y;
+    for (int r = 0; r < rows(); ++r) {
+        if (!rowVisible(r))
+            continue;
+        for (int c : shownCols) {
+            const auto [ar, ac] = anchorOf(r, c);
+            if (ar != r || ac != c)
+                continue; // überdeckt: die verbundene Zelle zeichnet die Fläche
+            const Cell& k = m_cells[index(r, c)];
+            const int r1 = std::min(rows(), r + k.rowSpan), c1 = std::min(columns(), c + k.colSpan);
+            fn(r, c, QRectF(QPointF(xs[std::size_t(c)], ys[std::size_t(r)]), QPointF(xs[std::size_t(c1)], ys[std::size_t(r1)])));
+        }
+    }
 }
 
 bool TableObject::isCovered(int row, int column) const
@@ -192,7 +544,7 @@ void TableObject::insertRow(int at)
     for (int c = cols - 1; c >= 0; --c)
         m_cells.insert(at * cols, row[c]);
     m_rowHeights.insert(at, height);
-    invalidate();
+    spansChanged();
 }
 
 void TableObject::insertColumn(int at)
@@ -212,7 +564,7 @@ void TableObject::insertColumn(int at)
             cells << (c == at ? Cell() : m_cells[r * oldCols + (c > at ? c - 1 : c)]);
     m_cells = cells;
     m_colWidths.insert(at, width);
-    invalidate();
+    spansChanged();
 }
 
 void TableObject::removeRow(int at)
@@ -234,7 +586,7 @@ void TableObject::removeRow(int at)
         }
     m_cells.remove(at * cols, cols);
     m_rowHeights.removeAt(at);
-    invalidate();
+    spansChanged();
 }
 
 void TableObject::removeColumn(int at)
@@ -260,7 +612,7 @@ void TableObject::removeColumn(int at)
                 cells << m_cells[r * oldCols + c];
     m_cells = cells;
     m_colWidths.removeAt(at);
-    invalidate();
+    spansChanged();
 }
 
 void TableObject::distributeRows(int from, int to)
@@ -294,20 +646,28 @@ void TableObject::merge(const Range& range)
     if (rg.row0 == rg.row1 && rg.col0 == rg.col1)
         return;
     QStringList texts;
-    std::optional<Color> fill = m_cells[index(rg.row0, rg.col0)].fill;
+    // wie Excel: die Zelle oben links gibt das Format vor (Schrift, Hintergrund, Ausrichtung, Zahlenformat …)
+    const Cell first = m_cells[index(rg.row0, rg.col0)];
     for (int r = rg.row0; r <= rg.row1; ++r)
         for (int c = rg.col0; c <= rg.col1; ++c) {
             Cell& k = m_cells[index(r, c)];
             if (!k.text.isEmpty())
                 texts << k.text;
+            // Rahmen bleiben: die äusseren Zellen bilden den Rand des verbundenen Bereichs
+            const std::array<int, 4> borders = k.borders;
             k = Cell();
+            k.borders = borders;
         }
     Cell& a = m_cells[index(rg.row0, rg.col0)];
+    const std::array<int, 4> ownBorders = a.borders;
+    a = first;
+    a.borders = ownBorders;
     a.text = texts.join(QLatin1Char(' '));
-    a.fill = fill;
+    if (texts.size() != 1 || texts.value(0) != first.text)
+        a.hasCached = false, a.cached.clear(); // zusammengefügter Text: kein gespeichertes Ergebnis mehr
     a.rowSpan = rg.row1 - rg.row0 + 1;
     a.colSpan = rg.col1 - rg.col0 + 1;
-    invalidate();
+    spansChanged();
 }
 
 void TableObject::unmerge(int row, int column)
@@ -318,7 +678,7 @@ void TableObject::unmerge(int row, int column)
     Cell& a = m_cells[index(ar, ac)];
     a.rowSpan = 1;
     a.colSpan = 1;
-    invalidate();
+    spansChanged();
 }
 
 void TableObject::splitIntoRows(int row, int column, int n)
@@ -356,7 +716,7 @@ void TableObject::splitIntoRows(int row, int column, int n)
     }
     for (int r = ar; r < ar + span; ++r)
         m_rowHeights[r] = total / span;
-    invalidate();
+    spansChanged();
 }
 
 void TableObject::splitIntoColumns(int row, int column, int n)
@@ -392,7 +752,7 @@ void TableObject::splitIntoColumns(int row, int column, int n)
     }
     for (int c = ac; c < ac + span; ++c)
         m_colWidths[c] = total / span;
-    invalidate();
+    spansChanged();
 }
 
 std::pair<int, int> TableObject::cellAt(const QPointF& local) const
@@ -402,7 +762,9 @@ std::pair<int, int> TableObject::cellAt(const QPointF& local) const
     int col = -1, row = -1;
     double x = 0;
     for (int c = 0; c < columns(); ++c) {
-        x += m_colWidths[c];
+        if (shownWidth(c) <= 0)
+            continue; // ausserhalb des Ausschnitts
+        x += shownWidth(c);
         if (local.x() <= x) {
             col = c;
             break;
@@ -410,7 +772,9 @@ std::pair<int, int> TableObject::cellAt(const QPointF& local) const
     }
     double y = 0;
     for (int r = 0; r < rows(); ++r) {
-        y += m_rowHeights[r];
+        if (shownHeight(r) <= 0)
+            continue; // ausserhalb des Ausschnitts
+        y += shownHeight(r);
         if (local.y() <= y) {
             row = r;
             break;
@@ -425,38 +789,372 @@ QPainterPath TableObject::gridPath() const
     QPainterPath p;
     for (int r = 0; r < rows(); ++r)
         for (int c = 0; c < columns(); ++c)
-            if (!isCovered(r, c))
+            if (!isCovered(r, c) && cellRect(r, c).height() > 0)
                 p.addRect(cellRect(r, c));
     return p;
 }
 
+void TableObject::setCellTextColor(int row, int column, std::optional<Color> color)
+{
+    if (row < 0 || column < 0 || row >= rows() || column >= columns())
+        return;
+    const auto [r, c] = anchorOf(row, column);
+    m_cells[index(r, c)].textColor = color;
+    invalidate();
+}
+
+void TableObject::setData(const QList<QStringList>& data)
+{
+    int wanted = 0;
+    for (const QStringList& row : data)
+        wanted = std::max(wanted, int(row.size()));
+    const int wantRows = std::max(1, int(data.size())), wantCols = std::max(1, wanted);
+    if (wantRows != rows() || wantCols != columns()) {
+        // in einem Schritt umbauen (grosse Tabellen: nicht Zeile für Zeile einfügen); neue Zeilen/Spalten so
+        // hoch/breit wie die letzte, verbundene Zellen an den neuen Rand gekürzt
+        const int oldRows = rows(), oldCols = columns();
+        QList<Cell> cells(qsizetype(wantRows) * wantCols);
+        for (int r = 0; r < std::min(oldRows, wantRows); ++r)
+            for (int c = 0; c < std::min(oldCols, wantCols); ++c) {
+                Cell k = m_cells[r * oldCols + c];
+                k.rowSpan = std::min(k.rowSpan, wantRows - r);
+                k.colSpan = std::min(k.colSpan, wantCols - c);
+                cells[r * wantCols + c] = k;
+            }
+        m_cells = cells;
+        const double lastW = m_colWidths.isEmpty() ? 20.0 : m_colWidths.last(), lastH = m_rowHeights.isEmpty() ? 7.0 : m_rowHeights.last();
+        m_colWidths.resize(wantCols, lastW);
+        m_rowHeights.resize(wantRows, lastH);
+        for (int c = oldCols; c < wantCols; ++c)
+            m_colWidths[c] = lastW;
+        for (int r = oldRows; r < wantRows; ++r)
+            m_rowHeights[r] = lastH;
+        spansChanged();
+    }
+    for (int r = 0; r < rows(); ++r)
+        for (int c = 0; c < columns(); ++c)
+            if (!isCovered(r, c))
+                m_cells[index(r, c)].text = data.value(r).value(c);
+    invalidate();
+}
+
+std::function<QString(int, int)> TableObject::rawFn() const
+{
+    return [this](int r, int c) { return r >= 0 && c >= 0 && r < rows() && c < columns() ? m_cells[index(r, c)].text : QString(); };
+}
+
+tablecalc::CachedFn TableObject::cachedFn() const
+{
+    return [this](int r, int c) -> std::optional<QString> {
+        if (r < 0 || c < 0 || r >= rows() || c >= columns() || !m_cells[index(r, c)].hasCached)
+            return std::nullopt;
+        return m_cells[index(r, c)].cached;
+    };
+}
+
+tablecalc::Value TableObject::cellValue(int row, int column) const
+{
+    return tablecalc::evaluate(rawFn(), rows(), columns(), row, column, cachedFn());
+}
+
+void TableObject::setRules(const QList<Rule>& rules)
+{
+    m_rules = rules;
+    invalidate();
+}
+
+TableObject::Shown TableObject::computeShown(int row, int column, const tablecalc::Value& value, tablecalc::Calculator& calc) const
+{
+    const Cell& cell = m_cells[index(row, column)];
+    Shown s;
+    s.fill = cell.fill;
+    s.color = cell.textColor;
+    s.bold = cell.bold;
+    // Farbe aus dem Zahlenformat ([BLUE]+[h]:mm;[RED]-[h]:mm)
+    if (const std::optional<QColor> c = tablecalc::formatColor(value, cell.numberFormat))
+        s.color = Color::fromQColor(*c);
+    // bedingte Formatierung: die erste zutreffende Regel je Eigenschaft
+    if (!m_rules.isEmpty()) {
+        bool fillSet = false, colorSet = false, boldSet = false;
+        for (const Rule& rule : m_rules) {
+            if (!rule.range.contains(column, row))
+                continue;
+            const QString f = tablecalc::shiftFormula(rule.formula, row - rule.range.top(), column - rule.range.left());
+            const tablecalc::Value v = calc.formula(f);
+            const bool truth = v.kind == tablecalc::Value::Kind::Number && std::abs(v.number) > 1e-12;
+            if (!truth)
+                continue;
+            if (rule.fill && !fillSet) {
+                s.fill = rule.fill;
+                fillSet = true;
+            }
+            if (rule.color && !colorSet) {
+                s.color = rule.color;
+                colorSet = true;
+            }
+            if (rule.bold && !boldSet) {
+                s.bold = true;
+                boldSet = true;
+            }
+        }
+    }
+    return s;
+}
+
+std::optional<Color> TableObject::shownFill(int row, int column) const
+{
+    if (row < 0 || column < 0 || row >= rows() || column >= columns())
+        return std::nullopt;
+    textPieces(); // baut m_shown
+    const std::size_t i = std::size_t(index(row, column));
+    return i < m_shown.size() ? m_shown[i].fill : m_cells[index(row, column)].fill;
+}
+
+void TableObject::applySheet(const sheet::Data& d, double scale)
+{
+    // Masse und Inhalt
+    int cols = 0;
+    for (const QStringList& r : d.rows)
+        cols = std::max(cols, int(r.size()));
+    const int wantRows = std::max(1, int(d.rows.size())), wantCols = std::max(1, cols);
+    // verbundene Zellen zuerst lösen, dann neu verbinden
+    for (int r = 0; r < rows(); ++r)
+        for (int c = 0; c < columns(); ++c)
+            if (!isCovered(r, c) && (cell(r, c).rowSpan > 1 || cell(r, c).colSpan > 1))
+                unmerge(r, c);
+    setData(d.rows);
+    Q_UNUSED(wantRows);
+    Q_UNUSED(wantCols);
+    if (!d.columnWidths.isEmpty())
+        for (int c = 0; c < columns(); ++c)
+            m_colWidths[c] = std::max(0.3, d.columnWidths.value(c, m_colWidths[c]) * scale);
+    if (!d.rowHeights.isEmpty())
+        for (int r = 0; r < rows(); ++r)
+            m_rowHeights[r] = std::max(0.3, d.rowHeights.value(r, m_rowHeights[r]) * scale);
+    if (!d.fontFamily.isEmpty())
+        m_format.family = d.fontFamily;
+    if (d.fontSize > 0)
+        m_format.sizePt = d.fontSize * scale;
+    // Formate je Zelle (Excel: ohne eigene Angabe keine Linien, wie beim Ausdruck ohne Gitter)
+    const bool styled = !d.styles.isEmpty();
+    for (int r = 0; r < rows(); ++r)
+        for (int c = 0; c < columns(); ++c) {
+            Cell& cell = m_cells[index(r, c)];
+            const quint64 key = sheet::Data::key(r, c);
+            cell.hasCached = d.cached.contains(key);
+            cell.cached = d.cached.value(key);
+            if (!styled)
+                continue;
+            sheet::CellStyle none;
+            none.borders = {1, 1, 1, 1};
+            const sheet::CellStyle s = d.styles.value(key, none);
+            cell.bold = s.bold;
+            cell.textColor = s.color ? std::optional<Color>(Color::fromQColor(*s.color)) : std::nullopt;
+            cell.fill = s.fill ? std::optional<Color>(Color::fromQColor(*s.fill)) : std::nullopt;
+            cell.align = s.align;
+            cell.valign = s.valign;
+            cell.rotate = s.rotate;
+            cell.borders = s.borders;
+            cell.numberFormat = s.numberFormat;
+            cell.wrap = s.wrap;
+            cell.sizePt = s.size > 0 && std::abs(s.size - d.fontSize) > 1e-6 ? s.size * scale : 0;
+        }
+    if (styled)
+        m_margin = 0.6 * scale;
+    for (const QRect& m : d.merges)
+        if (m.right() < columns() && m.bottom() < rows() && (m.width() > 1 || m.height() > 1))
+            merge({m.top(), m.left(), m.bottom(), m.right()});
+    QList<Rule> rules;
+    for (const sheet::ConditionalRule& cr : d.rules) {
+        Rule rule;
+        rule.range = cr.range;
+        rule.formula = cr.formula;
+        if (cr.style.fill)
+            rule.fill = Color::fromQColor(*cr.style.fill);
+        if (cr.style.color)
+            rule.color = Color::fromQColor(*cr.style.color);
+        rule.bold = cr.style.bold;
+        rules << rule;
+    }
+    m_rules = rules;
+    setWindow(window()); // Ausschnitt an neue Zeilen-/Spaltenzahl anpassen
+    invalidate();
+}
+
+QString TableObject::displayText(int row, int column) const
+{
+    if (row < 0 || column < 0 || row >= rows() || column >= columns())
+        return {};
+    tablecalc::Calculator calc(rawFn(), rows(), columns(), cachedFn());
+    return displayWith(calc, row, column);
+}
+
+void TableObject::setCellMargin(double mm)
+{
+    m_margin = std::max(0.0, mm);
+    invalidate();
+}
+
+QString TableObject::displayWith(tablecalc::Calculator& calc, int row, int column) const
+{
+    const QString text = m_cells[index(row, column)].text;
+    if (row == m_rawRow && column == m_rawCol)
+        return text;
+    if (!text.startsWith(u'=')) {
+        // leere Zelle: vielleicht fliesst ein SORTIEREN von oben/links hierher; Zahlen mit Zahlenformat
+        const bool formatted = !m_cells[index(row, column)].numberFormat.isEmpty() && !text.trimmed().isEmpty();
+        if (!formatted && (!text.trimmed().isEmpty() || !m_hasSpill))
+            return text;
+    }
+    const QString format = m_cells[index(row, column)].numberFormat;
+    if (format == QLatin1String("x"))
+        return text; // Text: so, wie eingegeben
+    if (format.isEmpty())
+        return calc.display(row, column);
+    return tablecalc::formatValue(calc.value(row, column), format);
+}
+
+void TableObject::setRawCell(int row, int column)
+{
+    if (row == m_rawRow && column == m_rawCol)
+        return;
+    m_rawRow = row;
+    m_rawCol = column;
+    invalidate();
+}
+
+namespace {
+// Zeilenabstand der Schrift im Verhältnis zur Schriftgrösse (Arial ~1.15, Calibri ~1.22, Cambria noch mehr): so viel
+// Platz braucht eine Zeile, sonst blendet der Mengentext sie aus
+double lineFactor(const CharFormat& f)
+{
+    static QHash<QString, double> cache;
+    const QString key = f.family + (f.bold ? QStringLiteral("|b") : QString()) + (f.italic ? QStringLiteral("|i") : QString());
+    if (const auto it = cache.constFind(key); it != cache.constEnd())
+        return *it;
+    QFont font(f.family);
+    font.setPixelSize(200);
+    font.setBold(f.bold);
+    font.setItalic(f.italic);
+    const double ratio = std::clamp(QFontMetricsF(font).lineSpacing() / 200.0 * 1.03, 1.15, 2.0);
+    cache.insert(key, ratio);
+    return ratio;
+}
+} // namespace
+
 QList<TextObject::Piece> TableObject::textPieces() const
 {
     if (!m_cache) {
+        tablecalc::Calculator calc(rawFn(), rows(), columns(), cachedFn());
+        m_hasSpill = false;
+        for (const Cell& cell : m_cells)
+            if (cell.text.startsWith(u'=') && (cell.text.contains(QLatin1String("SORT"), Qt::CaseInsensitive)))
+                m_hasSpill = true;
+        const std::size_t count = std::size_t(rows()) * std::size_t(columns());
+        m_shown.assign(count, Shown());
+        std::vector<QString> texts(count);
+        std::vector<char> numeric(count, 0);
+        for (int r = 0; r < rows(); ++r)
+            for (int c = 0; c < columns(); ++c) {
+                const Cell& cell = m_cells[index(r, c)];
+                const std::size_t i = std::size_t(index(r, c));
+                if (!rowVisible(r) || !columnVisible(c)) {
+                    m_shown[i] = Shown{cell.fill, cell.textColor, cell.bold};
+                    continue; // ausserhalb des Ausschnitts: nichts rechnen
+                }
+                texts[i] = displayWith(calc, r, c);
+                const bool formula = cell.text.startsWith(u'=');
+                const bool needsValue = formula || !m_rules.isEmpty() || cell.numberFormat.startsWith(QLatin1String("xl:"));
+                const tablecalc::Value value = needsValue ? calc.value(r, c) : tablecalc::Value();
+                numeric[i] = cell.numberFormat != QLatin1String("x")
+                             && (formula ? value.kind == tablecalc::Value::Kind::Number : tablecalc::looksNumeric(cell.text));
+                m_shown[i] = needsValue ? computeShown(r, c, value, calc) : Shown{cell.fill, cell.textColor, cell.bold};
+            }
+        if (m_layouts.size() > 4 * 4096)
+            m_layouts.clear(); // sehr viel geblättert: Speicher begrenzen
         QList<TextObject::Piece> all;
         for (int r = 0; r < rows(); ++r) {
             for (int c = 0; c < columns(); ++c) {
-                const QString text = m_cells[index(r, c)].text;
+                const QString& text = texts[std::size_t(index(r, c))];
                 if (text.isEmpty() || isCovered(r, c))
                     continue;
-                const QRectF cr = cellRect(r, c).adjusted(kCellMargin, kCellMargin, -kCellMargin, -kCellMargin);
+                // ausgeblendete Spalten/Zeilen (Excel: fast null breit) zeigen keinen Text
+                if (cellRect(r, c).width() < 1.0 || cellRect(r, c).height() < 1.0)
+                    continue;
+                // Mengentext im Zellrahmen (bricht um, Überlauf bleibt verborgen); Schriftfarbe, Fett und
+                // Ausrichtung der Zelle (automatisch: Zahlen und Zeiten rechtsbündig wie in Excel)
+                const Cell& cell = m_cells[index(r, c)];
+                const bool vertical = cell.rotate == 90;
+                CharFormat format = m_format;
+                if (cell.sizePt > 0)
+                    format.sizePt = cell.sizePt;
+                const Shown& shown = m_shown[std::size_t(index(r, c))];
+                if (shown.color)
+                    format.color = shown.color;
+                format.bold = format.bold || shown.bold;
+                const bool isNumber = numeric[std::size_t(index(r, c))] || tablecalc::looksNumeric(text);
+                const int align = cell.align != 0 ? cell.align : (isNumber ? 3 : 1);
+                // Innenabstand quer zu den Zeilen so weit verkleinern, dass eine Zeile Platz hat (Excel-Zeilen sind
+                // knapp: 12.75 pt für 10-pt-Schrift); reicht es nicht, ragt die Zeile mittig etwas über die Zelle
+                QRectF full = cellRect(r, c);
+                // nicht umbrechender Text (Excel) ragt wie dort in leere Nachbarzellen: links-, rechtsbündig
+                // oder mittig gleich weit nach beiden Seiten
+                if (!cell.wrap && !vertical && !isNumber && cell.colSpan == 1 && cell.rowSpan == 1) {
+                    auto free = [&](int cc) {
+                        return cc >= 0 && cc < columns() && !isCovered(r, cc) && m_cells[index(r, cc)].colSpan == 1
+                               && m_cells[index(r, cc)].rowSpan == 1 && texts[std::size_t(index(r, cc))].isEmpty();
+                    };
+                    double toRight = 0, toLeft = 0;
+                    if (align != 3)
+                        for (int cc = c + 1; free(cc); ++cc)
+                            toRight += shownWidth(cc);
+                    if (align != 1)
+                        for (int cc = c - 1; free(cc); --cc)
+                            toLeft += shownWidth(cc);
+                    if (align == 2)
+                        toLeft = toRight = std::min(toLeft, toRight);
+                    full.adjust(-toLeft, 0, toRight, 0);
+                }
+                const double margin = std::min(m_margin, full.width() / 4);
+                const double lineMm = format.sizePt * 25.4 / 72.0 * lineFactor(format);
+                const double stack = vertical ? full.width() : full.height();
+                const double ms = std::clamp((stack - lineMm) / 2.0, 0.0, margin);
+                const double frame = std::max(stack - 2 * ms, lineMm);
+                const double start = (vertical ? full.center().x() : full.center().y()) - frame / 2;
+                const QRectF cr = vertical ? QRectF(start, full.top() + margin, frame, full.height() - 2 * margin)
+                                           : QRectF(full.left() + margin, start, full.width() - 2 * margin, frame);
                 if (cr.width() <= 0 || cr.height() <= 0)
                     continue;
-                // Mengentext im Zellrahmen (bricht um, Überlauf bleibt verborgen)
-                TextObject cellText(TextObject::Kind::Paragraph, cr.size());
-                cellText.setPlainText(text, m_format);
-                for (TextObject::Piece piece : cellText.pieces()) {
-                    piece.path.translate(cr.topLeft());
-                    bool merged = false;
-                    for (TextObject::Piece& existing : all) {
-                        if (existing.color == piece.color) {
-                            existing.path.addPath(piece.path);
-                            merged = true;
-                            break;
-                        }
+                CellLayout& slot = m_layouts[index(r, c)];
+                if (!(slot.valid && slot.text == text && slot.format == format && slot.frame.size() == cr.size() && slot.align == align
+                      && slot.valign == cell.valign && slot.vertical == vertical && slot.margin == margin)) {
+                    TextObject cellText(TextObject::Kind::Paragraph, vertical ? cr.size().transposed() : cr.size());
+                    cellText.setPlainText(text, format);
+                    cellText.setAlignment(align == 2 ? TextParagraph::Align::Center : align == 3 ? TextParagraph::Align::Right : TextParagraph::Align::Left);
+                    QList<TextObject::Piece> pieces = cellText.pieces();
+                    double dy = 0;
+                    if (cell.valign != 0) {
+                        QRectF ink;
+                        for (const TextObject::Piece& piece : std::as_const(pieces))
+                            ink = ink.united(piece.path.boundingRect());
+                        const double used = ink.bottom() + margin * 0.3;
+                        const double room = vertical ? cr.width() : cr.height();
+                        dy = std::max(0.0, cell.valign == 1 ? (room - used) / 2 : room - used);
                     }
-                    if (!merged)
-                        all << piece;
+                    // senkrecht: um 90° gegen den Uhrzeigersinn (von unten nach oben lesen); relativ zum Rahmen
+                    const QTransform place = vertical ? QTransform(0, -1, 1, 0, 0, cr.height()) : QTransform();
+                    for (TextObject::Piece& piece : pieces) {
+                        piece.path.translate(0, dy);
+                        piece.path = place.map(piece.path);
+                    }
+                    slot = CellLayout{true, text, format, cr, align, cell.valign, vertical, margin, pieces};
+                }
+                // je Zelle eigene Stücke: ein einziger Riesenpfad wäre beim geglätteten Zeichnen sehr langsam
+                // (1500 Zellen: 1.8 s statt 0.1 s)
+                for (const TextObject::Piece& piece : std::as_const(slot.pieces)) {
+                    TextObject::Piece moved = piece;
+                    moved.path = piece.path.translated(cr.topLeft());
+                    all << moved;
                 }
             }
         }
@@ -521,6 +1219,26 @@ void TableObject::writeProperties(QJsonObject& out) const
             o[QStringLiteral("text")] = c.text;
         if (c.fill)
             o[QStringLiteral("fill")] = c.fill->toHex();
+        if (c.textColor)
+            o[QStringLiteral("color")] = c.textColor->toHex();
+        if (c.bold)
+            o[QStringLiteral("bold")] = true;
+        if (c.align != 0)
+            o[QStringLiteral("align")] = c.align;
+        if (c.valign != 0)
+            o[QStringLiteral("valign")] = c.valign;
+        if (c.rotate != 0)
+            o[QStringLiteral("rotate")] = c.rotate;
+        if (!c.numberFormat.isEmpty())
+            o[QStringLiteral("format")] = c.numberFormat;
+        if (c.hasCached)
+            o[QStringLiteral("cached")] = c.cached;
+        if (c.sizePt > 0)
+            o[QStringLiteral("size")] = c.sizePt;
+        if (!c.wrap)
+            o[QStringLiteral("wrap")] = false;
+        if (c.borders != std::array<int, 4>{0, 0, 0, 0})
+            o[QStringLiteral("borders")] = QJsonArray{c.borders[0], c.borders[1], c.borders[2], c.borders[3]};
         if (c.rowSpan > 1)
             o[QStringLiteral("rowSpan")] = c.rowSpan;
         if (c.colSpan > 1)
@@ -532,6 +1250,40 @@ void TableObject::writeProperties(QJsonObject& out) const
     out[QStringLiteral("cells")] = cells;
     out[QStringLiteral("font")] = m_format.family;
     out[QStringLiteral("size")] = m_format.sizePt;
+    if (!m_link.isEmpty())
+        out[QStringLiteral("link")] = m_link;
+    if (!m_linkSheet.isEmpty())
+        out[QStringLiteral("linkSheet")] = m_linkSheet;
+    if (m_margin != kCellMargin)
+        out[QStringLiteral("margin")] = m_margin;
+    if (!m_rules.isEmpty()) {
+        QJsonArray rules;
+        for (const Rule& r : m_rules) {
+            QJsonObject o{{QStringLiteral("range"), QJsonArray{r.range.x(), r.range.y(), r.range.width(), r.range.height()}},
+                          {QStringLiteral("formula"), r.formula}};
+            if (r.fill)
+                o[QStringLiteral("fill")] = r.fill->toHex();
+            if (r.color)
+                o[QStringLiteral("color")] = r.color->toHex();
+            if (r.bold)
+                o[QStringLiteral("bold")] = true;
+            rules << o;
+        }
+        out[QStringLiteral("rules")] = rules;
+    }
+    if (m_headRows != 1)
+        out[QStringLiteral("headRows")] = m_headRows;
+    if (m_viewColCount > 0) {
+        out[QStringLiteral("viewFirstCol")] = m_viewFirstCol;
+        out[QStringLiteral("viewColCount")] = m_viewColCount;
+    }
+    if (m_headCols > 0)
+        out[QStringLiteral("headCols")] = m_headCols;
+    if (m_viewCount > 0) {
+        out[QStringLiteral("viewFirst")] = m_viewFirst;
+        out[QStringLiteral("viewCount")] = m_viewCount;
+        out[QStringLiteral("viewHeader")] = m_headRows > 0;
+    }
 }
 
 void TableObject::readProperties(const QJsonObject& in)
@@ -540,6 +1292,7 @@ void TableObject::readProperties(const QJsonObject& in)
     m_colWidths.clear();
     m_rowHeights.clear();
     m_cells.clear();
+    spansChanged(); // verbundene Zellen und Text neu bestimmen
     for (const QJsonValue& v : in.value(QStringLiteral("columns")).toArray())
         m_colWidths << v.toDouble();
     for (const QJsonValue& v : in.value(QStringLiteral("rows")).toArray())
@@ -555,10 +1308,49 @@ void TableObject::readProperties(const QJsonObject& in)
         m_cells[i].text = o.value(QStringLiteral("text")).toString();
         if (o.contains(QStringLiteral("fill")))
             m_cells[i].fill = Color::fromHex(o.value(QStringLiteral("fill")).toString());
+        if (o.contains(QStringLiteral("color")))
+            m_cells[i].textColor = Color::fromHex(o.value(QStringLiteral("color")).toString());
+        m_cells[i].bold = o.value(QStringLiteral("bold")).toBool();
+        m_cells[i].align = std::clamp(o.value(QStringLiteral("align")).toInt(), 0, 3);
+        m_cells[i].valign = std::clamp(o.value(QStringLiteral("valign")).toInt(), 0, 2);
+        m_cells[i].rotate = o.value(QStringLiteral("rotate")).toInt() == 90 ? 90 : 0;
+        m_cells[i].numberFormat = o.value(QStringLiteral("format")).toString();
+        m_cells[i].hasCached = o.contains(QStringLiteral("cached"));
+        m_cells[i].cached = o.value(QStringLiteral("cached")).toString();
+        m_cells[i].sizePt = o.value(QStringLiteral("size")).toDouble();
+        m_cells[i].wrap = o.value(QStringLiteral("wrap")).toBool(true);
+        const QJsonArray borders = o.value(QStringLiteral("borders")).toArray();
+        for (int k = 0; k < 4 && k < borders.size(); ++k)
+            m_cells[i].borders[std::size_t(k)] = std::clamp(borders[k].toInt(), 0, 4);
         m_cells[i].rowSpan = std::max(1, o.value(QStringLiteral("rowSpan")).toInt(1));
         m_cells[i].colSpan = std::max(1, o.value(QStringLiteral("colSpan")).toInt(1));
     }
     m_format = CharFormat(in.value(QStringLiteral("font")).toString(QStringLiteral("Arial")), in.value(QStringLiteral("size")).toDouble(10.0));
+    m_link = in.value(QStringLiteral("link")).toString();
+    m_linkSheet = in.value(QStringLiteral("linkSheet")).toString();
+    m_margin = in.value(QStringLiteral("margin")).toDouble(kCellMargin);
+    m_rules.clear();
+    for (const QJsonValue& v : in.value(QStringLiteral("rules")).toArray()) {
+        const QJsonObject o = v.toObject();
+        const QJsonArray range = o.value(QStringLiteral("range")).toArray();
+        Rule r;
+        r.range = QRect(range.at(0).toInt(), range.at(1).toInt(), range.at(2).toInt(), range.at(3).toInt());
+        r.formula = o.value(QStringLiteral("formula")).toString();
+        if (o.contains(QStringLiteral("fill")))
+            r.fill = Color::fromHex(o.value(QStringLiteral("fill")).toString());
+        if (o.contains(QStringLiteral("color")))
+            r.color = Color::fromHex(o.value(QStringLiteral("color")).toString());
+        r.bold = o.value(QStringLiteral("bold")).toBool();
+        m_rules << r;
+    }
+    m_viewFirst = in.value(QStringLiteral("viewFirst")).toInt();
+    m_viewCount = in.value(QStringLiteral("viewCount")).toInt();
+    // ältere Dateien: nur «viewHeader» (erste Zeile steht oder nicht)
+    m_headRows = in.contains(QStringLiteral("headRows")) ? in.value(QStringLiteral("headRows")).toInt()
+                                                         : (in.value(QStringLiteral("viewHeader")).toBool(true) ? 1 : 0);
+    m_viewFirstCol = in.value(QStringLiteral("viewFirstCol")).toInt();
+    m_viewColCount = in.value(QStringLiteral("viewColCount")).toInt();
+    m_headCols = in.value(QStringLiteral("headCols")).toInt();
     invalidate();
 }
 

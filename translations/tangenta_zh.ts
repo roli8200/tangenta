@@ -710,6 +710,10 @@
         <translation>没有页面。</translation>
     </message>
     <message>
+        <source>Das Papier ist zu klein für Rand und Anschnitt.</source>
+        <translation>纸张太小，放不下边距和出血。</translation>
+    </message>
+    <message>
         <source>Die Seiten füllen das Papier ganz aus: Ränder, Anschnitt und Marken haben keinen Platz, und der Drucker druckt die äussersten Millimeter evtl. nicht.</source>
         <translation>页面完全占满纸张：没有留给页边距、出血和标记的空间，而且打印机可能无法打印最外侧的几毫米。</translation>
     </message>
@@ -752,6 +756,14 @@
     <message>
         <source>, Bogen %1 x %2 mm</source>
         <translation>，印张 %1 x %2 mm</translation>
+    </message>
+    <message>
+        <source>, Seiten auf %1 % verkleinert</source>
+        <translation>，页面缩小到 %1 %</translation>
+    </message>
+    <message>
+        <source>, Seiten auf %1 % vergrössert</source>
+        <translation>，页面放大到 %1 %</translation>
     </message>
     <message numerus="yes">
         <source>, %n Leerseite(n) ergänzt</source>
@@ -1084,8 +1096,200 @@
         <translation>编辑表格</translation>
     </message>
     <message>
+        <source>&amp;Fett</source>
+        <translation>加粗(&amp;B)</translation>
+    </message>
+    <message>
+        <source>&amp;Ausrichten</source>
+        <translation>对齐(&amp;A)</translation>
+    </message>
+    <message>
+        <source>Automatisch (Zahlen rechts)</source>
+        <translation>自动（数字右对齐）</translation>
+    </message>
+    <message>
+        <source>&amp;Links</source>
+        <translation>左对齐(&amp;L)</translation>
+    </message>
+    <message>
+        <source>&amp;Zentriert</source>
+        <translation>居中(&amp;C)</translation>
+    </message>
+    <message>
+        <source>&amp;Rechts</source>
+        <translation>右对齐(&amp;R)</translation>
+    </message>
+    <message>
+        <source>&amp;Oben</source>
+        <translation>顶端(&amp;T)</translation>
+    </message>
+    <message>
+        <source>&amp;Mitte</source>
+        <translation>中间(&amp;M)</translation>
+    </message>
+    <message>
+        <source>&amp;Unten</source>
+        <translation>底端(&amp;B)</translation>
+    </message>
+    <message>
+        <source>&amp;Zahlenformat</source>
+        <translation>数字格式(&amp;N)</translation>
+    </message>
+    <message>
+        <source>Zahl (1234)</source>
+        <translation>数字 (1234)</translation>
+    </message>
+    <message>
+        <source>Zahl (1234.50)</source>
+        <translation>数字 (1234.50)</translation>
+    </message>
+    <message>
+        <source>Zahl mit Tausendertrennzeichen (1’234.50)</source>
+        <translation>带千位分隔符的数字 (1’234.50)</translation>
+    </message>
+    <message>
+        <source>Prozent (15 %)</source>
+        <translation>百分比 (15 %)</translation>
+    </message>
+    <message>
+        <source>Prozent (15.5 %)</source>
+        <translation>百分比 (15.5 %)</translation>
+    </message>
+    <message>
+        <source>Währung CHF (CHF 1’234.50)</source>
+        <translation>货币 CHF (CHF 1’234.50)</translation>
+    </message>
+    <message>
+        <source>Währung Euro (1’234.50 €)</source>
+        <translation>货币 欧元 (1’234.50 €)</translation>
+    </message>
+    <message>
+        <source>Währung Dollar ($1’234.50)</source>
+        <translation>货币 美元 ($1’234.50)</translation>
+    </message>
+    <message>
+        <source>Uhrzeit (8:45)</source>
+        <translation>时间 (8:45)</translation>
+    </message>
+    <message>
+        <source>Uhrzeit mit Sekunden (8:45:30)</source>
+        <translation>带秒的时间 (8:45:30)</translation>
+    </message>
+    <message>
+        <source>Datum (28.11.2026)</source>
+        <translation>日期 (28.11.2026)</translation>
+    </message>
+    <message>
+        <source>Datum kurz (28.11.26)</source>
+        <translation>短日期 (28.11.26)</translation>
+    </message>
+    <message>
+        <source>Datum lang (28. November 2026)</source>
+        <translation>长日期 (2026年11月28日)</translation>
+    </message>
+    <message>
+        <source>Datum mit Wochentag (Samstag, 28.11.2026)</source>
+        <translation>带星期的日期 (星期六, 28.11.2026)</translation>
+    </message>
+    <message>
+        <source>Text &amp;senkrecht</source>
+        <translation>竖排文字(&amp;V)</translation>
+    </message>
+    <message>
+        <source>&amp;Rahmen</source>
+        <translation>边框(&amp;B)</translation>
+    </message>
+    <message>
+        <source>Aussen &amp;dünn</source>
+        <translation>外框细线(&amp;T)</translation>
+    </message>
+    <message>
+        <source>Aussen &amp;mittel</source>
+        <translation>外框中线(&amp;M)</translation>
+    </message>
+    <message>
+        <source>Aussen &amp;kräftig</source>
+        <translation>外框粗线(&amp;H)</translation>
+    </message>
+    <message>
+        <source>&amp;Alle Linien dünn</source>
+        <translation>所有线细线(&amp;A)</translation>
+    </message>
+    <message>
+        <source>Alle Linien m&amp;ittel</source>
+        <translation>所有线中线(&amp;E)</translation>
+    </message>
+    <message>
+        <source>&amp;Oben kräftig</source>
+        <translation>上框粗线(&amp;T)</translation>
+    </message>
+    <message>
+        <source>&amp;Unten kräftig</source>
+        <translation>下框粗线(&amp;B)</translation>
+    </message>
+    <message>
+        <source>&amp;Links kräftig</source>
+        <translation>左框粗线(&amp;L)</translation>
+    </message>
+    <message>
+        <source>&amp;Rechts kräftig</source>
+        <translation>右框粗线(&amp;R)</translation>
+    </message>
+    <message>
+        <source>&amp;Keine Linien</source>
+        <translation>无线条(&amp;N)</translation>
+    </message>
+    <message>
+        <source>&amp;Gitter wie die Tabelle</source>
+        <translation>与表格相同的网格(&amp;G)</translation>
+    </message>
+    <message>
+        <source>&amp;Hintergrundfarbe …</source>
+        <translation>背景色(&amp;B)…</translation>
+    </message>
+    <message>
+        <source>Hintergrundfarbe</source>
+        <translation>背景色</translation>
+    </message>
+    <message>
+        <source>&amp;Schriftfarbe …</source>
+        <translation>文字颜色(&amp;T)…</translation>
+    </message>
+    <message>
+        <source>Schriftfarbe</source>
+        <translation>文字颜色</translation>
+    </message>
+    <message>
+        <source>Farben &amp;entfernen</source>
+        <translation>移除颜色(&amp;R)</translation>
+    </message>
+    <message>
+        <source>Ausschnitt &amp;festlegen …</source>
+        <translation>设置显示范围(&amp;S)…</translation>
+    </message>
+    <message>
+        <source>Nur &amp;markierten Bereich zeigen</source>
+        <translation>仅显示所选区域(&amp;S)</translation>
+    </message>
+    <message>
+        <source>Alle Zeilen und Spalten zeigen</source>
+        <translation>显示所有行和列</translation>
+    </message>
+    <message>
+        <source>Kopfzeile beim Blättern stehen lassen</source>
+        <translation>滚动时保留标题行</translation>
+    </message>
+    <message>
+        <source>Spalten %1–%2 von %3</source>
+        <translation>第 %1–%2 列，共 %3 列</translation>
+    </message>
+    <message>
         <source>Tabelle erstellen</source>
         <translation>创建表格</translation>
+    </message>
+    <message>
+        <source>Zeilen %1–%2 von %3</source>
+        <translation>第 %1–%2 行，共 %3 行</translation>
     </message>
     <message>
         <source>Maschenfüllung</source>
@@ -1296,12 +1500,24 @@
         <translation>复制轮廓到此处(&amp;O)</translation>
     </message>
     <message>
+        <source>&amp;Texteigenschaften hierher kopieren</source>
+        <translation>复制文本属性到此处(&amp;T)</translation>
+    </message>
+    <message>
         <source>&amp;Alle Eigenschaften hierher kopieren</source>
         <translation>复制所有属性到此处(&amp;A)</translation>
     </message>
     <message>
         <source>&amp;SuperClip innen</source>
         <translation>SuperClip 内部(&amp;S)</translation>
+    </message>
+    <message>
+        <source>Ausschnitt festlegen</source>
+        <translation>设置显示范围</translation>
+    </message>
+    <message>
+        <source>Übernehmen</source>
+        <translation>应用</translation>
     </message>
     <message>
         <source>Abbrechen</source>
@@ -1318,6 +1534,14 @@
     <message>
         <source>Duplizieren</source>
         <translation>再制</translation>
+    </message>
+    <message>
+        <source>Inhalt ersetzen</source>
+        <translation>替换内容</translation>
+    </message>
+    <message>
+        <source>In Rahmen platzieren</source>
+        <translation>置于框内</translation>
     </message>
     <message>
         <source>Hilfslinie verschieben</source>
@@ -1426,6 +1650,238 @@
     <message>
         <source>Kurve</source>
         <translation>曲线</translation>
+    </message>
+    <message>
+        <source>Strichcode</source>
+        <translation>条形码</translation>
+    </message>
+    <message>
+        <source>Überblendung</source>
+        <translation>调和</translation>
+    </message>
+    <message>
+        <source>Klon</source>
+        <translation>克隆</translation>
+    </message>
+    <message>
+        <source>Verbindungslinie</source>
+        <translation>连接线</translation>
+    </message>
+    <message>
+        <source>Bild</source>
+        <translation>图像</translation>
+    </message>
+    <message>
+        <source>Keine</source>
+        <translation>无</translation>
+    </message>
+    <message>
+        <source>Karo</source>
+        <translation>格子</translation>
+    </message>
+    <message>
+        <source>Streifen</source>
+        <translation>条纹</translation>
+    </message>
+    <message>
+        <source>Rauschen</source>
+        <translation>杂色</translation>
+    </message>
+    <message>
+        <source>Gebürstet</source>
+        <translation>拉丝</translation>
+    </message>
+    <message>
+        <source>Beton</source>
+        <translation>混凝土</translation>
+    </message>
+    <message>
+        <source>Fliesen</source>
+        <translation>瓷砖</translation>
+    </message>
+    <message>
+        <source>Sechsecke</source>
+        <translation>六边形</translation>
+    </message>
+    <message>
+        <source>Terrazzo</source>
+        <translation>水磨石</translation>
+    </message>
+    <message>
+        <source>Kork</source>
+        <translation>软木</translation>
+    </message>
+    <message>
+        <source>Leder</source>
+        <translation>皮革</translation>
+    </message>
+    <message>
+        <source>Gewebe</source>
+        <translation>织物</translation>
+    </message>
+    <message>
+        <source>Carbon</source>
+        <translation>碳纤维</translation>
+    </message>
+    <message>
+        <source>Hammerschlag</source>
+        <translation>锤纹</translation>
+    </message>
+    <message>
+        <source>Rost</source>
+        <translation>铁锈</translation>
+    </message>
+    <message>
+        <source>Metallic-Flitter</source>
+        <translation>金属闪片</translation>
+    </message>
+    <message>
+        <source>Dielen</source>
+        <translation>木板</translation>
+    </message>
+    <message>
+        <source>Riffelblech</source>
+        <translation>花纹钢板</translation>
+    </message>
+    <message>
+        <source>Putz</source>
+        <translation>灰泥</translation>
+    </message>
+    <message>
+        <source>Tarnmuster</source>
+        <translation>迷彩</translation>
+    </message>
+    <message>
+        <source>Lava</source>
+        <translation>熔岩</translation>
+    </message>
+    <message>
+        <source>Fischgrät</source>
+        <translation>人字纹</translation>
+    </message>
+    <message>
+        <source>Korbgeflecht</source>
+        <translation>藤编</translation>
+    </message>
+    <message>
+        <source>Lochblech</source>
+        <translation>冲孔板</translation>
+    </message>
+    <message>
+        <source>Malachit</source>
+        <translation>孔雀石</translation>
+    </message>
+    <message>
+        <source>Kunststoff glänzend</source>
+        <translation>亮面塑料</translation>
+    </message>
+    <message>
+        <source>Kunststoff matt</source>
+        <translation>哑光塑料</translation>
+    </message>
+    <message>
+        <source>Gummi</source>
+        <translation>橡胶</translation>
+    </message>
+    <message>
+        <source>Keramik</source>
+        <translation>陶瓷</translation>
+    </message>
+    <message>
+        <source>Chrom</source>
+        <translation>铬</translation>
+    </message>
+    <message>
+        <source>Gold</source>
+        <translation>黄金</translation>
+    </message>
+    <message>
+        <source>Kupfer</source>
+        <translation>铜</translation>
+    </message>
+    <message>
+        <source>Aluminium gebürstet</source>
+        <translation>拉丝铝</translation>
+    </message>
+    <message>
+        <source>Glas</source>
+        <translation>玻璃</translation>
+    </message>
+    <message>
+        <source>Glas getönt</source>
+        <translation>有色玻璃</translation>
+    </message>
+    <message>
+        <source>Milchglas</source>
+        <translation>磨砂玻璃</translation>
+    </message>
+    <message>
+        <source>Leuchtend</source>
+        <translation>发光</translation>
+    </message>
+    <message>
+        <source>Diamant</source>
+        <translation>钻石</translation>
+    </message>
+    <message>
+        <source>Studio-Scheinwerfer</source>
+        <translation>影棚聚光灯</translation>
+    </message>
+    <message>
+        <source>Softbox</source>
+        <translation>柔光箱</translation>
+    </message>
+    <message>
+        <source>Neonröhre</source>
+        <translation>霓虹灯管</translation>
+    </message>
+    <message>
+        <source>LED-Licht indirekt</source>
+        <translation>LED 间接照明</translation>
+    </message>
+    <message>
+        <source>Glühbirne</source>
+        <translation>白炽灯泡</translation>
+    </message>
+    <message>
+        <source>Sonnenlicht direkt</source>
+        <translation>直射阳光</translation>
+    </message>
+    <message>
+        <source>Sonnenlicht bewölkt</source>
+        <translation>阴天阳光</translation>
+    </message>
+    <message>
+        <source>Sonne hinter Nebel</source>
+        <translation>雾中太阳</translation>
+    </message>
+    <message>
+        <source>Morgenlicht</source>
+        <translation>晨光</translation>
+    </message>
+    <message>
+        <source>Abendlicht</source>
+        <translation>暮光</translation>
+    </message>
+    <message>
+        <source>Ebene</source>
+        <translation>图层</translation>
+    </message>
+    <message>
+        <source>Polygon</source>
+        <translation>多边形</translation>
+    </message>
+    <message>
+        <source>QR-Code</source>
+        <translation>二维码</translation>
+    </message>
+    <message>
+        <source>SuperClip</source>
+        <translation>SuperClip</translation>
+    </message>
+    <message>
+        <source>Tabelle</source>
+        <translation>表格</translation>
     </message>
     <message>
         <source>Künstlerische Medien</source>
@@ -2067,6 +2523,430 @@
         <source>&lt;p&gt;&lt;b&gt;TANGENTA %1&lt;/b&gt; – Vektorgrafik, Layout und Bildbearbeitung.&lt;br&gt;Qt %2 · %3&lt;/p&gt;&lt;p&gt;Freie Software unter der GNU General Public License, Version 3.&lt;br&gt;© Intersoft Networks, Frauenfeld&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://tangenta.ch&quot;&gt;tangenta.ch&lt;/a&gt; · &lt;a href=&quot;https://github.com/roli8200/tangenta&quot;&gt;Quellcode auf GitHub&lt;/a&gt;&lt;/p&gt;</source>
         <translation>&lt;p&gt;&lt;b&gt;TANGENTA %1&lt;/b&gt; – 矢量图形、版面设计与图像编辑。&lt;br&gt;Qt %2 · %3&lt;/p&gt;&lt;p&gt;依据 GNU General Public License 第 3 版发布的自由软件。&lt;br&gt;© Intersoft Networks, Frauenfeld&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://tangenta.ch&quot;&gt;tangenta.ch&lt;/a&gt; · &lt;a href=&quot;https://github.com/roli8200/tangenta&quot;&gt;GitHub 上的源代码&lt;/a&gt;&lt;/p&gt;</translation>
     </message>
+    <message>
+        <source>%1 lässt sich nicht lesen.</source>
+        <translation>无法读取 %1。</translation>
+    </message>
+    <message>
+        <source>In %1 stehen keine Daten.</source>
+        <translation>%1 中没有数据。</translation>
+    </message>
+    <message>
+        <source>Keine Datensätze.</source>
+        <translation>没有记录。</translation>
+    </message>
+    <message>
+        <source>Strichcode-Art</source>
+        <translation>条形码类型</translation>
+    </message>
+    <message>
+        <source>Inhalt des Strichcodes</source>
+        <translation>条形码内容</translation>
+    </message>
+    <message>
+        <source>Klarschrift unter den Strichen</source>
+        <translation>条下方的可读文字</translation>
+    </message>
+    <message>
+        <source>Der Ordner %1 lässt sich nicht anlegen.</source>
+        <translation>无法创建文件夹 %1。</translation>
+    </message>
+    <message>
+        <source>Schriften</source>
+        <translation>字体</translation>
+    </message>
+    <message>
+        <source>Bilder</source>
+        <translation>图像</translation>
+    </message>
+    <message>
+        <source>Bild-%1</source>
+        <translation>图像-%1</translation>
+    </message>
+    <message>
+        <source>Ausgabe-Info.txt</source>
+        <translation>输出信息.txt</translation>
+    </message>
+    <message>
+        <source>TANGENTA – Für Ausgabe gesammelt am %1</source>
+        <translation>TANGENTA – 于 %1 收集输出</translation>
+    </message>
+    <message>
+        <source>Dokument: %1</source>
+        <translation>文档：%1</translation>
+    </message>
+    <message>
+        <source>Seiten: %1</source>
+        <translation>页数：%1</translation>
+    </message>
+    <message>
+        <source>Schriften (Ordner «%1»):</source>
+        <translation>字体（文件夹«%1»）：</translation>
+    </message>
+    <message>
+        <source>%1 – keine Schriftdatei gefunden</source>
+        <translation>%1 – 未找到字体文件</translation>
+    </message>
+    <message>
+        <source>Bilder (Ordner «%1»): %2</source>
+        <translation>图像（文件夹«%1»）：%2</translation>
+    </message>
+    <message>
+        <source>Achtung, geringe Auflösung für den Druck:</source>
+        <translation>注意，打印分辨率过低：</translation>
+    </message>
+    <message>
+        <source>PDF: %1</source>
+        <translation>PDF：%1</translation>
+    </message>
+    <message>
+        <source>LiveSketch</source>
+        <translation>LiveSketch</translation>
+    </message>
+    <message>
+        <source>Die Datei enthält keine Flächen.</source>
+        <translation>该文件不含任何面。</translation>
+    </message>
+    <message>
+        <source>Keine Radiance-HDR-Datei.</source>
+        <translation>不是 Radiance HDR 文件。</translation>
+    </message>
+    <message>
+        <source>HDR-Kopf unvollständig.</source>
+        <translation>HDR 文件头不完整。</translation>
+    </message>
+    <message>
+        <source>Nicht unterstütztes HDR-Format.</source>
+        <translation>不支持的 HDR 格式。</translation>
+    </message>
+    <message>
+        <source>HDR-Grösse fehlt.</source>
+        <translation>缺少 HDR 尺寸。</translation>
+    </message>
+    <message>
+        <source>Nicht unterstützte HDR-Ausrichtung.</source>
+        <translation>不支持的 HDR 方向。</translation>
+    </message>
+    <message>
+        <source>Ungültige HDR-Grösse.</source>
+        <translation>HDR 尺寸无效。</translation>
+    </message>
+    <message>
+        <source>HDR-Daten unvollständig.</source>
+        <translation>HDR 数据不完整。</translation>
+    </message>
+    <message>
+        <source>HDR-Daten beschädigt.</source>
+        <translation>HDR 数据已损坏。</translation>
+    </message>
+    <message>
+        <source>Eiche</source>
+        <translation>橡木</translation>
+    </message>
+    <message>
+        <source>Nussbaum</source>
+        <translation>胡桃木</translation>
+    </message>
+    <message>
+        <source>Kiefer</source>
+        <translation>松木</translation>
+    </message>
+    <message>
+        <source>Dielenboden</source>
+        <translation>木地板</translation>
+    </message>
+    <message>
+        <source>Fischgrätparkett</source>
+        <translation>人字拼地板</translation>
+    </message>
+    <message>
+        <source>Granit grau</source>
+        <translation>灰色花岗岩</translation>
+    </message>
+    <message>
+        <source>Granit rot</source>
+        <translation>红色花岗岩</translation>
+    </message>
+    <message>
+        <source>Marmor weiss</source>
+        <translation>白色大理石</translation>
+    </message>
+    <message>
+        <source>Marmor schwarz</source>
+        <translation>黑色大理石</translation>
+    </message>
+    <message>
+        <source>Backstein</source>
+        <translation>砖块</translation>
+    </message>
+    <message>
+        <source>Klinker gelb</source>
+        <translation>黄色缸砖</translation>
+    </message>
+    <message>
+        <source>Fliesen weiss</source>
+        <translation>白色瓷砖</translation>
+    </message>
+    <message>
+        <source>Sechseckfliesen</source>
+        <translation>六边形瓷砖</translation>
+    </message>
+    <message>
+        <source>Edelstahl gebürstet</source>
+        <translation>拉丝不锈钢</translation>
+    </message>
+    <message>
+        <source>Metallic-Lack rot</source>
+        <translation>红色金属漆</translation>
+    </message>
+    <message>
+        <source>Metallic-Lack blau</source>
+        <translation>蓝色金属漆</translation>
+    </message>
+    <message>
+        <source>Gold gebürstet</source>
+        <translation>拉丝金</translation>
+    </message>
+    <message>
+        <source>Leder braun</source>
+        <translation>棕色皮革</translation>
+    </message>
+    <message>
+        <source>Leder schwarz</source>
+        <translation>黑色皮革</translation>
+    </message>
+    <message>
+        <source>Leinen</source>
+        <translation>亚麻</translation>
+    </message>
+    <message>
+        <source>Jeans</source>
+        <translation>牛仔布</translation>
+    </message>
+    <message>
+        <source>Wasseroberfläche</source>
+        <translation>水面</translation>
+    </message>
+    <message>
+        <source>Glas klar</source>
+        <translation>透明玻璃</translation>
+    </message>
+    <message>
+        <source>Kristallglas</source>
+        <translation>水晶玻璃</translation>
+    </message>
+    <message>
+        <source>Kerzenwachs</source>
+        <translation>蜡烛蜡</translation>
+    </message>
+    <message>
+        <source>Jade</source>
+        <translation>玉石</translation>
+    </message>
+    <message>
+        <source>Seife</source>
+        <translation>肥皂</translation>
+    </message>
+    <message>
+        <source>Kein Ordner für heruntergeladene Materialien.</source>
+        <translation>没有用于存放已下载材质的文件夹。</translation>
+    </message>
+    <message>
+        <source>Ordner %1 lässt sich nicht anlegen.</source>
+        <translation>无法创建文件夹 %1。</translation>
+    </message>
+    <message>
+        <source>Stein</source>
+        <translation>石材</translation>
+    </message>
+    <message>
+        <source>Wand</source>
+        <translation>墙面</translation>
+    </message>
+    <message>
+        <source>Boden</source>
+        <translation>地面</translation>
+    </message>
+    <message>
+        <source>Metall</source>
+        <translation>金属</translation>
+    </message>
+    <message>
+        <source>Stoff und Leder</source>
+        <translation>织物与皮革</translation>
+    </message>
+    <message>
+        <source>Kunststoff und Lack</source>
+        <translation>塑料与漆面</translation>
+    </message>
+    <message>
+        <source>Natur</source>
+        <translation>自然</translation>
+    </message>
+    <message>
+        <source>Sonstiges</source>
+        <translation>其他</translation>
+    </message>
+    <message>
+        <source>Studio</source>
+        <translation>影棚</translation>
+    </message>
+    <message>
+        <source>Draussen</source>
+        <translation>户外</translation>
+    </message>
+    <message>
+        <source>Innenraum</source>
+        <translation>室内</translation>
+    </message>
+    <message>
+        <source>Die Farbkarte fehlt.</source>
+        <translation>缺少颜色贴图。</translation>
+    </message>
+    <message>
+        <source>Karte %1 lässt sich nicht lesen.</source>
+        <translation>无法读取贴图 %1。</translation>
+    </message>
+    <message>
+        <source>Das heruntergeladene Archiv ist beschädigt.</source>
+        <translation>下载的压缩包已损坏。</translation>
+    </message>
+    <message>
+        <source>Die Umgebung lässt sich nicht speichern.</source>
+        <translation>无法保存环境。</translation>
+    </message>
+    <message>
+        <source>Tiefe</source>
+        <translation>深度</translation>
+    </message>
+    <message>
+        <source>Drehung um x</source>
+        <translation>绕 x 轴旋转</translation>
+    </message>
+    <message>
+        <source>Drehung um y</source>
+        <translation>绕 y 轴旋转</translation>
+    </message>
+    <message>
+        <source>Drehung um z</source>
+        <translation>绕 z 轴旋转</translation>
+    </message>
+    <message>
+        <source>Abschrägung</source>
+        <translation>斜角</translation>
+    </message>
+    <message>
+        <source>Flach</source>
+        <translation>平直</translation>
+    </message>
+    <message>
+        <source>Rund</source>
+        <translation>圆弧</translation>
+    </message>
+    <message>
+        <source>Hohlkehle</source>
+        <translation>凹弧</translation>
+    </message>
+    <message>
+        <source>Breite der Abschrägung</source>
+        <translation>斜角宽度</translation>
+    </message>
+    <message>
+        <source>Qualität</source>
+        <translation>质量</translation>
+    </message>
+    <message>
+        <source>Entwurf</source>
+        <translation>草稿</translation>
+    </message>
+    <message>
+        <source>Normal</source>
+        <translation>正常</translation>
+    </message>
+    <message>
+        <source>Hoch</source>
+        <translation>高</translation>
+    </message>
+    <message>
+        <source>Automatisch</source>
+        <translation>自动</translation>
+    </message>
+    <message>
+        <source>CPU</source>
+        <translation>CPU</translation>
+    </message>
+    <message>
+        <source>Licht verschieben</source>
+        <translation>移动灯光</translation>
+    </message>
+    <message>
+        <source>Abstand des Lichts</source>
+        <translation>灯光距离</translation>
+    </message>
+    <message>
+        <source>Kamera führen</source>
+        <translation>移动相机</translation>
+    </message>
+    <message>
+        <source>Körper verschieben</source>
+        <translation>移动物体</translation>
+    </message>
+    <message>
+        <source>3D drehen</source>
+        <translation>3D 旋转</translation>
+    </message>
+    <message>
+        <source>Fotomaterialien und HDRIs: &lt;a href=&quot;https://ambientcg.com&quot;&gt;ambientCG&lt;/a&gt; und &lt;a href=&quot;https://polyhaven.com&quot;&gt;Poly Haven&lt;/a&gt;, frei verwendbar (CC0)</source>
+        <translation>照片材质和 HDRI：&lt;a href=&quot;https://ambientcg.com&quot;&gt;ambientCG&lt;/a&gt; 和 &lt;a href=&quot;https://polyhaven.com&quot;&gt;Poly Haven&lt;/a&gt;，可自由使用（CC0）</translation>
+    </message>
+    <message>
+        <source>Diese Auflösung gibt es nicht.</source>
+        <translation>不存在此分辨率。</translation>
+    </message>
+    <message>
+        <source>Open Image Denoise nicht gefunden</source>
+        <translation>未找到 Open Image Denoise</translation>
+    </message>
+    <message>
+        <source>Open Image Denoise: Funktion fehlt (Version 2 nötig)</source>
+        <translation>Open Image Denoise：缺少函数（需要版本 2）</translation>
+    </message>
+    <message>
+        <source>Flamme</source>
+        <translation>火焰</translation>
+    </message>
+    <message>
+        <source>%1 lässt sich nicht öffnen.</source>
+        <translation>无法打开 %1。</translation>
+    </message>
+    <message>
+        <source>Das Tabellenblatt «%1» gibt es in der Datei nicht.</source>
+        <translation>文件中不存在工作表「%1」。</translation>
+    </message>
+    <message>
+        <source>Die Excel-Datei enthält kein lesbares Tabellenblatt.</source>
+        <translation>Excel 文件中没有可读取的工作表。</translation>
+    </message>
+    <message>
+        <source>WAHR</source>
+        <translation>TRUE</translation>
+    </message>
+    <message>
+        <source>FALSCH</source>
+        <translation>FALSE</translation>
+    </message>
+    <message>
+        <source>Die Excel-Datei ist beschädigt.</source>
+        <translation>Excel 文件已损坏。</translation>
+    </message>
+    <message>
+        <source>Die Calc-Datei enthält keinen lesbaren Inhalt.</source>
+        <translation>Calc 文件中没有可读取的内容。</translation>
+    </message>
+    <message>
+        <source>Die Calc-Datei ist beschädigt.</source>
+        <translation>Calc 文件已损坏。</translation>
+    </message>
 </context>
 <context>
     <name>media</name>
@@ -2431,8 +3311,8 @@
 <context>
     <name>vek::AiImageDialog</name>
     <message>
-        <source>Bild freistellen</source>
-        <translation>图像抠图</translation>
+        <source>Abgebrochen.</source>
+        <translation>已取消。</translation>
     </message>
     <message>
         <source>Bild mit KI optimieren</source>
@@ -2631,28 +3511,20 @@
         <translation>预先拉伸色阶（同自动调整）</translation>
     </message>
     <message>
-        <source>Motiv freistellen (Hintergrund entfernen)</source>
-        <translation>主体抠图（去除背景）</translation>
+        <source>Die KI schlägt Reglerwerte vor</source>
+        <translation>AI 正在建议滑块数值</translation>
     </message>
     <message>
-        <source>Lokal, pixelgenau (offline)</source>
-        <translation>本地，像素级精确（离线）</translation>
+        <source>%1 · Modell %2</source>
+        <translation>%1 · 模型 %2</translation>
     </message>
     <message>
-        <source>OpenAI (zeichnet das Motiv neu)</source>
-        <translation>OpenAI（重新绘制主体）</translation>
+        <source>Anfrage an %1 (%2), Bild %3 × %4 Pixel</source>
+        <translation>请求 %1（%2），图像 %3 × %4 像素</translation>
     </message>
     <message>
-        <source>Ein Freistellmodell rechnet auf diesem Rechner eine Maske; das Motiv bleibt Pixel für Pixel das Original. Kein Bild verlässt den Rechner.</source>
-        <translation>抠图模型在本机计算蒙版；主体逐像素保留原图。图像不会离开本机。</translation>
-    </message>
-    <message>
-        <source>Schickt das Bild an OpenAI (gpt-image-1.5). Die KI liefert das Motiv neu gezeichnet auf transparentem Grund: Details, Schrift und Gesichter können sich verändern.</source>
-        <translation>将图像发送到 OpenAI (gpt-image-1.5)。AI 返回在透明背景上重新绘制的主体：细节、文字和面部可能会改变。</translation>
-    </message>
-    <message>
-        <source>Kantenhärte:</source>
-        <translation>边缘硬度：</translation>
+        <source>Die KI sieht sich das Bild an …</source>
+        <translation>AI 正在查看图像…</translation>
     </message>
     <message>
         <source>„%1“ verändert Bildinhalte, deshalb wird das KI-Bild selbst übernommen.</source>
@@ -2703,64 +3575,8 @@
         <translation>再次询问 AI</translation>
     </message>
     <message>
-        <source>Motiv wird erkannt … (einige Sekunden)</source>
-        <translation>正在识别主体…（需要几秒钟）</translation>
-    </message>
-    <message>
-        <source>Freistellen ging nicht: %1</source>
-        <translation>抠图失败：%1</translation>
-    </message>
-    <message>
-        <source>Motiv freigestellt (%1). Kantenhärte nach Wunsch.</source>
-        <translation>主体已抠出 (%1)。可按需调整边缘硬度。</translation>
-    </message>
-    <message>
-        <source>Freistellmodell herunterladen</source>
-        <translation>下载抠图模型</translation>
-    </message>
-    <message>
-        <source>Zum Freistellen braucht TANGENTA einmalig das Modell %1 (%2 MB, Lizenz %3). Es wird von
-%4
-heruntergeladen, geprüft und unter
-%5
-gespeichert. Jetzt herunterladen?</source>
-        <translation>抠图需要 TANGENTA 一次性下载模型 %1（%2 MB，许可证 %3）。它将从
-%4
-下载、校验并保存到
-%5
-现在下载吗？</translation>
-    </message>
-    <message>
-        <source>Kann %1 nicht schreiben.</source>
-        <translation>无法写入 %1。</translation>
-    </message>
-    <message>
-        <source>Modell wird heruntergeladen: %1 von %2 MB</source>
-        <translation>正在下载模型：%1 / %2 MB</translation>
-    </message>
-    <message>
-        <source>Prüfsumme stimmt nicht</source>
-        <translation>校验和不匹配</translation>
-    </message>
-    <message>
-        <source>Download fehlgeschlagen: %1</source>
-        <translation>下载失败：%1</translation>
-    </message>
-    <message>
-        <source>Dafür braucht es einen OpenAI-Zugang mit API-Schlüssel (Optionen &gt; Global &gt; KI).</source>
-        <translation>为此需要带 API 密钥的 OpenAI 访问（「选项 &gt; 全局 &gt; AI」）。</translation>
-    </message>
-    <message>
-        <source>Bild wird an OpenAI geschickt … (bis zu einer Minute)</source>
-        <translation>正在将图像发送到 OpenAI…（最多一分钟）</translation>
-    </message>
-    <message>
         <source>OpenAI hat kein Bild geliefert.</source>
         <translation>OpenAI 未返回图像。</translation>
-    </message>
-    <message>
-        <source>Von OpenAI freigestellt. Achtung: Das Motiv ist neu gezeichnet und kann vom Original abweichen.</source>
-        <translation>已由 OpenAI 抠图。注意：主体是重新绘制的，可能与原图有差异。</translation>
     </message>
     <message>
         <source>Vorschlag übernommen.</source>
@@ -2775,12 +3591,48 @@ gespeichert. Jetzt herunterladen?</source>
         <translation>正在将图像发送到 %1…</translation>
     </message>
     <message>
+        <source>Die KI bearbeitet das Bild</source>
+        <translation>AI 正在编辑图像</translation>
+    </message>
+    <message>
+        <source>OpenAI · Modell %1 · Bild %2 × %3 Pixel</source>
+        <translation>OpenAI · 模型 %1 · 图像 %2 × %3 像素</translation>
+    </message>
+    <message>
+        <source>Anfrage an OpenAI, Modell %1, Bild %2 × %3 Pixel (%4 kB)</source>
+        <translation>请求 OpenAI，模型 %1，图像 %2 × %3 像素（%4 kB）</translation>
+    </message>
+    <message>
+        <source>Auftrag: %1</source>
+        <translation>任务：%1</translation>
+    </message>
+    <message>
         <source>Bild wird an OpenAI (%1) geschickt … das dauert meist eine halbe bis zwei Minuten.</source>
         <translation>正在将图像发送到 OpenAI (%1)…通常需要半分钟到两分钟。</translation>
     </message>
     <message>
+        <source>Dieses Modell liefert keine Zwischenbilder; neuer Versuch am Stück.</source>
+        <translation>此模型不提供中间图像；改为一次性重试。</translation>
+    </message>
+    <message>
+        <source>Bild erhalten (%1 × %2 Pixel).</source>
+        <translation>已收到图像（%1 × %2 像素）。</translation>
+    </message>
+    <message>
+        <source>Google Gemini · Modell %1 · Bild %2 × %3 Pixel</source>
+        <translation>Google Gemini · 模型 %1 · 图像 %2 × %3 像素</translation>
+    </message>
+    <message>
+        <source>Anfrage an Google Gemini, Modell %1, Bild %2 × %3 Pixel (%4 kB)</source>
+        <translation>请求 Google Gemini，模型 %1，图像 %2 × %3 像素（%4 kB）</translation>
+    </message>
+    <message>
         <source>Bild wird an Google Gemini (%1) geschickt … das dauert meist eine halbe Minute.</source>
         <translation>正在将图像发送到 Google Gemini (%1)…通常需要半分钟。</translation>
+    </message>
+    <message>
+        <source>Die KI schreibt: %1</source>
+        <translation>AI 回复：%1</translation>
     </message>
     <message>
         <source>Gemini hat kein Bild geliefert.</source>
@@ -2864,6 +3716,85 @@ gespeichert. Jetzt herunterladen?</source>
     <message>
         <source>Du</source>
         <translation>你</translation>
+    </message>
+</context>
+<context>
+    <name>vek::AiProgressWindow</name>
+    <message>
+        <source>Senden</source>
+        <translation>发送</translation>
+    </message>
+    <message>
+        <source>KI arbeitet</source>
+        <translation>AI 处理中</translation>
+    </message>
+    <message>
+        <source>Übernehmen</source>
+        <translation>应用</translation>
+    </message>
+    <message>
+        <source>Fortschritt</source>
+        <translation>进度</translation>
+    </message>
+    <message>
+        <source>Zwischenstand der KI</source>
+        <translation>AI 的中间结果</translation>
+    </message>
+    <message>
+        <source>Ausgaben der KI:</source>
+        <translation>AI 输出：</translation>
+    </message>
+    <message>
+        <source>Ausgaben der KI</source>
+        <translation>AI 输出</translation>
+    </message>
+    <message>
+        <source>Abbrechen</source>
+        <translation>取消</translation>
+    </message>
+    <message>
+        <source>ca. %1 %</source>
+        <translation>约 %1 %</translation>
+    </message>
+    <message>
+        <source>%1 %</source>
+        <translation>%1 %</translation>
+    </message>
+    <message>
+        <source>Bild hochgeladen; die KI arbeitet …</source>
+        <translation>图像已上传；AI 正在处理…</translation>
+    </message>
+    <message>
+        <source>Bild wird hochgeladen (%1 von %2 kB) …</source>
+        <translation>正在上传图像（%1 / %2 kB）…</translation>
+    </message>
+    <message>
+        <source>Zwischenbild %1 von %2 erhalten.</source>
+        <translation>已收到中间图像 %1/%2。</translation>
+    </message>
+    <message>
+        <source>Die KI arbeitet: Zwischenbild %1 von %2 …</source>
+        <translation>AI 处理中：中间图像 %1/%2…</translation>
+    </message>
+    <message>
+        <source>Tokens: Auftrag ca. %1 Text-Tokens (geschätzt). Die Bild-Tokens meldet %2 erst mit dem fertigen Bild.</source>
+        <translation>Token：请求约 %1 个文本 token（估计）。%2 只在完成图像时报告图像 token。</translation>
+    </message>
+    <message>
+        <source>Verbrauchte Tokens: noch keine Angabe (der Anbieter meldet sie mit der Antwort)</source>
+        <translation>已用 Token：暂无数据（提供商会随回复一起报告）</translation>
+    </message>
+    <message>
+        <source>Verbrauchte Tokens: %1 (hinein %2, heraus %3)</source>
+        <translation>已用 Token：%1（输入 %2，输出 %3）</translation>
+    </message>
+    <message>
+        <source>Die KI-Anfrage hat nicht geklappt.</source>
+        <translation>AI 请求失败。</translation>
+    </message>
+    <message>
+        <source>Schliessen</source>
+        <translation>关闭</translation>
     </message>
 </context>
 <context>
@@ -3458,6 +4389,10 @@ gespeichert. Jetzt herunterladen?</source>
         <translation>滴管：从屏幕拾取颜色</translation>
     </message>
     <message>
+        <source>Pipette</source>
+        <translation>滴管</translation>
+    </message>
+    <message>
         <source>Hex</source>
         <translation>十六进制</translation>
     </message>
@@ -3542,6 +4477,10 @@ Linksklick: Füllung, Rechtsklick: Kontur</source>
         <source>Trennlinie anfügen</source>
         <translation>添加分隔线</translation>
     </message>
+    <message>
+        <source>Leiste zurücksetzen</source>
+        <translation>重置工具栏</translation>
+    </message>
 </context>
 <context>
     <name>vek::CutoutAssistant</name>
@@ -3582,24 +4521,48 @@ Linksklick: Füllung, Rechtsklick: Kontur</source>
         <translation>重置</translation>
     </message>
     <message>
-        <source>Marker: Band über die Kante des Objekts ziehen</source>
-        <translation>标记：沿对象边缘拖出一条带</translation>
+        <source>1. Mit KI freistellen</source>
+        <translation>1. 用 AI 抠图</translation>
     </message>
     <message>
-        <source>Radierer: Markierung und Füllung entfernen</source>
-        <translation>橡皮擦：清除标记和填充</translation>
+        <source>Verfahren</source>
+        <translation>方法</translation>
     </message>
     <message>
-        <source>Füllen: innerhalb der Markierung klicken</source>
-        <translation>填充：在标记内部单击</translation>
+        <source>Lokal, pixelgenau (offline)</source>
+        <translation>本地，像素级精确（离线）</translation>
     </message>
     <message>
-        <source>Detail behalten: Bereiche, die zum Objekt gehören</source>
-        <translation>保留细节：属于对象的区域</translation>
+        <source>OpenAI (Umriss aus der Cloud)</source>
+        <translation>OpenAI（云端生成轮廓）</translation>
     </message>
     <message>
-        <source>Detail entfernen: Bereiche, die weg sollen</source>
-        <translation>去除细节：需要去掉的区域</translation>
+        <source>Ein Freistellmodell sucht das Motiv auf diesem Rechner; kein Bild verlässt den Rechner.</source>
+        <translation>由抠图模型在本机查找主体；图像不会离开本机。</translation>
+    </message>
+    <message>
+        <source>Schickt das Bild an OpenAI (gpt-image-1.5); übernommen wird nur der Umriss, die Farben bleiben die des Originals.</source>
+        <translation>将图像发送到 OpenAI（gpt-image-1.5）；只采用轮廓，颜色保持原图不变。</translation>
+    </message>
+    <message>
+        <source>Mit KI freistellen</source>
+        <translation>用 AI 抠图</translation>
+    </message>
+    <message>
+        <source>Die KI sucht das Motiv und legt Kantenband und Füllung an; danach bei Bedarf von Hand nachbessern</source>
+        <translation>AI 查找主体并创建边缘带和填充；之后可按需手动修正</translation>
+    </message>
+    <message>
+        <source>Sonst unten von Hand markieren.</source>
+        <translation>否则请在下方手动标记。</translation>
+    </message>
+    <message>
+        <source>Motiv gefunden; bei Bedarf unten nachbessern.</source>
+        <translation>已找到主体；可按需在下方修正。</translation>
+    </message>
+    <message>
+        <source>2. Von Hand markieren oder nachbessern</source>
+        <translation>2. 手动标记或修正</translation>
     </message>
     <message>
         <source>Hilfsmitteloptionen</source>
@@ -3610,12 +4573,76 @@ Linksklick: Füllung, Rechtsklick: Kontur</source>
         <translation> px</translation>
     </message>
     <message>
+        <source>Kantenbreite:</source>
+        <translation>边缘宽度：</translation>
+    </message>
+    <message>
+        <source>Kantenbreite</source>
+        <translation>边缘宽度</translation>
+    </message>
+    <message>
+        <source>So breit wird das grüne Band um das gefundene Motiv: darin sucht TANGENTA die genaue Kante. Breiter für Haare und unscharfe Ränder. Gleich wie die Spitzengrösse unten.</source>
+        <translation>围绕检测到的主体的绿色带宽度：TANGENTA 在其中查找精确边缘。头发和模糊边缘请设宽一些。与下方的笔尖大小相同。</translation>
+    </message>
+    <message>
+        <source>Die KI hat das Motiv gefunden.</source>
+        <translation>AI 已找到主体。</translation>
+    </message>
+    <message>
+        <source>TANGENTA berechnet die Kanten …</source>
+        <translation>TANGENTA 正在计算边缘…</translation>
+    </message>
+    <message>
+        <source>Fertig.</source>
+        <translation>完成。</translation>
+    </message>
+    <message>
+        <source>Die KI hat die Kante grün markiert und das Motiv gefüllt. Prüfen Sie die Kanten mit verschiedenen Hintergründen und hineingezoomt. Wo etwas fehlt oder zu viel stehen blieb: mit dem Marker die Kante nachziehen oder mit dem Radierer korrigieren, dann wieder «Vorschau».</source>
+        <translation>AI 已将边缘标为绿色并填充了主体。请在不同背景下放大检查边缘。缺少或多余的地方：用标记工具重描边缘或用橡皮擦修正，然后再次点击“预览”。</translation>
+    </message>
+    <message>
+        <source>Rand zeichnen: Band über die Kante des Objekts ziehen</source>
+        <translation>绘制边缘：沿对象边缘拖出一条带</translation>
+    </message>
+    <message>
+        <source>Radierer: gezeichneten Rand (und Füllung) wieder wegradieren</source>
+        <translation>橡皮擦：擦除已绘制的边缘（及填充）</translation>
+    </message>
+    <message>
+        <source>Füller: innerhalb des Rands klicken</source>
+        <translation>填充：在边缘内部单击</translation>
+    </message>
+    <message>
+        <source>Rand zeichnen</source>
+        <translation>绘制边缘</translation>
+    </message>
+    <message>
+        <source>Radierer</source>
+        <translation>橡皮擦</translation>
+    </message>
+    <message>
+        <source>Füller</source>
+        <translation>填充</translation>
+    </message>
+    <message>
         <source>Spitzengrösse:</source>
         <translation>笔尖大小：</translation>
     </message>
     <message>
+        <source>Ansicht</source>
+        <translation>视图</translation>
+    </message>
+    <message>
+        <source>Zeichnen</source>
+        <translation>绘制</translation>
+    </message>
+    <message>
         <source>Vorschau</source>
         <translation>预览</translation>
+    </message>
+    <message>
+        <source>Kanten berechnen und das freigestellte Ergebnis zeigen</source>
+        <translation>计算边缘并显示抠图结果</translation>
     </message>
     <message>
         <source>Markierung anzeigen</source>
@@ -3706,8 +4733,32 @@ Linksklick: Füllung, Rechtsklick: Kontur</source>
         <translation>请在标记旁边单击，而不是在标记上。</translation>
     </message>
     <message>
-        <source>Fast das ganze Bild ist gefüllt: Die Markierung ist vermutlich nicht geschlossen. Rückgängig machen, die Lücke mit dem Marker schliessen und erneut füllen.</source>
-        <translation>几乎整个图像都被填充：标记可能没有闭合。请撤销，用标记工具补上缺口，然后重新填充。</translation>
+        <source>Fast das ganze Bild ist gefüllt: Die Markierung ist vermutlich nicht geschlossen. Die Lücke mit dem Marker schliessen und noch einmal innen klicken, das ersetzt diese Füllung.</source>
+        <translation>几乎整个图像都被填充：标记可能没有闭合。请用标记工具封闭缺口，然后再次在内部单击，即可替换此填充。</translation>
+    </message>
+    <message>
+        <source>Gefüllt. Mit «Vorschau» die Kanten berechnen und das Ergebnis ansehen.</source>
+        <translation>已填充。点击“预览”计算边缘并查看结果。</translation>
+    </message>
+    <message>
+        <source>Senden</source>
+        <translation>发送</translation>
+    </message>
+    <message>
+        <source>KI sucht das Motiv</source>
+        <translation>AI 查找主体</translation>
+    </message>
+    <message>
+        <source>Kanten berechnen</source>
+        <translation>计算边缘</translation>
+    </message>
+    <message>
+        <source>Weg: OpenAI (das Bild wird hochgeladen)</source>
+        <translation>方式：OpenAI（图像将被上传）</translation>
+    </message>
+    <message>
+        <source>Weg: KI auf diesem Rechner (kein Bild verlässt ihn)</source>
+        <translation>方式：本机 AI（图像不会离开本机）</translation>
     </message>
     <message>
         <source>Ziehen Sie mit dem Marker eine geschlossene Linie über die Kante des Objekts: halb auf dem Objekt, halb auf dem Hintergrund. Bei Haaren und Fell breiter malen, sodass alle feinen Strähnen im grünen Band liegen. Der Bildrand schliesst die Linie ab.</source>
@@ -3744,6 +4795,14 @@ Linksklick: Füllung, Rechtsklick: Kontur</source>
     <message>
         <source>KI-Modell schätzt das Objekt …</source>
         <translation>AI 模型正在估算对象…</translation>
+    </message>
+    <message>
+        <source>Die Kanten liessen sich nicht berechnen.</source>
+        <translation>无法计算边缘。</translation>
+    </message>
+    <message>
+        <source>Kanten berechnet, Vorschau bereit.</source>
+        <translation>边缘已计算，预览就绪。</translation>
     </message>
 </context>
 <context>
@@ -4027,6 +5086,82 @@ Linksklick: Füllung, Rechtsklick: Kontur</source>
         <translation>重命名</translation>
     </message>
     <message>
+        <source>Verknüpfte Effekte</source>
+        <translation>链接的效果</translation>
+    </message>
+    <message>
+        <source>Effekt klonen (verknüpft)</source>
+        <translation>克隆效果（链接）</translation>
+    </message>
+    <message>
+        <source>Effektverknüpfung lösen</source>
+        <translation>取消效果链接</translation>
+    </message>
+    <message>
+        <source>Kachel-Klone</source>
+        <translation>平铺克隆</translation>
+    </message>
+    <message>
+        <source>Neue Ebene</source>
+        <translation>新建图层</translation>
+    </message>
+    <message>
+        <source>Ebene löschen</source>
+        <translation>删除图层</translation>
+    </message>
+    <message>
+        <source>Ebene einblenden</source>
+        <translation>显示图层</translation>
+    </message>
+    <message>
+        <source>Ebene ausblenden</source>
+        <translation>隐藏图层</translation>
+    </message>
+    <message>
+        <source>Ebene sperren</source>
+        <translation>锁定图层</translation>
+    </message>
+    <message>
+        <source>Ebene entsperren</source>
+        <translation>解锁图层</translation>
+    </message>
+    <message>
+        <source>Ebene drucken</source>
+        <translation>打印图层</translation>
+    </message>
+    <message>
+        <source>Ebene nicht drucken</source>
+        <translation>不打印图层</translation>
+    </message>
+    <message>
+        <source>Ebene verschieben</source>
+        <translation>移动图层</translation>
+    </message>
+    <message>
+        <source>Auf Ebene verschieben</source>
+        <translation>移到图层</translation>
+    </message>
+    <message>
+        <source>Seitenzahlen</source>
+        <translation>页码</translation>
+    </message>
+    <message>
+        <source>Seitenzahl einfügen</source>
+        <translation>插入页码</translation>
+    </message>
+    <message>
+        <source>Pfadeffekt</source>
+        <translation>路径效果</translation>
+    </message>
+    <message>
+        <source>Pfadeffekt hinzufügen</source>
+        <translation>添加路径效果</translation>
+    </message>
+    <message>
+        <source>Inhalt ersetzen</source>
+        <translation>替换内容</translation>
+    </message>
+    <message>
         <source>Eigenschaften kopieren</source>
         <translation>复制属性</translation>
     </message>
@@ -4083,6 +5218,10 @@ Linksklick: Füllung, Rechtsklick: Kontur</source>
         <translation>模糊</translation>
     </message>
     <message>
+        <source>Verknüpfte Tabelle aktualisieren</source>
+        <translation>更新链接的表格</translation>
+    </message>
+    <message>
         <source>Bitmap vektorisieren</source>
         <translation>描摹位图</translation>
     </message>
@@ -4097,6 +5236,38 @@ Linksklick: Füllung, Rechtsklick: Kontur</source>
     <message>
         <source>Verknüpfung aufheben</source>
         <translation>取消链接</translation>
+    </message>
+    <message>
+        <source>Spalten</source>
+        <translation>分栏</translation>
+    </message>
+    <message>
+        <source>Textumfluss</source>
+        <translation>文本绕排</translation>
+    </message>
+    <message>
+        <source>Stil festlegen</source>
+        <translation>定义样式</translation>
+    </message>
+    <message>
+        <source>Farbstil ändern</source>
+        <translation>更改颜色样式</translation>
+    </message>
+    <message>
+        <source>Farbstil anlegen</source>
+        <translation>创建颜色样式</translation>
+    </message>
+    <message>
+        <source>Stil zuweisen</source>
+        <translation>应用样式</translation>
+    </message>
+    <message>
+        <source>Stil umbenennen</source>
+        <translation>重命名样式</translation>
+    </message>
+    <message>
+        <source>Stil löschen</source>
+        <translation>删除样式</translation>
     </message>
     <message>
         <source>Ausrichtung</source>
@@ -4249,6 +5420,70 @@ Linksklick: Füllung, Rechtsklick: Kontur</source>
     <message>
         <source>Vom Pfad lösen</source>
         <translation>从路径分离</translation>
+    </message>
+    <message>
+        <source>In 3D umwandeln</source>
+        <translation>转换为 3D</translation>
+    </message>
+    <message>
+        <source>3D-Objekt</source>
+        <translation>3D 对象</translation>
+    </message>
+    <message>
+        <source>3D aufheben</source>
+        <translation>取消 3D</translation>
+    </message>
+    <message>
+        <source>Kugel</source>
+        <translation>球体</translation>
+    </message>
+    <message>
+        <source>Würfel</source>
+        <translation>立方体</translation>
+    </message>
+    <message>
+        <source>Zylinder</source>
+        <translation>圆柱体</translation>
+    </message>
+    <message>
+        <source>Kegel</source>
+        <translation>圆锥体</translation>
+    </message>
+    <message>
+        <source>Torus</source>
+        <translation>圆环</translation>
+    </message>
+    <message>
+        <source>Kapsel</source>
+        <translation>胶囊体</translation>
+    </message>
+    <message>
+        <source>Grundkörper einfügen</source>
+        <translation>插入基本体</translation>
+    </message>
+    <message>
+        <source>Flamme einfügen</source>
+        <translation>插入火焰</translation>
+    </message>
+    <message>
+        <source>Flamme</source>
+        <translation>火焰</translation>
+    </message>
+    <message>
+        <source>Flammen</source>
+        <translation>火焰</translation>
+    </message>
+    <message>
+        <source>Flammen aus dem Körper</source>
+        <translation>从物体生成火焰</translation>
+    </message>
+    <message>
+        <source>3D-Modell importieren</source>
+        <translation>导入 3D 模型</translation>
+    </message>
+    <message>
+        <source>3D ändern</source>
+        <translation>更改 3D</translation>
     </message>
 </context>
 <context>
@@ -4418,6 +5653,36 @@ Linksklick: Füllung, Rechtsklick: Kontur</source>
     <message>
         <source>Bereich: %1 x %2 mm</source>
         <translation>区域：%1 x %2 mm</translation>
+    </message>
+</context>
+<context>
+    <name>vek::ExternalMcp</name>
+    <message>
+        <source>Port %1 ist belegt (läuft TANGENTA schon?).</source>
+        <translation>端口 %1 已被占用（TANGENTA 是否已在运行？）。</translation>
+    </message>
+    <message>
+        <source>Der Ordner %1 lässt sich nicht anlegen.</source>
+        <translation>无法创建文件夹 %1。</translation>
+    </message>
+    <message>
+        <source>%1 lässt sich nicht schreiben.</source>
+        <translation>无法写入 %1。</translation>
+    </message>
+</context>
+<context>
+    <name>vek::FontBox</name>
+    <message>
+        <source>Schriftliste</source>
+        <translation>字体列表</translation>
+    </message>
+    <message>
+        <source>Zuletzt verwendete Schriften</source>
+        <translation>最近使用的字体</translation>
+    </message>
+    <message>
+        <source>Alle Schriften</source>
+        <translation>所有字体</translation>
     </message>
 </context>
 <context>
@@ -4643,6 +5908,41 @@ Doppelklick fügt einen hinzu, Entf löscht ihn</source>
     </message>
 </context>
 <context>
+    <name>vek::HelpWindow</name>
+    <message>
+        <source>TANGENTA-Hilfe</source>
+        <translation>TANGENTA 帮助</translation>
+    </message>
+    <message>
+        <source>Suchen …</source>
+        <translation>搜索…</translation>
+    </message>
+    <message>
+        <source>Zurück</source>
+        <translation>后退</translation>
+    </message>
+    <message>
+        <source>Vorwärts</source>
+        <translation>前进</translation>
+    </message>
+    <message>
+        <source>Startseite</source>
+        <translation>首页</translation>
+    </message>
+    <message>
+        <source>Zur Übersicht der Hilfe</source>
+        <translation>转到帮助概览</translation>
+    </message>
+    <message>
+        <source>TANGENTA-Hilfe – %1</source>
+        <translation>TANGENTA 帮助 – %1</translation>
+    </message>
+    <message>
+        <source>Nichts gefunden</source>
+        <translation>未找到</translation>
+    </message>
+</context>
+<context>
     <name>vek::ImageAdjustDialog</name>
     <message>
         <source>Bildanpassungseditor</source>
@@ -4692,12 +5992,44 @@ Doppelklick fügt einen hinzu, Entf löscht ihn</source>
 <context>
     <name>vek::ImagePreviewDialog</name>
     <message>
+        <source>Mausrad: zoomen · Ziehen: verschieben · Doppelklick: ganzes Bild</source>
+        <translation>鼠标滚轮：缩放 · 拖动：平移 · 双击：整个图像</translation>
+    </message>
+    <message>
+        <source>Vorher</source>
+        <translation>之前</translation>
+    </message>
+    <message>
+        <source>Nachher</source>
+        <translation>之后</translation>
+    </message>
+    <message>
+        <source>Vorschau</source>
+        <translation>预览</translation>
+    </message>
+    <message>
         <source>Nur Ergebnis</source>
         <translation>仅结果</translation>
     </message>
     <message>
         <source>Vorher/Nachher</source>
         <translation>前后对比</translation>
+    </message>
+    <message>
+        <source>Verkleinern</source>
+        <translation>缩小</translation>
+    </message>
+    <message>
+        <source>Vergrössern</source>
+        <translation>放大</translation>
+    </message>
+    <message>
+        <source>Ganzes Bild</source>
+        <translation>整个图像</translation>
+    </message>
+    <message>
+        <source>Ganzes Bild zeigen</source>
+        <translation>显示整个图像</translation>
     </message>
     <message>
         <source>Abbrechen</source>
@@ -4985,6 +6317,22 @@ Doppelklick fügt einen hinzu, Entf löscht ihn</source>
         <translation>页面：</translation>
     </message>
     <message>
+        <source>Originalgrösse (100 %)</source>
+        <translation>原始大小 (100 %)</translation>
+    </message>
+    <message>
+        <source>Auf das Papier einpassen</source>
+        <translation>适合纸张</translation>
+    </message>
+    <message>
+        <source> %</source>
+        <translation> %</translation>
+    </message>
+    <message>
+        <source>Grösse:</source>
+        <translation>大小：</translation>
+    </message>
+    <message>
         <source>an der kurzen Kante</source>
         <translation>沿短边</translation>
     </message>
@@ -5069,6 +6417,34 @@ Doppelklick fügt einen hinzu, Entf löscht ihn</source>
         <translation>关闭</translation>
     </message>
     <message>
+        <source>Zurück</source>
+        <translation>上一页</translation>
+    </message>
+    <message>
+        <source>Weiter</source>
+        <translation>下一页</translation>
+    </message>
+    <message>
+        <source>Vorherige Bogenseite (Bild auf)</source>
+        <translation>上一张页面 (Page Up)</translation>
+    </message>
+    <message>
+        <source>Nächste Bogenseite (Bild ab)</source>
+        <translation>下一张页面 (Page Down)</translation>
+    </message>
+    <message>
+        <source>Auf %1 (%2 x %3 mm): %4 %</source>
+        <translation>缩放到 %1 (%2 x %3 mm)：%4 %</translation>
+    </message>
+    <message>
+        <source>Seiten auf %1 % verkleinern, damit sie passen</source>
+        <translation>将页面缩小到 %1 % 以便放下</translation>
+    </message>
+    <message>
+        <source>Seiten auf %1 % verkleinern, damit Rand und Marken Platz haben</source>
+        <translation>将页面缩小到 %1 %，为边距和标记留出空间</translation>
+    </message>
+    <message>
         <source>Vorderseite</source>
         <translation>正面</translation>
     </message>
@@ -5081,12 +6457,20 @@ Doppelklick fügt einen hinzu, Entf löscht ihn</source>
         <translation>。&lt;br&gt;打印后，按此顺序将印张逐一套叠，从中间折叠并装订。</translation>
     </message>
     <message>
+        <source>Seiten verkleinert oder vergrössert ausschiessen, z.B. A4-Seiten auf A5</source>
+        <translation>缩小或放大页面后拼版，例如将 A4 页面缩到 A5</translation>
+    </message>
+    <message>
         <source>.&lt;br&gt;Jeden Bogen zuerst quer (Köpfe aufeinander), dann längs falzen; Falzbogen ineinanderstecken, heften und an Kopf und Vorderkante beschneiden.</source>
         <translation>。&lt;br&gt;每个印张先横向对折（天头对齐），再纵向对折；将折手逐一套叠，装订后裁切天头和切口。</translation>
     </message>
     <message>
         <source>.&lt;br&gt;Jeden Bogen zuerst quer, dann längs falzen; Falzbogen der Reihe nach stapeln, binden und beschneiden.</source>
         <translation>。&lt;br&gt;每个印张先横向对折，再纵向对折；按顺序叠放折手，装订并裁切。</translation>
+    </message>
+    <message>
+        <source>Bogen %1 von %2, %3</source>
+        <translation>第 %1 张，共 %2 张，%3</translation>
     </message>
     <message>
         <source>Bogen %1 von %2</source>
@@ -5417,16 +6801,58 @@ Doppelklick fügt einen hinzu, Entf löscht ihn</source>
         <translation>撤销(&amp;U)</translation>
     </message>
     <message>
-        <source>&amp;Wiederholen</source>
-        <translation>重做(&amp;R)</translation>
-    </message>
-    <message>
         <source>&amp;Ausschneiden</source>
         <translation>剪切(&amp;T)</translation>
     </message>
     <message>
         <source>S&amp;chliessen</source>
         <translation>关闭(&amp;C)</translation>
+    </message>
+    <message>
+        <source>Fortschritt</source>
+        <translation>进度</translation>
+    </message>
+    <message>
+        <source>Waagrecht rollen</source>
+        <translation>水平滚动</translation>
+    </message>
+    <message>
+        <source>Senkrecht rollen</source>
+        <translation>垂直滚动</translation>
+    </message>
+    <message>
+        <source>Für Ausgabe &amp;sammeln …</source>
+        <translation>收集输出(&amp;O)…</translation>
+    </message>
+    <message>
+        <source>Für Ausgabe sammeln: Zielordner</source>
+        <translation>收集输出：目标文件夹</translation>
+    </message>
+    <message>
+        <source> – Ausgabe</source>
+        <translation> – 输出</translation>
+    </message>
+    <message>
+        <source>Für Ausgabe sammeln</source>
+        <translation>收集输出</translation>
+    </message>
+    <message>
+        <source>Gesammelt in %1:
+%2 Schriften, %3 Bilder, PDF und Bericht.</source>
+        <translation>已收集到 %1：
+%2 个字体、%3 张图像、PDF 和报告。</translation>
+    </message>
+    <message>
+        <source>Ohne Schriftdatei: %1</source>
+        <translation>无字体文件：%1</translation>
+    </message>
+    <message>
+        <source>Geringe Auflösung: %1</source>
+        <translation>低分辨率：%1</translation>
+    </message>
+    <message>
+        <source>Seriend&amp;ruck …</source>
+        <translation>套打(&amp;M)…</translation>
     </message>
     <message>
         <source>A&amp;lle schliessen</source>
@@ -5467,6 +6893,26 @@ Doppelklick fügt einen hinzu, Entf löscht ihn</source>
     <message>
         <source>&amp;Datei</source>
         <translation>文件(&amp;F)</translation>
+    </message>
+    <message>
+        <source>&amp;Zuletzt geöffnete</source>
+        <translation>最近打开(&amp;R)</translation>
+    </message>
+    <message>
+        <source>Zuletzt geöffnete</source>
+        <translation>最近打开</translation>
+    </message>
+    <message>
+        <source>%1 gibt es nicht mehr.</source>
+        <translation>%1 已不存在。</translation>
+    </message>
+    <message>
+        <source>(noch keine)</source>
+        <translation>（暂无）</translation>
+    </message>
+    <message>
+        <source>Liste &amp;leeren</source>
+        <translation>清空列表(&amp;C)</translation>
     </message>
     <message>
         <source>&amp;Bearbeiten</source>
@@ -5513,8 +6959,24 @@ Doppelklick fügt einen hinzu, Entf löscht ihn</source>
         <translation>插入二维码(&amp;Q) …</translation>
     </message>
     <message>
+        <source>&amp;Strichcode einfügen</source>
+        <translation>插入条形码(&amp;B)</translation>
+    </message>
+    <message>
+        <source>Strichcode einfügen</source>
+        <translation>插入条形码</translation>
+    </message>
+    <message>
         <source>&amp;Klonen</source>
         <translation>克隆(&amp;O)</translation>
+    </message>
+    <message>
+        <source>Kachel-Klo&amp;ne …</source>
+        <translation>平铺克隆(&amp;N)…</translation>
+    </message>
+    <message>
+        <source>Genau ein Objekt auswählen</source>
+        <translation>请只选择一个对象</translation>
     </message>
     <message>
         <source>&amp;Eigenschaften kopieren von …</source>
@@ -5751,6 +7213,26 @@ TANGENTA 在内部以每通道 16 位处理图像（相机原始数据、16 位 
     <message>
         <source>Seitenausrichtung &amp;wechseln</source>
         <translation>切换页面方向(&amp;O)</translation>
+    </message>
+    <message>
+        <source>Seiten&amp;zahl einfügen</source>
+        <translation>插入页码(&amp;N)</translation>
+    </message>
+    <message>
+        <source>Auf &amp;allen Seiten</source>
+        <translation>所有页面(&amp;A)</translation>
+    </message>
+    <message>
+        <source>Auf der aktiven &amp;Ebene</source>
+        <translation>当前图层(&amp;L)</translation>
+    </message>
+    <message>
+        <source>Seitenzahl als &amp;Feld im Text</source>
+        <translation>页码作为文本字段(&amp;F)</translation>
+    </message>
+    <message>
+        <source>Seiten&amp;anzahl als Feld im Text</source>
+        <translation>总页数作为文本字段(&amp;C)</translation>
     </message>
     <message>
         <source>An&amp;ordnen</source>
@@ -6279,6 +7761,10 @@ TANGENTA 在内部以每通道 16 位处理图像（相机原始数据、16 位 
     <message>
         <source>Färbung:</source>
         <translation>着色：</translation>
+    </message>
+    <message>
+        <source>Auflösung (detailliert – locker):</source>
+        <translation>分辨率（精细 – 松散）：</translation>
     </message>
     <message>
         <source>Wasserfarben</source>
@@ -7182,10 +8668,6 @@ TANGENTA 在内部以每通道 16 位处理图像（相机原始数据、16 位 
         <translation>撤销(&amp;U)：%1</translation>
     </message>
     <message>
-        <source>&amp;Wiederholen: %1</source>
-        <translation>重做(&amp;R)：%1</translation>
-    </message>
-    <message>
         <source>Arbeitsbereich/SuperTrace</source>
         <translation>工作区/SuperTrace</translation>
     </message>
@@ -7386,12 +8868,84 @@ TANGENTA 在内部以每通道 16 位处理图像（相机原始数据、16 位 
         <translation>图片搜索</translation>
     </message>
     <message>
+        <source>&amp;Verknüpft mit …</source>
+        <translation>链接到(&amp;L)…</translation>
+    </message>
+    <message>
+        <source>Objekt anklicken, dessen Effekte übernommen und künftig nachgeführt werden</source>
+        <translation>单击要复制效果并保持同步的对象</translation>
+    </message>
+    <message>
+        <source>Verknüpfung &amp;lösen</source>
+        <translation>取消链接(&amp;U)</translation>
+    </message>
+    <message>
+        <source>&amp;Mittellinienvektorisierung …</source>
+        <translation>中心线描摹(&amp;C)…</translation>
+    </message>
+    <message>
+        <source>&amp;Tutorial-Videos (YouTube)</source>
+        <translation>教程视频(&amp;T)（YouTube）</translation>
+    </message>
+    <message>
+        <source>LiveSketch</source>
+        <translation>LiveSketch</translation>
+    </message>
+    <message>
+        <source>Stile</source>
+        <translation>样式</translation>
+    </message>
+    <message>
+        <source>Pfadeffekte</source>
+        <translation>路径效果</translation>
+    </message>
+    <message>
+        <source>MCP-Schnittstelle: %1</source>
+        <translation>MCP 接口：%1</translation>
+    </message>
+    <message>
+        <source>Mittellinienvektorisierung</source>
+        <translation>中心线描摹</translation>
+    </message>
+    <message>
+        <source>Schwelle (0 = automatisch):</source>
+        <translation>阈值（0 = 自动）：</translation>
+    </message>
+    <message>
+        <source>Kürzeste Linie (Pixel):</source>
+        <translation>最短线条（像素）：</translation>
+    </message>
+    <message>
+        <source>Glätten:</source>
+        <translation>平滑：</translation>
+    </message>
+    <message>
+        <source>Gleiche Breite (1/0):</source>
+        <translation>统一宽度（1/0）：</translation>
+    </message>
+    <message>
+        <source>Keine Linien gefunden</source>
+        <translation>未找到线条</translation>
+    </message>
+    <message>
         <source>Das heruntergeladene Bild lässt sich nicht lesen.</source>
         <translation>无法读取下载的图像。</translation>
     </message>
     <message>
-        <source>Alle unterstützten Formate (%1 %2);;Vektorgrafik (%2);;Bilder (%1)</source>
-        <translation>所有支持的格式 (%1 %2);;矢量图形 (%2);;图像 (%1)</translation>
+        <source>Alle unterstützten Formate (%1 %2 %3 %4);;Vektorgrafik (%2);;Bilder (%1);;3D-Modelle (%3);;Tabellen: CSV, Excel, Calc (%4)</source>
+        <translation>所有支持的格式 (%1 %2 %3 %4);;矢量图形 (%2);;图像 (%1);;3D 模型 (%3);;表格：CSV、Excel、Calc (%4)</translation>
+    </message>
+    <message>
+        <source>Tabelle importieren</source>
+        <translation>导入表格</translation>
+    </message>
+    <message>
+        <source>%1 enthält keine Daten.</source>
+        <translation>%1 不包含数据。</translation>
+    </message>
+    <message>
+        <source>Verknüpfte Tabelle aktualisiert: %1</source>
+        <translation>链接的表格已更新：%1</translation>
     </message>
     <message>
         <source>%1 ist kein lesbares Bild.</source>
@@ -7430,16 +8984,8 @@ TANGENTA 在内部以每通道 16 位处理图像（相机原始数据、16 位 
         <translation>位图颜色遮罩</translation>
     </message>
     <message>
-        <source>Farbe ausblenden</source>
-        <translation>隐藏颜色</translation>
-    </message>
-    <message>
         <source>Farbe ausblenden:</source>
         <translation>隐藏颜色：</translation>
-    </message>
-    <message>
-        <source>Toleranz:</source>
-        <translation>容限：</translation>
     </message>
     <message>
         <source>&amp;Modus</source>
@@ -7787,14 +9333,6 @@ TANGENTA 在内部以每通道 16 位处理图像（相机原始数据、16 位 
         <translation>用 AI 优化图像</translation>
     </message>
     <message>
-        <source>Bild &amp;freistellen …</source>
-        <translation>图像抠图(&amp;F)…</translation>
-    </message>
-    <message>
-        <source>Bild freistellen</source>
-        <translation>图像抠图</translation>
-    </message>
-    <message>
         <source>Freistellungs-&amp;Assistent …</source>
         <translation>抠图助手(&amp;A)…</translation>
     </message>
@@ -7819,8 +9357,16 @@ TANGENTA 在内部以每通道 16 位处理图像（相机原始数据、16 位 
         <translation>帮助(&amp;H)</translation>
     </message>
     <message>
+        <source>&amp;Hilfe-Inhalt</source>
+        <translation>帮助内容(&amp;H)</translation>
+    </message>
+    <message>
         <source>TANGENTA im &amp;Web (tangenta.ch)</source>
         <translation>TANGENTA 网站(&amp;W) (tangenta.ch)</translation>
+    </message>
+    <message>
+        <source>Nach neuer &amp;Version suchen …</source>
+        <translation>检查新版本(&amp;V)…</translation>
     </message>
     <message>
         <source>Ü&amp;ber TANGENTA …</source>
@@ -7833,6 +9379,10 @@ TANGENTA 在内部以每通道 16 位处理图像（相机原始数据、16 位 
     <message>
         <source>Effekte</source>
         <translation>效果</translation>
+    </message>
+    <message>
+        <source>Wieder&amp;herstellen: %1</source>
+        <translation>重做(&amp;R)：%1</translation>
     </message>
     <message>
         <source>Freistellungs-Assistent</source>
@@ -7885,6 +9435,190 @@ TANGENTA 在内部以每通道 16 位处理图像（相机原始数据、16 位 
     <message>
         <source>Texteigenschaften</source>
         <translation>文本属性</translation>
+    </message>
+    <message>
+        <source>&amp;3D</source>
+        <translation>3D(&amp;3)</translation>
+    </message>
+    <message>
+        <source>In &amp;3D umwandeln</source>
+        <translation>转换为 3D(&amp;3)</translation>
+    </message>
+    <message>
+        <source>&amp;Einzeln in 3D umwandeln</source>
+        <translation>逐个转换为 3D(&amp;I)</translation>
+    </message>
+    <message>
+        <source>3D &amp;aufheben</source>
+        <translation>取消 3D(&amp;U)</translation>
+    </message>
+    <message>
+        <source>&amp;Grundkörper einfügen</source>
+        <translation>插入基本体(&amp;P)</translation>
+    </message>
+    <message>
+        <source>&amp;Kugel</source>
+        <translation>球体(&amp;S)</translation>
+    </message>
+    <message>
+        <source>&amp;Würfel</source>
+        <translation>立方体(&amp;C)</translation>
+    </message>
+    <message>
+        <source>&amp;Zylinder</source>
+        <translation>圆柱体(&amp;Y)</translation>
+    </message>
+    <message>
+        <source>K&amp;egel</source>
+        <translation>圆锥体(&amp;O)</translation>
+    </message>
+    <message>
+        <source>&amp;Torus</source>
+        <translation>圆环(&amp;T)</translation>
+    </message>
+    <message>
+        <source>Ka&amp;psel</source>
+        <translation>胶囊体(&amp;P)</translation>
+    </message>
+    <message>
+        <source>3D-&amp;Modell importieren (OBJ, STL) …</source>
+        <translation>导入 3D 模型 (OBJ, STL)(&amp;M)…</translation>
+    </message>
+    <message>
+        <source>&amp;Flamme einfügen</source>
+        <translation>插入火焰(&amp;F)</translation>
+    </message>
+    <message>
+        <source>Flammen aus dem &amp;Körper</source>
+        <translation>从物体生成火焰(&amp;B)</translation>
+    </message>
+    <message>
+        <source>3D &amp;drehen</source>
+        <translation>3D 旋转(&amp;R)</translation>
+    </message>
+    <message>
+        <source>Andockfenster 3&amp;D</source>
+        <translation>3D 泊坞窗(&amp;D)</translation>
+    </message>
+    <message>
+        <source>3D drehen</source>
+        <translation>3D 旋转</translation>
+    </message>
+    <message>
+        <source>3D</source>
+        <translation>3D</translation>
+    </message>
+    <message>
+        <source>Effekt wird berechnet: %1 …</source>
+        <translation>正在计算效果：%1…</translation>
+    </message>
+    <message>
+        <source>Automatische Sicherung …</source>
+        <translation>自动备份…</translation>
+    </message>
+    <message>
+        <source>Datei wird gespeichert …</source>
+        <translation>正在保存文件…</translation>
+    </message>
+    <message>
+        <source>Seiten importieren</source>
+        <translation>导入页面</translation>
+    </message>
+    <message>
+        <source>%1 hat %2 Seiten. Welche sollen importiert werden?</source>
+        <translation>%1 共有 %2 页。要导入哪些页？</translation>
+    </message>
+    <message>
+        <source>Alle Seiten</source>
+        <translation>所有页面</translation>
+    </message>
+    <message>
+        <source>Nur Seite:</source>
+        <translation>仅页面：</translation>
+    </message>
+    <message>
+        <source>Seiten von:</source>
+        <translation>页面从：</translation>
+    </message>
+    <message>
+        <source>bis</source>
+        <translation>到</translation>
+    </message>
+    <message>
+        <source>Eine Seite kommt auf die aktuelle Seite. Mehrere werden als neue Seiten nach der aktuellen eingefügt; die folgenden Seiten rücken nach hinten, bestehende bleiben unverändert.</source>
+        <translation>单页导入到当前页面。多页将作为新页面插入到当前页面之后；后续页面依次后移，现有页面保持不变。</translation>
+    </message>
+    <message>
+        <source>%1 als Tabelle einfügen.</source>
+        <translation>将 %1 作为表格插入。</translation>
+    </message>
+    <message>
+        <source>Tabellenblatt:</source>
+        <translation>工作表：</translation>
+    </message>
+    <message>
+        <source>&amp;Importieren: eine Kopie der Daten, unabhängig von der Datei</source>
+        <translation>导入(&amp;I)：数据副本，与文件无关</translation>
+    </message>
+    <message>
+        <source>&amp;Verknüpfen: ändert sich die Datei, übernimmt TANGENTA die Änderungen automatisch</source>
+        <translation>链接(&amp;L)：文件更改时，TANGENTA 自动应用更改</translation>
+    </message>
+    <message>
+        <source>Sichtbarer Ausschnitt</source>
+        <translation>显示范围</translation>
+    </message>
+    <message>
+        <source>Abbrechen</source>
+        <translation>取消</translation>
+    </message>
+    <message>
+        <source>%1 lässt sich nicht als 3D-Modell lesen: %2</source>
+        <translation>无法将 %1 作为 3D 模型读取：%2</translation>
+    </message>
+    <message>
+        <source>3D-Modell importieren</source>
+        <translation>导入 3D 模型</translation>
+    </message>
+    <message>
+        <source>3D-Modelle (*.obj *.stl);;Alle Dateien (*)</source>
+        <translation>3D 模型 (*.obj *.stl);;所有文件 (*)</translation>
+    </message>
+    <message>
+        <source>Toleranz (%):</source>
+        <translation>容差（%）：</translation>
+    </message>
+    <message>
+        <source>Tabelle &amp;importieren (CSV, Excel, Calc) …</source>
+        <translation>导入表格(&amp;I)（CSV、Excel、Calc）…</translation>
+    </message>
+    <message>
+        <source>Tabellen: CSV, Excel, Calc (%1)</source>
+        <translation>表格：CSV、Excel、Calc (%1)</translation>
+    </message>
+    <message>
+        <source>&amp;Zahlenformat</source>
+        <translation>数字格式(&amp;N)</translation>
+    </message>
+    <message>
+        <source>Ausrichten und &amp;Schrift</source>
+        <translation>对齐和字体(&amp;F)</translation>
+    </message>
+    <message>
+        <source>&amp;Rahmen</source>
+        <translation>边框(&amp;B)</translation>
+    </message>
+    <message>
+        <source>&amp;Farben</source>
+        <translation>颜色(&amp;C)</translation>
+    </message>
+    <message>
+        <source>&amp;Ausschnitt</source>
+        <translation>显示范围(&amp;S)</translation>
+    </message>
+    <message>
+        <source>Zuerst eine Tabelle wählen</source>
+        <translation>请先选择一个表格</translation>
     </message>
     <message>
         <source>Objekt anklicken, von dem die Eigenschaften kopiert werden</source>
@@ -8059,6 +9793,10 @@ TANGENTA 在内部以每通道 16 位处理图像（相机原始数据、16 位 
         <translation>TANGENTA 无法写入 .%1 格式。</translation>
     </message>
     <message>
+        <source>Wird exportiert: %1 …</source>
+        <translation>正在导出：%1…</translation>
+    </message>
+    <message>
         <source>%1 konnte nicht exportiert werden.
 
 %2</source>
@@ -8127,6 +9865,10 @@ TANGENTA 在内部以每通道 16 位处理图像（相机原始数据、16 位 
         </translation>
     </message>
     <message>
+        <source>PDF wird geschrieben: %1 …</source>
+        <translation>正在写入 PDF：%1…</translation>
+    </message>
+    <message>
         <source>Als PDF freigeben</source>
         <translation>共享为 PDF</translation>
     </message>
@@ -8159,12 +9901,20 @@ TANGENTA 在内部以每通道 16 位处理图像（相机原始数据、16 位 
         <translation>已发布：%1</translation>
     </message>
     <message>
+        <source>Wird gedruckt …</source>
+        <translation>正在打印…</translation>
+    </message>
+    <message>
         <source>Drucken</source>
         <translation>打印</translation>
     </message>
     <message>
         <source>Druckvorschau</source>
         <translation>打印预览</translation>
+    </message>
+    <message>
+        <source>Datei wird geöffnet …</source>
+        <translation>正在打开文件…</translation>
     </message>
     <message>
         <source>Öffnen fehlgeschlagen</source>
@@ -8225,7 +9975,7 @@ TANGENTA 在内部以每通道 16 位处理图像（相机原始数据、16 位 
         <translation>油画</translation>
     </message>
     <message>
-        <source>Gaußsche Unschärfe</source>
+        <source>Gausssche Unschärfe</source>
         <translation>高斯模糊</translation>
     </message>
     <message>
@@ -8410,6 +10160,148 @@ TANGENTA 在内部以每通道 16 位处理图像（相机原始数据、16 位 
     </message>
 </context>
 <context>
+    <name>vek::MaterialBrowser</name>
+    <message>
+        <source>Suchen</source>
+        <translation>搜索</translation>
+    </message>
+    <message>
+        <source>Weitere HDRIs …</source>
+        <translation>更多 HDRI…</translation>
+    </message>
+    <message>
+        <source>Weitere Materialien …</source>
+        <translation>更多材质…</translation>
+    </message>
+    <message>
+        <source>Weitere Fotomaterialien bzw. HDRI-Umgebungen von ambientCG und Poly Haven herunterladen</source>
+        <translation>从 ambientCG 和 Poly Haven 下载更多照片材质或 HDRI 环境</translation>
+    </message>
+    <message>
+        <source>Anwenden</source>
+        <translation>应用</translation>
+    </message>
+    <message>
+        <source>Aus der Bibliothek entfernen</source>
+        <translation>从库中移除</translation>
+    </message>
+    <message>
+        <source>Quelle: %1</source>
+        <translation>来源：%1</translation>
+    </message>
+    <message>
+        <source>Alle</source>
+        <translation>全部</translation>
+    </message>
+    <message>
+        <source>Quelle: %1 (%2)</source>
+        <translation>来源：%1（%2）</translation>
+    </message>
+    <message>
+        <source>Gerechnetes Material, in jeder Grösse scharf</source>
+        <translation>程序生成的材质，任何尺寸都清晰</translation>
+    </message>
+    <message>
+        <source>Heruntergeladen</source>
+        <translation>已下载</translation>
+    </message>
+</context>
+<context>
+    <name>vek::MaterialDownloadDialog</name>
+    <message>
+        <source>HDRI-Umgebungen herunterladen</source>
+        <translation>下载 HDRI 环境</translation>
+    </message>
+    <message>
+        <source>Materialien herunterladen</source>
+        <translation>下载材质</translation>
+    </message>
+    <message>
+        <source>Suchwort (englisch, z. B. studio, sunset, forest)</source>
+        <translation>搜索词（英文，例如 studio、sunset、forest）</translation>
+    </message>
+    <message>
+        <source>Suchwort (englisch, z. B. wood, marble, metal)</source>
+        <translation>搜索词（英文，例如 wood、marble、metal）</translation>
+    </message>
+    <message>
+        <source>Suchen</source>
+        <translation>搜索</translation>
+    </message>
+    <message>
+        <source>Quelle:</source>
+        <translation>来源：</translation>
+    </message>
+    <message>
+        <source>Mehr laden</source>
+        <translation>加载更多</translation>
+    </message>
+    <message>
+        <source>Auflösung der Bilder: 1K reicht für die meisten Objekte auf der Seite, 4K für grosse Flächen im Druck</source>
+        <translation>图像分辨率：1K 足以满足页面上的大多数对象，4K 用于印刷中的大面积区域</translation>
+    </message>
+    <message>
+        <source>Herunterladen</source>
+        <translation>下载</translation>
+    </message>
+    <message>
+        <source>Schliessen</source>
+        <translation>关闭</translation>
+    </message>
+    <message>
+        <source>Auflösung:</source>
+        <translation>分辨率：</translation>
+    </message>
+    <message>
+        <source>Quelle: &lt;a href=&quot;https://polyhaven.com&quot;&gt;Poly Haven&lt;/a&gt; (polyhaven.com). Alle Inhalte sind CC0 und dürfen frei verwendet werden; Poly Haven lebt von Spenden.</source>
+        <translation>来源：&lt;a href=&quot;https://polyhaven.com&quot;&gt;Poly Haven&lt;/a&gt;（polyhaven.com）。所有内容均为 CC0，可自由使用；Poly Haven 依靠捐赠运营。</translation>
+    </message>
+    <message>
+        <source>Quelle: &lt;a href=&quot;https://ambientcg.com&quot;&gt;ambientCG&lt;/a&gt; (ambientcg.com). Alle Inhalte sind CC0 und dürfen frei verwendet werden.</source>
+        <translation>来源：&lt;a href=&quot;https://ambientcg.com&quot;&gt;ambientCG&lt;/a&gt;（ambientcg.com）。所有内容均为 CC0，可自由使用。</translation>
+    </message>
+    <message>
+        <source>Katalog nicht erreichbar: %1</source>
+        <translation>无法访问目录：%1</translation>
+    </message>
+    <message>
+        <source>Fehler: %1</source>
+        <translation>错误：%1</translation>
+    </message>
+    <message>
+        <source>1 Eintrag heruntergeladen und in der Bibliothek abgelegt.</source>
+        <translation>已下载 1 个条目并存入库中。</translation>
+    </message>
+    <message>
+        <source>%1 Einträge heruntergeladen und in der Bibliothek abgelegt.</source>
+        <translation>已下载 %1 个条目并存入库中。</translation>
+    </message>
+    <message>
+        <source>Lade 1 Eintrag herunter …</source>
+        <translation>正在下载 1 个条目…</translation>
+    </message>
+    <message>
+        <source>Lade %1 Einträge herunter …</source>
+        <translation>正在下载 %1 个条目…</translation>
+    </message>
+    <message>
+        <source>Katalog wird geladen …</source>
+        <translation>正在加载目录…</translation>
+    </message>
+    <message>
+        <source>Bereits in der Bibliothek</source>
+        <translation>已在库中</translation>
+    </message>
+    <message>
+        <source>%1 von %2 Einträgen angezeigt. Mehrere auswählen mit Strg oder Umschalt.</source>
+        <translation>显示 %2 个条目中的 %1 个。按住 Ctrl 或 Shift 可多选。</translation>
+    </message>
+    <message>
+        <source>Wählen Sie zuerst einen oder mehrere Einträge.</source>
+        <translation>请先选择一个或多个条目。</translation>
+    </message>
+</context>
+<context>
     <name>vek::MediaDocker</name>
     <message>
         <source>Zuletzt verwendet</source>
@@ -8528,6 +10420,800 @@ TANGENTA 在内部以每通道 16 位处理图像（相机原始数据、16 位 
     <message>
         <source>Lage des Knotens auf der Verlaufslinie</source>
         <translation>节点在渐变线上的位置</translation>
+    </message>
+</context>
+<context>
+    <name>vek::Object3DDocker</name>
+    <message>
+        <source>In 3D umwandeln</source>
+        <translation>转换为 3D</translation>
+    </message>
+    <message>
+        <source>Die Auswahl wird ein 3D-Objekt; jedes Objekt (eine Gruppe als Ganzes) wird ein Körper derselben Szene</source>
+        <translation>所选内容成为一个 3D 对象；每个对象（群组作为整体）成为同一场景中的一个物体</translation>
+    </message>
+    <message>
+        <source>Einzeln</source>
+        <translation>单独</translation>
+    </message>
+    <message>
+        <source>Jedes ausgewählte Objekt wird ein eigenes 3D-Objekt</source>
+        <translation>每个所选对象各自成为一个 3D 对象</translation>
+    </message>
+    <message>
+        <source>3D aufheben</source>
+        <translation>取消 3D</translation>
+    </message>
+    <message>
+        <source>Zurück zu den Objekten, aus denen das 3D-Objekt entstanden ist</source>
+        <translation>返回到生成此 3D 对象的原始对象</translation>
+    </message>
+    <message>
+        <source>Körper:</source>
+        <translation>物体：</translation>
+    </message>
+    <message>
+        <source>Form</source>
+        <translation>形状</translation>
+    </message>
+    <message>
+        <source>Material</source>
+        <translation>材质</translation>
+    </message>
+    <message>
+        <source>Licht</source>
+        <translation>灯光</translation>
+    </message>
+    <message>
+        <source>Szene</source>
+        <translation>场景</translation>
+    </message>
+    <message>
+        <source>Art:</source>
+        <translation>类型：</translation>
+    </message>
+    <message>
+        <source>Extrudieren</source>
+        <translation>挤出</translation>
+    </message>
+    <message>
+        <source>Aufblasen</source>
+        <translation>膨胀</translation>
+    </message>
+    <message>
+        <source>Drehkörper</source>
+        <translation>旋转体</translation>
+    </message>
+    <message>
+        <source>Grundkörper:</source>
+        <translation>基本体：</translation>
+    </message>
+    <message>
+        <source>Kugel</source>
+        <translation>球体</translation>
+    </message>
+    <message>
+        <source>Würfel</source>
+        <translation>立方体</translation>
+    </message>
+    <message>
+        <source>Zylinder</source>
+        <translation>圆柱体</translation>
+    </message>
+    <message>
+        <source>Kegel</source>
+        <translation>圆锥体</translation>
+    </message>
+    <message>
+        <source>Torus</source>
+        <translation>圆环</translation>
+    </message>
+    <message>
+        <source>Kapsel</source>
+        <translation>胶囊体</translation>
+    </message>
+    <message>
+        <source>Tiefe:</source>
+        <translation>深度：</translation>
+    </message>
+    <message>
+        <source>Wölbung reicht nach innen:</source>
+        <translation>向内凸起：</translation>
+    </message>
+    <message>
+        <source>Vorn und hinten gewölbt</source>
+        <translation>前后均凸起</translation>
+    </message>
+    <message>
+        <source>Drehachse:</source>
+        <translation>旋转轴：</translation>
+    </message>
+    <message>
+        <source>Breite:</source>
+        <translation>宽度：</translation>
+    </message>
+    <message>
+        <source>Höhe:</source>
+        <translation>高度：</translation>
+    </message>
+    <message>
+        <source>Kanten runden:</source>
+        <translation>圆化边缘：</translation>
+    </message>
+    <message>
+        <source>Radius oben:</source>
+        <translation>顶部半径：</translation>
+    </message>
+    <message>
+        <source>Massstab:</source>
+        <translation>比例：</translation>
+    </message>
+    <message>
+        <source>Feuer</source>
+        <translation>火</translation>
+    </message>
+    <message>
+        <source>Höhe der Flammen:</source>
+        <translation>火焰高度：</translation>
+    </message>
+    <message>
+        <source>Breite der Quelle:</source>
+        <translation>火源宽度：</translation>
+    </message>
+    <message>
+        <source>Wirbel:</source>
+        <translation>湍流：</translation>
+    </message>
+    <message>
+        <source>Temperatur:</source>
+        <translation>温度：</translation>
+    </message>
+    <message>
+        <source>Glut 1000 K, Kerze 1900 K, Holzfeuer 1400 K, Gasflamme 2200 K; heisser = heller und weisser</source>
+        <translation>余烬 1000 K，蜡烛 1900 K，柴火 1400 K，燃气火焰 2200 K；温度越高越亮越白</translation>
+    </message>
+    <message>
+        <source>Helligkeit:</source>
+        <translation>亮度：</translation>
+    </message>
+    <message>
+        <source>Rauch:</source>
+        <translation>烟：</translation>
+    </message>
+    <message>
+        <source>Zufallswert:</source>
+        <translation>随机值：</translation>
+    </message>
+    <message>
+        <source>Ein anderer Wert ergibt eine andere Flamme</source>
+        <translation>不同的值生成不同的火焰</translation>
+    </message>
+    <message>
+        <source>Verknüpfung</source>
+        <translation>组合</translation>
+    </message>
+    <message>
+        <source>Mit den Körpern davor:</source>
+        <translation>与前面的物体：</translation>
+    </message>
+    <message>
+        <source>Eigenständig</source>
+        <translation>独立</translation>
+    </message>
+    <message>
+        <source>Verschmolzen</source>
+        <translation>已焊接</translation>
+    </message>
+    <message>
+        <source>Schneidet aus</source>
+        <translation>挖空</translation>
+    </message>
+    <message>
+        <source>Schnittmenge</source>
+        <translation>相交</translation>
+    </message>
+    <message>
+        <source>Weicher Übergang:</source>
+        <translation>平滑过渡：</translation>
+    </message>
+    <message>
+        <source>In Scheiben schneiden</source>
+        <translation>切成薄片</translation>
+    </message>
+    <message>
+        <source>Scheiben:</source>
+        <translation>薄片数：</translation>
+    </message>
+    <message>
+        <source>keine</source>
+        <translation>无</translation>
+    </message>
+    <message>
+        <source>Fuge:</source>
+        <translation>间隙：</translation>
+    </message>
+    <message>
+        <source>Drehung je Scheibe:</source>
+        <translation>每片旋转：</translation>
+    </message>
+    <message>
+        <source>Farben:</source>
+        <translation>颜色：</translation>
+    </message>
+    <message>
+        <source>Alle gleich</source>
+        <translation>全部相同</translation>
+    </message>
+    <message>
+        <source>Regenbogen</source>
+        <translation>彩虹</translation>
+    </message>
+    <message>
+        <source>Nach unten dunkler</source>
+        <translation>向下渐暗</translation>
+    </message>
+    <message>
+        <source>Abschrägung</source>
+        <translation>斜角</translation>
+    </message>
+    <message>
+        <source>Abschrägung:</source>
+        <translation>斜角：</translation>
+    </message>
+    <message>
+        <source>Keine</source>
+        <translation>无</translation>
+    </message>
+    <message>
+        <source>Flach</source>
+        <translation>平直</translation>
+    </message>
+    <message>
+        <source>Rund</source>
+        <translation>圆弧</translation>
+    </message>
+    <message>
+        <source>Hohlkehle</source>
+        <translation>凹弧</translation>
+    </message>
+    <message>
+        <source>Hinten gleich abschrägen</source>
+        <translation>背面同样倒斜角</translation>
+    </message>
+    <message>
+        <source>Lage des Körpers</source>
+        <translation>物体位置</translation>
+    </message>
+    <message>
+        <source>Drehung x:</source>
+        <translation>旋转 x：</translation>
+    </message>
+    <message>
+        <source>Drehung y:</source>
+        <translation>旋转 y：</translation>
+    </message>
+    <message>
+        <source>Drehung z:</source>
+        <translation>旋转 z：</translation>
+    </message>
+    <message>
+        <source>Verschiebung x:</source>
+        <translation>平移 x：</translation>
+    </message>
+    <message>
+        <source>Verschiebung y:</source>
+        <translation>平移 y：</translation>
+    </message>
+    <message>
+        <source>Verschiebung z:</source>
+        <translation>平移 z：</translation>
+    </message>
+    <message>
+        <source>Wirft Schatten</source>
+        <translation>投射阴影</translation>
+    </message>
+    <message>
+        <source>Empfängt Schatten</source>
+        <translation>接收阴影</translation>
+    </message>
+    <message>
+        <source>Ganze Szene</source>
+        <translation>整个场景</translation>
+    </message>
+    <message>
+        <source>Körper werfen Schatten aufeinander</source>
+        <translation>物体相互投射阴影</translation>
+    </message>
+    <message>
+        <source>Mit dem Hilfsmittel „3D drehen“ dreht man Szene und Körper direkt mit der Maus.</source>
+        <translation>使用「3D 旋转」工具可直接用鼠标旋转场景和物体。</translation>
+    </message>
+    <message>
+        <source>Teil:</source>
+        <translation>部件：</translation>
+    </message>
+    <message>
+        <source>Bibliothek</source>
+        <translation>库</translation>
+    </message>
+    <message>
+        <source>Oberfläche</source>
+        <translation>表面</translation>
+    </message>
+    <message>
+        <source>Farbe:</source>
+        <translation>颜色：</translation>
+    </message>
+    <message>
+        <source>Eigene Farbe für Seiten und Abschrägung</source>
+        <translation>侧面和斜角使用单独颜色</translation>
+    </message>
+    <message>
+        <source>Seitenfarbe:</source>
+        <translation>侧面颜色：</translation>
+    </message>
+    <message>
+        <source>Glanzlichter:</source>
+        <translation>高光：</translation>
+    </message>
+    <message>
+        <source>Rauheit:</source>
+        <translation>粗糙度：</translation>
+    </message>
+    <message>
+        <source>Metall:</source>
+        <translation>金属度：</translation>
+    </message>
+    <message>
+        <source>Spiegelung:</source>
+        <translation>反射：</translation>
+    </message>
+    <message>
+        <source>Durchsichtigkeit (Glas):</source>
+        <translation>透明度（玻璃）：</translation>
+    </message>
+    <message>
+        <source>Brechzahl:</source>
+        <translation>折射率：</translation>
+    </message>
+    <message>
+        <source>Durchscheinen:</source>
+        <translation>透光：</translation>
+    </message>
+    <message>
+        <source>Licht dringt ein:</source>
+        <translation>光线透入：</translation>
+    </message>
+    <message>
+        <source>Leuchten:</source>
+        <translation>自发光：</translation>
+    </message>
+    <message>
+        <source>Gebürstet (gerichteter Glanz):</source>
+        <translation>拉丝（定向光泽）：</translation>
+    </message>
+    <message>
+        <source>Farbzerstreuung (Feuer):</source>
+        <translation>色散（火彩）：</translation>
+    </message>
+    <message>
+        <source>Muster</source>
+        <translation>图样</translation>
+    </message>
+    <message>
+        <source>Muster:</source>
+        <translation>图样：</translation>
+    </message>
+    <message>
+        <source>Projektion:</source>
+        <translation>投影：</translation>
+    </message>
+    <message>
+        <source>Eben</source>
+        <translation>平面</translation>
+    </message>
+    <message>
+        <source>UV (Modell)</source>
+        <translation>UV（模型）</translation>
+    </message>
+    <message>
+        <source>Grösse:</source>
+        <translation>大小：</translation>
+    </message>
+    <message>
+        <source>Farbe 2:</source>
+        <translation>颜色 2：</translation>
+    </message>
+    <message>
+        <source>Farbe 3:</source>
+        <translation>颜色 3：</translation>
+    </message>
+    <message>
+        <source>Relief:</source>
+        <translation>浮雕：</translation>
+    </message>
+    <message>
+        <source>Tiefe der Struktur:</source>
+        <translation>纹理深度：</translation>
+    </message>
+    <message>
+        <source>Licht hinzufügen</source>
+        <translation>添加灯光</translation>
+    </message>
+    <message>
+        <source>Entfernen</source>
+        <translation>移除</translation>
+    </message>
+    <message>
+        <source>Licht entfernen</source>
+        <translation>移除灯光</translation>
+    </message>
+    <message>
+        <source>Gewähltes Licht</source>
+        <translation>所选灯光</translation>
+    </message>
+    <message>
+        <source>Vorlage wählen …</source>
+        <translation>选择预设…</translation>
+    </message>
+    <message>
+        <source>Lichtart:</source>
+        <translation>灯光类型：</translation>
+    </message>
+    <message>
+        <source>Richtung:</source>
+        <translation>方向：</translation>
+    </message>
+    <message>
+        <source>Typ:</source>
+        <translation>类型：</translation>
+    </message>
+    <message>
+        <source>Sonne oder Punktlicht</source>
+        <translation>太阳或点光源</translation>
+    </message>
+    <message>
+        <source>Röhre</source>
+        <translation>灯管</translation>
+    </message>
+    <message>
+        <source>Fläche</source>
+        <translation>面光源</translation>
+    </message>
+    <message>
+        <source>unendlich (Sonne)</source>
+        <translation>无限远（太阳）</translation>
+    </message>
+    <message>
+        <source>Durchmesser:</source>
+        <translation>直径：</translation>
+    </message>
+    <message>
+        <source>Länge:</source>
+        <translation>长度：</translation>
+    </message>
+    <message>
+        <source>Höhe der Fläche:</source>
+        <translation>面光源高度：</translation>
+    </message>
+    <message>
+        <source>Lichtkegel:</source>
+        <translation>光锥：</translation>
+    </message>
+    <message>
+        <source>rundum</source>
+        <translation>全方向</translation>
+    </message>
+    <message>
+        <source>Rand des Kegels weich:</source>
+        <translation>光锥边缘柔化：</translation>
+    </message>
+    <message>
+        <source>Farbtemperatur:</source>
+        <translation>色温：</translation>
+    </message>
+    <message>
+        <source>aus (nur Farbe)</source>
+        <translation>关（仅颜色）</translation>
+    </message>
+    <message>
+        <source>Kerzenlicht 1900 K, Glühbirne 2700 K, Halogen 3200 K, Neon 4000 K, Mittagssonne 5500 K, bedeckter Himmel 6500 K</source>
+        <translation>烛光 1900 K，白炽灯 2700 K，卤素灯 3200 K，荧光灯 4000 K，正午阳光 5500 K，阴天 6500 K</translation>
+    </message>
+    <message>
+        <source>Stärke:</source>
+        <translation>强度：</translation>
+    </message>
+    <message>
+        <source>Ohne HDRI (Fotostudio oder Himmel)</source>
+        <translation>无 HDRI（摄影棚或天空）</translation>
+    </message>
+    <message>
+        <source>Gerechnetes Fotostudio mit Softboxen oder ein Himmel zum Stand der Sonne statt eines Umgebungsfotos</source>
+        <translation>使用程序生成的带柔光箱的摄影棚，或按太阳位置生成的天空，代替环境照片</translation>
+    </message>
+    <message>
+        <source>Ohne HDRI:</source>
+        <translation>无 HDRI：</translation>
+    </message>
+    <message>
+        <source>Fotostudio</source>
+        <translation>摄影棚</translation>
+    </message>
+    <message>
+        <source>Himmel (Stand der Sonne)</source>
+        <translation>天空（太阳位置）</translation>
+    </message>
+    <message>
+        <source>Dunst:</source>
+        <translation>薄雾：</translation>
+    </message>
+    <message>
+        <source>Bewölkung:</source>
+        <translation>云量：</translation>
+    </message>
+    <message>
+        <source>Wände:</source>
+        <translation>墙面：</translation>
+    </message>
+    <message>
+        <source>Boden:</source>
+        <translation>地面：</translation>
+    </message>
+    <message>
+        <source>Sonne</source>
+        <translation>太阳</translation>
+    </message>
+    <message>
+        <source>Scheinwerfer</source>
+        <translation>聚光灯</translation>
+    </message>
+    <message>
+        <source>Punktlicht</source>
+        <translation>点光源</translation>
+    </message>
+    <message>
+        <source>Licht %1: %2, %3°, Höhe %4°, %5 %</source>
+        <translation>灯光 %1：%2，%3°，高度 %4°，%5 %</translation>
+    </message>
+    <message>
+        <source>Umgebungslicht</source>
+        <translation>环境光</translation>
+    </message>
+    <message>
+        <source>Aufhellung:</source>
+        <translation>补光：</translation>
+    </message>
+    <message>
+        <source>Kamera</source>
+        <translation>相机</translation>
+    </message>
+    <message>
+        <source>Abstand:</source>
+        <translation>间距：</translation>
+    </message>
+    <message>
+        <source>Grösse der Sonne:</source>
+        <translation>太阳大小：</translation>
+    </message>
+    <message>
+        <source>Mit dem Hilfsmittel „3D drehen“ zieht man die Lichter als Sonnen über den Kreis; mit gedrückter Umschalttaste ändert man ihren Abstand (ganz hinaus = unendlich weit, wie die Sonne).</source>
+        <translation>使用「3D 旋转」工具可将灯光作为太阳在圆上拖动；按住 Shift 键可更改其距离（拖到最外侧 = 无限远，如同太阳）。</translation>
+    </message>
+    <message>
+        <source>Schwenken:</source>
+        <translation>水平转动：</translation>
+    </message>
+    <message>
+        <source>Neigen:</source>
+        <translation>俯仰：</translation>
+    </message>
+    <message>
+        <source>Parallelprojektion (ohne Fluchtpunkt)</source>
+        <translation>平行投影（无灭点）</translation>
+    </message>
+    <message>
+        <source>Blende (Tiefenschärfe):</source>
+        <translation>光圈（景深）：</translation>
+    </message>
+    <message>
+        <source>Schärfeebene:</source>
+        <translation>焦平面：</translation>
+    </message>
+    <message>
+        <source>Überstrahlen:</source>
+        <translation>泛光：</translation>
+    </message>
+    <message>
+        <source>Sternfilter:</source>
+        <translation>星芒滤镜：</translation>
+    </message>
+    <message>
+        <source>Umgebung</source>
+        <translation>环境</translation>
+    </message>
+    <message>
+        <source>Drehung:</source>
+        <translation>旋转：</translation>
+    </message>
+    <message>
+        <source>Seite</source>
+        <translation>页面</translation>
+    </message>
+    <message>
+        <source>Schatten auf die Seite werfen</source>
+        <translation>在页面上投射阴影</translation>
+    </message>
+    <message>
+        <source>Deckkraft:</source>
+        <translation>不透明度：</translation>
+    </message>
+    <message>
+        <source>Abstand zur Seite:</source>
+        <translation>与页面的距离：</translation>
+    </message>
+    <message>
+        <source>Rechnen</source>
+        <translation>渲染</translation>
+    </message>
+    <message>
+        <source>Qualität:</source>
+        <translation>质量：</translation>
+    </message>
+    <message>
+        <source>Entwurf</source>
+        <translation>草稿</translation>
+    </message>
+    <message>
+        <source>Normal</source>
+        <translation>正常</translation>
+    </message>
+    <message>
+        <source>Hoch</source>
+        <translation>高</translation>
+    </message>
+    <message>
+        <source>Den Rechenweg (Grafikkarte oder CPU) wählt man unter Extras &gt; Optionen &gt; Global &gt; 3D.</source>
+        <translation>渲染方式（显卡或 CPU）可在「工具 &gt; 选项 &gt; 全局 &gt; 3D」中选择。</translation>
+    </message>
+    <message>
+        <source>Material: %1</source>
+        <translation>材质：%1</translation>
+    </message>
+    <message>
+        <source>Studio-Umgebung</source>
+        <translation>摄影棚环境</translation>
+    </message>
+    <message>
+        <source>HDRI-Umgebung</source>
+        <translation>HDRI 环境</translation>
+    </message>
+    <message>
+        <source>Kein 3D-Objekt gewählt</source>
+        <translation>未选择 3D 对象</translation>
+    </message>
+    <message>
+        <source>Die Auswahl lässt sich in ein 3D-Objekt umwandeln.</source>
+        <translation>所选内容可转换为 3D 对象。</translation>
+    </message>
+    <message>
+        <source>Wählen Sie ein 3D-Objekt, oder fügen Sie über Effekte &gt; 3D einen Grundkörper oder ein Modell ein.</source>
+        <translation>请选择一个 3D 对象，或通过「效果 &gt; 3D」插入基本体或模型。</translation>
+    </message>
+    <message>
+        <source>3D-Objekt</source>
+        <translation>3D 对象</translation>
+    </message>
+    <message>
+        <source>Alle Körper</source>
+        <translation>所有物体</translation>
+    </message>
+    <message>
+        <source>Ganzes Objekt</source>
+        <translation>整个对象</translation>
+    </message>
+    <message>
+        <source>Körper %1</source>
+        <translation>物体 %1</translation>
+    </message>
+    <message>
+        <source>Körper %1: %2</source>
+        <translation>物体 %1：%2</translation>
+    </message>
+    <message>
+        <source> (schneidet aus)</source>
+        <translation> (挖空)</translation>
+    </message>
+    <message>
+        <source> (Schnittmenge)</source>
+        <translation> (相交)</translation>
+    </message>
+    <message>
+        <source> (verschmolzen)</source>
+        <translation> (已焊接)</translation>
+    </message>
+    <message>
+        <source>Alle Teile</source>
+        <translation>所有部件</translation>
+    </message>
+    <message>
+        <source>Teil %1</source>
+        <translation>部件 %1</translation>
+    </message>
+    <message>
+        <source>Wird gerechnet …</source>
+        <translation>正在渲染…</translation>
+    </message>
+    <message>
+        <source>Wird gerechnet: %1 von %2 Abtastwerten</source>
+        <translation>正在渲染：%1 / %2 个采样</translation>
+    </message>
+    <message>
+        <source>Gerechnet mit %1: %2 Abtastwerte, %3 s</source>
+        <translation>已使用 %1 渲染：%2 个采样，%3 秒</translation>
+    </message>
+</context>
+<context>
+    <name>vek::ObjectManager</name>
+    <message>
+        <source>Neue Ebene</source>
+        <translation>新建图层</translation>
+    </message>
+    <message>
+        <source>Ebene %1</source>
+        <translation>图层 %1</translation>
+    </message>
+    <message>
+        <source>Neue Masterebene (auf allen Seiten)</source>
+        <translation>新建主图层（所有页面）</translation>
+    </message>
+    <message>
+        <source>Masterebene %1</source>
+        <translation>主图层 %1</translation>
+    </message>
+    <message>
+        <source>Ebene löschen</source>
+        <translation>删除图层</translation>
+    </message>
+    <message>
+        <source>Ebene nach oben</source>
+        <translation>图层上移</translation>
+    </message>
+    <message>
+        <source>Ebene nach unten</source>
+        <translation>图层下移</translation>
+    </message>
+    <message>
+        <source>Auswahl auf die aktive Ebene verschieben</source>
+        <translation>将所选对象移到当前图层</translation>
+    </message>
+    <message>
+        <source>Sichtbar (klicken zum Ausblenden)</source>
+        <translation>可见（单击隐藏）</translation>
+    </message>
+    <message>
+        <source>Verborgen (klicken zum Einblenden)</source>
+        <translation>隐藏（单击显示）</translation>
+    </message>
+    <message>
+        <source>Wird gedruckt und exportiert</source>
+        <translation>打印并导出</translation>
+    </message>
+    <message>
+        <source>Wird nicht gedruckt</source>
+        <translation>不打印</translation>
+    </message>
+    <message>
+        <source>Gesperrt (klicken zum Entsperren)</source>
+        <translation>已锁定（单击解锁）</translation>
+    </message>
+    <message>
+        <source>Bearbeitbar (klicken zum Sperren)</source>
+        <translation>可编辑（单击锁定）</translation>
+    </message>
+    <message>
+        <source>Aktive Ebene: neue Objekte kommen hierher</source>
+        <translation>当前图层：新对象放在这里</translation>
     </message>
 </context>
 <context>
@@ -8729,6 +11415,14 @@ TANGENTA 在内部以每通道 16 位处理图像（相机原始数据、16 位 
     <message>
         <source>Dialogfeld &apos;Neue Dokumente&apos; anzeigen</source>
         <translation>显示「新建文档」对话框</translation>
+    </message>
+    <message>
+        <source>Beim Start nach neuen Versionen suchen</source>
+        <translation>启动时检查新版本</translation>
+    </message>
+    <message>
+        <source>Fragt nach dem Start bei GitHub die neueste Veröffentlichung ab (nur die öffentliche Release-Liste, ohne Angaben zu Ihnen) und meldet eine neuere Version.</source>
+        <translation>启动后向 GitHub 查询最新发布版本（仅公开的版本列表，不包含您的任何信息），并提示有新版本。</translation>
     </message>
     <message>
         <source>Einen Begrüssungsbildschirm hat TANGENTA nicht; dann startet es mit einem leeren Dokument.</source>
@@ -10159,6 +12853,22 @@ TANGENTA 在内部以每通道 16 位处理图像（相机原始数据、16 位 
         <translation>菜单栏/%1</translation>
     </message>
     <message>
+        <source>Symbolleisten</source>
+        <translation>工具栏</translation>
+    </message>
+    <message>
+        <source>%1 (eingebaut)</source>
+        <translation>%1（内置）</translation>
+    </message>
+    <message>
+        <source>Stellt bei einer eingebauten Leiste den Auslieferungszustand wieder her</source>
+        <translation>将内置工具栏恢复为初始状态</translation>
+    </message>
+    <message>
+        <source>Befehle unter &apos;Anpassung &gt; Befehle&apos; auf eine Symbolleiste ziehen, auch auf die Standardleiste. Solange die Optionen offen sind, lassen sich die Schaltflächen in den Leisten verschieben, in eine andere Leiste ziehen oder zum Entfernen herausziehen (sonst mit gedrückter Alt-Taste). Die Leisten selbst sind am Griff frei verschiebbar.</source>
+        <translation>将“自定义 &gt; 命令”中的命令拖到工具栏上，也可以拖到标准工具栏。选项窗口打开时，可以在工具栏内移动按钮、拖到其他工具栏，或拖出工具栏将其删除（否则按住 Alt 键）。工具栏本身可通过手柄自由移动。</translation>
+    </message>
+    <message>
         <source>Dokument</source>
         <translation>文档</translation>
     </message>
@@ -11104,10 +13814,6 @@ Tastaturbefehl ändern: rechts unter &apos;Tastaturbefehle&apos;</source>
 更改快捷键：右侧的“快捷键”下</translation>
     </message>
     <message>
-        <source>Eigene Symbolleisten</source>
-        <translation>自定义工具栏</translation>
-    </message>
-    <message>
         <source>Umbenennen …</source>
         <translation>重命名…</translation>
     </message>
@@ -11134,10 +13840,6 @@ Tastaturbefehl ändern: rechts unter &apos;Tastaturbefehle&apos;</source>
     <message>
         <source>Symbolleiste &apos;%1&apos; löschen?</source>
         <translation>删除工具栏“%1”？</translation>
-    </message>
-    <message>
-        <source>Befehle unter &apos;Anpassung &gt; Befehle&apos; auf eine eigene Symbolleiste ziehen. Solange die Optionen offen sind, lassen sich die Schaltflächen in den Leisten verschieben, in eine andere Leiste ziehen oder zum Entfernen herausziehen (sonst mit gedrückter Alt-Taste). Die Leisten selbst sind am Griff frei verschiebbar.</source>
-        <translation>将「自定义 &gt; 命令」下的命令拖到自定义工具栏上。选项窗口打开期间，可以移动工具栏中的按钮、将其拖到另一个工具栏，或拖出以删除（其他时候按住 Alt 键操作）。工具栏本身可通过手柄自由移动。</translation>
     </message>
     <message>
         <source>Bearbeiten …</source>
@@ -11174,6 +13876,86 @@ Tastaturbefehl ändern: rechts unter &apos;Tastaturbefehle&apos;</source>
     <message>
         <source>Leer = automatisch suchen (PATH, npm, ~/.local/bin)</source>
         <translation>留空 = 自动查找（PATH、npm、~/.local/bin）</translation>
+    </message>
+    <message>
+        <source>/MCP</source>
+        <translation>/MCP</translation>
+    </message>
+    <message>
+        <source>MCP</source>
+        <translation>MCP</translation>
+    </message>
+    <message>
+        <source>Über das Model Context Protocol (MCP) können Programme wie Claude Code TANGENTA steuern: Dokument ansehen, zeichnen, Bilder einsetzen, exportieren. Die Schnittstelle hört nur auf diesem Rechner (127.0.0.1) und verlangt den Schlüssel. Für eine einzelne Sitzung geht auch der Startparameter --mcp.</source>
+        <translation>通过 Model Context Protocol (MCP)，Claude Code 等程序可以控制 TANGENTA：查看文档、绘图、插入图像、导出。该接口只在本机 (127.0.0.1) 上监听，并需要密钥。单次会话也可使用启动参数 --mcp。</translation>
+    </message>
+    <message>
+        <source>MCP-Schnittstelle für externe Programme</source>
+        <translation>外部程序的 MCP 接口</translation>
+    </message>
+    <message>
+        <source>Port:</source>
+        <translation>端口：</translation>
+    </message>
+    <message>
+        <source>Programme dürfen das Dokument ändern (sonst nur lesen)</source>
+        <translation>允许程序修改文档（否则只读）</translation>
+    </message>
+    <message>
+        <source>Schlüssel:</source>
+        <translation>密钥：</translation>
+    </message>
+    <message>
+        <source>Neu erzeugen</source>
+        <translation>重新生成</translation>
+    </message>
+    <message>
+        <source>Befehl für Claude Code kopieren</source>
+        <translation>复制 Claude Code 命令</translation>
+    </message>
+    <message>
+        <source>Claude-Skill installieren</source>
+        <translation>安装 Claude 技能</translation>
+    </message>
+    <message>
+        <source>Befehl kopiert. Im Terminal einfügen und ausführen; danach kennt Claude Code die Werkzeuge mcp__tangenta__…</source>
+        <translation>命令已复制。在终端中粘贴并运行；之后 Claude Code 即可使用 mcp__tangenta__… 工具</translation>
+    </message>
+    <message>
+        <source>Claude-Skill installiert: %1</source>
+        <translation>Claude 技能已安装：%1</translation>
+    </message>
+    <message>
+        <source>Adresse und Schlüssel der laufenden Schnittstelle stehen in %1.</source>
+        <translation>正在运行的接口的地址和密钥位于 %1。</translation>
+    </message>
+    <message>
+        <source>/3D</source>
+        <translation>/3D</translation>
+    </message>
+    <message>
+        <source>3D</source>
+        <translation>3D</translation>
+    </message>
+    <message>
+        <source>3D-Objekte rechnet ein Raytracer. Am schnellsten ist die Grafikkarte: CUDA bei NVIDIA, sonst Vulkan, Direct3D, Metal oder OpenGL. Die CPU geht immer und rechnet genau dasselbe Bild, nur langsamer. Automatisch nimmt den schnellsten Weg, der auf diesem Rechner läuft.</source>
+        <translation>3D 对象由光线追踪器计算。显卡最快：NVIDIA 使用 CUDA，否则使用 Vulkan、Direct3D、Metal 或 OpenGL。CPU 始终可用，计算出完全相同的图像，只是更慢。“自动”会选用本机上最快的方式。</translation>
+    </message>
+    <message>
+        <source>Rechenweg:</source>
+        <translation>计算方式：</translation>
+    </message>
+    <message>
+        <source>Automatisch</source>
+        <translation>自动</translation>
+    </message>
+    <message>
+        <source>CPU</source>
+        <translation>CPU</translation>
+    </message>
+    <message>
+        <source>Grafikkarten prüfen</source>
+        <translation>检测显卡</translation>
     </message>
     <message>
         <source>/Websuche</source>
@@ -11359,6 +14141,18 @@ Tastaturbefehl ändern: rechts unter &apos;Tastaturbefehle&apos;</source>
     <message>
         <source>Mit Objekt skalieren</source>
         <translation>随对象缩放</translation>
+    </message>
+    <message>
+        <source>Variable Breite</source>
+        <translation>可变宽度</translation>
+    </message>
+    <message>
+        <source>Eigenes Profil</source>
+        <translation>自定义轮廓</translation>
+    </message>
+    <message>
+        <source>Punkte ziehen ändert die Breite; Doppelklick fügt einen Punkt hinzu, Rechtsklick entfernt ihn.</source>
+        <translation>拖动点以更改宽度；双击添加点，右键删除点。</translation>
     </message>
     <message>
         <source>Kalligrafie</source>
@@ -11895,6 +14689,196 @@ Tastaturbefehl ändern: rechts unter &apos;Tastaturbefehle&apos;</source>
     </message>
 </context>
 <context>
+    <name>vek::PathEffect</name>
+    <message>
+        <source>Aufrauen</source>
+        <translation>粗糙化</translation>
+    </message>
+    <message>
+        <source>Ecken abrunden</source>
+        <translation>圆角</translation>
+    </message>
+    <message>
+        <source>Biegen</source>
+        <translation>弯曲</translation>
+    </message>
+    <message>
+        <source>Muster entlang Pfad</source>
+        <translation>沿路径图案</translation>
+    </message>
+    <message>
+        <source>Spiegelsymmetrie</source>
+        <translation>镜像对称</translation>
+    </message>
+    <message>
+        <source>Rotationssymmetrie</source>
+        <translation>旋转对称</translation>
+    </message>
+    <message>
+        <source>Perspektive</source>
+        <translation>透视</translation>
+    </message>
+</context>
+<context>
+    <name>vek::PathEffectsDocker</name>
+    <message>
+        <source>Effekte des Objekts</source>
+        <translation>对象的效果</translation>
+    </message>
+    <message>
+        <source>Hinzufügen</source>
+        <translation>添加</translation>
+    </message>
+    <message>
+        <source>Nach oben</source>
+        <translation>上移</translation>
+    </message>
+    <message>
+        <source>Nach unten</source>
+        <translation>下移</translation>
+    </message>
+    <message>
+        <source>Entfernen</source>
+        <translation>移除</translation>
+    </message>
+    <message>
+        <source>Symmetrie-Zeichnen</source>
+        <translation>对称绘图</translation>
+    </message>
+    <message>
+        <source>Neue Formen symmetrisch zeichnen</source>
+        <translation>对称绘制新形状</translation>
+    </message>
+    <message>
+        <source>Spiegeln</source>
+        <translation>镜像</translation>
+    </message>
+    <message>
+        <source>Drehen</source>
+        <translation>旋转</translation>
+    </message>
+    <message>
+        <source>Art:</source>
+        <translation>类型：</translation>
+    </message>
+    <message>
+        <source>Anzahl:</source>
+        <translation>数量：</translation>
+    </message>
+    <message>
+        <source>Achse:</source>
+        <translation>轴：</translation>
+    </message>
+    <message>
+        <source>Mitte X:</source>
+        <translation>中心 X：</translation>
+    </message>
+    <message>
+        <source>Mitte Y:</source>
+        <translation>中心 Y：</translation>
+    </message>
+    <message>
+        <source>Seitenmitte</source>
+        <translation>页面中心</translation>
+    </message>
+    <message>
+        <source>Mitte der Auswahl</source>
+        <translation>选区中心</translation>
+    </message>
+    <message>
+        <source>Perspektivisch zeichnen</source>
+        <translation>透视绘图</translation>
+    </message>
+    <message>
+        <source>Neue Formen auf die Ebene zeichnen</source>
+        <translation>在平面上绘制新形状</translation>
+    </message>
+    <message>
+        <source>Boden</source>
+        <translation>地面</translation>
+    </message>
+    <message>
+        <source>Wand links</source>
+        <translation>左墙</translation>
+    </message>
+    <message>
+        <source>Wand rechts</source>
+        <translation>右墙</translation>
+    </message>
+    <message>
+        <source>Aus Auswahl</source>
+        <translation>来自所选对象</translation>
+    </message>
+    <message>
+        <source>Ebene:</source>
+        <translation>平面：</translation>
+    </message>
+    <message>
+        <source>Viereck der Auswahl übernehmen</source>
+        <translation>使用所选四边形</translation>
+    </message>
+    <message>
+        <source>Zeichnen Sie Rechtecke, Ellipsen und Kurven direkt auf die Ebene; sie bleiben flach bearbeitbar.</source>
+        <translation>直接在平面上绘制矩形、椭圆和曲线；它们仍可按平面方式编辑。</translation>
+    </message>
+    <message>
+        <source>Wählen Sie ein Viereck (z. B. eine Kurve mit vier Knoten) als Ebene.</source>
+        <translation>选择一个四边形（例如有四个节点的曲线）作为平面。</translation>
+    </message>
+    <message>
+        <source>Wählen Sie die Linie und das Muster (oberstes Objekt) zusammen.</source>
+        <translation>请同时选择线条和图案（最上层对象）。</translation>
+    </message>
+    <message>
+        <source>Wählen Sie zuerst ein Objekt.</source>
+        <translation>请先选择一个对象。</translation>
+    </message>
+    <message>
+        <source>Wählen Sie ein Objekt, um Pfadeffekte hinzuzufügen.</source>
+        <translation>选择一个对象以添加路径效果。</translation>
+    </message>
+    <message>
+        <source>Abstand:</source>
+        <translation>间距：</translation>
+    </message>
+    <message>
+        <source>Stärke:</source>
+        <translation>强度：</translation>
+    </message>
+    <message>
+        <source>Zufall:</source>
+        <translation>随机种子：</translation>
+    </message>
+    <message>
+        <source>Weich</source>
+        <translation>平滑</translation>
+    </message>
+    <message>
+        <source>Radius:</source>
+        <translation>半径：</translation>
+    </message>
+    <message>
+        <source>Biegung:</source>
+        <translation>弯曲度：</translation>
+    </message>
+    <message>
+        <source>Wiederholen</source>
+        <translation>重复</translation>
+    </message>
+    <message>
+        <source>Breite:</source>
+        <translation>宽度：</translation>
+    </message>
+    <message>
+        <source>Die Form liegt auf einer Perspektive-Ebene.</source>
+        <translation>该形状位于透视平面上。</translation>
+    </message>
+    <message>
+        <source>Original behalten</source>
+        <translation>保留原始对象</translation>
+    </message>
+</context>
+<context>
     <name>vek::PatternFillDialog</name>
     <message>
         <source>Muster- und Texturfüllung</source>
@@ -11962,6 +14946,22 @@ Tastaturbefehl ändern: rechts unter &apos;Tastaturbefehle&apos;</source>
     <message>
         <source>Als PDF freigeben</source>
         <translation>共享为 PDF</translation>
+    </message>
+    <message>
+        <source>Desktop</source>
+        <translation>桌面</translation>
+    </message>
+    <message>
+        <source>Dokumente</source>
+        <translation>文档</translation>
+    </message>
+    <message>
+        <source>Downloads</source>
+        <translation>下载</translation>
+    </message>
+    <message>
+        <source>Bilder</source>
+        <translation>图片</translation>
     </message>
     <message>
         <source>PDF - Portable Document Format (*.pdf)</source>
@@ -12688,6 +15688,89 @@ Tastaturbefehl ändern: rechts unter &apos;Tastaturbefehle&apos;</source>
     </message>
 </context>
 <context>
+    <name>vek::PrintMergeDialog</name>
+    <message>
+        <source>Seriendruck</source>
+        <translation>套打</translation>
+    </message>
+    <message>
+        <source>Schreiben Sie Platzhalter wie «Name» in Ihre Texte. Jede Zeile der Datentabelle ergibt einen Ausdruck des ganzen Dokuments, die Spaltenköpfe sind die Feldnamen.</source>
+        <translation>在文本中写入 «Name» 之类的占位符。数据表的每一行生成整份文档的一份副本，列标题即字段名。</translation>
+    </message>
+    <message>
+        <source>Datentabelle öffnen …</source>
+        <translation>打开数据表…</translation>
+    </message>
+    <message>
+        <source>Keine Datentabelle</source>
+        <translation>无数据表</translation>
+    </message>
+    <message>
+        <source>Platzhalter zeigen</source>
+        <translation>显示占位符</translation>
+    </message>
+    <message>
+        <source>Vorschau Datensatz:</source>
+        <translation>预览记录：</translation>
+    </message>
+    <message>
+        <source>alle, oder z.B. 1-3, 7</source>
+        <translation>全部，或例如 1-3, 7</translation>
+    </message>
+    <message>
+        <source>Datensätze:</source>
+        <translation>记录：</translation>
+    </message>
+    <message>
+        <source>Als PDF speichern …</source>
+        <translation>另存为 PDF…</translation>
+    </message>
+    <message>
+        <source>Drucken …</source>
+        <translation>打印…</translation>
+    </message>
+    <message>
+        <source>Datentabelle öffnen</source>
+        <translation>打开数据表</translation>
+    </message>
+    <message>
+        <source>Datentabellen (*.csv *.txt *.tsv);;Alle Dateien (*)</source>
+        <translation>数据表 (*.csv *.txt *.tsv);;所有文件 (*)</translation>
+    </message>
+    <message>
+        <source>Im Dokument stehen noch keine Platzhalter.</source>
+        <translation>文档中还没有占位符。</translation>
+    </message>
+    <message>
+        <source>Platzhalter im Dokument: %1</source>
+        <translation>文档中的占位符：%1</translation>
+    </message>
+    <message>
+        <source>Ohne Spalte in der Datentabelle: %1</source>
+        <translation>数据表中没有对应列：%1</translation>
+    </message>
+    <message>
+        <source>Datensätze: %1</source>
+        <translation>记录：%1</translation>
+    </message>
+    <message>
+        <source>Öffnen Sie zuerst eine Datentabelle.</source>
+        <translation>请先打开数据表。</translation>
+    </message>
+    <message>
+        <source>Seriendruck als PDF</source>
+        <translation>套打为 PDF</translation>
+    </message>
+    <message>
+        <source>PDF (*.pdf)</source>
+        <translation>PDF (*.pdf)</translation>
+    </message>
+    <message>
+        <source>Gespeichert: %1</source>
+        <translation>已保存：%1</translation>
+    </message>
+</context>
+<context>
     <name>vek::PropertyBar</name>
     <message>
         <source>Keine</source>
@@ -12764,6 +15847,10 @@ Tastaturbefehl ändern: rechts unter &apos;Tastaturbefehle&apos;</source>
     <message>
         <source>Füllung:</source>
         <translation>填充：</translation>
+    </message>
+    <message>
+        <source>Innerhalb der Konturen: Fläche endet an der sichtbaren Innenkante dicker Linien</source>
+        <translation>轮廓内：区域止于粗线条的可见内边缘</translation>
     </message>
     <message>
         <source>In eine umschlossene Fläche klicken</source>
@@ -13598,6 +16685,10 @@ Tastaturbefehl ändern: rechts unter &apos;Tastaturbefehle&apos;</source>
         <translation>透明度：</translation>
     </message>
     <message>
+        <source>Randabfallend</source>
+        <translation>边缘渐隐</translation>
+    </message>
+    <message>
         <source>Muster</source>
         <translation>图样</translation>
     </message>
@@ -14156,6 +17247,14 @@ Tastaturbefehl ändern: rechts unter &apos;Tastaturbefehle&apos;</source>
         <translation>保留原始目标对象</translation>
     </message>
     <message>
+        <source>Dicke offene Linien als Fläche (ab 0,5 mm Konturbreite)</source>
+        <translation>粗开放线条视为区域（轮廓宽度 0.5 毫米起）</translation>
+    </message>
+    <message>
+        <source>Offene Linien schneiden mit ihrer sichtbaren Kontur statt nur mit der Mittellinie</source>
+        <translation>开放线条按其可见轮廓而非仅中心线进行切割</translation>
+    </message>
+    <message>
         <source>Verschmelzen mit</source>
         <translation>焊接到</translation>
     </message>
@@ -14213,6 +17312,152 @@ Tastaturbefehl ändern: rechts unter &apos;Tastaturbefehle&apos;</source>
     <message>
         <source>Rechtschreibung</source>
         <translation>拼写</translation>
+    </message>
+</context>
+<context>
+    <name>vek::StylesDocker</name>
+    <message>
+        <source>Absatzstile</source>
+        <translation>段落样式</translation>
+    </message>
+    <message>
+        <source>Zeichenstile</source>
+        <translation>字符样式</translation>
+    </message>
+    <message>
+        <source>Objektstile</source>
+        <translation>对象样式</translation>
+    </message>
+    <message>
+        <source>Farbstile</source>
+        <translation>颜色样式</translation>
+    </message>
+    <message>
+        <source>Neu …</source>
+        <translation>新建…</translation>
+    </message>
+    <message>
+        <source>Neu festlegen</source>
+        <translation>重新定义</translation>
+    </message>
+    <message>
+        <source>Zuweisen</source>
+        <translation>应用</translation>
+    </message>
+    <message>
+        <source>Als Kontur</source>
+        <translation>作为轮廓</translation>
+    </message>
+    <message>
+        <source>Umbenennen …</source>
+        <translation>重命名…</translation>
+    </message>
+    <message>
+        <source>Löschen</source>
+        <translation>删除</translation>
+    </message>
+    <message>
+        <source>Als Füllung</source>
+        <translation>作为填充</translation>
+    </message>
+    <message>
+        <source>Farbe ändern …</source>
+        <translation>更改颜色…</translation>
+    </message>
+    <message>
+        <source>Ändern Sie die Farbe, ändern sich alle Objekte, die sie verwenden.</source>
+        <translation>更改颜色后，所有使用它的对象都会随之改变。</translation>
+    </message>
+    <message>
+        <source>Neu legt einen Stil aus dem gewählten Objekt an. Doppelklick weist ihn zu. Neu festlegen übernimmt das gewählte Objekt in den Stil, alle Objekte mit diesem Stil folgen.</source>
+        <translation>“新建”根据所选对象创建样式。双击即可应用。“重新定义”将所选对象写入样式，所有使用该样式的对象随之更新。</translation>
+    </message>
+    <message>
+        <source>Neuer Stil</source>
+        <translation>新建样式</translation>
+    </message>
+    <message>
+        <source>Name:</source>
+        <translation>名称：</translation>
+    </message>
+    <message>
+        <source>Farbstil</source>
+        <translation>颜色样式</translation>
+    </message>
+    <message>
+        <source>Wählen Sie zuerst ein Objekt.</source>
+        <translation>请先选择一个对象。</translation>
+    </message>
+    <message>
+        <source>Wählen Sie zuerst einen Text.</source>
+        <translation>请先选择一个文本。</translation>
+    </message>
+    <message>
+        <source>Stil umbenennen</source>
+        <translation>重命名样式</translation>
+    </message>
+</context>
+<context>
+    <name>vek::SubjectFinder</name>
+    <message>
+        <source>Die KI sucht das Motiv … (einige Sekunden)</source>
+        <translation>AI 正在查找主体…（需要几秒钟）</translation>
+    </message>
+    <message>
+        <source>Abgebrochen.</source>
+        <translation>已取消。</translation>
+    </message>
+    <message>
+        <source>Freistellen ging nicht: %1</source>
+        <translation>抠图失败：%1</translation>
+    </message>
+    <message>
+        <source>Freistellmodell herunterladen</source>
+        <translation>下载抠图模型</translation>
+    </message>
+    <message>
+        <source>Zum Freistellen braucht TANGENTA einmalig das Modell %1 (%2 MB, Lizenz %3). Es wird von
+%4
+heruntergeladen, geprüft und unter
+%5
+gespeichert. Jetzt herunterladen?</source>
+        <translation>抠图需要 TANGENTA 一次性下载模型 %1（%2 MB，许可证 %3）。它将从
+%4
+下载、校验并保存到
+%5
+现在下载吗？</translation>
+    </message>
+    <message>
+        <source>Ohne Modell kein Freistellen mit KI; von Hand markieren geht weiterhin.</source>
+        <translation>没有模型就无法用 AI 抠图；仍可手动标记。</translation>
+    </message>
+    <message>
+        <source>Kann %1 nicht schreiben.</source>
+        <translation>无法写入 %1。</translation>
+    </message>
+    <message>
+        <source>Modell wird heruntergeladen: %1 von %2 MB</source>
+        <translation>正在下载模型：%1 / %2 MB</translation>
+    </message>
+    <message>
+        <source>Prüfsumme stimmt nicht</source>
+        <translation>校验和不匹配</translation>
+    </message>
+    <message>
+        <source>Download fehlgeschlagen: %1</source>
+        <translation>下载失败：%1</translation>
+    </message>
+    <message>
+        <source>Dafür braucht es einen OpenAI-Zugang mit API-Schlüssel (Optionen &gt; Global &gt; KI).</source>
+        <translation>为此需要带 API 密钥的 OpenAI 访问（「选项 &gt; 全局 &gt; AI」）。</translation>
+    </message>
+    <message>
+        <source>Bild wird an OpenAI geschickt … (bis zu einer Minute)</source>
+        <translation>正在将图像发送到 OpenAI…（最多一分钟）</translation>
+    </message>
+    <message>
+        <source>OpenAI hat kein Bild geliefert.</source>
+        <translation>OpenAI 未返回图像。</translation>
     </message>
 </context>
 <context>
@@ -14298,6 +17543,188 @@ Tastaturbefehl ändern: rechts unter &apos;Tastaturbefehle&apos;</source>
     </message>
 </context>
 <context>
+    <name>vek::TextPropertiesDocker</name>
+    <message>
+        <source>Zeichen</source>
+        <translation>字符</translation>
+    </message>
+    <message>
+        <source> ‰ Geviert</source>
+        <translation> ‰ 全角</translation>
+    </message>
+    <message>
+        <source>Zeichenabstand in Tausendstel der Schriftgrösse</source>
+        <translation>字符间距（字号的千分之一）</translation>
+    </message>
+    <message>
+        <source>Zeichenabstand:</source>
+        <translation>字符间距：</translation>
+    </message>
+    <message>
+        <source>Absatz</source>
+        <translation>段落</translation>
+    </message>
+    <message>
+        <source>Zeilenabstand:</source>
+        <translation>行距：</translation>
+    </message>
+    <message>
+        <source>Abstand vor:</source>
+        <translation>段前间距：</translation>
+    </message>
+    <message>
+        <source>Abstand nach:</source>
+        <translation>段后间距：</translation>
+    </message>
+    <message>
+        <source>Einzug links:</source>
+        <translation>左缩进：</translation>
+    </message>
+    <message>
+        <source>Einzug rechts:</source>
+        <translation>右缩进：</translation>
+    </message>
+    <message>
+        <source>Erste Zeile:</source>
+        <translation>首行：</translation>
+    </message>
+    <message>
+        <source>Rahmen</source>
+        <translation>文本框</translation>
+    </message>
+    <message>
+        <source>Spalten:</source>
+        <translation>栏数：</translation>
+    </message>
+    <message>
+        <source>Spaltenabstand:</source>
+        <translation>栏间距：</translation>
+    </message>
+    <message>
+        <source>Textumfluss</source>
+        <translation>文本绕排</translation>
+    </message>
+    <message>
+        <source>Kein</source>
+        <translation>无</translation>
+    </message>
+    <message>
+        <source>Kontur</source>
+        <translation>轮廓</translation>
+    </message>
+    <message>
+        <source>Rechteck</source>
+        <translation>矩形</translation>
+    </message>
+    <message>
+        <source>Umfluss:</source>
+        <translation>绕排：</translation>
+    </message>
+    <message>
+        <source>Abstand:</source>
+        <translation>间距：</translation>
+    </message>
+    <message>
+        <source>Mengentext auf derselben Seite fliesst um die gewählten Objekte.</source>
+        <translation>同一页面上的段落文本会绕开所选对象排列。</translation>
+    </message>
+    <message>
+        <source>Zeilenabstand</source>
+        <translation>行距</translation>
+    </message>
+    <message>
+        <source>Abstand vor Absatz</source>
+        <translation>段前间距</translation>
+    </message>
+    <message>
+        <source>Abstand nach Absatz</source>
+        <translation>段后间距</translation>
+    </message>
+    <message>
+        <source>Einzug</source>
+        <translation>缩进</translation>
+    </message>
+    <message>
+        <source>Zeichenabstand</source>
+        <translation>字符间距</translation>
+    </message>
+</context>
+<context>
+    <name>vek::TiledClonesDialog</name>
+    <message>
+        <source>Kachel-Klone</source>
+        <translation>平铺克隆</translation>
+    </message>
+    <message>
+        <source>Raster</source>
+        <translation>网格</translation>
+    </message>
+    <message>
+        <source>Verschieben</source>
+        <translation>平移</translation>
+    </message>
+    <message>
+        <source>Spalten spiegeln</source>
+        <translation>镜像列</translation>
+    </message>
+    <message>
+        <source>Spalten und Zeilen spiegeln</source>
+        <translation>镜像列和行</translation>
+    </message>
+    <message>
+        <source>Abwechselnd um 180° drehen</source>
+        <translation>交替旋转 180°</translation>
+    </message>
+    <message>
+        <source>Um 90° drehen (4er-Rosette)</source>
+        <translation>旋转 90°（四向花饰）</translation>
+    </message>
+    <message>
+        <source>Zeilen:</source>
+        <translation>行数：</translation>
+    </message>
+    <message>
+        <source>Spalten:</source>
+        <translation>栏数：</translation>
+    </message>
+    <message>
+        <source>Symmetrie:</source>
+        <translation>对称：</translation>
+    </message>
+    <message>
+        <source>Abstand waagrecht:</source>
+        <translation>水平间距：</translation>
+    </message>
+    <message>
+        <source>Abstand senkrecht:</source>
+        <translation>垂直间距：</translation>
+    </message>
+    <message>
+        <source>Versatz je Zeile:</source>
+        <translation>每行偏移：</translation>
+    </message>
+    <message>
+        <source>Veränderung je Spalte / Zeile</source>
+        <translation>每列 / 每行变化</translation>
+    </message>
+    <message>
+        <source>Drehen:</source>
+        <translation>旋转：</translation>
+    </message>
+    <message>
+        <source>Skalieren:</source>
+        <translation>缩放：</translation>
+    </message>
+    <message>
+        <source>Verknüpfte Klone (folgen dem Original)</source>
+        <translation>链接克隆（跟随原始对象）</translation>
+    </message>
+    <message>
+        <source>Farbton (nur Kopien):</source>
+        <translation>色相（仅副本）：</translation>
+    </message>
+</context>
+<context>
     <name>vek::ToneCurveDialog</name>
     <message>
         <source>Tonkurve</source>
@@ -14367,12 +17794,24 @@ Tastaturbefehl ändern: rechts unter &apos;Tastaturbefehle&apos;</source>
         <translation>适合整个图像</translation>
     </message>
     <message>
-        <source>Umriss</source>
-        <translation>轮廓</translation>
+        <source>Wird neu berechnet …</source>
+        <translation>正在重新计算…</translation>
     </message>
     <message>
-        <source>Mittellinienvektorisierung gibt es in TANGENTA noch nicht</source>
-        <translation>TANGENTA 尚不支持中心线描摹</translation>
+        <source>Umriss (Flächen)</source>
+        <translation>轮廓（区域）</translation>
+    </message>
+    <message>
+        <source>Mittellinie (Striche)</source>
+        <translation>中心线（笔画）</translation>
+    </message>
+    <message>
+        <source>Konturlinien (nur Umrisse)</source>
+        <translation>轮廓线（仅轮廓）</translation>
+    </message>
+    <message>
+        <source>Umriss: farbige Flächen. Mittellinie: dunkle Linien werden zu Strichen in ihrer Mitte (Strichzeichnungen, Pläne, Handschrift). Konturlinien: nur die Umrisse der Flächen als Linien.</source>
+        <translation>轮廓：彩色区域。中心线：深色线条变为沿其中心的笔画（线稿、图纸、手写）。轮廓线：仅以线条表示区域轮廓。</translation>
     </message>
     <message>
         <source>Vektorisierungstyp:</source>
@@ -14399,6 +17838,22 @@ Tastaturbefehl ändern: rechts unter &apos;Tastaturbefehle&apos;</source>
         <translation>角平滑度：</translation>
     </message>
     <message>
+        <source>Schwelle (0 = automatisch):</source>
+        <translation>阈值（0 = 自动）：</translation>
+    </message>
+    <message>
+        <source>automatisch</source>
+        <translation>自动</translation>
+    </message>
+    <message>
+        <source>Pixel dunkler als die Schwelle gelten als Linie</source>
+        <translation>比阈值更暗的像素视为线条</translation>
+    </message>
+    <message>
+        <source>Gleiche Strichbreite für alle Linien</source>
+        <translation>所有线条使用相同线宽</translation>
+    </message>
+    <message>
         <source>Weniger Detail fasst kleine Flecken mit ihrer Umgebung zusammen</source>
         <translation>降低细节会将小斑点与其周围区域合并</translation>
     </message>
@@ -14409,6 +17864,18 @@ Tastaturbefehl ändern: rechts unter &apos;Tastaturbefehle&apos;</source>
     <message>
         <source>Höhere Werte runden Ecken ab</source>
         <translation>值越高，角越圆滑</translation>
+    </message>
+    <message>
+        <source>Detail</source>
+        <translation>细节</translation>
+    </message>
+    <message>
+        <source>Glättung</source>
+        <translation>平滑</translation>
+    </message>
+    <message>
+        <source>Kantenglättung</source>
+        <translation>角平滑度</translation>
     </message>
     <message>
         <source>Optionen</source>
@@ -14461,6 +17928,14 @@ Tastaturbefehl ändern: rechts unter &apos;Tastaturbefehle&apos;</source>
     <message>
         <source>Objekte farblich gruppieren</source>
         <translation>按颜色分组对象</translation>
+    </message>
+    <message>
+        <source>Verläufe erkennen</source>
+        <translation>识别渐变</translation>
+    </message>
+    <message>
+        <source>Farbverläufe werden zu echten Verlaufsfüllungen statt zu vielen Farbstufen</source>
+        <translation>颜色渐变成为真正的渐变填充，而不是许多色阶</translation>
     </message>
     <message>
         <source>Einstellungen</source>
@@ -14555,6 +18030,14 @@ Tastaturbefehl ändern: rechts unter &apos;Tastaturbefehle&apos;</source>
         <translation>编辑颜色</translation>
     </message>
     <message>
+        <source>&lt;span style=&apos;color:#2f6fcf&apos;&gt;&lt;b&gt;wird berechnet …&lt;/b&gt;&lt;/span&gt;</source>
+        <translation>&lt;span style=&apos;color:#2f6fcf&apos;&gt;&lt;b&gt;正在计算…&lt;/b&gt;&lt;/span&gt;</translation>
+    </message>
+    <message>
+        <source>&lt;span style=&apos;color:#2e9d5b&apos;&gt;&lt;b&gt;✓ aktuell&lt;/b&gt;&lt;/span&gt;</source>
+        <translation>&lt;span style=&apos;color:#2e9d5b&apos;&gt;&lt;b&gt;✓ 已更新&lt;/b&gt;&lt;/span&gt;</translation>
+    </message>
+    <message>
         <source>R %1  G %2  B %3   (%4 %)</source>
         <translation>R %1  G %2  B %3   (%4%)</translation>
     </message>
@@ -14647,6 +18130,112 @@ Tastaturbefehl ändern: rechts unter &apos;Tastaturbefehle&apos;</source>
     </message>
 </context>
 <context>
+    <name>vek::UpdateChecker</name>
+    <message>
+        <source>Nach neuer Version suchen</source>
+        <translation>检查新版本</translation>
+    </message>
+    <message>
+        <source>Die Abfrage bei GitHub ging nicht: %1</source>
+        <translation>向 GitHub 查询失败：%1</translation>
+    </message>
+    <message>
+        <source>TANGENTA %1 ist die neueste Version.</source>
+        <translation>TANGENTA %1 是最新版本。</translation>
+    </message>
+    <message>
+        <source>Neue Version</source>
+        <translation>新版本</translation>
+    </message>
+    <message>
+        <source>TANGENTA %1 ist erschienen. Sie verwenden Version %2.</source>
+        <translation>TANGENTA %1 已发布。您正在使用 %2 版本。</translation>
+    </message>
+    <message>
+        <source>Auf der Download-Seite stehen die Pakete für Windows, macOS und Linux und die Neuerungen.</source>
+        <translation>下载页面提供 Windows、macOS 和 Linux 的安装包以及更新说明。</translation>
+    </message>
+    <message>
+        <source>Zur Download-Seite</source>
+        <translation>前往下载页面</translation>
+    </message>
+    <message>
+        <source>Diese Version überspringen</source>
+        <translation>跳过此版本</translation>
+    </message>
+    <message>
+        <source>Später</source>
+        <translation>稍后</translation>
+    </message>
+</context>
+<context>
+    <name>vek::ViewportPicker</name>
+    <message>
+        <source>Mit der Maus den Bereich markieren, der auf der Seite sichtbar sein soll (Anfang und Ende, Zeilen und Spalten). Blau hinterlegt: feste Kopfzeilen und -spalten, die beim Blättern stehen bleiben.</source>
+        <translation>用鼠标拖选页面上应显示的区域（起点和终点，行和列）。蓝色背景：滚动时保持不动的固定标题行和标题列。</translation>
+    </message>
+    <message>
+        <source>Den Rahmen an Ecken und Kanten ziehen, um ihn zu ändern, innen ziehen, um ihn zu verschieben. Spaltenbuchstaben oder Zeilennummern anklicken wählt ganze Spalten oder Zeilen.</source>
+        <translation>拖动边框的角和边可更改范围，拖动内部可移动范围。点击列字母或行号可选择整列或整行。</translation>
+    </message>
+    <message>
+        <source>&amp;Alles zeigen</source>
+        <translation>全部显示(&amp;A)</translation>
+    </message>
+    <message>
+        <source>Sichtbar von</source>
+        <translation>显示范围从</translation>
+    </message>
+    <message>
+        <source>bis</source>
+        <translation>到</translation>
+    </message>
+    <message>
+        <source>Feste Kopfzeilen:</source>
+        <translation>固定标题行：</translation>
+    </message>
+    <message>
+        <source>Feste Spalten links:</source>
+        <translation>左侧固定列：</translation>
+    </message>
+    <message>
+        <source>Zeilen %1–%2 von %3</source>
+        <translation>第 %1–%2 行，共 %3 行</translation>
+    </message>
+    <message>
+        <source>alle %1 Zeilen</source>
+        <translation>全部 %1 行</translation>
+    </message>
+    <message>
+        <source>, dazu Kopfzeile 1</source>
+        <translation>，另加标题行 1</translation>
+    </message>
+    <message>
+        <source>, dazu Kopfzeilen 1–%1</source>
+        <translation>，另加标题行 1–%1</translation>
+    </message>
+    <message>
+        <source>Spalten %1–%2 von %3</source>
+        <translation>第 %1–%2 列，共 %3 列</translation>
+    </message>
+    <message>
+        <source>alle %1 Spalten</source>
+        <translation>全部 %1 列</translation>
+    </message>
+    <message>
+        <source>, dazu feste Spalten A–%1</source>
+        <translation>，另加固定列 A–%1</translation>
+    </message>
+    <message>
+        <source>Sichtbar: %1; %2.</source>
+        <translation>显示：%1；%2。</translation>
+    </message>
+    <message>
+        <source>Auf der Seite blättern: Mausrad, Umschalt+Mausrad oder die Bildlaufleisten.</source>
+        <translation>在页面上滚动：鼠标滚轮、Shift+滚轮或滚动条。</translation>
+    </message>
+</context>
+<context>
     <name>vek::WebSearch</name>
     <message>
         <source>Für Brave Search ist kein Schlüssel hinterlegt (Optionen &gt; Global &gt; Websuche).</source>
@@ -14730,6 +18319,33 @@ Tastaturbefehl ändern: rechts unter &apos;Tastaturbefehle&apos;</source>
     <message>
         <source>Zugang funktioniert. %1 antwortet mit Modell %2: „%3“</source>
         <translation>访问正常。%1 使用模型 %2 回答：“%3”</translation>
+    </message>
+</context>
+<context>
+    <name>vek::barcode</name>
+    <message>
+        <source>Nur Ziffern erlaubt.</source>
+        <translation>只允许数字。</translation>
+    </message>
+    <message>
+        <source>%1 oder %2 Ziffern nötig.</source>
+        <translation>需要 %1 或 %2 位数字。</translation>
+    </message>
+    <message>
+        <source>Die Prüfziffer stimmt nicht (richtig wäre %1).</source>
+        <translation>校验位错误（应为 %1）。</translation>
+    </message>
+    <message>
+        <source>Kein Inhalt.</source>
+        <translation>没有内容。</translation>
+    </message>
+    <message>
+        <source>Zeichen «%1» ist in Code 128 nicht möglich.</source>
+        <translation>Code 128 不支持字符«%1»。</translation>
+    </message>
+    <message>
+        <source>ITF (2 aus 5 verschachtelt)</source>
+        <translation>ITF（交叉二五码）</translation>
     </message>
 </context>
 <context>
@@ -14819,6 +18435,37 @@ Tastaturbefehl ändern: rechts unter &apos;Tastaturbefehle&apos;</source>
     <message>
         <source>ONNX Runtime wurde nicht gefunden. Sie gehört neben das Programm (onnxruntime.dll bzw. libonnxruntime) oder wird als Paket installiert.</source>
         <translation>找不到 ONNX Runtime。它应位于程序旁边（onnxruntime.dll 或 libonnxruntime），或作为软件包安装。</translation>
+    </message>
+</context>
+<context>
+    <name>vek::outline</name>
+    <message>
+        <source>Gleichmässig</source>
+        <translation>均匀</translation>
+    </message>
+    <message>
+        <source>Spitz an beiden Enden</source>
+        <translation>两端尖细</translation>
+    </message>
+    <message>
+        <source>Spitz am Ende</source>
+        <translation>末端尖细</translation>
+    </message>
+    <message>
+        <source>Spitz am Anfang</source>
+        <translation>起点尖细</translation>
+    </message>
+    <message>
+        <source>Bauchig</source>
+        <translation>鼓起</translation>
+    </message>
+    <message>
+        <source>Eingeschnürt</source>
+        <translation>收窄</translation>
+    </message>
+    <message>
+        <source>Pinselstrich</source>
+        <translation>笔刷笔触</translation>
     </message>
 </context>
 </TS>

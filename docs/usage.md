@@ -11,7 +11,7 @@
 | While dragging (move, scale, rotate, skew): right-click | the original stays, a copy lands at the new position on release (one undo step) |
 | While dragging: Space | stamps a copy at the current position and keeps dragging |
 | Numpad + | duplicate in place (Edit > Duplicate in Place) |
-| Arrow keys | nudge by the page's nudge distance (default 0.1 mm); Shift ten times, Ctrl one tenth |
+| Arrow keys | nudge by the page's nudge distance (default 0.1 mm); Shift twice the distance, Ctrl half of it (factors under Options > Document > Rulers) |
 | F6 / F7 / Y / F5 / I / F10 / X / Z / Space | Rectangle / Ellipse / Polygon / Freehand / Artistic Media / Shape / Eraser / Zoom / toggle between Pick and the last drawing tool |
 | Tools with a triangle | flyout: click the triangle or press and hold; the button shows the most recently chosen tool |
 | Rectangle, Ellipse, Polygon: drag | Ctrl = square/circle, Shift = from the center; Ellipse also as pie or arc, stars with points and sharpness |

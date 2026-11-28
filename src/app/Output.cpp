@@ -1,4 +1,6 @@
 #include "Output.h"
+#include "Busy.h"
+#include "TextObject.h"
 
 #include "Canvas.h"
 #include "CdrExport.h"
@@ -41,6 +43,17 @@ const Document& doc(const Canvas& canvas)
     return canvas.editor().document();
 }
 
+// QSvgGenerator schreibt Breite und Höhe aus ganzen Bildpunkten (A4 wurde 210,079 × 297,127 mm, die viewBox dadurch
+// waagrecht und senkrecht leicht verschieden gestreckt; Prüfstand 27.11.): die genauen Millimeter einsetzen
+QByteArray exactSvgSize(QByteArray svg, const QSizeF& mm)
+{
+    static const QRegularExpression size(QStringLiteral(R"(<svg width="[0-9.]+mm" height="[0-9.]+mm")"));
+    QString text = QString::fromUtf8(svg);
+    text.replace(size, QStringLiteral(R"(<svg width="%1mm" height="%2mm")")
+                           .arg(QString::number(mm.width(), 'g', 10), QString::number(mm.height(), 'g', 10)));
+    return text.toUtf8();
+}
+
 QSizeF pageSize(const Canvas& canvas, int index)
 {
     return doc(canvas).page(std::clamp(index, 0, doc(canvas).pageCount() - 1)).size();
@@ -53,6 +66,19 @@ QPageLayout layoutFor(const QSizeF& mm)
     const QPageSize size(portrait, QPageSize::Millimeter, QString(), QPageSize::ExactMatch);
     return QPageLayout(size, mm.width() > mm.height() ? QPageLayout::Landscape : QPageLayout::Portrait, QMarginsF(),
                        QPageLayout::Millimeter);
+}
+
+// Papier für einen Drucker: Normformate (A4, A3 …) mit ihrer Kennung, sonst eigenes Format; Ausrichtung getrennt.
+// Ein eigenes Format «genau 210 x 297 mm» lehnen Windows-Druckertreiber oft ab, Qt behält dann still die bisherige
+// Einstellung (A4 hochkant): der ausgeschossene A4-quer-Bogen kam als zwei A4-hochkant-Seiten (ROKA 27.11.)
+void applyPrinterPaper(QPrinter& printer, const QSizeF& mm)
+{
+    const QSizeF portrait(std::min(mm.width(), mm.height()), std::max(mm.width(), mm.height()));
+    const QPageSize::PageSizeId id = QPageSize::id(portrait, QPageSize::Millimeter, QPageSize::FuzzyMatch);
+    const QPageSize size = id != QPageSize::Custom ? QPageSize(id) : QPageSize(portrait, QPageSize::Millimeter, QString(), QPageSize::ExactMatch);
+    printer.setPageSize(size);
+    printer.setPageOrientation(mm.width() > mm.height() ? QPageLayout::Landscape : QPageLayout::Portrait);
+    printer.setPageMargins(QMarginsF(), QPageLayout::Millimeter);
 }
 
 void setError(QString* error, const QString& text)
@@ -139,13 +165,14 @@ bool print(const Canvas& canvas, QPrinter& printer, const QList<int>& pages, QSt
     // "Drucker kann Dokumentseitengrössen anpassen": Papier = Bogen, sonst auf das Papier einpassen
     const bool fit = !Options::instance().flag(QStringLiteral("global/print/pageSize"));
     if (!fit)
-        printer.setPageLayout(layoutFor(imp.sheetSize));
+        applyPrinterPaper(printer, imp.sheetSize);
     QPainter p;
     if (!p.begin(&printer)) {
         setError(error, QObject::tr("Der Drucker lässt sich nicht öffnen."));
         return false;
     }
     for (int s = 0; s < imp.sheets.size(); ++s) {
+        busy::step(s, int(imp.sheets.size()));
         if (s > 0 && !printer.newPage()) {
             setError(error, QObject::tr("Neue Seite fehlgeschlagen."));
             return false;
@@ -181,6 +208,7 @@ void paintImposedSide(const Canvas& canvas, QPainter& p, const impose::Result& r
         // Seitenmitte auf die Mitte des Endformats, Bundzuwachs waagrecht auf dem Bogen
         p.translate((pl.trim.center() + QPointF(pl.shift, 0)) * pxPerMm);
         p.rotate(pl.rotation);
+        p.scale(result.scale, result.scale); // verkleinert ausgeschossen
         p.translate(-size.width() / 2 * pxPerMm, -size.height() / 2 * pxPerMm);
         canvas.renderPage(p, index, pxPerMm, QPointF(0, 0), true);
         p.restore();
@@ -210,7 +238,7 @@ void paintImposedSide(const Canvas& canvas, QPainter& p, const impose::Result& r
 void setupImposedPrinter(QPrinter& printer, const impose::Settings& settings, const impose::Result& result)
 {
     printer.setFullPage(true);
-    printer.setPageLayout(layoutFor(result.sheet));
+    applyPrinterPaper(printer, result.sheet);
     if (result.duplex)
         printer.setDuplex(settings.flip == impose::Flip::ShortEdge ? QPrinter::DuplexShortSide : QPrinter::DuplexLongSide);
     else
@@ -241,6 +269,7 @@ bool paintImposed(const Canvas& canvas, QPagedPaintDevice& device, const impose:
     const double pxPerMm = resolution / 25.4;
     bool first = true;
     for (int s = 0; s < result.sheets.size(); ++s) {
+        busy::step(s, int(result.sheets.size()));
         const impose::Sheet& sheet = result.sheets[s];
         for (bool back : {false, true}) {
             if (back && !sheet.hasBack)
@@ -303,6 +332,7 @@ bool exportPdf(const Canvas& canvas, const QString& path, const QList<int>& page
     }
     const double pxPerMm = writer.resolution() / 25.4;
     for (int i = 0; i < pages.size(); ++i) {
+        busy::step(i, int(pages.size()));
         if (i > 0) {
             writer.setPageLayout(layoutFor(pageSize(canvas, pages[i])));
             writer.newPage();
@@ -522,7 +552,7 @@ QByteArray areaSvg(const Canvas& canvas, const ExportOptions& options)
         QPainter p(&gen);
         renderArea(canvas, p, options, area, pxPerMm, true);
     }
-    return canvas.svgWithBlendModes(buffer.data());
+    return exactSvgSize(canvas.svgWithBlendModes(buffer.data()), area.size());
 }
 
 bool exportSvg(const Canvas& canvas, const QString& path, const ExportOptions& options, QString* error)
@@ -1188,6 +1218,7 @@ QByteArray areaDxf(const Canvas& canvas, const ExportOptions& options, QList<std
     // Je Ebene des Dokuments eine DXF-Ebene (Hauptseite zuerst, wie beim Zeichnen)
     const Document& doc = canvas.editor().document();
     QList<std::pair<QString, QList<NodeId>>> layers;
+    const TextObject::FieldScope fields(options.page + 1, doc.pageCount());
     for (const Page* page : {&doc.masterPage(), &doc.page(options.page)}) {
         for (int l = 0; l < page->childCount(); ++l) {
             const auto* layer = node_cast<Layer>(page->child(l));
@@ -1357,6 +1388,7 @@ QByteArray areaCdr(const Canvas& canvas, const ExportOptions& options, QString* 
         const QRectF area = allPages ? QRectF(QPointF(0, 0), firstArea.size()) : firstArea;
         const QSizeF size(area.width() * ptPerMm, area.height() * ptPerMm);
         w.beginPage();
+        const TextObject::FieldScope fields(pageIndex + 1, document.pageCount());
         // Ebenen der Hauptseite und der Seite; jedes Objekt wird eine Gruppe aus dem, was es zeichnet
         for (const Page* page : {&document.masterPage(), &document.page(pageIndex)}) {
             for (int l = 0; l < page->childCount(); ++l) {
@@ -1497,7 +1529,7 @@ QByteArray pageSvg(const Canvas& canvas, int page)
         QPainter p(&gen);
         canvas.renderPage(p, page, pxPerMm, QPointF(0, 0), true);
     }
-    return canvas.svgWithBlendModes(buffer.data());
+    return exactSvgSize(canvas.svgWithBlendModes(buffer.data()), mm);
 }
 
 bool exportSvg(const Canvas& canvas, const QString& path, int page, QString* error)

@@ -1,9 +1,16 @@
+#include "TableFormula.h"
+#include "SpreadsheetImport.h"
+#include "TableObject.h"
+#ifndef Q_MOC_RUN
+#include <miniz.h> // nur für Testdateien (xlsx, ods)
+#endif
 #include "Matting.h"
 #include "Cutout.h"
 #include "ImageCorrect.h"
 #include "Blend.h"
 #include "BlendObject.h"
 #include "CurveObject.h"
+#include "BarcodeObject.h"
 #include "Effects.h"
 #include "DocumentIO.h"
 #include "EllipseObject.h"
@@ -13,6 +20,8 @@
 #include "ImageAdjust.h"
 #include "ImageObject.h"
 #include "ImagePool.h"
+#include <QScopeGuard>
+#include <QThreadPool>
 #include "Outline.h"
 #include "PathOps.h"
 #include "MediaLibrary.h"
@@ -39,6 +48,8 @@
 #include <QPainter>
 #include <QImageWriter>
 #include <QBuffer>
+#include <QImageReader>
+#include <QCryptographicHash>
 #include <QFile>
 #include <QElapsedTimer>
 #include <QSignalSpy>
@@ -1217,6 +1228,34 @@ private slots:
         QCOMPARE(Ramp::fromJson(r.toJson()), r);
         QCOMPARE(r.minimum(), 10.0);
         QCOMPARE(r.maximum(), 90.0);
+
+        // Randabfallend: innen der Anfangswert, an allen vier Rändern der Endwert, dazwischen gleichmässig
+        Ramp e;
+        e.type = Ramp::Type::Edge;
+        e.from = 0;
+        e.to = 100;
+        e.start = QPointF(0.8, 0.8); // innere Ecke: x 80, y 40 -> Auslauf 20 bzw. 10 breit
+        e.end = QPointF(1.0, 1.0);
+        QCOMPARE(e.valueAt(QPointF(50, 25), b), 0.0);  // Mitte
+        QCOMPARE(e.valueAt(QPointF(25, 10), b), 0.0);  // innen, nahe der Ecke
+        for (const QPointF& edge : {QPointF(0, 25), QPointF(100, 25), QPointF(50, 0), QPointF(50, 50)})
+            QCOMPARE(e.valueAt(edge, b), 100.0);         // jeder der vier Ränder
+        QCOMPARE(e.valueAt(QPointF(90, 25), b), 50.0); // halb im Auslauf rechts
+        QCOMPARE(e.valueAt(QPointF(50, 5), b), 50.0);  // halb im Auslauf oben
+        QCOMPARE(e.valueAt(QPointF(-20, 25), b), 100.0); // ausserhalb: Endwert
+        // Ecke rund: diagonal halb hinein ist mehr als halb, aber nicht ganz
+        const double corner = e.valueAt(QPointF(90, 45), b);
+        QVERIFY2(corner > 60 && corner < 80, qPrintable(QString::number(corner)));
+        QVERIFY(e.isGradient());
+        QCOMPARE(Ramp::fromJson(e.toJson()), e);
+        // In Kurven umwandeln mit randabfallender Unschärfe: innen scharf, Bänder zum Rand hin
+        QPainterPath area;
+        area.addRect(b);
+        Ramp eb = e;
+        eb.to = 2.0;
+        auto baked = bake::blurToContours({bake::Part{area, Fill::solid(Color(0, 0, 0))}}, eb, QTransform(), b);
+        QVERIFY(baked);
+        QVERIFY2(baked->childCount() > 4, qPrintable(QString::number(baked->childCount())));
     }
 
     void blurBakesToContours()
@@ -1259,6 +1298,307 @@ private slots:
             right = std::max(right, b.right());
         }
         QVERIFY2(left > -1.0 && right > 45.0, qPrintable(QStringLiteral("%1 %2").arg(left).arg(right)));
+    }
+
+    // Textlayout: Zeichen- und Zeilenabstand, Abstand vor Absätzen, Einzüge, Spalten, Textumfluss; Speichern
+    // Live-Pfadeffekte: jeder Effekt verändert die Form wie erwartet, bleibt nicht-destruktiv und
+    // übersteht Speichern/Laden
+    // Variable Konturbreite: Breite folgt dem Profil, Spitzen laufen aus, geschlossene Formen als Ring
+    // Strichcodes: Prüfziffer, Modulzahl und Aufbau je Art, ungültige Eingaben, Speichern
+    void barcodes()
+    {
+        using namespace barcode;
+        QCOMPARE(eanCheckDigit(QStringLiteral("400638133393")), 1);
+        QCOMPARE(eanCheckDigit(QStringLiteral("9638507")), 4); // EAN-8 96385074
+        Encoded ean = encode(Type::Ean13, QStringLiteral("400638133393"));
+        QVERIFY2(ean.ok(), qPrintable(ean.error));
+        QCOMPARE(ean.text, QStringLiteral("4006381333931"));
+        QCOMPARE(int(ean.modules.size()), 95);
+        // Randzeichen 101, Mitte 01010
+        QVERIFY(ean.modules[0] && !ean.modules[1] && ean.modules[2]);
+        QVERIFY(!ean.modules[45] && ean.modules[46] && !ean.modules[47] && ean.modules[48] && !ean.modules[49]);
+        // Erste Ziffer 4 -> Parität LGLLGG: zweite Ziffer 0 mit L-Code 0001101
+        const QString first = [&] { QString b; for (int i = 3; i < 10; ++i) b += ean.modules[std::size_t(i)] ? QLatin1Char('1') : QLatin1Char('0'); return b; }();
+        QCOMPARE(first, QStringLiteral("0001101"));
+        QVERIFY(!encode(Type::Ean13, QStringLiteral("4006381333932")).ok()); // falsche Prüfziffer
+        QVERIFY(!encode(Type::Ean13, QStringLiteral("40063A")).ok());
+        QCOMPARE(int(encode(Type::Ean8, QStringLiteral("9638507")).modules.size()), 67);
+        QCOMPARE(encode(Type::Ean8, QStringLiteral("9638507")).text, QStringLiteral("96385074"));
+        QCOMPARE(encode(Type::UpcA, QStringLiteral("03600029145")).text, QStringLiteral("036000291452"));
+        // Code 128: 11 Module je Zeichen (Start, Daten, Prüfzeichen) + 13 Stopp
+        const Encoded c128 = encode(Type::Code128, QStringLiteral("TANGENTA 1"));
+        QVERIFY(c128.ok());
+        QCOMPARE(int(c128.modules.size()), 11 * (10 + 2) + 13);
+        const Encoded digits = encode(Type::Code128, QStringLiteral("123456"));
+        QCOMPARE(int(digits.modules.size()), 11 * (3 + 2) + 13); // Zeichensatz C: zwei Ziffern je Zeichen
+        QVERIFY(!encode(Type::Code128, QStringLiteral("Grüsse")).ok());
+        // ITF: Start 4 + je Ziffernpaar 2*(3*1+2*3) + Stopp 5
+        QCOMPARE(int(encode(Type::Itf, QStringLiteral("1234")).modules.size()), 4 + 2 * 18 + 5);
+        // Objekt: Form, Speichern, ungültiger Inhalt zeichnet einen Rahmen
+        BarcodeObject code;
+        code.setNaturalSize();
+        QVERIFY(std::abs(code.size().width() - (95 + 22) * 0.33) < 0.01);
+        QVERIFY(code.localPath().toSubpathPolygons().size() > 30);
+        code.setContent(Type::Code128, QStringLiteral("ABC-123"));
+        QJsonObject json;
+        code.writeProperties(json);
+        BarcodeObject loaded;
+        loaded.readProperties(json);
+        QCOMPARE(loaded.type(), Type::Code128);
+        QCOMPARE(loaded.data(), QStringLiteral("ABC-123"));
+        loaded.setContent(Type::Ean8, QStringLiteral("12"));
+        QCOMPARE(loaded.localPath().toSubpathPolygons().size(), 2);
+    }
+
+    // Mittellinienvektorisierung: dicke Striche werden zu Linien in ihrer Mitte mit passender Breite
+    void centerlineTrace()
+    {
+        QImage img(400, 300, QImage::Format_RGB32);
+        img.fill(Qt::white);
+        {
+            QPainter p(&img);
+            p.setRenderHint(QPainter::Antialiasing);
+            p.setPen(QPen(Qt::black, 9, Qt::SolidLine, Qt::RoundCap));
+            p.drawLine(40, 150, 200, 150);   // waagrecht
+            p.drawLine(120, 60, 120, 240);   // senkrecht, kreuzt
+            p.drawEllipse(QPointF(300, 150), 60, 60);
+        }
+        trace::CenterlineSettings s;
+        const trace::Result r = trace::centerline(img, s);
+        QCOMPARE(r.shapes.size(), 1);
+        const trace::Shape& shape = r.shapes.first();
+        QVERIFY2(std::abs(shape.strokeWidth - 9.0) < 2.5, qPrintable(QString::number(shape.strokeWidth)));
+        const QPainterPath path = CurveObject::toPainterPath(shape.paths);
+        // Linien liegen in der Mitte der Striche
+        auto near = [&](const QPointF& p) {
+            double best = 1e9;
+            for (const QPolygonF& poly : path.toSubpathPolygons())
+                for (int i = 1; i < poly.size(); ++i) {
+                    const QPointF a = poly[i - 1], d = poly[i] - a;
+                    const double len2 = QPointF::dotProduct(d, d);
+                    const double t = len2 > 0 ? std::clamp(QPointF::dotProduct(p - a, d) / len2, 0.0, 1.0) : 0.0;
+                    best = std::min(best, QLineF(p, a + d * t).length());
+                }
+            return best;
+        };
+        QVERIFY(near(QPointF(70, 150)) < 2.0);
+        QVERIFY(near(QPointF(120, 200)) < 2.0);
+        QVERIFY(near(QPointF(360, 150)) < 2.0);
+        QVERIFY(near(QPointF(300, 150)) > 50); // Kreismitte bleibt leer
+        // Wenige Teilpfade (Kreuz in Ästen, Kreis als Ring), keine Fransen
+        QCOMPARE(shape.paths.size(), 5); // vier Arme des Kreuzes, ein geschlossener Kreis
+        QCOMPARE(int(std::count_if(shape.paths.begin(), shape.paths.end(), [](const SubPath& sp) { return sp.closed; })), 1);
+        // Ohne Tinte: nichts
+        QImage blank(50, 50, QImage::Format_RGB32);
+        blank.fill(Qt::white);
+        QVERIFY(trace::centerline(blank, s).shapes.isEmpty());
+        // Je Linie eigene Breite
+        s.uniformWidth = false;
+        QVERIFY(trace::centerline(img, s).shapes.size() >= 3);
+    }
+
+    void variableOutline()
+    {
+        QPainterPath line;
+        line.moveTo(0, 0);
+        line.lineTo(100, 0);
+        const QList<QPointF> taper = outline::widthPreset(1); // 0 -> 1.5 -> 0
+        const QPainterPath shape = outline::variableStroke(line, taper, 10, false);
+        auto thickness = [&](double x) {
+            QPainterPath probe;
+            probe.addRect(QRectF(x - 0.25, -50, 0.5, 100));
+            return shape.intersected(probe).boundingRect().height();
+        };
+        QVERIFY2(std::abs(thickness(50) - 15) < 0.8, qPrintable(QString::number(thickness(50))));
+        QVERIFY(thickness(3) < 2);
+        QVERIFY(thickness(97) < 2);
+        QVERIFY(thickness(25) > 4 && thickness(25) < 12);
+        QCOMPARE(outline::profileAt(taper, 0.5), 1.5);
+        // Geschlossener Kreis: Ring, Mitte frei
+        QPainterPath circle;
+        circle.addEllipse(QPointF(0, 0), 30, 30);
+        const QPainterPath ring = outline::variableStroke(circle, outline::widthPreset(4), 4, false);
+        QVERIFY(!ring.contains(QPointF(0, 0)));
+        QVERIFY(ring.contains(QPointF(30, 0.5)) || ring.contains(QPointF(-30, 0.5)) || ring.contains(QPointF(0, 30)));
+        // Stil speichert das Profil
+        Style st;
+        st.widthProfile = taper;
+        QCOMPARE(Style::fromJson(st.toJson()).widthProfile, taper);
+        QCOMPARE(outline::widthPresetIndex(taper), 1);
+        QCOMPARE(outline::widthPresetIndex({QPointF(0, 1), QPointF(0.3, 2), QPointF(1, 1)}), -1);
+    }
+
+    void pathEffects()
+    {
+        QPainterPath star;
+        star.addPolygon(QPolygonF{QPointF(30, 0), QPointF(37, 22), QPointF(60, 22), QPointF(42, 36), QPointF(49, 58), QPointF(30, 45),
+                                  QPointF(11, 58), QPointF(18, 36), QPointF(0, 22), QPointF(23, 22), QPointF(30, 0)});
+        star.closeSubpath();
+        QPainterPath line;
+        line.moveTo(0, 30);
+        line.cubicTo(20, 0, 40, 60, 60, 30);
+        QPainterPath leaf;
+        leaf.addEllipse(QRectF(0, 0, 10, 4));
+        auto make = [](PathEffect::Type t) {
+            PathEffect e;
+            e.type = t;
+            return e;
+        };
+        PathEffect rough = make(PathEffect::Type::Roughen);
+        rough.amplitude = 1.5;
+        PathEffect round = make(PathEffect::Type::RoundCorners);
+        round.radius = 4;
+        PathEffect bend = make(PathEffect::Type::Bend);
+        bend.bend = 60;
+        PathEffect pattern = make(PathEffect::Type::PatternAlongPath);
+        pattern.pattern = leaf;
+        pattern.spacing = 1;
+        PathEffect mirror = make(PathEffect::Type::Mirror);
+        mirror.center = QPointF(70, 30);
+        PathEffect rotate = make(PathEffect::Type::RotateCopies);
+        rotate.center = QPointF(30, 70);
+        rotate.count = 5;
+        const QList<std::pair<PathEffect, QPainterPath>> cases{{rough, star}, {round, star}, {bend, star}, {pattern, line}, {mirror, star}, {rotate, star}};
+        if (const QString out = qEnvironmentVariable("VEK_LPE_SHOT"); !out.isEmpty()) {
+            QImage img(1500, 1000, QImage::Format_RGB32);
+            img.fill(Qt::white);
+            QPainter pt(&img);
+            pt.setRenderHint(QPainter::Antialiasing);
+            for (int i = 0; i < cases.size(); ++i) {
+                pt.save();
+                pt.translate(30 + (i % 3) * 490, 40 + (i / 3) * 480);
+                pt.scale(4.5, 4.5);
+                pt.setPen(QPen(QColor(180, 180, 180), 0.3, Qt::DashLine));
+                pt.drawPath(cases[i].second);
+                pt.setPen(QPen(QColor(20, 60, 160), 0.5));
+                pt.setBrush(cases[i].first.type == PathEffect::Type::PatternAlongPath ? QColor(60, 160, 60) : QColor(255, 180, 80, 160));
+                pt.drawPath(cases[i].first.apply(cases[i].second));
+                pt.restore();
+            }
+            pt.end();
+            img.save(out);
+        }
+        // Aufrauen: Punkte weichen ab, Rahmen etwa gleich
+        const QPainterPath r = rough.apply(star);
+        QVERIFY(r != star);
+        QVERIFY(std::abs(r.boundingRect().width() - star.boundingRect().width()) < 4);
+        QCOMPARE(rough.apply(star), r); // gleicher Startwert: gleiches Ergebnis
+        // Abrunden: Spitzen fallen weg, Fläche kleiner
+        const QRectF rb = round.apply(star).boundingRect();
+        QVERIFY(rb.top() > 0.5 && rb.width() < 60);
+        // Biegen: Mitte oben, Enden tiefer (Bogen)
+        QPainterPath bar;
+        bar.addRect(QRectF(0, 0, 60, 6));
+        const QPainterPath bent = bend.apply(bar);
+        QVERIFY2(bent.boundingRect().height() > 15, qPrintable(QString::number(bent.boundingRect().height())));
+        // Muster entlang Pfad: viele Blätter über die ganze Linie
+        const QPainterPath leaves = pattern.apply(line);
+        QVERIFY(leaves.toSubpathPolygons().size() >= 6);
+        QVERIFY(std::abs(leaves.boundingRect().left() - 0) < 3 && std::abs(leaves.boundingRect().right() - 60) < 3);
+        // Spiegeln an x = 70: Kopie rechts bis 140
+        QVERIFY(std::abs(mirror.apply(star).boundingRect().right() - 140) < 0.1);
+        // Rotationskopien: 5 Teilpfade
+        QCOMPARE(rotate.apply(star).toSubpathPolygons().size(), 5);
+        // Am Objekt: Pfad mit Effekt, Speichern/Laden, Abschalten
+        CurveObject curve(CurveObject::fromPath(star)->subPaths());
+        curve.setPathEffects({round, mirror});
+        QVERIFY(curve.path().boundingRect().right() > 130 && curve.path().boundingRect().right() <= 140);
+        QJsonObject json;
+        curve.writeProperties(json);
+        CurveObject loaded;
+        loaded.readProperties(json);
+        QCOMPARE(loaded.pathEffects().size(), 2);
+        QCOMPARE(loaded.pathEffects()[1].center, QPointF(70, 30));
+        PathEffect patternBack = PathEffect::fromJson(pattern.toJson());
+        QCOMPARE(patternBack.pattern.elementCount(), leaf.elementCount());
+        QList<PathEffect> off = loaded.pathEffects();
+        off[1].enabled = false;
+        loaded.setPathEffects(off);
+        QVERIFY(loaded.path().boundingRect().right() < 61);
+    }
+
+    void textSpacingColumnsWrap()
+    {
+        const QString words = QStringLiteral("Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor ");
+        auto make = [&](int repeat) {
+            auto t = std::make_unique<TextObject>(TextObject::Kind::Paragraph, QSizeF(80, 60));
+            t->setPlainText(words.repeated(repeat), CharFormat(QStringLiteral("Arial"), 10));
+            return t;
+        };
+        auto lineGap = [](const TextObject& t) {
+            const QList<QLineF> b = t.baselines();
+            return b.size() >= 2 ? b[1].y1() - b[0].y1() : 0.0;
+        };
+        auto plain = make(2);
+        const double gap = lineGap(*plain);
+        QVERIFY(gap > 3.0);
+        auto spaced = make(2);
+        spaced->applyToParagraphs([](TextParagraph& p) { p.lineSpacing = 200; });
+        QVERIFY2(std::abs(lineGap(*spaced) - 2 * gap) < 0.2, qPrintable(QStringLiteral("%1 / %2").arg(lineGap(*spaced)).arg(gap)));
+        // Einzug links: kein Zeichen links von 10 mm
+        auto indented = make(2);
+        indented->applyToParagraphs([](TextParagraph& p) { p.indentLeft = 10; });
+        QVERIFY(indented->localPath().boundingRect().left() >= 9.9);
+        // Zeichenabstand macht die Zeile breiter
+        TextObject artistic(TextObject::Kind::Artistic);
+        artistic.setPlainText(QStringLiteral("Abstand"), CharFormat(QStringLiteral("Arial"), 20));
+        const double narrow = artistic.localPath().boundingRect().width();
+        artistic.applyToAll([](CharFormat& f) { f.tracking = 200; });
+        QVERIFY(artistic.localPath().boundingRect().width() > narrow * 1.15);
+        // Abstand vor dem zweiten Absatz (12 pt = 4,23 mm)
+        TextObject two(TextObject::Kind::Paragraph, QSizeF(80, 60));
+        two.setPlainText(QStringLiteral("Erster\nZweiter"), CharFormat(QStringLiteral("Arial"), 10));
+        const double before = two.baselines()[1].y1();
+        two.applyToParagraphs([](TextParagraph& p) { p.spaceBefore = 12; });
+        QVERIFY(std::abs(two.baselines()[1].y1() - before - 12 * 25.4 / 72) < 0.1);
+        // Zwei Spalten: Text auch in der rechten Hälfte, und beide fangen oben an
+        auto columns = make(6);
+        columns->setColumns(2, 5);
+        const QRectF box = columns->localPath().boundingRect();
+        QVERIFY(box.right() > 50 && box.right() <= 80.5);
+        bool rightTop = false;
+        for (const QPolygonF& poly : columns->localPath().toSubpathPolygons())
+            rightTop = rightTop || (poly.boundingRect().left() > 42 && poly.boundingRect().top() < 6);
+        QVERIFY(rightTop);
+        // Umfluss: kein Zeichen in der Fläche des Hindernisses
+        auto wrapped = make(6);
+        QPainterPath obstacle;
+        obstacle.addRect(QRectF(25, 15, 30, 20));
+        wrapped->setWrapObstacles(obstacle);
+        QVERIFY(!wrapped->localPath().intersects(QRectF(26, 16, 28, 18)));
+        QVERIFY(plain->localPath().boundingRect().height() > 0);
+        // Speichern und Laden
+        auto saved = make(2);
+        saved->setColumns(3, 4);
+        saved->applyToParagraphs([](TextParagraph& p) {
+            p.lineSpacing = 120;
+            p.spaceAfter = 6;
+            p.indentFirst = -3;
+            p.style = QStringLiteral("Fliesstext");
+        });
+        saved->applyToAll([](CharFormat& f) {
+            f.tracking = 50;
+            f.style = QStringLiteral("Betont");
+        });
+        QJsonObject json;
+        saved->writeProperties(json);
+        TextObject loaded;
+        loaded.readProperties(json);
+        QCOMPARE(loaded.columns(), 3);
+        QCOMPARE(loaded.columnGutter(), 4.0);
+        QCOMPARE(loaded.paragraphs().first().lineSpacing, 120.0);
+        QCOMPARE(loaded.paragraphs().first().indentFirst, -3.0);
+        QCOMPARE(loaded.paragraphs().first().style, QStringLiteral("Fliesstext"));
+        QCOMPARE(loaded.paragraphs().first().runs.first().format.tracking, 50.0);
+        QCOMPARE(loaded.paragraphs().first().runs.first().format.style, QStringLiteral("Betont"));
+        // Über das QTextDocument (Textwerkzeug) bleibt alles erhalten
+        const std::unique_ptr<QTextDocument> doc = saved->toDocument();
+        TextObject back(TextObject::Kind::Paragraph, QSizeF(80, 60));
+        back.setFromDocument(*doc);
+        QCOMPARE(back.paragraphs().first().lineSpacing, 120.0);
+        QCOMPARE(back.paragraphs().first().spaceAfter, 6.0);
+        QCOMPARE(back.paragraphs().first().runs.first().format.tracking, 50.0);
+        QCOMPARE(back.paragraphs().first().runs.first().format.style, QStringLiteral("Betont"));
     }
 
     // Farbübertragung KI -> Original: bekannte Farbabbildung wird aus einer kleineren Fassung gelernt,
@@ -1335,6 +1675,47 @@ private slots:
 
     // Freistellen: Maske anwenden (Kantenhärte, 16 Bit bleibt 16 Bit); mit ONNX Runtime und Modell
     // (VEK_ONNXRUNTIME, VEK_MATTING_MODEL_DIR) auch die echte Maske eines Motivs
+    void cutoutSolveUsesAllCores()
+    {
+        // ROKA 27.11.: Ränder neu zeichnen war langsam. Das Lösungsverfahren lief wegen maxUnknown (100 000) immer auf
+        // einem Kern. Gleiches Band einmal auf einem Kern, einmal auf allen: gleiches Ergebnis, schneller.
+        QImage photo(1600, 1200, QImage::Format_RGB32);
+        quint32 seed = 3;
+        for (int y = 0; y < photo.height(); ++y)
+            for (int x = 0; x < photo.width(); ++x) {
+                seed = seed * 1664525u + 1013904223u;
+                const bool inside = std::hypot(x - 800.0, y - 600.0) < 420 + 25 * std::sin(x * 0.05);
+                const int n = int(seed >> 27);
+                photo.setPixel(x, y, inside ? qRgb(200 + n, 60 + n, 40) : qRgb(40, 90 + n, 180 + n));
+            }
+        QImage tri(photo.size(), QImage::Format_Grayscale8);
+        for (int y = 0; y < tri.height(); ++y) {
+            uchar* row = tri.scanLine(y);
+            for (int x = 0; x < tri.width(); ++x) {
+                const double d = std::hypot(x - 800.0, y - 600.0) - 420;
+                row[x] = d < -45 ? uchar(cutout::Foreground) : d > 45 ? uchar(cutout::Background) : uchar(cutout::Unknown);
+            }
+        }
+        cutout::Settings serial;
+        serial.parallelFrom = std::numeric_limits<qint64>::max();
+        cutout::Settings parallel;
+        QElapsedTimer timer;
+        timer.start();
+        const QImage a = cutout::solveAlpha(photo, tri, QImage(), serial, {});
+        const qint64 serialMs = timer.restart();
+        const QImage b = cutout::solveAlpha(photo, tri, QImage(), parallel, {});
+        const qint64 parallelMs = timer.elapsed();
+        qInfo("Kanten: ein Kern %lld ms, alle Kerne (%d) %lld ms", serialMs, QThread::idealThreadCount(), parallelMs);
+        int diff = 0;
+        for (int y = 0; y < a.height(); ++y)
+            for (int x = 0; x < a.width(); ++x)
+                diff = std::max(diff, std::abs(int(a.constScanLine(y)[x]) - int(b.constScanLine(y)[x])));
+        QVERIFY2(diff <= 2, qPrintable(QString::number(diff)));
+        if (QThread::idealThreadCount() >= 4)
+            if (!qEnvironmentVariableIsSet("VEK_NO_TIMING")) // Paketbau auf ausgelasteten Maschinen: keine Zeitvergleiche
+                QVERIFY2(parallelMs * 3 < serialMs * 2, qPrintable(QStringLiteral("%1 / %2 ms").arg(parallelMs).arg(serialMs)));
+    }
+
     void cutoutAssistant()
     {
         // Füllen: innerhalb des Rings, nicht darüber hinaus; der Bildrand schliesst ab
@@ -1702,6 +2083,348 @@ private slots:
         QVERIFY(doc.findAs<TextObject>(ib)->pieces().isEmpty());
     }
 
+    void editedPhotoIsStoredQuickly()
+    {
+        // Ein bearbeitetes Kamerafoto (6000 x 4000, 16 Bit, verrauscht) kommt nach jedem Bildeffekt in den Pool.
+        // Vorher stand die Oberfläche dabei rund 17 s (PNG mit voller Kompression, dann wieder gelesen).
+        QImage photo(6000, 4000, QImage::Format_RGBA64);
+        quint32 seed = 7;
+        for (int y = 0; y < photo.height(); ++y) {
+            auto* line = reinterpret_cast<QRgba64*>(photo.scanLine(y));
+            for (int x = 0; x < photo.width(); ++x) {
+                seed = seed * 1664525u + 1013904223u;
+                const int n = int(seed >> 24) - 128;
+                line[x] = QRgba64::fromRgba64(quint16(std::clamp(x * 10 + n * 40, 0, 65535)),
+                                              quint16(std::clamp(y * 15 + n * 40, 0, 65535)), quint16(30000 + n * 40), 65535);
+            }
+        }
+        QElapsedTimer timer;
+        timer.start();
+        const QString key = imagepool::addImage(photo);
+        const qint64 ms = timer.elapsed();
+        qInfo("Bearbeitetes Foto 6000 x 4000 in den Bildpool: %lld ms, %lld MB", ms, imagepool::encoded(key).size() / 1000000);
+        QVERIFY(!key.isEmpty());
+        QCOMPARE(imagepool::image(key), photo);
+        QCOMPARE(imagepool::sourceBits(key), 16);
+        if (!qEnvironmentVariableIsSet("VEK_NO_TIMING")) // Paketbau auf ausgelasteten Maschinen: keine Zeitgrenzen
+            QVERIFY2(ms < 8000, qPrintable(QStringLiteral("%1 ms").arg(ms)));
+    }
+
+    void traceDetectsGradients()
+    {
+        // ROKA 28.11. (wie VectorCraft «Gradients»): ein Farbverlauf wird eine Fläche mit Verlaufsfüllung statt
+        // vieler Farbstufen; eine flache Fläche daneben bleibt flach
+        // links ein waagrechter Verlauf rot -> blau (leicht verrauscht), rechts eine flache grüne Fläche
+        QImage photo(300, 200, QImage::Format_RGB32);
+        quint32 seed = 11;
+        for (int y = 0; y < photo.height(); ++y)
+            for (int x = 0; x < photo.width(); ++x) {
+                seed = seed * 1664525u + 1013904223u;
+                const int n = int(seed >> 24) % 7 - 3;
+                if (x < 200) {
+                    const double t = x / 199.0;
+                    photo.setPixel(x, y, qRgb(std::clamp(int(220 - 180 * t) + n, 0, 255), std::clamp(40 + n, 0, 255),
+                                              std::clamp(int(40 + 180 * t) + n, 0, 255)));
+                } else {
+                    photo.setPixel(x, y, qRgb(std::clamp(40 + n, 0, 255), std::clamp(170 + n, 0, 255), std::clamp(60 + n, 0, 255)));
+                }
+            }
+        trace::Settings settings = trace::presetSettings(trace::Preset::Clipart);
+        settings.colors = 8;
+        const trace::Result stepped = trace::run(photo, settings);
+        settings.gradients = true;
+        const trace::Result smooth = trace::run(photo, settings);
+        const trace::Shape* gradient = nullptr;
+        int flatGreen = 0;
+        for (const trace::Shape& s : smooth.shapes) {
+            if (s.gradient && (!gradient || s.area > gradient->area))
+                gradient = &s;
+            if (!s.gradient && s.color.green() > 140 && s.color.red() < 90)
+                ++flatGreen;
+        }
+        QVERIFY2(gradient, qPrintable(QStringLiteral("%1 Formen, keine mit Verlauf").arg(smooth.shapes.size())));
+        // rot links, blau rechts (oder umgekehrt), Richtung waagrecht
+        const trace::LinearGradient& g = *gradient->gradient;
+        const QColor left = g.start.x() < g.end.x() ? g.from : g.to, right = g.start.x() < g.end.x() ? g.to : g.from;
+        const QString info = QStringLiteral("links %1, rechts %2, %3,%4 -> %5,%6").arg(left.name(), right.name())
+                                 .arg(g.start.x()).arg(g.start.y()).arg(g.end.x()).arg(g.end.y());
+        QVERIFY2(left.red() > 170 && left.blue() < 100 && right.blue() > 170 && right.red() < 100, qPrintable(info));
+        QVERIFY2(std::abs(g.end.x() - g.start.x()) > 4 * std::abs(g.end.y() - g.start.y()), qPrintable(info));
+        QVERIFY2(gradient->area > 0.8 * 200 * 200, qPrintable(QString::number(gradient->area)));
+        QCOMPARE(flatGreen, 1);
+        // Ohne «Verläufe erkennen» viele Stufen, mit deutlich weniger Formen
+        QVERIFY2(smooth.shapes.size() < stepped.shapes.size(),
+                 qPrintable(QStringLiteral("%1 mit, %2 ohne").arg(smooth.shapes.size()).arg(stepped.shapes.size())));
+        for (const trace::Shape& s : stepped.shapes)
+            QVERIFY(!s.gradient);
+    }
+
+    void traceKinds()
+    {
+        // Mittellinie und Konturlinien in SuperTrace: Striche statt Flächen
+        QImage drawing(240, 160, QImage::Format_RGB32);
+        drawing.fill(Qt::white);
+        {
+            QPainter p(&drawing);
+            p.setRenderHint(QPainter::Antialiasing);
+            p.setPen(QPen(Qt::black, 4));
+            p.drawLine(20, 30, 220, 30);
+            p.drawLine(20, 30, 120, 140);
+            p.drawEllipse(QPointF(170, 100), 35, 35);
+        }
+        trace::Settings settings = trace::presetSettings(trace::Preset::LineArt);
+        settings.kind = trace::Kind::Centerline;
+        const trace::Result lines = trace::traceImage(drawing, settings);
+        QVERIFY(!lines.shapes.isEmpty());
+        for (const trace::Shape& s : lines.shapes)
+            QVERIFY2(s.strokeWidth > 1.0 && s.strokeWidth < 10.0, qPrintable(QString::number(s.strokeWidth)));
+        settings.kind = trace::Kind::Contours;
+        const trace::Result contours = trace::traceImage(drawing, settings);
+        QVERIFY(!contours.shapes.isEmpty());
+        for (const trace::Shape& s : contours.shapes) {
+            QVERIFY(s.strokeWidth > 0.0);
+            QVERIFY(!s.gradient);
+        }
+        settings.kind = trace::Kind::Outline;
+        for (const trace::Shape& s : trace::traceImage(drawing, settings).shapes)
+            QCOMPARE(s.strokeWidth, 0.0);
+    }
+
+    void traceOfNoisyPhotoIsQuick()
+    {
+        // Prüffoto des Prüfstands (600 x 450, Farbverläufe, Graukeil, Rauschen +-12): SuperTrace «Bild hoher
+        // Qualität» stand beim Verstellen von «Detail» über 25 s (Prüfstand 27.11., Stapel in removeSpecklesOnce)
+        QImage photo(600, 450, QImage::Format_RGB32);
+        quint32 seed = 7;
+        for (int y = 0; y < photo.height(); ++y) {
+            for (int x = 0; x < photo.width(); ++x) {
+                QColor c = y > photo.height() - 60
+                               ? QColor::fromRgb(30 + 195 * x / photo.width(), 30 + 195 * x / photo.width(), 30 + 195 * x / photo.width())
+                               : QColor::fromHsvF(float(x) / photo.width(), .35f + .3f * y / photo.height(), .3f + .55f * (1.f - float(y) / photo.height()));
+                seed = seed * 1664525u + 1013904223u;
+                const int n = int(seed >> 24) % 25 - 12;
+                photo.setPixel(x, y, qRgb(std::clamp(c.red() + n, 0, 255), std::clamp(c.green() + n, 0, 255), std::clamp(c.blue() + n, 0, 255)));
+            }
+        }
+        trace::Settings settings = trace::presetSettings(trace::Preset::HighQuality);
+        qint64 worst = 0;
+        for (int detail : {0, 20, 40, 55, 70, 85, 100}) {
+            settings.detail = detail;
+            QElapsedTimer timer;
+            timer.start();
+            const trace::Result r = trace::run(photo, settings);
+            const qint64 ms = timer.elapsed();
+            qInfo("Bild hoher Qualität, Detail %d: %lld ms, %lld Formen", detail, ms, qint64(r.shapes.size()));
+            worst = std::max(worst, ms);
+        }
+        QVERIFY2(worst < 5000, qPrintable(QStringLiteral("%1 ms").arg(worst)));
+    }
+
+    void imagePoolEvictsAndSpills()
+    {
+        // ROKA 27.11.: über 2 GB mit einem Foto. Dekodierte Bilder sind jetzt ein begrenzter Zwischenspeicher, Dateien
+        // alter Stände liegen auf der Platte. Mit winzigen Grenzen muss trotzdem jedes Bild genau zurückkommen.
+        imagepool::setLimits(1, 1, 0);
+        auto restore = qScopeGuard([] { imagepool::setLimits(-1, -1, -1); });
+        QList<QString> keys;
+        QList<QImage> expected;
+        for (int i = 0; i < 3; ++i) {
+            QImage deep(300, 200, QImage::Format_RGBA64); // 16 Bit, wie nach einem Effekt auf einem Rohfoto
+            for (int y = 0; y < deep.height(); ++y) {
+                auto* line = reinterpret_cast<QRgba64*>(deep.scanLine(y));
+                for (int x = 0; x < deep.width(); ++x)
+                    line[x] = QRgba64::fromRgba64(quint16(x * 211 + i * 977), quint16(y * 317), quint16((x * y + i) % 65536), 65535);
+            }
+            keys << imagepool::addImage(deep);
+            expected << deep;
+            QCOMPARE(imagepool::sourceBits(keys.last()), 16);
+        }
+        QImage opaque(300, 200, QImage::Format_RGB32); // JPEG-artig
+        for (int y = 0; y < opaque.height(); ++y)
+            for (int x = 0; x < opaque.width(); ++x)
+                opaque.setPixel(x, y, qRgb(x % 256, y % 256, (x + y) % 256));
+        keys << imagepool::addImage(opaque);
+        expected << opaque.convertToFormat(QImage::Format_RGBA64);
+        QCOMPARE(imagepool::sourceBits(keys.last()), 8);
+        QImage alpha(300, 200, QImage::Format_ARGB32); // freigestellt, weiche Kante
+        for (int y = 0; y < alpha.height(); ++y)
+            for (int x = 0; x < alpha.width(); ++x)
+                alpha.setPixel(x, y, qRgba(200, x % 256, 40, (x * 255) / 299));
+        keys << imagepool::addImage(alpha);
+        expected << alpha.convertToFormat(QImage::Format_RGBA64);
+        // Effekt auf einem 8-Bit-Foto (Ergebnis in 16 Bit gerechnet) bleibt 8 Bit
+        const QString effect = imagepool::addImage(opaque.convertToFormat(QImage::Format_RGBA64), 8);
+        QCOMPARE(imagepool::sourceBits(effect), 8);
+        QCOMPARE(effect, keys[3]); // gleiche Pixel, gleiche Datei
+
+        const imagepool::Stats stats = imagepool::stats();
+        qInfo("Pool: %d Einträge, %d ausgelagert, %lld KB dekodiert, %lld KB Dateien im Speicher", stats.entries, stats.spilled,
+              stats.decodedBytes / 1024, stats.encodedBytes / 1024);
+        QVERIFY(stats.spilled >= 4);
+        QVERIFY2(stats.decodedBytes <= 300 * 200 * 8 * 2, qPrintable(QString::number(stats.decodedBytes)));
+        for (int i = 0; i < keys.size(); ++i) {
+            QCOMPARE(imagepool::image(keys[i]), expected[i]); // aus der ausgelagerten Datei
+            QCOMPARE(imagepool::size(keys[i]), QSize(300, 200));
+            QVERIFY(!imagepool::displayImage(keys[i]).isNull());
+            QVERIFY(!imagepool::encoded(keys[i]).isEmpty());
+        }
+        // Deckendes 8-Bit-Bild: Anzeige und Bild teilen sich den Speicher
+        imagepool::setLimits(-1, -1, -1);
+        const QImage shown = imagepool::displayImage(keys[3]);
+        QCOMPARE(shown.format(), QImage::Format_ARGB32_Premultiplied);
+        QCOMPARE(shown.pixel(17, 23), opaque.pixel(17, 23));
+
+        // Am Bildschirm nur so gross wie nötig (ROKA 27.11.): Halbierungsstufen, mindestens die gezeigte Grösse
+        QCOMPARE(imagepool::displayImage(keys[3], QSize(75, 50)).size(), QSize(75, 50));
+        QCOMPARE(imagepool::displayImage(keys[3], QSize(76, 50)).size(), QSize(150, 100));
+        QCOMPARE(imagepool::displayImage(keys[3], QSize(300, 200)).size(), QSize(300, 200));
+        QCOMPARE(imagepool::displayImage(keys[0], QSize(150, 100)).size(), QSize(150, 100)); // 16 Bit, gerastert
+        QCOMPARE(imagepool::displayImage(keys[4], QSize(150, 100)).format(), QImage::Format_ARGB32_Premultiplied);
+        // Volles Bild ungebraucht (Ruhezeit 0): verworfen, kommt beim nächsten Gebrauch genau zurück
+        imagepool::setLimits(-1, -1, -1, 0);
+        QCOMPARE(imagepool::displayImage(keys[3], QSize(75, 50)).size(), QSize(75, 50));
+        for (int i = 0; i < keys.size(); ++i)
+            QCOMPARE(imagepool::image(keys[i]), expected[i]);
+        imagepool::setLimits(-1, -1, -1, -1);
+    }
+
+    void imagePoolReadsHugeImagesAgain()
+    {
+        // Prüfstand 27.11.: nach «Bitmap neu aufbauen» auf 1533 dpi (9600 x 7200, 276 MB) wirkte kein Effekt mehr: das
+        // verworfene Bild liess sich wegen Qts Lesegrenze (256 MB) nicht wieder lesen
+        QImage huge(9600, 7200, QImage::Format_RGB32);
+        huge.fill(qRgb(90, 160, 140));
+        huge.setPixel(9599, 7199, qRgb(1, 2, 3));
+        const QString key = imagepool::addImage(huge);
+        imagepool::setLimits(0, 0, 0, 0); // alles im Speicher verwerfen
+        imagepool::setLimits(-1, -1, -1, -1);
+        const QImage again = imagepool::image(key);
+        QVERIFY2(!again.isNull(), "grosses Bild nicht wieder gelesen");
+        QCOMPARE(again.size(), QSize(9600, 7200));
+        QCOMPARE(QColor(again.pixel(9599, 7199)), QColor(1, 2, 3));
+        // Gegenprobe: mit Qts Vorgabe (256 MB) scheitert genau dieses Lesen
+        QImageReader::setAllocationLimit(256);
+        imagepool::setLimits(0, 0, 0, 0);
+        imagepool::setLimits(-1, -1, -1, -1);
+        QVERIFY(imagepool::image(key).isNull());
+        QImageReader::setAllocationLimit(4096);
+        QVERIFY(!imagepool::image(key).isNull());
+    }
+
+    void imagePoolOpensLazily()
+    {
+        // ROKA 27.11.: Kalender mit 52 Seiten. Beim Öffnen nur den Dateikopf lesen, dekodiert wird beim ersten Gebrauch
+        QImage photo(640, 480, QImage::Format_RGB32);
+        for (int y = 0; y < photo.height(); ++y)
+            for (int x = 0; x < photo.width(); ++x)
+                photo.setPixel(x, y, qRgb(x % 256, (y * 3) % 256, 90));
+        QByteArray jpg;
+        QBuffer buffer(&jpg);
+        buffer.open(QIODevice::WriteOnly);
+        QVERIFY(photo.save(&buffer, "JPG", 90));
+        const qint64 before = imagepool::stats().decodedBytes;
+        const QString key = imagepool::add(jpg, false);
+        QVERIFY(!key.isEmpty());
+        QVERIFY(imagepool::stats().decodedBytes <= before); // nichts dekodiert
+        QCOMPARE(imagepool::size(key), QSize(640, 480));
+        QCOMPARE(imagepool::sourceBits(key), 8);
+        QCOMPARE(imagepool::suffix(key), QStringLiteral("jpg"));
+        QCOMPARE(imagepool::displayImage(key, QSize(160, 120)).size(), QSize(160, 120));
+        const QImage decoded = imagepool::image(key);
+        QCOMPARE(decoded.size(), QSize(640, 480));
+        QCOMPARE(decoded.format(), QImage::Format_RGBA64);
+        QCOMPARE(imagepool::add(jpg), key);
+        QVERIFY(imagepool::dotsPerMeterX(key) > 0); // nach dem Dekodieren bekannt
+    }
+
+    void imagePoolTilesAndDiskCache()
+    {
+        // ROKA 27.11.: grosse Stufen in Kacheln wie Online-Karten; Stufen und Kacheln auch auf der Platte, damit eine
+        // Seite beim Zurückblättern (oder am nächsten Tag) ohne neues Dekodieren kommt
+        QImage big(3000, 1100, QImage::Format_RGB32);
+        for (int y = 0; y < big.height(); ++y)
+            for (int x = 0; x < big.width(); ++x)
+                big.setPixel(x, y, qRgb((x * 7) % 256, (y * 13) % 256, (x + y) % 256));
+        const QString key = imagepool::addImage(big);
+        QCOMPARE(imagepool::levelFor(key, QSize(700, 250)), 2);
+        QCOMPARE(imagepool::levelSize(key, 2), QSize(750, 275));
+        QCOMPARE(imagepool::levelFor(key, QSize(3000, 1100)), 0);
+
+        const imagepool::Tile t = imagepool::tile(key, 0, 1, 0);
+        QCOMPARE(t.area, QRect(512, 0, 512, 512));
+        QCOMPARE(t.image.size(), QSize(514, 513)); // ringsum ein Nachbarpunkt, oben am Rand keiner
+        QCOMPARE(t.source, QRect(1, 0, 512, 512));
+        QCOMPARE(t.image.pixel(t.source.topLeft()), big.pixel(512, 0));
+        QCOMPARE(t.image.pixel(0, 0), big.pixel(511, 0)); // Nachbar links
+        const imagepool::Tile last = imagepool::tile(key, 0, 5, 2);
+        QCOMPARE(last.area, QRect(2560, 1024, 440, 76));
+        QCOMPARE(last.image.size(), QSize(441, 77));
+        QCOMPARE(last.image.pixel(last.source.bottomRight()), big.pixel(2999, 1099));
+        QVERIFY(imagepool::tile(key, 0, 6, 0).image.isNull());
+        const QImage level2 = imagepool::displayImage(key, QSize(700, 250));
+        QCOMPARE(level2.size(), QSize(750, 275));
+
+        // Hintergrund fertig schreiben lassen, alles im Speicher verwerfen: Kachel und Stufe kommen von der Platte
+        QThreadPool::globalInstance()->waitForDone();
+        imagepool::setLimits(0, 0, 0, 0);
+        auto restore = qScopeGuard([] { imagepool::setLimits(-1, -1, -1, -1); });
+        const imagepool::Stats before = imagepool::stats();
+        QCOMPARE(before.tileBytes, qint64(0));
+        const imagepool::Tile again = imagepool::tile(key, 0, 1, 0);
+        QCOMPARE(again.image, t.image);
+        QCOMPARE(imagepool::displayImage(key, QSize(700, 250)), level2);
+        const imagepool::Stats after = imagepool::stats();
+        qInfo("Platte: %d Treffer, %d Mal dekodiert", after.diskHits - before.diskHits, after.decodes - before.decodes);
+        QCOMPARE(after.decodes, before.decodes);
+        QVERIFY(after.diskHits >= before.diskHits + 2);
+    }
+
+    void correctionsChangeTheTestPhoto()
+    {
+        // Prüfstand 27.11.: «Selektive Farbe», «Farben ersetzen», «Abstufen» sahen auf dem Prüffoto unverändert aus.
+        // Wie stark ändern sie es mit den Werten, die der Prüfstand einstellt? (Anteil der Bildpunkte, die sich in
+        // einem Kanal um mehr als 12 Stufen ändern, wie farbe_veraendert im Prüfstand)
+        using namespace adjust;
+        QImage photo(600, 450, QImage::Format_RGB32);
+        quint32 seed = 7;
+        for (int y = 0; y < photo.height(); ++y) {
+            for (int x = 0; x < photo.width(); ++x) {
+                QColor c = y > photo.height() - 60
+                               ? QColor::fromRgb(30 + 195 * x / photo.width(), 30 + 195 * x / photo.width(), 30 + 195 * x / photo.width())
+                               : QColor::fromHsvF(float(x) / photo.width(), .35f + .3f * y / photo.height(), .3f + .55f * (1.f - float(y) / photo.height()));
+                seed = seed * 1664525u + 1013904223u;
+                const int n = int(seed >> 24) % 25 - 12;
+                photo.setPixel(x, y, qRgb(std::clamp(c.red() + n, 0, 255), std::clamp(c.green() + n, 0, 255), std::clamp(c.blue() + n, 0, 255)));
+            }
+        }
+        const QImage source = photo.convertToFormat(QImage::Format_RGBA64);
+        auto changed = [&](const QImage& out) {
+            const QImage a = photo, b = out.convertToFormat(QImage::Format_RGB32);
+            int n = 0;
+            for (int y = 0; y < a.height(); ++y)
+                for (int x = 0; x < a.width(); ++x) {
+                    const QRgb p = a.pixel(x, y), q = b.pixel(x, y);
+                    if (std::max({std::abs(qRed(p) - qRed(q)), std::abs(qGreen(p) - qGreen(q)), std::abs(qBlue(p) - qBlue(q))}) > 12)
+                        ++n;
+                }
+            return 100.0 * n / (a.width() * a.height());
+        };
+        for (int cyan : {40, -40}) {
+            SelectiveColor sc;
+            sc.cmyk[std::size_t(ColorRange::Reds)][0] = cyan;
+            qInfo("Selektive Farbe Rottöne Cyan %+d (relativ): %.1f %%", cyan, changed(selectiveColor(source, sc)));
+            sc.relative = false;
+            qInfo("Selektive Farbe Rottöne Cyan %+d (absolut): %.1f %%", cyan, changed(selectiveColor(source, sc)));
+        }
+        for (int range : {30, 70, 0, 100}) {
+            ReplaceColors rc;
+            rc.range = range;
+            qInfo("Farben ersetzen Rot -> Blau, Bereich %d: %.1f %%", range, changed(replaceColors(source, rc)));
+        }
+        for (int levels : {4, 32, 2})
+            qInfo("Abstufen %d Stufen: %.1f %%", levels, changed(adjust::posterize(source, levels)));
+    }
+
     void imagesLiveInThePoolAndTheFile()
     {
         // Testbild 200 x 100 px mit 100 dpi, links rot, rechts blau
@@ -2065,6 +2788,10 @@ private slots:
         const QString key = imagepool::addImage(ramp);
         QCOMPARE(imagepool::sourceBits(key), 16);
         QCOMPARE(imagepool::image(key), ramp);
+        // die Datei im Pool ergibt beim Laden (imagepool::add) dasselbe Bild unter demselben Schlüssel
+        const QByteArray file = imagepool::encoded(key);
+        QCOMPARE(QString::fromLatin1(QCryptographicHash::hash(file, QCryptographicHash::Sha1).toHex()), key);
+        QCOMPARE(QImage::fromData(file).convertToFormat(QImage::Format_RGBA64), ramp);
         QCOMPARE(imagepool::displayImage(key).format(), QImage::Format_ARGB32_Premultiplied);
         // 16-Bit-TIFF (Qt-Modul imageformats) ebenso
         if (QImageWriter::supportedImageFormats().contains("tiff")) {
@@ -2461,6 +3188,822 @@ private slots:
         }
     }
 
+    // Tabelle als kleine Tabellenkalkulation (ROKA 28.11.)
+    void tableFormulas()
+    {
+        using namespace tablecalc;
+        QCOMPARE(columnName(0), QStringLiteral("A"));
+        QCOMPARE(columnName(25), QStringLiteral("Z"));
+        QCOMPARE(columnName(26), QStringLiteral("AA"));
+        QCOMPARE(rangeName(2, 1, 0, 0), QStringLiteral("A1:B3"));
+        QCOMPARE(rangeName(4, 2, 4, 2), QStringLiteral("C5"));
+        int r = 0, c = 0;
+        QVERIFY(parseCellName(QStringLiteral("$B$12"), &r, &c) && r == 11 && c == 1);
+        QVERIFY(!parseCellName(QStringLiteral("12B"), &r, &c));
+        QCOMPARE(*parseNumber(QStringLiteral("1'234.50")), 1234.5);
+        QCOMPARE(*parseNumber(QStringLiteral("1’234,50")), 1234.5);
+        QCOMPARE(*parseNumber(QStringLiteral("12,5")), 12.5);
+        QCOMPARE(*parseNumber(QStringLiteral("15%")), 0.15);
+        QVERIFY(!parseNumber(QStringLiteral("Hallo")));
+
+        TableObject t(QSizeF(90, 40), 5, 3);
+        t.setCellText(0, 0, QStringLiteral("10"));
+        t.setCellText(1, 0, QStringLiteral("20"));
+        t.setCellText(2, 0, QStringLiteral("=SUMME(A1:A2)"));
+        t.setCellText(3, 0, QStringLiteral("Text"));
+        t.setCellText(0, 1, QStringLiteral("=A1*2+A2/4"));
+        t.setCellText(1, 1, QStringLiteral("=MITTELWERT(A1:A2)"));
+        t.setCellText(2, 1, QStringLiteral("=MIN(A1:A2)+MAX(A1:A2)"));
+        t.setCellText(3, 1, QStringLiteral("=SUMME(A1:A4)"));          // Text im Bereich zählt nicht
+        t.setCellText(4, 1, QStringLiteral("=ANZAHL(A1:A4)"));
+        t.setCellText(0, 2, QStringLiteral("=A1/0"));
+        t.setCellText(1, 2, QStringLiteral("=C3"));
+        t.setCellText(2, 2, QStringLiteral("=C2"));
+        t.setCellText(3, 2, QStringLiteral("=SUM(A1:A2;5)*(1+1)"));    // englisch, Klammern
+        t.setCellText(4, 2, QStringLiteral("=RUNDEN(10/3;2)"));
+        t.setCellText(4, 0, QStringLiteral("=A4+1"));                   // Text in Rechnung
+        QCOMPARE(t.displayText(2, 0), QStringLiteral("30"));
+        QCOMPARE(t.displayText(0, 1), QStringLiteral("25"));
+        QCOMPARE(t.displayText(1, 1), QStringLiteral("15"));
+        QCOMPARE(t.displayText(2, 1), QStringLiteral("30"));
+        QCOMPARE(t.displayText(3, 1), QStringLiteral("60"));
+        QCOMPARE(t.displayText(4, 1), QStringLiteral("3"));
+        QCOMPARE(t.displayText(0, 2), QStringLiteral("#DIV/0!"));
+        QCOMPARE(t.displayText(1, 2), QStringLiteral("#ZIRKEL!"));
+        QCOMPARE(t.displayText(3, 2), QStringLiteral("70"));
+        QCOMPARE(t.displayText(4, 2), formatNumber(3.33));
+        QCOMPARE(t.displayText(4, 0), QStringLiteral("#WERT!"));
+        QCOMPARE(t.displayText(3, 0), QStringLiteral("Text"));
+        // Bezüge rechnen mit: A1 ändern, Summe folgt
+        t.setCellText(0, 0, QStringLiteral("12,5"));
+        QCOMPARE(t.displayText(2, 0), formatNumber(32.5));
+        // in Bearbeitung zeigt die Zelle ihre Formel
+        t.setRawCell(2, 0);
+        QCOMPARE(t.displayText(2, 0), QStringLiteral("=SUMME(A1:A2)"));
+        t.setRawCell(-1, -1);
+        // Schriftfarbe je Zelle; gespeichert samt Verknüpfung
+        t.setCellTextColor(3, 0, Color(200, 0, 0));
+        bool red = false;
+        for (const TextObject::Piece& p : t.textPieces())
+            red = red || (p.color && *p.color == Color(200, 0, 0));
+        QVERIFY(red);
+        t.setLink(QStringLiteral("C:/daten/preise.xlsx"));
+        auto back = serial::fromJson(serial::toJson(t), serial::Ids::Keep);
+        const auto* loaded = node_cast<TableObject>(back.get());
+        QVERIFY(loaded);
+        QCOMPARE(loaded->cell(3, 0).textColor, std::optional<Color>(Color(200, 0, 0)));
+        QCOMPARE(loaded->link(), QStringLiteral("C:/daten/preise.xlsx"));
+        QCOMPARE(loaded->displayText(2, 0), formatNumber(32.5));
+        // Daten übernehmen: Tabelle wächst und schrumpft am Ende
+        TableObject g(QSizeF(40, 20), 2, 2);
+        g.setData({{QStringLiteral("a"), QStringLiteral("b"), QStringLiteral("c")}, {QStringLiteral("1")}, {QStringLiteral("2")}});
+        QCOMPARE(g.rows(), 3);
+        QCOMPARE(g.columns(), 3);
+        QCOMPARE(g.cell(0, 2).text, QStringLiteral("c"));
+        g.setData({{QStringLiteral("x")}});
+        QCOMPARE(g.rows(), 1);
+        QCOMPARE(g.columns(), 1);
+    }
+
+    // Arbeitszeittabelle (ROKA 28.11., tabelle.jpg): Zeiten rechnen, Zellformat, Ausschnitt, Spaltenbreiten
+    void tableTimesFormatsViewport()
+    {
+        using namespace tablecalc;
+        QCOMPARE(*parseTime(QStringLiteral("8:45")), 8.75 / 24.0);
+        QCOMPARE(*parseTime(QStringLiteral("-2:09")), -(2 + 9 / 60.0) / 24.0);
+        QVERIFY(!parseTime(QStringLiteral("8:7")));
+        QVERIFY(!parseTime(QStringLiteral("12.5")));
+        QCOMPARE(formatTime(299.0 / 24.0 + 55.0 / 1440.0), QStringLiteral("299:55"));
+        QCOMPARE(formatTime(-(2 + 9 / 60.0) / 24.0), QStringLiteral("-2:09"));
+        TableObject t(QSizeF(100, 40), 6, 4);
+        // Kommt, Geht, Ist = Geht - Kommt, Soll, +/- = Ist - Soll
+        t.setCellText(0, 0, QStringLiteral("7:35"));
+        t.setCellText(0, 1, QStringLiteral("13:15"));
+        t.setCellText(0, 2, QStringLiteral("=B1-A1"));
+        t.setCellText(0, 3, QStringLiteral("=C1-8:24"));
+        t.setCellText(1, 0, QStringLiteral("8:45"));
+        t.setCellText(1, 1, QStringLiteral("15:00"));
+        t.setCellText(1, 2, QStringLiteral("=B2-A2"));
+        t.setCellText(1, 3, QStringLiteral("=C2-8:24"));
+        t.setCellText(2, 2, QStringLiteral("=SUMME(C1:C2)"));
+        t.setCellText(3, 2, QStringLiteral("=C3*2"));
+        t.setCellText(4, 2, QStringLiteral("=C3/C1"));
+        QCOMPARE(t.displayText(0, 2), QStringLiteral("5:40"));
+        QCOMPARE(t.displayText(0, 3), QStringLiteral("-2:44"));
+        QCOMPARE(t.displayText(1, 2), QStringLiteral("6:15"));
+        QCOMPARE(t.displayText(2, 2), QStringLiteral("11:55"));
+        QCOMPARE(t.displayText(3, 2), QStringLiteral("23:50"));
+        QCOMPARE(t.displayText(4, 2), formatNumber((11 + 55 / 60.0) / (5 + 40 / 60.0))); // Zeit durch Zeit = Zahl
+        QVERIFY(looksNumeric(QStringLiteral("8:45")) && looksNumeric(QStringLiteral("12.50")) && !looksNumeric(QStringLiteral("Montag")));
+
+        // Format: fett, zentriert, unten; gespeichert
+        t.setCellFormat(5, 0, true, 2, 2);
+        t.setCellText(5, 0, QStringLiteral("Total"));
+        auto back = serial::fromJson(serial::toJson(t), serial::Ids::Keep);
+        const auto* loaded = node_cast<TableObject>(back.get());
+        QCOMPARE(loaded->cell(5, 0).bold, true);
+        QCOMPARE(loaded->cell(5, 0).align, 2);
+        QCOMPARE(loaded->cell(5, 0).valign, 2);
+
+        // Spaltenbreite/Zeilenhöhe von Hand: die Tabelle wächst
+        const double width = t.size().width();
+        t.setColumnWidth(1, t.columnWidths()[1] + 10);
+        QVERIFY(std::abs(t.size().width() - (width + 10)) < 1e-9);
+        t.setRowHeight(0, 12);
+        QCOMPARE(t.rowHeights()[0], 12.0);
+
+        // Ausschnitt: Kopfzeile + 2 Zeilen ab Zeile 3 (Index 2)
+        const double full = t.size().height();
+        t.setViewport(2, 2, true);
+        QCOMPARE(t.viewFirst(), 2);
+        QCOMPARE(t.viewCount(), 2);
+        QVERIFY(t.rowVisible(0) && !t.rowVisible(1) && t.rowVisible(2) && t.rowVisible(3) && !t.rowVisible(4));
+        QVERIFY(std::abs(t.size().height() - (t.rowHeights()[0] + t.rowHeights()[2] + t.rowHeights()[3])) < 1e-9);
+        QVERIFY(t.size().height() < full);
+        // Zelle unter der Kopfzeile ist die erste Zeile des Ausschnitts
+        QCOMPARE(t.cellAt(QPointF(1, t.rowHeights()[0] + 0.5)).first, 2);
+        // Formeln rechnen weiter mit allen Zeilen
+        QCOMPARE(t.displayText(2, 2), QStringLiteral("11:55"));
+        // zu weit geblättert: bleibt am Ende
+        t.setViewport(99, 2, true);
+        QCOMPARE(t.viewFirst(), 4);
+        // alles sichtbar = kein Ausschnitt
+        t.setViewport(1, 10, true);
+        QCOMPARE(t.viewCount(), 0);
+        QVERIFY(std::abs(t.size().height() - full) < 1e-9);
+        t.setViewport(1, 3, false);
+        back = serial::fromJson(serial::toJson(t), serial::Ids::Keep);
+        loaded = node_cast<TableObject>(back.get());
+        QCOMPARE(loaded->viewFirst(), 1);
+        QCOMPARE(loaded->viewCount(), 3);
+        QCOMPARE(loaded->viewHeader(), false);
+    }
+
+    // Grosse Excel-Datei (1200 x 100) lesen: schnell und vollständig
+    void bigSpreadsheetReadsFast()
+    {
+        QByteArray sheetXml = "<?xml version='1.0'?><worksheet xmlns='http://schemas.openxmlformats.org/spreadsheetml/2006/main'><sheetData>";
+        for (int r = 0; r < 1200; ++r) {
+            sheetXml += "<row r='" + QByteArray::number(r + 1) + "'>";
+            for (int c = 0; c < 100; ++c)
+                sheetXml += "<c r='" + tablecalc::columnName(c).toLatin1() + QByteArray::number(r + 1) + "'><v>" + QByteArray::number(r * 1000 + c) + "</v></c>";
+            sheetXml += "</row>";
+        }
+        sheetXml += "</sheetData><mergeCells count='1'><mergeCell ref='B2:D2'/></mergeCells></worksheet>";
+        mz_zip_archive z;
+        mz_zip_zero_struct(&z);
+        mz_zip_writer_init_heap(&z, 0, 4096);
+        mz_zip_writer_add_mem(&z, "xl/worksheets/sheet1.xml", sheetXml.constData(), size_t(sheetXml.size()), MZ_DEFAULT_COMPRESSION);
+        void* buf = nullptr;
+        size_t size = 0;
+        mz_zip_writer_finalize_heap_archive(&z, &buf, &size);
+        const QByteArray xlsx(static_cast<const char*>(buf), qsizetype(size));
+        mz_zip_writer_end(&z);
+        QElapsedTimer timer;
+        timer.start();
+        const sheet::Data d = sheet::readXlsx(xlsx);
+        const qint64 readMs = timer.restart();
+        QCOMPARE(d.rows.size(), 1200);
+        QCOMPARE(d.columns(), 100);
+        QCOMPARE(d.rows[1199][99], QStringLiteral("1199099"));
+        TableObject t(QSizeF(10, 10), 1, 1);
+        t.applySheet(d);
+        const qint64 applyMs = timer.restart();
+        QCOMPARE(t.cell(1, 1).colSpan, 3);
+        // verbundene Zellen nachschlagen: überall schnell (früher Suche über alle Zellen links oben)
+        int covered = 0;
+        for (int r = 0; r < t.rows(); ++r)
+            for (int c = 0; c < t.columns(); ++c)
+                covered += t.isCovered(r, c) ? 1 : 0;
+        const qint64 coverMs = timer.restart();
+        QCOMPARE(covered, 2);
+        qInfo("1200 x 100 lesen %lld ms, übernehmen %lld ms, 120000 x isCovered %lld ms", readMs, applyMs, coverMs);
+        if (!qEnvironmentVariableIsSet("VEK_NO_TIMING"))
+            QVERIFY2(readMs < 3000 && applyMs < 3000 && coverMs < 500, qPrintable(QStringLiteral("%1 %2 %3").arg(readMs).arg(applyMs).arg(coverMs)));
+    }
+
+    // Ausschnitt mit Anfang und Ende für Zeilen und Spalten, mehrere feste Kopfzeilen/-spalten (ROKA 28.11.:
+    // 1000 Zeilen verknüpft -> Griff unter dem Seitenrand; Anfang des Ausschnitts angeben können)
+    void tableRowAndColumnWindow()
+    {
+        TableObject t(QSizeF(100, 100), 20, 10); // 10 x 5 mm
+        for (int r = 0; r < 20; ++r)
+            for (int c = 0; c < 10; ++c)
+                t.setCellText(r, c, tablecalc::columnName(c) + QString::number(r + 1));
+        TableObject::Window w;
+        w.headRows = 3;
+        w.firstRow = 10;
+        w.rowCount = 4;
+        w.headCols = 1;
+        w.firstCol = 5;
+        w.colCount = 2;
+        t.setWindow(w);
+        QCOMPARE(t.window(), w);
+        QVERIFY(t.rowVisible(0) && t.rowVisible(2) && !t.rowVisible(3) && t.rowVisible(10) && t.rowVisible(13) && !t.rowVisible(14));
+        QVERIFY(t.columnVisible(0) && !t.columnVisible(1) && t.columnVisible(5) && t.columnVisible(6) && !t.columnVisible(7));
+        QVERIFY(std::abs(t.size().width() - 30) < 1e-9);  // Spalten A, F, G
+        QVERIFY(std::abs(t.size().height() - 35) < 1e-9); // Zeilen 1-3 und 11-14
+        QVERIFY(std::abs(t.headerHeight() - 15) < 1e-9 && std::abs(t.headerWidth() - 10) < 1e-9);
+        // Zelle rechts neben der festen Spalte ist F, unter den Kopfzeilen Zeile 11
+        QCOMPARE(t.cellAt(QPointF(12, 16)), (std::pair<int, int>{10, 5}));
+        QVERIFY(std::abs(t.cellRect(10, 5).left() - 10) < 1e-9);
+        // Linien nur für sichtbare Spalten: keine Linie rechts von der Tabelle
+        QRectF lines;
+        for (const QPainterPath& path : t.borderPaths())
+            lines = lines.united(path.boundingRect());
+        QVERIFY2(lines.right() <= 30 + 1e-9, qPrintable(QString::number(lines.right())));
+        // Text nur aus dem Ausschnitt
+        QRectF ink;
+        for (const TextObject::Piece& piece : t.textPieces())
+            ink = ink.united(piece.path.boundingRect());
+        QVERIFY(ink.right() <= 30 && ink.bottom() <= 35);
+        // Anfang des Fensters liegt hinter den festen Köpfen; zu weit -> am Ende; ganz = kein Ausschnitt
+        w.firstRow = 1;
+        t.setWindow(w);
+        QCOMPARE(t.viewFirst(), 3);
+        w.firstCol = 99;
+        t.setWindow(w);
+        QCOMPARE(t.viewFirstColumn(), 8);
+        w.firstCol = 1;
+        w.colCount = 9;
+        t.setWindow(w);
+        QCOMPARE(t.viewColumnCount(), 0);
+        QVERIFY(std::abs(t.size().width() - 100) < 1e-9);
+        // knappe Zeile mit einer Schrift mit grossem Zeilenabstand (Calibri aus Excel): der Text bleibt sichtbar
+        {
+            TableObject tight(QSizeF(30, 3.28), 1, 2);
+            CharFormat f = tight.textFormat();
+            f.family = QStringLiteral("Calibri");
+            f.sizePt = 6.2;
+            tight.setTextFormat(f);
+            tight.setCellText(0, 0, QStringLiteral("Kopf A"));
+            tight.setCellText(0, 1, QStringLiteral("1001"));
+            QCOMPARE(tight.textPieces().size(), 2);
+        }
+        // gespeichert und alte Dateien (nur «viewHeader»)
+        w.colCount = 3;
+        t.setWindow(w);
+        auto back = serial::fromJson(serial::toJson(t), serial::Ids::Keep);
+        QCOMPARE(node_cast<TableObject>(back.get())->window(), t.window());
+        QJsonObject old = serial::toJson(t);
+        old.remove(QStringLiteral("headRows"));
+        old[QStringLiteral("viewHeader")] = false;
+        auto legacy = serial::fromJson(old, serial::Ids::Keep);
+        QCOMPARE(node_cast<TableObject>(legacy.get())->headerRows(), 0);
+    }
+
+    // Rahmen je Zelle und senkrechter Text (Arbeitszeitblatt, ROKA 28.11.)
+    void tableBordersAndVerticalText()
+    {
+        TableObject t(QSizeF(30, 20), 2, 3); // Spalten 10 mm, Zeilen 10 mm
+        // ohne eigene Rahmen: alles Gitter (Code 0)
+        QHash<int, QPainterPath> b = t.borderPaths();
+        QCOMPARE(b.keys(), QList<int>{0});
+        auto length = [](const QPainterPath& p) {
+            double l = 0;
+            for (int i = 1; i < p.elementCount(); ++i)
+                if (p.elementAt(i).isLineTo())
+                    l += QLineF(p.elementAt(i - 1), p.elementAt(i)).length();
+            return l;
+        };
+        QCOMPARE(length(b[0]), 4 * 20.0 + 3 * 30.0); // senkrecht 4x20, waagrecht 3x30
+        // B1 unten kräftig, B2 oben dünn: dazwischen gilt die kräftigere Linie
+        t.setCellBorder(0, 1, 2, 4);
+        t.setCellBorder(1, 1, 0, 2);
+        // Zelle A2 links keine Linie
+        t.setCellBorder(1, 0, 3, 1);
+        b = t.borderPaths();
+        QVERIFY(b.contains(4) && !b.contains(2));
+        QCOMPARE(length(b[4]), 10.0);
+        QCOMPARE(length(b[0]), 4 * 20.0 + 3 * 30.0 - 10.0 - 10.0);
+        QVERIFY(TableObject::borderWidth(4) > TableObject::borderWidth(3) && TableObject::borderWidth(3) > TableObject::borderWidth(2));
+        // senkrechter Text: höher als breit, bleibt in der Zelle
+        TableObject v(QSizeF(10, 30), 1, 1);
+        v.setCellText(0, 0, QStringLiteral("Code"));
+        QRectF flat;
+        for (const TextObject::Piece& p : v.textPieces())
+            flat = flat.united(p.path.boundingRect());
+        v.setCellRotation(0, 0, 90);
+        QRectF up;
+        for (const TextObject::Piece& p : v.textPieces())
+            up = up.united(p.path.boundingRect());
+        QVERIFY2(up.height() > 2 * up.width() && up.height() > flat.height(), // waagrecht bricht das Wort in der schmalen Zelle um
+                 qPrintable(QStringLiteral("waagrecht %1x%2, senkrecht %3x%4").arg(flat.width()).arg(flat.height()).arg(up.width()).arg(up.height())));
+        QVERIFY(QRectF(0, 0, 10, 30).adjusted(-0.5, -0.5, 0.5, 0.5).contains(up));
+        // gespeichert
+        auto back = serial::fromJson(serial::toJson(t), serial::Ids::Keep);
+        QCOMPARE(node_cast<TableObject>(back.get())->cell(0, 1).borders, (std::array<int, 4>{0, 0, 4, 0}));
+        back = serial::fromJson(serial::toJson(v), serial::Ids::Keep);
+        QCOMPARE(node_cast<TableObject>(back.get())->cell(0, 0).rotate, 90);
+    }
+
+    // Weitere Funktionen (ROKA 28.11.): WENN, ZÄHLENWENN, SUMMEWENN, MITTELWERTWENN, AUF-/ABRUNDEN, MEDIAN,
+    // PERZENTIL und P95, STABW, SORTIEREN (fliesst in die Zellen darunter), Text verbinden
+    void tableFunctions()
+    {
+        using namespace tablecalc;
+        // A: Tag, B: Stunden
+        TableObject t(QSizeF(80, 80), 12, 6);
+        const QStringList days{QStringLiteral("Montag"), QStringLiteral("Dienstag"), QStringLiteral("Montag"), QStringLiteral("Freitag"), QStringLiteral("Montag")};
+        const QStringList hours{QStringLiteral("8"), QStringLiteral("6,5"), QStringLiteral("9"), QStringLiteral("4"), QStringLiteral("7")};
+        for (int i = 0; i < 5; ++i) {
+            t.setCellText(i, 0, days[i]);
+            t.setCellText(i, 1, hours[i]);
+        }
+        auto put = [&t](int r, const QString& f) { t.setCellText(r, 2, f); return t.displayText(r, 2); };
+        QCOMPARE(put(0, QStringLiteral("=ZÄHLENWENN(A1:A5;\"Montag\")")), QStringLiteral("3"));
+        QCOMPARE(put(1, QStringLiteral("=ZÄHLENWENN(B1:B5;\">6\")")), QStringLiteral("4"));
+        QCOMPARE(put(2, QStringLiteral("=SUMMEWENN(A1:A5;\"Montag\";B1:B5)")), QStringLiteral("24"));
+        QCOMPARE(put(3, QStringLiteral("=MITTELWERTWENN(A1:A5;\"Mo*\";B1:B5)")), QStringLiteral("8"));
+        QCOMPARE(put(4, QStringLiteral("=COUNTIF(A1:A5;\"<>Montag\")")), QStringLiteral("2"));
+        QCOMPARE(put(5, QStringLiteral("=WENN(B1>7;\"lang\";\"kurz\")")), QStringLiteral("lang"));
+        QCOMPARE(put(6, QStringLiteral("=WENN(B4>7;\"lang\";\"kurz\")")), QStringLiteral("kurz"));
+        QCOMPARE(put(7, QStringLiteral("=AUFRUNDEN(2,341;1)+ABRUNDEN(2,349;2)")), formatNumber(2.4 + 2.34));
+        QCOMPARE(put(8, QStringLiteral("=MEDIAN(B1:B5)")), QStringLiteral("7"));
+        QCOMPARE(put(9, QStringLiteral("=P95(B1:B5)")), formatNumber(8.8)); // Perzentil wie Excel (inklusiv)
+        QCOMPARE(put(10, QStringLiteral("=PERZENTIL(B1:B5;0,5)")), QStringLiteral("7"));
+        QCOMPARE(put(11, QStringLiteral("=\"Total: \"&SUMME(B1:B5)&\" h\"")), QStringLiteral("Total: ") + formatNumber(34.5) + QStringLiteral(" h"));
+        t.setCellText(11, 3, QStringLiteral("=RUNDEN(STABW(B1:B5);3)"));
+        QCOMPARE(t.displayText(11, 3), formatNumber(1.884));
+        t.setCellText(10, 3, QStringLiteral("=MITTELWERT(B1:B5)-MIN(B1:B5)+MAX(B1:B5)*0"));
+        QCOMPARE(t.displayText(10, 3), formatNumber(6.9 - 4));
+        // SORTIEREN nach Spalte 2 absteigend: fliesst in die leeren Zellen D1:E5
+        t.setCellText(0, 3, QStringLiteral("=SORTIEREN(A1:B5;2;-1)"));
+        QCOMPARE(t.displayText(0, 3), QStringLiteral("Montag"));   // 9 Std.
+        QCOMPARE(t.displayText(0, 4), QStringLiteral("9"));
+        QCOMPARE(t.displayText(1, 4), QStringLiteral("8"));
+        QCOMPARE(t.displayText(4, 3), QStringLiteral("Freitag"));  // 4 Std. zuletzt
+        QCOMPARE(t.displayText(4, 4), QStringLiteral("4"));
+        QCOMPARE(t.displayText(5, 4), QString());                  // ausserhalb
+        // eine Formel kann das Ergebnis des Sortierens weiterverwenden
+        t.setCellText(6, 5, QStringLiteral("=E1+E2"));
+        QCOMPARE(t.displayText(6, 5), QStringLiteral("17"));
+        // Text, der wie eine Zahl aussieht, rechnet mit; unbekannte Funktion
+        t.setCellText(7, 5, QStringLiteral("=STABW.S(B1:B5)>1"));
+        QCOMPARE(t.displayText(7, 5), QStringLiteral("1"));
+        t.setCellText(8, 5, QStringLiteral("=GIBTSNICHT(1)"));
+        QCOMPARE(t.displayText(8, 5), QStringLiteral("#NAME?"));
+
+        // Mittelwert ohne Ausreisser: P0595 = Mittel der Werte zwischen 5. und 95. Perzentil; GESTUTZTMITTEL wie Excel
+        TableObject u(QSizeF(40, 120), 22, 2);
+        for (int i = 0; i < 20; ++i)
+            u.setCellText(i, 0, QString::number(i + 1));
+        u.setCellText(20, 1, QStringLiteral("=P0595(A1:A20)"));
+        QCOMPARE(u.displayText(20, 1), formatNumber(10.5)); // 2..19
+        u.setCellText(21, 1, QStringLiteral("=GESTUTZTMITTEL(A1:A20;0,2)"));
+        QCOMPARE(u.displayText(21, 1), formatNumber(10.5)); // 3..18
+        u.setCellText(19, 0, QStringLiteral("1000"));       // Ausreisser oben
+        u.setCellText(0, 0, QStringLiteral("-500"));        // und unten
+        u.setCellText(0, 1, QStringLiteral("=MITTELWERT(A1:A20)"));
+        u.setCellText(1, 1, QStringLiteral("=P0595(A1:A20)"));
+        QCOMPARE(u.displayText(1, 1), formatNumber(10.5)); // 2..19: Ausreisser fallen weg
+        QVERIFY(u.displayText(0, 1) != u.displayText(1, 1));
+    }
+
+    // Zahlenformate wie in Excel und Datumsrechnung (ROKA 28.11.)
+    // Excel-Import wie in Excel (ROKA 28.11.: «nicht wirklich ähnlich»): Spaltenbreiten, Zeilenhöhen, verbundene
+    // Zellen, Schrift/Hintergrund/Rahmen, senkrechter Text, Excel-Zahlenformate, bedingte Formatierung und
+    // gespeicherte Ergebnisse für Formeln, die TANGENTA nicht rechnen kann
+    void spreadsheetLooksLikeExcel()
+    {
+        auto zip = [](const QList<std::pair<const char*, QByteArray>>& files) {
+            mz_zip_archive z;
+            mz_zip_zero_struct(&z);
+            mz_zip_writer_init_heap(&z, 0, 4096);
+            for (const auto& [name, data] : files)
+                mz_zip_writer_add_mem(&z, name, data.constData(), size_t(data.size()), MZ_DEFAULT_COMPRESSION);
+            void* buf = nullptr;
+            size_t size = 0;
+            mz_zip_writer_finalize_heap_archive(&z, &buf, &size);
+            const QByteArray out(static_cast<const char*>(buf), qsizetype(size));
+            mz_zip_writer_end(&z);
+            return out;
+        };
+        const QByteArray styles =
+            "<?xml version='1.0'?><styleSheet xmlns='http://schemas.openxmlformats.org/spreadsheetml/2006/main'>"
+            "<numFmts count='3'><numFmt numFmtId='164' formatCode='[h]:mm;[RED]\\-[h]:mm'/><numFmt numFmtId='165' formatCode='dddd'/>"
+            "<numFmt numFmtId='166' formatCode='dd/mm/yyyy'/></numFmts>"
+            "<fonts count='2'><font><sz val='9'/><name val='Arial'/></font><font><b val='true'/><sz val='9'/><color rgb='FF0000FF'/><name val='Arial'/></font></fonts>"
+            "<fills count='3'><fill><patternFill patternType='none'/></fill><fill><patternFill patternType='gray125'/></fill>"
+            "<fill><patternFill patternType='solid'><fgColor rgb='FFCCCCCC'/><bgColor indexed='64'/></patternFill></fill></fills>"
+            "<borders count='2'><border><left/><right/><top/><bottom/><diagonal/></border>"
+            "<border><left style='thin'><color indexed='64'/></left><right style='medium'/><top/><bottom style='thick'/><diagonal/></border></borders>"
+            "<cellStyleXfs count='1'><xf numFmtId='0' fontId='0' fillId='0' borderId='0'/></cellStyleXfs>"
+            "<cellXfs count='5'><xf numFmtId='0' fontId='0' fillId='0' borderId='0' xfId='0'/>"
+            "<xf numFmtId='164' fontId='0' fillId='0' borderId='0' xfId='0'/>"
+            "<xf numFmtId='165' fontId='1' fillId='2' borderId='1' xfId='0'><alignment horizontal='center' vertical='center' textRotation='90'/></xf>"
+            "<xf numFmtId='14' fontId='0' fillId='0' borderId='0' xfId='0'/>"
+            "<xf numFmtId='166' fontId='0' fillId='0' borderId='0' xfId='0'/></cellXfs>"
+            "<dxfs count='1'><dxf><fill><patternFill><bgColor rgb='FFFFFF00'/></patternFill></fill></dxf></dxfs></styleSheet>";
+        const int serial = int(QDate(1899, 12, 30).daysTo(QDate(2026, 11, 28)));
+        const QByteArray sheet = QByteArray(
+            "<?xml version='1.0'?><worksheet xmlns='http://schemas.openxmlformats.org/spreadsheetml/2006/main'>"
+            "<sheetViews><sheetView workbookViewId='0'><pane xSplit='1' ySplit='3' topLeftCell='B4' activePane='bottomRight' state='frozen'/>"
+            "</sheetView></sheetViews><sheetFormatPr defaultRowHeight='12.75'/><cols><col min='1' max='1' width='10.66' customWidth='1'/>"
+            "<col min='2' max='2' width='5.66' customWidth='1'/></cols><sheetData>"
+            "<row r='1' ht='36' customHeight='1'><c r='A1' s='2' t='s'><v>0</v></c><c r='B1' s='2'/></row>"
+            "<row r='2'><c r='A2' s='1'><v>0.5</v></c><c r='B2' s='1'><v>-0.25</v></c></row>"
+            "<row r='3'><c r='A3' s='4'><f>DATE(2026,11,28)</f><v>") + QByteArray::number(serial) + QByteArray("</v></c>"
+            "<c r='B3' t='str'><f>VLOOKUP(A3,Feiertage,2,FALSE())</f><v>Feiertag</v></c></row>"
+            "<row r='4'><c r='A4' t='str'><f>IF(ISERROR(VLOOKUP(A3,Feiertage,2,FALSE())),&quot;leer&quot;,VLOOKUP(A3,Feiertage,2,FALSE()))</f><v>Feiertag</v></c>"
+            "<c r='B4' s='1'><f>A2*2</f><v>1</v></c></row>"
+            "<row r='5'><c r='A5' s='3'><v>") + QByteArray::number(serial) + QByteArray("</v></c><c r='C5' s='2'/></row>"
+            "</sheetData><mergeCells count='1'><mergeCell ref='A1:B1'/></mergeCells>"
+            "<conditionalFormatting sqref='A2:B2'><cfRule type='expression' priority='1' dxfId='0'><formula>A2&gt;0.3</formula></cfRule></conditionalFormatting>"
+            "</worksheet>");
+        const QByteArray xlsx = zip({{"xl/sharedStrings.xml", "<?xml version='1.0'?><sst xmlns='http://schemas.openxmlformats.org/spreadsheetml/2006/main'><si><t>Titel</t></si></sst>"},
+                                     {"xl/styles.xml", styles},
+                                     {"xl/worksheets/sheet1.xml", sheet}});
+        const sheet::Data d = sheet::readXlsx(xlsx);
+        QVERIFY2(d.error.isEmpty(), qPrintable(d.error));
+        // gestaltete leere Zelle C5 gehört dazu
+        QCOMPARE(d.rows.size(), 5);
+        QCOMPARE(d.columns(), 3);
+        QCOMPARE(d.merges, (QList<QRect>{QRect(0, 0, 2, 1)}));
+        // Excel-Breite 10.66 Zeichen = 79 Pixel = 20.9 mm; Höhe 36 pt = 12.7 mm
+        QVERIFY2(std::abs(d.columnWidths.value(0) - 79 * 25.4 / 96) < 0.01, qPrintable(QString::number(d.columnWidths.value(0))));
+        QVERIFY(std::abs(d.columnWidths.value(1) - 44 * 25.4 / 96) < 0.01);
+        QVERIFY(std::abs(d.columnWidths.value(2) - 64 * 25.4 / 96) < 0.01);
+        QVERIFY(std::abs(d.rowHeights.value(0) - 12.7) < 0.01);
+        QVERIFY(std::abs(d.rowHeights.value(1) - 12.75 * 25.4 / 72) < 0.01);
+        QCOMPARE(d.fontFamily, QStringLiteral("Arial"));
+        QCOMPARE(d.fontSize, 9.0);
+        QCOMPARE(d.frozenRows, 3); // «Fenster fixieren»: Vorgabe für feste Kopfzeilen
+        QCOMPARE(d.frozenCols, 1);
+        QCOMPARE(d.cached.value(sheet::Data::key(2, 1)), QStringLiteral("Feiertag"));
+        const sheet::CellStyle head = d.styles.value(sheet::Data::key(0, 0));
+        QVERIFY(head.bold && head.color && head.color->rgb() == qRgb(0, 0, 255));
+        QVERIFY(head.fill && head.fill->rgb() == qRgb(0xcc, 0xcc, 0xcc));
+        QCOMPARE(head.rotate, 90);
+        QCOMPARE(head.align, 2);
+        QCOMPARE(head.valign, 1);
+        QCOMPARE(head.borders, (std::array<int, 4>{1, 3, 4, 2})); // oben keine, rechts mittel, unten kräftig, links dünn
+        QCOMPARE(d.rules.size(), 1);
+
+        TableObject t(QSizeF(60, 40), 1, 1);
+        t.applySheet(d);
+        QCOMPARE(t.rows(), 5);
+        QCOMPARE(t.columns(), 3);
+        QCOMPARE(t.cell(0, 0).colSpan, 2);
+        QVERIFY(t.isCovered(0, 1));
+        QVERIFY(std::abs(t.columnWidths()[0] - 79 * 25.4 / 96) < 0.01);
+        QVERIFY(std::abs(t.rowHeights()[0] - 12.7) < 0.01);
+        QCOMPARE(t.textFormat().sizePt, 9.0);
+        QCOMPARE(t.cell(0, 0).rotate, 90);
+        QVERIFY(t.cell(0, 0).bold);
+        // ohne eigenen Rahmen in Excel: keine Linie (kein Gitter)
+        QCOMPARE(t.cell(1, 0).borders, (std::array<int, 4>{1, 1, 1, 1}));
+        // Zahlenformate: [h]:mm mit rotem negativem Abschnitt, Datum, Tagesname bleibt Text
+        QCOMPARE(t.displayText(1, 0), QStringLiteral("12:00"));
+        QCOMPARE(t.displayText(1, 1), QStringLiteral("-6:00"));
+        QCOMPARE(t.displayText(3, 1), QStringLiteral("24:00")); // [h] zählt über 24 Stunden
+        QCOMPARE(t.displayText(2, 0), QStringLiteral("28.11.2026"));
+        QCOMPARE(t.displayText(4, 0), QStringLiteral("28.11.2026"));
+        QCOMPARE(t.displayText(0, 0), QStringLiteral("Titel"));
+        // SVERWEIS mit fremdem Bereich: Ergebnis aus der Datei, auch hinter ISTFEHLER
+        QCOMPARE(t.displayText(2, 1), QStringLiteral("Feiertag"));
+        QCOMPARE(t.displayText(3, 0), QStringLiteral("Feiertag"));
+        // bedingte Formatierung: A2 (0.5 > 0.3) gelb, B2 nicht; Farbe des Zahlenformats: B2 rot
+        QVERIFY(t.shownFill(1, 0) && t.shownFill(1, 0)->toQColor().rgb() == qRgb(255, 255, 0));
+        QVERIFY(!t.shownFill(1, 1));
+        bool red = false;
+        for (const TextObject::Piece& p : t.textPieces())
+            red = red || (p.color && p.color->toQColor().rgb() == qRgb(255, 0, 0)); // nur «-6:00» ist rot
+        QVERIFY(red);
+        // gespeichert mit Regeln und Ergebnissen
+        auto back = serial::fromJson(serial::toJson(t), serial::Ids::Keep);
+        const auto* b = node_cast<TableObject>(back.get());
+        QVERIFY(b->sameContent(t));
+        QCOMPARE(b->displayText(3, 0), QStringLiteral("Feiertag"));
+        QVERIFY(b->shownFill(1, 0).has_value());
+
+        // Datumssystem 1904 (die Arbeitszeit-Datei), Designfarbe mit Tönung, eigene Schriftgrösse, Überlauf
+        const QByteArray styles1904 =
+            "<?xml version='1.0'?><styleSheet xmlns='http://schemas.openxmlformats.org/spreadsheetml/2006/main'>"
+            "<fonts count='2'><font><sz val='10'/><name val='Arial'/></font><font><b val='true'/><sz val='12'/><name val='Arial'/></font></fonts>"
+            "<fills count='3'><fill><patternFill patternType='none'/></fill><fill><patternFill patternType='gray125'/></fill>"
+            "<fill><patternFill patternType='solid'><fgColor theme='0' tint='-0.05'/></patternFill></fill></fills>"
+            "<borders count='2'><border/><border><left style='thin'><color rgb='FF808080'/></left><right/>"
+            "<top style='hair'><color theme='0' tint='-0.25'/></top><bottom style='thick'/></border></borders>"
+            "<cellXfs count='3'><xf numFmtId='0' fontId='0' fillId='0' borderId='0'/><xf numFmtId='14' fontId='1' fillId='0' borderId='0'/>"
+            "<xf numFmtId='0' fontId='0' fillId='2' borderId='1'/></cellXfs></styleSheet>";
+        const QByteArray theme =
+            "<?xml version='1.0'?><a:theme xmlns:a='http://schemas.openxmlformats.org/drawingml/2006/main'><a:themeElements><a:clrScheme name='Office'>"
+            "<a:dk1><a:sysClr val='windowText' lastClr='000000'/></a:dk1><a:lt1><a:sysClr val='window' lastClr='FFFFFF'/></a:lt1>"
+            "<a:dk2><a:srgbClr val='1F497D'/></a:dk2><a:lt2><a:srgbClr val='EEECE1'/></a:lt2><a:accent1><a:srgbClr val='4F81BD'/></a:accent1>"
+            "</a:clrScheme></a:themeElements></a:theme>";
+        const QByteArray old = zip(
+            {{"xl/workbook.xml", "<?xml version='1.0'?><workbook xmlns='http://schemas.openxmlformats.org/spreadsheetml/2006/main'><workbookPr date1904='true'/></workbook>"},
+             {"xl/theme/theme1.xml", theme},
+             {"xl/styles.xml", styles1904},
+             {"xl/worksheets/sheet1.xml",
+              "<?xml version='1.0'?><worksheet xmlns='http://schemas.openxmlformats.org/spreadsheetml/2006/main'><sheetData>"
+              "<row r='1'><c r='A1' s='1'><f>DATE(Jahr,11,1)</f><v>44865</v></c><c r='B1' t='inlineStr'><is><t>Nettoarbeitstage: 20</t></is></c></row>"
+              "<row r='2'><c r='A2' s='2'><v>44866</v></c></row></sheetData></worksheet>"}});
+        const sheet::Data o = sheet::readXlsx(old);
+        QVERIFY2(o.error.isEmpty(), qPrintable(o.error));
+        QCOMPARE(o.cached.value(sheet::Data::key(0, 0)), QString::number(44865 + 1462));
+        QCOMPARE(o.rows[1][0], QStringLiteral("44866")); // kein Datumsformat: bleibt
+        const sheet::CellStyle grey = o.styles.value(sheet::Data::key(1, 0));
+        QVERIFY2(grey.fill && grey.fill->rgb() == qRgb(0xf2, 0xf2, 0xf2), qPrintable(grey.fill ? grey.fill->name() : QStringLiteral("-")));
+        // Linien: Haarlinie hellgrau (Design 0 -25 %), dünn grau, kräftig ohne Farbe (schwarz)
+        QCOMPARE(TableObject::borderStyle(grey.borders[0]), 5);
+        QVERIFY(TableObject::borderColor(grey.borders[0]) && TableObject::borderColor(grey.borders[0])->toQColor().rgb() == qRgb(0xbf, 0xbf, 0xbf));
+        QCOMPARE(TableObject::borderStyle(grey.borders[3]), 2);
+        QVERIFY(TableObject::borderColor(grey.borders[3])->toQColor().rgb() == qRgb(0x80, 0x80, 0x80));
+        QCOMPARE(grey.borders[1], 1);
+        QCOMPARE(grey.borders[2], 4);
+        QVERIFY(TableObject::borderRank(grey.borders[0]) < TableObject::borderRank(grey.borders[3]));
+        QVERIFY(TableObject::borderWidth(grey.borders[0]) < TableObject::borderWidth(2));
+        TableObject ot(QSizeF(60, 20), 1, 1);
+        ot.applySheet(o);
+        bool hair = false;
+        const QHash<int, QPainterPath> lines = ot.borderPaths();
+        for (auto it = lines.cbegin(); it != lines.cend(); ++it)
+            hair = hair || TableObject::borderStyle(it.key()) == 5;
+        QVERIFY(hair);
+        QCOMPARE(ot.displayText(0, 0), QStringLiteral("01.11.2026"));
+        QCOMPARE(ot.cell(0, 0).sizePt, 12.0);   // Titel grösser als die Tabellenschrift
+        QCOMPARE(ot.cell(0, 1).sizePt, 0.0);    // wie die Tabelle
+        QVERIFY(!ot.cell(0, 1).wrap);
+        QVERIFY(ot.cellMargin() < TableObject::kCellMargin);
+        // «Nettoarbeitstage: 20» ragt in die leere Zelle daneben statt umzubrechen
+        ot.insertColumn(2);
+        QRectF ink;
+        for (const TextObject::Piece& piece : ot.textPieces())
+            ink = ink.united(piece.path.boundingRect());
+        QVERIFY2(ink.right() > ot.cellRect(0, 1).right(), qPrintable(QStringLiteral("%1 / %2").arg(ink.right()).arg(ot.cellRect(0, 1).right())));
+        QVERIFY(ink.bottom() < ot.cellRect(1, 0).bottom() + 1); // eine Zeile, kein Umbruch nach unten
+
+        // Formeln: Excel-Funktionen und Zahlenformate einzeln
+        using namespace tablecalc;
+        auto number = [](double x) { Value v; v.kind = Value::Kind::Number; v.number = x; return v; };
+        QCOMPARE(formatExcel(number(0.427083333333333), QStringLiteral("h:mm")), QStringLiteral("10:15"));
+        QCOMPARE(formatExcel(number(1.5), QStringLiteral("[h]:mm")), QStringLiteral("36:00"));
+        QCOMPARE(formatExcel(number(0), QStringLiteral("[h]:mm;;;")), QString());
+        QCOMPARE(formatExcel(number(0.25), QStringLiteral("[BLUE]\\+[h]:mm;[RED]\\-[h]:mm;;")), QStringLiteral("+6:00"));
+        std::optional<QColor> color;
+        formatExcel(number(-0.25), QStringLiteral("[BLUE]\\+[h]:mm;[RED]\\-[h]:mm;;"), &color);
+        QVERIFY(color && color->rgb() == qRgb(255, 0, 0));
+        QCOMPARE(formatExcel(number(25), QStringLiteral("0\" km\"")), QStringLiteral("25 km"));
+        QCOMPARE(formatExcel(number(serial), QStringLiteral("dd")), QStringLiteral("28"));
+        QCOMPARE(formatExcel(number(serial), QStringLiteral("dddd")), QLocale().dayName(6, QLocale::LongFormat));
+        QCOMPARE(formatExcel(number(serial), QStringLiteral("mmmm\\ yyyy")), QLocale().monthName(11, QLocale::LongFormat) + QStringLiteral(" 2026"));
+        QCOMPARE(formatExcel(number(2.5), QStringLiteral("0.00")), QLocale().toString(2.5, 'f', 2));
+        QCOMPARE(shiftFormula(QStringLiteral("WEEKDAY($A4,2)=6"), 2, 3), QStringLiteral("WEEKDAY($A6,2)=6"));
+        QCOMPARE(shiftFormula(QStringLiteral("OR(B4<>\"B4\",C$1)"), 1, 1), QStringLiteral("OR(C5<>\"B4\",D$1)"));
+        TableObject f(QSizeF(60, 30), 3, 3);
+        f.setCellText(0, 0, QStringLiteral("=DATE(2026,11,28)"));
+        f.setCellText(0, 1, QStringLiteral("=WEEKDAY(A1,2)"));
+        f.setCellText(0, 2, QStringLiteral("=WOCHENTAG(A1)"));
+        f.setCellText(1, 0, QStringLiteral("=YEAR(A1)&\"-\"&MONTH(A1)&\"-\"&DAY(A1)"));
+        f.setCellText(1, 1, QStringLiteral("=AND(1,OR(0,1),NOT(0))"));
+        f.setCellText(1, 2, QStringLiteral("=IF(ISBLANK(C3),UPPER(\"ja\"),\"nein\")"));
+        f.setCellText(2, 0, QStringLiteral("=ISERROR(1/0)"));
+        f.setCellText(2, 1, QStringLiteral("=IFERROR(1/0,7)"));
+        QCOMPARE(f.displayText(0, 0), QStringLiteral("28.11.2026"));
+        QCOMPARE(f.displayText(0, 1), QStringLiteral("6"));  // Samstag
+        QCOMPARE(f.displayText(0, 2), QStringLiteral("7"));  // So=1 … Sa=7
+        QCOMPARE(f.displayText(1, 0), QStringLiteral("2026-11-28"));
+        QCOMPARE(f.displayText(1, 1), QStringLiteral("1"));
+        QCOMPARE(f.displayText(1, 2), QStringLiteral("JA"));
+        QCOMPARE(f.displayText(2, 0), QStringLiteral("1"));
+        QCOMPARE(f.displayText(2, 1), QStringLiteral("7"));
+        // ohne gespeichertes Ergebnis bleibt der Fehler sichtbar
+        f.setCellText(2, 2, QStringLiteral("=VLOOKUP(A1,Feiertage,2,FALSE())"));
+        QCOMPARE(f.displayText(2, 2), QStringLiteral("#NAME?"));
+    }
+
+    void tableNumberFormats()
+    {
+        using namespace tablecalc;
+        QCOMPARE(*parseDate(QStringLiteral("28.11.2026")), double(QDate(1899, 12, 30).daysTo(QDate(2026, 11, 28))));
+        QCOMPARE(*parseDate(QStringLiteral("1.2.26")), double(QDate(1899, 12, 30).daysTo(QDate(2026, 2, 1))));
+        QVERIFY(!parseDate(QStringLiteral("31.02.2026")));
+        QVERIFY(!parseDate(QStringLiteral("12.5")));
+        const QLocale locale;
+        // mit Tausendertrennung (auch im Gebietsschema «C», das sie sonst weglässt)
+        auto grouped = [&locale](double x, int d) {
+            QLocale l = locale;
+            l.setNumberOptions(QLocale::DefaultNumberOptions);
+            return l.toString(x, 'f', d);
+        };
+        auto plain = [&locale](double x, int d) {
+            QLocale l = locale;
+            l.setNumberOptions(QLocale::OmitGroupSeparator);
+            return l.toString(x, 'f', d);
+        };
+        TableObject t(QSizeF(80, 60), 8, 3);
+        t.setCellText(0, 0, QStringLiteral("1234,5"));
+        t.setCellNumberFormat(0, 0, QStringLiteral("n:2:1"));
+        QCOMPARE(t.displayText(0, 0), grouped(1234.5, 2));
+        t.setCellNumberFormat(0, 0, QStringLiteral("n:0:0"));
+        QCOMPARE(t.displayText(0, 0), plain(1235, 0)); // kaufmännisch gerundet: 1234.5 -> 1235 (Qt rundet halbe auf gerade? geprüft)
+        t.setCellText(1, 0, QStringLiteral("0,155"));
+        t.setCellNumberFormat(1, 0, QStringLiteral("p:1"));
+        QCOMPARE(t.displayText(1, 0), plain(15.5, 1) + QStringLiteral(" %"));
+        t.setCellText(2, 0, QStringLiteral("=A1*2"));
+        t.setCellNumberFormat(2, 0, QStringLiteral("c:2:CHF"));
+        QCOMPARE(t.displayText(2, 0), QStringLiteral("CHF ") + grouped(2469, 2));
+        t.setCellNumberFormat(2, 0, QStringLiteral("c:2:EUR"));
+        QCOMPARE(t.displayText(2, 0), grouped(2469, 2) + QStringLiteral(" €"));
+        t.setCellText(3, 0, QStringLiteral("8:45"));
+        t.setCellNumberFormat(3, 0, QStringLiteral("t:hms"));
+        QCOMPARE(t.displayText(3, 0), QStringLiteral("8:45:00"));
+        // Datum: Eingabe erkannt, Formate, Rechnen
+        t.setCellText(4, 0, QStringLiteral("28.11.2026"));
+        t.setCellText(5, 0, QStringLiteral("24.12.2026"));
+        t.setCellText(4, 1, QStringLiteral("=A6-A5"));            // Tage dazwischen
+        QCOMPARE(t.displayText(4, 1), QStringLiteral("26"));
+        t.setCellText(5, 1, QStringLiteral("=A5+30"));            // Datum + Tage = Datum
+        QCOMPARE(t.displayText(5, 1), QStringLiteral("28.12.2026"));
+        t.setCellNumberFormat(5, 1, QStringLiteral("d:long"));
+        QCOMPARE(t.displayText(5, 1), locale.toString(QDate(2026, 12, 28), QStringLiteral("d. MMMM yyyy")));
+        t.setCellNumberFormat(4, 0, QStringLiteral("d:wd"));
+        QCOMPARE(t.displayText(4, 0), locale.toString(QDate(2026, 11, 28), QStringLiteral("dddd, dd.MM.yyyy")));
+        t.setCellNumberFormat(4, 0, QStringLiteral("d:dmyy"));
+        QCOMPARE(t.displayText(4, 0), QStringLiteral("28.11.26"));
+        t.setCellText(6, 1, QStringLiteral("=MAX(A5:A6)"));
+        QCOMPARE(t.displayText(6, 1), QStringLiteral("24.12.2026"));
+        // Text: bleibt, wie eingegeben (auch eine Formel)
+        t.setCellText(7, 0, QStringLiteral("=1+1"));
+        t.setCellNumberFormat(7, 0, QStringLiteral("x"));
+        QCOMPARE(t.displayText(7, 0), QStringLiteral("=1+1"));
+        QVERIFY(!t.isNumericCell(7, 0));
+        QVERIFY(t.isNumericCell(2, 0) && t.isNumericCell(4, 0));
+        // gespeichert
+        auto back = serial::fromJson(serial::toJson(t), serial::Ids::Keep);
+        QCOMPARE(node_cast<TableObject>(back.get())->cell(2, 0).numberFormat, QStringLiteral("c:2:EUR"));
+    }
+
+    void spreadsheetImport()
+    {
+        // CSV: Trennzeichen erkannt, Anführungszeichen, Umlaute
+        const sheet::Data semi = sheet::readCsv(QStringLiteral("Name;Betrag\nÄpfel;12,5\n\"x;y\";3\n").toUtf8());
+        QCOMPARE(semi.rows.size(), 3);
+        QCOMPARE(semi.rows[1][0], QStringLiteral("Äpfel"));
+        QCOMPARE(semi.rows[2][0], QStringLiteral("x;y"));
+        const sheet::Data comma = sheet::readCsv("a,b\r\n1,2\r\n");
+        QCOMPARE(comma.rows, (QList<QStringList>{{QStringLiteral("a"), QStringLiteral("b")}, {QStringLiteral("1"), QStringLiteral("2")}}));
+        auto zip = [](const QList<std::pair<const char*, QByteArray>>& files) {
+            mz_zip_archive z;
+            mz_zip_zero_struct(&z);
+            mz_zip_writer_init_heap(&z, 0, 4096);
+            for (const auto& [name, data] : files)
+                mz_zip_writer_add_mem(&z, name, data.constData(), size_t(data.size()), MZ_DEFAULT_COMPRESSION);
+            void* buf = nullptr;
+            size_t size = 0;
+            mz_zip_writer_finalize_heap_archive(&z, &buf, &size);
+            const QByteArray out(static_cast<const char*>(buf), qsizetype(size));
+            mz_zip_writer_end(&z);
+            return out;
+        };
+        // Excel: geteilte Texte (auch mit Formatläufen), Zahl, Formel
+        const QByteArray xlsx = zip(
+            {{"xl/sharedStrings.xml", "<?xml version='1.0'?><sst xmlns='http://schemas.openxmlformats.org/spreadsheetml/2006/main'><si><t>Name</t></si><si><r><t>Bet</t></r><r><t>rag</t></r></si></sst>"},
+             {"xl/worksheets/sheet1.xml",
+              "<?xml version='1.0'?><worksheet xmlns='http://schemas.openxmlformats.org/spreadsheetml/2006/main'><sheetData>"
+              "<row r='1'><c r='A1' t='s'><v>0</v></c><c r='B1' t='s'><v>1</v></c></row>"
+              "<row r='2'><c r='A2'><v>12.5</v></c><c r='B2'><f>SUM(A2:A3)</f><v>20</v></c></row>"
+              "<row r='3'><c r='A3'><v>7.5</v></c></row></sheetData></worksheet>"}});
+        const sheet::Data x = sheet::readXlsx(xlsx);
+        QVERIFY2(x.error.isEmpty(), qPrintable(x.error));
+        QCOMPARE(x.rows, (QList<QStringList>{{QStringLiteral("Name"), QStringLiteral("Betrag")},
+                                             {QStringLiteral("12.5"), QStringLiteral("=SUM(A2:A3)")},
+                                             {QStringLiteral("7.5"), QString()}}));
+        TableObject t(QSizeF(40, 20), 1, 1);
+        t.setData(x.rows);
+        QCOMPARE(t.displayText(1, 1), QStringLiteral("20"));
+        // Calc: Formel in eigener Schreibweise, wiederholte Zellen und leere Zeilen
+        const QByteArray ods = zip(
+            {{"content.xml",
+              "<?xml version='1.0'?><office:document-content xmlns:office='urn:oasis:names:tc:opendocument:xmlns:office:1.0' "
+              "xmlns:table='urn:oasis:names:tc:opendocument:xmlns:table:1.0' xmlns:text='urn:oasis:names:tc:opendocument:xmlns:text:1.0'>"
+              "<office:body><office:spreadsheet><table:table table:name='Blatt1'>"
+              "<table:table-row><table:table-cell office:value-type='string'><text:p>Menge</text:p></table:table-cell>"
+              "<table:table-cell table:number-columns-repeated='2' office:value-type='float' office:value='4'><text:p>4</text:p></table:table-cell></table:table-row>"
+              "<table:table-row table:number-rows-repeated='2'><table:table-cell table:number-columns-repeated='1024'/></table:table-row>"
+              "<table:table-row><table:table-cell table:formula='of:=SUM([.B1:.C1])' office:value-type='float' office:value='8'><text:p>8</text:p></table:table-cell></table:table-row>"
+              "<table:table-row table:number-rows-repeated='1048570'><table:table-cell table:number-columns-repeated='1024'/></table:table-row>"
+              "</table:table></office:spreadsheet></office:body></office:document-content>"}});
+        const sheet::Data o = sheet::readOds(ods);
+        QVERIFY2(o.error.isEmpty(), qPrintable(o.error));
+        QCOMPARE(o.rows.size(), 4);
+        QCOMPARE(o.columns(), 3);
+        QCOMPARE(o.rows[0], (QStringList{QStringLiteral("Menge"), QStringLiteral("4"), QStringLiteral("4")}));
+        QCOMPARE(o.rows[3][0], QStringLiteral("=SUM(B1:C1)"));
+        t.setData(o.rows);
+        QCOMPARE(t.displayText(3, 0), QStringLiteral("8"));
+
+        // Mehrere Blätter (ROKA 28.11.): Namen lesen, ein bestimmtes Blatt wählen
+        const QByteArray two = zip(
+            {{"xl/workbook.xml", "<?xml version='1.0'?><workbook xmlns='http://schemas.openxmlformats.org/spreadsheetml/2006/main' "
+                                 "xmlns:r='http://schemas.openxmlformats.org/officeDocument/2006/relationships'><sheets>"
+                                 "<sheet name='Januar' sheetId='1' r:id='rId1'/><sheet name='Februar' sheetId='2' r:id='rId7'/></sheets></workbook>"},
+             {"xl/_rels/workbook.xml.rels", "<?xml version='1.0'?><Relationships xmlns='http://schemas.openxmlformats.org/package/2006/relationships'>"
+                                            "<Relationship Id='rId1' Target='worksheets/sheet1.xml'/><Relationship Id='rId7' Target='worksheets/feb.xml'/></Relationships>"},
+             {"xl/worksheets/sheet1.xml", "<?xml version='1.0'?><worksheet><sheetData><row r='1'><c r='A1'><v>1</v></c></row></sheetData></worksheet>"},
+             {"xl/worksheets/feb.xml", "<?xml version='1.0'?><worksheet><sheetData><row r='1'><c r='A1'><v>2</v></c><c r='B1'><v>3</v></c></row></sheetData></worksheet>"}});
+        QCOMPARE(sheet::xlsxSheetNames(two), (QStringList{QStringLiteral("Januar"), QStringLiteral("Februar")}));
+        QCOMPARE(sheet::readXlsx(two).rows, (QList<QStringList>{{QStringLiteral("1")}}));
+        QCOMPARE(sheet::readXlsx(two, QStringLiteral("Februar")).rows, (QList<QStringList>{{QStringLiteral("2"), QStringLiteral("3")}}));
+        QVERIFY(!sheet::readXlsx(two, QStringLiteral("März")).error.isEmpty());
+        const QByteArray twoOds = zip(
+            {{"content.xml",
+              "<?xml version='1.0'?><office:document-content xmlns:office='urn:oasis:names:tc:opendocument:xmlns:office:1.0' "
+              "xmlns:table='urn:oasis:names:tc:opendocument:xmlns:table:1.0' xmlns:text='urn:oasis:names:tc:opendocument:xmlns:text:1.0'>"
+              "<office:body><office:spreadsheet>"
+              "<table:table table:name='Januar'><table:table-row><table:table-cell office:value-type='float' office:value='1'/></table:table-row></table:table>"
+              "<table:table table:name='Februar'><table:table-row><table:table-cell office:value-type='string'><text:p>Feb</text:p></table:table-cell>"
+              "<table:table-cell office:value-type='float' office:value='5'/></table:table-row></table:table>"
+              "</office:spreadsheet></office:body></office:document-content>"}});
+        QCOMPARE(sheet::odsSheetNames(twoOds), (QStringList{QStringLiteral("Januar"), QStringLiteral("Februar")}));
+        QCOMPARE(sheet::readOds(twoOds).rows, (QList<QStringList>{{QStringLiteral("1")}}));
+        QCOMPARE(sheet::readOds(twoOds, QStringLiteral("Februar")).rows, (QList<QStringList>{{QStringLiteral("Feb"), QStringLiteral("5")}}));
+        // Tabelle merkt sich das Blatt
+        TableObject linked(QSizeF(20, 10), 1, 1);
+        linked.setLink(QStringLiteral("C:/daten/zeiten.ods"), QStringLiteral("Februar"));
+        auto back = serial::fromJson(serial::toJson(linked), serial::Ids::Keep);
+        QCOMPARE(node_cast<TableObject>(back.get())->linkSheet(), QStringLiteral("Februar"));
+    }
+
+    // Künstlerische Striche als Zeichnung (ROKA 28.11.): Papier bleibt hell, Dunkles wird aus einzelnen Strichen
+    // aufgebaut (Struktur statt glatter Fläche), Umrisse an den Kanten, Transparenz bleibt
+    void drawnArtStrokes()
+    {
+        using namespace filters;
+        // weisses Papier, dunkles Quadrat, mittelgrauer Kreis
+        QImage img(240, 180, QImage::Format_ARGB32);
+        img.fill(Qt::white);
+        {
+            QPainter p(&img);
+            p.fillRect(QRect(30, 40, 80, 80), QColor(40, 40, 40));
+            p.setBrush(QColor(150, 150, 150));
+            p.setPen(Qt::NoPen);
+            p.drawEllipse(QPointF(175, 90), 40, 40);
+        }
+        auto stats = [](const QImage& o, const QRect& r) {
+            double sum = 0, sum2 = 0;
+            int n = 0;
+            for (int y = r.top(); y <= r.bottom(); ++y)
+                for (int x = r.left(); x <= r.right(); ++x) {
+                    const double v = qGray(o.pixel(x, y)) / 255.0;
+                    sum += v;
+                    sum2 += v * v;
+                    ++n;
+                }
+            const double mean = sum / n;
+            return std::pair<double, double>{mean, std::sqrt(std::max(0.0, sum2 / n - mean * mean))};
+        };
+        const QString dir = qEnvironmentVariable("VEK_SCREENSHOT_DIR");
+        const QList<std::pair<const char*, QImage>> drawn{{"skizze", pencilSketch(img, 2, 1)}, {"kohle", charcoalDrawing(img, 2, 50, 1)}};
+        for (const auto& [name, o] : drawn) {
+            if (!dir.isEmpty())
+                o.save(dir + QStringLiteral("/strich-%1.png").arg(QLatin1String(name)));
+            const auto [paperMean, paperDev] = stats(o, QRect(150, 10, 80, 20)); // leeres Papier oben rechts
+            const auto [darkMean, darkDev] = stats(o, QRect(45, 55, 50, 50));   // im dunklen Quadrat
+            const QString info = QStringLiteral("%1: Papier %2/%3, dunkel %4/%5").arg(QLatin1String(name)).arg(paperMean, 0, 'f', 2)
+                                     .arg(paperDev, 0, 'f', 3).arg(darkMean, 0, 'f', 2).arg(darkDev, 0, 'f', 3);
+            qInfo("%s", qPrintable(info));
+            QVERIFY2(paperMean > 0.85, qPrintable(info));
+            QVERIFY2(darkMean < 0.6, qPrintable(info));
+            QVERIFY2(darkDev > 0.04, qPrintable(info)); // Striche und Korn, keine glatte Fläche
+            QVERIFY2(darkMean < paperMean - 0.3, qPrintable(info));
+        }
+        // Skizze: Umriss an der linken Kante des Quadrats dunkler als die Schraffur daneben im Papier
+        const QImage sketch = drawn[0].second;
+        const auto [edgeMean, edgeDev] = stats(sketch, QRect(27, 60, 6, 40));
+        const auto [besideMean, besideDev] = stats(sketch, QRect(8, 60, 10, 40));
+        QVERIFY2(edgeMean < besideMean - 0.1, qPrintable(QStringLiteral("Kante %1, daneben %2").arg(edgeMean).arg(besideMean)));
+        // Impressionismus: Farbe bleibt, aber aus Strichen (Struktur in der flachen Fläche)
+        QImage flat(160, 120, QImage::Format_ARGB32);
+        flat.fill(QColor(180, 120, 60));
+        {
+            QPainter p(&flat);
+            p.fillRect(QRect(80, 0, 80, 120), QColor(60, 110, 180));
+        }
+        const QImage paint = impressionismStrokes(flat, 8, 50, 0, 40, 1);
+        if (!dir.isEmpty())
+            paint.save(dir + QStringLiteral("/strich-impressionismus.png"));
+        const QColor left(paint.pixel(30, 60)), right(paint.pixel(130, 60));
+        QVERIFY2(left.red() > left.blue() && right.blue() > right.red(), qPrintable(left.name() + QLatin1Char(' ') + right.name()));
+        int lo = 255, hi = 0;
+        for (int x = 5; x < 70; ++x) {
+            const int v = QColor(paint.pixel(x, 60)).value();
+            lo = std::min(lo, v);
+            hi = std::max(hi, v);
+        }
+        QVERIFY2(hi - lo > 12, qPrintable(QStringLiteral("%1..%2").arg(lo).arg(hi)));
+        // Transparenz bleibt
+        QImage clear(60, 40, QImage::Format_ARGB32);
+        clear.fill(Qt::transparent);
+        for (const QImage& o : {pencilSketch(clear, 2), charcoalDrawing(clear, 2, 50), impressionismStrokes(clear, 6, 30, 0, 40)})
+            QCOMPARE(qAlpha(o.pixel(30, 20)), 0);
+        // gleich für gleichen seed, anders für einen anderen
+        QCOMPARE(pencilSketch(img, 2, 5), pencilSketch(img, 2, 5));
+        QVERIFY(pencilSketch(img, 2, 5) != pencilSketch(img, 2, 6));
+    }
+
     // Vorschaubilder der künstlerischen Effekte (nur mit VEK_ART_PREVIEW_DIR und VEK_ART_PREVIEW_SRC)
     void bitmapArtPreview()
     {
@@ -2478,6 +4021,14 @@ private slots:
             {"posterize", [](const QImage& i) { return posterize(i, 6); }},
             {"soften", [](const QImage& i) { return soften(i, 50); }},
             {"impressionism", [](const QImage& i) { return impressionism(i, 16, 30, 0); }},
+            {"impressionism_renoir", [](const QImage& i) { return impressionismStrokes(i, 12, 30, 0, 0); }},
+            {"impressionism_drawn", [](const QImage& i) { return impressionismStrokes(i, 16, 30, 0, 40); }},
+            {"impressionism_monet", [](const QImage& i) { return impressionismStrokes(i, 16, 40, 0, 100); }},
+            {"watercolor_detail", [](const QImage& i) { return watercolorStrokes(i, 5, 50, 50, 0, 0); }},
+            {"watercolor_drawn", [](const QImage& i) { return watercolorStrokes(i, 5, 50, 50, 0, 40); }},
+            {"watercolor_loose", [](const QImage& i) { return watercolorStrokes(i, 5, 50, 70, 0, 100); }},
+            {"sketch_drawn", [](const QImage& i) { return pencilSketch(i, 3); }},
+            {"charcoal_drawn", [](const QImage& i) { return charcoalDrawing(i, 3, 50); }},
             {"watercolor", [](const QImage& i) { return watercolor(i, 5, 50, 50, 0); }},
             {"scraperboard", [](const QImage& i) { return scraperboard(i, 50, 50, false); }},
             {"scraperboard_color", [](const QImage& i) { return scraperboard(i, 50, 50, true); }},
@@ -3985,6 +5536,30 @@ private slots:
             area += std::abs(a) / 2.0;
         }
         QVERIFY2(std::abs(area - 200.0) < 0.5, qPrintable(QString::number(area)));
+        // Grosser Kreis, sehr tiefer Schatten (Video 49: ab ~180 mm fehlte das Band)
+        for (const double depth : {150.0, 185.0, 200.0, 400.0}) {
+            QPainterPath disc;
+            disc.addEllipse(QPointF(0, 0), 65, 65);
+            const QPointF v = QPointF(-1, 1) / std::sqrt(2.0) * depth;
+            const QPainterPath swept = sweepArea(disc, v);
+            // Referenz: Abstand zur Strecke 0..v höchstens 65
+            int samples = 0, wrong = 0;
+            const QRectF box = swept.boundingRect().adjusted(-5, -5, 5, 5);
+            for (double y = box.top(); y < box.bottom(); y += 1.7)
+                for (double x = box.left(); x < box.right(); x += 1.7) {
+                    const QPointF p(x, y);
+                    const double t = std::clamp(QPointF::dotProduct(p, v) / QPointF::dotProduct(v, v), 0.0, 1.0);
+                    const QPointF d = p - v * t;
+                    const double dist = std::hypot(d.x(), d.y());
+                    if (std::abs(dist - 65) < 0.3)
+                        continue;
+                    ++samples;
+                    if ((dist < 65) != swept.contains(p))
+                        ++wrong;
+                }
+            QVERIFY2(wrong * 1000 < samples, qPrintable(QStringLiteral("Tiefe %1: %2 von %3 falsch").arg(depth).arg(wrong).arg(samples)));
+            QVERIFY(swept.contains(v / 2.0));
+        }
         // Ellipse, Stern (nicht konvex) und Ring (mit Loch) in verschiedene Richtungen
         QPainterPath ellipse;
         ellipse.addEllipse(QRectF(0, 0, 20, 12));

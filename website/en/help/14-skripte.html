@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JavaScript Scripts – User guide – TANGENTA</title>
+  <meta name="description" content="User guide: JavaScript Scripts">
+  <link rel="canonical" href="https://tangenta.ch/en/help/14-skripte.html">
+  <link rel="icon" href="../../img/favicon.png">
+  <link rel="stylesheet" href="../../styles.css?v=3e65514c00">
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="../../en/index.html"><img src="../../img/tangenta.svg" alt="" width="32" height="32"><span>TANGENTA</span></a>
+  <nav class="links"><a href="../../en/features.html">Features</a><a href="../../en/tutorials.html">Tutorials</a><a href="../../en/ai.html">AI assistant</a><a href="../../en/help/00-index.html" aria-current="page">Help</a><a href="../../en/download.html">Download</a><a href="https://github.com/roli8200/tangenta">GitHub</a></nav>
+  <details class="lang"><summary aria-label="Language">EN</summary><div class="lang-menu"><a href="../../help.html" hreflang="de" lang="de"><b>DE</b> Deutsch</a><a href="../../en/help.html" hreflang="en" lang="en" aria-current="true"><b>EN</b> English</a><a href="../../fr/help.html" hreflang="fr" lang="fr"><b>FR</b> Français</a><a href="../../it/help.html" hreflang="it" lang="it"><b>IT</b> Italiano</a></div></details>
+  <a class="btn btn-primary btn-small" href="../../en/download.html">Download</a>
+  <details class="menu"><summary aria-label="Menu"><span></span><span></span><span></span></summary><div class="menu-panel"><a href="../../en/features.html">Features</a><a href="../../en/tutorials.html">Tutorials</a><a href="../../en/ai.html">AI assistant</a><a href="../../en/help/00-index.html" aria-current="page">Help</a><a href="../../en/download.html">Download</a><a href="https://github.com/roli8200/tangenta">GitHub</a></div></details>
+</header>
+
+<main class="help">
+  <aside class="help-toc"><h2>Contents</h2><ol><li><a href="00-index.html">TANGENTA Help</a></li><li><a href="01-erste-schritte.html">Getting Started</a></li><li><a href="02-oberflaeche.html">The User Interface</a></li><li><a href="03-werkzeuge.html">Tools</a></li><li><a href="04-objekte.html">Editing Objects</a></li><li><a href="05-fuellung-kontur.html">Fill and Outline</a></li><li><a href="06-text.html">Text</a></li><li><a href="07-effekte.html">Effects</a></li><li><a href="08-bitmaps.html">Bitmaps</a></li><li><a href="09-ki.html">AI Assistant and AI accounts</a></li><li><a href="10-bildersuche.html">Image Search</a></li><li><a href="11-seiten-ebenen.html">Pages, Layers, and Guides</a></li><li><a href="12-dateien.html">Files, Import, Export, and Printing</a></li><li><a href="13-anpassen.html">Customizing</a></li><li class="current"><a href="14-skripte.html" aria-current="page">JavaScript Scripts</a></li><li><a href="15-tastenkuerzel.html">Shortcuts</a></li><li><a href="16-fragen.html">Frequently Asked Questions</a></li></ol></aside>
+  <article class="help-body">
+<h1 id="javascript-scripts">JavaScript Scripts</h1>
+<p>With scripts in JavaScript, you automate repetitive tasks: creating shapes in grids, changing many objects at once, calculating values. This chapter shows the Scripts docker, the script folder, and the scripting interface.</p>
+<h2 id="docker-script">Scripts docker</h2>
+<p>Open the docker with <strong>Tools &gt; Scripts &gt; Script Editor</strong> or via <strong>Window &gt; Dockers &gt; Scripts</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Area</th>
+<th>Function</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Drop-down list at the top</td>
+<td><strong>(New Script)</strong> or a script from the script folder; selecting one loads it into the editor</td>
+</tr>
+<tr>
+<td><strong>Run</strong> button</td>
+<td>runs the script in the editor; so does <code>Ctrl+Enter</code> in the editor</td>
+</tr>
+<tr>
+<td><strong>Save in Script Folder</strong> button</td>
+<td>asks for a name and saves it as a <code>.js</code> file</td>
+</tr>
+<tr>
+<td><strong>Open Script Folder</strong> button</td>
+<td>opens the folder in the file manager</td>
+</tr>
+<tr>
+<td>Editor</td>
+<td>the source code; the first time you open it, it contains a sample script</td>
+</tr>
+<tr>
+<td>Output</td>
+<td>whatever the script outputs with <code>console.log</code>; error messages appear in red</td>
+</tr>
+</tbody>
+</table>
+<h3 id="writing-and-running-a-script">Writing and running a script</h3>
+<ol>
+<li>Choose <strong>(New Script)</strong> or a saved script.</li>
+<li>Write or change the code in the editor.</li>
+<li>Press <code>Ctrl+Enter</code> or click <strong>Run</strong>.</li>
+<li>If you do not like the result, <code>Ctrl+Z</code> undoes the entire run.</li>
+</ol>
+<p>Good to know:</p>
+<ul>
+<li>A run is <strong>one</strong> undo step.</li>
+<li>If an error occurs, the document remains unchanged; the error message appears in the output.</li>
+<li>If a script runs longer than the time limit (default 30 seconds), it is aborted.</li>
+<li>Scripts have no access to files, the network, or other programs.</li>
+</ul>
+<h2 id="script-folder-and-scripts-menu">Script folder and Scripts menu</h2>
+<p>Saved scripts are stored as <code>.js</code> files in the script folder. The <strong>Tools &gt; Scripts</strong> menu contains:</p>
+<ul>
+<li><strong>Script Editor</strong>: opens the docker.</li>
+<li><strong>Run Script …</strong>: lets you choose any <code>.js</code> file and runs it.</li>
+<li>all scripts from the script folder, ready to run directly</li>
+<li><strong>Open Script Folder</strong></li>
+</ul>
+<p>If a script run from the menu fails, the docker opens with the error message.</p>
+<p>Under <strong>Tools &gt; Options &gt; Workspace &gt; Scripts</strong>, you set:</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Script folder:</strong></td>
+<td>folder for scripts; empty = folder <code>Skripte</code> in the program data folder (on Windows <code>%APPDATA%\Tangenta\Tangenta\Skripte</code>)</td>
+</tr>
+<tr>
+<td><strong>Abort script after:</strong></td>
+<td>time limit in seconds (1–3600)</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>Tip:</strong> Store scripts you use often in the script folder. They then appear directly in the <strong>Tools &gt; Scripts</strong> menu.</p>
+</blockquote>
+<h2 id="interface-basics">Interface basics</h2>
+<p>Scripts are JavaScript (ECMAScript 7) and work with the document through the <code>tg</code> object.</p>
+<ul>
+<li>Dimensions in <strong>millimeters</strong>, page coordinates: (0,0) is the top left, y increases downward.</li>
+<li>Colors as <code>"#rrggbb"</code>, <code>"#rrggbbaa"</code>, or names such as <code>"orange"</code> or <code>"royalblue"</code>; <code>null</code> means no color.</li>
+<li>New objects get the default fill and outline. After the run, the last object created is selected (or whatever <code>tg.select</code> set).</li>
+</ul>
+<h2 id="the-tg-object">The tg object</h2>
+<table>
+<thead>
+<tr>
+<th>Property / function</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>tg.pageCount</code></td>
+<td>number of pages</td>
+</tr>
+<tr>
+<td><code>tg.currentPage</code></td>
+<td>current page (starting at 1), can be set</td>
+</tr>
+<tr>
+<td><code>tg.pageWidth</code>, <code>tg.pageHeight</code></td>
+<td>size of the current page in mm</td>
+</tr>
+<tr>
+<td><code>tg.version</code></td>
+<td>version of the scripting interface</td>
+</tr>
+<tr>
+<td><code>tg.rectangle(x, y, w, h, radius?)</code></td>
+<td>rectangle, optionally with rounded corners</td>
+</tr>
+<tr>
+<td><code>tg.ellipse(x, y, w, h)</code></td>
+<td>ellipse</td>
+</tr>
+<tr>
+<td><code>tg.polygon(x, y, w, h, corners?, star?)</code></td>
+<td>polygon or star (default 5 corners)</td>
+</tr>
+<tr>
+<td><code>tg.line(x1, y1, x2, y2)</code></td>
+<td>line</td>
+</tr>
+<tr>
+<td><code>tg.polyline([[x, y], …], closed?)</code></td>
+<td>polyline</td>
+</tr>
+<tr>
+<td><code>tg.text(x, y, text, pt?, font?)</code></td>
+<td>artistic text (default 24 pt)</td>
+</tr>
+<tr>
+<td><code>tg.selection()</code></td>
+<td>selected objects</td>
+</tr>
+<tr>
+<td><code>tg.select(obj)</code> or <code>tg.select([obj, …])</code></td>
+<td>set the selection</td>
+</tr>
+<tr>
+<td><code>tg.objects()</code></td>
+<td>all objects on the current page</td>
+</tr>
+<tr>
+<td><code>tg.find(id)</code></td>
+<td>object by its number</td>
+</tr>
+<tr>
+<td><code>console.log(…)</code>, <code>tg.print(…)</code></td>
+<td>output in the docker</td>
+</tr>
+</tbody>
+</table>
+<h2 id="objects">Objects</h2>
+<p>The functions of <code>tg</code> return objects with these properties and functions:</p>
+<table>
+<thead>
+<tr>
+<th>Property / function</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code>, <code>type</code></td>
+<td>number and kind (<code>rectangle</code>, <code>ellipse</code>, <code>polygon</code>, <code>curve</code>, <code>text</code>, <code>table</code>, <code>image</code> …)</td>
+</tr>
+<tr>
+<td><code>x</code>, <code>y</code>, <code>width</code>, <code>height</code></td>
+<td>bounding rectangle; setting these moves or scales the object</td>
+</tr>
+<tr>
+<td><code>fill</code>, <code>stroke</code>, <code>strokeWidth</code></td>
+<td>fill color, outline color, outline width in mm</td>
+</tr>
+<tr>
+<td><code>text</code></td>
+<td>contents of a text object</td>
+</tr>
+<tr>
+<td><code>name</code></td>
+<td>name in the Object Manager</td>
+</tr>
+<tr>
+<td><code>move(dx, dy)</code>, <code>moveTo(x, y)</code></td>
+<td>move, relative or to a position</td>
+</tr>
+<tr>
+<td><code>rotate(degrees, cx?, cy?)</code></td>
+<td>rotate counterclockwise; without a center, around the middle</td>
+</tr>
+<tr>
+<td><code>scale(sx, sy?)</code></td>
+<td>scale around the center</td>
+</tr>
+<tr>
+<td><code>duplicate(dx?, dy?)</code></td>
+<td>copy; returns the new object</td>
+</tr>
+<tr>
+<td><code>remove()</code></td>
+<td>delete</td>
+</tr>
+<tr>
+<td><code>properties()</code>, <code>get(name)</code>, <code>set(name, value)</code></td>
+<td>read and set property bar values, e.g. <code>points</code> for a polygon, <code>rows</code>/<code>columns</code> for a table</td>
+</tr>
+</tbody>
+</table>
+<h2 id="examples">Examples</h2>
+<p>Grid of circles, color by column:</p>
+<pre><code class="language-js">const colors = [&quot;crimson&quot;, &quot;orange&quot;, &quot;gold&quot;, &quot;seagreen&quot;, &quot;royalblue&quot;];
+for (let r = 0; r &lt; 4; r++)
+    for (let c = 0; c &lt; colors.length; c++) {
+        const k = tg.ellipse(20 + c * 30, 20 + r * 30, 24, 24);
+        k.fill = colors[c];
+        k.stroke = null;
+    }
+</code></pre>
+<p>Move all selected objects 5 mm to the right and give them a red outline:</p>
+<pre><code class="language-js">for (const o of tg.selection()) {
+    o.move(5, 0);
+    o.stroke = &quot;red&quot;;
+}
+</code></pre>
+<p>Output page information:</p>
+<pre><code class="language-js">console.log(tg.currentPage, &quot;/&quot;, tg.pageCount, &quot;–&quot;, tg.pageWidth, &quot;x&quot;, tg.pageHeight, &quot;mm&quot;);
+</code></pre>
+<blockquote>
+<p><strong>Tip:</strong> The <a href="09-ki.html#docker-ai">AI Assistant</a> draws simple shapes itself using scripts like these.</p>
+</blockquote>
+  </article>
+</main>
+<footer class="footer">
+  <div class="footer-cols">
+    <div>
+      <a class="brand" href="../../en/index.html"><img src="../../img/tangenta.svg" alt="" width="28" height="28"><span>TANGENTA</span></a>
+      <p>Free vector graphics for Windows, macOS and Linux.</p>
+    </div>
+    <div><h4>Program</h4><a href="../../en/features.html">Features</a><a href="../../en/tutorials.html">Tutorials</a><a href="../../en/ai.html">AI assistant</a><a href="../../en/help/00-index.html">Help</a><a href="../../en/download.html">Download</a></div>
+    <div><h4>Project</h4><a href="https://github.com/roli8200/tangenta">GitHub</a><a href="https://www.youtube.com/channel/UCaCO4A6aae508OXRuN7OF1g">YouTube</a><a href="https://github.com/roli8200/tangenta/blob/main/BUILD.md">Build it yourself</a><a href="https://github.com/roli8200/tangenta/issues">Report a bug</a></div>
+    <div><h4>Publisher</h4><a href="https://intersoft-networks.ch">Intersoft Networks</a><a href="https://github.com/roli8200/tangenta/blob/main/LICENSE">Licence GPLv3</a></div>
+  </div>
+  <p class="fine">© 2026 Intersoft Networks · TANGENTA is free software under the GPLv3. Photos in the image search: Wikimedia Commons, licences shown on each tile.</p>
+</footer>
+
+</body>
+</html>

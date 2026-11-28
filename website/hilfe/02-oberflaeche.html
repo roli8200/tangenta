@@ -1,0 +1,543 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Die Oberfläche – Benutzerhilfe – TANGENTA</title>
+  <meta name="description" content="Benutzerhilfe: Die Oberfläche">
+  <link rel="canonical" href="https://tangenta.ch/hilfe/02-oberflaeche.html">
+  <link rel="icon" href="../img/favicon.png">
+  <link rel="stylesheet" href="../styles.css?v=3e65514c00">
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="../index.html"><img src="../img/tangenta.svg" alt="" width="32" height="32"><span>TANGENTA</span></a>
+  <nav class="links"><a href="../features.html">Funktionen</a><a href="../tutorials.html">Tutorials</a><a href="../ai.html">KI-Assistent</a><a href="../hilfe/00-index.html" aria-current="page">Hilfe</a><a href="../download.html">Download</a><a href="https://github.com/roli8200/tangenta">GitHub</a></nav>
+  <details class="lang"><summary aria-label="Sprache">DE</summary><div class="lang-menu"><a href="../help.html" hreflang="de" lang="de" aria-current="true"><b>DE</b> Deutsch</a><a href="../en/help.html" hreflang="en" lang="en"><b>EN</b> English</a><a href="../fr/help.html" hreflang="fr" lang="fr"><b>FR</b> Français</a><a href="../it/help.html" hreflang="it" lang="it"><b>IT</b> Italiano</a></div></details>
+  <a class="btn btn-primary btn-small" href="../download.html">Herunterladen</a>
+  <details class="menu"><summary aria-label="Menü"><span></span><span></span><span></span></summary><div class="menu-panel"><a href="../features.html">Funktionen</a><a href="../tutorials.html">Tutorials</a><a href="../ai.html">KI-Assistent</a><a href="../hilfe/00-index.html" aria-current="page">Hilfe</a><a href="../download.html">Download</a><a href="https://github.com/roli8200/tangenta">GitHub</a></div></details>
+</header>
+
+<main class="help">
+  <aside class="help-toc"><h2>Inhalt</h2><ol><li><a href="00-index.html">TANGENTA-Hilfe</a></li><li><a href="01-erste-schritte.html">Erste Schritte</a></li><li class="current"><a href="02-oberflaeche.html" aria-current="page">Die Oberfläche</a></li><li><a href="03-werkzeuge.html">Werkzeuge</a></li><li><a href="04-objekte.html">Objekte bearbeiten</a></li><li><a href="05-fuellung-kontur.html">Füllung und Kontur</a></li><li><a href="06-text.html">Text</a></li><li><a href="07-effekte.html">Effekte</a></li><li><a href="08-bitmaps.html">Bitmaps</a></li><li><a href="09-ki.html">KI-Assistent und KI-Zugänge</a></li><li><a href="10-bildersuche.html">Bildersuche</a></li><li><a href="11-seiten-ebenen.html">Seiten, Ebenen und Hilfsmittel</a></li><li><a href="12-dateien.html">Dateien, Import, Export und Druck</a></li><li><a href="13-anpassen.html">Anpassen</a></li><li><a href="14-skripte.html">JavaScript-Skripte</a></li><li><a href="15-tastenkuerzel.html">Tastenkürzel</a></li><li><a href="16-fragen.html">Häufige Fragen</a></li></ol></aside>
+  <article class="help-body">
+<h1 id="die-oberflache">Die Oberfläche</h1>
+<p>Dieses Kapitel zeigt, wo im Hauptfenster was liegt: Menüs, Leisten, Hilfsmittelpalette, Farbpalette, Andockfenster, Statusleiste und Lineale. Dazu kommen Zoom und Ansichtsarten, mehrere Dokumentfenster und der Austausch über die Zwischenablage.</p>
+<h2 id="das-hauptfenster-im-uberblick">Das Hauptfenster im Überblick</h2>
+<p><img loading="lazy" alt="Hauptfenster mit beschrifteten Bereichen (Menüleiste, Standardleiste, Eigenschaftsleiste, Hilfsmittelpalette, Zeichenfläche mit Linealen, Seitenreiter, Andockfenster, Farbpalette, Statusleiste)" src="../hilfe/img/de/main-window.png" /></p>
+<table>
+<thead>
+<tr>
+<th>Bereich</th>
+<th>Lage</th>
+<th>Aufgabe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Menüleiste</td>
+<td>oben</td>
+<td>alle Befehle, nach Themen geordnet</td>
+</tr>
+<tr>
+<td>Standardleiste</td>
+<td>unter der Menüleiste</td>
+<td>Neu, Öffnen, Speichern, Zwischenablage, Rückgängig, Zoomstufe, Ausrichten an</td>
+</tr>
+<tr>
+<td>Eigenschaftsleiste</td>
+<td>darunter</td>
+<td>Felder zum gewählten Objekt oder Werkzeug</td>
+</tr>
+<tr>
+<td>Hilfsmittelpalette</td>
+<td>links</td>
+<td>Zeichen- und Bearbeitungswerkzeuge</td>
+</tr>
+<tr>
+<td>Zeichenfläche</td>
+<td>Mitte</td>
+<td>die Seite mit Linealen, unten die Seitenreiter</td>
+</tr>
+<tr>
+<td>Andockfenster</td>
+<td>rechts</td>
+<td>Objekt-Manager, Objekteigenschaften und weitere Fenster als Reiter</td>
+</tr>
+<tr>
+<td>Farbpalette</td>
+<td>ganz rechts</td>
+<td>Füll- und Konturfarbe mit einem Klick</td>
+</tr>
+<tr>
+<td>Statusleiste</td>
+<td>unten</td>
+<td>Mausposition, Angaben zur Auswahl, Füllung und Kontur</td>
+</tr>
+</tbody>
+</table>
+<p>Welche Leisten sichtbar sind, stellen Sie unter <strong>Extras &gt; Optionen &gt; Arbeitsbereich &gt; Anpassung &gt; Befehlsleisten</strong> ein: Menüleiste, Statusleiste, Standard, Eigenschaftsleiste, Hilfsmittelpalette und Lineale.</p>
+<p><a href="https://www.youtube.com/watch?v=Gho-_xoUqXM">Video: TANGENTA Grundlagen für Einsteiger – alle wichtigen Werkzeuge in einem Kurs</a></p>
+<h2 id="menuleiste">Menüleiste</h2>
+<table>
+<thead>
+<tr>
+<th>Menü</th>
+<th>Inhalt</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Datei</td>
+<td>Neu, Öffnen, Schliessen, Speichern, Importieren, Bildersuche, Exportieren, Als PDF freigeben, Drucken, Druckvorschau, Ausschiessen, Beenden</td>
+</tr>
+<tr>
+<td>Bearbeiten</td>
+<td>Rückgängig, Wiederholen, Zwischenablage, Symbol, QR-Code einfügen, Duplizieren, Klonen, Vielfach duplizieren, Alles auswählen, Suchen und ersetzen, Objekteigenschaften</td>
+</tr>
+<tr>
+<td>Ansicht</td>
+<td>Ansichtsarten, Mehrseitenansicht, Ganzseitenvorschau, Zoom, Lineale, Hilfslinien, Gitter, Ausrichten an, Oberflächengrösse, Sprache</td>
+</tr>
+<tr>
+<td>Layout</td>
+<td>Seiten einfügen, duplizieren, umbenennen, löschen, verschieben, blättern, Ausrichtung wechseln</td>
+</tr>
+<tr>
+<td>Anordnen</td>
+<td>Änderungen, Ausrichten und verteilen, Anordnung, Gruppieren, In Kurven konvertieren, Kombinieren, Formen, Sperren, Spiegeln, Füllung, Kontur</td>
+</tr>
+<tr>
+<td>Effekte</td>
+<td>Blur (Unschärfe), Transparenz, Anpassen, Korrektur, Überblendung, Kontur, Hülle, Extrudieren, Linse, Perspektive, SuperClip und weitere</td>
+</tr>
+<tr>
+<td>Bitmaps</td>
+<td>Bildersuche, Bild mit KI optimieren, Freistellungs-Assistent (auch mit KI), Vektorisierung, Bitmap-Effekte</td>
+</tr>
+<tr>
+<td>Text</td>
+<td>Text an Pfad anpassen, Aufzählungszeichen, Initiale, Mengentextrahmen, Rechtschreibprüfung</td>
+</tr>
+<tr>
+<td>Tabelle</td>
+<td>Tabellen einfügen, auswählen, löschen, verteilen, Zellen verbinden</td>
+</tr>
+<tr>
+<td>Extras</td>
+<td>Optionen, KI-Assistent, Skripte</td>
+</tr>
+<tr>
+<td>Fenster</td>
+<td>Dokumentfenster anordnen und wechseln, Andockfenster</td>
+</tr>
+<tr>
+<td>Hilfe</td>
+<td>Hilfe-Inhalt, TANGENTA im Web, Nach neuer Version suchen, Über TANGENTA</td>
+</tr>
+</tbody>
+</table>
+<p>Neben den meisten Menübefehlen stehen ein Symbol und, falls vorhanden, das Tastenkürzel. Einen Rechtsklick auf Objekte beantwortet TANGENTA mit einem Kontextmenü: Gruppieren, In Kurven konvertieren, Kombination aufheben, Rückgängig, Ausschneiden, Kopieren, Löschen, Objekt sperren und Anordnung.</p>
+<h2 id="standardleiste">Standardleiste</h2>
+<p>Die Standardleiste enthält von links nach rechts:</p>
+<ul>
+<li><strong>Neu</strong>, <strong>Öffnen</strong>, <strong>Speichern</strong></li>
+<li><strong>Ausschneiden</strong>, <strong>Kopieren</strong>, <strong>Einfügen</strong></li>
+<li><strong>Rückgängig</strong> und <strong>Wiederherstellen</strong></li>
+<li>das Feld <strong>Zoomstufe</strong>: «Seite einpassen» oder eine feste Stufe von 10 % bis 1600 %; Sie können auch eine Zahl eintippen und mit <code>Eingabe</code> bestätigen</li>
+<li>die Schaltfläche <strong>Ausrichten an</strong> mit denselben Schaltern wie <strong>Ansicht &gt; Ausrichten an</strong> (Hilfslinien, Objekte, Seite, Gitter, Dynamische Hilfslinien, Ausrichtungshilfslinien, Grundlinienraster)</li>
+</ul>
+<h2 id="eigenschaftsleiste">Eigenschaftsleiste</h2>
+<p>Die Eigenschaftsleiste passt sich an: Sie zeigt immer die Felder, die zum aktiven Werkzeug und zur Auswahl gehören.</p>
+<ul>
+<li><strong>Nichts ausgewählt</strong>: Papierformat, Seitenbreite und -höhe, Hoch- oder Querformat, «Alle Seiten» oder «Aktuelle Seite», Einheiten, Verschiebungsabstand der Pfeiltasten und Duplikatabstand.</li>
+<li><strong>Objekt ausgewählt</strong>: Position, Grösse, Skalierung, Drehwinkel, Spiegeln, Konturbreite, Linienstil und Pfeilspitzen, dazu Felder je nach Objektart (zum Beispiel Eckenradien beim Rechteck oder Schrift beim Text).</li>
+<li><strong>Werkzeug aktiv</strong>: die Einstellungen des Werkzeugs, etwa Zackenzahl beim Polygon.</li>
+</ul>
+<p>Zahlenfelder rechnen: Tippen Sie <code>297/2</code> oder <code>(210-20)*0.5</code> ein. Ein Dezimalkomma geht ebenfalls. <code>Eingabe</code> oder das Verlassen des Felds übernimmt den Wert. Mit einer Einheit hinter der Zahl (<code>10 pt</code>, <code>2 in</code>, <code>3 cm</code>) rechnet TANGENTA um.</p>
+<h2 id="hilfsmittelpalette">Hilfsmittelpalette</h2>
+<p>Die Hilfsmittelpalette am linken Rand enthält die Werkzeuge. Ein Klick wählt ein Werkzeug; viele haben zusätzlich ein Tastenkürzel, das im Tooltip steht.</p>
+<ul>
+<li><strong>Ausklapplisten</strong>: Schaltflächen mit einem kleinen Dreieck fassen verwandte Werkzeuge zusammen. Klicken Sie auf das Dreieck oder halten Sie die Maustaste gedrückt, dann klappt die Liste auf. Die Schaltfläche zeigt danach das zuletzt gewählte Werkzeug.</li>
+<li><strong>Kontur</strong> und <strong>Füllung</strong>: Diese beiden Schaltflächen öffnen eine Befehlsliste, zum Beispiel Konturstift, Konturfarbe, Haarlinie oder Gleichmässige Füllung, Farbverlauf, Musterfüllung.</li>
+<li><strong>Bildersuche</strong>: ganz unten; öffnet die Suche nach freien Fotos und Symbolen.</li>
+<li><code>Leertaste</code> wechselt auf der Zeichenfläche zwischen dem Auswahlwerkzeug und dem zuletzt benutzten Werkzeug.</li>
+</ul>
+<p>Die Gruppen von oben nach unten:</p>
+<table>
+<thead>
+<tr>
+<th>Gruppe</th>
+<th>Werkzeuge</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Auswahl</td>
+<td>Auswahl</td>
+</tr>
+<tr>
+<td>Form</td>
+<td>Form, Verschmieren, Wirbel, Anziehen, Abstossen, Verwischen, Aufrauen, Freie Transformation</td>
+</tr>
+<tr>
+<td>Beschneiden</td>
+<td>Beschneiden, Messer, Radierer, Virtuelles Segment löschen</td>
+</tr>
+<tr>
+<td>Zoom</td>
+<td>Zoom, Schwenken</td>
+</tr>
+<tr>
+<td>Kurven</td>
+<td>Freihand, 2-Punkt-Linie, Bézier, Künstlerische Medien, Smart-Zeichnen, Stift, B-Spline, Polylinie, 3-Punkt-Kurve</td>
+</tr>
+<tr>
+<td>Rechteck</td>
+<td>Rechteck, 3-Punkt-Rechteck</td>
+</tr>
+<tr>
+<td>Ellipse</td>
+<td>Ellipse, 3-Punkt-Ellipse</td>
+</tr>
+<tr>
+<td>Polygon</td>
+<td>Polygon, Stern, Komplexer Stern, Millimeterpapier, Spirale</td>
+</tr>
+<tr>
+<td>Perfekte Formen</td>
+<td>Grundformen, Pfeilformen, Flussdiagrammformen, Banner- und Sternformen, Legendenformen</td>
+</tr>
+<tr>
+<td>Text, Tabelle</td>
+<td>Text, Tabelle</td>
+</tr>
+<tr>
+<td>Bemassung</td>
+<td>Parallelbemassung, Horizontal- oder Vertikalbemassung, Winkelbemassung</td>
+</tr>
+<tr>
+<td>Verbindung</td>
+<td>Gerade Verbindung, Rechtwinklige Verbindung, Abgerundete rechtwinklige Verbindung</td>
+</tr>
+<tr>
+<td>Pipette</td>
+<td>Farbpipette, Attributpipette</td>
+</tr>
+<tr>
+<td>Interaktive Werkzeuge</td>
+<td>Interaktive Füllung, Maschenfüllung, Smart-Füllung, Überblendung, Kontur, Verzerren, Hinterlegter Schatten, Blockschatten, Hülle, Extrusion, Transparenz, Blur (Unschärfe)</td>
+</tr>
+</tbody>
+</table>
+<p>Jedes Werkzeug ist im Kapitel <a href="03-werkzeuge.html">Werkzeuge</a> beschrieben.</p>
+<h2 id="farbpalette">Farbpalette</h2>
+<p>Die Farbpalette steht als schmale Leiste am rechten Fensterrand, rechts neben den Andockfenstern.</p>
+<ul>
+<li><strong>Linksklick</strong> auf ein Farbfeld: Füllfarbe der Auswahl.</li>
+<li><strong>Rechtsklick</strong> auf ein Farbfeld: Konturfarbe der Auswahl.</li>
+<li><strong>Ziehen</strong> eines Farbfelds auf ein Objekt: füllt dieses Objekt, auch wenn es nicht ausgewählt ist.</li>
+<li>Die Schaltfläche oben an der Palette klappt sie auf, damit Sie mehr Farben auf einmal sehen.</li>
+<li>Bei der interaktiven Füllung färbt ein Klick auf die Palette den gewählten Verlaufsknoten.</li>
+</ul>
+<p>Mehr zu Farben steht im Kapitel <a href="05-fuellung-kontur.html">Füllung und Kontur</a>.</p>
+<h2 id="andockfenster">Andockfenster</h2>
+<p>Andockfenster sind Arbeitsfenster, die rechts neben der Zeichenfläche andocken. Mehrere Andockfenster liegen übereinander als Reiter; die Reiter stehen senkrecht am rechten Rand des Andockbereichs. Ein Klick auf einen Reiter holt das Fenster nach vorn.</p>
+<p>Ein- und ausblenden: <strong>Fenster &gt; Andockfenster</strong> und dort den gewünschten Eintrag. Ein Häkchen zeigt, welche Fenster offen sind.</p>
+<table>
+<thead>
+<tr>
+<th>Andockfenster</th>
+<th>Wofür</th>
+<th>Kapitel</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Objekt-Manager</td>
+<td>Seiten, Ebenen und Objekte als Baum</td>
+<td><a href="11-seiten-ebenen.html">Seiten und Ebenen</a></td>
+</tr>
+<tr>
+<td>Formen</td>
+<td>Verschmelzen, Zuschneiden, Schnittmenge mit Vorschau</td>
+<td><a href="04-objekte.html">Objekte bearbeiten</a></td>
+</tr>
+<tr>
+<td>Objekteigenschaften</td>
+<td>alle Eigenschaften der Auswahl (<code>Alt+Eingabe</code>)</td>
+<td><a href="04-objekte.html">Objekte bearbeiten</a></td>
+</tr>
+<tr>
+<td>Symbol-Manager</td>
+<td>Symbole des Dokuments (<code>Strg+F3</code>)</td>
+<td><a href="04-objekte.html">Objekte bearbeiten</a></td>
+</tr>
+<tr>
+<td>Änderungen</td>
+<td>Position, Drehen, Skalieren und spiegeln, Grösse, Neigung</td>
+<td><a href="04-objekte.html">Objekte bearbeiten</a></td>
+</tr>
+<tr>
+<td>Skripte</td>
+<td>Skript-Editor für JavaScript</td>
+<td><a href="14-skripte.html">Skripte</a></td>
+</tr>
+<tr>
+<td>Linse</td>
+<td>Linseneffekte (<code>Alt+F3</code>)</td>
+<td><a href="07-effekte.html">Effekte</a></td>
+</tr>
+<tr>
+<td>Hülle</td>
+<td>Hüllen mit Vorlagen (<code>Strg+F7</code>)</td>
+<td><a href="07-effekte.html">Effekte</a></td>
+</tr>
+<tr>
+<td>Ecken</td>
+<td>Ecken abrunden, auskehlen oder abschrägen</td>
+<td><a href="04-objekte.html">Objekte bearbeiten</a></td>
+</tr>
+<tr>
+<td>Effekte</td>
+<td>Bitmap-Effekte eines Objekts als Stapel</td>
+<td><a href="08-bitmaps.html">Bitmaps</a></td>
+</tr>
+<tr>
+<td>Künstlerische Medien</td>
+<td>Strichbibliothek für Pinsel und Sprühdose</td>
+<td><a href="03-werkzeuge.html">Werkzeuge</a></td>
+</tr>
+<tr>
+<td>Seiten</td>
+<td>Vorschaubilder aller Seiten</td>
+<td><a href="11-seiten-ebenen.html">Seiten und Ebenen</a></td>
+</tr>
+<tr>
+<td>KI</td>
+<td>KI-Assistent (<code>Strg+Alt+K</code>)</td>
+<td><a href="09-ki.html">KI-Assistent</a></td>
+</tr>
+</tbody>
+</table>
+<p>Andockfenster verschieben:</p>
+<ul>
+<li>Ziehen Sie ein Andockfenster an seiner Titelleiste aus dem Andockbereich, schwebt es frei über dem Hauptfenster.</li>
+<li>Ziehen Sie es zurück an den rechten oder linken Fensterrand, dockt es wieder an. Lassen Sie es über einem anderen Andockfenster los, wird es dort ein weiterer Reiter.</li>
+</ul>
+<p>TANGENTA merkt sich Lage und Grösse der Andockfenster beim Beenden.</p>
+<p><img loading="lazy" alt="Andockbereich mit senkrechten Reitern, Objekt-Manager vorne" src="../hilfe/img/de/docker-objects.png" /></p>
+<h2 id="zeichenflache-lineale-und-seitenreiter">Zeichenfläche, Lineale und Seitenreiter</h2>
+<p>Die Zeichenfläche zeigt die aktuelle Seite. Links und oben stehen die Lineale in der eingestellten Masseinheit.</p>
+<ul>
+<li><strong>Hilfslinie ziehen</strong>: Ziehen Sie aus einem Lineal auf die Zeichenfläche. Zurück ins Lineal ziehen oder <code>Entf</code> entfernt die Hilfslinie wieder (siehe <a href="11-seiten-ebenen.html#guides">Seiten und Ebenen</a>).</li>
+<li><strong>Nullpunkt verschieben</strong>: Ziehen Sie aus der Ecke zwischen den beiden Linealen auf die Zeichenfläche. Dort liegt dann der neue Nullpunkt.</li>
+<li><strong>Lineal-Einstellungen</strong>: Doppelklicken Sie auf die Ecke zwischen den Linealen. Das öffnet <strong>Extras &gt; Optionen &gt; Dokument &gt; Lineale</strong>.</li>
+<li><strong>Lineale ein- und ausblenden</strong>: <strong>Ansicht &gt; Lineale</strong>.</li>
+</ul>
+<p>Unter der Zeichenfläche liegt die Seitenleiste:</p>
+<ul>
+<li>Schaltflächen «Erste Seite», «Vorige Seite», «Nächste Seite», «Letzte Seite» sowie «Seite davor einfügen» und «Seite danach einfügen»</li>
+<li>die Anzeige der Seitenzahl, zum Beispiel «1 von 3»</li>
+<li>ein Reiter je Seite: Klick wechselt die Seite, Ziehen ordnet die Seiten neu, Rechtsklick öffnet die Seitenbefehle</li>
+</ul>
+<p><code>Bild↑</code> und <code>Bild↓</code> blättern zur vorigen und nächsten Seite.</p>
+<h2 id="statusleiste">Statusleiste</h2>
+<p>Die Statusleiste unten zeigt:</p>
+<ul>
+<li>links die Position des Mauszeigers auf der Seite</li>
+<li>in der Mitte Angaben zur Auswahl und kurze Meldungen, etwa «Gespeichert: …» oder Hinweise des aktiven Werkzeugs</li>
+<li>rechts Füllung und Kontur der Auswahl</li>
+</ul>
+<h2 id="zoom-und-ansicht">Zoom und Ansicht</h2>
+<h3 id="zoomen-und-verschieben">Zoomen und Verschieben</h3>
+<table>
+<thead>
+<tr>
+<th>Aktion</th>
+<th>Wirkung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mausrad</td>
+<td>zoomen</td>
+</tr>
+<tr>
+<td><code>Strg</code> + Mausrad, <code>Umschalt</code> + Mausrad</td>
+<td>Ansicht verschieben</td>
+</tr>
+<tr>
+<td>mittlere Maustaste ziehen</td>
+<td>Ansicht verschieben</td>
+</tr>
+<tr>
+<td><strong>Ansicht &gt; Vergrössern</strong> (<code>Strg++</code>)</td>
+<td>einzoomen</td>
+</tr>
+<tr>
+<td><strong>Ansicht &gt; Verkleinern</strong> (<code>F3</code>)</td>
+<td>auszoomen</td>
+</tr>
+<tr>
+<td><strong>Ansicht &gt; Seite einpassen</strong> (<code>Umschalt+F4</code>)</td>
+<td>ganze Seite zeigen</td>
+</tr>
+<tr>
+<td><strong>Ansicht &gt; Auf Auswahl zoomen</strong> (<code>Umschalt+F2</code>)</td>
+<td>Auswahl füllt das Fenster</td>
+</tr>
+<tr>
+<td><strong>Ansicht &gt; Auf alle Objekte zoomen</strong> (<code>F4</code>)</td>
+<td>alle Objekte zeigen</td>
+</tr>
+<tr>
+<td>Werkzeug Zoom (<code>Z</code>)</td>
+<td>Klick zoomt ein, <code>Umschalt</code>+Klick oder Rechtsklick zoomt aus, ein aufgezogener Rahmen füllt das Fenster</td>
+</tr>
+<tr>
+<td>Werkzeug Schwenken (<code>H</code>)</td>
+<td>Ansicht mit der Maus verschieben</td>
+</tr>
+</tbody>
+</table>
+<p>Ob das Mausrad zoomt oder rollt, stellen Sie unter <strong>Extras &gt; Optionen &gt; Arbeitsbereich &gt; Anzeige</strong> im Feld «Standardaktion für Mausrädchen:» ein. Weitere Einstellungen zu Zoom und Schwenken finden Sie unter <strong>Extras &gt; Optionen &gt; Arbeitsbereich &gt; Hilfsmittelpalette &gt; Zoom/Schwenken</strong>.</p>
+<h3 id="ansichtsarten">Ansichtsarten</h3>
+<p>Im Menü <strong>Ansicht</strong> wählen Sie, wie genau TANGENTA zeichnet:</p>
+<table>
+<thead>
+<tr>
+<th>Ansicht</th>
+<th>Darstellung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Einfacher Umriss</td>
+<td>nur die Umrisslinien; Bitmaps erscheinen als Rahmen</td>
+</tr>
+<tr>
+<td>Umriss</td>
+<td>nur die Umrisslinien; Bitmaps erscheinen in Graustufen</td>
+</tr>
+<tr>
+<td>Entwurf</td>
+<td>Füllungen und Konturen ohne Kantenglättung, ohne Unschärfe, Transparenz und Mischmodi; Bitmap-Effekte ausgeblendet</td>
+</tr>
+<tr>
+<td>Normal</td>
+<td>wie Entwurf, aber mit Bitmap-Effekten</td>
+</tr>
+<tr>
+<td>Erweitert</td>
+<td>volle Darstellung mit Kantenglättung (Vorgabe)</td>
+</tr>
+<tr>
+<td>Pixel</td>
+<td>so, wie die Seite als Pixelbild mit 96 dpi aussähe, vergrössert ohne Glättung</td>
+</tr>
+</tbody>
+</table>
+<p>Dieselbe Einstellung finden Sie unter <strong>Extras &gt; Optionen &gt; Dokument &gt; Allgemein</strong> im Feld «Ansichtsmodus:».</p>
+<p>Weitere Ansichtsbefehle:</p>
+<ul>
+<li><strong>Ansicht &gt; Mehrseitenansicht</strong> zeigt alle Seiten nebeneinander und bearbeitbar; <strong>Ansicht &gt; Alle Seiten einpassen</strong> zeigt sie alle im Fenster.</li>
+<li><strong>Ansicht &gt; Ganzseitenvorschau</strong> (<code>F9</code>) zeigt die Seite ohne Fenster und Leisten. <strong>Ansicht &gt; Vorschau markierter Objekte</strong> zeigt nur die Auswahl.</li>
+<li><strong>Ansicht &gt; Lineale</strong>, <strong>Hilfslinien</strong>, <strong>Gitter</strong> und <strong>Grundlinienraster</strong> schalten diese Hilfen ein und aus.</li>
+<li><strong>Ansicht &gt; Ausrichten an</strong> legt fest, woran Objekte beim Zeichnen und Verschieben einrasten (siehe <a href="04-objekte.html#snapping">Objekte bearbeiten</a>).</li>
+<li><strong>Ansicht &gt; Farbtiefe des Bildschirms …</strong> zeigt, mit wie vielen Bit je Farbkanal Ihre Bildschirme arbeiten.</li>
+</ul>
+<h2 id="windows">Mehrere Dokumente</h2>
+<p>Jedes Dokument öffnet TANGENTA in einem eigenen Dokumentfenster innerhalb des Hauptfensters. Anfangs ist das Dokumentfenster maximiert und füllt die ganze Zeichenfläche; neue Dokumentfenster übernehmen diesen Zustand. Nach <strong>Fenster &gt; Überlappend</strong> oder <strong>Fenster &gt; Nebeneinander</strong> sehen Sie mehrere Dokumente gleichzeitig.</p>
+<p>Das Menü <strong>Fenster</strong> enthält:</p>
+<table>
+<thead>
+<tr>
+<th>Befehl</th>
+<th>Wirkung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Überlappend</td>
+<td>ordnet die Dokumentfenster gestaffelt an</td>
+</tr>
+<tr>
+<td>Nebeneinander</td>
+<td>teilt den Platz zwischen allen Dokumentfenstern auf</td>
+</tr>
+<tr>
+<td>Nächstes Fenster (<code>Strg+F6</code>)</td>
+<td>wechselt zum nächsten Dokument</td>
+</tr>
+<tr>
+<td>Vorheriges Fenster (<code>Strg+Umschalt+F6</code>)</td>
+<td>wechselt zum vorigen Dokument</td>
+</tr>
+<tr>
+<td>Schliessen (<code>Strg+F4</code>)</td>
+<td>schliesst das aktuelle Dokument</td>
+</tr>
+<tr>
+<td>Alle schliessen</td>
+<td>schliesst alle Dokumente</td>
+</tr>
+<tr>
+<td>Andockfenster</td>
+<td>blendet Andockfenster ein und aus</td>
+</tr>
+<tr>
+<td>nummerierte Liste</td>
+<td>alle offenen Dokumente; das aktive trägt ein Häkchen, ein Klick holt ein Dokument nach vorn</td>
+</tr>
+</tbody>
+</table>
+<p>Tipps:</p>
+<ul>
+<li>Ist das aktuelle Dokument leer, unbenannt und unverändert, ersetzt ein neu geöffnetes Dokument es, statt ein weiteres Fenster zu öffnen.</li>
+<li>Objekte kopieren Sie mit <code>Strg+C</code> und <code>Strg+V</code> von einem Dokument ins andere.</li>
+<li>Beim Beenden holt TANGENTA jedes geänderte Dokument nach vorn und fragt, ob es gespeichert werden soll.</li>
+</ul>
+<h2 id="clipboard">Zwischenablage und andere Programme</h2>
+<p>TANGENTA tauscht Inhalte über die Zwischenablage mit anderen Programmen aus, in beide Richtungen.</p>
+<h3 id="kopieren-aus-tangenta">Kopieren aus TANGENTA</h3>
+<p><strong>Bearbeiten &gt; Kopieren</strong> (<code>Strg+C</code>) und <strong>Bearbeiten &gt; Ausschneiden</strong> (<code>Strg+X</code>) legen die Auswahl gleichzeitig in mehreren Formen ab:</p>
+<ul>
+<li>als TANGENTA-Objekte, für das Einfügen in TANGENTA mit allen Eigenschaften</li>
+<li>als SVG-Vektorgrafik, etwa für Inkscape oder Office-Programme, die SVG annehmen</li>
+<li>als PNG mit Transparenz und als Bitmap, für Bildbearbeitung, Textverarbeitung und E-Mail (höchstens 300 dpi und 4000 Bildpunkte an der langen Seite)</li>
+<li>als Text, wenn die Auswahl Textobjekte enthält</li>
+</ul>
+<p>Gesperrte Objekte lassen sich kopieren, aber nicht ausschneiden.</p>
+<h3 id="einfugen-in-tangenta">Einfügen in TANGENTA</h3>
+<p><strong>Bearbeiten &gt; Einfügen</strong> (<code>Strg+V</code>) nimmt das beste vorhandene Format in dieser Reihenfolge:</p>
+<ol>
+<li>TANGENTA-Objekte</li>
+<li>Dateien (Bilder, Vektorgrafik), zum Beispiel aus dem Dateimanager kopiert</li>
+<li>SVG-Vektorgrafik, eingefügt als bearbeitbare Objekte</li>
+<li>Bild (PNG, mit Transparenz)</li>
+<li>Bild (Bitmap)</li>
+<li>Text, eingefügt als Grafiktext in der Seitenmitte</li>
+</ol>
+<p>Grosse Bilder, etwa Bildschirmfotos, verkleinert TANGENTA beim Einfügen auf die Seitengrösse. Einfügen und Verkleinern sind zusammen ein Rückgängig-Schritt.</p>
+<p>Möchten Sie ein bestimmtes Format, wählen Sie <strong>Bearbeiten &gt; Inhalte einfügen …</strong> und im Feld «Als:» das gewünschte Format. So fügen Sie zum Beispiel Text aus einer Webseite als Text statt als Bild ein.</p>
+<blockquote>
+<p><strong>Tipp:</strong> Bilder können Sie auch direkt aus dem Dateimanager oder dem Browser auf die Zeichenfläche ziehen.</p>
+</blockquote>
+  </article>
+</main>
+<footer class="footer">
+  <div class="footer-cols">
+    <div>
+      <a class="brand" href="../index.html"><img src="../img/tangenta.svg" alt="" width="28" height="28"><span>TANGENTA</span></a>
+      <p>Freie Vektorgrafik für Windows, macOS und Linux.</p>
+    </div>
+    <div><h4>Programm</h4><a href="../features.html">Funktionen</a><a href="../tutorials.html">Tutorials</a><a href="../ai.html">KI-Assistent</a><a href="../hilfe/00-index.html">Hilfe</a><a href="../download.html">Download</a></div>
+    <div><h4>Projekt</h4><a href="https://github.com/roli8200/tangenta">GitHub</a><a href="https://www.youtube.com/channel/UCaCO4A6aae508OXRuN7OF1g">YouTube</a><a href="https://github.com/roli8200/tangenta/blob/main/BUILD.md">Selbst bauen</a><a href="https://github.com/roli8200/tangenta/issues">Fehler melden</a></div>
+    <div><h4>Herausgeber</h4><a href="https://intersoft-networks.ch">Intersoft Networks</a><a href="https://github.com/roli8200/tangenta/blob/main/LICENSE">Lizenz GPLv3</a></div>
+  </div>
+  <p class="fine">© 2026 Intersoft Networks · TANGENTA ist freie Software unter der GPLv3. Fotos in der Bildersuche: Wikimedia Commons, Lizenzen auf den Kacheln.</p>
+</footer>
+
+</body>
+</html>

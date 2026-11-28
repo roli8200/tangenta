@@ -12,7 +12,10 @@
 #include <QNetworkAccessManager>
 #include <QNetworkReply>
 #include <QPainter>
+#include <QPlainTextEdit>
+#include <QProgressBar>
 #include <QThread>
+#include <QTimer>
 #include <QCheckBox>
 #include <QComboBox>
 #include <QFormLayout>
@@ -218,6 +221,32 @@ adjust::Basic scaled(const adjust::Basic& b, int percent)
     return r;
 }
 
+QList<QJsonObject> takeSseEvents(QByteArray& buffer)
+{
+    QList<QJsonObject> events;
+    buffer.replace("\r\n", "\n");
+    qsizetype end;
+    while ((end = buffer.indexOf("\n\n")) >= 0) {
+        const QByteArray block = buffer.left(end);
+        buffer.remove(0, end + 2);
+        QByteArray data;
+        for (const QByteArray& line : block.split('\n'))
+            if (line.startsWith("data:"))
+                data += line.mid(5).trimmed();
+        if (data.isEmpty() || data == "[DONE]")
+            continue;
+        const QJsonDocument doc = QJsonDocument::fromJson(data);
+        if (doc.isObject())
+            events << doc.object();
+    }
+    return events;
+}
+
+int estimateTokens(const QString& text)
+{
+    return int((text.size() + 3) / 4);
+}
+
 QSize cloudSize(const QSize& image)
 {
     // gpt-image: 1024x1024, 1536x1024, 1024x1536
@@ -257,9 +286,10 @@ QImage unpadFromCloud(const QImage& result, const QRect& content, const QSize& o
 }
 
 
-const QList<TaskInfo>& tasks()
+QList<TaskInfo> tasks()
 {
-    static const QList<TaskInfo> list{
+    // jedes Mal neu: die Beschriftungen folgen der Oberflächensprache
+    const QList<TaskInfo> list{
         {CastTask, QObject::tr("Farbstich entfernen, Weissabgleich"),
          "remove every colour cast and set a neutral, natural white balance", false},
         {ExposureTask, QObject::tr("Belichtung und Kontrast"),
@@ -371,9 +401,403 @@ QString geminiEndpoint(const QString& baseUrl, const QString& model)
 
 } // namespace aiopt
 
-AiImageDialog::AiImageDialog(const QImage& image, QWidget* parent, bool cutout)
-    : ImagePreviewDialog(cutout ? tr("Bild freistellen") : tr("Bild mit KI optimieren"), image, parent)
+// --- Fortschrittsfenster ---------------------------------------------------------------------
+
+namespace {
+const QColor kAccent(0x3d, 0x7b, 0xd6);
+const QColor kDone(0x2e, 0x9d, 0x5b);
+} // namespace
+
+// Drei Schritte als Kreise mit Linie dazwischen: erledigt (Haken), laufend (gefüllt), offen (Ring)
+class AiStepIndicator : public QWidget {
+public:
+    explicit AiStepIndicator(QWidget* parent) : QWidget(parent)
+    {
+        m_names = {AiProgressWindow::tr("Senden"), AiProgressWindow::tr("KI arbeitet"), AiProgressWindow::tr("Übernehmen")};
+        setMinimumHeight(54);
+    }
+    void setNames(const QStringList& names)
+    {
+        if (names.size() == 3)
+            m_names = names;
+        update();
+    }
+    void setStage(int stage, bool failed)
+    {
+        m_stage = stage;
+        m_failed = failed;
+        update();
+    }
+
+protected:
+    void paintEvent(QPaintEvent*) override
+    {
+        QPainter p(this);
+        p.setRenderHint(QPainter::Antialiasing);
+        const int n = int(m_names.size());
+        const double r = 11;
+        const double step = width() / double(n);
+        const QColor idle = palette().color(QPalette::Mid);
+        for (int i = 0; i < n; ++i) {
+            const QPointF c(step * (i + 0.5), r + 4);
+            if (i + 1 < n) {
+                p.setPen(QPen(i < m_stage ? kDone : idle, 2));
+                p.drawLine(QPointF(c.x() + r + 6, c.y()), QPointF(c.x() + step - r - 6, c.y()));
+            }
+            const bool done = i < m_stage, current = i == m_stage;
+            QColor fill = done ? kDone : current ? (m_failed ? QColor(0xc6, 0x28, 0x28) : kAccent) : palette().color(QPalette::Base);
+            p.setPen(QPen(done || current ? fill : idle, 2));
+            p.setBrush(fill);
+            p.drawEllipse(c, r, r);
+            QFont f = font();
+            f.setBold(true);
+            p.setFont(f);
+            p.setPen(done || current ? Qt::white : palette().color(QPalette::Text));
+            const QString mark = done ? QStringLiteral("✓") : current && m_failed ? QStringLiteral("!") : QString::number(i + 1);
+            p.drawText(QRectF(c.x() - r, c.y() - r, 2 * r, 2 * r), Qt::AlignCenter, mark);
+            f.setBold(current);
+            p.setFont(f);
+            p.setPen(current || done ? palette().color(QPalette::WindowText) : palette().color(QPalette::PlaceholderText));
+            p.drawText(QRectF(c.x() - step / 2, c.y() + r + 3, step, 20), Qt::AlignHCenter | Qt::AlignTop, m_names[i]);
+        }
+    }
+
+private:
+    QStringList m_names;
+    int m_stage = 0;
+    bool m_failed = false;
+};
+
+AiProgressWindow::AiProgressWindow(const QString& title, QWidget* parent) : QDialog(parent)
 {
+    setObjectName(QStringLiteral("aiProgress"));
+    setWindowTitle(title);
+    setWindowModality(Qt::WindowModal);
+    auto* layout = new QVBoxLayout(this);
+    layout->setContentsMargins(18, 14, 18, 14);
+    layout->setSpacing(8);
+    // Kopf: Titel gross, darunter Anbieter und Modell
+    m_title = new QLabel(title, this);
+    QFont big = m_title->font();
+    big.setBold(true);
+    big.setPointSizeF(big.pointSizeF() * 1.3);
+    m_title->setFont(big);
+    layout->addWidget(m_title);
+    m_detail = new QLabel(this);
+    m_detail->setObjectName(QStringLiteral("aiDetail"));
+    m_detail->setForegroundRole(QPalette::PlaceholderText);
+    m_detail->hide();
+    layout->addWidget(m_detail);
+    m_steps = new AiStepIndicator(this);
+    layout->addWidget(m_steps);
+
+    // Fortschritt: links Tätigkeit, Balken, Prozent und Zeit; rechts die Vorschau des entstehenden Bildes
+    auto* body = new QHBoxLayout;
+    body->setSpacing(14);
+    auto* progress = new QVBoxLayout;
+    progress->setSpacing(6);
+    m_what = new QLabel(title, this);
+    QFont strong = m_what->font();
+    strong.setBold(true);
+    m_what->setFont(strong);
+    m_what->setWordWrap(true);
+    progress->addWidget(m_what);
+    m_bar = new QProgressBar(this);
+    m_bar->setRange(0, 100);
+    m_bar->setTextVisible(false);
+    m_bar->setAccessibleName(tr("Fortschritt"));
+    m_bar->setFixedHeight(12);
+    m_bar->setStyleSheet(QStringLiteral(
+        "QProgressBar { border: none; border-radius: 6px; background: rgba(128, 140, 160, 0.22); }"
+        "QProgressBar::chunk { border-radius: 6px; background: qlineargradient(x1:0, y1:0, x2:1, y2:0, stop:0 #6aa2ec, stop:1 #2f6fcf); }"));
+    progress->addWidget(m_bar);
+    auto* numbers = new QHBoxLayout;
+    m_percent = new QLabel(this);
+    m_percent->setObjectName(QStringLiteral("aiPercent"));
+    numbers->addWidget(m_percent);
+    numbers->addStretch(1);
+    m_time = new QLabel(QStringLiteral("0 s"), this);
+    m_time->setMinimumWidth(m_time->fontMetrics().horizontalAdvance(QStringLiteral("00:00 min")));
+    m_time->setAlignment(Qt::AlignRight | Qt::AlignVCenter);
+    numbers->addWidget(m_time);
+    progress->addLayout(numbers);
+    progress->addStretch(1);
+    body->addLayout(progress, 1);
+    m_preview = new QLabel(this);
+    m_preview->setObjectName(QStringLiteral("aiPreview"));
+    m_preview->setFixedSize(150, 100);
+    m_preview->setAlignment(Qt::AlignCenter);
+    m_preview->setFrameShape(QFrame::StyledPanel);
+    m_preview->setToolTip(tr("Zwischenstand der KI"));
+    m_preview->hide();
+    body->addWidget(m_preview, 0, Qt::AlignTop);
+    layout->addLayout(body);
+
+    auto* logLabel = new QLabel(tr("Ausgaben der KI:"), this);
+    layout->addWidget(logLabel);
+    m_log = new QPlainTextEdit(this);
+    m_log->setObjectName(QStringLiteral("aiLog"));
+    m_log->setAccessibleName(tr("Ausgaben der KI"));
+    m_log->setReadOnly(true);
+    m_log->setMinimumSize(480, 120);
+    QFont mono = m_log->font();
+    mono.setPointSizeF(mono.pointSizeF() * 0.95);
+    m_log->setFont(mono);
+    layout->addWidget(m_log, 1);
+
+    auto* footer = new QHBoxLayout;
+    m_tokens = new QLabel(this);
+    m_tokens->setObjectName(QStringLiteral("aiTokens"));
+    m_tokens->setWordWrap(true);
+    footer->addWidget(m_tokens, 1);
+    m_button = new QPushButton(tr("Abbrechen"), this);
+    m_button->setMinimumWidth(110);
+    footer->addWidget(m_button, 0, Qt::AlignBottom);
+    layout->addLayout(footer);
+    setTokens(-1, -1);
+    connect(m_button, &QPushButton::clicked, this, [this] {
+        if (!m_finished && onCancel)
+            onCancel();
+        close();
+    });
+    // Uhr und geschätzter Fortschritt laufen auch, wenn die KI nichts meldet
+    m_clock = new QTimer(this);
+    m_clock->setInterval(250);
+    connect(m_clock, &QTimer::timeout, this, [this] {
+        const qint64 s = m_elapsed.elapsed() / 1000;
+        m_time->setText(s < 60 ? QStringLiteral("%1 s").arg(s) : QStringLiteral("%1:%2 min").arg(s / 60).arg(s % 60, 2, 10, QLatin1Char('0')));
+        updateBar();
+    });
+    m_elapsed.start();
+    m_stageClock.start();
+    m_clock->start();
+    updateBar();
+    resize(620, 470);
+}
+
+void AiProgressWindow::setStage(int stage)
+{
+    if (stage == m_stage)
+        return;
+    m_stage = std::clamp(stage, 0, 2);
+    m_stageClock.restart();
+    m_steps->setStage(m_stage, false);
+    updateBar();
+}
+
+// Fortschritt des laufenden Schritts (die Schrittanzeige darüber zeigt, wo man im Ganzen steht)
+int AiProgressWindow::percent() const
+{
+    switch (m_stage) {
+    case 0:
+        return int(std::lround(100 * m_upload));
+    case 1: {
+        // Die KI meldet keinen Fortschritt: nach der typischen Dauer geschätzt, nie ganz am Ende;
+        // Zwischenbilder setzen ihn genauer
+        const double t = m_stageClock.elapsed() / 1000.0;
+        const double guess = 0.92 * (1.0 - std::exp(-t / std::max(5.0, m_expected / 2.0)));
+        return int(std::lround(100 * std::max(guess, m_partial)));
+    }
+    default:
+        return std::clamp(m_stepPercent, 0, 100);
+    }
+}
+
+void AiProgressWindow::updateBar()
+{
+    const int value = percent();
+    m_bar->setValue(value);
+    m_estimated = m_stage == 1;
+    m_percent->setText(m_estimated ? tr("ca. %1 %").arg(value) : tr("%1 %").arg(value));
+}
+
+void AiProgressWindow::setDetail(const QString& detail)
+{
+    m_detail->setText(detail);
+    m_detail->setVisible(!detail.isEmpty());
+}
+
+void AiProgressWindow::setStageNames(const QStringList& names)
+{
+    m_steps->setNames(names);
+}
+
+void AiProgressWindow::setExpectedSeconds(int seconds)
+{
+    m_expected = std::max(5, seconds);
+}
+
+void AiProgressWindow::log(const QString& line)
+{
+    if (m_midLine)
+        m_log->insertPlainText(QStringLiteral("\n"));
+    m_midLine = false;
+    const qint64 s = m_elapsed.elapsed() / 1000;
+    m_log->appendPlainText(QStringLiteral("[%1 s] %2").arg(s).arg(line));
+}
+
+void AiProgressWindow::appendText(const QString& piece)
+{
+    if (!m_midLine) {
+        m_log->appendPlainText(QString());
+        m_midLine = true;
+    }
+    m_log->moveCursor(QTextCursor::End);
+    m_log->insertPlainText(piece);
+    m_log->ensureCursorVisible();
+}
+
+void AiProgressWindow::setUpload(qint64 sent, qint64 total)
+{
+    if (total <= 0)
+        return;
+    if (sent >= total) {
+        setWaiting(tr("Bild hochgeladen; die KI arbeitet …"));
+        return;
+    }
+    m_upload = double(sent) / total;
+    setStage(0);
+    m_what->setText(tr("Bild wird hochgeladen (%1 von %2 kB) …").arg(sent / 1000).arg(total / 1000));
+    updateBar();
+}
+
+void AiProgressWindow::setWaiting(const QString& what)
+{
+    if (m_stage != 1 || m_what->text() != what)
+        log(what);
+    m_upload = 1.0;
+    setStage(1);
+    m_what->setText(what);
+    updateBar();
+}
+
+void AiProgressWindow::setStep(const QString& what, int percent)
+{
+    if (m_what->text() != what)
+        log(what);
+    m_what->setText(what);
+    setStage(2);
+    m_stepPercent = percent;
+    updateBar();
+}
+
+void AiProgressWindow::setPartialImage(const QImage& image, int index, int total)
+{
+    if (!image.isNull()) {
+        m_preview->setPixmap(QPixmap::fromImage(image.scaled(m_preview->size() - QSize(4, 4), Qt::KeepAspectRatio, Qt::SmoothTransformation)));
+        m_preview->show();
+    }
+    setStage(1);
+    m_partial = std::max(m_partial, double(index + 1) / (std::max(1, total) + 1));
+    log(tr("Zwischenbild %1 von %2 erhalten.").arg(index + 1).arg(total));
+    m_what->setText(tr("Die KI arbeitet: Zwischenbild %1 von %2 …").arg(index + 1).arg(total));
+    updateBar();
+}
+
+void AiProgressWindow::setTokens(int in, int out)
+{
+    m_in = in;
+    m_out = out;
+    m_tokens->setText(tokensText());
+}
+
+void AiProgressWindow::setTokenEstimate(int textTokens, const QString& provider)
+{
+    m_estimate = textTokens;
+    m_provider = provider;
+    m_tokens->setText(tokensText());
+}
+
+QString AiProgressWindow::tokensText() const
+{
+    const QLocale locale;
+    if (m_in < 0 && m_out < 0) {
+        if (m_estimate >= 0)
+            return tr("Tokens: Auftrag ca. %1 Text-Tokens (geschätzt). Die Bild-Tokens meldet %2 erst mit dem fertigen Bild.")
+                .arg(locale.toString(m_estimate), m_provider);
+        return tr("Verbrauchte Tokens: noch keine Angabe (der Anbieter meldet sie mit der Antwort)");
+    }
+    return tr("Verbrauchte Tokens: %1 (hinein %2, heraus %3)")
+        .arg(locale.toString(std::max(0, m_in) + std::max(0, m_out)), locale.toString(std::max(0, m_in)), locale.toString(std::max(0, m_out)));
+}
+
+void AiProgressWindow::finish(bool ok, const QString& message)
+{
+    if (!message.isEmpty())
+        log(message);
+    if (ok) {
+        m_stage = 2;
+        m_stepPercent = 100;
+        m_steps->setStage(3, false);
+        updateBar();
+        m_finished = true;
+        m_clock->stop();
+        close();
+        return;
+    }
+    m_finished = true;
+    m_clock->stop();
+    m_steps->setStage(m_stage, true);
+    m_percent->setText(QString());
+    m_what->setText(tr("Die KI-Anfrage hat nicht geklappt."));
+    m_button->setText(tr("Schliessen"));
+}
+
+QString AiProgressWindow::logText() const
+{
+    return m_log->toPlainText();
+}
+
+AiProgressWindow* AiImageDialog::openProgress(const QString& title)
+{
+    if (m_progress)
+        m_progress->deleteLater();
+    m_progress = new AiProgressWindow(title, this);
+    m_progress->setAttribute(Qt::WA_DeleteOnClose);
+    m_progress->onCancel = [this] {
+        if (m_editReply)
+            m_editReply->abort();
+        if (m_provider)
+            m_provider->abort();
+        setBusy(false, tr("Abgebrochen."));
+        updateMode();
+    };
+    m_progress->show();
+    return m_progress;
+}
+
+void AiImageDialog::watchReply(QNetworkReply* reply)
+{
+    connect(reply, &QNetworkReply::uploadProgress, this, [this](qint64 sent, qint64 total) {
+        if (m_progress)
+            m_progress->setUpload(sent, total);
+    });
+}
+
+namespace {
+
+// Tokens aus der Antwort: OpenAI «usage», Gemini «usageMetadata»
+std::pair<int, int> tokensOf(const QByteArray& body)
+{
+    const QJsonObject root = QJsonDocument::fromJson(body).object();
+    const QJsonObject usage = root.value(QStringLiteral("usage")).toObject();
+    if (!usage.isEmpty())
+        return {usage.value(QStringLiteral("input_tokens")).toInt(usage.value(QStringLiteral("prompt_tokens")).toInt(-1)),
+                usage.value(QStringLiteral("output_tokens")).toInt(usage.value(QStringLiteral("completion_tokens")).toInt(-1))};
+    const QJsonObject meta = root.value(QStringLiteral("usageMetadata")).toObject();
+    if (!meta.isEmpty())
+        return {meta.value(QStringLiteral("promptTokenCount")).toInt(-1), meta.value(QStringLiteral("candidatesTokenCount")).toInt(-1)};
+    return {-1, -1};
+}
+
+} // namespace
+
+AiImageDialog::AiImageDialog(const QImage& image, QWidget* parent)
+    : ImagePreviewDialog(tr("Bild mit KI optimieren"), image, parent)
+{
+    setProperty("helpTopic", QStringLiteral("dlg-ai-image"));
+    // Vorschau in höherer Auflösung: hineinzoomen zeigt Details (die Rechnung hier ist leicht)
+    setPreviewResolution(QSize(1600, 1200));
     QSettings settings;
     auto* layout = new QVBoxLayout(settingsArea());
     layout->setContentsMargins(0, 0, 0, 0);
@@ -477,6 +901,13 @@ AiImageDialog::AiImageDialog(const QImage& image, QWidget* parent, bool cutout)
 
     m_ask = new QPushButton(this);
     m_ask->setObjectName(QStringLiteral("ask"));
+    {
+        QFont strong = m_ask->font();
+        strong.setBold(true);
+        strong.setPointSizeF(strong.pointSizeF() * 1.15);
+        m_ask->setFont(strong);
+        m_ask->setMinimumHeight(38);
+    }
     layout->addWidget(m_ask);
     m_status = new QLabel(this);
     m_status->setObjectName(QStringLiteral("status"));
@@ -502,40 +933,7 @@ AiImageDialog::AiImageDialog(const QImage& image, QWidget* parent, bool cutout)
     layout->addLayout(values);
     m_stretch = new QCheckBox(tr("Tonwerte vorher strecken (wie Automatische Anpassung)"), this);
     layout->addWidget(m_stretch);
-
-    // Freistellen
-    auto* cutForm = new QFormLayout;
-    m_cutout = new QCheckBox(tr("Motiv freistellen (Hintergrund entfernen)"), this);
-    cutForm->addRow(m_cutout);
-    m_cutoutMethod = new QComboBox(this);
-    m_cutoutMethod->addItem(tr("Lokal, pixelgenau (offline)"));
-    m_cutoutMethod->addItem(tr("OpenAI (zeichnet das Motiv neu)"));
-    m_cutoutMethod->setItemData(0, tr("Ein Freistellmodell rechnet auf diesem Rechner eine Maske; das Motiv bleibt Pixel für "
-                                      "Pixel das Original. Kein Bild verlässt den Rechner."), Qt::ToolTipRole);
-    m_cutoutMethod->setItemData(1, tr("Schickt das Bild an OpenAI (gpt-image-1.5). Die KI liefert das Motiv neu gezeichnet "
-                                      "auf transparentem Grund: Details, Schrift und Gesichter können sich verändern."), Qt::ToolTipRole);
-    m_cutoutMethod->setCurrentIndex(std::clamp(settings.value(QStringLiteral("aiOptimize/cutoutMethod"), 0).toInt(), 0, 1));
-    cutForm->addRow(tr("Verfahren:"), m_cutoutMethod);
-    m_hardness = addEffectSlider(cutForm, SliderSpec{tr("Kantenhärte:"), 0, 100, 0}, this);
-    m_hardness->setValue(std::clamp(settings.value(QStringLiteral("aiOptimize/hardness"), 0).toInt(), 0, 100));
-    layout->addLayout(cutForm);
-    m_cutoutStatus = new QLabel(this);
-    m_cutoutStatus->setWordWrap(true);
-    layout->addWidget(m_cutoutStatus);
     layout->addStretch(1);
-    connect(m_cutout, &QCheckBox::toggled, this, [this](bool on) {
-        if (on)
-            startCutout();
-        refreshPreview();
-    });
-    connect(m_cutoutMethod, &QComboBox::currentIndexChanged, this, [this] {
-        if (m_cutout->isChecked())
-            startCutout();
-        refreshPreview();
-    });
-    connect(m_hardness, &QSlider::valueChanged, this, &AiImageDialog::refreshPreview);
-    if (cutout)
-        QMetaObject::invokeMethod(this, [this] { setCutout(true); }, Qt::QueuedConnection);
 
     connect(m_method, &QComboBox::currentIndexChanged, this, [this] {
         reloadAccounts();
@@ -755,227 +1153,6 @@ void AiImageDialog::saveSettings() const
     settings.setValue(QStringLiteral("aiOptimize/tone"), m_tone->isChecked());
     settings.setValue(QStringLiteral("aiOptimize/saturation"), m_saturation->isChecked());
     settings.setValue(QStringLiteral("aiOptimize/strength"), m_strength->value());
-    settings.setValue(QStringLiteral("aiOptimize/cutoutMethod"), m_cutoutMethod->currentIndex());
-    settings.setValue(QStringLiteral("aiOptimize/hardness"), m_hardness->value());
-}
-
-void AiImageDialog::setCutout(bool on)
-{
-    m_cutout->setChecked(on);
-}
-
-bool AiImageDialog::cutout() const
-{
-    return m_cutout->isChecked();
-}
-
-AiImageDialog::CutoutMethod AiImageDialog::cutoutMethod() const
-{
-    return m_cutoutMethod->currentIndex() == 1 ? CutoutMethod::Cloud : CutoutMethod::Local;
-}
-
-void AiImageDialog::setCutoutMask(const QImage& mask)
-{
-    m_mask = mask;
-    refreshPreview();
-}
-
-void AiImageDialog::setCloudCutout(const QImage& rgba)
-{
-    m_cloudCutout = rgba;
-    refreshPreview();
-}
-
-void AiImageDialog::cutoutStatus(const QString& text)
-{
-    m_cutoutStatus->setText(text);
-}
-
-void AiImageDialog::startCutout()
-{
-    if (m_cutoutBusy)
-        return;
-    if (cutoutMethod() == CutoutMethod::Local) {
-        if (!m_mask.isNull())
-            return;
-        QString error;
-        if (!matting::runtimeAvailable(&error)) {
-            cutoutStatus(error);
-            return;
-        }
-        if (!matting::modelPresent(matting::defaultModel())) {
-            downloadModel();
-            return;
-        }
-        runLocalCutout();
-    } else {
-        if (m_cloudCutout.isNull())
-            runCloudCutout();
-    }
-}
-
-void AiImageDialog::runLocalCutout()
-{
-    m_cutoutBusy = true;
-    cutoutStatus(tr("Motiv wird erkannt … (einige Sekunden)"));
-    QImage* result = new QImage;
-    QString* error = new QString;
-    const QImage source = m_original;
-    QThread* thread = QThread::create([source, result, error] {
-        *result = matting::subjectMask(source, matting::defaultModel(), error);
-    });
-    connect(thread, &QThread::finished, this, [this, thread, result, error] {
-        m_cutoutBusy = false;
-        if (result->isNull()) {
-            cutoutStatus(tr("Freistellen ging nicht: %1").arg(*error));
-        } else {
-            m_mask = *result;
-            cutoutStatus(tr("Motiv freigestellt (%1). Kantenhärte nach Wunsch.").arg(matting::defaultModel().name));
-            refreshPreview();
-        }
-        delete result;
-        delete error;
-        thread->deleteLater();
-    });
-    thread->start();
-}
-
-void AiImageDialog::downloadModel()
-{
-    const matting::Model& model = matting::defaultModel();
-    const auto answer = QMessageBox::question(
-        this, tr("Freistellmodell herunterladen"),
-        tr("Zum Freistellen braucht TANGENTA einmalig das Modell %1 (%2 MB, Lizenz %3). Es wird von\n%4\n"
-           "heruntergeladen, geprüft und unter\n%5\ngespeichert. Jetzt herunterladen?")
-            .arg(model.name)
-            .arg(model.bytes / 1000000)
-            .arg(model.license, QUrl(model.url).host(), QDir::toNativeSeparators(matting::modelDirectory())));
-    if (answer != QMessageBox::Yes) {
-        m_cutout->setChecked(false);
-        return;
-    }
-    QDir().mkpath(matting::modelDirectory());
-    const QString target = matting::modelPath(model);
-    auto* file = new QFile(target + QStringLiteral(".part"), this);
-    if (!file->open(QIODevice::WriteOnly)) {
-        cutoutStatus(tr("Kann %1 nicht schreiben.").arg(QDir::toNativeSeparators(file->fileName())));
-        delete file;
-        return;
-    }
-    if (!m_net)
-        m_net = new QNetworkAccessManager(this);
-    QNetworkRequest request{QUrl(model.url)};
-    request.setAttribute(QNetworkRequest::RedirectPolicyAttribute, QNetworkRequest::NoLessSafeRedirectPolicy);
-    QNetworkReply* reply = m_net->get(request);
-    auto* hash = new QCryptographicHash(QCryptographicHash::Sha256);
-    m_cutoutBusy = true;
-    connect(reply, &QNetworkReply::readyRead, this, [reply, file, hash] {
-        const QByteArray chunk = reply->readAll();
-        hash->addData(chunk);
-        file->write(chunk);
-    });
-    connect(reply, &QNetworkReply::downloadProgress, this, [this](qint64 got, qint64 total) {
-        cutoutStatus(tr("Modell wird heruntergeladen: %1 von %2 MB").arg(got / 1000000).arg(std::max<qint64>(total, 0) / 1000000));
-    });
-    connect(reply, &QNetworkReply::finished, this, [this, reply, file, hash, target, model] {
-        const QByteArray rest = reply->readAll();
-        hash->addData(rest);
-        file->write(rest);
-        file->close();
-        const bool ok = reply->error() == QNetworkReply::NoError && hash->result().toHex() == model.sha256;
-        const QString error = reply->error() != QNetworkReply::NoError ? reply->errorString() : tr("Prüfsumme stimmt nicht");
-        delete hash;
-        reply->deleteLater();
-        m_cutoutBusy = false;
-        if (!ok) {
-            file->remove();
-            file->deleteLater();
-            cutoutStatus(tr("Download fehlgeschlagen: %1").arg(error));
-            m_cutout->setChecked(false);
-            return;
-        }
-        QFile::remove(target);
-        file->rename(target);
-        file->deleteLater();
-        runLocalCutout();
-    });
-}
-
-void AiImageDialog::runCloudCutout()
-{
-    // Zugang mit OpenAI-Schlüssel: der gewählte, sonst der erste
-    std::optional<ai::Account> account;
-    const int index = m_account->currentIndex();
-    if (index >= 0 && index < m_accounts.size() && m_accounts[index].kind == QLatin1String("openai"))
-        account = m_accounts[index];
-    for (const ai::Account& a : std::as_const(m_accounts))
-        if (!account && a.kind == QLatin1String("openai") && !a.key.isEmpty())
-            account = a;
-    if (!account) {
-        cutoutStatus(tr("Dafür braucht es einen OpenAI-Zugang mit API-Schlüssel (Optionen > Global > KI)."));
-        return;
-    }
-    QRect content;
-    const QImage padded = aiopt::padForCloud(m_original, &content);
-    QByteArray png;
-    QBuffer buffer(&png);
-    buffer.open(QIODevice::WriteOnly);
-    padded.save(&buffer, "PNG");
-    auto* multi = new QHttpMultiPart(QHttpMultiPart::FormDataType);
-    auto field = [multi](const QString& name, const QByteArray& value) {
-        QHttpPart part;
-        part.setHeader(QNetworkRequest::ContentDispositionHeader, QStringLiteral("form-data; name=\"%1\"").arg(name));
-        part.setBody(value);
-        multi->append(part);
-    };
-    const QSize size = aiopt::cloudSize(m_original.size());
-    field(QStringLiteral("model"), "gpt-image-1.5");
-    field(QStringLiteral("prompt"), "Remove the background completely. Keep the main subject exactly as it is: same position, size, "
-                                    "shape, colours and details. Output only the subject on a transparent background.");
-    field(QStringLiteral("background"), "transparent");
-    field(QStringLiteral("output_format"), "png");
-    field(QStringLiteral("input_fidelity"), "high");
-    field(QStringLiteral("quality"), "high");
-    field(QStringLiteral("size"), QStringLiteral("%1x%2").arg(size.width()).arg(size.height()).toLatin1());
-    QHttpPart image;
-    image.setHeader(QNetworkRequest::ContentTypeHeader, QStringLiteral("image/png"));
-    image.setHeader(QNetworkRequest::ContentDispositionHeader, QStringLiteral("form-data; name=\"image[]\"; filename=\"bild.png\""));
-    image.setBody(png);
-    multi->append(image);
-    QString base = account->baseUrl.isEmpty() ? QStringLiteral("https://api.openai.com/v1") : account->baseUrl;
-    while (base.endsWith(QLatin1Char('/')))
-        base.chop(1);
-    QNetworkRequest request{QUrl(base + QStringLiteral("/images/edits"))};
-    request.setRawHeader("Authorization", "Bearer " + account->key.toUtf8());
-    request.setTransferTimeout(300000);
-    if (!m_net)
-        m_net = new QNetworkAccessManager(this);
-    QNetworkReply* reply = m_net->post(request, multi);
-    multi->setParent(reply);
-    m_cutoutBusy = true;
-    cutoutStatus(tr("Bild wird an OpenAI geschickt … (bis zu einer Minute)"));
-    const QSize original = m_original.size();
-    connect(reply, &QNetworkReply::finished, this, [this, reply, content, original] {
-        reply->deleteLater();
-        m_cutoutBusy = false;
-        const QByteArray body = reply->readAll();
-        const int status = reply->attribute(QNetworkRequest::HttpStatusCodeAttribute).toInt();
-        if (reply->error() != QNetworkReply::NoError || status != 200) {
-            cutoutStatus(ai::explainFailure(QStringLiteral("OpenAI"), status, body, reply->errorString()));
-            return;
-        }
-        const QJsonArray data = QJsonDocument::fromJson(body).object().value(QStringLiteral("data")).toArray();
-        QImage result;
-        if (!data.isEmpty())
-            result.loadFromData(QByteArray::fromBase64(data.first().toObject().value(QStringLiteral("b64_json")).toString().toLatin1()));
-        if (result.isNull()) {
-            cutoutStatus(tr("OpenAI hat kein Bild geliefert."));
-            return;
-        }
-        m_cloudCutout = aiopt::unpadFromCloud(result, content, original);
-        cutoutStatus(tr("Von OpenAI freigestellt. Achtung: Das Motiv ist neu gezeichnet und kann vom Original abweichen."));
-        refreshPreview();
-    });
 }
 
 void AiImageDialog::ask()
@@ -1001,17 +1178,40 @@ void AiImageDialog::ask()
     message.role = ai::Message::Role::User;
     message.text = aiopt::question(s, m_original, QLocale().nativeLanguageName());
     message.images = {png};
+    AiProgressWindow* progress = openProgress(tr("Die KI schlägt Reglerwerte vor"));
+    progress->setDetail(tr("%1 · Modell %2").arg(m_account->currentText(), m_provider->model()));
+    progress->setExpectedSeconds(20);
+    progress->setTokenEstimate(aiopt::estimateTokens(aiopt::systemPrompt() + message.text), m_account->currentText());
+    progress->log(tr("Anfrage an %1 (%2), Bild %3 × %4 Pixel").arg(m_account->currentText(), m_provider->model())
+                      .arg(send.width()).arg(send.height()));
+    progress->setWaiting(tr("Die KI sieht sich das Bild an …"));
+    connect(m_provider, &ai::Provider::text, this, [this](const QString& piece) {
+        if (m_progress)
+            m_progress->appendText(piece);
+    });
     connect(m_provider, &ai::Provider::done, this, [this, s](const ai::Reply& reply) {
         const aiopt::Suggestion suggestion = aiopt::parse(reply.text, s);
+        QString tokens;
+        if (m_progress) {
+            m_progress->setTokens(reply.tokensIn, reply.tokensOut);
+            tokens = QLatin1Char(' ') + m_progress->tokensText() + QLatin1Char('.');
+            m_progress->finish(suggestion.ok, suggestion.ok ? QString() : suggestion.error);
+        }
         if (suggestion.ok) {
             setSuggestion(suggestion);
-            setBusy(false, suggestion.comment.isEmpty() ? tr("Vorschlag übernommen.") : suggestion.comment);
+            setBusy(false, (suggestion.comment.isEmpty() ? tr("Vorschlag übernommen.") : suggestion.comment) + tokens);
         } else {
             setBusy(false, suggestion.error);
         }
     });
-    connect(m_provider, &ai::Provider::failed, this, [this](const QString& message) { setBusy(false, message); });
+    connect(m_provider, &ai::Provider::failed, this, [this](const QString& message) {
+        if (m_progress)
+            m_progress->finish(false, message);
+        setBusy(false, message);
+    });
     connect(m_provider, &ai::Provider::retrying, this, [this](int attempt, const QString& reason) {
+        if (m_progress)
+            m_progress->log(tr("Versuch %1: %2").arg(attempt + 1).arg(reason));
         setBusy(true, tr("Versuch %1: %2").arg(attempt + 1).arg(reason));
     });
     setBusy(true, tr("Bild wird an %1 geschickt …").arg(m_account->currentText()));
@@ -1033,12 +1233,14 @@ void AiImageDialog::editImage()
 
 void AiImageDialog::editFailed(const QString& message)
 {
+    if (m_progress)
+        m_progress->finish(false, message);
     m_editReply = nullptr;
     setBusy(false, message);
     updateMode();
 }
 
-void AiImageDialog::requestOpenAiEdit(const ai::Account& account, const QString& prompt)
+void AiImageDialog::requestOpenAiEdit(const ai::Account& account, const QString& prompt, bool retry)
 {
     QRect content;
     const QImage padded = aiopt::padForCloud(m_original, &content);
@@ -1063,6 +1265,14 @@ void AiImageDialog::requestOpenAiEdit(const ai::Account& account, const QString&
     field(QStringLiteral("size"), QStringLiteral("%1x%2").arg(size.width()).arg(size.height()).toLatin1());
     if (model.startsWith(QLatin1String("gpt-image-1")))
         field(QStringLiteral("input_fidelity"), "high");
+    // Schrittweise mit zwei Zwischenbildern (ROKA 28.11.: sichtbar machen, was die KI tut); kann der Anbieter
+    // das nicht, folgt ein zweiter Versuch am Stück
+    const bool stream = !m_openAiNoStream;
+    constexpr int partials = 2;
+    if (stream) {
+        field(QStringLiteral("stream"), "true");
+        field(QStringLiteral("partial_images"), QByteArray::number(partials));
+    }
     QHttpPart image;
     image.setHeader(QNetworkRequest::ContentTypeHeader, QStringLiteral("image/png"));
     image.setHeader(QNetworkRequest::ContentDispositionHeader, QStringLiteral("form-data; name=\"image[]\"; filename=\"bild.png\""));
@@ -1076,25 +1286,89 @@ void AiImageDialog::requestOpenAiEdit(const ai::Account& account, const QString&
     request.setTransferTimeout(360000);
     if (!m_net)
         m_net = new QNetworkAccessManager(this);
+    AiProgressWindow* progress = retry && m_progress ? m_progress.data() : openProgress(tr("Die KI bearbeitet das Bild"));
+    if (!retry) {
+        progress->setDetail(tr("OpenAI · Modell %1 · Bild %2 × %3 Pixel").arg(model).arg(padded.width()).arg(padded.height()));
+        progress->setExpectedSeconds(m_quality->currentData().toString() == QLatin1String("low") ? 25 : 70);
+        progress->setTokenEstimate(aiopt::estimateTokens(prompt), QStringLiteral("OpenAI"));
+        progress->log(tr("Anfrage an OpenAI, Modell %1, Bild %2 × %3 Pixel (%4 kB)").arg(model).arg(padded.width()).arg(padded.height())
+                          .arg(png.size() / 1000));
+        progress->log(tr("Auftrag: %1").arg(prompt));
+    }
     QNetworkReply* reply = m_net->post(request, multi);
     multi->setParent(reply);
     m_editReply = reply;
+    watchReply(reply);
     setBusy(true, tr("Bild wird an OpenAI (%1) geschickt … das dauert meist eine halbe bis zwei Minuten.").arg(model));
     const QSize original = m_original.size();
-    connect(reply, &QNetworkReply::finished, this, [this, reply, content, original, model] {
+    // Antwort Stück für Stück: Zwischenbilder in die Vorschau, das fertige Bild samt Tokens am Schluss
+    auto raw = std::make_shared<QByteArray>();
+    auto pending = std::make_shared<QByteArray>();
+    auto streamed = std::make_shared<QImage>();
+    auto usage = std::make_shared<std::pair<int, int>>(-1, -1);
+    auto decode = [](const QJsonObject& event) {
+        QImage img;
+        img.loadFromData(QByteArray::fromBase64(event.value(QStringLiteral("b64_json")).toString().toLatin1()));
+        return img;
+    };
+    connect(reply, &QNetworkReply::readyRead, this, [this, reply, raw, pending, streamed, usage, decode, stream, content, original] {
+        const QByteArray chunk = reply->readAll();
+        *raw += chunk;
+        if (!stream || reply->attribute(QNetworkRequest::HttpStatusCodeAttribute).toInt() != 200)
+            return;
+        *pending += chunk;
+        for (const QJsonObject& event : aiopt::takeSseEvents(*pending)) {
+            // «image_edit.partial_image» und «image_edit.completed»; jedes andere Ereignis mit Bild gilt als fertig
+            const QString type = event.value(QStringLiteral("type")).toString();
+            const bool hasImage = event.contains(QStringLiteral("b64_json"));
+            if (type.contains(QLatin1String("partial"))) {
+                if (m_progress && hasImage)
+                    m_progress->setPartialImage(aiopt::unpadFromCloud(decode(event), content, original),
+                                                event.value(QStringLiteral("partial_image_index")).toInt(), partials);
+            } else if (hasImage) {
+                *streamed = decode(event);
+            }
+            const QJsonObject u = event.value(QStringLiteral("usage")).toObject();
+            if (!u.isEmpty())
+                *usage = {u.value(QStringLiteral("input_tokens")).toInt(-1), u.value(QStringLiteral("output_tokens")).toInt(-1)};
+        }
+    });
+    connect(reply, &QNetworkReply::finished, this, [this, reply, content, original, model, raw, streamed, usage, stream, account, prompt] {
         reply->deleteLater();
-        const QByteArray body = reply->readAll();
+        const QByteArray body = *raw + reply->readAll();
         const int status = reply->attribute(QNetworkRequest::HttpStatusCodeAttribute).toInt();
+        if (reply->error() == QNetworkReply::OperationCanceledError)
+            return;
+        if (stream && status == 400 && (body.contains("stream") || body.contains("partial_images"))) {
+            m_openAiNoStream = true;
+            m_editReply = nullptr;
+            if (m_progress)
+                m_progress->log(tr("Dieses Modell liefert keine Zwischenbilder; neuer Versuch am Stück."));
+            requestOpenAiEdit(account, prompt, true);
+            return;
+        }
+        if (m_progress) {
+            const auto [in, out] = usage->first >= 0 || usage->second >= 0 ? *usage : tokensOf(body);
+            m_progress->setTokens(in, out);
+        }
         if (reply->error() != QNetworkReply::NoError || status != 200)
             return editFailed(ai::explainFailure(QStringLiteral("OpenAI"), status, body, reply->errorString()));
-        const QJsonArray data = QJsonDocument::fromJson(body).object().value(QStringLiteral("data")).toArray();
-        QImage result;
-        if (!data.isEmpty())
-            result.loadFromData(QByteArray::fromBase64(data.first().toObject().value(QStringLiteral("b64_json")).toString().toLatin1()));
+        QImage result = *streamed;
+        if (result.isNull()) {
+            // am Stück (oder ein Anbieter, der «stream» übergeht)
+            const QJsonArray data = QJsonDocument::fromJson(body).object().value(QStringLiteral("data")).toArray();
+            if (!data.isEmpty())
+                result.loadFromData(QByteArray::fromBase64(data.first().toObject().value(QStringLiteral("b64_json")).toString().toLatin1()));
+        }
         if (result.isNull())
             return editFailed(tr("OpenAI hat kein Bild geliefert."));
         m_editReply = nullptr;
+        const QString tokens = m_progress ? m_progress->tokensText() : QString();
+        if (m_progress)
+            m_progress->finish(true, tr("Bild erhalten (%1 × %2 Pixel).").arg(result.width()).arg(result.height()));
         addEditedImage(aiopt::unpadFromCloud(result, content, original), model);
+        if (!tokens.isEmpty())
+            m_status->setText(m_status->text() + QLatin1Char(' ') + tokens + QLatin1Char('.'));
     });
 }
 
@@ -1115,22 +1389,43 @@ void AiImageDialog::requestGeminiEdit(const ai::Account& account, const QString&
     request.setTransferTimeout(360000);
     if (!m_net)
         m_net = new QNetworkAccessManager(this);
+    AiProgressWindow* progress = openProgress(tr("Die KI bearbeitet das Bild"));
+    progress->setDetail(tr("Google Gemini · Modell %1 · Bild %2 × %3 Pixel").arg(model).arg(send.width()).arg(send.height()));
+    progress->setExpectedSeconds(30);
+    progress->setTokenEstimate(aiopt::estimateTokens(prompt), QStringLiteral("Google Gemini"));
+    progress->log(tr("Anfrage an Google Gemini, Modell %1, Bild %2 × %3 Pixel (%4 kB)").arg(model).arg(send.width()).arg(send.height())
+                      .arg(png.size() / 1000));
+    progress->log(tr("Auftrag: %1").arg(prompt));
     QNetworkReply* reply = m_net->post(request, aiopt::geminiRequest(prompt, png));
     m_editReply = reply;
+    watchReply(reply);
     setBusy(true, tr("Bild wird an Google Gemini (%1) geschickt … das dauert meist eine halbe Minute.").arg(model));
     const QSize original = m_original.size();
     connect(reply, &QNetworkReply::finished, this, [this, reply, original, model] {
         reply->deleteLater();
         const QByteArray body = reply->readAll();
         const int status = reply->attribute(QNetworkRequest::HttpStatusCodeAttribute).toInt();
+        if (m_progress) {
+            const auto [in, out] = tokensOf(body);
+            m_progress->setTokens(in, out);
+        }
+        if (reply->error() == QNetworkReply::OperationCanceledError)
+            return;
         if (reply->error() != QNetworkReply::NoError || status != 200)
             return editFailed(ai::explainFailure(QStringLiteral("Google Gemini"), status, body, reply->errorString()));
         QString said;
         const QImage result = aiopt::geminiImage(body, &said);
+        if (m_progress && !said.isEmpty())
+            m_progress->log(tr("Die KI schreibt: %1").arg(said));
         if (result.isNull())
             return editFailed(said.isEmpty() ? tr("Gemini hat kein Bild geliefert.") : tr("Gemini hat kein Bild geliefert: %1").arg(said));
         m_editReply = nullptr;
+        const QString tokens = m_progress ? m_progress->tokensText() : QString();
+        if (m_progress)
+            m_progress->finish(true, tr("Bild erhalten (%1 × %2 Pixel).").arg(result.width()).arg(result.height()));
         addEditedImage(result.scaled(original, Qt::IgnoreAspectRatio, Qt::SmoothTransformation), model);
+        if (!tokens.isEmpty())
+            m_status->setText(m_status->text() + QLatin1Char(' ') + tokens + QLatin1Char('.'));
     });
 }
 
@@ -1235,24 +1530,7 @@ QImage AiImageDialog::process(const QImage& image) const
         const QImage source = edit ? editedBase(in) : in;
         return adjust::apply(m_stretch->isChecked() ? adjust::autoAdjust(source) : source, b);
     };
-    if (!m_cutout->isChecked())
-        return adjusted(image);
-    if (cutoutMethod() == CutoutMethod::Local) {
-        const QImage base = adjusted(image);
-        return m_mask.isNull() ? base : matting::applyMask(base, m_mask, m_hardness->value());
-    }
-    if (m_cloudCutout.isNull())
-        return adjusted(image);
-    // Cloud: Ergebnis der KI in dieser Grösse, Anpassungen darauf, Transparenz der KI behalten
-    const QImage cut = m_cloudCutout.scaled(image.size(), Qt::IgnoreAspectRatio, Qt::SmoothTransformation);
-    QImage alpha(cut.size(), QImage::Format_Grayscale8);
-    for (int y = 0; y < cut.height(); ++y) {
-        const auto* src = reinterpret_cast<const QRgb*>(cut.constScanLine(y));
-        uchar* dst = alpha.scanLine(y);
-        for (int x = 0; x < cut.width(); ++x)
-            dst[x] = uchar(qAlpha(src[x]));
-    }
-    return matting::applyMask(adjusted(cut.convertToFormat(QImage::Format_RGB32)), alpha, m_hardness->value());
+    return adjusted(image);
 }
 
 } // namespace vek

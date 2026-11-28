@@ -12,13 +12,15 @@ namespace vek {
 enum class Effect { Transparency, Blur };
 
 // Verlauf eines Effekts über ein Objekt wie bei der interaktiven Transparenz:
-// gleichmässig oder linear/radial/konisch von start nach end. start/end liegen wie bei Fill
+// gleichmässig oder linear/radial/konisch von start nach end, oder randabfallend: innen der Anfangswert, zu
+// allen vier Rändern hin gleichmässig zum Endwert (start = innere Ecke, ab der es ausläuft; end = äussere Ecke,
+// an der der Endwert erreicht ist; beide symmetrisch zur Mitte des Objekts). start/end liegen wie bei Fill
 // relativ zum lokalen Begrenzungsrechteck der Grundform (0..1), damit der Verlauf mit dem
 // Objekt mitgeht.
 //  - Transparenz: Werte in Prozent (0 = deckend, 100 = unsichtbar)
 //  - Unschärfe:   Werte in mm (Standardabweichung des Gaussschen Weichzeichners)
 struct Ramp {
-    enum class Type { None, Uniform, Linear, Radial, Conical, Pattern };
+    enum class Type { None, Uniform, Linear, Radial, Conical, Pattern, Edge };
 
     Type type = Type::None;
     double from = 0.0; // am Anfang bzw. gleichmässig
@@ -33,7 +35,7 @@ struct Ramp {
 
     static Ramp uniform(double value);
 
-    bool isGradient() const { return type == Type::Linear || type == Type::Radial || type == Type::Conical; }
+    bool isGradient() const { return type == Type::Linear || type == Type::Radial || type == Type::Conical || type == Type::Edge; }
     // Hat überhaupt eine Wirkung
     bool isActive() const { return maximum() > 0.0; }
     double minimum() const;
