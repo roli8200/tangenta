@@ -105,7 +105,7 @@ checked the result itself and then reported what it had done.
 ## Turn bitmaps into vectors
 
 <p align="center">
-  <img src="docs/screenshots/03-supertrace.png" alt="SuperTrace: before and after" width="900">
+  <img src="docs/screenshots/03-supertrace-094.png" alt="SuperTrace: before and after" width="900">
 </p>
 
 **SuperTrace** traces logos, line art, clip art and photos. You see before and after side by side

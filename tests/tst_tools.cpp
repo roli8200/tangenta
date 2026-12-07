@@ -11772,7 +11772,7 @@ private slots:
         if (auto* gradients = trace.findChild<QCheckBox*>(QStringLiteral("traceGradients")))
             gradients->setChecked(qEnvironmentVariable("VEK_SHOWCASE_GRADIENTS") == QLatin1String("1"));
         QTest::qWait(15000);
-        trace.grab().save(dir + QStringLiteral("/03-supertrace.png"));
+        trace.grab().save(dir + QStringLiteral("/03-supertrace-094.png"));
         trace.close();
 
         // 4. Bildersuche (Wikimedia Commons, Icons8)
