@@ -11690,6 +11690,14 @@ private slots:
             QSKIP("Schaufenster: VEK_SHOWCASE_DIR setzen");
         QCoreApplication::setOrganizationName(QStringLiteral("VektoreditorTest"));
         QDir().mkpath(dir);
+        // VEK_SHOWCASE_LANG=en: Oberfläche in dieser Sprache (die README zeigt die englische)
+        QTranslator translator;
+        if (const QString code = qEnvironmentVariable("VEK_SHOWCASE_LANG"); !code.isEmpty()) {
+            QVERIFY2(translator.load(QStringLiteral(":/i18n/tangenta_") + code), qPrintable(code));
+            QApplication::installTranslator(&translator);
+            applyLanguageFont(code);
+        }
+        auto removeTranslator = qScopeGuard([&] { QApplication::removeTranslator(&translator); });
         MainWindow window;
         window.resize(1600, 1000);
         window.show();
@@ -11755,12 +11763,15 @@ private slots:
 
         // 3. SuperTrace: das Plakat als Bitmap nachzeichnen
         output::ExportOptions o;
-        o.dpi = 75;
+        o.dpi = 150; // mit 75 dpi zerfiel die Schrift im Ergebnis
         const QImage bitmap = output::renderImage(*window.canvas(), o);
         TraceDialog trace(bitmap, trace::Preset::HighQuality, &window);
         trace.resize(1300, 820);
         trace.show();
-        QTest::qWait(8000);
+        // VEK_SHOWCASE_GRADIENTS=1: Verläufe erkennen (07.12.: verschluckt im Plakat noch Berge, Sonne und Boot)
+        if (auto* gradients = trace.findChild<QCheckBox*>(QStringLiteral("traceGradients")))
+            gradients->setChecked(qEnvironmentVariable("VEK_SHOWCASE_GRADIENTS") == QLatin1String("1"));
+        QTest::qWait(15000);
         trace.grab().save(dir + QStringLiteral("/03-supertrace.png"));
         trace.close();
 

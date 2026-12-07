@@ -21,6 +21,19 @@
 
 ---
 
+## Feedback welcome
+
+TANGENTA grows with every release, and your feedback decides what comes next. We would love to hear from you:
+
+- **Found a bug or missing a feature?** [Open an issue](https://github.com/roli8200/tangenta/issues/new) – a
+  screenshot or a sample file helps a lot.
+- **Watch the tutorials** on [YouTube](https://www.youtube.com/channel/UCaCO4A6aae508OXRuN7OF1g?sub_confirmation=1)
+  and leave a comment with your questions and ideas. If the videos help you, **subscribe** to the channel and give
+  them a thumbs up – that helps other people find TANGENTA.
+- **Like TANGENTA?** Leave a ⭐ here on GitHub and tell your friends and colleagues about it.
+
+Thank you!
+
 ## A free alternative to CorelDRAW
 
 Looking for a **free CorelDRAW alternative** for Windows, macOS or Linux? TANGENTA works the way CorelDRAW users
@@ -97,7 +110,7 @@ checked the result itself and then reported what it had done.
 
 **SuperTrace** traces logos, line art, clip art and photos. You see before and after side by side
 and adjust detail, smoothing, number of colors and background live. Colors can be merged or replaced.
-Quick Trace does the whole job with a single click.
+Centerline tracing turns line drawings into single strokes, and Quick Trace does the whole job with a single click.
 
 ## Photos: AI retouching and precise cut-outs
 
@@ -197,10 +210,20 @@ Help > Tutorial Videos.
 
 ## Installation
 
+Download TANGENTA 0.94 directly (all files and the release notes: [releases](https://github.com/roli8200/tangenta/releases/latest)):
+
+| System | Download |
+|---|---|
+| **Windows 10 / 11** | [Setup](https://github.com/roli8200/tangenta/releases/download/v0.94/TANGENTA-0.94-x64-setup.exe) · [Setup offline](https://github.com/roli8200/tangenta/releases/download/v0.94/TANGENTA-0.94-x64-setup-offline.exe) · [MSI](https://github.com/roli8200/tangenta/releases/download/v0.94/TANGENTA-0.94-x64.msi) |
+| **macOS 13 or newer** | [Installer (.pkg)](https://github.com/roli8200/tangenta/releases/download/v0.94/TANGENTA-0.94-macos.pkg) · [Disk image (.dmg)](https://github.com/roli8200/tangenta/releases/download/v0.94/TANGENTA-0.94-macos.dmg) |
+| **Debian / Ubuntu** | [Debian 12](https://github.com/roli8200/tangenta/releases/download/v0.94/tangenta_0.94-1.debian12_amd64.deb) · [Debian 13](https://github.com/roli8200/tangenta/releases/download/v0.94/tangenta_0.94-1.debian13_amd64.deb) · [Ubuntu 24.04](https://github.com/roli8200/tangenta/releases/download/v0.94/tangenta_0.94-1.ubuntu24.04_amd64.deb) · [Ubuntu 26.04](https://github.com/roli8200/tangenta/releases/download/v0.94/tangenta_0.94-1.ubuntu26.04_amd64.deb) <br> plus [templates](https://github.com/roli8200/tangenta/releases/download/v0.94/tangenta-templates_0.94-1_all.deb) · [fonts](https://github.com/roli8200/tangenta/releases/download/v0.94/tangenta-fonts_0.94-1_all.deb) · [AI models](https://github.com/roli8200/tangenta/releases/download/v0.94/tangenta-models_0.94-1_all.deb) |
+| **Fedora / RHEL / openSUSE** | [Fedora 43](https://github.com/roli8200/tangenta/releases/download/v0.94/tangenta-0.94-1.fc43.x86_64.rpm) · [AlmaLinux/Rocky/RHEL 9](https://github.com/roli8200/tangenta/releases/download/v0.94/tangenta-0.94-1.el9.x86_64.rpm) · [10](https://github.com/roli8200/tangenta/releases/download/v0.94/tangenta-0.94-1.el10.x86_64.rpm) · [Tumbleweed](https://github.com/roli8200/tangenta/releases/download/v0.94/tangenta-0.94-1.suse.tw.x86_64.rpm) · [Leap 16](https://github.com/roli8200/tangenta/releases/download/v0.94/tangenta-0.94-1.suse.lp160.x86_64.rpm) <br> plus [templates](https://github.com/roli8200/tangenta/releases/download/v0.94/tangenta-templates-0.94-1.noarch.rpm) · [fonts](https://github.com/roli8200/tangenta/releases/download/v0.94/tangenta-fonts-0.94-1.noarch.rpm) · [AI models](https://github.com/roli8200/tangenta/releases/download/v0.94/tangenta-models-0.94-1.noarch.rpm) |
+| **Other Linux (Flatpak)** | [Flatpak](https://github.com/roli8200/tangenta/releases/download/v0.94/TANGENTA-0.94-x86_64.flatpak) · [Flatpak with AI models](https://github.com/roli8200/tangenta/releases/download/v0.94/TANGENTA-0.94-x86_64-models.flatpak) |
+| Checksums | [SHA256SUMS-0.94.txt](https://github.com/roli8200/tangenta/releases/download/v0.94/SHA256SUMS-0.94.txt) |
+
 ### Windows 10 / 11
 
-[Download the latest version](https://github.com/roli8200/tangenta/releases/latest). There are three
-packages:
+There are three packages:
 - `TANGENTA-<version>-x64-setup.exe` with a setup wizard; downloads the AI models during installation
 - `TANGENTA-<version>-x64-setup-offline.exe` the same with the AI models built in
 - `TANGENTA-<version>-x64.msi` for network deployment, with the AI models
@@ -226,14 +249,15 @@ The packages are not signed yet. If Windows shows "Windows protected your PC", c
 `TANGENTA-0.94-macos.pkg` installs TANGENTA with templates, fonts and AI models (choose them under
 *Customize*; silent: `sudo installer -pkg TANGENTA-0.94-macos.pkg -target /`). `TANGENTA-0.94-macos.dmg`
 contains only the program: open the disk image and drag TANGENTA into *Applications*. Both run on Macs with
-Apple silicon and with Intel processors.
+Apple silicon and with Intel processors. The style transfer models for artistic strokes are not part of the Mac
+version yet.
 
 The Mac version is not signed by Apple yet. On first start macOS refuses to open it: open
 *System Settings* → *Privacy & Security*, scroll down and click *Open Anyway* next to TANGENTA. Or in the
 terminal: `xattr -dr com.apple.quarantine /Applications/TANGENTA.app`
 
 The Mac version is built automatically on GitHub Actions and has had less hands-on testing than the
-Windows and Linux versions. Feedback is welcome.
+Windows and Linux versions. [Feedback](#feedback-welcome) is very welcome.
 
 ### Debian and Ubuntu
 
