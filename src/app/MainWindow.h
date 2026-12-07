@@ -10,6 +10,7 @@
 #include <QPointer>
 
 #include <functional>
+#include <memory>
 
 class QAction;
 class QComboBox;
@@ -18,7 +19,8 @@ class QLabel;
 class QMdiArea;
 class QMdiSubWindow;
 class QMenu;
-class QProgressBar;
+class QMimeData;
+class QStackedWidget;
 class QScrollBar;
 class QTabBar;
 class QToolBar;
@@ -33,8 +35,16 @@ struct TableRange {
     int row0 = 0, col0 = 0, row1 = 0, col1 = 0;
 };
 
+class BusySpinner;
+class BusyStripe;
 class Canvas;
+class LanguageBar;
+class PageTranslator;
+namespace busy {
+class Scope;
+}
 class DocumentWindow;
+class StartPanel;
 class PagesDocker;
 class Ruler;
 class RulerCorner;
@@ -51,10 +61,21 @@ public:
     ~MainWindow() override;
 
     bool openFile(const QString& path);
+    // Dokument aus Wiki/SharePoint/WebDAV bearbeiten (ROKA 03.12.): Link tangenta:ofe|u|<Adresse> oder Adresse
+    bool openRemote(const QString& link);
+    // Zum Dokument mit dieser Datei (Zwischenspeicher) gehörende Fernverbindung, sonst nullptr
+    class RemoteDocument* remoteFor(const QString& localPath) const { return m_remote.value(localPath); }
     // Filter für Datei/Öffnen: eigene Dokumente, Fremdformate (CDR, PDF, AI, SVG …) und Bilder
     static QString openFilter();
     // Optionen > Allgemein > "Beim Starten von TANGENTA" (nur ohne Datei in der Befehlszeile)
     void applyStartup();
+    // Vor dem ersten Zeigen des Fensters: mit Datei (Doppelklick im Explorer, «Letztes Dokument öffnen») gleich die
+    // Ladeanzeige statt einer leeren Seite, bei «Begrüssungsbildschirm»/«Nichts» der Startbereich ohne Dokument.
+    // Gibt die Datei zurück, die danach mit openFile zu öffnen ist (leer: applyStartup aufrufen).
+    QString prepareStartup(const QString& fileFromCommandLine);
+    // Arbeitsbereich ohne Dokument (Startbereich); jedes neue oder geöffnete Dokument beendet ihn
+    void setDocumentless(bool on);
+    bool isDocumentless() const { return m_documentless; }
     // Hilfe > Nach neuer Version suchen (manual) bzw. beim Start (still, nur bei neuer Version)
     void checkForUpdates(bool manual);
     // Hilfe (F1): Kennung der Stelle, die zum Fenster mit dem Fokus passt (Dialog, Andockfenster, Werkzeug)
@@ -62,10 +83,22 @@ public:
     void showHelp(const QString& topic);
     // Neues Dokument mit Seitengrösse/Seitenzahl (Dialog "Neues Dokument erstellen" je nach Option)
     // multiPageView: Mehrseitenansicht (Dialog "Neues Dokument")
-    void createDocument(const QSizeF& pageSize, int pages, bool multiPageView = false);
+    void createDocument(const QSizeF& pageSize, int pages, bool multiPageView = false, bool bookView = false);
+    // Bitmaps > Bild mit KI erweitern …
+    void expandImageWithAi();
+    // Bitmaps > Künstlerische Striche > Mit KI zeichnen lassen …
+    void drawWithAi();
     // Kontextmenü einer Seite (Register, Seitenname in der Mehrseitenansicht)
     void showPageContextMenu(int index, const QPoint& globalPos);
     Canvas* canvas() const { return m_canvas; }
+    // Name des aktiven Dokuments ohne Endung für Titel, Speichern und Export: Dateiname, bei einem geöffneten
+    // Fremdformat (PDF, SVG …) dessen Name, sonst «Unbenannt»
+    QString documentBaseName() const;
+    // Vorlagen (.vte): neues Dokument aus einer Vorlage (Dateiwahl im Vorlagenordner); Dokument als Vorlage speichern
+    // (eine Kopie: das Dokument selbst behält Namen und Zustand)
+    void newFromTemplate();
+    bool saveAsTemplate(const QString& path = QString());
+    static QString templateFolder();
 
 protected:
     void closeEvent(QCloseEvent* e) override;
@@ -93,7 +126,8 @@ private:
     bool maybeSave();
     bool save();
     bool saveAs();
-    void newDocument();
+    // ask: Dialog «Neues Dokument erstellen» auch dann, wenn er in den Optionen aus ist (Startseite)
+    void newDocument(bool ask = false);
     void open();
     // MDI: jedes offene Dokument hat ein eigenes Fenster im Arbeitsbereich. Die Zeichenfläche
     // (mit Linealen und Seitennavigation) wandert ins aktive Fenster, die übrigen zeigen ein
@@ -122,6 +156,9 @@ private:
     void copyToClipboard(bool cut);
     // format leer = bestes vorhandenes Format (eigenes, Dateien, SVG, Bild, Text)
     bool pasteFromClipboard(const QString& format = QString());
+    // Zellen aus Excel/Calc: in die bearbeitete bzw. markierte Tabelle (nur Werte) oder als neue Tabelle (Dialog);
+    // false = nur eine Zelle und keine Tabelle (dann als Text)
+    bool pasteCells(const QMimeData* mime);
     void pasteSpecial();
     void searchImages();
     void exportFile();
@@ -154,6 +191,11 @@ private:
     void editPatternFill(PatternFill::Kind kind);
     void showFullPreview(bool selectedOnly);
     void createTableMenu();
+    // Menü «Einfügen» beim Schreiben (Text-Menü und Kontextmenü des Textwerkzeugs)
+    void fillTextInsertMenu(QMenu* menu);
+    // Text zum Einfügen bereitmachen: beim Schreiben nichts tun, ausgewählten Text öffnen (Ende), sonst neuer Text (allowNew)
+    bool prepareTextInsertion(bool allowNew);
+    void showTableOfContentsDialog();
     void addBitmapCommands(QMenu* bitmaps);
     // Bitmap-Effekt aus fx::definitions() ins Menü; an Bitmaps destruktiv, sonst Effektstapel
     QAction* addBitmapEffectAction(QMenu* menu, const QString& id);
@@ -180,6 +222,7 @@ private:
     class ExternalMcp* m_externalMcp = nullptr;
     class BitmapEffectsDocker* m_fxDocker = nullptr;
     QDockWidget* m_fxDock = nullptr;
+    QDockWidget* m_adjustDock = nullptr;
     class MediaDocker* m_mediaDocker = nullptr;
     QDockWidget* m_mediaDock = nullptr;
     class PagesDocker* m_pagesDocker = nullptr;
@@ -199,6 +242,13 @@ public:
 private:
     // Optionen > Global > Filter > Verknüpfen (Windows, Benutzer-Registry)
     void registerFileTypes(const QStringList& suffixes);
+    // Windows: Link-Protokoll «tangenta:» für den Benutzer eintragen (Wiki-Knopf «In TANGENTA bearbeiten»)
+    void registerUrlProtocol();
+    void registerThumbnailHandler();
+    QByteArray explorerThumbnail() const;
+    void openFromAddress();
+    void releaseRemote(const QString& localPath);
+    QHash<QString, class RemoteDocument*> m_remote;
     void publishHtml();
     void printDocument();
     void printPreview();
@@ -246,9 +296,58 @@ private:
     QLabel* m_pageLabel = nullptr;
     QLabel* m_positionLabel = nullptr;
     QLabel* m_infoLabel = nullptr;
-    // Fortschritt langer Vorgänge unten rechts (busy::Scope)
+    // Fortschritt langer Vorgänge unten rechts (busy::Scope): farbiges Feld mit Text und Balken, dazu die Sanduhr
+    QWidget* m_busyPanel = nullptr;
+    BusySpinner* m_busySpinner = nullptr;
     QLabel* m_busyLabel = nullptr;
-    QProgressBar* m_busyBar = nullptr;
+    BusyStripe* m_busyBar = nullptr;
+    bool m_busyBlocking = false;
+    bool m_busyBackground = false;
+    bool m_busyBackgroundDue = false; // Hintergrundarbeit erst nach kurzer Zeit zeigen (kein Flackern)
+    QString m_busyBlockingText;
+    QString m_busyBackgroundText;
+    class QTimer* m_busyDelay = nullptr;
+    int m_busyCursor = -1; // gesetzte Qt::CursorShape, -1 = keine
+    void refreshBusy();
+    void setBusyCursor(int shape);
+    // Hält die Sanduhr, bis die Zeichenfläche das neue Dokument einmal gezeichnet hat (Bilder werden erst dann dekodiert)
+    void holdBusyUntilPainted(const QString& what);
+    // Ohne Dokument: Startbereich statt Fenster, Befehle und Leisten, die ein Dokument brauchen, gesperrt
+    QStackedWidget* m_workspace = nullptr;
+    StartPanel* m_startPanel = nullptr;
+    bool m_documentless = false;
+    QList<QPointer<QAction>> m_lockedActions;
+    QList<QPointer<QWidget>> m_lockedWidgets;
+    // Lage der Leisten und Andockfenster vor dem Startbereich (sie sind dort ausgeblendet; beim Beenden gespeichert)
+    QByteArray m_stateBeforeDocumentless;
+    // ohne Dokument: Leisten (ausser Standard) und Andockfenster ausblenden
+    void hideForDocumentless();
+    void lockForDocumentless();
+    // Mehrsprachige Dokumente (ROKA 30.11.): Sprachleiste über dem Lineal (A), kompakte Wahl neben den Seitenreitern
+    // (C), Layout > Sprachen, Übersetzen mit der KI Seite für Seite, Sprachen nebeneinander (D)
+    LanguageBar* m_languageBar = nullptr;
+    class LanguagePicker* m_languageButton = nullptr;
+    QMenu* m_languageMenu = nullptr;
+    PageTranslator* m_translator = nullptr;
+    QList<int> m_translateQueue;
+    QString m_translateLanguage;
+    int m_translateIndex = -1;
+    int m_translateTotal = 0;
+    bool m_translateRefresh = false;
+    bool m_translateWhole = false; // ganze Seite neu (sonst bei veralteten Seiten nur Geändertes)
+    std::optional<std::size_t> m_translateMark; // Übernehmen + Übersetzen = ein Rückgängig-Schritt
+    std::unique_ptr<busy::Scope> m_translateBusy;
+    void syncLanguageUi();
+    // Rechtschreibung in der Sprache der angezeigten Fassung (einsprachig: Sprache aus den Optionen)
+    void syncSpellLanguage();
+    QString m_spellOptionLanguage;
+    void fillLanguageMenu(QMenu* menu);
+    void addLanguage();
+    void removeLanguage(const QString& code);
+    void setCompareLanguage(const QString& code);
+    void startTranslation(const QList<int>& pages);
+    void translateNext();
+    void stopTranslation(const QString& message);
     StyleIndicator* m_styleIndicator = nullptr;
     QComboBox* m_zoomCombo = nullptr;
     QMenu* m_dockerMenu = nullptr;
@@ -259,6 +358,7 @@ private:
     QToolBar* m_propertyBar = nullptr;
     QToolBar* m_toolbox = nullptr;
     class CustomToolbars* m_customBars = nullptr;
+    QAction* m_documentPaletteAction = nullptr;
     class QTimer* m_autosaveTimer = nullptr;
     class QObject* m_tooltipFilter = nullptr;
     QDockWidget* m_firstDocker = nullptr;

@@ -1,0 +1,272 @@
+[
+ {
+  "datei": "Broschueren/Prospekt-Ferienwohnung.vte",
+  "titel_de": "Ferienwohnungs-Prospekt",
+  "titel_en": "Holiday apartment brochure",
+  "kategorie": "Broschueren",
+  "format": "A4 quer, 2 Seiten (aussen/innen), gefalzt auf A5 hoch",
+  "seiten": 2,
+  "schriften": [
+   "Libre Baskerville",
+   "Work Sans"
+  ],
+  "bilder": [
+   {
+    "datei": "fewo-stube.png",
+    "herkunft": "OpenAI gpt-image-2 (über ~/Claude/gen_image.py; gpt-image-1 ist abgelöst), Prompt: Cosy modern alpine holiday apartment living room with light larch wood panelling, a grey linen sofa with wool blankets, a small wood stove, a large panorama window showing a calm turquoise mountain lake and green slopes in summer, soft morning light, interior magazine photography, no people.",
+    "dpi": 260
+   },
+   {
+    "datei": "fewo-kueche.png",
+    "herkunft": "OpenAI gpt-image-2 (über ~/Claude/gen_image.py; gpt-image-1 ist abgelöst), Prompt: Bright Scandinavian-alpine kitchen and dining area in a holiday apartment, oak table with six chairs, ceramic plates, a bowl of apples, white kitchen fronts, a window with a view to green hills, interior photography, no people.",
+    "dpi": 260
+   },
+   {
+    "datei": "fewo-schlafen.png",
+    "herkunft": "OpenAI gpt-image-2 (über ~/Claude/gen_image.py; gpt-image-1 ist abgelöst), Prompt: Calm bedroom in an alpine holiday apartment, double bed with crisp white linen and a mustard throw, wooden headboard, bedside lamp, small window with mountain view, soft evening light, no people.",
+    "dpi": 260
+   },
+   {
+    "datei": "fewo-haus.png",
+    "herkunft": "OpenAI gpt-image-2 (über ~/Claude/gen_image.py; gpt-image-1 ist abgelöst), Prompt: A traditional Swiss chalet-style holiday house with dark weathered wood facade, white window frames, red geraniums on the wooden balcony, green alpine meadow in front, mountains in the background under a clear blue summer sky, no people.",
+    "dpi": 260
+   }
+  ],
+  "quelle": "Vorbild: Gastgeber-Prospekte und Gästemappen für Ferienwohnungen (Lage, Ausstattung, Preise), eigene Gestaltung"
+ },
+ {
+  "datei": "Flyer/Hotel-Zimmerinfo.vte",
+  "titel_de": "Hotel-Zimmerinfo",
+  "titel_en": "Hotel room information sheet",
+  "kategorie": "Flyer",
+  "format": "A4 hoch",
+  "seiten": 1,
+  "schriften": [
+   "Merriweather",
+   "Noto Sans"
+  ],
+  "bilder": [
+   {
+    "datei": "hotel-zimmer.png",
+    "herkunft": "OpenAI gpt-image-2 (über ~/Claude/gen_image.py; gpt-image-1 ist abgelöst), Prompt: Elegant boutique hotel room in a historic Swiss lakeside town house, high ceiling with stucco, a king-size bed with white linen and a deep green velvet headboard, brass reading lamps, herringbone parquet, tall window with sheer curtains and soft daylight, no people.",
+    "dpi": 280
+   },
+   {
+    "datei": "hotel-fruehstueck.png",
+    "herkunft": "OpenAI gpt-image-2 (über ~/Claude/gen_image.py; gpt-image-1 ist abgelöst), Prompt: Overhead close-up of a breakfast table in a boutique hotel: fresh croissants, Swiss braided bread, butter, jam in small glass jars, a cappuccino, orange juice, berries and yoghurt on a linen tablecloth, morning light.",
+    "dpi": 280
+   }
+  ],
+  "quelle": "Vorbild: Gäste-Information A–Z im Hotelzimmer (Frühstück, WLAN, Check-out, Notfall), eigene Gestaltung"
+ },
+ {
+  "datei": "Flyer/Wanderflyer-Seeli-Weg.vte",
+  "titel_de": "Wanderflyer mit Routenskizze",
+  "titel_en": "Hiking flyer with route map",
+  "kategorie": "Flyer",
+  "format": "A5 hoch, Vorder- und Rückseite",
+  "seiten": 2,
+  "schriften": [
+   "Patua One",
+   "Ubuntu"
+  ],
+  "bilder": [
+   {
+    "datei": "wander-see.png",
+    "herkunft": "OpenAI gpt-image-2 (über ~/Claude/gen_image.py; gpt-image-1 ist abgelöst), Prompt: A narrow hiking trail winding through a flowering alpine meadow towards a small dark-blue mountain lake, rocky peaks and a few fluffy clouds behind, wooden fence posts along the path, early summer, bright crisp light, no people, plenty of calm sky at the top.",
+    "dpi": 300
+   }
+  ],
+  "quelle": "Vorbild: Wanderflyer von Tourismusorten (Routenskizze, Höhenprofil, Eckdaten), eigene Gestaltung"
+ },
+ {
+  "datei": "Plakate/Ausstellungsplakat-Museum-Glas.vte",
+  "titel_de": "Museums-Ausstellungsplakat",
+  "titel_en": "Museum exhibition poster",
+  "kategorie": "Plakate",
+  "format": "A3 hoch (297×420 mm)",
+  "seiten": 1,
+  "schriften": [
+   "DINish",
+   "DINish Condensed"
+  ],
+  "bilder": [
+   {
+    "datei": "museum-glas.png",
+    "herkunft": "OpenAI gpt-image-2 (über ~/Claude/gen_image.py; gpt-image-1 ist abgelöst), Prompt: Studio still-life photograph of three hand-blown contemporary glass vessels in amber, cobalt blue and clear glass on a dark background, dramatic side light creating coloured caustic light patterns on the surface below, minimal, museum catalogue quality, no text.",
+    "dpi": 206
+   }
+  ],
+  "quelle": "Vorbild: Ausstellungsplakate im Stil der Schweizer Typografie (Raster, Grotesk), eigene Gestaltung"
+ },
+ {
+  "datei": "Broschueren/Programmheft-Chorkonzert.vte",
+  "titel_de": "Programmheft Chorkonzert (4 Seiten)",
+  "titel_en": "Concert programme booklet (4 pages)",
+  "kategorie": "Broschueren",
+  "format": "A5 hoch, 4 Seiten",
+  "seiten": 4,
+  "schriften": [
+   "Cardo",
+   "Encode Sans"
+  ],
+  "bilder": [
+   {
+    "datei": "konzert-kirche.png",
+    "herkunft": "OpenAI gpt-image-2 (über ~/Claude/gen_image.py; gpt-image-1 ist abgelöst), Prompt: Interior of a small baroque village church prepared for an evening concert, empty wooden pews, music stands and a harpsichord near the altar, warm candlelight and golden evening light from the windows, a pipe organ gallery in the background, no people.",
+    "dpi": 300
+   },
+   {
+    "datei": "konzert-cello.png",
+    "herkunft": "OpenAI gpt-image-2 (über ~/Claude/gen_image.py; gpt-image-1 ist abgelöst), Prompt: Close-up of a cello scroll and strings next to an open sheet music book on a wooden chair in soft warm light, shallow depth of field, no readable notes or text.",
+    "dpi": 270
+   }
+  ],
+  "quelle": "Vorbild: Konzert-Programmhefte (Werkfolge, Mitwirkende, Dank), eigene Gestaltung"
+ },
+ {
+  "datei": "Plakate/Kinoplakat-Nebelsee.vte",
+  "titel_de": "Kino-/Filmplakat",
+  "titel_en": "Film poster",
+  "kategorie": "Plakate",
+  "format": "A3 hoch (297×420 mm)",
+  "seiten": 1,
+  "schriften": [
+   "Six Caps",
+   "Spectral"
+  ],
+  "bilder": [
+   {
+    "datei": "kino-nebel.png",
+    "herkunft": "OpenAI gpt-image-2 (über ~/Claude/gen_image.py; gpt-image-1 ist abgelöst), Prompt: Cinematic film still, moody and atmospheric: a lone wooden rowing boat with a small figure standing in it, seen from far behind, on a misty lake at dawn, faint silhouettes of forested hills, a single warm lantern on the boat, desaturated teal and amber colour grading, lots of empty fog above, no text.",
+    "dpi": 206
+   }
+  ],
+  "quelle": "Vorbild: Kinoplakate mit Billing-Block in schmaler Grotesk, eigene Gestaltung"
+ },
+ {
+  "datei": "Plakate/Festivalplakat-Lineup.vte",
+  "titel_de": "Festival-Lineup-Plakat",
+  "titel_en": "Festival line-up poster",
+  "kategorie": "Plakate",
+  "format": "A3 hoch (297×420 mm)",
+  "seiten": 1,
+  "schriften": [
+   "Passion One",
+   "Titillium Web"
+  ],
+  "bilder": [
+   {
+    "datei": "festival-sonne.png",
+    "herkunft": "OpenAI gpt-image-2 (über ~/Claude/gen_image.py; gpt-image-1 ist abgelöst), Prompt: Bold risograph-style illustration poster artwork with grainy texture: a huge stylised setting sun over layered rolling hills and a lake, simple shapes, palette of hot coral, warm yellow, deep violet and teal, overlapping translucent colour layers, halftone grain, retro summer festival vibe, large empty area at the top, no text, no people.",
+    "dpi": 206
+   }
+  ],
+  "quelle": "Vorbild: Open-Air-Lineup-Plakate (Headliner oben, Stufen nach Grösse, Tagesspalten), eigene Gestaltung"
+ },
+ {
+  "datei": "Plakate/Vortragsabend-Sterne.vte",
+  "titel_de": "Vortragsabend",
+  "titel_en": "Lecture evening poster",
+  "kategorie": "Plakate",
+  "format": "A4 hoch",
+  "seiten": 1,
+  "schriften": [
+   "Noticia Text",
+   "Roboto"
+  ],
+  "bilder": [
+   {
+    "datei": "vortrag-sterne.png",
+    "herkunft": "OpenAI gpt-image-2 (über ~/Claude/gen_image.py; gpt-image-1 ist abgelöst), Prompt: The Milky Way arching over a dark hill silhouette with a lone old farmhouse with one warm lit window and a small telescope on a tripod on the meadow, deep blue night sky full of stars, long exposure astrophotography, no people.",
+    "dpi": 241
+   }
+  ],
+  "quelle": "Vorbild: Veranstaltungsplakate von Volkshochschulen/Kulturvereinen, eigene Gestaltung"
+ },
+ {
+  "datei": "Broschueren/Gemeindebrief-Kirchgemeinde.vte",
+  "titel_de": "Pfarrblatt / Gemeindebrief",
+  "titel_en": "Parish newsletter",
+  "kategorie": "Broschueren",
+  "format": "A4 hoch, 2 Seiten",
+  "seiten": 2,
+  "schriften": [
+   "PT Sans",
+   "PT Serif"
+  ],
+  "bilder": [
+   {
+    "datei": "kirche-dorf.png",
+    "herkunft": "OpenAI gpt-image-2 (über ~/Claude/gen_image.py; gpt-image-1 ist abgelöst), Prompt: A small white village church with a simple pointed bell tower standing between green fields and fruit trees in blossom in spring, gentle hills behind, soft morning light, not a famous church, no people.",
+    "dpi": 300
+   },
+   {
+    "datei": "kirche-kerzen.png",
+    "herkunft": "OpenAI gpt-image-2 (über ~/Claude/gen_image.py; gpt-image-1 ist abgelöst), Prompt: Close-up of several white candles burning on a simple wooden table with a sprig of olive branch, warm calm light, dark soft background, shallow depth of field.",
+    "dpi": 300
+   }
+  ],
+  "quelle": "Vorbild: Gemeindebriefe (Gottesdienstplan, Wort zum Monat, Anlässe, Kontakte; Gemeindebrief-Kritiken), eigene Gestaltung"
+ },
+ {
+  "datei": "Flyer/Flyer-Stadtfuehrung.vte",
+  "titel_de": "Stadtführung-Flyer",
+  "titel_en": "Guided city tour flyer",
+  "kategorie": "Flyer",
+  "format": "DIN lang hoch (99×210 mm), Vorder- und Rückseite",
+  "seiten": 2,
+  "schriften": [
+   "Archivo",
+   "Rokkitt"
+  ],
+  "bilder": [
+   {
+    "datei": "stadt-gasse.png",
+    "herkunft": "OpenAI gpt-image-2 (über ~/Claude/gen_image.py; gpt-image-1 ist abgelöst), Prompt: A narrow medieval old-town lane in a small Swiss town in the morning, cobblestones, pastel painted facades with wooden shutters and oriel windows, flower boxes, a stone fountain with a column in a little square ahead, warm sunlight, no people, no shop signs.",
+    "dpi": 300
+   }
+  ],
+  "quelle": "Vorbild: Flyer für öffentliche Altstadtführungen (Plan mit Stationen, Termine, Preise), eigene Gestaltung"
+ },
+ {
+  "datei": "Einladungen/Einladung-Vernissage.vte",
+  "titel_de": "Vernissage-Einladung",
+  "titel_en": "Art opening invitation",
+  "kategorie": "Einladungen",
+  "format": "148×148 mm (quadratisch), Vorder- und Rückseite",
+  "seiten": 2,
+  "schriften": [
+   "Sansation",
+   "Syne"
+  ],
+  "bilder": [
+   {
+    "datei": "kunst-gemaelde.png",
+    "herkunft": "OpenAI gpt-image-2 (über ~/Claude/gen_image.py; gpt-image-1 ist abgelöst), Prompt: A contemporary abstract painting photographed flat, oil and cold wax on canvas, broad layered brushstrokes and scraped textures in ochre, burnt sienna, off-white and deep ultramarine blue, a horizon-like band, gallery quality, the canvas fills the whole frame, no frame, no text, no signature.",
+    "dpi": 283
+   }
+  ],
+  "quelle": "Vorbild: Galerie-Einladungskarten (Werkabbildung, viel Weissraum), eigene Gestaltung"
+ },
+ {
+  "datei": "Kalender/Kulturkalender-Monat.vte",
+  "titel_de": "Kulturkalender (Monatsübersicht)",
+  "titel_en": "Monthly culture calendar",
+  "kategorie": "Kalender",
+  "format": "A4 hoch",
+  "seiten": 1,
+  "schriften": [
+   "Noto Sans",
+   "Teko"
+  ],
+  "bilder": [
+   {
+    "datei": "kultur-buehne.png",
+    "herkunft": "OpenAI gpt-image-2 (über ~/Claude/gen_image.py; gpt-image-1 ist abgelöst), Prompt: An empty small theatre stage with red velvet curtains half open, a single spotlight cone on the wooden floor, a few rows of empty red seats in the foreground, warm moody light, no people.",
+    "dpi": 300
+   }
+  ],
+  "quelle": "Vorbild: Veranstaltungskalender von Gemeinden/Kulturkommissionen, eigene Gestaltung"
+ }
+]

@@ -159,10 +159,10 @@ If icons, bars, and text are too small or too large, set the size under **View >
 
 | Entry | Effect |
 |---|---|
-| 80% to 200% | enlarges or reduces the entire interface in steps (80, 90, 100, 110, 125, 150, 175, 200%) |
+| 70% to 200% | enlarges or reduces the entire interface in steps (70, 75, 80, 90, 100, 110, 125, 150, 175, 200%) |
 | Fit to Screen Size (currently …%) | icons, bars, and the color palette are the same size on every screen, regardless of the system scaling |
 
-The default is 100% without fitting to the screen size; TANGENTA then follows the system scaling like other programs. The new size takes effect the next time you start the program; TANGENTA offers to restart right away.
+The default is 100% without fitting to the screen size; TANGENTA then follows the system scaling like other programs. If the interface takes up too much room on a 4K screen with high system scaling, choose 90%, 80%, or 75%: the page and drawing area get more space and the text stays sharp. The new size takes effect the next time you start the program; TANGENTA offers to restart right away.
 
 ## Other customizations
 

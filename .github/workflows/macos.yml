@@ -54,6 +54,31 @@ jobs:
         continue-on-error: true
         run: ctest --test-dir build --output-on-failure --timeout 1800
 
+      - name: Schriften und KI-Modelle für das Installationspaket
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python3 -m venv ~/fontenv
+          ~/fontenv/bin/pip install -q fonttools brotli
+          ~/fontenv/bin/python tools/fonts/fetch_fonts.py
+          mkdir -p build/extras/models
+          cp -R build/fonts-cache build/extras/fonts
+          # Modelle mit Download-Adresse aus src/core/Matting.cpp (AdaIN hat keine: Stiltransfer fehlt dann im Paket)
+          python3 - <<'PY'
+          import hashlib, re, urllib.request
+          src = open('src/core/Matting.cpp', encoding='utf-8').read()
+          for body in re.findall(r'Model x;(.*?)return x;', src, re.S):
+              f = re.search(r'x\.file = QStringLiteral\("([^"]+)"\)', body)
+              u = re.search(r'x\.url = QStringLiteral\("([^"]+)"\)', body)
+              h = re.search(r'x\.sha256 = QByteArrayLiteral\("([0-9a-f]{64})"\)', body)
+              if not (f and u and h):
+                  continue
+              path = 'build/extras/models/' + f.group(1)
+              urllib.request.urlretrieve(u.group(1), path)
+              assert hashlib.sha256(open(path, 'rb').read()).hexdigest() == h.group(1), path
+              print('Modell', f.group(1))
+          PY
+
       - name: Paket
         run: |
           chmod +x packaging/macos/package-macos.sh
@@ -76,5 +101,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: TANGENTA-macos
-          path: build/TANGENTA-*-macos.dmg
+          path: |
+            build/TANGENTA-*-macos.dmg
+            build/TANGENTA-*-macos.pkg
           if-no-files-found: error

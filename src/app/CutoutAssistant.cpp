@@ -518,9 +518,10 @@ CutoutAssistant::CutoutAssistant(const QImage& image, QWidget* parent) : QDialog
             }
         }
         m_findStatus->setText(tr("Motiv gefunden; bei Bedarf unten nachbessern."));
-        updateHint(tr("Die KI hat die Kante grün markiert und das Motiv gefüllt. Prüfen Sie die Kanten mit verschiedenen "
+        m_aiHint = tr("Die KI hat die Kante grün markiert und das Motiv gefüllt. Prüfen Sie die Kanten mit verschiedenen "
                       "Hintergründen und hineingezoomt. Wo etwas fehlt oder zu viel stehen blieb: mit dem Marker die Kante "
-                      "nachziehen oder mit dem Radierer korrigieren, dann wieder «Vorschau»."));
+                      "nachziehen oder mit dem Radierer korrigieren, dann wieder «Vorschau».");
+        updateHint();
     });
 
     auto* manualTitle = new QLabel(QStringLiteral("<b>%1</b>").arg(tr("2. Von Hand markieren oder nachbessern")), panel);
@@ -707,14 +708,16 @@ CutoutAssistant::CutoutAssistant(const QImage& image, QWidget* parent) : QDialog
     connect(buttons, &QDialogButtonBox::accepted, this, &QDialog::accept);
     connect(buttons, &QDialogButtonBox::rejected, this, &QDialog::reject);
     // Bedienspalte rollbar, damit der Assistent auch auf 1366 x 768 passt; OK/Abbrechen bleiben darunter stehen
-    panel->setFixedWidth(300);
+    // Mindestens 300 px; breitere Systemschriften (Noto Sans unter Fedora/RHEL 10) und Übersetzungen brauchen mehr
+    const int panelWidth = qMax(300, panel->minimumSizeHint().width());
+    panel->setFixedWidth(panelWidth);
     auto* scroll = new QScrollArea(this);
     scroll->setObjectName(QStringLiteral("cutoutPanelScroll"));
     scroll->setWidget(panel);
     scroll->setWidgetResizable(true);
     scroll->setFrameShape(QFrame::NoFrame);
     scroll->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
-    scroll->setFixedWidth(300 + scroll->verticalScrollBar()->sizeHint().width() + 2);
+    scroll->setFixedWidth(panelWidth + scroll->verticalScrollBar()->sizeHint().width() + 2);
     auto* rightColumn = new QVBoxLayout;
     rightColumn->addWidget(scroll, 1);
     rightColumn->addWidget(buttons);
@@ -751,6 +754,8 @@ bool CutoutAssistant::keepOriginal() const
 
 void CutoutAssistant::setTool(Tool tool)
 {
+    if (tool != m_tool)
+        m_aiHint.clear(); // ab jetzt der Hinweis zum Werkzeug
     m_tool = tool;
     for (QToolButton* b : std::as_const(m_toolButtons))
         b->setChecked(b->property("tool").toInt() == int(tool));
@@ -998,13 +1003,21 @@ void CutoutAssistant::findSubject()
 {
     if (m_finder->busy())
         return;
+    const bool cloud = m_findMethod->currentIndex() == 1;
+    // Fehlt das lokale Modell: erst fragen, dann das Fortschrittsfenster (Video 55: «Nein» meldete einen roten
+    // Fehler, und die Uhr lief während der Rückfrage)
+    if (!m_finder->prepare(cloud ? SubjectFinder::Method::Cloud : SubjectFinder::Method::Local)) {
+        m_findStatus->setText(tr("Ohne Modell kein Freistellen mit KI; von Hand markieren geht weiterhin."));
+        return;
+    }
     m_findButton->setEnabled(false);
     // Deutlich sichtbarer Fortschritt (ROKA 27.11.): erst die KI (Ausgaben, Hochladen, Tokens), dann TANGENTA
     if (m_findProgress)
         m_findProgress->close();
     auto* window = new AiProgressWindow(tr("Mit KI freistellen"), this);
     window->setAttribute(Qt::WA_DeleteOnClose);
-    window->setStageNames({tr("Senden"), tr("KI sucht das Motiv"), tr("Kanten berechnen")});
+    // lokal wird nichts gesendet: der erste Schritt lädt das Modell
+    window->setStageNames({cloud ? tr("Senden") : tr("Modell laden"), tr("KI sucht das Motiv"), tr("Kanten berechnen")});
     window->onCancel = [this] {
         m_finder->cancel();
         if (m_cancel)
@@ -1133,7 +1146,7 @@ void CutoutAssistant::updateHint(const QString& extra)
                   "Band liegen. Der Bildrand schliesst die Linie ab.");
         break;
     case Tool::Eraser:
-        text = tr("Radierer: entfernt Markierung, Füllung und Detailpinsel.");
+        text = tr("Radierer: entfernt gezeichneten Rand und Füllung. Danach wieder «Vorschau».");
         break;
     case Tool::Fill:
         text = tr("Klicken Sie innerhalb der Markierung, um das Objekt zu füllen. Danach auf «Vorschau».");
@@ -1151,6 +1164,9 @@ void CutoutAssistant::updateHint(const QString& extra)
     if (!m_composite.isNull())
         text += QStringLiteral("\n\n") + tr("Prüfen Sie die Kanten mit verschiedenen Hintergründen. Mit «Kante verschieben» "
                                             "lassen sich Säume entfernen.");
+    // Hinweis nach «Mit KI freistellen» bleibt stehen, auch wenn die Kanten fertig sind (Video 43)
+    if (!m_aiHint.isEmpty() && !m_editedSinceSubject)
+        text = m_aiHint;
     if (!extra.isEmpty())
         text = extra;
     m_hint->setText(text);
@@ -1253,12 +1269,12 @@ void CutoutAssistant::startSolve()
                 self->m_findProgress = nullptr;
             }
             if (!alpha.isNull()) {
-                const bool first = self->m_composite.isNull();
                 self->m_alpha = alpha;
                 self->m_alphaTrimap = tri;
                 self->m_composite = composite;
-                if (first)
-                    self->m_view->rebuildOverlay();
+                // immer neu: in der Vorschau ohne Füllungsfarbe (Video 55: nach «Mit KI freistellen» blieb das Motiv
+                // eingefärbt, bis «Markierung anzeigen» umgeschaltet wurde)
+                self->m_view->rebuildOverlay();
             }
             self->updateButtons();
             self->updateHint();
@@ -1287,7 +1303,10 @@ void CutoutAssistant::startCompose()
             if (!self || self->m_generation != generation)
                 return;
             self->m_busy = false;
+            const bool first = self->m_composite.isNull();
             self->m_composite = composite;
+            if (first)
+                self->m_view->rebuildOverlay();
             self->updateButtons();
             self->m_view->update();
             emit self->previewReady();

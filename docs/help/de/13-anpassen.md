@@ -159,10 +159,10 @@ Sind Symbole, Leisten und Schrift zu klein oder zu gross, stellen Sie die Gröss
 
 | Eintrag | Wirkung |
 |---|---|
-| 80 % bis 200 % | vergrössert oder verkleinert die ganze Oberfläche in Stufen (80, 90, 100, 110, 125, 150, 175, 200 %) |
+| 70 % bis 200 % | vergrössert oder verkleinert die ganze Oberfläche in Stufen (70, 75, 80, 90, 100, 110, 125, 150, 175, 200 %) |
 | An Bildschirmgrösse anpassen (jetzt … %) | Symbole, Leisten und Farbpalette sind auf jedem Bildschirm gleich gross, unabhängig von der Skalierung des Systems |
 
-Vorgabe ist 100 % ohne Anpassung an die Bildschirmgrösse; TANGENTA folgt dann der Skalierung des Systems wie andere Programme. Die neue Grösse gilt ab dem nächsten Start; TANGENTA bietet an, gleich neu zu starten.
+Vorgabe ist 100 % ohne Anpassung an die Bildschirmgrösse; TANGENTA folgt dann der Skalierung des Systems wie andere Programme. Nimmt die Oberfläche auf einem 4K-Bildschirm mit hoher Systemskalierung zu viel Platz weg, wählen Sie 90 %, 80 % oder 75 %: Seite und Zeichenfläche bekommen mehr Raum, die Schrift bleibt scharf. Die neue Grösse gilt ab dem nächsten Start; TANGENTA bietet an, gleich neu zu starten.
 
 ## Weitere Anpassungen
 

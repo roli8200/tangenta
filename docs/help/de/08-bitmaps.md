@@ -119,9 +119,36 @@ Jeder Effekt mit Einstellungen öffnet einen Vorschaudialog mit Reglern. **Zurü
 - **Seite aufrollen**: **Ecke** wählen, **Richtung** senkrecht oder waagrecht, **Papier** undurchsichtig oder durchsichtig, **Rollenfarbe**, **Hintergrundfarbe** (oder durchsichtig), Breite und Höhe der Rolle.
 - **Rahmen** (Kreativ): Wählen Sie unter **Rahmenvorlage** eine Randform (zum Beispiel ausgefranstes Papier, Pinselstrich, weiche Kante, Stempel). **Modus** **Maske (Rand durchsichtig)** macht den Rand transparent, **Farbrand** malt ihn in der **Rahmenfarbe**. Dazu kommen Randbreite, Deckkraft, Weichheit, Skalierung, Drehung und Variation. Auf einem SuperClip-Rahmen wird der Inhalt an der gerechneten Kante beschnitten.
 
+### Zeichnen und Malen wie von Hand
+
+**Skizzenblock**, **Kohle**, **Wasserfarben** und **Impressionismus** gehen vor wie ein Künstler: Sie fassen das Bild zuerst zusammen (Laub, Netze und Kleinkram werden ruhige Flächen), ziehen dann die Umrisse und legen zuletzt Ton, Schraffur oder Farbe an. Ist ein Regler bei allen gleich benannt, wirkt er auch gleich:
+
+- **Details (sparsam – viel)**: links eine schnelle Skizze mit den grossen Formen, rechts jede Einzelheit.
+- **Lockerheit**: links saubere, durchgezogene Linien, rechts lockere Skizzenstriche mit Suchlinien.
+- **Lichter freilassen / herausradieren / aussparen**: wie viel Helles weisses Papier bleibt.
+- **Offener Rand**: die Zeichnung läuft zum Bildrand hin unregelmässig ins Papier aus.
+
+Beim **Skizzenblock** steuern Sie zusätzlich Schraffur, Schraffurabstand, Richtung (der Form folgend oder immer im **Handwinkel**), Kreuzschraffur in den Schatten, die **Bleistifthärte** von H (hell und fein) bis 6B (weich und dunkel) und die Papierstruktur. Bei **Kohle** kommen **Kohle auf Flächen** und **Verwischen** dazu, bei **Wasserfarben** eine **Bleistift-Vorzeichnung**, die durch die Lasuren scheint, und die **Farbkraft**.
+
+**Impressionismus** hat oben die Auswahl **Stil**: Monet (nach «Impression, soleil levant»: TANGENTA sieht zuerst hin – was nah und wesentlich ist, wird ausgeführt, die Ferne nur im Dunst angedeutet –, legt einen dünnen Grund mit wenigen bewussten Zeichen an und malt das Ganze dann per Stiltransfer mit der Malstruktur von Monets Bild; **Malstruktur des Vorbilds** regelt, wie stark, **Farben (Foto – Vorbild)** ob die Farben des Fotos bleiben oder Monets Farbklang übernommen wird), Renoir (weich und warm), Pissarro (dichte, gekreuzte Striche), Sisley (licht und kühl), Van Gogh (lange, geschwungene Pinselzüge mit Konturen), Seurat (Punkte reiner Farbe) und Cézanne (schräge Farbflächen mit blauen Konturen). **Strichlänge** und **Farbige Schatten** gehen vom gewählten Stil aus (Mitte = wie der Maler), **Leinwand sichtbar** und **Konturen** kommen dazu.
+
+**Zeichenmodelle:** Skizzenblock, Kohle und die Vorzeichnung der Wasserfarben zeichnen die Umrisse mit den Modellen «Informative Drawings» (MIT-Lizenz) wie von Hand. Fehlen sie, zeigt der Dialog oben **Zeichenmodelle herunterladen** (rund 34 MB, einmalig, mit Prüfsumme). Ohne Modelle rechnet TANGENTA die Linien selbst; alle Regler wirken trotzdem. Die Effekte rechnen im Hintergrund: Der Mauszeiger zeigt die Sanduhr, unter der Vorschau läuft ein Fortschrittsbalken.
+
 [Video: Bitmap-Effekte im Überblick: 8 Effekte an einem Foto](https://www.youtube.com/watch?v=zhL5F3JGeNI)
 
 [Video: Foto mit ausgefranstem Rahmen und roter Einfärbung – Rahmen-Effekt und Multiplizieren](https://www.youtube.com/watch?v=ErBpKuSLqDo)
+
+### Mit KI zeichnen lassen {#dlg-ai-art}
+
+**Bitmaps > Künstlerische Striche > Mit KI zeichnen lassen …** ist die Zweitmeinung zu den gerechneten Strichen: Ein Bildmodell (OpenAI oder Google Gemini, Zugang wie bei [Bild mit KI optimieren](#dlg-ai-image)) zeichnet das Bild neu.
+
+- **Stil**: **Bleistiftskizze**, **Kohlezeichnung**, **Tuschezeichnung**, **Wasserfarben** oder **Impressionismus** mit **Im Stil von** Monet, Renoir, Pissarro, Sisley, van Gogh, Seurat oder Cézanne.
+- **Einstellungen**: Regler wie bei den gerechneten Strichen, je nach Stil, z.B. **Details**, **Umrisse**/**Kante**, **Lockerheit**, **Schraffur**, **Härte**, **Verwischen**, **Wasser**, **Farbkraft**, **Strichgrösse**, **Strichlänge** und **Lichter**. Die Bildmodelle kennen keine eigenen Stilregler; TANGENTA schreibt die Stellung als Anweisung in den Auftrag. In der Mitte (Vorgabe) steht nichts Zusätzliches, nach aussen hin immer deutlicher. Die Wirkung ist darum weniger genau als bei den gerechneten Effekten. **Nähe zum Foto** gilt für alle Stile: wenig = freie Deutung des Motivs, viel = Formen und Einzelheiten wie im Foto (bei gpt-image-1 zusätzlich die Einstellung «input_fidelity»). Die Regler werden je Stil gemerkt.
+- **Wunsch**: zusätzlich, z.B. «Hintergrund nur angedeutet».
+- **Zeichnen** schickt das Bild an die KI; jede weitere Anfrage gibt eine neue **Variante**, links steht zum Vergleich das Original.
+- **Übernehmen** ersetzt die Pixel des Bildes (rückgängig machbar). Freigestellte Bilder bleiben freigestellt.
+
+Die KI hält sich an Bildaufbau und Proportionen, erfindet aber Einzelheiten neu. Die gerechneten Effekte arbeiten dagegen ohne Internet, genau auf dem Original und als Live-Effekt.
 
 ## SuperTrace und Blitzvektorisierung {#dlg-trace}
 
@@ -150,8 +177,15 @@ Oben wählen Sie die **Vorschau**: **Vorher und Nachher**, **Grosse Vorschau** o
 | **Benachbarte gleichfarbige Objekte verbinden** | weniger, grössere Kurven |
 | **Überstand des Objekts entfernen** | Jede Farbfläche liegt nur in ihrem eigenen Bereich statt übereinander gestapelt. |
 | **Objekte farblich gruppieren** | Kurven gleicher Farbe kommen in eine Gruppe. |
+| **Verläufe erkennen** | Farbverläufe werden zu echten Verlaufsfüllungen statt zu vielen Farbstufen. Bei Logos mit Hintergrund zuerst **Hintergrund entfernen** einschalten. Bei **Konturlinien** entstehen so keine Linien an den Farbstufen eines Verlaufs. |
 
-Als **Vektorisierungstyp** gibt es derzeit nur **Umriss**.
+Oben rechts wählen Sie den **Vektorisierungstyp**:
+
+- **Umriss (Flächen)**: farbige Flächen, wie oben beschrieben.
+- **Mittellinie (Striche)**: Dunkle Linien werden zu Strichen in ihrer Mitte, mit einstellbarer Konturbreite. Geeignet für Strichzeichnungen, Pläne und Handschrift.
+- **Konturlinien (nur Umrisse)**: nur die Umrisse der Flächen als Linien, zum Beispiel für Schneideplotter oder Laser.
+
+Während TANGENTA nach einer Änderung neu rechnet, steht in der Vorschau **Wird neu berechnet …**; danach zeigt sie den aktuellen Stand.
 
 ### Register Farben
 
@@ -246,6 +280,28 @@ Jeder weitere Klick auf **Weitere Variante** schickt eine neue Anfrage und legt 
 
 Abgerechnet wird beim Anbieter nach Verbrauch, nicht von TANGENTA. Für die Bildbearbeitung schickt TANGENTA das Bild mit höchstens 1536 Pixeln, für Reglervorschläge eine verkleinerte Kopie.
 
+## Bild mit KI erweitern {#dlg-ai-expand}
+
+**Bitmaps > Bild mit KI erweitern …** malt einen fehlenden Rand an ein Foto, passend zum Bild: mehr Himmel, mehr Wiese, die Fortsetzung einer Wand. Das braucht man im Layout oft: Ein Hochformat-Foto soll in einen Querformat-Rahmen, oder für den Druck fehlen ein paar Millimeter Anschnitt am Seitenrand.
+
+Das Original bleibt Pixel für Pixel erhalten. Nur an den erweiterten Kanten geht es in einem schmalen Band weich in den neuen Rand über. Das Bild wird um den neuen Rand grösser und bleibt dabei an seinem Platz.
+
+| Einstellung | Bedeutung |
+|---|---|
+| **Erweitern** | **Rahmen füllen**: bis an den Rahmen, wenn das Bild in einem SuperClip-Rahmen steckt oder sein Rahmen mit dem Formwerkzeug grösser gezogen wurde. **Bis zum Seitenrand mit Anschnitt**: an den Seiten, die nahe am Seitenrand liegen, bis über den Rand hinaus. **Seitenverhältnis**: gleichmässig auf beiden Seiten, z.B. auf 16:9 oder das A-Format. **Frei**: eigene Werte je Seite. |
+| **Anschnitt** | wie weit das Bild über den Seitenrand reicht (Druckereien verlangen meist 2 oder 3 mm) |
+| **Neuer Rand** | Links, Oben, Rechts, Unten in mm, wie sie im Dokument erscheinen. Wer hier einen Wert ändert, wechselt auf **Frei**. Darunter stehen die neue Grösse in mm und Pixeln und der Anteil des neuen Rands an der Fläche. |
+| **Im neuen Rand** | leer = das Bild passend fortsetzen; sonst ein Wunsch, z.B. «mehr Himmel mit Wolken» |
+| **KI-Zugang**, **Bildmodell** | Zugang zu OpenAI oder Google Gemini mit API-Schlüssel, wie bei [Bild mit KI optimieren](#dlg-ai-image) |
+
+**Erweitern** schickt das Bild an die KI; das Fortschrittsfenster zeigt, was geschieht. Jede weitere Anfrage (**Weitere Variante**) gibt eine neue Variante, mit den Pfeilen blättern Sie durch. **Übernehmen** setzt die gezeigte Variante ein; **Bearbeiten > Rückgängig** stellt das ursprüngliche Bild wieder her.
+
+Gut zu wissen:
+
+- Die KI rechnet mit höchstens rund 1500 Pixeln. Bei grossen Fotos ist der neue Rand darum weniger scharf als das Original; für ein paar Millimeter Anschnitt fällt das nicht auf.
+- Je grösser der neue Rand im Verhältnis zum Bild, desto mehr muss die KI erfinden. Ist er grösser als das Bild selbst, warnt der Dialog.
+- Für Anschnitt ohne KI gibt es beim Ausschiessen **Fehlenden Anschnitt ergänzen (Seitenrand spiegeln)**, siehe [Für den Druck vorbereiten](12-dateien.md#print-ready).
+
 ## Freistellungs-Assistent {#dlg-cutout-assistant}
 
 **Bitmaps > Freistellungs-Assistent …** entfernt den Hintergrund eines Fotos. Versuchen Sie es zuerst mit KI: **Mit KI freistellen** sucht das Motiv und markiert es. Klappt das nicht ganz, bessern Sie von Hand nach oder markieren ganz von Hand: Sie malen ein Band über die Kante, füllen das Innere, und TANGENTA berechnet für jedes Pixel im Band die Deckkraft. Feine Haare bleiben erhalten, Farbsäume des alten Hintergrunds lassen sich entfernen.
@@ -267,21 +323,19 @@ Beim ersten lokalen Freistellen fragt TANGENTA, ob es das Modell **BiRefNet** (r
 
 ### Vorgehen von Hand
 
-1. **Marker**: Ziehen Sie eine geschlossene Linie über die Kante des Objekts, halb auf dem Objekt, halb auf dem Hintergrund. Bei Haaren und Fell malen Sie breiter, sodass alle feinen Strähnen im grünen Band liegen. Der Bildrand schliesst die Linie ab.
-2. **Füllen**: Klicken Sie innerhalb der Markierung (nicht auf das Band), um das Objekt zu füllen. Ist danach fast das ganze Bild gefüllt, hat die Markierung eine Lücke: Machen Sie den Schritt rückgängig, schliessen Sie die Lücke mit dem Marker und füllen Sie erneut.
+1. **Rand zeichnen**: Ziehen Sie ein Band über die Kante des Objekts, halb auf dem Objekt, halb auf dem Hintergrund. Bei Haaren und Fell malen Sie breiter, sodass alle feinen Strähnen im grünen Band liegen. Der Bildrand schliesst das Band ab.
+2. **Füller**: Klicken Sie innerhalb des Rands (nicht auf das Band), um das Objekt zu füllen. Ist danach fast das ganze Bild gefüllt, hat der Rand eine Lücke: Machen Sie den Schritt rückgängig, schliessen Sie die Lücke mit **Rand zeichnen** und füllen Sie erneut.
 3. Klicken Sie **Vorschau**. TANGENTA berechnet die Kanten; ein Fortschrittsbalken zeigt den Stand. Ist die Vorschau einmal berechnet, wird nach jeder Änderung automatisch nachgerechnet.
-4. Prüfen Sie das Ergebnis auf verschiedenen Hintergründen und bessern Sie mit den Detailpinseln nach.
+4. Prüfen Sie das Ergebnis auf verschiedenen Hintergründen. Fehlt etwas oder ist Hintergrund stehen geblieben, korrigieren Sie den Rand dort mit **Rand zeichnen** und dem **Radierer** und füllen Sie mit dem **Füller** neu.
 5. Wählen Sie das **Ergebnis** und klicken Sie **OK**.
 
 ### Werkzeuge
 
 | Werkzeug | Wirkung |
 |---|---|
-| **Marker** | malt das grüne Band über die Kante |
-| **Radierer** | entfernt Markierung, Füllung und Detailpinsel |
-| **Füllen** | füllt das Innere der Markierung |
-| **Detail behalten** | Malen Sie über Teile des Objekts, die in der Vorschau fehlen. |
-| **Detail entfernen** | Malen Sie über Reste des Hintergrunds, die in der Vorschau stehen geblieben sind. |
+| **Rand zeichnen** | malt das grüne Band über die Kante |
+| **Radierer** | entfernt gezeichneten Rand und Füllung wieder |
+| **Füller** | füllt das Innere des Rands |
 | **Hand** | verschiebt das Bild; ebenso mit gedrückter `Leertaste` oder mittlerer Maustaste |
 
 Unter **Hilfsmitteloptionen** stellen Sie die **Spitzengrösse** in Pixeln ein; die Tasten `[` und `]` verkleinern und vergrössern sie. Das Mausrad zoomt; die Knöpfe über dem Bild vergrössern, verkleinern, zeigen das Bild in **Originalgrösse (1:1)** oder als **Ganzes Bild**. Der Bereich **Hinweise** erklärt jeweils das gewählte Werkzeug.

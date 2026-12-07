@@ -213,9 +213,12 @@ QString iccProfile(const QString& name)
 #ifndef Q_OS_WIN
     QStringList dirs{QStringLiteral("/usr/share/color/icc/ghostscript"), QStringLiteral("/usr/local/share/color/icc/ghostscript")};
     for (const QString& root : {QStringLiteral("/usr/share/ghostscript"), QStringLiteral("/usr/local/share/ghostscript"),
-                                QStringLiteral("/opt/homebrew/share/ghostscript"), QStringLiteral("/opt/local/share/ghostscript")})
+                                QStringLiteral("/opt/homebrew/share/ghostscript"), QStringLiteral("/opt/local/share/ghostscript")}) {
+        // Fedora/RHEL: unversioniert unter <root>/iccprofiles; Debian, openSUSE, Homebrew: <root>/<version>/iccprofiles
+        dirs << root + QStringLiteral("/iccprofiles");
         for (const QString& version : QDir(root).entryList(QDir::Dirs | QDir::NoDotAndDotDot, QDir::Name | QDir::Reversed))
             dirs << root + QLatin1Char('/') + version + QStringLiteral("/iccprofiles");
+    }
     for (const QString& dir : std::as_const(dirs))
         if (QFileInfo::exists(dir + QLatin1Char('/') + name))
             return QFileInfo(dir + QLatin1Char('/') + name).canonicalFilePath();
@@ -431,6 +434,19 @@ bool exportPdf(const Canvas& canvas, const QString& path, const PdfSettings& s, 
         p.end();
         c.setTextAsGlyphs(false);
         c.setComplexFillsAsBitmaps(false);
+    }
+    // Genaues Blattformat (QPdfWriter rundet auf ganze Punkte) und, auch ohne Ghostscript, Endformat- und Anschnittrahmen
+    {
+        QList<output::PdfPageBoxes> boxes;
+        for (const OutPage& op : pages) {
+            output::PdfPageBoxes b;
+            b.media = op.trim.size() + QSizeF(2 * margin, 2 * margin);
+            b.trim = QRectF(QPointF(margin, margin), op.trim.size());
+            b.bleed = b.trim.adjusted(-bleed, -bleed, bleed, bleed);
+            b.exactMedia = true;
+            boxes << b;
+        }
+        output::addPdfPageBoxes(stage1, boxes);
     }
     if (!gs)
         return true;

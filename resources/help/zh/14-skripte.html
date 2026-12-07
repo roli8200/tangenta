@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>JavaScript 脚本</title><style>
+body { font-size: 10pt; color: #1d1d1d; }
+h1 { font-size: 18pt; color: #1f2d3a; margin-top: 4px; margin-bottom: 10px; }
+h2 { font-size: 13pt; color: #1f2d3a; margin-top: 18px; margin-bottom: 6px; }
+h3 { font-size: 11pt; color: #1f2d3a; margin-top: 12px; margin-bottom: 4px; }
+p, li { line-height: 135%; }
+code { font-family: Consolas, 'DejaVu Sans Mono', monospace; background-color: #f2f3f5; }
+pre { font-family: Consolas, 'DejaVu Sans Mono', monospace; background-color: #f2f3f5; padding: 6px; }
+table { border-collapse: collapse; margin-top: 4px; margin-bottom: 8px; }
+th { background-color: #e4ecf6; text-align: left; padding: 3px 8px; }
+td { padding: 3px 8px; }
+blockquote { background-color: #fff6e5; margin: 6px 0px; padding: 4px 10px; }
+a { color: #1f5fae; }
+</style></head>
+<body>
+<h1 id="javascript"><a name="javascript"></a>JavaScript 脚本</h1>
+<p>使用 JavaScript 脚本，您可以自动完成重复性任务：在网格中创建形状、一次更改多个对象、计算数值。本章介绍脚本泊坞窗、脚本文件夹和脚本接口。</p>
+<h2 id="docker-script"><a name="docker-script"></a>脚本泊坞窗</h2>
+<p>通过 <strong>工具 &gt; 脚本 &gt; 脚本编辑器</strong> 或 <strong>窗口 &gt; 泊坞窗 &gt; 脚本</strong> 打开该泊坞窗。</p>
+<table>
+<thead>
+<tr>
+<th>区域</th>
+<th>功能</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>顶部的下拉列表</td>
+<td><strong>（新脚本）</strong> 或脚本文件夹中的某个脚本；选择后会将其加载到编辑器中</td>
+</tr>
+<tr>
+<td><strong>运行</strong> 按钮</td>
+<td>运行编辑器中的脚本；在编辑器中按 <code>Ctrl+Enter</code> 也可以</td>
+</tr>
+<tr>
+<td><strong>保存到脚本文件夹</strong> 按钮</td>
+<td>询问名称并将其保存为 <code>.js</code> 文件</td>
+</tr>
+<tr>
+<td><strong>打开脚本文件夹</strong> 按钮</td>
+<td>在文件管理器中打开该文件夹</td>
+</tr>
+<tr>
+<td>编辑器</td>
+<td>源代码；第一次打开时包含一个示例脚本</td>
+</tr>
+<tr>
+<td>输出</td>
+<td>脚本用 <code>console.log</code> 输出的所有内容；错误消息以红色显示</td>
+</tr>
+</tbody>
+</table>
+<h3 id="_1"><a name="_1"></a>编写和运行脚本</h3>
+<ol>
+<li>选择 <strong>（新脚本）</strong> 或已保存的脚本。</li>
+<li>在编辑器中编写或更改代码。</li>
+<li>按 <code>Ctrl+Enter</code> 或单击 <strong>运行</strong>。</li>
+<li>如果对结果不满意，<code>Ctrl+Z</code> 可撤销整个运行。</li>
+</ol>
+<p>值得了解：</p>
+<ul>
+<li>一次运行是 <strong>一个</strong> 撤销步骤。</li>
+<li>如果发生错误，文档保持不变；错误消息显示在输出中。</li>
+<li>如果脚本运行时间超过时间限制（默认 30 秒），它将被中止。</li>
+<li>脚本无法访问文件、网络或其他程序。</li>
+</ul>
+<h2 id="_2"><a name="_2"></a>脚本文件夹和脚本菜单</h2>
+<p>保存的脚本以 <code>.js</code> 文件的形式存储在脚本文件夹中。<strong>工具 &gt; 脚本</strong> 菜单包含：</p>
+<ul>
+<li><strong>脚本编辑器</strong>：打开泊坞窗。</li>
+<li><strong>运行脚本…</strong>：让您选择任意 <code>.js</code> 文件并运行它。</li>
+<li>脚本文件夹中的所有脚本，可直接运行</li>
+<li><strong>打开脚本文件夹</strong></li>
+</ul>
+<p>如果从菜单运行的脚本失败，泊坞窗会打开并显示错误消息。</p>
+<p>在 <strong>工具 &gt; 选项 &gt; 工作区 &gt; 脚本</strong> 下，您可以设置：</p>
+<table>
+<thead>
+<tr>
+<th>设置</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>脚本文件夹：</strong></td>
+<td>存放脚本的文件夹；留空 = 程序数据文件夹中的 <code>Skripte</code> 文件夹（在 Windows 上为 <code>%APPDATA%\Tangenta\Tangenta\Skripte</code>）</td>
+</tr>
+<tr>
+<td><strong>脚本超时中止：</strong></td>
+<td>以秒为单位的时间限制（1–3600）</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>提示：</strong> 将经常使用的脚本存储在脚本文件夹中。这样它们会直接出现在 <strong>工具 &gt; 脚本</strong> 菜单中。</p>
+</blockquote>
+<h2 id="_3"><a name="_3"></a>接口基础</h2>
+<p>脚本使用 JavaScript（ECMAScript 7），并通过 <code>tg</code> 对象操作文档。</p>
+<ul>
+<li>尺寸以 <strong>毫米</strong> 为单位，使用页面坐标：(0,0) 位于左上角，y 向下增大。</li>
+<li>颜色写作 <code>"#rrggbb"</code>、<code>"#rrggbbaa"</code> 或名称，例如 <code>"orange"</code> 或 <code>"royalblue"</code>；<code>null</code> 表示无颜色。</li>
+<li>新对象使用默认的填充和轮廓。运行后，最后创建的对象会被选中（或者是 <code>tg.select</code> 设置的对象）。</li>
+</ul>
+<h2 id="tg"><a name="tg"></a>tg 对象</h2>
+<table>
+<thead>
+<tr>
+<th>属性 / 函数</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>tg.pageCount</code></td>
+<td>页数</td>
+</tr>
+<tr>
+<td><code>tg.currentPage</code></td>
+<td>当前页面（从 1 开始），可以设置</td>
+</tr>
+<tr>
+<td><code>tg.pageWidth</code>, <code>tg.pageHeight</code></td>
+<td>当前页面的大小，单位为 mm</td>
+</tr>
+<tr>
+<td><code>tg.version</code></td>
+<td>脚本接口的版本</td>
+</tr>
+<tr>
+<td><code>tg.rectangle(x, y, w, h, radius?)</code></td>
+<td>矩形，可选圆角</td>
+</tr>
+<tr>
+<td><code>tg.ellipse(x, y, w, h)</code></td>
+<td>椭圆</td>
+</tr>
+<tr>
+<td><code>tg.polygon(x, y, w, h, corners?, star?)</code></td>
+<td>多边形或星形（默认 5 个角）</td>
+</tr>
+<tr>
+<td><code>tg.line(x1, y1, x2, y2)</code></td>
+<td>直线</td>
+</tr>
+<tr>
+<td><code>tg.polyline([[x, y], …], closed?)</code></td>
+<td>折线</td>
+</tr>
+<tr>
+<td><code>tg.text(x, y, text, pt?, font?)</code></td>
+<td>美术字（默认 24 pt）</td>
+</tr>
+<tr>
+<td><code>tg.selection()</code></td>
+<td>所选对象</td>
+</tr>
+<tr>
+<td><code>tg.select(obj)</code> 或 <code>tg.select([obj, …])</code></td>
+<td>设置所选内容</td>
+</tr>
+<tr>
+<td><code>tg.objects()</code></td>
+<td>当前页面上的所有对象</td>
+</tr>
+<tr>
+<td><code>tg.find(id)</code></td>
+<td>按编号查找对象</td>
+</tr>
+<tr>
+<td><code>console.log(…)</code>, <code>tg.print(…)</code></td>
+<td>在泊坞窗中输出</td>
+</tr>
+</tbody>
+</table>
+<h2 id="_4"><a name="_4"></a>对象</h2>
+<p><code>tg</code> 的函数返回具有以下属性和函数的对象：</p>
+<table>
+<thead>
+<tr>
+<th>属性 / 函数</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code>, <code>type</code></td>
+<td>编号和类型（<code>rectangle</code>、<code>ellipse</code>、<code>polygon</code>、<code>curve</code>、<code>text</code>、<code>table</code>、<code>image</code> …）</td>
+</tr>
+<tr>
+<td><code>x</code>, <code>y</code>, <code>width</code>, <code>height</code></td>
+<td>边界矩形；设置这些值会移动或缩放对象</td>
+</tr>
+<tr>
+<td><code>fill</code>, <code>stroke</code>, <code>strokeWidth</code></td>
+<td>填充色、轮廓色、轮廓宽度（mm）</td>
+</tr>
+<tr>
+<td><code>text</code></td>
+<td>文本对象的内容</td>
+</tr>
+<tr>
+<td><code>name</code></td>
+<td>对象管理器中的名称</td>
+</tr>
+<tr>
+<td><code>move(dx, dy)</code>, <code>moveTo(x, y)</code></td>
+<td>移动，相对移动或移动到某个位置</td>
+</tr>
+<tr>
+<td><code>rotate(degrees, cx?, cy?)</code></td>
+<td>逆时针旋转；不指定中心时绕中心旋转</td>
+</tr>
+<tr>
+<td><code>scale(sx, sy?)</code></td>
+<td>围绕中心缩放</td>
+</tr>
+<tr>
+<td><code>duplicate(dx?, dy?)</code></td>
+<td>复制；返回新对象</td>
+</tr>
+<tr>
+<td><code>remove()</code></td>
+<td>删除</td>
+</tr>
+<tr>
+<td><code>properties()</code>, <code>get(name)</code>, <code>set(name, value)</code></td>
+<td>读取和设置属性栏中的值，例如多边形的 <code>points</code>、表格的 <code>rows</code>/<code>columns</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="_5"><a name="_5"></a>示例</h2>
+<p>圆形网格，按列着色：</p>
+<pre><code class="language-js">const colors = [&quot;crimson&quot;, &quot;orange&quot;, &quot;gold&quot;, &quot;seagreen&quot;, &quot;royalblue&quot;];
+for (let r = 0; r &lt; 4; r++)
+    for (let c = 0; c &lt; colors.length; c++) {
+        const k = tg.ellipse(20 + c * 30, 20 + r * 30, 24, 24);
+        k.fill = colors[c];
+        k.stroke = null;
+    }
+</code></pre>
+<p>将所有所选对象向右移动 5 mm，并为它们设置红色轮廓：</p>
+<pre><code class="language-js">for (const o of tg.selection()) {
+    o.move(5, 0);
+    o.stroke = &quot;red&quot;;
+}
+</code></pre>
+<p>输出页面信息：</p>
+<pre><code class="language-js">console.log(tg.currentPage, &quot;/&quot;, tg.pageCount, &quot;–&quot;, tg.pageWidth, &quot;x&quot;, tg.pageHeight, &quot;mm&quot;);
+</code></pre>
+<blockquote>
+<p><strong>提示：</strong> <a href="09-ki.html#docker-ai">AI 助手</a>会使用类似的脚本自行绘制简单的形状。</p>
+</blockquote>
+</body></html>

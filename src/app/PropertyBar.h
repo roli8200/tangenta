@@ -39,6 +39,8 @@ signals:
     void alignDialogRequested();
     // Befehlsknopf eines Objekttyps (PropertyDescriptor::Kind::Action), z.B. "qrEdit"
     void objectActionRequested(const QString& id);
+    // Ungültiger Wert in einem Textfeld eines Objekts (z.B. falsche Prüfziffer im Strichcode); leer = wieder gültig
+    void problemReported(const QString& problem);
 
 private:
     void rebuild();
@@ -73,6 +75,7 @@ private:
     void buildBlurSlider();
     // Formen-Knöpfe bei mehreren ausgewählten Objekten
     void buildShapingSection();
+    void buildShapingMargin();
     // Schieberegler mit Zahlenfeld für einen Effekt der Auswahl; beim Ziehen nur Vorschau,
     // beim Loslassen ein Undo-Schritt
     std::pair<QSlider*, QDoubleSpinBox*> addEffectSlider(Effect effect, const QString& iconName, const QString& tooltip,

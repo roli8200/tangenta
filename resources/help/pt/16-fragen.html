@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Perguntas frequentes</title><style>
+body { font-size: 10pt; color: #1d1d1d; }
+h1 { font-size: 18pt; color: #1f2d3a; margin-top: 4px; margin-bottom: 10px; }
+h2 { font-size: 13pt; color: #1f2d3a; margin-top: 18px; margin-bottom: 6px; }
+h3 { font-size: 11pt; color: #1f2d3a; margin-top: 12px; margin-bottom: 4px; }
+p, li { line-height: 135%; }
+code { font-family: Consolas, 'DejaVu Sans Mono', monospace; background-color: #f2f3f5; }
+pre { font-family: Consolas, 'DejaVu Sans Mono', monospace; background-color: #f2f3f5; padding: 6px; }
+table { border-collapse: collapse; margin-top: 4px; margin-bottom: 8px; }
+th { background-color: #e4ecf6; text-align: left; padding: 3px 8px; }
+td { padding: 3px 8px; }
+blockquote { background-color: #fff6e5; margin: 6px 0px; padding: 4px 10px; }
+a { color: #1f5fae; }
+</style></head>
+<body>
+<h1 id="perguntas-frequentes"><a name="perguntas-frequentes"></a>Perguntas frequentes</h1>
+<p>Aqui você encontra respostas para perguntas comuns e ajuda quando algo não funciona como esperado.</p>
+<h2 id="instala-o-e-inicializa-o"><a name="instala-o-e-inicializa-o"></a>Instalação e inicialização</h2>
+<h3 id="o-windows-informa-o-windows-protegeu-o-computador"><a name="o-windows-informa-o-windows-protegeu-o-computador"></a>O Windows informa "O Windows protegeu o computador"</h3>
+<p>Os pacotes de instalação do TANGENTA ainda não são assinados. Por isso, o Windows SmartScreen mostra um aviso na primeira vez que você executa o instalador.</p>
+<ol>
+<li>Na mensagem, clique em <strong>Mais informações</strong>.</li>
+<li>Clique em <strong>Executar assim mesmo</strong>.</li>
+</ol>
+<p>Baixe o TANGENTA somente de https://tangenta.ch ou da página do projeto no GitHub. Você pode usar o arquivo <code>SHA256SUMS-&lt;version&gt;.txt</code> para verificar se o arquivo baixado não foi alterado.</p>
+<h3 id="o-macos-n-o-abre-o-tangenta"><a name="o-macos-n-o-abre-o-tangenta"></a>O macOS não abre o TANGENTA</h3>
+<p>A versão para Mac ainda não foi autenticada (notarizada) pela Apple. Por isso, o macOS recusa a primeira inicialização.</p>
+<ol>
+<li>Abra <strong>Ajustes do Sistema &gt; Privacidade e Segurança</strong>.</li>
+<li>Role para baixo e clique em <strong>Abrir Mesmo Assim</strong> ao lado do aviso sobre o TANGENTA.</li>
+</ol>
+<p>Como alternativa, remova o sinalizador de quarentena no Terminal:</p>
+<pre><code class="language-sh">xattr -dr com.apple.quarantine /Applications/TANGENTA.app
+</code></pre>
+<p>Depois disso, o TANGENTA inicia normalmente. A instalação está descrita no capítulo <a href="01-erste-schritte.html">Primeiros passos</a>.</p>
+<h3 id="a-interface-aparece-no-idioma-errado"><a name="a-interface-aparece-no-idioma-errado"></a>A interface aparece no idioma errado</h3>
+<p>O TANGENTA segue o idioma do seu sistema; se não suportar esse idioma, ele aparece em inglês. Escolha o idioma em <strong>Exibir &gt; Idioma</strong> (em alemão: Ansicht &gt; Sprache). A alteração passa a valer na próxima vez que você iniciar o programa. Veja <a href="13-anpassen.html">Personalização</a>.</p>
+<h3 id="cones-e-barras-est-o-pequenos-ou-grandes-demais"><a name="cones-e-barras-est-o-pequenos-ou-grandes-demais"></a>Ícones e barras estão pequenos ou grandes demais</h3>
+<p>Defina outro nível em <strong>Exibir &gt; Tamanho da interface</strong> (70% a 200%) ou escolha "Ajustar ao tamanho da tela". A alteração passa a valer após reiniciar.</p>
+<h3 id="como-fico-sabendo-de-novas-vers-es"><a name="como-fico-sabendo-de-novas-vers-es"></a>Como fico sabendo de novas versões?</h3>
+<p><strong>Ajuda &gt; Procurar nova versão …</strong> consulta o GitHub sobre a versão mais recente. Se a opção "Procurar novas versões ao iniciar" em <strong>Ferramentas &gt; Opções &gt; Área de trabalho &gt; Geral</strong> estiver ativada, o TANGENTA verifica isso a cada inicialização. Apenas a lista pública de versões é consultada, sem nenhuma informação sobre você. <strong>Ajuda &gt; Sobre o TANGENTA …</strong> mostra a versão instalada.</p>
+<h2 id="ia"><a name="ia"></a>IA</h2>
+<h3 id="o-campo-de-acesso-ia-est-acinzentado"><a name="o-campo-de-acesso-ia-est-acinzentado"></a>O campo de acesso à IA está acinzentado</h3>
+<p>Isso se refere ao diálogo <strong>Bitmaps &gt; Otimizar imagem com IA …</strong>. A seleção de acesso e o botão de solicitação estão acinzentados, e abaixo deles aparece "Ainda não há um acesso de IA adequado."</p>
+<p>Causa: você configurou apenas o acesso "Claude (assinatura via Claude Code)". Esse acesso funciona com o Assistente de IA, mas não consegue transmitir imagens. A edição de imagens exige um acesso com chave de API própria:</p>
+<ul>
+<li>Para "A IA edita a imagem", um acesso à OpenAI ou ao Google Gemini.</li>
+<li>Para "A IA sugere valores para os controles", qualquer acesso com chave de API (por exemplo Claude, OpenAI, Gemini ou Ollama).</li>
+</ul>
+<p>Para configurar um:</p>
+<ol>
+<li>No diálogo, clique em <strong>Configurar …</strong>. Isso abre <strong>Ferramentas &gt; Opções &gt; Global &gt; IA</strong>.</li>
+<li>Clique em <strong>Novo …</strong>, escolha o provedor e digite sua chave de API.</li>
+<li>Verifique o acesso com <strong>Testar</strong> e feche as opções com OK.</li>
+</ol>
+<p>O provedor cobra de acordo com o uso. Os detalhes estão nos capítulos <a href="09-ki.html#dlg-ai-accounts">Assistente de IA</a> e <a href="08-bitmaps.html#dlg-ai-image">Bitmaps</a>.</p>
+<blockquote>
+<p><strong>Dica:</strong> O recorte local no <strong>Assistente de recorte</strong> (<strong>Recortar com IA</strong>, "Local, com precisão de pixel (offline)") não exige acesso à IA.</p>
+</blockquote>
+<h3 id="o-assistente-de-ia-informa-que-o-claude-code-n-o-est-instalado-ou-n-o-est-conectado"><a name="o-assistente-de-ia-informa-que-o-claude-code-n-o-est-instalado-ou-n-o-est-conectado"></a>O Assistente de IA informa que o Claude Code não está instalado ou não está conectado</h3>
+<p>O acesso "Claude (assinatura via Claude Code)" usa o programa Claude Code com a sua assinatura do Claude (Pro ou Max).</p>
+<ol>
+<li>Instale o Claude Code (claude.com/claude-code).</li>
+<li>Abra <strong>Ferramentas &gt; Opções &gt; Global &gt; IA</strong>, selecione o acesso e clique em <strong>Entrar</strong>. O login acontece em uma janela separada e no navegador.</li>
+<li>Em seguida, clique em <strong>Testar</strong>.</li>
+</ol>
+<p>Se o TANGENTA não encontrar o Claude Code, informe o caminho no campo "Caminho para o Claude Code:". Se o campo estiver vazio, o TANGENTA procura por conta própria (PATH, npm, <code>~/.local/bin</code>).</p>
+<p><a href="https://www.youtube.com/watch?v=38FLp_RBsBg">Vídeo: Configurando e usando a IA no TANGENTA – logotipo, texto e foto sob pedido</a></p>
+<h3 id="posso-desfazer-o-que-a-ia-alterou"><a name="posso-desfazer-o-que-a-ia-alterou"></a>Posso desfazer o que a IA alterou?</h3>
+<p>Sim. Um único <code>Ctrl+Z</code> desfaz tudo o que o Assistente de IA altera em uma resposta. Se você não quiser que ele faça alterações, desmarque a caixa de seleção "pode editar" na janela de IA. O padrão para isso fica em <strong>Ferramentas &gt; Opções &gt; Global &gt; IA</strong>: "A IA pode alterar o documento (padrão na janela de IA)".</p>
+<h2 id="imagens"><a name="imagens"></a>Imagens</h2>
+<h3 id="o-recorte-local-informa-o-onnx-runtime-n-o-foi-encontrado"><a name="o-recorte-local-informa-o-onnx-runtime-n-o-foi-encontrado"></a>O recorte local informa "O ONNX Runtime não foi encontrado"</h3>
+<p>O recorte local exige a biblioteca ONNX Runtime (versão 1.16 ou posterior). A partir da versão 0.93, ela está incluída nos pacotes para Windows, Linux (.deb e Flatpak) e Macs com Apple silicon. Se mesmo assim ela estiver faltando, o TANGENTA informa: "O ONNX Runtime não foi encontrado." Isso afeta:</p>
+<ul>
+<li><strong>Macs com processador Intel</strong>: o pacote oficial do ONNX Runtime não inclui uma compilação para eles. Instale o ONNX Runtime você mesmo, por exemplo via Homebrew, para que <code>libonnxruntime.dylib</code> possa ser encontrada.</li>
+<li><strong>Versões compiladas por você</strong>: instale o ONNX Runtime pelo seu gerenciador de pacotes, para que <code>libonnxruntime.so.1</code> possa ser encontrada.</li>
+<li><strong>Outro local</strong>: defina a variável de ambiente <code>VEK_ONNXRUNTIME</code> com o caminho completo da biblioteca antes de iniciar o TANGENTA.</li>
+</ul>
+<p>O Assistente de recorte e a edição de imagens com IA também funcionam sem o ONNX Runtime.</p>
+<p>Na primeira vez que você usa o recorte local, o TANGENTA também baixa uma única vez o modelo de recorte (cerca de 224 MB) e pergunta antes. Veja <a href="08-bitmaps.html#dlg-cutout">Bitmaps</a>.</p>
+<h3 id="arquivos-eps-ou-postscript-n-o-podem-ser-abertos"><a name="arquivos-eps-ou-postscript-n-o-podem-ser-abertos"></a>Arquivos EPS ou PostScript não podem ser abertos</h3>
+<p>Para arquivos EPS, PS e arquivos AI mais antigos, o TANGENTA usa o programa Ghostscript. Ele está incluído nos pacotes para Windows. No Linux e no macOS, instale o Ghostscript você mesmo, por exemplo com <code>sudo apt install ghostscript</code> ou via Homebrew. Se o TANGENTA informar "Não foi possível iniciar o Ghostscript.", ele está faltando ou não está no caminho de pesquisa.</p>
+<h3 id="uma-captura-de-tela-colada-fica-menor-do-que-o-esperado"><a name="uma-captura-de-tela-colada-fica-menor-do-que-o-esperado"></a>Uma captura de tela colada fica menor do que o esperado</h3>
+<p>O TANGENTA reduz imagens grandes da área de transferência ao tamanho da página ao colá-las. Depois, dimensione a imagem para o tamanho desejado. Veja <a href="02-oberflaeche.html#clipboard">Área de transferência</a>.</p>
+<h2 id="opera-o"><a name="opera-o"></a>Operação</h2>
+<h3 id="uma-tecla-como-espa-o-ou-as-teclas-de-seta-n-o-funciona"><a name="uma-tecla-como-espa-o-ou-as-teclas-de-seta-n-o-funciona"></a>Uma tecla como Espaço ou as teclas de seta não funciona</h3>
+<p>Essas teclas só funcionam quando a área de desenho está em foco. Se o cursor estiver em um campo da barra de propriedades ou de uma janela de encaixe, a tecla pertence a esse campo. Clique uma vez na área de desenho e tente novamente.</p>
+<p>Enquanto você digita texto, as teclas também pertencem à ferramenta Texto. Mude antes para a ferramenta Seleção.</p>
+<h3 id="uma-janela-de-encaixe-desapareceu"><a name="uma-janela-de-encaixe-desapareceu"></a>Uma janela de encaixe desapareceu</h3>
+<p>Mostre-a novamente em <strong>Janela &gt; Janelas de encaixe</strong>. Se várias janelas de encaixe estiverem empilhadas como guias, clique na guia vertical na borda direita.</p>
+<h3 id="um-campo-nas-op-es-est-acinzentado"><a name="um-campo-nas-op-es-est-acinzentado"></a>Um campo nas opções está acinzentado</h3>
+<p>Campos acinzentados pertencem a funções que o TANGENTA ainda não tem. A dica de ferramenta deles diz "Disponível em uma versão futura do TANGENTA".</p>
+<h3 id="a-janela-principal-n-o-responde-enquanto-as-op-es-est-o-abertas"><a name="a-janela-principal-n-o-responde-enquanto-as-op-es-est-o-abertas"></a>A janela principal não responde enquanto as opções estão abertas</h3>
+<p>Isso é intencional: enquanto <strong>Ferramentas &gt; Opções</strong> está aberto, apenas as barras de ferramentas próprias continuam utilizáveis, para que você possa arrastar comandos para elas. Feche as opções com OK ou Cancelar.</p>
+<h3 id="quantas-etapas-posso-desfazer"><a name="quantas-etapas-posso-desfazer"></a>Quantas etapas posso desfazer?</h3>
+<p>150 por padrão. Você define o número em <strong>Ferramentas &gt; Opções &gt; Área de trabalho &gt; Geral</strong>, no campo "Normal:".</p>
+<h2 id="arquivos-e-configura-es"><a name="arquivos-e-configura-es"></a>Arquivos e configurações</h2>
+<h3 id="onde-encontro-meus-backups-autom-ticos"><a name="onde-encontro-meus-backups-autom-ticos"></a>Onde encontro meus backups automáticos?</h3>
+<p>O TANGENTA faz backup dos documentos alterados a cada 20 minutos como <code>AutoBackup_of_&lt;name&gt;.vek</code>, por padrão na pasta temporária do seu usuário. Ao salvar, ele também coloca a versão anterior ao lado do arquivo como <code>Backup_of_&lt;file name&gt;</code>. Você define as duas coisas em <strong>Ferramentas &gt; Opções &gt; Área de trabalho &gt; Salvar</strong>.</p>
+<h3 id="onde-o-tangenta-armazena-suas-configura-es"><a name="onde-o-tangenta-armazena-suas-configura-es"></a>Onde o TANGENTA armazena suas configurações?</h3>
+<p>As configurações (opções, atalhos, barras de ferramentas próprias, posições das janelas, idioma, tamanho da interface, acesso à IA e chaves de API) são armazenadas por usuário:</p>
+<table>
+<thead>
+<tr>
+<th>Sistema</th>
+<th>Local</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Windows</td>
+<td>Registro do Windows em <code>HKEY_CURRENT_USER\Software\Tangenta\Tangenta</code></td>
+</tr>
+<tr>
+<td>macOS</td>
+<td><code>~/Library/Preferences/com.tangenta.Tangenta.plist</code></td>
+</tr>
+<tr>
+<td>Linux</td>
+<td><code>~/.config/Tangenta/Tangenta.conf</code></td>
+</tr>
+<tr>
+<td>Linux, Flatpak</td>
+<td><code>~/.var/app/ch.tangenta.Tangenta/config/Tangenta/Tangenta.conf</code></td>
+</tr>
+</tbody>
+</table>
+<p>Outros arquivos ficam na pasta de dados do usuário: a pasta de scripts <code>Skripte</code>, o dicionário do usuário <code>benutzerwoerterbuch.txt</code>, os traços próprios para Mídia artística e o histórico do Assistente de IA.</p>
+<table>
+<thead>
+<tr>
+<th>Sistema</th>
+<th>Pasta de dados</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Windows</td>
+<td><code>%APPDATA%\Tangenta\Tangenta</code></td>
+</tr>
+<tr>
+<td>macOS</td>
+<td><code>~/Library/Application Support/Tangenta/Tangenta</code></td>
+</tr>
+<tr>
+<td>Linux</td>
+<td><code>~/.local/share/Tangenta/Tangenta</code></td>
+</tr>
+</tbody>
+</table>
+<p>O modelo de recorte é armazenado na pasta de dados local, na subpasta <code>models</code> (no Windows <code>%LOCALAPPDATA%\Tangenta\Tangenta\models</code>).</p>
+<blockquote>
+<p><strong>Atenção:</strong> As chaves de API são armazenadas nessas configurações. Não compartilhe os arquivos de configuração.</p>
+</blockquote>
+<h3 id="como-redefino-o-tangenta-para-os-valores-padr-o"><a name="como-redefino-o-tangenta-para-os-valores-padr-o"></a>Como redefino o TANGENTA para os valores padrão?</h3>
+<p>Saia do TANGENTA e exclua a entrada do registro ou o arquivo de configurações mencionados acima. Na próxima inicialização, o TANGENTA começa com os valores padrão. Isso também exclui atalhos, barras de ferramentas e acessos à IA personalizados.</p>
+<p>Redefinir apenas os atalhos é mais fácil: <strong>Ferramentas &gt; Opções &gt; Área de trabalho &gt; Personalização &gt; Comandos</strong>, guia Teclas de atalho, <strong>Redefinir tudo</strong>.</p>
+<h3 id="arquivos-vek-n-o-abrem-com-um-clique-duplo"><a name="arquivos-vek-n-o-abrem-com-um-clique-duplo"></a>Arquivos .vek não abrem com um clique duplo?</h3>
+<p>No Windows, você associa os tipos de arquivo em <strong>Ferramentas &gt; Opções &gt; Global &gt; Filtros &gt; Associar</strong>. Marcar "VEK (TANGENTA)" torna o TANGENTA o programa padrão para arquivos <code>.vek</code>. SVG, NEF e PNG aparecem no Explorer em "Abrir com", sem substituir o programa padrão existente. No macOS e no Linux, o pacote do aplicativo ou o arquivo desktop atribui os tipos de arquivo.</p>
+<h3 id="posso-abrir-arquivos-do-coreldraw"><a name="posso-abrir-arquivos-do-coreldraw"></a>Posso abrir arquivos do CorelDRAW?</h3>
+<p>Sim. <strong>Arquivo &gt; Abrir …</strong> lê arquivos CDR e CMX como curvas e texto editáveis. Veja <a href="12-dateien.html#cdr">Arquivos</a>.</p>
+<h2 id="mais-ajuda"><a name="mais-ajuda"></a>Mais ajuda</h2>
+<ul>
+<li>Vídeos tutoriais: https://tangenta.ch/tutorials.html</li>
+<li>Relatar erros e fazer sugestões: https://github.com/roli8200/tangenta/issues</li>
+</ul>
+</body></html>

@@ -19,8 +19,19 @@ QString displayName(const Node& node)
 {
     if (!node.name().isEmpty())
         return node.name();
-    if (auto* page = node_cast<Page>(&node))
-        return page->master() ? QObject::tr("Masterseite") : QObject::tr("Seite %1").arg(page->indexInParent());
+    if (auto* page = node_cast<Page>(&node)) {
+        if (page->master())
+            return QObject::tr("Masterseite");
+        // Sprachfassung: Nummer ihrer Originalseite (die Fassungen stehen im Baum hinter allen Originalseiten)
+        int number = page->indexInParent();
+        if (page->isVariant() && page->parent())
+            for (int i = 0; i < page->parent()->childCount(); ++i)
+                if (page->parent()->child(i)->id() == page->variantOf()) {
+                    number = i;
+                    break;
+                }
+        return QObject::tr("Seite %1").arg(number);
+    }
     if (node_cast<GroupObject>(&node))
         return QObject::tr("Gruppe aus %1 Objekten").arg(node.childCount());
     if (node_cast<RectangleObject>(&node))

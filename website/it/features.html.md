@@ -120,7 +120,7 @@ Dalla prima linea al foglio stampato: tutto ciò che TANGENTA sa fare, a colpo d
 
 ### Interfaccia
 
-- In sette lingue
+- In sette lingue, guida (F1) compresa
 - Scorciatoia personale per ogni comando
 - Finestre agganciabili a schede o impilate
 - Campi numerici che calcolano (297/2)

@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Efectos</title><style>
+body { font-size: 10pt; color: #1d1d1d; }
+h1 { font-size: 18pt; color: #1f2d3a; margin-top: 4px; margin-bottom: 10px; }
+h2 { font-size: 13pt; color: #1f2d3a; margin-top: 18px; margin-bottom: 6px; }
+h3 { font-size: 11pt; color: #1f2d3a; margin-top: 12px; margin-bottom: 4px; }
+p, li { line-height: 135%; }
+code { font-family: Consolas, 'DejaVu Sans Mono', monospace; background-color: #f2f3f5; }
+pre { font-family: Consolas, 'DejaVu Sans Mono', monospace; background-color: #f2f3f5; padding: 6px; }
+table { border-collapse: collapse; margin-top: 4px; margin-bottom: 8px; }
+th { background-color: #e4ecf6; text-align: left; padding: 3px 8px; }
+td { padding: 3px 8px; }
+blockquote { background-color: #fff6e5; margin: 6px 0px; padding: 4px 10px; }
+a { color: #1f5fae; }
+</style></head>
+<body>
+<h1 id="efectos"><a name="efectos"></a>Efectos</h1>
+<p>Los efectos cambian el aspecto de los objetos sin destruir los objetos en sí: mezclas, siluetas, sombras, extrusiones, envolturas, transparencia, lentes y mucho más. La mayoría de los efectos siguen siendo ajustables hasta que los separa o los convierte. Este capítulo describe todos los efectos, SuperClip, los símbolos y clones, y los códigos QR.</p>
+<h2 id="vista-general"><a name="vista-general"></a>Vista general</h2>
+<p>Puede acceder a los efectos desde el menú <strong>Efectos</strong> y desde el menú desplegable de las herramientas interactivas en la caja de herramientas (consulte <a href="03-werkzeuge.html#tool-effects">Herramientas</a>). La barra de propiedades muestra los ajustes de cada efecto.</p>
+<table>
+<thead>
+<tr>
+<th>Efecto</th>
+<th>Menú / herramienta</th>
+<th>Atajo de teclado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mezcla</td>
+<td><strong>Efectos &gt; Mezcla</strong></td>
+<td></td>
+</tr>
+<tr>
+<td>Mezcla a lo largo de un trayecto</td>
+<td><strong>Efectos &gt; Mezcla a lo largo de un trayecto …</strong></td>
+<td></td>
+</tr>
+<tr>
+<td>Silueta</td>
+<td><strong>Efectos &gt; Silueta</strong></td>
+<td><code>Ctrl+F9</code></td>
+</tr>
+<tr>
+<td>Envoltura</td>
+<td><strong>Efectos &gt; Envoltura</strong></td>
+<td><code>Ctrl+F7</code></td>
+</tr>
+<tr>
+<td>Extrusión</td>
+<td><strong>Efectos &gt; Extrusión</strong></td>
+<td></td>
+</tr>
+<tr>
+<td>Distorsión</td>
+<td><strong>Efectos &gt; Distorsión</strong></td>
+<td></td>
+</tr>
+<tr>
+<td>Bisel</td>
+<td><strong>Efectos &gt; Bisel …</strong></td>
+<td></td>
+</tr>
+<tr>
+<td>Lente</td>
+<td><strong>Efectos &gt; Lente …</strong></td>
+<td><code>Alt+F3</code></td>
+</tr>
+<tr>
+<td>Perspectiva</td>
+<td><strong>Efectos &gt; Añadir perspectiva</strong></td>
+<td></td>
+</tr>
+<tr>
+<td>Transparencia</td>
+<td><strong>Efectos &gt; Transparencia …</strong></td>
+<td></td>
+</tr>
+<tr>
+<td>Desenfoque</td>
+<td><strong>Efectos &gt; Desenfoque …</strong></td>
+<td></td>
+</tr>
+<tr>
+<td>Sombra, sombra interior</td>
+<td>Herramienta <strong>Sombra</strong></td>
+<td></td>
+</tr>
+<tr>
+<td>Sombra de bloque</td>
+<td>Herramienta <strong>Sombra de bloque</strong></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Para todos los efectos:</p>
+<ul>
+<li><strong>Efectos &gt; Borrar efecto</strong> elimina los efectos de los objetos seleccionados.</li>
+<li><strong>Efectos &gt; Copiar efecto &gt; Efectos de …</strong> y <strong>Efectos &gt; Clonar efecto &gt; Efectos de …</strong>: seleccione los objetos de destino, elija el comando y haga clic en el objeto cuyos efectos desea aplicar.</li>
+<li><strong>Efectos &gt; Clonar efecto &gt; Vinculado a …</strong> aplica los efectos de la misma manera, pero los mantiene vinculados: si más adelante cambia los efectos del origen, también cambian los efectos de los destinos. <strong>Desvincular</strong> termina este vínculo; los efectos se quedan como están.</li>
+<li><strong>Organizar &gt; Separar</strong> (<code>Ctrl+K</code>) separa mezclas, siluetas, extrusiones y sombras de bloque en objetos individuales normales.</li>
+</ul>
+<h2 id="mezcla"><a name="mezcla"></a>Mezcla</h2>
+<p>Una mezcla crea una serie de pasos intermedios entre dos objetos que transforman gradualmente la forma y el color de uno en el otro.</p>
+<ol>
+<li>Dibuje dos objetos, p. ej. dos estrellas de colores diferentes.</li>
+<li>Elija <strong>Efectos &gt; Mezcla</strong> (o la herramienta <strong>Mezcla</strong>).</li>
+<li>Arrastre desde el primer objeto hasta el segundo.</li>
+</ol>
+<p>Cuando la mezcla está seleccionada, la barra de propiedades muestra:</p>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Efecto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Pasos de mezcla</strong></td>
+<td>número de pasos intermedios (de 1 a 999, valor predeterminado 20)</td>
+</tr>
+<tr>
+<td><strong>Dirección de mezcla (rotación)</strong></td>
+<td>gira además los pasos intermedios, en grados</td>
+</tr>
+<tr>
+<td><strong>Nuevo trayecto: unir la mezcla a un trayecto</strong></td>
+<td>consulte más abajo</td>
+</tr>
+<tr>
+<td><strong>Invertir el orden (final debajo)</strong></td>
+<td>lleva el objeto final al fondo</td>
+</tr>
+</tbody>
+</table>
+<p>Si después cambia uno de los dos objetos finales (forma, color, posición), la mezcla se adapta.</p>
+<h3 id="mezcla-a-lo-largo-de-un-trayecto"><a name="mezcla-a-lo-largo-de-un-trayecto"></a>Mezcla a lo largo de un trayecto</h3>
+<ol>
+<li>Seleccione la mezcla y un trayecto (p. ej. una curva o un círculo) y elija <strong>Efectos &gt; Mezcla a lo largo de un trayecto …</strong>.</li>
+<li>Si solo está seleccionada la mezcla, haga clic en el trayecto después de elegir el comando.</li>
+</ol>
+<p>Cuando la mezcla está unida a un trayecto, la barra de propiedades añade:</p>
+<ul>
+<li><strong>Separar del trayecto</strong></li>
+<li><strong>Mezcla a lo largo de todo el trayecto</strong>: distribuye los pasos a lo largo de toda la longitud del trayecto.</li>
+<li><strong>Girar todos los objetos (según el trayecto)</strong>: orienta cada paso según la dirección del trayecto.</li>
+</ul>
+<p><a href="https://www.youtube.com/watch?v=AO6bjf3GnCc">Vídeo: Muelle helicoidal a partir de dos círculos: mezcla a lo largo de un trayecto</a></p>
+<h2 id="silueta"><a name="silueta"></a>Silueta</h2>
+<p>El efecto Silueta crea copias del contorno desplazadas de forma uniforme hacia dentro o hacia fuera, como las curvas de nivel de un mapa.</p>
+<ol>
+<li>Elija <strong>Efectos &gt; Silueta</strong> (<code>Ctrl+F9</code>).</li>
+<li>Arrastre sobre el objeto: alejándose del centro para ir hacia fuera, hacia el centro para ir hacia dentro. La longitud del arrastre determina el desplazamiento.</li>
+</ol>
+<p>Ajustes en la barra de propiedades:</p>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Efecto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Hacia el centro</strong>, <strong>Silueta interior</strong>, <strong>Silueta exterior</strong></td>
+<td>dirección; <strong>Hacia el centro</strong> rellena el objeto hasta el centro</td>
+</tr>
+<tr>
+<td><strong>Pasos de silueta</strong></td>
+<td>número de líneas</td>
+</tr>
+<tr>
+<td><strong>Desplazamiento de silueta</strong></td>
+<td>distancia entre las líneas</td>
+</tr>
+<tr>
+<td><strong>Color de relleno</strong>, <strong>Color de contorno</strong></td>
+<td>color del último paso; los pasos intermedios pasan del color del objeto a este color</td>
+</tr>
+<tr>
+<td><strong>Borrar silueta</strong></td>
+<td>elimina el efecto</td>
+</tr>
+</tbody>
+</table>
+<p><a href="https://www.youtube.com/watch?v=iQoI5JG7NBE">Vídeo: Diseñar un folleto escolar: degradado radial, mezcla, soldar, SuperClip, silueta</a></p>
+<h2 id="distorsi-n"><a name="distorsi-n"></a>Distorsión</h2>
+<p>La herramienta <strong>Distorsión</strong> (<strong>Efectos &gt; Distorsión</strong>) deforma el contorno de un objeto. Arrastre alejándose del objeto; la longitud del arrastre determina la intensidad. En el proceso, el objeto se convierte en una curva.</p>
+<p>Elija el tipo en la barra de propiedades:</p>
+<ul>
+<li><strong>Empujar y tirar</strong>: empuja los bordes hacia fuera o hacia dentro (formas de flor o de estrella).</li>
+<li><strong>Cremallera</strong>: añade zigzags al contorno. <strong>Frecuencia de cremallera</strong> establece su número. Además: <strong>Aleatorio</strong> (la amplitud varía), <strong>Suave</strong> (ondas en lugar de zigzags) y <strong>Local</strong> (la amplitud disminuye del centro hacia fuera).</li>
+<li><strong>Remolino</strong>: retuerce el contorno en espiral alrededor del centro.</li>
+</ul>
+<h2 id="sombra-y-sombra-interior"><a name="sombra-y-sombra-interior"></a>Sombra y sombra interior</h2>
+<p>La herramienta <strong>Sombra</strong> (en el menú desplegable de las herramientas interactivas) coloca una sombra suave debajo del objeto o dentro del objeto.</p>
+<ol>
+<li>Elija la herramienta y arrastre sobre el objeto.
+   - Arrastre desde el centro: una sombra plana, desplazada en la dirección del arrastre.
+   - Arrastre desde el borde inferior o superior: una sombra en perspectiva que parece proyectada sobre el suelo.</li>
+<li>Arrastre el tirador final para cambiar la sombra. El pequeño control deslizante de la línea establece la opacidad.</li>
+</ol>
+<p>Ajustes en la barra de propiedades:</p>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Efecto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Valores preestablecidos</strong></td>
+<td>sombras ya preparadas, p. ej. <strong>Plana abajo a la derecha</strong>, <strong>Resplandor (centro)</strong>, <strong>Perspectiva arriba</strong>; para sombras interiores <strong>Borde interior</strong>, <strong>Resplandor interior</strong>, <strong>Interior arriba a la izquierda</strong>, etc.</td>
+</tr>
+<tr>
+<td><strong>Tipo de sombra</strong></td>
+<td><strong>Sombra</strong> (debajo del objeto) o <strong>Sombra interior</strong> (dentro del objeto, a lo largo de los bordes interiores)</td>
+</tr>
+<tr>
+<td><strong>Ángulo de sombra</strong>, <strong>Estiramiento de sombra</strong></td>
+<td>inclinación y longitud de una sombra en perspectiva</td>
+</tr>
+<tr>
+<td><strong>Desplazamiento horizontal de sombra</strong> / <strong>vertical</strong></td>
+<td>desplazamiento de una sombra plana</td>
+</tr>
+<tr>
+<td><strong>Opacidad de sombra</strong></td>
+<td>grado de opacidad de la sombra</td>
+</tr>
+<tr>
+<td><strong>Difuminado de sombra</strong></td>
+<td>suavidad con la que se desvanece el borde</td>
+</tr>
+<tr>
+<td><strong>Fundido de sombra</strong></td>
+<td>una sombra en perspectiva se vuelve más clara hacia su extremo</td>
+</tr>
+<tr>
+<td><strong>Color de sombra</strong></td>
+<td>color de la sombra</td>
+</tr>
+<tr>
+<td><strong>Modo de fusión de la sombra</strong></td>
+<td>las nuevas sombras se multiplican con el fondo</td>
+</tr>
+<tr>
+<td><strong>Borrar sombra</strong></td>
+<td>elimina la sombra</td>
+</tr>
+</tbody>
+</table>
+<p><a href="https://www.youtube.com/watch?v=WC3aLc3fIvE">Vídeo: Rótulo con motivo floral y sombra interior: SuperClip en texto</a></p>
+<h2 id="sombra-de-bloque"><a name="sombra-de-bloque"></a>Sombra de bloque</h2>
+<p>La herramienta <strong>Sombra de bloque</strong> crea una sombra vectorial sólida sin borde suave, como un bloque empujado hacia el fondo.</p>
+<ol>
+<li>Elija la herramienta y arrastre desde el objeto en la dirección deseada. Con <code>Ctrl</code>, la dirección se ajusta en pasos de 15°.</li>
+<li>Arrastre el tirador final para cambiar la dirección y la profundidad.</li>
+</ol>
+<p>En la barra de propiedades: <strong>Profundidad de la sombra de bloque</strong>, <strong>Dirección de la sombra de bloque</strong>, <strong>Color de la sombra de bloque</strong>, <strong>Expandir sombra de bloque</strong>, <strong>Simplificar: omitir la parte bajo el objeto</strong>, <strong>Eliminar huecos</strong>, <strong>Incluir el contorno del objeto</strong>, <strong>Separar sombra de bloque (Ctrl+K)</strong> y <strong>Borrar sombra de bloque</strong>.</p>
+<h2 id="envoltura"><a name="envoltura"></a>Envoltura</h2>
+<p>Una envoltura coloca un marco deformable alrededor del objeto; el objeto se adapta a la forma del marco. El texto sigue siendo editable como texto.</p>
+<ol>
+<li>Seleccione el objeto y elija <strong>Efectos &gt; Envoltura</strong> (<code>Ctrl+F7</code>). Se abre la ventana acoplable <strong>Envoltura</strong>.</li>
+<li>Haga clic en <strong>Nueva envoltura</strong>: aparece una envoltura rectangular alrededor del objeto.</li>
+<li>Arrastre los tiradores de la envoltura para deformarla.</li>
+</ol>
+<p>En la ventana acoplable y en la barra de propiedades:</p>
+<ul>
+<li><strong>Elegir un valor preestablecido:</strong> formas ya preparadas como <strong>Arco hacia arriba</strong>, <strong>Arco hacia abajo</strong>, <strong>Abombamiento</strong>, <strong>Cintura</strong>, <strong>Bandera</strong>, <strong>Perspectiva</strong>, <strong>Círculo</strong>, <strong>Rombo</strong>, <strong>Cojín</strong>, <strong>Barril</strong>, <strong>Escudo</strong>, <strong>Corazón</strong> u <strong>Onda</strong>.</li>
+<li><strong>Envoltura desde objeto …</strong>: utiliza la forma de otro objeto como envoltura; a continuación, haga clic en ese objeto.</li>
+<li>Modos para arrastrar los tiradores: <strong>Modo línea recta</strong>, <strong>Modo arco simple</strong>, <strong>Modo arco doble</strong>, <strong>Modo sin restricciones</strong>.</li>
+<li><strong>Asignación:</strong> cómo se proyecta el objeto en la envoltura: <strong>Libre</strong>, <strong>Horizontal</strong>, <strong>Original</strong>, <strong>Masilla</strong> o <strong>Vertical</strong>.</li>
+<li><strong>Añadir sobre la envoltura existente</strong>: una nueva envoltura actúa además de la existente.</li>
+<li><strong>Borrar envoltura</strong>, <strong>Aplicar</strong>.</li>
+</ul>
+<p>Los mismos ajustes están disponibles con la herramienta <strong>Envoltura</strong> en el menú desplegable de las herramientas interactivas.</p>
+<p><a href="https://www.youtube.com/watch?v=mULVFW4GiXg">Vídeo: Doblar texto en una forma: envoltura desde objeto, degradado dorado y doble silueta</a></p>
+<h2 id="extrusi-n"><a name="extrusi-n"></a>Extrusión</h2>
+<p>Una extrusión prolonga el objeto en profundidad para que parezca tridimensional.</p>
+<ol>
+<li>Elija <strong>Efectos &gt; Extrusión</strong> (o la herramienta <strong>Extrusión</strong>).</li>
+<li>Arrastre alejándose del objeto. Las caras laterales se extienden hasta el puntero del ratón.</li>
+<li>A continuación, arrastre el tirador del punto de fuga para cambiar la dirección y la profundidad.</li>
+</ol>
+<p>Ajustes en la barra de propiedades:</p>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Efecto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Tipo de extrusión</strong></td>
+<td><strong>Pequeño detrás (punto de fuga)</strong>: la parte trasera se hace más pequeña; <strong>Paralelo detrás</strong>: la parte trasera conserva el mismo tamaño</td>
+</tr>
+<tr>
+<td><strong>Profundidad de extrusión</strong></td>
+<td>profundidad de las caras laterales</td>
+</tr>
+<tr>
+<td><strong>Color de extrusión</strong></td>
+<td>color de las caras laterales</td>
+</tr>
+<tr>
+<td><strong>Iluminación (sombreado de los lados)</strong></td>
+<td>sombrea las caras laterales más claras o más oscuras según su dirección</td>
+</tr>
+<tr>
+<td><strong>Borrar extrusión</strong></td>
+<td>elimina el efecto</td>
+</tr>
+</tbody>
+</table>
+<h3 id="girar-la-extrusi-n-en-el-espacio"><a name="girar-la-extrusi-n-en-el-espacio"></a>Girar la extrusión en el espacio</h3>
+<p>En <strong>Rotar extrusión</strong> encontrará una esfera: arrástrela para girar libremente la extrusión en el espacio; con <code>Shift</code>, gira alrededor del eje de visión. Introduzca valores exactos en los campos:</p>
+<ul>
+<li><strong>X:</strong> rotación alrededor del eje horizontal (inclinar)</li>
+<li><strong>Y:</strong> rotación alrededor del eje vertical (girar lateralmente)</li>
+<li><strong>Z:</strong> rotación en el plano</li>
+</ul>
+<p><strong>Restablecer rotación</strong> pone todos los ángulos a 0.</p>
+<h2 id="perspectiva"><a name="perspectiva"></a>Perspectiva</h2>
+<p><strong>Efectos &gt; Añadir perspectiva</strong> coloca un cuadrilátero con cuatro tiradores de esquina sobre el objeto seleccionado. Arrastre las esquinas para distorsionar el objeto en perspectiva, p. ej. para que parezca apoyado sobre una superficie inclinada. En el proceso, el objeto se convierte en curvas. <code>Esc</code> termina la herramienta.</p>
+<p><a href="https://www.youtube.com/watch?v=pBJzuD48PWU">Vídeo: Rótulo 3D estriado hecho de líneas: perspectiva, distorsión, mezcla</a></p>
+<h2 id="transparencia"><a name="transparencia"></a>Transparencia</h2>
+<p><strong>Efectos &gt; Transparencia …</strong> selecciona la herramienta <strong>Transparencia</strong>. Arrastre sobre el objeto para crear un degradado de transparencia. Elija el tipo en la barra de propiedades:</p>
+<ul>
+<li><strong>Ninguna</strong>, <strong>Uniforme</strong>, <strong>Lineal</strong>, <strong>Radial</strong>, <strong>Cónico</strong> o <strong>Patrón</strong></li>
+<li><strong>Inicio:</strong> y <strong>Final:</strong> transparencia al inicio y al final del degradado (en <strong>Uniforme</strong>, solo <strong>Inicio:</strong>)</li>
+<li><strong>Modo de fusión</strong>: consulte más abajo</li>
+<li>en <strong>Patrón</strong>: <strong>Elegir patrón de transparencia …</strong></li>
+</ul>
+<p>Cuando hace clic en un nodo del degradado, una pequeña ventana junto a él muestra la transparencia de ese nodo.</p>
+<p>También puede establecer una transparencia simple y uniforme en la ventana acoplable <a href="05-fuellung-kontur.html#docker-properties">Propiedades de objeto</a>.</p>
+<h2 id="desenfoque"><a name="desenfoque"></a>Desenfoque</h2>
+<p><strong>Efectos &gt; Desenfoque …</strong> selecciona la herramienta <strong>Desenfoque</strong>. Funciona como la herramienta Transparencia: de forma uniforme o como un degradado arrastrado sobre el objeto. El desenfoque actúa sobre cualquier objeto, incluidos grupos, texto e imágenes; los trayectos siguen siendo nítidos y editables.</p>
+<h2 id="modos-de-fusi-n"><a name="modos-de-fusi-n"></a>Modos de fusión</h2>
+<p>El modo de fusión determina cómo se combina un objeto con todo lo que hay debajo. Se establece en la barra de propiedades de la herramienta Transparencia o en la ventana acoplable <strong>Propiedades de objeto</strong>, en <strong>Modo de fusión:</strong>.</p>
+<p>Entre las opciones se encuentran <strong>Normal</strong>, <strong>Multiplicar</strong>, <strong>Trama</strong>, <strong>Superponer</strong>, <strong>Luz suave</strong>, <strong>Luz fuerte</strong>, <strong>Sobreexponer color</strong>, <strong>Subexponer color</strong>, <strong>Sumar</strong>, <strong>Restar</strong>, <strong>Diferencia</strong>, <strong>Exclusión</strong>, <strong>Si más claro</strong>, <strong>Si más oscuro</strong>, <strong>Tono</strong>, <strong>Saturación</strong>, <strong>Color</strong>, <strong>Luminosidad</strong> e <strong>Invertir</strong>.</p>
+<blockquote>
+<p><strong>Consejo:</strong> <strong>Multiplicar</strong> tiñe una foto sin aclarar las zonas oscuras, por ejemplo con un rectángulo rojo sobre una imagen en blanco y negro.</p>
+</blockquote>
+<p><a href="https://www.youtube.com/watch?v=ErBpKuSLqDo">Vídeo: Foto con marco deshilachado y tinte rojo: efecto de marco y multiplicar</a></p>
+<h2 id="docker-lens"><a name="docker-lens"></a>Lente</h2>
+<p>Una lente cambia el aspecto de todo lo que hay debajo: el objeto lente actúa como un filtro o una lupa.</p>
+<ol>
+<li>Dibuje una forma sobre los objetos, p. ej. un círculo, y selecciónela.</li>
+<li>Elija <strong>Efectos &gt; Lente …</strong> (<code>Alt+F3</code>). Se abre la ventana acoplable <strong>Lente</strong>.</li>
+<li>En <strong>Tipo:</strong>, elija la lente, establezca los valores y haga clic en <strong>Aplicar</strong>.</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Tipo</th>
+<th>Efecto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Aclarar</strong></td>
+<td>aclara (u oscurece)</td>
+</tr>
+<tr>
+<td><strong>Añadir color</strong></td>
+<td>añade un color</td>
+</tr>
+<tr>
+<td><strong>Límite de color</strong></td>
+<td>deja pasar un solo color</td>
+</tr>
+<tr>
+<td><strong>Mapa de colores personalizado</strong></td>
+<td>asigna la luminosidad a un rango entre dos colores (<strong>De:</strong> / <strong>A:</strong>)</td>
+</tr>
+<tr>
+<td><strong>Ojo de pez</strong></td>
+<td>abomba la imagen bajo la lente (<strong>Tasa:</strong>)</td>
+</tr>
+<tr>
+<td><strong>Mapa de calor</strong></td>
+<td>colores falsos como los de una cámara térmica (<strong>Rotación de paleta:</strong>)</td>
+</tr>
+<tr>
+<td><strong>Invertir</strong></td>
+<td>invierte los colores</td>
+</tr>
+<tr>
+<td><strong>Ampliar</strong></td>
+<td>lupa (<strong>Cantidad:</strong>)</td>
+</tr>
+<tr>
+<td><strong>Escala de grises teñida</strong></td>
+<td>escala de grises en un color</td>
+</tr>
+<tr>
+<td><strong>Transparencia</strong></td>
+<td>hace la lente translúcida</td>
+</tr>
+<tr>
+<td><strong>Estructura alámbrica</strong></td>
+<td>muestra los objetos subyacentes solo como contornos con su propio color de contorno y de relleno</td>
+</tr>
+<tr>
+<td><strong>Efecto de mapa de bits</strong></td>
+<td>aplica un efecto de mapa de bits (<strong>Efecto:</strong>) a la zona bajo la lente</td>
+</tr>
+</tbody>
+</table>
+<p>Más ajustes:</p>
+<ul>
+<li><strong>Inmovilizada</strong>: lo que la lente muestra en ese momento se convierte en objetos independientes que puede mover.</li>
+<li><strong>Punto de vista</strong>: la lente muestra lo que hay alrededor de este punto (<strong>X:</strong>, <strong>Y:</strong>) en lugar de lo que hay directamente debajo.</li>
+</ul>
+<h2 id="bisel"><a name="bisel"></a>Bisel</h2>
+<p><strong>Efectos &gt; Bisel …</strong> da a la superficie seleccionada un borde iluminado en relieve.</p>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Efecto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Estilo:</strong></td>
+<td><strong>Ninguno</strong>, <strong>Borde suave</strong> o <strong>Relieve</strong></td>
+</tr>
+<tr>
+<td><strong>Desplazamiento:</strong></td>
+<td><strong>Hasta el centro</strong> o una <strong>Distancia:</strong> fija en mm desde el borde</td>
+</tr>
+<tr>
+<td><strong>Intensidad:</strong></td>
+<td>intensidad de la luz y la sombra</td>
+</tr>
+<tr>
+<td><strong>Dirección de la luz:</strong></td>
+<td>dirección de la que procede la luz (de 0 a 360°)</td>
+</tr>
+<tr>
+<td><strong>Elevación de la luz:</strong></td>
+<td>altura de la luz (de 1 a 89°)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="superclip"><a name="superclip"></a>SuperClip</h2>
+<p>Con SuperClip, coloca fotos, patrones o gráficos dentro de un marco: en una forma, en un círculo o incluso en un texto. Solo es visible lo que queda dentro del marco; el contenido sigue pudiéndose mover y sustituir.</p>
+<p><strong>Colocar contenido dentro de un marco:</strong></p>
+<ol>
+<li>Seleccione el contenido, p. ej. una foto.</li>
+<li>Elija <strong>Efectos &gt; SuperClip &gt; Colocar dentro de marco …</strong>.</li>
+<li>Haga clic en el marco.</li>
+</ol>
+<p>Más rápido arrastrando: arrastre el contenido sobre el marco con la herramienta Selección y pulse <code>W</code> antes de soltar; el contenido entra en el marco (se añade al contenido existente). Con <code>R</code> en lugar de <code>W</code>, sustituye el contenido existente.</p>
+<p><strong>Más comandos en el menú Efectos &gt; SuperClip:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Comando</th>
+<th>Efecto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Extraer contenido</strong></td>
+<td>vuelve a sacar el contenido del marco</td>
+</tr>
+<tr>
+<td><strong>Editar SuperClip</strong></td>
+<td>selecciona el contenido para que pueda moverlo, escalarlo o cambiarlo</td>
+</tr>
+<tr>
+<td><strong>Finalizar edición</strong></td>
+<td>vuelve al marco</td>
+</tr>
+<tr>
+<td><strong>Crear marco SuperClip vacío</strong></td>
+<td>convierte el objeto seleccionado en un marco vacío para contenido que añadirá más adelante</td>
+</tr>
+<tr>
+<td><strong>Bloquear contenido en SuperClip</strong></td>
+<td>el contenido se mueve junto con el marco</td>
+</tr>
+<tr>
+<td><strong>Mostrar el exterior (recortar la forma)</strong></td>
+<td>muestra el contenido solo fuera del marco: la forma del marco se convierte en un hueco</td>
+</tr>
+<tr>
+<td><strong>Ocultar marco (solo máscara)</strong></td>
+<td>el marco en sí no se muestra y solo actúa como máscara</td>
+</tr>
+<tr>
+<td><strong>Centrar contenido</strong>, <strong>Ajustar contenido proporcionalmente</strong>, <strong>Rellenar marco proporcionalmente</strong>, <strong>Estirar contenido al marco</strong></td>
+<td>ajusta el contenido al marco</td>
+</tr>
+</tbody>
+</table>
+<p>Cuando hay un SuperClip seleccionado, aparece sobre el dibujo una pequeña barra con <strong>Editar SuperClip</strong>, <strong>Seleccionar contenido de SuperClip</strong>, <strong>Extraer contenido</strong>, <strong>Bloquear contenido (se mueve con el marco)</strong> y <strong>Ajustar contenido</strong>. Al editar, termine con <strong>Listo</strong> o <code>Esc</code>.</p>
+<h3 id="im-genes-como-m-scaras"><a name="im-genes-como-m-scaras"></a>Imágenes como máscaras</h3>
+<p>Una imagen también puede ser el marco. Si está recortada (consulte <a href="08-bitmaps.html">Asistente de recorte</a>), no recorta el
+rectángulo de la imagen, sino el motivo: donde la imagen es opaca se ve el contenido, donde es transparente no.
+Así puede rellenar, por ejemplo, la silueta de una persona con un patrón o con una segunda foto.</p>
+<p><strong>Mostrar el exterior (recortar la forma)</strong> invierte esto: el contenido recibe un hueco con la forma del motivo, como un
+rótulo con la silueta recortada. <strong>Ocultar marco</strong> deja de mostrar la imagen en sí; entonces solo actúa como máscara.
+También puede cambiar ambas opciones en la barra del SuperClip. Todo sigue siendo no destructivo: <strong>Extraer contenido</strong>
+recupera los originales.</p>
+<p>La forma más rápida son los comandos de forma (capítulo <a href="04-objekte.html">Objetos</a>): <strong>Recortar</strong> con una imagen recortada
+como herramienta recorta su motivo del objeto de destino; <strong>Intersección</strong> conserva solo la parte del objeto de destino
+que queda dentro del motivo. También funciona al revés: una foto puede recortarse con una forma vectorial sin
+convertirla en curva.</p>
+<p><a href="https://www.youtube.com/watch?v=2BEWZDCxU9A">Vídeo: Diseñar un folleto inmobiliario completo: marcos de fotos, SuperClip y tipografía</a></p>
+<h2 id="docker-adjustments"><a name="docker-adjustments"></a>Ajustes</h2>
+<p>La ventana acoplable <strong>Ajustes</strong> (<strong>Ventana &gt; Ventanas acoplables &gt; Ajustes</strong>) corrige imágenes directamente con controles deslizantes, sin cuadro de diálogo. Actúa sobre el objeto seleccionado: tanto imágenes como objetos vectoriales, texto y grupos. Los ajustes se añaden a la pila de efectos como efectos en vivo: el objeto en sí no cambia y los valores pueden modificarse en cualquier momento.</p>
+<table>
+<thead>
+<tr>
+<th>Sección</th>
+<th>Controles deslizantes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Balance de blancos</strong></td>
+<td>Temperatura (más frío–más cálido), Matiz (verde–magenta)</td>
+</tr>
+<tr>
+<td><strong>Luz</strong></td>
+<td>Brillo, Contraste, Iluminaciones, Sombras, Medios tonos</td>
+</tr>
+<tr>
+<td><strong>Color</strong></td>
+<td>Tono, Saturación, Luminosidad</td>
+</tr>
+<tr>
+<td><strong>Balance de color</strong></td>
+<td>Cian–Rojo, Magenta–Verde, Amarillo–Azul</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Haga clic en un título para expandir o contraer una sección.</li>
+<li>La <strong>casilla de verificación</strong> de la derecha desactiva una sección y la vuelve a activar; resulta práctico para compararla con el original.</li>
+<li>La flecha <strong>Restablecer</strong> pone una sección a cero; <strong>Restablecer todo</strong>, en la parte inferior, lo restablece todo.</li>
+<li><strong>Predefinidos</strong>, en la parte superior, establece varios controles deslizantes a la vez (por ejemplo <em>Más cálido</em>, <em>Aclarar sombras</em>, <em>Colores vivos</em>, <em>Blanco y negro</em>). Con <strong>+</strong> guarda los ajustes actuales como predefinido propio.</li>
+<li><strong>Aplicar</strong> convierte el objeto con todos sus efectos en una imagen; después ya no se pueden cambiar los ajustes.</li>
+</ul>
+<p>Al soltar un control deslizante se crea un paso de deshacer. Las secciones también aparecen en la ventana acoplable <strong>Efectos</strong>, donde se pueden reordenar.</p>
+<h2 id="docker-effects"><a name="docker-effects"></a>Efectos de mapa de bits en objetos vectoriales</h2>
+<p>Los filtros del menú <strong>Mapas de bits</strong> (desenfoque, efectos artísticos, marcos, etc.) también actúan sobre objetos vectoriales y texto. En ellos no cambian los objetos, sino que se añaden como <strong>efecto en vivo</strong>: el objeto sigue siendo editable y el efecto se vuelve a calcular con cada cambio. En una imagen, en cambio, los filtros cambian los píxeles. El capítulo <a href="08-bitmaps.html#dlg-bitmap-effects">Mapas de bits</a> describe cada uno de los filtros.</p>
+<p>La ventana acoplable <strong>Efectos</strong> (<strong>Ventana &gt; Ventanas acoplables &gt; Efectos</strong>) enumera los efectos en vivo del objeto seleccionado, de arriba abajo en el orden en que se aplican.</p>
+<table>
+<thead>
+<tr>
+<th>Control</th>
+<th>Efecto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Marca de verificación (ojo)</td>
+<td>activar o desactivar el efecto</td>
+</tr>
+<tr>
+<td>Doble clic en un efecto, <strong>Editar …</strong></td>
+<td>abrir los ajustes del efecto</td>
+</tr>
+<tr>
+<td><strong>Subir (aplicar antes)</strong> / <strong>Bajar (aplicar después)</strong></td>
+<td>cambiar el orden</td>
+</tr>
+<tr>
+<td><strong>Eliminar efecto</strong></td>
+<td>quitar el efecto</td>
+</tr>
+<tr>
+<td><strong>Aplicar efectos</strong></td>
+<td>convierte el objeto junto con sus efectos en un mapa de bits</td>
+</tr>
+</tbody>
+</table>
+<p><a href="https://www.youtube.com/watch?v=zhL5F3JGeNI">Vídeo: Efectos de mapa de bits de un vistazo: 8 efectos en una foto</a></p>
+<h2 id="docker-path-effects"><a name="docker-path-effects"></a>Efectos de trazado</h2>
+<p>Los efectos de trazado cambian la forma de un objeto sin destruirla: usted sigue editando la forma original (por ejemplo con la herramienta Forma), mientras que lo que se dibuja y se exporta es el resultado. La ventana acoplable <strong>Efectos de trazado</strong> (<strong>Ventana &gt; Ventanas acoplables &gt; Efectos de trazado</strong>) enumera los efectos del objeto seleccionado; se aplican en orden.</p>
+<table>
+<thead>
+<tr>
+<th>Efecto</th>
+<th>Efecto sobre la forma</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Rugosidad</strong></td>
+<td>desplaza la línea de forma aleatoria transversalmente a su dirección: <strong>Espaciado:</strong> entre los puntos, <strong>Intensidad:</strong> del desplazamiento, <strong>Semilla:</strong> para obtener otro patrón, <strong>Suave</strong> para transiciones redondeadas en lugar de dentadas</td>
+</tr>
+<tr>
+<td><strong>Redondear esquinas</strong></td>
+<td>redondea todas las esquinas agudas con el <strong>Radio:</strong></td>
+</tr>
+<tr>
+<td><strong>Curvar</strong></td>
+<td>curva la forma a lo largo de un arco; <strong>Curvatura:</strong> en % de un semicírculo, los valores negativos curvan hacia abajo</td>
+</tr>
+<tr>
+<td><strong>Patrón a lo largo del trazado</strong></td>
+<td>repite una forma a lo largo de la línea (<strong>Repetir</strong>) o la estira una vez a lo largo de toda la longitud; <strong>Espaciado:</strong> entre las repeticiones, <strong>Anchura:</strong> transversal a la línea</td>
+</tr>
+<tr>
+<td><strong>Simetría de espejo</strong></td>
+<td>añade la imagen reflejada respecto a un eje que pasa por <strong>Centro X:</strong> / <strong>Centro Y:</strong> con el ángulo <strong>Eje:</strong></td>
+</tr>
+<tr>
+<td><strong>Simetría rotacional</strong></td>
+<td>añade <strong>Cantidad:</strong> copias giradas alrededor del centro</td>
+</tr>
+</tbody>
+</table>
+<p>Elija el efecto en la lista de la parte superior y haga clic en <strong>Añadir</strong>. Para <strong>Patrón a lo largo del trazado</strong>, seleccione juntas la línea y la forma del patrón; el objeto seleccionado que está más arriba se convierte en el patrón. La casilla situada delante de un efecto lo desactiva y lo activa, <strong>Subir</strong> / <strong>Bajar</strong> cambian el orden y <strong>Quitar</strong> lo elimina. <strong>Organizar &gt; Convertir en curvas</strong> convierte el resultado en una curva fija.</p>
+<h3 id="dibujo-sim-trico"><a name="dibujo-sim-trico"></a>Dibujo simétrico</h3>
+<p>Con <strong>Dibujar formas nuevas de forma simétrica</strong>, todas las curvas, rectángulos, elipses y polígonos que dibuje a partir de ese momento reciben automáticamente un efecto de simetría: <strong>Reflejar</strong> respecto a un eje (ángulo <strong>Eje:</strong>) o <strong>Girar</strong> con <strong>Cantidad:</strong> copias. Establezca el centro con <strong>Centro de la página</strong>, <strong>Centro de la selección</strong> o mediante valores numéricos. Mientras el modo está activado, el área de dibujo muestra el eje o los radios como una línea discontinua naranja.</p>
+<h3 id="dibujo-en-perspectiva"><a name="dibujo-en-perspectiva"></a>Dibujo en perspectiva</h3>
+<p>En el área <strong>Dibujo en perspectiva</strong>, active <strong>Dibujar formas nuevas sobre el plano</strong> y elija el <strong>Plano:</strong> <strong>Suelo</strong>, <strong>Pared izquierda</strong>, <strong>Pared derecha</strong> o <strong>De la selección</strong>. Para este último, seleccione primero un cuadrilátero, por ejemplo una curva con cuatro nodos, y haga clic en <strong>Usar el cuadrilátero seleccionado</strong>. El plano aparece como una cuadrícula azul.</p>
+<p>Todo lo que dibuje ahora con las herramientas Rectángulo, Elipse, Polígono o de curva queda sobre el plano: un rectángulo se convierte en un trapecio en la cuadrícula y un círculo en una elipse en perspectiva. Las esquinas que arrastre se quedan donde las haya arrastrado. Las formas conservan el efecto de trazado <strong>Perspectiva</strong> y siguen siendo editables en plano; junto con el dibujo simétrico, las copias se crean sobre el plano.</p>
+<h2 id="docker-symbols"><a name="docker-symbols"></a>Símbolos y clones</h2>
+<p>Los símbolos y los clones son referencias a un original: cuando cambia el original, todas las referencias cambian con él. Esto ahorra trabajo con logotipos, iconos o elementos decorativos que aparecen varias veces.</p>
+<h3 id="clones"><a name="clones"></a>Clones</h3>
+<ol>
+<li>Seleccione un objeto.</li>
+<li>Elija <strong>Edición &gt; Clonar</strong>.</li>
+</ol>
+<p>Puede mover, escalar y girar el clon. Toma su forma, su color y sus efectos del original.</p>
+<h3 id="dlg-tiled-clones"><a name="dlg-tiled-clones"></a>Clones en mosaico</h3>
+<p><strong>Edición &gt; Clones en mosaico …</strong> crea un patrón de filas y columnas a partir de un objeto seleccionado. La vista previa muestra el resultado inmediatamente.</p>
+<table>
+<thead>
+<tr>
+<th>Ajuste</th>
+<th>Efecto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Filas:</strong> / <strong>Columnas:</strong></td>
+<td>tamaño de la cuadrícula; el original forma el mosaico superior izquierdo</td>
+</tr>
+<tr>
+<td><strong>Simetría:</strong></td>
+<td><strong>Desplazar</strong>, <strong>Reflejar columnas</strong>, <strong>Reflejar columnas y filas</strong>, <strong>Girar 180° alternando</strong> o <strong>Girar 90° (roseta de 4)</strong></td>
+</tr>
+<tr>
+<td><strong>Separación horizontal:</strong> / <strong>Separación vertical:</strong></td>
+<td>separación entre los mosaicos en % del tamaño del objeto (negativa: superpuestos)</td>
+</tr>
+<tr>
+<td><strong>Desplazamiento por fila:</strong></td>
+<td>desplaza cada fila un % de la anchura, por ejemplo 50 % para un aparejo de ladrillos</td>
+</tr>
+<tr>
+<td><strong>Girar:</strong> / <strong>Escalar:</strong></td>
+<td>rotación en grados y cambio de tamaño en % que aumenta de columna en columna (campo izquierdo) o de fila en fila (campo derecho)</td>
+</tr>
+<tr>
+<td><strong>Clones vinculados (siguen al original)</strong></td>
+<td>los mosaicos son clones: si cambia el original, cambia todo el patrón. Sin esta opción se crean copias independientes</td>
+</tr>
+<tr>
+<td><strong>Tono (solo copias):</strong></td>
+<td>en las copias, gira el tono del relleno y del contorno por columna o por fila el ángulo indicado</td>
+</tr>
+</tbody>
+</table>
+<p>Los mosaicos se colocan en un grupo «Clones en mosaico» junto al original.</p>
+<h3 id="s-mbolos"><a name="s-mbolos"></a>Símbolos</h3>
+<ol>
+<li>Seleccione uno o varios objetos.</li>
+<li>Elija <strong>Edición &gt; Símbolo &gt; Nuevo símbolo …</strong> e introduzca un nombre.</li>
+</ol>
+<p>Los objetos se convierten en la definición del símbolo; en su lugar aparece una instancia del símbolo.</p>
+<p>La ventana acoplable <strong>Administrador de símbolos</strong> (<strong>Edición &gt; Símbolo &gt; Administrador de símbolos</strong>, <code>Ctrl+F3</code>) enumera todos los símbolos del documento con el número de sus instancias:</p>
+<ul>
+<li><strong>Insertar</strong> (o doble clic): coloca una instancia en el centro de la página actual.</li>
+<li><strong>Cambiar nombre …</strong>: da un nuevo nombre al símbolo.</li>
+<li><strong>Eliminar</strong>: elimina el símbolo. Esto solo es posible cuando ya no se utiliza ninguna instancia.</li>
+</ul>
+<h3 id="volver-a-objetos-normales"><a name="volver-a-objetos-normales"></a>Volver a objetos normales</h3>
+<p><strong>Edición &gt; Símbolo &gt; Convertir de nuevo en objetos</strong> convierte los clones o las instancias de símbolo seleccionados en objetos independientes que ya no siguen al original.</p>
+<h2 id="dlg-qrcode"><a name="dlg-qrcode"></a>Código QR</h2>
+<p><strong>Edición &gt; Insertar código QR …</strong> crea un código QR como objeto vectorial. Sigue siendo editable: cuando hay un código QR seleccionado, <strong>Editar código QR …</strong> en la barra de propiedades abre el mismo cuadro de diálogo.</p>
+<ol>
+<li>En <strong>Contenido:</strong>, elija el tipo: <strong>Texto</strong>, <strong>Sitio web</strong>, <strong>Correo electrónico</strong>, <strong>Teléfono</strong>, <strong>SMS</strong>, <strong>Wi-Fi</strong> o <strong>Tarjeta de visita</strong>.</li>
+<li>Rellene los campos, p. ej. la dirección web o, para Wi-Fi, <strong>Nombre de la red:</strong>, <strong>Contraseña:</strong> y <strong>Cifrado:</strong>.</li>
+<li>Establezca el aspecto en <strong>Apariencia</strong> y haga clic en <strong>OK</strong>.</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Ajuste</th>
+<th>Efecto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Corrección de errores:</strong></td>
+<td><strong>L – 7 %</strong>, <strong>M – 15 %</strong>, <strong>Q – 25 %</strong> o <strong>H – 30 %</strong>. Una corrección de errores más alta permite leer el código aunque esté sucio o tenga un logotipo en el centro, pero necesita más módulos</td>
+</tr>
+<tr>
+<td><strong>Módulos:</strong></td>
+<td><strong>Cuadrados</strong> o <strong>Puntos</strong></td>
+</tr>
+<tr>
+<td><strong>Zona de silencio:</strong></td>
+<td>margen en blanco alrededor del código, en módulos; la norma exige 4</td>
+</tr>
+<tr>
+<td><strong>Color:</strong></td>
+<td>color de los módulos</td>
+</tr>
+<tr>
+<td><strong>Fondo:</strong></td>
+<td>casilla de verificación y color para un fondo</td>
+</tr>
+<tr>
+<td><strong>Tamaño:</strong></td>
+<td>longitud del lado en mm (solo al insertar)</td>
+</tr>
+</tbody>
+</table>
+<p>Debajo de la vista previa, el cuadro de diálogo muestra la versión, el número de módulos y la cantidad de datos. Si los módulos son demasiado pequeños para la impresión, le avisa.</p>
+<blockquote>
+<p><strong>Consejo:</strong> Pruebe siempre un código QR con un teléfono móvil antes de imprimirlo.</p>
+</blockquote>
+<p><a href="https://www.youtube.com/watch?v=VYYiiuXrGNw">Vídeo: Folleto de empresa con mosaico de fotos y código QR: rectángulos girados, SuperClip, modo de fusión</a></p>
+<h2 id="barcode"><a name="barcode"></a>Código de barras</h2>
+<p><strong>Edición &gt; Insertar código de barras</strong> coloca un código de barras en el centro de la página. Sigue siendo un objeto editable: en la barra de propiedades, elija el tipo (<strong>EAN-13</strong>, <strong>EAN-8</strong>, <strong>UPC-A</strong>, <strong>Code 128</strong> o <strong>ITF (2 de 5 intercalado)</strong>), introduzca el contenido y active o desactive el texto legible bajo las barras.</p>
+<ul>
+<li>Para EAN y UPC basta con el número sin el dígito de control; TANGENTA lo añade. Si el dígito de control es incorrecto, se indica, y el código se muestra entonces como un marco vacío.</li>
+<li>Code 128 admite letras, cifras y signos de puntuación (sin diéresis); los contenidos formados solo por cifras con una longitud par se codifican de forma especialmente compacta.</li>
+<li>Las barras usan el color de relleno del objeto. Al escalar cambian la anchura y la altura de los módulos; para la impresión, la anchura de módulo de EAN no debería ser inferior a 0.26 mm (tamaño estándar 0.33 mm).</li>
+</ul>
+<h2 id="fotomosaico-y-puntillismo"><a name="fotomosaico-y-puntillismo"></a>Fotomosaico y puntillismo</h2>
+<p><strong>Efectos &gt; Fotomosaico …</strong> reconstruye una imagen seleccionada a partir de las imágenes de una carpeta, y <strong>Efectos &gt; Puntillismo …</strong> la reconstruye como una cuadrícula vectorial de círculos, cuadrados o una segunda forma seleccionada. Los efectos de <strong>Efectos &gt; Ajustar</strong> y <strong>Efectos &gt; Corrección</strong> actúan sobre imágenes. El capítulo <a href="08-bitmaps.html">Mapas de bits</a> describe ambos.</p>
+</body></html>

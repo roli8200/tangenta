@@ -2,6 +2,7 @@
 
 #include "Options.h"
 
+#include <QCoreApplication>
 #include <QHostAddress>
 #include <QJsonArray>
 #include <QJsonDocument>
@@ -198,7 +199,7 @@ void WebSearch::read(const QUrl& url, int maxChars, std::function<void(const QSt
         else
             text = QString::fromUtf8(body);
         if (text.length() > maxChars)
-            text = text.left(maxChars) + QStringLiteral("\n[… gekürzt]");
+            text = text.left(maxChars) + QCoreApplication::translate("vek::WebSearch", "\n[… gekürzt]");
         done(title, text, {});
     });
 }

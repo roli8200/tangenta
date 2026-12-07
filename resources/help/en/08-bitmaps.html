@@ -239,8 +239,29 @@ a { color: #1f5fae; }
 <li><strong>Page Curl</strong>: choose the <strong>Corner</strong>, <strong>Direction</strong> vertical or horizontal, <strong>Paper</strong> opaque or transparent, <strong>Curl color</strong>, <strong>Background color</strong> (or transparent), width and height of the curl.</li>
 <li><strong>Frame</strong> (Creative): Under <strong>Frame template</strong>, choose an edge shape (for example frayed paper, brushstroke, soft edge, stamp). <strong>Mode</strong> <strong>Mask (transparent edge)</strong> makes the edge transparent, <strong>Colored edge</strong> paints it in the <strong>Frame color</strong>. In addition, there are edge width, opacity, softness, scale, rotation, and variation. On a SuperClip frame, the contents are clipped at the calculated edge.</li>
 </ul>
+<h3 id="drawing-and-painting-as-if-by-hand"><a name="drawing-and-painting-as-if-by-hand"></a>Drawing and painting as if by hand</h3>
+<p><strong>Sketch pad</strong>, <strong>Charcoal</strong>, <strong>Watercolor</strong>, and <strong>Impressionist</strong> work like an artist: they first simplify the picture (foliage, nets, and small clutter become calm areas), then draw the outlines, and finally add tone, hatching, or color. A control with the same name works the same way in all of them:</p>
+<ul>
+<li><strong>Detail (sparse – rich)</strong>: on the left a quick sketch of the large shapes, on the right every detail.</li>
+<li><strong>Looseness</strong>: on the left clean, continuous lines, on the right loose sketch strokes with searching lines.</li>
+<li><strong>Leave / Erase / Reserve Highlights</strong>: how much of the bright areas stays white paper.</li>
+<li><strong>Open Edge</strong>: the drawing fades irregularly into the paper toward the edge of the picture.</li>
+</ul>
+<p>In <strong>Sketch pad</strong> you also control hatching, hatch spacing, direction (following the form or always at the <strong>Hand Angle</strong>), cross-hatching in the shadows, the <strong>pencil grade</strong> from H (light and fine) to 6B (soft and dark), and the paper texture. <strong>Charcoal</strong> adds <strong>Charcoal on Areas</strong> and <strong>Smudge</strong>; <strong>Watercolor</strong> adds a <strong>Pencil Underdrawing</strong> that shows through the washes, and <strong>Color Strength</strong>.</p>
+<p><strong>Impressionist</strong> has the <strong>Style</strong> list at the top: Monet (after "Impression, Sunrise": TANGENTA first looks at the image – what is near and essential is worked out, the distance only hinted in the haze –, lays a thin ground with a few deliberate marks and then paints it all by style transfer with the brushwork of Monet's painting; <strong>Brushwork of the model</strong> sets how strongly, <strong>Colours (photo – model)</strong> whether the photo's colours stay or Monet's colour harmony is used), Renoir (soft and warm), Pissarro (dense, crossed strokes), Sisley (light and cool), Van Gogh (long, sweeping brushstrokes with outlines), Seurat (dots of pure color), and Cézanne (slanted color planes with blue outlines). <strong>Stroke Length</strong> and <strong>Colored Shadows</strong> start from the chosen style (middle = like the painter); <strong>Canvas Showing</strong> and <strong>Outlines</strong> add to it.</p>
+<p><strong>Drawing models:</strong> Sketch pad, Charcoal, and the Watercolor underdrawing draw the outlines as if by hand with the “Informative Drawings” models (MIT license). If they are missing, the dialog shows <strong>Download Drawing Models</strong> at the top (about 34 MB, once, with checksum). Without the models TANGENTA computes the lines itself; all controls still work. The effects compute in the background: the mouse pointer shows the hourglass, and a progress bar runs below the preview.</p>
 <p><a href="https://www.youtube.com/watch?v=zhL5F3JGeNI">Video: Bitmap effects at a glance: 8 effects on one photo</a></p>
 <p><a href="https://www.youtube.com/watch?v=ErBpKuSLqDo">Video: Photo with a frayed frame and red tint – frame effect and multiply</a></p>
+<h3 id="dlg-ai-art"><a name="dlg-ai-art"></a>Draw with AI</h3>
+<p><strong>Bitmaps &gt; Art Strokes &gt; Draw with AI …</strong> is the second opinion on the computed strokes: an image model (OpenAI or Google Gemini, account as in <a href="#dlg-ai-image">Optimize Image with AI</a>) redraws the image.</p>
+<ul>
+<li><strong>Style</strong>: <strong>Pencil sketch</strong>, <strong>Charcoal drawing</strong>, <strong>Ink drawing</strong>, <strong>Watercolor</strong>, or <strong>Impressionism</strong> with <strong>In the style of</strong> Monet, Renoir, Pissarro, Sisley, van Gogh, Seurat, or Cézanne.</li>
+<li><strong>Settings</strong>: sliders as for the computed strokes, depending on the style, e.g. <strong>Details</strong>, <strong>Outlines</strong>/<strong>Edge</strong>, <strong>Looseness</strong>, <strong>Hatching</strong>, <strong>Hardness</strong>, <strong>Smudge</strong>, <strong>Water</strong>, <strong>Color strength</strong>, <strong>Stroke size</strong>, <strong>Stroke length</strong> and <strong>Lights</strong>. The image models have no style sliders of their own; TANGENTA writes the setting as an instruction into the request. In the middle (default) nothing is added, towards the ends ever more clearly. The effect is therefore less exact than with the computed effects. <strong>Closeness to photo</strong> applies to all styles: low = free interpretation of the subject, high = shapes and details as in the photo (with gpt-image-1 also the "input_fidelity" setting). The sliders are remembered per style.</li>
+<li><strong>Wish</strong>: in addition, e.g. "background only hinted".</li>
+<li><strong>Draw</strong> sends the image to the AI; each further request gives a new <strong>variant</strong>, with the original on the left for comparison.</li>
+<li><strong>Apply</strong> replaces the pixels of the image (can be undone). Cut-out images stay cut out.</li>
+</ul>
+<p>The AI keeps composition and proportions but invents details anew. The computed effects, on the other hand, work without the internet, exactly on the original, and as live effects.</p>
 <h2 id="dlg-trace"><a name="dlg-trace"></a>SuperTrace and Quick Trace</h2>
 <p>SuperTrace converts a pixel image into vector curves, for example a scanned logo.</p>
 <ul>
@@ -299,9 +320,19 @@ a { color: #1f5fae; }
 <td><strong>Group objects by color</strong></td>
 <td>Curves of the same color go into one group.</td>
 </tr>
+<tr>
+<td><strong>Detect gradients</strong></td>
+<td>Color gradients become real gradient fills instead of many color steps. For logos with a background, turn on <strong>Remove background</strong> first. With <strong>Contour lines</strong>, this avoids lines at the color steps of a gradient.</td>
+</tr>
 </tbody>
 </table>
-<p>The only <strong>Trace type</strong> currently available is <strong>Outline</strong>.</p>
+<p>At the top right, you choose the <strong>Trace type</strong>:</p>
+<ul>
+<li><strong>Outline (areas)</strong>: colored areas, as described above.</li>
+<li><strong>Centerline (strokes)</strong>: dark lines become strokes along their middle, with an adjustable outline width. Suited to line drawings, plans, and handwriting.</li>
+<li><strong>Contour lines (outlines only)</strong>: only the outlines of the areas as lines, for example for cutting plotters or lasers.</li>
+</ul>
+<p>While TANGENTA recalculates after a change, the preview shows <strong>Recalculating …</strong>; afterwards it shows the current state.</p>
 <h3 id="colors-tab"><a name="colors-tab"></a>Colors tab</h3>
 <p>Under <strong>Number of colors</strong>, you set how many colors are used for tracing; <strong>Sort by</strong> orders the list by <strong>Frequency</strong> or <strong>Similarity</strong>. Select several colors and click <strong>Merge</strong> to combine them into one color; <strong>Edit …</strong> changes the selected color.</p>
 <h3 id="result"><a name="result"></a>Result</h3>
@@ -416,6 +447,46 @@ a { color: #1f5fae; }
 </ol>
 <h3 id="costs"><a name="costs"></a>Costs</h3>
 <p>Billing is by usage with the provider, not by TANGENTA. For image editing, TANGENTA sends the image at a maximum of 1536 pixels; for slider suggestions, a reduced copy.</p>
+<h2 id="dlg-ai-expand"><a name="dlg-ai-expand"></a>Expand Image with AI</h2>
+<p><strong>Bitmaps &gt; Expand Image with AI …</strong> paints a missing border onto a photo, matching the image: more sky, more meadow, the continuation of a wall. This is often needed in layout work: a portrait photo has to fill a landscape frame, or a few millimetres of bleed are missing at the page edge for printing.</p>
+<p>The original is kept pixel for pixel. Only at the expanded edges does it blend softly into the new border in a narrow band. The image grows by the new border and stays in place.</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Expand</strong></td>
+<td><strong>Fill frame</strong>: up to the frame, if the image sits in a SuperClip frame or its frame was enlarged with the Shape tool. <strong>To the page edge with bleed</strong>: on the sides that are close to the page edge, beyond the edge. <strong>Aspect ratio</strong>: evenly on both sides, e.g. to 16:9 or the A format. <strong>Free</strong>: your own values per side.</td>
+</tr>
+<tr>
+<td><strong>Bleed</strong></td>
+<td>how far the image reaches beyond the page edge (print shops usually want 2 or 3 mm)</td>
+</tr>
+<tr>
+<td><strong>New border</strong></td>
+<td>Left, Top, Right, Bottom in mm as they appear in the document. Changing a value here switches to <strong>Free</strong>. Below, you see the new size in mm and pixels and the share of the new border in the area.</td>
+</tr>
+<tr>
+<td><strong>In the new border</strong></td>
+<td>empty = continue the image fittingly; otherwise a wish, e.g. "more sky with clouds"</td>
+</tr>
+<tr>
+<td><strong>AI account</strong>, <strong>Image model</strong></td>
+<td>access to OpenAI or Google Gemini with an API key, as in <a href="#dlg-ai-image">Optimize Image with AI</a></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Expand</strong> sends the image to the AI; the progress window shows what is happening. Each further request (<strong>Another Variant</strong>) gives a new variant; browse with the arrows. <strong>Apply</strong> inserts the variant shown; <strong>Edit &gt; Undo</strong> restores the original image.</p>
+<p>Good to know:</p>
+<ul>
+<li>The AI works with at most about 1500 pixels. With large photos, the new border is therefore less sharp than the original; for a few millimetres of bleed this is not noticeable.</li>
+<li>The larger the new border compared to the image, the more the AI has to invent. If it is larger than the image itself, the dialog warns you.</li>
+<li>For bleed without AI, imposition offers <strong>Fill missing bleed (mirror the page edge)</strong>, see <a href="12-dateien.html#print-ready">Prepare for print</a>.</li>
+</ul>
 <h2 id="dlg-cutout-assistant"><a name="dlg-cutout-assistant"></a>Cutout Assistant</h2>
 <p><strong>Bitmaps &gt; Cutout Assistant …</strong> removes the background of a photo. Try AI first: <strong>Cut out with AI</strong> finds the subject and marks it. If that is not quite right, touch it up by hand or mark everything by hand: you paint a band over the edge, fill the inside, and TANGENTA calculates the opacity of each pixel in the band. Fine hair is preserved, and color fringes from the old background can be removed.</p>
 <p><img alt="Cutout Assistant with a green band around a person with hair" src="../img/en/dlg-cutout-assistant.jpg" width="760" /></p>
@@ -432,10 +503,10 @@ a { color: #1f5fae; }
 </blockquote>
 <h3 id="procedure-by-hand"><a name="procedure-by-hand"></a>Procedure by hand</h3>
 <ol>
-<li><strong>Marker</strong>: Draw a closed line over the edge of the object, half on the object, half on the background. For hair and fur, paint wider so that all fine strands lie within the green band. The image border closes the line.</li>
-<li><strong>Fill</strong>: Click inside the marking (not on the band) to fill the object. If almost the entire image is filled afterward, the marking has a gap: undo the step, close the gap with the marker, and fill again.</li>
+<li><strong>Draw Edge</strong>: Drag a band across the edge of the object, half on the object and half on the background. For hair and fur, paint wider so that all the fine strands lie inside the green band. The edge of the image closes the band.</li>
+<li><strong>Fill</strong>: Click inside the edge (not on the band) to fill the object. If almost the whole image is filled afterwards, the edge has a gap: undo the step, close the gap with <strong>Draw Edge</strong>, and fill again.</li>
 <li>Click <strong>Preview</strong>. TANGENTA calculates the edges; a progress bar shows the status. Once the preview has been calculated, it is recalculated automatically after every change.</li>
-<li>Check the result on different backgrounds and touch it up with the detail brushes.</li>
+<li>Check the result on different backgrounds. If something is missing or background is left over, correct the edge there with <strong>Draw Edge</strong> and the <strong>Eraser</strong> and fill again with <strong>Fill</strong>.</li>
 <li>Choose the <strong>Result</strong> and click <strong>OK</strong>.</li>
 </ol>
 <h3 id="tools"><a name="tools"></a>Tools</h3>
@@ -448,28 +519,20 @@ a { color: #1f5fae; }
 </thead>
 <tbody>
 <tr>
-<td><strong>Marker</strong></td>
+<td><strong>Draw Edge</strong></td>
 <td>paints the green band over the edge</td>
 </tr>
 <tr>
 <td><strong>Eraser</strong></td>
-<td>removes marking, fill, and detail brush strokes</td>
+<td>removes the drawn edge and the fill again</td>
 </tr>
 <tr>
 <td><strong>Fill</strong></td>
-<td>fills the inside of the marking</td>
-</tr>
-<tr>
-<td><strong>Keep detail</strong></td>
-<td>Paint over parts of the object that are missing in the preview.</td>
-</tr>
-<tr>
-<td><strong>Remove detail</strong></td>
-<td>Paint over remnants of the background that remain in the preview.</td>
+<td>fills the inside of the edge</td>
 </tr>
 <tr>
 <td><strong>Hand</strong></td>
-<td>pans the image; also with the <code>Space</code> bar held down or the middle mouse button</td>
+<td>moves the image; also with the <code>Space</code> bar held down or the middle mouse button</td>
 </tr>
 </tbody>
 </table>

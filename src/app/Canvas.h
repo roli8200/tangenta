@@ -4,16 +4,23 @@
 #include "Scene3D.h"
 #include "TextFlow.h"
 #include "Editor.h"
+#include "Languages.h"
 #include "SnapEngine.h"
 #include "Tool.h"
 
 #include <QHash>
+#include <QSet>
 #include <QVariant>
 #include <QWidget>
 
 #include <array>
+#include <atomic>
 #include <memory>
 #include <optional>
+#include <QCursor>
+#include <QImage>
+
+class QVariantAnimation;
 
 namespace vek {
 
@@ -110,6 +117,8 @@ public:
     QVariant viewState() const { return QVariantList{m_zoom, m_origin}; }
     void setViewState(const QVariant& state);
     QTransform viewTransform() const;
+    // Übersetzte Seite: was sich im Original geändert hat, orange umrahmt (ROKA 01.12.)
+    const QList<doclang::SourceChange>& sourceChanges() const;
     QPointF toDoc(const QPointF& screen) const;
     QPointF toScreen(const QPointF& doc) const;
     double pixelsToDoc(double px) const { return px / m_zoom; }
@@ -163,8 +172,37 @@ public:
         QRectF rect;
     };
     EffectRaster rasterizeWithEffects(const DrawObject& o, double pxPerMm, int count = -1, bool silhouette = false) const;
+    // Bild darin (auch in Gruppen): als SuperClip-Rahmen maskiert es mit seiner Deckkraft
+    static bool containsImage(const DrawObject& o);
+    // Rechnet gerade Live-Effekte im Hintergrund (Anzahl Objekte)
+    int pendingEffects() const { return int(m_fxPending.size()); }
     // Doppelseiten: zweite Seite neben der aktuellen (Index, Versatz in mm), -1 = keine
     std::pair<int, double> facingPartner() const;
+
+    // --- Buchansicht (ROKA 30.11.) -------------------------------------------------------------------
+    // Das Dokument liegt wie ein Büchlein auf dem Tisch (Dokumentoption doc/layout/book): Titelseite allein rechts,
+    // dann Doppelseiten; Eselsohr unten rechts blättert vor, unten links zurück. Objekte über den Bund erscheinen auf
+    // beiden Seiten (auch in PDF und Druck).
+    bool bookView() const;
+    void setBookView(bool on);
+    // Doppelseiten gehören zum Dokument, nicht zur Ansicht (Dokumentoption doc/layout/spreads, gesetzt sobald die
+    // Buchansicht einmal an war): Objekte über den Bund werden in jeder Ansicht auf beiden Seiten gezeigt und ausgegeben
+    bool spreadsDocument() const;
+    // Um eine Doppelseite weiter (+1) bzw. zurück (-1), mit Blätter-Animation
+    void flipPage(int direction, bool animate = true);
+    bool isFlipping() const { return m_flip.has_value(); }
+    // Doppelseite der Seite index in der Buchansicht: (linke, rechte) Seite, -1 = keine
+    std::pair<int, int> spreadOf(int index) const;
+
+    // --- Sprachen nebeneinander (mehrsprachige Dokumente, ROKA 30.11.) ----------------------------
+    // Dieselbe Seite in einer zweiten Sprache daneben (nur Anzeige; ein Klick darauf wechselt die Sprache). Mit
+    // Doppelseiten liegt die Doppelseite der zweiten Sprache darunter, so bleibt die Buchansicht Zeile für Zeile.
+    void setCompareLanguage(const QString& code);
+    QString compareLanguage() const { return m_compareLanguage; }
+    // Versatz der Vergleichsseite zur aktuellen Seite (mm); leer = keine Vergleichsansicht
+    std::optional<QPointF> compareOffset() const;
+    // Aktuelle Seite (mit Partnerseite) und Vergleichsseite einpassen
+    void fitCompare();
 
     // --- Mehrseitenansicht --------------------------------------------------------------------
     // Alle Seiten nebeneinander und bearbeitbar (Dokumentoption doc/layout/multiPage). Werkzeuge
@@ -212,6 +250,41 @@ signals:
     // Vektordateien (PDF, SVG, EPS, AI, DXF, CDR …) auf die Seite gezogen; at = Stelle auf der Seite
     void vectorFilesDropped(const QStringList& paths, const QPointF& at);
     void viewChanged();
+    // Klick auf die Vergleichsseite: in diese Sprache wechseln (page: angeklickte Seite)
+    void compareLanguageClicked(const QString& code, int page);
+
+private:
+    QString m_compareLanguage;
+    mutable QString m_changesKey;
+    mutable QList<doclang::SourceChange> m_changes;
+    struct Flip {
+        int direction = 0;
+        double spine = 0.0, top = 0.0; // Rücken und Oberkante am Bildschirm
+        QSizeF size;                   // Seite in Bildschirmpunkten
+        QImage fromLeft, fromRight, toLeft, toRight;
+        double t = 0.0;
+    };
+    std::optional<Flip> m_flip;
+    QVariantAnimation* m_flipAnimation = nullptr;
+    double m_curlHover[2] = {0.0, 0.0}; // 0 zurück (links), 1 vor (rechts)
+    QVariantAnimation* m_curlAnimation[2] = {nullptr, nullptr};
+    bool m_curlCursor = false;
+    QCursor m_cursorBeforeCurl;
+    int m_lastBookPage = -1;
+    std::optional<std::pair<int, double>> bookPartner(int index) const;
+    void paintBookTable(QPainter& p) const;
+    void paintBookShadow(QPainter& p, const QRectF& spread) const;
+    // curls: Eselsohren (nicht beim zweiten Büchlein der Vergleichssprache)
+    void paintBookDecor(QPainter& p, const QRectF& pageRect, bool curls = true);
+    void paintCurl(QPainter& p, const QRectF& page, bool leftSide, double hover);
+    double curlSize(double hover) const;
+    int curlAt(const QPointF& pos) const;
+    void setCurlHover(int side);
+    void paintFlip(QPainter& p);
+    // Vergleichsseiten zeichnen (aktuelle Seite und Partner in der zweiten Sprache), Sprachnamen über den Seiten
+    void paintCompare(QPainter& p, const QRectF& pageRect, bool border);
+    void paintCompareLabels(QPainter& p, const QRectF& pageRect);
+    void paintSourceChanges(QPainter& p) const;
 
 protected:
     void paintEvent(QPaintEvent*) override;
@@ -230,6 +303,11 @@ protected:
 
 private:
     void paintPage(QPainter& p, const Page& page) const;
+    // Buch: Ablage auf dem Tisch, ausserhalb des Papiers (nicht zugeschnitten)
+    void paintDesktop(QPainter& p) const;
+    // Nur Objekte, die within (Koordinaten dieser Seite) berühren: Überstand der Nachbarseite über den Bund. Der ganze
+    // Rest der Nachbarseite stünde sonst unsichtbar (beschnitten) im PDF – Leser und der eigene Import zeigten ihn doppelt
+    void paintPageWithin(QPainter& p, const Page& page, const QRectF& within) const;
     void paintObject(QPainter& p, const DrawObject& o) const;
     void paintObjectSharp(QPainter& p, const DrawObject& o) const;
     // Wie paintObjectSharp, aber mit den Bitmap-Effekten des Objekts (gerastert)
@@ -251,6 +329,8 @@ private:
         QPoint pos;
         bool editing = false;
         bool locked = false;
+        bool cutOut = false;
+        bool frameHidden = false;
         friend bool operator==(const ClipBarState&, const ClipBarState&) = default;
     };
     ClipBarState m_clipBarState;
@@ -264,6 +344,9 @@ public:
     void paintShadow(QPainter& p, const DrawObject& o, const DropShadow& shadow) const;
     // Abbildung Objekt -> Schatten (Seitenkoordinaten), perspektivisch an Unter-/Oberkante
     static QTransform shadowTransform(const QRectF& bounds, const DropShadow& shadow);
+    // Bezugsrechteck des Schattens: bei freigestellten Bildern nur der deckende Teil (der Schlagschatten setzt an den
+    // Füssen des Motivs an, nicht am durchsichtigen Rand darunter), sonst das Begrenzungsrechteck
+    static QRectF shadowBounds(const DrawObject& o);
     // Kontur-Stufen eines Objekts (Seitenkoordinaten, von hinten nach vorn) mit Farben
     struct ContourStep {
         QPainterPath path;
@@ -385,6 +468,11 @@ private:
     bool m_panning = false;
     QPointF m_panStart;
     bool m_fitPending = true;
+    // Ansicht seit der letzten automatischen Einpassung unberührt (gleicher Zoom und Ursprung): ändert sich die Grösse
+    // (neues Dokumentfenster wird erst klein angelegt, dann maximiert), wird neu eingepasst (Video 61: 32 % statt ganze Seite)
+    double m_autoFitZoom = 0.0;
+    QPointF m_autoFitOrigin;
+    void autoFit();
     bool m_guidesVisible = true;
     std::optional<Guide> m_guidePreview;
     std::optional<BaselineGrid> m_baselinePreview;
@@ -393,6 +481,7 @@ private:
     mutable std::optional<QRectF> m_renderArea;
     mutable bool m_rendering = false;
     mutable bool m_output = false; // Druck/Export: nicht druckbare Ebenen auslassen
+    mutable bool m_skipDesktop = false; // Buch: Ablage nicht mit dem Papier zuschneiden, sie kommt danach
     QRectF paintArea() const { return m_renderArea.value_or(QRectF(rect())); }
     // Hintergrund-Bitmap (eingebettet im Bildpool oder verknüpfte Datei), zwischengespeichert
     mutable QString m_backgroundSource;
@@ -421,6 +510,10 @@ private:
         qreal dpr = 1.0;
     };
     mutable QHash<NodeId, BlendCache> m_blendCache;
+    // SuperClip mit Bild- oder Effektrahmen: gerasterte Inhalte (ohne Maske) am Bildschirm; Umschalten innen/aussen
+    // oder Rahmen zeigen maskiert dann nur neu (Video 59: ~3 s bei 6000 Zeichen Text)
+    mutable QHash<NodeId, BlendCache> m_clipContentCache;
+    mutable QHash<NodeId, BlendCache> m_clipMaskCache;
     // Gerasterte Bitmap-Effekte je Objekt: gültig, solange sich das Objekt (Inhalt laut
     // Serialisierung) und die Zoomstufe (Zweierpotenz) nicht ändern; Verschieben der Ansicht
     // rechnet nichts neu
@@ -429,7 +522,23 @@ private:
         double pxPerMm = 0.0;
         EffectRaster raster;
     };
-    mutable QHash<quint64, FxCache> m_fxCache;
+    // Je Objekt die letzten Stände, neuester zuerst: Rückgängig zeigt den vorigen sofort
+    mutable QHash<quint64, QList<FxCache>> m_fxCache;
+    // Auf dem Bildschirm rechnen die Effekte im Hintergrund (Impressionismus braucht Sekunden);
+    // bis dahin zeigt die Ansicht den letzten Stand bzw. das Objekt ohne Effekt
+    mutable QSet<QByteArray> m_fxPending;
+    // je Objekt die zuletzt bestellte Rechnung; ältere, noch wartende werden übersprungen
+    mutable QHash<quint64, std::shared_ptr<std::atomic<bool>>> m_fxLatest;
+    mutable std::shared_ptr<class BusyScopeHolder> m_fxBusy;
+    int m_fxEpoch = 0; // neues Dokument: Ergebnisse älterer Rechnungen verwerfen
+    struct EffectSource {
+        QImage image; // Objekt ohne Effekte, in der Grösse des Effektbilds
+        QRectF rect;
+        double pxPerMm = 0.0;
+        QList<BitmapEffect> stack;
+    };
+    EffectSource effectSource(const DrawObject& o, double pxPerMm, int count, bool silhouette) const;
+    void rememberEffect(quint64 slot, const QByteArray& key, double pxPerMm, const EffectRaster& raster) const;
     mutable QHash<NodeId, QByteArray> m_fxKeys; // Inhaltsschlüssel bis zur nächsten Dokumentänderung
     QByteArray fxKey(const DrawObject& o) const;
 public:

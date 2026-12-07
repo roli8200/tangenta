@@ -488,13 +488,68 @@ a { color: #1f5fae; }
 <td>the contents move along with the frame</td>
 </tr>
 <tr>
+<td><strong>Show Outside (Cut Out Shape)</strong></td>
+<td>shows the contents only outside the frame: the frame's shape becomes a hole</td>
+</tr>
+<tr>
+<td><strong>Hide Frame (Mask Only)</strong></td>
+<td>the frame itself is not shown and only acts as a mask</td>
+</tr>
+<tr>
 <td><strong>Center Contents</strong>, <strong>Fit Contents Proportionally</strong>, <strong>Fill Frame Proportionally</strong>, <strong>Stretch Contents to Fit Frame</strong></td>
 <td>fits the contents to the frame</td>
 </tr>
 </tbody>
 </table>
 <p>When a SuperClip is selected, a small bar appears above the drawing with <strong>Edit SuperClip</strong>, <strong>Select SuperClip contents</strong>, <strong>Extract Contents</strong>, <strong>Lock Contents (moves with the frame)</strong>, and <strong>Fit Contents</strong>. When editing, finish with <strong>Done</strong> or <code>Esc</code>.</p>
+<h3 id="images-as-masks"><a name="images-as-masks"></a>Images as masks</h3>
+<p>An image can be the frame as well. If it is cut out (see <a href="08-bitmaps.html">Cutout Assistant</a>), it is not the image
+rectangle that clips but the subject: where the image is opaque the contents show, where it is transparent they do
+not. This lets you fill the silhouette of a person with a pattern or a second photo, for example.</p>
+<p><strong>Show Outside (Cut Out Shape)</strong> reverses this: the contents get a hole in the shape of the subject, such as lettering
+with the silhouette cut out of it. <strong>Hide Frame</strong> no longer shows the image itself; it then only acts as a mask. You can
+also switch both in the bar on the SuperClip. Everything stays non-destructive: <strong>Extract Contents</strong> brings the
+originals back.</p>
+<p>The quickest way is the shaping commands (chapter <a href="04-objekte.html">Objects</a>): <strong>Trim</strong> with a cut-out image as the tool
+cuts its subject out of the target, <strong>Intersect</strong> keeps only the part of the target that lies within the subject. It
+also works the other way round: a photo can be trimmed with a vector shape without turning it into a curve.</p>
 <p><a href="https://www.youtube.com/watch?v=2BEWZDCxU9A">Video: Designing a complete real estate flyer – photo frames, SuperClip, and typography</a></p>
+<h2 id="docker-adjustments"><a name="docker-adjustments"></a>Adjustments</h2>
+<p>The <strong>Adjustments</strong> docker (<strong>Window &gt; Dockers &gt; Adjustments</strong>) corrects images directly with sliders, without a dialog. It works on the selected object – images as well as vector objects, text and groups. The adjustments are added to the effect stack as live effects: the object itself stays unchanged and the values can be changed at any time.</p>
+<table>
+<thead>
+<tr>
+<th>Section</th>
+<th>Sliders</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>White balance</strong></td>
+<td>Temperature (cooler–warmer), Tint (green–magenta)</td>
+</tr>
+<tr>
+<td><strong>Light</strong></td>
+<td>Brightness, Contrast, Highlights, Shadows, Midtones</td>
+</tr>
+<tr>
+<td><strong>Colour</strong></td>
+<td>Hue, Saturation, Lightness</td>
+</tr>
+<tr>
+<td><strong>Colour balance</strong></td>
+<td>Cyan–Red, Magenta–Green, Yellow–Blue</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Click a title to expand or collapse a section.</li>
+<li>The <strong>check box</strong> on the right switches a section off and on again – handy for comparing with the original.</li>
+<li>The <strong>reset</strong> arrow sets a section back to zero, <strong>Reset all</strong> at the bottom resets everything.</li>
+<li><strong>Presets</strong> at the top sets several sliders at once (for example <em>Warmer</em>, <em>Lighten shadows</em>, <em>Vivid colours</em>, <em>Black and white</em>). Use <strong>+</strong> to save the current settings as your own preset.</li>
+<li><strong>Apply</strong> converts the object with all its effects into an image; after that the adjustments can no longer be changed.</li>
+</ul>
+<p>Releasing a slider creates one undo step. The sections also appear in the <strong>Effects</strong> docker, where they can be reordered.</p>
 <h2 id="docker-effects"><a name="docker-effects"></a>Bitmap effects on vector objects</h2>
 <p>The filters from the <strong>Bitmaps</strong> menu (blur, artistic effects, frames, etc.) also work on vector objects and text. There they do not change the objects but are attached as a <strong>live effect</strong>: the object remains editable, and the effect is recalculated with every change. On an image, by contrast, the filters change the pixels. The chapter <a href="08-bitmaps.html#dlg-bitmap-effects">Bitmaps</a> describes the individual filters.</p>
 <p>The <strong>Effects</strong> docker (<strong>Window &gt; Dockers &gt; Effects</strong>) lists the live effects of the selected object, from top to bottom in the order in which they are applied.</p>

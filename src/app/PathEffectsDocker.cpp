@@ -11,6 +11,7 @@
 #include <QLabel>
 #include <QListWidget>
 #include <QPushButton>
+#include <QSignalBlocker>
 #include <QSpinBox>
 #include <QVBoxLayout>
 
@@ -196,6 +197,12 @@ PathEffectsDocker::PathEffectsDocker(Editor& editor, QWidget* parent)
     connect(&m_editor, &Editor::selectionChanged, this, &PathEffectsDocker::refresh);
     connect(&m_editor, &Editor::documentChanged, this, &PathEffectsDocker::refresh);
     connect(&m_editor, &Editor::documentReplaced, this, &PathEffectsDocker::refresh);
+    // Symmetrie-Mitte: Seitenmitte des neuen Dokuments (blieb auf der Mitte von A4 hoch, Video 63)
+    connect(&m_editor, &Editor::documentReplaced, this, [this] {
+        const QSizeF page = m_editor.currentPage().size();
+        m_symX->setValue(page.width() / 2);
+        m_symY->setValue(page.height() / 2);
+    });
     updateSymmetry();
     refresh();
 }
@@ -223,6 +230,9 @@ void PathEffectsDocker::refresh()
 {
     m_updating = true;
     const int row = m_list->currentRow();
+    // Liste still neu füllen: currentRowChanged(-1) beim Leeren baute sonst das Formular um, während eines seiner Felder
+    // noch sein Signal schickte – Absturz bei jeder Wertänderung (Video 63)
+    const QSignalBlocker quiet(m_list);
     m_list->clear();
     const QList<PathEffect> list = current();
     for (const PathEffect& e : list) {
@@ -251,8 +261,19 @@ void PathEffectsDocker::rebuildForm()
     if (signature == m_formSignature && !signature.isEmpty())
         return; // Werte stehen schon im Formular (es wird gerade darin geändert)
     m_formSignature = signature;
-    while (m_formLayout->rowCount() > 0)
-        m_formLayout->removeRow(0);
+    // alte Felder erst später freigeben (eines davon kann gerade sein Signal schicken)
+    while (m_formLayout->rowCount() > 0) {
+        const QFormLayout::TakeRowResult taken = m_formLayout->takeRow(0);
+        for (QLayoutItem* item : {taken.labelItem, taken.fieldItem}) {
+            if (!item)
+                continue;
+            if (QWidget* w = item->widget()) {
+                w->hide();
+                w->deleteLater();
+            }
+            delete item;
+        }
+    }
     m_fields.clear();
     if (signature.isEmpty())
         return;

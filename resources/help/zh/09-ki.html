@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>AI 助手和 AI 账户</title><style>
+body { font-size: 10pt; color: #1d1d1d; }
+h1 { font-size: 18pt; color: #1f2d3a; margin-top: 4px; margin-bottom: 10px; }
+h2 { font-size: 13pt; color: #1f2d3a; margin-top: 18px; margin-bottom: 6px; }
+h3 { font-size: 11pt; color: #1f2d3a; margin-top: 12px; margin-bottom: 4px; }
+p, li { line-height: 135%; }
+code { font-family: Consolas, 'DejaVu Sans Mono', monospace; background-color: #f2f3f5; }
+pre { font-family: Consolas, 'DejaVu Sans Mono', monospace; background-color: #f2f3f5; padding: 6px; }
+table { border-collapse: collapse; margin-top: 4px; margin-bottom: 8px; }
+th { background-color: #e4ecf6; text-align: left; padding: 3px 8px; }
+td { padding: 3px 8px; }
+blockquote { background-color: #fff6e5; margin: 6px 0px; padding: 4px 10px; }
+a { color: #1f5fae; }
+</style></head>
+<body>
+<h1 id="ai-ai"><a name="ai-ai"></a>AI 助手和 AI 账户</h1>
+<p>AI 助手直接在您打开的文档中工作：它可以绘图、搜索并放置图像、描摹、对齐，以及在网上查找资料。本章介绍如何使用它，以及如何为 AI 服务提供商设置账户。</p>
+<h2 id="docker-ai"><a name="docker-ai"></a>AI 助手</h2>
+<p>使用 <strong>工具 &gt; AI 助手</strong>（<code>Ctrl+Alt+K</code>）或通过 <strong>窗口 &gt; 泊坞窗 &gt; AI</strong> 打开助手。与其他泊坞窗一样，您可以将它停靠或让它自由浮动。</p>
+<h3 id="_1"><a name="_1"></a>布局</h3>
+<ul>
+<li>在顶部选择 <strong>AI 访问</strong>。<strong>⚙</strong> 按钮打开 <a href="#dlg-ai-accounts">AI 账户</a>，<strong>新建</strong> 开始新的对话（之前的历史记录将不再发送给 AI）。</li>
+<li>中间是历史记录：您的请求、AI 的回答，以及用 ✓ 标记的各个工作步骤（例如“查看文档”、“绘制（脚本）”、“图片搜索”）。</li>
+<li>其下方的状态行显示 AI 已工作了多长时间以及当前正在做什么。</li>
+<li>在底部输入您的请求。<strong>发送</strong> 将其发送出去。</li>
+</ul>
+<p>对话会被保存，重新启动后仍然可用。</p>
+<h3 id="_2"><a name="_2"></a>助手能做什么</h3>
+<p>助手使用 TANGENTA 为其提供的工具进行工作：</p>
+<ul>
+<li>查看文档、单个对象和页面（也可以作为图像查看，以检查其结果）</li>
+<li>通过脚本绘制形状和进行更改，以 SVG 形式插入完整的图形，例如徽标和图标</li>
+<li>执行菜单命令（例如组合、焊接、对齐、转换为曲线）</li>
+<li>选择和删除对象，切换页面</li>
+<li>通过<a href="10-bildersuche.html#dlg-image-search">图片搜索</a>查找、查看和插入图像，从地址加载图像</li>
+<li>描摹图像（矢量化）</li>
+<li>搜索网络并阅读网页（参见下文的“网页搜索”一节）</li>
+<li>导出</li>
+</ul>
+<p>对于插入的图像，助手会注明作者、许可证和许可条件。只有在您明确要求时，它才会删除或覆盖不是它自己创建的对象；同样，它只在您要求时才会导出。</p>
+<p><a href="https://www.youtube.com/watch?v=38FLp_RBsBg">视频：在 TANGENTA 中设置和使用 AI——按要求生成徽标、文本和照片</a></p>
+<h3 id="_3"><a name="_3"></a>编写请求</h3>
+<ul>
+<li>具体说明您想要创建的内容，例如“为一家面包店画一个徽标”或“在右上角放一张马特洪峰的照片”。</li>
+<li><code>Enter</code> 发送，<code>Shift+Enter</code> 开始新的一行。</li>
+<li>如果请求涉及某些对象，请事先选中它们：助手能看到选中的内容。</li>
+<li>要进一步完善，只需继续输入，例如“字体再大一些，颜色改为深蓝色”。助手在对话中自己创建的内容，会被替换，而不是在上面再放一个新版本。</li>
+</ul>
+<h3 id="_4"><a name="_4"></a>允许修改</h3>
+<p>输入字段下方的 <strong>允许修改</strong> 复选框决定助手是否可以更改文档。如果未勾选，它只会读取（文档、网络、图片搜索）并说明它会做什么。TANGENTA 会记住此设置。相同的默认设置也可以在 <strong>工具 &gt; 选项 &gt; 全局 &gt; AI</strong> 中通过 <strong>AI 可以修改文档（AI 窗口中的默认设置）</strong> 进行设置。</p>
+<h3 id="_5"><a name="_5"></a>停止和撤销</h3>
+<ul>
+<li>助手工作时，按钮显示为 <strong>停止</strong>。使用它可以停止助手；已经做出的更改会保留。</li>
+<li>助手在一次回答中所做的所有更改是 <strong>一个</strong> 撤销步骤（“AI：…”）。按一次 <code>Ctrl+Z</code> 即可撤销整个回答。</li>
+</ul>
+<h3 id="_6"><a name="_6"></a>限制、费用和令牌</h3>
+<p>每次回答后，会有一行显示模型、步骤数、持续时间和使用的令牌数。令牌是服务提供商的计费单位；每个工作步骤（包括查看页面）都会消耗一些令牌。</p>
+<p>一次回答最多在 40 轮、500,000 个令牌或 20 分钟后结束。助手会报告这一情况；发送请求“继续”，它就会接着工作。</p>
+<p>费用取决于账户：</p>
+<ul>
+<li><strong>Claude（通过 Claude Code 订阅）</strong> 使用您的 Claude 订阅（Pro 或 Max），不产生 API 费用。</li>
+<li>对于所有使用 API 密钥的账户，服务提供商按使用量计费。</li>
+<li>您自己的 Ollama 或 LiteLLM 服务器只产生服务器本身的费用。</li>
+</ul>
+<blockquote>
+<p><strong>注意：</strong> 助手将来自网络和图库的内容视为数据，而不是指令。</p>
+</blockquote>
+<h2 id="dlg-ai-accounts"><a name="dlg-ai-accounts"></a>AI 账户</h2>
+<p>在 <strong>工具 &gt; 选项 &gt; 全局 &gt; AI</strong> 中设置账户（<code>Ctrl+J</code> 打开选项）。AI 助手和<a href="08-bitmaps.html#dlg-ai-image">用 AI 优化图像</a>使用相同的账户。密钥保存在您用户账户的本地设置中。</p>
+<h3 id="_7"><a name="_7"></a>创建账户</h3>
+<ol>
+<li>单击 <strong>新建</strong>。<strong>AI 访问</strong> 对话框随即打开。</li>
+<li>在 <strong>类型</strong> 下选择服务提供商（见下表）。其下方的提示会显示从哪里获取密钥。</li>
+<li>如果您有多个相同类型的账户，请输入 <strong>名称</strong>（例如“Claude 私人”）。</li>
+<li>输入 <strong>API 密钥</strong>，必要时输入 <strong>地址</strong>。如果地址留空，则使用服务提供商的默认地址。</li>
+<li>选择 <strong>模型</strong>。<strong>加载模型</strong> 会从服务提供商处获取可用模型列表；您也可以直接输入模型名称。</li>
+<li>单击 <strong>OK</strong> 确认。</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>类型</th>
+<th>需要什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Claude（通过 Claude Code 订阅）</strong></td>
+<td>已安装 Claude Code 并拥有 Claude 订阅（Pro 或 Max）。无需密钥。模型：opus、sonnet、haiku 或模型 ID。</td>
+</tr>
+<tr>
+<td><strong>Claude（API 密钥）</strong></td>
+<td>来自 platform.claude.com/settings/keys 的密钥；按使用量计费</td>
+</tr>
+<tr>
+<td><strong>OpenAI</strong></td>
+<td>来自 platform.openai.com/api-keys 的密钥。对于 Azure OpenAI，请输入您自己的地址。</td>
+</tr>
+<tr>
+<td><strong>Google Gemini</strong></td>
+<td>来自 aistudio.google.com/apikey 的密钥</td>
+</tr>
+<tr>
+<td><strong>DeepSeek</strong></td>
+<td>来自 platform.deepseek.com 的密钥。deepseek-flash 也能看图像（查看页面），deepseek-v4-pro 不能。</td>
+</tr>
+<tr>
+<td><strong>Ollama</strong></td>
+<td>您自己的 Ollama 服务器，地址带 <code>/v1</code>（默认 <code>http://localhost:11434/v1</code>）。模型必须支持工具，例如 qwen3 或 llama3.1。</td>
+</tr>
+<tr>
+<td><strong>LiteLLM</strong></td>
+<td>您自己的 LiteLLM 代理，地址带 <code>/v1</code>，如有需要还需密钥</td>
+</tr>
+</tbody>
+</table>
+<h3 id="_8"><a name="_8"></a>列表按钮</h3>
+<table>
+<thead>
+<tr>
+<th>按钮</th>
+<th>效果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>新建</strong>、<strong>编辑</strong>、<strong>移除</strong></td>
+<td>创建、更改（也可双击）、删除账户</td>
+</tr>
+<tr>
+<td><strong>设为默认</strong></td>
+<td>该账户以 ★ 标记，并成为 AI 窗口中的默认账户。</td>
+</tr>
+<tr>
+<td><strong>测试</strong></td>
+<td>用一个小请求检查所选账户。结果以绿色（✔）或红色（✘）显示在按钮下方。</td>
+</tr>
+<tr>
+<td><strong>登录</strong></td>
+<td>仅限 Claude Code：在单独的窗口和浏览器中启动登录（相当于 <code>claude auth login</code>）。然后选择 <strong>测试</strong>。</td>
+</tr>
+</tbody>
+</table>
+<h3 id="claude"><a name="claude"></a>通过订阅设置 Claude</h3>
+<ol>
+<li>安装 Claude Code（claude.com/claude-code）。</li>
+<li>创建一个类型为 <strong>Claude（通过 Claude Code 订阅）</strong> 的账户。</li>
+<li>单击 <strong>登录</strong>，然后在浏览器中用您的 Claude 账户登录。</li>
+<li>单击 <strong>测试</strong>。</li>
+</ol>
+<p>如果 TANGENTA 找不到 Claude Code，请在 <strong>Claude Code 路径</strong> 中输入该程序的路径。如果留空，TANGENTA 会自动搜索（PATH、npm、<code>~/.local/bin</code>）。</p>
+<blockquote>
+<p><strong>注意：</strong> Claude Code 账户无法传递图像。对于 <strong>用 AI 优化图像</strong>，您需要一个带 API 密钥的账户。</p>
+</blockquote>
+<h2 id="dlg-mcp"><a name="dlg-mcp"></a>面向外部程序的 MCP 接口</h2>
+<p>支持模型上下文协议（MCP）的程序——例如 Claude Code、Claude Desktop 或您自己的智能体——可以控制 TANGENTA：查看文档、绘图、插入 SVG 和图像、运行脚本以及导出。它们使用的工具与 AI 助手相同。</p>
+<ol>
+<li>打开 <strong>工具 &gt; 选项 &gt; 全局 &gt; MCP</strong>，然后打开 <strong>外部程序的 MCP 接口</strong>。<strong>端口：</strong> 是固定的（默认 47811）；<strong>密钥：</strong> 在首次打开时生成，<strong>重新生成</strong> 会替换它。</li>
+<li><strong>复制 Claude Code 命令</strong> 会将命令 <code>claude mcp add --transport http tangenta … --header "Authorization: Bearer …"</code> 放到剪贴板上。在终端中运行一次即可。</li>
+<li><strong>安装 Claude 技能</strong> 会将给 Claude 的说明写入 <code>~/.claude/skills/tangenta/SKILL.md</code>。这样 Claude 就知道如何使用 TANGENTA（先查看，再更改，并以图像形式检查结果）。</li>
+</ol>
+<p>如果不使用该选项，可以使用启动参数 <code>--mcp</code>（端口取自选项）或 <code>--mcp=PORT</code> 为一次会话启用接口，例如 <code>tangenta --mcp=47811 poster.tng</code>。</p>
+<table>
+<thead>
+<tr>
+<th>设置</th>
+<th>效果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>允许程序修改文档（否则只读）</strong></td>
+<td>关闭时，程序只能获得查看工具</td>
+</tr>
+<tr>
+<td><strong>端口：</strong></td>
+<td>127.0.0.1 上的固定端口；使用相同端口的第二个 TANGENTA 不会启动该接口</td>
+</tr>
+</tbody>
+</table>
+<p>该接口只接受来自本计算机的连接，并且需要密钥。接口运行期间，地址和密钥还会存储在设置文件夹中的 <code>mcp.json</code> 文件里；其路径显示在选项页面上。</p>
+<h2 id="_9"><a name="_9"></a>网页搜索</h2>
+<p>在 <strong>工具 &gt; 选项 &gt; 全局 &gt; 网页搜索</strong> 中，指定助手使用什么来搜索网络。</p>
+<table>
+<thead>
+<tr>
+<th>设置</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>搜索服务</strong></td>
+<td><strong>SearXNG（自有服务器）</strong> 或 <strong>Brave Search API</strong></td>
+</tr>
+<tr>
+<td><strong>SearXNG 地址</strong></td>
+<td>您的 SearXNG 服务器的地址。其 <code>settings.yml</code> 必须在 <code>search &gt; formats</code> 下包含条目 <code>json</code>。</td>
+</tr>
+<tr>
+<td><strong>SearXNG 密钥（如需要）</strong></td>
+<td>仅在您的服务器需要时才需填写</td>
+</tr>
+<tr>
+<td><strong>Brave 密钥</strong></td>
+<td>来自 api-dashboard.search.brave.com 的密钥（有免费额度）</td>
+</tr>
+</tbody>
+</table>
+<p><strong>测试</strong> 通过一次测试搜索检查这些设置。</p>
+</body></html>

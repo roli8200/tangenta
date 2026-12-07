@@ -315,13 +315,71 @@ Result centerline(const QImage& source, const CenterlineSettings& s)
     shape.color = color;
     double widthSum = 0;
     double widthWeight = 0;
+    // Punkte (i-Punkt, Punkt im «!»): vom Gerippe eines runden Flecks bleibt kaum etwas, daraus wurde keine Linie,
+    // der Punkt fehlte (Video 65). Runde Tintenflecken (8-zusammenhängend, kaum grösser als ihr Durchmesser) werden
+    // Punkte: Mittelpunkt und grösster Abstand zum Papier als Radius.
+    struct Dot {
+        QPointF centre;
+        double radius;
+    };
+    std::vector<Dot> dots;
+    std::vector<int> part(skel.v.size(), -1);
+    std::vector<bool> partIsDot;
+    {
+        std::vector<int> stack;
+        // Teile der Tinte (nicht des Gerippes: die Ausdünnung löscht kleine runde Flecken ganz)
+        for (int start = 0; start < int(ink.v.size()); ++start) {
+            if (!ink.v[std::size_t(start)] || part[std::size_t(start)] >= 0)
+                continue;
+            const int id = int(partIsDot.size());
+            part[std::size_t(start)] = id;
+            stack.assign(1, start);
+            int x0 = ink.w, y0 = ink.h, x1 = -1, y1 = -1;
+            double radius = 0;
+            QPointF sum;
+            int count = 0;
+            while (!stack.empty()) {
+                const int i = stack.back();
+                stack.pop_back();
+                const int x = i % ink.w, y = i / ink.w;
+                x0 = std::min(x0, x);
+                y0 = std::min(y0, y);
+                x1 = std::max(x1, x);
+                y1 = std::max(y1, y);
+                radius = std::max(radius, double(dist[std::size_t(i)]));
+                sum += QPointF(x + 0.5, y + 0.5);
+                ++count;
+                for (int dy = -1; dy <= 1; ++dy)
+                    for (int dx = -1; dx <= 1; ++dx) {
+                        const int nx = x + dx, ny = y + dy;
+                        if ((!dx && !dy) || nx < 0 || ny < 0 || nx >= ink.w || ny >= ink.h)
+                            continue;
+                        const int j = ny * ink.w + nx;
+                        if (ink.v[std::size_t(j)] && part[std::size_t(j)] < 0) {
+                            part[std::size_t(j)] = id;
+                            stack.push_back(j);
+                        }
+                    }
+            }
+            // rund: kaum grösser als sein Durchmesser (Abstand zum Papier in der Mitte)
+            const bool dot = std::max(x1 - x0, y1 - y0) + 1 <= 2.0 * radius + 2.0;
+            partIsDot.push_back(dot);
+            if (dot)
+                dots.push_back(Dot{sum / double(count), radius});
+        }
+    }
+    double lineWidthSum = 0, lineLength = 0; // alle behaltenen Linien, auch bei eigener Breite je Linie
     for (int i = 0; i < lines.size(); ++i) {
         const auto& [poly, closed] = lines[i];
+        if (const int at = part[std::size_t(int(poly.first().y())) * skel.w + int(poly.first().x())]; at >= 0 && partIsDot[std::size_t(at)])
+            continue; // gehört zu einem Punkt
         double length = 0;
         for (int k = 1; k < poly.size(); ++k)
             length += QLineF(poly[k - 1], poly[k]).length();
         if (length < minLength)
             continue;
+        lineWidthSum += widths[std::size_t(i)] * length;
+        lineLength += length;
         QList<QPointF> pts(poly.begin(), poly.end());
         if (closed && pts.size() > 1)
             pts.removeLast();
@@ -345,8 +403,41 @@ Result centerline(const QImage& source, const CenterlineSettings& s)
             result.nodes += int(sp.nodes.size());
         }
     }
+    // Punkte, die mindestens fast so dick sind wie die Striche (kleinere Krümel sind Staub), als kleiner Kreis:
+    // mit der Strichbreite nachgezogen ergibt er einen gefüllten Punkt in der Grösse des Flecks
+    const double typical = lineLength > 0 ? lineWidthSum / lineLength : 0.0;
+    double uniform = widthWeight > 0 ? widthSum / widthWeight : 0.0;
+    for (const Dot& d : dots) {
+        if (d.radius < 1.0 || (typical > 0 && 2.0 * d.radius < 0.8 * typical) || (typical <= 0 && d.radius < 1.5))
+            continue;
+        if (s.uniformWidth && uniform <= 0)
+            uniform = 2.0 * d.radius; // nur Punkte: ihre eigene Dicke
+        const double stroke = s.uniformWidth ? uniform : 2.0 * d.radius;
+        const double r = std::max(0.25, d.radius - stroke / 2.0) * scale;
+        const QPointF c = d.centre * scale;
+        constexpr double k = 0.5522847498; // Kreis aus vier Bézierbögen
+        SubPath sp;
+        sp.closed = true;
+        const QPointF at[4] = {c + QPointF(r, 0), c + QPointF(0, r), c + QPointF(-r, 0), c + QPointF(0, -r)};
+        const QPointF tangent[4] = {QPointF(0, r * k), QPointF(-r * k, 0), QPointF(0, -r * k), QPointF(r * k, 0)};
+        for (int q = 0; q < 4; ++q) {
+            const int prev = (q + 3) % 4;
+            sp.nodes << CurveNode{at[q], true, at[prev] + tangent[prev], at[q] - tangent[q], NodeKind::Smooth};
+        }
+        if (s.uniformWidth) {
+            shape.paths << sp;
+        } else {
+            Shape own;
+            own.color = color;
+            own.paths << sp;
+            own.strokeWidth = std::max(0.5, stroke * scale);
+            own.area = 2.0 * d.radius;
+            result.shapes << own;
+            result.nodes += int(sp.nodes.size());
+        }
+    }
     if (s.uniformWidth && !shape.paths.isEmpty()) {
-        shape.strokeWidth = std::max(0.5, widthSum / widthWeight * scale);
+        shape.strokeWidth = std::max(0.5, uniform * scale);
         for (const SubPath& sp : shape.paths)
             result.nodes += int(sp.nodes.size());
         result.shapes << shape;

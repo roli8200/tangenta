@@ -9,9 +9,11 @@
 #include <QLabel>
 #include <QWidget>
 
+#include <atomic>
 #include <functional>
 #include <memory>
 
+class QProgressBar;
 class QComboBox;
 class QFormLayout;
 class QPushButton;
@@ -55,6 +57,8 @@ public:
     QPointF toImage(const QPointF& widget) const;
     // Lage der Teilungslinie im Feld (x), nur bei Vorher/Nachher sinnvoll
     double splitX() const;
+    // Grösse der gezeigten Vorschaubilder (wächst, sobald die schärfere Vorschau da ist)
+    QSize imageSize() const { return m_after.size(); }
     QSize sizeHint() const override;
     QSize minimumSizeHint() const override;
     std::function<void()> changed; // Teilung oder Zoom geändert
@@ -87,6 +91,10 @@ public:
     ImagePreviewDialog(const QString& title, const QImage& image, QWidget* parent = nullptr);
     // Ergebnis in voller Auflösung
     QImage result() const { return process(m_original); }
+    // Rechnung für einen anderen Faden: hält alle Einstellungen fest (Kopien, keine Bedienelemente).
+    // Leer = der Dialog rechnet nur im Hauptfaden.
+    virtual std::function<QImage(const QImage&)> processor() const { return {}; }
+    const QImage& originalImage() const { return m_original; }
 
 protected:
     // Bild mit den aktuellen Einstellungen bearbeiten
@@ -130,8 +138,21 @@ protected:
 
 private:
     void renderPreview();
+    void showPreview(const QImage& result);
+    // Schärfere Vorschau aus dem Original im Hintergrund, sobald die kleine steht
+    void renderSharp(int generation);
+    void setBusy(bool busy);
+    void showProgress();
 
     std::function<void(const Color&)> m_pick;
+    int m_generation = 0;      // jede neue Vorschau verwirft ältere Hintergrundrechnungen
+    bool m_smallPending = false;
+    bool m_sharpPending = false;
+    std::shared_ptr<std::atomic<int>> m_jobProgress; // Promille der laufenden Rechnung, -1 = unbekannt
+    QProgressBar* m_bar = nullptr;
+    QTimer* m_poll = nullptr;
+    double m_viewScale = 1.0;  // Breite der Vorschaubilder im Feld / Breite von m_small
+    QLabel* m_busy = nullptr;
     QTimer* m_previewTimer = nullptr;
     QComboBox* m_mode = nullptr;
     QImage m_shown;
@@ -147,6 +168,7 @@ struct SliderSpec {
     int minimum = -100;
     int maximum = 100;
     int value = 0;
+    QStringList choices; // nicht leer: Auswahlliste statt Regler (Wert = Index)
 };
 
 // Regler mit gekoppeltem Zahlenfeld als Zeile eines Formulars
@@ -196,6 +218,9 @@ public:
     void setValues(const QList<int>& values);
     QList<Color> colors() const { return m_colors; }
     void setColors(const QList<Color>& colors);
+    std::function<QImage(const QImage&)> processor() const override;
+    // Künstlerische Striche: fehlen die Zeichenmodelle, oben einen Hinweis mit «Herunterladen» zeigen
+    void offerDrawingModels();
 
 protected:
     QImage process(const QImage& image) const override;
@@ -232,6 +257,9 @@ private:
 std::unique_ptr<ImagePreviewDialog> createBitmapEffectDialog(const fx::Definition& def, const QImage& image, double referenceWidth,
                                                              QWidget* parent);
 void setBitmapEffectValues(ImagePreviewDialog& dialog, const BitmapEffect& effect);
+// Rechnet job in einem anderen Faden; das Fenster bleibt bedienbar, nach kurzer Zeit erscheint ein
+// Fortschrittsfenster mit «Abbrechen». Abgebrochen: leeres Bild.
+QImage computeInBackground(QWidget* parent, const QString& text, std::function<QImage()> job);
 BitmapEffect bitmapEffectValues(const ImagePreviewDialog& dialog, const fx::Definition& def);
 // Dialog mit den Werten von effect öffnen; bei OK stehen die neuen Werte in effect (true).
 // Effekte ohne Dialog: sofort true.

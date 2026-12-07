@@ -159,6 +159,7 @@ Die Statusleiste unten zeigt:
 - links die Position des Mauszeigers auf der Seite
 - in der Mitte Angaben zur Auswahl und kurze Meldungen, etwa «Gespeichert: …» oder Hinweise des aktiven Werkzeugs
 - rechts Füllung und Kontur der Auswahl
+- bei längeren Arbeiten (Öffnen, Speichern, Importieren, Exportieren, PDF, Drucken, Seriendruck, Vektorisieren, Effekte) rechts einen drehenden Kreis, Text mit Prozent und einen blauen Fortschrittsbalken; der Mauszeiger wird dabei zur Sanduhr (rechnet TANGENTA im Hintergrund weiter, zum Pfeil mit Sanduhr – dann lässt sich weiterarbeiten)
 
 ## Zoom und Ansicht
 

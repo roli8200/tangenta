@@ -1,5 +1,7 @@
 #pragma once
 
+#include <functional>
+
 #include <QList>
 #include <QPainterPath>
 #include <QRectF>
@@ -54,6 +56,21 @@ bool printImposed(const Canvas& canvas, QPrinter& printer, const impose::Result&
                   QString* error = nullptr);
 bool exportImposedPdf(const Canvas& canvas, const QString& path, const impose::Result& result, const QList<int>& pages, const QString& title,
                       QString* error = nullptr);
+// Fehlenden Anschnitt ergänzen: draw() zeichnet die Seite im aktuellen Koordinatensystem; vorher erscheint der
+// Seitenrand gespiegelt in den acht Anschnittfeldern um trim (Gerätekoordinaten). Der Aufrufer zeichnet danach die
+// Seite normal darüber, damit Objekte, die wirklich über den Rand reichen, gewinnen.
+void paintMirroredBleed(QPainter& p, const QRectF& trim, const QMarginsF& bleed, const std::function<void()>& draw);
+// Endformat (TrimBox) und Anschnitt (BleedBox) je Seite in ein PDF von QPdfWriter eintragen (inkrementell angehängt);
+// alle Masse in mm mit Ursprung oben links, media = Grösse des PDF-Blatts. false = Datei unverändert
+struct PdfPageBoxes {
+    QSizeF media;
+    QRectF trim;
+    QRectF bleed;
+    // Blattgrösse genau auf media (mm) setzen, oben links verankert: QPdfWriter rundet auf ganze Punkte
+    // (A5 wurde 420 x 595 pt = 148,2 x 209,9 mm, Video 66)
+    bool exactMedia = false;
+};
+bool addPdfPageBoxes(const QString& path, const QList<PdfPageBoxes>& boxes);
 
 // Einstellungen des Exportdialogs. Mit "Nur markierte Objekte" (only nicht leer) wird nur das
 // Rechteck um diese Objekte ausgegeben.

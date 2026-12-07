@@ -4,20 +4,73 @@
 #include "Canvas.h"
 #include "Options.h"
 #include "Serialization.h"
+#include "SpreadsheetImport.h"
 #include "TableFormula.h"
 
+#include <QClipboard>
 #include <QColorDialog>
+#include <QGuiApplication>
 #include <QKeyEvent>
 #include <QMenu>
+#include <QMimeData>
 #include <QMouseEvent>
 #include <QPainter>
 #include <QWheelEvent>
 
 namespace vek {
 
-TableTool::TableTool(Canvas& canvas) : Tool(canvas) {}
+TableTool::TableTool(Canvas& canvas) : Tool(canvas)
+{
+    m_follow = QObject::connect(&canvas.editor(), &Editor::documentChanged, &canvas, [this] { followDocument(); });
+}
 
-TableTool::~TableTool() = default;
+TableTool::~TableTool()
+{
+    QObject::disconnect(m_follow);
+}
+
+namespace {
+
+std::unique_ptr<TableObject> cloneTable(const TableObject& t)
+{
+    std::unique_ptr<Node> copy = serial::fromJson(serial::toJson(t), serial::Ids::Keep);
+    return std::unique_ptr<TableObject>(static_cast<TableObject*>(copy.release()));
+}
+
+} // namespace
+
+bool TableTool::releasesShortcut(const QKeyEvent* event) const
+{
+    // Tabelle > Zellen verbinden; Strg+B/L/E/R formatiert das Werkzeug selbst
+    return editing() && (event->modifiers() & Qt::ControlModifier) && event->key() == Qt::Key_M;
+}
+
+void TableTool::followDocument()
+{
+    if (!m_proto || !m_base)
+        return;
+    const auto* current = m_canvas.editor().document().findAs<TableObject>(m_target);
+    if (!current) {
+        // Tabelle weg (z.B. rückgängig gemacht): Bearbeitung ohne Übernahme beenden
+        m_proto.reset();
+        m_base.reset();
+        m_target = 0;
+        m_canvas.setHiddenObject(0);
+        m_canvas.update();
+        return;
+    }
+    if (current->sameContent(*m_base) && current->transform() == m_base->transform() && current->style() == m_base->style())
+        return;
+    std::unique_ptr<TableObject> fresh = cloneTable(*current);
+    fresh->mergeEditsFrom(*m_base, *m_proto);
+    m_base = cloneTable(*current);
+    m_proto = std::move(fresh);
+    m_row = std::clamp(m_row, 0, m_proto->rows() - 1);
+    m_col = std::clamp(m_col, 0, m_proto->columns() - 1);
+    m_anchorRow = std::clamp(m_anchorRow, 0, m_proto->rows() - 1);
+    m_anchorCol = std::clamp(m_anchorCol, 0, m_proto->columns() - 1);
+    m_canvas.update();
+}
 
 void TableTool::activate()
 {
@@ -44,8 +97,8 @@ void TableTool::beginEditing(NodeId table, int row, int column)
         return;
     if (m_target != table) {
         finishEditing();
-        std::unique_ptr<Node> copy = serial::fromJson(serial::toJson(*original), serial::Ids::Keep);
-        m_proto.reset(static_cast<TableObject*>(copy.release()));
+        m_proto = cloneTable(*original);
+        m_base = cloneTable(*original);
         m_target = table;
         m_canvas.setHiddenObject(table);
     }
@@ -124,6 +177,7 @@ void TableTool::finishEditing()
         return;
     Editor& ed = m_canvas.editor();
     const std::unique_ptr<TableObject> result = std::move(m_proto);
+    m_base.reset();
     const NodeId target = m_target;
     m_target = 0;
     m_canvas.setHiddenObject(0);
@@ -736,8 +790,18 @@ void TableTool::mouseRelease(QMouseEvent* event, const QPointF& doc)
 
 bool TableTool::keyPress(QKeyEvent* e)
 {
-    if (!m_proto)
+    if (!m_proto) {
+        // ohne Bearbeitung: Esc zurück zum Auswahlwerkzeug (Video 61: das Tabellenwerkzeug blieb aktiv)
+        if (e->key() == Qt::Key_Escape) {
+            m_canvas.setTool(ToolId::Pick);
+            return true;
+        }
         return false;
+    }
+    if (e->matches(QKeySequence::Paste)) {
+        pasteClipboard();
+        return true;
+    }
     if (e->modifiers() & Qt::ControlModifier) {
         // wie in Office: Strg+B fett, Strg+L/E/R links/zentriert/rechts
         switch (e->key()) {
@@ -762,7 +826,9 @@ bool TableTool::keyPress(QKeyEvent* e)
         m_lastReference.clear(); // nach einer Taste fügt ein Klick wieder einen neuen Bezug an
     switch (e->key()) {
     case Qt::Key_Escape:
+        // Bearbeitung abschliessen und zurück zum Auswahlwerkzeug; die Tabelle bleibt ausgewählt
         finishEditing();
+        m_canvas.setTool(ToolId::Pick);
         return true;
     case Qt::Key_Tab:
     case Qt::Key_Backtab:
@@ -833,6 +899,41 @@ bool TableTool::keyPress(QKeyEvent* e)
     m_proto->setCellText(m_row, m_col, text + typed);
     m_canvas.update();
     return true;
+}
+
+void TableTool::pasteCells(const QList<QStringList>& rows)
+{
+    if (!m_proto || rows.isEmpty())
+        return;
+    if (rows.size() == 1 && rows.first().size() == 1) {
+        m_proto->setCellText(m_row, m_col, m_proto->cell(m_row, m_col).text + rows.first().first());
+        m_canvas.update();
+        return;
+    }
+    int width = 0;
+    for (const QStringList& r : rows)
+        width = std::max(width, int(r.size()));
+    m_proto->pasteValues(rows, m_row, m_col);
+    // eingefügten Bereich markieren
+    m_anchorRow = m_row + int(rows.size()) - 1;
+    m_anchorCol = m_col + width - 1;
+    m_canvas.update();
+}
+
+void TableTool::pasteClipboard()
+{
+    const QMimeData* mime = QGuiApplication::clipboard()->mimeData();
+    if (!mime || !mime->hasText())
+        return;
+    QString text = mime->text();
+    // Excel und Calc schliessen mit einem Zeilenende ab
+    while (text.endsWith(QLatin1Char('\n')) || text.endsWith(QLatin1Char('\r')))
+        text.chop(1);
+    if (!text.contains(QLatin1Char('\t')) && !text.contains(QLatin1Char('\n'))) {
+        pasteCells({{text}});
+        return;
+    }
+    pasteCells(sheet::readTsv(text).rows);
 }
 
 bool TableTool::paletteColor(const std::optional<Color>& color, bool fill)

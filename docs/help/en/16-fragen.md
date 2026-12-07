@@ -34,7 +34,7 @@ TANGENTA follows your system language; if it does not support that language, it 
 
 ### Icons and bars are too small or too large
 
-Set a different level under **View > Interface Size** (80% to 200%) or choose "Fit to Screen Size". The change takes effect after a restart.
+Set a different level under **View > Interface Size** (70% to 200%) or choose "Fit to Screen Size". The change takes effect after a restart.
 
 ### How do I find out about new versions?
 

@@ -1,0 +1,563 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Modifier des objets – Guide de l’utilisateur – TANGENTA</title>
+  <meta name="description" content="Guide de l’utilisateur: Modifier des objets">
+  <link rel="canonical" href="https://tangenta.ch/fr/help/04-objekte.html">
+  <link rel="icon" href="../../img/favicon.png">
+  <link rel="stylesheet" href="../../styles.css?v=3e65514c00">
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="../../fr/index.html"><img src="../../img/tangenta.svg" alt="" width="32" height="32"><span>TANGENTA</span></a>
+  <nav class="links"><a href="../../fr/features.html">Fonctions</a><a href="../../fr/tutorials.html">Tutoriels</a><a href="../../fr/ai.html">Assistant IA</a><a href="../../fr/help/00-index.html" aria-current="page">Aide</a><a href="../../fr/download.html">Téléchargement</a><a href="https://github.com/roli8200/tangenta">GitHub</a></nav>
+  <details class="lang"><summary aria-label="Langue">FR</summary><div class="lang-menu"><a href="../../help.html" hreflang="de" lang="de"><b>DE</b> Deutsch</a><a href="../../en/help.html" hreflang="en" lang="en"><b>EN</b> English</a><a href="../../fr/help.html" hreflang="fr" lang="fr" aria-current="true"><b>FR</b> Français</a><a href="../../it/help.html" hreflang="it" lang="it"><b>IT</b> Italiano</a></div></details>
+  <a class="btn btn-primary btn-small" href="../../fr/download.html">Télécharger</a>
+  <details class="menu"><summary aria-label="Menu"><span></span><span></span><span></span></summary><div class="menu-panel"><a href="../../fr/features.html">Fonctions</a><a href="../../fr/tutorials.html">Tutoriels</a><a href="../../fr/ai.html">Assistant IA</a><a href="../../fr/help/00-index.html" aria-current="page">Aide</a><a href="../../fr/download.html">Téléchargement</a><a href="https://github.com/roli8200/tangenta">GitHub</a></div></details>
+</header>
+
+<main class="help">
+  <aside class="help-toc"><h2>Sommaire</h2><ol><li><a href="00-index.html">Aide de TANGENTA</a></li><li><a href="01-erste-schritte.html">Premiers pas</a></li><li><a href="02-oberflaeche.html">L&#x27;interface</a></li><li><a href="03-werkzeuge.html">Outils</a></li><li class="current"><a href="04-objekte.html" aria-current="page">Modifier des objets</a></li><li><a href="05-fuellung-kontur.html">Remplissage et contour</a></li><li><a href="06-text.html">Texte</a></li><li><a href="07-effekte.html">Effets</a></li><li><a href="08-bitmaps.html">Bitmaps</a></li><li><a href="09-ki.html">Assistant IA et accès IA</a></li><li><a href="10-bildersuche.html">Recherche d&#x27;images</a></li><li><a href="11-seiten-ebenen.html">Pages, calques et repères</a></li><li><a href="12-dateien.html">Fichiers, importation, exportation et impression</a></li><li><a href="13-anpassen.html">Personnaliser</a></li><li><a href="14-skripte.html">Scripts JavaScript</a></li><li><a href="15-tastenkuerzel.html">Raccourcis clavier</a></li><li><a href="16-fragen.html">Questions fréquentes</a></li></ol></aside>
+  <article class="help-body">
+<h1 id="modifier-des-objets">Modifier des objets</h1>
+<p>Ce chapitre montre comment sélectionner, déplacer, mettre à l'échelle, faire pivoter et ordonner des objets, comment les aligner, les grouper et les combiner en nouvelles formes, et comment modifier des courbes nœud par nœud.</p>
+<h2 id="selectionner">Sélectionner</h2>
+<p>La plupart des commandes agissent sur la sélection. Vous sélectionnez avec l'outil <a href="03-werkzeuge.html#tool-pick">Sélecteur</a>.</p>
+<table>
+<thead>
+<tr>
+<th>Action</th>
+<th>Effet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>clic sur un objet</td>
+<td>le sélectionne</td>
+</tr>
+<tr>
+<td><code>Shift</code>+clic</td>
+<td>ajoute un objet à la sélection ou l'en retire</td>
+</tr>
+<tr>
+<td>glisser dans une zone vide</td>
+<td>cadre de sélection : sélectionne les objets qui s'y trouvent entièrement</td>
+</tr>
+<tr>
+<td><code>Shift</code>+glisser dans une zone vide</td>
+<td>complète la sélection avec le cadre</td>
+</tr>
+<tr>
+<td><code>Ctrl+A</code></td>
+<td><strong>Édition &gt; Tout sélectionner &gt; Tout sélectionner</strong></td>
+</tr>
+<tr>
+<td><code>Esc</code> ou clic dans une zone vide</td>
+<td>annule la sélection</td>
+</tr>
+</tbody>
+</table>
+<p>Sous <strong>Édition &gt; Tout sélectionner</strong>, vous trouvez aussi <strong>Texte</strong> (tous les objets texte) et <strong>Nœuds</strong> (tous les nœuds de la courbe en cours de modification avec l'outil Forme). <strong>Édition &gt; Rechercher et remplacer &gt; Rechercher des objets …</strong> sélectionne des objets selon leurs propriétés.</p>
+<p>La barre d'état indique ce qui est sélectionné. Les objets verrouillés affichent de petits cadenas au lieu des poignées.</p>
+<h2 id="transformer">Transformer</h2>
+<h3 id="deplacer">Déplacer</h3>
+<ul>
+<li>Faites glisser l'objet. <code>Ctrl</code> limite le mouvement à l'horizontale ou à la verticale.</li>
+<li>Pendant le glissement, l'original reste en place et la nouvelle position apparaît sous forme de contour bleu. Une étape d'annulation n'est créée qu'au relâchement.</li>
+<li>Pendant le déplacement, la sélection s'aligne sur les nœuds, les centres, les bords, les repères et la page (voir <a href="#snapping">Alignement magnétique</a>).</li>
+<li>Saisissez des valeurs exactes dans <strong>Position x (centre)</strong> et <strong>Position y (centre)</strong> dans la barre de propriétés.</li>
+</ul>
+<h3 id="decaler-avec-les-touches-flechees">Décaler avec les touches fléchées</h3>
+<table>
+<thead>
+<tr>
+<th>Touche</th>
+<th>Effet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>touche fléchée</td>
+<td>décale de la distance de décalage de la page (par défaut 0.1 mm)</td>
+</tr>
+<tr>
+<td><code>Shift</code>+touche fléchée</td>
+<td>super-décalage : un multiple de la distance</td>
+</tr>
+<tr>
+<td><code>Ctrl</code>+touche fléchée</td>
+<td>micro-décalage : une fraction de la distance</td>
+</tr>
+</tbody>
+</table>
+<p>Définissez la distance dans la barre de propriétés lorsque rien n'est sélectionné : <strong>Distance de décalage (touches fléchées)</strong>. Définissez les facteurs du super-décalage et du micro-décalage (par défaut ×2 et ÷2) sous <strong>Outils &gt; Options …</strong>, page <strong>Règles</strong>, dans <strong>Super décalage (Maj)</strong> et <strong>Micro décalage (Ctrl)</strong>. Les touches fléchées ne fonctionnent que lorsque la zone de dessin a le focus.</p>
+<h3 id="mettre-a-lechelle-et-etirer">Mettre à l'échelle et étirer</h3>
+<ul>
+<li>Faites glisser une <strong>poignée d'angle</strong> : mise à l'échelle proportionnelle.</li>
+<li>Faites glisser une <strong>poignée latérale</strong> : uniquement plus large/plus étroit ou plus haut/plus bas.</li>
+<li><code>Shift</code> : à partir du centre. <code>Ctrl</code> : par pas de 100 %.</li>
+<li>Valeurs exactes : <strong>Largeur</strong>, <strong>Hauteur</strong>, <strong>Échelle horizontale</strong>, <strong>Échelle verticale</strong> dans la barre de propriétés. Avec <strong>Conserver les proportions</strong>, les deux directions changent ensemble. Une échelle en pourcentage se rapporte à la taille actuelle ; ensuite, le champ revient à 100 %.</li>
+</ul>
+<h3 id="faire-pivoter-et-incliner">Faire pivoter et incliner</h3>
+<ol>
+<li>Cliquez une seconde fois sur l'objet sélectionné. Les poignées deviennent des doubles flèches et le centre de rotation ⊙ apparaît au milieu.</li>
+<li>Faites glisser une <strong>poignée d'angle</strong> pour faire pivoter (<code>Ctrl</code> : pas de 15°), ou une <strong>poignée latérale</strong> pour incliner.</li>
+<li>Vous pouvez auparavant faire glisser le centre de rotation ⊙ à un autre endroit.</li>
+</ol>
+<p>Un nouveau clic revient à la mise à l'échelle. Vous pouvez aussi saisir l'angle directement dans <strong>Angle de rotation (sens antihoraire)</strong>. Pour faire pivoter, appliquer un miroir, mettre à l'échelle et incliner librement autour d'un point quelconque, utilisez l'outil <a href="03-werkzeuge.html#tool-transform">Transformation libre</a>.</p>
+<h3 id="appliquer-un-miroir">Appliquer un miroir</h3>
+<ul>
+<li>Boutons <strong>Miroir horizontal</strong> et <strong>Miroir vertical</strong> dans la barre de propriétés ou dans le menu <strong>Disposition</strong>.</li>
+<li>Ou faites glisser une poignée avec <code>Ctrl</code> au-delà du côté opposé (−100 %).</li>
+</ul>
+<p><strong>Disposition &gt; Effacer les transformations</strong> supprime à nouveau la rotation, l'inclinaison et le miroir.</p>
+<h3 id="copier-en-faisant-glisser">Copier en faisant glisser</h3>
+<table>
+<thead>
+<tr>
+<th>Action</th>
+<th>Effet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>clic droit pendant le glissement (déplacement, mise à l'échelle, rotation, inclinaison)</td>
+<td>l'original reste, une copie est créée à la nouvelle position au relâchement (une étape d'annulation)</td>
+</tr>
+<tr>
+<td><code>Space</code> pendant le glissement</td>
+<td>dépose immédiatement une copie à la position actuelle, et vous continuez à faire glisser</td>
+</tr>
+<tr>
+<td>glisser avec le bouton droit de la souris</td>
+<td>au relâchement, un menu demande : <strong>Déplacer ici</strong>, <strong>Copier ici</strong>, <strong>Copier le remplissage ici</strong>, <strong>Copier le contour ici</strong>, <strong>Copier toutes les propriétés ici</strong>, <strong>SuperClip à l'intérieur</strong></td>
+</tr>
+</tbody>
+</table>
+<h3 id="dupliquer">Dupliquer</h3>
+<table>
+<thead>
+<tr>
+<th>Commande</th>
+<th>Touche</th>
+<th>Effet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Édition &gt; Dupliquer</strong></td>
+<td><code>Ctrl+D</code></td>
+<td>copie décalée de la distance de duplication</td>
+</tr>
+<tr>
+<td><strong>Édition &gt; Dupliquer sur place</strong></td>
+<td><code>+</code> du pavé numérique</td>
+<td>copie sans décalage</td>
+</tr>
+<tr>
+<td><strong>Édition &gt; Duplication multiple …</strong></td>
+<td><code>Ctrl+Shift+D</code></td>
+<td>nombre de copies avec décalage horizontal et vertical</td>
+</tr>
+<tr>
+<td><strong>Édition &gt; Répéter</strong></td>
+<td><code>Ctrl+R</code></td>
+<td>répète la dernière commande sur la sélection actuelle</td>
+</tr>
+</tbody>
+</table>
+<p>Définissez la distance de duplication dans la barre de propriétés lorsque rien n'est sélectionné (<strong>Distance de duplication horizontale</strong>, <strong>Distance de duplication verticale</strong>).</p>
+<p><a href="https://www.youtube.com/watch?v=NiArYGaMrtI">Vidéo : L'outil Sélecteur – mettre à l'échelle, miroir, rotation, inclinaison, dupliquer</a></p>
+<h2 id="docker-transform">Menu fixe Transformations</h2>
+<p>Le menu fixe <strong>Transformations</strong> transforme la sélection avec des valeurs exactes. Ouvrez-le via <strong>Disposition &gt; Transformations</strong> ou directement avec un raccourci :</p>
+<table>
+<thead>
+<tr>
+<th>Page</th>
+<th>Touche</th>
+<th>Champs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Position</td>
+<td><code>Alt+F7</code></td>
+<td>H, V en mm ; <strong>Position relative</strong> déplace de ces valeurs au lieu de déplacer à cette position</td>
+</tr>
+<tr>
+<td>Rotation</td>
+<td><code>Alt+F8</code></td>
+<td>angle en degrés (sens antihoraire)</td>
+</tr>
+<tr>
+<td>Mise à l'échelle et miroir</td>
+<td><code>Alt+F9</code></td>
+<td>H, V en % ; <strong>Miroir horizontal</strong>, <strong>Miroir vertical</strong>, <strong>Proportionnel</strong></td>
+</tr>
+<tr>
+<td>Taille</td>
+<td><code>Alt+F10</code></td>
+<td>L, H en mm ; <strong>Proportionnel</strong></td>
+</tr>
+<tr>
+<td>Inclinaison</td>
+<td>–</td>
+<td>H, V en degrés</td>
+</tr>
+</tbody>
+</table>
+<ol>
+<li>Choisissez la page en haut et saisissez les valeurs.</li>
+<li>Dans la grille 3×3, choisissez le <strong>Point de référence</strong> sur le cadre de délimitation de la sélection (par exemple l'angle autour duquel faire pivoter).</li>
+<li>Saisissez un nombre sous <strong>Copies</strong> si vous souhaitez créer des copies. Chaque copie est transformée par rapport à la précédente ; vous créez ainsi par exemple des rangées ou des rosaces.</li>
+<li>Cliquez sur <strong>Appliquer</strong>.</li>
+</ol>
+<h2 id="ordre">Ordre</h2>
+<p>Modifiez l'ordre d'empilement sous <strong>Disposition &gt; Ordre</strong> ou dans le menu contextuel :</p>
+<table>
+<thead>
+<tr>
+<th>Commande</th>
+<th>Touche</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Premier plan de la page</td>
+<td><code>Ctrl+Home</code></td>
+</tr>
+<tr>
+<td>Arrière-plan de la page</td>
+<td><code>Ctrl+End</code></td>
+</tr>
+<tr>
+<td>Premier plan du calque</td>
+<td><code>Shift+Page Up</code></td>
+</tr>
+<tr>
+<td>Arrière-plan du calque</td>
+<td><code>Shift+Page Down</code></td>
+</tr>
+<tr>
+<td>Avancer d'un plan</td>
+<td><code>Ctrl+Page Up</code></td>
+</tr>
+<tr>
+<td>Reculer d'un plan</td>
+<td><code>Ctrl+Page Down</code></td>
+</tr>
+<tr>
+<td>Devant … / Derrière …</td>
+<td>cliquez ensuite sur l'objet devant ou derrière lequel la sélection est placée (<code>Esc</code> annule)</td>
+</tr>
+<tr>
+<td>Inverser l'ordre</td>
+<td>–</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Premier plan du calque</strong> et <strong>Arrière-plan du calque</strong> sont aussi disponibles sous forme de boutons dans la barre de propriétés. Le chapitre <a href="11-seiten-ebenen.html">Pages et calques</a> décrit les calques et les pages.</p>
+<h2 id="docker-align">Aligner et distribuer</h2>
+<h3 id="alignement-rapide">Alignement rapide</h3>
+<p>Pour les cas les plus courants, il existe sous <strong>Disposition &gt; Aligner et distribuer</strong> des commandes accessibles avec une seule touche :</p>
+<table>
+<thead>
+<tr>
+<th>Commande</th>
+<th>Touche</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Aligner à gauche / Aligner à droite</td>
+<td><code>L</code> / <code>R</code></td>
+</tr>
+<tr>
+<td>Aligner en haut / Aligner en bas</td>
+<td><code>T</code> / <code>B</code></td>
+</tr>
+<tr>
+<td>Centrer horizontalement / Centrer verticalement</td>
+<td><code>E</code> / <code>C</code></td>
+</tr>
+<tr>
+<td>Centrer sur la page</td>
+<td><code>P</code></td>
+</tr>
+<tr>
+<td>Centrer horizontalement sur la page / Centrer verticalement sur la page</td>
+<td>–</td>
+</tr>
+</tbody>
+</table>
+<p>La référence est l'<strong>objet sélectionné en dernier</strong> (dans l'ordre où vous avez cliqué). Si vous avez sélectionné avec un cadre, il s'agit de l'objet en haut à gauche. Un objet seul s'aligne sur la page.</p>
+<h3 id="boite-de-dialogue-aligner-et-distribuer">Boîte de dialogue Aligner et distribuer</h3>
+<p><strong>Disposition &gt; Aligner et distribuer &gt; Aligner et distribuer …</strong> (<code>Ctrl+Shift+A</code>, également disponible sous forme de bouton dans la barre de propriétés lorsque plusieurs objets sont sélectionnés) ouvre une fenêtre avec deux onglets. Elle reste ouverte ; <strong>Appliquer</strong> agit toujours sur la sélection actuelle.</p>
+<p><img loading="lazy" alt="Boîte de dialogue Aligner et distribuer, onglet Aligner" src="../../hilfe/img/en/dlg-align.png" /></p>
+<ul>
+<li>Onglet <strong>Aligner</strong> : <strong>Gauche</strong>, <strong>Centré</strong> ou <strong>Droite</strong> et <strong>Haut</strong>, <strong>Milieu</strong> ou <strong>Bas</strong>. Sous <strong>Aligner les objets sur :</strong>, choisissez la référence : <strong>Objets actifs</strong>, <strong>Bord de la page</strong>, <strong>Centre de la page</strong>, <strong>Grille</strong> ou <strong>Point spécifié</strong> (avec x et y en mm). Le texte est aligné selon son cadre de délimitation.</li>
+<li>Onglet <strong>Distribuer</strong> : horizontalement <strong>Gauche</strong>, <strong>Centré</strong>, <strong>Espacement</strong>, <strong>Droite</strong>, verticalement <strong>Haut</strong>, <strong>Milieu</strong>, <strong>Espacement</strong>, <strong>Bas</strong>. <strong>Espacement</strong> crée des intervalles égaux entre les objets. Sous <strong>Distribuer sur</strong>, choisissez <strong>Étendue de la sélection</strong> (entre les objets les plus éloignés) ou <strong>Étendue de la page</strong> (sur toute la page).</li>
+</ul>
+<h2 id="grouper-et-combiner">Grouper et combiner</h2>
+<table>
+<thead>
+<tr>
+<th>Commande (menu Disposition)</th>
+<th>Touche</th>
+<th>Effet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Grouper</td>
+<td><code>Ctrl+G</code></td>
+<td>réunit la sélection en un groupe ; les objets restent indépendants</td>
+</tr>
+<tr>
+<td>Dissocier</td>
+<td><code>Ctrl+U</code></td>
+<td>dissout le groupe sélectionné</td>
+</tr>
+<tr>
+<td>Dissocier tout</td>
+<td>–</td>
+<td>dissout aussi les groupes imbriqués</td>
+</tr>
+<tr>
+<td>Fusionner</td>
+<td><code>Ctrl+L</code></td>
+<td>transforme plusieurs objets en une courbe comportant plusieurs sous-tracés</td>
+</tr>
+<tr>
+<td>Séparer</td>
+<td><code>Ctrl+K</code></td>
+<td>divise une courbe en ses sous-tracés</td>
+</tr>
+</tbody>
+</table>
+<p><code>Ctrl+K</code> sépare aussi le mélange, le contour, l'extrusion et l'ombre bloc de l'objet source. Le texte artistique se divise en lignes, une ligne seule en mots, un mot seul en caractères ; le texte reste du texte et reste en place.</p>
+<h2 id="verrouiller">Verrouiller</h2>
+<ul>
+<li><strong>Disposition &gt; Verrouiller l'objet</strong> : l'objet peut être sélectionné, mais ne peut plus être déplacé ni modifié. Il affiche de petits cadenas au lieu des poignées.</li>
+<li><strong>Disposition &gt; Déverrouiller l'objet</strong> supprime le verrouillage de la sélection, <strong>Déverrouiller tous les objets</strong> celui de tous les objets.</li>
+</ul>
+<p>Le menu contextuel affiche toujours celui des deux éléments qui convient.</p>
+<h2 id="mise-en-forme-souder-decouper-intersection">Mise en forme : souder, découper, intersection</h2>
+<p>Avec les commandes de mise en forme, vous combinez plusieurs objets en de nouveaux contours. Elles sont disponibles sous <strong>Disposition &gt; Mise en forme</strong>, sous forme de boutons dans la barre de propriétés (dès qu'au moins deux objets sont sélectionnés) et dans le menu fixe <strong>Mise en forme</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Commande</th>
+<th>Résultat</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Souder</td>
+<td>tous les objets sont fusionnés en un seul contour</td>
+</tr>
+<tr>
+<td>Découper</td>
+<td>la cible perd ce que les autres objets recouvrent ; les autres restent</td>
+</tr>
+<tr>
+<td>Intersection</td>
+<td>nouvel objet à partir de la surface commune ; les originaux restent</td>
+</tr>
+<tr>
+<td>Simplifier</td>
+<td>chaque objet perd ce qui est recouvert par les objets situés au-dessus</td>
+</tr>
+<tr>
+<td>Avant moins arrière</td>
+<td>l'objet le plus en avant moins tous les autres ; les autres disparaissent</td>
+</tr>
+<tr>
+<td>Arrière moins avant</td>
+<td>l'objet le plus en arrière moins tous les autres ; les autres disparaissent</td>
+</tr>
+<tr>
+<td>Limite</td>
+<td>nouveau contour autour de l'ensemble, sans trous et sans remplissage, au-dessus des objets ; les originaux restent</td>
+</tr>
+</tbody>
+</table>
+<p>Via le menu et la barre de propriétés, la <strong>cible</strong> de Souder, Découper et Intersection est l'objet sélectionné en dernier. Le résultat reprend le style de la cible. Les lignes ouvertes sont conservées sous forme de segments de ligne dans la mesure où elles se trouvent dans la surface de l'autre objet.</p>
+<p><strong>Avec des images :</strong> lorsqu'une image est concernée, le résultat n'est pas une courbe mais un SuperClip avec un masque ; l'image et la
+forme sont conservées. Une image détourée découpe selon son sujet, et non selon le rectangle de l'image : Découper retire le sujet de la
+cible, Intersection ne conserve que la partie de la cible située dans le sujet. Souder et Simplifier ne fonctionnent pas avec des images. Voir
+<a href="07-effekte.html">Images comme masques</a>.</p>
+<p><strong>Avec un espacement :</strong> à droite des boutons Découper et Intersection dans la barre de propriétés, la case <strong>Espacement</strong> active
+un espacement ; le curseur (jusqu'à 20 mm) et le champ (jusqu'à 1000 mm) le règlent. Lors du <strong>découpage</strong>, l'objet découpant agit comme
+s'il était agrandi de l'espacement : un espace subsiste tout autour de l'outil, l'outil lui-même reste inchangé (p. ex. un texte sur une
+surface avec 2 mm d'espace autour des lettres). L'<strong>intersection</strong> est réduite de l'espacement et garde ainsi sa distance
+avec les deux originaux. Les angles de l'espacement sont arrondis comme avec l'outil Contour. L'espacement s'applique aussi via le
+menu ; avec des images, le cadre du SuperClip est agrandi ou réduit en conséquence (si l'outil lui-même est une image, il découpe
+sans espacement).</p>
+<p><a href="https://www.youtube.com/watch?v=DI_K6VM9rEI">Vidéo : Créer une carte de menu complète – motifs, souder, photos et typographie</a></p>
+<h3 id="docker-shaping">Menu fixe Mise en forme</h3>
+<p><strong>Disposition &gt; Mise en forme &gt; Mise en forme …</strong> ouvre le menu fixe <strong>Mise en forme</strong>. Il affiche un aperçu de l'opération choisie et vous permet de décider ce qui reste des originaux.</p>
+<ol>
+<li>Sélectionnez les objets source.</li>
+<li>Choisissez l'opération dans le menu fixe.</li>
+<li>Cochez ou décochez <strong>Conserver l'objet source d'origine</strong> et <strong>Conserver l'objet cible d'origine</strong>. Par défaut : Découper conserve la source, Intersection conserve les deux.</li>
+<li>Cliquez sur <strong>Souder à</strong>, <strong>Découper</strong> ou <strong>Intersection avec</strong>, puis cliquez sur l'objet cible. Pour les autres opérations, cliquez sur <strong>Appliquer</strong> ; elles s'appliquent à la sélection.</li>
+</ol>
+<p><strong>Lignes ouvertes épaisses comme surfaces (dès 0,5 mm de contour)</strong> (activé) : les lignes ouvertes avec un contour épais sont soudées, découpées et intersectées selon leur largeur visible. Vous pouvez ainsi, par exemple, découper un lettrage en bandes avec des traits épais. Pour les lignes plus fines, ou avec l'option désactivée : uniquement la ligne elle-même, comme auparavant.</p>
+<h2 id="convertir-en-courbes">Convertir en courbes</h2>
+<ul>
+<li><strong>Disposition &gt; Convertir en courbes</strong> (<code>Ctrl+Q</code>) transforme un rectangle, une ellipse, un polygone, un texte et les autres formes de base en une courbe dont vous pouvez modifier librement les nœuds. Les traits de média artistique sont alors décomposés. Les propriétés de la forme de base (par exemple le rayon des angles) ne peuvent plus être modifiées ensuite.</li>
+<li><strong>Disposition &gt; Convertir le contour en objet</strong> (<code>Ctrl+Shift+Q</code>) transforme le contour en une surface remplie, par exemple pour les traceurs de découpe.</li>
+<li><strong>Disposition &gt; Joindre les courbes</strong> relie les extrémités proches les unes des autres des courbes ouvertes sélectionnées. Si l'extrémité rencontre son propre point de départ, la courbe est fermée.</li>
+</ul>
+<h2 id="modifier-les-nuds-avec-loutil-forme">Modifier les nœuds avec l'outil Forme</h2>
+<p>Modifiez les courbes avec l'outil <a href="03-werkzeuge.html#tool-shape">Forme</a> (<code>F10</code>). Sélectionnez la courbe et passez à l'outil Forme, ou cliquez sur la courbe avec l'outil Forme.</p>
+<h3 id="selectionner-et-deplacer-des-nuds">Sélectionner et déplacer des nœuds</h3>
+<ul>
+<li>Un clic sur un nœud le sélectionne, <code>Shift</code>+clic ajoute à la sélection, un cadre tracé dans une zone vide en sélectionne plusieurs. <strong>Édition &gt; Tout sélectionner &gt; Nœuds</strong> (<code>Ctrl+Shift+Alt+A</code>) les sélectionne tous.</li>
+<li>Un glissement déplace les nœuds sélectionnés ; <code>Ctrl</code> limite le mouvement à l'horizontale ou à la verticale.</li>
+<li>Un clic sur un segment sélectionne son nœud final. Faire glisser un segment de courbe le courbe.</li>
+<li>Les nœuds sélectionnés affichent les points de contrôle des segments de courbe adjacents ; faites-les glisser pour modifier la courbure.</li>
+</ul>
+<h3 id="ajouter-et-supprimer-des-nuds">Ajouter et supprimer des nœuds</h3>
+<ul>
+<li>Un double-clic sur la ligne y ajoute un nœud.</li>
+<li>Un double-clic sur un nœud le supprime, <code>Del</code> supprime tous les nœuds sélectionnés.</li>
+<li><strong>Ajouter un nœud</strong> dans la barre de propriétés ajoute un nouveau nœud au milieu du segment qui précède chaque nœud sélectionné.</li>
+</ul>
+<h3 id="commandes-de-nud">Commandes de nœud</h3>
+<p>Les commandes se trouvent dans la barre de propriétés et dans le menu des nœuds (clic droit sur un nœud) :</p>
+<table>
+<thead>
+<tr>
+<th>Commande</th>
+<th>Effet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ajouter un nœud / Supprimer le nœud</td>
+<td>voir ci-dessus</td>
+</tr>
+<tr>
+<td>Convertir en ligne</td>
+<td>le segment devient droit</td>
+</tr>
+<tr>
+<td>Convertir en courbe</td>
+<td>le segment reçoit des points de contrôle et peut être courbé</td>
+</tr>
+<tr>
+<td>Nœud angulaire</td>
+<td>les points de contrôle sont indépendants : un angle est créé</td>
+</tr>
+<tr>
+<td>Nœud lisse</td>
+<td>les points de contrôle sont alignés, mais peuvent avoir des longueurs différentes</td>
+</tr>
+<tr>
+<td>Nœud symétrique</td>
+<td>les points de contrôle sont alignés et ont la même longueur</td>
+</tr>
+<tr>
+<td>Fermer/ouvrir la courbe</td>
+<td>relie le début et la fin, ou ouvre la courbe</td>
+</tr>
+<tr>
+<td>Inverser le sens</td>
+<td>inverse le sens du tracé (important par exemple pour les pointes de flèche)</td>
+</tr>
+</tbody>
+</table>
+<p>Les types de nœud n'existent que pour les nœuds ayant des segments des deux côtés. Pour joindre des courbes séparées, utilisez <strong>Disposition &gt; Joindre les courbes</strong> ; pour séparer des sous-tracés, utilisez <strong>Séparer</strong> (<code>Ctrl+K</code>).</p>
+<h3 id="transformer-plusieurs-nuds">Transformer plusieurs nœuds</h3>
+<p>Lorsque plusieurs nœuds sont sélectionnés, <strong>Étirer et mettre à l'échelle les nœuds</strong> ou <strong>Faire pivoter ou incliner les nœuds</strong> place un cadre autour d'eux, et vous les transformez comme des objets (<code>Shift</code> : à partir du centre, <code>Ctrl</code> : pas de 15° lors de la rotation). <strong>Miroir horizontal des nœuds</strong> et <strong>Miroir vertical des nœuds</strong> appliquent un miroir aux nœuds sélectionnés.</p>
+<p><a href="https://www.youtube.com/watch?v=pE20JQipODE">Vidéo : Bordure ornementale à partir d'un carré – faire pivoter des nœuds avec l'outil Forme</a></p>
+<h3 id="formes-de-base-sans-conversion">Formes de base sans conversion</h3>
+<ul>
+<li><strong>Rectangle :</strong> faire glisser un nœud d'angle arrondit les angles, même pour les rectangles pivotés ou inclinés. Si <strong>Coins identiques</strong> est désactivé, seul cet angle change.</li>
+<li><strong>Ellipse :</strong> faire glisser le nœud vers l'intérieur crée un secteur, vers l'extérieur un arc (<code>Ctrl</code> : pas de 15°).</li>
+<li><strong>Polygone et étoile :</strong> un nœud entraîne tous les nœuds correspondants. Faire glisser les sommets crée une étoile ; faire glisser les milieux des côtés crée un polygone à côtés courbes. <code>Ctrl</code> limite le mouvement à la direction radiale.</li>
+</ul>
+<h2 id="docker-corners">Menu fixe Angles</h2>
+<p>Le menu fixe <strong>Angles</strong> (<strong>Fenêtre &gt; Menus fixes &gt; Angles</strong>) modifie les angles vifs des courbes et des formes de base.</p>
+<ol>
+<li>Sélectionnez les objets. Si seuls certains angles doivent changer, sélectionnez ces nœuds avec l'outil Forme.</li>
+<li>Choisissez <strong>Congé</strong>, <strong>Feston</strong> ou <strong>Chanfrein</strong>.</li>
+<li>Saisissez le <strong>Rayon</strong> (pour le chanfrein, la <strong>Distance</strong>) en mm.</li>
+<li>Cliquez sur <strong>Appliquer</strong>.</li>
+</ol>
+<p>La remarque dans le menu fixe indique sur quoi il agit : tous les angles vifs de la sélection ou uniquement les nœuds sélectionnés. Les formes de base sont alors converties en courbes ; la position, le style et les effets sont conservés. Le rayon est en mm, même pour les objets mis à l'échelle.</p>
+<p><a href="https://www.youtube.com/watch?v=-cqhIu04bSM">Vidéo : Motif de cubes à partir d'hexagones – arrondir les angles et Remplissage intelligent</a></p>
+<h2 id="snapping">Alignement magnétique</h2>
+<p>Lorsque vous dessinez, déplacez et mettez à l'échelle, les points s'alignent sur d'autres objets, les repères, la grille et la page. Une indication à côté du point d'alignement montre sur quoi l'alignement s'est fait.</p>
+<ul>
+<li><strong>Mise à l'échelle proportionnelle</strong> (glisser un angle) : l'angle déplacé s'aligne et les proportions sont conservées. S'il s'aligne sur un repère vertical ou horizontal, cette ligne détermine la nouvelle taille.</li>
+<li><strong>Outil Forme :</strong> les nœuds et les points de contrôle s'alignent aussi pendant que vous les faites glisser, y compris lorsque vous modifiez la forme d'une image.</li>
+<li>La portée d'alignement est indiquée en pixels d'écran (<strong>Rayon d'alignement</strong>, voir ci-dessous). En zoom arrière, elle couvre donc davantage de millimètres sur la page, en zoom avant moins.</li>
+</ul>
+<p>Activez et désactivez l'alignement sous <strong>Affichage &gt; Aligner sur</strong> :</p>
+<table>
+<thead>
+<tr>
+<th>Élément</th>
+<th>Touche</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Repères</td>
+<td>–</td>
+</tr>
+<tr>
+<td>Objets</td>
+<td><code>Alt+Z</code></td>
+</tr>
+<tr>
+<td>Page</td>
+<td>–</td>
+</tr>
+<tr>
+<td>Grille</td>
+<td><code>Ctrl+Y</code></td>
+</tr>
+<tr>
+<td>Repères dynamiques</td>
+<td><code>Alt+Shift+D</code></td>
+</tr>
+<tr>
+<td>Repères d'alignement</td>
+<td><code>Alt+Shift+A</code></td>
+</tr>
+<tr>
+<td>Grille de ligne de base</td>
+<td>–</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Affichage &gt; Aligner sur &gt; Paramètres …</strong> ouvre la page <strong>Aligner sur les objets</strong> dans les options. Vous y définissez :</p>
+<ul>
+<li>le <strong>Rayon d'alignement</strong> en pixels : la distance à laquelle la souris doit s'approcher.</li>
+<li><strong>Afficher les marques de position d'alignement</strong> et <strong>Info-bulle à l'écran</strong>.</li>
+<li>les types d'alignement : <strong>Nœud</strong>, <strong>Intersection</strong>, <strong>Point médian</strong>, <strong>Quadrant</strong>, <strong>Tangente</strong>, <strong>Perpendiculaire</strong>, <strong>Bord</strong>, <strong>Centre</strong>, <strong>Ligne de base du texte</strong>.</li>
+</ul>
+<p>Les <strong>Repères dynamiques</strong> affichent des lignes temporaires passant par les points d'alignement pendant que vous dessinez (avec une info-bulle indiquant l'angle et la distance). Les <strong>Repères d'alignement</strong> indiquent quand les bords ou les centres de l'objet déplacé s'alignent avec d'autres objets. Leurs réglages se trouvent sur les pages d'options du même nom. Le chapitre <a href="11-seiten-ebenen.html#guides">Pages et calques</a> décrit les repères, la grille et la grille de ligne de base.</p>
+  </article>
+</main>
+<footer class="footer">
+  <div class="footer-cols">
+    <div>
+      <a class="brand" href="../../fr/index.html"><img src="../../img/tangenta.svg" alt="" width="28" height="28"><span>TANGENTA</span></a>
+      <p>Dessin vectoriel libre pour Windows, macOS et Linux.</p>
+    </div>
+    <div><h4>Programme</h4><a href="../../fr/features.html">Fonctions</a><a href="../../fr/tutorials.html">Tutoriels</a><a href="../../fr/ai.html">Assistant IA</a><a href="../../fr/help/00-index.html">Aide</a><a href="../../fr/download.html">Téléchargement</a></div>
+    <div><h4>Projet</h4><a href="https://github.com/roli8200/tangenta">GitHub</a><a href="https://www.youtube.com/channel/UCaCO4A6aae508OXRuN7OF1g">YouTube</a><a href="https://github.com/roli8200/tangenta/blob/main/BUILD.md">Compiler soi-même</a><a href="https://github.com/roli8200/tangenta/issues">Signaler un bug</a></div>
+    <div><h4>Éditeur</h4><a href="https://intersoft-networks.ch">Intersoft Networks</a><a href="https://github.com/roli8200/tangenta/blob/main/LICENSE">Licence GPLv3</a></div>
+  </div>
+  <p class="fine">© 2026 Intersoft Networks · TANGENTA est un logiciel libre sous licence GPLv3. Photos de la recherche d’images : Wikimedia Commons, licences indiquées sur chaque vignette.</p>
+</footer>
+
+</body>
+</html>

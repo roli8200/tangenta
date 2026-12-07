@@ -1,4 +1,8 @@
 #include "MainWindow.h"
+#include "CrossRefDialog.h"
+#include "TableOfContents.h"
+#include "TocDialog.h"
+#include "StyleSheet.h"
 #include "ViewportDialog.h"
 #include <QFileSystemWatcher>
 #include "SpreadsheetImport.h"
@@ -6,6 +10,14 @@
 #include "MaterialLibrary.h"
 #include "HelpWindow.h"
 #include "Splash.h"
+#include "StartPanel.h"
+#include "LanguageBar.h"
+#include "LanguagePicker.h"
+#include "Ai.h"
+#include "Languages.h"
+#include "TemplateFields.h"
+#include "PageTranslator.h"
+#include "BusyStripe.h"
 #include "UpdateCheck.h"
 #include "TangentaStyle.h"
 
@@ -14,6 +26,11 @@
 #include "CutoutAssistant.h"
 #include "ColorDialog.h"
 #include "ColorPalette.h"
+#include "DocumentPalette.h"
+#include "RemoteDocument.h"
+#include "TemplateDialog.h"
+#include "TemplateLibrary.h"
+#include "AdjustmentsDocker.h"
 #include "DocumentIO.h"
 #include "ExpressionSpinBox.h"
 #include "FlyoutButton.h"
@@ -56,6 +73,7 @@
 #include "CdrImport.h"
 #include "DxfImport.h"
 #include "FontFile.h"
+#include "FontInstallDialog.h"
 #include "FontMatchDialog.h"
 #include "ImpositionDialog.h"
 #include "PdfExport.h"
@@ -65,6 +83,8 @@
 #include "Output.h"
 #include "SpellChecker.h"
 #include "SpellDialog.h"
+#include "AiArtDialog.h"
+#include "AiExpandDialog.h"
 #include "AiImageDialog.h"
 #include "MenuIcons.h"
 #include "AiPanel.h"
@@ -92,6 +112,7 @@
 #include <QPushButton>
 #include <QRadioButton>
 #include "MosaicDialogs.h"
+#include <QDirIterator>
 #include <QInputDialog>
 #include <QBuffer>
 #include <QUrl>
@@ -119,6 +140,10 @@
 #include <QProgressBar>
 #include <QScrollBar>
 #include <QHBoxLayout>
+#include <QFrame>
+#include <QScopeGuard>
+#include <QStackedWidget>
+#include <QTimer>
 #include <QLabel>
 #include <QLineEdit>
 #include <QMenu>
@@ -209,6 +234,11 @@ namespace {
 QString fileFilter()
 {
     return MainWindow::tr("TANGENTA-Dokument (*.%1)").arg(QLatin1String(io::FileSuffix));
+}
+
+QString templateFilter()
+{
+    return MainWindow::tr("TANGENTA-Vorlage (*.%1)").arg(QLatin1String(io::TemplateSuffix));
 }
 
 QString number(double v, int decimals = 3)
@@ -334,7 +364,21 @@ MainWindow::MainWindow(QWidget* parent)
     m_mdi = new QMdiArea(this);
     m_mdi->setHorizontalScrollBarPolicy(Qt::ScrollBarAsNeeded);
     m_mdi->setVerticalScrollBarPolicy(Qt::ScrollBarAsNeeded);
-    setCentralWidget(m_mdi);
+    // Arbeitsbereich: die Fenster der Dokumente oder, ohne Dokument, der Startbereich (ROKA 30.11.)
+    m_workspace = new QStackedWidget(this);
+    m_workspace->addWidget(m_mdi);
+    m_startPanel = new StartPanel(m_workspace);
+    m_workspace->addWidget(m_startPanel);
+    setCentralWidget(m_workspace);
+    // «Neues Dokument …» auf der Startseite fragt immer nach Format, Seiten und Ansicht (auch Buchansicht)
+    connect(m_startPanel, &StartPanel::newRequested, this, [this] { newDocument(true); });
+    connect(m_startPanel, &StartPanel::openRequested, this, [this] { open(); });
+    connect(m_startPanel, &StartPanel::templateRequested, this, [this] { newFromTemplate(); });
+    connect(m_startPanel, &StartPanel::fileRequested, this, [this](const QString& path) { openFile(path); });
+    connect(m_startPanel, &StartPanel::helpRequested, this, [this] { showHelp(QStringLiteral("first-start")); });
+    connect(m_startPanel, &StartPanel::videosRequested, this, [] {
+        QDesktopServices::openUrl(QUrl(QStringLiteral("https://www.youtube.com/channel/UCaCO4A6aae508OXRuN7OF1g")));
+    });
     {
         auto* first = new DocumentWindow([this](DocumentWindow* w) { return closeDocumentWindow(w); });
         m_windows.append(first);
@@ -348,6 +392,8 @@ MainWindow::MainWindow(QWidget* parent)
     createToolbox();
     createDockers();
     assignMenuIcons(menuBar());
+    registerUrlProtocol();
+    registerThumbnailHandler();
 
     // Farbpalette ganz rechts, ausserhalb der Andockfenster: als feste Leiste im
     // rechten Leistenbereich, der immer rechts vom Andockbereich liegt. Andockfenster bilden davor
@@ -374,51 +420,124 @@ MainWindow::MainWindow(QWidget* parent)
             m_editor.setSelectionStroke(c);
     });
 
+    // Dokumentpalette (ROKA 03.12.): Leiste unten über der Statusleiste mit den Farben des Dokuments
+    auto* docColors = new DocumentPalette(this);
+    auto* docBar = new QToolBar(tr("Dokumentpalette"), this);
+    docBar->setObjectName(QStringLiteral("documentPaletteBar"));
+    docBar->setMovable(false);
+    docBar->setFloatable(false);
+    docBar->setContextMenuPolicy(Qt::PreventContextMenu);
+    docBar->setStyleSheet(QStringLiteral("QToolBar#documentPaletteBar { padding: 0px; spacing: 0px; border: none; }"));
+    docBar->addWidget(docColors);
+    addToolBar(Qt::BottomToolBarArea, docBar);
+    m_documentPaletteAction = docBar->toggleViewAction();
+    m_documentPaletteAction->setText(tr("Dokument&palette"));
+    m_documentPaletteAction->setIcon(icon(QStringLiteral("color-palettes")));
+    auto refreshDocColors = [this, docColors] {
+        docColors->setColors(m_editor.document().paletteColors(), DocumentPalette::documentColors(m_editor.document()));
+    };
+    docColors->setSelectionColors([this] { return DocumentPalette::colorsOf(m_editor.selectedObjects()); });
+    connect(docColors, &DocumentPalette::ownColorsChanged, this,
+            [this](const QList<Color>& colors) { m_editor.setPaletteColors(colors, tr("Dokumentpalette ändern")); });
+    connect(&m_editor, &Editor::documentChanged, docColors, refreshDocColors);
+    connect(&m_editor, &Editor::documentReplaced, docColors, refreshDocColors);
+    refreshDocColors();
+    connect(docColors, &DocumentPalette::fillChosen, this, [this](std::optional<Color> c) {
+        if (!m_canvas->offerPaletteColor(c, true))
+            m_editor.setSelectionFill(c ? Fill::solid(*c) : Fill::none());
+    });
+    connect(docColors, &DocumentPalette::strokeChosen, this, [this](std::optional<Color> c) {
+        if (!m_canvas->offerPaletteColor(c, false))
+            m_editor.setSelectionStroke(c);
+    });
+
     // Statusleiste: Mausposition | Objektinfo | Füllung/Kontur
     m_positionLabel = new QLabel(this);
     m_positionLabel->setMinimumWidth(180);
     m_infoLabel = new QLabel(this);
     m_infoLabel->setAlignment(Qt::AlignCenter);
+    m_infoLabel->setMinimumWidth(40); // darf schmaler werden als ihr Text, wenn unten rechts ein Vorgang läuft
     m_styleIndicator = new StyleIndicator(this);
     statusBar()->addWidget(m_positionLabel);
     statusBar()->addWidget(m_infoLabel, 1);
-    // Lange Vorgänge (Speichern, PDF, Drucken, Export): Text und Balken unten rechts (ROKA 27.11.)
-    m_busyLabel = new QLabel(this);
-    m_busyLabel->setObjectName(QStringLiteral("busyLabel"));
-    m_busyBar = new QProgressBar(this);
-    m_busyBar->setObjectName(QStringLiteral("busyBar"));
-    m_busyBar->setAccessibleName(tr("Fortschritt"));
-    m_busyBar->setMaximumWidth(200);
-    m_busyBar->setMaximumHeight(16);
-    m_busyBar->setTextVisible(false);
-    // Platz behalten, auch wenn sie unsichtbar sind: sonst ändert das Ein- und Ausblenden die Höhe der Statusleiste und
-    // damit die Zeichenfläche, und eine gerade eingepasste Seite sass danach verschoben (Prüfstand 27.11.)
-    for (QWidget* w : std::initializer_list<QWidget*>{m_busyLabel, m_busyBar}) {
-        QSizePolicy policy = w->sizePolicy();
-        policy.setRetainSizeWhenHidden(true);
-        w->setSizePolicy(policy);
+    // Lange Vorgänge (Speichern, PDF, Drucken, Export, Öffnen): Text und Balken unten rechts (ROKA 27.11.), seit 30.11.
+    // als farbiges Feld mit grossem Balken und mit Sanduhr, damit man gleich sieht, dass TANGENTA arbeitet
+    m_busyPanel = new QWidget(this);
+    m_busyPanel->setObjectName(QStringLiteral("busyPanel"));
+    {
+        auto* row = new QHBoxLayout(m_busyPanel);
+        row->setContentsMargins(6, 0, 8, 0);
+        row->setSpacing(8);
+        m_busySpinner = new BusySpinner(m_busyPanel);
+        row->addWidget(m_busySpinner);
+        m_busyLabel = new QLabel(m_busyPanel);
+        m_busyLabel->setObjectName(QStringLiteral("busyLabel"));
+        QFont bold = m_busyLabel->font();
+        bold.setWeight(QFont::DemiBold);
+        m_busyLabel->setFont(bold);
+        m_busyLabel->setStyleSheet(QStringLiteral("color: #1d3f73;"));
+        // Der Text weicht nie; enger wird zuerst die Seiteninfo in der Mitte, dann der Balken
+        m_busyLabel->setSizePolicy(QSizePolicy::Minimum, QSizePolicy::Preferred);
+        row->addWidget(m_busyLabel);
+        m_busyBar = new BusyStripe(m_busyPanel);
+        m_busyBar->setObjectName(QStringLiteral("busyBar"));
+        m_busyBar->setAccessibleName(tr("Fortschritt"));
+        m_busyBar->setFixedHeight(10);
+        m_busyBar->setMaximumWidth(240);
+        row->addWidget(m_busyBar, 1);
     }
-    m_busyLabel->setMinimumWidth(m_busyLabel->fontMetrics().horizontalAdvance(QStringLiteral("Datei wird gespeichert …  ")));
-    m_busyLabel->hide();
-    m_busyBar->hide();
-    statusBar()->addPermanentWidget(m_busyLabel);
-    statusBar()->addPermanentWidget(m_busyBar);
+    // Platz behalten, auch wenn es unsichtbar ist: sonst ändert das Ein- und Ausblenden die Höhe der Statusleiste und
+    // damit die Zeichenfläche, und eine gerade eingepasste Seite sass danach verschoben (Prüfstand 27.11.)
+    {
+        QSizePolicy policy = m_busyPanel->sizePolicy();
+        policy.setRetainSizeWhenHidden(true);
+        m_busyPanel->setSizePolicy(policy);
+    }
+    m_busyLabel->setMinimumWidth(m_busyLabel->fontMetrics().horizontalAdvance(tr("Datei wird gespeichert …") + QStringLiteral("  100 %"))
+                                 + 4);
+    m_busyPanel->hide();
+    statusBar()->addPermanentWidget(m_busyPanel);
+    {
+        // Ohne Dokument ausgeblendet; die Statusleiste behält ihre Höhe
+        QSizePolicy policy = m_styleIndicator->sizePolicy();
+        policy.setRetainSizeWhenHidden(true);
+        m_styleIndicator->setSizePolicy(policy);
+    }
     statusBar()->addPermanentWidget(m_styleIndicator);
+    m_busyDelay = new QTimer(this);
+    m_busyDelay->setSingleShot(true);
+    m_busyDelay->setInterval(400);
+    connect(m_busyDelay, &QTimer::timeout, this, [this] {
+        m_busyBackgroundDue = m_busyBackground;
+        refreshBusy();
+    });
     {
         auto clock = std::make_shared<QElapsedTimer>();
-        busy::setHandler({[this, clock](const QString& what) {
-                              m_busyLabel->setText(what);
-                              m_busyBar->setRange(0, 0);
-                              m_busyLabel->show();
-                              m_busyBar->show();
+        busy::setHandler({[this, clock](const QString& what, busy::Kind kind) {
+                              if (kind == busy::Kind::Background) {
+                                  // Hintergrund: erst zeigen, wenn es länger dauert (kurze Neuberechnungen flackern sonst)
+                                  m_busyBackground = true;
+                                  m_busyBackgroundText = what;
+                                  m_busyDelay->start();
+                                  return;
+                              }
+                              m_busyBlocking = true;
+                              m_busyBlockingText = what;
+                              m_busyBar->setProgress(0, 0);
+                              if (m_startPanel && m_documentless)
+                                  m_startPanel->setProgress(0, 0);
+                              refreshBusy();
                               clock->start();
                               // gleich zeigen, bevor die Arbeit beginnt
                               QCoreApplication::processEvents(QEventLoop::ExcludeUserInputEvents);
                           },
                           [this, clock](int done, int total) {
                               if (total > 0) {
-                                  m_busyBar->setRange(0, total);
-                                  m_busyBar->setValue(std::clamp(done, 0, total));
+                                  m_busyBar->setProgress(done, total);
+                                  if (m_startPanel && m_documentless)
+                                      m_startPanel->setProgress(done, total);
+                                  const int percent = qRound(100.0 * std::clamp(done, 0, total) / total);
+                                  m_busyLabel->setText(QStringLiteral("%1  %2 %").arg(m_busyBlockingText).arg(percent));
                               }
                               // höchstens zehnmal je Sekunde neu zeichnen
                               if (clock->elapsed() >= 100) {
@@ -426,9 +545,15 @@ MainWindow::MainWindow(QWidget* parent)
                                   QCoreApplication::processEvents(QEventLoop::ExcludeUserInputEvents);
                               }
                           },
-                          [this] {
-                              m_busyLabel->hide();
-                              m_busyBar->hide();
+                          [this](busy::Kind kind) {
+                              if (kind == busy::Kind::Background) {
+                                  m_busyBackground = false;
+                                  m_busyBackgroundDue = false;
+                                  m_busyDelay->stop();
+                              } else {
+                                  m_busyBlocking = false;
+                              }
+                              refreshBusy();
                           }});
     }
 
@@ -449,6 +574,9 @@ MainWindow::MainWindow(QWidget* parent)
             importVectorFile(path, false, at);
     });
     connect(&m_editor, &Editor::documentChanged, this, [this] {
+        // Ohne Dokument hat etwas das ruhende leere Dokument verändert (Skript, MCP, ein Kürzel): dann zeigen
+        if (m_documentless && m_editor.document().isModified())
+            setDocumentless(false);
         rebuildPageTabs();
         updateActions();
         updateStatus();
@@ -503,6 +631,7 @@ MainWindow::MainWindow(QWidget* parent)
 MainWindow::~MainWindow()
 {
     busy::setHandler({});
+    setBusyCursor(-1);
     // Ein Feld der Eigenschaftsleiste übernimmt seine Eingabe beim Fokusverlust und schreibt dabei
     // in m_editor. Das muss jetzt geschehen: Beim Schliessen in ~QWidget gibt es m_editor nicht mehr.
     if (QWidget* f = QApplication::focusWidget(); f && isAncestorOf(f))
@@ -540,15 +669,58 @@ QWidget* MainWindow::createCanvasArea()
     auto* grid = new QGridLayout(area);
     grid->setContentsMargins(0, 0, 0, 0);
     grid->setSpacing(0);
-    grid->addWidget(m_rulerCorner, 0, 0);
-    grid->addWidget(m_hRuler, 0, 1);
-    grid->addWidget(m_vRuler, 1, 0);
-    grid->addWidget(m_canvas, 1, 1);
-    grid->addWidget(m_vScroll, 1, 2);
-    grid->addWidget(m_hScroll, 2, 1);
-    grid->addWidget(createPageNavigator(), 3, 0, 1, 3);
-    grid->setRowStretch(1, 1);
+    // Sprachleiste über dem Lineal (nur bei mehrsprachigen Dokumenten sichtbar)
+    m_languageBar = new LanguageBar(area);
+    m_languageBar->hide();
+    grid->addWidget(m_languageBar, 0, 0, 1, 3);
+    grid->addWidget(m_rulerCorner, 1, 0);
+    grid->addWidget(m_hRuler, 1, 1);
+    grid->addWidget(m_vRuler, 2, 0);
+    grid->addWidget(m_canvas, 2, 1);
+    grid->addWidget(m_vScroll, 2, 2);
+    grid->addWidget(m_hScroll, 3, 1);
+    grid->addWidget(createPageNavigator(), 4, 0, 1, 3);
+    grid->setRowStretch(2, 1);
     grid->setColumnStretch(1, 1);
+    connect(m_languageBar, &LanguageBar::languageRequested, this, [this](const QString& code) { m_editor.setLanguage(code); });
+    connect(m_languageBar, &LanguageBar::addRequested, this, [this] { addLanguage(); });
+    connect(m_languageBar, &LanguageBar::translatePageRequested, this, [this] { startTranslation({m_editor.currentPageIndex()}); });
+    connect(m_languageBar, &LanguageBar::translateWholeRequested, this, [this] {
+        m_translateWhole = true;
+        startTranslation({m_editor.currentPageIndex()});
+    });
+    connect(m_languageBar, &LanguageBar::translateAllRequested, this, [this] {
+        QList<int> pages;
+        for (int i = 0; i < m_editor.document().pageCount(); ++i)
+            if (m_editor.document().variantState(i, m_editor.language()) != Document::VariantState::Translated)
+                pages << i;
+        startTranslation(pages);
+    });
+    connect(m_languageBar, &LanguageBar::refreshRequested, this, [this] {
+        if (QMessageBox::question(this, tr("Sprachen"),
+                                  tr("Die Seite wird in «%1» durch eine Kopie des Originals ersetzt. Eigene Änderungen auf dieser "
+                                     "Seite gehen dabei verloren (Rückgängig ist möglich). Fortfahren?")
+                                      .arg(doclang::displayName(m_editor.language())))
+            == QMessageBox::Yes)
+            m_editor.refreshPageVariant(m_editor.currentPageIndex(), false);
+    });
+    connect(m_languageBar, &LanguageBar::removeRequested, this, [this](const QString& code) { removeLanguage(code); });
+    connect(m_languageBar, &LanguageBar::compareRequested, this, [this](const QString& code) { setCompareLanguage(code); });
+    connect(m_languageBar, &LanguageBar::abortRequested, this, [this] { stopTranslation(QString()); });
+    // Klick auf die Vergleichsseite: Sprachen tauschen
+    connect(m_canvas, &Canvas::compareLanguageClicked, this, [this](const QString& code, int page) {
+        const QString previous = m_editor.language();
+        m_editor.setLanguage(code);
+        m_editor.setCurrentPageIndex(page);
+        setCompareLanguage(previous);
+    });
+    connect(&m_editor, &Editor::documentChanged, this, &MainWindow::syncLanguageUi);
+    connect(&m_editor, &Editor::currentPageChanged, this, &MainWindow::syncLanguageUi);
+    connect(&m_editor, &Editor::documentReplaced, this, [this] {
+        stopTranslation(QString());
+        setCompareLanguage(QString());
+        syncLanguageUi();
+    });
     return area;
 }
 
@@ -623,6 +795,18 @@ QWidget* MainWindow::createPageNavigator()
     button(QStringLiteral("page-insert"), tr("Seite danach einfügen"),
            [this] { m_editor.insertPage(m_editor.currentPageIndex() + 1); });
 
+    // Sprachwahl (mehrsprachige Dokumente): Pille mit Kürzel und Name, Klappliste mit Zustand je Sprache
+    m_languageButton = new LanguagePicker(bar);
+    connect(m_languageButton, &LanguagePicker::languageRequested, this, [this](const QString& code) { m_editor.setLanguage(code); });
+    connect(m_languageButton, &LanguagePicker::addRequested, this, [this] { addLanguage(); });
+    connect(m_languageButton, &LanguagePicker::compareToggled, this, [this](bool on) {
+        const Document& d = m_editor.document();
+        setCompareLanguage(on ? (d.activeLanguage() == d.originalLanguage() ? d.languages().value(1) : d.originalLanguage()) : QString());
+    });
+    m_languageButton->hide();
+    row->addSpacing(6);
+    row->addWidget(m_languageButton);
+
     m_pageTabs = new QTabBar(bar);
     m_pageTabs->setShape(QTabBar::RoundedSouth);
     m_pageTabs->setExpanding(false);
@@ -667,8 +851,12 @@ void MainWindow::createMenusAndToolbars()
 
     QAction* newDoc = action(QStringLiteral("doc-new"), tr("&Neu"), QKeySequence::New, [this] { newDocument(); });
     QAction* openDoc = action(QStringLiteral("doc-open"), tr("Ö&ffnen …"), QKeySequence::Open, [this] { open(); });
+    QAction* openUrl = action(QStringLiteral("help-web"), tr("Von &Adresse öffnen …"), QKeySequence(), [this] { openFromAddress(); });
+    openUrl->setToolTip(tr("Dokument aus ThurWiki, SharePoint oder einem anderen WebDAV-Speicher bearbeiten und dorthin zurückspeichern"));
     QAction* saveDoc = action(QStringLiteral("doc-save"), tr("&Speichern"), QKeySequence::Save, [this] { save(); });
     QAction* saveDocAs = action(QString(), tr("Speichern &unter …"), QKeySequence::SaveAs, [this] { saveAs(); });
+    QAction* newTemplate = action(QStringLiteral("doc-template"), tr("Neu aus &Vorlage …"), QKeySequence(), [this] { newFromTemplate(); });
+    QAction* saveTemplate = action(QStringLiteral("doc-save-template"), tr("Als Vorla&ge speichern …"), QKeySequence(), [this] { saveAsTemplate(); });
     QAction* importDoc = action(QStringLiteral("doc-import"), tr("&Importieren …"), QKeySequence(Qt::CTRL | Qt::Key_I),
                                 [this] { importFiles(); });
     QAction* imageSearch = action(QStringLiteral("image-search"), tr("&Bildersuche …"), QKeySequence(), [this] { searchImages(); });
@@ -684,9 +872,11 @@ void MainWindow::createMenusAndToolbars()
                                                                  m_editor.filePath().isEmpty() ? QDir::homePath() : QFileInfo(m_editor.filePath()).absolutePath());
         if (parent.isEmpty())
             return;
-        QApplication::setOverrideCursor(Qt::WaitCursor);
-        const collect::Report report = collect::run(*m_canvas, QDir(parent).filePath(base + tr(" – Ausgabe")), base);
-        QApplication::restoreOverrideCursor();
+        collect::Report report;
+        {
+            busy::Scope busy(tr("Für Ausgabe sammeln …"));
+            report = collect::run(*m_canvas, QDir(parent).filePath(base + tr(" – Ausgabe")), base);
+        }
         if (!report.ok) {
             QMessageBox::warning(this, tr("Für Ausgabe sammeln"), report.error);
             return;
@@ -704,7 +894,7 @@ void MainWindow::createMenusAndToolbars()
         dialog.exec();
     });
     QAction* imposeDoc = action(QStringLiteral("doc-impose"), tr("&Ausschiessen …"), QKeySequence(), [this] {
-        ImpositionDialog dialog(*m_canvas, m_editor.filePath().isEmpty() ? tr("Unbenannt") : QFileInfo(m_editor.filePath()).completeBaseName(), this);
+        ImpositionDialog dialog(*m_canvas, documentBaseName(), this);
         dialog.exec();
     });
     QAction* closeDoc = action(QString(), tr("S&chliessen"), QKeySequence(Qt::CTRL | Qt::Key_F4), [this] {
@@ -742,7 +932,7 @@ void MainWindow::createMenusAndToolbars()
 
     // --- Menüs ---
     QMenu* file = menuBar()->addMenu(tr("&Datei"));
-    file->addActions({newDoc, openDoc});
+    file->addActions({newDoc, newTemplate, openDoc});
     // Zuletzt geöffnete Zeichnungen (neueste zuerst); beim Aufklappen frisch, fehlende Dateien grau
     QMenu* recent = file->addMenu(icon(QStringLiteral("doc-open")), tr("&Zuletzt geöffnete"));
     recent->setObjectName(QStringLiteral("menu-recent"));
@@ -773,13 +963,17 @@ void MainWindow::createMenusAndToolbars()
         recent->addSeparator();
         recent->addAction(icon(QStringLiteral("doc-close-all")), tr("Liste &leeren"), this, [] { QSettings().remove(QStringLiteral("files/recent")); });
     });
-    file->addActions({closeDoc, closeAll, saveDoc, saveDocAs});
+    file->addAction(openUrl); // nach «Zuletzt geöffnete» (das bleibt direkt unter «Öffnen»)
+    file->addActions({closeDoc, closeAll, saveDoc, saveDocAs, saveTemplate});
     file->addSeparator();
     file->addActions({importDoc, imageSearch, exportDoc, html, pdf});
     file->addSeparator();
     file->addActions({printDoc, preview, mergeDoc, imposeDoc, collectDoc});
     file->addSeparator();
     file->addAction(quit);
+    // Auch ohne offenes Dokument verfügbar (Startbereich); alles übrige sperrt lockForDocumentless
+    for (QAction* a : {newDoc, newTemplate, openDoc, openUrl, quit, recent->menuAction()})
+        a->setProperty("withoutDocument", true);
 
     QMenu* edit = menuBar()->addMenu(tr("&Bearbeiten"));
     edit->addActions({m_undo, m_redo});
@@ -834,6 +1028,12 @@ void MainWindow::createMenusAndToolbars()
                                      [this] { multiDuplicate(); });
     m_selectionActions << multi;
     edit->addSeparator();
+    // Auswahl aufheben (Video 70: Esc wirkt nur mit Fokus auf der Zeichenfläche, nicht im Andockfenster)
+    m_selectionActions << edit->addAction(icon(QStringLiteral("fx-clear")), tr("Auswahl auf&heben"), this, [this] {
+        m_canvas->textTool().finishEditing();
+        m_editor.clearSelection();
+        m_canvas->setFocus();
+    });
     QMenu* selectMenu = edit->addMenu(tr("Alles a&uswählen"));
     selectMenu->addAction(selectAll);
     selectMenu->addAction(tr("&Text"), this, [this] { m_editor.selectAllText(); });
@@ -885,7 +1085,15 @@ void MainWindow::createMenusAndToolbars()
         multi->setObjectName(QStringLiteral("multiPageView"));
         multi->setCheckable(true);
         connect(multi, &QAction::triggered, this, [this](bool on) { m_canvas->setMultiPageView(on); });
-        connect(view, &QMenu::aboutToShow, this, [this, multi] { multi->setChecked(m_canvas->multiPageView()); });
+        // Buchansicht (ROKA 30.11.): das Dokument liegt wie ein Büchlein auf dem Tisch, Eselsohr zum Umblättern
+        QAction* book = view->addAction(icon(QStringLiteral("fx-3d-pagecurl")), tr("&Buchansicht"));
+        book->setObjectName(QStringLiteral("bookView"));
+        book->setCheckable(true);
+        connect(book, &QAction::triggered, this, [this](bool on) { m_canvas->setBookView(on); });
+        connect(view, &QMenu::aboutToShow, this, [this, multi, book] {
+            multi->setChecked(m_canvas->multiPageView());
+            book->setChecked(m_canvas->bookView());
+        });
         view->addAction(tr("A&lle Seiten einpassen"), this, [this] { m_canvas->fitAllPages(); });
         view->addSeparator();
         view->addAction(icon(QStringLiteral("view-fullscreen")), tr("&Ganzseitenvorschau"), QKeySequence(Qt::Key_F9), this,
@@ -974,6 +1182,7 @@ void MainWindow::createMenusAndToolbars()
     // Oberflächengrösse: wirkt nach einem Neustart
     view->addSeparator();
     QMenu* sizeMenu = view->addMenu(tr("&Oberflächengrösse"));
+    sizeMenu->menuAction()->setProperty("withoutDocument", true);
     const InterfaceScale current = interfaceScale();
     QAction* fit = sizeMenu->addAction(
         icon(QStringLiteral("view-ui-fit")), tr("An &Bildschirmgrösse anpassen (jetzt %1 %)").arg(qRound(devicePixelRatioF() * 100)));
@@ -1009,6 +1218,7 @@ void MainWindow::createMenusAndToolbars()
                                             ? languageTitle
                                             : languageTitle + QStringLiteral(" (Language)"));
     languageMenu->setIcon(icon(QStringLiteral("view-language")));
+    languageMenu->menuAction()->setProperty("withoutDocument", true);
     auto* languageGroup = new QActionGroup(languageMenu);
     QAction* systemLanguage = languageMenu->addAction(tr("Wie das &System"));
     systemLanguage->setData(QString());
@@ -1045,15 +1255,37 @@ void MainWindow::createMenusAndToolbars()
     layoutMenu->addAction(tr("Seite &verschieben …"), this,
                           [this] { pagecommands::move(this, m_editor, m_editor.currentPageIndex()); });
     layoutMenu->addSeparator();
-    layoutMenu->addAction(tr("Vorige Seite"), QKeySequence(Qt::Key_PageUp), this,
-                          [this] { m_editor.setCurrentPageIndex(m_editor.currentPageIndex() - 1); });
-    layoutMenu->addAction(tr("Nächste Seite"), QKeySequence(Qt::Key_PageDown), this,
-                          [this] { m_editor.setCurrentPageIndex(m_editor.currentPageIndex() + 1); });
+    // Mehrsprachige Dokumente: Sprachen anlegen, wechseln, übersetzen, nebeneinander
+    m_languageMenu = layoutMenu->addMenu(icon(QStringLiteral("view-language")), tr("&Sprachen"));
+    m_languageMenu->setObjectName(QStringLiteral("menu-languages"));
+    connect(m_languageMenu, &QMenu::aboutToShow, this, [this] { fillLanguageMenu(m_languageMenu); });
+    fillLanguageMenu(m_languageMenu);
+    layoutMenu->addSeparator();
+    // In der Buchansicht blättern Bild auf/ab um eine Doppelseite (mit Animation)
+    layoutMenu->addAction(tr("Vorige Seite"), QKeySequence(Qt::Key_PageUp), this, [this] {
+        if (m_canvas->bookView())
+            m_canvas->flipPage(-1);
+        else
+            m_editor.setCurrentPageIndex(m_editor.currentPageIndex() - 1);
+    });
+    layoutMenu->addAction(tr("Nächste Seite"), QKeySequence(Qt::Key_PageDown), this, [this] {
+        if (m_canvas->bookView())
+            m_canvas->flipPage(1);
+        else
+            m_editor.setCurrentPageIndex(m_editor.currentPageIndex() + 1);
+    });
     layoutMenu->addSeparator();
     layoutMenu->addAction(tr("Seitenausrichtung &wechseln"), this,
                           [this] { pagecommands::toggleOrientation(m_editor, m_editor.currentPageIndex()); });
     layoutMenu->addSeparator();
     // Seitenzahlen: als Text unten in der Mitte (alle Seiten über die Masterseite) oder als Feld im Text
+    // Inhaltsverzeichnis (ROKA 02.12.): einfügen bzw. das ausgewählte bearbeiten; alle aktualisieren
+    layoutMenu->addAction(icon(QStringLiteral("text-bullets")), tr("&Inhaltsverzeichnis …"), this, [this] { showTableOfContentsDialog(); });
+    layoutMenu->addAction(icon(QStringLiteral("help-update")), tr("Inhaltsverzeichnisse &aktualisieren"), this, [this] {
+        const int n = m_editor.updateAllTablesOfContents();
+        statusBar()->showMessage(n > 0 ? tr("%n Inhaltsverzeichnis(se) aktualisiert", nullptr, n) : tr("Kein Inhaltsverzeichnis im Dokument"), 4000);
+    });
+    layoutMenu->addSeparator();
     QMenu* numbers = layoutMenu->addMenu(icon(QStringLiteral("page-number")), tr("Seiten&zahl einfügen"));
     numbers->addAction(tr("Auf &allen Seiten"), this, [this] { m_editor.insertPageNumber(true, m_editor.shapeDefaults().artisticText); });
     numbers->addAction(tr("Auf der aktiven &Ebene"), this, [this] { m_editor.insertPageNumber(false, m_editor.shapeDefaults().artisticText); });
@@ -1422,12 +1654,24 @@ void MainWindow::createMenusAndToolbars()
     QAction* lockClip = superclip->addAction(tr("Inhalt in SuperClip &sperren"));
     lockClip->setCheckable(true);
     connect(lockClip, &QAction::toggled, this, [this](bool on) { m_editor.setSuperClipContentsLocked(on); });
-    connect(superclip, &QMenu::aboutToShow, this, [this, lockClip] {
+    QAction* cutOutClip = superclip->addAction(icon(QStringLiteral("clip-cutout")), tr("&Aussen zeigen (Form ausstanzen)"));
+    cutOutClip->setObjectName(QStringLiteral("clipCutOut"));
+    cutOutClip->setCheckable(true);
+    connect(cutOutClip, &QAction::toggled, this, [this](bool on) { m_editor.setSuperClipCutOut(on); });
+    QAction* hideFrame = superclip->addAction(icon(QStringLiteral("clip-frame-hidden")), tr("Rahmen ausblenden (nur als &Maske)"));
+    hideFrame->setObjectName(QStringLiteral("clipFrameHidden"));
+    hideFrame->setCheckable(true);
+    connect(hideFrame, &QAction::toggled, this, [this](bool on) { m_editor.setSuperClipFrameHidden(on); });
+    connect(superclip, &QMenu::aboutToShow, this, [this, lockClip, cutOutClip, hideFrame] {
         const QList<const DrawObject*> objects = m_editor.selectedObjects();
         const auto* clip = objects.size() == 1 ? node_cast<SuperClipObject>(objects.first()) : nullptr;
-        const QSignalBlocker block(lockClip);
+        const QSignalBlocker block(lockClip), blockCut(cutOutClip), blockFrame(hideFrame);
         lockClip->setEnabled(clip);
         lockClip->setChecked(clip && clip->contentsLocked());
+        cutOutClip->setEnabled(clip);
+        cutOutClip->setChecked(clip && clip->cutOut());
+        hideFrame->setEnabled(clip);
+        hideFrame->setChecked(clip && clip->frameHidden());
     });
     superclip->addSeparator();
     using Fit = Editor::ClipFit;
@@ -1470,6 +1714,8 @@ void MainWindow::createMenusAndToolbars()
             runImageDialog(tr("Bild mit KI optimieren"), dialog);
         }
     });
+    m_bitmapActions << bitmaps->addAction(icon(QStringLiteral("bitmap-expand")), tr("Bild mit KI &erweitern …"), this,
+                                          [this] { expandImageWithAi(); });
     m_bitmapActions << bitmaps->addAction(icon(QStringLiteral("bitmap-cutout-lab")), tr("Freistellungs-&Assistent …"), this,
                                           [this] { runCutoutAssistant(); });
     addBitmapEffectAction(bitmaps, QStringLiteral("adjust.lab"))->setIcon(icon(QStringLiteral("bitmap-edit")));
@@ -1496,6 +1742,16 @@ void MainWindow::createMenusAndToolbars()
 
     // Text: Mengentextrahmen verketten
     QMenu* textMenu = menuBar()->addMenu(tr("&Text"));
+    // Einfügen beim Schreiben (ROKA 02.12.: nicht unter Layout, dort sucht es niemand): Fussnote, Querverweis, Felder
+    QMenu* insertMenu = textMenu->addMenu(icon(QStringLiteral("docker-text")), tr("&Einfügen", "Text: Fussnote, Querverweis, Feld einfügen"));
+    insertMenu->setObjectName(QStringLiteral("menu-text-insert"));
+    connect(insertMenu, &QMenu::aboutToShow, this, [this, insertMenu] { fillTextInsertMenu(insertMenu); });
+    // dasselbe im Kontextmenü des Textwerkzeugs (Rechtsklick beim Schreiben)
+    m_canvas->textTool().setContextMenuExtension([this](QMenu& menu) {
+        QMenu* sub = menu.addMenu(icon(QStringLiteral("docker-text")), tr("&Einfügen", "Text: Fussnote, Querverweis, Feld einfügen"));
+        fillTextInsertMenu(sub);
+    });
+    textMenu->addSeparator();
     // Text an Pfad, Aufzählung, Initiale
     m_selectionActions << textMenu->addAction(icon(QStringLiteral("text-on-path")), tr("Text an &Pfad anpassen"), this, [this] {
         if (m_editor.fitSelectedTextToPath())
@@ -1555,6 +1811,7 @@ void MainWindow::createMenusAndToolbars()
     QAction* options = extras->addAction(tr("&Optionen …"), this, &MainWindow::openOptions);
     options->setShortcut(QKeySequence(Qt::CTRL | Qt::Key_J));
     options->setStatusTip(tr("Einstellungen für Arbeitsbereich, Dokument und Programm"));
+    options->setProperty("withoutDocument", true);
     QAction* assistant = extras->addAction(tr("&KI-Assistent"), this, [this] {
         m_aiDock->show();
         m_aiDock->raise();
@@ -1563,6 +1820,16 @@ void MainWindow::createMenusAndToolbars()
     });
     assistant->setShortcut(QKeySequence(Qt::CTRL | Qt::ALT | Qt::Key_K));
     assistant->setStatusTip(tr("Mit der KI im Dokument arbeiten (Zugänge unter Optionen > Global > KI)"));
+    // Mitgelieferte Schriften wählen und installieren (ROKA 06.12.2026); nur wenn das Setup sie mitgebracht hat
+    if (FontInstallDialog::available()) {
+        QAction* fonts = extras->addAction(icon(QStringLiteral("font")), tr("Schriften &installieren …"), this, [this] {
+            FontInstallDialog dialog(this);
+            dialog.exec();
+        });
+        fonts->setObjectName(QStringLiteral("installFonts"));
+        fonts->setStatusTip(tr("Mitgelieferte Schriften auswählen, installieren oder wieder entfernen"));
+        fonts->setProperty("withoutDocument", true);
+    }
     // Skripte (JavaScript) statt VBA
     QMenu* scriptMenu = extras->addMenu(tr("&Skripte"));
     connect(scriptMenu, &QMenu::aboutToShow, this, [this, scriptMenu] {
@@ -1637,6 +1904,7 @@ void MainWindow::createMenusAndToolbars()
     };
     qApp->installEventFilter(new HelpKeyFilter(this));
     QMenu* help = menuBar()->addMenu(tr("&Hilfe"));
+    help->menuAction()->setProperty("withoutDocument", true);
     QAction* contents = help->addAction(icon(QStringLiteral("help-contents")), tr("&Hilfe-Inhalt"), this,
                                         [this] { showHelp(helpTopic()); });
     contents->setObjectName(QStringLiteral("helpContents"));
@@ -1714,6 +1982,7 @@ void MainWindow::createMenusAndToolbars()
     connect(propertyBar, &PropertyBar::traceRequested, this, &MainWindow::traceImage);
     connect(propertyBar, &PropertyBar::alignDialogRequested, this, [this] { showAlignDialog(0); });
     connect(propertyBar, &PropertyBar::editBitmapRequested, this, &MainWindow::editBitmap);
+    connect(propertyBar, &PropertyBar::problemReported, this, [this](const QString& problem) { statusBar()->showMessage(problem, 8000); });
     connect(propertyBar, &PropertyBar::objectActionRequested, this, [this](const QString& id) {
         const QList<const DrawObject*> objects = m_editor.selectedObjects();
         if (id == QLatin1String("qrEdit") && objects.size() == 1)
@@ -2002,6 +2271,9 @@ void MainWindow::createDockers()
     m_3dDock = addDocker(tr("3D"), QStringLiteral("object3d"), new Object3DDocker(m_editor, *m_canvas, this));
     m_fxDocker = new BitmapEffectsDocker(m_editor, *m_canvas, this);
     m_fxDock = addDocker(tr("Effekte"), QStringLiteral("bitmapEffects"), m_fxDocker);
+    // Anpassungen (ROKA 03.12.): Korrekturen mit Reglern direkt im Andockfenster
+    m_adjustDock = addDocker(tr("Anpassungen"), QStringLiteral("adjustments"),
+                             new AdjustmentsDocker(m_editor, [this] { m_fxDocker->applyEffects(); }, this));
     m_mediaDocker = new MediaDocker(m_editor, *m_canvas, this);
     m_mediaDock = addDocker(tr("Künstlerische Medien"), QStringLiteral("artisticMedia"), m_mediaDocker);
     m_pagesDocker = new PagesDocker(m_editor, *m_canvas, this);
@@ -2034,6 +2306,8 @@ void MainWindow::createDockers()
     m_3dDock->hide();
     tabifyDockWidget(m_firstDocker, m_fxDock);
     m_fxDock->hide();
+    tabifyDockWidget(m_firstDocker, m_adjustDock);
+    m_adjustDock->hide();
     tabifyDockWidget(m_firstDocker, m_mediaDock);
     m_mediaDock->hide();
     tabifyDockWidget(m_firstDocker, m_pagesDock);
@@ -2052,12 +2326,15 @@ void MainWindow::rebuildPageTabs()
     const Document& doc = m_editor.document();
     while (m_pageTabs->count() > doc.pageCount())
         m_pageTabs->removeTab(m_pageTabs->count() - 1);
+    const bool translated = doc.isMultilingual() && doc.activeLanguage() != doc.originalLanguage();
     for (int i = 0; i < doc.pageCount(); ++i) {
         const QString title = displayName(doc.page(i));
         if (i < m_pageTabs->count())
             m_pageTabs->setTabText(i, title);
         else
             m_pageTabs->addTab(title);
+        // In einer übersetzten Sprache: Zustand je Seite als Punkt (grün übersetzt, grau Kopie, orange veraltet)
+        m_pageTabs->setTabIcon(i, translated ? LanguageBar::stateIcon(int(doc.variantState(i, doc.activeLanguage()))) : QIcon());
     }
     m_pageTabs->setCurrentIndex(m_editor.currentPageIndex());
     m_pageLabel->setText(tr("%1 von %2").arg(m_editor.currentPageIndex() + 1).arg(doc.pageCount()));
@@ -2100,6 +2377,9 @@ void MainWindow::updateActions()
     // Bitmap-Effekte: an Bitmaps destruktiv, an allen anderen Objekten als Effektstapel
     for (QAction* a : std::as_const(m_fxActions))
         a->setEnabled(editable && !m_editor.selection().isEmpty());
+    // Ohne Dokument bleibt gesperrt, was eben wieder eingeschaltet wurde (z.B. Einfügen bei neuer Zwischenablage)
+    if (m_documentless)
+        lockForDocumentless();
 }
 
 void MainWindow::traceImage(int preset, bool quick)
@@ -2115,9 +2395,11 @@ void MainWindow::traceImage(int preset, bool quick)
         const int quickPreset = choice > 0 ? choice - 1 : options.integer(QStringLiteral("ws/trace/lastPreset"));
         trace::Settings settings = trace::presetSettings(trace::Preset(std::clamp(quickPreset, 0, int(trace::presets().size()) - 1)));
         settings.maxSide = 400 + 12 * std::clamp(options.integer(QStringLiteral("ws/trace/performance")), 0, 100);
-        QApplication::setOverrideCursor(Qt::WaitCursor);
-        const trace::Result result = trace::run(image->image(), settings);
-        QApplication::restoreOverrideCursor();
+        trace::Result result;
+        {
+            busy::Scope busy(tr("Bild wird vektorisiert …"));
+            result = trace::run(image->image(), settings);
+        }
         m_editor.vectorizeImage(id, result, false);
         return;
     }
@@ -2182,9 +2464,11 @@ void MainWindow::traceCenterline()
         return;
     trace::CenterlineSettings settings = settingsFor(dialog.values());
     settings.maxSide = 2000;
-    QApplication::setOverrideCursor(Qt::WaitCursor);
-    const trace::Result result = trace::centerline(m_editor.document().findAs<ImageObject>(id)->image(), settings);
-    QApplication::restoreOverrideCursor();
+    trace::Result result;
+    {
+        busy::Scope busy(tr("Mittellinien werden nachgezeichnet …"));
+        result = trace::centerline(m_editor.document().findAs<ImageObject>(id)->image(), settings);
+    }
     if (result.shapes.isEmpty()) {
         statusBar()->showMessage(tr("Keine Linien gefunden"), 6000);
         return;
@@ -2202,15 +2486,17 @@ void MainWindow::applyImageEffect(const QString& label, const std::function<QIma
     const ImageObject* image = m_editor.selectedImage();
     if (!image)
         return;
+    const NodeId id = image->id();
     busy::Scope busy(tr("Effekt wird berechnet: %1 …").arg(label));
-    QApplication::setOverrideCursor(Qt::WaitCursor);
     const QImage source = image->image();
-    const QImage result = fn(source);
-    QApplication::restoreOverrideCursor();
+    // Im Hintergrund: das Fenster bleibt bedienbar, lange Effekte lassen sich abbrechen
+    const QImage result = computeInBackground(this, tr("Effekt wird berechnet: %1 …").arg(label), [fn, source] { return fn(source); });
+    if (result.isNull())
+        return;
     if (qEnvironmentVariableIsSet("VEK_POOL_DEBUG"))
         qInfo("applyImageEffect %s: Quelle %dx%d fmt %d, Ergebnis %dx%d fmt %d", qPrintable(label), source.width(), source.height(),
               int(source.format()), result.width(), result.height(), int(result.format()));
-    m_editor.setImagePixels(image->id(), result, label);
+    m_editor.setImagePixels(id, result, label);
 }
 
 void MainWindow::runImageDialog(const QString& label, ImagePreviewDialog& dialog)
@@ -2222,9 +2508,18 @@ void MainWindow::runImageDialog(const QString& label, ImagePreviewDialog& dialog
     if (dialog.exec() != QDialog::Accepted)
         return;
     busy::Scope busy(tr("Effekt wird berechnet: %1 …").arg(label));
-    QApplication::setOverrideCursor(Qt::WaitCursor);
-    const QImage result = dialog.result();
-    QApplication::restoreOverrideCursor();
+    QImage result;
+    if (const auto job = dialog.processor()) {
+        // Im Hintergrund (Impressionismus an einem Foto braucht eine halbe Minute): das Fenster bleibt bedienbar
+        result = computeInBackground(this, tr("Effekt wird berechnet: %1 …").arg(label),
+                                     [job, original = dialog.originalImage()] { return job(original); });
+        if (result.isNull())
+            return; // abgebrochen
+    } else {
+        QApplication::setOverrideCursor(Qt::WaitCursor);
+        result = dialog.result();
+        QApplication::restoreOverrideCursor();
+    }
     m_editor.setImagePixels(id, result, label);
 }
 
@@ -2237,9 +2532,11 @@ void MainWindow::runCutoutAssistant()
     CutoutAssistant dialog(image->image(), this);
     if (dialog.exec() != QDialog::Accepted)
         return;
-    QApplication::setOverrideCursor(Qt::WaitCursor);
-    const QImage result = dialog.result();
-    QApplication::restoreOverrideCursor();
+    QImage result;
+    {
+        busy::Scope busy(tr("Motiv wird freigestellt …"));
+        result = dialog.result();
+    }
     if (dialog.keepOriginal()) {
         // Ausschnitt und Originalbild: Kopie an Ort und Stelle bekommt den Ausschnitt, das Original bleibt darunter
         m_editor.duplicateInPlace();
@@ -2283,11 +2580,34 @@ void MainWindow::showObjectContextMenu(const QPoint& globalPos)
     menu.exec(globalPos);
 }
 
+QString MainWindow::documentBaseName() const
+{
+    if (!m_editor.filePath().isEmpty())
+        return QFileInfo(m_editor.filePath()).completeBaseName();
+    if (const QMdiSubWindow* window = m_windows.value(m_editor.activeDocumentIndex()))
+        if (const QString source = window->property("sourceName").toString(); !source.isEmpty())
+            return QFileInfo(source).completeBaseName();
+    return tr("Unbenannt");
+}
+
 void MainWindow::updateTitle()
 {
-    const QString name = m_editor.filePath().isEmpty() ? tr("Unbenannt") : QFileInfo(m_editor.filePath()).fileName();
+    QString name = m_editor.filePath().isEmpty() ? tr("Unbenannt") : QFileInfo(m_editor.filePath()).fileName();
+    if (const RemoteDocument* remote = m_remote.value(m_editor.filePath()))
+        name = remote->readOnly() ? tr("%1 – %2 (nur lesen)").arg(remote->fileName(), remote->url().host())
+                                  : tr("%1 – %2").arg(remote->fileName(), remote->url().host());
+    if (m_editor.filePath().isEmpty())
+        if (const QMdiSubWindow* window = m_windows.value(m_editor.activeDocumentIndex()))
+            if (const QString source = window->property("sourceName").toString(); !source.isEmpty())
+                name = source;
     // Maximiert hängt Qt den Fenstertitel des Dokuments an: "TANGENTA - [Name]"
     setWindowTitle(QStringLiteral("TANGENTA"));
+    if (m_documentless) {
+        // Ohne Dokument: kein «[Unbenannt]» im Titel
+        if (QMdiSubWindow* window = m_windows.value(m_editor.activeDocumentIndex()))
+            window->setWindowTitle(QString());
+        return;
+    }
     if (QMdiSubWindow* window = m_windows.value(m_editor.activeDocumentIndex())) {
         window->setWindowTitle(name + QStringLiteral("[*]"));
         window->setWindowModified(m_editor.document().isModified());
@@ -2296,6 +2616,13 @@ void MainWindow::updateTitle()
 
 void MainWindow::updateStatus()
 {
+    // Ohne Dokument: keine Seitenmasse und Farben des ruhenden leeren Dokuments
+    m_styleIndicator->setVisible(!m_documentless);
+    if (m_documentless) {
+        m_infoLabel->clear();
+        m_positionLabel->clear();
+        return;
+    }
     const QList<const DrawObject*> objects = m_editor.selectedObjects();
     if (objects.isEmpty()) {
         const QSizeF size = m_editor.currentPage().size();
@@ -2321,6 +2648,10 @@ void MainWindow::updateZoomCombo()
 {
     if (m_zoomCombo->lineEdit()->hasFocus())
         return;
+    if (m_documentless) {
+        m_zoomCombo->setEditText(QString());
+        return;
+    }
     m_zoomCombo->setEditText(QStringLiteral("%1 %").arg(std::lround(m_canvas->zoomPercent())));
 }
 
@@ -2360,6 +2691,11 @@ void MainWindow::openOptions()
 {
     OptionsDialog dialog(m_editor, this, this);
     dialog.exec();
+    // Ohne Dokument: Der Dialog gibt beim Schliessen Menüleiste und Leisten wieder frei (Video 57) – danach erneut sperren
+    if (m_documentless) {
+        hideForDocumentless();
+        lockForDocumentless();
+    }
 }
 
 void MainWindow::applyShortcuts()
@@ -2422,8 +2758,8 @@ void MainWindow::applyOptions()
     // Rechtschreibung in der Sprache der Blitzkorrektur
     static const QStringList kSpellLanguages{QStringLiteral("de_CH"), QStringLiteral("de_DE"), QStringLiteral("en_US"),
                                              QStringLiteral("fr_FR")};
-    SpellChecker::instance().setLanguage(kSpellLanguages.value(o.integer(QStringLiteral("ws/text/autocorrect/language")),
-                                                               kSpellLanguages.first()));
+    m_spellOptionLanguage = kSpellLanguages.value(o.integer(QStringLiteral("ws/text/autocorrect/language")), kSpellLanguages.first());
+    syncSpellLanguage();
     // Leisten
     menuBar()->setVisible(o.flag(QStringLiteral("ws/custom/bar/menu")));
     statusBar()->setVisible(o.flag(QStringLiteral("ws/custom/bar/status")));
@@ -2483,6 +2819,11 @@ void MainWindow::applyOptions()
     m_canvas->update();
     m_hRuler->update();
     m_vRuler->update();
+    // Startseite ohne Dokument: Optionen > OK blendete Werkzeugkasten und Eigenschaftsleiste wieder ein (Video 57)
+    if (m_documentless) {
+        hideForDocumentless();
+        lockForDocumentless();
+    }
 }
 
 void MainWindow::autosave()
@@ -2568,6 +2909,33 @@ bool MainWindow::save()
 {
     if (m_editor.filePath().isEmpty())
         return saveAs();
+    if (RemoteDocument* remote = m_remote.value(m_editor.filePath())) {
+        // Aus dem Wiki/SharePoint: in den Zwischenspeicher schreiben und mit dem Sperrschlüssel zurückladen
+        if (remote->readOnly()) {
+            QMessageBox::information(this, tr("Nur zum Lesen geöffnet"),
+                                     tr("«%1» wird gerade von jemand anderem bearbeitet und ist nur zum Lesen geöffnet. "
+                                        "Speichern Sie Ihre Änderungen mit «Speichern unter» als eigene Datei.")
+                                         .arg(remote->fileName()));
+            return saveAs();
+        }
+        QString error;
+        bool saved = false;
+        {
+            busy::Scope busy(tr("Wird zurückgespeichert nach %1 …").arg(remote->url().host()));
+            saved = io::save(m_editor.document(), m_editor.filePath(), &error, explorerThumbnail()) && remote->upload(&error);
+        }
+        if (!saved) {
+            QMessageBox::critical(this, tr("Zurückspeichern fehlgeschlagen"),
+                                  tr("«%1» konnte nicht nach %2 zurückgespeichert werden.\n\n%3\n\nIhre Änderungen sind noch da: "
+                                     "erneut speichern oder mit «Speichern unter» als eigene Datei sichern.")
+                                      .arg(remote->fileName(), remote->url().host(), error));
+            return false;
+        }
+        m_editor.document().setClean();
+        updateTitle();
+        statusBar()->showMessage(tr("Zurückgespeichert: %1").arg(remote->url().toDisplayString()), 5000);
+        return true;
+    }
     // Sicherungskopie beim Speichern: "Backup_of_<Name>" neben der Datei
     const QFileInfo info(m_editor.filePath());
     if (Options::instance().flag(QStringLiteral("ws/save/backupOnSave")) && info.exists()) {
@@ -2579,7 +2947,8 @@ bool MainWindow::save()
     bool saved = false;
     {
         busy::Scope busy(tr("Datei wird gespeichert …"));
-        saved = io::save(m_editor.document(), m_editor.filePath(), &error);
+        // Vorschaubild für den Explorer und den Vorlagen-Dialog (erste Seite, 512 px)
+        saved = io::save(m_editor.document(), m_editor.filePath(), &error, explorerThumbnail());
     }
     if (!saved) {
         QMessageBox::critical(this, tr("Speichern fehlgeschlagen"), error);
@@ -2595,27 +2964,34 @@ bool MainWindow::save()
 bool MainWindow::saveAs()
 {
     QSettings settings;
-    QString path = QFileDialog::getSaveFileName(this, tr("Speichern unter"),
-                                                settings.value(QStringLiteral("files/lastDir")).toString(), fileFilter());
+    // Vorschlag: der bisherige Name (auch der eines geöffneten PDFs) als TANGENTA-Dokument
+    const QString suggestion = QDir(settings.value(QStringLiteral("files/lastDir")).toString())
+                                   .filePath(documentBaseName() + QLatin1Char('.') + QLatin1String(io::FileSuffix));
+    QString path = QFileDialog::getSaveFileName(this, tr("Speichern unter"), suggestion, fileFilter());
     if (path.isEmpty())
         return false;
     if (QFileInfo(path).suffix().isEmpty())
         path += QLatin1Char('.') + QLatin1String(io::FileSuffix);
     settings.setValue(QStringLiteral("files/lastDir"), QFileInfo(path).absolutePath());
+    const QString previous = m_editor.filePath();
     m_editor.setFilePath(path);
-    return save();
+    const bool saved = save();
+    if (saved && previous != path && m_remote.contains(previous))
+        releaseRemote(previous);
+    return saved;
 }
 
-void MainWindow::newDocument()
+void MainWindow::newDocument(bool ask)
 {
     Options& o = Options::instance();
-    if (!o.flag(QStringLiteral("ws/general/newDocDialog"))) {
+    if (!ask && !o.flag(QStringLiteral("ws/general/newDocDialog"))) {
         createDocument(Page::A4, 1);
         return;
     }
     // "Neues Dokument erstellen"
     QDialog dialog(this);
     dialog.setWindowTitle(tr("Neues Dokument erstellen"));
+    dialog.setMinimumWidth(460); // sonst kürzte der Fenstermanager den Titel (Video 57)
     auto* form = new QFormLayout(&dialog);
     struct Format {
         QString name;
@@ -2643,7 +3019,10 @@ void MainWindow::newDocument()
     pages->setRange(1, 999);
     auto* pageView = new QComboBox(&dialog);
     pageView->setObjectName(QStringLiteral("pageView"));
-    pageView->addItems({tr("Einzelseitenansicht"), tr("Mehrseitenansicht")});
+    pageView->addItems({tr("Einzelseitenansicht"), tr("Mehrseitenansicht"), tr("Buchansicht (Buch, Broschüre)")});
+    pageView->setItemData(2, tr("Doppelseiten wie ein Büchlein auf dem Tisch: Titelseite rechts, umblättern mit dem Eselsohr. "
+                                "Für geheftete Broschüren eine durch 4 teilbare Seitenzahl wählen."),
+                          Qt::ToolTipRole);
     auto* again = new QCheckBox(tr("Dieses Dialogfeld immer anzeigen"), &dialog);
     again->setChecked(true);
     connect(format, &QComboBox::currentIndexChanged, &dialog, [=](int i) {
@@ -2676,16 +3055,54 @@ void MainWindow::newDocument()
         return;
     if (!again->isChecked())
         o.set(QStringLiteral("ws/general/newDocDialog"), false);
-    createDocument(QSizeF(width->value(), height->value()), pages->value(), pageView->currentIndex() == 1);
+    createDocument(QSizeF(width->value(), height->value()), pages->value(), pageView->currentIndex() == 1, pageView->currentIndex() == 2);
 }
 
-void MainWindow::createDocument(const QSizeF& pageSize, int pages, bool multiPageView)
+void MainWindow::expandImageWithAi()
 {
-    if (multiPageView) {
-        // Mehrseitenansicht gehört zum Dokument: gleich auf die Masterseite, ohne Rückgängig-Schritt
+    // Bild mit KI erweitern (ROKA 30.11.): bis an den Rahmen, den Seitenrand mit Anschnitt oder ein Seitenverhältnis
+    const ImageObject* image = m_editor.selectedImage();
+    if (!image)
+        return;
+    const NodeId id = image->id();
+    AiExpandDialog::Context context;
+    context.image = image->image();
+    context.size = image->size();
+    context.transform = image->transform();
+    context.page = m_editor.currentPage().size();
+    const double bleed = Options::instance().number(QStringLiteral("doc/page/bleed"));
+    context.bleed = bleed > 0 ? bleed : 2.0;
+    // Rahmen: der eigene (mit dem Formwerkzeug grösser gezogen) oder der SuperClip-Rahmen, in dem das Bild steckt
+    QMarginsF frame = expand::toFrame(*image);
+    if (const auto* clip = node_cast<SuperClipObject>(image->parent()); clip && clip->frame() && clip->frame() != image) {
+        const QMarginsF cover = expand::toCover(image->size(), image->transform(), clip->frame()->boundingRect());
+        frame = QMarginsF(std::max(frame.left(), cover.left()), std::max(frame.top(), cover.top()), std::max(frame.right(), cover.right()),
+                          std::max(frame.bottom(), cover.bottom()));
+    }
+    context.frame = frame;
+    if (context.image.isNull())
+        return;
+    AiExpandDialog dialog(context, this);
+    connect(&dialog, &AiExpandDialog::accountSetupRequested, this, [this, &dialog] {
+        OptionsDialog options(m_editor, this, &dialog);
+        options.selectPage(tr("Global/KI"));
+        options.exec();
+        dialog.reloadAccounts();
+        m_aiPanel->reloadAccounts();
+    });
+    if (dialog.exec() != QDialog::Accepted || dialog.resultImage().isNull())
+        return;
+    m_editor.expandImage(id, dialog.resultImage(), dialog.resultMargins(), tr("Bild mit KI erweitern"));
+}
+
+void MainWindow::createDocument(const QSizeF& pageSize, int pages, bool multiPageView, bool bookView)
+{
+    if (multiPageView || bookView) {
+        // Mehrseiten- bzw. Buchansicht gehört zum Dokument: gleich auf die Masterseite, ohne Rückgängig-Schritt
         auto root = std::make_unique<DocumentRoot>();
         auto master = createPage(pageSize, QCoreApplication::translate("vek::Document", "Master-Ebene 1"), true);
-        master->setOptions(QJsonObject{{QStringLiteral("doc/layout/multiPage"), true}});
+        master->setOptions(bookView ? QJsonObject{{QStringLiteral("doc/layout/book"), true}, {QStringLiteral("doc/layout/spreads"), true}}
+                                    : QJsonObject{{QStringLiteral("doc/layout/multiPage"), true}});
         attachDetachedChild(*root, std::move(master));
         for (int i = 0; i < std::max(1, pages); ++i)
             attachDetachedChild(*root, createPage(pageSize, QCoreApplication::translate("vek::Document", "Ebene 1")));
@@ -2714,15 +3131,9 @@ void MainWindow::applyStartup()
 {
     QSettings settings;
     switch (Options::instance().integer(QStringLiteral("ws/general/startup"))) {
-    case 3: { // Neues Dokument aus Vorlage: Datei öffnen, aber als unbenanntes Dokument
-        const QString path = QFileDialog::getOpenFileName(this, tr("Neu aus Vorlage"),
-                                                          settings.value(QStringLiteral("files/lastDir")).toString(), fileFilter());
-        if (!path.isEmpty() && openFile(path)) {
-            m_editor.setFilePath(QString());
-            updateTitle();
-        }
+    case 3: // Neues Dokument aus Vorlage
+        newFromTemplate();
         break;
-    }
     case 4:
         open();
         break;
@@ -2736,9 +3147,626 @@ void MainWindow::applyStartup()
         if (Options::instance().flag(QStringLiteral("ws/general/newDocDialog")))
             newDocument();
         break;
-    default: // Begrüssungsbildschirm gibt es nicht; "Nichts" = leeres Dokument wie bisher
+    default: // «Begrüssungsbildschirm» und «Nichts»: Startbereich ohne Dokument (prepareStartup)
+        setDocumentless(true);
         break;
     }
+}
+
+QString MainWindow::prepareStartup(const QString& fileFromCommandLine)
+{
+    QString file = fileFromCommandLine;
+    const int startup = Options::instance().integer(QStringLiteral("ws/general/startup"));
+    if (file.isEmpty() && startup == 5) {
+        const QString last = QSettings().value(QStringLiteral("files/lastFile")).toString();
+        if (!last.isEmpty() && QFileInfo::exists(last))
+            file = last;
+    }
+    if (!file.isEmpty()) {
+        // Nie eine leere Seite zeigen, solange die Datei lädt (ROKA 30.11.: man denkt sonst, die Datei sei kaputt)
+        setDocumentless(true);
+        m_startPanel->showLoading(tr("Datei wird geöffnet …"), QFileInfo(file).absoluteFilePath());
+    } else if (startup == 0 || startup == 1) {
+        setDocumentless(true);
+    }
+    return file;
+}
+
+void MainWindow::setDocumentless(bool on)
+{
+    if (on == m_documentless)
+        return;
+    m_documentless = on;
+    if (on) {
+        m_startPanel->hideLoading();
+        m_startPanel->setRecentFiles(recentFiles());
+        m_workspace->setCurrentWidget(m_startPanel);
+        // Startseite wie in anderen Programmen: ohne Werkzeuge, Eigenschaftsleiste, Farbpalette und Andockfenster
+        // (grau und mit den Werten eines unsichtbaren Dokuments wirkten sie wie ein Fehler); Lage merken
+        m_stateBeforeDocumentless = saveState(4);
+        hideForDocumentless();
+        lockForDocumentless();
+        m_startPanel->setFocus();
+    } else {
+        m_startPanel->hideLoading();
+        m_workspace->setCurrentWidget(m_mdi);
+        if (!m_stateBeforeDocumentless.isEmpty())
+            restoreState(m_stateBeforeDocumentless, 4);
+        m_stateBeforeDocumentless.clear();
+        for (const QPointer<QAction>& a : std::as_const(m_lockedActions))
+            if (a)
+                a->setEnabled(true);
+        for (const QPointer<QWidget>& w : std::as_const(m_lockedWidgets))
+            if (w)
+                w->setEnabled(true);
+        m_lockedActions.clear();
+        m_lockedWidgets.clear();
+        updateActions();
+        if (m_canvas)
+            m_canvas->setFocus();
+    }
+    updateTitle();
+    updateStatus();
+    updateZoomCombo();
+}
+
+void MainWindow::hideForDocumentless()
+{
+    for (QDockWidget* dock : findChildren<QDockWidget*>())
+        if (dock->parentWidget() == this)
+            dock->hide();
+    for (QToolBar* bar : findChildren<QToolBar*>())
+        if (bar->parentWidget() == this && bar != m_standardBar)
+            bar->hide();
+}
+
+void MainWindow::lockForDocumentless()
+{
+    auto lockAction = [this](QAction* a) {
+        if (a && a->isEnabled()) {
+            a->setEnabled(false);
+            m_lockedActions << a;
+        }
+    };
+    // Menüs: frei bleibt, was als «withoutDocument» markiert ist (samt Untermenü); ein Menü ohne Freies wird grau
+    std::function<bool(QMenu*)> walk = [&](QMenu* menu) {
+        bool anyFree = false;
+        for (QAction* a : menu->actions()) {
+            if (a->isSeparator())
+                continue;
+            if (a->property("withoutDocument").toBool()) {
+                anyFree = true;
+                continue;
+            }
+            if (QMenu* sub = a->menu(); sub && walk(sub)) {
+                anyFree = true;
+                continue;
+            }
+            lockAction(a);
+        }
+        return anyFree;
+    };
+    for (QAction* top : menuBar()->actions())
+        if (QMenu* menu = top->menu(); menu && !top->property("withoutDocument").toBool() && !walk(menu))
+            lockAction(top);
+    // Kürzel direkt am Fenster (Fensterbefehle, Werkzeuge)
+    for (QAction* a : actions())
+        if (!a->property("withoutDocument").toBool())
+            lockAction(a);
+    if (m_toolCommands)
+        walk(m_toolCommands);
+    auto lockWidget = [this](QWidget* w) {
+        if (w && w->isEnabled()) {
+            w->setEnabled(false);
+            m_lockedWidgets << w;
+        }
+    };
+    // Leisten und Andockfenster; in der Standardleiste bleiben Neu und Öffnen bedienbar
+    for (QToolBar* bar : findChildren<QToolBar*>()) {
+        if (bar == m_standardBar) {
+            for (QAction* a : bar->actions())
+                if (QWidget* w = bar->widgetForAction(a); w && !qobject_cast<QToolButton*>(w))
+                    lockWidget(w);
+            continue;
+        }
+        lockWidget(bar);
+    }
+    for (QDockWidget* dock : findChildren<QDockWidget*>())
+        lockWidget(dock->widget());
+}
+
+// --- Mehrsprachige Dokumente (ROKA 30.11.) ------------------------------------------------------------------------
+
+void MainWindow::syncLanguageUi()
+{
+    if (!m_languageBar)
+        return;
+    syncSpellLanguage();
+    const Document& doc = m_editor.document();
+    const bool multi = doc.isMultilingual();
+    m_languageBar->setVisible(multi);
+    if (multi)
+        m_languageBar->sync(doc, m_editor.currentPageIndex());
+    if (m_translateIndex >= 0)
+        m_languageBar->setWorking(m_translateTotal > 1 ? tr("Übersetze Seite %1 (%2 von %3) …")
+                                                             .arg(m_translateIndex + 1)
+                                                             .arg(m_translateTotal - m_translateQueue.size())
+                                                             .arg(m_translateTotal)
+                                                       : tr("Übersetze Seite %1 …").arg(m_translateIndex + 1));
+    if (m_languageButton) {
+        m_languageButton->setVisible(multi);
+        if (multi)
+            m_languageButton->sync(doc, m_editor.currentPageIndex(), !m_canvas->compareLanguage().isEmpty());
+    }
+    // Vergleich nur mit einer anderen, vorhandenen Sprache
+    if (!m_canvas->compareLanguage().isEmpty()
+        && (!multi || !doc.languages().contains(m_canvas->compareLanguage()) || m_canvas->compareLanguage() == doc.activeLanguage()))
+        setCompareLanguage(QString());
+}
+
+void MainWindow::syncSpellLanguage()
+{
+    const Document& doc = m_editor.document();
+    QString wanted = m_spellOptionLanguage;
+    if (doc.isMultilingual()) {
+        // «de-CH» -> de_CH; sonst ein Wörterbuch derselben Sprache (die Wahl aus den Optionen zuerst)
+        const QString code = doc.activeLanguage();
+        const QString exact = QString(code).replace(QLatin1Char('-'), QLatin1Char('_'));
+        const QString prefix = doclang::primary(code) + QLatin1Char('_');
+        const QStringList available = SpellChecker::instance().availableLanguages();
+        if (available.contains(exact))
+            wanted = exact;
+        else if (m_spellOptionLanguage.startsWith(prefix))
+            wanted = m_spellOptionLanguage;
+        else
+            for (const QString& a : available)
+                if (a.startsWith(prefix) || a == doclang::primary(code)) {
+                    wanted = a;
+                    break;
+                }
+    }
+    if (!wanted.isEmpty() && SpellChecker::instance().language() != wanted)
+        SpellChecker::instance().setLanguage(wanted);
+}
+
+void MainWindow::fillLanguageMenu(QMenu* menu)
+{
+    menu->clear();
+    const Document& doc = m_editor.document();
+    const bool multi = doc.isMultilingual();
+    if (multi) {
+        auto* group = new QActionGroup(menu);
+        for (const QString& code : doc.languages()) {
+            QAction* a = menu->addAction(QStringLiteral("%1\t%2").arg(doclang::displayName(code), doclang::shortName(code)),
+                                         this, [this, code] { m_editor.setLanguage(code); });
+            a->setCheckable(true);
+            a->setChecked(code == doc.activeLanguage());
+            a->setProperty("dynamicEntry", true);
+            group->addAction(a);
+        }
+        menu->addSeparator();
+    }
+    menu->addAction(icon(QStringLiteral("view-language")), tr("&Neue Sprache …"), this, [this] { addLanguage(); });
+    const bool translatable = multi && doc.activeLanguage() != doc.originalLanguage() && m_translateIndex < 0;
+    menu->addAction(icon(QStringLiteral("ai-assistant")), tr("Seite &übersetzen"), this, [this] { startTranslation({m_editor.currentPageIndex()}); })
+        ->setEnabled(translatable);
+    menu->addAction(icon(QStringLiteral("pages-all")), tr("&Alle Seiten übersetzen"), this, [this] {
+        QList<int> pages;
+        for (int i = 0; i < m_editor.document().pageCount(); ++i)
+            if (m_editor.document().variantState(i, m_editor.language()) != Document::VariantState::Translated)
+                pages << i;
+        startTranslation(pages);
+    })->setEnabled(translatable);
+    QAction* compare = menu->addAction(icon(QStringLiteral("pages-multi")), tr("Sprachen &nebeneinander"), this, [this](bool on) {
+        const Document& d = m_editor.document();
+        setCompareLanguage(on ? (d.activeLanguage() == d.originalLanguage() ? d.languages().value(1) : d.originalLanguage()) : QString());
+    });
+    compare->setCheckable(true);
+    compare->setChecked(!m_canvas->compareLanguage().isEmpty());
+    compare->setEnabled(multi);
+    menu->addSeparator();
+    menu->addAction(icon(QStringLiteral("page-duplicate")), tr("Seite neu aus dem &Original kopieren"), this, [this] {
+        if (QMessageBox::question(this, tr("Sprachen"),
+                                  tr("Die Seite wird in «%1» durch eine Kopie des Originals ersetzt. Eigene Änderungen auf dieser "
+                                     "Seite gehen dabei verloren (Rückgängig ist möglich). Fortfahren?")
+                                      .arg(doclang::displayName(m_editor.language())))
+            == QMessageBox::Yes)
+            m_editor.refreshPageVariant(m_editor.currentPageIndex(), false);
+    })->setEnabled(translatable);
+    menu->addAction(icon(QStringLiteral("page-delete")), tr("Sprache &entfernen …"), this, [this] { removeLanguage(m_editor.language()); })
+        ->setEnabled(translatable);
+}
+
+void MainWindow::addLanguage()
+{
+    const Document& doc = m_editor.document();
+    QDialog dialog(this);
+    dialog.setWindowTitle(tr("Neue Sprache"));
+    auto* form = new QFormLayout(&dialog);
+    auto* intro = new QLabel(tr("Jede Seite wird als Kopie in der neuen Sprache angelegt. Texte, Bilder und Lage lassen sich danach "
+                                "je Sprache frei ändern; neue Seiten gibt es automatisch in allen Sprachen."),
+                             &dialog);
+    intro->setWordWrap(true);
+    intro->setMinimumWidth(420);
+    form->addRow(intro);
+    // Originalsprache nur beim ersten Mal; Vorgabe: Sprache der Oberfläche (Deutsch: Schweiz)
+    auto* original = new QComboBox(&dialog);
+    original->setObjectName(QStringLiteral("languageOriginal"));
+    auto* added = new QComboBox(&dialog);
+    added->setObjectName(QStringLiteral("languageNew"));
+    const QStringList existing = doc.languages();
+    for (const doclang::Choice& c : doclang::choices()) {
+        original->addItem(c.name, c.code);
+        if (!existing.contains(c.code))
+            added->addItem(c.name, c.code);
+    }
+    const QString ui = activeLanguage();
+    const QString guess = ui == QLatin1String("de") ? QStringLiteral("de-CH") : ui == QLatin1String("en") ? QStringLiteral("en-US") : ui;
+    if (const int i = original->findData(guess); i >= 0)
+        original->setCurrentIndex(i);
+    else if (const int j = original->findData(ui + QStringLiteral("-") + ui.toUpper()); j >= 0)
+        original->setCurrentIndex(j);
+    if (existing.isEmpty()) {
+        form->addRow(tr("Sprache des Dokuments:"), original);
+    } else {
+        // Originalsprache steht schon fest: Auswahl gar nicht zeigen (sonst lag sie ohne Formularzeile oben links, Video 56)
+        original->hide();
+        form->addRow(tr("Sprache des Dokuments:"), new QLabel(doclang::displayName(existing.first()), &dialog));
+    }
+    form->addRow(tr("Neue Sprache:"), added);
+    // Vorgabe für die neue Sprache: die nächste übliche, die es im Dokument noch nicht gibt (auch nicht als andere
+    // Variante derselben Sprache): Englisch, Französisch, Italienisch, Spanisch, Deutsch, Portugiesisch, Chinesisch
+    auto pickDefault = [added, original, &existing] {
+        QStringList taken;
+        for (const QString& code : existing)
+            taken << doclang::primary(code);
+        if (existing.isEmpty())
+            taken << doclang::primary(original->currentData().toString());
+        for (const QString& wanted : {QStringLiteral("en-US"), QStringLiteral("fr-FR"), QStringLiteral("it-IT"), QStringLiteral("es-ES"),
+                                      QStringLiteral("de-CH"), QStringLiteral("pt-PT"), QStringLiteral("zh-CN")}) {
+            if (taken.contains(doclang::primary(wanted)))
+                continue;
+            if (const int i = added->findData(wanted); i >= 0) {
+                added->setCurrentIndex(i);
+                return;
+            }
+        }
+    };
+    pickDefault();
+    connect(original, &QComboBox::currentIndexChanged, &dialog, pickDefault);
+    auto* translate = new QCheckBox(tr("Gleich alle Seiten mit der KI übersetzen"), &dialog);
+    translate->setObjectName(QStringLiteral("languageTranslateNow"));
+    const bool aiReady = !ai::currentAccount().id.isEmpty();
+    translate->setChecked(aiReady);
+    translate->setEnabled(aiReady);
+    if (!aiReady)
+        translate->setToolTip(tr("Dafür unter Extras > Optionen > Global > KI einen Zugang einrichten."));
+    form->addRow(translate);
+    auto* buttons = new QDialogButtonBox(QDialogButtonBox::Ok | QDialogButtonBox::Cancel, &dialog);
+    buttons->button(QDialogButtonBox::Ok)->setText(tr("Sprache anlegen"));
+    connect(buttons, &QDialogButtonBox::accepted, &dialog, &QDialog::accept);
+    connect(buttons, &QDialogButtonBox::rejected, &dialog, &QDialog::reject);
+    form->addRow(buttons);
+    if (dialog.exec() != QDialog::Accepted)
+        return;
+    const QString code = added->currentData().toString();
+    const QString from = existing.isEmpty() ? original->currentData().toString() : existing.first();
+    if (code.isEmpty() || doclang::primary(code) == doclang::primary(from) && code == from)
+        return;
+    {
+        busy::Scope busy(tr("Sprache wird angelegt: %1 …").arg(doclang::displayName(code)));
+        if (!m_editor.addLanguage(code, from))
+            return;
+    }
+    if (translate->isChecked()) {
+        QList<int> pages;
+        for (int i = 0; i < m_editor.document().pageCount(); ++i)
+            pages << i;
+        startTranslation(pages);
+    }
+}
+
+void MainWindow::removeLanguage(const QString& code)
+{
+    const Document& doc = m_editor.document();
+    if (code.isEmpty() || code == doc.originalLanguage() || !doc.languages().contains(code))
+        return;
+    if (QMessageBox::question(this, tr("Sprache entfernen"),
+                              tr("«%1» mit allen Seiten dieser Sprache entfernen? (Rückgängig ist möglich.)").arg(doclang::displayName(code)))
+        != QMessageBox::Yes)
+        return;
+    stopTranslation(QString());
+    m_editor.removeLanguage(code);
+}
+
+void MainWindow::setCompareLanguage(const QString& code)
+{
+    const bool was = !m_canvas->compareLanguage().isEmpty();
+    m_canvas->setCompareLanguage(code);
+    if (m_languageBar)
+        m_languageBar->setCompare(code);
+    // Beim Einschalten beide Seiten einpassen, beim Ausschalten wieder die Seite
+    if (!code.isEmpty())
+        m_canvas->fitCompare();
+    else if (was)
+        m_canvas->fitPage();
+}
+
+void MainWindow::startTranslation(const QList<int>& pages)
+{
+    const Document& doc = m_editor.document();
+    const QString code = doc.activeLanguage();
+    if (pages.isEmpty() || !doc.isMultilingual() || code == doc.originalLanguage() || m_translateIndex >= 0)
+        return;
+    m_translateQueue = pages;
+    m_translateLanguage = code;
+    m_translateTotal = int(pages.size());
+    if (!m_translator) {
+        m_translator = new PageTranslator(this);
+        connect(m_translator, &PageTranslator::finished, this, [this](const Editor::PageTranslation& result) {
+            if (m_translateIndex >= 0 && m_editor.document().languages().contains(m_translateLanguage))
+                m_editor.applyTranslation(m_translateIndex, m_translateLanguage, result, m_translateRefresh);
+            if (m_translateMark) {
+                m_editor.document().mergeUndo(*m_translateMark, tr("Geändertes übersetzen"));
+                m_translateMark.reset();
+            }
+            translateNext();
+        });
+        connect(m_translator, &PageTranslator::failed, this, [this](const QString& message) {
+            stopTranslation(message.isEmpty() ? tr("Die Übersetzung ist fehlgeschlagen.") : message);
+        });
+    }
+    m_translateBusy = std::make_unique<busy::Scope>(tr("Seiten werden übersetzt …"), busy::Kind::Background);
+    translateNext();
+}
+
+void MainWindow::translateNext()
+{
+    const Document& doc = m_editor.document();
+    while (!m_translateQueue.isEmpty()) {
+        const int index = m_translateQueue.takeFirst();
+        if (index < 0 || index >= doc.originalPageCount())
+            continue;
+        const Document::VariantState state = doc.variantState(index, m_translateLanguage);
+        if (state == Document::VariantState::Original)
+            continue;
+        // Veraltet und der Stand beim Übersetzen bekannt: nur Geändertes übernehmen und übersetzen (ROKA 01.12.),
+        // eigene Korrekturen in den übrigen Texten bleiben
+        const Page* variant = doc.variant(doc.originalPage(index).id(), m_translateLanguage);
+        if (state == Document::VariantState::Outdated && !m_translateWhole && variant && !variant->sourceSnapshot().isEmpty()) {
+            const std::size_t mark = m_editor.document().undoMark();
+            const QList<NodeId> ids = m_editor.takeOverSourceChanges(index, m_translateLanguage);
+            const Page* updated = m_editor.document().variant(doc.originalPage(index).id(), m_translateLanguage);
+            if (ids.isEmpty() || !updated)
+                continue; // nichts zu übersetzen: die Seite ist schon aktuell
+            m_translateMark = mark;
+            m_translateIndex = index;
+            m_translateRefresh = false;
+            syncLanguageUi();
+            m_translator->translate(*updated, doc.originalLanguage(), m_translateLanguage, QSet<NodeId>(ids.cbegin(), ids.cend()));
+            return;
+        }
+        m_translateIndex = index;
+        m_translateRefresh = state == Document::VariantState::Outdated || state == Document::VariantState::Missing;
+        syncLanguageUi();
+        m_translator->translate(doc.originalPage(index), doc.originalLanguage(), m_translateLanguage);
+        return;
+    }
+    stopTranslation(QString());
+    statusBar()->showMessage(tr("Übersetzung fertig: %1").arg(doclang::displayName(m_translateLanguage)), 6000);
+}
+
+void MainWindow::stopTranslation(const QString& message)
+{
+    if (m_translator && m_translator->busy())
+        m_translator->abort();
+    m_translateQueue.clear();
+    m_translateIndex = -1;
+    m_translateWhole = false;
+    m_translateMark.reset();
+    m_translateBusy.reset();
+    if (m_languageBar)
+        m_languageBar->setWorking(QString());
+    syncLanguageUi();
+    if (!message.isEmpty())
+        QMessageBox::warning(this, tr("Seite übersetzen"), message);
+}
+
+void MainWindow::refreshBusy()
+{
+    const bool background = !m_busyBlocking && m_busyBackground && m_busyBackgroundDue;
+    if (m_busyBlocking || background) {
+        m_busyLabel->setText(m_busyBlocking ? m_busyBlockingText : m_busyBackgroundText);
+        if (!m_busyBlocking)
+            m_busyBar->setProgress(0, 0);
+        m_busyPanel->show();
+    } else {
+        m_busyPanel->hide();
+    }
+    // Ohne Dokument zeigt der Startbereich blockierende Arbeit gross an
+    if (m_startPanel && m_documentless) {
+        if (m_busyBlocking && !m_startPanel->isLoading())
+            m_startPanel->showLoading(m_busyBlockingText);
+        else if (!m_busyBlocking && m_startPanel->isLoading())
+            m_startPanel->hideLoading();
+    }
+    // Sanduhr: blockierend die volle, im Hintergrund der Pfeil mit Sanduhr (das Fenster bleibt bedienbar)
+    setBusyCursor(m_busyBlocking ? int(Qt::WaitCursor) : background ? int(Qt::BusyCursor) : -1);
+}
+
+void MainWindow::setBusyCursor(int shape)
+{
+    if (shape == m_busyCursor)
+        return;
+    if (m_busyCursor >= 0)
+        QApplication::restoreOverrideCursor();
+    if (shape >= 0)
+        QApplication::setOverrideCursor(QCursor(Qt::CursorShape(shape)));
+    m_busyCursor = shape;
+}
+
+void MainWindow::holdBusyUntilPainted(const QString& what)
+{
+    if (!m_canvas || !m_canvas->isVisible())
+        return;
+    // Hält einen Vorgang, bis die Zeichenfläche einmal gezeichnet hat; losgelassen wird erst nach dem Zeichnen
+    struct Hold : QObject {
+        std::unique_ptr<busy::Scope> scope;
+        bool painted = false;
+        void release()
+        {
+            QTimer::singleShot(0, this, [this] {
+                scope.reset();
+                deleteLater();
+            });
+        }
+        bool eventFilter(QObject*, QEvent* event) override
+        {
+            if (event->type() == QEvent::Paint && !painted) {
+                painted = true;
+                if (scope)
+                    release();
+            }
+            return false;
+        }
+    };
+    auto* hold = new Hold;
+    hold->setParent(m_canvas);
+    m_canvas->installEventFilter(hold);
+    m_canvas->update();
+    hold->scope = std::make_unique<busy::Scope>(what);
+    if (hold->painted)
+        hold->release();
+    // Sicherheit: verdecktes oder minimiertes Fenster zeichnet nicht
+    QTimer::singleShot(15000, hold, [hold] {
+        hold->scope.reset();
+        hold->deleteLater();
+    });
+}
+
+bool MainWindow::openRemote(const QString& link)
+{
+    const QUrl url = RemoteDocument::parseLink(link);
+    if (!url.isValid()) {
+        QMessageBox::warning(this, tr("Von Adresse öffnen"), tr("«%1» ist keine gültige Adresse (https://…).").arg(link));
+        return false;
+    }
+    // Schon offen: nach vorne holen
+    for (auto it = m_remote.cbegin(); it != m_remote.cend(); ++it)
+        if (it.value()->url() == url)
+            for (int i = 0; i < m_editor.documentCount(); ++i)
+                if (m_editor.documentFilePath(i) == it.key()) {
+                    m_mdi->setActiveSubWindow(m_windows[i]);
+                    return true;
+                }
+    auto* remote = new RemoteDocument(url, this, this);
+    if (m_documentless)
+        m_startPanel->showLoading(tr("Wird geladen von %1 …").arg(url.host()), url.toDisplayString());
+    QString error;
+    bool ok = false;
+    {
+        busy::Scope busy(tr("Wird geladen von %1 …").arg(url.host()));
+        ok = remote->open(&error, [this, remote](const QString& owner) {
+            return QMessageBox::question(this, tr("Dokument gesperrt"),
+                                         (owner.isEmpty() ? tr("«%1» wird gerade von jemand anderem bearbeitet.").arg(remote->fileName())
+                                                          : tr("«%1» wird gerade bearbeitet von: %2").arg(remote->fileName(), owner))
+                                             + QStringLiteral("\n\n") + tr("Nur zum Lesen öffnen?"))
+                   == QMessageBox::Yes;
+        });
+    }
+    if (!ok) {
+        if (m_documentless)
+            m_startPanel->hideLoading();
+        if (!error.isEmpty())
+            QMessageBox::critical(this, tr("Öffnen fehlgeschlagen"), tr("%1\n\n%2").arg(url.toDisplayString(), error));
+        delete remote;
+        return false;
+    }
+    // Eine alte Kopie desselben Dokuments ist evtl. noch offen: nicht verwechseln
+    m_remote.insert(remote->localPath(), remote);
+    if (!openFile(remote->localPath())) {
+        m_remote.remove(remote->localPath());
+        delete remote;
+        return false;
+    }
+    updateTitle();
+    statusBar()->showMessage(remote->readOnly() ? tr("Nur zum Lesen geöffnet: %1").arg(url.toDisplayString())
+                                                : tr("Geöffnet und gesperrt: %1 – Speichern schreibt dorthin zurück").arg(url.toDisplayString()),
+                             8000);
+    return true;
+}
+
+void MainWindow::releaseRemote(const QString& localPath)
+{
+    RemoteDocument* remote = m_remote.take(localPath);
+    if (!remote)
+        return;
+    remote->release();
+    remote->deleteLater();
+}
+
+void MainWindow::openFromAddress()
+{
+    bool ok = false;
+    const QString link = QInputDialog::getText(this, tr("Von Adresse öffnen"),
+                                               tr("Adresse des Dokuments (ThurWiki, SharePoint oder anderer WebDAV-Speicher):"),
+                                               QLineEdit::Normal, QString(), &ok)
+                             .trimmed();
+    if (ok && !link.isEmpty())
+        openRemote(link);
+}
+
+QByteArray MainWindow::explorerThumbnail() const
+{
+    if (!m_canvas || m_editor.document().pageCount() == 0)
+        return {};
+    return templates::renderThumbnail(*m_canvas, 0, 512);
+}
+
+void MainWindow::registerThumbnailHandler()
+{
+#ifdef Q_OS_WIN
+    // Explorer-Vorschau (.vek/.vte): DLL neben dem Programm für den eigenen Benutzer anmelden; das Setup meldet sie
+    // zusätzlich für den ganzen Rechner an. Nur das Programm selbst, nicht Prüfprogramme.
+    if (QFileInfo(QCoreApplication::applicationFilePath()).baseName().compare(QLatin1String("tangenta"), Qt::CaseInsensitive) != 0)
+        return;
+    const QString dll = QDir(QCoreApplication::applicationDirPath()).filePath(QStringLiteral("tangenta-thumbs.dll"));
+    if (!QFileInfo::exists(dll))
+        return;
+    const QString clsid = QStringLiteral("{F496C6A2-0BE3-43A7-AEF4-AC9847B9AD73}");
+    const QString handler = QStringLiteral("{e357fccd-a995-4576-b01f-234630154e96}");
+    QSettings classes(QStringLiteral("HKEY_CURRENT_USER\\Software\\Classes"), QSettings::NativeFormat);
+    const QString native = QDir::toNativeSeparators(dll);
+    if (classes.value(QStringLiteral("CLSID/%1/InprocServer32/.").arg(clsid)).toString() == native
+        && classes.value(QStringLiteral(".vek/ShellEx/%1/.").arg(handler)).toString() == clsid)
+        return;
+    classes.setValue(QStringLiteral("CLSID/%1/.").arg(clsid), QStringLiteral("TANGENTA-Vorschau"));
+    classes.setValue(QStringLiteral("CLSID/%1/InprocServer32/.").arg(clsid), native);
+    classes.setValue(QStringLiteral("CLSID/%1/InprocServer32/ThreadingModel").arg(clsid), QStringLiteral("Apartment"));
+    for (const QString& ext : {QStringLiteral(".vek"), QStringLiteral(".vte")})
+        classes.setValue(QStringLiteral("%1/ShellEx/%2/.").arg(ext, handler), clsid);
+    classes.sync();
+    SHChangeNotify(SHCNE_ASSOCCHANGED, SHCNF_IDLIST, nullptr, nullptr);
+#endif
+}
+
+void MainWindow::registerUrlProtocol()
+{
+#ifdef Q_OS_WIN
+    // Nur das Programm selbst, nicht Prüfprogramme
+    if (QFileInfo(QCoreApplication::applicationFilePath()).baseName().compare(QLatin1String("tangenta"), Qt::CaseInsensitive) != 0)
+        return;
+    QSettings classes(QStringLiteral("HKEY_CURRENT_USER\\Software\\Classes"), QSettings::NativeFormat);
+    const QString exe = QDir::toNativeSeparators(QCoreApplication::applicationFilePath());
+    const QString command = QStringLiteral("\"%1\" \"%2\"").arg(exe, QStringLiteral("%1"));
+    if (classes.value(QStringLiteral("tangenta/shell/open/command/.")).toString() == command)
+        return;
+    classes.setValue(QStringLiteral("tangenta/."), QStringLiteral("URL:TANGENTA"));
+    classes.setValue(QStringLiteral("tangenta/URL Protocol"), QString());
+    classes.setValue(QStringLiteral("tangenta/DefaultIcon/."), exe + QStringLiteral(",0"));
+    classes.setValue(QStringLiteral("tangenta/shell/open/command/."), command);
+    classes.sync();
+#endif
 }
 
 void MainWindow::registerFileTypes(const QStringList& suffixes)
@@ -2747,9 +3775,10 @@ void MainWindow::registerFileTypes(const QStringList& suffixes)
     QSettings classes(QStringLiteral("HKEY_CURRENT_USER\\Software\\Classes"), QSettings::NativeFormat);
     const QString exe = QDir::toNativeSeparators(QCoreApplication::applicationFilePath());
     const QString command = QStringLiteral("\"%1\" \"%2\"").arg(exe, QStringLiteral("%1"));
-    for (const QString& progId : {QStringLiteral("Tangenta.Document"), QStringLiteral("Tangenta.Image")}) {
-        classes.setValue(progId + QStringLiteral("/."), progId == QLatin1String("Tangenta.Document")
-                                                            ? tr("TANGENTA-Zeichnung") : tr("Bild (TANGENTA)"));
+    for (const QString& progId : {QStringLiteral("Tangenta.Document"), QStringLiteral("Tangenta.Template"), QStringLiteral("Tangenta.Image")}) {
+        classes.setValue(progId + QStringLiteral("/."), progId == QLatin1String("Tangenta.Document")   ? tr("TANGENTA-Zeichnung")
+                                                        : progId == QLatin1String("Tangenta.Template") ? tr("TANGENTA-Vorlage")
+                                                                                                       : tr("Bild (TANGENTA)"));
         classes.setValue(progId + QStringLiteral("/DefaultIcon/."), exe + QStringLiteral(",0"));
         classes.setValue(progId + QStringLiteral("/shell/open/command/."), command);
     }
@@ -2757,11 +3786,14 @@ void MainWindow::registerFileTypes(const QStringList& suffixes)
         const QString ext = QStringLiteral(".") + suffix;
         const bool on = suffixes.contains(suffix);
         if (suffix == QLatin1String("vek")) {
-            // Eigenes Format: Standardprogramm
-            if (on)
-                classes.setValue(ext + QStringLiteral("/."), QStringLiteral("Tangenta.Document"));
-            else if (classes.value(ext + QStringLiteral("/.")).toString() == QLatin1String("Tangenta.Document"))
-                classes.remove(ext + QStringLiteral("/."));
+            // Eigenes Format und Vorlagen: Standardprogramm
+            for (const auto& [own, progId] : {std::pair{ext, QStringLiteral("Tangenta.Document")},
+                                              std::pair{QStringLiteral(".vte"), QStringLiteral("Tangenta.Template")}}) {
+                if (on)
+                    classes.setValue(own + QStringLiteral("/."), progId);
+                else if (classes.value(own + QStringLiteral("/.")).toString() == progId)
+                    classes.remove(own + QStringLiteral("/."));
+            }
         } else if (on) {
             classes.setValue(ext + QStringLiteral("/OpenWithProgids/Tangenta.Image"), QString());
         } else {
@@ -2779,6 +3811,17 @@ void MainWindow::rememberLastFile(const QString& path)
 {
     if (path.isEmpty())
         return;
+    if (const RemoteDocument* remote = m_remote.value(path)) {
+        const QString link = remote->url().toString(QUrl::FullyEncoded);
+        QSettings settings;
+        QStringList list = settings.value(QStringLiteral("files/recent")).toStringList();
+        list.removeAll(link);
+        list.prepend(link);
+        while (list.size() > 10)
+            list.removeLast();
+        settings.setValue(QStringLiteral("files/recent"), list);
+        return;
+    }
     const QString abs = QFileInfo(path).absoluteFilePath();
     QSettings settings;
     settings.setValue(QStringLiteral("files/lastFile"), abs);
@@ -2828,8 +3871,8 @@ QString MainWindow::openFilter()
     for (const QString& suffix : imagepool::importSuffixes())
         if (!vectorImportSuffixes().contains(suffix) && suffix != QLatin1String(io::FileSuffix))
             images << suffix;
-    const QStringList all = QStringList{QLatin1String(io::FileSuffix)} + vectorImportSuffixes() + images;
-    return QStringList{tr("Alle unterstützten Dateien (%1)").arg(patterns(all)), fileFilter(),
+    const QStringList all = QStringList{QLatin1String(io::FileSuffix), QLatin1String(io::TemplateSuffix)} + vectorImportSuffixes() + images;
+    return QStringList{tr("Alle unterstützten Dateien (%1)").arg(patterns(all)), fileFilter(), templateFilter(),
                        tr("Zeichnungen aus anderen Programmen (%1)")
                            .arg(patterns({QStringLiteral("cdr"), QStringLiteral("cmx")})),
                        tr("PDF und Illustrator (%1)").arg(patterns({QStringLiteral("pdf"), QStringLiteral("ai")})),
@@ -2915,6 +3958,9 @@ bool MainWindow::importVectorFile(const QString& path, bool asNewDocument, std::
     QString error;
     std::vector<svg::Import> pages;
     QApplication::setOverrideCursor(Qt::WaitCursor);
+    // Lesen dauert bei grossen PDFs Sekunden: Fortschritt unten rechts, solange noch das alte Dokument zu sehen ist
+    std::optional<busy::Scope> reading;
+    reading.emplace(tr("Datei wird geöffnet …"));
     QByteArray data = file.readAll();
     if (suffix == QLatin1String("svg")) {
         pages.push_back(svg::read(data, &error));
@@ -2929,6 +3975,7 @@ bool MainWindow::importVectorFile(const QString& path, bool asNewDocument, std::
         if (!data.isEmpty())
             pages = pdf::read(data, &error);
     }
+    reading.reset();
     QApplication::restoreOverrideCursor();
     if (pages.empty() || !pages.front().group || pages.front().group->childCount() == 0) {
         QMessageBox::warning(this, tr("Importieren"), tr("%1 liess sich nicht lesen.\n\n%2").arg(path, error));
@@ -2952,6 +3999,14 @@ bool MainWindow::importVectorFile(const QString& path, bool asNewDocument, std::
             m_editor.clearSelection();
         }
         m_editor.setCurrentPageIndex(0);
+        // Wie eine geöffnete Datei: ihr Name im Titel, nicht als geändert markiert, Seite eingepasst (Video 52:
+        // «Unbenannt*», Seite klein oben links)
+        if (QMdiSubWindow* window = m_windows.value(m_editor.activeDocumentIndex()))
+            window->setProperty("sourceName", QFileInfo(path).fileName());
+        m_editor.document().setClean();
+        updateTitle();
+        m_canvas->fitPage();
+        QTimer::singleShot(0, m_canvas, [canvas = m_canvas] { canvas->fitPage(); });
     } else {
         // Wie ein Bild: eine Seite auf die aktuelle, mehrere als neue Seiten dahinter; nichts Bestehendes ändert sich
         std::pair<int, int> chosen(1, 1);
@@ -3029,63 +4084,13 @@ void MainWindow::importSpreadsheet(const QString& path)
         data = sheet::read(path, chosen);
     } else {
         // Dialog: Tabellenblatt (bei mehreren), Kopie oder Verknüpfung, sichtbarer Ausschnitt in der Vorschau
-        QDialog ask(this);
-        ask.setWindowTitle(tr("Tabelle importieren"));
-        ask.resize(820, 640);
-        auto* layout = new QVBoxLayout(&ask);
-        layout->addWidget(new QLabel(tr("%1 als Tabelle einfügen.").arg(QFileInfo(path).fileName()), &ask));
-        QComboBox* sheetBox = nullptr;
-        if (sheets.size() > 1) {
-            auto* row = new QHBoxLayout;
-            row->addWidget(new QLabel(tr("Tabellenblatt:"), &ask));
-            sheetBox = new QComboBox(&ask);
-            sheetBox->addItems(sheets);
-            row->addWidget(sheetBox, 1);
-            layout->addLayout(row);
-        }
-        auto* copy = new QRadioButton(tr("&Importieren: eine Kopie der Daten, unabhängig von der Datei"), &ask);
-        auto* link = new QRadioButton(tr("&Verknüpfen: ändert sich die Datei, übernimmt TANGENTA die Änderungen automatisch"), &ask);
-        copy->setChecked(true);
-        layout->addWidget(copy);
-        layout->addWidget(link);
-        auto* box = new QGroupBox(tr("Sichtbarer Ausschnitt"), &ask);
-        auto* boxLayout = new QVBoxLayout(box);
-        auto* picker = new ViewportPicker(box);
-        picker->setObjectName(QStringLiteral("viewportPicker"));
-        boxLayout->addWidget(picker);
-        layout->addWidget(box, 1);
-        // Vorschau: das Blatt mit Formaten, wie es eingefügt würde (ganzes Blatt, auch bei Ausschnitt)
-        std::unique_ptr<TableObject> preview;
-        auto load = [&](const QString& name) {
-            data = sheet::read(path, name);
-            picker->setTable(nullptr);
-            preview.reset();
-            if (!data.error.isEmpty() || data.rows.isEmpty())
-                return;
-            preview = std::make_unique<TableObject>(QSizeF(10, 10), 1, 1);
-            preview->applySheet(data);
-            picker->setTable(preview.get());
-            picker->setWindow(m_editor.defaultTableWindow(data));
-        };
-        load(chosen);
-        if (sheetBox)
-            connect(sheetBox, &QComboBox::currentTextChanged, &ask, [&](const QString& name) {
-                chosen = name;
-                load(name);
-            });
-        auto* buttons = new QDialogButtonBox(QDialogButtonBox::Ok | QDialogButtonBox::Cancel, &ask);
-        buttons->button(QDialogButtonBox::Ok)->setText(tr("Einfügen"));
-        buttons->button(QDialogButtonBox::Cancel)->setText(tr("Abbrechen"));
-        connect(buttons, &QDialogButtonBox::accepted, &ask, &QDialog::accept);
-        connect(buttons, &QDialogButtonBox::rejected, &ask, &QDialog::reject);
-        layout->addWidget(buttons);
+        TableImportDialog ask(path, sheets, [this](const sheet::Data& d) { return m_editor.defaultTableWindow(d); }, this);
         if (ask.exec() != QDialog::Accepted)
             return;
-        linked = link->isChecked();
-        if (sheetBox)
-            chosen = sheetBox->currentText();
-        if (preview)
-            window = picker->window();
+        linked = ask.linked();
+        chosen = ask.sheetName();
+        data = ask.data();
+        window = ask.window();
     }
     if (!data.error.isEmpty() || data.rows.isEmpty()) {
         noData(data);
@@ -3144,7 +4149,12 @@ void MainWindow::importPaths(const QStringList& paths)
         }
         if (const QString suffix = QFileInfo(path).suffix().toLower(); suffix == QLatin1String("obj") || suffix == QLatin1String("stl")) {
             QString error;
-            if (m_editor.import3DModel(path, &error) == InvalidNodeId)
+            NodeId id = InvalidNodeId;
+            {
+                busy::Scope busy(tr("Wird importiert: %1 …").arg(QFileInfo(path).fileName()));
+                id = m_editor.import3DModel(path, &error);
+            }
+            if (id == InvalidNodeId)
                 QMessageBox::warning(this, tr("Importieren"), tr("%1 lässt sich nicht als 3D-Modell lesen: %2").arg(path, error));
             continue;
         }
@@ -3153,7 +4163,12 @@ void MainWindow::importPaths(const QStringList& paths)
             continue;
         }
         QFile file(path);
-        if (!file.open(QIODevice::ReadOnly) || m_editor.importImage(file.readAll()) == InvalidNodeId)
+        bool ok = false;
+        {
+            busy::Scope busy(tr("Wird importiert: %1 …").arg(QFileInfo(path).fileName()));
+            ok = file.open(QIODevice::ReadOnly) && m_editor.importImage(file.readAll()) != InvalidNodeId;
+        }
+        if (!ok)
             QMessageBox::warning(this, tr("Importieren"), tr("%1 ist kein lesbares Bild.").arg(path));
     }
 }
@@ -3292,7 +4307,7 @@ void MainWindow::convertToBitmap()
     pixels.fill(transparent->isChecked() ? Qt::transparent : Qt::white);
     pixels.setDotsPerMeterX(int(std::lround(pxPerMm * 1000)));
     pixels.setDotsPerMeterY(int(std::lround(pxPerMm * 1000)));
-    QApplication::setOverrideCursor(Qt::WaitCursor);
+    busy::Scope busy(tr("In Bitmap konvertieren …"));
     {
         QPainter p(&pixels);
         m_canvas->setRenderFilter(m_editor.selection());
@@ -3301,7 +4316,6 @@ void MainWindow::convertToBitmap()
     }
     m_editor.replaceSelectionWithImage(pixels, QRectF(bounds.topLeft(), QSizeF(size.width() / pxPerMm, size.height() / pxPerMm)),
                                        tr("In Bitmap konvertieren"));
-    QApplication::restoreOverrideCursor();
 }
 
 void MainWindow::addBitmapCommands(QMenu* bitmaps)
@@ -3393,7 +4407,31 @@ void MainWindow::addBitmapCommands(QMenu* bitmaps)
         for (const fx::Definition& def : fx::definitions())
             if (def.group == key)
                 addBitmapEffectAction(group, def.id);
+        if (key == QLatin1String("art")) {
+            // Zweitmeinung aus der Cloud: ein Bildmodell zeichnet (ROKA 29.11.)
+            group->addSeparator();
+            m_bitmapActions << group->addAction(icon(QStringLiteral("bitmap-ai")), tr("Mit &KI zeichnen lassen …"), this, [this] { drawWithAi(); });
+        }
     }
+}
+
+void MainWindow::drawWithAi()
+{
+    const ImageObject* image = m_editor.selectedImage();
+    if (!image)
+        return;
+    const NodeId id = image->id();
+    AiArtDialog dialog(image->image(), this);
+    connect(&dialog, &AiArtDialog::accountSetupRequested, this, [this, &dialog] {
+        OptionsDialog options(m_editor, this, &dialog);
+        options.selectPage(tr("Global/KI"));
+        options.exec();
+        dialog.reloadAccounts();
+        m_aiPanel->reloadAccounts();
+    });
+    if (dialog.exec() != QDialog::Accepted || dialog.resultImage().isNull())
+        return;
+    m_editor.setImagePixels(id, dialog.resultImage(), tr("Mit KI zeichnen lassen"));
 }
 
 QAction* MainWindow::addBitmapEffectAction(QMenu* menu, const QString& id)
@@ -3436,9 +4474,11 @@ void MainWindow::runBitmapEffect(const QString& id)
     BitmapEffect effect = fx::defaults(*def);
     if (def->dialog != fx::Dialog::None) {
         double width = 1.0;
-        QApplication::setOverrideCursor(Qt::WaitCursor);
-        const QImage source = BitmapEffectsDocker::dialogImage(*m_canvas, *objects.first(), -1, &width);
-        QApplication::restoreOverrideCursor();
+        QImage source;
+        {
+            busy::Scope busy(tr("Vorschau wird vorbereitet …"));
+            source = BitmapEffectsDocker::dialogImage(*m_canvas, *objects.first(), -1, &width);
+        }
         const std::unique_ptr<ImagePreviewDialog> dialog = createBitmapEffectDialog(*def, source, width, this);
         if (dialog->exec() != QDialog::Accepted)
             return;
@@ -3448,6 +4488,141 @@ void MainWindow::runBitmapEffect(const QString& id)
         m_fxDock->show();
         m_fxDock->raise();
     }
+}
+
+bool MainWindow::prepareTextInsertion(bool allowNew)
+{
+    // ROKA 03.12.: Einfügen muss auch gehen, wenn man nicht gerade schreibt. Ausgewählter Text: öffnen, ans Ende;
+    // nichts ausgewählt: neuer Text unten in der Seitenmitte (nur für Felder, nicht für Fussnoten/Querverweise)
+    TextTool& tool = m_canvas->textTool();
+    if (tool.editing() && m_canvas->currentTool() == &tool)
+        return true;
+    NodeId id = InvalidNodeId;
+    if (const QList<const TextObject*> texts = m_editor.selectedTexts(); texts.size() == 1) {
+        id = texts.first()->id();
+    } else if (allowNew) {
+        auto text = std::make_unique<TextObject>(TextObject::Kind::Artistic);
+        text->setPlainText(QString(), m_editor.shapeDefaults().artisticText);
+        const QSizeF page = m_editor.currentPage().size();
+        text->setTransform(QTransform::fromTranslate(page.width() / 2.0 - 10.0, page.height() - 12.0));
+        Style ink;
+        ink.fill = Fill::solid(Color(0, 0, 0));
+        ink.stroke.reset();
+        text->setStyle(ink);
+        id = m_editor.addObject(std::move(text), tr("Text"));
+    }
+    if (id == InvalidNodeId)
+        return false;
+    m_canvas->setTool(ToolId::Text);
+    tool.beginEditing(id);
+    QKeyEvent end(QEvent::KeyPress, Qt::Key_End, Qt::ControlModifier);
+    QCoreApplication::sendEvent(m_canvas, &end);
+    m_canvas->setFocus();
+    return tool.editing();
+}
+
+void MainWindow::fillTextInsertMenu(QMenu* menu)
+{
+    // Fussnote, Querverweis, Seitenzahlen und Textvariablen (ROKA 02./03.12.): beim Schreiben an der Schreibmarke,
+    // sonst am Ende des ausgewählten Textes bzw. (Felder) in einem neuen Text
+    menu->clear();
+    TextTool& tool = m_canvas->textTool();
+    const bool editing = tool.editing() && m_canvas->currentTool() == &tool;
+    const bool textAvailable = editing || m_editor.selectedTexts().size() == 1;
+    menu->addAction(icon(QStringLiteral("text-bullets")), tr("&Fussnote …"), this, [this, &tool] {
+        bool ok = false;
+        QString text = QInputDialog::getMultiLineText(this, tr("Fussnote"), tr("Text der Fussnote:"), QString(), &ok);
+        text = text.simplified();
+        text.remove(QChar(TextObject::kVariableStart));
+        text.remove(QChar(TextObject::kVariableEnd));
+        if (ok && !text.isEmpty() && prepareTextInsertion(false))
+            tool.insertVariable(QStringLiteral("fn:") + text);
+    })->setEnabled(textAvailable);
+    menu->addAction(icon(QStringLiteral("text-bullets")), tr("&Querverweis …"), this, [this, &tool] {
+        if (!prepareTextInsertion(false))
+            return;
+        CrossRefDialog dialog(m_editor.document(), tool.target(), this);
+        if (dialog.exec() != QDialog::Accepted)
+            return;
+        const std::optional<Document::PlacedParagraph> target = dialog.target();
+        if (!target)
+            return;
+        const QString anchor = m_editor.ensureAnchor(target->object, target->paragraph);
+        tool.insertCrossReference(anchor, int(dialog.form()));
+    })->setEnabled(textAvailable);
+    menu->addAction(icon(QStringLiteral("text-bullets")), tr("&Inhaltsverzeichnis …"), this, [this] { showTableOfContentsDialog(); });
+    menu->addSeparator();
+    menu->addAction(icon(QStringLiteral("page-number")), tr("Seitenzahl auf &allen Seiten"), this,
+                    [this] { m_editor.insertPageNumber(true, m_editor.shapeDefaults().artisticText); });
+    menu->addAction(icon(QStringLiteral("page-number")), tr("Seiten&zahl"), this, [this, &tool] {
+        if (prepareTextInsertion(true))
+            tool.insertField(TextObject::kPageNumberField);
+    });
+    menu->addAction(icon(QStringLiteral("page-number")), tr("Seiten&anzahl"), this, [this, &tool] {
+        if (prepareTextInsertion(true))
+            tool.insertField(TextObject::kPageCountField);
+    });
+    menu->addAction(icon(QStringLiteral("page-number")), tr("«Seite x von y»"), this, [this, &tool] {
+        if (!prepareTextInsertion(true))
+            return;
+        tool.typeText(tr("Seite") + QLatin1Char(' '));
+        tool.insertField(TextObject::kPageNumberField);
+        tool.typeText(QLatin1Char(' ') + tr("von") + QLatin1Char(' '));
+        tool.insertField(TextObject::kPageCountField);
+    });
+    // lebender Kolumnentitel: je Absatzstil erster bzw. letzter Absatz der Seite
+    QMenu* heading = menu->addMenu(icon(QStringLiteral("docker-styles")), tr("&Kolumnentitel (Absatz eines Stils)"));
+    const StyleSheet sheet = m_editor.document().styles();
+    for (const ParagraphStyle& ps : sheet.paragraphs) {
+        for (const bool last : {false, true}) {
+            heading->addAction(icon(QStringLiteral("docker-styles")),
+                               (last ? tr("%1 – letzter auf der Seite") : tr("%1 – erster auf der Seite")).arg(ps.name), this,
+                               [this, &tool, name = ps.name, last] {
+                                   if (prepareTextInsertion(true))
+                                       tool.insertVariable(QStringLiteral("heading:") + name + (last ? QStringLiteral(":last") : QStringLiteral(":first")));
+                               });
+        }
+    }
+    if (sheet.paragraphs.isEmpty())
+        heading->addAction(icon(QStringLiteral("docker-styles")), tr("(Noch keine Absatzstile – Fenster > Andockfenster > Stile)"))->setEnabled(false);
+    menu->addAction(icon(QStringLiteral("doc-template")), tr("&Datum (heute)"), this, [this, &tool] {
+        if (prepareTextInsertion(true))
+            tool.insertVariable(QStringLiteral("date"));
+    });
+    menu->addAction(icon(QStringLiteral("doc-save")), tr("Datei&name"), this, [this, &tool] {
+        if (prepareTextInsertion(true))
+            tool.insertVariable(QStringLiteral("file"));
+    });
+    if (!textAvailable) {
+        menu->addSeparator();
+        menu->addAction(icon(QStringLiteral("help-contents")), tr("(Fussnote und Querverweis: zuerst einen Text auswählen)"))->setEnabled(false);
+    }
+}
+
+void MainWindow::showTableOfContentsDialog()
+{
+    const StyleSheet sheet = m_editor.document().styles();
+    QStringList styles;
+    for (const ParagraphStyle& ps : sheet.paragraphs)
+        styles << ps.name;
+    const TextObject* selected = nullptr;
+    if (const QList<const TextObject*> texts = m_editor.selectedTexts(); texts.size() == 1
+        && texts.first()->generator().value(QStringLiteral("type")).toString() == toc::generatorType())
+        selected = texts.first();
+    if (styles.isEmpty()) {
+        QMessageBox::information(this, tr("Inhaltsverzeichnis"),
+                                 tr("Das Inhaltsverzeichnis entsteht aus Absätzen mit Absatzstilen (z. B. «Überschrift 1»). "
+                                    "Legen Sie zuerst unter Fenster > Andockfenster > Stile Absatzstile an und weisen Sie "
+                                    "sie den Überschriften zu."));
+        return;
+    }
+    TocDialog dialog(styles, selected ? selected->generator() : QJsonObject(), this);
+    if (dialog.exec() != QDialog::Accepted)
+        return;
+    if (selected)
+        m_editor.updateTableOfContents(selected->id(), dialog.settings());
+    else
+        m_editor.insertTableOfContents(dialog.settings());
 }
 
 void MainWindow::createTableMenu()
@@ -3934,6 +5109,7 @@ void MainWindow::exportFile()
     }
     if (suffix == QLatin1String("html") || suffix == QLatin1String("htm")) {
         QApplication::setOverrideCursor(Qt::WaitCursor);
+        busy::Scope busy(tr("Wird exportiert: %1 …").arg(QFileInfo(path).fileName()));
         ok = output::exportHtml(*m_canvas, path, base, &error);
     } else {
         const bool bitmap = output::imageExportSuffixes().contains(suffix == QLatin1String("jpeg") ? QStringLiteral("jpg")
@@ -4078,6 +5254,45 @@ void MainWindow::sharePdf()
         path += QStringLiteral(".pdf");
     settings.setValue(QStringLiteral("files/exportDir"), QFileInfo(path).absolutePath());
     PdfSettings::remember(dialog.settings(), dialog.presetName());
+    // Mehrsprachig (ROKA 30.11.): je Sprache ein PDF, der Dateiname bekommt das Sprachkürzel
+    const Document& doc = m_editor.document();
+    if (doc.isMultilingual()) {
+        const QString active = doc.activeLanguage();
+        QMessageBox box(QMessageBox::Question, tr("Als PDF freigeben"),
+                        tr("Das Dokument gibt es in %1 Sprachen.").arg(doc.languages().size()), QMessageBox::Cancel, this);
+        box.setInformativeText(tr("Für jede Sprache ein eigenes PDF schreiben (z.B. %1) oder nur die angezeigte Sprache?")
+                                   .arg(QStringLiteral("%1-%2.pdf").arg(QFileInfo(path).completeBaseName(), doc.languages().value(1))));
+        QPushButton* all = box.addButton(tr("Alle Sprachen (je ein PDF)"), QMessageBox::AcceptRole);
+        QPushButton* current = box.addButton(tr("Nur %1").arg(doclang::displayName(active)), QMessageBox::AcceptRole);
+        box.setDefaultButton(all);
+        box.exec();
+        if (box.clickedButton() == all) {
+            const int page = m_editor.currentPageIndex();
+            // Vergleich und Ausschnitt merken: das Umschalten der Sprache für jedes PDF schaltete «Nebeneinander» ab
+            // und passte die Seite neu ein (Video 56)
+            const QString compare = m_canvas->compareLanguage();
+            const QVariant view = m_canvas->viewState();
+            const QFileInfo info(path);
+            QStringList written;
+            for (const QString& code : doc.languages()) {
+                m_editor.setLanguage(code);
+                const QString target = info.absoluteDir().filePath(QStringLiteral("%1-%2.pdf").arg(info.completeBaseName(), code));
+                if (!writePdf(target, dialog.settings()))
+                    break;
+                written << QFileInfo(target).fileName();
+            }
+            m_editor.setLanguage(active);
+            m_editor.setCurrentPageIndex(page);
+            if (!compare.isEmpty() && compare != active && m_editor.document().languages().contains(compare))
+                setCompareLanguage(compare);
+            m_canvas->setViewState(view);
+            if (!written.isEmpty())
+                statusBar()->showMessage(tr("PDF geschrieben: %1").arg(written.join(QStringLiteral(", "))), 8000);
+            return;
+        }
+        if (box.clickedButton() != current)
+            return;
+    }
     writePdf(path, dialog.settings());
 }
 
@@ -4085,10 +5300,11 @@ bool MainWindow::writePdf(const QString& path, const PdfSettings& settings)
 {
     QString error;
     QStringList notes;
-    busy::Scope busy(tr("PDF wird geschrieben: %1 …").arg(QFileInfo(path).fileName()));
-    QApplication::setOverrideCursor(Qt::WaitCursor);
-    const bool ok = pdfexport::exportPdf(*m_canvas, path, settings, &error, &notes);
-    QApplication::restoreOverrideCursor();
+    bool ok = false;
+    {
+        busy::Scope busy(tr("PDF wird geschrieben: %1 …").arg(QFileInfo(path).fileName()));
+        ok = pdfexport::exportPdf(*m_canvas, path, settings, &error, &notes);
+    }
     if (!ok) {
         QMessageBox::warning(this, tr("Als PDF freigeben"), tr("%1 konnte nicht geschrieben werden.\n\n%2").arg(QDir::toNativeSeparators(path), error));
         return false;
@@ -4105,15 +5321,19 @@ void MainWindow::publishHtml()
     QSettings settings;
     const QString base = m_editor.filePath().isEmpty() ? tr("Unbenannt") : QFileInfo(m_editor.filePath()).completeBaseName();
     const QString dir = settings.value(QStringLiteral("files/exportDir"), QDir::homePath()).toString();
-    const QString path = QFileDialog::getSaveFileName(this, tr("Im Web veröffentlichen"),
-                                                      QDir(dir).filePath(base + QStringLiteral(".html")), tr("HTML (*.html *.htm)"));
+    QString path = QFileDialog::getSaveFileName(this, tr("Im Web veröffentlichen"),
+                                                QDir(dir).filePath(base + QStringLiteral(".html")), tr("HTML (*.html *.htm)"));
     if (path.isEmpty())
         return;
+    if (const QString suffix = QFileInfo(path).suffix().toLower(); suffix != QLatin1String("html") && suffix != QLatin1String("htm"))
+        path += QStringLiteral(".html");
     settings.setValue(QStringLiteral("files/exportDir"), QFileInfo(path).absolutePath());
     QString error;
-    QApplication::setOverrideCursor(Qt::WaitCursor);
-    const bool ok = output::exportHtml(*m_canvas, path, base, &error);
-    QApplication::restoreOverrideCursor();
+    bool ok = false;
+    {
+        busy::Scope busy(tr("Wird exportiert: %1 …").arg(QFileInfo(path).fileName()));
+        ok = output::exportHtml(*m_canvas, path, base, &error);
+    }
     if (!ok)
         QMessageBox::warning(this, tr("Im Web veröffentlichen"), error);
     else
@@ -4147,10 +5367,11 @@ void MainWindow::printDocument()
         break;
     }
     QString error;
-    busy::Scope busy(tr("Wird gedruckt …"));
-    QApplication::setOverrideCursor(Qt::WaitCursor);
-    const bool ok = output::print(*m_canvas, printer, pages, &error);
-    QApplication::restoreOverrideCursor();
+    bool ok = false;
+    {
+        busy::Scope busy(tr("Wird gedruckt …"));
+        ok = output::print(*m_canvas, printer, pages, &error);
+    }
     if (!ok)
         QMessageBox::warning(this, tr("Drucken"), error);
 }
@@ -4169,6 +5390,8 @@ void MainWindow::printPreview()
 
 bool MainWindow::openFile(const QString& path)
 {
+    if (RemoteDocument::isLink(path))
+        return openRemote(path);
     // Schon offen: nur sein Fenster nach vorne holen
     for (int i = 0; i < m_editor.documentCount(); ++i) {
         if (!m_editor.documentFilePath(i).isEmpty()
@@ -4179,6 +5402,13 @@ bool MainWindow::openFile(const QString& path)
             return true;
         }
     }
+    // Ohne Dokument zeigt der Startbereich Datei und Fortschritt gross an; danach (auch bei Fehlern) wieder die Knöpfe
+    if (m_documentless)
+        m_startPanel->showLoading(tr("Datei wird geöffnet …"), QFileInfo(path).absoluteFilePath());
+    const auto settle = qScopeGuard([this] {
+        if (m_documentless && !m_busyBlocking)
+            m_startPanel->hideLoading();
+    });
     // Bilder (auch Kamera-Rohdaten) öffnen sich als neues Dokument
     const QString suffix = QFileInfo(path).suffix().toLower();
     // Vektorgrafik öffnet sich als neues Dokument in ihrer Grösse
@@ -4205,8 +5435,29 @@ bool MainWindow::openFile(const QString& path)
         QMessageBox::critical(this, tr("Öffnen fehlgeschlagen"), tr("%1\n\n%2").arg(path, error));
         return false;
     }
+    if (suffix == QLatin1String(io::TemplateSuffix)) {
+        // Vorlage wie in Word: ein neues, unbenanntes Dokument; Speichern fragt nach einem Namen, die Vorlage bleibt
+        const QString name = QFileInfo(path).completeBaseName();
+        // Datumsfelder [YYYY], [MM], [MMM] … mit dem heutigen Datum füllen (ROKA 01.12.)
+        templatefields::fillDocument(*doc, QDateTime::currentDateTime());
+        doc->setClean();
+        showDocument(std::move(doc), QString());
+        if (QMdiSubWindow* window = m_windows.value(m_editor.activeDocumentIndex()))
+            window->setProperty("sourceName", name);
+        updateTitle();
+        statusBar()->showMessage(tr("Neues Dokument aus der Vorlage «%1». Die Vorlage selbst bleibt unverändert.").arg(name), 8000);
+        holdBusyUntilPainted(tr("Seite wird aufgebaut …"));
+        return true;
+    }
+    const QString notice = doc->loadNotice();
     showDocument(std::move(doc), path);
     rememberLastFile(path);
+    // Bilder werden erst beim ersten Zeichnen dekodiert: bis dahin Sanduhr und Anzeige behalten
+    holdBusyUntilPainted(tr("Seite wird aufgebaut …"));
+    if (!notice.isEmpty()) // z.B. doppelte Ids repariert (Fehlerbericht 05.12.)
+        QTimer::singleShot(0, this, [this, notice, path] {
+            QMessageBox::information(this, tr("Datei geöffnet"), tr("%1\n\n%2").arg(QFileInfo(path).fileName(), notice));
+        });
     return true;
 }
 
@@ -4222,6 +5473,8 @@ const QList<ClipFormat>& clipFormats()
     static const QList<ClipFormat> formats{
         {Editor::clipboardMime(), QT_TRANSLATE_NOOP("vek::MainWindow", "TANGENTA-Objekte")},
         {QStringLiteral("text/uri-list"), QT_TRANSLATE_NOOP("vek::MainWindow", "Dateien (Bilder, Vektorgrafik)")},
+        // Excel und Calc legen auch ein Bild der Zellen ab: die Tabelle hat Vorrang (ROKA 29.11.)
+        {QStringLiteral("application/x-tangenta-cells"), QT_TRANSLATE_NOOP("vek::MainWindow", "Tabelle (Excel, Calc)")},
         {QStringLiteral("image/svg+xml"), QT_TRANSLATE_NOOP("vek::MainWindow", "SVG-Vektorgrafik")},
         {QStringLiteral("image/png"), QT_TRANSLATE_NOOP("vek::MainWindow", "Bild (PNG, mit Transparenz)")},
         {QStringLiteral("application/x-qt-image"), QT_TRANSLATE_NOOP("vek::MainWindow", "Bild (Bitmap)")},
@@ -4230,8 +5483,27 @@ const QList<ClipFormat>& clipFormats()
     return formats;
 }
 
+// Zellen aus einer Tabellenkalkulation: Text mit Tabulatoren/Zeilen und ein Zeichen der Herkunft (Excel- oder Calc-
+// Format, HTML-Tabelle). Reiner Text aus einem Editor bleibt Text.
+bool clipHasCells(const QMimeData* mime)
+{
+    const QString text = mime->text().trimmed();
+    if (text.isEmpty())
+        return false;
+    bool marker = mime->html().contains(QLatin1String("<table"), Qt::CaseInsensitive);
+    for (const QString& f : mime->formats()) {
+        const QString lower = f.toLower();
+        if (lower.contains(QLatin1String("biff")) || lower.contains(QLatin1String("xml spreadsheet")) || lower.contains(QLatin1String("\"csv\""))
+            || lower.contains(QLatin1String("x-openoffice")) || lower.contains(QLatin1String("embed source")))
+            marker = true;
+    }
+    return marker;
+}
+
 bool clipHas(const QMimeData* mime, const QString& format)
 {
+    if (format == QLatin1String("application/x-tangenta-cells"))
+        return clipHasCells(mime);
     if (format == QLatin1String("application/x-qt-image"))
         return mime->hasImage();
     if (format == QLatin1String("text/uri-list")) {
@@ -4321,6 +5593,9 @@ bool MainWindow::pasteFromClipboard(const QString& format)
     };
     if (use == Editor::clipboardMime()) {
         m_editor.paste();
+    } else if (use == QLatin1String("application/x-tangenta-cells")) {
+        if (!pasteCells(mime))
+            return pasteFromClipboard(QStringLiteral("text/plain")); // eine einzelne Zelle: als Text
     } else if (use == QLatin1String("text/uri-list")) {
         QStringList paths;
         for (const QUrl& url : mime->urls())
@@ -4359,6 +5634,105 @@ bool MainWindow::pasteFromClipboard(const QString& format)
     return m_editor.document().undoCount() > before;
 }
 
+bool MainWindow::pasteCells(const QMimeData* mime)
+{
+    const sheet::Data data = sheet::readTsv(mime->text());
+    if (data.rows.isEmpty())
+        return false;
+    // Tabelle in Bearbeitung: ab der aktuellen Zelle
+    if (m_canvas->toolId() == ToolId::Table && m_canvas->tableTool().editing()) {
+        m_canvas->tableTool().pasteCells(data.rows);
+        return true;
+    }
+    // Markierte Tabelle: nur die Werte, Formatierung bleibt (ROKA 29.11.)
+    const QList<const DrawObject*> selected = m_editor.selectedObjects();
+    if (selected.size() == 1)
+        if (const auto* table = dynamic_cast<const TableObject*>(selected.first())) {
+            const int n = m_editor.pasteTableValues(table->id(), data.rows);
+            statusBar()->showMessage(tr("%n Zelle(n) eingesetzt; die Formatierung der Tabelle bleibt.", nullptr, n), 6000);
+            return true;
+        }
+    // Eine einzelne Zelle ohne Tabelle: lieber Text
+    if (data.rows.size() == 1 && data.rows.first().size() <= 1)
+        return false;
+    std::optional<TableObject::Window> window;
+    if (!qEnvironmentVariableIsSet("VEK_SHEET_LINK")) { // Tests: ohne Rückfrage
+        TableImportDialog ask(data, tr("der Zwischenablage"), [this](const sheet::Data& d) { return m_editor.defaultTableWindow(d); }, this);
+        if (ask.exec() != QDialog::Accepted)
+            return true;
+        window = ask.window();
+    }
+    m_editor.importTable(data, QString(), tr("Tabelle einfügen"), QString(), window);
+    return true;
+}
+
+QString MainWindow::templateFolder()
+{
+    // Eigene Vorlagen: lokaler Vorlagenordner (Extras > Optionen > Global > Vorlagen)
+    return templates::localFolder();
+}
+
+void MainWindow::newFromTemplate()
+{
+    // Vorlagen-Dialog (ROKA 03.12.): globaler und lokaler Ordner, Kategorien, Vorschaubilder
+    TemplateDialog dialog(this);
+    if (dialog.exec() != QDialog::Accepted)
+        return;
+    const QString path = dialog.selectedPath();
+    if (path.isEmpty())
+        return;
+    if (QFileInfo(path).suffix().toLower() == QLatin1String(io::TemplateSuffix)) {
+        openFile(path);
+        return;
+    }
+    // Ein gewöhnliches Dokument als Vorlage: öffnen, aber unbenannt (die Datei bleibt unverändert)
+    for (int i = 0; i < m_editor.documentCount(); ++i)
+        if (QFileInfo(m_editor.documentFilePath(i)) == QFileInfo(path)) {
+            QMessageBox::information(this, tr("Neu aus Vorlage"), tr("%1 ist schon offen.").arg(QFileInfo(path).fileName()));
+            return;
+        }
+    if (openFile(path)) {
+        if (QMdiSubWindow* window = m_windows.value(m_editor.activeDocumentIndex()))
+            window->setProperty("sourceName", QFileInfo(path).completeBaseName());
+        m_editor.setFilePath(QString());
+        updateTitle();
+    }
+}
+
+bool MainWindow::saveAsTemplate(const QString& given)
+{
+    QString path = given;
+    if (path.isEmpty()) {
+        const QString folder = templateFolder();
+        QDir().mkpath(folder);
+        // Unterordner = Kategorie im Vorlagen-Dialog; der globale Ordner ist über die Seitenleiste erreichbar, wenn
+        // der Benutzer dort schreiben darf
+        path = QFileDialog::getSaveFileName(this, templates::writable(templates::globalFolder())
+                                                      ? tr("Als Vorlage speichern (Unterordner = Kategorie; für alle Benutzer: %1)")
+                                                            .arg(QDir::toNativeSeparators(templates::globalFolder()))
+                                                      : tr("Als Vorlage speichern (Unterordner = Kategorie)"),
+                                            QDir(folder).filePath(documentBaseName() + QLatin1Char('.') + QLatin1String(io::TemplateSuffix)),
+                                            templateFilter());
+        if (path.isEmpty())
+            return false;
+    }
+    if (QFileInfo(path).suffix().toLower() != QLatin1String(io::TemplateSuffix))
+        path += QLatin1Char('.') + QLatin1String(io::TemplateSuffix);
+    QString error;
+    bool saved = false;
+    {
+        busy::Scope busy(tr("Vorlage wird gespeichert …"));
+        // Vorschaubild der ersten Seite in die Datei (Vorlagen-Dialog)
+        saved = io::save(m_editor.document(), path, &error, templates::renderThumbnail(*m_canvas, 0, 480));
+    }
+    if (!saved) {
+        QMessageBox::critical(this, tr("Speichern fehlgeschlagen"), error);
+        return false;
+    }
+    statusBar()->showMessage(tr("Als Vorlage gespeichert: %1. Öffnen ergibt künftig ein neues Dokument.").arg(QDir::toNativeSeparators(path)), 6000);
+    return true;
+}
+
 void MainWindow::pasteSpecial()
 {
     const QMimeData* mime = QApplication::clipboard()->mimeData();
@@ -4390,6 +5764,8 @@ void MainWindow::fillWindowMenu()
     }
     m_windowMenu->addSeparator();
     m_windowMenu->addMenu(m_dockerMenu);
+    if (m_documentPaletteAction)
+        m_windowMenu->addAction(m_documentPaletteAction);
     m_windowMenu->addSeparator();
     // Offene Dokumente wie gewohnt nummeriert, das aktive mit Häkchen
     for (int i = 0; i < m_windows.size(); ++i) {
@@ -4461,6 +5837,7 @@ QString MainWindow::helpTopic() const
         {QStringLiteral("pathEffects"), QStringLiteral("docker-path-effects")},
         {QStringLiteral("object3d"), QStringLiteral("docker-3d")},
         {QStringLiteral("bitmapEffects"), QStringLiteral("docker-effects")},
+        {QStringLiteral("adjustments"), QStringLiteral("docker-adjustments")},
         {QStringLiteral("artisticMedia"), QStringLiteral("tool-artistic")},
         {QStringLiteral("pages"), QStringLiteral("docker-pages")},
         {QStringLiteral("ai"), QStringLiteral("docker-ai")},
@@ -4558,6 +5935,8 @@ void MainWindow::onSubWindowActivated(QMdiSubWindow* sub)
 
 void MainWindow::showDocument(std::unique_ptr<Document> doc, const QString& path)
 {
+    // Ein neues oder geöffnetes Dokument beendet den Startbereich
+    const auto reveal = qScopeGuard([this] { setDocumentless(false); });
     // Ein unberührtes, leeres Dokument wird ersetzt statt ein weiteres Fenster zu öffnen
     auto untouched = [](const Document& d) {
         for (int i = -1; i < d.pageCount(); ++i) {
@@ -4570,6 +5949,8 @@ void MainWindow::showDocument(std::unique_ptr<Document> doc, const QString& path
     };
     if (m_editor.filePath().isEmpty() && untouched(m_editor.document())) {
         m_editor.setDocument(std::move(doc), path);
+        if (QMdiSubWindow* window = m_windows.value(m_editor.activeDocumentIndex()))
+            window->setProperty("sourceName", QVariant());
         return;
     }
     DocumentWindow* old = m_windows.value(m_editor.activeDocumentIndex());
@@ -4603,9 +5984,12 @@ bool MainWindow::closeDocumentWindow(DocumentWindow* window)
         m_mdi->setActiveSubWindow(window);
     if (!maybeSave())
         return false;
+    releaseRemote(m_editor.filePath());
     if (m_windows.size() == 1) {
-        // Das letzte Fenster bleibt mit einem leeren Dokument offen
+        // Das letzte Dokument: der Editor behält ein ruhendes leeres Dokument, gezeigt wird der Startbereich
+        // (ROKA 30.11.: das letzte Dokument liess sich nicht schliessen)
         m_editor.closeActiveDocument();
+        setDocumentless(true);
         updateTitle();
         return true;
     }
@@ -4701,7 +6085,12 @@ void MainWindow::closeEvent(QCloseEvent* e)
     settings.setValue(QStringLiteral("window/geometry"), saveGeometry());
     settings.setValue(QStringLiteral("bake/steps"), m_editor.shapeDefaults().blurSteps);
     settings.setValue(QStringLiteral("bake/bands"), m_editor.shapeDefaults().blurBands);
-    settings.setValue(QStringLiteral("window/state"), saveState(4));
+    // Ohne Dokument sind Leisten und Andockfenster nur für die Startseite ausgeblendet: ihre eigentliche Lage speichern
+    settings.setValue(QStringLiteral("window/state"), m_documentless && !m_stateBeforeDocumentless.isEmpty() ? m_stateBeforeDocumentless
+                                                                                                           : saveState(4));
+    // Sperren im Wiki/SharePoint freigeben
+    for (const QString& path : m_remote.keys())
+        releaseRemote(path);
     e->accept();
 }
 

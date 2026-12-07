@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>位图</title><style>
+body { font-size: 10pt; color: #1d1d1d; }
+h1 { font-size: 18pt; color: #1f2d3a; margin-top: 4px; margin-bottom: 10px; }
+h2 { font-size: 13pt; color: #1f2d3a; margin-top: 18px; margin-bottom: 6px; }
+h3 { font-size: 11pt; color: #1f2d3a; margin-top: 12px; margin-bottom: 4px; }
+p, li { line-height: 135%; }
+code { font-family: Consolas, 'DejaVu Sans Mono', monospace; background-color: #f2f3f5; }
+pre { font-family: Consolas, 'DejaVu Sans Mono', monospace; background-color: #f2f3f5; padding: 6px; }
+table { border-collapse: collapse; margin-top: 4px; margin-bottom: 8px; }
+th { background-color: #e4ecf6; text-align: left; padding: 3px 8px; }
+td { padding: 3px 8px; }
+blockquote { background-color: #fff6e5; margin: 6px 0px; padding: 4px 10px; }
+a { color: #1f5fae; }
+</style></head>
+<body>
+<h1 id="_1"><a name="_1"></a>位图</h1>
+<p>本章介绍如何将照片和其他像素图像导入 TANGENTA、调整它们、应用效果、将它们转换为矢量、用 AI 改善它们以及抠图。大多数命令位于 <strong>位图</strong> 菜单中；部分颜色校正位于 <strong>效果 &gt; 调整</strong> 下。</p>
+<h2 id="_2"><a name="_2"></a>导入图像</h2>
+<ul>
+<li><strong>文件 &gt; 导入…</strong>（<code>Ctrl+I</code>）将一个或多个图像放入当前文档。</li>
+<li><strong>文件 &gt; 打开…</strong>（<code>Ctrl+O</code>）将图像作为新文档打开（页面大小 A4）。</li>
+<li><strong>文件 &gt; 图片搜索…</strong> 或 <strong>位图 &gt; 图片搜索…</strong> 在互联网上搜索免费的照片和图标，参见<a href="10-bildersuche.html#dlg-image-search">图片搜索</a>。</li>
+</ul>
+<p>TANGENTA 可读取 Qt 支持的所有图像格式（PNG、JPEG、TIFF（包括 16 位）、WebP、GIF、BMP …），此外还支持 PSD 和 PCX。</p>
+<h3 id="_3"><a name="_3"></a>相机原始文件</h3>
+<p>您可以像打开和导入其他图像一样打开和导入数码相机的原始文件，例如 NEF、NRW、CR2、CR3、CRW、ARW、SRF、SR2、DNG、RAF、ORF、RW2、PEF、SRW、RWL、3FR、IIQ、X3F、ERF、KDC、MRW 和 RAW。TANGENTA 在导入时以每通道 16 位、相机的白平衡和 sRGB 色彩空间对其进行显影。之后，您可以像编辑其他图像一样编辑该图像，例如使用<a href="#dlg-image-adjust">图像调整编辑器</a>。</p>
+<blockquote>
+<p><strong>提示：</strong> 在 <strong>工具 &gt; 选项 &gt; 全局 &gt; 过滤器 &gt; 关联</strong> 下，您可以指定双击 NEF 文件时在 TANGENTA 中打开（在 Windows 上）。</p>
+</blockquote>
+<h2 id="_4"><a name="_4"></a>转换为位图</h2>
+<p><strong>位图 &gt; 转换为位图…</strong> 将所选矢量对象转换为像素图像。在对话框中，选择以 dpi 为单位的 <strong>分辨率</strong>，以及背景是否保持透明（<strong>透明背景</strong>）。</p>
+<h2 id="_5"><a name="_5"></a>裁剪位图、颜色遮罩、模式</h2>
+<table>
+<thead>
+<tr>
+<th>命令</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>位图 &gt; 裁剪位图</strong></td>
+<td>对于已裁剪的图像（框小于图像），框外的像素将被永久删除。文件会变小。</td>
+</tr>
+<tr>
+<td><strong>位图 &gt; 位图颜色遮罩…</strong></td>
+<td>隐藏一种颜色：在 <strong>隐藏颜色</strong> 下选择颜色，并在 <strong>容差</strong>（0–100 %）下设置相似颜色被包含的范围。</td>
+</tr>
+<tr>
+<td><strong>位图 &gt; 模式</strong></td>
+<td>将图像转换为 <strong>黑白（1 位）…</strong>（带 <strong>阈值</strong>）、<strong>灰度（8 位）</strong>、<strong>灰度（16 位）</strong>、<strong>双色调（8 位）…</strong> 或 <strong>双色调（16 位）…</strong>（两种颜色，第二种颜色的权重）。</td>
+</tr>
+<tr>
+<td><strong>位图 &gt; 重新取样…</strong></td>
+<td>将图像重新计算为新的 <strong>分辨率</strong>（dpi）；<strong>新大小</strong> 显示像素数。页面上的大小保持不变。</td>
+</tr>
+<tr>
+<td><strong>位图 &gt; 矫正图像…</strong></td>
+<td>将图像旋转一个小角度（以 0.1° 为步长），并可根据需要裁掉倾斜的边缘。</td>
+</tr>
+</tbody>
+</table>
+<h2 id="_6"><a name="_6"></a>预览对话框</h2>
+<p>几乎所有图像命令都会打开一个带预览的对话框：</p>
+<ul>
+<li>在预览下方，您可以在 <strong>仅结果</strong> 和 <strong>前后对比</strong> 之间切换。在前后对比中，左半部分显示原图，右半部分显示结果。</li>
+<li>滑块右侧是结果的直方图。</li>
+<li>透明区域显示在棋盘格上。</li>
+<li><strong>确定</strong> 以全分辨率将结果应用于整个图像。每次应用都是一个撤销步骤（<code>Ctrl+Z</code>）。</li>
+</ul>
+<p>在 <strong>工具 &gt; 选项 &gt; 全局 &gt; 位图效果</strong> 下，您可以指定对话框以哪种预览方式打开，以及是否显示最近使用的值。</p>
+<h2 id="dlg-image-adjust"><a name="dlg-image-adjust"></a>图像调整编辑器</h2>
+<p><strong>位图 &gt; 图像调整编辑器…</strong> 将最重要的照片校正功能集中在一个对话框中。</p>
+<p><img alt="带前后对比预览和滑块的图像调整编辑器" src="../img/en/dlg-image-adjust.jpg" width="760" /></p>
+<table>
+<thead>
+<tr>
+<th>设置</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>自动调整</strong></td>
+<td>开关：在滑块生效之前自动拉伸色调范围。</td>
+</tr>
+<tr>
+<td><strong>温度</strong></td>
+<td>更暖（更黄）或更冷（更蓝）</td>
+</tr>
+<tr>
+<td><strong>色调</strong></td>
+<td>在绿色和洋红之间偏移，用于消除偏色</td>
+</tr>
+<tr>
+<td><strong>饱和度</strong></td>
+<td>颜色更浓或更淡</td>
+</tr>
+<tr>
+<td><strong>亮度</strong></td>
+<td>整个图像更亮或更暗</td>
+</tr>
+<tr>
+<td><strong>对比度</strong></td>
+<td>明暗之间的差异</td>
+</tr>
+<tr>
+<td><strong>高光</strong></td>
+<td>仅亮部区域</td>
+</tr>
+<tr>
+<td><strong>阴影</strong></td>
+<td>仅暗部区域</td>
+</tr>
+<tr>
+<td><strong>中间色调</strong></td>
+<td>中等亮度级别</td>
+</tr>
+</tbody>
+</table>
+<p><strong>重置为原始状态</strong> 将所有滑块设为零并关闭自动调整。</p>
+<p><strong>位图 &gt; 自动调整</strong> 只应用自动色调校正，不打开对话框。</p>
+<h3 id="_7"><a name="_7"></a>更多颜色校正</h3>
+<p>在 <strong>效果 &gt; 调整</strong> 和 <strong>效果 &gt; 校正</strong> 下还有更多带预览的校正：</p>
+<table>
+<thead>
+<tr>
+<th>命令</th>
+<th>简要说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>对比度增强</strong>、<strong>局部平衡…</strong></td>
+<td>整体或按区域改善对比度</td>
+</tr>
+<tr>
+<td><strong>样本/目标平衡…</strong></td>
+<td>针对阴影、中间色调和高光，在预览中用滴管采集 <strong>样本</strong>，并为每个样本指定 <strong>目标颜色</strong></td>
+</tr>
+<tr>
+<td><strong>色调曲线…</strong></td>
+<td>参见<a href="#dlg-tone-curve">色调曲线</a></td>
+</tr>
+<tr>
+<td><strong>亮度/对比度/强度…</strong>（<code>Ctrl+B</code>）、<strong>色彩平衡…</strong>（<code>Ctrl+Shift+B</code>）、<strong>伽玛…</strong></td>
+<td>经典滑块</td>
+</tr>
+<tr>
+<td><strong>色度/饱和度/亮度…</strong>（<code>Ctrl+Shift+U</code>）</td>
+<td>调整颜色、饱和度和亮度</td>
+</tr>
+<tr>
+<td><strong>可选颜色…</strong></td>
+<td>以 <strong>相对</strong> 或 <strong>绝对</strong> 方式更改某个 <strong>颜色</strong> 范围（红色、黄色 … 黑色）中的青色、洋红、黄色和黑色</td>
+</tr>
+<tr>
+<td><strong>替换颜色…</strong></td>
+<td>用 <strong>新颜色</strong> 替换 <strong>旧颜色</strong>（也可以用滴管选取）；<strong>范围</strong>、色度、饱和度、亮度</td>
+</tr>
+<tr>
+<td><strong>取消饱和</strong></td>
+<td>转换为灰度</td>
+</tr>
+<tr>
+<td><strong>通道混合器…</strong></td>
+<td>为每个 <strong>输出通道</strong> 混合红、绿、蓝和一个常量的比例</td>
+</tr>
+<tr>
+<td><strong>反显</strong>、<strong>色调分离…</strong></td>
+<td>负片；减少色调级别的数量</td>
+</tr>
+</tbody>
+</table>
+<h2 id="dlg-tone-curve"><a name="dlg-tone-curve"></a>色调曲线</h2>
+<p><strong>效果 &gt; 调整 &gt; 色调曲线…</strong> 用一条曲线改变亮度分布。输入值沿水平方向，输出值沿垂直方向；对角线表示“无变化”。</p>
+<ol>
+<li>在 <strong>活动通道</strong> 下选择 RGB（所有通道）或单个通道（<strong>红</strong>、<strong>绿</strong>、<strong>蓝</strong>）。</li>
+<li>单击曲线设置一个点并拖动它。向上变亮，向下变暗。轻微的 S 形可增加对比度。</li>
+<li>要删除一个点，请将其远远拖出区域。始终至少保留两个点。</li>
+<li><strong>重置活动通道</strong> 只重置所选通道的曲线。</li>
+</ol>
+<p><img alt="RGB 通道中带 S 形曲线的色调曲线" src="../img/en/dlg-tone-curve.jpg" width="760" /></p>
+<h2 id="dlg-bitmap-effects"><a name="dlg-bitmap-effects"></a>位图效果</h2>
+<p>在 <strong>位图</strong> 菜单中，效果按组排列：</p>
+<table>
+<thead>
+<tr>
+<th>组</th>
+<th>效果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>三维效果</strong></td>
+<td>三维旋转、透视、球面、圆柱、卷页、浮雕、挤压/膨胀</td>
+</tr>
+<tr>
+<td><strong>艺术笔触</strong></td>
+<td>色调分离、炭笔画、印象派、水彩、刮刮版、波纹纸画、素描本、油画</td>
+</tr>
+<tr>
+<td><strong>模糊</strong></td>
+<td>平滑、柔化、高斯模糊、动态模糊、径向模糊、缩放模糊</td>
+</tr>
+<tr>
+<td><strong>颜色转换</strong></td>
+<td>曝光过度、迷幻、半色调</td>
+</tr>
+<tr>
+<td><strong>轮廓</strong></td>
+<td>查找边缘、边缘检测、描摹轮廓</td>
+</tr>
+<tr>
+<td><strong>创造性</strong></td>
+<td>织物、玻璃砖、边框、茶色玻璃、晶格化、马赛克、晕影</td>
+</tr>
+<tr>
+<td><strong>扭曲</strong></td>
+<td>像素化、波纹、旋涡、风、平铺、扩散</td>
+</tr>
+<tr>
+<td><strong>杂点</strong></td>
+<td>添加杂点、去除杂点</td>
+</tr>
+<tr>
+<td><strong>锐化</strong></td>
+<td>锐化、USM 锐化</td>
+</tr>
+</tbody>
+</table>
+<p>每个带设置的效果都会打开一个带滑块的预览对话框。<strong>重置</strong> 恢复默认值。</p>
+<p><strong>应用于图像时</strong>，效果直接改变像素。</p>
+<p><strong>应用于矢量对象、文本或组合时</strong>，效果作为实时效果附加：对象仍可编辑。<strong>效果</strong> 泊坞窗列出对象的效果；您可以在那里显示和隐藏、编辑、重新排序或删除效果，或者用 <strong>应用效果</strong> 将其永久转换为位图（参见<a href="07-effekte.html#docker-effects">效果</a>）。</p>
+<h3 id="_8"><a name="_8"></a>特殊对话框</h3>
+<ul>
+<li><strong>圆柱</strong>：<strong>模式</strong> 水平或垂直，以 <strong>百分比</strong> 表示的强度。</li>
+<li><strong>卷页</strong>：选择 <strong>角</strong>、<strong>方向</strong>（垂直或水平）、<strong>纸张</strong>（不透明或透明）、<strong>卷曲颜色</strong>、<strong>背景色</strong>（或透明），以及卷曲部分的宽度和高度。</li>
+<li><strong>边框</strong>（创造性）：在 <strong>边框模板</strong> 下选择边缘形状（例如磨损的纸张、笔触、柔和边缘、邮票）。<strong>模式</strong> 为 <strong>蒙版（边缘透明）</strong> 时边缘变为透明，为 <strong>彩色边缘</strong> 时用 <strong>边框颜色</strong> 绘制边缘。此外还有边缘宽度、不透明度、柔和度、缩放、旋转和变化。在 SuperClip 框上，内容会在计算出的边缘处被裁剪。</li>
+</ul>
+<h3 id="_9"><a name="_9"></a>像手绘一样素描和绘画</h3>
+<p><strong>素描本</strong>、<strong>炭笔画</strong>、<strong>水彩</strong> 和 <strong>印象派</strong> 的工作方式与艺术家相同：它们先简化画面（树叶、网和细小杂物变成平静的区域），然后绘制轮廓，最后添加色调、排线或颜色。在所有这些效果中，同名的控件作用相同：</p>
+<ul>
+<li><strong>细节（少 – 多）</strong>：左侧是大形状的快速草图，右侧是每个细节。</li>
+<li><strong>松散度</strong>：左侧是干净、连续的线条，右侧是带有探索性线条的松散草图笔触。</li>
+<li><strong>保留高光 / 擦出高光 / 留白高光</strong>：亮部区域有多少保持为白纸。</li>
+<li><strong>开放边缘</strong>：画面向边缘不规则地淡入纸张中。</li>
+</ul>
+<p>在 <strong>素描本</strong> 中，您还可以控制排线、排线间距、方向（随形状或始终按 <strong>手势角度</strong>）、阴影中的交叉排线、从 H（浅而细）到 6B（软而暗）的 <strong>铅笔硬度</strong> 以及纸张纹理。<strong>炭笔画</strong> 增加了 <strong>面上的炭笔</strong> 和 <strong>涂抹</strong>；<strong>水彩</strong> 增加了透过渲染显露出来的 <strong>铅笔底稿</strong> 以及 <strong>色彩强度</strong>。</p>
+<p><strong>印象派</strong> 顶部有 <strong>样式</strong> 列表：莫奈（仿照《印象·日出》：TANGENTA 先观察图像 – 近处和重要的内容会被细致描绘，远处只在雾霭中暗示 –，用少量有意识的笔触铺一层薄底，然后通过风格迁移以莫奈画作的笔触绘制整幅画面；<strong>范本笔触</strong> 控制强度，<strong>颜色（照片 – 范本）</strong> 控制是保留照片的颜色还是采用莫奈的色彩和声）、雷诺阿（柔和温暖）、毕沙罗（密集交叉的笔触）、西斯莱（明亮清冷）、梵高（带轮廓的长而弯曲的笔触）、修拉（纯色的点）和塞尚（带蓝色轮廓的倾斜色块）。<strong>笔触长度</strong> 和 <strong>彩色阴影</strong> 以所选样式为起点（中间 = 与画家相同）；<strong>露出画布</strong> 和 <strong>轮廓</strong> 为附加效果。</p>
+<p><strong>绘图模型：</strong> 素描本、炭笔画和水彩底稿使用“Informative Drawings”模型（MIT 许可证）像手绘一样绘制轮廓。如果缺少这些模型，对话框顶部会显示 <strong>下载绘图模型</strong>（约 34 MB，仅一次，带校验和）。没有这些模型时，TANGENTA 会自行计算线条；所有控件仍然有效。这些效果在后台计算：鼠标指针显示沙漏，预览下方会运行一个进度条。</p>
+<p><a href="https://www.youtube.com/watch?v=zhL5F3JGeNI">视频：位图效果一览：一张照片上的 8 种效果</a></p>
+<p><a href="https://www.youtube.com/watch?v=ErBpKuSLqDo">视频：带磨损边框和红色色调的照片 – 边框效果和正片叠底</a></p>
+<h3 id="dlg-ai-art"><a name="dlg-ai-art"></a>让 AI 绘制</h3>
+<p><strong>位图 &gt; 艺术笔触 &gt; 让 AI 绘制 …</strong> 是对计算笔触的补充方案：一个图像模型（OpenAI 或 Google Gemini，账户设置与<a href="#dlg-ai-image">用 AI 优化图像</a>相同）重新绘制图像。</p>
+<ul>
+<li><strong>样式</strong>：<strong>铅笔素描</strong>、<strong>炭笔画</strong>、<strong>墨水笔画</strong>、<strong>水彩</strong> 或 <strong>印象派</strong>，后者可配合 <strong>仿照画家</strong> 莫奈、雷诺阿、毕沙罗、西斯莱、梵高、修拉或塞尚。</li>
+<li><strong>设置</strong>：与计算笔触类似的滑块，视样式而定，例如 <strong>细节</strong>、<strong>轮廓</strong>/<strong>边缘</strong>、<strong>松散度</strong>、<strong>排线</strong>、<strong>硬度</strong>、<strong>涂抹</strong>、<strong>水</strong>、<strong>色彩强度</strong>、<strong>笔触大小</strong>、<strong>笔触长度</strong> 和 <strong>高光</strong>。图像模型本身没有样式滑块；TANGENTA 将设置作为指令写入请求中。处于中间（默认）时不添加任何内容，越靠近两端越明显。因此，效果不如计算效果精确。<strong>贴近照片</strong> 适用于所有样式：低 = 自由诠释主体，高 = 形状和细节与照片一致（使用 gpt-image-1 时还会设置“input_fidelity”）。滑块按样式分别记忆。</li>
+<li><strong>要求</strong>：附加要求，例如“背景只需暗示”。</li>
+<li><strong>绘制</strong> 将图像发送给 AI；每次进一步请求都会生成一个新的 <strong>变体</strong>，左侧显示原图以供比较。</li>
+<li><strong>应用</strong> 替换图像的像素（可以撤销）。已抠出的图像保持抠出状态。</li>
+</ul>
+<p>AI 会保留构图和比例，但会重新创造细节。而计算效果无需互联网，完全基于原图工作，并且是实时效果。</p>
+<h2 id="dlg-trace"><a name="dlg-trace"></a>SuperTrace 和快速描摹</h2>
+<p>SuperTrace 将像素图像转换为矢量曲线，例如扫描的徽标。</p>
+<ul>
+<li><strong>位图 &gt; 快速描摹</strong> 不打开对话框直接描摹。在 <strong>工具 &gt; 选项 &gt; 工作区 &gt; SuperTrace</strong> 下选择它使用的预设（<strong>快速描摹：</strong>“上次使用”或固定的图像类型）。在那里，<strong>性能</strong> 还控制预先将图像缩小多少（更快还是更精确）。</li>
+<li><strong>位图 &gt; 轮廓描摹</strong> 打开带预设的 <strong>SuperTrace</strong> 对话框：<strong>线条图</strong>、<strong>徽标</strong>、<strong>详细徽标</strong>、<strong>剪贴画</strong>、<strong>低质量图像</strong> 或 <strong>高质量图像</strong>。</li>
+</ul>
+<p><img alt="带前后对比预览的 SuperTrace 对话框" src="../img/en/dlg-trace.jpg" width="760" /></p>
+<h3 id="_10"><a name="_10"></a>预览</h3>
+<p>在顶部选择 <strong>预览</strong>：<strong>前后对比</strong>、<strong>大预览</strong> 或 <strong>线框叠加</strong>（可调节 <strong>透明度</strong>）。鼠标滚轮可缩放，用鼠标可平移视图；还有放大、缩小和适合整个图像的按钮。</p>
+<h3 id="_11"><a name="_11"></a>设置选项卡</h3>
+<table>
+<thead>
+<tr>
+<th>设置</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>图像类型</strong></td>
+<td>如上所述的预设；相应地设置所有滑块</td>
+</tr>
+<tr>
+<td><strong>细节</strong></td>
+<td>低细节会将小斑点与周围区域合并。</td>
+</tr>
+<tr>
+<td><strong>平滑</strong></td>
+<td>使轮廓平滑并减少节点。</td>
+</tr>
+<tr>
+<td><strong>角平滑度</strong></td>
+<td>值越高，角越圆。</td>
+</tr>
+<tr>
+<td><strong>删除原始图像</strong></td>
+<td>描摹后删除图像。</td>
+</tr>
+<tr>
+<td><strong>移除背景</strong></td>
+<td>省略背景色：<strong>自动选择颜色</strong>（最常见的边缘颜色）或 <strong>指定颜色：</strong>（色样或滴管，然后在预览中单击）</td>
+</tr>
+<tr>
+<td><strong>从整个图像中移除颜色</strong></td>
+<td>不勾选时，只有接触图像边缘的该颜色区域才会消失。</td>
+</tr>
+<tr>
+<td><strong>合并相邻的同色对象</strong></td>
+<td>曲线更少、更大</td>
+</tr>
+<tr>
+<td><strong>移除对象重叠</strong></td>
+<td>每个颜色区域只位于自己的区域内，而不是相互堆叠。</td>
+</tr>
+<tr>
+<td><strong>按颜色分组对象</strong></td>
+<td>相同颜色的曲线放入一个组合中。</td>
+</tr>
+<tr>
+<td><strong>识别渐变</strong></td>
+<td>颜色渐变变为真正的渐变填充，而不是许多颜色级。对于带背景的徽标，请先打开 <strong>移除背景</strong>。使用 <strong>轮廓线</strong> 时，这可以避免在渐变的颜色级处产生线条。</td>
+</tr>
+</tbody>
+</table>
+<p>在右上角选择 <strong>描摹类型</strong>：</p>
+<ul>
+<li><strong>轮廓（区域）</strong>：彩色区域，如上所述。</li>
+<li><strong>中心线（笔画）</strong>：深色线条变成沿其中线的笔画，轮廓宽度可调。适用于线条图、平面图和手写体。</li>
+<li><strong>轮廓线（仅轮廓）</strong>：只将区域的轮廓作为线条，例如用于切割绘图仪或激光。</li>
+</ul>
+<p>更改后 TANGENTA 重新计算时，预览显示 <strong>正在重新计算…</strong>；之后显示当前状态。</p>
+<h3 id="_12"><a name="_12"></a>颜色选项卡</h3>
+<p>在 <strong>颜色数</strong> 下设置描摹使用多少种颜色；<strong>排序依据</strong> 按 <strong>频度</strong> 或 <strong>相似度</strong> 对列表排序。选择多种颜色并单击 <strong>合并</strong> 可将它们合并为一种颜色；<strong>编辑…</strong> 更改所选颜色。</p>
+<h3 id="_13"><a name="_13"></a>结果</h3>
+<p><strong>描摹结果详细信息</strong> 显示曲线、节点和颜色的数量。使用 <strong>撤销</strong> 和 <strong>重做</strong> 按钮可以在对话框内后退和前进，<strong>重置</strong> 恢复预设，<strong>选项…</strong> 打开 SuperTrace 选项，<strong>帮助</strong> 显示简要说明。<strong>确定</strong> 将曲线创建为一个组合。</p>
+<p><a href="https://www.youtube.com/watch?v=NNYndGIMJc4">视频：用于激光和刻字机的图像轮廓：围绕人物的切割线</a></p>
+<h2 id="trace-centerline"><a name="trace-centerline"></a>中心线描摹</h2>
+<p><strong>位图 &gt; 中心线描摹…</strong> 将线条图、平面图、手写体或签名转换为沿笔画中线的开放线条 – 与 SuperTrace 不同，后者将轮廓描摹为区域。线条以测得的笔画宽度作为轮廓，并带有圆形端点。</p>
+<table>
+<thead>
+<tr>
+<th>设置</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>阈值（0 = 自动）：</strong></td>
+<td>像素从哪个亮度起被视为笔画；0 表示自动确定阈值</td>
+</tr>
+<tr>
+<td><strong>最短线条（像素）：</strong></td>
+<td>较短的片段会被丢弃（斑点、毛边）</td>
+</tr>
+<tr>
+<td><strong>平滑：</strong></td>
+<td>越高 = 节点越少，线条越平稳</td>
+</tr>
+<tr>
+<td><strong>统一宽度（1/0）：</strong></td>
+<td>1：一条曲线中使用一个共同的轮廓宽度；0：每条线以自己的宽度作为单独的曲线</td>
+</tr>
+</tbody>
+</table>
+<p>预览以淡化的图像显示，找到的线条以红色显示。结果放在图像上方；交叉处会将线条拆分为单独的子路径。</p>
+<h2 id="dlg-ai-image"><a name="dlg-ai-image"></a>用 AI 优化图像</h2>
+<p><strong>位图 &gt; 用 AI 优化图像…</strong> 使用 AI 服务改善所选照片。在 <strong>方法</strong> 下，您可以在两种方式之间选择：</p>
+<ul>
+<li><strong>AI 编辑图像</strong>：一个图像模型（OpenAI 或 Google Gemini）编辑图像的副本。TANGENTA 将结果传递到原图上。</li>
+<li><strong>AI 建议滑块数值</strong>：AI 查看缩小的副本，只为滑块建议数值；计算在 TANGENTA 中基于原图进行。快速且便宜，但仅限于这些滑块。</li>
+</ul>
+<p>两种方法都需要一个使用您自己 API 密钥的 <a href="09-ki.html#dlg-ai-accounts">AI 账户</a>。<strong>AI 访问</strong> 字段旁边的 <strong>设置…</strong> 直接打开 <strong>工具 &gt; 选项 &gt; 全局 &gt; AI</strong>。</p>
+<p><img alt="用 AI 优化图像对话框，方法“AI 编辑图像”" src="../img/en/dlg-ai-image.jpg" width="760" /></p>
+<h3 id="ai"><a name="ai"></a>为什么 AI 访问字段显示为灰色</h3>
+<p>如果没有设置合适的账户，该字段会被锁定。对话框随后会显示一条说明。</p>
+<ul>
+<li><strong>Claude（通过 Claude Code 订阅）</strong> 账户无法传递图像，因此从不出现在这里。</li>
+<li>对于 <strong>AI 编辑图像</strong>，只会出现 <strong>OpenAI</strong> 和 <strong>Google Gemini</strong> 账户，因为只有它们提供图像模型。</li>
+<li>对于 <strong>AI 建议滑块数值</strong>，使用 API 密钥的 Claude、DeepSeek、Ollama 和 LiteLLM 也适用，前提是所选模型能够识别图像。</li>
+</ul>
+<h3 id="ai_1"><a name="ai_1"></a>AI 编辑图像</h3>
+<ol>
+<li>选择 <strong>AI 访问</strong>，并在 <strong>图像模型</strong> 下选择提供商的模型（例如 OpenAI 的 gpt-image-2、gpt-image-1.5、gpt-image-1-mini；Gemini 的 gemini-2.5-flash-image 或 gemini-3-pro-image-preview）。您也可以输入自己的模型名称。对于 OpenAI，您还可以选择质量 <strong>高</strong>、<strong>中</strong> 或 <strong>低</strong>：越高越精确，耗时越长，费用也越高。</li>
+<li>在 <strong>目标</strong> 下选择所需的效果：<strong>自然均衡</strong>、<strong>生动，色彩鲜明</strong>、<strong>暖色</strong>、<strong>冷色</strong>、<strong>明亮友好</strong>、<strong>富有氛围，偏暗</strong> 或 <strong>用于印刷</strong>。</li>
+<li>在 <strong>改善</strong> 下勾选任务：
+   - <strong>去除偏色，白平衡</strong>
+   - <strong>曝光与对比度</strong>
+   - <strong>自然、鲜明的色彩</strong>
+   - <strong>突出天空</strong>
+   - <strong>锐化，突出细节</strong>
+   - <strong>去除杂点</strong>
+   - <strong>平滑皮肤（人像）</strong>
+   - <strong>修复老照片</strong>
+   - <strong>为黑白照片上色</strong></li>
+<li>在 <strong>要求</strong> 下，您还可以用自己的话描述应更改的内容，例如“天空再蓝一点，脸部再亮一点”。</li>
+<li>在 <strong>应用</strong> 下选择结果如何进入图像（见下文）。</li>
+<li>单击 <strong>让 AI 编辑</strong>（在 <strong>要求</strong> 字段中按 Enter 效果相同）。响应通常需要半分钟到两分钟。</li>
+</ol>
+<h4 id="ai_2"><a name="ai_2"></a>应用：颜色和光线或 AI 图像</h4>
+<ul>
+<li><strong>将颜色和光线应用到原图</strong>：原图保持其完整的分辨率、色深和清晰度。AI 的颜色、白平衡、曝光和大面积校正会被传递过来。这是默认设置。</li>
+<li><strong>应用 AI 图像</strong>：AI 的图像替换原图。它最多为 1536 像素，并会放大到原图大小；细节可能会发生变化。</li>
+</ul>
+<p>锐化、去除杂点、平滑皮肤、修复和上色这些任务会改变图像内容。它们无法作为颜色和光线传递：如果勾选其中之一，TANGENTA 会自动将 <strong>应用</strong> 设为 <strong>应用 AI 图像</strong>。</p>
+<blockquote>
+<p><strong>提示：</strong> 如果 AI 移动或重新绘制了图像，对话框会报告这一情况。此时使用“颜色和光线”，主要传递的是整体颜色和亮度。</p>
+</blockquote>
+<h4 id="_14"><a name="_14"></a>变体、强度和微调</h4>
+<p>每次再单击 <strong>再生成一个变体</strong> 都会发送一个新请求并创建另一个变体。在 <strong>变体</strong> 下可以比较所有结果。</p>
+<table>
+<thead>
+<tr>
+<th>滑块</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>强度（%）</strong></td>
+<td>0 % = 原图，100 % = AI 的结果，最高 150 % 为增强</td>
+</tr>
+<tr>
+<td><strong>局部 (%)</strong></td>
+<td>仅用于“颜色和光线”：AI 的大面积校正（天空、提亮的区域）被传递得有多精细；0 = 整个图像使用单一的颜色映射</td>
+</tr>
+<tr>
+<td>温度、色调、饱和度、亮度、对比度、高光、阴影、中间色调</td>
+<td>与<a href="#dlg-image-adjust">图像调整编辑器</a>中一样进行微调</td>
+</tr>
+<tr>
+<td><strong>预先拉伸色阶（同自动调整）</strong></td>
+<td>在滑块之前进行自动色调校正</td>
+</tr>
+</tbody>
+</table>
+<p><strong>确定</strong> 将所选变体连同所有滑块设置应用到图像。</p>
+<h3 id="ai_3"><a name="ai_3"></a>AI 建议滑块数值</h3>
+<ol>
+<li>选择 <strong>AI 访问</strong>、<strong>目标</strong>，并在 <strong>AI 可以更改</strong> 下选择允许的范围：<strong>偏色（温度、色调）</strong>、<strong>曝光与对比度</strong>、<strong>饱和度</strong>。</li>
+<li>如有需要，输入 <strong>要求</strong>。</li>
+<li>单击 <strong>询问 AI</strong>。AI 设置滑块；按钮下方会显示 AI 的说明。</li>
+<li>如有需要，调整滑块或单击 <strong>再次询问 AI</strong>。<strong>确定</strong> 应用这些数值。</li>
+</ol>
+<h3 id="_15"><a name="_15"></a>费用</h3>
+<p>费用由提供商按使用量计费，而不是由 TANGENTA 计费。对于图像编辑，TANGENTA 发送的图像最大为 1536 像素；对于滑块建议，发送缩小的副本。</p>
+<h2 id="dlg-ai-expand"><a name="dlg-ai-expand"></a>用 AI 扩展图像</h2>
+<p><strong>位图 &gt; 用 AI 扩展图像 …</strong> 为照片绘制与图像相匹配的缺失边缘：更多天空、更多草地、墙壁的延续。这在排版工作中经常需要：竖幅照片需要填满横幅框，或者打印时页面边缘缺少几毫米出血。</p>
+<p>原图逐像素保留。只有在扩展的边缘处，原图才会在一条窄带内柔和地过渡到新边缘。图像按新边缘增大，并保持原位。</p>
+<table>
+<thead>
+<tr>
+<th>设置</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>扩展</strong></td>
+<td><strong>填满框架</strong>：扩展到框，前提是图像位于 SuperClip 框中，或其框已用形状工具放大。<strong>扩展到页面边缘并加出血</strong>：在靠近页面边缘的各边上扩展到边缘之外。<strong>宽高比</strong>：在两侧均匀扩展，例如扩展到 16:9 或 A 系列格式。<strong>无约束</strong>：每一边使用自己的值。</td>
+</tr>
+<tr>
+<td><strong>出血</strong></td>
+<td>图像超出页面边缘多少（印刷厂通常要求 2 或 3 mm）</td>
+</tr>
+<tr>
+<td><strong>新边缘</strong></td>
+<td>左、上、右、下，单位为 mm，与在文档中显示的一致。在此更改数值会切换到 <strong>无约束</strong>。下方显示以 mm 和像素表示的新大小，以及新边缘占面积的比例。</td>
+</tr>
+<tr>
+<td><strong>新边缘内容</strong></td>
+<td>留空 = 合适地延续图像；否则填写要求，例如“更多带云的天空”</td>
+</tr>
+<tr>
+<td><strong>AI 访问</strong>、<strong>图像模型</strong></td>
+<td>使用 API 密钥访问 OpenAI 或 Google Gemini，与<a href="#dlg-ai-image">用 AI 优化图像</a>中相同</td>
+</tr>
+</tbody>
+</table>
+<p><strong>扩展</strong> 将图像发送给 AI；进度窗口显示正在进行的操作。每次进一步请求（<strong>再生成一个变体</strong>）都会生成一个新变体；用箭头浏览。<strong>应用</strong> 插入显示的变体；<strong>编辑 &gt; 撤销</strong> 恢复原始图像。</p>
+<p>值得了解：</p>
+<ul>
+<li>AI 最多处理约 1500 像素。因此对于大照片，新边缘不如原图清晰；对于几毫米的出血，这一点并不明显。</li>
+<li>新边缘相对于图像越大，AI 需要创造的内容就越多。如果新边缘大于图像本身，对话框会发出警告。</li>
+<li>如需不使用 AI 的出血，拼版提供 <strong>补全缺失的出血（镜像页面边缘）</strong>，参见<a href="12-dateien.html#print-ready">印刷准备</a>。</li>
+</ul>
+<h2 id="dlg-cutout-assistant"><a name="dlg-cutout-assistant"></a>抠图助手</h2>
+<p><strong>位图 &gt; 抠图助手…</strong> 去除照片的背景。请先尝试 AI：<strong>用 AI 抠图</strong> 会找到主体并标记它。如果效果不太理想，可以手动修正，或者全部手动标记：在边缘上涂一条带，填充内部，TANGENTA 会计算带内每个像素的不透明度。细发会被保留，旧背景造成的色边可以被去除。</p>
+<p><img alt="带有围绕一位有头发的人物的绿色带的抠图助手" src="../img/en/dlg-cutout-assistant.jpg" width="760" /></p>
+<h3 id="dlg-cutout"><a name="dlg-cutout"></a>用 AI 抠图</h3>
+<p>在助手顶部选择 <strong>方法</strong>，然后单击 <strong>用 AI 抠图</strong>：</p>
+<ul>
+<li><strong>本地，像素级精确（离线）</strong>：一个抠图模型在您的计算机上找到主体。不会有任何图像离开计算机。</li>
+<li><strong>OpenAI（云端生成轮廓）</strong>：将图像发送给 OpenAI（gpt-image-1.5）。只使用轮廓；颜色保持原图的颜色。这需要一个带 API 密钥的 OpenAI 账户；费用由 OpenAI 收取。</li>
+</ul>
+<p>AI 在边缘上放置绿色带并填充主体；预览会立即显示。请在不同背景下放大检查边缘。如果缺少某些部分或残留过多，请使用下面的工具修正（参见操作步骤）。<code>Ctrl+Z</code> 可再次删除 AI 的标记。</p>
+<p>第一次在本地抠图时，TANGENTA 会询问是否要一次性下载 <strong>BiRefNet</strong> 模型（约 224 MB，MIT 许可证）。该文件经过校验后保存在程序数据文件夹的 <code>models</code> 下。之后，抠图无需互联网即可进行。</p>
+<blockquote>
+<p><strong>注意：</strong> 本地抠图需要 ONNX Runtime。它包含在 Windows、Linux 以及配备 Apple 芯片的 Mac 的软件包中；在配备 Intel 处理器的 Mac 上，需要自行安装（参见<a href="16-fragen.html">常见问题</a>）。手动抠图不需要它。</p>
+</blockquote>
+<h3 id="_16"><a name="_16"></a>手动操作步骤</h3>
+<ol>
+<li><strong>绘制边缘</strong>：沿对象边缘拖出一条带，一半在对象上，一半在背景上。对于头发和毛发，请画得宽一些，使所有细小的发丝都位于绿色带内。图像边缘会闭合这条带。</li>
+<li><strong>填充</strong>：在边缘内部（不要点在带上）单击以填充对象。如果之后几乎整幅图像都被填充，说明边缘有缺口：撤销这一步，用 <strong>绘制边缘</strong> 补上缺口，然后重新填充。</li>
+<li>单击 <strong>预览</strong>。TANGENTA 计算边缘，进度条显示进度。预览计算过一次后，每次更改都会自动重新计算。</li>
+<li>在不同背景上检查结果。如果缺少部分或残留背景，请在该处用 <strong>绘制边缘</strong> 和 <strong>橡皮擦</strong> 修正边缘，再用 <strong>填充</strong> 重新填充。</li>
+<li>选择 <strong>结果</strong> 并单击 <strong>OK</strong>。</li>
+</ol>
+<h3 id="_17"><a name="_17"></a>工具</h3>
+<table>
+<thead>
+<tr>
+<th>工具</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>绘制边缘</strong></td>
+<td>在边缘上画出绿色带</td>
+</tr>
+<tr>
+<td><strong>橡皮擦</strong></td>
+<td>擦除已绘制的边缘和填充</td>
+</tr>
+<tr>
+<td><strong>填充</strong></td>
+<td>填充边缘内部</td>
+</tr>
+<tr>
+<td><strong>抓手</strong></td>
+<td>移动图像；也可按住 <code>空格键</code> 或使用鼠标中键</td>
+</tr>
+</tbody>
+</table>
+<p>在 <strong>工具选项</strong> 下以像素为单位设置 <strong>笔尖大小</strong>；<code>[</code> 和 <code>]</code> 键可将其减小和增大。鼠标滚轮可缩放；图像上方的按钮可放大、缩小，以及以 <strong>原始大小 (1:1)</strong> 或 <strong>整个图像</strong> 显示图像。<strong>提示</strong> 区域说明当前所选的工具。</p>
+<h3 id="_18"><a name="_18"></a>预览</h3>
+<ul>
+<li><strong>显示标记</strong>、<strong>显示填充</strong>：显示或隐藏带和填充。</li>
+<li><strong>显示原图</strong>：显示未更改的图像。</li>
+<li><strong>背景</strong>：<strong>棋盘格</strong>、<strong>白</strong>、<strong>黑</strong>、<strong>灰</strong> 或 <strong>绿</strong>。请在亮背景和暗背景下检查边缘：这样可以发现色边和残留。</li>
+</ul>
+<h3 id="_19"><a name="_19"></a>边缘</h3>
+<table>
+<thead>
+<tr>
+<th>设置</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>去除色边</strong></td>
+<td>半透明边缘（头发）采用对象的颜色，而不是旧背景的颜色。</td>
+</tr>
+<tr>
+<td><strong>移动边缘</strong></td>
+<td>将边缘向内（−）或向外（+）移动，单位为像素；用于消除亮色或暗色边缘</td>
+</tr>
+<tr>
+<td><strong>柔和边缘</strong></td>
+<td>使边缘更柔和</td>
+</tr>
+<tr>
+<td><strong>边缘硬度</strong></td>
+<td>使半透明过渡更硬</td>
+</tr>
+</tbody>
+</table>
+<h3 id="_20"><a name="_20"></a>结果</h3>
+<ul>
+<li><strong>抠图区域</strong>：图像被抠出的主体替换。</li>
+<li><strong>抠图区域与原图</strong>：主体作为副本放在未更改的原图上方的相同位置。</li>
+</ul>
+<h3 id="_21"><a name="_21"></a>撤销</h3>
+<p>在助手中，<code>Ctrl+Z</code> 撤销上一步，<code>Ctrl+Y</code> 重做（也可以通过图像下方的按钮）。<strong>重置</strong> 删除所有标记。单击 <strong>确定</strong> 后，整个抠图在文档中是一个撤销步骤。</p>
+</body></html>

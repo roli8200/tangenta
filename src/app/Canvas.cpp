@@ -1,4 +1,5 @@
 #include "Canvas.h"
+#include "Languages.h"
 
 #include "Blur.h"
 
@@ -50,7 +51,14 @@
 #include "Transaction.h"
 #include "Serialization.h"
 #include "BitmapEffect.h"
+#include "Busy.h"
+#include <numbers>
+#include <QHelpEvent>
+#include <QToolTip>
+#include <QVariantAnimation>
 #include <QCryptographicHash>
+#include <QPointer>
+#include <QThreadPool>
 #include <QJsonDocument>
 
 #include <QFile>
@@ -75,6 +83,8 @@
 namespace vek {
 
 namespace {
+// Nur die geschlossenen Teilpfade (Ende = Anfang) eines Pfads (Definition weiter unten)
+QPainterPath closedSubpaths(const QPainterPath& path);
 
 const QColor kDesktop(0xff, 0xff, 0xff);
 const QColor kPageBorder(0x9a, 0x9a, 0x9a);
@@ -185,6 +195,10 @@ Canvas::Canvas(Editor& editor, QWidget* parent)
         m_effectCache.clear();
         m_fxKeys.clear();
         m_fxCache.clear();
+        m_fxPending.clear();
+        m_fxLatest.clear();
+        m_fxBusy.reset();
+        ++m_fxEpoch;
         m_blendCache.clear();
         m_3dBackdrop.clear();
         m_3dPreview.clear();
@@ -202,11 +216,28 @@ Canvas::Canvas(Editor& editor, QWidget* parent)
     connect(&m_editor, &Editor::guideSelectionChanged, this, refresh);
     connect(&m_editor, &Editor::selectionChanged, this, refresh);
     connect(&m_editor, &Editor::drawingSymmetryChanged, this, qOverload<>(&QWidget::update));
+    connect(&m_editor, &Editor::currentPageChanged, this, [this](int index) {
+        // Buch: Wechsel zur anderen Seite derselben Doppelseite (Seitenreiter, Tasten) lässt die Doppelseite stehen
+        if (bookView() && !multiPageView() && !m_flip && m_lastBookPage >= 0 && m_lastBookPage != index) {
+            const auto [left, right] = spreadOf(index);
+            if (left >= 0 && right >= 0 && (m_lastBookPage == left || m_lastBookPage == right)) {
+                const double width = m_editor.currentPage().size().width();
+                m_origin.rx() += (index == right ? 1.0 : -1.0) * width * m_zoom;
+                // Ablage auf dem Tisch bleibt liegen (ihre Lage zählt ab der aktuellen Seite)
+                m_editor.shiftDesktop((index == right ? -1.0 : 1.0) * width);
+            }
+        }
+        m_lastBookPage = index;
+    });
     connect(&m_editor, &Editor::currentPageChanged, this, refresh);
     connect(&m_editor, &Editor::superClipEditChanged, this, refresh);
     m_clipBar = new SuperClipBar(*this);
     connect(&m_editor, &Editor::documentReplaced, this, [this] {
         m_fitPending = true;
+        m_lastBookPage = -1;
+        if (m_flipAnimation)
+            m_flipAnimation->stop();
+        m_flip.reset();
         update();
     });
     tool()->activate();
@@ -303,12 +334,28 @@ QRectF Canvas::scrollExtent() const
     }
     for (const DrawObject* o : m_editor.pickableObjects())
         extent = extent.united(o->boundingRect());
+    if (const auto [partner, offset] = facingPartner(); partner >= 0)
+        extent = extent.united(QRectF(QPointF(offset, 0), page));
+    if (const std::optional<QPointF> offset = compareOffset())
+        extent = extent.united(extent.translated(*offset));
     const double margin = std::max(page.width(), page.height()) * 0.5;
     return extent.adjusted(-margin, -margin, margin, margin);
 }
 
 void Canvas::fitPage()
 {
+    if (bookView() && !multiPageView()) {
+        const QSizeF size = m_editor.currentPage().size();
+        QRectF area(QPointF(0, 0), size);
+        if (const auto [partner, offset] = facingPartner(); partner >= 0)
+            area = area.united(QRectF(QPointF(offset, 0), size));
+        // Platz für ein ganzes Doppelblatt, damit beim Umblättern nichts springt
+        const auto [left, right] = spreadOf(m_editor.currentPageIndex());
+        if (left < 0 || right < 0)
+            area = area.united(area.translated(left < 0 ? -size.width() : size.width(), 0));
+        zoomToRect(area.adjusted(-size.width() * 0.06, -size.height() * 0.05, size.width() * 0.06, size.height() * 0.07));
+        return;
+    }
     const QSizeF page = m_editor.currentPage().size();
     zoomToRect(QRectF(QPointF(0, 0), page).adjusted(-page.width() * 0.04, -page.height() * 0.04,
                                                     page.width() * 0.04, page.height() * 0.04));
@@ -504,6 +551,13 @@ void Canvas::setViewState(const QVariant& state)
     emit viewChanged();
 }
 
+void Canvas::autoFit()
+{
+    multiPageView() ? fitAllPages() : fitPage();
+    m_autoFitZoom = m_zoom;
+    m_autoFitOrigin = m_origin;
+}
+
 void Canvas::resizeEvent(QResizeEvent* event)
 {
     if (qEnvironmentVariableIsSet("VEK_VIEW_DEBUG"))
@@ -512,7 +566,9 @@ void Canvas::resizeEvent(QResizeEvent* event)
               m_origin.x(), m_origin.y());
     if (m_fitPending && width() > 0 && height() > 0) {
         m_fitPending = false;
-        multiPageView() ? fitAllPages() : fitPage();
+        autoFit();
+    } else if (m_autoFitZoom > 0 && m_zoom == m_autoFitZoom && m_origin == m_autoFitOrigin && width() > 0 && height() > 0) {
+        autoFit();
     } else if (event->oldSize().isValid()) {
         // Die Mitte der Ansicht bleibt stehen: Andockfenster, Statusleiste oder «Fenster/Überlappend»
         // ändern die Grösse, und zurück auf die alte Grösse liegt die Seite wieder genau gleich.
@@ -526,12 +582,22 @@ void Canvas::resizeEvent(QResizeEvent* event)
 
 void Canvas::paintEvent(QPaintEvent*)
 {
+    if (m_flip) {
+        QPainter p(this);
+        paintFlip(p);
+        return;
+    }
     if (m_fitPending && isVisible()) {
         m_fitPending = false;
-        multiPageView() ? fitAllPages() : fitPage();
+        autoFit();
     }
     QPainter p(this);
-    p.fillRect(rect(), kDesktop);
+    const bool book = bookView() && !multiPageView();
+    m_skipDesktop = book; // Buch: Ablage liegt auf dem Tisch, wird unten ohne Zuschnitt gezeichnet
+    if (book)
+        paintBookTable(p);
+    else
+        p.fillRect(rect(), kDesktop);
 
     const Page& page = m_editor.currentPage();
     const QRectF pageRect = viewTransform().mapRect(QRectF(QPointF(0, 0), page.size()));
@@ -547,11 +613,22 @@ void Canvas::paintEvent(QPaintEvent*)
     if (multi)
         paintOtherPages(p, layout);
     const auto [partner, partnerOffset] = facingPartner();
+    QRectF paper; // Buch: Papier der Doppelseite; was darüber hinausragt (Anschnitt), ist beschnitten (Video 57)
+    if (book) {
+        // Buch: Schatten unter der Doppelseite, zuerst beide Papiere, damit Objekte über den Bund auf beiden Seiten sichtbar sind
+        paper = pageRect;
+        if (partner >= 0)
+            paper = paper.united(pageRect.translated(partnerOffset * m_zoom, 0));
+        paintBookShadow(p, paper);
+        paintBackground(p, pageRect);
+    }
     if (partner >= 0) {
         const QRectF partnerRect = pageRect.translated(partnerOffset * m_zoom, 0);
-        if (border)
+        if (border && !book)
             p.fillRect(partnerRect.translated(4, 4), kPageShadow);
         p.save();
+        if (book)
+            p.setClipRect(paper, Qt::IntersectClip);
         p.translate(partnerOffset * m_zoom, 0);
         paintBackground(p, pageRect);
         p.setRenderHint(QPainter::Antialiasing, !draft);
@@ -559,16 +636,18 @@ void Canvas::paintEvent(QPaintEvent*)
         paintPage(p, m_editor.document().masterPage());
         paintPage(p, m_editor.document().page(partner));
         p.restore();
-        if (border) {
+        if (border && !book) {
             p.setPen(QPen(kPageBorder, 1));
             p.setBrush(Qt::NoBrush);
             p.drawRect(partnerRect);
         }
     }
-    if (border)
+    paintCompare(p, pageRect, border);
+    if (border && !book)
         p.fillRect(pageRect.translated(4, 4), kPageShadow);
-    // Hintergrund der Seite (Dokument > Hintergrund: Farbe oder Bitmap)
-    paintBackground(p, pageRect);
+    // Hintergrund der Seite (Dokument > Hintergrund: Farbe oder Bitmap); im Buch schon vor der Partnerseite
+    if (!book)
+        paintBackground(p, pageRect);
     paintGrid(p, pageRect);
 
     if (mode == ViewMode::Pixel) {
@@ -591,11 +670,33 @@ void Canvas::paintEvent(QPaintEvent*)
         }
     } else {
         p.setRenderHint(QPainter::Antialiasing, !draft); // Entwurf/Normal ohne Kantenglättung
+        p.save();
+        if (book)
+            p.setClipRect(paper, Qt::IntersectClip);
         const TextObject::FieldScope fields(m_editor.currentPageIndex() + 1, m_editor.document().pageCount());
         paintPage(p, m_editor.document().masterPage());
         paintPage(p, page);
+        // Doppelseiten-Dokument: was von der Nachbarseite über den Bund reicht, liegt auch hier über den eigenen Objekten
+        // (wie im Druck); in der Buchansicht deckte sonst ein Hintergrund der aktuellen Seite das Bild zu (Video 57)
+        if (!multi && spreadsDocument()) {
+            if (const auto spread = bookPartner(m_editor.currentPageIndex())) {
+                p.save();
+                p.setClipRect(pageRect, Qt::IntersectClip);
+                p.translate(spread->second * m_zoom, 0);
+                const TextObject::FieldScope partnerFields(spread->first + 1, m_editor.document().pageCount());
+                paintPageWithin(p, m_editor.document().page(spread->first), QRectF(QPointF(-spread->second, 0), page.size()));
+                p.restore();
+            }
+        }
+        p.restore();
+        if (book) {
+            // Ablage (ROKA 01.12.): Skizzen und Notizen auf dem Tisch neben dem Buch, sichtbar, nicht gedruckt
+            m_skipDesktop = false;
+            paintDesktop(p);
+        }
         p.setRenderHint(QPainter::Antialiasing, false);
     }
+    m_skipDesktop = false;
 
     // Randanschnitt: gestrichelter Rahmen ausserhalb der Seite
     const double bleed = opt.number(QStringLiteral("doc/page/bleed"));
@@ -605,11 +706,15 @@ void Canvas::paintEvent(QPaintEvent*)
         p.drawRect(pageRect.adjusted(-bleed * m_zoom, -bleed * m_zoom, bleed * m_zoom, bleed * m_zoom));
     }
 
-    if (border) {
+    if (border && !book) {
         p.setPen(QPen(kPageBorder, 1));
         p.setBrush(Qt::NoBrush);
         p.drawRect(pageRect);
     }
+    if (book)
+        paintBookDecor(p, pageRect);
+    paintCompareLabels(p, pageRect);
+    paintSourceChanges(p);
 
     if (multi)
         paintPageLabels(p, layout);
@@ -679,6 +784,8 @@ void Canvas::updateClipBar()
     }
     const bool show = clip != nullptr;
     const bool locked = clip && clip->contentsLocked();
+    const bool cutOut = clip && clip->cutOut();
+    const bool frameHidden = clip && clip->frameHidden();
     QPoint pos;
     if (clip) {
         const QRectF r = viewTransform().mapRect(clip->boundingRect());
@@ -687,7 +794,7 @@ void Canvas::updateClipBar()
         pos.setX(std::clamp(pos.x(), 2, std::max(2, width() - s.width() - 2)));
         pos.setY(std::clamp(pos.y(), 2, std::max(2, height() - s.height() - 2)));
     }
-    const ClipBarState state{show, pos, editing != InvalidNodeId, locked};
+    const ClipBarState state{show, pos, editing != InvalidNodeId, locked, cutOut, frameHidden};
     if (state == m_clipBarState)
         return;
     m_clipBarState = state;
@@ -695,7 +802,7 @@ void Canvas::updateClipBar()
     QMetaObject::invokeMethod(
         this,
         [this, state] {
-            m_clipBar->sync(state.editing, state.locked);
+            m_clipBar->sync(state.editing, state.locked, state.cutOut, state.frameHidden);
             m_clipBar->move(state.pos);
             m_clipBar->setVisible(state.show);
         },
@@ -797,8 +904,120 @@ void Canvas::paintBackground(QPainter& p, const QRectF& pageRect) const
     p.restore();
 }
 
+void Canvas::setCompareLanguage(const QString& code)
+{
+    if (code == m_compareLanguage)
+        return;
+    m_compareLanguage = code;
+    update();
+    emit viewChanged();
+}
+
+std::optional<QPointF> Canvas::compareOffset() const
+{
+    const Document& doc = m_editor.document();
+    if (m_compareLanguage.isEmpty() || m_rendering || multiPageView() || !doc.isMultilingual()
+        || !doc.languages().contains(m_compareLanguage) || m_compareLanguage == doc.activeLanguage())
+        return std::nullopt;
+    const QSizeF size = m_editor.currentPage().size();
+    // Abstand: genug für den Sprachnamen über der zweiten Zeile, auch klein gezoomt
+    const double label = (QFontMetricsF(font()).height() * 1.6 + 14.0) / std::max(1e-3, m_zoom);
+    const double gap = std::max({12.0, std::max(size.width(), size.height()) * 0.06, label});
+    // Mit Doppelseiten darunter (Zeile je Sprache), sonst daneben; im Buch immer ein zweites Büchlein darunter
+    if (facingPartner().first >= 0 || bookView())
+        return QPointF(0, size.height() + gap);
+    return QPointF(size.width() + gap, 0);
+}
+
+void Canvas::fitCompare()
+{
+    const std::optional<QPointF> offset = compareOffset();
+    if (!offset) {
+        fitPage();
+        return;
+    }
+    const QSizeF size = m_editor.currentPage().size();
+    QRectF area(QPointF(0, 0), size);
+    if (const auto [partner, partnerOffset] = facingPartner(); partner >= 0)
+        area = area.united(QRectF(QPointF(partnerOffset, 0), size));
+    area = area.united(area.translated(*offset));
+    const double margin = std::max(area.width(), area.height()) * 0.04;
+    zoomToRect(area.adjusted(-margin, -margin * 2.5, margin, margin));
+}
+
+void Canvas::paintCompare(QPainter& p, const QRectF& pageRect, bool border)
+{
+    const std::optional<QPointF> offset = compareOffset();
+    if (!offset)
+        return;
+    const Document& doc = m_editor.document();
+    const ViewMode mode = viewMode();
+    const int current = m_editor.currentPageIndex();
+    const auto [partner, partnerOffset] = facingPartner();
+    QList<std::pair<int, QPointF>> pages{{current, *offset}};
+    if (partner >= 0)
+        pages.append({partner, *offset + QPointF(partnerOffset, 0)});
+    // Buch (ROKA 01.12.): die zweite Sprache als zweites Büchlein auf dem Tisch, beschnitten, mit Bund und Buchblock,
+    // ohne Eselsohren (es blättert mit dem oberen mit)
+    const bool book = bookView() && !multiPageView();
+    QRectF paper;
+    for (const auto& [index, shift] : pages)
+        paper = paper.united(pageRect.translated(shift * m_zoom));
+    if (book)
+        paintBookShadow(p, paper);
+    for (const auto& [index, shift] : pages) {
+        const QRectF rect = pageRect.translated(shift * m_zoom);
+        if (border && !book)
+            p.fillRect(rect.translated(4, 4), kPageShadow);
+        p.save();
+        if (book)
+            p.setClipRect(paper, Qt::IntersectClip);
+        p.translate(shift * m_zoom);
+        paintBackground(p, pageRect);
+        p.setRenderHint(QPainter::Antialiasing, mode == ViewMode::Enhanced);
+        const TextObject::FieldScope fields(index + 1, doc.pageCount());
+        paintPage(p, doc.masterPage());
+        paintPage(p, doc.page(index, m_compareLanguage));
+        p.restore();
+        if (border && !book) {
+            p.setPen(QPen(kPageBorder, 1));
+            p.setBrush(Qt::NoBrush);
+            p.drawRect(rect);
+        }
+    }
+    if (book)
+        paintBookDecor(p, pageRect.translated(*offset * m_zoom), false);
+}
+
+void Canvas::paintCompareLabels(QPainter& p, const QRectF& pageRect)
+{
+    const std::optional<QPointF> offset = compareOffset();
+    if (!offset)
+        return;
+    const Document& doc = m_editor.document();
+    const auto [partner, partnerOffset] = facingPartner();
+    // Sprachnamen über der ersten Seite jeder Zeile bzw. Spalte
+    p.save();
+    QFont f = font();
+    f.setWeight(QFont::DemiBold);
+    p.setFont(f);
+    const double lift = QFontMetricsF(f).height() * 0.5 + 6;
+    const QRectF left = partner >= 0 && partnerOffset < 0 ? pageRect.translated(partnerOffset * m_zoom, 0) : pageRect;
+    auto label = [&](const QRectF& over, const QString& code, const QColor& color) {
+        p.setPen(color);
+        p.drawText(QPointF(over.left(), over.top() - lift), doclang::displayName(code));
+    };
+    label(left, doc.activeLanguage(), QColor(0x2f, 0x6f, 0xcf));
+    label(left.translated(*offset * m_zoom), m_compareLanguage, QColor(0x6b, 0x70, 0x79));
+    p.restore();
+}
+
 std::pair<int, double> Canvas::facingPartner() const
 {
+    if (bookView() && !m_rendering && !multiPageView()) {
+        const auto partner = bookPartner(m_editor.currentPageIndex());
+        return partner ? *partner : std::pair<int, double>{-1, 0.0};
+    }
     const Options& opt = Options::instance();
     if (!opt.flag(QStringLiteral("doc/layout/facing")) || m_rendering || multiPageView())
         return {-1, 0.0};
@@ -864,6 +1083,20 @@ void Canvas::renderPage(QPainter& p, int pageIndex, double pxPerMm, const QPoint
     const TextObject::FieldScope fields(m_editor.document().pageIndex(page.id()) + 1, m_editor.document().pageCount());
     paintPage(p, m_editor.document().masterPage());
     paintPage(p, page);
+    // Buch: was von der anderen Seite der Doppelseite über den Bund reicht, gehört auch auf diese Seite – unabhängig
+    // von der Ansicht, sonst änderte das Ausschalten der Buchansicht das Druckergebnis
+    if (spreadsDocument()) {
+        const int index = m_editor.document().pageIndex(page.id());
+        if (const auto partner = bookPartner(index)) {
+            p.save();
+            p.setClipRect(pageRect, Qt::IntersectClip);
+            self->m_origin = offset + QPointF(partner->second * pxPerMm, 0);
+            const TextObject::FieldScope partnerFields(partner->first + 1, m_editor.document().pageCount());
+            paintPageWithin(p, m_editor.document().page(partner->first), QRectF(QPointF(-partner->second, 0), page.size()));
+            self->m_origin = offset;
+            p.restore();
+        }
+    }
     m_renderArea.reset();
     m_rendering = false;
     m_output = false;
@@ -940,9 +1173,107 @@ void Canvas::paintPage(QPainter& p, const Page& page) const
         auto* layer = node_cast<Layer>(page.child(l));
         if (!layer || !layer->visible() || (m_output && !layer->printable()))
             continue;
+        if (m_skipDesktop && page.master() && layer->name() == Editor::desktopLayerName())
+            continue;
         for (int i = 0; i < layer->childCount(); ++i) {
             auto* o = node_cast<DrawObject>(layer->child(i));
             if (o && !m_hidden.contains(o->id()) && (m_renderFilter.isEmpty() || m_renderFilter.contains(o->id())))
+                paintObject(p, *o);
+        }
+    }
+}
+
+void Canvas::paintDesktop(QPainter& p) const
+{
+    const Layer* desktop = m_editor.desktopLayer();
+    if (m_output || !desktop || !desktop->visible())
+        return;
+    for (int i = 0; i < desktop->childCount(); ++i) {
+        auto* o = node_cast<DrawObject>(desktop->child(i));
+        if (o && !m_hidden.contains(o->id()) && (m_renderFilter.isEmpty() || m_renderFilter.contains(o->id())))
+            paintObject(p, *o);
+    }
+}
+
+const QList<doclang::SourceChange>& Canvas::sourceChanges() const
+{
+    static const QList<doclang::SourceChange> none;
+    const Document& doc = m_editor.document();
+    if (m_output || m_rendering || !doc.isMultilingual() || doc.activeLanguage() == doc.originalLanguage())
+        return none;
+    const Page& page = m_editor.currentPage();
+    const Page* original = page.isVariant() ? doc.findAs<Page>(page.variantOf()) : nullptr;
+    if (!original || page.sourceSnapshot().isEmpty() || page.sourceHash() == doc.contentHash(*original))
+        return none;
+    // Nur neu rechnen, wenn sich Original oder Fassung geändert haben
+    const QString key = doc.contentHash(*original) + QLatin1Char('/') + doc.contentHash(page) + QLatin1Char('/') + QString::number(page.id());
+    if (key != m_changesKey) {
+        m_changesKey = key;
+        m_changes = doclang::sourceChanges(doc, page);
+    }
+    return m_changes;
+}
+
+void Canvas::paintSourceChanges(QPainter& p) const
+{
+    const QList<doclang::SourceChange>& changes = sourceChanges();
+    if (changes.isEmpty())
+        return;
+    p.save();
+    p.setRenderHint(QPainter::Antialiasing);
+    QFont small = font();
+    small.setPointSizeF(std::max(7.0, small.pointSizeF() * 0.85));
+    p.setFont(small);
+    const QFontMetricsF fm(small);
+    for (const doclang::SourceChange& c : changes) {
+        QColor color(0xe0, 0x8a, 0x1e); // wie «veraltet» in der Sprachleiste
+        QString label = tr("geändert");
+        Qt::PenStyle style = Qt::SolidLine;
+        switch (c.kind) {
+        case doclang::SourceChange::Kind::Text:
+            label = tr("Text geändert");
+            break;
+        case doclang::SourceChange::Kind::Changed:
+            break;
+        case doclang::SourceChange::Kind::Added:
+            color = QColor(0x1e, 0x84, 0x49);
+            label = tr("neu im Original");
+            style = Qt::DashLine;
+            break;
+        case doclang::SourceChange::Kind::Removed:
+            color = QColor(0xc0, 0x39, 0x2b);
+            label = tr("im Original gelöscht");
+            style = Qt::DashLine;
+            break;
+        }
+        const QRectF r = viewTransform().mapRect(c.rect).adjusted(-4, -4, 4, 4);
+        QColor wash = color;
+        wash.setAlpha(28);
+        p.setPen(QPen(color, 2, style));
+        p.setBrush(wash);
+        p.drawRoundedRect(r, 3, 3);
+        const QRectF tag(r.left(), r.top() - fm.height() - 4, fm.horizontalAdvance(label) + 10, fm.height() + 4);
+        p.setPen(Qt::NoPen);
+        p.setBrush(color);
+        p.drawRoundedRect(tag, 3, 3);
+        p.setPen(Qt::white);
+        p.drawText(tag, Qt::AlignCenter, label);
+    }
+    p.restore();
+}
+
+void Canvas::paintPageWithin(QPainter& p, const Page& page, const QRectF& within) const
+{
+    // etwas Spielraum für Kontur, Schatten und Unschärfe, die über das Begrenzungsrechteck hinausreichen
+    const QRectF area = within.adjusted(-5, -5, 5, 5);
+    for (int l = 0; l < page.childCount(); ++l) {
+        auto* layer = node_cast<Layer>(page.child(l));
+        if (!layer || !layer->visible() || (m_output && !layer->printable()))
+            continue;
+        for (int i = 0; i < layer->childCount(); ++i) {
+            auto* o = node_cast<DrawObject>(layer->child(i));
+            if (o && !m_hidden.contains(o->id()) && (m_renderFilter.isEmpty() || m_renderFilter.contains(o->id()))
+                && o->boundingRect().intersects(area))
                 paintObject(p, *o);
         }
     }
@@ -1230,7 +1561,22 @@ QByteArray Canvas::fxKey(const DrawObject& o) const
     return key;
 }
 
+// Hält die Statusleisten-Anzeige «Effekt wird berechnet», solange Live-Effekte im Hintergrund rechnen
+class BusyScopeHolder {
+public:
+    BusyScopeHolder() : scope(QCoreApplication::translate("vek::Canvas", "Effekt wird berechnet …"), busy::Kind::Background) {}
+    busy::Scope scope;
+};
+
 Canvas::EffectRaster Canvas::rasterizeWithEffects(const DrawObject& o, double pxPerMm, int count, bool silhouette) const
+{
+    const EffectSource source = effectSource(o, pxPerMm, count, silhouette);
+    if (source.image.isNull())
+        return {};
+    return {fx::applyStack(source.image, source.stack, source.pxPerMm / fx::referencePxPerMm()), source.rect};
+}
+
+Canvas::EffectSource Canvas::effectSource(const DrawObject& o, double pxPerMm, int count, bool silhouette) const
 {
     const QList<BitmapEffect> stack = count < 0 ? o.bitmapEffects() : o.bitmapEffects().mid(0, count);
     // Rand für Kontur (Gehrung) und für Effekte, die über das Objekt hinaus wirken
@@ -1276,7 +1622,35 @@ Canvas::EffectRaster Canvas::rasterizeWithEffects(const DrawObject& o, double px
         else
             paintObjectSharp(ip, o);
     }
-    return {fx::applyStack(image, stack, r / fx::referencePxPerMm()), rect};
+    return {image, rect, r, stack};
+}
+
+void Canvas::rememberEffect(quint64 slot, const QByteArray& key, double pxPerMm, const EffectRaster& raster) const
+{
+    QList<FxCache>& entries = m_fxCache[slot];
+    entries.removeIf([&](const FxCache& e) { return e.key == key && e.pxPerMm == pxPerMm; });
+    entries.prepend(FxCache{key, pxPerMm, raster});
+    // Drei Stände je Objekt reichen für Rückgängig/Wiederholen und einen Zoomschritt; ältere nur, solange sie
+    // zusammen höchstens 48 MB brauchen (ein grosses Objekt nah gezoomt hat bis 96 MB)
+    qsizetype older = 0;
+    for (qsizetype i = 1; i < entries.size(); ++i) {
+        older += entries[i].raster.image.sizeInBytes();
+        if (i >= 3 || older > 48ll * 1024 * 1024) {
+            entries.resize(i);
+            break;
+        }
+    }
+}
+
+bool Canvas::containsImage(const DrawObject& o)
+{
+    if (node_cast<ImageObject>(&o))
+        return true;
+    if (node_cast<GroupObject>(&o) || node_cast<SuperClipObject>(&o))
+        for (int i = 0; i < o.childCount(); ++i)
+            if (const auto* c = node_cast<DrawObject>(o.child(i)); c && containsImage(*c))
+                return true;
+    return false;
 }
 
 Canvas::EffectRaster Canvas::liveEffectRaster(const DrawObject& o, bool silhouette) const
@@ -1295,12 +1669,65 @@ Canvas::EffectRaster Canvas::liveEffectRaster(const DrawObject& o, bool silhouet
         return rasterizeWithEffects(o, r, -1, silhouette);
     const quint64 slot = (quint64(o.id()) << 1) | (silhouette ? 1u : 0u);
     const QByteArray key = fxKey(o);
-    if (const auto it = m_fxCache.constFind(slot); it != m_fxCache.constEnd() && it->key == key && it->pxPerMm == r)
-        return it->raster;
-    const EffectRaster raster = rasterizeWithEffects(o, r, -1, silhouette);
-    if (o.id() != InvalidNodeId)
-        m_fxCache.insert(slot, FxCache{key, r, raster});
-    return raster;
+    const QList<FxCache> entries = m_fxCache.value(slot);
+    for (const FxCache& e : entries)
+        if (e.key == key && e.pxPerMm == r)
+            return e.raster;
+    // Seiten rendern (Export, Vorschaubilder) braucht das fertige Bild sofort
+    if (m_rendering || o.id() == InvalidNodeId) {
+        const EffectRaster raster = rasterizeWithEffects(o, r, -1, silhouette);
+        if (o.id() != InvalidNodeId)
+            rememberEffect(slot, key, r, raster);
+        return raster;
+    }
+    // Bildschirm: im Hintergrund rechnen, das Fenster bleibt bedienbar
+    const EffectSource source = effectSource(o, r, -1, silhouette);
+    if (source.image.isNull())
+        return {};
+    const QByteArray job = QByteArray::number(slot) + '/' + key + '/' + QByteArray::number(r);
+    if (!m_fxPending.contains(job)) {
+        m_fxPending.insert(job);
+        if (!m_fxBusy)
+            m_fxBusy = std::make_shared<BusyScopeHolder>();
+        QPointer<Canvas> self(const_cast<Canvas*>(this));
+        const int epoch = m_fxEpoch;
+        // eine neuere Bestellung für dasselbe Objekt überholt diese (Regler im Andockfenster, schnelles Rückgängig)
+        auto obsolete = std::make_shared<std::atomic<bool>>(false);
+        if (const auto previous = m_fxLatest.value(slot))
+            previous->store(true);
+        m_fxLatest.insert(slot, obsolete);
+        QThreadPool::globalInstance()->start([self, source, slot, key, r, job, epoch, obsolete] {
+            EffectRaster raster;
+            if (!obsolete->load())
+                raster = {fx::applyStack(source.image, source.stack, source.pxPerMm / fx::referencePxPerMm()), source.rect};
+            QMetaObject::invokeMethod(
+                qApp,
+                [self, raster, slot, key, r, job, epoch] {
+                    if (!self || epoch != self->m_fxEpoch)
+                        return;
+                    self->m_fxPending.remove(job);
+                    if (!raster.image.isNull())
+                        self->rememberEffect(slot, key, r, raster);
+                    if (self->m_fxPending.isEmpty())
+                        self->m_fxBusy.reset();
+                    self->update();
+                },
+                Qt::QueuedConnection);
+        });
+    }
+    // Bis das Ergebnis da ist: derselbe Inhalt in anderer Zoomstufe ...
+    for (const FxCache& e : entries)
+        if (e.key == key)
+            return {e.raster.image, e.raster.rect};
+    // ... oder nur verschoben: der letzte Stand am neuen Ort ...
+    if (!entries.isEmpty()) {
+        const FxCache& last = entries.first();
+        if (last.pxPerMm == r && std::abs(last.raster.rect.width() - source.rect.width()) < 1e-6
+            && std::abs(last.raster.rect.height() - source.rect.height()) < 1e-6)
+            return {last.raster.image, source.rect};
+    }
+    // ... sonst das Objekt ohne Effekt
+    return {source.image, source.rect};
 }
 
 void Canvas::paintObjectBody(QPainter& p, const DrawObject& o) const
@@ -1491,6 +1918,38 @@ void Canvas::paintLens(QPainter& p, const DrawObject& o) const
         p.restore();
     }
     strokeOnly(p, o);
+}
+
+QRectF Canvas::shadowBounds(const DrawObject& o)
+{
+    const auto* image = node_cast<ImageObject>(&o);
+    if (!image || image->size().isEmpty())
+        return o.boundingRect();
+    // kleine Fassung genügt: deckende Pixel (Alpha > 10 %) suchen
+    const QImage small = image->displayImage(QSize(256, 256));
+    if (small.isNull() || !small.hasAlphaChannel())
+        return o.boundingRect();
+    const QImage a = small.convertToFormat(QImage::Format_ARGB32);
+    int left = a.width(), top = a.height(), right = -1, bottom = -1;
+    for (int y = 0; y < a.height(); ++y) {
+        const auto* line = reinterpret_cast<const QRgb*>(a.constScanLine(y));
+        for (int x = 0; x < a.width(); ++x)
+            if (qAlpha(line[x]) > 25) {
+                left = std::min(left, x);
+                right = std::max(right, x);
+                top = std::min(top, y);
+                bottom = std::max(bottom, y);
+            }
+    }
+    if (right < 0)
+        return o.boundingRect();
+    const double sx = image->size().width() / a.width(), sy = image->size().height() / a.height();
+    QRectF local(left * sx, top * sy, (right + 1 - left) * sx, (bottom + 1 - top) * sy);
+    // nur, was der Rahmen zeigt
+    local = local.intersected(CurveObject::toPainterPath(image->frame()).boundingRect());
+    if (local.isEmpty())
+        return o.boundingRect();
+    return o.transform().mapRect(local);
 }
 
 QTransform Canvas::shadowTransform(const QRectF& b, const DropShadow& s)
@@ -1742,7 +2201,8 @@ void Canvas::paintShadow(QPainter& p, const DrawObject& o, const DropShadow& s) 
         shape = shape.united(st.createStroke(shape));
     }
     shape.setFillRule(Qt::WindingFill);
-    const QTransform toShadow = shadowTransform(o.boundingRect(), s);
+    const QRectF bounds = shadowBounds(o);
+    const QTransform toShadow = shadowTransform(bounds, s);
     const QPainterPath screen = (toShadow * viewTransform()).map(shape);
     const double sigma = std::max(0.0, s.feather * m_zoom / 2.0);
     const double pad = 3.0 * sigma + 2.0;
@@ -1757,10 +2217,37 @@ void Canvas::paintShadow(QPainter& p, const DrawObject& o, const DropShadow& s) 
         q.setRenderHint(QPainter::Antialiasing);
         q.translate(-target.topLeft());
         QColor c = s.color.toQColor();
-        q.fillPath(screen, c);
+        // Freigestellte Bilder werfen den Schatten ihrer Deckkraft, nicht ihres Rahmens (Video 55)
+        QImage pixels;
+        const auto* image = node_cast<ImageObject>(&o);
+        const QTransform localToScreen = o.transform() * toShadow * viewTransform();
+        if (image && image->size().width() > 0 && image->size().height() > 0) {
+            const QSizeF shown = localToScreen.mapRect(QRectF(QPointF(0, 0), image->size())).size();
+            pixels = image->displayImage(QSize(std::max(1, int(std::ceil(shown.width()))), std::max(1, int(std::ceil(shown.height())))));
+        }
+        if (!pixels.isNull() && pixels.hasAlphaChannel()) {
+            q.save();
+            q.setClipPath(screen, Qt::IntersectClip); // zugeschnittener Rahmen samt Kontur
+            q.setTransform(localToScreen, true);
+            q.setRenderHint(QPainter::SmoothPixmapTransform);
+            q.drawImage(QRectF(QPointF(0, 0), image->size()), pixels);
+            q.restore();
+            if (o.style().stroke && o.style().strokeWidth > 0) {
+                // die Kontur liegt auf dem Rahmen und wirft ihren Schatten mit
+                QPainterPathStroker st;
+                st.setWidth(o.style().strokeWidth);
+                st.setJoinStyle(Qt::MiterJoin);
+                q.fillPath((toShadow * viewTransform()).map(st.createStroke(o.path())), Qt::black);
+            }
+            q.setCompositionMode(QPainter::CompositionMode_SourceIn);
+            q.fillRect(QRectF(target), c);
+            q.setCompositionMode(QPainter::CompositionMode_SourceOver);
+        } else {
+            q.fillPath(screen, c);
+        }
         if (s.perspective && s.fade > 0) {
             // Ausblenden: zum fernen Ende hin durchsichtig (Ziel-Ausschnitt)
-            const QRectF b = o.boundingRect();
+            const QRectF b = bounds;
             const QPointF nearPt = (toShadow * viewTransform()).map(QPointF(b.center().x(), s.fromTop ? b.top() : b.bottom()));
             const QPointF farPt = (toShadow * viewTransform()).map(QPointF(b.center().x(), s.fromTop ? b.bottom() : b.top()));
             QLinearGradient g(nearPt, farPt);
@@ -2029,9 +2516,20 @@ void Canvas::paintBackdrop(QPainter& q, const DrawObject& stop, Backdrop backdro
                 children({frame});
                 return;
             }
-            paintObject(q, *frame);
+            if (!clip->frameHidden())
+                paintObject(q, *frame);
             q.save();
-            q.setClipPath(viewTransform().map(frame->path()), Qt::IntersectClip);
+            if (!containsImage(*frame)) {
+                if (clip->cutOut()) {
+                    QPainterPath outside;
+                    outside.addRect(paintArea().adjusted(-10, -10, 10, 10));
+                    outside.addPath(viewTransform().map(frame->path()).simplified());
+                    outside.setFillRule(Qt::OddEvenFill);
+                    q.setClipPath(outside, Qt::IntersectClip);
+                } else {
+                    q.setClipPath(viewTransform().map(frame->path()), Qt::IntersectClip);
+                }
+            }
             children(clip->contents());
             q.restore();
             return;
@@ -2231,44 +2729,151 @@ void Canvas::paintObjectSharp(QPainter& p, const DrawObject& o) const
         return;
     }
     if (auto* clip = node_cast<SuperClipObject>(&o)) {
-        // Rahmen, Inhalte nur in seiner Form, Kontur des Rahmens obenauf
+        // Rahmen, Inhalte nur in seiner Form (bzw. ausserhalb), Kontur des Rahmens obenauf
         const DrawObject* frame = clip->frame();
         if (!frame)
             return;
-        paintObject(p, *frame);
-        if (showsBitmapEffects(*frame)) {
-            // Rahmen mit Bitmap-Effekten (gerissener Rand, Unschärfe …): Inhalte an der gerasterten
-            // Form samt Effekten beschneiden statt am Pfad
-            const EffectRaster mask = liveEffectRaster(*frame, true);
-            QRectF area = viewTransform().mapRect(mask.rect);
-            if (m_warp == 0)
+        const bool showFrame = !clip->frameHidden();
+        QElapsedTimer benchClock;
+        benchClock.start();
+        static const bool bench = qEnvironmentVariableIsSet("VEK_BENCH_CLIP");
+        auto lapClip = [&](const char* what) {
+            if (bench)
+                qInfo("SuperClip %s: %lld ms", what, benchClock.restart());
+        };
+        if (showFrame)
+            paintObject(p, *frame);
+        lapClip("Rahmen");
+        const bool effects = showsBitmapEffects(*frame);
+        // Text oder sehr verwinkelte Rahmen (Video 59: 6000 Zeichen als Maske) als gerasterte Maske statt als
+        // Beschneidungspfad: der Zuschnitt mit Tausenden Teilformen dauerte bei jedem Neuzeichnen Sekunden
+        // (nur am Bildschirm: PDF und Druck behalten den scharfen Vektor-Zuschnitt)
+        const bool complexFrame = !m_output && !m_rendering && m_warp == 0
+                                  && (node_cast<TextObject>(frame) || frame->path().elementCount() > 4000);
+        const bool pixels = !effects && (containsImage(*frame) || complexFrame);
+        if (effects || pixels) {
+            // Rahmen mit Bitmap-Effekten (gerissener Rand, Unschärfe …) oder ein Bild (freigestelltes Foto): Inhalte
+            // an der gerasterten Form beschneiden statt am Pfad, bei Bildern an ihrer Deckkraft
+            EffectRaster mask;
+            if (effects)
+                mask = liveEffectRaster(*frame, true);
+            QRectF contentArea;
+            for (const DrawObject* c : clip->contents())
+                contentArea = contentArea.united(viewTransform().mapRect(c->boundingRect()));
+            const double pad = std::max(contentArea.width(), contentArea.height()) * 0.2 + 10.0 * m_zoom;
+            contentArea.adjust(-pad, -pad, pad, pad); // Kontur, Schatten und Unschärfe der Inhalte
+            const QRectF frameArea = viewTransform().mapRect(effects ? mask.rect : frame->boundingRect()).adjusted(-1, -1, 1, 1);
+            QRectF area = clip->cutOut() ? contentArea : frameArea;
+            QRectF full = contentArea.united(frameArea); // gerasterte Inhalte für beide Fälle (innen/aussen)
+            if (m_warp == 0) {
                 area = area.intersected(paintArea());
-            if (area.isEmpty() || mask.image.isNull())
+                full = full.intersected(paintArea());
+            }
+            if (area.isEmpty() || (effects && mask.image.isNull()))
                 return;
             const QRect target = area.toAlignedRect();
             const qreal dpr = p.device() ? p.device()->devicePixelRatioF() : 1.0;
-            QImage layer((QSizeF(target.size()) * dpr).toSize().expandedTo(QSize(1, 1)), QImage::Format_ARGB32_Premultiplied);
+            const QSize pixelsSize = (QSizeF(target.size()) * dpr).toSize().expandedTo(QSize(1, 1));
+            // gemeinsame Fläche für innen/aussen: Maske und Inhalte bleiben beim Umschalten gültig
+            const QRect fullRect = full.toAlignedRect().united(target);
+            const QSize fullSize = (QSizeF(fullRect.size()) * dpr).toSize().expandedTo(QSize(1, 1));
+            const bool screenSil = !m_output && !m_rendering && m_warp == 0;
+            QImage silhouette;
+            if (pixels) {
+                // Form des Rahmens samt Deckkraft der Bilder, ohne seine Effekte; am Bildschirm gemerkt
+                const QByteArray frameKey = screenSil ? fxKey(*frame) : QByteArray();
+                if (screenSil) {
+                    const auto it = m_clipMaskCache.constFind(clip->id());
+                    if (it != m_clipMaskCache.constEnd() && it->key == frameKey && it->view == viewTransform() && it->target == fullRect
+                        && qFuzzyCompare(it->dpr, dpr))
+                        silhouette = it->image;
+                }
+                if (silhouette.isNull()) {
+                    silhouette = QImage(fullSize, QImage::Format_ARGB32_Premultiplied);
+                    silhouette.setDevicePixelRatio(dpr);
+                    silhouette.fill(Qt::transparent);
+                    {
+                        QPainter sp(&silhouette);
+                        sp.setRenderHints(p.renderHints());
+                        sp.translate(-fullRect.topLeft());
+                        paintObjectSharp(sp, *frame);
+                    }
+                    if (screenSil) {
+                        if (m_clipMaskCache.size() > 8)
+                            m_clipMaskCache.clear();
+                        m_clipMaskCache.insert(clip->id(), BlendCache{frameKey, silhouette, fullRect, viewTransform(), dpr});
+                    }
+                }
+                lapClip("Maske");
+            }
+            // Inhalte gerastert: am Bildschirm gemerkt, solange Inhalte (Inhaltsschlüssel), Ansicht und Fläche gleich bleiben
+            const bool screen = !m_output && !m_rendering && m_warp == 0;
+            QByteArray contentKey;
+            if (screen)
+                for (const DrawObject* c : clip->contents())
+                    contentKey += fxKey(*c);
+            QImage contents;
+            if (screen) {
+                const auto it = m_clipContentCache.constFind(clip->id());
+                if (it != m_clipContentCache.constEnd() && it->key == contentKey && it->view == viewTransform() && it->target == fullRect
+                    && qFuzzyCompare(it->dpr, dpr))
+                    contents = it->image;
+            }
+            if (contents.isNull()) {
+                contents = QImage((QSizeF(fullRect.size()) * dpr).toSize().expandedTo(QSize(1, 1)), QImage::Format_ARGB32_Premultiplied);
+                contents.setDevicePixelRatio(dpr);
+                contents.fill(Qt::transparent);
+                {
+                    QPainter cp(&contents);
+                    cp.setRenderHints(p.renderHints());
+                    cp.translate(-fullRect.topLeft());
+                    for (const DrawObject* c : clip->contents())
+                        paintObject(cp, *c);
+                }
+                lapClip("Inhalte gerastert");
+                if (screen) {
+                    if (m_clipContentCache.size() > 8)
+                        m_clipContentCache.clear();
+                    m_clipContentCache.insert(clip->id(), BlendCache{contentKey, contents, fullRect, viewTransform(), dpr});
+                }
+            }
+            QImage layer(pixelsSize, QImage::Format_ARGB32_Premultiplied);
             layer.setDevicePixelRatio(dpr);
             layer.fill(Qt::transparent);
             {
                 QPainter lp(&layer);
                 lp.setRenderHints(p.renderHints());
                 lp.translate(-target.topLeft());
-                for (const DrawObject* c : clip->contents())
-                    paintObject(lp, *c);
-                lp.setCompositionMode(QPainter::CompositionMode_DestinationIn);
+                lp.setCompositionMode(QPainter::CompositionMode_Source);
+                lp.drawImage(QPointF(fullRect.topLeft()), contents);
+                lp.setCompositionMode(QPainter::CompositionMode_SourceOver);
+                lp.setCompositionMode(clip->cutOut() ? QPainter::CompositionMode_DestinationOut : QPainter::CompositionMode_DestinationIn);
                 lp.setRenderHint(QPainter::SmoothPixmapTransform);
-                lp.drawImage(viewTransform().mapRect(mask.rect), mask.image);
+                if (effects)
+                    lp.drawImage(viewTransform().mapRect(mask.rect), mask.image);
+                else
+                    lp.drawImage(QPointF(fullRect.topLeft()), silhouette);
             }
             p.drawImage(target.topLeft(), layer);
+            lapClip(screen ? "maskiert (Bildschirm)" : "maskiert");
             return;
         }
         p.save();
-        p.setClipPath(viewTransform().map(frame->path()), Qt::IntersectClip);
+        if (clip->cutOut()) {
+            // ausstanzen: alles ausser der Rahmenform (Rechteck mit der Form als Loch)
+            QPainterPath outside;
+            outside.addRect(paintArea().adjusted(-10, -10, 10, 10).united(viewTransform().mapRect(clip->boundingRect()).adjusted(-10, -10, 10, 10)));
+            outside.addPath(viewTransform().map(frame->path()).simplified());
+            outside.setFillRule(Qt::OddEvenFill);
+            p.setClipPath(outside, Qt::IntersectClip);
+        } else {
+            p.setClipPath(viewTransform().map(frame->path()), Qt::IntersectClip);
+        }
         for (const DrawObject* c : clip->contents())
             paintObject(p, *c);
         p.restore();
-        strokeOnly(p, *frame);
+        if (showFrame)
+            strokeOnly(p, *frame);
         return;
     }
     if (auto* group = node_cast<GroupObject>(&o)) {
@@ -2302,9 +2907,12 @@ void Canvas::paintObjectSharp(QPainter& p, const DrawObject& o) const
         const QSize full = image->pixelSize();
         const int device = p.device() ? p.device()->devType() : 0;
         if (full.isValid() && (device == QInternal::Widget || device == QInternal::Pixmap || device == QInternal::Image)) {
+            // Alles in Gerätepixeln (ROKA 06.12., 4K): deviceTransform() enthält die Pixeldichte schon, ein QWidget meldet seine
+            // Grösse aber in logischen Pixeln. Vorher galt bei Pixeldichte 2 nur das linke obere Viertel als sichtbar
+            // (Kacheln rechts und unten fehlten) und die Pixeldichte zählte bei der Stufenwahl doppelt.
             const QTransform toDevice = QTransform::fromScale(image->size().width() / full.width(), image->size().height() / full.height())
-                                        * toScreen * p.combinedTransform();
-            const QSizeF shown = toDevice.mapRect(QRectF(QPointF(0, 0), QSizeF(full))).size() * p.device()->devicePixelRatio();
+                                        * toScreen * p.deviceTransform();
+            const QSizeF shown = toDevice.mapRect(QRectF(QPointF(0, 0), QSizeF(full))).size();
             const QSize needed(int(std::ceil(shown.width())), int(std::ceil(shown.height())));
             const int level = imagepool::levelFor(image->key(), needed);
             const QSize levelSize = imagepool::levelSize(image->key(), level);
@@ -2312,11 +2920,12 @@ void Canvas::paintObjectSharp(QPainter& p, const DrawObject& o) const
                 tiledSize = levelSize;
                 const QTransform levelToDevice = QTransform::fromScale(image->size().width() / levelSize.width(),
                                                                        image->size().height() / levelSize.height())
-                                                 * toScreen * p.combinedTransform();
+                                                 * toScreen * p.deviceTransform();
                 bool invertible = false;
                 const QTransform deviceToLevel = levelToDevice.inverted(&invertible);
                 if (invertible) {
-                    const QRectF visible(0, 0, p.device()->width(), p.device()->height());
+                    const qreal widgetScale = device == QInternal::Widget ? p.device()->devicePixelRatioF() : 1.0;
+                    const QRectF visible(0, 0, p.device()->width() * widgetScale, p.device()->height() * widgetScale);
                     const QRect area = deviceToLevel.mapRect(visible).toAlignedRect().intersected(QRect(QPoint(0, 0), levelSize));
                     const int T = imagepool::kTileSide;
                     for (int row = area.top() / T; !area.isEmpty() && row <= area.bottom() / T; ++row)
@@ -2417,7 +3026,12 @@ void Canvas::paintObjectSharp(QPainter& p, const DrawObject& o) const
             brush = QBrush(s.fill.representativeColor().value_or(Color(128, 128, 128)).toQColor());
         // Offene Kurven werden nur gefüllt, wenn das Dokument es will (Optionen > Dokument > Allgemein)
         const auto* curve = node_cast<CurveObject>(&o);
-        if (curve && !curve->media().isActive() && !Options::instance().flag(QStringLiteral("doc/general/fillOpenCurves"))) {
+        const bool effects = std::any_of(o.pathEffects().cbegin(), o.pathEffects().cend(), [](const PathEffect& e) { return e.enabled; });
+        if (curve && effects && !curve->media().isActive() && !Options::instance().flag(QStringLiteral("doc/general/fillOpenCurves"))) {
+            // Pfadeffekte (z.B. Muster entlang einer offenen Linie) erzeugen eigene, geschlossene Formen: diese füllen
+            // (Video 63: die Girlande blieb unsichtbar)
+            p.fillPath(closedSubpaths(screenPath), brush);
+        } else if (curve && !curve->media().isActive() && !Options::instance().flag(QStringLiteral("doc/general/fillOpenCurves"))) {
             QList<SubPath> closed;
             for (const SubPath& sp : curve->subPaths())
                 if (sp.closed)
@@ -2546,11 +3160,20 @@ void Canvas::mousePressEvent(QMouseEvent* e)
             activateWindow();
         setFocus(Qt::MouseFocusReason);
     }
+    if (m_flip)
+        return;
     if (e->button() == Qt::MiddleButton) {
         m_panning = true;
         m_panStart = e->position();
         setCursor(Qt::ClosedHandCursor);
         return;
+    }
+    // Buch: Eselsohr umblättern
+    if (e->button() == Qt::LeftButton) {
+        if (const int curl = curlAt(e->position()); curl >= 0) {
+            flipPage(curl == 1 ? 1 : -1);
+            return;
+        }
     }
     // Mehrseitenansicht: Griffe der markierten Seite, Seitennamen, Klick auf eine andere Seite
     if (multiPageView() && (e->button() == Qt::LeftButton || e->button() == Qt::RightButton)) {
@@ -2579,6 +3202,21 @@ void Canvas::mousePressEvent(QMouseEvent* e)
         if (target >= 0 && target != m_editor.currentPageIndex() && !keepsCurrentPage(pos))
             m_editor.setCurrentPageIndex(target);
     }
+    // Sprachen nebeneinander: Klick auf die Vergleichsseite wechselt in diese Sprache
+    if (e->button() == Qt::LeftButton) {
+        if (const std::optional<QPointF> offset = compareOffset()) {
+            const QSizeF size = m_editor.currentPage().size();
+            const auto [partner, partnerOffset] = facingPartner();
+            QList<std::pair<int, QRectF>> targets{{m_editor.currentPageIndex(), QRectF(*offset, size)}};
+            if (partner >= 0)
+                targets.append({partner, QRectF(*offset + QPointF(partnerOffset, 0), size)});
+            for (const auto& [index, rect] : targets)
+                if (viewTransform().mapRect(rect).contains(e->position())) {
+                    emit compareLanguageClicked(m_compareLanguage, index);
+                    return;
+                }
+        }
+    }
     // Doppelseiten: Klick auf die Partnerseite macht sie zur aktuellen, ohne dass sich die Ansicht verschiebt
     if (e->button() == Qt::LeftButton) {
         const auto [partner, offset] = facingPartner();
@@ -2586,9 +3224,14 @@ void Canvas::mousePressEvent(QMouseEvent* e)
             const QRectF partnerRect = viewTransform().mapRect(QRectF(QPointF(offset, 0), m_editor.currentPage().size()));
             if (partnerRect.contains(e->position())) {
                 m_origin.rx() += offset * m_zoom;
+                m_editor.shiftDesktop(-offset); // Ablage bleibt neben der Doppelseite liegen
+                m_lastBookPage = partner;
                 m_editor.setCurrentPageIndex(partner);
                 update();
                 emit viewChanged();
+                // Buch: die ganze Doppelseite ist bearbeitbar, der Klick wirkt gleich auf der anderen Seite
+                if (bookView())
+                    tool()->mousePress(e, toDoc(e->position()));
                 return;
             }
         }
@@ -2612,6 +3255,8 @@ void Canvas::mouseMoveEvent(QMouseEvent* e)
         return;
     }
     emit cursorMoved(toDoc(e->position()));
+    if (bookView() && !(e->buttons() & Qt::LeftButton))
+        setCurlHover(curlAt(e->position()));
     tool()->mouseMove(e, toDoc(e->position()));
 }
 
@@ -2646,7 +3291,10 @@ void Canvas::mouseReleaseEvent(QMouseEvent* e)
     // Arbeitsfläche: ganz neben die Seite geschoben = für alle Seiten sichtbar (ein Rückgängig-Schritt mit dem Verschieben)
     if (desktop && m_editor.document().undoMark() != mark) {
         const QString label = m_editor.document().undoText();
-        if (m_editor.relocateSelectionForDesktop(label))
+        QRectF keep(QPointF(0, 0), m_editor.currentPage().size());
+        if (const auto [partner, partnerOffset] = facingPartner(); partner >= 0)
+            keep = keep.united(keep.translated(partnerOffset, 0));
+        if (m_editor.relocateSelectionForDesktop(label, keep))
             m_editor.document().mergeUndo(mark, label);
     }
 }
@@ -2654,6 +3302,7 @@ void Canvas::mouseReleaseEvent(QMouseEvent* e)
 void Canvas::leaveEvent(QEvent*)
 {
     emit cursorMoved(QPointF(qQNaN(), qQNaN()));
+    setCurlHover(-1);
 }
 
 void Canvas::paintTable(QPainter& p, const TableObject& table, const QTransform& toScreen, double zoom)
@@ -2832,10 +3481,43 @@ void Canvas::dropEvent(QDropEvent* e)
 bool Canvas::event(QEvent* e)
 {
     // Beim Tippen gehören auch Tasten mit Menükürzel (Entf, Strg+A, Strg+C …) dem Werkzeug
+    if (e->type() == QEvent::ShortcutOverride && tool()->capturesKeyboard() && tool()->releasesShortcut(static_cast<QKeyEvent*>(e)))
+        return QWidget::event(e);
     if (e->type() == QEvent::ShortcutOverride
         && (tool()->capturesKeyboard() || tool()->claimsKey(static_cast<QKeyEvent*>(e)))) {
         e->accept();
         return true;
+    }
+    // Buch: Hinweis am Eselsohr
+    if (e->type() == QEvent::ToolTip) {
+        auto* help = static_cast<QHelpEvent*>(e);
+        // Übersetzte Seite: was im Original geändert wurde, Wort für Wort
+        for (const doclang::SourceChange& c : sourceChanges()) {
+            if (!viewTransform().mapRect(c.rect).adjusted(-6, -6, 6, 6).contains(help->pos()))
+                continue;
+            QString html;
+            switch (c.kind) {
+            case doclang::SourceChange::Kind::Text:
+                html = tr("<b>Text im Original geändert</b>") + QStringLiteral("<br>") + doclang::wordDiffHtml(c.before, c.after);
+                break;
+            case doclang::SourceChange::Kind::Changed:
+                html = tr("<b>Im Original geändert</b><br>Lage, Grösse, Format oder Bild");
+                break;
+            case doclang::SourceChange::Kind::Added:
+                html = tr("<b>Neu im Original</b>") + (c.after.isEmpty() ? QString() : QStringLiteral("<br>") + doclang::wordDiffHtml({}, c.after));
+                break;
+            case doclang::SourceChange::Kind::Removed:
+                html = tr("<b>Im Original gelöscht</b>") + (c.before.isEmpty() ? QString() : QStringLiteral("<br>") + doclang::wordDiffHtml(c.before, {}));
+                break;
+            }
+            html += QStringLiteral("<br><i>%1</i>").arg(tr("«Geändertes übersetzen» übernimmt nur diese Stellen; Ihre übrigen Korrekturen bleiben."));
+            QToolTip::showText(help->globalPos(), QStringLiteral("<div style=\"max-width:420px\">%1</div>").arg(html), this);
+            return true;
+        }
+        if (const int curl = curlAt(help->pos()); curl >= 0) {
+            QToolTip::showText(help->globalPos(), curl == 1 ? tr("Umblättern (Bild ab)") : tr("Zurückblättern (Bild auf)"), this);
+            return true;
+        }
     }
     // Tab wechselt sonst den Fokus, statt im Text einen Tabulator zu setzen
     if (e->type() == QEvent::KeyPress && tool()->capturesKeyboard()) {
@@ -3028,6 +3710,478 @@ QVariant documentOption(const Editor& editor, const QString& key)
 
 } // namespace
 
+// --- Buchansicht (ROKA 30.11.) -------------------------------------------------------------------
+//
+// Das Dokument liegt wie ein Büchlein auf dem Tisch: zuerst nur die Titelseite (rechts), dann Doppelseiten 2|3, 4|5 …,
+// die Rückseite allein links. Ein Eselsohr unten rechts blättert vor, unten links zurück; das Blatt dreht sich dabei
+// um den Rücken. Beide Seiten einer Doppelseite sind bearbeitbar; Objekte über den Bund erscheinen auf beiden Seiten.
+
+namespace {
+
+const QColor kTableTop(0xdc, 0xd7, 0xcf);
+const QColor kTableBottom(0xcc, 0xc5, 0xb9);
+const QColor kPaper(0xfd, 0xfc, 0xf9);
+
+QBrush tableBrush(const QRectF& area)
+{
+    QLinearGradient g(area.topLeft(), area.bottomLeft());
+    g.setColorAt(0, kTableTop);
+    g.setColorAt(1, kTableBottom);
+    return g;
+}
+
+double easeInOut(double t)
+{
+    return t < 0.5 ? 4 * t * t * t : 1 - std::pow(-2 * t + 2, 3) / 2;
+}
+
+} // namespace
+
+namespace {
+
+// Nur die geschlossenen Teilpfade (Ende = Anfang) eines Pfads
+QPainterPath closedSubpaths(const QPainterPath& path)
+{
+    QPainterPath out;
+    out.setFillRule(path.fillRule());
+    int start = -1;
+    auto flush = [&](int begin, int end) { // Elemente [begin, end)
+        if (begin < 0 || end - begin < 3)
+            return;
+        const QPointF first(path.elementAt(begin).x, path.elementAt(begin).y);
+        const QPointF last(path.elementAt(end - 1).x, path.elementAt(end - 1).y);
+        if (QLineF(first, last).length() > 1e-6)
+            return;
+        QPainterPath sub;
+        sub.moveTo(first);
+        for (int i = begin + 1; i < end; ++i) {
+            const QPainterPath::Element e = path.elementAt(i);
+            if (e.type == QPainterPath::CurveToElement && i + 2 < end) {
+                const QPainterPath::Element c2 = path.elementAt(i + 1), to = path.elementAt(i + 2);
+                sub.cubicTo(QPointF(e.x, e.y), QPointF(c2.x, c2.y), QPointF(to.x, to.y));
+                i += 2;
+            } else {
+                sub.lineTo(QPointF(e.x, e.y));
+            }
+        }
+        sub.closeSubpath();
+        out.addPath(sub);
+    };
+    for (int i = 0; i < path.elementCount(); ++i) {
+        if (path.elementAt(i).type == QPainterPath::MoveToElement) {
+            flush(start, i);
+            start = i;
+        }
+    }
+    flush(start, path.elementCount());
+    return out;
+}
+
+} // namespace
+
+bool Canvas::bookView() const
+{
+    return documentOption(m_editor, QStringLiteral("doc/layout/book")).toBool();
+}
+
+bool Canvas::spreadsDocument() const
+{
+    return bookView() || documentOption(m_editor, QStringLiteral("doc/layout/spreads")).toBool();
+}
+
+void Canvas::setBookView(bool on)
+{
+    if (on != bookView()) {
+        // Gehört zum Dokument (wird mitgespeichert), ist aber eine Ansicht: kein Rückgängig-Schritt
+        const QString key = QStringLiteral("doc/layout/book");
+        QJsonObject options = m_editor.document().masterPage().options();
+        if (on) {
+            options.insert(key, true);
+            options.insert(QStringLiteral("doc/layout/spreads"), true); // bleibt, auch wenn die Ansicht wechselt
+            options.remove(QStringLiteral("doc/layout/multiPage")); // schliessen sich aus
+        } else {
+            options.remove(key);
+        }
+        Transaction tx(m_editor.document(), tr("Buchansicht"));
+        tx.modify<Page>(m_editor.document().masterPage().id(), [&options](Page& p) { p.setOptions(options); });
+        tx.commitWithoutUndo();
+    }
+    m_curlHover[0] = m_curlHover[1] = 0.0;
+    syncLayoutOrigin();
+    setPageSelected(false);
+    fitPage();
+}
+
+std::pair<int, int> Canvas::spreadOf(int index) const
+{
+    const int count = m_editor.document().pageCount();
+    if (index < 0 || index >= count)
+        return {-1, -1};
+    if (index == 0)
+        return {-1, 0}; // Titelseite allein rechts
+    const int left = index % 2 == 1 ? index : index - 1;
+    return {left, left + 1 < count ? left + 1 : -1};
+}
+
+std::optional<std::pair<int, double>> Canvas::bookPartner(int index) const
+{
+    const auto [left, right] = spreadOf(index);
+    const double width = m_editor.document().page(std::max(0, index)).size().width();
+    if (index == left && right >= 0)
+        return std::pair{right, width};
+    if (index == right && left >= 0)
+        return std::pair{left, -width};
+    return std::nullopt;
+}
+
+void Canvas::flipPage(int direction, bool animate)
+{
+    if (m_flip || !bookView() || direction == 0)
+        return;
+    const int count = m_editor.document().pageCount();
+    const auto [left, right] = spreadOf(m_editor.currentPageIndex());
+    // Erste Seite der nächsten bzw. vorigen Doppelseite
+    int target = direction > 0 ? (right >= 0 ? right + 1 : count) : (left >= 0 ? left - 1 : -1);
+    if (target < 0 || target >= count)
+        return;
+    const auto [toLeft, toRight] = spreadOf(target);
+    const QSizeF size = m_editor.currentPage().size();
+    const double w = size.width() * m_zoom;
+    // Der Rücken bleibt am Bildschirm stehen
+    const bool currentIsLeft = m_editor.currentPageIndex() == left;
+    const double spine = m_origin.x() + (currentIsLeft ? w : 0.0);
+    const int targetCurrent = toRight >= 0 ? toRight : toLeft;
+    auto finish = [this, spine, w, toRight, targetCurrent] {
+        m_flip.reset();
+        m_origin.setX(toRight >= 0 ? spine : spine - w);
+        m_lastBookPage = targetCurrent;
+        m_editor.setCurrentPageIndex(targetCurrent);
+        update();
+        emit viewChanged();
+    };
+    if (!animate || !isVisible()) {
+        finish();
+        return;
+    }
+    // Bilder der Seiten in Bildschirmauflösung: was gerade aufliegt und was danach aufliegt
+    const double dpr = devicePixelRatioF();
+    auto snapshot = [&](int index) {
+        if (index < 0)
+            return QImage();
+        QImage image((size * m_zoom * dpr).toSize().expandedTo(QSize(1, 1)), QImage::Format_ARGB32_Premultiplied);
+        image.fill(kPaper);
+        QPainter q(&image);
+        renderPage(q, index, m_zoom * dpr, QPointF(0, 0), true);
+        q.end();
+        image.setDevicePixelRatio(dpr);
+        return image;
+    };
+    Flip flip;
+    flip.direction = direction;
+    flip.spine = spine;
+    flip.top = m_origin.y();
+    flip.size = size * m_zoom;
+    flip.fromLeft = snapshot(left);
+    flip.fromRight = snapshot(right);
+    flip.toLeft = snapshot(toLeft);
+    flip.toRight = snapshot(toRight);
+    m_flip = std::move(flip);
+    if (!m_flipAnimation) {
+        m_flipAnimation = new QVariantAnimation(this);
+        m_flipAnimation->setDuration(520);
+        m_flipAnimation->setStartValue(0.0);
+        m_flipAnimation->setEndValue(1.0);
+    }
+    m_flipAnimation->disconnect(this);
+    connect(m_flipAnimation, &QVariantAnimation::valueChanged, this, [this](const QVariant& v) {
+        if (m_flip) {
+            m_flip->t = v.toDouble();
+            update();
+        }
+    });
+    connect(m_flipAnimation, &QVariantAnimation::finished, this, finish);
+    m_curlHover[0] = m_curlHover[1] = 0.0;
+    m_flipAnimation->start();
+}
+
+void Canvas::paintBookTable(QPainter& p) const
+{
+    p.fillRect(rect(), tableBrush(rect()));
+}
+
+void Canvas::paintBookShadow(QPainter& p, const QRectF& spread) const
+{
+    // Weicher Schatten unter dem Buch (Licht von links oben)
+    p.save();
+    p.setPen(Qt::NoPen);
+    for (int i = 10; i >= 1; --i) {
+        const double grow = i * 1.6;
+        p.setBrush(QColor(60, 48, 35, 7));
+        p.drawRoundedRect(spread.adjusted(-grow, -grow, grow, grow).translated(4 + i * 0.5, 7 + i * 0.7), grow, grow);
+    }
+    p.restore();
+}
+
+void Canvas::paintBookDecor(QPainter& p, const QRectF& pageRect, bool curls)
+{
+    const int count = m_editor.document().pageCount();
+    const int current = m_editor.currentPageIndex();
+    const auto [left, right] = spreadOf(current);
+    const double w = pageRect.width();
+    const QRectF leftRect = current == left ? pageRect : pageRect.translated(-w, 0);
+    const QRectF rightRect = current == right ? pageRect : pageRect.translated(w, 0);
+    p.save();
+    p.setRenderHint(QPainter::Antialiasing);
+    // Buchblock: Kanten der Blätter links (schon gelesen) und rechts (noch vor einem)
+    auto edges = [&](const QRectF& r, bool outerLeft, int pages) {
+        const int lines = std::clamp((pages + 1) / 2, 0, 7);
+        for (int i = 1; i <= lines; ++i) {
+            const double x = outerLeft ? r.left() - i * 1.7 : r.right() + i * 1.7;
+            p.setPen(QPen(i % 2 ? QColor(0xe9, 0xe5, 0xdc) : QColor(0xf7, 0xf5, 0xf0), 1.7));
+            p.drawLine(QPointF(x, r.top() + i * 0.9), QPointF(x, r.bottom() + i * 0.9));
+        }
+    };
+    if (left >= 0)
+        edges(leftRect, true, left);
+    if (right >= 0)
+        edges(rightRect, false, count - 1 - right);
+    else if (left >= 0)
+        edges(leftRect, true, 0);
+    // Bund: Schatten zur Mitte hin (nur am Bildschirm)
+    const double gutter = std::clamp(w * 0.07, 10.0, 70.0);
+    if (left >= 0 && right >= 0) {
+        QLinearGradient l(QPointF(leftRect.right() - gutter, 0), QPointF(leftRect.right(), 0));
+        l.setColorAt(0, QColor(0, 0, 0, 0));
+        l.setColorAt(0.75, QColor(0, 0, 0, 14));
+        l.setColorAt(1, QColor(0, 0, 0, 46));
+        p.fillRect(QRectF(leftRect.right() - gutter, leftRect.top(), gutter, leftRect.height()), l);
+        QLinearGradient r(QPointF(rightRect.left(), 0), QPointF(rightRect.left() + gutter * 0.6, 0));
+        r.setColorAt(0, QColor(0, 0, 0, 34));
+        r.setColorAt(0.35, QColor(0, 0, 0, 10));
+        r.setColorAt(1, QColor(0, 0, 0, 0));
+        p.fillRect(QRectF(rightRect.left(), rightRect.top(), gutter * 0.6, rightRect.height()), r);
+    } else if (right >= 0) {
+        // Titelseite: Falz des Umschlags links
+        QLinearGradient c(QPointF(rightRect.left(), 0), QPointF(rightRect.left() + gutter * 0.45, 0));
+        c.setColorAt(0, QColor(0, 0, 0, 40));
+        c.setColorAt(0.25, QColor(255, 255, 255, 30));
+        c.setColorAt(1, QColor(0, 0, 0, 0));
+        p.fillRect(QRectF(rightRect.left(), rightRect.top(), gutter * 0.45, rightRect.height()), c);
+    }
+    p.restore();
+    // Eselsohren: rechts vor, links zurück
+    const bool forward = curls && right >= 0 && right + 1 < count;
+    const bool back = curls && left >= 0;
+    if (forward)
+        paintCurl(p, rightRect, false, m_curlHover[1]);
+    if (back)
+        paintCurl(p, leftRect, true, m_curlHover[0]);
+}
+
+double Canvas::curlSize(double hover) const
+{
+    const QSizeF size = m_editor.currentPage().size() * m_zoom;
+    const double base = std::clamp(std::min(size.width(), size.height()) * 0.055, 18.0, 40.0);
+    return base * (1.0 + 0.85 * hover);
+}
+
+void Canvas::paintCurl(QPainter& p, const QRectF& page, bool leftSide, double hover)
+{
+    // Eselsohr wie bei einem echten Büchlein: die Ecke ist umgeschlagen. Darunter kommt das Papier der nächsten Seite
+    // zum Vorschein (im Schatten der Klappe), die Klappe zeigt die Rückseite des Blatts: hell an der Falz, zur
+    // gerundeten Spitze hin wärmer, mit Lichtkante an der Falz und weichem Schatten auf der Seite.
+    const double s = curlSize(hover);
+    const double sx = leftSide ? 1.0 : -1.0; // Richtung ins Blatt hinein
+    const QPointF c = leftSide ? page.bottomLeft() : page.bottomRight();
+    const QPointF a(c.x() + sx * s, c.y()); // Falz unten
+    const QPointF b(c.x(), c.y() - s);      // Falz an der Aussenkante
+    const QPointF tip(c.x() + sx * s, c.y() - s);
+    const double round = s * 0.18;
+    // Klappe: Dreieck a, Spitze, b mit gerundeter Spitze
+    QPainterPath flap;
+    flap.moveTo(a);
+    flap.lineTo(tip + QPointF(0, round));
+    flap.quadTo(tip, tip + QPointF(-sx * round, 0));
+    flap.lineTo(b);
+    flap.closeSubpath();
+    QPainterPath corner;
+    corner.moveTo(a);
+    corner.lineTo(c);
+    corner.lineTo(b);
+    corner.closeSubpath();
+    p.save();
+    p.setRenderHint(QPainter::Antialiasing);
+    // 1. Darunter: die nächste Seite, zur Falz hin im Schatten der angehobenen Klappe
+    p.fillPath(corner, QColor(0xee, 0xea, 0xe1));
+    const QPointF fold = (a + b) / 2.0;
+    QLinearGradient under(fold, c);
+    under.setColorAt(0, QColor(60, 45, 30, 70));
+    under.setColorAt(0.45, QColor(60, 45, 30, 18));
+    under.setColorAt(1, QColor(60, 45, 30, 0));
+    p.fillPath(corner, under);
+    // 2. Weicher Schatten der Klappe auf der Seite (nur ausserhalb der Klappe, innerhalb der Seite)
+    {
+        QPainterPath area;
+        area.addRect(page);
+        p.save();
+        p.setClipPath(area.subtracted(flap).subtracted(corner));
+        QPainterPath edges;
+        edges.moveTo(a);
+        edges.lineTo(tip + QPointF(0, round));
+        edges.quadTo(tip, tip + QPointF(-sx * round, 0));
+        edges.lineTo(b);
+        p.setBrush(Qt::NoBrush);
+        for (int i = 6; i >= 1; --i) {
+            p.setPen(QPen(QColor(40, 30, 20, 12 + (6 - i) * 4), i * 1.7, Qt::SolidLine, Qt::RoundCap, Qt::RoundJoin));
+            p.drawPath(edges.translated(sx * 0.8, -0.8));
+        }
+        p.restore();
+    }
+    // 3. Klappe: Rückseite des Papiers
+    QLinearGradient back(fold, tip);
+    back.setColorAt(0, QColor(0xff, 0xff, 0xfe));
+    back.setColorAt(0.55, hover > 0.01 ? QColor(0xf1, 0xf4, 0xf9) : QColor(0xf4, 0xf1, 0xea));
+    back.setColorAt(1, QColor(0xd2, 0xc8, 0xb6));
+    p.fillPath(flap, back);
+    // feine Wölbung: Glanz entlang der Falz, Kante zur Seite
+    QLinearGradient shine(fold, fold + (tip - fold) * 0.35);
+    shine.setColorAt(0, QColor(255, 255, 255, 150));
+    shine.setColorAt(1, QColor(255, 255, 255, 0));
+    p.fillPath(flap, shine);
+    p.setPen(QPen(QColor(140, 124, 100, 200), 0.9));
+    p.setBrush(Qt::NoBrush);
+    p.drawPath(flap);
+    p.setPen(QPen(QColor(255, 255, 255, 230), 1.1, Qt::SolidLine, Qt::RoundCap));
+    p.drawLine(a + (b - a) * 0.04, b + (a - b) * 0.04);
+    // 4. Unter der Maus: kleiner Pfeil in Blätterrichtung
+    if (hover > 0.25) {
+        const int alpha = int(255 * std::min(1.0, (hover - 0.25) / 0.5));
+        const QPointF m = tip + (fold - tip) * 0.42;
+        const double h = s * 0.14;
+        p.setPen(QPen(QColor(0x2f, 0x6f, 0xcf, alpha), std::max(1.6, s * 0.045), Qt::SolidLine, Qt::RoundCap, Qt::RoundJoin));
+        const double dir = leftSide ? 1.0 : -1.0; // rechts «›» (weiter), links «‹» (zurück)
+        p.drawPolyline(QPolygonF{m + QPointF(dir * h * 0.5, -h), m + QPointF(-dir * h * 0.5, 0), m + QPointF(dir * h * 0.5, h)});
+    }
+    p.restore();
+}
+
+int Canvas::curlAt(const QPointF& pos) const
+{
+    if (!bookView() || m_flip || multiPageView())
+        return -1;
+    const QRectF pageRect = viewTransform().mapRect(QRectF(QPointF(0, 0), m_editor.currentPage().size()));
+    const int count = m_editor.document().pageCount();
+    const int current = m_editor.currentPageIndex();
+    const auto [left, right] = spreadOf(current);
+    const double w = pageRect.width();
+    const QRectF leftRect = current == left ? pageRect : pageRect.translated(-w, 0);
+    const QRectF rightRect = current == right ? pageRect : pageRect.translated(w, 0);
+    const double reach = curlSize(1.0) * 1.15;
+    // Dreieck an der Ecke (etwas grosszügiger als das sichtbare Eselsohr)
+    auto inCorner = [&](const QPointF& corner, bool leftSide) {
+        const double dx = leftSide ? pos.x() - corner.x() : corner.x() - pos.x();
+        const double dy = corner.y() - pos.y();
+        return dx >= -4 && dy >= -4 && dx + dy <= reach;
+    };
+    if (right >= 0 && right + 1 < count && inCorner(rightRect.bottomRight(), false))
+        return 1;
+    if (left >= 0 && inCorner(leftRect.bottomLeft(), true))
+        return 0;
+    return -1;
+}
+
+void Canvas::setCurlHover(int side)
+{
+    // Weiches Anheben des Eselsohrs unter der Maus
+    for (int i = 0; i < 2; ++i) {
+        const double target = i == side ? 1.0 : 0.0;
+        if (std::abs(m_curlHover[i] - target) < 1e-3)
+            continue;
+        if (!m_curlAnimation[i]) {
+            m_curlAnimation[i] = new QVariantAnimation(this);
+            m_curlAnimation[i]->setDuration(160);
+            m_curlAnimation[i]->setEasingCurve(QEasingCurve::OutCubic);
+            connect(m_curlAnimation[i], &QVariantAnimation::valueChanged, this, [this, i](const QVariant& v) {
+                m_curlHover[i] = v.toDouble();
+                update();
+            });
+        }
+        if (m_curlAnimation[i]->endValue().toDouble() == target && m_curlAnimation[i]->state() == QAbstractAnimation::Running)
+            continue;
+        m_curlAnimation[i]->stop();
+        m_curlAnimation[i]->setStartValue(m_curlHover[i]);
+        m_curlAnimation[i]->setEndValue(target);
+        m_curlAnimation[i]->start();
+    }
+    if (side >= 0 && !m_curlCursor) {
+        m_curlCursor = true;
+        m_cursorBeforeCurl = cursor();
+        setCursor(Qt::PointingHandCursor);
+    } else if (side < 0 && m_curlCursor) {
+        m_curlCursor = false;
+        setCursor(m_cursorBeforeCurl);
+    }
+}
+
+void Canvas::paintFlip(QPainter& p)
+{
+    const Flip& f = *m_flip;
+    const double t = easeInOut(std::clamp(f.t, 0.0, 1.0));
+    const double w = f.size.width(), h = f.size.height();
+    const QRectF leftRect(f.spine - w, f.top, w, h);
+    const QRectF rightRect(f.spine, f.top, w, h);
+    paintBookTable(p);
+    const bool forward = f.direction > 0;
+    // Was liegen bleibt bzw. darunter zum Vorschein kommt; nur darunter Schatten (das Blatt wirft seinen eigenen)
+    const QImage& staticLeft = forward ? f.fromLeft : f.toLeft;
+    const QImage& staticRight = forward ? f.toRight : f.fromRight;
+    QRectF lying;
+    auto unite = [&lying](const QRectF& r) { lying = lying.isNull() ? r : lying.united(r); };
+    if (!staticLeft.isNull())
+        unite(leftRect);
+    if (!staticRight.isNull())
+        unite(rightRect);
+    if (!lying.isNull())
+        paintBookShadow(p, lying);
+    p.setRenderHint(QPainter::SmoothPixmapTransform);
+    if (!staticLeft.isNull())
+        p.drawImage(leftRect, staticLeft);
+    if (!staticRight.isNull())
+        p.drawImage(rightRect, staticRight);
+    // Das drehende Blatt: erst die Vorderseite, die sich zum Rücken hin verkürzt, dann die Rückseite auf der anderen Seite
+    const double phase = std::cos(t * std::numbers::pi);
+    const double width = std::abs(phase) * w;
+    const double lift = 1.0 + 0.05 * std::sin(t * std::numbers::pi); // hebt sich zur Mitte hin an
+    const bool firstHalf = phase > 0;
+    const QImage& face = forward ? (firstHalf ? f.fromRight : f.toLeft) : (firstHalf ? f.fromLeft : f.toRight);
+    const bool onRight = forward ? firstHalf : !firstHalf;
+    const QRectF sheet(onRight ? f.spine : f.spine - width, f.top - h * (lift - 1) / 2, width, h * lift);
+    // Schatten des Blatts auf die darunterliegende Seite
+    if (width > 1) {
+        const double reach = (1.0 - std::abs(phase)) * w * 0.35 + 8;
+        const QRectF under = onRight ? QRectF(sheet.right(), f.top, reach, h) : QRectF(sheet.left() - reach, f.top, reach, h);
+        QLinearGradient g(onRight ? under.topLeft() : under.topRight(), onRight ? under.topRight() : under.topLeft());
+        g.setColorAt(0, QColor(0, 0, 0, int(70 * (1 - std::abs(phase)) + 15)));
+        g.setColorAt(1, QColor(0, 0, 0, 0));
+        p.fillRect(under, g);
+    }
+    if (width > 0.5) {
+        if (!face.isNull())
+            p.drawImage(sheet, face);
+        else
+            p.fillRect(sheet, kPaper);
+        // Je steiler das Blatt steht, desto dunkler
+        QLinearGradient shade(onRight ? sheet.topLeft() : sheet.topRight(), onRight ? sheet.topRight() : sheet.topLeft());
+        const int dark = int(110 * (1 - std::abs(phase)));
+        shade.setColorAt(0, QColor(0, 0, 0, dark));
+        shade.setColorAt(1, QColor(0, 0, 0, dark / 3));
+        p.fillRect(sheet, shade);
+        p.setPen(QPen(QColor(120, 108, 92, 90), 1));
+        p.setBrush(Qt::NoBrush);
+        p.drawRect(sheet);
+    }
+}
+
 bool Canvas::multiPageView() const
 {
     return documentOption(m_editor, QStringLiteral("doc/layout/multiPage")).toBool();
@@ -3044,6 +4198,8 @@ void Canvas::setMultiPageView(bool on)
             options.remove(key);
         else
             options.insert(key, on);
+        if (on)
+            options.remove(QStringLiteral("doc/layout/book")); // Buch- und Mehrseitenansicht schliessen sich aus
         Transaction tx(m_editor.document(), tr("Mehrseitenansicht"));
         tx.modify<Page>(m_editor.document().masterPage().id(), [&options](Page& p) { p.setOptions(options); });
         tx.commitWithoutUndo();

@@ -1,0 +1,544 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>L&#x27;interfaccia – Guida utente – TANGENTA</title>
+  <meta name="description" content="Guida utente: L&#x27;interfaccia">
+  <link rel="canonical" href="https://tangenta.ch/it/help/02-oberflaeche.html">
+  <link rel="icon" href="../../img/favicon.png">
+  <link rel="stylesheet" href="../../styles.css?v=3e65514c00">
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="../../it/index.html"><img src="../../img/tangenta.svg" alt="" width="32" height="32"><span>TANGENTA</span></a>
+  <nav class="links"><a href="../../it/features.html">Funzioni</a><a href="../../it/tutorials.html">Tutorial</a><a href="../../it/ai.html">Assistente IA</a><a href="../../it/help/00-index.html" aria-current="page">Guida</a><a href="../../it/download.html">Download</a><a href="https://github.com/roli8200/tangenta">GitHub</a></nav>
+  <details class="lang"><summary aria-label="Lingua">IT</summary><div class="lang-menu"><a href="../../help.html" hreflang="de" lang="de"><b>DE</b> Deutsch</a><a href="../../en/help.html" hreflang="en" lang="en"><b>EN</b> English</a><a href="../../fr/help.html" hreflang="fr" lang="fr"><b>FR</b> Français</a><a href="../../it/help.html" hreflang="it" lang="it" aria-current="true"><b>IT</b> Italiano</a></div></details>
+  <a class="btn btn-primary btn-small" href="../../it/download.html">Scarica</a>
+  <details class="menu"><summary aria-label="Menu"><span></span><span></span><span></span></summary><div class="menu-panel"><a href="../../it/features.html">Funzioni</a><a href="../../it/tutorials.html">Tutorial</a><a href="../../it/ai.html">Assistente IA</a><a href="../../it/help/00-index.html" aria-current="page">Guida</a><a href="../../it/download.html">Download</a><a href="https://github.com/roli8200/tangenta">GitHub</a></div></details>
+</header>
+
+<main class="help">
+  <aside class="help-toc"><h2>Indice</h2><ol><li><a href="00-index.html">Guida di TANGENTA</a></li><li><a href="01-erste-schritte.html">Primi passi</a></li><li class="current"><a href="02-oberflaeche.html" aria-current="page">L&#x27;interfaccia</a></li><li><a href="03-werkzeuge.html">Strumenti</a></li><li><a href="04-objekte.html">Modificare gli oggetti</a></li><li><a href="05-fuellung-kontur.html">Riempimento e contorno</a></li><li><a href="06-text.html">Testo</a></li><li><a href="07-effekte.html">Effetti</a></li><li><a href="08-bitmaps.html">Bitmap</a></li><li><a href="09-ki.html">Assistente IA e accessi IA</a></li><li><a href="10-bildersuche.html">Ricerca immagini</a></li><li><a href="11-seiten-ebenen.html">Pagine, livelli e linee guida</a></li><li><a href="12-dateien.html">File, importazione, esportazione e stampa</a></li><li><a href="13-anpassen.html">Personalizzare</a></li><li><a href="14-skripte.html">Script JavaScript</a></li><li><a href="15-tastenkuerzel.html">Scorciatoie da tastiera</a></li><li><a href="16-fragen.html">Domande frequenti</a></li></ol></aside>
+  <article class="help-body">
+<h1 id="linterfaccia">L'interfaccia</h1>
+<p>Questo capitolo mostra dove si trova ogni elemento nella finestra principale: menu, barre, casella degli strumenti, tavolozza colori, finestre mobili, barra di stato e righelli. Tratta inoltre lo zoom e le modalità di visualizzazione, le finestre di più documenti e lo scambio tramite gli Appunti.</p>
+<h2 id="la-finestra-principale-in-sintesi">La finestra principale in sintesi</h2>
+<p><img loading="lazy" alt="finestra principale con le aree etichettate (barra dei menu, barra standard, barra delle proprietà, casella degli strumenti, area di disegno con righelli, schede delle pagine, finestre mobili, tavolozza colori, barra di stato)" src="../../hilfe/img/en/main-window.png" /></p>
+<table>
+<thead>
+<tr>
+<th>Area</th>
+<th>Posizione</th>
+<th>Funzione</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Barra dei menu</td>
+<td>in alto</td>
+<td>tutti i comandi, ordinati per argomento</td>
+</tr>
+<tr>
+<td>Barra standard</td>
+<td>sotto la barra dei menu</td>
+<td>Nuovo, Apri, Salva, Appunti, Annulla, Livello di zoom, Aggancia a</td>
+</tr>
+<tr>
+<td>Barra delle proprietà</td>
+<td>sotto di essa</td>
+<td>campi per l'oggetto o lo strumento selezionato</td>
+</tr>
+<tr>
+<td>Casella degli strumenti</td>
+<td>a sinistra</td>
+<td>strumenti di disegno e di modifica</td>
+</tr>
+<tr>
+<td>Area di disegno</td>
+<td>al centro</td>
+<td>la pagina con i righelli, in basso le schede delle pagine</td>
+</tr>
+<tr>
+<td>Finestre mobili</td>
+<td>a destra</td>
+<td>Gestione oggetti, Proprietà oggetto e altre finestre come schede</td>
+</tr>
+<tr>
+<td>Tavolozza colori</td>
+<td>all'estrema destra</td>
+<td>colore di riempimento e di contorno con un clic</td>
+</tr>
+<tr>
+<td>Barra di stato</td>
+<td>in basso</td>
+<td>posizione del mouse, informazioni su selezione, riempimento e contorno</td>
+</tr>
+</tbody>
+</table>
+<p>Le barre visibili si scelgono in <strong>Strumenti &gt; Opzioni &gt; Area di lavoro &gt; Personalizzazione &gt; Barre dei comandi</strong>: Barra dei menu, Barra di stato, Standard, Barra delle proprietà, Casella degli strumenti e Righelli.</p>
+<p><a href="https://www.youtube.com/watch?v=Gho-_xoUqXM">Video: Nozioni di base di TANGENTA per principianti – tutti gli strumenti importanti in un corso</a></p>
+<h2 id="barra-dei-menu">Barra dei menu</h2>
+<table>
+<thead>
+<tr>
+<th>Menu</th>
+<th>Contenuto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>File</td>
+<td>Nuovo, Apri, Chiudi, Salva, Importa, Ricerca immagini, Esporta, Condividi come PDF, Stampa, Anteprima di stampa, Imposizione, Esci</td>
+</tr>
+<tr>
+<td>Modifica</td>
+<td>Annulla, Ripeti, Appunti, Simbolo, Inserisci codice QR, Duplica, Clona, Duplicazione multipla, Seleziona tutto, Trova e sostituisci, Proprietà oggetto</td>
+</tr>
+<tr>
+<td>Visualizza</td>
+<td>modalità di visualizzazione, Vista multipagina, Anteprima a schermo intero, Zoom, Righelli, Linee guida, Griglia, Aggancia a, Dimensioni interfaccia, Lingua</td>
+</tr>
+<tr>
+<td>Layout</td>
+<td>inserire, duplicare, rinominare, eliminare, spostare e scorrere le pagine, cambiare l'orientamento</td>
+</tr>
+<tr>
+<td>Disponi</td>
+<td>Trasformazioni, Allinea e distribuisci, Ordine, Raggruppa, Converti in curve, Combina, Modellatura, Blocco, Specchia, Riempimento, Contorno</td>
+</tr>
+<tr>
+<td>Effetti</td>
+<td>Sfocatura, Trasparenza, Regola, Correzione, Fusione, Contorno, Inviluppo, Estrudi, Lente, Prospettiva, SuperClip e altro</td>
+</tr>
+<tr>
+<td>Bitmap</td>
+<td>Ricerca immagini, Ottimizza immagine con IA, Assistente di scontorno (anche con IA), vettorializzazione, effetti bitmap</td>
+</tr>
+<tr>
+<td>Testo</td>
+<td>Adatta testo al tracciato, Elenchi puntati, Capolettera, Cornici testo paragrafo, Controllo ortografico</td>
+</tr>
+<tr>
+<td>Tabella</td>
+<td>inserire, selezionare, eliminare e distribuire tabelle, unire celle</td>
+</tr>
+<tr>
+<td>Strumenti</td>
+<td>Opzioni, Assistente IA, Script</td>
+</tr>
+<tr>
+<td>Finestra</td>
+<td>disporre e alternare le finestre dei documenti, Finestre mobili</td>
+</tr>
+<tr>
+<td>Aiuto</td>
+<td>Indice della guida, TANGENTA sul Web, Cerca nuova versione, Informazioni su TANGENTA</td>
+</tr>
+</tbody>
+</table>
+<p>Accanto alla maggior parte dei comandi di menu compaiono un'icona e, se disponibile, la scorciatoia da tastiera. Facendo clic con il pulsante destro sugli oggetti, TANGENTA mostra un menu contestuale: Raggruppa, Converti in curve, Separa, Annulla, Taglia, Copia, Elimina, Blocca oggetto e Ordine.</p>
+<h2 id="barra-standard">Barra standard</h2>
+<p>Da sinistra a destra, la barra standard contiene:</p>
+<ul>
+<li><strong>Nuovo</strong>, <strong>Apri</strong>, <strong>Salva</strong></li>
+<li><strong>Taglia</strong>, <strong>Copia</strong>, <strong>Incolla</strong></li>
+<li><strong>Annulla</strong> e <strong>Ripristina</strong></li>
+<li>il campo <strong>Livello di zoom</strong>: «Zoom sulla pagina» oppure un livello fisso dal 10 % al 1600 %; si può anche digitare un numero e confermare con <code>Enter</code></li>
+<li>il pulsante <strong>Aggancia a</strong> con gli stessi interruttori di <strong>Visualizza &gt; Aggancia a</strong> (Linee guida, Oggetti, Pagina, Griglia, Linee guida dinamiche, Linee guida di allineamento, Griglia delle linee di base)</li>
+</ul>
+<h2 id="barra-delle-proprieta">Barra delle proprietà</h2>
+<p>La barra delle proprietà si adatta: mostra sempre i campi relativi allo strumento attivo e alla selezione.</p>
+<ul>
+<li><strong>Nessuna selezione</strong>: formato carta, larghezza e altezza della pagina, verticale o orizzontale, «Tutte le pagine» o «Pagina corrente», unità, distanza di spostamento dei tasti freccia e distanza di duplicazione.</li>
+<li><strong>Oggetto selezionato</strong>: posizione, dimensioni, scala, angolo di rotazione, specchio, larghezza del contorno, stile linea e punte di freccia, più campi che dipendono dal tipo di oggetto (ad esempio i raggi degli angoli per il rettangolo o il font per il testo).</li>
+<li><strong>Strumento attivo</strong>: le impostazioni dello strumento, ad esempio il numero di punte del poligono.</li>
+</ul>
+<p>I campi numerici eseguono calcoli: digitare <code>297/2</code> o <code>(210-20)*0.5</code>. Funziona anche la virgola decimale. <code>Enter</code> o l'uscita dal campo applica il valore. Con un'unità dopo il numero (<code>10 pt</code>, <code>2 in</code>, <code>3 cm</code>), TANGENTA converte il valore.</p>
+<h2 id="casella-degli-strumenti">Casella degli strumenti</h2>
+<p>La casella degli strumenti sul bordo sinistro contiene gli strumenti. Un clic seleziona uno strumento; molti hanno anche una scorciatoia da tastiera, indicata nel suggerimento.</p>
+<ul>
+<li><strong>Menu a comparsa</strong>: i pulsanti con un piccolo triangolo raggruppano strumenti affini. Fare clic sul triangolo o tenere premuto il pulsante del mouse per aprire il menu a comparsa. Il pulsante mostra poi l'ultimo strumento scelto.</li>
+<li><strong>Contorno</strong> e <strong>Riempimento</strong>: questi due pulsanti aprono un elenco di comandi, ad esempio Penna contorno, Colore contorno, Linea sottile oppure Riempimento uniforme, Riempimento sfumato, Riempimento a motivo.</li>
+<li><strong>Ricerca immagini</strong>: in fondo; apre la ricerca di foto e icone gratuite.</li>
+<li><code>Space</code> sull'area di disegno alterna tra lo strumento Puntatore e l'ultimo strumento usato.</li>
+</ul>
+<p>I gruppi dall'alto verso il basso:</p>
+<table>
+<thead>
+<tr>
+<th>Gruppo</th>
+<th>Strumenti</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Puntatore</td>
+<td>Puntatore</td>
+</tr>
+<tr>
+<td>Forma</td>
+<td>Forma, Sbavatura, Vortice, Attrazione, Repulsione, Sfumino, Irruvidisci, Trasformazione libera</td>
+</tr>
+<tr>
+<td>Ritaglia</td>
+<td>Ritaglia, Coltello, Gomma, Elimina segmento virtuale</td>
+</tr>
+<tr>
+<td>Zoom</td>
+<td>Zoom, Panoramica</td>
+</tr>
+<tr>
+<td>Curve</td>
+<td>Mano libera, Linea a 2 punti, Bézier, Supporto artistico, Disegno intelligente, Penna, B-Spline, Polilinea, Curva a 3 punti</td>
+</tr>
+<tr>
+<td>Rettangolo</td>
+<td>Rettangolo, Rettangolo a 3 punti</td>
+</tr>
+<tr>
+<td>Ellisse</td>
+<td>Ellisse, Ellisse a 3 punti</td>
+</tr>
+<tr>
+<td>Poligono</td>
+<td>Poligono, Stella, Stella complessa, Carta millimetrata, Spirale</td>
+</tr>
+<tr>
+<td>Forme perfette</td>
+<td>Forme base, Forme freccia, Forme diagramma di flusso, Forme banner e stelle, Forme didascalia</td>
+</tr>
+<tr>
+<td>Testo, Tabella</td>
+<td>Testo, Tabella</td>
+</tr>
+<tr>
+<td>Quota</td>
+<td>Quota parallela, Quota orizzontale o verticale, Quota angolare</td>
+</tr>
+<tr>
+<td>Connettore</td>
+<td>Connettore diritto, Connettore ad angolo retto, Connettore ad angolo retto arrotondato</td>
+</tr>
+<tr>
+<td>Contagocce</td>
+<td>Contagocce colore, Contagocce attributi</td>
+</tr>
+<tr>
+<td>Strumenti interattivi</td>
+<td>Riempimento interattivo, Riempimento a maglia, Riempimento intelligente, Fusione, Contorno, Distorsione, Ombra esterna, Ombra a blocchi, Inviluppo, Estrusione, Trasparenza, Sfocatura</td>
+</tr>
+</tbody>
+</table>
+<p>Ogni strumento è descritto nel capitolo <a href="03-werkzeuge.html">Strumenti</a>.</p>
+<h2 id="tavolozza-colori">Tavolozza colori</h2>
+<p>La tavolozza colori è una barra stretta sul bordo destro della finestra, a destra delle finestre mobili.</p>
+<ul>
+<li><strong>Clic sinistro</strong> su un campione di colore: colore di riempimento della selezione.</li>
+<li><strong>Clic destro</strong> su un campione di colore: colore del contorno della selezione.</li>
+<li><strong>Trascinare</strong> un campione di colore su un oggetto: riempie questo oggetto, anche se non è selezionato.</li>
+<li>Il pulsante in cima alla tavolozza la espande, in modo da vedere più colori contemporaneamente.</li>
+<li>Con il riempimento interattivo, un clic sulla tavolozza colora il nodo selezionato del riempimento sfumato.</li>
+</ul>
+<p>Per maggiori informazioni sui colori, vedere il capitolo <a href="05-fuellung-kontur.html">Riempimento e contorno</a>.</p>
+<h2 id="finestre-mobili">Finestre mobili</h2>
+<p>Le finestre mobili sono finestre di lavoro che si ancorano a destra dell'area di disegno. Più finestre mobili sono impilate come schede; le schede sono disposte verticalmente lungo il bordo destro dell'area di ancoraggio. Un clic su una scheda porta quella finestra in primo piano.</p>
+<p>Per mostrarle o nasconderle: <strong>Finestra &gt; Finestre mobili</strong> e la voce desiderata. Un segno di spunta indica quali finestre sono aperte.</p>
+<table>
+<thead>
+<tr>
+<th>Finestra mobile</th>
+<th>Scopo</th>
+<th>Capitolo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Gestione oggetti</td>
+<td>pagine, livelli e oggetti in forma di albero</td>
+<td><a href="11-seiten-ebenen.html">Pagine e livelli</a></td>
+</tr>
+<tr>
+<td>Modellatura</td>
+<td>saldatura, ritaglio, intersezione con anteprima</td>
+<td><a href="04-objekte.html">Modificare gli oggetti</a></td>
+</tr>
+<tr>
+<td>Proprietà oggetto</td>
+<td>tutte le proprietà della selezione (<code>Alt+Enter</code>)</td>
+<td><a href="04-objekte.html">Modificare gli oggetti</a></td>
+</tr>
+<tr>
+<td>Gestione simboli</td>
+<td>simboli del documento (<code>Ctrl+F3</code>)</td>
+<td><a href="04-objekte.html">Modificare gli oggetti</a></td>
+</tr>
+<tr>
+<td>Trasformazioni</td>
+<td>Posizione, Rotazione, Scala e specchio, Dimensioni, Inclinazione</td>
+<td><a href="04-objekte.html">Modificare gli oggetti</a></td>
+</tr>
+<tr>
+<td>Script</td>
+<td>editor di script per JavaScript</td>
+<td><a href="14-skripte.html">Script</a></td>
+</tr>
+<tr>
+<td>Lente</td>
+<td>effetti lente (<code>Alt+F3</code>)</td>
+<td><a href="07-effekte.html">Effetti</a></td>
+</tr>
+<tr>
+<td>Inviluppo</td>
+<td>inviluppi con predefiniti (<code>Ctrl+F7</code>)</td>
+<td><a href="07-effekte.html">Effetti</a></td>
+</tr>
+<tr>
+<td>Angoli</td>
+<td>raccordo, smerlatura o smusso degli angoli</td>
+<td><a href="04-objekte.html">Modificare gli oggetti</a></td>
+</tr>
+<tr>
+<td>Effetti</td>
+<td>effetti bitmap di un oggetto come pila</td>
+<td><a href="08-bitmaps.html">Bitmap</a></td>
+</tr>
+<tr>
+<td>Supporto artistico</td>
+<td>libreria di tratti per pennello e spruzzo</td>
+<td><a href="03-werkzeuge.html">Strumenti</a></td>
+</tr>
+<tr>
+<td>Pagine</td>
+<td>miniature di tutte le pagine</td>
+<td><a href="11-seiten-ebenen.html">Pagine e livelli</a></td>
+</tr>
+<tr>
+<td>IA</td>
+<td>Assistente IA (<code>Ctrl+Alt+K</code>)</td>
+<td><a href="09-ki.html">Assistente IA</a></td>
+</tr>
+</tbody>
+</table>
+<p>Spostare le finestre mobili:</p>
+<ul>
+<li>Trascinando una finestra mobile per la barra del titolo fuori dall'area di ancoraggio, questa resta sospesa liberamente sopra la finestra principale.</li>
+<li>Trascinandola di nuovo verso il bordo destro o sinistro della finestra, si ancora di nuovo. Se la si rilascia sopra un'altra finestra mobile, diventa lì un'ulteriore scheda.</li>
+</ul>
+<p>All'uscita, TANGENTA memorizza la posizione e le dimensioni delle finestre mobili.</p>
+<p><img loading="lazy" alt="area di ancoraggio con schede verticali, Gestione oggetti in primo piano" src="../../hilfe/img/en/docker-objects.png" /></p>
+<h2 id="area-di-disegno-righelli-e-schede-delle-pagine">Area di disegno, righelli e schede delle pagine</h2>
+<p>L'area di disegno mostra la pagina corrente. I righelli si trovano a sinistra e in alto, nell'unità di misura impostata.</p>
+<ul>
+<li><strong>Trascinare una linea guida</strong>: trascinare da un righello sull'area di disegno. Trascinandola di nuovo nel righello o premendo <code>Del</code> si rimuove la linea guida (vedere <a href="11-seiten-ebenen.html#guides">Pagine e livelli</a>).</li>
+<li><strong>Spostare l'origine</strong>: trascinare dall'angolo tra i due righelli sull'area di disegno. La nuova origine si trova poi in quel punto.</li>
+<li><strong>Impostazioni dei righelli</strong>: fare doppio clic sull'angolo tra i righelli. Si apre <strong>Strumenti &gt; Opzioni &gt; Documento &gt; Righelli</strong>.</li>
+<li><strong>Mostrare o nascondere i righelli</strong>: <strong>Visualizza &gt; Righelli</strong>.</li>
+</ul>
+<p>Sotto l'area di disegno si trova la barra delle pagine:</p>
+<ul>
+<li>i pulsanti «Prima pagina», «Pagina precedente», «Pagina successiva», «Ultima pagina» e inoltre «Inserisci pagina prima» e «Inserisci pagina dopo»</li>
+<li>l'indicazione del numero di pagina, ad esempio «1 di 3»</li>
+<li>una scheda per ogni pagina: un clic cambia pagina, il trascinamento riordina le pagine, un clic destro apre i comandi della pagina</li>
+</ul>
+<p><code>Page Up</code> e <code>Page Down</code> passano alla pagina precedente e a quella successiva.</p>
+<h2 id="barra-di-stato">Barra di stato</h2>
+<p>La barra di stato in basso mostra:</p>
+<ul>
+<li>a sinistra, la posizione del puntatore del mouse sulla pagina</li>
+<li>al centro, informazioni sulla selezione e brevi messaggi, come «Salvato: …» o indicazioni dello strumento attivo</li>
+<li>a destra, il riempimento e il contorno della selezione</li>
+<li>durante le operazioni più lunghe (apertura, salvataggio, importazione, esportazione, PDF, stampa, stampa unione, vettorializzazione, effetti), a destra un cerchio rotante, un testo con la percentuale e una barra di avanzamento blu; il puntatore del mouse diventa una clessidra (una freccia con clessidra quando TANGENTA continua a calcolare in background: in tal caso si può continuare a lavorare)</li>
+</ul>
+<h2 id="zoom-e-visualizzazione">Zoom e visualizzazione</h2>
+<h3 id="zoom-e-panoramica">Zoom e panoramica</h3>
+<table>
+<thead>
+<tr>
+<th>Azione</th>
+<th>Effetto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>rotellina del mouse</td>
+<td>zoom</td>
+</tr>
+<tr>
+<td><code>Ctrl</code> + rotellina del mouse, <code>Shift</code> + rotellina del mouse</td>
+<td>spostare la vista</td>
+</tr>
+<tr>
+<td>trascinare con il pulsante centrale del mouse</td>
+<td>spostare la vista</td>
+</tr>
+<tr>
+<td><strong>Visualizza &gt; Zoom avanti</strong> (<code>Ctrl++</code>)</td>
+<td>ingrandire</td>
+</tr>
+<tr>
+<td><strong>Visualizza &gt; Zoom indietro</strong> (<code>F3</code>)</td>
+<td>ridurre</td>
+</tr>
+<tr>
+<td><strong>Visualizza &gt; Zoom sulla pagina</strong> (<code>Shift+F4</code>)</td>
+<td>mostrare l'intera pagina</td>
+</tr>
+<tr>
+<td><strong>Visualizza &gt; Zoom sulla selezione</strong> (<code>Shift+F2</code>)</td>
+<td>la selezione riempie la finestra</td>
+</tr>
+<tr>
+<td><strong>Visualizza &gt; Zoom su tutti gli oggetti</strong> (<code>F4</code>)</td>
+<td>mostrare tutti gli oggetti</td>
+</tr>
+<tr>
+<td>Strumento Zoom (<code>Z</code>)</td>
+<td>un clic ingrandisce, <code>Shift</code>+clic o clic destro riduce, un rettangolo trascinato riempie la finestra</td>
+</tr>
+<tr>
+<td>Strumento Panoramica (<code>H</code>)</td>
+<td>spostare la vista con il mouse</td>
+</tr>
+</tbody>
+</table>
+<p>Se la rotellina del mouse esegue lo zoom o lo scorrimento si sceglie nel campo «Azione predefinita della rotellina del mouse:» in <strong>Strumenti &gt; Opzioni &gt; Area di lavoro &gt; Visualizzazione</strong>. Altre impostazioni di zoom e panoramica si trovano in <strong>Strumenti &gt; Opzioni &gt; Area di lavoro &gt; Casella degli strumenti &gt; Zoom/Panoramica</strong>.</p>
+<h3 id="modalita-di-visualizzazione">Modalità di visualizzazione</h3>
+<p>Nel menu <strong>Visualizza</strong> si sceglie con quale precisione TANGENTA disegna:</p>
+<table>
+<thead>
+<tr>
+<th>Visualizzazione</th>
+<th>Rappresentazione</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Wireframe semplice</td>
+<td>solo i contorni; le bitmap appaiono come cornici</td>
+</tr>
+<tr>
+<td>Wireframe</td>
+<td>solo i contorni; le bitmap appaiono in scala di grigi</td>
+</tr>
+<tr>
+<td>Bozza</td>
+<td>riempimenti e contorni senza anti-aliasing, senza sfocatura, trasparenza e modalità di fusione; effetti bitmap nascosti</td>
+</tr>
+<tr>
+<td>Normale</td>
+<td>come Bozza, ma con gli effetti bitmap</td>
+</tr>
+<tr>
+<td>Avanzata</td>
+<td>rappresentazione completa con anti-aliasing (predefinito)</td>
+</tr>
+<tr>
+<td>Pixel</td>
+<td>come apparirebbe la pagina come immagine raster a 96 dpi, ingrandita senza smussatura</td>
+</tr>
+</tbody>
+</table>
+<p>La stessa impostazione si trova in <strong>Strumenti &gt; Opzioni &gt; Documento &gt; Generale</strong> nel campo «Modalità di visualizzazione:».</p>
+<p>Altri comandi di visualizzazione:</p>
+<ul>
+<li><strong>Visualizza &gt; Vista multipagina</strong> mostra tutte le pagine affiancate e modificabili; <strong>Visualizza &gt; Zoom su tutte le pagine</strong> le adatta tutte alla finestra.</li>
+<li><strong>Visualizza &gt; Anteprima a schermo intero</strong> (<code>F9</code>) mostra la pagina senza finestre e barre. <strong>Visualizza &gt; Anteprima oggetti selezionati</strong> mostra solo la selezione.</li>
+<li><strong>Visualizza &gt; Righelli</strong>, <strong>Linee guida</strong>, <strong>Griglia</strong> e <strong>Griglia delle linee di base</strong> attivano e disattivano questi ausili.</li>
+<li><strong>Visualizza &gt; Aggancia a</strong> stabilisce a che cosa si agganciano gli oggetti durante il disegno e lo spostamento (vedere <a href="04-objekte.html#snapping">Modificare gli oggetti</a>).</li>
+<li><strong>Visualizza &gt; Profondità colore dello schermo …</strong> mostra quanti bit per canale di colore usano gli schermi.</li>
+</ul>
+<h2 id="windows">Più documenti</h2>
+<p>TANGENTA apre ogni documento in una propria finestra del documento all'interno della finestra principale. Inizialmente la finestra del documento è ingrandita e riempie l'intera area di disegno; le nuove finestre dei documenti adottano questo stato. Dopo <strong>Finestra &gt; Sovrapponi</strong> o <strong>Finestra &gt; Affianca</strong> si vedono più documenti contemporaneamente.</p>
+<p>Il menu <strong>Finestra</strong> contiene:</p>
+<table>
+<thead>
+<tr>
+<th>Comando</th>
+<th>Effetto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sovrapponi</td>
+<td>dispone le finestre dei documenti sfalsate</td>
+</tr>
+<tr>
+<td>Affianca</td>
+<td>suddivide lo spazio tra tutte le finestre dei documenti</td>
+</tr>
+<tr>
+<td>Finestra successiva (<code>Ctrl+F6</code>)</td>
+<td>passa al documento successivo</td>
+</tr>
+<tr>
+<td>Finestra precedente (<code>Ctrl+Shift+F6</code>)</td>
+<td>passa al documento precedente</td>
+</tr>
+<tr>
+<td>Chiudi (<code>Ctrl+F4</code>)</td>
+<td>chiude il documento corrente</td>
+</tr>
+<tr>
+<td>Chiudi tutto</td>
+<td>chiude tutti i documenti</td>
+</tr>
+<tr>
+<td>Finestre mobili</td>
+<td>mostra e nasconde le finestre mobili</td>
+</tr>
+<tr>
+<td>elenco numerato</td>
+<td>tutti i documenti aperti; quello attivo ha un segno di spunta, un clic porta un documento in primo piano</td>
+</tr>
+</tbody>
+</table>
+<p>Suggerimenti:</p>
+<ul>
+<li>Se il documento corrente è vuoto, senza titolo e non modificato, un documento appena aperto lo sostituisce invece di aprire un'altra finestra.</li>
+<li>Per copiare oggetti da un documento all'altro, usare <code>Ctrl+C</code> e <code>Ctrl+V</code>.</li>
+<li>All'uscita, TANGENTA porta in primo piano ogni documento modificato e chiede se salvarlo.</li>
+</ul>
+<h2 id="clipboard">Appunti e altri programmi</h2>
+<p>TANGENTA scambia contenuti con altri programmi tramite gli Appunti, in entrambe le direzioni.</p>
+<h3 id="copiare-da-tangenta">Copiare da TANGENTA</h3>
+<p><strong>Modifica &gt; Copia</strong> (<code>Ctrl+C</code>) e <strong>Modifica &gt; Taglia</strong> (<code>Ctrl+X</code>) mettono la selezione negli Appunti in più forme contemporaneamente:</p>
+<ul>
+<li>come oggetti TANGENTA, per incollarli in TANGENTA con tutte le proprietà</li>
+<li>come grafica vettoriale SVG, ad esempio per Inkscape o per programmi di Office che accettano SVG</li>
+<li>come PNG con trasparenza e come bitmap, per l'elaborazione di immagini, la videoscrittura e la posta elettronica (al massimo 300 dpi e 4000 pixel sul lato lungo)</li>
+<li>come testo, se la selezione contiene oggetti di testo</li>
+</ul>
+<p>Gli oggetti bloccati si possono copiare, ma non tagliare.</p>
+<h3 id="incollare-in-tangenta">Incollare in TANGENTA</h3>
+<p><strong>Modifica &gt; Incolla</strong> (<code>Ctrl+V</code>) usa il miglior formato disponibile in questo ordine:</p>
+<ol>
+<li>oggetti TANGENTA</li>
+<li>file (immagini, grafica vettoriale), ad esempio copiati dal gestore file</li>
+<li>grafica vettoriale SVG, incollata come oggetti modificabili</li>
+<li>immagine (PNG, con trasparenza)</li>
+<li>immagine (bitmap)</li>
+<li>testo, incollato come testo artistico al centro della pagina</li>
+</ol>
+<p>TANGENTA riduce alle dimensioni della pagina le immagini grandi, come le schermate, durante l'incollamento. Incollare e ridurre formano insieme un unico passaggio di annullamento.</p>
+<p>Per un formato specifico, scegliere <strong>Modifica &gt; Incolla speciale …</strong> e il formato desiderato nel campo «Come:». In questo modo si può, ad esempio, incollare il testo di una pagina web come testo invece che come immagine.</p>
+<blockquote>
+<p><strong>Suggerimento:</strong> Le immagini si possono anche trascinare direttamente dal gestore file o dal browser sull'area di disegno.</p>
+</blockquote>
+  </article>
+</main>
+<footer class="footer">
+  <div class="footer-cols">
+    <div>
+      <a class="brand" href="../../it/index.html"><img src="../../img/tangenta.svg" alt="" width="28" height="28"><span>TANGENTA</span></a>
+      <p>Grafica vettoriale libera per Windows, macOS e Linux.</p>
+    </div>
+    <div><h4>Programma</h4><a href="../../it/features.html">Funzioni</a><a href="../../it/tutorials.html">Tutorial</a><a href="../../it/ai.html">Assistente IA</a><a href="../../it/help/00-index.html">Guida</a><a href="../../it/download.html">Download</a></div>
+    <div><h4>Progetto</h4><a href="https://github.com/roli8200/tangenta">GitHub</a><a href="https://www.youtube.com/channel/UCaCO4A6aae508OXRuN7OF1g">YouTube</a><a href="https://github.com/roli8200/tangenta/blob/main/BUILD.md">Compilare da sé</a><a href="https://github.com/roli8200/tangenta/issues">Segnalare un errore</a></div>
+    <div><h4>Editore</h4><a href="https://intersoft-networks.ch">Intersoft Networks</a><a href="https://github.com/roli8200/tangenta/blob/main/LICENSE">Licenza GPLv3</a></div>
+  </div>
+  <p class="fine">© 2026 Intersoft Networks · TANGENTA è software libero sotto licenza GPLv3. Foto nella ricerca di immagini: Wikimedia Commons, licenze indicate su ogni riquadro.</p>
+</footer>
+
+</body>
+</html>

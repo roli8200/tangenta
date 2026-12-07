@@ -90,6 +90,7 @@
 <p>Use the <strong>Pick</strong> tool to select, move, scale, rotate, and skew objects.</p>
 <ul>
 <li><strong>Click</strong> an object to select it; <code>Shift</code>+click adds it to or removes it from the selection.</li>
+<li><code>Ctrl</code>+click selects a single object inside a group without ungrouping it (not with the "Windows standard" key assignment, where <code>Ctrl</code> duplicates while dragging).</li>
 <li><strong>Dragging in an empty area</strong> draws a selection marquee. Only objects that lie completely inside the marquee are selected. With <code>Shift</code>, they are added to the existing selection.</li>
 <li><strong>Dragging an object</strong> moves the selection. While you drag, the original stays in place and the new position appears as a blue outline.</li>
 <li><strong>Corner handles</strong> scale proportionally, <strong>side handles</strong> in one direction only.</li>
@@ -403,6 +404,14 @@
 <li><code>Shift</code>+click or dragging across cells selects a range.</li>
 <li>A palette color (left-click) colors the background of the current cell.</li>
 <li><code>Esc</code> or a click outside ends editing.</li>
+</ul>
+<h3 id="table-paste">Paste from Excel or Calc</h3>
+<p>Copy cells in Excel or LibreOffice Calc and paste them into TANGENTA with <code>Ctrl+V</code>:</p>
+<ul>
+<li><strong>Nothing selected:</strong> TANGENTA recognizes the cells as a table (not as an image) and opens <strong>Import Table</strong>; there you choose the visible area.</li>
+<li><strong>A table selected:</strong> only the values are replaced, starting at the first cell. Font, colors, borders, and column widths stay; missing rows or columns are added in the format of the last one. This way you bring a nicely designed table up to date with new numbers.</li>
+<li><strong>Table being edited:</strong> the values start at the current cell; afterwards, the pasted range is selected.</li>
+<li>A single cell without a selected table becomes text. <strong>Edit &gt; Paste Special …</strong> also offers <strong>Table (Excel, Calc)</strong> or <strong>Image</strong> to choose from.</li>
 </ul>
 <p>In the <strong>Table</strong> menu, you find <strong>Create New Table …</strong>, <strong>Convert Text to Table …</strong>, inserting, selecting, and deleting rows and columns, <strong>Distribute Rows Evenly</strong>, <strong>Distribute Columns Evenly</strong>, and <strong>Merge Cells</strong> (<code>Ctrl+M</code>).</p>
 <h2 id="tool-dimension">Dimension</h2>

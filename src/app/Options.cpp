@@ -1,4 +1,5 @@
 #include "Options.h"
+#include "TemplateLibrary.h"
 
 #include "Editor.h"
 #include "Transaction.h"
@@ -186,6 +187,9 @@ const QHash<QString, QVariant>& defaults()
         {QStringLiteral("ws/tools/pointillize/colors"), 0},
         {QStringLiteral("ws/tools/pointillize/grouping"), 1},
         {QStringLiteral("ws/tools/shaping/radius"), 10.0},
+        {QStringLiteral("ws/text/keepLines"), 2}, // neue Mengentexte: Hurenkinder/Schusterjungen vermeiden
+        {QStringLiteral("ws/tools/shaping/marginOn"), 0},  // Abstand bei Zuschneiden/Schnittmenge
+        {QStringLiteral("ws/tools/shaping/margin"), 2.0},  // mm
         {QStringLiteral("ws/tools/smartFill/fill"), QStringLiteral("#FFD24D")},
         {QStringLiteral("ws/tools/smartFill/fillMode"), 1},
         {QStringLiteral("ws/tools/smartFill/outlineMode"), 0},
@@ -259,6 +263,10 @@ const QHash<QString, QVariant>& defaults()
         {QStringLiteral("doc/layout/startOn"), 1},
         // Mehrseitenansicht: alle Seiten nebeneinander (Anordnung 0 Raster, 1 waagrecht, 2 senkrecht)
         {QStringLiteral("doc/layout/multiPage"), false},
+        // Buchansicht: Doppelseiten wie ein Büchlein auf dem Tisch (Titelseite rechts)
+        {QStringLiteral("doc/layout/book"), false},
+        // Doppelseiten-Dokument (Buch): Objekte über den Bund auf beiden Seiten, in jeder Ansicht und in der Ausgabe
+        {QStringLiteral("doc/layout/spreads"), false},
         {QStringLiteral("doc/layout/multiArrangement"), 0},
         {QStringLiteral("doc/layout/multiColumns"), 4},
         {QStringLiteral("doc/layout/multiSpacing"), 40.0},
@@ -383,6 +391,8 @@ const QHash<QString, QVariant>& defaults()
         {QStringLiteral("global/bitmapfx/lastValues"), false},
         {QStringLiteral("global/filters/inactive"), QString()},
         {QStringLiteral("global/filters/associate"), QStringLiteral("vek")},
+        {QStringLiteral("global/templates/global"), QString()},
+        {QStringLiteral("global/templates/local"), QString()},
         {QStringLiteral("global/color/spotPalette"), 0},
         {QStringLiteral("global/color/pantone"), 0},
         {QStringLiteral("global/color/paletteDialog"), true},
@@ -457,6 +467,11 @@ QVariant Options::value(const QString& key) const
 
 void Options::apply(const QVariantMap& values, const QString& label)
 {
+    // Globaler Vorlagenordner: Wahl des Benutzers auch unter HKCU\Software\TANGENTA (Gruppenrichtlinien, ROKA 03.12.)
+    if (values.contains(QStringLiteral("global/templates/global")))
+        templates::storeUserGlobalFolder(values.value(QStringLiteral("global/templates/global")).toString());
+    if (values.contains(QStringLiteral("global/templates/local")))
+        templates::storeUserLocalFolder(values.value(QStringLiteral("global/templates/local")).toString());
     bool any = false;
     QJsonObject docOptions;
     bool docChanged = false;

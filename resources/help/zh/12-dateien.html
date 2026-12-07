@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>文件、导入、导出和打印</title><style>
+body { font-size: 10pt; color: #1d1d1d; }
+h1 { font-size: 18pt; color: #1f2d3a; margin-top: 4px; margin-bottom: 10px; }
+h2 { font-size: 13pt; color: #1f2d3a; margin-top: 18px; margin-bottom: 6px; }
+h3 { font-size: 11pt; color: #1f2d3a; margin-top: 12px; margin-bottom: 4px; }
+p, li { line-height: 135%; }
+code { font-family: Consolas, 'DejaVu Sans Mono', monospace; background-color: #f2f3f5; }
+pre { font-family: Consolas, 'DejaVu Sans Mono', monospace; background-color: #f2f3f5; padding: 6px; }
+table { border-collapse: collapse; margin-top: 4px; margin-bottom: 8px; }
+th { background-color: #e4ecf6; text-align: left; padding: 3px 8px; }
+td { padding: 3px 8px; }
+blockquote { background-color: #fff6e5; margin: 6px 0px; padding: 4px 10px; }
+a { color: #1f5fae; }
+</style></head>
+<body>
+<h1 id="_1"><a name="_1"></a>文件、导入、导出和打印</h1>
+<p>本章介绍 TANGENTA 读取和写入哪些文件格式，以及如何保存、导出、输出为 PDF、打印文档和为印刷进行拼版。</p>
+<h2 id="formats"><a name="formats"></a>文件格式</h2>
+<table>
+<thead>
+<tr>
+<th>格式</th>
+<th>打开 / 导入</th>
+<th>导出</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>VEK（TANGENTA 文档）</td>
+<td>是</td>
+<td>保存</td>
+</tr>
+<tr>
+<td>CDR、CMX</td>
+<td>是</td>
+<td>CDR（版本 16/X6 和 13/X3）</td>
+</tr>
+<tr>
+<td>PDF</td>
+<td>是</td>
+<td>是</td>
+</tr>
+<tr>
+<td>AI（Adobe Illustrator）</td>
+<td>是</td>
+<td>是</td>
+</tr>
+<tr>
+<td>SVG</td>
+<td>是</td>
+<td>是</td>
+</tr>
+<tr>
+<td>EPS、PS</td>
+<td>是（通过 Ghostscript）</td>
+<td>EPS</td>
+</tr>
+<tr>
+<td>DXF</td>
+<td>是</td>
+<td>是</td>
+</tr>
+<tr>
+<td>PNG、JPEG、TIFF、WebP、BMP、GIF</td>
+<td>是</td>
+<td>是</td>
+</tr>
+<tr>
+<td>PSD、PCX</td>
+<td>是</td>
+<td>是</td>
+</tr>
+<tr>
+<td>ICO</td>
+<td>是</td>
+<td>是</td>
+</tr>
+<tr>
+<td>相机原始数据（NEF、CR2、CR3、ARW、DNG、RAF、ORF …）</td>
+<td>是</td>
+<td></td>
+</tr>
+<tr>
+<td>HTML</td>
+<td></td>
+<td>是</td>
+</tr>
+<tr>
+<td>TTF（字体字形）</td>
+<td></td>
+<td>是</td>
+</tr>
+</tbody>
+</table>
+<h3 id="_2"><a name="_2"></a>打开和导入</h3>
+<ul>
+<li><strong>文件 &gt; 打开…</strong>（<code>Ctrl+O</code>）将文件作为单独的文档打开。矢量文件（CDR、CMX、PDF、AI、SVG、EPS、PS、DXF）会获得一个与其页面大小相同的新文档；文件的每一页都成为文档的一个页面。图像在新的 A4 文档中打开。</li>
+<li><strong>文件 &gt; 导入…</strong>（<code>Ctrl+I</code>）将一个或多个文件放入当前文档。矢量文件作为一个组合放到当前页面上。</li>
+</ul>
+<p>如果 TANGENTA 文件多次包含同一个对象编号（例如来自生成文件的脚本），TANGENTA 在打开时会使编号唯一。沿路径文本、克隆和连接器等引用随后会指向同一页面上的对象。一条消息会说明调整了多少个编号和引用；请检查文档并保存。沿路径文本只跟随同一页面或主页面上的路径。</p>
+<p>矢量文件被读取为可编辑的曲线和文本。如果文件中使用的字体缺失，TANGENTA 会询问是替换这些字体还是将其转换为曲线（参见<a href="06-text.html#dlg-font-match">打开时的字体替换</a>）。</p>
+<table>
+<thead>
+<tr>
+<th>格式</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PDF、AI</td>
+<td>TANGENTA 直接读取 PDF 和与 PDF 兼容的 AI 文件；较旧的 AI 文件通过 Ghostscript 读取。</td>
+</tr>
+<tr>
+<td>EPS、PS</td>
+<td>通过 Ghostscript 转换为 PDF 后读取</td>
+</tr>
+<tr>
+<td>SVG</td>
+<td>包括来自 Inkscape 的文件</td>
+</tr>
+<tr>
+<td>DXF</td>
+<td>来自 CAD 程序的图纸</td>
+</tr>
+<tr>
+<td>图像</td>
+<td>参见<a href="08-bitmaps.html">位图</a></td>
+</tr>
+</tbody>
+</table>
+<h3 id="cdr"><a name="cdr"></a>CorelDRAW 文件（CDR、CMX）</h3>
+<p>TANGENTA 直接打开 CDR 和 CMX 文件，无需任何附加程序。它会导入曲线、填充（包括渐变填充和网状填充）、轮廓、透明度、PowerClip 内容（在 TANGENTA 中作为 SuperClip）、文本、图层和所有页面。</p>
+<p>导出时，可选择 <strong>CDR – 矢量绘图（版本 16，X6）</strong> 或 <strong>CDR – 矢量绘图（版本 13，X3）</strong> 作为文件类型。曲线、填充、轮廓、图层和页面都会被写入。</p>
+<h2 id="_3"><a name="_3"></a>保存</h2>
+<ul>
+<li><strong>文件 &gt; 保存</strong>（<code>Ctrl+S</code>）以 TANGENTA 格式 <code>.vek</code> 保存。</li>
+<li><strong>文件 &gt; 另存为…</strong>（<code>Ctrl+Shift+S</code>）以新名称保存。</li>
+</ul>
+<p>TANGENTA 文件（<code>.vek</code>）是 ZIP 压缩包；插入的图像原样存储在其中。在 <strong>工具 &gt; 选项 &gt; 工作区 &gt; 保存</strong> 下，打开 <strong>保存时创建备份副本</strong>。</p>
+<p>在 Windows 上，您可以在 <strong>工具 &gt; 选项 &gt; 全局 &gt; 过滤器 &gt; 关联</strong> 下设置双击 <code>.vek</code> 文件时在 TANGENTA 中打开。</p>
+<h2 id="templates"><a name="templates"></a>模板</h2>
+<p>模板（扩展名 <strong>.vte</strong>）是一个文档，您可以用它反复创建新文档：信纸、日历、具有固定布局的传单。它的行为与 Word 模板类似：</p>
+<ul>
+<li><strong>文件 &gt; 另存为模板 …</strong> 将文档的副本作为模板存储在您的 <strong>我的模板文件夹</strong> 中（默认为“文档”下的“TANGENTA-Vorlagen”），并附带第一页的预览图像。子文件夹会成为模板对话框中的一个类别。打开的文档保留其名称。</li>
+<li><strong>文件 &gt; 从模板新建 …</strong>（也可在起始页上找到）打开 <strong>模板对话框</strong>：左侧是类别（传单、邀请函、名片 …，以及“全部模板”和“我的模板”），右侧是带预览图像的模板图块，顶部是搜索框。双击或单击 <strong>新建文档</strong> 会打开一个包含模板内容的 <strong>新的未命名文档</strong>；模板本身保持不变。<strong>浏览…</strong> 从其他文件夹中选择模板或绘图。在资源管理器中双击 .vte 文件也会生成一个新文档。</li>
+</ul>
+<h3 id="template-folders"><a name="template-folders"></a>模板文件夹</h3>
+<p>TANGENTA 从两个文件夹读取模板，两者都在 <strong>工具 &gt; 选项… &gt; 全局 &gt; 模板</strong> 下设置：</p>
+<table>
+<thead>
+<tr>
+<th>文件夹</th>
+<th>默认值</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>全局</strong>（适用于所有用户）</td>
+<td><code>C:\ProgramData\Tangenta\Vorlagen</code></td>
+<td>随附的模板（由安装程序安装）和 IT 部门提供的公司模板；只有管理员可以写入</td>
+</tr>
+<tr>
+<td><strong>我的</strong>（本地，每个用户）</td>
+<td><code>Documents\TANGENTA-Vorlagen</code></td>
+<td>您自己的模板</td>
+</tr>
+</tbody>
+</table>
+<p>IT 部门也可以通过注册表或组策略设置这些文件夹，例如设置为一个包含公司模板的网络驱动器：</p>
+<table>
+<thead>
+<tr>
+<th>键</th>
+<th>值</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>HKLM\Software\TANGENTA</code></td>
+<td><code>GlobalTemplateFolder</code></td>
+<td>适用于所有用户的全局文件夹（安装程序写入默认值）</td>
+</tr>
+<tr>
+<td><code>HKLM\Software\TANGENTA</code></td>
+<td><code>GlobalTemplateFolderHasPriority</code></td>
+<td><code>1</code>：始终使用此文件夹，选项中的字段被锁定；<code>0</code>（默认）：用户的选择优先</td>
+</tr>
+<tr>
+<td><code>HKCU\Software\TANGENTA</code></td>
+<td><code>GlobalTemplateFolder</code></td>
+<td>用户选择的全局文件夹（在选项中更改时由 TANGENTA 写入）</td>
+</tr>
+<tr>
+<td><code>HKCU\Software\TANGENTA</code></td>
+<td><code>LocalTemplateFolder</code></td>
+<td>用户自己的模板文件夹</td>
+</tr>
+</tbody>
+</table>
+<p>全局文件夹的确定顺序：具有优先权的 IT 设置，否则为用户的选择（选项或 HKCU），否则为不具有优先权的 IT 设置，否则为 <code>C:\ProgramData\Tangenta\Vorlagen</code>。TANGENTA 更新时只会替换随附的模板；添加的模板会保留。</p>
+<h4 id="template-folders-linux-mac"><a name="template-folders-linux-mac"></a>Linux 和 macOS</h4>
+<table>
+<thead>
+<tr>
+<th>系统</th>
+<th>全局文件夹（默认）</th>
+<th>IT 设置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Linux（.deb、.rpm）</td>
+<td><code>/usr/share/tangenta/vorlagen</code>（软件包 <strong>tangenta-templates</strong>）</td>
+<td>文件 <code>/etc/tangenta/tangenta.ini</code></td>
+</tr>
+<tr>
+<td>Linux（Flatpak）</td>
+<td><code>/app/share/tangenta/vorlagen</code>（包含在软件包中）</td>
+<td>计算机上相同的文件 <code>/etc/tangenta/tangenta.ini</code></td>
+</tr>
+<tr>
+<td>macOS</td>
+<td><code>/Library/Application Support/Tangenta/Vorlagen</code>（安装包中的“Templates”部分）</td>
+<td>配置描述文件或文件 <code>ch.tangenta.Tangenta.plist</code></td>
+</tr>
+</tbody>
+</table>
+<p>在 Linux 上，软件包只创建空文件夹 <code>/etc/tangenta</code>；<strong>没有</strong> <code>tangenta.ini</code> 时，每个用户都可以在选项中选择全局文件夹。如果 IT 部门要设置它，则（以 root 身份）创建此文件：</p>
+<pre><code class="language-ini"># /etc/tangenta/tangenta.ini
+[Templates]
+GlobalTemplateFolder=/srv/company/tangenta-templates
+# 1 (default): this folder always applies, the field in the options is locked
+# 0: only a suggestion, the user's choice comes first
+GlobalTemplateFolderHasPriority=1
+</code></pre>
+<ul>
+<li>如果缺少 <code>GlobalTemplateFolderHasPriority</code>，则适用 <code>1</code>：创建该文件的人决定文件夹。<code>0</code> 或 <code>false</code> 使其仅作为建议。</li>
+<li>如果 <code>GlobalTemplateFolder</code> 为空或文件缺失，则适用用户的选择或表中的默认值。</li>
+<li>Flatpak 以只读方式读取计算机上的文件（在沙盒内位于 <code>/run/host/etc/tangenta/tangenta.ini</code>）。该文件夹必须对 Flatpak 可见，即位于主文件夹中、<code>/media</code> 或 <code>/run/media</code> 下；否则请使用 <code>flatpak override --filesystem=&lt;folder&gt;:ro ch.tangenta.Tangenta</code> 授予访问权限。</li>
+<li>TANGENTA 在打开选项或模板对话框时读取该文件；无需重新启动。</li>
+</ul>
+<p>在 macOS 上，相同的键 <code>GlobalTemplateFolder</code>（文本）和 <code>GlobalTemplateFolderHasPriority</code>（数字或是/否，默认 1）适用于 <code>ch.tangenta.Tangenta</code> 设置的顶层。TANGENTA 首先读取已部署的配置描述文件（<code>/Library/Managed Preferences/ch.tangenta.Tangenta.plist</code>，MDM），否则读取 <code>/Library/Preferences/ch.tangenta.Tangenta.plist</code>，例如通过以下命令创建：</p>
+<pre><code class="language-sh">sudo defaults write /Library/Preferences/ch.tangenta.Tangenta GlobalTemplateFolder &quot;/Volumes/Company/TANGENTA-Templates&quot;
+sudo defaults write /Library/Preferences/ch.tangenta.Tangenta GlobalTemplateFolderHasPriority -int 1
+</code></pre>
+<p>在 Linux 和 macOS 上，TANGENTA 只在其自己的设置中记住用户的选择（没有注册表）。</p>
+<h4 id="_4"><a name="_4"></a>使用模板</h4>
+<ul>
+<li><strong>保存</strong> 在第一次时会询问名称（建议：模板的名称），并写入一个普通文档。模板本身保持不变。</li>
+<li><strong>日期字段：</strong> 在模板中用方括号书写字段，TANGENTA 会在打开模板时填入当天的日期：<strong>[YYYY]</strong> 年份（2027）、<strong>[YY]</strong>（27）、<strong>[YYYY+1]</strong> 下一年或 <strong>[YYYY-1]</strong> 上一年（例如用于 12 月制作的新年贺卡）、<strong>[MM]</strong> 月份（03）、<strong>[M]</strong>（3）、<strong>[MMM]</strong> 月份名称（三月）、<strong>[DD]</strong> 日（06）、<strong>[D]</strong>（6）、<strong>[DDDD]</strong> 星期（星期六）、<strong>[HH]</strong> 小时（09）、<strong>[H]</strong>（9）、<strong>[mm]</strong> 分钟、<strong>[ss]</strong> 秒。区分大小写（<strong>[MM]</strong> 为月份，<strong>[mm]</strong> 为分钟）。月份和星期名称使用页面的语言。示例：“London, [D] [MMM] [YYYY]”。在模板本身中，字段保持原样。</li>
+<li>要更改模板，请用它创建一个文档，进行调整，然后用 <strong>另存为模板 …</strong> 以相同的名称保存。</li>
+</ul>
+<p>在 <strong>工具 &gt; 选项… &gt; 工作区 &gt; 常规</strong> 下，<strong>启动 TANGENTA 时：从模板新建文档</strong> 会在启动时立即让您选择模板。</p>
+<h2 id="dlg-export"><a name="dlg-export"></a>导出</h2>
+<p><strong>文件 &gt; 导出…</strong>（<code>Ctrl+E</code>）将文档或所选内容写入其他格式。</p>
+<ol>
+<li>在文件对话框中，选择 <strong>文件类型</strong> 和名称。如果不输入扩展名，TANGENTA 会添加所选类型的扩展名。TANGENTA 会记住文件夹和格式。</li>
+<li>根据格式的不同，随后会出现一个带有设置的 <strong>导出 – …</strong> 对话框。</li>
+<li>单击 <strong>导出</strong>。</li>
+</ol>
+<p><img alt="带分辨率、宽度和高度的“导出 – PNG”对话框" src="../img/en/dlg-export.png" width="520" /></p>
+<p><strong>仅选定对象</strong> 只输出所选内容（所选对象周围的矩形）。如果已选择内容，该复选框已被勾选。区域的大小（mm）显示在其下方。</p>
+<h3 id="_5"><a name="_5"></a>矢量格式</h3>
+<table>
+<thead>
+<tr>
+<th>格式</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>SVG – Scalable Vector Graphics</strong></td>
+<td>用于网站和其他矢量程序</td>
+</tr>
+<tr>
+<td><strong>AI – Adobe Illustrator</strong></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>EPS – Encapsulated PostScript</strong></td>
+<td>该格式无法表示透明度、阴影、模糊或透镜。这些区域会连同其下方的内容一起，按其精确形状作为图像嵌入；所有不透明的部分仍保持矢量。您可以在 <strong>透明度栅格化分辨率：</strong> 下为此选择分辨率。</td>
+</tr>
+<tr>
+<td><strong>DXF – AutoCAD</strong></td>
+<td>用于 CAD、激光和绘图仪；透明度的处理与 EPS 相同</td>
+</tr>
+<tr>
+<td><strong>CDR – 矢量绘图</strong></td>
+<td>版本 16（X6）或 13（X3），参见 <a href="#cdr">CDR</a></td>
+</tr>
+<tr>
+<td><strong>TTF – TrueType 字体（所选内容作为字形）</strong></td>
+<td>所选对象成为字体的一个字形。您以字体单位（一个 em = 1000 个单位）指定 <strong>字体名称：</strong>、<strong>字符：</strong>、<strong>对象高度：</strong>、<strong>底边（基线 = 0）：</strong> 和 <strong>左右间距：</strong>。现有的 TANGENTA 字体会被扩展。</td>
+</tr>
+</tbody>
+</table>
+<h3 id="_6"><a name="_6"></a>图像格式</h3>
+<p>PNG、JPEG、TIFF、WebP、BMP、GIF、ICO、PSD 和 PCX：</p>
+<table>
+<thead>
+<tr>
+<th>设置</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>分辨率</strong></td>
+<td>以 dpi 为单位；像素大小由区域和分辨率得出</td>
+</tr>
+<tr>
+<td><strong>宽度</strong>、<strong>高度</strong></td>
+<td>以像素为单位；更改它们会改变分辨率，宽高比保持不变</td>
+</tr>
+<tr>
+<td><strong>颜色模式：</strong></td>
+<td><strong>RGB 颜色（24 位）</strong>、<strong>灰度（8 位）</strong> 或 <strong>黑白（1 位）</strong></td>
+</tr>
+<tr>
+<td><strong>透明背景</strong></td>
+<td>仅适用于支持透明度的格式（PNG、TIFF、WebP、GIF、ICO、PSD）</td>
+</tr>
+<tr>
+<td><strong>质量：</strong></td>
+<td>用于 JPEG 和 WebP，1–100%（默认 90%）</td>
+</tr>
+</tbody>
+</table>
+<h3 id="html"><a name="html"></a>HTML</h3>
+<p>选择 <strong>HTML – 所有页面</strong> 作为文件类型，或使用 <strong>文件 &gt; 发布到 Web：HTML…</strong>，可将文档的所有页面写入为网页。</p>
+<h2 id="dlg-pdf"><a name="dlg-pdf"></a>PDF</h2>
+<p>您可以通过两种方式创建 PDF：</p>
+<ul>
+<li><strong>文件 &gt; 共享为 PDF…</strong>：在保存对话框中，在 <strong>PDF 预设：</strong> 下选择一个预设；<strong>设置…</strong> 打开所有设置。</li>
+<li>使用 PDF 文件类型的 <strong>文件 &gt; 导出…</strong> 会直接打开 <strong>PDF 设置</strong> 对话框。如果已选择内容，导出范围会设为 <strong>选定内容</strong>。</li>
+</ul>
+<p>内置预设有 <strong>印前</strong>、<strong>Web</strong>、<strong>文档分发</strong>、<strong>编辑</strong>、<strong>PDF/X-1a</strong>、<strong>PDF/X-3</strong>、<strong>存档 (CMYK)</strong> 和 <strong>存档 (RGB)</strong>。使用 <strong>+</strong> 将当前设置保存为自定义预设，使用 <strong>−</strong> 删除自定义预设。TANGENTA 会记住上次使用的预设。</p>
+<p><img alt="PDF 设置的“常规”选项卡" src="../img/en/dlg-pdf.png" width="700" /></p>
+<table>
+<thead>
+<tr>
+<th>选项卡</th>
+<th>主要设置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>常规</strong></td>
+<td><strong>导出范围</strong>（<strong>当前文档</strong>、<strong>选定内容</strong>、<strong>当前页面</strong>、<strong>页面：</strong> 例如 <code>1-3, 5</code>）、<strong>页面大小</strong>（<strong>与 TANGENTA 中定义的相同</strong> 或 <strong>由所选对象决定</strong>）、<strong>PDF 预设：</strong>、<strong>兼容性：</strong>（Acrobat 4.0 到 9.0、PDF/X-1a、PDF/X-3、PDF/A-1b、PDF/A-2b）</td>
+</tr>
+<tr>
+<td><strong>颜色</strong></td>
+<td><strong>颜色输出为：</strong> <strong>原生</strong>（与文档中相同，RGB）、<strong>RGB</strong>、<strong>CMYK</strong> 或 <strong>灰度</strong>；<strong>嵌入颜色配置文件：sRGB IEC61966-2.1</strong>；<strong>保留文档叠印</strong></td>
+</tr>
+<tr>
+<td><strong>文档</strong></td>
+<td><strong>作者：</strong>、<strong>关键字：</strong>、<strong>主题：</strong>、<strong>优化以便快速网页查看</strong>、<strong>生成书签</strong>（每页一个，使用页面名称）、<strong>生成缩略图</strong>、<strong>启动时显示：</strong>、<strong>编码</strong> ASCII 85 或二进制</td>
+</tr>
+<tr>
+<td><strong>对象</strong></td>
+<td><strong>位图压缩</strong>（无、ZIP、JPEG 及 JPEG 质量）、针对彩色、灰度和单色的 <strong>位图缩减取样</strong>、<strong>压缩文本和线条图</strong>、<strong>将所有文本导出为曲线</strong>、<strong>在文档中嵌入字体</strong>、<strong>嵌入 Base 14 字体</strong>、<strong>字体子集</strong>、<strong>将复杂填充渲染为位图</strong>（用于较旧的照排机）</td>
+</tr>
+<tr>
+<td><strong>印前</strong></td>
+<td><strong>出血限制：</strong>（mm）、<strong>打印标记</strong>：<strong>裁切标记</strong>、<strong>套准标记</strong>、<strong>文件信息</strong>、<strong>密度计刻度</strong>。有出血或标记时，PDF 页面会变大；成品尺寸（TrimBox）和出血（BleedBox）会存储在 PDF 中。</td>
+</tr>
+<tr>
+<td><strong>安全性</strong></td>
+<td><strong>打开文档的密码</strong>、<strong>权限密码</strong>、<strong>允许打印：</strong>、<strong>允许更改：</strong>、<strong>允许复制文本、图像和其他内容</strong></td>
+</tr>
+<tr>
+<td><strong>无问题</strong> / <strong>问题</strong></td>
+<td>印前检查：列出可能的问题并附说明。<strong>不再检查</strong> 关闭此检查。如果报告了错误，TANGENTA 会在写入文件之前询问。</td>
+</tr>
+</tbody>
+</table>
+<p>某些设置需要 Ghostscript：CMYK 和灰度输出、PDF/X、PDF/A-2b、密码保护、作者和关键字、书签、缩略图以及快速网页查看。如果缺少 Ghostscript，TANGENTA 仍会写入 PDF，并报告缺少的内容。印前检查会提前发出警告。</p>
+<h2 id="dlg-print"><a name="dlg-print"></a>打印</h2>
+<ul>
+<li><strong>文件 &gt; 打印…</strong>（<code>Ctrl+P</code>）打开系统打印对话框。您可以打印所有页面、当前页面或某个页面范围。</li>
+<li><strong>文件 &gt; 打印预览…</strong> 在打印前显示页面。</li>
+</ul>
+<p>在 <strong>工具 &gt; 选项 &gt; 全局 &gt; 打印</strong> 下，您可以指定是否默认只打印当前页面。在 <strong>驱动程序兼容性</strong> 下，<strong>打印机可以调整文档页面大小</strong> 决定页面如何放在纸张上：不选此选项时，页面在纸张上居中，必要时会缩小。文本始终作为曲线打印。</p>
+<p>文档选项中的标签和版式（如“书籍”）在打印时会分布到各个纸张上。</p>
+<h2 id="dlg-print-merge"><a name="dlg-print-merge"></a>套打</h2>
+<p>套打会多次打印一个文档，每次使用不同的信息，例如胸牌、请柬或代金券。</p>
+<ol>
+<li>在文本中写入占位符，例如“亲爱的 {FirstName} {Name}”。字段名放在花括号 { } 中。旧文档中使用书名号 « » 的占位符仍然有效。</li>
+<li>创建一个 CSV 格式的数据表，例如在电子表格中创建。第一行包含字段名（FirstName、Name …），后面每一行是一条记录。TANGENTA 会自动识别分隔符（分号、逗号、制表符）。</li>
+<li>选择 <strong>文件 &gt; 套打…</strong>，然后选择 <strong>打开数据表…</strong>。</li>
+<li>使用 <strong>预览记录：</strong> 或在表格中单击，绘图区会显示某条记录的效果。<strong>显示占位符</strong> 会再次显示字段。</li>
+<li>如有需要，在 <strong>记录：</strong> 下限制输出，例如“1-3, 7”。留空表示全部。</li>
+<li><strong>另存为 PDF…</strong> 将所有记录写入一个 PDF（每条记录包含所有页面），<strong>打印…</strong> 将它们发送到打印机。</li>
+</ol>
+<p>对话框显示文档包含哪些占位符，以及其中哪些在表格中没有对应的列。没有对应列的占位符保持不变。</p>
+<h2 id="collect-output"><a name="collect-output"></a>收集输出</h2>
+<p><strong>文件 &gt; 收集输出…</strong> 将印刷厂或另一台计算机所需的所有内容放入所选目标文件夹中的新文件夹“‹名称› – Output”：</p>
+<ul>
+<li>文档的副本（.tng）和包含所有页面的 PDF，</li>
+<li>在“Fonts”文件夹中，文档中使用的所有字体的字体文件，</li>
+<li>在“Images”文件夹中，原始形式的图像，</li>
+<li>报告“Output-Info.txt”，包含页面大小、字体、图像及其有效分辨率。</li>
+</ul>
+<p>没有字体文件的字体和低于 200 dpi 的图像会在最后以及报告中列出。</p>
+<blockquote>
+<p><strong>注意：</strong> 在传递字体文件之前，请检查字体的许可证。</p>
+</blockquote>
+<h2 id="dlg-imposition"><a name="dlg-imposition"></a>拼版</h2>
+<p><strong>文件 &gt; 拼版…</strong> 将页面排列在较大的纸张上以便印刷，例如用于小册子，或者在一张纸上排多张名片。右侧显示每张纸正面和背面的预览。</p>
+<table>
+<thead>
+<tr>
+<th>设置</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>版式：</strong></td>
+<td><strong>准备印刷（成品尺寸 + 出血）</strong>、<strong>小册子 – 骑马钉（每个印张面 2 页）</strong>、<strong>8 页折手 – 十字折（每个印张面 4 页）</strong>、<strong>多页拼版（按页面顺序）</strong>、<strong>重复版面（如名片）</strong>、<strong>单页（含出血和标记）</strong></td>
+</tr>
+<tr>
+<td><strong>纸张：</strong></td>
+<td>A4、A3、SRA3、A5、SRA4、A2、Letter、Tabloid 或使用自定义宽度和高度的 <strong>自定义</strong></td>
+</tr>
+<tr>
+<td><strong>页面：</strong></td>
+<td>文档的哪些页面（从 … <strong>到</strong> …）</td>
+</tr>
+<tr>
+<td><strong>双面翻转：</strong></td>
+<td><strong>沿短边</strong> 或 <strong>沿长边</strong>，与打印机在双面打印时翻转纸张的方式一致（仅限小册子和折手）。对于横向 A4 上的小册子：短边。</td>
+</tr>
+<tr>
+<td><strong>折手：</strong></td>
+<td><strong>套叠（骑马钉）</strong> 或 <strong>叠放（胶装）</strong>（仅限 8 页折手）</td>
+</tr>
+<tr>
+<td><strong>列 / 行：</strong></td>
+<td>每张纸的份数；<strong>自动</strong> 尽可能多地放置（多页拼版、重复版面）</td>
+</tr>
+<tr>
+<td><strong>间距：</strong></td>
+<td>各份之间的距离；对于折手，为天头裁切量</td>
+</tr>
+<tr>
+<td><strong>出血：</strong></td>
+<td>超出成品尺寸印刷的边距</td>
+</tr>
+<tr>
+<td><strong>补全缺失的出血（镜像页面边缘）</strong></td>
+<td>在没有内容超出页面边缘的地方，页面最外侧的边缘会被镜像到出血区域中。这样，即使图像和区域正好在页面边缘结束，裁切后也不会留下白边。真正超出边缘的内容优先。</td>
+</tr>
+<tr>
+<td><strong>爬移：</strong></td>
+<td>内侧纸张的页面向书脊方向移动，以免折叠后向外偏移（仅限小册子和折手）。</td>
+</tr>
+<tr>
+<td><strong>标记：</strong></td>
+<td><strong>裁切标记</strong>、<strong>折叠标记</strong>、<strong>文件信息</strong></td>
+</tr>
+</tbody>
+</table>
+<p>在预览下方，TANGENTA 会描述结果，对于小册子和折手，还会说明印刷后如何配页、折叠和装订纸张。</p>
+<p><strong>打印…</strong> 打印拼版后的纸张；<strong>另存为 PDF…</strong> 将它们写入 PDF 文件。</p>
+<h3 id="print-ready"><a name="print-ready"></a>准备印刷</h3>
+<p>印刷厂通常要求以 <strong>成品尺寸加出血</strong> 的 PDF 提供数据：对于带 2 mm 出血的 A3 日历，每个 PDF 页面为 301 x 424 mm（297 + 2 x 2 mm，420 + 2 x 2 mm）。印刷后会裁切到成品尺寸。</p>
+<ol>
+<li>打开 <strong>文件 &gt; 拼版…</strong>，在 <strong>版式</strong> 下选择 <strong>准备印刷（成品尺寸 + 出血）</strong>。</li>
+<li>设置 <strong>出血</strong>，例如 <strong>2 mm</strong>（TANGENTA 建议 2 mm）。TANGENTA 会关闭裁切标记和文件信息，因为印刷厂通常不需要它们。</li>
+<li><strong>大小：</strong> 如果文档已经是成品尺寸，选择 <strong>原始大小</strong>；否则，例如选择 <strong>缩放到 A3</strong> 将 A4 页面放大到 A3。</li>
+<li>如果照片或区域正好在页面边缘结束，请保持 <strong>补全缺失的出血（镜像页面边缘）</strong> 处于打开状态。</li>
+<li><strong>另存为 PDF…</strong> – 建议的名称为“… – print-ready.pdf”。</li>
+</ol>
+<p>PDF 包含每个页面的成品尺寸（TrimBox）和出血（BleedBox），以便印刷厂正确裁切。此处纸张格式无关紧要：每个页面都会成为单独的 PDF 页面。</p>
+</body></html>

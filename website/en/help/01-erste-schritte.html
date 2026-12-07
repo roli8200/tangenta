@@ -24,9 +24,32 @@
 <h1 id="getting-started">Getting Started</h1>
 <p>This chapter takes you from installation to your first saved drawing: set up TANGENTA, create a document, draw a shape, save it, open it again, and undo steps.</p>
 <h2 id="installation">Installation</h2>
-<p>You can find the installation packages on the download page (https://tangenta.ch/download.html) and on GitHub (https://github.com/roli8200/tangenta/releases/latest). In the following examples, <code>0.92</code> stands for the version number; use the number of your file.</p>
+<p>You can find the installation packages on the download page (https://tangenta.ch/download.html) and on GitHub (https://github.com/roli8200/tangenta/releases/latest). In the following examples, <code>0.94</code> stands for the version number; use the number of your file.</p>
+<p>On every system, TANGENTA comes with three extras that you can install or leave out:</p>
+<table>
+<thead>
+<tr>
+<th>Extra</th>
+<th>Contents</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Templates</td>
+<td>156 templates for flyers, cards, calendars, letters and more (see <a href="12-dateien.html#templates">Templates</a>)</td>
+</tr>
+<tr>
+<td>Fonts</td>
+<td>226 free font families used by the templates; on Windows you choose after the installation which ones are installed</td>
+</tr>
+<tr>
+<td>AI models</td>
+<td>models for "Remove background" and the drawing styles; without them TANGENTA downloads them from the internet the first time they are used</td>
+</tr>
+</tbody>
+</table>
+<p>Style transfer is always part of the program.</p>
 <h3 id="windows-10-and-11">Windows 10 and 11</h3>
-<p>There are two packages:</p>
 <table>
 <thead>
 <tr>
@@ -36,18 +59,23 @@
 </thead>
 <tbody>
 <tr>
-<td><code>TANGENTA-0.92-x64-setup.exe</code></td>
-<td>Installation with a wizard, for a single computer</td>
+<td><code>TANGENTA-0.94-x64-setup.exe</code></td>
+<td>Installation with a wizard; downloads the AI models during installation</td>
 </tr>
 <tr>
-<td><code>TANGENTA-0.92-x64.msi</code></td>
-<td>Network deployment, for example via GPO, Intune, or a script</td>
+<td><code>TANGENTA-0.94-x64-setup-offline.exe</code></td>
+<td>the same with built-in AI models, no internet needed</td>
+</tr>
+<tr>
+<td><code>TANGENTA-0.94-x64.msi</code></td>
+<td>Network deployment, for example via GPO, Intune, or a script; contains the AI models</td>
 </tr>
 </tbody>
 </table>
 <ol>
-<li>Download <code>TANGENTA-0.92-x64-setup.exe</code>.</li>
+<li>Download <code>TANGENTA-0.94-x64-setup.exe</code>.</li>
 <li>Double-click the file and follow the wizard.</li>
+<li>At the end, the setup opens the selection of bundled fonts. Check the fonts you want to install and click <strong>Apply</strong> (see <a href="06-text.html#dlg-fonts">Installing bundled fonts</a>). You can also close the selection and make it later under <strong>Tools &gt; Install fonts</strong>.</li>
 <li>Start TANGENTA from the Start menu.</li>
 </ol>
 <p>The packages are not signed yet. If Windows shows the message "Windows protected your PC", click <strong>More info</strong> and then <strong>Run anyway</strong>.</p>
@@ -62,67 +90,125 @@
 <tbody>
 <tr>
 <td>Setup, no prompts</td>
-<td><code>TANGENTA-0.92-x64-setup.exe /quiet</code></td>
+<td><code>TANGENTA-0.94-x64-setup.exe /quiet</code></td>
 </tr>
 <tr>
 <td>Setup with progress display</td>
-<td><code>TANGENTA-0.92-x64-setup.exe /passive</code></td>
+<td><code>TANGENTA-0.94-x64-setup.exe /passive</code></td>
 </tr>
 <tr>
 <td>Target folder and desktop shortcut</td>
-<td><code>TANGENTA-0.92-x64-setup.exe /quiet InstallFolder="D:\Programme\TANGENTA" DesktopShortcut=1</code></td>
+<td><code>TANGENTA-0.94-x64-setup.exe /quiet InstallFolder="D:\Programme\TANGENTA" DesktopShortcut=1</code></td>
 </tr>
 <tr>
-<td>Uninstall setup</td>
-<td><code>TANGENTA-0.92-x64-setup.exe /uninstall /quiet</code></td>
+<td>Setup without drawing or background-removal models</td>
+<td><code>TANGENTA-0.94-x64-setup.exe /quiet InstallDrawingModels=0 InstallMattingModel=0</code></td>
+</tr>
+<tr>
+<td>Remove setup</td>
+<td><code>TANGENTA-0.94-x64-setup.exe /uninstall /quiet</code></td>
 </tr>
 <tr>
 <td>MSI, no prompts</td>
-<td><code>msiexec /i TANGENTA-0.92-x64.msi /qn</code></td>
+<td><code>msiexec /i TANGENTA-0.94-x64.msi /qn</code></td>
 </tr>
 <tr>
 <td>MSI with target folder</td>
-<td><code>msiexec /i TANGENTA-0.92-x64.msi /qn INSTALLFOLDER="D:\Programme\TANGENTA" DESKTOPSHORTCUT=1</code></td>
+<td><code>msiexec /i TANGENTA-0.94-x64.msi /qn INSTALLFOLDER="D:\Programme\TANGENTA" DESKTOPSHORTCUT=1</code></td>
+</tr>
+<tr>
+<td>MSI without AI models</td>
+<td><code>msiexec /i TANGENTA-0.94-x64.msi /qn MODELS=None</code></td>
+</tr>
+<tr>
+<td>MSI with certain fonts only</td>
+<td><code>msiexec /i TANGENTA-0.94-x64.msi /qn FONTS=Sans,Serif</code></td>
 </tr>
 <tr>
 <td>MSI with log file</td>
-<td><code>msiexec /i TANGENTA-0.92-x64.msi /qn /l*v C:\Temp\tangenta.log</code></td>
+<td><code>msiexec /i TANGENTA-0.94-x64.msi /qn /l*v C:\Temp\tangenta.log</code></td>
 </tr>
 <tr>
-<td>Uninstall MSI</td>
-<td><code>msiexec /x TANGENTA-0.92-x64.msi /qn</code></td>
+<td>Remove MSI</td>
+<td><code>msiexec /x TANGENTA-0.94-x64.msi /qn</code></td>
 </tr>
 </tbody>
 </table>
+<p>Values for <strong>MODELS</strong>: <code>All</code> (default), <code>None</code>, <code>Drawing</code> (drawing models), <code>Matting</code> (background removal) or <code>Drawing,Matting</code>. Values for <strong>FONTS</strong> (also for the setup): <code>Default</code> (default for a silent installation: all, as long as no selection has ever been made on the computer; on an update the previous selection is kept), <code>All</code>, <code>None</code>, <code>Ask</code> (font selection after the installation; default when the setup or MSI runs with a user interface) or a list of the groups <code>Sans</code>, <code>Serif</code>, <code>Display</code>, <code>Script</code>, <code>Mono</code>, <code>Decorative</code>, <code>Historic</code>. All font files are placed in the program folder under <code>fonts</code>; only the selected ones are installed, and for all users. TANGENTA skips fonts that are already present on the computer. When you remove TANGENTA, the fonts that TANGENTA installed for all users are removed as well.</p>
 <h3 id="macos-13-or-later">macOS 13 or later</h3>
-<p><code>TANGENTA-0.92-macos.dmg</code> runs on Macs with Apple silicon and with Intel processors.</p>
-<ol>
-<li>Double-click the disk image to open it.</li>
-<li>Drag TANGENTA to the <strong>Applications</strong> folder.</li>
-<li>Start TANGENTA from the Applications folder.</li>
-</ol>
-<p>The Mac version is not yet notarized by Apple. macOS therefore refuses to open it the first time:</p>
+<p>Both files run on Macs with Apple silicon and with Intel processors:</p>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>TANGENTA-0.94-macos.pkg</code></td>
+<td>Installer; under <strong>Customize</strong> you choose templates, fonts and AI models</td>
+</tr>
+<tr>
+<td><code>TANGENTA-0.94-macos.dmg</code></td>
+<td>only the program, to drag into the <strong>Applications</strong> folder</td>
+</tr>
+</tbody>
+</table>
+<p>With the <code>.pkg</code>, double-click the file and follow the installer. With the <code>.dmg</code>, open the disk image, drag TANGENTA into the <strong>Applications</strong> folder and start it from there.</p>
+<p>The Mac version is not notarized by Apple yet. macOS therefore refuses to open it the first time:</p>
 <ol>
 <li>Open <strong>System Settings &gt; Privacy &amp; Security</strong>.</li>
-<li>Scroll down and click <strong>Open Anyway</strong> next to the note about TANGENTA.</li>
+<li>Scroll down and click <strong>Open Anyway</strong> next to the notice about TANGENTA.</li>
 </ol>
 <p>Alternatively, remove the quarantine flag in Terminal:</p>
 <pre><code class="language-sh">xattr -dr com.apple.quarantine /Applications/TANGENTA.app
 </code></pre>
-<h3 id="debian-and-ubuntu">Debian and Ubuntu</h3>
-<p>There is one package each for Debian 12, Debian 13, Ubuntu 24.04, and Ubuntu 26.04. Qt 6.10 is included in the package. Choose the package for your system and install it in the terminal:</p>
-<pre><code class="language-sh">sudo apt install ./tangenta_0.92-1.debian12_amd64.deb
+<p>Silent installation for IT, with all parts:</p>
+<pre><code class="language-sh">sudo installer -pkg TANGENTA-0.94-macos.pkg -target /
 </code></pre>
-<p>Uninstall: <code>sudo apt remove tangenta</code></p>
+<p>For a selection, write the parts to a file with <code>installer -showChoiceChangesXML -pkg TANGENTA-0.94-macos.pkg &gt; choices.xml</code>, adjust it and install with <code>-applyChoiceChangesXML choices.xml</code>. The fonts go to <code>/Library/Fonts/TANGENTA</code>, templates and models to <code>/Library/Application Support/Tangenta</code>.</p>
+<h3 id="debian-and-ubuntu">Debian and Ubuntu</h3>
+<p>There is one program package each for Debian 12, Debian 13, Ubuntu 24.04 and Ubuntu 26.04, plus three extra packages for all of them: <code>tangenta-templates</code>, <code>tangenta-fonts</code> and <code>tangenta-models</code>. Qt 6.10 is included in the program package. Put the packages in one folder and install them in a terminal:</p>
+<pre><code class="language-sh">sudo apt install ./tangenta_0.94-1.debian13_amd64.deb ./tangenta-templates_0.94-1_all.deb \
+     ./tangenta-fonts_0.94-1_all.deb ./tangenta-models_0.94-1_all.deb
+</code></pre>
+<p>Leave out any extra you do not want. Remove: <code>sudo apt remove tangenta tangenta-templates tangenta-fonts tangenta-models</code></p>
+<h3 id="fedora-almalinux-rocky-linux-rhel-and-opensuse">Fedora, AlmaLinux, Rocky Linux, RHEL and openSUSE</h3>
+<p>There is one program package each for Fedora 43 (<code>fc43</code>), AlmaLinux, Rocky Linux and RHEL 9 and 10 (<code>el9</code>, <code>el10</code>), openSUSE Tumbleweed (<code>suse.tw</code>) and openSUSE Leap 16 (<code>suse.lp160</code>), plus the same three extra packages as for Debian:</p>
+<pre><code class="language-sh">sudo dnf install ./tangenta-0.94-1.fc43.x86_64.rpm ./tangenta-templates-0.94-1.noarch.rpm \
+     ./tangenta-fonts-0.94-1.noarch.rpm ./tangenta-models-0.94-1.noarch.rpm
+</code></pre>
+<p>On openSUSE, use <code>sudo zypper install</code> with the same files. Remove: <code>sudo dnf remove tangenta</code> or <code>sudo zypper remove tangenta</code> (and the extra packages likewise).</p>
 <h3 id="other-linux-systems-flatpak">Other Linux systems (Flatpak)</h3>
-<p>For Fedora, openSUSE, Arch, Mint, and all other systems with Flatpak. Flatpak fetches the KDE runtime (Qt 6.10) from Flathub during installation.</p>
-<pre><code class="language-sh">flatpak install --user TANGENTA-0.92-x86_64.flatpak
+<p>For Arch, Mint, and all other systems with Flatpak. Templates, fonts and style transfer are included in the package; the fonts are visible only to TANGENTA. There are two packages; install one or the other:</p>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Contents</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>TANGENTA-0.94-x86_64.flatpak</code></td>
+<td>downloads the other AI models from the internet when needed</td>
+</tr>
+<tr>
+<td><code>TANGENTA-0.94-x86_64-models.flatpak</code></td>
+<td>with all AI models, no internet needed</td>
+</tr>
+</tbody>
+</table>
+<p>Flatpak fetches the KDE runtime (Qt 6.10) from Flathub during installation.</p>
+<pre><code class="language-sh">flatpak install --user TANGENTA-0.94-x86_64.flatpak
 flatpak run ch.tangenta.Tangenta
 </code></pre>
+<p>How IT sets a shared template folder on Linux and macOS is described under <a href="12-dateien.html#template-folders-linux-mac">Template folders</a>.</p>
 <blockquote>
-<p><strong>Tip:</strong> To check that the downloaded files are unchanged, use the checksum file <code>SHA256SUMS-0.92.txt</code>: <code>sha256sum --ignore-missing -c SHA256SUMS-0.92.txt</code></p>
+<p><strong>Tip:</strong> To check that the downloaded files are unchanged, use the checksum file <code>SHA256SUMS-0.94.txt</code>: <code>sha256sum --ignore-missing -c SHA256SUMS-0.94.txt</code></p>
 </blockquote>
-<h2 id="the-first-start">The first start</h2>
+<h2 id="first-start">The first start</h2>
 <p>At startup, TANGENTA briefly shows a splash screen with the version number. Then the main window opens with an empty A4 portrait document.</p>
 <p>The user interface follows the language of your system. To choose a different language, use <strong>View &gt; Language</strong>; it takes effect at the next start (see <a href="13-anpassen.html">Customizing</a>).</p>
 <p>What happens at startup is set under <strong>Tools &gt; Options &gt; Workspace &gt; General</strong>, in the field "On TANGENTA startup:":</p>
@@ -140,7 +226,7 @@ flatpak run ch.tangenta.Tangenta
 </tr>
 <tr>
 <td>New Document from Template</td>
-<td>asks for a file and opens it as a new, untitled document</td>
+<td>shows the template dialog and opens the chosen template as a new, untitled document</td>
 </tr>
 <tr>
 <td>Open Document</td>
@@ -152,10 +238,11 @@ flatpak run ch.tangenta.Tangenta
 </tr>
 <tr>
 <td>Nothing / Welcome Screen</td>
-<td>empty document; TANGENTA has no Welcome screen</td>
+<td>start page without a document: <strong>New Document</strong>, <strong>Open</strong> and the recently opened files</td>
 </tr>
 </tbody>
 </table>
+<p>If you open a file by double-clicking it in Explorer, TANGENTA shows the file name and progress until it has finished loading, never an empty page.</p>
 <p>For an overview of menus, bars, and dockers, see the chapter <a href="02-oberflaeche.html">The User Interface</a>.</p>
 <h2 id="creating-a-new-document">Creating a new document</h2>
 <p>Choose <strong>File &gt; New</strong> (<code>Ctrl+N</code>). TANGENTA creates a new document with an A4 page in its own document window.</p>
@@ -252,6 +339,19 @@ flatpak run ch.tangenta.Tangenta
 </ul>
 <p>On Windows, you can associate <code>.vek</code> files with TANGENTA so that they open with a double-click: <strong>Tools &gt; Options &gt; Global &gt; Filters &gt; Associate</strong>.</p>
 <p>For more about formats, import, and export, see the chapter <a href="12-dateien.html#formats">Files</a>.</p>
+<h3 id="remote">Editing in ThurWiki or on a SharePoint server</h3>
+<p>TANGENTA can edit a drawing directly from <strong>ThurWiki</strong>, from an <strong>on-premises SharePoint server</strong> or another WebDAV store and save it back there – just like Word and Excel.</p>
+<ul>
+<li><strong>From ThurWiki</strong>: in the library, choose <strong>Edit in TANGENTA</strong> on the document. The first time, the browser asks whether it may open TANGENTA.</li>
+<li><strong>With the address</strong>: <strong>File &gt; Open from address …</strong> and paste the address of the document (for example copied from SharePoint).</li>
+</ul>
+<p>While you work, the drawing is <strong>locked</strong> for others; the title bar shows the server. <strong>Save</strong> (Ctrl+S) writes it back; in ThurWiki every save creates a new version ("Saved with TANGENTA"). When you close it, TANGENTA releases the lock.</p>
+<ul>
+<li><strong>Sign-in</strong>: on the company network TANGENTA usually signs in to the SharePoint server automatically with your Windows account. Otherwise it asks for user name and password – for ThurWiki your user name and an <strong>app password</strong> from your profile. <strong>Remember sign-in on this computer</strong> stores it in the Windows Credential Manager.</li>
+<li><strong>If someone else is editing</strong> the drawing, TANGENTA offers to open it read-only. Keep your changes with <strong>Save as</strong> as a separate file.</li>
+<li><strong>Save as</strong> turns the drawing into a separate file on your computer and releases the lock on the server.</li>
+<li><strong>Recent files</strong> lists the address; clicking it opens the drawing from the server again.</li>
+</ul>
 <h2 id="undo">Undo</h2>
 <ul>
 <li><strong>Edit &gt; Undo</strong> (<code>Ctrl+Z</code>) reverses the last step. The menu item names the step, for example "Undo: Fill".</li>
@@ -265,6 +365,7 @@ flatpak run ch.tangenta.Tangenta
 <h2 id="closing-a-document-and-exiting">Closing a document and exiting</h2>
 <ul>
 <li><strong>File &gt; Close</strong> (<code>Ctrl+F4</code>) closes the current document, <strong>File &gt; Close All</strong> closes all documents.</li>
+<li>Once the last document is closed, TANGENTA shows the start page: <strong>New Document</strong>, <strong>Open</strong>, <strong>Getting Started</strong>, <strong>Tutorial Videos</strong> and the recently opened files to click. You can also drag files onto this area. Tools, bars and dockers reappear as soon as a document is open.</li>
 <li><strong>File &gt; Exit</strong> (<code>Alt+F4</code>) exits TANGENTA.</li>
 </ul>
 <p>If a document has unsaved changes, TANGENTA asks first: "The document has been modified. Save changes?" Choose Save, Discard, or Cancel.</p>

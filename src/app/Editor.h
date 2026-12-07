@@ -16,6 +16,7 @@
 #include "Vectorizer.h"
 
 #include <QList>
+#include <QMarginsF>
 #include <QMimeData>
 #include <QObject>
 #include <QVariant>
@@ -73,7 +74,12 @@ public:
     const Document& document() const { return *m_doc; }
     void setDocument(std::unique_ptr<Document> doc, const QString& filePath);
     QString filePath() const { return m_filePath; }
-    void setFilePath(const QString& path) { m_filePath = path; }
+    void setFilePath(const QString& path)
+    {
+        m_filePath = path;
+        if (m_doc)
+            m_doc->setFileName(path);
+    }
 
     // --- Mehrere offene Dokumente ---------------------------------------------------------
     // Genau eines ist aktiv (document()); die übrigen ruhen mit Seite und Auswahl.
@@ -156,6 +162,8 @@ public:
     // (Zeichenreihenfolge, hinten nach vorn)
     QList<const DrawObject*> pickableObjects() const;
     const DrawObject* objectAt(const QPointF& point, double tolerance) const;
+    // Strg+Klick: das innerste getroffene Objekt in Gruppen (wie im Objekt-Manager ein Kind auswählen)
+    const DrawObject* innermostObjectAt(const QPointF& point, double tolerance) const;
     bool treatAllObjectsAsFilled() const { return m_treatAllAsFilled; }
     void setTreatAllObjectsAsFilled(bool on) { m_treatAllAsFilled = on; }
 
@@ -184,6 +192,9 @@ public:
 
     // --- Befehle (je ein Undo-Schritt) ------------------------------------------------------
     NodeId addObject(std::unique_ptr<DrawObject> object, const QString& label);
+    // Gezogene Ecken (Start, Ende) für das nächste addObject: auf einer Perspektive-Ebene bleiben genau diese Ecken stehen,
+    // in welche Richtung auch gezogen wurde (Video 64)
+    void setDragCorners(const QPointF& start, const QPointF& end) { m_dragCorners = std::make_pair(start, end); }
     // Bild einfügen (Datei unverändert bzw. Bild aus der Zwischenablage), mittig um center oder
     // auf der Seitenmitte. Grösse aus der Auflösung der Datei (sonst 96 dpi).
     // Liefert InvalidNodeId, wenn die Daten kein lesbares Bild sind.
@@ -289,6 +300,9 @@ public:
     enum class ClipFit { Center, FitProportional, FillProportional, Stretch };
     void fitSuperClipContents(ClipFit fit);
     void setSuperClipContentsLocked(bool locked);
+    // Gewählte SuperClips: Inhalt ausserhalb der Rahmenform zeigen (ausstanzen) bzw. Rahmen nur als Maske
+    void setSuperClipCutOut(bool on);
+    void setSuperClipFrameHidden(bool hidden);
     void setSelectionLens(const Lens& lens);
     void setSelectionBevel(const Bevel& bevel);
     void setSelectionShadow(const DropShadow& shadow, const QString& label);
@@ -319,6 +333,8 @@ public:
     // Transparenz, Mischmodus und Schatten bleiben am Bild). Je ein Rückgängig-Schritt.
     bool addBitmapEffect(const BitmapEffect& effect, const QString& label);
     void setBitmapEffects(NodeId id, const QList<BitmapEffect>& effects, const QString& label);
+    // Mehrere Objekte in einem Rückgängig-Schritt (Andockfenster Anpassungen bei Mehrfachauswahl)
+    void setBitmapEffects(const QList<std::pair<NodeId, QList<BitmapEffect>>>& changes, const QString& label);
     NodeId bakeBitmapEffects(NodeId id, const QImage& pixels, const QRectF& bounds, const QString& label);
 
     // Hülle (Effekte > Hülle): Grundformen, Kurven und Text; das Objekt bleibt, was es ist
@@ -382,6 +398,9 @@ public:
     // passen), so viele Zeilen, wie auf die Seite passen
     TableObject::Window defaultTableWindow(const sheet::Data& data) const;
     NodeId importTable(const QList<QStringList>& rows, const QString& link, const QString& label, const QString& sheet = {});
+    // Werte (z.B. aus Excel kopiert) in eine bestehende Tabelle ab Zeile/Spalte: Formatierung, Breiten und Rahmen bleiben;
+    // fehlende Zeilen/Spalten kommen dazu. Anzahl gesetzter Zellen
+    int pasteTableValues(NodeId table, const QList<QStringList>& rows, int row = 0, int column = 0);
     // Verknüpfte Tabellen dieser Datei (und dieses Blatts) auf den neuen Inhalt bringen; Anzahl geänderter Tabellen
     int refreshLinkedTables(const QString& path, const sheet::Data& data, const QString& sheet = {});
     int refreshLinkedTables(const QString& path, const QList<QStringList>& rows, const QString& sheet = {});
@@ -398,6 +417,9 @@ public:
     NodeId vectorizeImage(NodeId id, const trace::Result& result, bool deleteOriginal);
     // Bearbeitete Pixel übernehmen (Bildanpassung, Effekte); Grösse und Rahmen bleiben
     void setImagePixels(NodeId id, const QImage& pixels, const QString& label);
+    // Bild mit KI erweitert: neue, grössere Pixel; margins = neue Ränder in lokalen mm. Das Original bleibt an seinem Platz,
+    // der Rahmen wächst mit (ein mit dem Formwerkzeug beschnittener Rahmen bleibt, wie er war)
+    void expandImage(NodeId id, const QImage& pixels, const QMarginsF& margins, const QString& label);
     // Auf allen ausgewählten Text als Ganzes (Eigenschaftsleiste ohne Textbearbeitung)
     void applyTextFormat(const std::function<void(CharFormat&)>& fn, const QString& label);
     void setTextAlignment(TextParagraph::Align align);
@@ -412,6 +434,8 @@ public:
     StyleSheet styles() const;
     // Stylesheet ersetzen und alle verknüpften Objekte nachführen (ein Rückgängig-Schritt)
     void setStyles(const StyleSheet& sheet, const QString& label);
+    // Eigene Farben der Dokumentpalette (rückgängig machbar, im Dokument gespeichert)
+    void setPaletteColors(const QList<Color>& colors, const QString& label);
     // Neuer Stil aus der Auswahl (bzw. Stil mit diesem Namen neu festlegen) und gleich zuweisen
     bool defineStyleFromSelection(const QString& kind, const QString& name);
     void defineColorStyle(const QString& name, const Color& color);
@@ -501,6 +525,18 @@ public:
     // Kurven mit dem Stil des Ziels.
     enum class ShapeOp { Weld, Trim, Intersect, Simplify, FrontMinusBack, BackMinusFront, Boundary };
     static QString shapeOpName(ShapeOp op);
+    // Abstand beim Zuschneiden und bei der Schnittmenge (ROKA 02.12.): Zuschneiden rechnet mit dem um den Abstand
+    // vergrösserten Werkzeug (Luft um das schneidende Objekt), die Schnittmenge wird um den Abstand verkleinert (Luft zu
+    // beiden Originalen). Eingeschaltet und Wert (mm) in den Optionen ws/tools/shaping/marginOn und .../margin.
+    static double shapeMargin();
+    // Inhaltsverzeichnis (ROKA 02.12.): als Mengentext auf der aktuellen Seite einfügen bzw. ein bestehendes (generator
+    // «toc») mit neuen Einstellungen neu aufbauen; fehlende Anker der Überschriften werden im selben Schritt gesetzt
+    NodeId insertTableOfContents(const QJsonObject& settings);
+    bool updateTableOfContents(NodeId id, const QJsonObject& settings = {});
+    // alle Inhaltsverzeichnisse des Dokuments neu aufbauen; Anzahl
+    int updateAllTablesOfContents();
+    // Anker eines Absatzes (Querverweise); fehlt er, wird er gesetzt (eigener Rückgängig-Schritt). Leer = kein solcher Absatz
+    QString ensureAnchor(NodeId text, int paragraph);
     // Verschmelzen, Zuschneiden, Schnittmenge: Quellen auf ein Ziel anwenden
     bool shapeWithTarget(ShapeOp op, const QList<NodeId>& sources, NodeId target, bool keepSources, bool keepTarget);
     // Auf die Auswahl (Menü, Leiste); Ziel ist das zuletzt ausgewählte Objekt
@@ -523,7 +559,12 @@ public:
     // Arbeitsfläche wie in klassischen Vektorprogrammen: ganz neben die Seite geschobene Objekte kommen auf die nicht druckbare Ebene
     // «Arbeitsfläche» der Masterseite und sind so von jeder Seite aus zu sehen; wieder auf die Seite geschoben,
     // gehören sie der aktuellen Seite. Für die Auswahl nach dem Verschieben; true = etwas verlegt.
-    bool relocateSelectionForDesktop(const QString& label);
+    // keep: Bereich, der als Seite zählt (Doppelseite); leer = aktuelle Seite
+    bool relocateSelectionForDesktop(const QString& label, const QRectF& keep = {});
+    // Ebene der Arbeitsfläche (Ablage neben der Seite) auf der Masterseite, nullptr = noch keine
+    const Layer* desktopLayer() const;
+    // Ablage mitverschieben, wenn die aktuelle Seite innerhalb der Doppelseite wechselt (kein Rückgängig-Schritt)
+    void shiftDesktop(double dx);
     static QString desktopLayerName() { return QStringLiteral("Arbeitsfläche"); }
     void insertPage(int index);
     void deletePage(int index);
@@ -541,6 +582,26 @@ public:
     int duplicatePage(int index, bool withContent, bool after);
     // Seite an Position to verschieben (Index nach dem Verschieben); die aktuelle Seite bleibt aktuell
     void movePage(int from, int to);
+
+    // --- Mehrsprachige Dokumente (ROKA 30.11.) ---
+    // Aktive Sprache wechseln; die Seite bleibt dieselbe
+    void setLanguage(const QString& code);
+    QString language() const { return m_doc->activeLanguage(); }
+    // Neue Sprache (beim ersten Mal mit der Originalsprache): jede Seite als Kopie, danach ist sie aktiv
+    bool addLanguage(const QString& code, const QString& originalCode);
+    bool removeLanguage(const QString& code);
+    // Fassung der Seite index in der aktiven Sprache neu aus dem Original anlegen
+    void refreshPageVariant(int index, bool translated);
+    // Übersetzte Texte in die Fassung der Seite index (Sprache code) einsetzen: Absätze je Textobjekt, Zelltexte je
+    // Tabelle (Zeile, Spalte); danach gilt die Fassung als übersetzt und aktuell
+    struct PageTranslation {
+        QHash<NodeId, QList<TextParagraph>> texts;
+        QHash<NodeId, QHash<QPair<int, int>, QString>> cells;
+    };
+    void applyTranslation(int index, const QString& code, const PageTranslation& translation, bool refreshFirst);
+    // Nur Geändertes aus dem Original in die Fassung übernehmen (eigene Korrekturen bleiben); liefert die Objekte der
+    // Fassung, deren Text danach übersetzt werden muss (doclang::applySourceChanges)
+    QList<NodeId> takeOverSourceChanges(int index, const QString& code);
     // Hoch-/Querformat nur dieser Seite (Breite und Höhe tauschen, wenn nötig)
     void setPageOrientation(int index, bool landscape);
     bool isPageLandscape(int index) const;
@@ -585,6 +646,7 @@ private:
     NodeId m_activeLayer = InvalidNodeId;
     std::optional<PathEffect> m_drawingSymmetry;
     std::optional<PathEffect> m_drawingPerspective;
+    std::optional<std::pair<QPointF, QPointF>> m_dragCorners;
     bool m_syncingEffects = false;
     // Verknüpfte Effekte nachführen (ohne eigenen Rückgängig-Schritt: sie folgen immer der Quelle)
     void syncLinkedEffects();

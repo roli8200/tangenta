@@ -33,6 +33,7 @@ Dieses Kapitel beschreibt alle Werkzeuge der Leiste **Hilfsmittel** am linken Fe
 Mit dem Werkzeug **Auswahl** wählen, verschieben, skalieren, drehen und neigen Sie Objekte.
 
 - **Klick** auf ein Objekt wählt es aus, `Umschalt`+Klick fügt es hinzu oder nimmt es aus der Auswahl.
+- `Strg`+Klick wählt ein einzelnes Objekt innerhalb einer Gruppe, ohne die Gruppe aufzulösen (bei der Belegung «Windows-Standard» nicht, dort dupliziert `Strg` beim Ziehen).
 - **Ziehen im Leeren** zieht einen Auswahlrahmen auf. Gewählt werden nur Objekte, die ganz im Rahmen liegen. Mit `Umschalt` kommen sie zur bestehenden Auswahl dazu.
 - **Ziehen eines Objekts** verschiebt die Auswahl. Während des Ziehens bleibt das Original stehen, die neue Lage erscheint als blauer Umriss.
 - **Eckgriffe** skalieren proportional, **Seitengriffe** nur in eine Richtung.
@@ -283,6 +284,15 @@ Das Werkzeug **Text** (`F8`):
 - `Umschalt`+Klick oder Ziehen über Zellen markiert einen Bereich.
 - Eine Palettenfarbe (Linksklick) färbt den Hintergrund der aktuellen Zelle.
 - `Esc` oder ein Klick ausserhalb beendet die Bearbeitung.
+
+### Aus Excel oder Calc einfügen {#table-paste}
+
+Kopieren Sie Zellen in Excel oder LibreOffice Calc und fügen Sie sie in TANGENTA mit `Strg+V` ein:
+
+- **Nichts markiert:** TANGENTA erkennt die Zellen als Tabelle (nicht als Bild) und öffnet **Tabelle importieren**; dort wählen Sie den sichtbaren Ausschnitt.
+- **Eine Tabelle markiert:** Nur die Werte werden ab der ersten Zelle ersetzt. Schrift, Farben, Rahmen und Spaltenbreiten bleiben; fehlen Zeilen oder Spalten, kommen sie im Format der letzten dazu. So bringen Sie eine schön gestaltete Tabelle mit neuen Zahlen auf den Stand.
+- **Tabelle in Bearbeitung:** Die Werte kommen ab der aktuellen Zelle, der eingefügte Bereich ist danach markiert.
+- Eine einzelne Zelle ohne markierte Tabelle wird Text. **Bearbeiten > Inhalte einfügen …** bietet auch **Tabelle (Excel, Calc)** oder **Bild** zur Wahl.
 
 Im Menü **Tabelle** finden Sie **Neue Tabelle erstellen …**, **Text in Tabelle konvertieren …**, Zeilen und Spalten einfügen, auswählen und löschen, **Zeilen gleichmässig verteilen**, **Spalten gleichmässig verteilen** und **Zellen verbinden** (`Strg+M`).
 

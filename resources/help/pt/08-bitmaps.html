@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Bitmaps</title><style>
+body { font-size: 10pt; color: #1d1d1d; }
+h1 { font-size: 18pt; color: #1f2d3a; margin-top: 4px; margin-bottom: 10px; }
+h2 { font-size: 13pt; color: #1f2d3a; margin-top: 18px; margin-bottom: 6px; }
+h3 { font-size: 11pt; color: #1f2d3a; margin-top: 12px; margin-bottom: 4px; }
+p, li { line-height: 135%; }
+code { font-family: Consolas, 'DejaVu Sans Mono', monospace; background-color: #f2f3f5; }
+pre { font-family: Consolas, 'DejaVu Sans Mono', monospace; background-color: #f2f3f5; padding: 6px; }
+table { border-collapse: collapse; margin-top: 4px; margin-bottom: 8px; }
+th { background-color: #e4ecf6; text-align: left; padding: 3px 8px; }
+td { padding: 3px 8px; }
+blockquote { background-color: #fff6e5; margin: 6px 0px; padding: 4px 10px; }
+a { color: #1f5fae; }
+</style></head>
+<body>
+<h1 id="bitmaps"><a name="bitmaps"></a>Bitmaps</h1>
+<p>Este capítulo descreve como trazer fotos e outras imagens de pixels para o TANGENTA, ajustá-las, aplicar efeitos, convertê-las em vetores, melhorá-las com IA e recortá-las. A maioria dos comandos está no menu <strong>Bitmaps</strong>; algumas correções de cor estão em <strong>Efeitos &gt; Ajustar</strong>.</p>
+<h2 id="importando-imagens"><a name="importando-imagens"></a>Importando imagens</h2>
+<ul>
+<li><strong>Arquivo &gt; Importar …</strong> (<code>Ctrl+I</code>) coloca uma ou mais imagens no documento atual.</li>
+<li><strong>Arquivo &gt; Abrir …</strong> (<code>Ctrl+O</code>) abre uma imagem como novo documento (tamanho de página A4).</li>
+<li><strong>Arquivo &gt; Pesquisa de imagens …</strong> ou <strong>Bitmaps &gt; Pesquisa de imagens …</strong> procura fotos e ícones gratuitos na internet, veja <a href="10-bildersuche.html#dlg-image-search">Pesquisa de imagens</a>.</li>
+</ul>
+<p>O TANGENTA lê todos os formatos de imagem suportados pelo Qt (PNG, JPEG, TIFF inclusive 16 bits, WebP, GIF, BMP …), além de PSD e PCX.</p>
+<h3 id="arquivos-raw-de-c-mera"><a name="arquivos-raw-de-c-mera"></a>Arquivos raw de câmera</h3>
+<p>Você abre e importa arquivos raw de câmeras digitais como qualquer outra imagem, por exemplo NEF, NRW, CR2, CR3, CRW, ARW, SRF, SR2, DNG, RAF, ORF, RW2, PEF, SRW, RWL, 3FR, IIQ, X3F, ERF, KDC, MRW e RAW. O TANGENTA os revela na importação com 16 bits por canal, o equilíbrio de brancos da câmera e o espaço de cores sRGB. Depois disso, você edita a imagem como qualquer outra, por exemplo com o <a href="#dlg-image-adjust">Editor de ajuste de imagem</a>.</p>
+<blockquote>
+<p><strong>Dica:</strong> Em <strong>Ferramentas &gt; Opções &gt; Global &gt; Filtros &gt; Associar</strong>, você pode definir que arquivos NEF sejam abertos no TANGENTA com um clique duplo (no Windows).</p>
+</blockquote>
+<h2 id="convertendo-em-bitmap"><a name="convertendo-em-bitmap"></a>Convertendo em bitmap</h2>
+<p><strong>Bitmaps &gt; Converter em bitmap …</strong> converte os objetos vetoriais selecionados em uma imagem de pixels. No diálogo, você escolhe a <strong>Resolução</strong> em dpi e se o fundo permanece transparente (<strong>Fundo transparente</strong>).</p>
+<h2 id="cortar-bitmap-m-scara-de-cor-modo"><a name="cortar-bitmap-m-scara-de-cor-modo"></a>Cortar bitmap, máscara de cor, modo</h2>
+<table>
+<thead>
+<tr>
+<th>Comando</th>
+<th>Efeito</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Bitmaps &gt; Cortar bitmap</strong></td>
+<td>Em uma imagem cortada (moldura menor que a imagem), os pixels fora da moldura são removidos permanentemente. O arquivo fica menor.</td>
+</tr>
+<tr>
+<td><strong>Bitmaps &gt; Máscara de cor do bitmap …</strong></td>
+<td>Oculta uma cor: escolha a cor em <strong>Ocultar cor</strong> e, em <strong>Tolerância</strong> (0–100 %), defina até que ponto cores semelhantes são incluídas.</td>
+</tr>
+<tr>
+<td><strong>Bitmaps &gt; Modo</strong></td>
+<td>Converte a imagem para <strong>Preto e branco (1 bit) …</strong> (com <strong>Limiar</strong>), <strong>Tons de cinza (8 bits)</strong>, <strong>Tons de cinza (16 bits)</strong>, <strong>Duotônico (8 bits) …</strong> ou <strong>Duotônico (16 bits) …</strong> (duas cores, ponderação da segunda cor).</td>
+</tr>
+<tr>
+<td><strong>Bitmaps &gt; Reamostrar …</strong></td>
+<td>Recalcula a imagem para uma nova <strong>Resolução</strong> (dpi); <strong>Novo tamanho</strong> mostra o número de pixels. O tamanho na página permanece o mesmo.</td>
+</tr>
+<tr>
+<td><strong>Bitmaps &gt; Endireitar imagem …</strong></td>
+<td>Gira a imagem por um ângulo pequeno (em passos de 0,1°) e, se você quiser, apara as bordas inclinadas.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="di-logos-com-visualiza-o"><a name="di-logos-com-visualiza-o"></a>Diálogos com visualização</h2>
+<p>Quase todos os comandos de imagem abrem um diálogo com visualização:</p>
+<ul>
+<li>Abaixo da visualização, você alterna entre <strong>Somente resultado</strong> e <strong>Antes/depois</strong>. Em Antes/depois, a metade esquerda mostra o original e a metade direita o resultado.</li>
+<li>À direita dos controles deslizantes há um histograma do resultado.</li>
+<li>Áreas transparentes aparecem sobre um tabuleiro de xadrez.</li>
+<li><strong>OK</strong> aplica o resultado à imagem inteira em resolução total. Cada aplicação é uma etapa de desfazer (<code>Ctrl+Z</code>).</li>
+</ul>
+<p>Em <strong>Ferramentas &gt; Opções &gt; Global &gt; Efeitos de bitmap</strong>, você define com qual método de visualização os diálogos são abertos e se eles mostram os valores usados por último.</p>
+<h2 id="dlg-image-adjust"><a name="dlg-image-adjust"></a>Editor de ajuste de imagem</h2>
+<p><strong>Bitmaps &gt; Editor de ajuste de imagem …</strong> reúne as correções de foto mais importantes em um único diálogo.</p>
+<p><img alt="Editor de ajuste de imagem com visualização antes/depois e controles deslizantes" src="../img/en/dlg-image-adjust.jpg" width="760" /></p>
+<table>
+<thead>
+<tr>
+<th>Configuração</th>
+<th>Efeito</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Ajuste automático</strong></td>
+<td>Interruptor: estica a faixa tonal automaticamente antes que os controles deslizantes atuem.</td>
+</tr>
+<tr>
+<td><strong>Temperatura</strong></td>
+<td>mais quente (mais amarelo) ou mais frio (mais azul)</td>
+</tr>
+<tr>
+<td><strong>Tonalidade</strong></td>
+<td>desloca entre verde e magenta, contra dominantes de cor</td>
+</tr>
+<tr>
+<td><strong>Saturação</strong></td>
+<td>cores mais fortes ou mais pálidas</td>
+</tr>
+<tr>
+<td><strong>Brilho</strong></td>
+<td>imagem inteira mais clara ou mais escura</td>
+</tr>
+<tr>
+<td><strong>Contraste</strong></td>
+<td>diferença entre claro e escuro</td>
+</tr>
+<tr>
+<td><strong>Realces</strong></td>
+<td>apenas as áreas claras</td>
+</tr>
+<tr>
+<td><strong>Sombras</strong></td>
+<td>apenas as áreas escuras</td>
+</tr>
+<tr>
+<td><strong>Meios-tons</strong></td>
+<td>os níveis médios de brilho</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Redefinir para o original</strong> coloca todos os controles deslizantes em zero e desativa o ajuste automático.</p>
+<p><strong>Bitmaps &gt; Ajuste automático</strong> aplica apenas a correção tonal automática, sem diálogo.</p>
+<h3 id="mais-corre-es-de-cor"><a name="mais-corre-es-de-cor"></a>Mais correções de cor</h3>
+<p>Em <strong>Efeitos &gt; Ajustar</strong> e <strong>Efeitos &gt; Correção</strong>, há mais correções com visualização:</p>
+<table>
+<thead>
+<tr>
+<th>Comando</th>
+<th>Descrição breve</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Realce de contraste</strong>, <strong>Equalização local …</strong></td>
+<td>melhoram o contraste de forma global ou por área</td>
+</tr>
+<tr>
+<td><strong>Equilíbrio amostra/destino …</strong></td>
+<td>para sombras, meios-tons e realces, colete uma <strong>Amostra</strong> com o conta-gotas na visualização e atribua a cada uma uma <strong>Cor de destino</strong></td>
+</tr>
+<tr>
+<td><strong>Curva de tons …</strong></td>
+<td>veja <a href="#dlg-tone-curve">Curva de tons</a></td>
+</tr>
+<tr>
+<td><strong>Brilho/contraste/intensidade …</strong> (<code>Ctrl+B</code>), <strong>Equilíbrio de cores …</strong> (<code>Ctrl+Shift+B</code>), <strong>Gama …</strong></td>
+<td>controles deslizantes clássicos</td>
+</tr>
+<tr>
+<td><strong>Matiz/saturação/brilho …</strong> (<code>Ctrl+Shift+U</code>)</td>
+<td>desloca cores, saturação e brilho</td>
+</tr>
+<tr>
+<td><strong>Cor seletiva …</strong></td>
+<td>altera uma faixa de <strong>Cores</strong> (vermelhos, amarelos … pretos) em ciano, magenta, amarelo e preto, <strong>Relativo</strong> ou <strong>Absoluto</strong></td>
+</tr>
+<tr>
+<td><strong>Substituir cores …</strong></td>
+<td>substitui uma <strong>Cor antiga</strong> (também com o conta-gotas) por uma <strong>Cor nova</strong>; <strong>Intervalo</strong>, matiz, saturação, brilho</td>
+</tr>
+<tr>
+<td><strong>Dessaturar</strong></td>
+<td>converte em tons de cinza</td>
+</tr>
+<tr>
+<td><strong>Mixer de canais …</strong></td>
+<td>para cada <strong>Canal de saída</strong>, mistura as proporções de vermelho, verde, azul e uma constante</td>
+</tr>
+<tr>
+<td><strong>Inverter</strong>, <strong>Posterizar …</strong></td>
+<td>negativo; reduz o número de níveis tonais</td>
+</tr>
+</tbody>
+</table>
+<h2 id="dlg-tone-curve"><a name="dlg-tone-curve"></a>Curva de tons</h2>
+<p><strong>Efeitos &gt; Ajustar &gt; Curva de tons …</strong> altera a distribuição do brilho com uma curva. O valor de entrada corre na horizontal, o valor de saída na vertical; a diagonal significa "sem alteração".</p>
+<ol>
+<li>Em <strong>Canal ativo</strong>, escolha RGB (todos os canais) ou um único canal (<strong>Vermelho</strong>, <strong>Verde</strong>, <strong>Azul</strong>).</li>
+<li>Clique na curva para definir um ponto e arraste-o. Para cima fica mais claro, para baixo mais escuro. Uma leve forma de S aumenta o contraste.</li>
+<li>Para remover um ponto, arraste-o para bem longe do campo. Sempre restam dois pontos.</li>
+<li><strong>Redefinir canal ativo</strong> redefine apenas a curva do canal selecionado.</li>
+</ol>
+<p><img alt="curva de tons com uma curva em S no canal RGB" src="../img/en/dlg-tone-curve.jpg" width="760" /></p>
+<h2 id="dlg-bitmap-effects"><a name="dlg-bitmap-effects"></a>Efeitos de bitmap</h2>
+<p>No menu <strong>Bitmaps</strong>, os efeitos estão organizados em grupos:</p>
+<table>
+<thead>
+<tr>
+<th>Grupo</th>
+<th>Efeitos</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Efeitos 3D</strong></td>
+<td>Rotação 3D, Perspectiva, Esfera, Cilindro, Curvatura de página, Relevo, Comprimir/Inflar</td>
+</tr>
+<tr>
+<td><strong>Traços artísticos</strong></td>
+<td>Posterizar, Carvão, Impressionismo, Aquarela, Raspagem, Papel ondulado, Bloco de esboços, Tinta a óleo</td>
+</tr>
+<tr>
+<td><strong>Desfoque</strong></td>
+<td>Alisar, Suavizar, Desfoque gaussiano, Desfoque de movimento, Desfoque radial, Desfoque de zoom</td>
+</tr>
+<tr>
+<td><strong>Transformação de cor</strong></td>
+<td>Solarizar, Psicodélico, Meio-tom</td>
+</tr>
+<tr>
+<td><strong>Contorno</strong></td>
+<td>Localizar bordas, Detectar bordas, Traçar contorno</td>
+</tr>
+<tr>
+<td><strong>Criativo</strong></td>
+<td>Tecido, Bloco de vidro, Moldura, Vidro fumê, Cristalizar, Mosaico, Vinheta</td>
+</tr>
+<tr>
+<td><strong>Distorcer</strong></td>
+<td>Pixelizar, Ondulação, Redemoinho, Vento, Ladrilhos, Difundir</td>
+</tr>
+<tr>
+<td><strong>Ruído</strong></td>
+<td>Adicionar ruído, Remover ruído</td>
+</tr>
+<tr>
+<td><strong>Nitidez</strong></td>
+<td>Nitidez, Máscara de nitidez</td>
+</tr>
+</tbody>
+</table>
+<p>Todo efeito com configurações abre um diálogo de visualização com controles deslizantes. <strong>Redefinir</strong> restaura os valores padrão.</p>
+<p><strong>Aplicado a uma imagem</strong>, o efeito altera os pixels diretamente.</p>
+<p><strong>Aplicado a um objeto vetorial, a um texto ou a um grupo</strong>, o efeito é anexado como efeito ao vivo: o objeto continua editável. A janela de encaixe <strong>Efeitos</strong> lista os efeitos do objeto; ali você pode mostrá-los e ocultá-los, editá-los, reordená-los ou excluí-los, ou convertê-los permanentemente em um bitmap com <strong>Aplicar efeitos</strong> (veja <a href="07-effekte.html#docker-effects">Efeitos</a>).</p>
+<h3 id="di-logos-especiais"><a name="di-logos-especiais"></a>Diálogos especiais</h3>
+<ul>
+<li><strong>Cilindro</strong>: <strong>Modo</strong> horizontal ou vertical, intensidade em <strong>Porcentagem</strong>.</li>
+<li><strong>Curvatura de página</strong>: escolha o <strong>Canto</strong>, a <strong>Direção</strong> vertical ou horizontal, o <strong>Papel</strong> opaco ou transparente, a <strong>Cor da curvatura</strong>, a <strong>Cor de fundo</strong> (ou transparente), a largura e a altura da curvatura.</li>
+<li><strong>Moldura</strong> (Criativo): em <strong>Modelo de moldura</strong>, escolha uma forma de borda (por exemplo papel desfiado, pincelada, borda suave, carimbo). O <strong>Modo</strong> <strong>Máscara (borda transparente)</strong> torna a borda transparente, <strong>Borda colorida</strong> a pinta na <strong>Cor da moldura</strong>. Além disso, há largura da borda, opacidade, suavidade, escala, rotação e variação. Em um quadro SuperClip, o conteúdo é recortado na borda calculada.</li>
+</ul>
+<h3 id="desenhar-e-pintar-como-se-fosse-m-o"><a name="desenhar-e-pintar-como-se-fosse-m-o"></a>Desenhar e pintar como se fosse à mão</h3>
+<p><strong>Bloco de esboços</strong>, <strong>Carvão</strong>, <strong>Aquarela</strong> e <strong>Impressionismo</strong> trabalham como um artista: primeiro simplificam a imagem (folhagens, redes e pequenos elementos dispersos se tornam áreas calmas), depois desenham os contornos e, por fim, acrescentam tom, tracejado ou cor. Um controle com o mesmo nome funciona da mesma forma em todos eles:</p>
+<ul>
+<li><strong>Detalhes (poucos – muitos)</strong>: à esquerda, um esboço rápido das formas grandes; à direita, cada detalhe.</li>
+<li><strong>Soltura</strong>: à esquerda, linhas limpas e contínuas; à direita, traços de esboço soltos com linhas de busca.</li>
+<li><strong>Deixar as luzes / Apagar as luzes / Reservar as luzes</strong>: quanto das áreas claras permanece como papel branco.</li>
+<li><strong>Margem aberta</strong>: o desenho se dissolve de forma irregular no papel em direção à borda da imagem.</li>
+</ul>
+<p>No <strong>Bloco de esboços</strong>, você também controla o tracejado, o espaçamento do tracejado, a direção (seguindo a forma ou sempre no <strong>Ângulo da mão</strong>), o tracejado cruzado nas sombras, a <strong>dureza do lápis</strong> de H (claro e fino) a 6B (macio e escuro) e a textura do papel. <strong>Carvão</strong> acrescenta <strong>Carvão nas superfícies</strong> e <strong>Esfumar</strong>; <strong>Aquarela</strong> acrescenta um <strong>Desenho prévio a lápis</strong> que transparece através das aguadas, e <strong>Intensidade da cor</strong>.</p>
+<p><strong>Impressionismo</strong> tem a lista <strong>Estilo</strong> no alto: Monet (segundo "Impressão, nascer do sol": o TANGENTA primeiro observa a imagem – o que está perto e é essencial é elaborado, a distância é apenas sugerida na névoa –, aplica uma base fina com algumas marcas deliberadas e depois pinta tudo por transferência de estilo com a pincelada do quadro de Monet; <strong>Pincelada do modelo</strong> define com que intensidade, <strong>Cores (foto – modelo)</strong> se as cores da foto permanecem ou se é usada a harmonia de cores de Monet), Renoir (suave e quente), Pissarro (traços densos e cruzados), Sisley (claro e frio), Van Gogh (pinceladas longas e amplas com contornos), Seurat (pontos de cor pura) e Cézanne (planos de cor inclinados com contornos azuis). <strong>Comprimento do traço</strong> e <strong>Sombras coloridas</strong> partem do estilo escolhido (meio = como o pintor); <strong>Tela visível</strong> e <strong>Contornos</strong> acrescentam a ele.</p>
+<p><strong>Modelos de desenho:</strong> Bloco de esboços, Carvão e o desenho prévio da Aquarela desenham os contornos como se fosse à mão com os modelos “Informative Drawings” (licença MIT). Se eles estiverem faltando, o diálogo mostra <strong>Baixar modelos de desenho</strong> no alto (cerca de 34 MB, uma única vez, com soma de verificação). Sem os modelos, o TANGENTA calcula as linhas por conta própria; todos os controles continuam funcionando. Os efeitos são calculados em segundo plano: o ponteiro do mouse mostra a ampulheta, e uma barra de progresso corre abaixo da visualização.</p>
+<p><a href="https://www.youtube.com/watch?v=zhL5F3JGeNI">Vídeo: Efeitos de bitmap em resumo: 8 efeitos em uma foto</a></p>
+<p><a href="https://www.youtube.com/watch?v=ErBpKuSLqDo">Vídeo: Foto com moldura desfiada e tom vermelho – efeito de moldura e multiplicação</a></p>
+<h3 id="dlg-ai-art"><a name="dlg-ai-art"></a>Desenhar com IA</h3>
+<p><strong>Bitmaps &gt; Traços artísticos &gt; Desenhar com IA …</strong> é a segunda opinião sobre os traços calculados: um modelo de imagem (OpenAI ou Google Gemini, acesso como em <a href="#dlg-ai-image">Otimizar imagem com IA</a>) redesenha a imagem.</p>
+<ul>
+<li><strong>Estilo</strong>: <strong>Esboço a lápis</strong>, <strong>Desenho a carvão</strong>, <strong>Desenho a nanquim</strong>, <strong>Aquarela</strong> ou <strong>Impressionismo</strong> com <strong>No estilo de</strong> Monet, Renoir, Pissarro, Sisley, van Gogh, Seurat ou Cézanne.</li>
+<li><strong>Configurações</strong>: controles deslizantes como nos traços calculados, dependendo do estilo, p. ex. <strong>Detalhes</strong>, <strong>Contornos</strong>/<strong>Borda</strong>, <strong>Soltura</strong>, <strong>Tracejado</strong>, <strong>Dureza</strong>, <strong>Esfumar</strong>, <strong>Água</strong>, <strong>Intensidade da cor</strong>, <strong>Tamanho do traço</strong>, <strong>Comprimento do traço</strong> e <strong>Luzes</strong>. Os modelos de imagem não têm controles de estilo próprios; o TANGENTA escreve a configuração como instrução na solicitação. No meio (padrão) nada é acrescentado; em direção às extremidades, de forma cada vez mais clara. Por isso o efeito é menos exato do que nos efeitos calculados. <strong>Proximidade à foto</strong> vale para todos os estilos: baixa = interpretação livre do motivo, alta = formas e detalhes como na foto (com gpt-image-1 também a configuração "input_fidelity"). Os controles deslizantes são memorizados por estilo.</li>
+<li><strong>Pedido</strong>: adicional, p. ex. "fundo apenas sugerido".</li>
+<li><strong>Desenhar</strong> envia a imagem para a IA; cada nova solicitação gera uma nova <strong>variante</strong>, com o original à esquerda para comparação.</li>
+<li><strong>Aplicar</strong> substitui os pixels da imagem (pode ser desfeito). Imagens recortadas continuam recortadas.</li>
+</ul>
+<p>A IA mantém a composição e as proporções, mas inventa os detalhes de novo. Os efeitos calculados, por outro lado, funcionam sem internet, exatamente sobre o original e como efeitos ao vivo.</p>
+<h2 id="dlg-trace"><a name="dlg-trace"></a>SuperTrace e Traçado rápido</h2>
+<p>O SuperTrace converte uma imagem de pixels em curvas vetoriais, por exemplo um logotipo digitalizado.</p>
+<ul>
+<li><strong>Bitmaps &gt; Traçado rápido</strong> vetoriza sem diálogo. Você escolhe qual predefinição ele usa em <strong>Ferramentas &gt; Opções &gt; Área de trabalho &gt; SuperTrace</strong> (<strong>Traçado rápido:</strong> "Último usado" ou um tipo de imagem fixo). Ali, <strong>Desempenho</strong> também controla quanto a imagem é reduzida antes (mais rápido ou mais preciso).</li>
+<li><strong>Bitmaps &gt; Traçado de contorno</strong> abre o diálogo <strong>SuperTrace</strong> com uma predefinição: <strong>Arte de linha</strong>, <strong>Logotipo</strong>, <strong>Logotipo detalhado</strong>, <strong>Clipart</strong>, <strong>Imagem de baixa qualidade</strong> ou <strong>Imagem de alta qualidade</strong>.</li>
+</ul>
+<p><img alt="Diálogo SuperTrace com visualização antes e depois" src="../img/en/dlg-trace.jpg" width="760" /></p>
+<h3 id="visualiza-o"><a name="visualiza-o"></a>Visualização</h3>
+<p>No alto, você escolhe a <strong>Visualização</strong>: <strong>Antes e depois</strong>, <strong>Visualização grande</strong> ou <strong>Sobreposição de aramado</strong> (com <strong>Transparência</strong> ajustável). A roda do mouse aplica zoom, e você desloca a visualização com o mouse; há também botões para Aumentar zoom, Diminuir zoom e Ajustar imagem inteira.</p>
+<h3 id="guia-configura-es"><a name="guia-configura-es"></a>Guia Configurações</h3>
+<table>
+<thead>
+<tr>
+<th>Configuração</th>
+<th>Efeito</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Tipo de imagem</strong></td>
+<td>predefinição como acima; ajusta todos os controles deslizantes de acordo</td>
+</tr>
+<tr>
+<td><strong>Detalhe</strong></td>
+<td>Pouco detalhe junta pequenas manchas com o seu entorno.</td>
+</tr>
+<tr>
+<td><strong>Suavização</strong></td>
+<td>Suaviza os contornos e economiza nós.</td>
+</tr>
+<tr>
+<td><strong>Suavidade dos cantos</strong></td>
+<td>Valores mais altos arredondam os cantos.</td>
+</tr>
+<tr>
+<td><strong>Excluir imagem original</strong></td>
+<td>A imagem é removida após o traçado.</td>
+</tr>
+<tr>
+<td><strong>Remover fundo</strong></td>
+<td>Omite a cor de fundo: <strong>Escolher a cor automaticamente</strong> (a cor de borda mais frequente) ou <strong>Especificar cor:</strong> (amostra de cor ou conta-gotas, depois clique na visualização)</td>
+</tr>
+<tr>
+<td><strong>Remover a cor da imagem inteira</strong></td>
+<td>Sem a marca de seleção, desaparecem apenas as áreas dessa cor que tocam a borda da imagem.</td>
+</tr>
+<tr>
+<td><strong>Unir objetos adjacentes da mesma cor</strong></td>
+<td>menos curvas, maiores</td>
+</tr>
+<tr>
+<td><strong>Remover sobreposição de objetos</strong></td>
+<td>Cada área de cor fica apenas em sua própria região, em vez de empilhadas umas sobre as outras.</td>
+</tr>
+<tr>
+<td><strong>Agrupar objetos por cor</strong></td>
+<td>Curvas da mesma cor vão para um grupo.</td>
+</tr>
+<tr>
+<td><strong>Detectar gradientes</strong></td>
+<td>Gradientes de cor se tornam preenchimentos de gradiente reais em vez de muitas etapas de cor. Para logotipos com fundo, ative antes <strong>Remover fundo</strong>. Com <strong>Linhas de contorno</strong>, isso evita linhas nas etapas de cor de um gradiente.</td>
+</tr>
+</tbody>
+</table>
+<p>No canto superior direito, você escolhe o <strong>Tipo de traçado</strong>:</p>
+<ul>
+<li><strong>Contorno (áreas)</strong>: áreas coloridas, como descrito acima.</li>
+<li><strong>Linha central (traços)</strong>: linhas escuras se tornam traços ao longo do seu meio, com largura de contorno ajustável. Adequado para desenhos de linha, plantas e escrita à mão.</li>
+<li><strong>Linhas de contorno (só contornos)</strong>: apenas os contornos das áreas como linhas, por exemplo para plotters de recorte ou lasers.</li>
+</ul>
+<p>Enquanto o TANGENTA recalcula após uma alteração, a visualização mostra <strong>Recalculando …</strong>; depois, mostra o estado atual.</p>
+<h3 id="guia-cores"><a name="guia-cores"></a>Guia Cores</h3>
+<p>Em <strong>Número de cores</strong>, você define quantas cores são usadas no traçado; <strong>Classificar por</strong> ordena a lista por <strong>Frequência</strong> ou <strong>Semelhança</strong>. Selecione várias cores e clique em <strong>Mesclar</strong> para combiná-las em uma só cor; <strong>Editar …</strong> altera a cor selecionada.</p>
+<h3 id="resultado"><a name="resultado"></a>Resultado</h3>
+<p><strong>Detalhes do resultado do traçado</strong> mostra o número de curvas, nós e cores. Com os botões <strong>Desfazer</strong> e <strong>Refazer</strong>, você volta e avança dentro do diálogo, <strong>Redefinir</strong> restaura a predefinição, <strong>Opções …</strong> abre as opções do SuperTrace e <strong>Ajuda</strong> mostra instruções breves. <strong>OK</strong> cria as curvas como um grupo.</p>
+<p><a href="https://www.youtube.com/watch?v=NNYndGIMJc4">Vídeo: Contorno de imagem para cortadoras a laser e de vinil: linha de corte em torno de uma figura</a></p>
+<h2 id="trace-centerline"><a name="trace-centerline"></a>Vetorização por linha central</h2>
+<p><strong>Bitmaps &gt; Vetorização por linha central …</strong> transforma desenhos de linha, plantas, escrita à mão ou assinaturas em linhas abertas ao longo do meio dos traços – ao contrário do SuperTrace, que vetoriza contornos como áreas. As linhas recebem a largura de traço medida como contorno e extremidades arredondadas.</p>
+<table>
+<thead>
+<tr>
+<th>Configuração</th>
+<th>Efeito</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Limiar (0 = automático):</strong></td>
+<td>a partir de qual brilho um pixel conta como traço; 0 determina o limiar automaticamente</td>
+</tr>
+<tr>
+<td><strong>Linha mais curta (pixels):</strong></td>
+<td>trechos mais curtos são descartados (pontinhos, fiapos)</td>
+</tr>
+<tr>
+<td><strong>Suavização:</strong></td>
+<td>mais alto = menos nós, linhas mais calmas</td>
+</tr>
+<tr>
+<td><strong>Mesma largura (1/0):</strong></td>
+<td>1: uma largura de contorno comum em uma curva; 0: cada linha com sua própria largura como curva própria</td>
+</tr>
+</tbody>
+</table>
+<p>A visualização mostra a imagem esmaecida com as linhas encontradas em vermelho. O resultado é colocado acima da imagem; os cruzamentos dividem as linhas em subcaminhos separados.</p>
+<h2 id="dlg-ai-image"><a name="dlg-ai-image"></a>Otimizar imagem com IA</h2>
+<p><strong>Bitmaps &gt; Otimizar imagem com IA …</strong> melhora uma foto selecionada com um serviço de IA. Em <strong>Método</strong>, você escolhe entre duas abordagens:</p>
+<ul>
+<li><strong>A IA edita a imagem</strong>: um modelo de imagem (OpenAI ou Google Gemini) edita uma cópia da imagem. O TANGENTA transfere o resultado para o original.</li>
+<li><strong>A IA sugere valores para os controles</strong>: a IA vê uma cópia reduzida e apenas sugere valores para os controles deslizantes; o cálculo é feito no TANGENTA sobre o original. Rápido e barato, mas limitado a esses controles.</li>
+</ul>
+<p>Os dois métodos exigem um <a href="09-ki.html#dlg-ai-accounts">acesso à IA</a> com sua própria chave de API. <strong>Configurar …</strong> ao lado do campo <strong>Acesso à IA</strong> abre diretamente <strong>Ferramentas &gt; Opções &gt; Global &gt; IA</strong>.</p>
+<p><img alt="Diálogo Otimizar imagem com IA, método &quot;A IA edita a imagem&quot;" src="../img/en/dlg-ai-image.jpg" width="760" /></p>
+<h3 id="por-que-o-campo-acesso-ia-est-acinzentado"><a name="por-que-o-campo-acesso-ia-est-acinzentado"></a>Por que o campo Acesso à IA está acinzentado</h3>
+<p>O campo fica bloqueado se nenhum acesso adequado estiver configurado. O diálogo então mostra uma observação.</p>
+<ul>
+<li>O acesso <strong>Claude (assinatura via Claude Code)</strong> não pode transmitir imagens e nunca aparece aqui.</li>
+<li>Para <strong>A IA edita a imagem</strong>, aparecem apenas acessos <strong>OpenAI</strong> e <strong>Google Gemini</strong>, porque somente eles oferecem um modelo de imagem.</li>
+<li>Para <strong>A IA sugere valores para os controles</strong>, também são adequados Claude com chave de API, DeepSeek, Ollama e LiteLLM, desde que o modelo selecionado consiga ver imagens.</li>
+</ul>
+<h3 id="a-ia-edita-a-imagem"><a name="a-ia-edita-a-imagem"></a>A IA edita a imagem</h3>
+<ol>
+<li>Escolha o <strong>Acesso à IA</strong> e, em <strong>Modelo de imagem</strong>, o modelo do provedor (para OpenAI, por exemplo, gpt-image-2, gpt-image-1.5, gpt-image-1-mini; para Gemini, gemini-2.5-flash-image ou gemini-3-pro-image-preview). Você pode digitar nomes de modelo próprios. Para OpenAI, você também escolhe a qualidade <strong>Alta</strong>, <strong>Médio</strong> ou <strong>Baixa</strong>: mais alta é mais precisa, demora mais e custa mais.</li>
+<li>Em <strong>Objetivo</strong>, escolha a aparência desejada: <strong>Natural e equilibrado</strong>, <strong>Vivo, cores intensas</strong>, <strong>Quente</strong>, <strong>Frio</strong>, <strong>Claro e agradável</strong>, <strong>Atmosférico, mais escuro</strong> ou <strong>Para impressão</strong>.</li>
+<li>Em <strong>Melhorar</strong>, marque as tarefas:
+   - <strong>Remover dominante de cor, balanço de branco</strong>
+   - <strong>Exposição e contraste</strong>
+   - <strong>Cores naturais e intensas</strong>
+   - <strong>Realçar o céu</strong>
+   - <strong>Aumentar a nitidez, realçar detalhes</strong>
+   - <strong>Remover ruído</strong>
+   - <strong>Suavizar a pele (retrato)</strong>
+   - <strong>Restaurar foto antiga</strong>
+   - <strong>Colorir foto em preto e branco</strong></li>
+<li>Em <strong>Pedido</strong>, você também pode descrever com suas próprias palavras o que deve mudar, por exemplo "céu um pouco mais azul, rostos mais claros".</li>
+<li>Em <strong>Aplicar</strong>, escolha como o resultado entra na imagem (veja abaixo).</li>
+<li>Clique em <strong>Deixar a IA editar</strong> (Enter no campo <strong>Pedido</strong> faz o mesmo). A resposta costuma levar de meio minuto a dois minutos.</li>
+</ol>
+<h4 id="aplicar-cor-e-luz-ou-imagem-da-ia"><a name="aplicar-cor-e-luz-ou-imagem-da-ia"></a>Aplicar: cor e luz ou imagem da IA</h4>
+<ul>
+<li><strong>Transferir cor e luz para o original</strong>: o original mantém sua resolução total, profundidade de cor e nitidez. As cores, o equilíbrio de brancos, a exposição e as correções de grandes áreas da IA são transferidos. Este é o padrão.</li>
+<li><strong>Aplicar imagem da IA</strong>: a imagem da IA substitui o original. Ela tem no máximo 1536 pixels e é ampliada para o tamanho original; os detalhes podem mudar.</li>
+</ul>
+<p>As tarefas de aumentar a nitidez, remover ruído, suavizar a pele, restaurar e colorir alteram o conteúdo da imagem. Elas não podem ser transferidas como cor e luz: se você marcar uma delas, o TANGENTA define <strong>Aplicar</strong> automaticamente como <strong>Aplicar imagem da IA</strong>.</p>
+<blockquote>
+<p><strong>Dica:</strong> Se a IA deslocou ou redesenhou a imagem, o diálogo informa isso. Com "cor e luz", são transferidos então principalmente a cor e o brilho gerais.</p>
+</blockquote>
+<h4 id="variantes-intensidade-e-ajuste-fino"><a name="variantes-intensidade-e-ajuste-fino"></a>Variantes, intensidade e ajuste fino</h4>
+<p>Cada novo clique em <strong>Outra variante</strong> envia uma nova solicitação e cria mais uma variante. Em <strong>Variante</strong>, você compara todos os resultados.</p>
+<table>
+<thead>
+<tr>
+<th>Controle deslizante</th>
+<th>Efeito</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Intensidade (%)</strong></td>
+<td>0 % = original, 100 % = o resultado da IA, até 150 % amplificado</td>
+</tr>
+<tr>
+<td><strong>Local (%)</strong></td>
+<td>somente com "cor e luz": com que finura as correções de grandes áreas da IA (céu, áreas clareadas) são transferidas; 0 = um único mapeamento de cores para a imagem inteira</td>
+</tr>
+<tr>
+<td>Temperatura, Tonalidade, Saturação, Brilho, Contraste, Realces, Sombras, Meios-tons</td>
+<td>ajuste fino como no <a href="#dlg-image-adjust">Editor de ajuste de imagem</a></td>
+</tr>
+<tr>
+<td><strong>Esticar os tons antes (como Ajuste automático)</strong></td>
+<td>correção tonal automática antes dos controles deslizantes</td>
+</tr>
+</tbody>
+</table>
+<p><strong>OK</strong> aplica à imagem a variante selecionada com todos os controles deslizantes.</p>
+<h3 id="a-ia-sugere-valores-para-os-controles"><a name="a-ia-sugere-valores-para-os-controles"></a>A IA sugere valores para os controles</h3>
+<ol>
+<li>Escolha o <strong>Acesso à IA</strong>, o <strong>Objetivo</strong> e, em <strong>A IA pode alterar</strong>, as áreas permitidas: <strong>Dominante de cor (temperatura, tonalidade)</strong>, <strong>Exposição e contraste</strong>, <strong>Saturação</strong>.</li>
+<li>Digite um <strong>Pedido</strong>, se necessário.</li>
+<li>Clique em <strong>Perguntar à IA</strong>. A IA ajusta os controles deslizantes; um comentário da IA aparece abaixo do botão.</li>
+<li>Ajuste os controles deslizantes, se necessário, ou clique em <strong>Perguntar à IA novamente</strong>. <strong>OK</strong> aplica os valores.</li>
+</ol>
+<h3 id="custos"><a name="custos"></a>Custos</h3>
+<p>A cobrança é feita pelo uso junto ao provedor, não pelo TANGENTA. Para a edição de imagens, o TANGENTA envia a imagem com no máximo 1536 pixels; para as sugestões de controles, uma cópia reduzida.</p>
+<h2 id="dlg-ai-expand"><a name="dlg-ai-expand"></a>Expandir a imagem com IA</h2>
+<p><strong>Bitmaps &gt; Expandir a imagem com IA …</strong> pinta em uma foto uma borda que falta, combinando com a imagem: mais céu, mais prado, a continuação de uma parede. Isso é frequentemente necessário no trabalho de diagramação: uma foto em formato retrato precisa preencher uma moldura em formato paisagem, ou faltam alguns milímetros de sangria na borda da página para a impressão.</p>
+<p>O original é mantido pixel a pixel. Somente nas bordas expandidas ele se funde suavemente com a nova borda em uma faixa estreita. A imagem cresce com a nova borda e permanece no lugar.</p>
+<table>
+<thead>
+<tr>
+<th>Configuração</th>
+<th>Significado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Expandir</strong></td>
+<td><strong>Preencher a moldura</strong>: até a moldura, se a imagem estiver em um quadro SuperClip ou se a moldura dela tiver sido ampliada com a ferramenta Forma. <strong>Até a borda da página com sangria</strong>: nos lados próximos à borda da página, além da borda. <strong>Proporção</strong>: de forma igual dos dois lados, p. ex. para 16:9 ou para o formato A. <strong>Livre</strong>: valores próprios por lado.</td>
+</tr>
+<tr>
+<td><strong>Sangria</strong></td>
+<td>até onde a imagem ultrapassa a borda da página (gráficas geralmente querem 2 ou 3 mm)</td>
+</tr>
+<tr>
+<td><strong>Nova borda</strong></td>
+<td>Esquerda, Superior, Direita, Inferior em mm, como aparecem no documento. Alterar um valor aqui muda para <strong>Livre</strong>. Abaixo, você vê o novo tamanho em mm e pixels e a parcela da nova borda na área.</td>
+</tr>
+<tr>
+<td><strong>Na nova borda</strong></td>
+<td>vazio = continuar a imagem de forma adequada; caso contrário, um pedido, p. ex. "mais céu com nuvens"</td>
+</tr>
+<tr>
+<td><strong>Acesso à IA</strong>, <strong>Modelo de imagem</strong></td>
+<td>acesso a OpenAI ou Google Gemini com chave de API, como em <a href="#dlg-ai-image">Otimizar imagem com IA</a></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Expandir</strong> envia a imagem para a IA; a janela de progresso mostra o que está acontecendo. Cada nova solicitação (<strong>Outra variante</strong>) gera uma nova variante; navegue com as setas. <strong>Aplicar</strong> insere a variante exibida; <strong>Editar &gt; Desfazer</strong> restaura a imagem original.</p>
+<p>É bom saber:</p>
+<ul>
+<li>A IA trabalha com no máximo cerca de 1500 pixels. Em fotos grandes, a nova borda fica, portanto, menos nítida que o original; para alguns milímetros de sangria, isso não é perceptível.</li>
+<li>Quanto maior a nova borda em relação à imagem, mais a IA precisa inventar. Se ela for maior que a própria imagem, o diálogo avisa você.</li>
+<li>Para sangria sem IA, a imposição oferece <strong>Completar a sangria em falta (espelhar a borda da página)</strong>, veja <a href="12-dateien.html#print-ready">Preparar para impressão</a>.</li>
+</ul>
+<h2 id="dlg-cutout-assistant"><a name="dlg-cutout-assistant"></a>Assistente de recorte</h2>
+<p><strong>Bitmaps &gt; Assistente de recorte …</strong> remove o fundo de uma foto. Experimente primeiro a IA: <strong>Recortar com IA</strong> encontra o motivo e o marca. Se não ficar exatamente certo, retoque à mão ou marque tudo à mão: você pinta uma faixa sobre a borda, preenche o interior e o TANGENTA calcula a opacidade de cada pixel na faixa. Cabelos finos são preservados, e halos de cor do fundo antigo podem ser removidos.</p>
+<p><img alt="Assistente de recorte com uma faixa verde em torno de uma pessoa com cabelo" src="../img/en/dlg-cutout-assistant.jpg" width="760" /></p>
+<h3 id="dlg-cutout"><a name="dlg-cutout"></a>Recortar com IA</h3>
+<p>No alto do assistente, escolha o <strong>Método</strong> e clique em <strong>Recortar com IA</strong>:</p>
+<ul>
+<li><strong>Local, com precisão de pixel (offline)</strong>: um modelo de recorte encontra o motivo no seu computador. Nenhuma imagem sai do computador.</li>
+<li><strong>OpenAI (contorno pela nuvem)</strong>: envia a imagem para a OpenAI (gpt-image-1.5). Somente o contorno é usado; as cores continuam sendo as do original. Isso exige um acesso OpenAI com chave de API; a OpenAI cobra os custos.</li>
+</ul>
+<p>A IA coloca a faixa verde sobre a borda e preenche o motivo; a visualização aparece imediatamente. Verifique as bordas contra fundos diferentes e com zoom. Onde faltar algo ou sobrar demais, retoque com as ferramentas abaixo (veja as etapas). <code>Ctrl+Z</code> remove novamente a marcação da IA.</p>
+<p>Na primeira vez que você recorta localmente, o TANGENTA pergunta se deve baixar uma única vez o modelo <strong>BiRefNet</strong> (cerca de 224 MB, licença MIT). O arquivo é verificado e salvo na pasta de dados do programa, em <code>models</code>. Depois disso, o recorte funciona sem internet.</p>
+<blockquote>
+<p><strong>Observação:</strong> O recorte local exige o ONNX Runtime. Ele está incluído nos pacotes para Windows, Linux e Macs com Apple silicon; em Macs com processador Intel, você mesmo o instala (veja <a href="16-fragen.html">Perguntas frequentes</a>). O recorte à mão funciona sem ele.</p>
+</blockquote>
+<h3 id="procedimento-m-o"><a name="procedimento-m-o"></a>Procedimento à mão</h3>
+<ol>
+<li><strong>Desenhar borda</strong>: arraste uma faixa sobre a borda do objeto, metade sobre o objeto e metade sobre o fundo. Para cabelos e pelos, pinte mais largo, de modo que todos os fios finos fiquem dentro da faixa verde. A borda da imagem fecha a faixa.</li>
+<li><strong>Preenchimento</strong>: clique dentro da borda (não sobre a faixa) para preencher o objeto. Se depois quase a imagem inteira ficar preenchida, a borda tem uma falha: desfaça o passo, feche a falha com <strong>Desenhar borda</strong> e preencha de novo.</li>
+<li>Clique em <strong>Visualização</strong>. O TANGENTA calcula as bordas; uma barra de progresso mostra o andamento. Depois de calculada, a visualização é recalculada automaticamente após cada alteração.</li>
+<li>Verifique o resultado sobre fundos diferentes. Se faltar algo ou sobrar fundo, corrija ali a borda com <strong>Desenhar borda</strong> e a <strong>Borracha</strong> e preencha de novo com <strong>Preenchimento</strong>.</li>
+<li>Escolha o <strong>Resultado</strong> e clique em <strong>OK</strong>.</li>
+</ol>
+<h3 id="ferramentas"><a name="ferramentas"></a>Ferramentas</h3>
+<table>
+<thead>
+<tr>
+<th>Ferramenta</th>
+<th>Efeito</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Desenhar borda</strong></td>
+<td>pinta a faixa verde sobre a borda</td>
+</tr>
+<tr>
+<td><strong>Borracha</strong></td>
+<td>remove a borda desenhada e o preenchimento</td>
+</tr>
+<tr>
+<td><strong>Preenchimento</strong></td>
+<td>preenche o interior da borda</td>
+</tr>
+<tr>
+<td><strong>Mão</strong></td>
+<td>move a imagem; também mantendo a <code>barra de espaço</code> pressionada ou com o botão do meio do mouse</td>
+</tr>
+</tbody>
+</table>
+<p>Em <strong>Opções da ferramenta</strong>, você define o <strong>Tamanho da ponta</strong> em pixels; as teclas <code>[</code> e <code>]</code> o diminuem e aumentam. A roda do mouse aplica zoom; os botões acima da imagem aumentam o zoom, diminuem o zoom e mostram a imagem em <strong>Tamanho original (1:1)</strong> ou como <strong>Imagem inteira</strong>. A área <strong>Dicas</strong> explica a ferramenta selecionada no momento.</p>
+<h3 id="visualiza-o_1"><a name="visualiza-o_1"></a>Visualização</h3>
+<ul>
+<li><strong>Mostrar marcação</strong>, <strong>Mostrar preenchimento</strong>: mostram ou ocultam a faixa e o preenchimento.</li>
+<li><strong>Mostrar imagem original</strong>: mostra a imagem inalterada.</li>
+<li><strong>Fundo</strong>: <strong>Tabuleiro de xadrez</strong>, <strong>Branco</strong>, <strong>Preto</strong>, <strong>Cinza</strong> ou <strong>Verde</strong>. Verifique as bordas sobre fundos claros e escuros: isso revela halos e restos.</li>
+</ul>
+<h3 id="bordas"><a name="bordas"></a>Bordas</h3>
+<table>
+<thead>
+<tr>
+<th>Configuração</th>
+<th>Efeito</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Remover halo de cor</strong></td>
+<td>Bordas semitransparentes (cabelos) assumem a cor do objeto em vez da cor do fundo antigo.</td>
+</tr>
+<tr>
+<td><strong>Deslocar borda</strong></td>
+<td>desloca a borda para dentro (−) ou para fora (+), em pixels; contra halos claros ou escuros</td>
+</tr>
+<tr>
+<td><strong>Borda suave</strong></td>
+<td>torna a borda mais suave</td>
+</tr>
+<tr>
+<td><strong>Dureza da borda</strong></td>
+<td>torna mais duras as transições semitransparentes</td>
+</tr>
+</tbody>
+</table>
+<h3 id="resultado_1"><a name="resultado_1"></a>Resultado</h3>
+<ul>
+<li><strong>Recorte</strong>: a imagem é substituída pelo motivo recortado.</li>
+<li><strong>Recorte e imagem original</strong>: o motivo é colocado como cópia na mesma posição, acima do original inalterado.</li>
+</ul>
+<h3 id="desfazer"><a name="desfazer"></a>Desfazer</h3>
+<p>No assistente, <code>Ctrl+Z</code> desfaz a última etapa e <code>Ctrl+Y</code> a refaz (também pelos botões abaixo da imagem). <strong>Redefinir</strong> exclui todas as marcações. Depois de <strong>OK</strong>, todo o recorte é uma única etapa de desfazer no documento.</p>
+</body></html>

@@ -1,9 +1,12 @@
 #include "Language.h"
+#include "TableFormula.h"
+#include "TemplateFields.h"
 
 #include <QApplication>
 #include <QFont>
 #include <QLibraryInfo>
 #include <QLocale>
+#include <QRegularExpression>
 #include <QSettings>
 #include <QTranslator>
 
@@ -23,6 +26,24 @@ public:
         text.replace(QChar(0x00DF), QStringLiteral("ss"));
         text.replace(QChar(0x1E9E), QStringLiteral("SS"));
         return text;
+    }
+};
+
+// Deutsch steht im Quelltext; nur die Mehrzahl braucht eine «Übersetzung»: «1 Effekt(e)» -> «1 Effekt»
+class GermanPluralTranslator : public QTranslator
+{
+public:
+    bool isEmpty() const override { return false; }
+    QString translate(const char* context, const char* sourceText, const char* disambiguation = nullptr, int n = -1) const override
+    {
+        Q_UNUSED(context);
+        Q_UNUSED(disambiguation);
+        if (n < 0 || !sourceText)
+            return {};
+        const QString source = QString::fromUtf8(sourceText);
+        if (!source.contains(QLatin1String("%n")) || !source.contains(QLatin1Char('(')))
+            return {};
+        return germanPlural(source, n);
     }
 };
 
@@ -92,15 +113,32 @@ void applyLanguageFont(const QString& code)
     QApplication::setFont(font);
 }
 
+QString germanPlural(const QString& text, int n)
+{
+    // Endung direkt nach einem Buchstaben: Effekt(e), Stelle(n), Bild(er), Form(en), Bitmap(s)
+    static const QRegularExpression ending(QStringLiteral("(\\p{L})\\((e|n|s|er|en)\\)"));
+    QString out = text;
+    out.replace(ending, n == 1 ? QStringLiteral("\\1") : QStringLiteral("\\1\\2"));
+    return out;
+}
+
 void installTranslations()
 {
     const QString code = activeLanguage();
     applyLanguageFont(code);
-    // Deutsch steht im Quelltext, braucht also nur Qts eigene Texte
+    templatefields::setFallbackLanguage(code);
+    // Zahlen in Tabellen: Tausendertrennung der Sprache (Video 61: Schweizer Apostroph auch bei englischer Oberfläche)
+    tablecalc::setGroupSeparator(code == QLatin1String("de") ? QChar(0x2019)
+                                 : (code == QLatin1String("en") || code == QLatin1String("zh")) ? QChar(u',')
+                                                                                                : QChar(0x202f));
+    // Deutsch steht im Quelltext, braucht also nur die Mehrzahl und Qts eigene Texte
     if (code != QLatin1String("de")) {
         static QTranslator app;
         if (app.load(QStringLiteral(":/i18n/tangenta_") + code))
             QApplication::installTranslator(&app);
+    } else {
+        static GermanPluralTranslator plural;
+        QApplication::installTranslator(&plural);
     }
     // Qt-eigene Texte (Abbrechen, Ja/Nein, Dateidialog): erst neben der Anwendung
     // (Windows-Fassung) bzw. im App-Paket (macOS), sonst aus der Qt-Installation (Linux)

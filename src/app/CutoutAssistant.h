@@ -142,6 +142,7 @@ private:
     QToolButton* m_undoButton = nullptr;
     QToolButton* m_redoButton = nullptr;
     QLabel* m_hint = nullptr;
+    QString m_aiHint; // Hinweis nach «Mit KI freistellen», bis gezeichnet oder das Werkzeug gewechselt wird
     QLabel* m_status = nullptr;
     QProgressBar* m_progress = nullptr;
     QTimer* m_autoPreview = nullptr;

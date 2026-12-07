@@ -110,6 +110,7 @@ a { color: #1f5fae; }
 </tbody>
 </table>
 <p>While you type, font, size, and style apply to the selected characters or to what you type next. If the text object is only selected (not being edited), the settings apply to the entire text.</p>
+<p>For <strong>artistic text</strong>, the alignment also decides which point stays put when the text gets longer or shorter: left-aligned the left edge, <strong>centered the middle</strong>, <strong>right-aligned the right edge</strong>. A right-aligned artistic text therefore grows to the left as you type, a centered one to both sides. This also applies when you change the font or size or when a date field of a template is filled in. Changing the alignment alone does not move the text.</p>
 <p>You choose the <strong>text color</strong> as for any object: left-click a palette color to fill the letters, right-click to give them an outline. For more, see <a href="05-fuellung-kontur.html">Fill and outline</a>.</p>
 <h3 id="searching-for-a-font"><a name="searching-for-a-font"></a>Searching for a font</h3>
 <p>In the <strong>Font</strong> field, type part of the name, e.g. <code>pop</code>. The list shows all fonts that contain this text anywhere in their name; upper and lower case do not matter. If several fonts match, the list of matches stays open and you pick one. If you type a complete name and press <code>Enter</code>, that font is selected. Recently used fonts appear at the top of the list.</p>
@@ -171,6 +172,14 @@ a { color: #1f5fae; }
 <td>additional indent of the first line; negative values give a hanging indent</td>
 </tr>
 <tr>
+<td><strong>Avoid widows and orphans</strong> / <strong>At least:</strong></td>
+<td>when a paragraph breaks into the next column or linked frame, at least this many lines stay together at its start and end (2 to 5). An <strong>orphan</strong> (first line alone at the bottom) moves the whole paragraph over; against a <strong>widow</strong> (last line alone at the top) more lines move along. A <strong>single word alone on the last line</strong> of a paragraph (a runt) is avoided too: TANGENTA moves the word before it down to the last line. New paragraph text has the setting switched on with 2 lines; it is also part of paragraph styles.</td>
+</tr>
+<tr>
+<td><strong>Last tab right-aligned at the edge</strong> / <strong>Leader:</strong></td>
+<td>the last tab in the paragraph jumps right-aligned to the frame edge; dots, a line or dashes fill the gap (table of contents, price list: "Coffee ....... 4.50")</td>
+</tr>
+<tr>
 <td><strong>Frame</strong> – <strong>Columns:</strong> / <strong>Column gap:</strong></td>
 <td>divides a paragraph text frame into columns of equal width; text flows from column to column and then into linked frames</td>
 </tr>
@@ -192,6 +201,19 @@ a { color: #1f5fae; }
 <li><strong>Colour styles</strong>: a named colour for fill or outline.</li>
 </ul>
 <p>How to work with styles:</p>
+<p><strong>Paragraph and character styles</strong> are created with <strong>New …</strong> and changed with <strong>Edit …</strong>. A dialog shows all properties:</p>
+<ul>
+<li><strong>Name</strong>, <strong>Based on</strong> (takes the values of an existing style as a starting point) and <strong>Style for following
+  paragraph</strong> (after Enter at the end of such a paragraph, typing continues in that style, e.g. "Body text" after
+  "Heading 1").</li>
+<li><strong>Font</strong>: typeface, size, bold, italic, underline, font colour (or <strong>Object colour</strong>), tracking.</li>
+<li><strong>Paragraph</strong> (paragraph styles only): alignment, line spacing, space before and after, indents, bullet, drop cap,
+  <strong>Avoid widows and orphans</strong> and <strong>Last tab right-aligned at the edge</strong> with a leader.</li>
+<li>A <strong>preview</strong> and a line listing all values.</li>
+</ul>
+<p>If a text is selected or being edited when you create the style, the dialog takes its format and assigns the new style
+right away. Change a style with <strong>Edit …</strong> and all texts with that style follow.</p>
+<p>For object and colour styles:</p>
 <ol>
 <li>Format an object or a text the way the style should look and select it.</li>
 <li>Choose the kind at the top and click <strong>New …</strong>. Enter a name. The style is created and applied to the selected object at once.</li>
@@ -352,6 +374,45 @@ a { color: #1f5fae; }
 </tr>
 </tbody>
 </table>
+<h2 id="dlg-fonts"><a name="dlg-fonts"></a>Installing bundled fonts</h2>
+<p>On Windows, TANGENTA comes with 226 free font families (licenses OFL, Apache and similar). The setup places them in the program folder and opens this dialog at the end; later you reach it under <strong>Tools &gt; Install fonts</strong>. Installed fonts are available in all programs, for example in Word too.</p>
+<table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>List on the left</td>
+<td>fonts by group (sans-serif, serif, display, handwriting, technical, decorative, historic); for each family the number of styles, the license and the status</td>
+</tr>
+<tr>
+<td><strong>Search</strong></td>
+<td>shows only families whose name, group or license contains the search text</td>
+</tr>
+<tr>
+<td>Preview on the right</td>
+<td>all styles of the selected family with your own sample text and in a size you choose; the preview comes directly from the font file, nothing is installed for it</td>
+</tr>
+<tr>
+<td><strong>All</strong>, <strong>None</strong>, <strong>As installed</strong></td>
+<td>checks all boxes, clears all of them or restores the current state</td>
+</tr>
+<tr>
+<td><strong>For all users of this computer</strong></td>
+<td>installs to <code>C:\Windows\Fonts</code>; Windows asks for administrator rights</td>
+</tr>
+<tr>
+<td><strong>Only for me</strong></td>
+<td>installs only for the signed-in user, without administrator rights</td>
+</tr>
+</tbody>
+</table>
+<p>A check mark means: install or keep installed. If you clear the check mark of an installed family, <strong>Apply</strong> removes it again. The <strong>Status</strong> column shows beforehand what will happen ("will be installed", "will be removed"), the line at the bottom shows the total. Families that are already on the computer from another source are shown in the list as "already on the system"; TANGENTA does not change them.</p>
+<p>Even without installing them, templates and documents with bundled fonts look right in TANGENTA: when opening, TANGENTA loads the missing fonts for its own use. You only need to install them if you also need them in other programs or want to see them in the font list at all times.</p>
+<p>On macOS you choose the fonts in the installer (<strong>Customize</strong>), on Linux with the package <code>tangenta-fonts</code>.</p>
 <h2 id="dlg-font-match"><a name="dlg-font-match"></a>Font substitution when opening</h2>
 <p>When you open or import a file from another program (e.g. CDR or PDF) whose fonts are not installed on your computer, the <strong>Font Substitution</strong> dialog appears. For each missing font, it lists:</p>
 <table>
@@ -445,6 +506,40 @@ a { color: #1f5fae; }
 <li>In the property bar, click <strong>Snap to baseline grid</strong>.</li>
 </ol>
 <p>The lines of the frame now sit on the lines of the grid. For linked frames, the setting applies to the entire chain. The button is only active for paragraph text and only if the document allows snapping to the grid.</p>
+<p>The grid belongs to the <strong>document</strong>: all frames on all pages align to the same lines, so lines in neighbouring columns and frames sit at the same height. The button on the frame only exempts a whole frame.</p>
+<h3 id="grid-per-paragraph"><a name="grid-per-paragraph"></a>Paragraph styles and the baseline grid</h3>
+<p>How closely a paragraph follows the grid is set in the <strong>paragraph style</strong> (style dialog, <strong>Spacing and indents</strong> tab, or the <strong>Text properties</strong> docker), field <strong>Baseline grid:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>typical for</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>All lines</strong></td>
+<td>body text (default)</td>
+<td>every line sits on a grid line</td>
+</tr>
+<tr>
+<td><strong>First line only</strong></td>
+<td>headings</td>
+<td>the first line sits on the grid, further lines use their own, tighter line spacing</td>
+</tr>
+<tr>
+<td><strong>Do not align</strong></td>
+<td>captions, footnotes, quotes in small type</td>
+<td>own line spacing, independent of the grid</td>
+</tr>
+</tbody>
+</table>
+<p>The next paragraph with <strong>All lines</strong> always snaps back, so body text continues on the grid after a heading or caption.</p>
+<ul>
+<li><strong>Space above/below</strong> is rounded up to whole grid lines. The style dialog shows below how many grid lines the spacing results in.</li>
+<li><strong>Line spacing = grid</strong> chooses the line spacing so that every line is exactly one grid step high (two or more steps for large type). Recommended for body text: then there are no gaps.</li>
+</ul>
 <h3 id="editing-lines-with-the-mouse"><a name="editing-lines-with-the-mouse"></a>Editing lines with the mouse</h3>
 <p>When the grid is shown, handles appear on the lines beside the page. Drag them with the Pick tool:</p>
 <table>

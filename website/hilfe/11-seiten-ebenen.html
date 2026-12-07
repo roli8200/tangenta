@@ -139,6 +139,17 @@
 <li>Ist eine Seite ausgewählt, ziehen Sie an ihren Griffen, um sie grösser oder kleiner zu machen. Mit <code>Umschalt</code> bleibt sie dabei zentriert.</li>
 </ul>
 <p>Die Anordnung stellen Sie im Andockfenster <strong>Seiten</strong> unter dem Zahnrad ein.</p>
+<h2 id="book-view">Buchansicht</h2>
+<p><strong>Ansicht &gt; Buchansicht</strong> zeigt das Dokument wie ein Büchlein, das vor Ihnen auf dem Tisch liegt. Am Anfang sehen Sie nur die Titelseite; die Kante rechts zeigt die Seiten, die noch folgen. Danach liegen jeweils zwei Seiten offen nebeneinander: 2 und 3, 4 und 5 … Die letzte Seite (Rückseite) liegt allein links.</p>
+<ul>
+<li><strong>Umblättern:</strong> Klicken Sie auf das Eselsohr unten rechts; es hebt sich, wenn die Maus darüber steht. Das Blatt dreht sich um den Rücken, danach liegt die nächste Doppelseite vor Ihnen. Das Eselsohr unten links blättert zurück. <code>Bild ab</code> und <code>Bild auf</code> blättern ebenso.</li>
+<li><strong>Gestalten:</strong> Beide Seiten der Doppelseite sind bearbeitbar; ein Klick auf die andere Seite wirkt dort sofort. Objekte dürfen über den Bund (die Mitte) reichen, zum Beispiel ein Bild über beide Seiten: Es erscheint auf beiden Seiten, auch im PDF und im Druck.</li>
+<li><strong>Bund:</strong> Der Schatten in der Mitte und die Seitenkanten sind nur am Bildschirm zu sehen.</li>
+<li><strong>Andere Ansicht:</strong> Ein Objekt gehört zu der Seite, auf der Sie es angelegt haben. Schalten Sie die Buchansicht aus, bleibt das Dokument trotzdem ein Buch: Was über den Bund reicht, zeigt auch die Nachbarseite an, und PDF und Druck geben es auf beiden Seiten aus – jede Einzelseite mit ihrem Teil, am Bund abgeschnitten. Bearbeiten können Sie das Objekt auf seiner eigenen Seite. Abschalten lässt sich das unter <strong>Extras &gt; Optionen … &gt; Dokument &gt; Layout</strong> (bei ausgeschalteter Buchansicht) mit <strong>Buch: Objekte über den Bund auf beiden Seiten ausgeben</strong>.</li>
+<li><strong>Text über den Bund:</strong> Eine Schlagzeile darf über beide Seiten laufen; lassen Sie in der Mitte eine kleine Lücke, damit kein Buchstabe im Falz verschwindet.</li>
+<li><strong>Sprachen:</strong> Die Sprachreiter wechseln die Sprache des ganzen Buchs; <strong>Nebeneinander</strong> legt die Doppelseite der zweiten Sprache darunter (siehe <a href="#languages">Mehrsprachige Dokumente</a>).</li>
+</ul>
+<p>Ein neues Buch legen Sie mit <strong>Neues Dokument …</strong> auf der Startseite oder mit <strong>Datei &gt; Neu</strong> mit der Ansicht <strong>Buchansicht (Buch, Broschüre)</strong> an. Legt <strong>Datei &gt; Neu</strong> gleich ein Dokument an, ohne zu fragen, schalten Sie unter <strong>Extras &gt; Optionen … &gt; Arbeitsbereich &gt; Allgemein</strong> «Dialogfeld 'Neue Dokumente' anzeigen» ein. Für geheftete Broschüren wählen Sie eine durch 4 teilbare Seitenzahl. Die Buchansicht wird mit dem Dokument gespeichert.</p>
 <h2 id="masterseite">Masterseite</h2>
 <p>Die Masterseite enthält alles, was auf <strong>jeder</strong> Seite erscheinen soll, etwa Logo, Kopfzeile, Hintergrund oder Seitenrand.</p>
 <ul>
@@ -146,6 +157,42 @@
 <li><strong>Anordnen &gt; Auf aktuelle Seite verschieben</strong> holt sie zurück auf die aktuelle Seite.</li>
 </ul>
 <p>Ist ein Objekt der Masterseite ausgewählt, zeigt die Statusleiste den Zusatz «(Masterseite)». Im <a href="#docker-objects">Objekt-Manager</a> steht die Masterseite zuoberst.</p>
+<h2 id="languages">Mehrsprachige Dokumente</h2>
+<p>Ein Dokument kann es in mehreren Sprachen geben, zum Beispiel einen Prospekt auf Deutsch, Englisch und Französisch. Jede Seite existiert dann in jeder Sprache als eigene Seite: Texte, Bilder und Lage lassen sich je Sprache frei ändern, das Seitenlayout bleibt gemeinsam.</p>
+<h3 id="sprache-anlegen">Sprache anlegen</h3>
+<ol>
+<li>Wählen Sie <strong>Layout &gt; Sprachen &gt; Neue Sprache …</strong>.</li>
+<li>Beim ersten Mal wählen Sie die Sprache des Dokuments (zum Beispiel «Deutsch (Schweiz)»), dann die neue Sprache.</li>
+<li>Mit <strong>Gleich alle Seiten mit der KI übersetzen</strong> übersetzt TANGENTA alle Seiten mit dem KI-Zugang aus <strong>Extras &gt; Optionen &gt; Global &gt; KI</strong> (siehe <a href="09-ki.html">KI</a>). Ohne diesen Haken legt es jede Seite als Kopie an; Sie übersetzen später Seite für Seite oder von Hand.</li>
+</ol>
+<h3 id="sprache-wechseln">Sprache wechseln</h3>
+<ul>
+<li><strong>Sprachleiste über dem Lineal:</strong> ein Reiter je Sprache. Der Punkt am Reiter zeigt den Zustand der aktuellen Seite: grün übersetzt, grau noch nicht übersetzt (Kopie des Originals), orange veraltet. «+» legt eine weitere Sprache an.</li>
+<li><strong>Kurzwahl unten neben den Seitenreitern:</strong> das Kürzel der aktiven Sprache, zum Beispiel «EN»; ein Klick zeigt alle Sprachen und die Befehle.</li>
+<li>Die Seite bleibt beim Wechsel dieselbe. In einer übersetzten Sprache tragen die Seitenreiter denselben farbigen Punkt.</li>
+</ul>
+<h3 id="ubersetzen">Übersetzen</h3>
+<ul>
+<li><strong>Seite übersetzen</strong> (rechts in der Sprachleiste) übersetzt die aktuelle Seite aus dem Original. Formatierungen innerhalb eines Absatzes (fett, kursiv, Farbe) bleiben erhalten, Seitenzahlen ebenso; Tabellenzellen mit Text werden mit übersetzt.</li>
+<li><strong>Alle Seiten übersetzen</strong> (Menü «⋯» bzw. <strong>Layout &gt; Sprachen</strong>) arbeitet alle noch nicht übersetzten und veralteten Seiten der Reihe nach ab. Sie können währenddessen weiterarbeiten; <strong>Abbrechen</strong> hält an.</li>
+<li>Ändern Sie danach die Originalseite, wird die Übersetzung als <strong>veraltet</strong> markiert. In der übersetzten Ansicht ist jede geänderte Stelle <strong>umrahmt</strong>: orange «Text geändert» bzw. «geändert» (Lage, Grösse, Format, Bild), grün gestrichelt «neu im Original», rot gestrichelt «im Original gelöscht». Zeigen Sie mit der Maus auf einen Rahmen, erscheint der Vergleich Wort für Wort: Gestrichenes rot durchgestrichen, Neues grün.</li>
+<li><strong>Geändertes übersetzen</strong> übernimmt nur diese Stellen aus dem Original und übersetzt nur die geänderten und neuen Texte. Alles andere auf der Seite, auch Ihre eigenen Korrekturen, bleibt. Ein Schritt Rückgängig nimmt beides zurück.</li>
+<li><strong>Ganze Seite neu übersetzen</strong> (Menü «⋯») ersetzt die Seite durch eine frische Übersetzung des Originals. Bei Dokumenten aus älteren Versionen, die sich den Stand beim Übersetzen noch nicht gemerkt haben, heisst der Knopf <strong>Neu übersetzen</strong> und wirkt so.</li>
+<li><strong>Seite neu aus dem Original kopieren</strong> setzt die Seite ohne Übersetzung auf das Original zurück.</li>
+</ul>
+<p>Jeder dieser Schritte lässt sich mit <code>Strg+Z</code> zurücknehmen.</p>
+<h3 id="languages-compare">Sprachen nebeneinander</h3>
+<p><strong>Nebeneinander</strong> in der Sprachleiste zeigt dieselbe Seite in einer zweiten Sprache daneben; mit dem Pfeil wählen Sie die Sprache. Mit <strong>Doppelseiten anzeigen</strong> liegt die Doppelseite der zweiten Sprache darunter, Zeile für Zeile. Ein Klick auf die zweite Sprache wechselt dorthin.</p>
+<h3 id="was-je-sprache-gilt">Was je Sprache gilt</h3>
+<ul>
+<li><strong>Seiten:</strong> Neue, gelöschte, verschobene und duplizierte Seiten gelten in allen Sprachen. Die Seitengrösse ist in allen Sprachen gleich.</li>
+<li><strong>Verkettete Textrahmen</strong> laufen in jeder Sprache für sich durch dieselbe Kette; ein Überlauf zeigt sich nur in der betroffenen Sprache.</li>
+<li><strong>Silbentrennung</strong> folgt der Sprache der Seite (Deutsch, Englisch, Französisch, Italienisch, Spanisch, Portugiesisch).</li>
+<li><strong>Rechtschreibprüfung</strong> wechselt mit der angezeigten Sprache (Wörterbücher für Deutsch, Englisch, Französisch, Italienisch, Spanisch und Portugiesisch liegen bei).</li>
+<li><strong>Masterseite:</strong> Sie ist für alle Sprachen gemeinsam.</li>
+<li><strong>Als PDF freigeben</strong> fragt bei mehrsprachigen Dokumenten: <strong>Alle Sprachen (je ein PDF)</strong> schreibt zum Beispiel <code>prospekt-de-CH.pdf</code> und <code>prospekt-en-US.pdf</code>. Drucken und Exportieren nehmen die angezeigte Sprache.</li>
+<li><strong>Sprache entfernen</strong> (Menü «⋯») löscht eine Sprache mit allen ihren Seiten; die Originalsprache bleibt immer.</li>
+</ul>
 <h2 id="layers">Ebenen</h2>
 <p>Jede Seite enthält Objekte in Ebenen. Ein neues Dokument hat auf jeder Seite die Ebene «Ebene 1», die Masterseite die Ebene «Master-Ebene 1». Dateien aus anderen Programmen, etwa CDR-Dateien, bringen ihre eigenen Ebenen mit.</p>
 <p>Ebenen verwalten Sie im <a href="#docker-objects">Objekt-Manager</a>:</p>
@@ -213,6 +260,63 @@
 <li><strong>Seitenzahl als Feld im Text</strong> und <strong>Seitenanzahl als Feld im Text</strong> fügen beim Bearbeiten eines Textes ein Feld an der Schreibmarke ein, z. B. «Seite # von #».</li>
 </ul>
 <p>Beim Bearbeiten steht ein Feld als «#», sonst zeigt es die Nummer der Seite. Felder lassen sich formatieren wie anderer Text, und sie stimmen auch beim Drucken, Exportieren und in der Mehrseitenansicht.</p>
+<h2 id="text-variables">Textvariablen</h2>
+<p><strong>Text &gt; Einfügen</strong> (oder <strong>Rechtsklick &gt; Einfügen</strong> beim Schreiben) setzt eine Variable ein, deren Wert TANGENTA je Seite
+selbst einsetzt: beim Schreiben an der Schreibmarke, sonst am Ende des ausgewählten Textes; ist nichts ausgewählt, entsteht
+für Seitenzahl, «Seite x von y», Datum, Dateiname und Kolumnentitel ein neuer Text unten in der Seitenmitte. Hier stehen
+auch <strong>Seitenzahl auf allen Seiten</strong> und <strong>Inhaltsverzeichnis …</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>Wert</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>«Seite x von y»</strong></td>
+<td>fügt «Seite # von #» mit den beiden Seitenzahl-Feldern ein</td>
+</tr>
+<tr>
+<td><strong>Kolumnentitel (Absatz eines Stils)</strong></td>
+<td>der Text des ersten bzw. letzten Absatzes mit dem gewählten Absatzstil auf der Seite, z. B. die Kapitelüberschrift. Steht auf der Seite keiner, gilt der letzte davor.</td>
+</tr>
+<tr>
+<td><strong>Datum (heute)</strong></td>
+<td>das heutige Datum beim Anzeigen, Drucken und Exportieren</td>
+</tr>
+<tr>
+<td><strong>Dateiname</strong></td>
+<td>der Name der Datei ohne Endung</td>
+</tr>
+<tr>
+<td><strong>Fussnote …</strong></td>
+<td>eine Fussnote: im Text eine hochgestellte Nummer (fortlaufend durch das ganze Dokument), unten im Mengentextrahmen eine kurze Trennlinie und der Fussnotentext in kleinerer Schrift; der Text darüber rückt entsprechend zusammen. Zum Ändern die Fussnote löschen und neu einfügen.</td>
+</tr>
+<tr>
+<td><strong>Querverweis …</strong></td>
+<td>Verweis auf einen Absatz mit Absatzstil (z. B. eine Überschrift): «siehe Seite 12», nur die Seitenzahl, der Text des Ziels oder «‹Text›, Seite 12». Seite und Text bleiben aktuell, auch wenn sich das Ziel verschiebt oder umbenannt wird; fehlt das Ziel, steht «??».</td>
+</tr>
+</tbody>
+</table>
+<p>Beim Bearbeiten steht eine Variable als Schild, z. B. «‹Kolumnentitel: Überschrift 1›», sonst ihr Wert. Ein Kolumnentitel
+gehört meist auf die Masterseite (Kopfzeile): dann zeigt jede Seite das Kapitel, in dem sie liegt, und er folgt sofort,
+wenn Sie eine Überschrift ändern. Im Gegensatz zu den Datumsfeldern in Vorlagen ([DD], [MMM] …), die beim Öffnen der
+Vorlage einmal eingesetzt werden, bleiben Textvariablen lebendig. Beim Übersetzen einer Seite bleiben sie erhalten.</p>
+<h2 id="toc">Inhaltsverzeichnis</h2>
+<p><strong>Layout &gt; Inhaltsverzeichnis …</strong> erstellt ein Inhaltsverzeichnis aus allen Absätzen mit bestimmten Absatzstilen
+(Fenster &gt; Andockfenster &gt; Stile), z. B. «Überschrift 1» und «Überschrift 2»:</p>
+<ol>
+<li>Haken Sie im Dialog die Absatzstile an und wählen Sie je Stil die <strong>Ebene</strong> (Ebene 2 und tiefer wird eingerückt,
+   Ebene 1 fett). Stile mit «Überschrift», «Kapitel» oder «Titel» im Namen sind schon vorgeschlagen.</li>
+<li><strong>Titel:</strong> Überschrift des Verzeichnisses (leer = ohne).</li>
+<li><strong>Füllzeichen:</strong> Punkte, Linie, Striche oder keine zwischen Eintrag und Seitenzahl; <strong>Seitenzahlen rechtsbündig</strong>
+   setzt die Seitenzahl an den rechten Rand.</li>
+</ol>
+<p>Das Verzeichnis entsteht als Mengentext auf der aktuellen Seite und lässt sich wie jeder Text verschieben, vergrössern,
+verknüpfen und formatieren. Die <strong>Seitenzahlen bleiben von selbst aktuell</strong>, auch wenn Seiten dazukommen. Ändern Sie den
+Text einer Überschrift, holt <strong>Layout &gt; Inhaltsverzeichnisse aktualisieren</strong> die neuen Einträge. Ist ein Verzeichnis
+ausgewählt, öffnet <strong>Layout &gt; Inhaltsverzeichnis …</strong> seine Einstellungen zum Ändern.</p>
 <h2 id="guides">Hilfslinien</h2>
 <p>Hilfslinien sind Linien, an denen Sie Objekte ausrichten. Sie werden weder gedruckt noch exportiert.</p>
 <h3 id="hilfslinien-setzen-und-andern">Hilfslinien setzen und ändern</h3>

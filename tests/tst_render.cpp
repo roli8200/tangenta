@@ -1560,7 +1560,7 @@ private slots:
 
     void showcaseSlices()
     {
-        // Vorführbild (nur mit VEK_RENDER_DIR): geschichtete Kugel wie im Corel-Video, verdrehter Turm aus
+        // Vorführbild (nur mit VEK_RENDER_DIR): geschichtete Kugel, verdrehter Turm aus
         // Scheiben, Kerze aus Wachs und Jadekugel (Durchscheinen). VEK_POSTER_SPP = Abtastwerte.
         if (qEnvironmentVariableIsEmpty("VEK_RENDER_DIR"))
             QSKIP("nur mit VEK_RENDER_DIR");

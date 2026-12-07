@@ -488,13 +488,69 @@ a { color: #1f5fae; }
 <td>der Inhalt bewegt sich mit dem Rahmen mit</td>
 </tr>
 <tr>
+<td><strong>Aussen zeigen (Form ausstanzen)</strong></td>
+<td>zeigt den Inhalt nur ausserhalb des Rahmens: die Rahmenform wird zum Loch</td>
+</tr>
+<tr>
+<td><strong>Rahmen ausblenden (nur als Maske)</strong></td>
+<td>der Rahmen selbst ist nicht zu sehen und wirkt nur als Maske</td>
+</tr>
+<tr>
 <td><strong>Inhalt zentrieren</strong>, <strong>Inhalt proportional einpassen</strong>, <strong>Rahmen proportional füllen</strong>, <strong>Inhalt auf Rahmengrösse strecken</strong></td>
 <td>passt den Inhalt an den Rahmen an</td>
 </tr>
 </tbody>
 </table>
 <p>Ist ein SuperClip ausgewählt, erscheint über der Zeichnung eine kleine Leiste mit <strong>SuperClip bearbeiten</strong>, <strong>SuperClip-Inhalt auswählen</strong>, <strong>Inhalt extrahieren</strong>, <strong>Inhalt sperren (bewegt sich mit dem Rahmen)</strong> und <strong>Inhalt einpassen</strong>. Beim Bearbeiten beenden Sie mit <strong>Fertig</strong> oder <code>Esc</code>.</p>
+<h3 id="bilder-als-maske"><a name="bilder-als-maske"></a>Bilder als Maske</h3>
+<p>Auch ein Bild kann der Rahmen sein. Ist es freigestellt (siehe <a href="08-bitmaps.html">Freistellungs-Assistent</a>), schneidet
+nicht das Bildrechteck, sondern das Motiv: Wo das Bild deckt, ist der Inhalt zu sehen, wo es durchsichtig ist, nicht.
+So füllen Sie zum Beispiel die Silhouette einer Person mit einem Muster oder einem zweiten Foto.</p>
+<p>Mit <strong>Aussen zeigen (Form ausstanzen)</strong> kehrt sich das um: Der Inhalt bekommt ein Loch in der Form des Motivs, etwa ein
+Schriftzug, aus dem die Silhouette ausgespart ist. <strong>Rahmen ausblenden</strong> zeigt das Bild selbst nicht mehr, es wirkt
+dann nur als Maske. Beides schalten Sie auch in der Leiste am SuperClip um. Alles bleibt zerstörungsfrei: <strong>Inhalt
+extrahieren</strong> holt die Originale wieder hervor.</p>
+<p>Am schnellsten geht es mit den Formbefehlen (Kapitel <a href="04-objekte.html">Objekte</a>): <strong>Zuschneiden</strong> mit einem
+freigestellten Bild als Werkzeug stanzt sein Motiv aus dem Ziel aus, <strong>Schnittmenge</strong> lässt vom Ziel nur stehen, was
+im Motiv liegt. Das funktioniert auch umgekehrt: Ein Foto lässt sich mit einer Vektorform zuschneiden, ohne dass es zu
+einer Kurve wird.</p>
 <p><a href="https://www.youtube.com/watch?v=2BEWZDCxU9A">Video: Immobilien-Flyer komplett gestalten – Fotofelder, SuperClip und Typografie</a></p>
+<h2 id="docker-adjustments"><a name="docker-adjustments"></a>Anpassungen</h2>
+<p>Das Andockfenster <strong>Anpassungen</strong> (<strong>Fenster &gt; Andockfenster &gt; Anpassungen</strong>) korrigiert Bilder direkt mit Reglern, ohne Dialog. Es wirkt auf das ausgewählte Objekt, auf Bilder genauso wie auf Vektorobjekte, Text und Gruppen. Die Anpassungen kommen als Live-Effekte in den Effektstapel: Das Objekt bleibt unverändert und die Werte lassen sich jederzeit wieder ändern.</p>
+<table>
+<thead>
+<tr>
+<th>Abschnitt</th>
+<th>Regler</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Weissabgleich</strong></td>
+<td>Temperatur (kälter–wärmer), Tönung (Grün–Magenta)</td>
+</tr>
+<tr>
+<td><strong>Licht</strong></td>
+<td>Helligkeit, Kontrast, Glanzlichter, Schatten, Mitteltöne</td>
+</tr>
+<tr>
+<td><strong>Farbe</strong></td>
+<td>Farbton, Sättigung, Helligkeit</td>
+</tr>
+<tr>
+<td><strong>Farbbalance</strong></td>
+<td>Cyan–Rot, Magenta–Grün, Gelb–Blau</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Ein Klick auf den Titel klappt einen Abschnitt auf oder zu.</li>
+<li>Das <strong>Häkchen</strong> rechts schaltet einen Abschnitt aus und wieder ein – praktisch zum Vergleichen mit dem Original.</li>
+<li>Der Pfeil <strong>Zurücksetzen</strong> stellt einen Abschnitt auf null, <strong>Alle zurücksetzen</strong> unten alle.</li>
+<li><strong>Vorgaben</strong> oben setzt mehrere Regler auf einmal (zum Beispiel <em>Wärmer</em>, <em>Schatten aufhellen</em>, <em>Lebhafte Farben</em>, <em>Schwarzweiss</em>). Mit <strong>+</strong> speichern Sie die aktuellen Einstellungen als eigene Vorgabe.</li>
+<li><strong>Anwenden</strong> wandelt das Objekt samt allen Effekten in ein Bild um; danach sind die Anpassungen nicht mehr veränderbar.</li>
+</ul>
+<p>Ein Regler erzeugt beim Loslassen einen Rückgängig-Schritt. Die Abschnitte erscheinen auch im Andockfenster <strong>Effekte</strong> und lassen sich dort umordnen.</p>
 <h2 id="docker-effects"><a name="docker-effects"></a>Bitmap-Effekte auf Vektorobjekten</h2>
 <p>Die Filter aus dem Menü <strong>Bitmaps</strong> (Weichzeichnen, künstlerische Effekte, Rahmen usw.) wirken auch auf Vektorobjekte und Text. Dort ändern sie nicht die Objekte, sondern werden als <strong>Live-Effekt</strong> angehängt: Das Objekt bleibt bearbeitbar, der Effekt rechnet sich bei jeder Änderung neu. Auf einem Bild dagegen ändern die Filter die Pixel. Die einzelnen Filter beschreibt das Kapitel <a href="08-bitmaps.html#dlg-bitmap-effects">Bitmaps</a>.</p>
 <p>Das Andockfenster <strong>Effekte</strong> (<strong>Fenster &gt; Andockfenster &gt; Effekte</strong>) listet die Live-Effekte des ausgewählten Objekts, von oben nach unten in der Reihenfolge, in der sie angewendet werden.</p>

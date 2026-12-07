@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Personnaliser – Guide de l’utilisateur – TANGENTA</title>
+  <meta name="description" content="Guide de l’utilisateur: Personnaliser">
+  <link rel="canonical" href="https://tangenta.ch/fr/help/13-anpassen.html">
+  <link rel="icon" href="../../img/favicon.png">
+  <link rel="stylesheet" href="../../styles.css?v=3e65514c00">
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="../../fr/index.html"><img src="../../img/tangenta.svg" alt="" width="32" height="32"><span>TANGENTA</span></a>
+  <nav class="links"><a href="../../fr/features.html">Fonctions</a><a href="../../fr/tutorials.html">Tutoriels</a><a href="../../fr/ai.html">Assistant IA</a><a href="../../fr/help/00-index.html" aria-current="page">Aide</a><a href="../../fr/download.html">Téléchargement</a><a href="https://github.com/roli8200/tangenta">GitHub</a></nav>
+  <details class="lang"><summary aria-label="Langue">FR</summary><div class="lang-menu"><a href="../../help.html" hreflang="de" lang="de"><b>DE</b> Deutsch</a><a href="../../en/help.html" hreflang="en" lang="en"><b>EN</b> English</a><a href="../../fr/help.html" hreflang="fr" lang="fr" aria-current="true"><b>FR</b> Français</a><a href="../../it/help.html" hreflang="it" lang="it"><b>IT</b> Italiano</a></div></details>
+  <a class="btn btn-primary btn-small" href="../../fr/download.html">Télécharger</a>
+  <details class="menu"><summary aria-label="Menu"><span></span><span></span><span></span></summary><div class="menu-panel"><a href="../../fr/features.html">Fonctions</a><a href="../../fr/tutorials.html">Tutoriels</a><a href="../../fr/ai.html">Assistant IA</a><a href="../../fr/help/00-index.html" aria-current="page">Aide</a><a href="../../fr/download.html">Téléchargement</a><a href="https://github.com/roli8200/tangenta">GitHub</a></div></details>
+</header>
+
+<main class="help">
+  <aside class="help-toc"><h2>Sommaire</h2><ol><li><a href="00-index.html">Aide de TANGENTA</a></li><li><a href="01-erste-schritte.html">Premiers pas</a></li><li><a href="02-oberflaeche.html">L&#x27;interface</a></li><li><a href="03-werkzeuge.html">Outils</a></li><li><a href="04-objekte.html">Modifier des objets</a></li><li><a href="05-fuellung-kontur.html">Remplissage et contour</a></li><li><a href="06-text.html">Texte</a></li><li><a href="07-effekte.html">Effets</a></li><li><a href="08-bitmaps.html">Bitmaps</a></li><li><a href="09-ki.html">Assistant IA et accès IA</a></li><li><a href="10-bildersuche.html">Recherche d&#x27;images</a></li><li><a href="11-seiten-ebenen.html">Pages, calques et repères</a></li><li><a href="12-dateien.html">Fichiers, importation, exportation et impression</a></li><li class="current"><a href="13-anpassen.html" aria-current="page">Personnaliser</a></li><li><a href="14-skripte.html">Scripts JavaScript</a></li><li><a href="15-tastenkuerzel.html">Raccourcis clavier</a></li><li><a href="16-fragen.html">Questions fréquentes</a></li></ol></aside>
+  <article class="help-body">
+<h1 id="personnaliser">Personnaliser</h1>
+<p>Vous pouvez adapter TANGENTA à votre façon de travailler : paramètres de la boîte de dialogue Options, barres d'outils personnalisées, raccourcis personnalisés, langue de l'interface et taille des icônes et des barres.</p>
+<h2 id="dlg-options">La boîte de dialogue Options</h2>
+<p>Ouvrez <strong>Outils &gt; Options …</strong> (<code>Ctrl+J</code>). À gauche se trouve une arborescence de pages ; à droite, la page sélectionnée avec un titre bleu. En bas se trouvent les boutons OK, Annuler et Aide.</p>
+<ul>
+<li><strong>OK</strong> applique toutes les modifications ; <strong>Annuler</strong> les rejette.</li>
+<li>Les champs grisés correspondent à des fonctions que TANGENTA ne possède pas encore. Leur info-bulle indique « Prévu dans une version ultérieure de TANGENTA ».</li>
+<li>De nombreux endroits du programme ouvrent les options directement à la page correspondante, par exemple <strong>Affichage &gt; Aligner sur &gt; Paramètres …</strong>, un double-clic sur le coin entre les règles ou le bouton ⚙ de la fenêtre IA.</li>
+</ul>
+<p>L'arborescence comporte trois grandes zones.</p>
+<h3 id="espace-de-travail">Espace de travail</h3>
+<p>Paramètres qui s'appliquent à votre travail avec TANGENTA, indépendamment du document.</p>
+<table>
+<thead>
+<tr>
+<th>Page</th>
+<th>Contenu</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Général</td>
+<td>comportement au démarrage, boîte de dialogue « Nouveau document », nombre de niveaux d'annulation, langue, centrage des boîtes de dialogue, recherche de nouvelles versions au démarrage</td>
+</tr>
+<tr>
+<td>Affichage</td>
+<td>info-bulles, aperçu plein écran avec bord de page, action par défaut de la molette (zoom ou défilement)</td>
+</tr>
+<tr>
+<td>Édition</td>
+<td>contrainte d'angle (15 degrés par défaut), modification des bitmaps par double-clic, comportement des nouveaux cadres SuperClip</td>
+</tr>
+<tr>
+<td>Aligner sur les objets</td>
+<td>alignement activé ou désactivé (<code>Alt+Z</code>), rayon d'alignement, marqueurs, info-bulle à l'écran, alignement sur la page, modes d'alignement nœud, bord et centre</td>
+</tr>
+<tr>
+<td>Repères dynamiques</td>
+<td>activés ou désactivés (<code>Alt+Shift+D</code>), graduations, espacement, liste des angles</td>
+</tr>
+<tr>
+<td>Repères d'alignement</td>
+<td>activés ou désactivés (<code>Alt+Shift+A</code>), couleur, groupes ou objets individuels, marges</td>
+</tr>
+<tr>
+<td>Avertissements</td>
+<td>liste des messages d'avertissement</td>
+</tr>
+<tr>
+<td>Scripts</td>
+<td>dossier des scripts et limite de temps pour les scripts (voir <a href="14-skripte.html">Scripts</a>)</td>
+</tr>
+<tr>
+<td>Enregistrement</td>
+<td>sauvegarde automatique et intervalle, dossier des sauvegardes, copie de sauvegarde à l'enregistrement</td>
+</tr>
+<tr>
+<td>SuperTrace</td>
+<td>type d'image pour la vectorisation rapide, performances ou qualité, fusion des couleurs (voir <a href="08-bitmaps.html#dlg-trace">Bitmaps</a>)</td>
+</tr>
+<tr>
+<td>Modules externes</td>
+<td>réservé aux dossiers de modules externes</td>
+</tr>
+<tr>
+<td>Texte</td>
+<td>cadres de texte de paragraphe, polices, vérification orthographique, correction rapide (voir <a href="06-text.html">Texte</a>)</td>
+</tr>
+<tr>
+<td>Boîte à outils</td>
+<td>paramètres des outils : Cote, Reconnaissance de formes, Main levée/Bézier, Outil Sélecteur, Outil Ellipse, Outil Gomme, Outil Rectangle, Outil Tableau, Outil Connecteur, Remplissage maillé, Couteau, Papier millimétré, Spirale, Cote angulaire, Zoom/Panoramique</td>
+</tr>
+<tr>
+<td>Personnalisation</td>
+<td>Barres de commandes, Commandes (raccourcis), Palette de couleurs, Application</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>Astuce :</strong> Sous <strong>Boîte à outils &gt; Outil Sélecteur</strong>, vous choisissez le comportement de <code>Ctrl</code> et <code>Shift</code> lors du glissement : « Classique » (Ctrl = contrainte, Maj = à partir du centre) ou « Standard Windows » (Ctrl = dupliquer l'original, Maj = contrainte).</p>
+</blockquote>
+<h3 id="document">Document</h3>
+<p>Paramètres propres au document actif.</p>
+<table>
+<thead>
+<tr>
+<th>Page</th>
+<th>Contenu</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Général</td>
+<td>remplir les courbes ouvertes, mode d'affichage, distance de duplication</td>
+</tr>
+<tr>
+<td>Taille de page</td>
+<td>taille et orientation, bord de page, résolution de rendu, fond perdu</td>
+</tr>
+<tr>
+<td>Mise en page</td>
+<td>Page entière, Livre, Brochure, Carte tente, Pli latéral ou Pli supérieur, Pli parallèle ; pages en vis-à-vis</td>
+</tr>
+<tr>
+<td>Étiquette</td>
+<td>papier normal ou planche d'étiquettes</td>
+</tr>
+<tr>
+<td>Arrière-plan</td>
+<td>pas d'arrière-plan, couleur unie ou bitmap</td>
+</tr>
+<tr>
+<td>Repères</td>
+<td>afficher les repères et s'y aligner, couleurs ; sous-pages Horizontal, Vertical, Repères (inclinés) et Prédéfinitions</td>
+</tr>
+<tr>
+<td>Grille</td>
+<td>grille du document, grille de lignes de base, grille de pixels</td>
+</tr>
+<tr>
+<td>Règles</td>
+<td>distance de décalage des touches fléchées (plus grande avec <code>Shift</code>, plus petite avec <code>Ctrl</code>), unités, origine, graduations, échelle du dessin</td>
+</tr>
+<tr>
+<td>Enregistrement</td>
+<td>optimisation du fichier enregistré</td>
+</tr>
+<tr>
+<td>Exportation HTML</td>
+<td>paramètres pour <strong>Fichier &gt; Publier sur le Web : HTML …</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Pour plus d'informations, consultez les chapitres <a href="11-seiten-ebenen.html">Pages et calques</a> et <a href="12-dateien.html">Fichiers</a>.</p>
+<h3 id="global">Global</h3>
+<p>Paramètres de l'ensemble du programme.</p>
+<table>
+<thead>
+<tr>
+<th>Page</th>
+<th>Contenu</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Impression</td>
+<td>style d'impression par défaut, impression de la page active uniquement ; sous-page Compatibilité des pilotes</td>
+</tr>
+<tr>
+<td>Effets bitmap</td>
+<td>méthode d'aperçu des effets bitmap, dernières valeurs utilisées</td>
+</tr>
+<tr>
+<td>Filtres</td>
+<td>formats d'image pris en charge ; sous-page Associer (associer des types de fichier à TANGENTA, sous Windows)</td>
+</tr>
+<tr>
+<td>Couleur</td>
+<td>couleurs d'accompagnement (prévu)</td>
+</tr>
+<tr>
+<td>Recherche d'images</td>
+<td>clés API des archives d'images, avec test (voir <a href="10-bildersuche.html">Recherche d'images</a>)</td>
+</tr>
+<tr>
+<td>IA</td>
+<td>accès IA, valeur par défaut pour « peut modifier », chemin vers Claude Code (voir <a href="09-ki.html#dlg-ai-accounts">Assistant IA</a>)</td>
+</tr>
+<tr>
+<td>Recherche web</td>
+<td>le service de recherche de l'IA : SearXNG ou Brave Search</td>
+</tr>
+</tbody>
+</table>
+<h2 id="dlg-customize-toolbars">Barres d'outils personnalisées</h2>
+<p>Placez les commandes fréquemment utilisées sur vos propres barres d'outils. Toutes les commandes de menu peuvent y être placées, y compris les outils.</p>
+<p><a href="https://www.youtube.com/watch?v=Gho-_xoUqXM">Vidéo : les bases de TANGENTA pour débutants : tous les outils importants en un seul cours</a></p>
+<h3 id="creer-une-barre-doutils">Créer une barre d'outils</h3>
+<ol>
+<li>Ouvrez <strong>Outils &gt; Options &gt; Espace de travail &gt; Personnalisation &gt; Barres de commandes</strong>.</li>
+<li>Dans la zone « Barres d'outils personnalisées », cliquez sur <strong>Nouveau …</strong>.</li>
+<li>Saisissez un nom et confirmez avec OK.</li>
+</ol>
+<p>La nouvelle barre apparaît en haut de la fenêtre principale, sur sa propre rangée. Tant qu'elle est vide, elle affiche l'indication « Faites glisser des commandes ici ».</p>
+<p>Dans la zone « Barres d'outils personnalisées », vous pouvez aussi :</p>
+<ul>
+<li>afficher ou masquer une barre avec sa case à cocher</li>
+<li>renommer une barre avec <strong>Renommer …</strong></li>
+<li>supprimer une barre avec <strong>Supprimer</strong> (avec confirmation)</li>
+</ul>
+<h3 id="ajouter-des-commandes">Ajouter des commandes</h3>
+<ol>
+<li>Les options étant ouvertes, passez à la page <strong>Espace de travail &gt; Personnalisation &gt; Commandes</strong>.</li>
+<li>En haut à gauche, choisissez le groupe : un menu comme « Fichier » ou « Disposition », « Boîte à outils » pour les outils, ou « Décalage » pour les commandes des touches fléchées.</li>
+<li>Faites glisser une commande de la liste vers votre barre d'outils. Une ligne noire indique où elle sera insérée.</li>
+</ol>
+<p>Une commande apparaît au plus une fois sur une même barre. Si vous la faites glisser une deuxième fois, TANGENTA se contente de la déplacer.</p>
+<p><img loading="lazy" alt="Options, page Commandes, une commande glissée vers une barre d'outils personnalisée" src="../../hilfe/img/en/dlg-options-commands.png" /></p>
+<h3 id="organiser-separateurs-retirer">Organiser, séparateurs, retirer</h3>
+<p>Tant que la boîte de dialogue Options est ouverte, les barres d'outils personnalisées sont en mode édition et entourées d'une bordure bleue en tirets. Le reste de la fenêtre principale est verrouillé pendant ce temps.</p>
+<ul>
+<li><strong>Déplacer</strong> : faites glisser un bouton vers une autre position sur la même barre ou vers une autre barre personnalisée.</li>
+<li><strong>Retirer</strong> : faites glisser le bouton hors de la barre et déposez-le n'importe où.</li>
+<li><strong>Clic droit sur un bouton</strong> : « Insérer un séparateur avant » ou « Retirer de la barre ».</li>
+<li><strong>Clic droit sur une zone vide de la barre</strong> : « Ajouter un séparateur ».</li>
+</ul>
+<p>Lorsque les options ne sont pas ouvertes, les boutons fonctionnent normalement. Maintenez <code>Alt</code> enfoncée pour déplacer un bouton ou le faire glisser hors de la barre.</p>
+<h3 id="deplacer-les-barres">Déplacer les barres</h3>
+<p>Chaque barre d'outils personnalisée possède une poignée à son début. Faites glisser la poignée pour ancrer la barre à un autre bord de la fenêtre ou pour la laisser flotter librement. TANGENTA mémorise le contenu et la position des barres.</p>
+<h2 id="dlg-shortcuts">Modifier les raccourcis</h2>
+<p>Chaque commande de menu, chaque outil et les commandes de décalage par touches fléchées peuvent avoir leur propre raccourci. Les affectations par défaut figurent dans le chapitre <a href="15-tastenkuerzel.html">Raccourcis clavier</a>.</p>
+<ol>
+<li>Ouvrez <strong>Outils &gt; Options &gt; Espace de travail &gt; Personnalisation &gt; Commandes</strong>.</li>
+<li>En haut à gauche, choisissez le groupe, puis la commande dans la liste.</li>
+<li>À droite, passez à l'onglet <strong>Raccourcis clavier</strong>.</li>
+<li>Cliquez dans le champ « Nouvelle touche de raccourci : » et appuyez sur la combinaison de touches souhaitée.</li>
+<li>Sous « Actuellement affecté à : », vous voyez si le raccourci appartient déjà à une autre commande.</li>
+<li>Cliquez sur <strong>Affecter</strong>.</li>
+<li>Fermez les options avec OK.</li>
+</ol>
+<p>Un raccourci n'appartient toujours qu'à une seule commande. Si vous affectez un raccourci déjà utilisé, la commande précédente le perd.</p>
+<p>Autres boutons de l'onglet Raccourcis clavier :</p>
+<ul>
+<li><strong>Supprimer</strong> retire le raccourci de la commande sélectionnée. La liste « Touches de raccourci actuelles : » affiche le raccourci actuel.</li>
+<li><strong>Tout réinitialiser</strong> rétablit tous les raccourcis à leurs valeurs par défaut.</li>
+</ul>
+<p>Les autres onglets :</p>
+<ul>
+<li><strong>Général</strong> affiche la brève description de la commande (« Aide de l'info-bulle : ») et l'endroit où elle se trouve (« Actuellement disponible dans : »), y compris vos barres d'outils personnalisées.</li>
+<li><strong>Apparence</strong> affiche le titre et l'icône de la commande.</li>
+</ul>
+<blockquote>
+<p><strong>Attention :</strong> Les raccourcis de la zone de dessin comme <code>Space</code> et les touches fléchées ne fonctionnent que lorsque la zone de dessin a le focus. Dans les champs et les listes des menus fixes, ces touches conservent leur signification habituelle.</p>
+</blockquote>
+<h2 id="langue-de-linterface">Langue de l'interface</h2>
+<p>TANGENTA parle Deutsch, English, Français, Italiano, Español, Português et 简体中文 (chinois simplifié). Sauf si vous en décidez autrement, il suit la langue de votre système ; si TANGENTA ne prend pas en charge cette langue, il s'affiche en anglais.</p>
+<ol>
+<li>Choisissez <strong>Affichage &gt; Langue</strong>. Dans chaque langue, le nom du menu comporte aussi « (Language) », afin que vous le trouviez même dans une langue que vous ne connaissez pas.</li>
+<li>Choisissez une langue ou « Comme le système ».</li>
+<li>La nouvelle langue prend effet au prochain démarrage du programme. TANGENTA demande s'il doit redémarrer immédiatement. S'il y a des modifications non enregistrées, il demande avant de redémarrer.</li>
+</ol>
+<p>Vous trouvez le même choix sous <strong>Outils &gt; Options &gt; Espace de travail &gt; Général</strong> dans le champ « Langue (Language) : ».</p>
+<blockquote>
+<p><strong>Astuce :</strong> La langue de la vérification orthographique en est indépendante. Elle se règle sous <strong>Outils &gt; Options &gt; Espace de travail &gt; Texte &gt; Correction rapide</strong> dans le champ « Langue : ».</p>
+</blockquote>
+<h2 id="taille-de-linterface">Taille de l'interface</h2>
+<p>Si les icônes, les barres et le texte sont trop petits ou trop grands, réglez la taille sous <strong>Affichage &gt; Taille de l'interface</strong> :</p>
+<table>
+<thead>
+<tr>
+<th>Entrée</th>
+<th>Effet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>70% à 200%</td>
+<td>agrandit ou réduit toute l'interface par paliers (70, 75, 80, 90, 100, 110, 125, 150, 175, 200%)</td>
+</tr>
+<tr>
+<td>Adapter à la taille de l'écran (actuellement …%)</td>
+<td>les icônes, les barres et la palette de couleurs ont la même taille sur chaque écran, quelle que soit la mise à l'échelle du système</td>
+</tr>
+</tbody>
+</table>
+<p>La valeur par défaut est 100% sans adaptation à la taille de l'écran ; TANGENTA suit alors la mise à l'échelle du système comme les autres programmes. Si l'interface prend trop de place sur un écran 4K avec une mise à l'échelle système élevée, choisissez 90%, 80% ou 75% : la page et la zone de dessin disposent de plus d'espace et le texte reste net. La nouvelle taille prend effet au prochain démarrage du programme ; TANGENTA propose de redémarrer immédiatement.</p>
+<h2 id="autres-personnalisations">Autres personnalisations</h2>
+<ul>
+<li><strong>Afficher et masquer les barres</strong> : <strong>Outils &gt; Options &gt; Espace de travail &gt; Personnalisation &gt; Barres de commandes</strong> : Barre de menus, Barre d'état, Standard, Barre de propriétés, Boîte à outils, Règles.</li>
+<li><strong>Menus fixes</strong> : affichez-les et masquez-les via <strong>Fenêtre &gt; Menus fixes</strong>, déplacez-les par leur barre de titre (voir <a href="02-oberflaeche.html">L'interface</a>).</li>
+<li><strong>Position des fenêtres</strong> : lorsque vous quittez, TANGENTA mémorise la taille et la position de la fenêtre principale, des menus fixes et des barres d'outils personnalisées.</li>
+<li><strong>Règles étalonnées</strong> : sous <strong>Outils &gt; Options &gt; Espace de travail &gt; Boîte à outils &gt; Zoom/Panoramique</strong>, <strong>Étalonner les règles …</strong> fait correspondre la règle à l'écran à une règle réelle, afin qu'un zoom de 100% corresponde à la taille réelle.</li>
+</ul>
+  </article>
+</main>
+<footer class="footer">
+  <div class="footer-cols">
+    <div>
+      <a class="brand" href="../../fr/index.html"><img src="../../img/tangenta.svg" alt="" width="28" height="28"><span>TANGENTA</span></a>
+      <p>Dessin vectoriel libre pour Windows, macOS et Linux.</p>
+    </div>
+    <div><h4>Programme</h4><a href="../../fr/features.html">Fonctions</a><a href="../../fr/tutorials.html">Tutoriels</a><a href="../../fr/ai.html">Assistant IA</a><a href="../../fr/help/00-index.html">Aide</a><a href="../../fr/download.html">Téléchargement</a></div>
+    <div><h4>Projet</h4><a href="https://github.com/roli8200/tangenta">GitHub</a><a href="https://www.youtube.com/channel/UCaCO4A6aae508OXRuN7OF1g">YouTube</a><a href="https://github.com/roli8200/tangenta/blob/main/BUILD.md">Compiler soi-même</a><a href="https://github.com/roli8200/tangenta/issues">Signaler un bug</a></div>
+    <div><h4>Éditeur</h4><a href="https://intersoft-networks.ch">Intersoft Networks</a><a href="https://github.com/roli8200/tangenta/blob/main/LICENSE">Licence GPLv3</a></div>
+  </div>
+  <p class="fine">© 2026 Intersoft Networks · TANGENTA est un logiciel libre sous licence GPLv3. Photos de la recherche d’images : Wikimedia Commons, licences indiquées sur chaque vignette.</p>
+</footer>
+
+</body>
+</html>

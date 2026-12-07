@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Texte des TANGENTA-Setups (zh-CN); Platzhalter in [eckigen Klammern] setzt Burn ein. -->
+<WixLocalization Culture="zh-cn" Language="2052" xmlns="http://wixtoolset.org/schemas/v4/wxl">
+  <String Id="Caption" Value="[WixBundleName] 安装程序" />
+  <String Id="Tagline" Value="版本 [WixBundleVersion] · 矢量图形，自由开源" />
+  <String Id="LicenseHeader" Value="许可证：GNU 通用公共许可证第 3 版" />
+  <String Id="LicenseIntro" Value="TANGENTA 是自由软件。你可以出于任何目的使用、分享和修改本程序。以英文原文为准：" />
+  <String Id="FolderLabel" Value="安装位置：" />
+  <String Id="BrowseButton" Value="更改(&amp;C)…" />
+  <String Id="ModelsLabel" Value="同时安装 AI 模型（从互联网下载）：" />
+  <String Id="DrawingModelsCheckbox" Value="用于素描本、炭笔画和水彩的绘图模型（34 MB）(&amp;D)" />
+  <String Id="MattingModelCheckbox" Value="用于“用 AI 抠图”的抠图模型（224 MB）(&amp;M)" />
+  <String Id="DesktopCheckbox" Value="桌面快捷方式(&amp;S)" />
+  <String Id="InstallButton" Value="安装(&amp;I)" />
+  <String Id="CancelButton" Value="取消" />
+  <String Id="CloseButton" Value="关闭(&amp;C)" />
+  <String Id="ProgressHeader" Value="正在安装 TANGENTA…" />
+  <String Id="ProgressUninstallHeader" Value="正在移除 TANGENTA…" />
+  <String Id="ProgressRepairHeader" Value="正在修复 TANGENTA…" />
+  <String Id="OverallProgressPackageText" Value="正在准备…" />
+  <String Id="ProgressModelsNote" Value="AI 模型来自 huggingface.co 和 github.com。安装程序会校验每个文件的校验和。视网络情况需要几分钟。" />
+  <String Id="ModifyHeader" Value="TANGENTA [WixBundleVersion] 已安装" />
+  <String Id="ModifyText" Value="你可以修复 TANGENTA，或将其从这台电脑中移除。你的绘图和设置会保留。" />
+  <String Id="UpdateButton" Value="更新到版本 [WixStdBAUpdateAvailable](&amp;U)" />
+  <String Id="RepairButton" Value="修复(&amp;R)" />
+  <String Id="UninstallButton" Value="卸载(&amp;U)" />
+  <String Id="SuccessHeader" Value="TANGENTA 已安装" />
+  <String Id="SuccessUninstallHeader" Value="TANGENTA 已移除" />
+  <String Id="SuccessRepairHeader" Value="TANGENTA 已修复" />
+  <String Id="SuccessText" Value="祝你创作愉快！帮助和视频教程可在程序的“帮助”中以及 tangenta.ch 上找到。" />
+  <String Id="RestartText" Value="使用 TANGENTA 之前，请重新启动电脑。" />
+  <String Id="UninstallRestartText" Value="请重新启动电脑以完成移除。" />
+  <String Id="LaunchButton" Value="启动 TANGENTA(&amp;L)" />
+  <String Id="RestartButton" Value="重新启动(&amp;R)" />
+  <String Id="FailureHeader" Value="安装失败" />
+  <String Id="FailureUninstallHeader" Value="移除失败" />
+  <String Id="FailureRepairHeader" Value="修复失败" />
+  <String Id="FailureLogText" Value="安装未能完成。详细信息请见&lt;a href=&quot;#&quot;&gt;日志文件&lt;/a&gt;。" />
+  <String Id="FailureRestartText" Value="请重新启动电脑以完成回滚。" />
+  <String Id="HelpHeader" Value="安装帮助" />
+  <String Id="ConfirmCancelMessage" Value="确定要取消吗？" />
+  <String Id="ExecuteUpgradeRelatedBundleMessage" Value="旧版本" />
+  <String Id="ExecuteAddonRelatedBundleMessage" Value="附加组件" />
+  <String Id="ExecutePatchRelatedBundleMessage" Value="补丁" />
+  <String Id="PauseAutomaticUpdatesMessage" Value="正在暂停 Windows 自动更新" />
+  <String Id="SystemRestorePointMessage" Value="正在创建还原点" />
+  <String Id="FilesInUseTitle" Value="文件正在使用" />
+  <String Id="FilesInUseLabel" Value="以下应用程序正在使用需要更新的文件：" />
+  <String Id="FilesInUseNetfxCloseRadioButton" Value="关闭这些应用程序(&amp;A)。" />
+  <String Id="FilesInUseCloseRadioButton" Value="关闭这些应用程序并在之后重新启动(&amp;A)。" />
+  <String Id="FilesInUseDontCloseRadioButton" Value="不关闭应用程序(&amp;D)。需要重新启动电脑。" />
+  <String Id="FilesInUseRetryButton" Value="重试(&amp;R)" />
+  <String Id="FilesInUseIgnoreButton" Value="忽略(&amp;I)" />
+  <String Id="FilesInUseExitButton" Value="退出(&amp;X)" />
+  <String Id="HelpText" Value="/install | /repair | /uninstall | /layout &lt;文件夹&gt;&#xA;/passive | /quiet&#xA;/norestart&#xA;/log 日志.txt&#xA;/lang 1031 | 1033 | 1036 | 1040 | 3082 | 2070 | 2052&#xA;&#xA;InstallFolder=&lt;文件夹&gt;&#xA;DesktopShortcut=1&#xA;InstallDrawingModels=0&#xA;InstallMattingModel=0" />
+</WixLocalization>

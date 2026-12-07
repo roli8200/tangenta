@@ -38,6 +38,18 @@ Eigene Farben fügen Sie mit der **Farbpipette** hinzu (siehe «Farben aufnehmen
 
 <!-- Bild: Farbpalette, rechts aufgeklappt, mit Tipp über einem Farbfeld -->
 
+## Dokumentpalette
+
+Die **Dokumentpalette** ist die Farbleiste unten über der Statusleiste (**Fenster > Dokumentpalette**). Sie gehört zum Dokument und wird mit ihm gespeichert.
+
+- Vorne stehen **+** (neue Farbe) und das Feld **keine**, danach Ihre **eigenen Farben**. Hinter einem feinen Strich folgen von selbst alle übrigen Farben, die im Dokument vorkommen (Füllungen, Verlaufsfarben, Konturen, Textfarben).
+- **Linksklick** färbt die Füllung der Auswahl, **Rechtsklick** die Kontur. Ein Feld lässt sich wie in der Farbleiste auf die Zeichenfläche ziehen.
+- **Neue Farbe**: Klick auf **+** öffnet den Farbdialog.
+- **Farben aus der Farbleiste übernehmen**: ein Farbfeld der Farbleiste rechts (oder aus dem Farbdialog) mit der Maus in die Dokumentpalette ziehen.
+- **Menü**: Rechtsklick auf eine freie Stelle oder Rechtsklick auf einem Feld gedrückt halten. Dort gibt es **Neue Farbe …**, **Farben der Auswahl hinzufügen**, für eigene Farben **Farbe bearbeiten …** und **Aus der Palette entfernen**, für vorkommende Farben **Farbe in der Palette festhalten**.
+
+Änderungen an der Dokumentpalette lassen sich rückgängig machen.
+
 ## Farbe wählen {#dlg-color}
 
 Der Farbdialog erscheint überall, wo Sie eine einzelne Farbe festlegen: bei **Anordnen > Füllung > Gleichmässige Füllung …** (`Umschalt+F11`), **Anordnen > Kontur > Konturfarbe …** (`Umschalt+F12`) und bei jedem Farbfeld in anderen Dialogen.

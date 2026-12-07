@@ -21,7 +21,7 @@ TANGENTA is free software under the GNU General Public License, version 3. You m
 
 The chapters build on each other. If you are new, start with the first two.
 
-This help is available in German and English. The language follows the user interface language you set under **View > Language**.
+This help is available in German, English, French, Italian, Spanish, Portuguese, and Chinese. The language follows the user interface language you set under **View > Language**.
 
 | Chapter | Contents |
 |---|---|

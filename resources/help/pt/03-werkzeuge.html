@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Ferramentas</title><style>
+body { font-size: 10pt; color: #1d1d1d; }
+h1 { font-size: 18pt; color: #1f2d3a; margin-top: 4px; margin-bottom: 10px; }
+h2 { font-size: 13pt; color: #1f2d3a; margin-top: 18px; margin-bottom: 6px; }
+h3 { font-size: 11pt; color: #1f2d3a; margin-top: 12px; margin-bottom: 4px; }
+p, li { line-height: 135%; }
+code { font-family: Consolas, 'DejaVu Sans Mono', monospace; background-color: #f2f3f5; }
+pre { font-family: Consolas, 'DejaVu Sans Mono', monospace; background-color: #f2f3f5; padding: 6px; }
+table { border-collapse: collapse; margin-top: 4px; margin-bottom: 8px; }
+th { background-color: #e4ecf6; text-align: left; padding: 3px 8px; }
+td { padding: 3px 8px; }
+blockquote { background-color: #fff6e5; margin: 6px 0px; padding: 4px 10px; }
+a { color: #1f5fae; }
+</style></head>
+<body>
+<h1 id="ferramentas"><a name="ferramentas"></a>Ferramentas</h1>
+<p>Este capítulo descreve todas as ferramentas da <strong>Caixa de ferramentas</strong> na borda esquerda da janela: o que elas fazem, como você as opera com o mouse e as teclas modificadoras e quais configurações a barra de propriedades oferece para elas.</p>
+<p><a href="https://www.youtube.com/watch?v=Gho-_xoUqXM">Vídeo: Noções básicas do TANGENTA para iniciantes – todas as ferramentas importantes em um curso</a></p>
+<h2 id="a-caixa-de-ferramentas"><a name="a-caixa-de-ferramentas"></a>A caixa de ferramentas</h2>
+<ul>
+<li>Um botão com um pequeno triângulo é um <strong>submenu desdobrável</strong>: clique no triângulo ou mantenha o botão do mouse pressionado para ver as outras ferramentas do grupo. Em seguida, o botão mostra a ferramenta escolhida por último.</li>
+<li>A maioria das ferramentas tem um atalho (veja a tabela). Você pode atribuir mais atalhos em <strong>Ferramentas &gt; Opções …</strong>, nos comandos do grupo "Caixa de ferramentas".</li>
+<li>Na área de desenho, <code>Space</code> alterna entre <strong>Seleção</strong> e a ferramenta de desenho usada por último (Retângulo, Elipse, Polígono, Estrela, Estrela complexa, Espiral, Papel milimetrado, Mão livre, Linha de 2 pontos, Bézier, Mídia artística).</li>
+<li>A <strong>barra de propriedades</strong> no topo se adapta à ferramenta ativa e à seleção. A maioria das configurações vale para novos objetos e, se algo estiver selecionado, também para a seleção.</li>
+<li>Bem embaixo na caixa de ferramentas, o botão <strong>Pesquisa de imagens</strong> abre a pesquisa de fotos e ícones gratuitos (veja <a href="10-bildersuche.html">Pesquisa de imagens</a>). Ele não é uma ferramenta.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Ferramenta</th>
+<th>Tecla</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Seleção</td>
+<td><code>Space</code> (alternar)</td>
+</tr>
+<tr>
+<td>Forma</td>
+<td><code>F10</code></td>
+</tr>
+<tr>
+<td>Borracha</td>
+<td><code>X</code></td>
+</tr>
+<tr>
+<td>Zoom / Panorâmica</td>
+<td><code>Z</code> / <code>H</code></td>
+</tr>
+<tr>
+<td>Mão livre</td>
+<td><code>F5</code></td>
+</tr>
+<tr>
+<td>Mídia artística</td>
+<td><code>I</code></td>
+</tr>
+<tr>
+<td>Desenho inteligente</td>
+<td><code>Shift+S</code></td>
+</tr>
+<tr>
+<td>Retângulo / Elipse</td>
+<td><code>F6</code> / <code>F7</code></td>
+</tr>
+<tr>
+<td>Polígono / Papel milimetrado / Espiral</td>
+<td><code>Y</code> / <code>D</code> / <code>A</code></td>
+</tr>
+<tr>
+<td>Texto</td>
+<td><code>F8</code></td>
+</tr>
+<tr>
+<td>Preenchimento interativo / Preenchimento de malha</td>
+<td><code>G</code> / <code>M</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="tool-pick"><a name="tool-pick"></a>Seleção</h2>
+<p>Use a ferramenta <strong>Seleção</strong> para selecionar, mover, dimensionar, girar e inclinar objetos.</p>
+<ul>
+<li><strong>Clique</strong> em um objeto para selecioná-lo; <code>Shift</code>+clique o adiciona à seleção ou o remove dela.</li>
+<li><code>Ctrl</code>+clique seleciona um único objeto dentro de um grupo sem desagrupá-lo (não com a atribuição de teclas "Padrão do Windows", em que <code>Ctrl</code> duplica ao arrastar).</li>
+<li><strong>Arrastar em uma área vazia</strong> desenha uma moldura de seleção. São selecionados apenas os objetos que ficam completamente dentro da moldura. Com <code>Shift</code>, eles são adicionados à seleção existente.</li>
+<li><strong>Arrastar um objeto</strong> move a seleção. Enquanto você arrasta, o original fica no lugar e a nova posição aparece como um contorno azul.</li>
+<li>As <strong>alças de canto</strong> dimensionam proporcionalmente, as <strong>alças laterais</strong> em uma só direção.</li>
+<li>Um <strong>segundo clique</strong> na seleção muda para o modo de girar e inclinar: as alças de canto giram em torno do centro de rotação ⊙ (móvel), as alças laterais inclinam.</li>
+<li><code>Esc</code> limpa a seleção. Clicar duas vezes em um texto o abre com a ferramenta Texto.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Tecla modificadora</th>
+<th>Efeito</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Ctrl</code> ao mover</td>
+<td>somente na horizontal ou na vertical</td>
+</tr>
+<tr>
+<td><code>Shift</code> ao dimensionar</td>
+<td>a partir do centro</td>
+</tr>
+<tr>
+<td><code>Ctrl</code> ao dimensionar</td>
+<td>em passos de 100 % (arrastado além do lado oposto: espelhar)</td>
+</tr>
+<tr>
+<td><code>Ctrl</code> ao girar</td>
+<td>em passos de 15°</td>
+</tr>
+<tr>
+<td>clique direito ao arrastar</td>
+<td>o original fica, uma cópia é criada ao soltar</td>
+</tr>
+<tr>
+<td><code>Space</code> ao arrastar</td>
+<td>carimba uma cópia imediatamente e continua arrastando</td>
+</tr>
+</tbody>
+</table>
+<p>Clique em um objeto com o <strong>botão direito do mouse</strong> para abrir o menu de contexto. Se, em vez disso, você arrastar com o botão direito pressionado, um menu aparece ao soltar: <strong>Mover para cá</strong>, <strong>Copiar para cá</strong>, <strong>Copiar preenchimento para cá</strong>, <strong>Copiar contorno para cá</strong>, <strong>Copiar todas as propriedades para cá</strong>, <strong>SuperClip dentro</strong> ou <strong>Cancelar</strong>.</p>
+<p>Sem nada selecionado, a barra de propriedades mostra a página (tamanho do papel, orientação, unidades, distância de deslocamento e de duplicação); com uma seleção, ela mostra posição, tamanho, escala, ângulo de rotação, espelhar e os campos do tipo de objeto. Todo o resto sobre selecionar e transformar está no capítulo <a href="04-objekte.html">Objetos</a>.</p>
+<blockquote>
+<p><strong>Dica:</strong> Em <strong>Ferramentas &gt; Opções …</strong>, página <strong>Área de trabalho &gt; Caixa de ferramentas &gt; Ferramenta Seleção</strong>, você pode alterar o comportamento de <code>Ctrl</code> e <code>Shift</code>: "Clássico" (<code>Ctrl</code> = restringir, <code>Shift</code> = a partir do centro) ou "Padrão do Windows" (<code>Ctrl</code> = duplicar o original, <code>Shift</code> = restringir, <code>Alt</code> = a partir do centro). Lá você também encontra o cursor em cruz e "Tratar todos os objetos como preenchidos".</p>
+</blockquote>
+<p><a href="https://www.youtube.com/watch?v=NiArYGaMrtI">Vídeo: A ferramenta Seleção – dimensionar, espelhar, girar, inclinar, duplicar</a></p>
+<h2 id="tool-shape"><a name="tool-shape"></a>Forma e ferramentas de modelagem</h2>
+<h3 id="forma"><a name="forma"></a>Forma</h3>
+<p>A ferramenta <strong>Forma</strong> (<code>F10</code>) edita os nós de uma curva. Selecione uma curva e mude para Forma, ou clique em um objeto diretamente com Forma.</p>
+<ul>
+<li>Clique em um nó e arraste-o para movê-lo; <code>Shift</code> adiciona à seleção, uma moldura em uma área vazia seleciona vários nós. <code>Ctrl</code> restringe à horizontal/vertical.</li>
+<li>Os nós selecionados mostram seus pontos de controle; arraste-os para modelar a curva.</li>
+<li>Arrastar um segmento o curva; um segmento reto vira uma curva. Isso também funciona no contorno de uma imagem: clique duas vezes na borda para adicionar um nó, arraste a borda para cortar a imagem ao longo de uma onda ou de um arco.</li>
+<li>Clicar duas vezes na linha adiciona um nó, clicar duas vezes em um nó o exclui. <code>Del</code> exclui os nós selecionados.</li>
+<li>Clicar com o botão direito em um nó abre o menu de nós.</li>
+<li><strong>Editar &gt; Selecionar tudo &gt; Nós</strong> (<code>Ctrl+Shift+Alt+A</code>) seleciona todos os nós da curva.</li>
+</ul>
+<p>A barra de propriedades mostra os comandos de nó: <strong>Adicionar nó</strong>, <strong>Excluir nó</strong>, <strong>Converter em linha</strong>, <strong>Converter em curva</strong>, <strong>Nó cúspide</strong>, <strong>Nó suave</strong>, <strong>Nó simétrico</strong>, <strong>Fechar/abrir curva</strong>, <strong>Inverter direção</strong>, além de <strong>Esticar e dimensionar nós</strong>, <strong>Girar ou inclinar nós</strong>, <strong>Espelhar nós horizontalmente</strong> e <strong>Espelhar nós verticalmente</strong>, bem como a indicação "… de … nós selecionados".</p>
+<p>Forma edita formas básicas diretamente, sem convertê-las em curvas:</p>
+<ul>
+<li><strong>Retângulo:</strong> arrastar um nó de canto arredonda os cantos (todos, ou apenas um, se "Cantos iguais" estiver desativado).</li>
+<li><strong>Elipse:</strong> arrastar o nó para dentro cria um setor, arrastá-lo para fora cria um arco (<code>Ctrl</code>: passos de 15°).</li>
+<li><strong>Polígono e estrela:</strong> arrastar um nó move todos os nós correspondentes junto.</li>
+</ul>
+<p>Em uma imagem, Forma edita a moldura da imagem; isso corta a imagem. Os detalhes estão no capítulo <a href="04-objekte.html">Objetos</a>, seção "Editar nós com Forma".</p>
+<p><a href="https://www.youtube.com/watch?v=pE20JQipODE">Vídeo: Borda ornamental a partir de um quadrado – girar nós com a ferramenta Forma</a></p>
+<h3 id="borrar-redemoinho-atrair-repelir-esfumar-tornar-spero"><a name="borrar-redemoinho-atrair-repelir-esfumar-tornar-spero"></a>Borrar, Redemoinho, Atrair, Repelir, Esfumar, Tornar áspero</h3>
+<p>Essas ferramentas do submenu Forma deformam os objetos selecionados com uma ponta redonda enquanto você arrasta ou mantém o botão do mouse pressionado. Sem seleção, elas agem sobre o objeto sob o mouse. Formas básicas e texto viram curvas nesse processo.</p>
+<table>
+<thead>
+<tr>
+<th>Ferramenta</th>
+<th>Efeito</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Borrar</td>
+<td>o contorno segue o movimento do mouse, afinando suavemente</td>
+</tr>
+<tr>
+<td>Esfumar</td>
+<td>como Borrar, mas com ponta dura: puxa saliências</td>
+</tr>
+<tr>
+<td>Redemoinho</td>
+<td>torce o contorno sob a ponta enquanto você mantém o botão pressionado</td>
+</tr>
+<tr>
+<td>Atrair</td>
+<td>puxa o contorno em direção ao centro da ponta</td>
+</tr>
+<tr>
+<td>Repelir</td>
+<td>empurra o contorno para longe do centro da ponta</td>
+</tr>
+<tr>
+<td>Tornar áspero</td>
+<td>deixa a borda sob a ponta irregular</td>
+</tr>
+</tbody>
+</table>
+<p>Na barra de propriedades, defina <strong>Tamanho da ponta (raio)</strong> em mm e <strong>Intensidade</strong> em %. Cada traço é um passo de desfazer.</p>
+<h2 id="tool-transform"><a name="tool-transform"></a>Transformação livre</h2>
+<p><strong>Transformação livre</strong> também está no submenu Forma. Selecione os objetos primeiro. Um clique define o centro de rotação, arrastar transforma a seleção em torno desse ponto. Escolha o modo na barra de propriedades:</p>
+<ul>
+<li><strong>Girar livremente</strong></li>
+<li><strong>Espelhar livremente</strong> – em relação à linha que passa pelo centro de rotação na direção do arrasto</li>
+<li><strong>Dimensionar livremente</strong></li>
+<li><strong>Inclinar livremente</strong></li>
+</ul>
+<h2 id="tool-crop"><a name="tool-crop"></a>Cortar, Faca, Borracha</h2>
+<h3 id="cortar"><a name="cortar"></a>Cortar</h3>
+<ol>
+<li>Selecione os objetos que deseja cortar (sem seleção, vale para tudo na página).</li>
+<li>Arraste um retângulo com <strong>Cortar</strong>. Mova-o ou altere-o com as alças; a área de fora fica escurecida.</li>
+<li>Clique duas vezes dentro do retângulo ou pressione <code>Enter</code>. Tudo o que estiver completamente fora desaparece.</li>
+</ol>
+<p><code>Esc</code> remove o retângulo. A barra de propriedades mostra a posição e o tamanho da moldura de corte e o botão <strong>Limpar seleção de corte</strong>.</p>
+<h3 id="faca"><a name="faca"></a>Faca</h3>
+<p><strong>Faca</strong> divide objetos ao longo de uma linha: clique, clique corta em linha reta, arrastar corta livremente. Todo objeto que a linha atravessa (com uma seleção, apenas os selecionados) se divide em duas partes. Em <strong>Ferramentas &gt; Opções …</strong>, página <strong>Faca</strong>, você define se as partes ficam juntas com <strong>Deixar como um objeto</strong> e se a ferramenta deve <strong>Fechar o objeto automaticamente</strong>.</p>
+<h3 id="borracha"><a name="borracha"></a>Borracha</h3>
+<p><strong>Borracha</strong> (<code>X</code>) remove, ao longo do caminho do mouse, tudo o que está sob a ponta dos objetos selecionados (sem seleção, de todos os objetos tocados). As áreas continuam sendo um único objeto. Na barra de propriedades: <strong>Espessura da borracha</strong>, <strong>Ponta redonda</strong>, <strong>Ponta quadrada</strong>. As opções (página <strong>Ferramenta Borracha</strong>) também oferecem <strong>Reduzir automaticamente os nós dos objetos resultantes</strong>.</p>
+<h3 id="excluir-segmento-virtual"><a name="excluir-segmento-virtual"></a>Excluir segmento virtual</h3>
+<p>Clicar em um segmento de linha o exclui até as interseções mais próximas com outros objetos ou consigo mesmo. Uma moldura arrastada exclui todos os segmentos que ficam completamente dentro dela. A ferramenta funciona em linhas e áreas compostas de nós, não em grupos, imagens ou texto.</p>
+<p><a href="https://www.youtube.com/watch?v=EVehL4Kwtvc">Vídeo: Logotipo de cata-vento a partir de um círculo e cápsulas – Excluir segmento virtual e Preenchimento inteligente</a></p>
+<h2 id="tool-zoom"><a name="tool-zoom"></a>Zoom e Panorâmica</h2>
+<ul>
+<li><strong>Zoom</strong> (<code>Z</code>): um clique aumenta o zoom, <code>Shift</code>+clique ou clique direito diminui o zoom, um retângulo arrastado aplica zoom nessa área.</li>
+<li><strong>Panorâmica</strong> (<code>H</code>): arrastar desloca a exibição.</li>
+</ul>
+<p>Independentemente da ferramenta, a roda do mouse aplica zoom e o botão do meio do mouse desloca a exibição. Em <strong>Ferramentas &gt; Opções …</strong>, página <strong>Zoom/Panorâmica</strong>, você define se o botão direito do mouse diminui o zoom ou mostra um menu de contexto (<strong>Ampliar</strong>, <strong>Reduzir</strong>, <strong>Ajustar à página</strong>, <strong>Zoom 100 %</strong>). Para mais informações sobre a exibição, veja o capítulo <a href="02-oberflaeche.html">Interface</a>.</p>
+<h2 id="tool-curve"><a name="tool-curve"></a>Desenhar curvas</h2>
+<p>O submenu com <strong>Mão livre</strong> contém todas as ferramentas para linhas e curvas. Você edita as curvas prontas com <a href="#tool-shape">Forma</a>.</p>
+<h3 id="m-o-livre"><a name="m-o-livre"></a>Mão livre</h3>
+<p><strong>Mão livre</strong> (<code>F5</code>):</p>
+<ul>
+<li>Clique, clique desenha uma linha reta do primeiro ao segundo ponto.</li>
+<li>Arrastar desenha uma linha livre que segue o mouse.</li>
+<li>Um clique duplo no fim de uma linha inicia imediatamente o próximo segmento.</li>
+<li>Um clique em uma extremidade da curva selecionada a continua; se a continuação terminar na outra extremidade, a curva se fecha.</li>
+<li><code>Ctrl</code> ajusta a direção em passos de 15°, <code>Esc</code> cancela.</li>
+</ul>
+<p>Defina a suavização e os limites em <strong>Ferramentas &gt; Opções …</strong>, página <strong>Mão livre/Bézier</strong>: <strong>Suavização à mão livre</strong>, <strong>Limite de canto</strong>, <strong>Limite de linha reta</strong>, <strong>Junção automática</strong>.</p>
+<p><a href="https://www.youtube.com/watch?v=Qrj84PMCOR0">Vídeo: Linhas à mão livre suaves com uma configuração – Suavização à mão livre</a></p>
+<h3 id="linha-de-2-pontos"><a name="linha-de-2-pontos"></a>Linha de 2 pontos</h3>
+<p>Arrastar desenha um segmento de linha reta. <code>Ctrl</code> ajusta em passos de 15°. Como em Mão livre, um clique em uma extremidade da curva selecionada a continua.</p>
+<h3 id="tool-livesketch"><a name="tool-livesketch"></a>LiveSketch</h3>
+<p>Desenhe como com um lápis, em vários traços. Um traço desenhado em cerca de quatro segundos perto da última linha a aprimora: desenhar por cima calcula a média da linha entre o traço antigo e o novo, e continuar desenhando a partir de uma extremidade a prolonga. Depois de uma pausa, ou longe da última linha, começa uma nova curva. Cada aprimoramento é um passo de desfazer próprio.</p>
+<h3 id="b-zier"><a name="b-zier"></a>Bézier</h3>
+<p><strong>Bézier</strong> coloca os nós um a um:</p>
+<ul>
+<li>Um clique coloca um nó cúspide; o segmento até ele é reto.</li>
+<li>Clicar e arrastar coloca um nó simétrico; o segmento vira uma curva.</li>
+<li>Um clique no primeiro nó fecha a curva.</li>
+<li>Clique duplo, <code>Enter</code> ou trocar de ferramenta conclui a curva, <code>Esc</code> a descarta. <code>Space</code> conclui a curva e muda para Seleção.</li>
+<li>Se o primeiro clique começar em uma extremidade da curva selecionada, a curva é continuada.</li>
+</ul>
+<p><a href="https://www.youtube.com/watch?v=WoF8l2iVe-w">Vídeo: Design de logotipo: gota de lótus com a ferramenta Bézier e preenchimentos gradientes</a></p>
+<h3 id="caneta"><a name="caneta"></a>Caneta</h3>
+<p><strong>Caneta</strong> funciona como Bézier, mas mostra a linha sendo criada enquanto você desenha, na cor e na largura do contorno padrão.</p>
+<h3 id="desenho-inteligente"><a name="desenho-inteligente"></a>Desenho inteligente</h3>
+<p><strong>Desenho inteligente</strong> (<code>Shift+S</code>) reconhece formas: desenhe livremente. Após um breve intervalo, o traço vira uma forma básica reconhecida (linha, retângulo, elipse, triângulo, quadrilátero) ou uma curva suavizada. Enquanto o intervalo estiver correndo, você pode continuar desenhando. Defina o intervalo em <strong>Ferramentas &gt; Opções …</strong>, página <strong>Reconhecimento de formas</strong>.</p>
+<h3 id="b-spline"><a name="b-spline"></a>B-spline</h3>
+<p>Os cliques colocam pontos de controle; a curva passa suavemente por eles. Clique duplo ou <code>Enter</code> conclui, um clique no primeiro ponto fecha, <code>Esc</code> descarta.</p>
+<p><a href="https://www.youtube.com/watch?v=76vrZ5WbWgU">Vídeo: Criar um folheto de viagem – faixa com B-splines, Preenchimento inteligente, foto no SuperClip</a></p>
+<h3 id="polilinha"><a name="polilinha"></a>Polilinha</h3>
+<p>Os cliques colocam segmentos retos, arrastar desenha livremente entre eles. Clique duplo ou <code>Enter</code> conclui, um clique no início fecha, <code>Esc</code> descarta.</p>
+<h3 id="curva-de-3-pontos"><a name="curva-de-3-pontos"></a>Curva de 3 pontos</h3>
+<ol>
+<li>Arraste uma linha do início ao fim da curva (<code>Ctrl</code>: passos de 15°).</li>
+<li>Mova o mouse para definir a curvatura e clique.</li>
+</ol>
+<h2 id="tool-artistic"><a name="tool-artistic"></a>Mídia artística</h2>
+<p><strong>Mídia artística</strong> (<code>I</code>, no submenu Mão livre) desenha um traço suavizado com largura variável. A curva continua editável com Forma, e o traço a acompanha. As configurações valem para novos traços e para os traços de mídia selecionados.</p>
+<p>Escolha o tipo na barra de propriedades:</p>
+<table>
+<thead>
+<tr>
+<th>Tipo</th>
+<th>Efeito</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Predefinição</td>
+<td>traço com perfil de largura; forma em <strong>Forma do traço</strong></td>
+</tr>
+<tr>
+<td>Pincel</td>
+<td>um motivo é esticado ao longo do caminho (<strong>Pincelada</strong>, <strong>Repetir o motivo em vez de esticá-lo</strong>)</td>
+</tr>
+<tr>
+<td>Pulverizador</td>
+<td>objetos são pulverizados ao longo do caminho (<strong>Lista de pulverização</strong>, <strong>Variação de tamanho</strong>, <strong>Espaçamento dos toques</strong>, <strong>Objetos por toque</strong>, <strong>Girar aleatoriamente (caso contrário, ao longo do caminho)</strong>, <strong>Deslocamento transversal ao caminho</strong>, <strong>Ordem dos objetos</strong>)</td>
+</tr>
+<tr>
+<td>Caligráfico</td>
+<td>ponta fixa com <strong>Ângulo da pena</strong></td>
+</tr>
+<tr>
+<td>Pressão</td>
+<td>largura de acordo com a pressão da caneta digitalizadora; com o mouse, você altera a largura durante o desenho com as teclas de seta para cima/para baixo</td>
+</tr>
+</tbody>
+</table>
+<p>Todos os tipos têm <strong>Suavização à mão livre</strong> e <strong>Largura do traço</strong> (no pulverizador, <strong>Tamanho dos objetos</strong>).</p>
+<p>Abra a biblioteca com miniaturas em <strong>Janela &gt; Janelas de encaixe &gt; Mídia artística</strong>: um clique aplica um traço à seleção; com "Salvar", você guarda os objetos selecionados como pincelada própria ou como lista de pulverização. <code>Ctrl+K</code> (<strong>Separar</strong>) divide um traço de pincel ou de pulverizador nas partes coloridas e no caminho.</p>
+<h2 id="tool-rectangle"><a name="tool-rectangle"></a>Retângulo</h2>
+<ul>
+<li><strong>Retângulo</strong> (<code>F6</code>): arraste o retângulo. <code>Ctrl</code> cria um quadrado, <code>Shift</code> desenha a partir do centro. Os pontos inicial e final se ajustam. Em seguida, a ferramenta Seleção volta a ficar ativa e o novo retângulo fica selecionado.</li>
+<li><strong>Retângulo de 3 pontos</strong>: primeiro arraste um lado de base (<code>Ctrl</code>: passos de 15°), depois defina a altura com o mouse e clique. Assim você também pode criar retângulos girados.</li>
+</ul>
+<p>Em um retângulo selecionado, a barra de propriedades mostra <strong>Tipo de canto</strong> (Canto arredondado, Canto recortado ou Canto chanfrado), os quatro raios dos cantos e <strong>Cantos iguais</strong>. Defina os padrões para novos retângulos em <strong>Ferramentas &gt; Opções …</strong>, página <strong>Ferramenta Retângulo</strong> (tipo de canto, cantos do retângulo, dimensionar cantos).</p>
+<h2 id="tool-ellipse"><a name="tool-ellipse"></a>Elipse</h2>
+<ul>
+<li><strong>Elipse</strong> (<code>F7</code>): arraste como no retângulo; <code>Ctrl</code> cria um círculo, <code>Shift</code> desenha a partir do centro.</li>
+<li><strong>Elipse de 3 pontos</strong>: primeiro arraste um eixo pelo centro, depois defina a metade do outro eixo e clique.</li>
+</ul>
+<p>Sem nada selecionado, defina o tipo das novas elipses na barra de propriedades: <strong>Elipse</strong>, <strong>Setor</strong> ou <strong>Arco</strong>, além de <strong>Ângulo inicial</strong>, <strong>Ângulo final</strong> e <strong>Mudar direção (sentido horário)</strong>. Os mesmos campos aparecem em uma elipse selecionada.</p>
+<h2 id="tool-polygon"><a name="tool-polygon"></a>Polígono, Estrela, Espiral, Papel milimetrado</h2>
+<p>Todas as ferramentas deste submenu são arrastadas como um retângulo (<code>Ctrl</code> = largura e altura iguais, <code>Shift</code> = a partir do centro). Como em Retângulo e Elipse, a ferramenta Seleção volta a ficar ativa depois; <code>Space</code> leva você de volta à ferramenta de desenho. Sem seleção, as configurações da barra de propriedades valem para novos objetos.</p>
+<table>
+<thead>
+<tr>
+<th>Ferramenta</th>
+<th>O que é criado</th>
+<th>Barra de propriedades</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Polígono (<code>Y</code>)</td>
+<td>polígono regular</td>
+<td>Pontos ou lados do polígono</td>
+</tr>
+<tr>
+<td>Estrela</td>
+<td>pontas e reentrâncias alternadas</td>
+<td>Pontas da estrela, Nitidez das pontas</td>
+</tr>
+<tr>
+<td>Estrela complexa</td>
+<td>polígono estrelado: cada canto é ligado a um canto mais distante</td>
+<td>Pontas da estrela, Nitidez das pontas</td>
+</tr>
+<tr>
+<td>Papel milimetrado (<code>D</code>)</td>
+<td>grupo de células (retângulos)</td>
+<td>Colunas, Linhas</td>
+</tr>
+<tr>
+<td>Espiral (<code>A</code>)</td>
+<td>espiral que preenche o retângulo arrastado</td>
+<td>Voltas da espiral, Espiral simétrica, Espiral logarítmica, Expansão da espiral (logarítmica)</td>
+</tr>
+</tbody>
+</table>
+<p>Polígonos e estrelas continuam sendo polígonos mesmo depois de dimensionados. Com <a href="#tool-shape">Forma</a>, você pode transformar um polígono em uma estrela ou em um polígono de lados curvos.</p>
+<h2 id="tool-shapes"><a name="tool-shapes"></a>Formas perfeitas</h2>
+<p>Cinco ferramentas criam formas prontas que você pode ajustar depois:</p>
+<table>
+<thead>
+<tr>
+<th>Ferramenta</th>
+<th>Formas</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Formas básicas</td>
+<td>Paralelogramo, Trapézio, Triângulo, Triângulo retângulo, Losango, Hexágono, Octógono, Cruz, Anel, Cilindro, Cubo, Coração, Raio, Moldura</td>
+</tr>
+<tr>
+<td>Formas de seta</td>
+<td>setas para a direita, esquerda, cima, baixo, setas duplas, seta quádrupla</td>
+</tr>
+<tr>
+<td>Formas de fluxograma</td>
+<td>Processo, Processo alternativo, Decisão, Dados, Processo predefinido, Documento, Terminação, Preparação, Entrada manual, Conector, Banco de dados, Conector fora da página</td>
+</tr>
+<tr>
+<td>Formas de faixa e estrela</td>
+<td>Faixa, Faixa ondulada, estrelas de 5 e 8 pontas, Explosão, Selo</td>
+</tr>
+<tr>
+<td>Formas de balão</td>
+<td>Balão retangular, Balão arredondado e Balão oval, Balão de pensamento</td>
+</tr>
+</tbody>
+</table>
+<ol>
+<li>Escolha a ferramenta e a forma na barra de propriedades.</li>
+<li>Arraste a forma.</li>
+<li>Arraste a alça vermelha para alterá-la (recuo, espessura, ponta do balão etc.).</li>
+</ol>
+<p>Se você escolher outra forma na lista enquanto uma forma estiver selecionada, a forma é substituída.</p>
+<h2 id="tool-text"><a name="tool-text"></a>Texto</h2>
+<p>A ferramenta <strong>Texto</strong> (<code>F8</code>):</p>
+<ul>
+<li><strong>Clicar</strong> coloca texto artístico; a linha de base da primeira linha fica no ponto do clique.</li>
+<li><strong>Arrastar</strong> desenha um quadro para texto de parágrafo.</li>
+<li><strong>Clicar em um texto existente</strong> o edita nessa posição.</li>
+</ul>
+<p><code>Esc</code>, um clique fora ou trocar de ferramenta encerra a edição; só então é criado um passo de desfazer. A barra de propriedades mostra fonte, tamanho da fonte, negrito, itálico, sublinhado e alinhamento. Todo o resto, inclusive vincular quadros, está no capítulo <a href="06-text.html">Texto</a>.</p>
+<h2 id="tool-table"><a name="tool-table"></a>Tabela</h2>
+<ul>
+<li>Arraste uma tabela com <strong>Tabela</strong>. As linhas e colunas vêm de <strong>Ferramentas &gt; Opções …</strong>, página <strong>Ferramenta Tabela</strong>.</li>
+<li>Um clique em uma célula inicia a edição; digite o texto.</li>
+<li>Dependendo da opção, <code>Tab</code> salta para a próxima célula ou insere um caractere de tabulação; <code>Shift+Tab</code> volta. As teclas de seta trocam de célula se a célula estiver vazia.</li>
+<li><code>Shift</code>+clique ou arrastar sobre as células seleciona um intervalo.</li>
+<li>Uma cor da paleta (clique esquerdo) colore o fundo da célula atual.</li>
+<li><code>Esc</code> ou um clique fora encerra a edição.</li>
+</ul>
+<h3 id="table-paste"><a name="table-paste"></a>Colar do Excel ou do Calc</h3>
+<p>Copie células no Excel ou no LibreOffice Calc e cole-as no TANGENTA com <code>Ctrl+V</code>:</p>
+<ul>
+<li><strong>Nada selecionado:</strong> o TANGENTA reconhece as células como tabela (não como imagem) e abre <strong>Importar tabela</strong>; lá você escolhe a área visível.</li>
+<li><strong>Uma tabela selecionada:</strong> apenas os valores são substituídos, a partir da primeira célula. Fonte, cores, bordas e larguras das colunas permanecem; as linhas ou colunas que faltarem são adicionadas no formato da última. Assim você atualiza uma tabela bem formatada com números novos.</li>
+<li><strong>Tabela em edição:</strong> os valores começam na célula atual; depois, o intervalo colado fica selecionado.</li>
+<li>Uma única célula sem tabela selecionada vira texto. <strong>Editar &gt; Colar especial …</strong> também oferece <strong>Tabela (Excel, Calc)</strong> ou <strong>Imagem</strong> para escolher.</li>
+</ul>
+<p>No menu <strong>Tabela</strong>, você encontra <strong>Criar nova tabela …</strong>, <strong>Converter texto em tabela …</strong>, inserir, selecionar e excluir linhas e colunas, <strong>Distribuir linhas uniformemente</strong>, <strong>Distribuir colunas uniformemente</strong> e <strong>Mesclar células</strong> (<code>Ctrl+M</code>).</p>
+<h2 id="tool-dimension"><a name="tool-dimension"></a>Cota</h2>
+<p>Três ferramentas no submenu: <strong>Cota paralela</strong>, <strong>Cota horizontal ou vertical</strong> e <strong>Cota angular</strong>.</p>
+<ol>
+<li>Clique no primeiro e no segundo ponto (na cota angular, no vértice e nos dois lados). Os pontos se ajustam.</li>
+<li>Defina a posição da linha de cota com o mouse e clique. Na cota horizontal ou vertical, a direção em que você arrasta decide entre horizontal e vertical.</li>
+</ol>
+<p><code>Esc</code> cancela. Defina o estilo, a precisão, as unidades, o prefixo e o sufixo do texto da cota em <strong>Ferramentas &gt; Opções …</strong>, páginas <strong>Cota</strong> e <strong>Cota angular</strong>. A fonte corresponde ao padrão do texto artístico.</p>
+<h2 id="tool-connector"><a name="tool-connector"></a>Conector</h2>
+<p><strong>Conector de linha reta</strong>, <strong>Conector em ângulo reto</strong> e <strong>Conector em ângulo reto arredondado</strong> ligam dois objetos, por exemplo em fluxogramas.</p>
+<ul>
+<li>Arraste do primeiro ao segundo objeto. As extremidades se ajustam aos cantos, aos pontos médios dos lados e ao centro. Fora dos objetos, uma extremidade fica livre.</li>
+<li>Se você mover os objetos depois, o conector os acompanha.</li>
+<li><strong>Organizar &gt; Separar conector</strong> (também no menu de contexto) desprende o conector dos objetos.</li>
+</ul>
+<p>Em <strong>Ferramentas &gt; Opções …</strong>, página <strong>Ferramenta Conector</strong>, ative <strong>Usar pontos de ancoragem geométricos como pontos de ajuste</strong> (então as extremidades também se ajustam aos nós) e defina a <strong>Distância das linhas aos objetos</strong>.</p>
+<h2 id="tool-eyedropper"><a name="tool-eyedropper"></a>Conta-gotas</h2>
+<h3 id="conta-gotas-de-cor"><a name="conta-gotas-de-cor"></a>Conta-gotas de cor</h3>
+<ol>
+<li>Clique em um ponto do desenho. A cor é capturada como aparece desenhada (incluindo o fundo e a transparência).</li>
+<li>Depois, clique dentro de um objeto para definir o preenchimento, ou na borda dele (ou com <code>Shift</code>) para definir a cor do contorno.</li>
+<li><code>Ctrl</code>+clique ou <code>Esc</code> captura uma nova cor.</li>
+</ol>
+<p>Na barra de propriedades: <strong>Selecionar da área de trabalho</strong> (capturar uma cor em qualquer ponto da tela) e <strong>Adicionar à paleta</strong>.</p>
+<h3 id="conta-gotas-de-atributos"><a name="conta-gotas-de-atributos"></a>Conta-gotas de atributos</h3>
+<p>Um clique em um objeto captura os atributos dele; depois disso, cada clique os aplica ao objeto clicado (<code>Ctrl</code> = capturar novamente, <code>Esc</code>). Na barra de propriedades, escolha o que é aplicado: <strong>Propriedades (preenchimento, contorno, texto)</strong>, <strong>Transformações (tamanho, rotação)</strong>, <strong>Efeitos (transparência, desfoque)</strong>.</p>
+<h2 id="tool-outline"><a name="tool-outline"></a>Contorno e Preenchimento</h2>
+<p>Os dois botões <strong>Contorno</strong> e <strong>Preenchimento</strong> não são ferramentas, mas submenus com comandos para a seleção. Os mesmos comandos estão em <strong>Organizar &gt; Contorno</strong> e <strong>Organizar &gt; Preenchimento</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Contorno</th>
+<th>Preenchimento</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Caneta de contorno … (<code>F12</code>)</td>
+<td>Preenchimento uniforme … (<code>Shift+F11</code>)</td>
+</tr>
+<tr>
+<td>Cor do contorno … (<code>Shift+F12</code>)</td>
+<td>Preenchimento gradiente … (<code>F11</code>)</td>
+</tr>
+<tr>
+<td>Sem contorno</td>
+<td>Preenchimento de padrão …</td>
+</tr>
+<tr>
+<td>Linha fina, 0,25 mm, 0,5 mm, 1 mm, 2 mm</td>
+<td>Preenchimento de textura …</td>
+</tr>
+<tr>
+<td></td>
+<td>Sem preenchimento</td>
+</tr>
+</tbody>
+</table>
+<p>Muitas vezes é mais fácil com a paleta de cores: o clique esquerdo define o preenchimento, o clique direito o contorno. Mais no capítulo <a href="05-fuellung-kontur.html">Preenchimento e contorno</a>.</p>
+<h2 id="tool-fill"><a name="tool-fill"></a>Preenchimento interativo</h2>
+<p><strong>Preenchimento interativo</strong> (<code>G</code>) fica no último submenu da caixa de ferramentas e cria preenchimentos gradientes diretamente no objeto.</p>
+<ul>
+<li>Arraste sobre um objeto: é criado um preenchimento gradiente do ponto inicial ao ponto final. Você pode mover os pontos das extremidades depois. <code>Ctrl</code> ajusta o ângulo em passos de 15°.</li>
+<li>Clique em um nó: uma pequena janela com cor, conta-gotas, transparência e posição aparece ao lado do nó. Um clique em uma cor da paleta colore o nó selecionado.</li>
+<li>Clicar duas vezes na linha do gradiente adiciona um nó, clicar com o botão direito em um nó intermediário o remove.</li>
+<li>Arraste uma cor da paleta para um nó ou para a linha para colori-lo ou para adicionar um nó.</li>
+</ul>
+<p>Na barra de propriedades: <strong>Tipo de preenchimento</strong> (Sem preenchimento, Uniforme, Linear, Radial, Cônico), <strong>Cor inicial</strong>, <strong>Cor final</strong>, <strong>Ângulo do gradiente</strong>, <strong>Preenchimento da borda</strong> e <strong>Editar preenchimento gradiente … (F11)</strong>.</p>
+<h2 id="tool-mesh"><a name="tool-mesh"></a>Preenchimento de malha</h2>
+<p><strong>Preenchimento de malha</strong> (<code>M</code>) colore um objeto por meio de uma grade de nós.</p>
+<ol>
+<li>Selecione um objeto e clique dentro dele com a ferramenta. É criada uma malha com as colunas e linhas definidas nas opções (página <strong>Preenchimento de malha</strong>).</li>
+<li>Clique nos nós (<code>Shift</code> adiciona, uma moldura seleciona vários) e arraste-os.</li>
+<li>Clique em uma cor da paleta: ela colore os nós selecionados (sem seleção, todos).</li>
+</ol>
+<p><code>Ctrl+A</code> seleciona todos os nós, <code>Del</code> exclui a malha, <code>Esc</code> limpa a seleção de nós. Na barra de propriedades: <strong>Número de colunas da malha</strong>, <strong>Número de linhas da malha</strong> (as cores são mantidas) e <strong>Limpar preenchimento de malha</strong>.</p>
+<h2 id="tool-smartfill"><a name="tool-smartfill"></a>Preenchimento inteligente</h2>
+<p><strong>Preenchimento inteligente</strong> transforma uma área fechada em um objeto separado. Clique dentro de uma área delimitada por quaisquer linhas: formas fechadas, linhas e curvas abertas, inclusive em grupos. O TANGENTA cria um novo objeto de curva fechada exatamente com essa forma, por cima. Os originais permanecem.</p>
+<p>Na barra de propriedades:</p>
+<ul>
+<li><strong>Preenchimento:</strong> Padrão, Especificar (com cor de preenchimento) ou Nenhum.</li>
+<li><strong>Contorno:</strong> Padrão, Especificar (com largura e cor do contorno) ou Nenhum.</li>
+<li><strong>Lacuna:</strong> lacunas até essa largura contam como fechadas.</li>
+<li><strong>Dentro dos contornos</strong> (botão): a nova área termina na borda interior visível das linhas grossas em vez de na linha central delas – útil para logotipos feitos de traços fortes.</li>
+</ul>
+<p><a href="https://www.youtube.com/watch?v=kMmbYMK-XjA">Vídeo: Letra T como uma fita dobrada – Preenchimento inteligente e preenchimento gradiente</a>
+<a href="https://www.youtube.com/watch?v=jchlvRJj8hI">Vídeo: Monograma em anel de quatro cores: Preenchimento inteligente com linhas-guia abertas</a></p>
+<h2 id="tool-effects"><a name="tool-effects"></a>Ferramentas de efeitos interativos</h2>
+<p>As ferramentas de efeitos ficam no mesmo submenu do Preenchimento interativo. Elas agem sobre o objeto em que você começa a arrastar. O capítulo <a href="07-effekte.html">Efeitos</a> descreve os próprios efeitos.</p>
+<h3 id="mistura"><a name="mistura"></a>Mistura</h3>
+<p>Arraste de um objeto até outro. Entre eles são criados passos intermediários que fazem a transição uniforme de forma, preenchimento e contorno. Se você alterar o início ou o fim, os passos acompanham. Na barra de propriedades: <strong>Etapas da mistura</strong>, <strong>Direção da mistura (rotação)</strong>, <strong>Novo caminho: anexar a mistura a um caminho</strong>, <strong>Inverter a ordem (fim por baixo)</strong>; em uma mistura em um caminho, também <strong>Separar do caminho</strong>, <strong>Mistura ao longo de todo o caminho</strong> e <strong>Girar todos os objetos (conforme o caminho)</strong>.</p>
+<p><a href="https://www.youtube.com/watch?v=AO6bjf3GnCc">Vídeo: Mola espiral a partir de dois círculos: mistura ao longo de um caminho</a></p>
+<h3 id="contorno"><a name="contorno"></a>Contorno</h3>
+<p>Arraste da borda do objeto para fora ou para dentro. Na barra de propriedades: <strong>Para o centro</strong>, <strong>Contorno interno</strong>, <strong>Contorno externo</strong>, <strong>Etapas do contorno</strong>, <strong>Deslocamento do contorno</strong>, <strong>Cor de preenchimento do contorno</strong>, <strong>Cor da linha do contorno</strong> e <strong>Limpar contorno</strong>.</p>
+<h3 id="distorcer"><a name="distorcer"></a>Distorcer</h3>
+<p>Arraste para longe do objeto; o comprimento do arrasto determina a intensidade. Escolha o tipo na barra de propriedades:</p>
+<ul>
+<li><strong>Empurrar e puxar</strong> – arrastado para fora, o contorno se abaúla para fora; arrastado para dentro, ele se abaúla para dentro.</li>
+<li><strong>Zíper</strong> – com <strong>Frequência do zíper</strong> e as opções <strong>Aleatório</strong>, <strong>Suave</strong> (ondas em vez de zigue-zagues) e <strong>Local</strong> (a amplitude diminui do centro para fora).</li>
+<li><strong>Torção</strong></li>
+</ul>
+<p><a href="https://www.youtube.com/watch?v=pBJzuD48PWU">Vídeo: Letreiro 3D com ranhuras a partir de linhas – Perspectiva, Distorcer, Mistura</a></p>
+<h3 id="sombreamento"><a name="sombreamento"></a>Sombreamento</h3>
+<p>Arraste para longe do objeto: é criada uma sombra plana com esse deslocamento. Se você começar na borda inferior ou superior, é criada uma sombra em perspectiva. As sombras existentes mostram uma alça inicial e uma alça final; você pode mover a alça final. Na barra de propriedades: <strong>Predefinições</strong> (por exemplo Plano inferior direito, Brilho (centro), Perspectiva superior, Borda interna, Brilho interno), <strong>Tipo de sombra</strong> (Sombreamento ou Sombra interna), ângulo, estiramento, esmaecimento, deslocamento, <strong>Opacidade da sombra</strong>, <strong>Difusão da sombra</strong>, <strong>Cor da sombra</strong>, <strong>Modo de mesclagem da sombra</strong> e <strong>Limpar sombra</strong>.</p>
+<h3 id="sombra-em-bloco"><a name="sombra-em-bloco"></a>Sombra em bloco</h3>
+<p>Arraste a partir do objeto em uma direção: é criada uma sombra sólida e plana. Você pode mover a alça final para alterar a direção e a profundidade. Na barra de propriedades: <strong>Profundidade da sombra em bloco</strong>, <strong>Direção da sombra em bloco</strong>, <strong>Cor da sombra em bloco</strong>, <strong>Expandir sombra em bloco</strong>, <strong>Simplificar: omitir a parte sob o objeto</strong>, <strong>Remover furos</strong>, <strong>Incluir o contorno do objeto</strong>, <strong>Separar sombra em bloco (Ctrl+K)</strong> e <strong>Limpar sombra em bloco</strong>.</p>
+<h3 id="envelope"><a name="envelope"></a>Envelope</h3>
+<p>Oito alças (cantos e pontos médios dos lados) deformam o envelope do objeto. O próprio objeto é preservado; o texto continua sendo texto. Na barra de propriedades: <strong>Predefinições</strong> (Arco para cima, Abaulamento, Bandeira, Perspectiva, Círculo, Coração, Onda …), os modos <strong>Modo linha reta</strong>, <strong>Modo arco simples</strong>, <strong>Modo arco duplo</strong>, <strong>Modo sem restrições</strong>, o <strong>Modo de mapeamento</strong> (Livre, Horizontal, Original, Massa, Vertical), além de <strong>Adicionar novo envelope</strong>, <strong>Criar envelope a partir do objeto</strong> e <strong>Limpar envelope</strong>.</p>
+<p><a href="https://www.youtube.com/watch?v=mULVFW4GiXg">Vídeo: Curvar texto em uma forma: envelope a partir de objeto, gradiente dourado e contorno duplo</a></p>
+<h3 id="extrus-o"><a name="extrus-o"></a>Extrusão</h3>
+<p>Arraste a partir do objeto em direção ao ponto de fuga. Em uma extrusão existente, mova o ponto de fuga (cruz). Na barra de propriedades: <strong>Tipo de extrusão</strong> (Pequeno atrás (ponto de fuga) ou Paralelo atrás), <strong>Profundidade da extrusão</strong>, <strong>Cor da extrusão</strong>, <strong>Iluminação (sombreado das laterais)</strong>, <strong>Girar extrusão</strong> (arraste a esfera, com <code>Shift</code> em torno do eixo de visão, ou digite os ângulos X, Y, Z), <strong>Redefinir rotação</strong> e <strong>Limpar extrusão</strong>.</p>
+<h3 id="transpar-ncia-e-desfoque"><a name="transpar-ncia-e-desfoque"></a>Transparência e Desfoque</h3>
+<p><strong>Transparência</strong> e <strong>Desfoque</strong> funcionam da mesma forma: arraste sobre um objeto para criar um gradiente linear (de opaco a transparente ou de nítido a desfocado). Você pode mover os pontos das extremidades depois; <code>Ctrl</code> ajusta o ângulo em passos de 15°. Um clique em um ponto de extremidade da transparência mostra uma janela com o valor dele.</p>
+<p>Na barra de propriedades, escolha o tipo (Nenhum, Uniforme, Linear, Radial, Cônico e, na transparência, também Padrão), os valores <strong>Início</strong> e <strong>Fim</strong> e, na transparência, o <strong>Modo de mesclagem</strong>.</p>
+<blockquote>
+<p><strong>Dica:</strong> <strong>Efeitos &gt; Adicionar perspectiva</strong> inicia outra ferramenta interativa: quatro alças de canto distorcem o objeto em perspectiva. Para isso, o objeto é convertido em curvas; <code>Esc</code> conclui.</p>
+</blockquote>
+</body></html>

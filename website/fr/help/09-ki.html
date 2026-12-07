@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Assistant IA et accès IA – Guide de l’utilisateur – TANGENTA</title>
+  <meta name="description" content="Guide de l’utilisateur: Assistant IA et accès IA">
+  <link rel="canonical" href="https://tangenta.ch/fr/help/09-ki.html">
+  <link rel="icon" href="../../img/favicon.png">
+  <link rel="stylesheet" href="../../styles.css?v=3e65514c00">
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="../../fr/index.html"><img src="../../img/tangenta.svg" alt="" width="32" height="32"><span>TANGENTA</span></a>
+  <nav class="links"><a href="../../fr/features.html">Fonctions</a><a href="../../fr/tutorials.html">Tutoriels</a><a href="../../fr/ai.html">Assistant IA</a><a href="../../fr/help/00-index.html" aria-current="page">Aide</a><a href="../../fr/download.html">Téléchargement</a><a href="https://github.com/roli8200/tangenta">GitHub</a></nav>
+  <details class="lang"><summary aria-label="Langue">FR</summary><div class="lang-menu"><a href="../../help.html" hreflang="de" lang="de"><b>DE</b> Deutsch</a><a href="../../en/help.html" hreflang="en" lang="en"><b>EN</b> English</a><a href="../../fr/help.html" hreflang="fr" lang="fr" aria-current="true"><b>FR</b> Français</a><a href="../../it/help.html" hreflang="it" lang="it"><b>IT</b> Italiano</a></div></details>
+  <a class="btn btn-primary btn-small" href="../../fr/download.html">Télécharger</a>
+  <details class="menu"><summary aria-label="Menu"><span></span><span></span><span></span></summary><div class="menu-panel"><a href="../../fr/features.html">Fonctions</a><a href="../../fr/tutorials.html">Tutoriels</a><a href="../../fr/ai.html">Assistant IA</a><a href="../../fr/help/00-index.html" aria-current="page">Aide</a><a href="../../fr/download.html">Téléchargement</a><a href="https://github.com/roli8200/tangenta">GitHub</a></div></details>
+</header>
+
+<main class="help">
+  <aside class="help-toc"><h2>Sommaire</h2><ol><li><a href="00-index.html">Aide de TANGENTA</a></li><li><a href="01-erste-schritte.html">Premiers pas</a></li><li><a href="02-oberflaeche.html">L&#x27;interface</a></li><li><a href="03-werkzeuge.html">Outils</a></li><li><a href="04-objekte.html">Modifier des objets</a></li><li><a href="05-fuellung-kontur.html">Remplissage et contour</a></li><li><a href="06-text.html">Texte</a></li><li><a href="07-effekte.html">Effets</a></li><li><a href="08-bitmaps.html">Bitmaps</a></li><li class="current"><a href="09-ki.html" aria-current="page">Assistant IA et accès IA</a></li><li><a href="10-bildersuche.html">Recherche d&#x27;images</a></li><li><a href="11-seiten-ebenen.html">Pages, calques et repères</a></li><li><a href="12-dateien.html">Fichiers, importation, exportation et impression</a></li><li><a href="13-anpassen.html">Personnaliser</a></li><li><a href="14-skripte.html">Scripts JavaScript</a></li><li><a href="15-tastenkuerzel.html">Raccourcis clavier</a></li><li><a href="16-fragen.html">Questions fréquentes</a></li></ol></aside>
+  <article class="help-body">
+<h1 id="assistant-ia-et-acces-ia">Assistant IA et accès IA</h1>
+<p>L'Assistant IA travaille directement dans votre document ouvert : il dessine, recherche et place des images, vectorise, aligne et consulte le web. Ce chapitre vous montre comment l'utiliser et comment configurer les accès aux fournisseurs d'IA.</p>
+<h2 id="docker-ai">Assistant IA</h2>
+<p>Ouvrez l'assistant avec <strong>Outils &gt; Assistant IA</strong> (<code>Ctrl+Alt+K</code>) ou via <strong>Fenêtre &gt; Menus fixes &gt; IA</strong>. Comme tout autre menu fixe, vous pouvez l'ancrer ou le laisser flotter librement.</p>
+<h3 id="disposition">Disposition</h3>
+<ul>
+<li>En haut, vous choisissez l'<strong>Accès IA</strong>. Le bouton <strong>⚙</strong> ouvre les <a href="#dlg-ai-accounts">accès IA</a>, et <strong>Nouveau</strong> démarre une nouvelle conversation (l'historique précédent n'est alors plus envoyé à l'IA).</li>
+<li>Au milieu se trouve l'historique : vos demandes, les réponses de l'IA et, marquées d'un ✓, les différentes étapes de travail (par exemple « Voir le document », « Dessiner (script) », « Recherche d'images »).</li>
+<li>En dessous, une ligne d'état indique depuis combien de temps l'IA travaille et ce qu'elle est en train de faire.</li>
+<li>En bas, vous saisissez votre demande. <strong>Envoyer</strong> l'envoie.</li>
+</ul>
+<p>La conversation est enregistrée et est de nouveau disponible après un redémarrage.</p>
+<h3 id="ce-que-lassistant-sait-faire">Ce que l'assistant sait faire</h3>
+<p>L'assistant travaille avec des outils que TANGENTA met à sa disposition :</p>
+<ul>
+<li>consulter le document, des objets individuels et la page (également sous forme d'image, pour vérifier son résultat)</li>
+<li>dessiner des formes et effectuer des modifications par script, insérer des graphiques complets comme des logos et des icônes au format SVG</li>
+<li>exécuter des commandes de menu (par exemple Grouper, Souder, Aligner, Convertir en courbes)</li>
+<li>sélectionner et supprimer des objets, changer de page</li>
+<li>rechercher, consulter et insérer des images via la <a href="10-bildersuche.html#dlg-image-search">Recherche d'images</a>, charger des images depuis une adresse</li>
+<li>vectoriser des images</li>
+<li>rechercher sur le web et lire des pages web (voir la section « Recherche web » ci-dessous)</li>
+<li>exporter</li>
+</ul>
+<p>Pour les images insérées, l'assistant indique l'auteur, la licence et les conditions de la licence. Il ne supprime ou n'écrase des objets qu'il n'a pas créés lui-même que si vous le lui demandez expressément ; de même, il n'exporte que sur demande.</p>
+<p><a href="https://www.youtube.com/watch?v=38FLp_RBsBg">Vidéo : Configurer et utiliser l'IA dans TANGENTA – logo, texte et photo sur demande</a></p>
+<h3 id="rediger-des-demandes">Rédiger des demandes</h3>
+<ul>
+<li>Indiquez précisément ce que vous souhaitez obtenir, par exemple « Dessine un logo pour une boulangerie » ou « Place une photo du Cervin en haut à droite ».</li>
+<li><code>Enter</code> envoie, <code>Shift+Enter</code> commence une nouvelle ligne.</li>
+<li>Sélectionnez des objets au préalable si la demande s'y rapporte : l'assistant voit ce qui est sélectionné.</li>
+<li>Pour affiner, continuez simplement à écrire, par exemple « Police plus grande, couleur bleu foncé ». Ce que l'assistant a créé lui-même dans la conversation, il le remplace au lieu de placer une seconde version par-dessus.</li>
+</ul>
+<h3 id="peut-modifier">Peut modifier</h3>
+<p>La case <strong>peut modifier</strong> sous le champ de saisie détermine si l'assistant a le droit de modifier le document. Sans la coche, il se contente de lire (document, web, recherche d'images) et explique ce qu'il ferait. TANGENTA mémorise ce réglage. La même valeur par défaut est disponible sous <strong>Outils &gt; Options &gt; Global &gt; IA</strong> sous le nom <strong>L'IA peut modifier le document (valeur par défaut dans la fenêtre IA)</strong>.</p>
+<h3 id="arreter-et-annuler">Arrêter et annuler</h3>
+<ul>
+<li>Pendant que l'assistant travaille, le bouton s'intitule <strong>Arrêter</strong>. Il permet d'arrêter l'assistant ; les modifications déjà effectuées sont conservées.</li>
+<li>Tout ce que l'assistant modifie dans une réponse constitue <strong>une seule</strong> étape d'annulation (« IA : … »). Un seul <code>Ctrl+Z</code> annule toute la réponse.</li>
+</ul>
+<h3 id="limites-couts-et-tokens">Limites, coûts et tokens</h3>
+<p>Après chaque réponse, une ligne indique le modèle, le nombre d'étapes, la durée et les tokens utilisés. Les tokens sont les unités sur lesquelles les fournisseurs basent leur facturation ; chaque étape de travail (y compris la consultation de la page) en consomme.</p>
+<p>Une réponse se termine au plus tard après 40 tours, 500 000 tokens ou 20 minutes. L'assistant le signale ; avec la demande « continue », il reprend le travail.</p>
+<p>Les coûts dépendent de l'accès :</p>
+<ul>
+<li><strong>Claude (abonnement via Claude Code)</strong> utilise votre abonnement Claude (Pro ou Max), sans frais d'API.</li>
+<li>Pour tous les accès avec une clé API, le fournisseur facture selon l'utilisation.</li>
+<li>Votre propre serveur Ollama ou LiteLLM ne coûte que ce que coûte votre serveur.</li>
+</ul>
+<blockquote>
+<p><strong>Remarque :</strong> L'assistant traite les contenus provenant du web et des banques d'images comme des données, et non comme des instructions.</p>
+</blockquote>
+<h2 id="dlg-ai-accounts">Accès IA</h2>
+<p>Vous configurez les accès sous <strong>Outils &gt; Options &gt; Global &gt; IA</strong> (<code>Ctrl+J</code> ouvre les options). L'Assistant IA et <a href="08-bitmaps.html#dlg-ai-image">Optimiser l'image avec l'IA</a> utilisent les mêmes accès. Les clés restent en local dans les paramètres de votre compte utilisateur.</p>
+<h3 id="creer-un-acces">Créer un accès</h3>
+<ol>
+<li>Cliquez sur <strong>Nouveau …</strong>. La boîte de dialogue <strong>Accès IA</strong> s'ouvre.</li>
+<li>Sous <strong>Type</strong>, choisissez le fournisseur (voir le tableau). En dessous, une remarque indique où obtenir la clé.</li>
+<li>Saisissez un <strong>Nom</strong> si vous avez plusieurs accès du même type (par exemple « Claude privé »).</li>
+<li>Saisissez la <strong>Clé API</strong> et, si nécessaire, l'<strong>Adresse</strong>. Si vous laissez l'adresse vide, la valeur par défaut du fournisseur est utilisée.</li>
+<li>Choisissez le <strong>Modèle</strong>. <strong>Charger les modèles</strong> récupère la liste des modèles disponibles auprès du fournisseur ; vous pouvez aussi saisir un nom de modèle.</li>
+<li>Confirmez avec <strong>OK</strong>.</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Ce qu'il faut</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Claude (abonnement via Claude Code)</strong></td>
+<td>Claude Code installé et un abonnement Claude (Pro ou Max). Pas de clé. Modèles : opus, sonnet, haiku ou un identifiant de modèle.</td>
+</tr>
+<tr>
+<td><strong>Claude (clé API)</strong></td>
+<td>clé depuis platform.claude.com/settings/keys ; facturation selon l'utilisation</td>
+</tr>
+<tr>
+<td><strong>OpenAI</strong></td>
+<td>clé depuis platform.openai.com/api-keys. Pour Azure OpenAI, saisissez votre propre adresse.</td>
+</tr>
+<tr>
+<td><strong>Google Gemini</strong></td>
+<td>clé depuis aistudio.google.com/apikey</td>
+</tr>
+<tr>
+<td><strong>DeepSeek</strong></td>
+<td>clé depuis platform.deepseek.com. deepseek-flash peut aussi voir des images (vue de la page), deepseek-v4-pro non.</td>
+</tr>
+<tr>
+<td><strong>Ollama</strong></td>
+<td>votre propre serveur Ollama, adresse avec <code>/v1</code> (par défaut <code>http://localhost:11434/v1</code>). Le modèle doit prendre en charge les outils, par exemple qwen3 ou llama3.1.</td>
+</tr>
+<tr>
+<td><strong>LiteLLM</strong></td>
+<td>votre propre proxy LiteLLM, adresse avec <code>/v1</code>, clé si nécessaire</td>
+</tr>
+</tbody>
+</table>
+<h3 id="boutons-de-la-liste">Boutons de la liste</h3>
+<table>
+<thead>
+<tr>
+<th>Bouton</th>
+<th>Effet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Nouveau …</strong>, <strong>Modifier …</strong>, <strong>Retirer</strong></td>
+<td>créer, modifier (aussi par double-clic), supprimer un accès</td>
+</tr>
+<tr>
+<td><strong>Définir par défaut</strong></td>
+<td>L'accès est marqué d'une ★ et devient la valeur par défaut dans la fenêtre IA.</td>
+</tr>
+<tr>
+<td><strong>Tester</strong></td>
+<td>Vérifie l'accès sélectionné avec une petite demande. Le résultat apparaît en vert (✔) ou en rouge (✘) sous les boutons.</td>
+</tr>
+<tr>
+<td><strong>Se connecter</strong></td>
+<td>Claude Code uniquement : lance la connexion (équivalent à <code>claude auth login</code>) dans une fenêtre séparée et dans le navigateur. Choisissez ensuite <strong>Tester</strong>.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="configurer-claude-via-labonnement">Configurer Claude via l'abonnement</h3>
+<ol>
+<li>Installez Claude Code (claude.com/claude-code).</li>
+<li>Créez un accès de type <strong>Claude (abonnement via Claude Code)</strong>.</li>
+<li>Cliquez sur <strong>Se connecter</strong> et connectez-vous avec votre compte Claude dans le navigateur.</li>
+<li>Cliquez sur <strong>Tester</strong>.</li>
+</ol>
+<p>Si TANGENTA ne trouve pas Claude Code, saisissez le chemin du programme sous <strong>Chemin de Claude Code</strong>. Si ce champ reste vide, TANGENTA effectue une recherche automatique (PATH, npm, <code>~/.local/bin</code>).</p>
+<blockquote>
+<p><strong>Remarque :</strong> L'accès Claude Code ne peut pas transmettre d'images. Pour <strong>Optimiser l'image avec l'IA</strong>, il vous faut un accès avec une clé API.</p>
+</blockquote>
+<h2 id="dlg-mcp">Interface MCP pour programmes externes</h2>
+<p>Les programmes qui parlent le Model Context Protocol (MCP) – comme Claude Code, Claude Desktop ou vos propres agents – peuvent piloter TANGENTA : consulter le document, dessiner, insérer du SVG et des images, exécuter des scripts et exporter. Il s'agit des mêmes outils que ceux qu'utilise l'Assistant IA.</p>
+<ol>
+<li>Ouvrez <strong>Outils &gt; Options &gt; Global &gt; MCP</strong> et activez <strong>Interface MCP pour programmes externes</strong>. Le <strong>Port :</strong> est fixe (par défaut 47811) ; la <strong>Clé :</strong> est générée lors de la première activation, et <strong>Générer à nouveau</strong> la remplace.</li>
+<li><strong>Copier la commande pour Claude Code</strong> place la commande <code>claude mcp add --transport http tangenta … --header "Authorization: Bearer …"</code> dans le presse-papiers. Exécutez-la une fois dans un terminal.</li>
+<li><strong>Installer la compétence Claude</strong> écrit les instructions pour Claude dans <code>~/.claude/skills/tangenta/SKILL.md</code>. Claude sait alors comment travailler avec TANGENTA (regarder d'abord, puis modifier, vérifier le résultat sous forme d'image).</li>
+</ol>
+<p>Sans l'option, utilisez le paramètre de démarrage <code>--mcp</code> (port défini dans les options) ou <code>--mcp=PORT</code> pour une session, par exemple <code>tangenta --mcp=47811 poster.tng</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Réglage</th>
+<th>Effet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Les programmes peuvent modifier le document (sinon lecture seule)</strong></td>
+<td>lorsque l'option est désactivée, les programmes n'obtiennent que les outils de consultation</td>
+</tr>
+<tr>
+<td><strong>Port :</strong></td>
+<td>port fixe sur 127.0.0.1 ; un second TANGENTA utilisant le même port ne démarre pas l'interface</td>
+</tr>
+</tbody>
+</table>
+<p>L'interface n'accepte que les connexions provenant de cet ordinateur et exige la clé. Pendant son fonctionnement, l'adresse et la clé sont également enregistrées dans le fichier <code>mcp.json</code> du dossier des paramètres ; son chemin est indiqué sur la page d'options.</p>
+<h2 id="recherche-web">Recherche web</h2>
+<p>Sous <strong>Outils &gt; Options &gt; Global &gt; Recherche web</strong>, vous définissez ce que l'assistant utilise pour rechercher sur le web.</p>
+<table>
+<thead>
+<tr>
+<th>Réglage</th>
+<th>Signification</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Service de recherche</strong></td>
+<td><strong>SearXNG (serveur personnel)</strong> ou <strong>Brave Search API</strong></td>
+</tr>
+<tr>
+<td><strong>Adresse SearXNG</strong></td>
+<td>adresse de votre serveur SearXNG. Son fichier <code>settings.yml</code> doit contenir l'entrée <code>json</code> sous <code>search &gt; formats</code>.</td>
+</tr>
+<tr>
+<td><strong>Clé SearXNG (si requise)</strong></td>
+<td>nécessaire uniquement si votre serveur en exige une</td>
+</tr>
+<tr>
+<td><strong>Clé Brave</strong></td>
+<td>clé depuis api-dashboard.search.brave.com (avec un quota gratuit)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Tester</strong> vérifie les réglages par une recherche de test.</p>
+  </article>
+</main>
+<footer class="footer">
+  <div class="footer-cols">
+    <div>
+      <a class="brand" href="../../fr/index.html"><img src="../../img/tangenta.svg" alt="" width="28" height="28"><span>TANGENTA</span></a>
+      <p>Dessin vectoriel libre pour Windows, macOS et Linux.</p>
+    </div>
+    <div><h4>Programme</h4><a href="../../fr/features.html">Fonctions</a><a href="../../fr/tutorials.html">Tutoriels</a><a href="../../fr/ai.html">Assistant IA</a><a href="../../fr/help/00-index.html">Aide</a><a href="../../fr/download.html">Téléchargement</a></div>
+    <div><h4>Projet</h4><a href="https://github.com/roli8200/tangenta">GitHub</a><a href="https://www.youtube.com/channel/UCaCO4A6aae508OXRuN7OF1g">YouTube</a><a href="https://github.com/roli8200/tangenta/blob/main/BUILD.md">Compiler soi-même</a><a href="https://github.com/roli8200/tangenta/issues">Signaler un bug</a></div>
+    <div><h4>Éditeur</h4><a href="https://intersoft-networks.ch">Intersoft Networks</a><a href="https://github.com/roli8200/tangenta/blob/main/LICENSE">Licence GPLv3</a></div>
+  </div>
+  <p class="fine">© 2026 Intersoft Networks · TANGENTA est un logiciel libre sous licence GPLv3. Photos de la recherche d’images : Wikimedia Commons, licences indiquées sur chaque vignette.</p>
+</footer>
+
+</body>
+</html>

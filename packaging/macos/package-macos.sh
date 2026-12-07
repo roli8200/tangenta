@@ -5,7 +5,10 @@
 #
 # Ohne MACOS_SIGN_IDENTITY wird ad hoc signiert (startet nach Rechtsklick > Öffnen); mit einer
 # «Developer ID Application»-Identität im Schlüsselbund wird mit Hardened Runtime signiert.
-# Ergebnis: <build-ordner>/TANGENTA-<version>-macos.dmg
+# Ergebnis: <build-ordner>/TANGENTA-<version>-macos.dmg (nur das Programm zum Hineinziehen) und
+#           <build-ordner>/TANGENTA-<version>-macos.pkg (Installer mit Vorlagen, Schriften, KI-Modellen wählbar)
+# Silent für die IT: sudo installer -pkg TANGENTA-<v>-macos.pkg -target /  (alle Teile); Auswahl per
+#   installer -showChoiceChangesXML -pkg ... > choices.xml, bearbeiten, dann -applyChoiceChangesXML choices.xml
 set -euo pipefail
 
 BUILD=$(cd "$1" && pwd)
@@ -28,6 +31,18 @@ fi
 mkdir -p "$APP/Contents/Frameworks" "$APP/Contents/Resources/licenses"
 unzip -p "$ORT_PKG" runtimes/osx-arm64/native/libonnxruntime.dylib > "$APP/Contents/Frameworks/libonnxruntime.dylib"
 unzip -p "$ORT_PKG" LICENSE > "$APP/Contents/Resources/licenses/ONNXRuntime-MIT.txt"
+
+# Zusätze (ROKA 04.12.2026), nicht im Repo: TANGENTA_EXTRAS (Vorgabe <build-ordner>/extras) mit
+#   fonts/   Inhalt von build/fonts-cache (tools/fonts/fetch_fonts.py, mit fonts-index.json)
+#   models/  *.onnx (AdaIN gehört ins Programm, die übrigen in den Teil «KI-Modelle»)
+EXTRAS=${TANGENTA_EXTRAS:-$BUILD/extras}
+mkdir -p "$APP/Contents/Resources/models"
+if [ -f "$EXTRAS/models/adain-encoder.onnx" ]; then
+    cp "$EXTRAS/models/adain-encoder.onnx" "$EXTRAS/models/adain-decoder.onnx" "$APP/Contents/Resources/models/"
+    cp "$(dirname "$0")/../LICENSE-AdaIN.txt" "$APP/Contents/Resources/licenses/AdaIN-MIT.txt"
+else
+    echo "WARNUNG: $EXTRAS/models/adain-*.onnx fehlt, Paket ohne Stiltransfer" >&2
+fi
 
 # Qt-eigene Übersetzungen (Abbrechen, Ja/Nein, Dateidialog) für die Oberflächensprachen
 mkdir -p "$APP/Contents/Resources/translations"
@@ -55,3 +70,79 @@ rm -f "$DMG"
 hdiutil create -volname "TANGENTA $VERSION" -srcfolder "$STAGE" -fs HFS+ -format UDZO "$DMG"
 rm -rf "$STAGE"
 echo "$DMG"
+
+# --- Installationspaket (.pkg, ROKA 04.12.2026): Programm plus wählbare Teile unter «Anpassen» ---
+#   Vorlagen    -> /Library/Application Support/Tangenta/Vorlagen (globaler Vorlagenordner)
+#   Schriften   -> /Library/Fonts/TANGENTA (für alle Programme)
+#   KI-Modelle  -> /Library/Application Support/Tangenta/models
+# Ohne MACOS_INSTALLER_IDENTITY («Developer ID Installer») unsigniert. Ergebnis: TANGENTA-<version>-macos.pkg
+SRC=$(cd "$(dirname "$0")/../.." && pwd)
+PKGW="$BUILD/pkg"
+rm -rf "$PKGW"
+mkdir -p "$PKGW/parts" "$PKGW/app"
+cp -R "$APP" "$PKGW/app/"
+pkgbuild --root "$PKGW/app" --install-location /Applications --identifier ch.tangenta.Tangenta \
+    --version "$VERSION" "$PKGW/parts/app.pkg"
+CHOICES=""
+OUTLINE=""
+part() { # part <kennung> <stage> <titel> <beschreibung>
+    pkgbuild --root "$2" --install-location / --identifier "ch.tangenta.$1" --version "$VERSION" "$PKGW/parts/$1.pkg"
+    CHOICES="$CHOICES
+    <choice id=\"$1\" title=\"$3\" description=\"$4\" start_selected=\"true\">
+        <pkg-ref id=\"ch.tangenta.$1\"/>
+    </choice>
+    <pkg-ref id=\"ch.tangenta.$1\">$1.pkg</pkg-ref>"
+    OUTLINE="$OUTLINE<line choice=\"$1\"/>"
+}
+S="$PKGW/vorlagen/Library/Application Support/Tangenta/Vorlagen"
+mkdir -p "$S"
+(cd "$SRC/packaging/templates" && find . -name '*.vte' | while read -r f; do mkdir -p "$S/$(dirname "$f")"; cp "$f" "$S/$f"; done)
+part vorlagen "$PKGW/vorlagen" "Vorlagen" "Mitgelieferte Vorlagen im globalen Vorlagenordner"
+if [ -f "$EXTRAS/fonts/fonts-index.json" ]; then
+    python3 - "$EXTRAS/fonts" "$PKGW/schriften/Library/Fonts/TANGENTA" <<'PY'
+import json, os, shutil, sys
+src, dst = sys.argv[1:3]
+index = json.load(open(os.path.join(src, 'fonts-index.json'), encoding='utf-8'))
+for f in index:
+    folder, name = f['file'].split('/', 1)
+    os.makedirs(os.path.join(dst, folder), exist_ok=True)
+    shutil.copy(os.path.join(src, folder, name), os.path.join(dst, folder, name))
+print(len(index), 'Schriftdateien')
+PY
+    part schriften "$PKGW/schriften" "Schriften" "Freie Schriften für Vorlagen und eigene Dokumente, für alle Programme"
+else
+    echo "WARNUNG: $EXTRAS/fonts fehlt, Paket ohne Schriften" >&2
+fi
+if ls "$EXTRAS/models/"*.onnx >/dev/null 2>&1; then
+    M="$PKGW/modelle/Library/Application Support/Tangenta/models"
+    mkdir -p "$M"
+    for m in "$EXTRAS/models/"*.onnx; do
+        case "$(basename "$m")" in adain-*) ;; *) cp "$m" "$M/" ;; esac
+    done
+    part modelle "$PKGW/modelle" "KI-Modelle" "Bild freistellen, Strichzeichnung, Skizze und Tiefe ohne Internet"
+fi
+cat > "$PKGW/distribution.xml" <<EOF
+<?xml version="1.0" encoding="utf-8"?>
+<installer-gui-script minSpecVersion="2">
+    <title>TANGENTA $VERSION</title>
+    <options customize="allow" require-scripts="false" hostArchitectures="arm64,x86_64"/>
+    <domains enable_localSystem="true"/>
+    <choices-outline>
+        <line choice="app"/>$OUTLINE
+    </choices-outline>
+    <choice id="app" title="TANGENTA" description="Das Programm" enabled="false" start_selected="true">
+        <pkg-ref id="ch.tangenta.Tangenta"/>
+    </choice>
+    <pkg-ref id="ch.tangenta.Tangenta">app.pkg</pkg-ref>$CHOICES
+</installer-gui-script>
+EOF
+PKG="$BUILD/TANGENTA-$VERSION-macos.pkg"
+rm -f "$PKG"
+if [ -n "${MACOS_INSTALLER_IDENTITY:-}" ]; then
+    productbuild --distribution "$PKGW/distribution.xml" --package-path "$PKGW/parts" --sign "$MACOS_INSTALLER_IDENTITY" "$PKG"
+else
+    productbuild --distribution "$PKGW/distribution.xml" --package-path "$PKGW/parts" "$PKG"
+fi
+pkgutil --check-signature "$PKG" || true
+rm -rf "$PKGW"
+echo "$PKG"

@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Bitmap</title><style>
+body { font-size: 10pt; color: #1d1d1d; }
+h1 { font-size: 18pt; color: #1f2d3a; margin-top: 4px; margin-bottom: 10px; }
+h2 { font-size: 13pt; color: #1f2d3a; margin-top: 18px; margin-bottom: 6px; }
+h3 { font-size: 11pt; color: #1f2d3a; margin-top: 12px; margin-bottom: 4px; }
+p, li { line-height: 135%; }
+code { font-family: Consolas, 'DejaVu Sans Mono', monospace; background-color: #f2f3f5; }
+pre { font-family: Consolas, 'DejaVu Sans Mono', monospace; background-color: #f2f3f5; padding: 6px; }
+table { border-collapse: collapse; margin-top: 4px; margin-bottom: 8px; }
+th { background-color: #e4ecf6; text-align: left; padding: 3px 8px; }
+td { padding: 3px 8px; }
+blockquote { background-color: #fff6e5; margin: 6px 0px; padding: 4px 10px; }
+a { color: #1f5fae; }
+</style></head>
+<body>
+<h1 id="bitmap"><a name="bitmap"></a>Bitmap</h1>
+<p>Questo capitolo descrive come portare foto e altre immagini a pixel in TANGENTA, regolarle, applicare effetti, convertirle in vettori, migliorarle con l'IA e scontornarle. La maggior parte dei comandi si trova nel menu <strong>Bitmap</strong>; alcune correzioni del colore si trovano sotto <strong>Effetti &gt; Regola</strong>.</p>
+<h2 id="importare-immagini"><a name="importare-immagini"></a>Importare immagini</h2>
+<ul>
+<li><strong>File &gt; Importa …</strong> (<code>Ctrl+I</code>) colloca una o più immagini nel documento corrente.</li>
+<li><strong>File &gt; Apri …</strong> (<code>Ctrl+O</code>) apre un'immagine come nuovo documento (formato pagina A4).</li>
+<li><strong>File &gt; Ricerca immagini …</strong> oppure <strong>Bitmap &gt; Ricerca immagini …</strong> cerca in Internet foto e icone gratuite, vedere <a href="10-bildersuche.html#dlg-image-search">Ricerca immagini</a>.</li>
+</ul>
+<p>TANGENTA legge tutti i formati di immagine supportati da Qt (PNG, JPEG, TIFF anche a 16 bit, WebP, GIF, BMP …), oltre a PSD e PCX.</p>
+<h3 id="file-raw-delle-fotocamere"><a name="file-raw-delle-fotocamere"></a>File raw delle fotocamere</h3>
+<p>I file raw delle fotocamere digitali si aprono e si importano come qualsiasi altra immagine, ad esempio NEF, NRW, CR2, CR3, CRW, ARW, SRF, SR2, DNG, RAF, ORF, RW2, PEF, SRW, RWL, 3FR, IIQ, X3F, ERF, KDC, MRW e RAW. TANGENTA li sviluppa all'importazione con 16 bit per canale, il bilanciamento del bianco della fotocamera e lo spazio colore sRGB. Dopo di che l'immagine si modifica come qualsiasi altra, ad esempio con l'<a href="#dlg-image-adjust">Editor regolazione immagine</a>.</p>
+<blockquote>
+<p><strong>Suggerimento:</strong> Sotto <strong>Strumenti &gt; Opzioni &gt; Globale &gt; Filtri &gt; Associa</strong> si può stabilire che i file NEF si aprano in TANGENTA con un doppio clic (su Windows).</p>
+</blockquote>
+<h2 id="convertire-in-bitmap"><a name="convertire-in-bitmap"></a>Convertire in bitmap</h2>
+<p><strong>Bitmap &gt; Converti in bitmap …</strong> converte gli oggetti vettoriali selezionati in un'immagine a pixel. Nella finestra di dialogo si sceglie la <strong>Risoluzione</strong> in dpi e se lo sfondo resta trasparente (<strong>Sfondo trasparente</strong>).</p>
+<h2 id="ritaglia-bitmap-maschera-colore-modalit"><a name="ritaglia-bitmap-maschera-colore-modalit"></a>Ritaglia bitmap, maschera colore, modalità</h2>
+<table>
+<thead>
+<tr>
+<th>Comando</th>
+<th>Effetto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Bitmap &gt; Ritaglia bitmap</strong></td>
+<td>Per un'immagine ritagliata (cornice più piccola dell'immagine), i pixel all'esterno della cornice vengono rimossi definitivamente. Il file diventa più piccolo.</td>
+</tr>
+<tr>
+<td><strong>Bitmap &gt; Maschera colore bitmap …</strong></td>
+<td>Nasconde un colore: scegliere il colore sotto <strong>Nascondi colore</strong> e sotto <strong>Tolleranza</strong> (0–100 %) impostare fino a che punto vengono inclusi i colori simili.</td>
+</tr>
+<tr>
+<td><strong>Bitmap &gt; Modalità</strong></td>
+<td>Converte l'immagine in <strong>Bianco e nero (1 bit) …</strong> (con <strong>Soglia</strong>), <strong>Scala di grigi (8 bit)</strong>, <strong>Scala di grigi (16 bit)</strong>, <strong>Bicromia (8 bit) …</strong> oppure <strong>Bicromia (16 bit) …</strong> (due colori, ponderazione del secondo colore).</td>
+</tr>
+<tr>
+<td><strong>Bitmap &gt; Ricampiona …</strong></td>
+<td>Ricalcola l'immagine con una nuova <strong>Risoluzione</strong> (dpi); <strong>Nuova dimensione</strong> mostra il numero di pixel. La dimensione sulla pagina resta invariata.</td>
+</tr>
+<tr>
+<td><strong>Bitmap &gt; Raddrizza immagine …</strong></td>
+<td>Ruota l'immagine di un piccolo angolo (a passi di 0.1°) e, se lo si desidera, rifila i bordi inclinati.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="finestre-di-dialogo-con-anteprima"><a name="finestre-di-dialogo-con-anteprima"></a>Finestre di dialogo con anteprima</h2>
+<p>Quasi tutti i comandi per le immagini aprono una finestra di dialogo con anteprima:</p>
+<ul>
+<li>Sotto l'anteprima si passa da <strong>Solo risultato</strong> a <strong>Prima/dopo</strong> e viceversa. In Prima/dopo la metà sinistra mostra l'originale e la metà destra il risultato.</li>
+<li>A destra dei cursori si trova un istogramma del risultato.</li>
+<li>Le aree trasparenti compaiono su una scacchiera.</li>
+<li><strong>OK</strong> applica il risultato all'intera immagine a piena risoluzione. Ogni applicazione è un passaggio di annullamento (<code>Ctrl+Z</code>).</li>
+</ul>
+<p>Sotto <strong>Strumenti &gt; Opzioni &gt; Globale &gt; Effetti bitmap</strong> si stabilisce con quale metodo di anteprima si aprono le finestre di dialogo e se mostrano gli ultimi valori usati.</p>
+<h2 id="dlg-image-adjust"><a name="dlg-image-adjust"></a>Editor regolazione immagine</h2>
+<p><strong>Bitmap &gt; Editor regolazione immagine …</strong> riunisce in una finestra di dialogo le correzioni fotografiche più importanti.</p>
+<p><img alt="Editor regolazione immagine con anteprima prima/dopo e cursori" src="../img/en/dlg-image-adjust.jpg" width="760" /></p>
+<table>
+<thead>
+<tr>
+<th>Impostazione</th>
+<th>Effetto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Regolazione automatica</strong></td>
+<td>Interruttore: estende automaticamente la gamma tonale prima che agiscano i cursori.</td>
+</tr>
+<tr>
+<td><strong>Temperatura</strong></td>
+<td>più caldo (più giallo) o più freddo (più blu)</td>
+</tr>
+<tr>
+<td><strong>Tinta</strong></td>
+<td>spostamento tra verde e magenta, contro le dominanti di colore</td>
+</tr>
+<tr>
+<td><strong>Saturazione</strong></td>
+<td>colori più intensi o più pallidi</td>
+</tr>
+<tr>
+<td><strong>Luminosità</strong></td>
+<td>intera immagine più chiara o più scura</td>
+</tr>
+<tr>
+<td><strong>Contrasto</strong></td>
+<td>differenza tra chiaro e scuro</td>
+</tr>
+<tr>
+<td><strong>Luci</strong></td>
+<td>solo le aree chiare</td>
+</tr>
+<tr>
+<td><strong>Ombre</strong></td>
+<td>solo le aree scure</td>
+</tr>
+<tr>
+<td><strong>Toni medi</strong></td>
+<td>i livelli di luminosità intermedi</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Ripristina originale</strong> porta tutti i cursori a zero e disattiva la regolazione automatica.</p>
+<p><strong>Bitmap &gt; Regolazione automatica</strong> applica solo la correzione tonale automatica, senza finestra di dialogo.</p>
+<h3 id="altre-correzioni-del-colore"><a name="altre-correzioni-del-colore"></a>Altre correzioni del colore</h3>
+<p>Sotto <strong>Effetti &gt; Regola</strong> e <strong>Effetti &gt; Correzione</strong> sono disponibili altre correzioni con anteprima:</p>
+<table>
+<thead>
+<tr>
+<th>Comando</th>
+<th>Breve descrizione</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Miglioramento contrasto</strong>, <strong>Equalizzazione locale …</strong></td>
+<td>migliorano il contrasto in modo globale o per zone</td>
+</tr>
+<tr>
+<td><strong>Bilanciamento campione/destinazione …</strong></td>
+<td>per ombre, toni medi e luci, prelevare un <strong>Campione</strong> con il contagocce nell'anteprima e assegnare a ciascuno un <strong>Colore di destinazione</strong></td>
+</tr>
+<tr>
+<td><strong>Curva tonale …</strong></td>
+<td>vedere <a href="#dlg-tone-curve">Curva tonale</a></td>
+</tr>
+<tr>
+<td><strong>Luminosità/Contrasto/Intensità …</strong> (<code>Ctrl+B</code>), <strong>Bilanciamento colore …</strong> (<code>Ctrl+Shift+B</code>), <strong>Gamma …</strong></td>
+<td>cursori classici</td>
+</tr>
+<tr>
+<td><strong>Tonalità/Saturazione/Luminosità …</strong> (<code>Ctrl+Shift+U</code>)</td>
+<td>spostano colori, saturazione e luminosità</td>
+</tr>
+<tr>
+<td><strong>Colore selettivo …</strong></td>
+<td>modifica una gamma di <strong>Colori</strong> (rossi, gialli … neri) in ciano, magenta, giallo e nero, <strong>Relativo</strong> oppure <strong>Assoluto</strong></td>
+</tr>
+<tr>
+<td><strong>Sostituisci colori …</strong></td>
+<td>sostituisce un <strong>Colore precedente</strong> (anche con il contagocce) con un <strong>Nuovo colore</strong>; <strong>Intervallo</strong>, tonalità, saturazione, luminosità</td>
+</tr>
+<tr>
+<td><strong>Desatura</strong></td>
+<td>converte in scala di grigi</td>
+</tr>
+<tr>
+<td><strong>Miscelatore canale …</strong></td>
+<td>per ogni <strong>Canale di output</strong>, mescola le proporzioni di rosso, verde, blu e una costante</td>
+</tr>
+<tr>
+<td><strong>Inverti</strong>, <strong>Posterizza …</strong></td>
+<td>negativo; riduce il numero di livelli tonali</td>
+</tr>
+</tbody>
+</table>
+<h2 id="dlg-tone-curve"><a name="dlg-tone-curve"></a>Curva tonale</h2>
+<p><strong>Effetti &gt; Regola &gt; Curva tonale …</strong> modifica la distribuzione della luminosità con una curva. Il valore di ingresso scorre in orizzontale, il valore di uscita in verticale; la diagonale significa "nessuna modifica".</p>
+<ol>
+<li>Sotto <strong>Canale attivo</strong> scegliere RGB (tutti i canali) o un singolo canale (<strong>Rosso</strong>, <strong>Verde</strong>, <strong>Blu</strong>).</li>
+<li>Fare clic sulla curva per impostare un punto e trascinarlo. Verso l'alto l'immagine diventa più chiara, verso il basso più scura. Una leggera forma a S aumenta il contrasto.</li>
+<li>Per rimuovere un punto, trascinarlo lontano fuori dal campo. Restano sempre due punti.</li>
+<li><strong>Ripristina canale attivo</strong> reimposta solo la curva del canale selezionato.</li>
+</ol>
+<p><img alt="curva tonale con una curva a S nel canale RGB" src="../img/en/dlg-tone-curve.jpg" width="760" /></p>
+<h2 id="dlg-bitmap-effects"><a name="dlg-bitmap-effects"></a>Effetti bitmap</h2>
+<p>Nel menu <strong>Bitmap</strong> gli effetti sono ordinati per gruppi:</p>
+<table>
+<thead>
+<tr>
+<th>Gruppo</th>
+<th>Effetti</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Effetti 3D</strong></td>
+<td>Rotazione 3D, Prospettiva, Sfera, Cilindro, Arricciatura pagina, Rilievo, Pizzica/Gonfia</td>
+</tr>
+<tr>
+<td><strong>Tratti artistici</strong></td>
+<td>Posterizza, Carboncino, Impressionismo, Acquerello, Carta graffiata, Carta ondulata, Blocco da schizzi, Pittura a olio</td>
+</tr>
+<tr>
+<td><strong>Sfocatura</strong></td>
+<td>Leviga, Ammorbidisci, Sfocatura gaussiana, Sfocatura di movimento, Sfocatura radiale, Sfocatura zoom</td>
+</tr>
+<tr>
+<td><strong>Trasformazione colore</strong></td>
+<td>Solarizzazione, Psichedelico, Mezzatinta</td>
+</tr>
+<tr>
+<td><strong>Contorno</strong></td>
+<td>Trova bordi, Rileva bordi, Traccia contorno</td>
+</tr>
+<tr>
+<td><strong>Creativo</strong></td>
+<td>Tessuto, Blocco di vetro, Cornice, Vetro fumé, Cristallizza, Mosaico, Vignettatura</td>
+</tr>
+<tr>
+<td><strong>Distorci</strong></td>
+<td>Pixel, Increspatura, Vortice, Vento, Piastrelle, Diffondi</td>
+</tr>
+<tr>
+<td><strong>Disturbo</strong></td>
+<td>Aggiungi disturbo, Rimuovi disturbo</td>
+</tr>
+<tr>
+<td><strong>Nitidezza</strong></td>
+<td>Nitidezza, Maschera di contrasto</td>
+</tr>
+</tbody>
+</table>
+<p>Ogni effetto con impostazioni apre una finestra di dialogo di anteprima con cursori. <strong>Ripristina</strong> ripristina i valori predefiniti.</p>
+<p><strong>Applicato a un'immagine</strong>, l'effetto modifica direttamente i pixel.</p>
+<p><strong>Applicato a un oggetto vettoriale, a un testo o a un gruppo</strong>, l'effetto viene collegato come effetto live: l'oggetto resta modificabile. La finestra mobile <strong>Effetti</strong> elenca gli effetti dell'oggetto; lì li si può mostrare e nascondere, modificare, riordinare o eliminare, oppure convertirli definitivamente in una bitmap con <strong>Applica effetti</strong> (vedere <a href="07-effekte.html#docker-effects">Effetti</a>).</p>
+<h3 id="finestre-di-dialogo-speciali"><a name="finestre-di-dialogo-speciali"></a>Finestre di dialogo speciali</h3>
+<ul>
+<li><strong>Cilindro</strong>: <strong>Modalità</strong> orizzontale o verticale, intensità in <strong>Percentuale</strong>.</li>
+<li><strong>Arricciatura pagina</strong>: scegliere l'<strong>Angolo</strong>, la <strong>Direzione</strong> verticale o orizzontale, la <strong>Carta</strong> opaca o trasparente, il <strong>Colore arricciatura</strong>, il <strong>Colore di sfondo</strong> (o trasparente), larghezza e altezza dell'arricciatura.</li>
+<li><strong>Cornice</strong> (Creativo): sotto <strong>Modello cornice</strong> scegliere una forma del bordo (ad esempio carta sfrangiata, pennellata, bordo morbido, timbro). La <strong>Modalità</strong> <strong>Maschera (bordo trasparente)</strong> rende il bordo trasparente, <strong>Bordo colorato</strong> lo dipinge nel <strong>Colore cornice</strong>. Inoltre ci sono larghezza del bordo, opacità, morbidezza, scala, rotazione e variazione. Su una cornice SuperClip, il contenuto viene ritagliato lungo il bordo calcolato.</li>
+</ul>
+<h3 id="disegnare-e-dipingere-come-a-mano"><a name="disegnare-e-dipingere-come-a-mano"></a>Disegnare e dipingere come a mano</h3>
+<p><strong>Blocco da schizzi</strong>, <strong>Carboncino</strong>, <strong>Acquerello</strong> e <strong>Impressionismo</strong> lavorano come un artista: prima semplificano l'immagine (fogliame, reti e piccoli dettagli disordinati diventano superfici calme), poi disegnano i contorni e infine aggiungono tono, tratteggio o colore. Un controllo con lo stesso nome funziona allo stesso modo in tutti:</p>
+<ul>
+<li><strong>Dettagli (pochi – molti)</strong>: a sinistra uno schizzo veloce delle forme grandi, a destra ogni dettaglio.</li>
+<li><strong>Scioltezza</strong>: a sinistra linee pulite e continue, a destra tratti di schizzo sciolti con linee di ricerca.</li>
+<li><strong>Lasciare le luci / Cancellare le luci / Risparmiare le luci</strong>: quanta parte delle aree chiare resta carta bianca.</li>
+<li><strong>Bordo aperto</strong>: il disegno sfuma irregolarmente nella carta verso il bordo dell'immagine.</li>
+</ul>
+<p>Nel <strong>Blocco da schizzi</strong> si controllano inoltre il tratteggio, la distanza del tratteggio, la direzione (seguendo la forma o sempre secondo l'<strong>Angolo della mano</strong>), il tratteggio incrociato nelle ombre, la <strong>durezza della matita</strong> da H (chiara e fine) a 6B (morbida e scura) e la struttura della carta. Il <strong>Carboncino</strong> aggiunge <strong>Carboncino sulle superfici</strong> e <strong>Sfumare</strong>; l'<strong>Acquerello</strong> aggiunge un <strong>Disegno preparatorio a matita</strong> che traspare attraverso le velature, e l'<strong>Intensità del colore</strong>.</p>
+<p>L'<strong>Impressionismo</strong> ha in alto l'elenco <strong>Stile</strong>: Monet (da "Impressione, levar del sole": TANGENTA osserva prima l'immagine – ciò che è vicino ed essenziale viene elaborato, la lontananza solo accennata nella foschia –, stende un sottile fondo con pochi segni mirati e poi dipinge il tutto con il trasferimento di stile, con la pennellata del dipinto di Monet; <strong>Pennellata del modello</strong> imposta con quale intensità, <strong>Colori (foto – modello)</strong> se restano i colori della foto o si usa l'armonia cromatica di Monet), Renoir (morbido e caldo), Pissarro (tratti fitti e incrociati), Sisley (chiaro e freddo), Van Gogh (pennellate lunghe e ampie con contorni), Seurat (punti di colore puro) e Cézanne (piani di colore obliqui con contorni blu). <strong>Lunghezza del tratto</strong> e <strong>Ombre colorate</strong> partono dallo stile scelto (al centro = come il pittore); <strong>Tela visibile</strong> e <strong>Contorni</strong> si aggiungono.</p>
+<p><strong>Modelli di disegno:</strong> Blocco da schizzi, Carboncino e il disegno preparatorio dell'Acquerello tracciano i contorni come a mano con i modelli “Informative Drawings” (licenza MIT). Se mancano, la finestra di dialogo mostra in alto <strong>Scarica i modelli di disegno</strong> (circa 34 MB, una sola volta, con somma di controllo). Senza i modelli TANGENTA calcola le linee da sé; tutti i controlli funzionano comunque. Gli effetti vengono calcolati in background: il puntatore del mouse mostra la clessidra e sotto l'anteprima scorre una barra di avanzamento.</p>
+<p><a href="https://www.youtube.com/watch?v=zhL5F3JGeNI">Video: Effetti bitmap in sintesi: 8 effetti su una foto</a></p>
+<p><a href="https://www.youtube.com/watch?v=ErBpKuSLqDo">Video: Foto con cornice sfrangiata e tinta rossa – effetto cornice e moltiplica</a></p>
+<h3 id="dlg-ai-art"><a name="dlg-ai-art"></a>Disegna con l’IA</h3>
+<p><strong>Bitmap &gt; Tratti artistici &gt; Disegna con l’IA …</strong> è il secondo parere rispetto ai tratti calcolati: un modello di immagini (OpenAI o Google Gemini, accesso come in <a href="#dlg-ai-image">Ottimizza immagine con IA</a>) ridisegna l'immagine.</p>
+<ul>
+<li><strong>Stile</strong>: <strong>Schizzo a matita</strong>, <strong>Disegno a carboncino</strong>, <strong>Disegno a china</strong>, <strong>Acquerello</strong> oppure <strong>Impressionismo</strong> con <strong>Nello stile di</strong> Monet, Renoir, Pissarro, Sisley, van Gogh, Seurat o Cézanne.</li>
+<li><strong>Impostazioni</strong>: cursori come per i tratti calcolati, a seconda dello stile, ad es. <strong>Dettagli</strong>, <strong>Contorni</strong>/<strong>Bordo</strong>, <strong>Scioltezza</strong>, <strong>Tratteggio</strong>, <strong>Durezza</strong>, <strong>Sfumino</strong>, <strong>Acqua</strong>, <strong>Intensità del colore</strong>, <strong>Dimensione del tratto</strong>, <strong>Lunghezza del tratto</strong> e <strong>Luci</strong>. I modelli di immagini non hanno cursori di stile propri; TANGENTA scrive l'impostazione come istruzione nella richiesta. Al centro (predefinito) non viene aggiunto nulla, verso le estremità in modo sempre più marcato. L'effetto è quindi meno preciso che con gli effetti calcolati. <strong>Vicinanza alla foto</strong> vale per tutti gli stili: basso = interpretazione libera del soggetto, alto = forme e dettagli come nella foto (con gpt-image-1 anche l'impostazione "input_fidelity"). I cursori vengono memorizzati per ogni stile.</li>
+<li><strong>Richiesta</strong>: in aggiunta, ad es. "sfondo solo accennato".</li>
+<li><strong>Disegna</strong> invia l'immagine all'IA; ogni ulteriore richiesta produce una nuova <strong>variante</strong>, con l'originale a sinistra per il confronto.</li>
+<li><strong>Applica</strong> sostituisce i pixel dell'immagine (si può annullare). Le immagini scontornate restano scontornate.</li>
+</ul>
+<p>L'IA mantiene composizione e proporzioni, ma inventa di nuovo i dettagli. Gli effetti calcolati invece funzionano senza Internet, esattamente sull'originale e come effetti live.</p>
+<h2 id="dlg-trace"><a name="dlg-trace"></a>SuperTrace e Ricalco rapido</h2>
+<p>SuperTrace converte un'immagine a pixel in curve vettoriali, ad esempio un logo scansionato.</p>
+<ul>
+<li><strong>Bitmap &gt; Ricalco rapido</strong> ricalca senza finestra di dialogo. Quale preimpostazione usa si sceglie sotto <strong>Strumenti &gt; Opzioni &gt; Area di lavoro &gt; SuperTrace</strong> (<strong>Ricalco rapido:</strong> "Ultimo usato" o un tipo di immagine fisso). Lì <strong>Prestazioni</strong> controlla anche quanto viene ridotta prima l'immagine (più veloce oppure più preciso).</li>
+<li><strong>Bitmap &gt; Ricalco contorno</strong> apre la finestra di dialogo <strong>SuperTrace</strong> con una preimpostazione: <strong>Disegno al tratto</strong>, <strong>Logo</strong>, <strong>Logo dettagliato</strong>, <strong>Clipart</strong>, <strong>Immagine di bassa qualità</strong> oppure <strong>Immagine di alta qualità</strong>.</li>
+</ul>
+<p><img alt="Finestra di dialogo SuperTrace con anteprima prima e dopo" src="../img/en/dlg-trace.jpg" width="760" /></p>
+<h3 id="anteprima"><a name="anteprima"></a>Anteprima</h3>
+<p>In alto si sceglie l'<strong>Anteprima</strong>: <strong>Prima e dopo</strong>, <strong>Anteprima grande</strong> oppure <strong>Sovrapposizione wireframe</strong> (con <strong>Trasparenza</strong> regolabile). La rotellina del mouse esegue lo zoom e si sposta la vista con il mouse; ci sono inoltre pulsanti per Zoom avanti, Zoom indietro e Adatta intera immagine.</p>
+<h3 id="scheda-impostazioni"><a name="scheda-impostazioni"></a>Scheda Impostazioni</h3>
+<table>
+<thead>
+<tr>
+<th>Impostazione</th>
+<th>Effetto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Tipo di immagine</strong></td>
+<td>preimpostazione come sopra; imposta di conseguenza tutti i cursori</td>
+</tr>
+<tr>
+<td><strong>Dettaglio</strong></td>
+<td>Un dettaglio basso fonde le piccole macchie con l'ambiente circostante.</td>
+</tr>
+<tr>
+<td><strong>Levigatura</strong></td>
+<td>Leviga i contorni e risparmia nodi.</td>
+</tr>
+<tr>
+<td><strong>Arrotondamento angoli</strong></td>
+<td>Valori più alti arrotondano gli angoli.</td>
+</tr>
+<tr>
+<td><strong>Elimina immagine originale</strong></td>
+<td>L'immagine viene rimossa dopo il ricalco.</td>
+</tr>
+<tr>
+<td><strong>Rimuovi sfondo</strong></td>
+<td>Tralascia il colore di sfondo: <strong>Scegli colore automaticamente</strong> (il colore più frequente sul bordo) oppure <strong>Specifica colore:</strong> (campione di colore o contagocce, poi fare clic nell'anteprima)</td>
+</tr>
+<tr>
+<td><strong>Rimuovi colore dall'intera immagine</strong></td>
+<td>Senza segno di spunta scompaiono solo le aree di questo colore che toccano il bordo dell'immagine.</td>
+</tr>
+<tr>
+<td><strong>Unisci gli oggetti adiacenti dello stesso colore</strong></td>
+<td>meno curve, più grandi</td>
+</tr>
+<tr>
+<td><strong>Rimuovi sovrapposizione oggetti</strong></td>
+<td>Ogni area di colore si trova solo nella propria zona invece di essere sovrapposta alle altre.</td>
+</tr>
+<tr>
+<td><strong>Raggruppa oggetti per colore</strong></td>
+<td>Le curve dello stesso colore finiscono in un gruppo.</td>
+</tr>
+<tr>
+<td><strong>Riconosci sfumature</strong></td>
+<td>Le sfumature di colore diventano veri riempimenti sfumati invece di molti livelli di colore. Per i loghi con sfondo, attivare prima <strong>Rimuovi sfondo</strong>. Con <strong>Linee di contorno</strong> si evitano così linee in corrispondenza dei livelli di colore di una sfumatura.</td>
+</tr>
+</tbody>
+</table>
+<p>In alto a destra si sceglie il <strong>Tipo di ricalco</strong>:</p>
+<ul>
+<li><strong>Contorno (aree)</strong>: aree colorate, come descritto sopra.</li>
+<li><strong>Linea centrale (tratti)</strong>: le linee scure diventano tratti lungo il loro centro, con uno spessore del contorno regolabile. Adatto a disegni al tratto, piani e scrittura a mano.</li>
+<li><strong>Linee di contorno (solo contorni)</strong>: solo i contorni delle aree come linee, ad esempio per plotter da taglio o laser.</li>
+</ul>
+<p>Mentre TANGENTA ricalcola dopo una modifica, l'anteprima mostra <strong>Ricalcolo in corso …</strong>; in seguito mostra lo stato attuale.</p>
+<h3 id="scheda-colori"><a name="scheda-colori"></a>Scheda Colori</h3>
+<p>Sotto <strong>Numero di colori</strong> si imposta quanti colori vengono usati per il ricalco; <strong>Ordina per</strong> ordina l'elenco per <strong>Frequenza</strong> oppure <strong>Somiglianza</strong>. Selezionare più colori e fare clic su <strong>Unisci</strong> per riunirli in un unico colore; <strong>Modifica …</strong> modifica il colore selezionato.</p>
+<h3 id="risultato"><a name="risultato"></a>Risultato</h3>
+<p><strong>Dettagli risultato ricalco</strong> mostra il numero di curve, nodi e colori. Con i pulsanti <strong>Annulla</strong> e <strong>Ripristina</strong> si torna indietro e avanti all'interno della finestra di dialogo, <strong>Reimposta</strong> ripristina la preimpostazione, <strong>Opzioni …</strong> apre le opzioni di SuperTrace e <strong>Guida</strong> mostra brevi istruzioni. <strong>OK</strong> crea le curve come gruppo.</p>
+<p><a href="https://www.youtube.com/watch?v=NNYndGIMJc4">Video: Contorno dell'immagine per laser e plotter da taglio: linea di taglio attorno a una figura</a></p>
+<h2 id="trace-centerline"><a name="trace-centerline"></a>Vettorizzazione linea centrale</h2>
+<p><strong>Bitmap &gt; Vettorizzazione linea centrale …</strong> trasforma disegni al tratto, piani, scrittura a mano o firme in linee aperte lungo il centro dei tratti, a differenza di SuperTrace, che ricalca i contorni come aree. Le linee ricevono come contorno lo spessore del tratto misurato e terminazioni arrotondate.</p>
+<table>
+<thead>
+<tr>
+<th>Impostazione</th>
+<th>Effetto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Soglia (0 = automatica):</strong></td>
+<td>da quale luminosità un pixel conta come tratto; 0 determina la soglia automaticamente</td>
+</tr>
+<tr>
+<td><strong>Linea più corta (pixel):</strong></td>
+<td>i pezzi più corti vengono scartati (puntini, sfilacciature)</td>
+</tr>
+<tr>
+<td><strong>Levigatura:</strong></td>
+<td>più alto = meno nodi, linee più calme</td>
+</tr>
+<tr>
+<td><strong>Stessa larghezza (1/0):</strong></td>
+<td>1: un unico spessore del contorno comune in una curva; 0: ogni linea con il proprio spessore come curva separata</td>
+</tr>
+</tbody>
+</table>
+<p>L'anteprima mostra l'immagine attenuata con le linee trovate in rosso. Il risultato viene collocato sopra l'immagine; gli incroci dividono le linee in sottotracciati separati.</p>
+<h2 id="dlg-ai-image"><a name="dlg-ai-image"></a>Ottimizza immagine con IA</h2>
+<p><strong>Bitmap &gt; Ottimizza immagine con IA …</strong> migliora una foto selezionata con un servizio di IA. Sotto <strong>Metodo</strong> si sceglie tra due approcci:</p>
+<ul>
+<li><strong>L'IA elabora l'immagine</strong>: un modello di immagini (OpenAI o Google Gemini) elabora una copia dell'immagine. TANGENTA trasferisce il risultato sull'originale.</li>
+<li><strong>L'IA suggerisce i valori dei cursori</strong>: l'IA vede una copia ridotta e suggerisce solo i valori dei cursori; il calcolo avviene in TANGENTA sull'originale. Veloce ed economico, ma limitato a questi cursori.</li>
+</ul>
+<p>Entrambi i metodi richiedono un <a href="09-ki.html#dlg-ai-accounts">accesso IA</a> con una propria chiave API. <strong>Configura …</strong> accanto al campo <strong>Accesso IA</strong> apre direttamente <strong>Strumenti &gt; Opzioni &gt; Globale &gt; IA</strong>.</p>
+<p><img alt="Finestra di dialogo Ottimizza immagine con IA, metodo &quot;L'IA elabora l'immagine&quot;" src="../img/en/dlg-ai-image.jpg" width="760" /></p>
+<h3 id="perch-il-campo-accesso-ia-disattivato"><a name="perch-il-campo-accesso-ia-disattivato"></a>Perché il campo Accesso IA è disattivato</h3>
+<p>Il campo è bloccato se non è configurato un accesso adatto. La finestra di dialogo mostra allora una nota.</p>
+<ul>
+<li>L'accesso <strong>Claude (abbonamento tramite Claude Code)</strong> non può trasmettere immagini e non compare mai qui.</li>
+<li>Per <strong>L'IA elabora l'immagine</strong> compaiono solo gli accessi <strong>OpenAI</strong> e <strong>Google Gemini</strong>, perché solo questi offrono un modello di immagini.</li>
+<li>Per <strong>L'IA suggerisce i valori dei cursori</strong> sono adatti anche Claude con chiave API, DeepSeek, Ollama e LiteLLM, a condizione che il modello selezionato possa vedere le immagini.</li>
+</ul>
+<h3 id="l-ia-elabora-l-immagine"><a name="l-ia-elabora-l-immagine"></a>L'IA elabora l'immagine</h3>
+<ol>
+<li>Scegliere l'<strong>Accesso IA</strong> e, sotto <strong>Modello di immagini</strong>, il modello del fornitore (per OpenAI ad esempio gpt-image-2, gpt-image-1.5, gpt-image-1-mini; per Gemini gemini-2.5-flash-image o gemini-3-pro-image-preview). Si possono digitare nomi di modello propri. Per OpenAI si sceglie inoltre la qualità <strong>Alta</strong>, <strong>Media</strong> o <strong>Bassa</strong>: più alta è più precisa, richiede più tempo e costa di più.</li>
+<li>Sotto <strong>Obiettivo</strong> scegliere l'aspetto desiderato: <strong>Naturale ed equilibrato</strong>, <strong>Vivace, colori intensi</strong>, <strong>Caldo</strong>, <strong>Freddo</strong>, <strong>Luminoso e allegro</strong>, <strong>Suggestivo, più scuro</strong> oppure <strong>Per la stampa</strong>.</li>
+<li>Sotto <strong>Migliora</strong> spuntare i compiti:
+   - <strong>Rimuovi dominante di colore, bilanciamento del bianco</strong>
+   - <strong>Esposizione e contrasto</strong>
+   - <strong>Colori naturali e vivaci</strong>
+   - <strong>Esalta il cielo</strong>
+   - <strong>Nitidezza, evidenzia i dettagli</strong>
+   - <strong>Rimuovi disturbo</strong>
+   - <strong>Leviga la pelle (ritratto)</strong>
+   - <strong>Restaura foto vecchia</strong>
+   - <strong>Colora foto in bianco e nero</strong></li>
+<li>Sotto <strong>Richiesta</strong> si può inoltre descrivere con parole proprie che cosa deve cambiare, ad esempio "cielo un po' più blu, volti più chiari".</li>
+<li>Sotto <strong>Applica</strong> scegliere come il risultato entra nell'immagine (vedere sotto).</li>
+<li>Fare clic su <strong>Fai elaborare all'IA</strong> (Invio nel campo <strong>Richiesta</strong> ha lo stesso effetto). La risposta richiede di solito da mezzo minuto a due minuti.</li>
+</ol>
+<h4 id="applica-colore-e-luce-o-immagine-ia"><a name="applica-colore-e-luce-o-immagine-ia"></a>Applica: colore e luce o immagine IA</h4>
+<ul>
+<li><strong>Trasferisci colore e luce sull'originale</strong>: l'originale mantiene piena risoluzione, profondità di colore e nitidezza. Vengono trasferiti i colori, il bilanciamento del bianco, l'esposizione e le correzioni su ampie aree dell'IA. È l'impostazione predefinita.</li>
+<li><strong>Applica immagine IA</strong>: l'immagine dell'IA sostituisce l'originale. Ha al massimo 1536 pixel e viene ingrandita alle dimensioni originali; i dettagli possono cambiare.</li>
+</ul>
+<p>I compiti nitidezza, rimozione del disturbo, levigatura della pelle, restauro e colorazione modificano il contenuto dell'immagine. Non si possono trasferire come colore e luce: se se ne spunta uno, TANGENTA imposta automaticamente <strong>Applica</strong> su <strong>Applica immagine IA</strong>.</p>
+<blockquote>
+<p><strong>Suggerimento:</strong> Se l'IA ha spostato o ridisegnato l'immagine, la finestra di dialogo lo segnala. Con "colore e luce" vengono allora trasferiti soprattutto il colore e la luminosità complessivi.</p>
+</blockquote>
+<h4 id="varianti-intensit-e-regolazione-fine"><a name="varianti-intensit-e-regolazione-fine"></a>Varianti, intensità e regolazione fine</h4>
+<p>Ogni ulteriore clic su <strong>Altra variante</strong> invia una nuova richiesta e crea un'altra variante. Sotto <strong>Variante</strong> si confrontano tutti i risultati.</p>
+<table>
+<thead>
+<tr>
+<th>Cursore</th>
+<th>Effetto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Intensità (%)</strong></td>
+<td>0 % = originale, 100 % = il risultato dell'IA, fino a 150 % amplificato</td>
+</tr>
+<tr>
+<td><strong>Locale (%)</strong></td>
+<td>solo con "colore e luce": con quale finezza vengono trasferite le correzioni su ampie aree dell'IA (cielo, zone schiarite); 0 = un'unica mappatura dei colori per l'intera immagine</td>
+</tr>
+<tr>
+<td>Temperatura, Tinta, Saturazione, Luminosità, Contrasto, Luci, Ombre, Toni medi</td>
+<td>regolazione fine come nell'<a href="#dlg-image-adjust">Editor regolazione immagine</a></td>
+</tr>
+<tr>
+<td><strong>Estendi prima i livelli tonali (come Regolazione automatica)</strong></td>
+<td>correzione tonale automatica prima dei cursori</td>
+</tr>
+</tbody>
+</table>
+<p><strong>OK</strong> applica all'immagine la variante selezionata con tutti i cursori.</p>
+<h3 id="l-ia-suggerisce-i-valori-dei-cursori"><a name="l-ia-suggerisce-i-valori-dei-cursori"></a>L'IA suggerisce i valori dei cursori</h3>
+<ol>
+<li>Scegliere l'<strong>Accesso IA</strong>, l'<strong>Obiettivo</strong> e, sotto <strong>L'IA può modificare</strong>, le aree consentite: <strong>Dominante di colore (temperatura, tinta)</strong>, <strong>Esposizione e contrasto</strong>, <strong>Saturazione</strong>.</li>
+<li>Se necessario, inserire una <strong>Richiesta</strong>.</li>
+<li>Fare clic su <strong>Chiedi all'IA</strong>. L'IA imposta i cursori; sotto il pulsante compare un commento dell'IA.</li>
+<li>Se necessario, regolare i cursori oppure fare clic su <strong>Chiedi di nuovo all'IA</strong>. <strong>OK</strong> applica i valori.</li>
+</ol>
+<h3 id="costi"><a name="costi"></a>Costi</h3>
+<p>La fatturazione avviene in base all'uso presso il fornitore, non tramite TANGENTA. Per l'elaborazione delle immagini TANGENTA invia l'immagine con al massimo 1536 pixel; per i suggerimenti dei cursori, una copia ridotta.</p>
+<h2 id="dlg-ai-expand"><a name="dlg-ai-expand"></a>Estendi l’immagine con l’IA</h2>
+<p><strong>Bitmap &gt; Estendi l’immagine con l’IA …</strong> dipinge su una foto un bordo mancante, in armonia con l'immagine: più cielo, più prato, la continuazione di un muro. Nell'impaginazione serve spesso: una foto verticale deve riempire una cornice orizzontale, oppure al bordo della pagina mancano per la stampa alcuni millimetri di abbondanza.</p>
+<p>L'originale viene mantenuto pixel per pixel. Solo ai bordi estesi si fonde morbidamente con il nuovo bordo in una stretta fascia. L'immagine cresce del nuovo bordo e resta al suo posto.</p>
+<table>
+<thead>
+<tr>
+<th>Impostazione</th>
+<th>Significato</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Estendi</strong></td>
+<td><strong>Riempi la cornice</strong>: fino alla cornice, se l'immagine si trova in una cornice SuperClip o se la sua cornice è stata ingrandita con lo strumento Modella. <strong>Fino al bordo pagina con abbondanza</strong>: sui lati vicini al bordo della pagina, oltre il bordo. <strong>Proporzioni</strong>: in modo uniforme su entrambi i lati, ad es. a 16:9 o al formato A. <strong>Libero</strong>: valori propri per ogni lato.</td>
+</tr>
+<tr>
+<td><strong>Abbondanza</strong></td>
+<td>di quanto l'immagine sporge oltre il bordo della pagina (le tipografie vogliono di solito 2 o 3 mm)</td>
+</tr>
+<tr>
+<td><strong>Nuovo bordo</strong></td>
+<td>Sinistra, Alto, Destra, Basso in mm, come appaiono nel documento. Modificando qui un valore si passa a <strong>Libero</strong>. Sotto si vedono la nuova dimensione in mm e pixel e la quota del nuovo bordo sulla superficie.</td>
+</tr>
+<tr>
+<td><strong>Nel nuovo bordo</strong></td>
+<td>vuoto = continua l'immagine in modo coerente; altrimenti una richiesta, ad es. "più cielo con nuvole"</td>
+</tr>
+<tr>
+<td><strong>Accesso IA</strong>, <strong>Modello di immagini</strong></td>
+<td>accesso a OpenAI o Google Gemini con chiave API, come in <a href="#dlg-ai-image">Ottimizza immagine con IA</a></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Estendi</strong> invia l'immagine all'IA; la finestra di avanzamento mostra che cosa sta succedendo. Ogni ulteriore richiesta (<strong>Altra variante</strong>) produce una nuova variante; si sfogliano con le frecce. <strong>Applica</strong> inserisce la variante mostrata; <strong>Modifica &gt; Annulla</strong> ripristina l'immagine originale.</p>
+<p>Buono a sapersi:</p>
+<ul>
+<li>L'IA lavora con al massimo circa 1500 pixel. Con foto grandi il nuovo bordo è quindi meno nitido dell'originale; per pochi millimetri di abbondanza non si nota.</li>
+<li>Più il nuovo bordo è grande rispetto all'immagine, più l'IA deve inventare. Se è più grande dell'immagine stessa, la finestra di dialogo avvisa.</li>
+<li>Per l'abbondanza senza IA, l'imposizione offre <strong>Completa l’abbondanza mancante (rifletti il bordo pagina)</strong>, vedere <a href="12-dateien.html#print-ready">Preparare per la stampa</a>.</li>
+</ul>
+<h2 id="dlg-cutout-assistant"><a name="dlg-cutout-assistant"></a>Assistente di scontorno</h2>
+<p><strong>Bitmap &gt; Assistente di scontorno …</strong> rimuove lo sfondo di una foto. Provare prima l'IA: <strong>Scontorna con IA</strong> trova il soggetto e lo marca. Se non è del tutto corretto, ritoccare a mano oppure marcare tutto a mano: si dipinge una fascia sopra il bordo, si riempie l'interno e TANGENTA calcola l'opacità di ogni pixel nella fascia. I capelli sottili vengono preservati e gli aloni di colore del vecchio sfondo si possono rimuovere.</p>
+<p><img alt="Assistente di scontorno con una fascia verde attorno a una persona con capelli" src="../img/en/dlg-cutout-assistant.jpg" width="760" /></p>
+<h3 id="dlg-cutout"><a name="dlg-cutout"></a>Scontorna con IA</h3>
+<p>In alto nell'assistente scegliere il <strong>Metodo</strong> e fare clic su <strong>Scontorna con IA</strong>:</p>
+<ul>
+<li><strong>Locale, al pixel (offline)</strong>: un modello di scontorno trova il soggetto sul proprio computer. Nessuna immagine lascia il computer.</li>
+<li><strong>OpenAI (contorno dal cloud)</strong>: invia l'immagine a OpenAI (gpt-image-1.5). Viene usato solo il contorno; i colori restano quelli dell'originale. Ciò richiede un accesso OpenAI con chiave API; OpenAI fattura i costi.</li>
+</ul>
+<p>L'IA posa la fascia verde sopra il bordo e riempie il soggetto; l'anteprima compare subito. Controllare i bordi su sfondi diversi e ingranditi. Dove manca qualcosa o è rimasto troppo, ritoccare con gli strumenti sotto (vedere i passaggi). <code>Ctrl+Z</code> rimuove di nuovo la marcatura dell'IA.</p>
+<p>La prima volta che si scontorna in locale, TANGENTA chiede se deve scaricare una volta il modello <strong>BiRefNet</strong> (circa 224 MB, licenza MIT). Il file viene verificato e salvato nella cartella dei dati del programma sotto <code>models</code>. Dopo di che lo scontorno funziona senza Internet.</p>
+<blockquote>
+<p><strong>Nota:</strong> Lo scontorno locale richiede ONNX Runtime. È incluso nei pacchetti per Windows, Linux e Mac con Apple silicon; sui Mac con processore Intel lo si installa da sé (vedere <a href="16-fragen.html">Domande frequenti</a>). Lo scontorno a mano funziona anche senza.</p>
+</blockquote>
+<h3 id="procedura-a-mano"><a name="procedura-a-mano"></a>Procedura a mano</h3>
+<ol>
+<li><strong>Disegna bordo</strong>: trascinare una fascia sul bordo dell'oggetto, metà sull'oggetto e metà sullo sfondo. Per capelli e pelliccia dipingere più largo, in modo che tutte le ciocche sottili si trovino nella fascia verde. Il bordo dell'immagine chiude la fascia.</li>
+<li><strong>Riempimento</strong>: fare clic all'interno del bordo (non sulla fascia) per riempire l'oggetto. Se poi è riempita quasi tutta l'immagine, il bordo ha un'apertura: annullare il passaggio, chiudere l'apertura con <strong>Disegna bordo</strong> e riempire di nuovo.</li>
+<li>Fare clic su <strong>Anteprima</strong>. TANGENTA calcola i bordi; una barra di avanzamento mostra lo stato. Una volta calcolata, l'anteprima viene ricalcolata automaticamente dopo ogni modifica.</li>
+<li>Controllare il risultato su sfondi diversi. Se manca qualcosa o è rimasto dello sfondo, correggere lì il bordo con <strong>Disegna bordo</strong> e la <strong>Gomma</strong> e riempire di nuovo con <strong>Riempimento</strong>.</li>
+<li>Scegliere il <strong>Risultato</strong> e fare clic su <strong>OK</strong>.</li>
+</ol>
+<h3 id="strumenti"><a name="strumenti"></a>Strumenti</h3>
+<table>
+<thead>
+<tr>
+<th>Strumento</th>
+<th>Effetto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Disegna bordo</strong></td>
+<td>dipinge la fascia verde sul bordo</td>
+</tr>
+<tr>
+<td><strong>Gomma</strong></td>
+<td>cancella il bordo disegnato e il riempimento</td>
+</tr>
+<tr>
+<td><strong>Riempimento</strong></td>
+<td>riempie l'interno del bordo</td>
+</tr>
+<tr>
+<td><strong>Mano</strong></td>
+<td>sposta l'immagine; anche tenendo premuta la <code>barra spaziatrice</code> o con il tasto centrale del mouse</td>
+</tr>
+</tbody>
+</table>
+<p>Sotto <strong>Opzioni strumento</strong> si imposta la <strong>Dimensione punta</strong> in pixel; i tasti <code>[</code> e <code>]</code> la riducono e la aumentano. La rotellina del mouse esegue lo zoom; i pulsanti sopra l'immagine ingrandiscono, riducono e mostrano l'immagine in <strong>Dimensioni originali (1:1)</strong> oppure come <strong>Immagine intera</strong>. L'area <strong>Suggerimenti</strong> spiega lo strumento selezionato.</p>
+<h3 id="anteprima_1"><a name="anteprima_1"></a>Anteprima</h3>
+<ul>
+<li><strong>Mostra marcatura</strong>, <strong>Mostra riempimento</strong>: mostrano o nascondono la fascia e il riempimento.</li>
+<li><strong>Mostra immagine originale</strong>: mostra l'immagine invariata.</li>
+<li><strong>Sfondo</strong>: <strong>Scacchiera</strong>, <strong>Bianco</strong>, <strong>Nero</strong>, <strong>Grigio</strong> oppure <strong>Verde</strong>. Controllare i bordi su sfondi chiari e scuri: così emergono aloni e resti.</li>
+</ul>
+<h3 id="bordi"><a name="bordi"></a>Bordi</h3>
+<table>
+<thead>
+<tr>
+<th>Impostazione</th>
+<th>Effetto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Rimuovi alone di colore</strong></td>
+<td>I bordi semitrasparenti (capelli) assumono il colore dell'oggetto invece di quello del vecchio sfondo.</td>
+</tr>
+<tr>
+<td><strong>Sposta bordo</strong></td>
+<td>sposta il bordo verso l'interno (−) o verso l'esterno (+), in pixel; contro gli aloni chiari o scuri</td>
+</tr>
+<tr>
+<td><strong>Bordo morbido</strong></td>
+<td>rende il bordo più morbido</td>
+</tr>
+<tr>
+<td><strong>Durezza bordo</strong></td>
+<td>rende più nette le transizioni semitrasparenti</td>
+</tr>
+</tbody>
+</table>
+<h3 id="risultato_1"><a name="risultato_1"></a>Risultato</h3>
+<ul>
+<li><strong>Ritaglio</strong>: l'immagine viene sostituita dal soggetto scontornato.</li>
+<li><strong>Ritaglio e immagine originale</strong>: il soggetto viene collocato come copia nella stessa posizione sopra l'originale invariato.</li>
+</ul>
+<h3 id="annullare"><a name="annullare"></a>Annullare</h3>
+<p>Nell'assistente <code>Ctrl+Z</code> annulla l'ultimo passaggio e <code>Ctrl+Y</code> lo ripete (anche tramite i pulsanti sotto l'immagine). <strong>Ripristina</strong> elimina tutte le marcature. Dopo <strong>OK</strong>, l'intero scontorno è un unico passaggio di annullamento nel documento.</p>
+</body></html>

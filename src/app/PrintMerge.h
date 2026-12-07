@@ -19,7 +19,7 @@ class Canvas;
 class Document;
 class Editor;
 
-// Seriendruck (Datei > Seriendruck …): Platzhalter «Feldname» in Texten werden je Datensatz einer
+// Seriendruck (Datei > Seriendruck …): Platzhalter {Feldname} in Texten werden je Datensatz einer
 // CSV-Datei ersetzt; ausgegeben wird das ganze Dokument einmal je Datensatz, als ein PDF oder gedruckt.
 namespace merge {
 
@@ -33,7 +33,7 @@ struct Data {
 // CSV mit Kopfzeile; Trennzeichen (; , Tab) wird erkannt, Anführungszeichen wie üblich; UTF-8, sonst Latin-1
 Data readCsv(const QString& path, QString* error = nullptr);
 Data parseCsv(const QString& text);
-// Alle «Felder» in den Texten des Dokuments
+// Alle {Felder} in den Texten des Dokuments
 QStringList documentFields(const Document& doc);
 // Datensätze (0-basiert) mal alle Seiten: ein PDF bzw. ein Druckauftrag
 bool writePdf(const Canvas& canvas, const Data& data, const QList<int>& rows, const QString& path, QString* error = nullptr);

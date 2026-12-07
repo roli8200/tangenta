@@ -21,6 +21,7 @@ struct ParagraphStyle {
     QString name;
     CharFormat chars;       // Schrift der Läufe ohne eigenen Zeichenstil
     TextParagraph paragraph; // Ausrichtung, Abstände, Einzüge (Läufe ungenutzt)
+    QString next;            // Stil für den folgenden Absatz (Enter am Absatzende), leer = derselbe
 };
 
 struct CharacterStyle {

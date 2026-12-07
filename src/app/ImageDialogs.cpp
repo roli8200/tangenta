@@ -4,18 +4,32 @@
 #include <QSettings>
 #include "Options.h"
 #include "BitmapFrame.h"
+#include "Busy.h"
+#include "Matting.h"
+#include "ModelDownload.h"
 
 #include <QComboBox>
 #include <QDialogButtonBox>
+#include <QDir>
+#include <QFrame>
+#include <QUrl>
 #include <QFormLayout>
 #include <QHBoxLayout>
 #include <QLabel>
 #include <QListWidget>
 #include <QCoreApplication>
+#include <QApplication>
+#include <QEventLoop>
 #include <QMouseEvent>
 #include <QPainter>
 #include <QPainterPath>
+#include <QPointer>
+#include <QProgressBar>
+#include <QProgressDialog>
+#include <QScopeGuard>
 #include <QPushButton>
+#include <QScrollArea>
+#include <QThreadPool>
 #include <QSlider>
 #include <QSpinBox>
 #include <QTimer>
@@ -23,6 +37,7 @@
 #include <QVBoxLayout>
 #include <QWheelEvent>
 
+#include <atomic>
 #include <cmath>
 
 #include <algorithm>
@@ -32,10 +47,35 @@ namespace vek {
 namespace {
 
 constexpr QSize kPreview(520, 380);
+// Schärfere Vorschau: höchstens so viele Pixel (aus dem Original, im Hintergrund gerechnet)
+constexpr double kSharpPixels = 4.0e6;
 
 // Regler und Zahlenfeld nebeneinander, beide gekoppelt
 QSlider* addSlider(QFormLayout* form, const SliderSpec& spec, QWidget* parent)
 {
+    if (!spec.choices.isEmpty()) {
+        // Auswahl: ein unsichtbarer Regler hält den Wert (gleich wie bei den übrigen Reglern gespeichert)
+        auto* combo = new QComboBox(parent);
+        combo->addItems(spec.choices);
+        auto* slider = new QSlider(Qt::Horizontal, parent);
+        slider->setRange(0, int(spec.choices.size()) - 1);
+        slider->setValue(spec.value);
+        slider->hide();
+        combo->setCurrentIndex(std::clamp(spec.value, 0, int(spec.choices.size()) - 1));
+        QString name = spec.label;
+        name.remove(QLatin1Char('&'));
+        while (name.endsWith(QLatin1Char(':')) || name.endsWith(QLatin1Char(' ')))
+            name.chop(1);
+        combo->setAccessibleName(name);
+        slider->setAccessibleName(name);
+        QObject::connect(combo, &QComboBox::currentIndexChanged, slider, &QSlider::setValue);
+        QObject::connect(slider, &QSlider::valueChanged, combo, &QComboBox::setCurrentIndex);
+        // Auswahllisten (Stil) stehen oben, auch wenn sie in der Definition später kommen (ältere Dateien)
+        const int row = form->property("vekChoiceRows").toInt();
+        form->insertRow(row, spec.label, combo);
+        form->setProperty("vekChoiceRows", row + 1);
+        return slider;
+    }
     auto* slider = new QSlider(Qt::Horizontal, parent);
     slider->setRange(spec.minimum, spec.maximum);
     slider->setValue(spec.value);
@@ -124,8 +164,8 @@ PreviewView::PreviewView(QWidget* parent) : QLabel(parent)
     setFrameShape(QFrame::StyledPanel);
     setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Expanding);
     setMouseTracking(true);
-    setToolTip(QCoreApplication::translate("vek::ImagePreviewDialog",
-                                           "Mausrad: zoomen · Ziehen: verschieben · Doppelklick: ganzes Bild"));
+    // Bedienhinweis nicht als Tooltip über dem Bild (Video 60: blitzte beim Warten mitten in der Vorschau auf), sondern
+    // beim Knopf «Ganzes Bild» unter der Vorschau
 }
 
 QSize PreviewView::sizeHint() const
@@ -315,7 +355,9 @@ void PreviewView::mouseMoveEvent(QMouseEvent* event)
         update();
         return;
     }
-    if (cursor().shape() != Qt::CrossCursor || !testAttribute(Qt::WA_SetCursor))
+    // Sanduhr bleibt, solange gerechnet wird; Pipette (Kreuz) bleibt
+    const Qt::CursorShape shape = cursor().shape();
+    if ((shape != Qt::CrossCursor && shape != Qt::WaitCursor) || !testAttribute(Qt::WA_SetCursor))
         setCursor(m_split && std::abs(pos.x() - splitX()) <= 12 ? Qt::SplitHCursor
                   : m_zoom > 1.0                                 ? Qt::OpenHandCursor
                                                                  : Qt::ArrowCursor);
@@ -363,6 +405,22 @@ ImagePreviewDialog::ImagePreviewDialog(const QString& title, const QImage& image
     connect(m_previewTimer, &QTimer::timeout, this, &ImagePreviewDialog::renderPreview);
     m_settings = new QWidget(this);
     m_histogram = new HistogramWidget(this);
+    // Hinweis oben links in der Vorschau, solange im Hintergrund gerechnet wird
+    m_busy = new QLabel(tr("Vorschau wird berechnet …"), m_preview);
+    m_busy->setObjectName(QStringLiteral("previewBusy"));
+    m_busy->setStyleSheet(QStringLiteral("QLabel { background: rgba(0,0,0,160); color: white; padding: 3px 8px; border-radius: 3px; }"));
+    m_busy->move(8, 8);
+    m_busy->hide();
+    // Fortschritt unter der Vorschau (Effekte melden ihren Anteil; sonst läuft der Balken unbestimmt)
+    m_bar = new QProgressBar(this);
+    m_bar->setObjectName(QStringLiteral("previewProgress"));
+    m_bar->setMaximumWidth(220);
+    m_bar->setMaximumHeight(16);
+    m_bar->setTextVisible(true);
+    m_bar->hide();
+    m_poll = new QTimer(this);
+    m_poll->setInterval(120);
+    connect(m_poll, &QTimer::timeout, this, &ImagePreviewDialog::showProgress);
 }
 
 void ImagePreviewDialog::setPreviewResolution(const QSize& limit)
@@ -410,6 +468,7 @@ void ImagePreviewDialog::finishLayout()
     left->addWidget(m_preview, 1);
     auto* under = new QHBoxLayout;
     under->addWidget(m_mode);
+    under->addWidget(m_bar);
     under->addStretch(1);
     auto zoomButton = [this, under](const QString& text, const QString& tip, std::function<void()> fn) {
         auto* b = new QToolButton(this);
@@ -423,7 +482,10 @@ void ImagePreviewDialog::finishLayout()
     };
     zoomButton(QStringLiteral("−"), tr("Verkleinern"), [this] { m_preview->setZoom(m_preview->zoom() / 1.5); });
     zoomButton(QStringLiteral("+"), tr("Vergrössern"), [this] { m_preview->setZoom(m_preview->zoom() * 1.5); });
-    zoomButton(tr("Ganzes Bild"), tr("Ganzes Bild zeigen"), [this] { m_preview->setZoom(1.0); });
+    zoomButton(tr("Ganzes Bild"), tr("Ganzes Bild zeigen") + QLatin1Char('\n')
+                                      + QCoreApplication::translate("vek::ImagePreviewDialog",
+                                                                    "Mausrad: zoomen · Ziehen: verschieben · Doppelklick: ganzes Bild"),
+               [this] { m_preview->setZoom(1.0); });
     left->addLayout(under);
     // rechts die Einstellungen in fester Breite: beim Verbreitern wächst nur das Bild
     auto* rightPanel = new QWidget(this);
@@ -461,8 +523,17 @@ void ImagePreviewDialog::setPreviewMode(int mode)
 QImage ImagePreviewDialog::previewImage() const
 {
     // Ausstehende Vorschau zuerst rechnen
+    auto* self = const_cast<ImagePreviewDialog*>(this);
     if (m_previewTimer->isActive())
-        const_cast<ImagePreviewDialog*>(this)->renderPreview();
+        self->renderPreview();
+    if (m_smallPending) {
+        // Läuft noch im Hintergrund: hier gleich rechnen (die Hintergrundrechnung wird verworfen)
+        const int generation = ++self->m_generation;
+        self->m_smallPending = false;
+        self->setBusy(false);
+        self->showPreview(process(m_small));
+        self->renderSharp(generation);
+    }
     return m_shown;
 }
 
@@ -479,7 +550,7 @@ bool ImagePreviewDialog::eventFilter(QObject* watched, QEvent* event)
             renderPreview();
         const auto* e = static_cast<QMouseEvent*>(event);
         // gemessen wird immer im Original (auch bei Vorher/Nachher und gezoomt)
-        const QPoint at = m_preview->toImage(e->position()).toPoint();
+        const QPoint at = (m_preview->toImage(e->position()) / m_viewScale).toPoint();
         if (e->button() != Qt::LeftButton || !QRect(QPoint(0, 0), m_small.size()).contains(at))
             return true;
         const QColor c = m_small.pixelColor(at);
@@ -497,13 +568,135 @@ void ImagePreviewDialog::refreshPreview()
     m_previewTimer->start();
 }
 
+void ImagePreviewDialog::setBusy(bool busy)
+{
+    if (!busy && !m_smallPending && !m_sharpPending) {
+        m_busy->hide();
+        m_bar->hide();
+        m_poll->stop();
+        unsetCursor();
+        if (m_pick)
+            m_preview->setCursor(Qt::CrossCursor);
+        else
+            m_preview->unsetCursor();
+        return;
+    }
+    if (!busy)
+        return;
+    // Sanduhr sofort (ROKA: man muss sehen, dass TANGENTA rechnet); Hinweis und Balken nach einem Augenblick, schnelle
+    // Effekte flackern sonst
+    setCursor(Qt::BusyCursor);
+    if (!m_pick)
+        m_preview->setCursor(Qt::WaitCursor);
+    const int generation = m_generation;
+    QTimer::singleShot(150, m_busy, [this, generation] {
+        if (generation != m_generation || (!m_smallPending && !m_sharpPending))
+            return;
+        m_busy->setText(m_smallPending ? tr("Vorschau wird berechnet …") : tr("Vorschau wird verfeinert …"));
+        m_busy->adjustSize();
+        m_busy->show();
+        m_busy->raise();
+        showProgress();
+        m_bar->show();
+        m_poll->start();
+    });
+}
+
+void ImagePreviewDialog::showProgress()
+{
+    const int v = m_jobProgress ? m_jobProgress->load() : -1;
+    if (v < 0) {
+        m_bar->setRange(0, 0); // unbestimmt: läuft hin und her
+        return;
+    }
+    m_bar->setRange(0, 1000);
+    m_bar->setValue(v);
+    m_bar->setFormat(QStringLiteral("%1 %").arg(v / 10));
+}
+
 void ImagePreviewDialog::renderPreview()
 {
     m_previewTimer->stop();
-    const QImage result = process(m_small);
+    const int generation = ++m_generation;
+    const auto job = processor();
+    if (!job) {
+        showPreview(process(m_small));
+        return;
+    }
+    // Im Hintergrund: die Regler bleiben flüssig, auch wenn ein Effekt Sekunden braucht. Bis das erste Ergebnis
+    // da ist, zeigt die Vorschau das Bild ohne Effekt statt eines leeren Felds
+    if (m_shown.isNull())
+        showPreview(m_small);
+    m_smallPending = true;
+    m_sharpPending = false;
+    auto progress = std::make_shared<std::atomic<int>>(-1);
+    m_jobProgress = progress;
+    setBusy(true);
+    QPointer<ImagePreviewDialog> self(this);
+    QThreadPool::globalInstance()->start([self, job, small = m_small, generation, progress] {
+        busy::ThreadProgress tracking(progress);
+        const QImage result = job(small);
+        QMetaObject::invokeMethod(
+            qApp,
+            [self, result, generation] {
+                if (!self || generation != self->m_generation || !self->m_smallPending)
+                    return; // Dialog zu oder schon neuer gerechnet
+                self->m_smallPending = false;
+                self->setBusy(false);
+                self->showPreview(result);
+                self->renderSharp(generation);
+            },
+            Qt::QueuedConnection);
+    });
+}
+
+void ImagePreviewDialog::renderSharp(int generation)
+{
+    const auto job = processor();
+    if (!job || m_original.width() <= m_small.width())
+        return;
+    // So scharf, wie das Feld (mit Reserve für das Hineinzoomen) es zeigen kann
+    const QSizeF view = QSizeF(m_preview->size()) * m_preview->devicePixelRatioF() * 2.0;
+    QSizeF want = QSizeF(m_original.size()).scaled(view, Qt::KeepAspectRatio);
+    if (want.width() * want.height() > kSharpPixels)
+        want *= std::sqrt(kSharpPixels / (want.width() * want.height()));
+    if (want.width() >= m_original.width())
+        want = m_original.size();
+    if (want.width() < m_small.width() * 1.25)
+        return; // kaum schärfer: nicht der Mühe wert
+    const QSize size = want.toSize();
+    m_sharpPending = true;
+    auto progress = std::make_shared<std::atomic<int>>(-1);
+    m_jobProgress = progress;
+    setBusy(true);
+    QPointer<ImagePreviewDialog> self(this);
+    QThreadPool::globalInstance()->start([self, job, original = m_original, size, generation, progress] {
+        busy::ThreadProgress tracking(progress);
+        const QImage before =
+            size == original.size() ? original : original.scaled(size, Qt::KeepAspectRatio, Qt::SmoothTransformation);
+        const QImage after = job(before);
+        QMetaObject::invokeMethod(
+            qApp,
+            [self, before, after, generation] {
+                if (!self || generation != self->m_generation)
+                    return;
+                self->m_sharpPending = false;
+                self->setBusy(false);
+                if (after.isNull())
+                    return;
+                self->m_viewScale = double(before.width()) / std::max(1, self->m_small.width());
+                self->m_preview->setImages(before, after, self->previewMode() == 1);
+            },
+            Qt::QueuedConnection);
+    });
+}
+
+void ImagePreviewDialog::showPreview(const QImage& result)
+{
     m_histogram->setImage(result);
     m_shown = result;
     m_result = result;
+    m_viewScale = 1.0;
     m_preview->setImages(m_small, result, previewMode() == 1);
     if (previewMode() == 1) {
         // Vorher/Nachher: links das Original, rechts das Ergebnis, an der Teilung des Vorschaufelds
@@ -631,7 +824,22 @@ void EffectDialog::build(const QList<ColorSpec>& colors, const QList<SliderSpec>
     }
     for (const SliderSpec& spec : sliders)
         m_sliders << addSlider(form, spec, this);
-    layout->addLayout(form);
+    if (sliders.size() > 7) {
+        // viele Regler (Künstlerische Striche): im Rollbereich, damit der Dialog auf jeden Bildschirm passt
+        auto* holder = new QWidget(this);
+        holder->setLayout(form);
+        auto* scroll = new QScrollArea(this);
+        scroll->setObjectName(QStringLiteral("effectSettingsScroll"));
+        scroll->setWidget(holder);
+        scroll->setWidgetResizable(true);
+        scroll->setFrameShape(QFrame::NoFrame);
+        scroll->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
+        scroll->setMinimumWidth(holder->sizeHint().width() + 24);
+        scroll->setMinimumHeight(std::min(420, holder->sizeHint().height() + 8));
+        layout->addWidget(scroll, 1);
+    } else {
+        layout->addLayout(form);
+    }
     auto* reset = new QPushButton(tr("Zurücksetzen"), this);
     layout->addWidget(reset);
     for (QSlider* s : std::as_const(m_sliders))
@@ -647,6 +855,70 @@ void EffectDialog::build(const QList<ColorSpec>& colors, const QList<SliderSpec>
         setValues(defaults);
     });
     finishLayout();
+}
+
+void EffectDialog::offerDrawingModels()
+{
+    QList<const matting::Model*> missing;
+    for (const matting::Model* m : {&matting::lineArtModel(), &matting::sketchModel(), &matting::depthModel()})
+        if (!matting::modelPresent(*m))
+            missing << m;
+    auto* layout = qobject_cast<QVBoxLayout*>(settingsArea()->layout());
+    if (missing.isEmpty() || !layout || !matting::runtimeAvailable(nullptr))
+        return;
+    qint64 bytes = 0;
+    for (const matting::Model* m : std::as_const(missing))
+        bytes += m->bytes;
+    auto* box = new QFrame(this);
+    box->setObjectName(QStringLiteral("drawingModelOffer"));
+    box->setFrameShape(QFrame::StyledPanel);
+    auto* rows = new QVBoxLayout(box);
+    // Der lange Ordnerpfad darf nach jedem Trennzeichen umbrechen (sonst ragte er über das Feld hinaus)
+    QString folder = QDir::toNativeSeparators(matting::modelDirectory());
+    const QString breakAfter = QString(QChar(0x200B)); // unsichtbare Umbruchstelle
+    folder.replace(QLatin1Char('\\'), QLatin1Char('\\') + breakAfter).replace(QLatin1Char('/'), QLatin1Char('/') + breakAfter);
+    auto* text = new QLabel(tr("Mit den Zeichenmodellen «Informative Drawings» (Lizenz MIT) zieht TANGENTA die Linien wie von Hand, "
+                               "mit dem Tiefenmodell «Depth Anything V2» (Apache-2.0) sieht es, was vorne liegt und was in der Ferne "
+                               "nur angedeutet wird (zusammen %1 MB). Sie werden einmalig von %2 geladen, geprüft und unter %3 "
+                               "gespeichert. Ohne sie rechnet TANGENTA selbst.")
+                                .arg(bytes / 1000000)
+                                .arg(QUrl(missing.first()->url).host(), folder),
+                            box);
+    text->setWordWrap(true);
+    text->setMaximumWidth(360);
+    // so hoch wie der umbrochene Text braucht (Video 60: erste und letzte Zeile halb abgeschnitten)
+    text->setSizePolicy(QSizePolicy::Preferred, QSizePolicy::Minimum);
+    text->setMinimumHeight(text->heightForWidth(360));
+    auto* button = new QPushButton(tr("Zeichenmodelle herunterladen"), box);
+    button->setObjectName(QStringLiteral("drawingModelDownload"));
+    auto* bar = new QProgressBar(box);
+    bar->setRange(0, 1000);
+    bar->setTextVisible(false);
+    bar->hide();
+    rows->addWidget(text);
+    rows->addWidget(button);
+    rows->addWidget(bar);
+    layout->insertWidget(0, box);
+    auto* download = new ModelDownload(this);
+    connect(button, &QPushButton::clicked, download, [download, button, bar, missing] {
+        button->setEnabled(false);
+        bar->setValue(0);
+        bar->show();
+        download->start(missing);
+    });
+    connect(download, &ModelDownload::progress, bar, [bar](qint64 done, qint64 total) {
+        if (total > 0)
+            bar->setValue(int(done * 1000 / total));
+    });
+    connect(download, &ModelDownload::finished, this, [this, box] {
+        box->hide();
+        refreshPreview(); // jetzt mit den Modell-Linien
+    });
+    connect(download, &ModelDownload::failed, this, [text, button, bar](const QString& message) {
+        text->setText(message);
+        button->setEnabled(true);
+        bar->hide();
+    });
 }
 
 void EffectDialog::showColor(int index)
@@ -688,6 +960,12 @@ QImage EffectDialog::process(const QImage& image) const
     return m_fn(image, values(), m_colors);
 }
 
+std::function<QImage(const QImage&)> EffectDialog::processor() const
+{
+    // Die Effektfunktion ist rein (Werte als Kopie): darf in jedem Faden laufen
+    return [fn = m_fn, values = values(), colors = m_colors](const QImage& image) { return fn(image, values, colors); };
+}
+
 // --- Rahmen --------------------------------------------------------------------------------
 
 FrameDialog::FrameDialog(const QString& title, const QImage& image, const QList<ColorSpec>& colors, const QList<SliderSpec>& sliders,
@@ -696,8 +974,9 @@ FrameDialog::FrameDialog(const QString& title, const QImage& image, const QList<
 {
     const QList<QSlider*> all = settingsArea()->findChildren<QSlider*>();
     auto* layout = qobject_cast<QVBoxLayout*>(settingsArea()->layout());
-    auto* form = layout ? qobject_cast<QFormLayout*>(layout->itemAt(0)->layout()) : nullptr;
-    if (all.size() < 7 || !form)
+    // die Regler stehen bei vielen Einstellungen in einem Rollbereich: Formular dort suchen
+    auto* form = settingsArea()->findChild<QFormLayout*>();
+    if (all.size() < 7 || !form || !layout)
         return;
     QSlider* shape = all[0];
     QSlider* border = all[6];
@@ -768,7 +1047,12 @@ std::unique_ptr<ImagePreviewDialog> createBitmapEffectDialog(const fx::Definitio
     }
     QList<SliderSpec> sliders;
     for (const fx::Slider& s : def.sliders)
-        sliders << SliderSpec{fx::translate(s.label), s.minimum, s.maximum, s.value};
+    {
+        QStringList choices;
+        for (const char* c : s.choices)
+            choices << fx::translate(c);
+        sliders << SliderSpec{fx::translate(s.label), s.minimum, s.maximum, s.value, choices};
+    }
     QList<ColorSpec> colors;
     for (const fx::ColorField& c : def.colors)
         colors << ColorSpec{fx::translate(c.label), c.value};
@@ -779,7 +1063,56 @@ std::unique_ptr<ImagePreviewDialog> createBitmapEffectDialog(const fx::Definitio
     };
     if (def.dialog == fx::Dialog::Frame)
         return std::make_unique<FrameDialog>(fx::translate(def.name), image, colors, sliders, fn, parent);
-    return std::make_unique<EffectDialog>(fx::translate(def.name), image, colors, sliders, fn, parent);
+    auto dialog = std::make_unique<EffectDialog>(fx::translate(def.name), image, colors, sliders, fn, parent);
+    // Linien wie von Hand mit den Zeichenmodellen (Skizzenblock, Kohle, Vorzeichnung der Wasserfarben)
+    if (def.id == QLatin1String("art.sketch") || def.id == QLatin1String("art.charcoal") || def.id == QLatin1String("art.watercolor"))
+        dialog->offerDrawingModels();
+    return dialog;
+}
+
+QImage computeInBackground(QWidget* parent, const QString& text, std::function<QImage()> job)
+{
+    struct State {
+        QImage result;
+        std::atomic<bool> done{false};
+    };
+    auto state = std::make_shared<State>();
+    auto permille = std::make_shared<std::atomic<int>>(-1);
+    QThreadPool::globalInstance()->start([state, permille, job = std::move(job)] {
+        busy::ThreadProgress tracking(permille);
+        state->result = job();
+        state->done = true;
+    });
+    QApplication::setOverrideCursor(Qt::WaitCursor);
+    auto restore = qScopeGuard([] { QApplication::restoreOverrideCursor(); });
+    QProgressDialog progress(text, QCoreApplication::translate("vek::ImagePreviewDialog", "Abbrechen"), 0, 0, parent);
+    progress.setWindowTitle(QCoreApplication::translate("vek::ImagePreviewDialog", "Effekt wird berechnet"));
+    progress.setWindowModality(Qt::WindowModal);
+    progress.setMinimumDuration(400);
+    progress.setAutoClose(false);
+    progress.setAutoReset(false);
+    QEventLoop loop;
+    QTimer poll;
+    poll.setInterval(30);
+    QObject::connect(&poll, &QTimer::timeout, &loop, [&] {
+        if (state->done) {
+            loop.quit();
+            return;
+        }
+        if (const int v = permille->load(); v >= 0) {
+            progress.setRange(0, 1000);
+            progress.setValue(std::min(999, v)); // 1000 schlösse das Fenster
+            busy::step(v, 1000);                 // auch unten rechts in der Statusleiste
+        }
+    });
+    QObject::connect(&progress, &QProgressDialog::canceled, &loop, &QEventLoop::quit);
+    poll.start();
+    if (!state->done)
+        loop.exec();
+    poll.stop();
+    if (!state->done)
+        return {}; // abgebrochen: die Rechnung läuft zu Ende und wird verworfen
+    return state->result;
 }
 
 void setBitmapEffectValues(ImagePreviewDialog& dialog, const BitmapEffect& effect)

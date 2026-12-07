@@ -54,6 +54,22 @@ void SubjectFinder::find(const QImage& image, Method method)
     runLocal();
 }
 
+bool SubjectFinder::prepare(Method method)
+{
+    if (method != Method::Local || !matting::runtimeAvailable(nullptr) || matting::modelPresent(matting::defaultModel()))
+        return true;
+    const matting::Model& wanted = matting::defaultModel();
+    const auto reply = QMessageBox::question(
+        m_window, tr("Freistellmodell herunterladen"),
+        tr("Zum Freistellen braucht TANGENTA einmalig das Modell %1 (%2 MB, Lizenz %3). Es wird von\n%4\n"
+           "heruntergeladen, geprüft und unter\n%5\ngespeichert. Jetzt herunterladen?")
+            .arg(wanted.name)
+            .arg(wanted.bytes / 1000000)
+            .arg(wanted.license, QUrl(wanted.url).host(), QDir::toNativeSeparators(matting::modelDirectory())));
+    m_downloadConfirmed = reply == QMessageBox::Yes;
+    return m_downloadConfirmed;
+}
+
 void SubjectFinder::cancel()
 {
     m_cancelled = true;
@@ -65,7 +81,8 @@ void SubjectFinder::runLocal()
 {
     m_busy = true;
     m_cancelled = false;
-    emit status(tr("Die KI sucht das Motiv … (einige Sekunden)"));
+    // BiRefNet braucht je nach Rechner und Last einige Sekunden bis zwei Minuten (Video 55: 60-130 s)
+    emit status(tr("Die KI sucht das Motiv … (je nach Rechner einige Sekunden bis zwei Minuten)"));
     auto mask = std::make_shared<QImage>();
     auto error = std::make_shared<QString>();
     const QImage source = m_image;
@@ -90,14 +107,17 @@ void SubjectFinder::runLocal()
 void SubjectFinder::download()
 {
     const matting::Model& model = matting::defaultModel();
-    const auto answer = QMessageBox::question(
+    if (m_downloadConfirmed) {
+        m_downloadConfirmed = false;
+        emit status(tr("Freistellmodell wird heruntergeladen …"));
+    } else if (QMessageBox::question(
         m_window, tr("Freistellmodell herunterladen"),
         tr("Zum Freistellen braucht TANGENTA einmalig das Modell %1 (%2 MB, Lizenz %3). Es wird von\n%4\n"
            "heruntergeladen, geprüft und unter\n%5\ngespeichert. Jetzt herunterladen?")
             .arg(model.name)
             .arg(model.bytes / 1000000)
-            .arg(model.license, QUrl(model.url).host(), QDir::toNativeSeparators(matting::modelDirectory())));
-    if (answer != QMessageBox::Yes) {
+            .arg(model.license, QUrl(model.url).host(), QDir::toNativeSeparators(matting::modelDirectory())))
+               != QMessageBox::Yes) {
         emit failed(tr("Ohne Modell kein Freistellen mit KI; von Hand markieren geht weiterhin."));
         return;
     }

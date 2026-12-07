@@ -36,6 +36,16 @@ void Page::writeProperties(QJsonObject& out) const
         }
         out[QStringLiteral("guides")] = guides;
     }
+    if (m_variantOf != InvalidNodeId) {
+        out[QStringLiteral("language")] = m_language;
+        out[QStringLiteral("variantOf")] = QString::number(m_variantOf); // als Text wie die Ids
+        if (m_translated)
+            out[QStringLiteral("translated")] = true;
+        if (!m_sourceHash.isEmpty())
+            out[QStringLiteral("sourceHash")] = m_sourceHash;
+        if (!m_sourceSnapshot.isEmpty())
+            out[QStringLiteral("sourceSnapshot")] = m_sourceSnapshot;
+    }
     if (m_master) {
         out[QStringLiteral("nudge")] = m_nudge;
         out[QStringLiteral("duplicateX")] = m_duplicateOffset.x();
@@ -54,6 +64,11 @@ void Page::readProperties(const QJsonObject& in)
     m_duplicateOffset = QPointF(in.value(QStringLiteral("duplicateX")).toDouble(5.0),
                                 in.value(QStringLiteral("duplicateY")).toDouble(5.0));
     m_options = in.value(QStringLiteral("options")).toObject();
+    m_language = in.value(QStringLiteral("language")).toString();
+    m_variantOf = in.value(QStringLiteral("variantOf")).toString().toULongLong();
+    m_translated = in.value(QStringLiteral("translated")).toBool(false);
+    m_sourceHash = in.value(QStringLiteral("sourceHash")).toString();
+    m_sourceSnapshot = in.value(QStringLiteral("sourceSnapshot")).toObject();
     m_guides.clear();
     for (const QJsonValue& v : in.value(QStringLiteral("guides")).toArray()) {
         const QJsonObject o = v.toObject();

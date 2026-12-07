@@ -71,6 +71,7 @@ void insertPages(QWidget* parent, Editor& editor, int index)
     const int count = editor.document().pageCount();
     QDialog dialog(parent);
     dialog.setWindowTitle(QObject::tr("Seiten einfügen"));
+    dialog.setMinimumWidth(300); // sonst ist der Fenstertitel abgeschnitten (Video 69)
     auto* form = new QFormLayout(&dialog);
     auto* number = new QSpinBox(&dialog);
     number->setObjectName(QStringLiteral("count"));

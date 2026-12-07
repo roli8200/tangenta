@@ -10,6 +10,7 @@
 #include "TextObject.h"
 #include "Transaction.h"
 
+#include <QCoreApplication>
 #include <QJSEngine>
 
 #include <chrono>
@@ -127,7 +128,7 @@ void ScriptObject::setFill(const QVariant& v)
     bool ok = false;
     const std::optional<Color> c = parseColor(v, &ok);
     if (!ok) {
-        m_host.engine().throwError(QStringLiteral("Unbekannte Farbe: %1").arg(v.toString()));
+        m_host.engine().throwError(QCoreApplication::translate("vek::ScriptHost", "Unbekannte Farbe: %1").arg(v.toString()));
         return;
     }
     if (!object())
@@ -148,7 +149,7 @@ void ScriptObject::setStroke(const QVariant& v)
     bool ok = false;
     const std::optional<Color> c = parseColor(v, &ok);
     if (!ok) {
-        m_host.engine().throwError(QStringLiteral("Unbekannte Farbe: %1").arg(v.toString()));
+        m_host.engine().throwError(QCoreApplication::translate("vek::ScriptHost", "Unbekannte Farbe: %1").arg(v.toString()));
         return;
     }
     if (!object())
@@ -183,7 +184,7 @@ void ScriptObject::setText(const QString& text)
 {
     const auto* t = node_cast<TextObject>(object());
     if (!t) {
-        m_host.engine().throwError(QStringLiteral("Objekt %1 ist kein Text").arg(m_id));
+        m_host.engine().throwError(QCoreApplication::translate("vek::ScriptHost", "Objekt %1 ist kein Text").arg(m_id));
         return;
     }
     // Format des ersten Laufs behalten
@@ -274,7 +275,7 @@ void ScriptObject::set(const QString& property, const QVariant& value)
     for (const PropertyDescriptor& d : object()->propertyDescriptors())
         known = known || d.id == property;
     if (!known) {
-        m_host.engine().throwError(QStringLiteral("Unbekannte Eigenschaft '%1' (vorhanden: %2)")
+        m_host.engine().throwError(QCoreApplication::translate("vek::ScriptHost", "Unbekannte Eigenschaft '%1' (vorhanden: %2)")
                                        .arg(property, properties().join(QStringLiteral(", "))));
         return;
     }
@@ -365,7 +366,7 @@ QJSValue ScriptApi::polyline(const QJSValue& points, bool closed)
         path.nodes.append(CurveNode{QPointF(p.property(0).toNumber(), p.property(1).toNumber())});
     }
     if (path.nodes.size() < 2) {
-        m_host.engine().throwError(QStringLiteral("polyline braucht mindestens zwei Punkte [[x, y], …]"));
+        m_host.engine().throwError(QCoreApplication::translate("vek::ScriptHost", "polyline braucht mindestens zwei Punkte [[x, y], …]"));
         return QJSValue();
     }
     path.closed = closed;

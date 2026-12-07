@@ -96,6 +96,7 @@ private:
     QDoubleSpinBox* m_creep = nullptr;
     QComboBox* m_binding = nullptr;
     QCheckBox* m_cropMarks = nullptr;
+    QCheckBox* m_mirror = nullptr;
     QCheckBox* m_foldMarks = nullptr;
     QCheckBox* m_info = nullptr;
     QLabel* m_summary = nullptr;
@@ -104,6 +105,7 @@ private:
     QPushButton* m_next = nullptr;
     QPushButton* m_printButton = nullptr;
     QPushButton* m_pdfButton = nullptr;
+    QLabel* m_saved = nullptr; // Rückmeldung nach «Als PDF speichern»
     ImpositionPreview* m_preview = nullptr;
     QWidget* m_previewArea = nullptr; // Vorschau und Blätterer, gemeinsam mittig
     QWidget* m_pager = nullptr;

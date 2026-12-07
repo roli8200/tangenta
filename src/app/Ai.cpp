@@ -2,6 +2,7 @@
 
 #include "Options.h"
 
+#include <QCoreApplication>
 #include <QJsonDocument>
 #include <QNetworkAccessManager>
 #include <QNetworkReply>
@@ -405,8 +406,8 @@ void Provider::test(std::function<void(bool, const QString&)> done)
     }, Qt::SingleShotConnection);
     connect(this, &Provider::failed, this, [done](const QString& message) { done(false, message); }, Qt::SingleShotConnection);
     Message question;
-    question.text = QStringLiteral("Bereit?");
-    round(QStringLiteral("Antworte mit dem Wort: bereit."), {question}, {});
+    question.text = QCoreApplication::translate("vek::ai", "Bereit?");
+    round(QCoreApplication::translate("vek::ai", "Antworte mit dem Wort: bereit."), {question}, {});
 }
 
 // --- Anthropic ---------------------------------------------------------------------------------
@@ -598,7 +599,7 @@ QJsonObject OpenAiProvider::requestBody(const QString& system, const QList<Messa
         if (pending.isEmpty())
             return;
         QJsonArray content{QJsonObject{{QStringLiteral("type"), QStringLiteral("text")},
-                                       {QStringLiteral("text"), QStringLiteral("Bild(er) zum letzten Werkzeugergebnis:")}}};
+                                       {QStringLiteral("text"), QCoreApplication::translate("vek::ai", "Bild(er) zum letzten Werkzeugergebnis:")}}};
         for (const QByteArray& png : std::as_const(pending))
             content.append(QJsonObject{{QStringLiteral("type"), QStringLiteral("image_url")},
                                        {QStringLiteral("image_url"),

@@ -8,6 +8,7 @@
 #include "rt/RtDevice.h"
 #include "rt/RtLayout.h"
 
+#include <QCoreApplication>
 #include <QCryptographicHash>
 #include <QElapsedTimer>
 #include <QHash>
@@ -1506,7 +1507,7 @@ DeviceSlot& slotFor(Backend b)
         default: s.device = rt::createRhiDevice(b, &err); break;
         }
         if (!s.device)
-            s.error = err.isEmpty() ? QStringLiteral("nicht verfügbar") : err;
+            s.error = err.isEmpty() ? QCoreApplication::translate("vek::rt", "nicht verfügbar") : err;
     }
     return s;
 }

@@ -44,6 +44,8 @@ Die Eigenschaftsleiste zeigt beim Textwerkzeug und bei ausgewähltem Text:
 
 Während Sie tippen, wirken Schriftart, Grösse und Schnitt auf die markierten Zeichen bzw. auf das, was Sie als Nächstes tippen. Ist das Textobjekt nur ausgewählt (nicht in Bearbeitung), gelten die Einstellungen für den ganzen Text.
 
+Bei **Grafiktext** bestimmt die Ausrichtung auch, welche Stelle stehen bleibt, wenn der Text länger oder kürzer wird: linksbündig die linke Kante, **zentriert die Mitte**, **rechtsbündig die rechte Kante**. Ein rechtsbündiger Grafiktext wächst beim Tippen also nach links, ein zentrierter nach beiden Seiten. Das gilt auch, wenn Sie Schrift oder Grösse ändern oder ein Datumsfeld einer Vorlage gefüllt wird. Das Umstellen der Ausrichtung allein verschiebt den Text nicht.
+
 Die **Textfarbe** wählen Sie wie bei jedem Objekt: Linksklick auf eine Palettenfarbe füllt die Buchstaben, Rechtsklick gibt ihnen eine Kontur. Mehr dazu in [Füllung und Kontur](05-fuellung-kontur.md).
 
 ### Schrift suchen
@@ -96,6 +98,8 @@ Das Andockfenster **Texteigenschaften** (**Fenster > Andockfenster > Texteigensc
 | **Abstand vor:** / **Abstand nach:** | Leerraum vor bzw. nach dem Absatz in Punkt (vor dem ersten Absatz eines Rahmens gilt kein Abstand) |
 | **Einzug links:** / **Einzug rechts:** | Abstand des Absatzes vom Rahmenrand in mm |
 | **Erste Zeile:** | zusätzlicher Einzug der ersten Zeile; negative Werte ergeben einen hängenden Einzug |
+| **Hurenkinder und Schusterjungen vermeiden** / **Mindestens:** | bricht ein Absatz in die nächste Spalte oder den nächsten verknüpften Rahmen um, bleiben am Anfang und am Ende mindestens so viele Zeilen beisammen (2 bis 5). Ein **Schusterjunge** (erste Zeile allein unten) zieht den ganzen Absatz hinüber, gegen ein **Hurenkind** (letzte Zeile allein oben) wandern weitere Zeilen mit. Ebenso gilt ein **einzelnes Wort allein auf der letzten Zeile** eines Absatzes als Hurenkind: TANGENTA nimmt dann das vorletzte Wort mit auf die letzte Zeile. Neue Mengentexte haben die Einstellung mit 2 Zeilen eingeschaltet; sie gehört auch zu den Absatzstilen. |
+| **Letzter Tabulator rechtsbündig am Rand** / **Füllzeichen:** | der letzte Tabulator im Absatz springt rechtsbündig an den Rahmenrand; Punkte, Linie oder Striche füllen die Lücke (Inhaltsverzeichnis, Preisliste: «Kaffee ....... 4.50») |
 | **Rahmen** – **Spalten:** / **Spaltenabstand:** | teilt einen Mengentextrahmen in gleich breite Spalten; der Text fliesst von Spalte zu Spalte und danach in verknüpfte Rahmen |
 
 ### Textumfluss
@@ -116,9 +120,23 @@ Stile speichern Formatierungen unter einem Namen. Ändern Sie einen Stil, änder
 - **Objektstile**: Füllung und Kontur einer Form.
 - **Farbstile**: eine benannte Farbe für Füllung oder Kontur.
 
-So arbeiten Sie mit Stilen:
+**Absatz- und Zeichenstile** legen Sie mit **Neu …** an und ändern sie mit **Bearbeiten …**. Ein Dialog zeigt alle
+Eigenschaften:
 
-1. Formatieren Sie ein Objekt oder einen Text so, wie der Stil aussehen soll, und wählen Sie es aus.
+- **Name**, **Ausgehend von** (übernimmt die Werte eines bestehenden Stils als Ausgangspunkt) und **Stil für folgenden
+  Absatz** (nach Enter am Ende eines solchen Absatzes geht es in diesem Stil weiter, z. B. nach «Überschrift 1» mit
+  «Fliesstext»).
+- **Schrift**: Schriftart, Grösse, fett, kursiv, unterstrichen, Schriftfarbe (oder **Farbe des Objekts**), Zeichenabstand.
+- **Absatz** (nur Absatzstile): Ausrichtung, Zeilenabstand, Abstand vor und nach, Einzüge, Aufzählungszeichen, Initiale,
+  **Hurenkinder und Schusterjungen vermeiden** und **Letzter Tabulator rechtsbündig am Rand** mit Füllzeichen.
+- Eine **Vorschau** und eine Zeile mit allen Werten.
+
+Ist beim Anlegen ein Text ausgewählt oder in Bearbeitung, übernimmt der Dialog dessen Format und weist den neuen Stil
+gleich zu. Ändern Sie einen Stil mit **Bearbeiten …**, folgen alle Texte mit diesem Stil.
+
+So arbeiten Sie mit Objekt- und Farbstilen:
+
+1. Formatieren Sie ein Objekt so, wie der Stil aussehen soll, und wählen Sie es aus.
 2. Wählen Sie oben die Art und klicken Sie auf **Neu …**. Geben Sie einen Namen ein. Der Stil wird angelegt und dem gewählten Objekt gleich zugewiesen.
 3. Weitere Objekte bekommen den Stil per Doppelklick in der Liste oder mit **Zuweisen**. Im Textwerkzeug wirkt das nur auf die markierten Zeichen bzw. Absätze.
 4. Um einen Stil zu ändern, formatieren Sie ein Objekt mit diesem Stil um, wählen es aus und klicken auf **Neu festlegen**. Alle Objekte mit diesem Stil folgen.
@@ -221,6 +239,27 @@ Die Blitzkorrektur verbessert Text, während Sie tippen. Sie stellen sie unter *
 | **Text bei der Eingabe ersetzen** | ersetzt Kürzel durch den Ersatztext |
 | **Ersatztext:** | Einträge der Form `alt=neu`, getrennt durch Strichpunkt oder neue Zeile, z. B. `zb=z. B.;mfg=Mit freundlichen Grüssen` |
 
+## Mitgelieferte Schriften installieren {#dlg-fonts}
+
+TANGENTA bringt unter Windows 226 freie Schriftfamilien mit (Lizenzen OFL, Apache und ähnliche). Das Setup legt sie in den Programmordner und öffnet am Ende diesen Dialog; später erreichen Sie ihn unter **Extras > Schriften installieren**. Installierte Schriften stehen in allen Programmen zur Verfügung, zum Beispiel auch in Word.
+
+| Teil | Wozu |
+|---|---|
+| Liste links | Schriften nach Gruppen (Serifenlose, Serifen, Titel- und Plakatschriften, Handschriften, Technisch, Dekorativ, Historisch); je Familie die Anzahl Schnitte, die Lizenz und der Stand |
+| **Suchen** | zeigt nur Familien, deren Name, Gruppe oder Lizenz den Suchtext enthält |
+| Vorschau rechts | alle Schnitte der gewählten Familie mit einem eigenen Probetext und in wählbarer Grösse; die Vorschau kommt direkt aus der Schriftdatei, nichts wird dafür installiert |
+| **Alle**, **Keine**, **Wie installiert** | setzt alle Haken, entfernt alle oder stellt den jetzigen Stand wieder her |
+| **Für alle Benutzer dieses Computers** | installiert nach `C:\Windows\Fonts`; Windows fragt nach Administratorrechten |
+| **Nur für mich** | installiert nur für den angemeldeten Benutzer, ohne Administratorrechte |
+
+Ein Haken heisst: installieren bzw. installiert lassen. Entfernen Sie einen Haken bei einer installierten Familie, entfernt **Übernehmen** sie wieder. Die Spalte **Status** zeigt vorher, was geschieht («wird installiert», «wird entfernt»), die Zeile unten die Summe. Familien, die schon anders auf dem Rechner sind, zeigt die Liste als «bereits im System»; TANGENTA ändert an ihnen nichts.
+
+Auch ohne Installation sehen Vorlagen und Dokumente mit mitgelieferten Schriften in TANGENTA richtig aus: TANGENTA lädt die fehlenden Schriften beim Öffnen für sich selbst. Installieren müssen Sie sie erst, wenn Sie sie auch in anderen Programmen brauchen oder in der Schriftliste immer sehen möchten.
+
+Unter macOS wählen Sie die Schriften im Installationsprogramm (**Anpassen**), unter Linux mit dem Paket `tangenta-fonts`.
+
+<!-- Bild: Dialog Schriften installieren mit Vorschau von Barlow -->
+
 ## Schriftersetzung beim Öffnen {#dlg-font-match}
 
 Öffnen oder importieren Sie eine Datei aus einem anderen Programm (z. B. CDR oder PDF), deren Schriften auf Ihrem Rechner nicht installiert sind, erscheint der Dialog **Schriftersetzung**. Er listet je fehlende Schrift:
@@ -272,6 +311,24 @@ Das Grundlinienraster ist ein Satz waagrechter Linien in gleichem Abstand über 
 3. Klicken Sie in der Eigenschaftsleiste auf **Am Grundlinienraster ausrichten**.
 
 Die Zeilen des Rahmens stehen jetzt auf den Linien des Rasters. Bei verknüpften Rahmen gilt die Einstellung für die ganze Kette. Die Schaltfläche ist nur bei Mengentext aktiv und nur, wenn das Dokument das Ausrichten am Raster erlaubt.
+
+Das Raster gehört dem **Dokument**: Alle Rahmen auf allen Seiten richten sich an denselben Linien aus, so stehen die Zeilen nebeneinanderliegender Spalten und Rahmen auf gleicher Höhe. Die Schaltfläche am Rahmen nimmt nur einen ganzen Rahmen davon aus.
+
+### Absatzstile und Grundlinienraster {#grid-per-paragraph}
+
+Wie stark ein Absatz dem Raster folgt, legt der **Absatzstil** fest (Stil-Dialog, Register **Abstände und Einzüge**, oder Andockfenster **Texteigenschaften**), Feld **Grundlinienraster:**
+
+| Einstellung | typisch für | Wirkung |
+|---|---|---|
+| **Alle Zeilen** | Fliesstext (Vorgabe) | jede Zeile steht auf einer Rasterlinie |
+| **Nur erste Zeile** | Überschriften | die erste Zeile steht auf dem Raster, weitere Zeilen im eigenen, engeren Zeilenabstand |
+| **Nicht ausrichten** | Bildlegenden, Fussnoten, Zitate in kleiner Schrift | eigener Zeilenabstand, unabhängig vom Raster |
+
+Der nächste Absatz mit **Alle Zeilen** rastet in jedem Fall wieder ein, so läuft der Fliesstext nach einer Überschrift oder Legende im Raster weiter.
+
+- **Abstand oben/unten** wird im Raster auf ganze Rasterzeilen aufgerundet. Der Stil-Dialog zeigt darunter, wie viele Rasterzeilen die eingestellten Abstände ergeben.
+- **Zeilenabstand = Raster** wählt den Zeilenabstand so, dass jede Zeile genau einen Rasterschritt hoch ist (bei grosser Schrift zwei oder mehr Schritte). Für den Fliesstext empfohlen: Dann entstehen keine Lücken.
+
 
 ### Linien mit der Maus bearbeiten
 

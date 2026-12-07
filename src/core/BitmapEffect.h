@@ -8,6 +8,8 @@
 #include <QJsonObject>
 #include <QKeySequence>
 #include <QList>
+
+#include <vector>
 #include <QString>
 
 #include <functional>
@@ -42,6 +44,8 @@ struct Slider {
     int maximum = 100;
     int value = 0;
     bool pixels = false; // Wert in Pixeln: wird mit der Auflösung skaliert
+    // Auswahl statt Regler (Wert = Index), z.B. der Stil beim Impressionismus; Texte deutsch wie label
+    std::vector<const char*> choices{};
 };
 struct ColorField {
     const char* label;

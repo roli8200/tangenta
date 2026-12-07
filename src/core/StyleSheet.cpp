@@ -80,8 +80,13 @@ QJsonObject StyleSheet::toJson() const
 {
     QJsonArray p, c, o, k;
     for (const ParagraphStyle& s : paragraphs)
-        p << QJsonObject{{QStringLiteral("name"), s.name}, {QStringLiteral("chars"), charsToJson(s.chars)},
-                         {QStringLiteral("paragraph"), paragraphToJson(s.paragraph)}};
+    {
+        QJsonObject po{{QStringLiteral("name"), s.name}, {QStringLiteral("chars"), charsToJson(s.chars)},
+                       {QStringLiteral("paragraph"), paragraphToJson(s.paragraph)}};
+        if (!s.next.isEmpty())
+            po[QStringLiteral("next")] = s.next;
+        p << po;
+    }
     for (const CharacterStyle& s : characters)
         c << QJsonObject{{QStringLiteral("name"), s.name}, {QStringLiteral("chars"), charsToJson(s.chars)}};
     for (const ObjectStyle& s : objects)
@@ -106,7 +111,8 @@ StyleSheet StyleSheet::fromJson(const QJsonObject& json)
     for (const QJsonValue& v : json.value(QStringLiteral("paragraph")).toArray()) {
         const QJsonObject o = v.toObject();
         sheet.paragraphs << ParagraphStyle{o.value(QStringLiteral("name")).toString(), charsFromJson(o.value(QStringLiteral("chars")).toObject()),
-                                           paragraphFromJson(o.value(QStringLiteral("paragraph")).toObject())};
+                                           paragraphFromJson(o.value(QStringLiteral("paragraph")).toObject()),
+                                           o.value(QStringLiteral("next")).toString()};
     }
     for (const QJsonValue& v : json.value(QStringLiteral("character")).toArray()) {
         const QJsonObject o = v.toObject();
@@ -146,6 +152,11 @@ void StyleSheet::applyParagraph(TextParagraph& p, const QString& styleName) cons
     p.dropCap = d.dropCap;
     p.lineSpacing = d.lineSpacing;
     p.spaceBefore = d.spaceBefore;
+    p.keepFirst = d.keepFirst;
+    p.keepLast = d.keepLast;
+    p.rightTab = d.rightTab;
+    p.gridAlign = d.gridAlign;
+    p.tabLeader = d.tabLeader;
     p.spaceAfter = d.spaceAfter;
     p.indentLeft = d.indentLeft;
     p.indentRight = d.indentRight;

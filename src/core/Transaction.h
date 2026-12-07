@@ -1,5 +1,8 @@
 #pragma once
 
+#include <QHash>
+#include <QList>
+
 #include "Document.h"
 
 #include <functional>
@@ -54,9 +57,14 @@ public:
 private:
     void modifyImpl(NodeId id, bool subtree, const std::function<void(Node&)>& fn);
 
+    // Kopien (serial::Ids::Drop): Verweise innerhalb dessen, was diese Transaktion einfügt, auf die Kopie umschreiben
+    void relinkCopies();
+
     Document& m_doc;
     ChangeSet m_set;
     bool m_open = true;
+    QHash<QString, QString> m_copyMap; // Id des Originals -> Id der Kopie (als Text wie in der Speicherform)
+    QList<NodeId> m_copied;            // eingefügte Kopien
 };
 
 } // namespace vek

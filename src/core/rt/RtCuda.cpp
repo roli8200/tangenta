@@ -5,6 +5,7 @@
 #include "RtDevice.h"
 #include "RtLayout.h"
 
+#include <QCoreApplication>
 #include <QFile>
 #include <QLibrary>
 
@@ -53,7 +54,7 @@ struct CudaApi {
         lib.setFileNameAndVersion(QStringLiteral("cuda"), 1);
 #endif
         if (!lib.load()) {
-            *error = QStringLiteral("kein NVIDIA-Treiber");
+            *error = QCoreApplication::translate("vek::rt", "kein NVIDIA-Treiber");
             return false;
         }
         bool ok = true;
@@ -80,7 +81,7 @@ struct CudaApi {
         get(cuCtxSynchronize, "cuCtxSynchronize");
         get(cuGetErrorString, "cuGetErrorString");
         if (!ok)
-            *error = QStringLiteral("NVIDIA-Treiber zu alt");
+            *error = QCoreApplication::translate("vek::rt", "NVIDIA-Treiber zu alt");
         return ok;
     }
 
@@ -89,7 +90,7 @@ struct CudaApi {
         const char* s = nullptr;
         if (cuGetErrorString)
             cuGetErrorString(r, &s);
-        return QStringLiteral("CUDA-Fehler %1%2").arg(r).arg(s ? QStringLiteral(" (%1)").arg(QString::fromLatin1(s)) : QString());
+        return QCoreApplication::translate("vek::rt", "CUDA-Fehler %1%2").arg(r).arg(s ? QStringLiteral(" (%1)").arg(QString::fromLatin1(s)) : QString());
     }
 };
 
@@ -117,7 +118,7 @@ public:
         CUresult r = m_api.cuInit(0);
         int count = 0;
         if (r != 0 || m_api.cuDeviceGetCount(&count) != 0 || count <= 0) {
-            *error = QStringLiteral("keine CUDA-Grafikkarte");
+            *error = QCoreApplication::translate("vek::rt", "keine CUDA-Grafikkarte");
             return false;
         }
         CUdevice dev = 0;
@@ -132,7 +133,7 @@ public:
         }
         QFile f(QStringLiteral(":/rt/raytrace.ptx"));
         if (!f.open(QIODevice::ReadOnly)) {
-            *error = QStringLiteral("PTX fehlt");
+            *error = QCoreApplication::translate("vek::rt", "PTX fehlt");
             return false;
         }
         QByteArray ptx = f.readAll();

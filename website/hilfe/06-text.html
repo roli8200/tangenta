@@ -117,6 +117,7 @@
 </tbody>
 </table>
 <p>Während Sie tippen, wirken Schriftart, Grösse und Schnitt auf die markierten Zeichen bzw. auf das, was Sie als Nächstes tippen. Ist das Textobjekt nur ausgewählt (nicht in Bearbeitung), gelten die Einstellungen für den ganzen Text.</p>
+<p>Bei <strong>Grafiktext</strong> bestimmt die Ausrichtung auch, welche Stelle stehen bleibt, wenn der Text länger oder kürzer wird: linksbündig die linke Kante, <strong>zentriert die Mitte</strong>, <strong>rechtsbündig die rechte Kante</strong>. Ein rechtsbündiger Grafiktext wächst beim Tippen also nach links, ein zentrierter nach beiden Seiten. Das gilt auch, wenn Sie Schrift oder Grösse ändern oder ein Datumsfeld einer Vorlage gefüllt wird. Das Umstellen der Ausrichtung allein verschiebt den Text nicht.</p>
 <p>Die <strong>Textfarbe</strong> wählen Sie wie bei jedem Objekt: Linksklick auf eine Palettenfarbe füllt die Buchstaben, Rechtsklick gibt ihnen eine Kontur. Mehr dazu in <a href="05-fuellung-kontur.html">Füllung und Kontur</a>.</p>
 <h3 id="schrift-suchen">Schrift suchen</h3>
 <p>Tippen Sie im Feld <strong>Schriftart</strong> einen Teil des Namens, z. B. <code>pop</code>. Die Liste zeigt alle Schriften, die diesen Text irgendwo im Namen enthalten; Gross- und Kleinschreibung spielen keine Rolle. Passen mehrere Schriften, bleibt die Trefferliste offen und Sie wählen eine aus. Tippen Sie einen vollständigen Namen und drücken <code>Enter</code>, wird diese Schrift gewählt. Zuletzt benutzte Schriften stehen zuoberst in der Liste.</p>
@@ -178,6 +179,14 @@
 <td>zusätzlicher Einzug der ersten Zeile; negative Werte ergeben einen hängenden Einzug</td>
 </tr>
 <tr>
+<td><strong>Hurenkinder und Schusterjungen vermeiden</strong> / <strong>Mindestens:</strong></td>
+<td>bricht ein Absatz in die nächste Spalte oder den nächsten verknüpften Rahmen um, bleiben am Anfang und am Ende mindestens so viele Zeilen beisammen (2 bis 5). Ein <strong>Schusterjunge</strong> (erste Zeile allein unten) zieht den ganzen Absatz hinüber, gegen ein <strong>Hurenkind</strong> (letzte Zeile allein oben) wandern weitere Zeilen mit. Ebenso gilt ein <strong>einzelnes Wort allein auf der letzten Zeile</strong> eines Absatzes als Hurenkind: TANGENTA nimmt dann das vorletzte Wort mit auf die letzte Zeile. Neue Mengentexte haben die Einstellung mit 2 Zeilen eingeschaltet; sie gehört auch zu den Absatzstilen.</td>
+</tr>
+<tr>
+<td><strong>Letzter Tabulator rechtsbündig am Rand</strong> / <strong>Füllzeichen:</strong></td>
+<td>der letzte Tabulator im Absatz springt rechtsbündig an den Rahmenrand; Punkte, Linie oder Striche füllen die Lücke (Inhaltsverzeichnis, Preisliste: «Kaffee ....... 4.50»)</td>
+</tr>
+<tr>
 <td><strong>Rahmen</strong> – <strong>Spalten:</strong> / <strong>Spaltenabstand:</strong></td>
 <td>teilt einen Mengentextrahmen in gleich breite Spalten; der Text fliesst von Spalte zu Spalte und danach in verknüpfte Rahmen</td>
 </tr>
@@ -198,9 +207,22 @@
 <li><strong>Objektstile</strong>: Füllung und Kontur einer Form.</li>
 <li><strong>Farbstile</strong>: eine benannte Farbe für Füllung oder Kontur.</li>
 </ul>
-<p>So arbeiten Sie mit Stilen:</p>
+<p><strong>Absatz- und Zeichenstile</strong> legen Sie mit <strong>Neu …</strong> an und ändern sie mit <strong>Bearbeiten …</strong>. Ein Dialog zeigt alle
+Eigenschaften:</p>
+<ul>
+<li><strong>Name</strong>, <strong>Ausgehend von</strong> (übernimmt die Werte eines bestehenden Stils als Ausgangspunkt) und <strong>Stil für folgenden
+  Absatz</strong> (nach Enter am Ende eines solchen Absatzes geht es in diesem Stil weiter, z. B. nach «Überschrift 1» mit
+  «Fliesstext»).</li>
+<li><strong>Schrift</strong>: Schriftart, Grösse, fett, kursiv, unterstrichen, Schriftfarbe (oder <strong>Farbe des Objekts</strong>), Zeichenabstand.</li>
+<li><strong>Absatz</strong> (nur Absatzstile): Ausrichtung, Zeilenabstand, Abstand vor und nach, Einzüge, Aufzählungszeichen, Initiale,
+  <strong>Hurenkinder und Schusterjungen vermeiden</strong> und <strong>Letzter Tabulator rechtsbündig am Rand</strong> mit Füllzeichen.</li>
+<li>Eine <strong>Vorschau</strong> und eine Zeile mit allen Werten.</li>
+</ul>
+<p>Ist beim Anlegen ein Text ausgewählt oder in Bearbeitung, übernimmt der Dialog dessen Format und weist den neuen Stil
+gleich zu. Ändern Sie einen Stil mit <strong>Bearbeiten …</strong>, folgen alle Texte mit diesem Stil.</p>
+<p>So arbeiten Sie mit Objekt- und Farbstilen:</p>
 <ol>
-<li>Formatieren Sie ein Objekt oder einen Text so, wie der Stil aussehen soll, und wählen Sie es aus.</li>
+<li>Formatieren Sie ein Objekt so, wie der Stil aussehen soll, und wählen Sie es aus.</li>
 <li>Wählen Sie oben die Art und klicken Sie auf <strong>Neu …</strong>. Geben Sie einen Namen ein. Der Stil wird angelegt und dem gewählten Objekt gleich zugewiesen.</li>
 <li>Weitere Objekte bekommen den Stil per Doppelklick in der Liste oder mit <strong>Zuweisen</strong>. Im Textwerkzeug wirkt das nur auf die markierten Zeichen bzw. Absätze.</li>
 <li>Um einen Stil zu ändern, formatieren Sie ein Objekt mit diesem Stil um, wählen es aus und klicken auf <strong>Neu festlegen</strong>. Alle Objekte mit diesem Stil folgen.</li>
@@ -359,6 +381,45 @@
 </tr>
 </tbody>
 </table>
+<h2 id="dlg-fonts">Mitgelieferte Schriften installieren</h2>
+<p>TANGENTA bringt unter Windows 226 freie Schriftfamilien mit (Lizenzen OFL, Apache und ähnliche). Das Setup legt sie in den Programmordner und öffnet am Ende diesen Dialog; später erreichen Sie ihn unter <strong>Extras &gt; Schriften installieren</strong>. Installierte Schriften stehen in allen Programmen zur Verfügung, zum Beispiel auch in Word.</p>
+<table>
+<thead>
+<tr>
+<th>Teil</th>
+<th>Wozu</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Liste links</td>
+<td>Schriften nach Gruppen (Serifenlose, Serifen, Titel- und Plakatschriften, Handschriften, Technisch, Dekorativ, Historisch); je Familie die Anzahl Schnitte, die Lizenz und der Stand</td>
+</tr>
+<tr>
+<td><strong>Suchen</strong></td>
+<td>zeigt nur Familien, deren Name, Gruppe oder Lizenz den Suchtext enthält</td>
+</tr>
+<tr>
+<td>Vorschau rechts</td>
+<td>alle Schnitte der gewählten Familie mit einem eigenen Probetext und in wählbarer Grösse; die Vorschau kommt direkt aus der Schriftdatei, nichts wird dafür installiert</td>
+</tr>
+<tr>
+<td><strong>Alle</strong>, <strong>Keine</strong>, <strong>Wie installiert</strong></td>
+<td>setzt alle Haken, entfernt alle oder stellt den jetzigen Stand wieder her</td>
+</tr>
+<tr>
+<td><strong>Für alle Benutzer dieses Computers</strong></td>
+<td>installiert nach <code>C:\Windows\Fonts</code>; Windows fragt nach Administratorrechten</td>
+</tr>
+<tr>
+<td><strong>Nur für mich</strong></td>
+<td>installiert nur für den angemeldeten Benutzer, ohne Administratorrechte</td>
+</tr>
+</tbody>
+</table>
+<p>Ein Haken heisst: installieren bzw. installiert lassen. Entfernen Sie einen Haken bei einer installierten Familie, entfernt <strong>Übernehmen</strong> sie wieder. Die Spalte <strong>Status</strong> zeigt vorher, was geschieht («wird installiert», «wird entfernt»), die Zeile unten die Summe. Familien, die schon anders auf dem Rechner sind, zeigt die Liste als «bereits im System»; TANGENTA ändert an ihnen nichts.</p>
+<p>Auch ohne Installation sehen Vorlagen und Dokumente mit mitgelieferten Schriften in TANGENTA richtig aus: TANGENTA lädt die fehlenden Schriften beim Öffnen für sich selbst. Installieren müssen Sie sie erst, wenn Sie sie auch in anderen Programmen brauchen oder in der Schriftliste immer sehen möchten.</p>
+<p>Unter macOS wählen Sie die Schriften im Installationsprogramm (<strong>Anpassen</strong>), unter Linux mit dem Paket <code>tangenta-fonts</code>.</p>
 <h2 id="dlg-font-match">Schriftersetzung beim Öffnen</h2>
 <p>Öffnen oder importieren Sie eine Datei aus einem anderen Programm (z. B. CDR oder PDF), deren Schriften auf Ihrem Rechner nicht installiert sind, erscheint der Dialog <strong>Schriftersetzung</strong>. Er listet je fehlende Schrift:</p>
 <table>
@@ -452,6 +513,40 @@
 <li>Klicken Sie in der Eigenschaftsleiste auf <strong>Am Grundlinienraster ausrichten</strong>.</li>
 </ol>
 <p>Die Zeilen des Rahmens stehen jetzt auf den Linien des Rasters. Bei verknüpften Rahmen gilt die Einstellung für die ganze Kette. Die Schaltfläche ist nur bei Mengentext aktiv und nur, wenn das Dokument das Ausrichten am Raster erlaubt.</p>
+<p>Das Raster gehört dem <strong>Dokument</strong>: Alle Rahmen auf allen Seiten richten sich an denselben Linien aus, so stehen die Zeilen nebeneinanderliegender Spalten und Rahmen auf gleicher Höhe. Die Schaltfläche am Rahmen nimmt nur einen ganzen Rahmen davon aus.</p>
+<h3 id="grid-per-paragraph">Absatzstile und Grundlinienraster</h3>
+<p>Wie stark ein Absatz dem Raster folgt, legt der <strong>Absatzstil</strong> fest (Stil-Dialog, Register <strong>Abstände und Einzüge</strong>, oder Andockfenster <strong>Texteigenschaften</strong>), Feld <strong>Grundlinienraster:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Einstellung</th>
+<th>typisch für</th>
+<th>Wirkung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Alle Zeilen</strong></td>
+<td>Fliesstext (Vorgabe)</td>
+<td>jede Zeile steht auf einer Rasterlinie</td>
+</tr>
+<tr>
+<td><strong>Nur erste Zeile</strong></td>
+<td>Überschriften</td>
+<td>die erste Zeile steht auf dem Raster, weitere Zeilen im eigenen, engeren Zeilenabstand</td>
+</tr>
+<tr>
+<td><strong>Nicht ausrichten</strong></td>
+<td>Bildlegenden, Fussnoten, Zitate in kleiner Schrift</td>
+<td>eigener Zeilenabstand, unabhängig vom Raster</td>
+</tr>
+</tbody>
+</table>
+<p>Der nächste Absatz mit <strong>Alle Zeilen</strong> rastet in jedem Fall wieder ein, so läuft der Fliesstext nach einer Überschrift oder Legende im Raster weiter.</p>
+<ul>
+<li><strong>Abstand oben/unten</strong> wird im Raster auf ganze Rasterzeilen aufgerundet. Der Stil-Dialog zeigt darunter, wie viele Rasterzeilen die eingestellten Abstände ergeben.</li>
+<li><strong>Zeilenabstand = Raster</strong> wählt den Zeilenabstand so, dass jede Zeile genau einen Rasterschritt hoch ist (bei grosser Schrift zwei oder mehr Schritte). Für den Fliesstext empfohlen: Dann entstehen keine Lücken.</li>
+</ul>
 <h3 id="linien-mit-der-maus-bearbeiten">Linien mit der Maus bearbeiten</h3>
 <p>Bei eingeblendetem Raster stehen neben der Seite Griffe an den Linien. Ziehen Sie sie mit dem Auswahlwerkzeug:</p>
 <table>

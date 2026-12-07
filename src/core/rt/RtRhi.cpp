@@ -4,6 +4,7 @@
 #include "RtDevice.h"
 #include "RtLayout.h"
 
+#include <QCoreApplication>
 #include <QFile>
 #include <QGuiApplication>
 #include <QOffscreenSurface>
@@ -54,7 +55,7 @@ QVulkanInstance* vulkanInstance(QString* error)
         }
     }
     if (!inst && error)
-        *error = QStringLiteral("Vulkan lässt sich nicht starten");
+        *error = QCoreApplication::translate("vek::rt", "Vulkan lässt sich nicht starten");
     return inst;
 }
 #endif
@@ -79,7 +80,7 @@ public:
     bool init(QString* error)
     {
         if (!qobject_cast<QGuiApplication*>(QCoreApplication::instance())) {
-            *error = QStringLiteral("ohne grafische Oberfläche");
+            *error = QCoreApplication::translate("vek::rt", "ohne grafische Oberfläche");
             return false;
         }
         QRhi::Flags flags;
@@ -117,7 +118,7 @@ public:
 #if QT_CONFIG(opengl)
         case d3::Backend::OpenGL: {
             if (QThread::currentThread() != QCoreApplication::instance()->thread()) {
-                *error = QStringLiteral("rechnet nicht im Hintergrund");
+                *error = QCoreApplication::translate("vek::rt", "rechnet nicht im Hintergrund");
                 return false;
             }
             QSurfaceFormat fmt = QSurfaceFormat::defaultFormat();
@@ -132,20 +133,20 @@ public:
         }
 #endif
         default:
-            *error = QStringLiteral("auf dieser Plattform nicht vorhanden");
+            *error = QCoreApplication::translate("vek::rt", "auf dieser Plattform nicht vorhanden");
             return false;
         }
         if (!m_rhi) {
-            *error = QStringLiteral("Grafikkarte lässt sich nicht öffnen");
+            *error = QCoreApplication::translate("vek::rt", "Grafikkarte lässt sich nicht öffnen");
             return false;
         }
         if (!m_rhi->isFeatureSupported(QRhi::Compute)) {
-            *error = QStringLiteral("keine Compute-Shader");
+            *error = QCoreApplication::translate("vek::rt", "keine Compute-Shader");
             return false;
         }
         m_shader = loadShader();
         if (!m_shader.isValid()) {
-            *error = QStringLiteral("Shader fehlt");
+            *error = QCoreApplication::translate("vek::rt", "Shader fehlt");
             return false;
         }
         m_ubuf = m_rhi->newBuffer(QRhiBuffer::Dynamic, QRhiBuffer::UniformBuffer, 32);
@@ -174,7 +175,7 @@ public:
         }
         rebuild |= ensure(m_acc, 512 * 512 * 16 * RT_ACC_STRIDE);
         if (!m_fbuf || !m_u || !m_g || !m_t || !m_bd || !m_acc) {
-            *error = QStringLiteral("Grafikspeicher reicht nicht");
+            *error = QCoreApplication::translate("vek::rt", "Grafikspeicher reicht nicht");
             return false;
         }
         QRhiResourceUpdateBatch* u = m_rhi->nextResourceUpdateBatch();
@@ -209,7 +210,7 @@ public:
             if (!m_pipeline->create()) {
                 delete m_pipeline;
                 m_pipeline = nullptr;
-                *error = QStringLiteral("Shader lässt sich nicht übersetzen");
+                *error = QCoreApplication::translate("vek::rt", "Shader lässt sich nicht übersetzen");
                 return false;
             }
         }
@@ -220,7 +221,7 @@ public:
     {
         QRhiCommandBuffer* cb = nullptr;
         if (m_rhi->beginOffscreenFrame(&cb) != QRhi::FrameOpSuccess) {
-            *error = QStringLiteral("Grafikkarte antwortet nicht");
+            *error = QCoreApplication::translate("vek::rt", "Grafikkarte antwortet nicht");
             return false;
         }
         QRhiResourceUpdateBatch* u = m_pending ? m_pending : m_rhi->nextResourceUpdateBatch();
@@ -236,11 +237,11 @@ public:
         rb->readBackBuffer(m_acc, 0, bytes, &result);
         cb->endComputePass(rb);
         if (m_rhi->endOffscreenFrame() != QRhi::FrameOpSuccess) {
-            *error = QStringLiteral("Grafikkarte abgebrochen");
+            *error = QCoreApplication::translate("vek::rt", "Grafikkarte abgebrochen");
             return false;
         }
         if (quint32(result.data.size()) < bytes) {
-            *error = QStringLiteral("Rücklesen fehlgeschlagen");
+            *error = QCoreApplication::translate("vek::rt", "Rücklesen fehlgeschlagen");
             return false;
         }
         std::memcpy(acc, result.data.constData(), bytes);

@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Scripts JavaScript – Guide de l’utilisateur – TANGENTA</title>
+  <meta name="description" content="Guide de l’utilisateur: Scripts JavaScript">
+  <link rel="canonical" href="https://tangenta.ch/fr/help/14-skripte.html">
+  <link rel="icon" href="../../img/favicon.png">
+  <link rel="stylesheet" href="../../styles.css?v=3e65514c00">
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="../../fr/index.html"><img src="../../img/tangenta.svg" alt="" width="32" height="32"><span>TANGENTA</span></a>
+  <nav class="links"><a href="../../fr/features.html">Fonctions</a><a href="../../fr/tutorials.html">Tutoriels</a><a href="../../fr/ai.html">Assistant IA</a><a href="../../fr/help/00-index.html" aria-current="page">Aide</a><a href="../../fr/download.html">Téléchargement</a><a href="https://github.com/roli8200/tangenta">GitHub</a></nav>
+  <details class="lang"><summary aria-label="Langue">FR</summary><div class="lang-menu"><a href="../../help.html" hreflang="de" lang="de"><b>DE</b> Deutsch</a><a href="../../en/help.html" hreflang="en" lang="en"><b>EN</b> English</a><a href="../../fr/help.html" hreflang="fr" lang="fr" aria-current="true"><b>FR</b> Français</a><a href="../../it/help.html" hreflang="it" lang="it"><b>IT</b> Italiano</a></div></details>
+  <a class="btn btn-primary btn-small" href="../../fr/download.html">Télécharger</a>
+  <details class="menu"><summary aria-label="Menu"><span></span><span></span><span></span></summary><div class="menu-panel"><a href="../../fr/features.html">Fonctions</a><a href="../../fr/tutorials.html">Tutoriels</a><a href="../../fr/ai.html">Assistant IA</a><a href="../../fr/help/00-index.html" aria-current="page">Aide</a><a href="../../fr/download.html">Téléchargement</a><a href="https://github.com/roli8200/tangenta">GitHub</a></div></details>
+</header>
+
+<main class="help">
+  <aside class="help-toc"><h2>Sommaire</h2><ol><li><a href="00-index.html">Aide de TANGENTA</a></li><li><a href="01-erste-schritte.html">Premiers pas</a></li><li><a href="02-oberflaeche.html">L&#x27;interface</a></li><li><a href="03-werkzeuge.html">Outils</a></li><li><a href="04-objekte.html">Modifier des objets</a></li><li><a href="05-fuellung-kontur.html">Remplissage et contour</a></li><li><a href="06-text.html">Texte</a></li><li><a href="07-effekte.html">Effets</a></li><li><a href="08-bitmaps.html">Bitmaps</a></li><li><a href="09-ki.html">Assistant IA et accès IA</a></li><li><a href="10-bildersuche.html">Recherche d&#x27;images</a></li><li><a href="11-seiten-ebenen.html">Pages, calques et repères</a></li><li><a href="12-dateien.html">Fichiers, importation, exportation et impression</a></li><li><a href="13-anpassen.html">Personnaliser</a></li><li class="current"><a href="14-skripte.html" aria-current="page">Scripts JavaScript</a></li><li><a href="15-tastenkuerzel.html">Raccourcis clavier</a></li><li><a href="16-fragen.html">Questions fréquentes</a></li></ol></aside>
+  <article class="help-body">
+<h1 id="scripts-javascript">Scripts JavaScript</h1>
+<p>Avec des scripts en JavaScript, vous automatisez les tâches répétitives : créer des formes en grille, modifier de nombreux objets à la fois, calculer des valeurs. Ce chapitre présente le menu fixe Scripts, le dossier des scripts et l'interface de script.</p>
+<h2 id="docker-script">Menu fixe Scripts</h2>
+<p>Ouvrez le menu fixe avec <strong>Outils &gt; Scripts &gt; Éditeur de scripts</strong> ou via <strong>Fenêtre &gt; Menus fixes &gt; Scripts</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Zone</th>
+<th>Fonction</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Liste déroulante en haut</td>
+<td><strong>(Nouveau script)</strong> ou un script du dossier des scripts ; la sélection le charge dans l'éditeur</td>
+</tr>
+<tr>
+<td>Bouton <strong>Exécuter</strong></td>
+<td>exécute le script de l'éditeur ; <code>Ctrl+Enter</code> dans l'éditeur fait de même</td>
+</tr>
+<tr>
+<td>Bouton <strong>Enregistrer dans le dossier des scripts</strong></td>
+<td>demande un nom et l'enregistre comme fichier <code>.js</code></td>
+</tr>
+<tr>
+<td>Bouton <strong>Ouvrir le dossier des scripts</strong></td>
+<td>ouvre le dossier dans le gestionnaire de fichiers</td>
+</tr>
+<tr>
+<td>Éditeur</td>
+<td>le code source ; à la première ouverture, il contient un script d'exemple</td>
+</tr>
+<tr>
+<td>Sortie</td>
+<td>ce que le script affiche avec <code>console.log</code> ; les messages d'erreur apparaissent en rouge</td>
+</tr>
+</tbody>
+</table>
+<h3 id="ecrire-et-executer-un-script">Écrire et exécuter un script</h3>
+<ol>
+<li>Choisissez <strong>(Nouveau script)</strong> ou un script enregistré.</li>
+<li>Écrivez ou modifiez le code dans l'éditeur.</li>
+<li>Appuyez sur <code>Ctrl+Enter</code> ou cliquez sur <strong>Exécuter</strong>.</li>
+<li>Si le résultat ne vous convient pas, <code>Ctrl+Z</code> annule toute l'exécution.</li>
+</ol>
+<p>Bon à savoir :</p>
+<ul>
+<li>Une exécution constitue <strong>une</strong> étape d'annulation.</li>
+<li>Si une erreur se produit, le document reste inchangé ; le message d'erreur apparaît dans la sortie.</li>
+<li>Si un script dure plus longtemps que la limite de temps (30 secondes par défaut), il est interrompu.</li>
+<li>Les scripts n'ont accès ni aux fichiers, ni au réseau, ni aux autres programmes.</li>
+</ul>
+<h2 id="dossier-des-scripts-et-menu-scripts">Dossier des scripts et menu Scripts</h2>
+<p>Les scripts enregistrés sont stockés sous forme de fichiers <code>.js</code> dans le dossier des scripts. Le menu <strong>Outils &gt; Scripts</strong> contient :</p>
+<ul>
+<li><strong>Éditeur de scripts</strong> : ouvre le menu fixe.</li>
+<li><strong>Exécuter un script …</strong> : permet de choisir n'importe quel fichier <code>.js</code> et l'exécute.</li>
+<li>tous les scripts du dossier des scripts, prêts à être exécutés directement</li>
+<li><strong>Ouvrir le dossier des scripts</strong></li>
+</ul>
+<p>Si un script lancé depuis le menu échoue, le menu fixe s'ouvre avec le message d'erreur.</p>
+<p>Sous <strong>Outils &gt; Options &gt; Espace de travail &gt; Scripts</strong>, vous définissez :</p>
+<table>
+<thead>
+<tr>
+<th>Paramètre</th>
+<th>Signification</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Dossier des scripts :</strong></td>
+<td>dossier des scripts ; vide = dossier <code>Skripte</code> dans le dossier de données du programme (sous Windows <code>%APPDATA%\Tangenta\Tangenta\Skripte</code>)</td>
+</tr>
+<tr>
+<td><strong>Interrompre le script après :</strong></td>
+<td>limite de temps en secondes (1–3600)</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>Astuce :</strong> Enregistrez les scripts que vous utilisez souvent dans le dossier des scripts. Ils apparaissent alors directement dans le menu <strong>Outils &gt; Scripts</strong>.</p>
+</blockquote>
+<h2 id="principes-de-linterface">Principes de l'interface</h2>
+<p>Les scripts sont écrits en JavaScript (ECMAScript 7) et agissent sur le document par l'intermédiaire de l'objet <code>tg</code>.</p>
+<ul>
+<li>Dimensions en <strong>millimètres</strong>, coordonnées de la page : (0,0) se trouve en haut à gauche, y augmente vers le bas.</li>
+<li>Couleurs sous la forme <code>"#rrggbb"</code>, <code>"#rrggbbaa"</code> ou de noms comme <code>"orange"</code> ou <code>"royalblue"</code> ; <code>null</code> signifie aucune couleur.</li>
+<li>Les nouveaux objets reçoivent le remplissage et le contour par défaut. Après l'exécution, le dernier objet créé est sélectionné (ou ce que <code>tg.select</code> a défini).</li>
+</ul>
+<h2 id="lobjet-tg">L'objet tg</h2>
+<table>
+<thead>
+<tr>
+<th>Propriété / fonction</th>
+<th>Signification</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>tg.pageCount</code></td>
+<td>nombre de pages</td>
+</tr>
+<tr>
+<td><code>tg.currentPage</code></td>
+<td>page active (à partir de 1), modifiable</td>
+</tr>
+<tr>
+<td><code>tg.pageWidth</code>, <code>tg.pageHeight</code></td>
+<td>taille de la page active en mm</td>
+</tr>
+<tr>
+<td><code>tg.version</code></td>
+<td>version de l'interface de script</td>
+</tr>
+<tr>
+<td><code>tg.rectangle(x, y, w, h, radius?)</code></td>
+<td>rectangle, éventuellement avec des coins arrondis</td>
+</tr>
+<tr>
+<td><code>tg.ellipse(x, y, w, h)</code></td>
+<td>ellipse</td>
+</tr>
+<tr>
+<td><code>tg.polygon(x, y, w, h, corners?, star?)</code></td>
+<td>polygone ou étoile (5 sommets par défaut)</td>
+</tr>
+<tr>
+<td><code>tg.line(x1, y1, x2, y2)</code></td>
+<td>ligne</td>
+</tr>
+<tr>
+<td><code>tg.polyline([[x, y], …], closed?)</code></td>
+<td>ligne brisée</td>
+</tr>
+<tr>
+<td><code>tg.text(x, y, text, pt?, font?)</code></td>
+<td>texte artistique (24 pt par défaut)</td>
+</tr>
+<tr>
+<td><code>tg.selection()</code></td>
+<td>objets sélectionnés</td>
+</tr>
+<tr>
+<td><code>tg.select(obj)</code> ou <code>tg.select([obj, …])</code></td>
+<td>définir la sélection</td>
+</tr>
+<tr>
+<td><code>tg.objects()</code></td>
+<td>tous les objets de la page active</td>
+</tr>
+<tr>
+<td><code>tg.find(id)</code></td>
+<td>objet d'après son numéro</td>
+</tr>
+<tr>
+<td><code>console.log(…)</code>, <code>tg.print(…)</code></td>
+<td>sortie dans le menu fixe</td>
+</tr>
+</tbody>
+</table>
+<h2 id="objets">Objets</h2>
+<p>Les fonctions de <code>tg</code> renvoient des objets dotés de ces propriétés et fonctions :</p>
+<table>
+<thead>
+<tr>
+<th>Propriété / fonction</th>
+<th>Signification</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code>, <code>type</code></td>
+<td>numéro et type (<code>rectangle</code>, <code>ellipse</code>, <code>polygon</code>, <code>curve</code>, <code>text</code>, <code>table</code>, <code>image</code> …)</td>
+</tr>
+<tr>
+<td><code>x</code>, <code>y</code>, <code>width</code>, <code>height</code></td>
+<td>rectangle englobant ; les modifier déplace ou met à l'échelle l'objet</td>
+</tr>
+<tr>
+<td><code>fill</code>, <code>stroke</code>, <code>strokeWidth</code></td>
+<td>couleur de remplissage, couleur de contour, épaisseur du contour en mm</td>
+</tr>
+<tr>
+<td><code>text</code></td>
+<td>contenu d'un objet texte</td>
+</tr>
+<tr>
+<td><code>name</code></td>
+<td>nom dans le Gestionnaire d'objets</td>
+</tr>
+<tr>
+<td><code>move(dx, dy)</code>, <code>moveTo(x, y)</code></td>
+<td>déplacer, de manière relative ou vers une position</td>
+</tr>
+<tr>
+<td><code>rotate(degrees, cx?, cy?)</code></td>
+<td>faire pivoter dans le sens antihoraire ; sans centre, autour du milieu</td>
+</tr>
+<tr>
+<td><code>scale(sx, sy?)</code></td>
+<td>mettre à l'échelle autour du centre</td>
+</tr>
+<tr>
+<td><code>duplicate(dx?, dy?)</code></td>
+<td>copier ; renvoie le nouvel objet</td>
+</tr>
+<tr>
+<td><code>remove()</code></td>
+<td>supprimer</td>
+</tr>
+<tr>
+<td><code>properties()</code>, <code>get(name)</code>, <code>set(name, value)</code></td>
+<td>lire et définir les valeurs de la barre de propriétés, par exemple <code>points</code> pour un polygone, <code>rows</code>/<code>columns</code> pour un tableau</td>
+</tr>
+</tbody>
+</table>
+<h2 id="exemples">Exemples</h2>
+<p>Grille de cercles, couleur par colonne :</p>
+<pre><code class="language-js">const colors = [&quot;crimson&quot;, &quot;orange&quot;, &quot;gold&quot;, &quot;seagreen&quot;, &quot;royalblue&quot;];
+for (let r = 0; r &lt; 4; r++)
+    for (let c = 0; c &lt; colors.length; c++) {
+        const k = tg.ellipse(20 + c * 30, 20 + r * 30, 24, 24);
+        k.fill = colors[c];
+        k.stroke = null;
+    }
+</code></pre>
+<p>Déplacer tous les objets sélectionnés de 5 mm vers la droite et leur donner un contour rouge :</p>
+<pre><code class="language-js">for (const o of tg.selection()) {
+    o.move(5, 0);
+    o.stroke = &quot;red&quot;;
+}
+</code></pre>
+<p>Afficher les informations de la page :</p>
+<pre><code class="language-js">console.log(tg.currentPage, &quot;/&quot;, tg.pageCount, &quot;–&quot;, tg.pageWidth, &quot;x&quot;, tg.pageHeight, &quot;mm&quot;);
+</code></pre>
+<blockquote>
+<p><strong>Astuce :</strong> L'<a href="09-ki.html#docker-ai">Assistant IA</a> dessine lui-même des formes simples à l'aide de scripts comme ceux-ci.</p>
+</blockquote>
+  </article>
+</main>
+<footer class="footer">
+  <div class="footer-cols">
+    <div>
+      <a class="brand" href="../../fr/index.html"><img src="../../img/tangenta.svg" alt="" width="28" height="28"><span>TANGENTA</span></a>
+      <p>Dessin vectoriel libre pour Windows, macOS et Linux.</p>
+    </div>
+    <div><h4>Programme</h4><a href="../../fr/features.html">Fonctions</a><a href="../../fr/tutorials.html">Tutoriels</a><a href="../../fr/ai.html">Assistant IA</a><a href="../../fr/help/00-index.html">Aide</a><a href="../../fr/download.html">Téléchargement</a></div>
+    <div><h4>Projet</h4><a href="https://github.com/roli8200/tangenta">GitHub</a><a href="https://www.youtube.com/channel/UCaCO4A6aae508OXRuN7OF1g">YouTube</a><a href="https://github.com/roli8200/tangenta/blob/main/BUILD.md">Compiler soi-même</a><a href="https://github.com/roli8200/tangenta/issues">Signaler un bug</a></div>
+    <div><h4>Éditeur</h4><a href="https://intersoft-networks.ch">Intersoft Networks</a><a href="https://github.com/roli8200/tangenta/blob/main/LICENSE">Licence GPLv3</a></div>
+  </div>
+  <p class="fine">© 2026 Intersoft Networks · TANGENTA est un logiciel libre sous licence GPLv3. Photos de la recherche d’images : Wikimedia Commons, licences indiquées sur chaque vignette.</p>
+</footer>
+
+</body>
+</html>

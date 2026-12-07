@@ -111,7 +111,8 @@ constexpr float kKeepContrast = 3600.0f;
 // Flecken (4-zusammenhängend) unter minArea dem farblich ähnlichsten Nachbarn zuschlagen.
 // So bleiben dunkle Kantenpixel bei der Schrift statt im hellen Hintergrund zu verschwinden.
 // Kontrastreiche Flecken (Schrift, feine Linien) bleiben schon ab minContrastArea erhalten.
-bool removeSpecklesOnce(std::vector<int>& labels, int w, int h, int minArea, int minContrastArea, const std::vector<Rgb>& centers)
+bool removeSpecklesOnce(std::vector<int>& labels, int w, int h, int minArea, const std::vector<int>& minContrastArea,
+                        const std::vector<Rgb>& centers)
 {
     bool changed = false;
     std::vector<int> component(labels.size(), -1);
@@ -159,7 +160,7 @@ bool removeSpecklesOnce(std::vector<int>& labels, int w, int h, int minArea, int
                 }
             }
             // Deutlich andere Farbe als die Umgebung: eigene Form (kleine Schrift), kein Rauschen
-            if (label >= 0 && target >= 0 && int(members.size()) >= minContrastArea
+            if (label >= 0 && target >= 0 && int(members.size()) >= minContrastArea[std::size_t(label)]
                 && distance2(centers[std::size_t(label)], centers[std::size_t(target)]) > kKeepContrast)
                 continue;
             for (int i : members)
@@ -176,7 +177,52 @@ void removeSpeckles(std::vector<int>& labels, int w, int h, int minArea, int min
 {
     if (minArea <= 1)
         return;
-    for (int pass = 0; pass < 6 && removeSpecklesOnce(labels, w, h, minArea, minContrastArea, centers); ++pass) {
+    // Strichstärke je Farbe aus ihren grossen Flächen (2 x Fläche / Randpixel): ein Punkt, der etwa so dick ist wie
+    // die Striche (i-Punkt, Punkt im «!»), bleibt auch unter minContrastArea; kleinere Krümel nicht (Video 65)
+    std::vector<int> keep(centers.size(), minContrastArea);
+    {
+        std::vector<double> area(centers.size()), edge(centers.size());
+        std::vector<int> component(labels.size(), -1);
+        std::vector<int> stack;
+        int next = 0;
+        for (int start = 0; start < w * h; ++start) {
+            const int label = labels[std::size_t(start)];
+            if (label < 0 || component[std::size_t(start)] >= 0)
+                continue;
+            long long pixels = 0, border = 0;
+            stack.assign(1, start);
+            component[std::size_t(start)] = next;
+            while (!stack.empty()) {
+                const int i = stack.back();
+                stack.pop_back();
+                ++pixels;
+                const int x = i % w, y = i / w;
+                bool onEdge = false;
+                for (const int j : {x > 0 ? i - 1 : -1, x + 1 < w ? i + 1 : -1, y > 0 ? i - w : -1, y + 1 < h ? i + w : -1}) {
+                    if (j < 0 || labels[std::size_t(j)] != label) {
+                        onEdge = true;
+                        continue;
+                    }
+                    if (component[std::size_t(j)] < 0) {
+                        component[std::size_t(j)] = next;
+                        stack.push_back(j);
+                    }
+                }
+                border += onEdge;
+            }
+            ++next;
+            if (pixels >= minArea) {
+                area[std::size_t(label)] += double(pixels);
+                edge[std::size_t(label)] += double(border);
+            }
+        }
+        for (std::size_t l = 0; l < centers.size(); ++l)
+            if (edge[l] > 0) {
+                const double width = 2.0 * area[l] / edge[l];
+                keep[l] = std::clamp(int(std::ceil(0.6 * width * width)), std::min(4, minContrastArea), minContrastArea);
+            }
+    }
+    for (int pass = 0; pass < 6 && removeSpecklesOnce(labels, w, h, minArea, keep, centers); ++pass) {
     }
 }
 
@@ -542,6 +588,11 @@ void detectGradients(std::vector<int>& labels, int w, int h, const std::vector<Q
         parent[std::size_t(i)] = i;
     std::function<int(int)> find = [&](int i) { return parent[std::size_t(i)] == i ? i : parent[std::size_t(i)] = find(parent[std::size_t(i)]); };
     std::vector<PlaneSums> group = sums;
+    // Rauschen je Gruppe: das der ursprünglichen Flächen, nicht des wachsenden Verbunds. Sonst wuchs die Schwelle mit
+    // jeder Verschmelzung mit, und Gruppen krochen über Kantenpixel in Schrift und Nachbarflächen (Video 65)
+    std::vector<double> noise(static_cast<std::size_t>(comps));
+    for (int i = 0; i < comps; ++i)
+        noise[std::size_t(i)] = fitPlane(sums[std::size_t(i)]).rms;
     for (int pass = 0; pass < 4; ++pass) {
         bool merged = false;
         for (const auto& [d, p] : order) {
@@ -550,12 +601,13 @@ void detectGradients(std::vector<int>& labels, int w, int h, const std::vector<Q
                 continue;
             const PlaneSums both = group[std::size_t(a)] + group[std::size_t(b)];
             const double rmsBoth = fitPlane(both).rms;
-            const double rmsParts = std::max(fitPlane(group[std::size_t(a)]).rms, fitPlane(group[std::size_t(b)]).rms);
+            const double rmsParts = std::max(noise[std::size_t(a)], noise[std::size_t(b)]);
             // Eine Kante zwischen zwei Flächen passt nicht auf eine Ebene (Abweichung etwa die halbe Stufe)
             if (rmsBoth > std::max(7.0, 1.3 * rmsParts + 2.0))
                 continue;
             parent[std::size_t(b)] = a;
             group[std::size_t(a)] = both;
+            noise[std::size_t(a)] = std::max(noise[std::size_t(a)], noise[std::size_t(b)]);
             members[std::size_t(a)] += members[std::size_t(b)];
             merged = true;
         }
@@ -636,9 +688,11 @@ QRectF pathBounds(const QList<SubPath>& paths)
 
 // Kantenglättung im Bild: Mischfarben-Cluster ohne eigene Fläche (kaum Pixel, deren vier
 // Nachbarn dieselbe Farbe haben) auf die farblich nächste echte Farbe der Umgebung verteilen
-void absorbEdgeColors(std::vector<int>& labels, int w, int h, const std::vector<Rgb>& centers, int radius, int depth)
+void absorbEdgeColors(std::vector<int>& labels, int w, int h, std::vector<Rgb>& centers, int radius, int depth,
+                      const std::vector<QRgba64>* pixels)
 {
-    const int k = int(centers.size());
+    const int k0 = int(centers.size());
+    int k = k0;
     std::vector<int> count(std::size_t(k), 0), interior(std::size_t(k), 0);
     for (int y = 0; y < h; ++y) {
         for (int x = 0; x < w; ++x) {
@@ -790,7 +844,63 @@ void absorbEdgeColors(std::vector<int>& labels, int w, int h, const std::vector<
                 if (distance2(centers[std::size_t(part)], bg) > distance2(centers[std::size_t(strongest)], bg))
                     strongest = part;
             }
-            const int target = alongLine(main->first, strongest).first;
+            int target = alongLine(main->first, strongest).first;
+            // Kleine Schrift (F2, Video 65, ROKA 01.12.): Die Mischfarben-Gruppen eines dünnen Buchstabens sind hell
+            // (Navy mit Weiss) und ihre Verlängerung trifft gern eine andere Bildfarbe (Türkis des Kreises). Massgeblich
+            // ist der satte Kern: die Pixel, die am weitesten vom Grund weg sind, auf der Linie vom Grund aus verlängert.
+            // Passt keine Bildfarbe, kommt die Kernfarbe neu dazu (gleiche Kerne teilen sie sich).
+            if (pixels && members.size() >= 6) {
+                std::vector<std::pair<float, int>> far;
+                far.reserve(members.size());
+                for (int i : members)
+                    far.push_back({distance2(toRgb((*pixels)[std::size_t(i)]), bg), i});
+                std::sort(far.begin(), far.end(), [](const auto& a, const auto& b) { return a.first > b.first; });
+                const std::size_t take = std::max<std::size_t>(2, far.size() * 15 / 100);
+                Rgb core;
+                for (std::size_t q = 0; q < take; ++q) {
+                    const Rgb c = toRgb((*pixels)[std::size_t(far[q].second)]);
+                    core.r += c.r / take;
+                    core.g += c.g / take;
+                    core.b += c.b / take;
+                }
+                const float ux = core.r - bg.r, uy = core.g - bg.g, uz = core.b - bg.b;
+                const float len2 = ux * ux + uy * uy + uz * uz;
+                if (len2 > 900.f) {
+                    int best = -1;
+                    float bestScore = std::numeric_limits<float>::max();
+                    for (int o = 0; o < k; ++o) {
+                        if (o == main->first || absorb[std::size_t(o)] || !solid[std::size_t(o)])
+                            continue;
+                        const Rgb& c = centers[std::size_t(o)];
+                        const float t = ((c.r - bg.r) * ux + (c.g - bg.g) * uy + (c.b - bg.b) * uz) / len2;
+                        if (t < 0.85f)
+                            continue;
+                        const float sc = distance2(c, Rgb{bg.r + t * ux, bg.g + t * uy, bg.b + t * uz}) / (t * t);
+                        if (sc < bestScore) {
+                            bestScore = sc;
+                            best = o;
+                        }
+                    }
+                    if (best >= 0 && bestScore < 300.f) {
+                        target = best;
+                    } else {
+                        const Rgb color{std::clamp(bg.r + ux * 1.15f, 0.f, 255.f), std::clamp(bg.g + uy * 1.15f, 0.f, 255.f),
+                                        std::clamp(bg.b + uz * 1.15f, 0.f, 255.f)};
+                        target = -1;
+                        for (int c = k0; c < k; ++c)
+                            if (distance2(centers[std::size_t(c)], color) < 600.f)
+                                target = c;
+                        if (target < 0) {
+                            centers.push_back(color);
+                            absorb.push_back(false);
+                            solid.push_back(true);
+                            count.push_back(0);
+                            interior.push_back(0);
+                            target = k++;
+                        }
+                    }
+                }
+            }
             // Nur wenn die Linie wirklich eine Farbe trifft; sonst Pixel für Pixel unten
             if (target >= 0) {
                 for (int i : members)
@@ -905,6 +1015,117 @@ Settings presetSettings(Preset preset)
 
 // Kleinere Bilder werden für die Farbtrennung auf etwa diese Seitenlänge vergrössert
 constexpr int kWorkingSide = 1600;
+
+// Kleine Schrift (F2, Video 65, ROKA 01.12.): Die Farbsuche verbraucht ihre Farben gern für Verläufe (Kreis mit Türkis-
+// Blau-Verlauf); für die dunkle kleine Schrift bleibt keine eigene Farbe, ihre Buchstaben werden blau oder türkis. Ein
+// Buchstabe ist eine kleine, dünne Form auf dem Hintergrund – gleich aus welchen Farbgruppen er besteht. Er bekommt als
+// Ganzes die Farbe seines satten Kerns (die Pixel am weitesten vom Hintergrund, auf der Linie vom Hintergrund aus
+// verlängert); passt keine Bildfarbe, kommt die Kernfarbe neu dazu (gleiche Kerne teilen sie sich). Grosse Flächen und
+// Verläufe bleiben unberührt.
+void recolorSmallText(std::vector<int>& labels, int w, int h, std::vector<Rgb>& centers, const std::vector<QRgba64>& pixels, double unit)
+{
+    const std::size_t n = labels.size();
+    std::vector<int> count(centers.size(), 0);
+    for (int l : labels)
+        if (l >= 0)
+            ++count[std::size_t(l)];
+    const int bgLabel = int(std::max_element(count.begin(), count.end()) - count.begin());
+    if (count.empty() || count[std::size_t(bgLabel)] < int(n / 4))
+        return; // kein klarer Hintergrund (Foto): nichts tun
+    const Rgb bg = centers[std::size_t(bgLabel)];
+    const std::size_t maxArea = std::max<std::size_t>(64, n / 300);
+    const int depth = std::max(2, int(std::ceil(unit * 1.5)));
+    const std::size_t originalCenters = centers.size();
+    std::vector<char> seen(n, 0);
+    std::vector<int> stack, member;
+    for (std::size_t start = 0; start < n; ++start) {
+        if (labels[start] < 0 || labels[start] == bgLabel || seen[start])
+            continue;
+        member.clear();
+        stack.assign(1, int(start));
+        seen[start] = 1;
+        int touchBg = 0, touchOther = 0;
+        while (!stack.empty()) {
+            const int i = stack.back();
+            stack.pop_back();
+            member.push_back(i);
+            const int x = i % w, y = i / w;
+            for (int dy = -1; dy <= 1; ++dy)
+                for (int dx = -1; dx <= 1; ++dx) {
+                    const int xx = x + dx, yy = y + dy;
+                    if ((!dx && !dy) || xx < 0 || yy < 0 || xx >= w || yy >= h)
+                        continue;
+                    const int j = yy * w + xx;
+                    const int o = labels[std::size_t(j)];
+                    if (o == bgLabel)
+                        ++touchBg;
+                    else if (o < 0)
+                        ++touchOther;
+                    else if (!seen[std::size_t(j)]) {
+                        seen[std::size_t(j)] = 1;
+                        stack.push_back(j);
+                    }
+                }
+        }
+        if (member.size() < 6 || member.size() > maxArea || touchOther * 5 > touchBg)
+            continue;
+        // dünn: kaum Pixel, die auch «depth» weiter in alle Richtungen zur Form gehören
+        std::size_t inner = 0;
+        auto part = [&](int x, int y) { return x >= 0 && y >= 0 && x < w && y < h && labels[std::size_t(y * w + x)] != bgLabel && labels[std::size_t(y * w + x)] >= 0; };
+        for (int i : member) {
+            const int x = i % w, y = i / w;
+            if (part(x - depth, y) && part(x + depth, y) && part(x, y - depth) && part(x, y + depth))
+                ++inner;
+        }
+        if (inner > member.size() / 2)
+            continue;
+        std::vector<std::pair<float, int>> far;
+        far.reserve(member.size());
+        for (int i : member)
+            far.push_back({distance2(toRgb(pixels[std::size_t(i)]), bg), i});
+        std::sort(far.begin(), far.end(), [](const auto& a, const auto& b) { return a.first > b.first; });
+        const std::size_t take = std::max<std::size_t>(2, far.size() * 15 / 100);
+        Rgb core;
+        for (std::size_t q = 0; q < take; ++q) {
+            const Rgb c = toRgb(pixels[std::size_t(far[q].second)]);
+            core.r += c.r / take;
+            core.g += c.g / take;
+            core.b += c.b / take;
+        }
+        const float ux = core.r - bg.r, uy = core.g - bg.g, uz = core.b - bg.b;
+        const float len2 = ux * ux + uy * uy + uz * uz;
+        if (len2 < 900.f)
+            continue;
+        int target = -1;
+        float bestScore = std::numeric_limits<float>::max();
+        for (int o = 0; o < int(centers.size()); ++o) {
+            if (o == bgLabel)
+                continue;
+            const Rgb& c = centers[std::size_t(o)];
+            const float t = ((c.r - bg.r) * ux + (c.g - bg.g) * uy + (c.b - bg.b) * uz) / len2;
+            if (t < 0.85f)
+                continue;
+            const float sc = distance2(c, Rgb{bg.r + t * ux, bg.g + t * uy, bg.b + t * uz}) / (t * t);
+            if (sc < bestScore) {
+                bestScore = sc;
+                target = o;
+            }
+        }
+        if (target < 0 || bestScore >= 250.f) {
+            const Rgb color{std::clamp(core.r, 0.f, 255.f), std::clamp(core.g, 0.f, 255.f), std::clamp(core.b, 0.f, 255.f)};
+            target = -1;
+            for (std::size_t c = originalCenters; c < centers.size(); ++c)
+                if (distance2(centers[c], color) < 700.f)
+                    target = int(c);
+            if (target < 0) {
+                centers.push_back(color);
+                target = int(centers.size()) - 1;
+            }
+        }
+        for (int i : member)
+            labels[std::size_t(i)] = target;
+    }
+}
 
 Result run(const QImage& source, const Settings& s)
 {
@@ -1021,12 +1242,30 @@ Result run(const QImage& source, const Settings& s)
                 l = target[std::size_t(l)];
         }
     }
-    absorbEdgeColors(labels, w, h, centers, 2 * int(std::ceil(unit)), int(std::ceil(unit)));
+    auto dumpLabels = [&](const char* name) {
+        const QString dir = qEnvironmentVariable("VEK_TRACE_DUMP");
+        if (dir.isEmpty())
+            return;
+        QImage img(w, h, QImage::Format_RGB32);
+        for (int y = 0; y < h; ++y)
+            for (int x = 0; x < w; ++x) {
+                const int l = labels[std::size_t(y * w + x)];
+                const Rgb c = l >= 0 && std::size_t(l) < centers.size() ? centers[std::size_t(l)] : Rgb{255, 0, 255};
+                img.setPixel(x, y, qRgb(int(c.r), int(c.g), int(c.b)));
+            }
+        img.save(dir + QStringLiteral("/labels-%1.png").arg(QLatin1String(name)));
+    };
+    dumpLabels("1-zuordnung");
+    absorbEdgeColors(labels, w, h, centers, 2 * int(std::ceil(unit)), int(std::ceil(unit)), s.colors > 2 ? &pixels : nullptr);
+    dumpLabels("2-saum");
 
     // Kleinste Fleckgrösse aus "Detail": 100 = alles bleibt, 0 = grobe Flächen
     const double coarse = (100.0 - std::clamp(s.detail, 0, 100)) / 100.0;
     const int minArea = 1 + int(coarse * coarse * 0.002 * w * h);
     removeSpeckles(labels, w, h, minArea, std::max(int(6 * unit * unit), minArea / 4), centers);
+    if (s.colors > 2)
+        recolorSmallText(labels, w, h, centers, pixels, unit);
+    dumpLabels("3-flecken");
     // Glättung über 25 rundet die Flächen selbst (bis 5 Bildpixel bei 100), darunter nur die Kurven
     smoothLabels(labels, w, h, int((std::clamp(s.smoothing, 0, 100) - 25) * unit / 15.0), int(centers.size()));
 
@@ -1315,7 +1554,7 @@ Result traceImage(const QImage& image, const Settings& s)
         Settings outline = s;
         outline.kind = Kind::Outline;
         outline.removeOverlap = true;
-        outline.gradients = false;
+        // «Verläufe erkennen» gilt auch hier: ein Verlauf ist eine Fläche, ohne Linien an den Farbstufen (Video 65)
         Result r = run(image, outline);
         const double width = std::max(1.0, std::max(image.width(), image.height()) / 700.0);
         for (Shape& shape : r.shapes) {

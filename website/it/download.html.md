@@ -1,10 +1,10 @@
 # Download – TANGENTA
 
-> Scarica TANGENTA: setup e MSI per Windows 10/11, immagine disco per macOS 13 e successivi, .deb per Debian 12/13 e Ubuntu 24.04/26.04 e Flatpak. Gratuito, con installazione silenziosa.
+> Scarica TANGENTA: setup, setup offline e MSI per Windows 10/11, pacchetto di installazione e immagine disco per macOS 13 e successivi, .deb per Debian e Ubuntu, .rpm per Fedora, RHEL e openSUSE e Flatpak. Gratuito, con installazione silenziosa.
 
 URL: https://tangenta.ch/it/download.html
 
-Download · versione 0.93
+Download · versione 0.94
 
 # Scaricare  TANGENTA.
 
@@ -12,72 +12,112 @@ Gratuito per Windows, macOS e Linux. Tutti i pacchetti si trovano su GitHub con 
 
 ### Windows 10 / 11
 
-Setup con procedura guidata o MSI per la distribuzione in rete, entrambi installabili in modo silenzioso.
+Setup con procedura guidata che scarica i modelli IA durante l’installazione, setup offline con i modelli inclusi o MSI con i modelli per la distribuzione in rete. Tutti installabili in modo silenzioso.
 
-[Scarica il setup](https://github.com/roli8200/tangenta/releases/download/v0.93/TANGENTA-0.93-x64-setup.exe)
+[Scarica il setup](https://github.com/roli8200/tangenta/releases/download/v0.94/TANGENTA-0.94-x64-setup.exe)
 
-[MSI per la distribuzione →](https://github.com/roli8200/tangenta/releases/download/v0.93/TANGENTA-0.93-x64.msi)
+- [Setup offline con modelli IA](https://github.com/roli8200/tangenta/releases/download/v0.94/TANGENTA-0.94-x64-setup-offline.exe)
+- [MSI per la distribuzione](https://github.com/roli8200/tangenta/releases/download/v0.94/TANGENTA-0.94-x64.msi)
 
 ```
-TANGENTA-0.93-x64-setup.exe /quiet
-msiexec /i TANGENTA-0.93-x64.msi /qn
+TANGENTA-0.94-x64-setup.exe /quiet
+msiexec /i TANGENTA-0.94-x64.msi /qn
 ```
 
 ### macOS 13 o successivo
 
-Un programma per Mac con chip Apple e con processore Intel, come immagine disco.
+Pacchetto di installazione per Mac con chip Apple e con processore Intel. Modelli, font e modelli IA si scelgono durante l’installazione.
 
-[Scarica l’immagine disco](https://github.com/roli8200/tangenta/releases/download/v0.93/TANGENTA-0.93-macos.dmg)
+[Scarica il pacchetto di installazione](https://github.com/roli8200/tangenta/releases/download/v0.94/TANGENTA-0.94-macos.pkg)
+
+- [Immagine disco, solo il programma](https://github.com/roli8200/tangenta/releases/download/v0.94/TANGENTA-0.94-macos.dmg)
 
 ```
-xattr -dr com.apple.quarantine /Applications/TANGENTA.app
+sudo installer -pkg TANGENTA-0.94-macos.pkg -target /
 ```
 
 ### Debian e Ubuntu
 
-Pacchetti per Debian 12, Debian 13, Ubuntu 24.04 e 26.04, con il proprio Qt 6.10.
+Un pacchetto del programma ciascuno per Debian 12, Debian 13, Ubuntu 24.04 e 26.04, con il proprio Qt 6.10, più tre pacchetti aggiuntivi comuni.
 
-[Scarica il .deb (Debian 13)](https://github.com/roli8200/tangenta/releases/download/v0.93/tangenta_0.93-1.debian13_amd64.deb)
+[Scarica il .deb (Debian 13)](https://github.com/roli8200/tangenta/releases/download/v0.94/tangenta_0.94-1.debian13_amd64.deb)
 
-Pacchetti per sistema:
+Programma per sistema:
 
-- [Debian 12](https://github.com/roli8200/tangenta/releases/download/v0.93/tangenta_0.93-1.debian12_amd64.deb)
-- [Debian 13](https://github.com/roli8200/tangenta/releases/download/v0.93/tangenta_0.93-1.debian13_amd64.deb)
-- [Ubuntu 24.04](https://github.com/roli8200/tangenta/releases/download/v0.93/tangenta_0.93-1.ubuntu24.04_amd64.deb)
-- [Ubuntu 26.04](https://github.com/roli8200/tangenta/releases/download/v0.93/tangenta_0.93-1.ubuntu26.04_amd64.deb)
+- [Debian 12](https://github.com/roli8200/tangenta/releases/download/v0.94/tangenta_0.94-1.debian12_amd64.deb)
+- [Debian 13](https://github.com/roli8200/tangenta/releases/download/v0.94/tangenta_0.94-1.debian13_amd64.deb)
+- [Ubuntu 24.04](https://github.com/roli8200/tangenta/releases/download/v0.94/tangenta_0.94-1.ubuntu24.04_amd64.deb)
+- [Ubuntu 26.04](https://github.com/roli8200/tangenta/releases/download/v0.94/tangenta_0.94-1.ubuntu26.04_amd64.deb)
+
+Pacchetti aggiuntivi per tutti:
+
+- [Modelli](https://github.com/roli8200/tangenta/releases/download/v0.94/tangenta-templates_0.94-1_all.deb)
+- [Font](https://github.com/roli8200/tangenta/releases/download/v0.94/tangenta-fonts_0.94-1_all.deb)
+- [Modelli IA](https://github.com/roli8200/tangenta/releases/download/v0.94/tangenta-models_0.94-1_all.deb)
 
 ```
-sudo apt install ./tangenta_0.93-1.debian13_amd64.deb
+sudo apt install ./tangenta_0.94-1.debian13_amd64.deb ./tangenta-templates_0.94-1_all.deb \
+./tangenta-fonts_0.94-1_all.deb ./tangenta-models_0.94-1_all.deb
+```
+
+### Fedora, RHEL e openSUSE
+
+Un pacchetto del programma ciascuno per Fedora 43, AlmaLinux, Rocky Linux e RHEL 9 e 10, openSUSE Tumbleweed e Leap 16, più gli stessi tre pacchetti aggiuntivi. Su openSUSE si installa con `zypper`.
+
+[Scarica il .rpm (Fedora 43)](https://github.com/roli8200/tangenta/releases/download/v0.94/tangenta-0.94-1.fc43.x86_64.rpm)
+
+Programma per sistema:
+
+- [Fedora 43](https://github.com/roli8200/tangenta/releases/download/v0.94/tangenta-0.94-1.fc43.x86_64.rpm)
+- [AlmaLinux / Rocky / RHEL 9](https://github.com/roli8200/tangenta/releases/download/v0.94/tangenta-0.94-1.el9.x86_64.rpm)
+- [AlmaLinux / Rocky / RHEL 10](https://github.com/roli8200/tangenta/releases/download/v0.94/tangenta-0.94-1.el10.x86_64.rpm)
+- [openSUSE Tumbleweed](https://github.com/roli8200/tangenta/releases/download/v0.94/tangenta-0.94-1.suse.tw.x86_64.rpm)
+- [openSUSE Leap 16](https://github.com/roli8200/tangenta/releases/download/v0.94/tangenta-0.94-1.suse.lp160.x86_64.rpm)
+
+Pacchetti aggiuntivi per tutti:
+
+- [Modelli](https://github.com/roli8200/tangenta/releases/download/v0.94/tangenta-templates-0.94-1.noarch.rpm)
+- [Font](https://github.com/roli8200/tangenta/releases/download/v0.94/tangenta-fonts-0.94-1.noarch.rpm)
+- [Modelli IA](https://github.com/roli8200/tangenta/releases/download/v0.94/tangenta-models-0.94-1.noarch.rpm)
+
+```
+sudo dnf install ./tangenta-0.94-1.fc43.x86_64.rpm ./tangenta-templates-0.94-1.noarch.rpm \
+./tangenta-fonts-0.94-1.noarch.rpm ./tangenta-models-0.94-1.noarch.rpm
 ```
 
 ### Altri sistemi Linux
 
-Flatpak per Fedora, openSUSE, Arch, Mint e ogni sistema con Flatpak. Il runtime arriva da Flathub.
+Flatpak per Arch, Mint e tutti gli altri sistemi con Flatpak, con modelli, font e trasferimento di stile. Il runtime arriva da Flathub.
 
-[Scarica il Flatpak](https://github.com/roli8200/tangenta/releases/download/v0.93/TANGENTA-0.93-x86_64.flatpak)
+[Scarica il Flatpak](https://github.com/roli8200/tangenta/releases/download/v0.94/TANGENTA-0.94-x86_64.flatpak)
+
+- [Con tutti i modelli IA, senza Internet](https://github.com/roli8200/tangenta/releases/download/v0.94/TANGENTA-0.94-x86_64-models.flatpak)
 
 ```
-flatpak install --user TANGENTA-0.93-x86_64.flatpak
+flatpak install --user TANGENTA-0.94-x86_64.flatpak
 flatpak run ch.tangenta.Tangenta
 ```
 
 ### GitHub
 
-[Tutti i file e i checksum →](https://github.com/roli8200/tangenta/releases/tag/v0.93)
+Tutti i pacchetti si trovano su GitHub. Con i checksum può verificare i file scaricati.
 
-[SHA256SUMS-0.93.txt](https://github.com/roli8200/tangenta/releases/download/v0.93/SHA256SUMS-0.93.txt)
+[SHA256SUMS-0.94.txt](https://github.com/roli8200/tangenta/releases/download/v0.94/SHA256SUMS-0.94.txt)
+
+- [Tutti i file e i checksum →](https://github.com/roli8200/tangenta/releases/tag/v0.94)
 
 ```
-sha256sum --ignore-missing -c SHA256SUMS-0.93.txt
+sha256sum --ignore-missing -c SHA256SUMS-0.94.txt
 ```
 
 **01** / Windows
 
 ## Installare su Windows
 
-1. Scaricare **TANGENTA-0.93-x64-setup.exe** e avviarlo.
-2. Accettare la licenza e scegliere **Install**. Il setup richiede i diritti di amministratore e installa per tutti gli utenti.
-3. Aprire TANGENTA dal menu Start. I file `.vek` si aprono poi con un doppio clic.
+1. Scaricare **TANGENTA-0.94-x64-setup.exe** e avviarlo. Scarica i modelli IA durante l’installazione; per computer senza Internet c’è **TANGENTA-0.94-x64-setup-offline.exe** con i modelli inclusi.
+2. Accettare la licenza e scegliere **Installa**. Il setup richiede i diritti di amministratore e installa per tutti gli utenti.
+3. Alla fine si apre la selezione dei font forniti: selezionare le caselle, guardare l’anteprima, **Applica**. In seguito da **Strumenti › Installa caratteri**.
+4. Aprire TANGENTA dal menu Start. I file `.vek` si aprono poi con un doppio clic.
 
 Se Windows mostra «PC protetto da Windows», faccia clic su **Ulteriori informazioni** e poi su **Esegui comunque**. I pacchetti non sono ancora firmati digitalmente.
 
@@ -85,24 +125,32 @@ Se Windows mostra «PC protetto da Windows», faccia clic su **Ulteriori informa
 
 ## Installare su Linux
 
-1. Scaricare il pacchetto per il proprio sistema:
-2. Installarlo in un terminale: `sudo apt install ./tangenta_0.93-1.debian12_amd64.deb` (adattare il nome del file).
-3. Aprire TANGENTA dal menu delle applicazioni o digitare `tangenta`. Rimuoverlo con `sudo apt remove tangenta`.
+1. Scaricare il pacchetto del programma per il proprio sistema e i tre pacchetti aggiuntivi per modelli, font e modelli IA.
+2. Installarli tutti insieme in un terminale: con `apt` su Debian e Ubuntu, con `dnf` su Fedora, AlmaLinux, Rocky Linux e RHEL, con `zypper` su openSUSE (esempi sotto). Un componente che non desidera lo tralasci nel comando.
+3. Aprire TANGENTA dal menu delle applicazioni o digitare `tangenta`. Rimuoverlo con `sudo apt remove tangenta`, `sudo dnf remove tangenta` o `sudo zypper remove tangenta`.
+4. Altri sistemi: `flatpak install --user TANGENTA-0.94-x86_64.flatpak`; senza Internet c’è **TANGENTA-0.94-x86_64-models.flatpak** con tutti i modelli IA.
 
 ```
-tangenta_0.93-1.debian12_amd64.deb
-tangenta_0.93-1.debian13_amd64.deb
-tangenta_0.93-1.ubuntu24.04_amd64.deb
-tangenta_0.93-1.ubuntu26.04_amd64.deb
+# Debian, Ubuntu
+sudo apt install ./tangenta_0.94-1.debian13_amd64.deb ./tangenta-templates_0.94-1_all.deb \
+./tangenta-fonts_0.94-1_all.deb ./tangenta-models_0.94-1_all.deb
+
+# Fedora, AlmaLinux, Rocky Linux, RHEL
+sudo dnf install ./tangenta-0.94-1.el10.x86_64.rpm ./tangenta-templates-0.94-1.noarch.rpm \
+./tangenta-fonts-0.94-1.noarch.rpm ./tangenta-models-0.94-1.noarch.rpm
+
+# openSUSE
+sudo zypper install ./tangenta-0.94-1.suse.tw.x86_64.rpm ./tangenta-templates-0.94-1.noarch.rpm \
+./tangenta-fonts-0.94-1.noarch.rpm ./tangenta-models-0.94-1.noarch.rpm
 ```
 
 **03** / macOS
 
 ## Installare su Mac
 
-1. Scaricare **TANGENTA-0.93-macos.dmg** e aprirlo.
-2. Trascinare TANGENTA nella cartella **Applicazioni**.
-3. Al primo avvio macOS segnala che il programma non può essere aperto. Aprire allora **Impostazioni di Sistema › Privacy e sicurezza** e scegliere **Apri comunque** accanto a TANGENTA.
+1. Scaricare **TANGENTA-0.94-macos.pkg** e fare doppio clic. In **Personalizza** si scelgono modelli, font e modelli IA.
+2. Solo il programma: aprire **TANGENTA-0.94-macos.dmg** e trascinare TANGENTA nella cartella **Applicazioni**.
+3. Se all’apertura o al primo avvio macOS segnala che l’elemento non può essere aperto, aprire **Impostazioni di Sistema › Privacy e sicurezza** e scegliere **Apri comunque** accanto a TANGENTA.
 
 La versione per Mac non è ancora autenticata da Apple ed è stata provata meno delle versioni per Windows e Linux; i riscontri sono benvenuti. L’autorizzazione funziona anche in un terminale: `xattr -dr com.apple.quarantine /Applications/TANGENTA.app`
 
@@ -112,36 +160,41 @@ La versione per Mac non è ancora autenticata da Apple ed è stata provata meno 
 
 |  | Minimo | Consigliato |
 |---|---|---|
-| Sistema | Windows 10 (64 bit), Debian 12, Ubuntu 24.04, macOS 13 | Windows 11, Debian 13, Ubuntu 26.04, macOS 15 |
+| Sistema | Windows 10 (64 bit), macOS 13, Debian 12, Ubuntu 24.04, Fedora 43, RHEL 9, openSUSE Leap 16 | Windows 11, macOS 15, Debian 13, Ubuntu 26.04, RHEL 10 |
 | Processore | x86-64 con 2 core o chip Apple | 4 core o più |
 | Memoria | 4 GB | 8 GB |
-| Spazio su disco | 300 MB | 1 GB per immagini e salvataggi |
+| Spazio su disco | 500 MB per il programma | 2 GB con modelli, font, modelli IA e spazio per le immagini |
 | Schermo | 1366 × 768 | Full HD o superiore |
 
 **05** / Per l’informatica
 
 ## Installazione silenziosa.
 
-Per GPO, Intune, SCCM o script propri. Entrambi i pacchetti si installano in `C:\Program Files\TANGENTA`; una versione più recente sostituisce quella precedente.
+Per GPO, Intune, SCCM o script propri. Setup e MSI si installano in `C:\Program Files\TANGENTA`; una versione più recente sostituisce quella precedente. `MODELS` accetta `All`, `None`, `Drawing` e `Matting`, `FONTS` accetta `Default` (in modalità silenziosa: tutti, finché non è mai stata fatta una selezione), `All`, `None`, `Ask` (selezione dopo l’installazione) o gruppi tra `Sans,Serif,Display,Script,Mono,Decorative,Historic`.
 
-| Setup silenzioso | `TANGENTA-0.93-x64-setup.exe /quiet` |
+| Setup silenzioso | `TANGENTA-0.94-x64-setup.exe /quiet` |
 |---|---|
-| Setup con avanzamento | `TANGENTA-0.93-x64-setup.exe /passive` |
-| Cartella e collegamento sul desktop | `TANGENTA-0.93-x64-setup.exe /quiet InstallFolder="D:\Programmi\TANGENTA" DesktopShortcut=1` |
-| MSI silenzioso | `msiexec /i TANGENTA-0.93-x64.msi /qn` |
-| MSI con registro | `msiexec /i TANGENTA-0.93-x64.msi /qn /l*v C:\Temp\tangenta.log` |
-| Disinstallare | `msiexec /x TANGENTA-0.93-x64.msi /qn` |
+| Setup con avanzamento | `TANGENTA-0.94-x64-setup.exe /passive` |
+| Setup offline silenzioso | `TANGENTA-0.94-x64-setup-offline.exe /quiet` |
+| Cartella e collegamento sul desktop | `TANGENTA-0.94-x64-setup.exe /quiet InstallFolder="D:\Programmi\TANGENTA" DesktopShortcut=1` |
+| MSI silenzioso | `msiexec /i TANGENTA-0.94-x64.msi /qn` |
+| MSI senza modelli IA, solo font senza grazie e con grazie | `msiexec /i TANGENTA-0.94-x64.msi /qn MODELS=None FONTS=Sans,Serif` |
+| MSI con registro | `msiexec /i TANGENTA-0.94-x64.msi /qn /l*v C:\Temp\tangenta.log` |
+| Disinstallare | `msiexec /x TANGENTA-0.94-x64.msi /qn` |
+| macOS silenzioso, tutte le parti | `sudo installer -pkg TANGENTA-0.94-macos.pkg -target /` |
 
-**06** / Novità 0.93
+**06** / Novità 0.94
 
-## 3D vero, tabelle come Excel, imposizione con ridimensionamento.
+## Documenti multilingue, vista libro, 156 modelli.
 
-- 3D vero con path tracer fisico: oro, vetro, diamante, tipi di luce, temperatura di colore, fuoco
-- Tabelle con formule, importazione o collegamento di Excel, Calc e CSV, sezione visibile scelta graficamente
-- L’imposizione ridimensiona le pagine, ad es. pagine A4 come libretto A5; tratti artistici davvero disegnati
-- Stili, colonne, scontornamento del testo, livelli, numeri di pagina, stampa unione, disegno prospettico, effetti tracciato
-- SuperTrace riconosce le sfumature, vettorizzazione a linea centrale e linee di contorno
-- Guida utente con F1, avviso di nuove versioni, molta meno memoria e aggancio più rapido
+- Documenti multilingue: versioni linguistiche per pagina, traduzione con l’IA, le modifiche all’originale vengono evidenziate, lingue affiancate
+- Vista libro: il documento come libretto appoggiato sul tavolo, si sfoglia con l’orecchia, fogli di stampa per la cucitura a punto metallico
+- Documenti lunghi: indice con puntini di riempimento, note a piè di pagina, riferimenti incrociati, testatine, griglia delle linee di base e nuova finestra di dialogo degli stili
+- 156 modelli in 15 categorie con 226 famiglie di font libere e campi data; l’IT può impostare una cartella modelli condivisa
+- I tratti artistici osservano prima di disegnare; matita, carboncino e Impressionismo Monet con il trasferimento di stile, Disegna con l’IA
+- Estendi l’immagine con l’IA, immagini come maschera, finestra mobile Regolazioni, incollare celle da Excel o Calc
+- Modificare documenti da ThurWiki, SharePoint o WebDAV e salvarli di nuovo lì, con blocco
+- Guida in sette lingue; setup offline, MSI con modelli IA e font a scelta, pacchetto di installazione per Mac, RPM per Fedora, RHEL e openSUSE, Flatpak con tutti i modelli IA
 
 **07** / Codice sorgente
 

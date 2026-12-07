@@ -20,6 +20,8 @@ finish-args:
   - --filesystem=/media
   - --filesystem=/run/media
   - --filesystem=xdg-run/gvfs
+  # Vorgabe der IT: /etc/tangenta/tangenta.ini des Rechners (in der Sandbox unter /run/host/etc)
+  - --filesystem=host-etc:ro
   - --talk-name=org.freedesktop.Notifications
 modules:
   # ONNX Runtime (MIT) für «Bild freistellen» (lokal), aus dem offiziellen NuGet-Paket; nur die Bibliothek
@@ -46,6 +48,8 @@ modules:
     post-install:
       - install -Dm644 $FLATPAK_BUILDER_BUILDDIR/packaging/linux/tangenta-mime.xml /app/share/mime/packages/ch.tangenta.Tangenta.xml
       - install -Dm644 $FLATPAK_BUILDER_BUILDDIR/packaging/flatpak/ch.tangenta.Tangenta.metainfo.xml /app/share/metainfo/ch.tangenta.Tangenta.metainfo.xml
+      # Mitgelieferte Vorlagen: globaler Vorlagenordner im Flatpak (templates::defaultGlobalFolder)
+      - cd $FLATPAK_BUILDER_BUILDDIR/packaging/templates && find . -name '*.vte' -exec install -Dm644 {} /app/share/tangenta/vorlagen/{} \;
     sources:
       - type: dir
         path: ../..
@@ -54,3 +58,19 @@ modules:
           - build
           - website
           - .flatpak-builder
+  # Schriften (nur in TANGENTA sichtbar), Stiltransfer und je nach Paket die übrigen KI-Modelle (ROKA 04.12.2026).
+  # Quelle build/extras (fonts/ aus tools/fonts/fetch_fonts.py, models/ *.onnx); build-flatpak.sh setzt WITH_MODELS.
+  - name: tangenta-extras
+    buildsystem: simple
+    build-options:
+      env:
+        WITH_MODELS: '0'
+    build-commands:
+      - python3 install-fonts.py fonts /app/share/fonts/tangenta /app/share/licenses/ch.tangenta.Tangenta/fonts
+      - install -Dm644 -t /app/share/tangenta/models models/adain-encoder.onnx models/adain-decoder.onnx
+      - if [ "$WITH_MODELS" = 1 ]; then for m in models/*.onnx; do case "$m" in models/adain-*) ;; *) install -Dm644 -t /app/share/tangenta/models "$m" ;; esac; done; fi
+    sources:
+      - type: dir
+        path: ../../build/extras
+      - type: file
+        path: install-fonts.py

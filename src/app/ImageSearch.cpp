@@ -5,6 +5,7 @@
 #include "Options.h"
 #include "SvgImport.h"
 
+#include <QCoreApplication>
 #include <QImageReader>
 #include <QJsonArray>
 #include <QLocale>
@@ -88,7 +89,7 @@ const QList<Source>& sources()
         {QStringLiteral("flaticon"), QStringLiteral("Flaticon"), true, Kind::Icon,
          QObject::tr("Flaticon läuft über die Magnific-Schnittstelle (früher Freepik): derselbe Schlüssel wie "
                      "Magnific aus magnific.com/developers/dashboard. Freie Symbole als SVG mit Namensnennung.")},
-        {QStringLiteral("magnific"), QStringLiteral("Magnific (früher Freepik)"), true, Kind::Photo,
+        {QStringLiteral("magnific"), QCoreApplication::translate("vek::ImageSearch", "Magnific (früher Freepik)"), true, Kind::Photo,
          QObject::tr("Der grösste Katalog. API-Schlüssel aus magnific.com/developers/dashboard. ACHTUNG: die API "
                      "wird getrennt vom Abonnement abgerechnet.")},
         {QStringLiteral("pixabay"), QStringLiteral("Pixabay"), true, Kind::Photo,

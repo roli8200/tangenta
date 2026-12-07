@@ -1,0 +1,295 @@
+[
+ {
+  "datei": "Plakate/Baustellentafel-Wohnueberbauung.vte",
+  "titel_de": "Baustellentafel Wohnüberbauung",
+  "titel_en": "Construction site board",
+  "kategorie": "Plakate",
+  "format": "1500×1000 mm quer",
+  "seiten": 1,
+  "schriften": [
+   "Big Shoulders Stencil",
+   "Public Sans"
+  ],
+  "bilder": [
+   {
+    "datei": "bau-rendering.png",
+    "herkunft": "OpenAI gpt-image-2 (über ~/Claude/gen_image.py; gpt-image-1 ist abgelöst), Prompt: Architectural visualisation rendering, photorealistic: a new modern three-storey residential building with eight apartments in a Swiss village, light plaster facade with vertical larch wood slats, generous balconies with glass railings, flat green roof, young trees and a meadow in front, a few mature trees and hills behind, soft golden evening light, clear sky with a few clouds, eye-level view slightly from the left, no people, no text, no logos.",
+    "dpi": 52
+   }
+  ],
+  "quelle": "Vorbild: Bautafel mit Visualisierung und Beteiligten (Baureklame-Richtlinien Kt. Bern), eigene Gestaltung"
+ },
+ {
+  "datei": "Flyer/Flyer-Gartenbau-DIN-lang.vte",
+  "titel_de": "Flyer Garten- und Landschaftsbau",
+  "titel_en": "Landscaping flyer",
+  "kategorie": "Flyer",
+  "format": "DIN lang hoch (99×210 mm), Vorder- und Rückseite",
+  "seiten": 2,
+  "schriften": [
+   "Domine",
+   "Work Sans"
+  ],
+  "bilder": [
+   {
+    "datei": "garten-terrasse.png",
+    "herkunft": "OpenAI gpt-image-2 (über ~/Claude/gen_image.py; gpt-image-1 ist abgelöst), Prompt: A beautifully landscaped private garden in Switzerland in early summer: a natural stone terrace with large grey sandstone slabs, low dry stone wall, ornamental grasses, lavender and boxwood balls, a winding gravel path leading to a small wooden bench under a Japanese maple, well-kept lawn, soft morning light, high-end landscape architecture photography, no people.",
+    "dpi": 300
+   },
+   {
+    "datei": "garten-arbeit.png",
+    "herkunft": "OpenAI gpt-image-2 (über ~/Claude/gen_image.py; gpt-image-1 ist abgelöst), Prompt: Close-up of a landscape gardener's hands in work gloves laying a natural stone paving slab onto a bed of fine gravel, a rubber mallet and a spirit level nearby, freshly laid stones, shallow depth of field, warm afternoon light, no face visible.",
+    "dpi": 300
+   }
+  ],
+  "quelle": "Vorbild: Landschaftsbau-Flyer (Canva/Vista), eigene Gestaltung"
+ },
+ {
+  "datei": "Broschueren/Broschuere-Schreinerei.vte",
+  "titel_de": "Broschüre Schreinerei (4 Seiten)",
+  "titel_en": "Carpentry brochure (4 pages)",
+  "kategorie": "Broschueren",
+  "format": "A4 hoch, 4 Seiten",
+  "seiten": 4,
+  "schriften": [
+   "Fira Sans",
+   "Libre Baskerville"
+  ],
+  "bilder": [
+   {
+    "datei": "schrein-werkstatt.png",
+    "herkunft": "OpenAI gpt-image-2 (über ~/Claude/gen_image.py; gpt-image-1 ist abgelöst), Prompt: Interior of a traditional but tidy Swiss carpentry workshop, a craftsman's hands in a dark apron planing a light oak board on a solid workbench, wood shavings curling, warm sunbeams falling through a high window, hand tools hanging on the wall, stacked timber boards in the background, face not visible, warm wood tones.",
+    "dpi": 220
+   },
+   {
+    "datei": "schrein-detail.png",
+    "herkunft": "OpenAI gpt-image-2 (über ~/Claude/gen_image.py; gpt-image-1 ist abgelöst), Prompt: Macro close-up of a perfect hand-cut dovetail wood joint in walnut and maple, fine grain, soft side light, a sharp chisel lying beside, dark warm background.",
+    "dpi": 300
+   },
+   {
+    "datei": "schrein-kueche.png",
+    "herkunft": "OpenAI gpt-image-2 (über ~/Claude/gen_image.py; gpt-image-1 ist abgelöst), Prompt: A bespoke handcrafted kitchen made of solid oak with handleless fronts, a light terrazzo worktop, open shelves with ceramic bowls, a large window with garden view, soft daylight, Scandinavian-Swiss minimal interior, no people.",
+    "dpi": 289
+   },
+   {
+    "datei": "schrein-treppe.png",
+    "herkunft": "OpenAI gpt-image-2 (über ~/Claude/gen_image.py; gpt-image-1 ist abgelöst), Prompt: A floating staircase with solid oak treads mounted on a white wall, a custom built-in oak bookshelf next to it, bright modern Swiss house interior, soft daylight, architectural interior photography, no people.",
+    "dpi": 300
+   }
+  ],
+  "quelle": "Vorbild: Firmenbroschüre Handwerksbetrieb, eigene Gestaltung"
+ },
+ {
+  "datei": "Broschueren/Expose-Doppeleinfamilienhaus.vte",
+  "titel_de": "Immobilien-Exposé (4 Seiten)",
+  "titel_en": "Real estate exposé (4 pages)",
+  "kategorie": "Broschueren",
+  "format": "A4 hoch, 4 Seiten",
+  "seiten": 4,
+  "schriften": [
+   "Outfit",
+   "Spectral"
+  ],
+  "bilder": [
+   {
+    "datei": "expose-aussen.png",
+    "herkunft": "OpenAI gpt-image-2 (über ~/Claude/gen_image.py; gpt-image-1 ist abgelöst), Prompt: A modern semi-detached family house in a quiet Swiss residential area, white plaster and dark anthracite window frames, a covered terrace with wooden deck, a lawn and young fruit tree, view to rolling green hills and a distant lake, late afternoon sun, real estate photography, no people, no cars.",
+    "dpi": 230
+   },
+   {
+    "datei": "expose-wohnen.png",
+    "herkunft": "OpenAI gpt-image-2 (über ~/Claude/gen_image.py; gpt-image-1 ist abgelöst), Prompt: Bright open-plan living and dining room in a modern Swiss family house, light oak parquet floor, large sliding windows to a garden terrace, a grey sofa, a wooden dining table with chairs, indoor plants, soft daylight, real estate interior photography, no people.",
+    "dpi": 229
+   },
+   {
+    "datei": "expose-kueche.png",
+    "herkunft": "OpenAI gpt-image-2 (über ~/Claude/gen_image.py; gpt-image-1 ist abgelöst), Prompt: Modern kitchen with a kitchen island in matte sage green and a white stone worktop, oak bar stools, pendant lights, built-in appliances without logos, window with garden view, daylight, real estate interior photography.",
+    "dpi": 300
+   },
+   {
+    "datei": "expose-bad.png",
+    "herkunft": "OpenAI gpt-image-2 (über ~/Claude/gen_image.py; gpt-image-1 ist abgelöst), Prompt: Modern bathroom with large light grey stone tiles, a floor-level walk-in shower with glass partition, a floating oak vanity with a white basin, a round mirror, a towel and a small plant, daylight from a window, real estate interior photography.",
+    "dpi": 300
+   }
+  ],
+  "quelle": "Vorbild: Verkaufsdokumentation/Exposé (Deckblatt, Objektdaten, Grundrisse, Lage), eigene Gestaltung"
+ },
+ {
+  "datei": "Flyer/Aushang-Wohnung-zu-vermieten.vte",
+  "titel_de": "Aushang Wohnung zu vermieten (mit Abreisszetteln)",
+  "titel_en": "Apartment for rent notice with tear-off tabs",
+  "kategorie": "Flyer",
+  "format": "A4 hoch",
+  "seiten": 1,
+  "schriften": [
+   "Poppins"
+  ],
+  "bilder": [
+   {
+    "datei": "inserat-wohnung.png",
+    "herkunft": "OpenAI gpt-image-2 (über ~/Claude/gen_image.py; gpt-image-1 ist abgelöst), Prompt: Bright, freshly renovated empty-looking but furnished apartment living room in a Swiss city apartment, herringbone oak parquet, high ceilings, large window with a small balcony and green trees outside, a simple sofa and a round table, plants, soft daylight, real estate photography, no people.",
+    "dpi": 300
+   },
+   {
+    "datei": "inserat-balkon.png",
+    "herkunft": "OpenAI gpt-image-2 (über ~/Claude/gen_image.py; gpt-image-1 ist abgelöst), Prompt: A sunny apartment balcony with wooden decking, two folding chairs and a small table, potted herbs and flowers, view over green treetops and rooftops of a small Swiss town, warm evening light, no people.",
+    "dpi": 300
+   }
+  ],
+  "quelle": "Vorbild: Wohnungsaushang mit Abreisszetteln, eigene Gestaltung"
+ },
+ {
+  "datei": "Buero/Aushang-Hausverwaltung-Mitteilung.vte",
+  "titel_de": "Aushang Hausverwaltung (Mitteilung)",
+  "titel_en": "Property management notice",
+  "kategorie": "Buero",
+  "format": "A4 hoch",
+  "seiten": 1,
+  "schriften": [
+   "Atkinson Hyperlegible",
+   "Lexend"
+  ],
+  "bilder": [
+   {
+    "datei": "haus-illu.png",
+    "herkunft": "OpenAI gpt-image-2 (über ~/Claude/gen_image.py; gpt-image-1 ist abgelöst), Prompt: Clean modern flat vector illustration: a friendly four-storey apartment building with balconies and a few trees and bicycles in front, soft pastel colours (sage green, warm beige, light blue sky), simple shapes, plain light background, no text, no labels, no people.",
+    "dpi": 181
+   }
+  ],
+  "quelle": "Vorbild: Mieter-Aushang zu angekündigten Arbeiten (Haufe-Musteraushang), eigene Gestaltung"
+ },
+ {
+  "datei": "Flyer/Flyer-Autogarage-Service.vte",
+  "titel_de": "Flyer Autogarage (Winter-Check, Preise)",
+  "titel_en": "Car garage service flyer",
+  "kategorie": "Flyer",
+  "format": "A5 hoch, Vorder- und Rückseite",
+  "seiten": 2,
+  "schriften": [
+   "Barlow Semi Condensed",
+   "Russo One"
+  ],
+  "bilder": [
+   {
+    "datei": "garage-werkstatt.png",
+    "herkunft": "OpenAI gpt-image-2 (über ~/Claude/gen_image.py; gpt-image-1 ist abgelöst), Prompt: A clean modern car repair workshop, a mechanic in a dark blue work outfit seen from behind working under a silver hatchback car raised on a lift, tools neatly arranged on a wall, bright LED lighting, polished grey floor, no visible brand logos, no readable text, face not visible.",
+    "dpi": 270
+   },
+   {
+    "datei": "garage-reifen.png",
+    "herkunft": "OpenAI gpt-image-2 (über ~/Claude/gen_image.py; gpt-image-1 ist abgelöst), Prompt: A neat stack of four winter tyres on alloy rims in a clean workshop, a torque wrench lying in front, soft workshop light, shallow depth of field, no brand names visible on the tyres.",
+    "dpi": 300
+   }
+  ],
+  "quelle": "Vorbild: Werkstatt-Aktionsflyer Reifenwechsel/Winter-Check, eigene Gestaltung"
+ },
+ {
+  "datei": "Flyer/Flyer-Elektroinstallationen.vte",
+  "titel_de": "Flyer Elektriker",
+  "titel_en": "Electrician flyer",
+  "kategorie": "Flyer",
+  "format": "A4 hoch",
+  "seiten": 1,
+  "schriften": [
+   "Exo 2",
+   "Open Sans"
+  ],
+  "bilder": [
+   {
+    "datei": "elektro-verteiler.png",
+    "herkunft": "OpenAI gpt-image-2 (über ~/Claude/gen_image.py; gpt-image-1 ist abgelöst), Prompt: Close-up of an electrician's hands with insulated screwdriver working on a modern, neatly wired residential distribution board with circuit breakers, colourful wires neatly arranged, a voltage tester nearby, cool clean light, no face, no brand logos, no readable text.",
+    "dpi": 300
+   },
+   {
+    "datei": "elektro-pv.png",
+    "herkunft": "OpenAI gpt-image-2 (über ~/Claude/gen_image.py; gpt-image-1 ist abgelöst), Prompt: A modern Swiss single-family house with black solar panels covering the roof and an electric car charging at a wall box in the carport, blue sky, green lawn, sunny day, no brand logos, no readable text, no number plates.",
+    "dpi": 289
+   }
+  ],
+  "quelle": "Vorbild: Elektroinstallateur-Flyer (Installationen, PV, E-Mobilität, Smart Home), eigene Gestaltung"
+ },
+ {
+  "datei": "Plakate/Schaufensterplakat-Schluesselservice.vte",
+  "titel_de": "Schaufensterplakat Gewerbe",
+  "titel_en": "Shop window poster",
+  "kategorie": "Plakate",
+  "format": "A2 hoch (420×594 mm)",
+  "seiten": 1,
+  "schriften": [
+   "Arvo",
+   "Ultra"
+  ],
+  "bilder": [
+   {
+    "datei": "schaufenster-schluessel.png",
+    "herkunft": "OpenAI gpt-image-2 (über ~/Claude/gen_image.py; gpt-image-1 ist abgelöst), Prompt: A cobbler and key-cutting workshop counter, close-up of a key cutting machine with brass keys, a leather shoe on a last, tools and blank keys hanging behind, warm light, craftsmanship, no text, no logos.",
+    "dpi": 167
+   }
+  ],
+  "quelle": "Vorbild: Schaufensterplakat Kleingewerbe mit Preisliste, eigene Gestaltung"
+ },
+ {
+  "datei": "Flyer/Farbkarte-Malerei.vte",
+  "titel_de": "Farbkarte Malerei",
+  "titel_en": "Painter's colour card",
+  "kategorie": "Flyer",
+  "format": "A4 hoch, 2 Seiten",
+  "seiten": 2,
+  "schriften": [
+   "Newsreader",
+   "Syne"
+  ],
+  "bilder": [
+   {
+    "datei": "farbe-raum.png",
+    "herkunft": "OpenAI gpt-image-2 (über ~/Claude/gen_image.py; gpt-image-1 ist abgelöst), Prompt: A calm, modern living room with one wall freshly painted in a warm muted terracotta colour, the other walls in warm off-white, a light linen armchair, a wooden side table with a ceramic vase and dried grasses, oak floor, soft daylight, interior design photography, no people.",
+    "dpi": 288
+   },
+   {
+    "datei": "farbe-rolle.png",
+    "herkunft": "OpenAI gpt-image-2 (über ~/Claude/gen_image.py; gpt-image-1 ist abgelöst), Prompt: Close-up of a paint roller applying a sage green colour to a wall, a paint tray, small paint pots in muted earthy colours and a few paper colour swatches on a drop sheet, soft daylight, no text, no labels, no logos.",
+    "dpi": 289
+   }
+  ],
+  "quelle": "Vorbild: Farbkollektion/Farbfächer der Farbenhersteller, eigene Farbtöne und Gestaltung"
+ },
+ {
+  "datei": "Buero/Regierapport-und-Rechnung-Sanitaer.vte",
+  "titel_de": "Regierapport und Rechnung (Handwerk)",
+  "titel_en": "Work report and invoice (trades)",
+  "kategorie": "Buero",
+  "format": "A4 hoch, 2 Seiten",
+  "seiten": 2,
+  "schriften": [
+   "Ubuntu",
+   "Ubuntu Mono"
+  ],
+  "bilder": [],
+  "quelle": "Vorbild: Regierapport/Rapportzettel und Handwerkerrechnung (Arbeit/Material getrennt), eigene Gestaltung"
+ },
+ {
+  "datei": "Plakate/Fahrzeugbeschriftung-Spenglerei.vte",
+  "titel_de": "Fahrzeugbeschriftung (Entwurf mit Ansichten)",
+  "titel_en": "Vehicle lettering proof (views)",
+  "kategorie": "Plakate",
+  "format": "A3 quer",
+  "seiten": 1,
+  "schriften": [
+   "Archivo",
+   "Archivo Black"
+  ],
+  "bilder": [
+   {
+    "datei": "auto-seite.png",
+    "herkunft": "OpenAI gpt-image-2 (über ~/Claude/gen_image.py; gpt-image-1 ist abgelöst), Prompt: Plain studio product photograph of a white panel delivery van, exact orthographic side view from the left side, completely white blank body with no lettering, no logos, no brand badges, no number plate, black wheels, standing on a seamless pure white background, soft even lighting, very subtle floor shadow, the whole vehicle visible with margin.",
+    "dpi": 149
+   },
+   {
+    "datei": "auto-heck.png",
+    "herkunft": "OpenAI gpt-image-2 (über ~/Claude/gen_image.py; gpt-image-1 ist abgelöst), Prompt: Plain studio product photograph of the rear of a white panel delivery van, exact straight-on rear view, two closed rear doors, completely blank white body with no lettering, no logos, no brand badges, no number plate, on a seamless pure white background, soft even lighting, the whole vehicle visible with margin.",
+    "dpi": 217
+   }
+  ],
+  "quelle": "Vorbild: Entwurfsblatt Fahrzeugbeschriftung (Seiten, Heck, Farben, Freigabe), eigene Gestaltung"
+ }
+]

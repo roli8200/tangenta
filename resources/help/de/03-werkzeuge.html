@@ -83,6 +83,7 @@ a { color: #1f5fae; }
 <p>Mit dem Werkzeug <strong>Auswahl</strong> wählen, verschieben, skalieren, drehen und neigen Sie Objekte.</p>
 <ul>
 <li><strong>Klick</strong> auf ein Objekt wählt es aus, <code>Umschalt</code>+Klick fügt es hinzu oder nimmt es aus der Auswahl.</li>
+<li><code>Strg</code>+Klick wählt ein einzelnes Objekt innerhalb einer Gruppe, ohne die Gruppe aufzulösen (bei der Belegung «Windows-Standard» nicht, dort dupliziert <code>Strg</code> beim Ziehen).</li>
 <li><strong>Ziehen im Leeren</strong> zieht einen Auswahlrahmen auf. Gewählt werden nur Objekte, die ganz im Rahmen liegen. Mit <code>Umschalt</code> kommen sie zur bestehenden Auswahl dazu.</li>
 <li><strong>Ziehen eines Objekts</strong> verschiebt die Auswahl. Während des Ziehens bleibt das Original stehen, die neue Lage erscheint als blauer Umriss.</li>
 <li><strong>Eckgriffe</strong> skalieren proportional, <strong>Seitengriffe</strong> nur in eine Richtung.</li>
@@ -396,6 +397,14 @@ a { color: #1f5fae; }
 <li><code>Umschalt</code>+Klick oder Ziehen über Zellen markiert einen Bereich.</li>
 <li>Eine Palettenfarbe (Linksklick) färbt den Hintergrund der aktuellen Zelle.</li>
 <li><code>Esc</code> oder ein Klick ausserhalb beendet die Bearbeitung.</li>
+</ul>
+<h3 id="table-paste"><a name="table-paste"></a>Aus Excel oder Calc einfügen</h3>
+<p>Kopieren Sie Zellen in Excel oder LibreOffice Calc und fügen Sie sie in TANGENTA mit <code>Strg+V</code> ein:</p>
+<ul>
+<li><strong>Nichts markiert:</strong> TANGENTA erkennt die Zellen als Tabelle (nicht als Bild) und öffnet <strong>Tabelle importieren</strong>; dort wählen Sie den sichtbaren Ausschnitt.</li>
+<li><strong>Eine Tabelle markiert:</strong> Nur die Werte werden ab der ersten Zelle ersetzt. Schrift, Farben, Rahmen und Spaltenbreiten bleiben; fehlen Zeilen oder Spalten, kommen sie im Format der letzten dazu. So bringen Sie eine schön gestaltete Tabelle mit neuen Zahlen auf den Stand.</li>
+<li><strong>Tabelle in Bearbeitung:</strong> Die Werte kommen ab der aktuellen Zelle, der eingefügte Bereich ist danach markiert.</li>
+<li>Eine einzelne Zelle ohne markierte Tabelle wird Text. <strong>Bearbeiten &gt; Inhalte einfügen …</strong> bietet auch <strong>Tabelle (Excel, Calc)</strong> oder <strong>Bild</strong> zur Wahl.</li>
 </ul>
 <p>Im Menü <strong>Tabelle</strong> finden Sie <strong>Neue Tabelle erstellen …</strong>, <strong>Text in Tabelle konvertieren …</strong>, Zeilen und Spalten einfügen, auswählen und löschen, <strong>Zeilen gleichmässig verteilen</strong>, <strong>Spalten gleichmässig verteilen</strong> und <strong>Zellen verbinden</strong> (<code>Strg+M</code>).</p>
 <h2 id="tool-dimension"><a name="tool-dimension"></a>Bemassung</h2>

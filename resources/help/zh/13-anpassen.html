@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>自定义</title><style>
+body { font-size: 10pt; color: #1d1d1d; }
+h1 { font-size: 18pt; color: #1f2d3a; margin-top: 4px; margin-bottom: 10px; }
+h2 { font-size: 13pt; color: #1f2d3a; margin-top: 18px; margin-bottom: 6px; }
+h3 { font-size: 11pt; color: #1f2d3a; margin-top: 12px; margin-bottom: 4px; }
+p, li { line-height: 135%; }
+code { font-family: Consolas, 'DejaVu Sans Mono', monospace; background-color: #f2f3f5; }
+pre { font-family: Consolas, 'DejaVu Sans Mono', monospace; background-color: #f2f3f5; padding: 6px; }
+table { border-collapse: collapse; margin-top: 4px; margin-bottom: 8px; }
+th { background-color: #e4ecf6; text-align: left; padding: 3px 8px; }
+td { padding: 3px 8px; }
+blockquote { background-color: #fff6e5; margin: 6px 0px; padding: 4px 10px; }
+a { color: #1f5fae; }
+</style></head>
+<body>
+<h1 id="_1"><a name="_1"></a>自定义</h1>
+<p>您可以让 TANGENTA 适应您的工作方式：选项对话框中的设置、自定义工具栏、自定义快捷键、界面语言以及图标和工具栏的大小。</p>
+<h2 id="dlg-options"><a name="dlg-options"></a>选项对话框</h2>
+<p>打开 <strong>工具 &gt; 选项…</strong>（<code>Ctrl+J</code>）。左侧是页面树；右侧是所选页面，带有蓝色标题。底部是“确定”、“取消”和“帮助”按钮。</p>
+<ul>
+<li><strong>确定</strong> 应用所有更改；<strong>取消</strong> 放弃更改。</li>
+<li>灰色显示的字段属于 TANGENTA 尚不具备的功能。它们的工具提示为“将在 TANGENTA 的后续版本中提供”。</li>
+<li>程序中的许多地方会直接在相应的页面上打开选项，例如 <strong>视图 &gt; 贴齐 &gt; 设置…</strong>、双击两条标尺之间的角落，或 AI 窗口中的 ⚙ 按钮。</li>
+</ul>
+<p>页面树有三个主要区域。</p>
+<h3 id="_2"><a name="_2"></a>工作区</h3>
+<p>适用于您使用 TANGENTA 工作的设置，与文档无关。</p>
+<table>
+<thead>
+<tr>
+<th>页面</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>常规</td>
+<td>启动行为、“新建文档”对话框、撤销级别数、语言、对话框居中、启动时检查新版本</td>
+</tr>
+<tr>
+<td>显示</td>
+<td>工具提示、带页边框的全屏预览、鼠标滚轮的默认操作（缩放或滚动）</td>
+</tr>
+<tr>
+<td>编辑</td>
+<td>限制角度（默认 15 度）、双击编辑位图、新 SuperClip 框的行为</td>
+</tr>
+<tr>
+<td>贴齐对象</td>
+<td>打开和关闭贴齐（<code>Alt+Z</code>）、贴齐半径、标记、屏幕提示、贴齐页面、节点/边缘/中心贴齐模式</td>
+</tr>
+<tr>
+<td>动态辅助线</td>
+<td>打开和关闭（<code>Alt+Shift+D</code>）、刻度线、间距、角度列表</td>
+</tr>
+<tr>
+<td>对齐辅助线</td>
+<td>打开和关闭（<code>Alt+Shift+A</code>）、颜色、组合或单个对象、边距</td>
+</tr>
+<tr>
+<td>警告</td>
+<td>警告消息列表</td>
+</tr>
+<tr>
+<td>脚本</td>
+<td>脚本文件夹和脚本的时间限制（参见<a href="14-skripte.html">脚本</a>）</td>
+</tr>
+<tr>
+<td>保存</td>
+<td>自动备份和间隔、备份文件夹、保存时创建备份副本</td>
+</tr>
+<tr>
+<td>SuperTrace</td>
+<td>快速描摹的图像类型、性能或质量、合并颜色（参见<a href="08-bitmaps.html#dlg-trace">位图</a>）</td>
+</tr>
+<tr>
+<td>插件</td>
+<td>为插件文件夹保留</td>
+</tr>
+<tr>
+<td>文本</td>
+<td>段落文本框、字体、拼写检查、快速更正（参见<a href="06-text.html">文本</a>）</td>
+</tr>
+<tr>
+<td>工具箱</td>
+<td>工具设置：尺度、形状识别、手绘/贝塞尔、选择工具、椭圆工具、橡皮擦工具、矩形工具、表格工具、连接器工具、网状填充、刻刀、图纸、螺纹、角度尺度、缩放/平移</td>
+</tr>
+<tr>
+<td>自定义</td>
+<td>命令栏、命令（快捷键）、调色板、应用程序</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>提示：</strong> 在 <strong>工具箱 &gt; 选择工具</strong> 下，您可以选择拖动时 <code>Ctrl</code> 和 <code>Shift</code> 的作用：“经典”（Ctrl = 约束，Shift = 从中心）或“Windows 标准”（Ctrl = 复制原始对象，Shift = 约束）。</p>
+</blockquote>
+<h3 id="_3"><a name="_3"></a>文档</h3>
+<p>属于当前文档的设置。</p>
+<table>
+<thead>
+<tr>
+<th>页面</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>常规</td>
+<td>填充开放式曲线、视图模式、再制距离</td>
+</tr>
+<tr>
+<td>页面大小</td>
+<td>大小和方向、页边框、渲染分辨率、出血</td>
+</tr>
+<tr>
+<td>布局</td>
+<td>全页、书籍、小册子、帐篷卡、侧折或顶折、平行折；对开页</td>
+</tr>
+<tr>
+<td>标签</td>
+<td>普通纸张或标签纸</td>
+</tr>
+<tr>
+<td>背景</td>
+<td>无背景、纯色或位图</td>
+</tr>
+<tr>
+<td>辅助线</td>
+<td>显示和贴齐辅助线、颜色；子页面水平、垂直、辅助线（倾斜）和预设</td>
+</tr>
+<tr>
+<td>网格</td>
+<td>文档网格、基线网格、像素网格</td>
+</tr>
+<tr>
+<td>标尺</td>
+<td>方向键微调距离（按住 <code>Shift</code> 更大，按住 <code>Ctrl</code> 更小）、单位、原点、刻度分割、绘图比例</td>
+</tr>
+<tr>
+<td>保存</td>
+<td>优化保存的文件</td>
+</tr>
+<tr>
+<td>HTML 导出</td>
+<td><strong>文件 &gt; 发布到 Web：HTML…</strong> 的设置</td>
+</tr>
+</tbody>
+</table>
+<p>更多信息请参见<a href="11-seiten-ebenen.html">页面和图层</a>和<a href="12-dateien.html">文件</a>两章。</p>
+<h3 id="_4"><a name="_4"></a>全局</h3>
+<p>适用于整个程序的设置。</p>
+<table>
+<thead>
+<tr>
+<th>页面</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>打印</td>
+<td>默认打印样式、仅打印当前页面；子页面驱动程序兼容性</td>
+</tr>
+<tr>
+<td>位图效果</td>
+<td>位图效果的预览方式、最近使用的值</td>
+</tr>
+<tr>
+<td>过滤器</td>
+<td>支持的图像格式；子页面关联（将文件类型与 TANGENTA 关联，在 Windows 上）</td>
+</tr>
+<tr>
+<td>颜色</td>
+<td>专色（计划中）</td>
+</tr>
+<tr>
+<td>图片搜索</td>
+<td>各图库的 API 密钥，带测试功能（参见<a href="10-bildersuche.html">图片搜索</a>）</td>
+</tr>
+<tr>
+<td>AI</td>
+<td>AI 访问、“允许修改”的默认值、Claude Code 的路径（参见<a href="09-ki.html#dlg-ai-accounts">AI 助手</a>）</td>
+</tr>
+<tr>
+<td>网页搜索</td>
+<td>AI 使用的搜索服务：SearXNG 或 Brave Search</td>
+</tr>
+</tbody>
+</table>
+<h2 id="dlg-customize-toolbars"><a name="dlg-customize-toolbars"></a>自定义工具栏</h2>
+<p>将常用命令放到您自己的工具栏上。每个菜单命令都可以放在那里，包括工具。</p>
+<p><a href="https://www.youtube.com/watch?v=Gho-_xoUqXM">视频：TANGENTA 新手入门 – 一门课程掌握所有重要工具</a></p>
+<h3 id="_5"><a name="_5"></a>创建工具栏</h3>
+<ol>
+<li>打开 <strong>工具 &gt; 选项 &gt; 工作区 &gt; 自定义 &gt; 命令栏</strong>。</li>
+<li>在“自定义工具栏”区域中，单击 <strong>新建…</strong>。</li>
+<li>输入名称并单击“确定”确认。</li>
+</ol>
+<p>新工具栏出现在主窗口顶部单独的一行中。只要它是空的，就会显示提示“将命令拖到此处”。</p>
+<p>在“自定义工具栏”区域中，您还可以：</p>
+<ul>
+<li>使用复选框显示或隐藏工具栏</li>
+<li>使用 <strong>重命名…</strong> 重命名工具栏</li>
+<li>使用 <strong>删除</strong> 删除工具栏（需确认）</li>
+</ul>
+<h3 id="_6"><a name="_6"></a>添加命令</h3>
+<ol>
+<li>在选项打开的情况下，切换到 <strong>工作区 &gt; 自定义 &gt; 命令</strong> 页面。</li>
+<li>在左上方选择组：一个菜单（例如“文件”或“对象”）、用于工具的“工具箱”，或用于方向键命令的“微移”。</li>
+<li>将命令从列表拖到您的工具栏上。一条黑线显示插入位置。</li>
+</ol>
+<p>一个命令在同一工具栏上最多出现一次。如果再次将其拖入，TANGENTA 只会移动它。</p>
+<p><img alt="选项的“命令”页面，正在将一个命令拖到自定义工具栏上" src="../img/en/dlg-options-commands.png" width="760" /></p>
+<h3 id="_7"><a name="_7"></a>排列、分隔线、删除</h3>
+<p>选项对话框打开时，自定义工具栏处于编辑模式，并以蓝色虚线框标出。在此期间，主窗口的其余部分被锁定。</p>
+<ul>
+<li><strong>移动</strong>：将按钮拖到同一工具栏的其他位置或另一个自定义工具栏上。</li>
+<li><strong>移除</strong>：将按钮拖出工具栏并在任意位置松开。</li>
+<li><strong>右键单击按钮</strong>：“在前面插入分隔线”或“从工具栏中移除”。</li>
+<li><strong>右键单击工具栏的空白区域</strong>：“添加分隔线”。</li>
+</ul>
+<p>选项未打开时，按钮正常工作。按住 <code>Alt</code> 可移动按钮或将其拖出。</p>
+<h3 id="_8"><a name="_8"></a>移动工具栏</h3>
+<p>每个自定义工具栏的开头都有一个手柄。拖动手柄可将工具栏停靠到窗口的另一条边上，或使其自由浮动。TANGENTA 会记住工具栏的内容和位置。</p>
+<h2 id="dlg-shortcuts"><a name="dlg-shortcuts"></a>更改快捷键</h2>
+<p>每个菜单命令、每个工具以及方向键微移命令都可以有自己的快捷键。默认分配列在<a href="15-tastenkuerzel.html">快捷键</a>一章中。</p>
+<ol>
+<li>打开 <strong>工具 &gt; 选项 &gt; 工作区 &gt; 自定义 &gt; 命令</strong>。</li>
+<li>在左上方选择组，然后在列表中选择命令。</li>
+<li>在右侧切换到 <strong>快捷键</strong> 选项卡。</li>
+<li>单击“新快捷键：”字段，然后按下所需的组合键。</li>
+<li>在“当前指定给：”下，您可以看到该快捷键是否已属于另一个命令。</li>
+<li>单击 <strong>指定</strong>。</li>
+<li>单击“确定”关闭选项。</li>
+</ol>
+<p>一个快捷键始终只属于一个命令。如果分配一个已在使用的快捷键，之前的命令将失去它。</p>
+<p>“快捷键”选项卡上的其他按钮：</p>
+<ul>
+<li><strong>删除</strong> 删除所选命令的快捷键。“当前快捷键：”列表显示当前的快捷键。</li>
+<li><strong>全部重置</strong> 将所有快捷键恢复为默认值。</li>
+</ul>
+<p>其他选项卡：</p>
+<ul>
+<li><strong>常规</strong> 显示命令的简短说明（“工具提示帮助：”）以及可以在哪里找到它（“当前可用于：”），包括您的自定义工具栏。</li>
+<li><strong>外观</strong> 显示命令的标题和图标。</li>
+</ul>
+<blockquote>
+<p><strong>注意：</strong> <code>Space</code> 和方向键等绘图区快捷键只有在绘图区具有焦点时才起作用。在泊坞窗的字段和列表中，这些键保持其正常含义。</p>
+</blockquote>
+<h2 id="_9"><a name="_9"></a>界面语言</h2>
+<p>TANGENTA 支持 Deutsch、English、Français、Italiano、Español、Português 和简体中文。除非您另行选择，否则它会跟随系统语言；如果 TANGENTA 不支持该语言，则以英语显示。</p>
+<ol>
+<li>选择 <strong>视图 &gt; 语言</strong>。在每种语言中，菜单名称都另外包含“(Language)”，这样即使在不熟悉的语言中也能找到它。</li>
+<li>选择一种语言或“跟随系统”。</li>
+<li>新语言在下次启动程序时生效。TANGENTA 会询问是否立即重新启动。如果有未保存的更改，它会在重新启动之前询问。</li>
+</ol>
+<p>在 <strong>工具 &gt; 选项 &gt; 工作区 &gt; 常规</strong> 的“语言 (Language)：”字段中也可以进行相同的选择。</p>
+<blockquote>
+<p><strong>提示：</strong> 拼写检查的语言与此无关。它在 <strong>工具 &gt; 选项 &gt; 工作区 &gt; 文本 &gt; 快速更正</strong> 的“语言：”字段中设置。</p>
+</blockquote>
+<h2 id="_10"><a name="_10"></a>界面大小</h2>
+<p>如果图标、工具栏和文本太小或太大，请在 <strong>视图 &gt; 界面大小</strong> 下设置大小：</p>
+<table>
+<thead>
+<tr>
+<th>条目</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>70% 到 200%</td>
+<td>分级放大或缩小整个界面（70、75、80、90、100、110、125、150、175、200%）</td>
+</tr>
+<tr>
+<td>适合屏幕大小（当前 …%）</td>
+<td>图标、工具栏和调色板在每个屏幕上大小相同，与系统缩放无关</td>
+</tr>
+</tbody>
+</table>
+<p>默认值为 100%，不适合屏幕大小；此时 TANGENTA 与其他程序一样跟随系统缩放。如果在系统缩放比例较高的 4K 屏幕上界面占用空间过多，请选择 90%、80% 或 75%：页面和绘图区会获得更多空间，文本保持清晰。新大小在下次启动程序时生效；TANGENTA 会提供立即重新启动的选项。</p>
+<h2 id="_11"><a name="_11"></a>其他自定义</h2>
+<ul>
+<li><strong>显示和隐藏工具栏</strong>：<strong>工具 &gt; 选项 &gt; 工作区 &gt; 自定义 &gt; 命令栏</strong>：菜单栏、状态栏、标准、属性栏、工具箱、标尺。</li>
+<li><strong>泊坞窗</strong>：通过 <strong>窗口 &gt; 泊坞窗</strong> 显示和隐藏它们，通过标题栏移动它们（参见<a href="02-oberflaeche.html">用户界面</a>）。</li>
+<li><strong>窗口位置</strong>：退出时，TANGENTA 会记住主窗口、泊坞窗和自定义工具栏的大小和位置。</li>
+<li><strong>校准标尺</strong>：在 <strong>工具 &gt; 选项 &gt; 工作区 &gt; 工具箱 &gt; 缩放/平移</strong> 下，<strong>校准标尺…</strong> 使屏幕上的标尺与真实尺子一致，从而使 100% 缩放对应实际大小。</li>
+</ul>
+</body></html>

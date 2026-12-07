@@ -2,6 +2,8 @@
 
 #include <QFont>
 #include <QFontMetricsF>
+#include <QGlyphRun>
+#include <QRawFont>
 
 #include "TableFormula.h"
 
@@ -206,7 +208,7 @@ void TableObject::setCellBorder(int row, int column, int side, int code)
     if (row < 0 || column < 0 || row >= rows() || column >= columns() || side < 0 || side > 3)
         return;
     const auto [r, c] = anchorOf(row, column);
-    m_cells[index(r, c)].borders[std::size_t(side)] = std::clamp(code, 0, 4);
+    m_cells[index(r, c)].borders[std::size_t(side)] = validBorder(code);
     invalidate();
 }
 
@@ -224,6 +226,14 @@ int TableObject::borderCode(int style, const std::optional<Color>& color)
     if (!color || style <= 1 || (color->r == 0 && color->g == 0 && color->b == 0))
         return style;
     return int((quint32(color->r) << 24) | (quint32(color->g) << 16) | (quint32(color->b) << 8) | 0x10u | quint32(style));
+}
+
+int TableObject::validBorder(int code)
+{
+    const int style = borderStyle(code);
+    if (style > 5)
+        return 0;
+    return (code & 0x10) ? code : style;
 }
 
 int TableObject::borderRank(int code)
@@ -333,6 +343,32 @@ void TableObject::copyContentFrom(const TableObject& o)
     spansChanged();
 }
 
+void TableObject::mergeEditsFrom(const TableObject& base, const TableObject& edited)
+{
+    const int rowCount = std::min({rows(), base.rows(), edited.rows()});
+    const int colCount = std::min({columns(), base.columns(), edited.columns()});
+    for (int r = 0; r < rowCount; ++r)
+        for (int c = 0; c < colCount; ++c) {
+            const Cell& e = edited.m_cells[edited.index(r, c)];
+            if (e == base.m_cells[base.index(r, c)])
+                continue;
+            Cell& mine = m_cells[index(r, c)];
+            const int rowSpan = mine.rowSpan, colSpan = mine.colSpan;
+            mine = e;
+            mine.rowSpan = rowSpan;
+            mine.colSpan = colSpan;
+        }
+    for (int c = 0; c < colCount && c < m_colWidths.size(); ++c)
+        if (edited.m_colWidths.value(c) != base.m_colWidths.value(c))
+            m_colWidths[c] = edited.m_colWidths.value(c);
+    for (int r = 0; r < rowCount && r < m_rowHeights.size(); ++r)
+        if (edited.m_rowHeights.value(r) != base.m_rowHeights.value(r))
+            m_rowHeights[r] = edited.m_rowHeights.value(r);
+    if (!(edited.window() == base.window()))
+        setWindow(edited.window());
+    spansChanged();
+}
+
 bool TableObject::sameContent(const TableObject& o) const
 {
     return m_colWidths == o.m_colWidths && m_rowHeights == o.m_rowHeights && m_cells == o.m_cells && m_link == o.m_link && m_linkSheet == o.m_linkSheet && m_rules == o.m_rules && m_margin == o.m_margin
@@ -420,6 +456,46 @@ void TableObject::setCellText(int row, int column, const QString& text)
         return;
     m_cells[index(row, column)].text = text;
     invalidate();
+}
+
+int TableObject::pasteValues(const QList<QStringList>& values, int row, int column)
+{
+    if (values.isEmpty() || row < 0 || column < 0)
+        return 0;
+    int width = 0;
+    for (const QStringList& r : values)
+        width = std::max(width, int(r.size()));
+    // Fehlende Zeilen und Spalten anhängen, Format wie die bisher letzte (ohne Text, ohne Verbindung)
+    auto blank = [](Cell k) {
+        k.text.clear();
+        k.rowSpan = 1;
+        k.colSpan = 1;
+        return k;
+    };
+    while (rows() < row + values.size()) {
+        const int last = rows() - 1;
+        insertRow(rows());
+        for (int c = 0; c < columns(); ++c)
+            m_cells[index(rows() - 1, c)] = blank(m_cells[index(last, c)]);
+    }
+    while (columns() < column + width) {
+        const int last = columns() - 1;
+        insertColumn(columns());
+        for (int r = 0; r < rows(); ++r)
+            m_cells[index(r, columns() - 1)] = blank(m_cells[index(r, last)]);
+    }
+    int written = 0;
+    for (int r = 0; r < values.size(); ++r)
+        for (int c = 0; c < values[r].size(); ++c) {
+            const int tr = row + r, tc = column + c;
+            if (anchorOf(tr, tc) != std::pair{tr, tc})
+                continue; // von einer verbundenen Zelle verdeckt
+            m_cells[index(tr, tc)].text = values[r][c];
+            ++written;
+        }
+    spansChanged();
+    invalidate();
+    return written;
 }
 
 void TableObject::setCellFill(int row, int column, std::optional<Color> fill)
@@ -1134,10 +1210,19 @@ QList<TextObject::Piece> TableObject::textPieces() const
                     QList<TextObject::Piece> pieces = cellText.pieces();
                     double dy = 0;
                     if (cell.valign != 0) {
+                        // Nach der Grundlinie der letzten Zeile (plus Unterlänge der Schrift) ausrichten, nicht nach der
+                        // Tinte: sonst stehen Wörter mit g, p, y höher als ihre Nachbarn (Video 54)
+                        double baseline = -1, descent = 0;
                         QRectF ink;
-                        for (const TextObject::Piece& piece : std::as_const(pieces))
+                        for (const TextObject::Piece& piece : std::as_const(pieces)) {
                             ink = ink.united(piece.path.boundingRect());
-                        const double used = ink.bottom() + margin * 0.3;
+                            for (const QGlyphRun& run : piece.runs) {
+                                for (const QPointF& at : run.positions())
+                                    baseline = std::max(baseline, at.y());
+                                descent = std::max(descent, run.rawFont().descent());
+                            }
+                        }
+                        const double used = (baseline >= 0 ? (baseline + descent) / TextObject::kUnitsPerMm : ink.bottom()) + margin * 0.3;
                         const double room = vertical ? cr.width() : cr.height();
                         dy = std::max(0.0, cell.valign == 1 ? (room - used) / 2 : room - used);
                     }
@@ -1168,16 +1253,19 @@ QList<PropertyDescriptor> TableObject::propertyDescriptors() const
     using K = PropertyDescriptor::Kind;
     PropertyDescriptor rows{QStringLiteral("rows"), QObject::tr("Zeilen"), QStringLiteral("graph-rows"), K::Number};
     rows.minimum = 1;
-    rows.maximum = 200;
+    rows.maximum = 1048576; // wie Excel: importierte Tabellen haben oft Hunderte Zeilen
     rows.stackWithNext = true;
     PropertyDescriptor cols{QStringLiteral("columns"), QObject::tr("Spalten"), QStringLiteral("graph-columns"), K::Number};
     cols.minimum = 1;
-    cols.maximum = 200;
-    PropertyDescriptor size{QStringLiteral("fontSize"), QObject::tr("Schriftgrösse der Zellen (pt)"), QStringLiteral("font"), K::Number};
+    cols.maximum = 16384;
+    // Schrift der Zellen (Video 61: nicht wählbar) und Grösse mit einer Nachkommastelle (8,5 pt zeigte «9»)
+    PropertyDescriptor family{QStringLiteral("fontFamily"), QObject::tr("Schrift der Zellen"), QStringLiteral("font"), K::Font};
+    family.separatorBefore = true;
+    PropertyDescriptor size{QStringLiteral("fontSize"), QObject::tr("Schriftgrösse der Zellen (pt)"), QString(), K::Number};
     size.minimum = 1;
     size.maximum = 500;
-    size.separatorBefore = true;
-    return {rows, cols, size};
+    size.decimals = 1;
+    return {rows, cols, family, size};
 }
 
 QVariant TableObject::propertyValue(const QString& id) const
@@ -1188,6 +1276,8 @@ QVariant TableObject::propertyValue(const QString& id) const
         return columns();
     if (id == QLatin1String("fontSize"))
         return m_format.sizePt;
+    if (id == QLatin1String("fontFamily"))
+        return m_format.family;
     return {};
 }
 
@@ -1199,6 +1289,11 @@ bool TableObject::setPropertyValue(const QString& id, const QVariant& value)
         setColumns(value.toInt());
     else if (id == QLatin1String("fontSize")) {
         m_format.sizePt = std::max(1.0, value.toDouble());
+        invalidate();
+    } else if (id == QLatin1String("fontFamily")) {
+        if (value.toString().trimmed().isEmpty())
+            return false;
+        m_format.family = value.toString().trimmed();
         invalidate();
     } else
         return false;
@@ -1321,7 +1416,7 @@ void TableObject::readProperties(const QJsonObject& in)
         m_cells[i].wrap = o.value(QStringLiteral("wrap")).toBool(true);
         const QJsonArray borders = o.value(QStringLiteral("borders")).toArray();
         for (int k = 0; k < 4 && k < borders.size(); ++k)
-            m_cells[i].borders[std::size_t(k)] = std::clamp(borders[k].toInt(), 0, 4);
+            m_cells[i].borders[std::size_t(k)] = validBorder(borders[k].toInt());
         m_cells[i].rowSpan = std::max(1, o.value(QStringLiteral("rowSpan")).toInt(1));
         m_cells[i].colSpan = std::max(1, o.value(QStringLiteral("colSpan")).toInt(1));
     }

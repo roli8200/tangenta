@@ -142,6 +142,14 @@ fi
 strip --strip-unneeded "$STAGE$PREFIX/bin/tangenta" "$LIB"/*.so* 2>/dev/null || true
 find "$PLUG" -name '*.so' -exec strip --strip-unneeded {} \; 2>/dev/null || true
 
+# Stiltransfer AdaIN (MIT) gehört zum Programm (kein Download möglich); Vorgabe-Ordner für die IT-Datei
+# /etc/tangenta/tangenta.ini (ROKA 04.12.2026: nur das leere Verzeichnis, keine ini)
+mkdir -p "$STAGE/usr/share/tangenta/models" "$STAGE/etc/tangenta"
+for m in adain-encoder.onnx adain-decoder.onnx; do
+    install -m644 "/extras/models/$m" "$STAGE/usr/share/tangenta/models/$m"
+done
+cp /src/packaging/LICENSE-AdaIN.txt "$STAGE/usr/share/doc/tangenta/AdaIN-MIT.txt"
+
 log "Abhängigkeiten ermitteln"
 VERSION=$(sed -n 's/^project(Tangenta VERSION \([0-9.]*\).*/\1/p' /src/CMakeLists.txt)
 WORK=/tmp/shlibs
@@ -170,7 +178,7 @@ Architecture: amd64
 Maintainer: Intersoft Networks <info@intersoft-networks.ch>
 Installed-Size: $SIZE
 Depends: $DEPENDS
-Recommends: libgs10 | libgs9
+Recommends: libgs10 | libgs9, tangenta-templates, tangenta-fonts, tangenta-models
 Section: graphics
 Priority: optional
 Homepage: https://tangenta.ch
@@ -196,3 +204,78 @@ OUT="/out/tangenta_${VERSION}-1~${SUFFIX}_amd64.deb"
 dpkg-deb --root-owner-group -Zxz --build "$STAGE" "$OUT"
 dpkg-deb --info "$OUT" | sed -n '/Package:/,/Description:/p'
 ls -l "$OUT"
+
+# --- Zusatzpakete für alle Ziele (Architecture: all), einmal je Version (ROKA 04.12.2026) ---
+# all_deb <name> <stage> <beschreibung> [Depends]: Steuerdatei schreiben und packen
+all_deb() {
+    local name=$1 stage=$2 summary=$3 depends=${4:-}
+    mkdir -p "$stage/DEBIAN" "$stage/usr/share/doc/$name"
+    cp /src/LICENSE "$stage/usr/share/doc/$name/copyright"
+    {
+        echo "Package: $name"
+        echo "Version: ${VERSION}-1"
+        echo "Architecture: all"
+        echo "Maintainer: Intersoft Networks <info@intersoft-networks.ch>"
+        echo "Installed-Size: $(du -sk "$stage" | cut -f1)"
+        [ -n "$depends" ] && echo "Depends: $depends"
+        echo "Enhances: tangenta"
+        echo "Section: graphics"
+        echo "Priority: optional"
+        echo "Homepage: https://tangenta.ch"
+        echo "Description: $summary"
+        echo " Zusatz für den Vektorgrafik-Editor TANGENTA; wird von tangenta empfohlen."
+    } > "$stage/DEBIAN/control"
+    dpkg-deb --root-owner-group -Zxz --build "$stage" "/out/${name}_${VERSION}-1_all.deb"
+    ls -l "/out/${name}_${VERSION}-1_all.deb"
+}
+
+if [ ! -f "/out/tangenta-templates_${VERSION}-1_all.deb" ]; then
+    log "tangenta-templates"
+    S=/tmp/stage-vorlagen && rm -rf "$S"
+    mkdir -p "$S/usr/share/tangenta/vorlagen"
+    (cd /src/packaging/templates && find . -name '*.vte' -exec install -Dm644 {} "$S/usr/share/tangenta/vorlagen/{}" \;)
+    all_deb tangenta-templates "$S" "Vorlagen für TANGENTA (Flyer, Karten, Plakate, Büro ...)"
+fi
+
+if [ ! -f "/out/tangenta-fonts_${VERSION}-1_all.deb" ]; then
+    log "tangenta-fonts"
+    S=/tmp/stage-schriften && rm -rf "$S"
+    FD="$S/usr/share/fonts/truetype/tangenta"
+    # Liste aus fonts-index.json; Liberation bringt Debian selbst mit (fonts-liberation)
+    python3 - /extras/fonts "$FD" "$S/usr/share/doc/tangenta-fonts" <<'PY'
+import json, os, re, shutil, sys
+src, dst, doc = sys.argv[1:4]
+index = json.load(open(os.path.join(src, 'fonts-index.json'), encoding='utf-8'))
+folders = set()
+for f in index:
+    if f['family'].startswith('Liberation '):
+        continue
+    folder, name = f['file'].split('/', 1)
+    os.makedirs(os.path.join(dst, folder), exist_ok=True)
+    shutil.copy(os.path.join(src, folder, name), os.path.join(dst, folder, name))
+    folders.add(folder)
+for folder in folders:
+    for n in os.listdir(os.path.join(src, folder)):
+        if re.search(r'(OFL|LICEN[CS]E|UFL|GUST)', n, re.I):
+            os.makedirs(os.path.join(doc, folder), exist_ok=True)
+            shutil.copy(os.path.join(src, folder, n), os.path.join(doc, folder, n))
+print(len([f for f in index if not f['family'].startswith('Liberation ')]), 'Schriftdateien in', len(folders), 'Familien')
+PY
+    find "$S" -type f -exec chmod 644 {} \;
+    mkdir -p "$S/DEBIAN"
+    printf '#!/bin/sh\nset -e\ncommand -v fc-cache >/dev/null && fc-cache -s /usr/share/fonts/truetype/tangenta 2>/dev/null || true\n' > "$S/DEBIAN/postinst"
+    printf '#!/bin/sh\nset -e\ncommand -v fc-cache >/dev/null && fc-cache -s 2>/dev/null || true\n' > "$S/DEBIAN/postrm"
+    chmod 755 "$S/DEBIAN/postinst" "$S/DEBIAN/postrm"
+    all_deb tangenta-fonts "$S" "Schriften für TANGENTA (freie Lizenzen, mit Umlauten)" "fontconfig, fonts-liberation"
+fi
+
+if [ ! -f "/out/tangenta-models_${VERSION}-1_all.deb" ]; then
+    log "tangenta-models"
+    S=/tmp/stage-modelle && rm -rf "$S"
+    mkdir -p "$S/usr/share/tangenta/models"
+    for m in /extras/models/*.onnx; do
+        case "$(basename "$m")" in adain-*) continue ;; esac # gehört ins Programm
+        install -m644 "$m" "$S/usr/share/tangenta/models/"
+    done
+    all_deb tangenta-models "$S" "KI-Modelle für TANGENTA (Freistellen, Strichzeichnung, Skizze, Tiefe)"
+fi

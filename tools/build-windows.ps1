@@ -31,6 +31,8 @@ if (-not $SkipTests) {
 
 New-Item -ItemType Directory -Force $target | Out-Null
 Copy-Item (Join-Path $build 'tangenta.exe') $target -Force
+# Explorer-Vorschau für .vek/.vte (eigenständig, ohne Qt; Setup und Programm melden sie an)
+Copy-Item (Join-Path $build 'tangenta-thumbs.dll') $target -Force
 # Warnungen auf stderr (z.B. fehlende dxcompiler.dll) sind kein Fehler; es zählt der Rückgabewert
 $ErrorActionPreference = 'Continue'
 & (Join-Path $qtDir 'bin\windeployqt.exe') --release --no-system-d3d-compiler `

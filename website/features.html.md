@@ -120,7 +120,7 @@ Von der ersten Linie bis zum Druckbogen: Was TANGENTA kann, auf einen Blick.
 
 ### Oberfläche
 
-- In sieben Sprachen
+- In sieben Sprachen, auch die Hilfe (F1)
 - Eigene Tastenkürzel für jeden Befehl
 - Andockfenster als Reiter oder untereinander
 - Zahlenfelder rechnen (297/2)

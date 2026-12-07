@@ -249,7 +249,8 @@ QStringList knownSubstitutes(const QString& key)
         {{QStringLiteral("optima")}, {QStringLiteral("Optima"), QStringLiteral("Candara")}},
         {{QStringLiteral("franklingothic")}, {QStringLiteral("Franklin Gothic Book"), QStringLiteral("Franklin Gothic Medium")}},
         {{QStringLiteral("din")}, {QStringLiteral("Bahnschrift"), QStringLiteral("DIN")}},
-        {{QStringLiteral("calibri")}, {QStringLiteral("Calibri"), QStringLiteral("Carlito")}},
+        // Carlito ist aus Lato abgeleitet (Video 66: Lato fehlte in den Vorschlägen)
+        {{QStringLiteral("calibri"), QStringLiteral("carlito")}, {QStringLiteral("Calibri"), QStringLiteral("Carlito"), QStringLiteral("Lato")}},
         {{QStringLiteral("cambria")}, {QStringLiteral("Cambria"), QStringLiteral("Caladea")}},
         {{QStringLiteral("times"), QStringLiteral("nimbusroman"), QStringLiteral("tinos")},
          {QStringLiteral("Times New Roman"), QStringLiteral("Liberation Serif"), QStringLiteral("Tinos")}},
@@ -346,7 +347,8 @@ QString familyFromBaseName(const QString& baseName, bool* bold, bool* italic)
     static const QStringList suffixes{QStringLiteral("BoldItalic"), QStringLiteral("BoldOblique"), QStringLiteral("SemiBold"),
                                       QStringLiteral("Semibold"),   QStringLiteral("ExtraBold"),   QStringLiteral("Bold"),
                                       QStringLiteral("Italic"),     QStringLiteral("Oblique"),     QStringLiteral("Black"),
-                                      QStringLiteral("Light"),      QStringLiteral("Medium")};
+                                      QStringLiteral("Light"),      QStringLiteral("Medium"),      QStringLiteral("Regular"),
+                                      QStringLiteral("Book"),       QStringLiteral("Normal")}; // «Poppins Regular» (Video 66)
     for (const QString& w : suffixes)
         if (family.endsWith(w) && family.size() > w.size() + 2) {
             style.prepend(w);
@@ -417,9 +419,15 @@ QList<Candidate> suggest(const ImportedFont& font, int count)
     const QStringList substitutes = knownSubstitutes(key);
 
     QList<Candidate> out;
+    QSet<QString> seen; // dieselbe Familie von zwei Herstellern («Nimbus Sans Narrow [urw]» und «[UKWN]») nur einmal
     for (const QString& family : QFontDatabase::families(QFontDatabase::Latin)) {
         if (QFontDatabase::isPrivateFamily(family) || family.startsWith(QLatin1Char('@')))
             continue;
+        const qsizetype foundry = family.indexOf(QStringLiteral(" ["));
+        const QString plain = (foundry > 0 ? family.left(foundry) : family).toLower();
+        if (seen.contains(plain))
+            continue;
+        seen.insert(plain);
         QFont qf(family);
         qf.setPixelSize(1000);
         qf.setBold(font.bold);
@@ -621,5 +629,7 @@ int reloadInstalledFonts()
     ++g_generation;
     return int(QFontDatabase::families().size() - before.size());
 }
+
+void familiesChanged() { ++g_generation; }
 
 } // namespace vek::fontmatch

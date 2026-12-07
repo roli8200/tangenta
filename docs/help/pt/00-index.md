@@ -1,0 +1,77 @@
+# Ajuda do TANGENTA
+
+Bem-vindo ao TANGENTA. Esta ajuda explica como desenhar, criar layouts, editar imagens e imprimir ou compartilhar o seu trabalho com o programa.
+
+## O que é o TANGENTA?
+
+O TANGENTA é um programa gratuito de gráficos vetoriais para Windows, macOS e Linux. Ele foi feito para todos que trabalham com gráficos vetoriais clássicos: menus, atalhos, janelas de encaixe e ferramentas estão onde você espera. `F6` desenha um retângulo, `Ctrl+Q` converte em curvas, `G` inicia o preenchimento interativo.
+
+- **Desenho e formas**: retângulo, elipse, polígono, estrela, espiral, mão livre, Bézier, mídia artística, formas perfeitas, tabelas, cotas e conectores; edição de nós, soldar, aparar, faca e borracha.
+- **Preenchimento, contorno e efeitos**: preenchimentos gradientes, padrões, texturas, preenchimento de malha, mistura, contorno, extrusão, envelope, sombra, transparência, lente e SuperClip.
+- **Texto**: texto artístico e texto de parágrafo, quadros vinculados, texto no caminho, grade de linha de base e verificação ortográfica.
+- **Imagens**: importação até dados brutos de câmera, correções de imagem, efeitos de bitmap, SuperTrace (converter bitmaps em vetores), edição de imagens com IA e recortes.
+- **Assistente de IA**: descreve, desenha e opera o TANGENTA no seu documento.
+- **Arquivos**: formato próprio `.vek`; abre CDR, CMX, PDF, AI, SVG, EPS e DXF; exporta PDF, SVG, EPS, DXF, CDR e os formatos de imagem comuns.
+
+O TANGENTA é software livre sob a GNU General Public License, versão 3. Você pode usá-lo sem custos de licença em quantos computadores quiser, inclusive na empresa.
+
+![Janela principal do TANGENTA com um cartaz em edição](img/main-window.png)
+
+## Como esta ajuda está organizada
+
+Os capítulos se complementam. Se você é novo no programa, comece pelos dois primeiros.
+
+Esta ajuda está disponível em alemão, inglês, francês, italiano, espanhol, português e chinês. O idioma segue o idioma da interface que você define em **Exibir > Idioma**.
+
+| Capítulo | Conteúdo |
+|---|---|
+| [Primeiros passos](01-erste-schritte.md) | Instalação, primeiro documento, tamanho da página, salvar, abrir, desfazer |
+| [A interface](02-oberflaeche.md) | Janela principal, barras, janelas de encaixe, paleta de cores, exibição, zoom, vários documentos, área de transferência |
+| [Ferramentas](03-werkzeuge.md) | todas as ferramentas da caixa de ferramentas |
+| [Editar objetos](04-objekte.md) | selecionar, transformar, organizar, alinhar, agrupar, modelar, editar curvas |
+| [Preenchimento e contorno](05-fuellung-kontur.md) | preenchimentos, contornos, cores, paleta de cores |
+| [Texto](06-text.md) | texto artístico, texto de parágrafo, grade de linha de base, verificação ortográfica |
+| [Efeitos](07-effekte.md) | mistura, contorno, extrusão, envelope, sombra, transparência, lente, SuperClip e mais |
+| [Bitmaps](08-bitmaps.md) | importar e ajustar imagens, efeitos de bitmap, SuperTrace, edição de imagens com IA, recortes |
+| [Assistente de IA](09-ki.md) | Assistente de IA e acessos de IA |
+| [Pesquisa de imagens](10-bildersuche.md) | encontrar e inserir fotos e ícones gratuitos |
+| [Páginas e camadas](11-seiten-ebenen.md) | páginas, página mestre, camadas, Gerenciador de objetos, linhas-guia, grade |
+| [Arquivos](12-dateien.md) | formatos, importação e exportação, CDR, PDF, impressão, imposição |
+| [Personalizar](13-anpassen.md) | opções, barras de ferramentas próprias, atalhos, idioma, tamanho da interface |
+| [Scripts](14-skripte.md) | automatizar tarefas com JavaScript |
+| [Atalhos de teclado](15-tastenkuerzel.md) | todos os atalhos por área |
+| [Perguntas frequentes](16-fragen.md) | respostas a perguntas comuns e ajuda em caso de problemas |
+
+### Abrir a ajuda
+
+- Pressione `F1` ou escolha **Ajuda > Conteúdo da ajuda** para abrir esta ajuda no programa.
+- **Ajuda > TANGENTA na Web (tangenta.ch)** abre o site com recursos, download e tutoriais.
+- **Ajuda > Sobre o TANGENTA …** mostra a versão instalada.
+
+### Convenções desta ajuda
+
+- Os comandos de menu aparecem em negrito com uma seta: **Arquivo > Salvar** significa: menu "Arquivo", comando "Salvar".
+- As teclas aparecem assim: `Ctrl+Z`, `Shift`, `Alt`, `F1`. No macOS, `Ctrl` geralmente corresponde à tecla Command `⌘`.
+- As observações aparecem destacadas como Dica ou Atenção.
+
+## Vídeos tutoriais
+
+Tutoriais em vídeo no YouTube mostram passo a passo como criar logotipos, folhetos, padrões e letterings no TANGENTA. Os vídeos são narrados em alemão e têm uma faixa de áudio em inglês, que o YouTube seleciona de acordo com as suas configurações de idioma.
+
+Para começar:
+
+- [Vídeo: Noções básicas do TANGENTA para iniciantes – todas as ferramentas importantes em um curso](https://www.youtube.com/watch?v=Gho-_xoUqXM)
+- [Vídeo: TANGENTA – gráficos vetoriais gratuitos para Windows e Linux (introdução)](https://www.youtube.com/watch?v=TQNrNcHEbmg)
+- [Vídeo: A ferramenta Seleção – dimensionar, espelhar, girar, inclinar, duplicar](https://www.youtube.com/watch?v=NiArYGaMrtI)
+- [Vídeo: Design de logotipo para iniciantes: um monograma com estilo](https://www.youtube.com/watch?v=uUS2I5sUQF8)
+
+Recursos do programa:
+
+- [Vídeo: Gerenciar várias páginas – janela de encaixe Páginas e exibição de várias páginas](https://www.youtube.com/watch?v=snarzYb2rqY)
+- [Vídeo: Pesquisa de imagens: encontrar fotos e ícones gratuitos, configurar chaves de API](https://www.youtube.com/watch?v=gYRQ35fvKL0)
+- [Vídeo: Configurar e usar a IA no TANGENTA – logotipo, texto e foto sob pedido](https://www.youtube.com/watch?v=38FLp_RBsBg)
+- [Vídeo: Efeitos de bitmap em resumo: 8 efeitos em uma foto](https://www.youtube.com/watch?v=zhL5F3JGeNI)
+
+Todos os vídeos, organizados por categoria, estão na página Tutoriais: https://tangenta.ch/tutorials.html
+
+Para o canal do YouTube: https://www.youtube.com/channel/UCaCO4A6aae508OXRuN7OF1g

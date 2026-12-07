@@ -2,6 +2,7 @@
 
 #include "Document.h"
 
+#include <QImage>
 #include <QString>
 
 #include <memory>
@@ -20,12 +21,17 @@ namespace io {
 inline constexpr int FormatVersion = 1;
 inline constexpr char MimeType[] = "application/x-vektoreditor";
 inline constexpr char FileSuffix[] = "vek";
+// Vorlage (ROKA 30.11., wie Word-Vorlagen): gleiches Format; Öffnen ergibt ein neues, unbenanntes Dokument
+inline constexpr char TemplateSuffix[] = "vte";
 
-bool save(const Document& doc, const QString& path, QString* error = nullptr);
+// thumbnailPng: Vorschaubild (PNG) der ersten Seite, kommt als «thumbnail.png» in den Container (Vorlagen-Dialog)
+bool save(const Document& doc, const QString& path, QString* error = nullptr, const QByteArray& thumbnailPng = {});
+// Vorschaubild aus einer gespeicherten Datei, ohne das Dokument zu laden; leer, wenn keines drin ist
+QImage thumbnail(const QString& path);
 std::unique_ptr<Document> load(const QString& path, QString* error = nullptr);
 
 // Ohne Datei, für Tests und Zwischenablage
-QByteArray saveToBytes(const Document& doc, QString* error = nullptr);
+QByteArray saveToBytes(const Document& doc, QString* error = nullptr, const QByteArray& thumbnailPng = {});
 std::unique_ptr<Document> loadFromBytes(const QByteArray& data, QString* error = nullptr);
 
 } // namespace io

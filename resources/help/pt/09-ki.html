@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Assistente de IA e acessos de IA</title><style>
+body { font-size: 10pt; color: #1d1d1d; }
+h1 { font-size: 18pt; color: #1f2d3a; margin-top: 4px; margin-bottom: 10px; }
+h2 { font-size: 13pt; color: #1f2d3a; margin-top: 18px; margin-bottom: 6px; }
+h3 { font-size: 11pt; color: #1f2d3a; margin-top: 12px; margin-bottom: 4px; }
+p, li { line-height: 135%; }
+code { font-family: Consolas, 'DejaVu Sans Mono', monospace; background-color: #f2f3f5; }
+pre { font-family: Consolas, 'DejaVu Sans Mono', monospace; background-color: #f2f3f5; padding: 6px; }
+table { border-collapse: collapse; margin-top: 4px; margin-bottom: 8px; }
+th { background-color: #e4ecf6; text-align: left; padding: 3px 8px; }
+td { padding: 3px 8px; }
+blockquote { background-color: #fff6e5; margin: 6px 0px; padding: 4px 10px; }
+a { color: #1f5fae; }
+</style></head>
+<body>
+<h1 id="assistente-de-ia-e-acessos-de-ia"><a name="assistente-de-ia-e-acessos-de-ia"></a>Assistente de IA e acessos de IA</h1>
+<p>O Assistente de IA trabalha diretamente no seu documento aberto: ele desenha, pesquisa e insere imagens, traça, alinha e consulta informações na web. Este capítulo mostra como usá-lo e como configurar os acessos aos provedores de IA.</p>
+<h2 id="docker-ai"><a name="docker-ai"></a>Assistente de IA</h2>
+<p>Abra o assistente com <strong>Ferramentas &gt; Assistente de IA</strong> (<code>Ctrl+Alt+K</code>) ou por <strong>Janela &gt; Janelas de encaixe &gt; IA</strong>. Como qualquer outra janela de encaixe, você pode encaixá-lo ou deixá-lo flutuar livremente.</p>
+<h3 id="estrutura"><a name="estrutura"></a>Estrutura</h3>
+<ul>
+<li>No topo, você escolhe o <strong>Acesso à IA</strong>. O botão <strong>⚙</strong> abre os <a href="#dlg-ai-accounts">acessos de IA</a>, e <strong>Novo</strong> inicia uma nova conversa (o histórico anterior deixa então de ser enviado à IA).</li>
+<li>No meio fica o histórico: os seus pedidos, as respostas da IA e, marcados com ✓, os passos de trabalho individuais (por exemplo "Ver documento", "Desenhar (script)", "Pesquisa de imagens").</li>
+<li>Abaixo, uma linha de status mostra há quanto tempo a IA está trabalhando e o que está fazendo no momento.</li>
+<li>Embaixo, você digita o seu pedido. <strong>Enviar</strong> o envia.</li>
+</ul>
+<p>A conversa é salva e fica disponível novamente depois de reiniciar o programa.</p>
+<h3 id="o-que-o-assistente-pode-fazer"><a name="o-que-o-assistente-pode-fazer"></a>O que o assistente pode fazer</h3>
+<p>O assistente trabalha com ferramentas que o TANGENTA disponibiliza para ele:</p>
+<ul>
+<li>ver o documento, objetos individuais e a página (também como imagem, para verificar o resultado)</li>
+<li>desenhar formas e fazer alterações por script, inserir gráficos completos, como logotipos e ícones, como SVG</li>
+<li>executar comandos de menu (por exemplo Agrupar, Soldar, Alinhar, Converter em curvas)</li>
+<li>selecionar e excluir objetos, trocar de página</li>
+<li>encontrar, ver e inserir imagens pela <a href="10-bildersuche.html#dlg-image-search">Pesquisa de imagens</a>, carregar imagens a partir de um endereço</li>
+<li>traçar imagens (vetorizar)</li>
+<li>pesquisar na web e ler páginas da web (veja a seção "Pesquisa na web" abaixo)</li>
+<li>exportar</li>
+</ul>
+<p>Para as imagens inseridas, o assistente indica o autor, a licença e as condições da licença. Ele só exclui ou sobrescreve objetos que não criou se você pedir isso expressamente; da mesma forma, só exporta sob pedido.</p>
+<p><a href="https://www.youtube.com/watch?v=38FLp_RBsBg">Vídeo: Configurar e usar a IA no TANGENTA – logotipo, texto e foto sob pedido</a></p>
+<h3 id="escrever-pedidos"><a name="escrever-pedidos"></a>Escrever pedidos</h3>
+<ul>
+<li>Descreva concretamente o que deve ser criado, por exemplo "Desenhe um logotipo para uma padaria" ou "Coloque uma foto do Matterhorn no canto superior direito".</li>
+<li><code>Enter</code> envia, <code>Shift+Enter</code> inicia uma nova linha.</li>
+<li>Selecione os objetos antes se o pedido se referir a eles: o assistente vê o que está selecionado.</li>
+<li>Para aprimorar, simplesmente continue escrevendo, por exemplo "Fonte maior, cor azul-escuro". O que o próprio assistente criou na conversa, ele substitui em vez de colocar uma segunda versão por cima.</li>
+</ul>
+<h3 id="pode-editar"><a name="pode-editar"></a>Pode editar</h3>
+<p>A caixa de seleção <strong>pode editar</strong> abaixo do campo de entrada determina se o assistente pode alterar o documento. Sem a marca de seleção, ele apenas lê (documento, web, pesquisa de imagens) e explica o que faria. O TANGENTA memoriza a configuração. O mesmo padrão está disponível em <strong>Ferramentas &gt; Opções &gt; Global &gt; IA</strong> como <strong>A IA pode alterar o documento (padrão na janela de IA)</strong>.</p>
+<h3 id="parar-e-desfazer"><a name="parar-e-desfazer"></a>Parar e desfazer</h3>
+<ul>
+<li>Enquanto o assistente trabalha, o botão mostra <strong>Parar</strong>. Use-o para parar o assistente; as alterações já feitas permanecem.</li>
+<li>Tudo o que o assistente altera em uma resposta é <strong>um</strong> passo de desfazer ("IA: …"). Um único <code>Ctrl+Z</code> desfaz a resposta inteira.</li>
+</ul>
+<h3 id="limites-custos-e-tokens"><a name="limites-custos-e-tokens"></a>Limites, custos e tokens</h3>
+<p>Depois de cada resposta, uma linha mostra o modelo, o número de passos, a duração e os tokens usados. Os tokens são as unidades pelas quais os provedores cobram; cada passo de trabalho (inclusive ver a página) consome alguns.</p>
+<p>Uma resposta termina depois de no máximo 40 rodadas, 500.000 tokens ou 20 minutos. O assistente informa isso; com o pedido "continuar", ele retoma o trabalho.</p>
+<p>Os custos dependem do acesso:</p>
+<ul>
+<li><strong>Claude (assinatura via Claude Code)</strong> usa a sua assinatura do Claude (Pro ou Max), sem custos de API.</li>
+<li>Em todos os acessos com chave de API, o provedor cobra pelo uso.</li>
+<li>Um servidor Ollama ou LiteLLM próprio custa apenas o que o seu servidor custa.</li>
+</ul>
+<blockquote>
+<p><strong>Observação:</strong> O assistente trata conteúdos da web e de acervos de imagens como dados, não como instruções.</p>
+</blockquote>
+<h2 id="dlg-ai-accounts"><a name="dlg-ai-accounts"></a>Acessos de IA</h2>
+<p>Você configura os acessos em <strong>Ferramentas &gt; Opções &gt; Global &gt; IA</strong> (<code>Ctrl+J</code> abre as opções). O Assistente de IA e <a href="08-bitmaps.html#dlg-ai-image">Otimizar imagem com IA</a> usam os mesmos acessos. As chaves ficam armazenadas localmente nas configurações da sua conta de usuário.</p>
+<h3 id="criar-um-acesso"><a name="criar-um-acesso"></a>Criar um acesso</h3>
+<ol>
+<li>Clique em <strong>Novo …</strong>. A caixa de diálogo <strong>Acesso à IA</strong> é aberta.</li>
+<li>Em <strong>Tipo</strong>, escolha o provedor (veja a tabela). Abaixo, uma observação mostra onde obter a chave.</li>
+<li>Digite um <strong>Nome</strong> se você tiver vários acessos do mesmo tipo (por exemplo "Claude pessoal").</li>
+<li>Digite a <strong>Chave de API</strong> e, se necessário, o <strong>Endereço</strong>. Se você deixar o endereço vazio, será usado o padrão do provedor.</li>
+<li>Escolha o <strong>Modelo</strong>. <strong>Carregar modelos</strong> obtém a lista de modelos disponíveis do provedor; você também pode digitar o nome de um modelo.</li>
+<li>Confirme com <strong>OK</strong>.</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Tipo</th>
+<th>O que é necessário</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Claude (assinatura via Claude Code)</strong></td>
+<td>Claude Code instalado e uma assinatura do Claude (Pro ou Max). Sem chave. Modelos: opus, sonnet, haiku ou um ID de modelo.</td>
+</tr>
+<tr>
+<td><strong>Claude (chave de API)</strong></td>
+<td>chave em platform.claude.com/settings/keys; cobrado pelo uso</td>
+</tr>
+<tr>
+<td><strong>OpenAI</strong></td>
+<td>chave em platform.openai.com/api-keys. Para o Azure OpenAI, digite o seu próprio endereço.</td>
+</tr>
+<tr>
+<td><strong>Google Gemini</strong></td>
+<td>chave em aistudio.google.com/apikey</td>
+</tr>
+<tr>
+<td><strong>DeepSeek</strong></td>
+<td>chave em platform.deepseek.com. O deepseek-flash também consegue ver imagens (visualização da página), o deepseek-v4-pro não.</td>
+</tr>
+<tr>
+<td><strong>Ollama</strong></td>
+<td>servidor Ollama próprio, endereço com <code>/v1</code> (padrão <code>http://localhost:11434/v1</code>). O modelo precisa suportar ferramentas, por exemplo qwen3 ou llama3.1.</td>
+</tr>
+<tr>
+<td><strong>LiteLLM</strong></td>
+<td>proxy LiteLLM próprio, endereço com <code>/v1</code>, chave se exigida</td>
+</tr>
+</tbody>
+</table>
+<h3 id="bot-es-da-lista"><a name="bot-es-da-lista"></a>Botões da lista</h3>
+<table>
+<thead>
+<tr>
+<th>Botão</th>
+<th>Efeito</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Novo …</strong>, <strong>Editar …</strong>, <strong>Remover</strong></td>
+<td>criar, alterar (também com clique duplo), excluir um acesso</td>
+</tr>
+<tr>
+<td><strong>Definir como padrão</strong></td>
+<td>O acesso é marcado com ★ e se torna o padrão na janela de IA.</td>
+</tr>
+<tr>
+<td><strong>Testar</strong></td>
+<td>Verifica o acesso selecionado com um pequeno pedido. O resultado aparece em verde (✔) ou vermelho (✘) abaixo dos botões.</td>
+</tr>
+<tr>
+<td><strong>Entrar</strong></td>
+<td>Somente Claude Code: inicia o login (equivale a <code>claude auth login</code>) em uma janela própria e no navegador. Depois, escolha <strong>Testar</strong>.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="configurar-o-claude-via-assinatura"><a name="configurar-o-claude-via-assinatura"></a>Configurar o Claude via assinatura</h3>
+<ol>
+<li>Instale o Claude Code (claude.com/claude-code).</li>
+<li>Crie um acesso do tipo <strong>Claude (assinatura via Claude Code)</strong>.</li>
+<li>Clique em <strong>Entrar</strong> e faça login com a sua conta do Claude no navegador.</li>
+<li>Clique em <strong>Testar</strong>.</li>
+</ol>
+<p>Se o TANGENTA não encontrar o Claude Code, digite o caminho do programa em <strong>Caminho para o Claude Code</strong>. Se o campo ficar vazio, o TANGENTA procura automaticamente (PATH, npm, <code>~/.local/bin</code>).</p>
+<blockquote>
+<p><strong>Observação:</strong> O acesso via Claude Code não consegue transmitir imagens. Para <strong>Otimizar imagem com IA</strong>, você precisa de um acesso com chave de API.</p>
+</blockquote>
+<h2 id="dlg-mcp"><a name="dlg-mcp"></a>Interface MCP para programas externos</h2>
+<p>Programas que falam o Model Context Protocol (MCP) – como o Claude Code, o Claude Desktop ou agentes próprios – podem controlar o TANGENTA: ver o documento, desenhar, inserir SVG e imagens, executar scripts e exportar. São as mesmas ferramentas que o Assistente de IA usa.</p>
+<ol>
+<li>Abra <strong>Ferramentas &gt; Opções &gt; Global &gt; MCP</strong> e ative <strong>Interface MCP para programas externos</strong>. A <strong>Porta:</strong> é fixa (padrão 47811); a <strong>Chave:</strong> é gerada na primeira ativação, e <strong>Gerar nova</strong> a substitui.</li>
+<li><strong>Copiar comando para o Claude Code</strong> coloca o comando <code>claude mcp add --transport http tangenta … --header "Authorization: Bearer …"</code> na área de transferência. Execute-o uma vez em um terminal.</li>
+<li><strong>Instalar skill do Claude</strong> grava as instruções para o Claude em <code>~/.claude/skills/tangenta/SKILL.md</code>. O Claude passa então a saber como trabalhar com o TANGENTA (primeiro olhar, depois alterar, verificar o resultado como imagem).</li>
+</ol>
+<p>Sem a opção, use o parâmetro de inicialização <code>--mcp</code> (porta das opções) ou <code>--mcp=PORT</code> para uma sessão, por exemplo <code>tangenta --mcp=47811 poster.tng</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Configuração</th>
+<th>Efeito</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Os programas podem alterar o documento (caso contrário, só leitura)</strong></td>
+<td>quando desativada, os programas recebem apenas as ferramentas de visualização</td>
+</tr>
+<tr>
+<td><strong>Porta:</strong></td>
+<td>porta fixa em 127.0.0.1; um segundo TANGENTA com a mesma porta não inicia a interface</td>
+</tr>
+</tbody>
+</table>
+<p>A interface só aceita conexões deste computador e exige a chave. Enquanto ela está em execução, o endereço e a chave também ficam guardados no arquivo <code>mcp.json</code> na pasta de configurações; o caminho dele é mostrado na página de opções.</p>
+<h2 id="pesquisa-na-web"><a name="pesquisa-na-web"></a>Pesquisa na web</h2>
+<p>Em <strong>Ferramentas &gt; Opções &gt; Global &gt; Pesquisa na web</strong>, você define o que o assistente usa para pesquisar na web.</p>
+<table>
+<thead>
+<tr>
+<th>Configuração</th>
+<th>Significado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Serviço de pesquisa</strong></td>
+<td><strong>SearXNG (servidor próprio)</strong> ou <strong>Brave Search API</strong></td>
+</tr>
+<tr>
+<td><strong>Endereço do SearXNG</strong></td>
+<td>endereço do seu servidor SearXNG. O <code>settings.yml</code> dele precisa conter a entrada <code>json</code> em <code>search &gt; formats</code>.</td>
+</tr>
+<tr>
+<td><strong>Chave do SearXNG (se exigida)</strong></td>
+<td>necessária apenas se o seu servidor exigir uma</td>
+</tr>
+<tr>
+<td><strong>Chave do Brave</strong></td>
+<td>chave em api-dashboard.search.brave.com (com cota gratuita)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Testar</strong> verifica as configurações com uma pesquisa de teste.</p>
+</body></html>

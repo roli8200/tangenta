@@ -25,6 +25,8 @@ public:
     // window: Elternfenster für Rückfragen (Download)
     explicit SubjectFinder(QWidget* window);
     void find(const QImage& image, Method method);
+    // Vor find(): fehlt das lokale Modell, jetzt fragen, ob es geladen werden soll (false = abgelehnt)
+    bool prepare(Method method);
     bool busy() const { return m_busy; }
     // Anfrage abbrechen (OpenAI) bzw. das Ergebnis verwerfen (lokal)
     void cancel();
@@ -47,6 +49,7 @@ private:
     QImage m_image;
     bool m_busy = false;
     bool m_cancelled = false;
+    bool m_downloadConfirmed = false;
     QNetworkAccessManager* m_net = nullptr;
     QPointer<QNetworkReply> m_reply;
 };

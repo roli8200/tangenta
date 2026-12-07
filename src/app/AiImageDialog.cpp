@@ -15,6 +15,7 @@
 #include <QPlainTextEdit>
 #include <QProgressBar>
 #include <QThread>
+#include <QScrollBar>
 #include <QTimer>
 #include <QCheckBox>
 #include <QComboBox>
@@ -634,6 +635,15 @@ void AiProgressWindow::log(const QString& line)
     m_midLine = false;
     const qint64 s = m_elapsed.elapsed() / 1000;
     m_log->appendPlainText(QStringLiteral("[%1 s] %2").arg(s).arg(line));
+    scrollLogToEnd();
+}
+
+void AiProgressWindow::scrollLogToEnd()
+{
+    // auch nachdem das Zwischenbild Platz genommen hat (Video 44: die letzten Zeilen lagen unter dem Rand)
+    QScrollBar* bar = m_log->verticalScrollBar();
+    bar->setValue(bar->maximum());
+    QTimer::singleShot(0, m_log, [log = m_log] { log->verticalScrollBar()->setValue(log->verticalScrollBar()->maximum()); });
 }
 
 void AiProgressWindow::appendText(const QString& piece)
@@ -686,6 +696,7 @@ void AiProgressWindow::setPartialImage(const QImage& image, int index, int total
     if (!image.isNull()) {
         m_preview->setPixmap(QPixmap::fromImage(image.scaled(m_preview->size() - QSize(4, 4), Qt::KeepAspectRatio, Qt::SmoothTransformation)));
         m_preview->show();
+        scrollLogToEnd();
     }
     setStage(1);
     m_partial = std::max(m_partial, double(index + 1) / (std::max(1, total) + 1));

@@ -46,6 +46,14 @@ public:
 
     QString name() const { return m_name; }
     void setName(const QString& name) { m_name = name; }
+    // Sprachfassungen: Id des Gegenstücks auf der Originalseite (0 = keins). Damit finden Verweise (verkettete
+    // Rahmen, Klone, Verbinder) beim Neuaufbau einer einzelnen Fassung ihr Ziel in derselben Sprache.
+    NodeId sourceId() const { return m_source; }
+    void setSourceId(NodeId id) { m_source = id; }
+    // Nur im Speicher: Id des Originals, wenn der Knoten als Kopie eingelesen wurde (serial::Ids::Drop). Damit
+    // schreibt Transaction::commit Verweise innerhalb der Kopie (Text am Pfad, Klon, Verbinder) auf die Kopie um.
+    NodeId copiedFrom() const { return m_copiedFrom; }
+    void setCopiedFrom(NodeId id) { m_copiedFrom = id; }
 
 protected:
     Node() = default;
@@ -60,6 +68,8 @@ private:
     Node* m_parent = nullptr;
     std::vector<std::unique_ptr<Node>> m_children;
     QString m_name;
+    NodeId m_source = InvalidNodeId;
+    NodeId m_copiedFrom = InvalidNodeId;
 };
 
 // Hängt child an einen Teilbaum, der noch in keinem Dokument liegt (Aufbau vor dem Einfügen).

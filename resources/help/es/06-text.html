@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Texto</title><style>
+body { font-size: 10pt; color: #1d1d1d; }
+h1 { font-size: 18pt; color: #1f2d3a; margin-top: 4px; margin-bottom: 10px; }
+h2 { font-size: 13pt; color: #1f2d3a; margin-top: 18px; margin-bottom: 6px; }
+h3 { font-size: 11pt; color: #1f2d3a; margin-top: 12px; margin-bottom: 4px; }
+p, li { line-height: 135%; }
+code { font-family: Consolas, 'DejaVu Sans Mono', monospace; background-color: #f2f3f5; }
+pre { font-family: Consolas, 'DejaVu Sans Mono', monospace; background-color: #f2f3f5; padding: 6px; }
+table { border-collapse: collapse; margin-top: 4px; margin-bottom: 8px; }
+th { background-color: #e4ecf6; text-align: left; padding: 3px 8px; }
+td { padding: 3px 8px; }
+blockquote { background-color: #fff6e5; margin: 6px 0px; padding: 4px 10px; }
+a { color: #1f5fae; }
+</style></head>
+<body>
+<h1 id="texto"><a name="texto"></a>Texto</h1>
+<p>TANGENTA tiene dos tipos de texto: el texto artístico, para títulos, rótulos y etiquetas cortas, y el texto de párrafo, para textos más largos dentro de marcos. Este capítulo muestra cómo escribir texto, darle formato, adaptarlo a un trayecto, hacerlo fluir por varios marcos, alinearlo con la cuadrícula de línea base y revisar su ortografía.</p>
+<h2 id="escribir-texto"><a name="escribir-texto"></a>Escribir texto</h2>
+<p>Elija la herramienta <strong>Texto</strong> (<code>F8</code>); véase también <a href="03-werkzeuge.html#tool-text">Herramientas</a>.</p>
+<ul>
+<li><strong>Texto artístico</strong>: haga clic en el área de dibujo y empiece a escribir. La línea base de la primera línea queda en el punto del clic. El texto artístico no tiene marco; cada nueva línea se empieza con <code>Enter</code>.</li>
+<li><strong>Texto de párrafo</strong>: trace un marco y escriba. El texto salta de línea automáticamente en el borde del marco.</li>
+</ul>
+<p>Para editar un texto existente, haga clic en él con la herramienta Texto. <code>Esc</code> termina la edición. Un texto del que ha borrado todos los caracteres desaparece al terminar la edición.</p>
+<p>Mientras escribe, se aplican estas teclas:</p>
+<table>
+<thead>
+<tr>
+<th>Tecla</th>
+<th>Efecto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Enter</code></td>
+<td>párrafo nuevo</td>
+</tr>
+<tr>
+<td><code>Tab</code></td>
+<td>insertar una tabulación</td>
+</tr>
+<tr>
+<td><code>Ctrl+Left arrow</code> / <code>Ctrl+Right arrow</code></td>
+<td>una palabra hacia atrás / hacia delante</td>
+</tr>
+<tr>
+<td><code>Home</code> / <code>End</code></td>
+<td>inicio de línea / final de línea</td>
+</tr>
+<tr>
+<td><code>Ctrl+Home</code> / <code>Ctrl+End</code></td>
+<td>inicio del texto / final del texto</td>
+</tr>
+<tr>
+<td><code>Ctrl+Backspace</code> / <code>Ctrl+Del</code></td>
+<td>borrar la palabra a la izquierda / a la derecha</td>
+</tr>
+<tr>
+<td><code>Shift</code>+clic o arrastrar</td>
+<td>seleccionar texto</td>
+</tr>
+<tr>
+<td><code>Ctrl+B</code> / <code>Ctrl+I</code> / <code>Ctrl+U</code></td>
+<td>negrita / cursiva / subrayado</td>
+</tr>
+<tr>
+<td><code>Esc</code></td>
+<td>terminar la edición</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>Consejo:</strong> Mientras escribe, todas las teclas pertenecen al texto. Los atajos de una letra como <code>F</code> o <code>T</code> no cambian entonces de herramienta.</p>
+</blockquote>
+<h2 id="dar-formato-a-caracteres-y-p-rrafos"><a name="dar-formato-a-caracteres-y-p-rrafos"></a>Dar formato a caracteres y párrafos</h2>
+<p>Con la herramienta Texto y con un texto seleccionado, la barra de propiedades muestra:</p>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Efecto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Fuente</strong></td>
+<td>elegir o buscar una fuente (véase más abajo)</td>
+</tr>
+<tr>
+<td><strong>Tamaño de fuente</strong></td>
+<td>tamaño en puntos</td>
+</tr>
+<tr>
+<td><strong>Negrita</strong>, <strong>Cursiva</strong>, <strong>Subrayado</strong></td>
+<td>estilo de los caracteres seleccionados</td>
+</tr>
+<tr>
+<td><strong>Alinear a la izquierda</strong>, <strong>Centrado</strong>, <strong>Alinear a la derecha</strong>, <strong>Justificado</strong></td>
+<td>alineación de los párrafos</td>
+</tr>
+<tr>
+<td><strong>Usar separación silábica</strong></td>
+<td>solo texto de párrafo: divide las palabras al final de la línea</td>
+</tr>
+<tr>
+<td><strong>Ajustar a la cuadrícula de línea base</strong></td>
+<td>solo texto de párrafo; véase <a href="#baseline-grid">Cuadrícula de línea base</a></td>
+</tr>
+</tbody>
+</table>
+<p>Mientras escribe, la fuente, el tamaño y el estilo se aplican a los caracteres seleccionados o a lo que escriba a continuación. Si el objeto de texto solo está seleccionado (no en edición), los ajustes se aplican a todo el texto.</p>
+<p>En el <strong>texto artístico</strong>, la alineación decide además qué punto permanece fijo cuando el texto se alarga o se acorta: alineado a la izquierda, el borde izquierdo; <strong>centrado, el centro</strong>; <strong>alineado a la derecha, el borde derecho</strong>. Por eso, un texto artístico alineado a la derecha crece hacia la izquierda al escribir, y uno centrado hacia ambos lados. Esto también se aplica cuando cambia la fuente o el tamaño, o cuando se rellena un campo de fecha de una plantilla. Cambiar solo la alineación no mueve el texto.</p>
+<p>El <strong>color del texto</strong> se elige como en cualquier objeto: clic izquierdo en un color de la paleta para rellenar las letras, clic derecho para darles un contorno. Más información en <a href="05-fuellung-kontur.html">Relleno y contorno</a>.</p>
+<h3 id="buscar-una-fuente"><a name="buscar-una-fuente"></a>Buscar una fuente</h3>
+<p>En el campo <strong>Fuente</strong>, escriba parte del nombre, p. ej. <code>pop</code>. La lista muestra todas las fuentes que contienen ese texto en cualquier parte de su nombre; las mayúsculas y minúsculas no importan. Si coinciden varias fuentes, la lista de coincidencias permanece abierta y usted elige una. Si escribe un nombre completo y pulsa <code>Enter</code>, se selecciona esa fuente. Las fuentes usadas recientemente aparecen al principio de la lista.</p>
+<p>Qué fuentes muestra la lista se ajusta en <strong>Herramientas &gt; Opciones … &gt; Espacio de trabajo &gt; Texto &gt; Fuentes</strong>.</p>
+<h3 id="tabulaciones"><a name="tabulaciones"></a>Tabulaciones</h3>
+<p>Al editar texto de párrafo, la regla superior resalta el marco.</p>
+<ul>
+<li>Haga clic en la regla encima del marco para colocar una tabulación.</li>
+<li>Arrastre una tabulación hacia un lado para moverla.</li>
+<li>Arrástrela hacia abajo, fuera de la regla, para quitarla.</li>
+</ul>
+<p><code>Tab</code> lleva el texto a la siguiente posición de tabulación.</p>
+<h3 id="vi-etas-y-letras-capitulares"><a name="vi-etas-y-letras-capitulares"></a>Viñetas y letras capitulares</h3>
+<p>En el menú <strong>Texto</strong> se activan y desactivan dos formatos de párrafo:</p>
+<ul>
+<li><strong>Texto &gt; Viñetas</strong>: coloca una viñeta delante del párrafo.</li>
+<li><strong>Texto &gt; Letra capitular</strong>: amplía la primera letra del párrafo a lo largo de tres líneas.</li>
+</ul>
+<p>Mientras escribe, ambos comandos se aplican al párrafo que contiene el cursor o a todos los párrafos seleccionados; si un objeto de texto solo está seleccionado, se aplican a todo el texto.</p>
+<h3 id="separar-texto-art-stico-y-convertirlo-en-curvas"><a name="separar-texto-art-stico-y-convertirlo-en-curvas"></a>Separar texto artístico y convertirlo en curvas</h3>
+<ul>
+<li><strong>Organizar &gt; Separar</strong> (<code>Ctrl+K</code>) divide el texto artístico: un texto de varias líneas en líneas, una línea en palabras, una palabra en caracteres individuales. Las partes siguen siendo texto y permanecen en el mismo lugar.</li>
+<li><strong>Organizar &gt; Convertir en curvas</strong> (<code>Ctrl+Q</code>) convierte el texto en curvas. Después ya no puede editar el texto, pero puede remodelar cada letra con la herramienta Forma.</li>
+</ul>
+<h3 id="buscar-y-reemplazar-texto"><a name="buscar-y-reemplazar-texto"></a>Buscar y reemplazar texto</h3>
+<ul>
+<li><strong>Edición &gt; Seleccionar todo &gt; Texto</strong> selecciona todos los objetos de texto.</li>
+<li><strong>Edición &gt; Buscar y reemplazar &gt; Reemplazar texto …</strong> reemplaza un texto en todo el documento.</li>
+</ul>
+<p><a href="https://www.youtube.com/watch?v=2BEWZDCxU9A">Vídeo: Diseñar un folleto inmobiliario completo – marcos de foto, SuperClip y tipografía</a></p>
+<h2 id="docker-text"><a name="docker-text"></a>Espaciado, sangrías y columnas</h2>
+<p>La ventana acoplable <strong>Propiedades de texto</strong> (<strong>Ventana &gt; Ventanas acoplables &gt; Propiedades de texto</strong>) ajusta el espaciado y las columnas. Mientras edita con la herramienta Texto, actúa sobre los caracteres seleccionados o los párrafos que contienen el cursor; en caso contrario, actúa sobre los textos seleccionados completos.</p>
+<table>
+<thead>
+<tr>
+<th>Ajuste</th>
+<th>Efecto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Carácter</strong> – <strong>Espaciado de caracteres:</strong></td>
+<td>espacio entre letras en milésimas del tamaño de fuente (‰ em); los valores negativos juntan las letras</td>
+</tr>
+<tr>
+<td><strong>Párrafo</strong> – <strong>Interlineado:</strong></td>
+<td>distancia entre líneas en % de la altura de línea normal</td>
+</tr>
+<tr>
+<td><strong>Espacio antes:</strong> / <strong>Espacio después:</strong></td>
+<td>espacio antes o después del párrafo en puntos (no se añade espacio antes del primer párrafo de un marco)</td>
+</tr>
+<tr>
+<td><strong>Sangría izquierda:</strong> / <strong>Sangría derecha:</strong></td>
+<td>distancia del párrafo al borde del marco en mm</td>
+</tr>
+<tr>
+<td><strong>Primera línea:</strong></td>
+<td>sangría adicional de la primera línea; los valores negativos dan una sangría francesa</td>
+</tr>
+<tr>
+<td><strong>Evitar viudas y huérfanas</strong> / <strong>Al menos:</strong></td>
+<td>cuando un párrafo pasa a la columna siguiente o al marco enlazado, al menos este número de líneas permanecen juntas al principio y al final (de 2 a 5). Una <strong>huérfana</strong> (primera línea sola abajo) hace pasar todo el párrafo; contra una <strong>viuda</strong> (última línea sola arriba) pasan más líneas. También se evita una <strong>palabra sola en la última línea</strong> de un párrafo: TANGENTA baja a la última línea la palabra anterior. El texto de párrafo nuevo tiene el ajuste activado con 2 líneas; también forma parte de los estilos de párrafo.</td>
+</tr>
+<tr>
+<td><strong>Última tabulación alineada a la derecha en el borde</strong> / <strong>Carácter de relleno:</strong></td>
+<td>la última tabulación del párrafo salta, alineada a la derecha, al borde del marco; puntos, una línea o guiones rellenan el hueco (índice, lista de precios: «Café ....... 4.50»)</td>
+</tr>
+<tr>
+<td><strong>Marco</strong> – <strong>Columnas:</strong> / <strong>Medianil:</strong></td>
+<td>divide un marco de texto de párrafo en columnas de igual anchura; el texto fluye de columna en columna y después a los marcos enlazados</td>
+</tr>
+</tbody>
+</table>
+<h3 id="ajuste-de-texto"><a name="ajuste-de-texto"></a>Ajuste de texto</h3>
+<p>El texto de párrafo puede fluir alrededor de otros objetos. Seleccione el objeto (imagen, forma, curva) y ajuste el área <strong>Ajuste de texto</strong> de la ventana acoplable:</p>
+<ul>
+<li><strong>Ajuste:</strong> <strong>Ninguno</strong>, <strong>Contorno</strong> (el texto sigue la forma del objeto) o <strong>Rectángulo</strong> (el texto evita el rectángulo que lo rodea).</li>
+<li><strong>Distancia:</strong> espacio entre el objeto y el texto en mm.</li>
+</ul>
+<p>El ajuste afecta a todo el texto de párrafo de la misma página; los objetos de la página maestra afectan a todas las páginas. Cuando mueve el objeto, el texto se recoloca de inmediato. Una línea ocupa el primer espacio libre junto al objeto que sea lo bastante ancho.</p>
+<h2 id="docker-styles"><a name="docker-styles"></a>Estilos</h2>
+<p>Los estilos guardan un formato con un nombre. Cuando cambia un estilo, cambian también todos los objetos que lo usan. La ventana acoplable <strong>Estilos</strong> (<strong>Ventana &gt; Ventanas acoplables &gt; Estilos</strong>) gestiona cuatro tipos:</p>
+<ul>
+<li><strong>Estilos de párrafo</strong>: fuente, alineación, espaciado y sangrías de un párrafo.</li>
+<li><strong>Estilos de carácter</strong>: fuente, tamaño, estilo, color e interletraje de caracteres individuales. Un estilo de carácter tiene prioridad sobre el estilo de párrafo.</li>
+<li><strong>Estilos de objeto</strong>: relleno y contorno de una forma.</li>
+<li><strong>Estilos de color</strong>: un color con nombre para el relleno o el contorno.</li>
+</ul>
+<p>Cómo trabajar con estilos:</p>
+<p>Los <strong>estilos de párrafo y de carácter</strong> se crean con <strong>Nuevo …</strong> y se modifican con <strong>Editar …</strong>. Un diálogo muestra todas las propiedades:</p>
+<ul>
+<li><strong>Nombre</strong>, <strong>Basado en</strong> (toma los valores de un estilo existente como punto de partida) y <strong>Estilo del párrafo
+  siguiente</strong> (tras pulsar Enter al final de un párrafo así, se sigue escribiendo con ese estilo, p. ej. «Texto normal» después de
+  «Título 1»).</li>
+<li><strong>Fuente</strong>: tipo de letra, tamaño, negrita, cursiva, subrayado, color de fuente (o <strong>Color del objeto</strong>), interletraje.</li>
+<li><strong>Párrafo</strong> (solo estilos de párrafo): alineación, interlineado, espacio antes y después, sangrías, viñeta, letra capitular,
+  <strong>Evitar viudas y huérfanas</strong> y <strong>Última tabulación alineada a la derecha en el borde</strong> con carácter de relleno.</li>
+<li>Una <strong>vista previa</strong> y una línea que enumera todos los valores.</li>
+</ul>
+<p>Si hay un texto seleccionado o en edición cuando crea el estilo, el diálogo toma su formato y asigna el nuevo estilo
+de inmediato. Modifique un estilo con <strong>Editar …</strong> y todos los textos con ese estilo lo siguen.</p>
+<p>Para los estilos de objeto y de color:</p>
+<ol>
+<li>Dé a un objeto o a un texto el aspecto que debe tener el estilo y selecciónelo.</li>
+<li>Elija el tipo en la parte superior y haga clic en <strong>Nuevo …</strong>. Introduzca un nombre. El estilo se crea y se aplica de inmediato al objeto seleccionado.</li>
+<li>Aplique el estilo a otros objetos con un doble clic en la lista o con <strong>Aplicar</strong>. En la herramienta Texto, esto solo afecta a los caracteres o párrafos seleccionados.</li>
+<li>Para cambiar un estilo, vuelva a dar formato a un objeto que lo use, selecciónelo y haga clic en <strong>Redefinir</strong>. Todos los objetos con este estilo lo siguen.</li>
+</ol>
+<p>En los estilos de color, <strong>Nuevo …</strong> define el color en el diálogo de color; <strong>Como relleno</strong> y <strong>Como contorno</strong> lo aplican, y <strong>Cambiar color …</strong> lo cambia para todos los objetos. <strong>Cambiar nombre …</strong> y <strong>Eliminar</strong> existen para todos los tipos; tras eliminar un estilo, los objetos conservan su aspecto, pero ya no están vinculados al estilo. Los estilos se guardan en el documento y cada cambio se puede deshacer.</p>
+<h2 id="enlazar-marcos-de-texto-de-p-rrafo"><a name="enlazar-marcos-de-texto-de-p-rrafo"></a>Enlazar marcos de texto de párrafo</h2>
+<p>Si un texto no cabe en su marco, hágalo fluir a marcos adicionales. Los marcos enlazados forman una cadena; el texto pasa de un marco al siguiente.</p>
+<p><strong>Con la pestaña del marco:</strong></p>
+<ol>
+<li>Edite el texto de párrafo con la herramienta Texto.</li>
+<li>Haga clic en la pestaña del borde inferior del marco.</li>
+<li>Trace un marco nuevo, o haga clic en un marco de texto de párrafo existente. Un clic en una zona vacía crea un marco nuevo del tamaño del actual.</li>
+</ol>
+<p><strong>Con el menú:</strong></p>
+<ol>
+<li>Seleccione los marcos en el orden deseado (primero el primero, los demás con <code>Shift</code>+clic).</li>
+<li>Elija <strong>Texto &gt; Marcos de texto de párrafo &gt; Vincular</strong>.</li>
+</ol>
+<p><strong>Texto &gt; Marcos de texto de párrafo &gt; Desvincular</strong> rompe la cadena; cada marco conserva el texto que contiene en ese momento.</p>
+<p>En <strong>Herramientas &gt; Opciones … &gt; Espacio de trabajo &gt; Texto &gt; Marcos de texto de párrafo</strong> se activan o desactivan <strong>Mostrar vínculos entre marcos de texto</strong> y <strong>Mostrar marcos de texto</strong>.</p>
+<h2 id="texto-en-un-trayecto"><a name="texto-en-un-trayecto"></a>Texto en un trayecto</h2>
+<p>El texto puede seguir una línea o el contorno de un objeto, como un círculo.</p>
+<ol>
+<li>Seleccione el texto y el trayecto (<code>Shift</code>+clic) y elija <strong>Texto &gt; Adaptar texto a trayecto</strong>.</li>
+<li>Como alternativa: seleccione solo el texto, elija <strong>Texto &gt; Adaptar texto a trayecto</strong> y haga clic en el objeto cuyo contorno debe seguir el texto.</li>
+</ol>
+<p>Cuando hay un texto en un trayecto seleccionado, la barra de propiedades muestra:</p>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Efecto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Distancia al trayecto</strong></td>
+<td>separa el texto del trayecto (en mm)</td>
+</tr>
+<tr>
+<td><strong>Desplazamiento a lo largo del trayecto</strong></td>
+<td>mueve el inicio del texto a lo largo del trayecto</td>
+</tr>
+<tr>
+<td><strong>Reflejar lado (texto al otro lado)</strong></td>
+<td>coloca el texto al otro lado del trayecto</td>
+</tr>
+<tr>
+<td><strong>Enderezar texto</strong></td>
+<td>vuelve a separar el texto del trayecto</td>
+</tr>
+<tr>
+<td><strong>Convertir en curvas (Ctrl+Q)</strong></td>
+<td>convierte el texto en curvas</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Texto &gt; Enderezar texto</strong> también separa el texto del trayecto.</p>
+<h2 id="dlg-spell"><a name="dlg-spell"></a>Revisar la ortografía</h2>
+<h3 id="mientras-escribe"><a name="mientras-escribe"></a>Mientras escribe</h3>
+<p>Si la revisión automática está activada, TANGENTA subraya en rojo las palabras desconocidas. La palabra situada justo antes del cursor solo se revisa cuando sigue escribiendo.</p>
+<p>Haga clic con el botón derecho en una palabra subrayada en rojo:</p>
+<ul>
+<li>Una sugerencia (en negrita) sustituye la palabra.</li>
+<li><strong>Ignorar todo</strong> omite la palabra en todo el documento.</li>
+<li><strong>Añadir al diccionario</strong> añade la palabra a su diccionario propio.</li>
+</ul>
+<h3 id="revisar-todo-el-documento"><a name="revisar-todo-el-documento"></a>Revisar todo el documento</h3>
+<p><strong>Texto &gt; Revisión ortográfica …</strong> (<code>Ctrl+F12</code>) revisa todos los textos uno tras otro. Si hay un texto seleccionado, la revisión empieza allí.</p>
+<table>
+<thead>
+<tr>
+<th>Campo / botón</th>
+<th>Efecto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>No está en el diccionario:</strong></td>
+<td>la palabra encontrada, en su contexto</td>
+</tr>
+<tr>
+<td><strong>Reemplazar por:</strong></td>
+<td>el reemplazo; un clic en una sugerencia de la lista la coloca aquí, un doble clic reemplaza de inmediato</td>
+</tr>
+<tr>
+<td><strong>Reemplazar</strong></td>
+<td>reemplaza la palabra y sigue buscando</td>
+</tr>
+<tr>
+<td><strong>Ignorar</strong></td>
+<td>omite esta aparición</td>
+</tr>
+<tr>
+<td><strong>Ignorar todo</strong></td>
+<td>omite la palabra en todas partes</td>
+</tr>
+<tr>
+<td><strong>Añadir</strong></td>
+<td>añade la palabra a su diccionario propio</td>
+</tr>
+</tbody>
+</table>
+<p>Cuando la revisión ya no encuentra nada más, indica «Revisión ortográfica finalizada.».</p>
+<h3 id="ajustes"><a name="ajustes"></a>Ajustes</h3>
+<p>En <strong>Herramientas &gt; Opciones … &gt; Espacio de trabajo &gt; Texto &gt; Revisión ortográfica</strong>:</p>
+<ul>
+<li><strong>Revisar la ortografía automáticamente</strong></li>
+<li><strong>Visibilidad de errores:</strong> en todos los marcos de texto o solo en el seleccionado</li>
+<li><strong>Mostrar (sugerencias ortográficas):</strong> número de sugerencias en el menú contextual</li>
+<li><strong>Añadir correcciones a Corrección rápida</strong>: cuando elige una sugerencia en el menú contextual, la corrección se añade a Corrección rápida como texto de reemplazo y, a partir de entonces, se aplica automáticamente al escribir.</li>
+<li><strong>Mostrar errores ignorados</strong></li>
+</ul>
+<p>El diccionario sigue el idioma que haya ajustado en <strong>Corrección rápida</strong>.</p>
+<h2 id="correcci-n-r-pida"><a name="correcci-n-r-pida"></a>Corrección rápida</h2>
+<p>Corrección rápida mejora el texto mientras escribe. Se configura en <strong>Herramientas &gt; Opciones … &gt; Espacio de trabajo &gt; Texto &gt; Corrección rápida</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>Ajuste</th>
+<th>Efecto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Poner en mayúscula la primera letra de las oraciones</strong></td>
+<td>pone en mayúscula la primera letra después del final de una oración</td>
+</tr>
+<tr>
+<td><strong>Corregir dos mayúsculas iniciales consecutivas</strong></td>
+<td>«TAngenta» se convierte en «Tangenta»</td>
+</tr>
+<tr>
+<td><strong>Escribir en mayúscula los nombres de los días</strong></td>
+<td>los días de la semana empiezan por mayúscula</td>
+</tr>
+<tr>
+<td><strong>Idioma:</strong></td>
+<td>Alemán (Suiza), Alemán (Alemania), Inglés o Francés; determina también el diccionario de la revisión ortográfica</td>
+</tr>
+<tr>
+<td><strong>Cambiar las comillas rectas por comillas tipográficas</strong></td>
+<td>al escribir, sustituye <code>"</code> y <code>'</code> por los caracteres de <strong>Simples: apertura</strong> / <strong>cierre</strong> y <strong>Dobles: apertura</strong> / <strong>cierre</strong></td>
+</tr>
+<tr>
+<td><strong>Usar comillas rectas después de números</strong></td>
+<td>mantiene rectas las marcas de pulgadas y minutos después de números</td>
+</tr>
+<tr>
+<td><strong>Reemplazar texto al escribir</strong></td>
+<td>sustituye abreviaturas por el texto de reemplazo</td>
+</tr>
+<tr>
+<td><strong>Texto de reemplazo:</strong></td>
+<td>entradas con la forma <code>old=new</code>, separadas por punto y coma o saltos de línea, p. ej. <code>eg=e.g.;br=Best regards</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="dlg-fonts"><a name="dlg-fonts"></a>Instalar las fuentes incluidas</h2>
+<p>En Windows, TANGENTA incluye 226 familias de fuentes libres (licencias OFL, Apache y similares). El setup las coloca en la carpeta del programa y al final abre este diálogo; más adelante puede acceder a él en <strong>Herramientas &gt; Instalar fuentes</strong>. Las fuentes instaladas están disponibles en todos los programas, por ejemplo también en Word.</p>
+<table>
+<thead>
+<tr>
+<th>Parte</th>
+<th>Para qué sirve</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lista a la izquierda</td>
+<td>fuentes por grupos (sin serifa, con serifa, para títulos, manuscritas, técnicas, decorativas, históricas); para cada familia, el número de estilos, la licencia y el estado</td>
+</tr>
+<tr>
+<td><strong>Buscar</strong></td>
+<td>muestra solo las familias cuyo nombre, grupo o licencia contiene el texto buscado</td>
+</tr>
+<tr>
+<td>Vista previa a la derecha</td>
+<td>todos los estilos de la familia seleccionada con un texto de prueba propio y en un tamaño a elegir; la vista previa procede directamente del archivo de fuente, no se instala nada para ello</td>
+</tr>
+<tr>
+<td><strong>Todas</strong>, <strong>Ninguna</strong>, <strong>Como instalado</strong></td>
+<td>marca todas las casillas, las desmarca todas o restablece el estado actual</td>
+</tr>
+<tr>
+<td><strong>Para todos los usuarios de este equipo</strong></td>
+<td>instala en <code>C:\Windows\Fonts</code>; Windows solicita derechos de administrador</td>
+</tr>
+<tr>
+<td><strong>Solo para mí</strong></td>
+<td>instala solo para el usuario que ha iniciado sesión, sin derechos de administrador</td>
+</tr>
+</tbody>
+</table>
+<p>Una casilla marcada significa: instalar o mantener instalada. Si desmarca una familia instalada, <strong>Aplicar</strong> la vuelve a quitar. La columna <strong>Estado</strong> muestra de antemano lo que ocurrirá («se instalará», «se quitará»), y la línea inferior, el total. Las familias que ya existen en el equipo por otra vía aparecen en la lista como «ya está en el sistema»; TANGENTA no las modifica.</p>
+<p>Incluso sin instalarlas, las plantillas y los documentos con fuentes incluidas se ven correctamente en TANGENTA: al abrirlos, TANGENTA carga las fuentes que faltan para su propio uso. Solo necesita instalarlas si también las necesita en otros programas o si quiere verlas siempre en la lista de fuentes.</p>
+<p>En macOS, las fuentes se eligen en el instalador (<strong>Personalizar</strong>); en Linux, con el paquete <code>tangenta-fonts</code>.</p>
+<h2 id="dlg-font-match"><a name="dlg-font-match"></a>Sustitución de fuentes al abrir</h2>
+<p>Cuando abre o importa un archivo de otro programa (p. ej., CDR o PDF) cuyas fuentes no están instaladas en su equipo, aparece el diálogo <strong>Sustitución de fuentes</strong>. Para cada fuente que falta, muestra:</p>
+<table>
+<thead>
+<tr>
+<th>Columna</th>
+<th>Contenido</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Fuente en el archivo</strong></td>
+<td>nombre y estilo (negrita, cursiva), y si los contornos están incrustados en el archivo</td>
+</tr>
+<tr>
+<td><strong>Como en el archivo</strong></td>
+<td>muestra de texto tal como se ve en el archivo (si está incrustada)</td>
+</tr>
+<tr>
+<td><strong>Reemplazar por</strong></td>
+<td>la fuente sustituta</td>
+</tr>
+<tr>
+<td><strong>Tras la importación</strong></td>
+<td>muestra de texto con la fuente sustituta seleccionada</td>
+</tr>
+</tbody>
+</table>
+<p>En <strong>Reemplazar por</strong> puede elegir:</p>
+<ul>
+<li>fuentes instaladas parecidas, con un porcentaje que indica cuánto se parecen. El texto sigue siendo editable.</li>
+<li><strong>Como curvas: exactamente como en el archivo</strong>: solo con contornos incrustados. El texto se ve exactamente como el original, pero ya no se puede editar como texto.</li>
+<li><strong>Otra fuente …</strong>: cualquier fuente instalada.</li>
+</ul>
+<p><strong>Obtener fuente</strong> abre la fuente en Google Fonts (si está disponible allí), alternativas gratuitas o una búsqueda web del nombre. Si mientras tanto ha instalado una fuente, haga clic en <strong>Volver a cargar fuentes</strong>: TANGENTA carga las fuentes nuevas y vuelve a comparar.</p>
+<p>Haga clic en <strong>Importar</strong> para abrir el archivo con estas sustituciones, o en <strong>Cancelar</strong>.</p>
+<h2 id="baseline-grid"><a name="baseline-grid"></a>Cuadrícula de línea base</h2>
+<p>La cuadrícula de línea base es un conjunto de líneas horizontales equidistantes que recorren la página. El texto de párrafo puede colocar sus líneas sobre ella, de modo que las líneas de columnas y marcos contiguos quedan exactamente a la misma altura.</p>
+<h3 id="mostrar-y-configurar"><a name="mostrar-y-configurar"></a>Mostrar y configurar</h3>
+<ul>
+<li><strong>Ver &gt; Cuadrícula de línea base</strong> muestra y oculta la cuadrícula.</li>
+<li><strong>Ver &gt; Ajustar a &gt; Cuadrícula de línea base</strong> hace que los objetos se ajusten a las líneas al moverlos.</li>
+<li>Los valores se ajustan en <strong>Herramientas &gt; Opciones … &gt; Documento &gt; Cuadrícula</strong>, en la sección <strong>Cuadrícula de línea base</strong>:</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Ajuste</th>
+<th>Efecto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Línea superior (desde arriba):</strong></td>
+<td>distancia de la primera línea al borde superior de la página</td>
+</tr>
+<tr>
+<td><strong>Espaciado de líneas:</strong></td>
+<td>distancia de línea a línea (en mm)</td>
+</tr>
+<tr>
+<td><strong>Línea inferior (desde abajo):</strong></td>
+<td>distancia mínima de la última línea al borde inferior de la página</td>
+</tr>
+<tr>
+<td><strong>Color:</strong></td>
+<td>color de las líneas</td>
+</tr>
+<tr>
+<td><strong>Ajustar a cuadrícula</strong></td>
+<td>ajuste a las líneas (como en el menú <strong>Ver &gt; Ajustar a</strong>)</td>
+</tr>
+<tr>
+<td><strong>Mostrar cuadrícula</strong></td>
+<td>cuadrícula visible (como con <strong>Ver &gt; Cuadrícula de línea base</strong>)</td>
+</tr>
+<tr>
+<td><strong>Ajustar texto de párrafo a la cuadrícula</strong></td>
+<td>permite que el texto de párrafo coloque sus líneas sobre la cuadrícula</td>
+</tr>
+<tr>
+<td><strong>Restablecer líneas movidas (n)</strong></td>
+<td>devuelve a su sitio todas las líneas movidas individualmente</td>
+</tr>
+</tbody>
+</table>
+<h3 id="alinear-texto-de-p-rrafo-con-la-cuadr-cula"><a name="alinear-texto-de-p-rrafo-con-la-cuadr-cula"></a>Alinear texto de párrafo con la cuadrícula</h3>
+<ol>
+<li>En <strong>Herramientas &gt; Opciones … &gt; Documento &gt; Cuadrícula</strong>, active <strong>Ajustar texto de párrafo a la cuadrícula</strong>.</li>
+<li>Seleccione un marco de texto de párrafo o edítelo con la herramienta Texto.</li>
+<li>En la barra de propiedades, haga clic en <strong>Ajustar a la cuadrícula de línea base</strong>.</li>
+</ol>
+<p>Las líneas del marco quedan ahora sobre las líneas de la cuadrícula. En los marcos enlazados, el ajuste se aplica a toda la cadena. El botón solo está activo para el texto de párrafo y solo si el documento permite el ajuste a la cuadrícula.</p>
+<p>La cuadrícula pertenece al <strong>documento</strong>: todos los marcos de todas las páginas se alinean con las mismas líneas, de modo que las líneas de columnas y marcos vecinos quedan a la misma altura. El botón del marco solo excluye un marco completo.</p>
+<h3 id="grid-per-paragraph"><a name="grid-per-paragraph"></a>Estilos de párrafo y cuadrícula de línea base</h3>
+<p>Hasta qué punto un párrafo sigue la cuadrícula se define en el <strong>estilo de párrafo</strong> (diálogo de estilo, pestaña <strong>Espaciado y sangrías</strong>, o ventana acoplable <strong>Propiedades de texto</strong>), campo <strong>Cuadrícula base:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Ajuste</th>
+<th>típico para</th>
+<th>Efecto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Todas las líneas</strong></td>
+<td>texto normal (predeterminado)</td>
+<td>cada línea queda sobre una línea de la cuadrícula</td>
+</tr>
+<tr>
+<td><strong>Solo la primera línea</strong></td>
+<td>títulos</td>
+<td>la primera línea queda sobre la cuadrícula; las siguientes usan su propio interlineado, más ajustado</td>
+</tr>
+<tr>
+<td><strong>No alinear</strong></td>
+<td>pies de foto, notas al pie, citas en letra pequeña</td>
+<td>interlineado propio, independiente de la cuadrícula</td>
+</tr>
+</tbody>
+</table>
+<p>El siguiente párrafo con <strong>Todas las líneas</strong> siempre vuelve a ajustarse, de modo que el texto normal continúa sobre la cuadrícula después de un título o un pie de foto.</p>
+<ul>
+<li>El <strong>espacio arriba/abajo</strong> se redondea hacia arriba a líneas enteras de la cuadrícula. El diálogo de estilo muestra debajo cuántas líneas de cuadrícula resultan del espaciado.</li>
+<li><strong>Interlineado = cuadrícula</strong> elige el interlineado de modo que cada línea mida exactamente un paso de la cuadrícula (dos o más pasos para letra grande). Recomendado para el texto normal: así no quedan huecos.</li>
+</ul>
+<h3 id="editar-l-neas-con-el-rat-n"><a name="editar-l-neas-con-el-rat-n"></a>Editar líneas con el ratón</h3>
+<p>Cuando la cuadrícula está visible, aparecen tiradores en las líneas junto a la página. Arrástrelos con la herramienta Selección:</p>
+<table>
+<thead>
+<tr>
+<th>Tirador</th>
+<th>Efecto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>arrastrar la primera o la última línea</td>
+<td>estira o comprime la cuadrícula; la otra línea extrema permanece fija</td>
+</tr>
+<tr>
+<td>arrastrar cualquier otra línea</td>
+<td>mueve solo esa línea, p. ej. para títulos y subtítulos</td>
+</tr>
+<tr>
+<td><code>Ctrl</code>+arrastrar</td>
+<td>mueve solo la línea arrastrada (también la primera o la última)</td>
+</tr>
+<tr>
+<td><code>Shift</code>+arrastrar</td>
+<td>mueve toda la cuadrícula</td>
+</tr>
+<tr>
+<td>doble clic en un tirador</td>
+<td>restablece una línea movida</td>
+</tr>
+<tr>
+<td>clic derecho en un tirador</td>
+<td>menú con <strong>Restablecer línea base</strong>, <strong>Restablecer todas las líneas base</strong> y <strong>Configurar cuadrícula de línea base …</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Una línea movida conserva su desplazamiento aunque después cambie el espaciado o la línea superior de la cuadrícula.</p>
+</body></html>

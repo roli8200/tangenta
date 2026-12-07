@@ -1,0 +1,1810 @@
+[
+ {
+  "family": "EB Garamond",
+  "category": "ser",
+  "license": "OFL",
+  "source": "g",
+  "format": "TTF",
+  "note": "klassische Buchschrift"
+ },
+ {
+  "family": "Cormorant Garamond",
+  "category": "ser",
+  "license": "OFL",
+  "source": "g",
+  "format": "TTF",
+  "note": "elegant, auch für Titel"
+ },
+ {
+  "family": "Crimson Pro",
+  "category": "ser",
+  "license": "OFL",
+  "source": "g",
+  "format": "TTF",
+  "note": ""
+ },
+ {
+  "family": "Libre Baskerville",
+  "category": "ser",
+  "license": "OFL",
+  "source": "g",
+  "format": "TTF",
+  "note": ""
+ },
+ {
+  "family": "Lora",
+  "category": "ser",
+  "license": "OFL",
+  "source": "g",
+  "format": "TTF",
+  "note": ""
+ },
+ {
+  "family": "Merriweather",
+  "category": "ser",
+  "license": "OFL",
+  "source": "g",
+  "format": "TTF",
+  "note": "gut am Bildschirm"
+ },
+ {
+  "family": "Literata",
+  "category": "ser",
+  "license": "OFL",
+  "source": "g",
+  "format": "TTF",
+  "note": "für lange Texte"
+ },
+ {
+  "family": "Source Serif 4",
+  "category": "ser",
+  "license": "OFL",
+  "source": "g",
+  "format": "TTF",
+  "note": "Adobe"
+ },
+ {
+  "family": "Noto Serif",
+  "category": "ser",
+  "license": "OFL",
+  "source": "g",
+  "format": "TTF",
+  "note": "sehr viele Sprachen"
+ },
+ {
+  "family": "IBM Plex Serif",
+  "category": "ser",
+  "license": "OFL",
+  "source": "g",
+  "format": "TTF",
+  "note": ""
+ },
+ {
+  "family": "Alegreya",
+  "category": "ser",
+  "license": "OFL",
+  "source": "g",
+  "format": "TTF",
+  "note": ""
+ },
+ {
+  "family": "Spectral",
+  "category": "ser",
+  "license": "OFL",
+  "source": "g",
+  "format": "TTF",
+  "note": ""
+ },
+ {
+  "family": "Vollkorn",
+  "category": "ser",
+  "license": "OFL",
+  "source": "g",
+  "format": "TTF",
+  "note": "deutsche Herkunft"
+ },
+ {
+  "family": "Newsreader",
+  "category": "ser",
+  "license": "OFL",
+  "source": "g",
+  "format": "TTF",
+  "note": "Zeitungssatz"
+ },
+ {
+  "family": "Fraunces",
+  "category": "ser",
+  "license": "OFL",
+  "source": "g",
+  "format": "TTF",
+  "note": "verspielte Antiqua"
+ },
+ {
+  "family": "Gentium Plus",
+  "category": "ser",
+  "license": "OFL",
+  "source": "g",
+  "format": "TTF",
+  "note": "SIL, viele Sprachen"
+ },
+ {
+  "family": "Libertinus Serif",
+  "category": "ser",
+  "license": "OFL",
+  "source": "lib",
+  "format": "OTF",
+  "note": "Nachfolger Linux Libertine"
+ },
+ {
+  "family": "TeX Gyre Pagella",
+  "category": "ser",
+  "license": "GUST",
+  "source": "gust",
+  "format": "OTF",
+  "note": "ähnlich Palatino"
+ },
+ {
+  "family": "Liberation Serif",
+  "category": "ser",
+  "license": "OFL",
+  "source": "lfo",
+  "format": "TTF",
+  "note": "Ersatz für Times New Roman"
+ },
+ {
+  "family": "Caladea",
+  "category": "ser",
+  "license": "Apache 2.0",
+  "source": "g",
+  "format": "TTF",
+  "note": "Ersatz für Cambria"
+ },
+ {
+  "family": "Bitter",
+  "category": "ser",
+  "license": "OFL",
+  "source": "g",
+  "format": "TTF",
+  "note": "Slab"
+ },
+ {
+  "family": "Zilla Slab",
+  "category": "ser",
+  "license": "OFL",
+  "source": "g",
+  "format": "TTF",
+  "note": "Slab, Mozilla"
+ },
+ {
+  "family": "Arvo",
+  "category": "ser",
+  "license": "OFL",
+  "source": "g",
+  "format": "TTF",
+  "note": "Slab"
+ },
+ {
+  "family": "Inter",
+  "category": "san",
+  "license": "OFL",
+  "source": "g",
+  "format": "TTF",
+  "note": "Oberflächen, Tabellen"
+ },
+ {
+  "family": "Source Sans 3",
+  "category": "san",
+  "license": "OFL",
+  "source": "g",
+  "format": "TTF",
+  "note": "Adobe"
+ },
+ {
+  "family": "IBM Plex Sans",
+  "category": "san",
+  "license": "OFL",
+  "source": "g",
+  "format": "TTF",
+  "note": ""
+ },
+ {
+  "family": "Fira Sans",
+  "category": "san",
+  "license": "OFL",
+  "source": "g",
+  "format": "TTF",
+  "note": "Mozilla"
+ },
+ {
+  "family": "Open Sans",
+  "category": "san",
+  "license": "OFL",
+  "source": "g",
+  "format": "TTF",
+  "note": ""
+ },
+ {
+  "family": "Noto Sans",
+  "category": "san",
+  "license": "OFL",
+  "source": "g",
+  "format": "TTF",
+  "note": "sehr viele Sprachen"
+ },
+ {
+  "family": "Lato",
+  "category": "san",
+  "license": "OFL",
+  "source": "g",
+  "format": "TTF",
+  "note": ""
+ },
+ {
+  "family": "Montserrat",
+  "category": "san",
+  "license": "OFL",
+  "source": "g",
+  "format": "TTF",
+  "note": "geometrisch, beliebt für Titel"
+ },
+ {
+  "family": "Work Sans",
+  "category": "san",
+  "license": "OFL",
+  "source": "g",
+  "format": "TTF",
+  "note": ""
+ },
+ {
+  "family": "Raleway",
+  "category": "san",
+  "license": "OFL",
+  "source": "g",
+  "format": "TTF",
+  "note": ""
+ },
+ {
+  "family": "Nunito",
+  "category": "san",
+  "license": "OFL",
+  "source": "g",
+  "format": "TTF",
+  "note": "gerundet"
+ },
+ {
+  "family": "Ubuntu",
+  "category": "san",
+  "license": "Ubuntu",
+  "source": "g",
+  "format": "TTF",
+  "note": ""
+ },
+ {
+  "family": "Red Hat Display",
+  "category": "san",
+  "license": "OFL",
+  "source": "g",
+  "format": "TTF",
+  "note": "Red Hat"
+ },
+ {
+  "family": "Atkinson Hyperlegible",
+  "category": "san",
+  "license": "OFL",
+  "source": "g",
+  "format": "TTF",
+  "note": "besonders gut lesbar (Sehbehinderung)"
+ },
+ {
+  "family": "Lexend",
+  "category": "san",
+  "license": "OFL",
+  "source": "g",
+  "format": "TTF",
+  "note": "leseerleichternd"
+ },
+ {
+  "family": "Public Sans",
+  "category": "san",
+  "license": "OFL",
+  "source": "g",
+  "format": "TTF",
+  "note": "US-Behörden"
+ },
+ {
+  "family": "Overpass",
+  "category": "san",
+  "license": "OFL",
+  "source": "g",
+  "format": "TTF",
+  "note": "nach Highway Gothic"
+ },
+ {
+  "family": "Manrope",
+  "category": "san",
+  "license": "OFL",
+  "source": "g",
+  "format": "TTF",
+  "note": ""
+ },
+ {
+  "family": "Barlow",
+  "category": "san",
+  "license": "OFL",
+  "source": "g",
+  "format": "TTF",
+  "note": "Strassenschild-Anmutung"
+ },
+ {
+  "family": "Barlow Semi Condensed",
+  "category": "san",
+  "license": "OFL",
+  "source": "g",
+  "format": "TTF",
+  "note": "Barlow halbschmal"
+ },
+ {
+  "family": "Barlow Condensed",
+  "category": "san",
+  "license": "OFL",
+  "source": "g",
+  "format": "TTF",
+  "note": "Barlow schmal"
+ },
+ {
+  "family": "Space Grotesk",
+  "category": "san",
+  "license": "OFL",
+  "source": "g",
+  "format": "TTF",
+  "note": ""
+ },
+ {
+  "family": "Jost",
+  "category": "san",
+  "license": "OFL",
+  "source": "g",
+  "format": "TTF",
+  "note": "ähnlich Futura"
+ },
+ {
+  "family": "Liberation Sans",
+  "category": "san",
+  "license": "OFL",
+  "source": "lfo",
+  "format": "TTF",
+  "note": "Ersatz für Arial"
+ },
+ {
+  "family": "Roboto",
+  "category": "san",
+  "license": "OFL",
+  "source": "g",
+  "format": "TTF",
+  "note": "Wunsch ROKA"
+ },
+ {
+  "family": "Hind",
+  "category": "san",
+  "license": "OFL",
+  "source": "g",
+  "format": "TTF",
+  "note": "Ersatz für Frutiger"
+ },
+ {
+  "family": "Sansation",
+  "category": "san",
+  "license": "OFL",
+  "source": "g",
+  "format": "TTF",
+  "note": "Wunsch ROKA (Light, Regular, Bold)"
+ },
+ {
+  "family": "DINish",
+  "category": "san",
+  "license": "OFL",
+  "source": "dinish",
+  "format": "TTF",
+  "note": "DIN 1451, Ersatz für DIN und Bahnschrift: 7 Stärken + kursiv"
+ },
+ {
+  "family": "DINish Condensed",
+  "category": "san",
+  "license": "OFL",
+  "source": "dinish",
+  "format": "TTF",
+  "note": "DIN schmal: 7 Stärken + kursiv"
+ },
+ {
+  "family": "DINish Expanded",
+  "category": "san",
+  "license": "OFL",
+  "source": "dinish",
+  "format": "TTF",
+  "note": "DIN breit: 7 Stärken + kursiv"
+ },
+ {
+  "family": "Carlito",
+  "category": "san",
+  "license": "OFL",
+  "source": "carl",
+  "format": "TTF",
+  "note": "Ersatz für Calibri"
+ },
+ {
+  "family": "TeX Gyre Heros",
+  "category": "san",
+  "license": "GUST",
+  "source": "gust",
+  "format": "OTF",
+  "note": "ähnlich Helvetica"
+ },
+ {
+  "family": "DejaVu Sans",
+  "category": "san",
+  "license": "Bitstream Vera",
+  "source": "dej",
+  "format": "TTF",
+  "note": "sehr viele Zeichen"
+ },
+ {
+  "family": "Bebas Neue",
+  "category": "dis",
+  "license": "OFL",
+  "source": "g",
+  "format": "TTF",
+  "note": "Plakat, nur Versalien"
+ },
+ {
+  "family": "Oswald",
+  "category": "dis",
+  "license": "OFL",
+  "source": "g",
+  "format": "TTF",
+  "note": "schmal"
+ },
+ {
+  "family": "Anton",
+  "category": "dis",
+  "license": "OFL",
+  "source": "g",
+  "format": "TTF",
+  "note": "Ersatz für Haettenschweiler"
+ },
+ {
+  "family": "League Gothic",
+  "category": "dis",
+  "license": "OFL",
+  "source": "g",
+  "format": "TTF",
+  "note": "League of Moveable Type · Wunsch ROKA"
+ },
+ {
+  "family": "Fjalla One",
+  "category": "dis",
+  "license": "OFL",
+  "source": "g",
+  "format": "TTF",
+  "note": ""
+ },
+ {
+  "family": "Big Shoulders",
+  "category": "dis",
+  "license": "OFL",
+  "source": "g",
+  "format": "TTF",
+  "note": "Chicago"
+ },
+ {
+  "family": "Archivo Black",
+  "category": "dis",
+  "license": "OFL",
+  "source": "g",
+  "format": "TTF",
+  "note": ""
+ },
+ {
+  "family": "Alfa Slab One",
+  "category": "dis",
+  "license": "OFL",
+  "source": "g",
+  "format": "TTF",
+  "note": ""
+ },
+ {
+  "family": "Abril Fatface",
+  "category": "dis",
+  "license": "OFL",
+  "source": "g",
+  "format": "TTF",
+  "note": "Didot-Plakat"
+ },
+ {
+  "family": "Playfair Display",
+  "category": "dis",
+  "license": "OFL",
+  "source": "g",
+  "format": "TTF",
+  "note": "Zeitschriften-Titel"
+ },
+ {
+  "family": "DM Serif Display",
+  "category": "dis",
+  "license": "OFL",
+  "source": "g",
+  "format": "TTF",
+  "note": ""
+ },
+ {
+  "family": "Bodoni Moda",
+  "category": "dis",
+  "license": "OFL",
+  "source": "g",
+  "format": "TTF",
+  "note": ""
+ },
+ {
+  "family": "Bungee",
+  "category": "dis",
+  "license": "OFL",
+  "source": "g",
+  "format": "TTF",
+  "note": "Schilder, auch senkrecht"
+ },
+ {
+  "family": "Righteous",
+  "category": "dis",
+  "license": "OFL",
+  "source": "g",
+  "format": "TTF",
+  "note": ""
+ },
+ {
+  "family": "Syne",
+  "category": "dis",
+  "license": "OFL",
+  "source": "g",
+  "format": "TTF",
+  "note": ""
+ },
+ {
+  "family": "Unbounded",
+  "category": "dis",
+  "license": "OFL",
+  "source": "g",
+  "format": "TTF",
+  "note": ""
+ },
+ {
+  "family": "Orbitron",
+  "category": "dis",
+  "license": "OFL",
+  "source": "g",
+  "format": "TTF",
+  "note": "Science-Fiction"
+ },
+ {
+  "family": "Ultra",
+  "category": "dis",
+  "license": "OFL",
+  "source": "g",
+  "format": "TTF",
+  "note": ""
+ },
+ {
+  "family": "Avara",
+  "category": "dis",
+  "license": "OFL",
+  "source": "velv",
+  "format": "OTF/TTF",
+  "note": "Velvetyne"
+ },
+ {
+  "family": "Le Murmure",
+  "category": "dis",
+  "license": "OFL",
+  "source": "velv",
+  "format": "OTF/TTF",
+  "note": "Velvetyne, schmal"
+ },
+ {
+  "family": "Basteleur",
+  "category": "dis",
+  "license": "OFL",
+  "source": "velv",
+  "format": "OTF/TTF",
+  "note": "Velvetyne"
+ },
+ {
+  "family": "Stardos Stencil",
+  "category": "dis",
+  "license": "OFL",
+  "source": "g",
+  "format": "TTF",
+  "note": "Ersatz für Stencil (Form)"
+ },
+ {
+  "family": "Allerta Stencil",
+  "category": "dis",
+  "license": "OFL",
+  "source": "g",
+  "format": "TTF",
+  "note": "Schablone"
+ },
+ {
+  "family": "Saira Stencil",
+  "category": "dis",
+  "license": "OFL",
+  "source": "g",
+  "format": "TTF",
+  "note": "Ersatz für Stencil (Gewicht)"
+ },
+ {
+  "family": "Big Shoulders Stencil",
+  "category": "dis",
+  "license": "OFL",
+  "source": "g",
+  "format": "TTF",
+  "note": "Schablone"
+ },
+ {
+  "family": "Bangers",
+  "category": "dis",
+  "license": "OFL",
+  "source": "g",
+  "format": "TTF",
+  "note": "Ersatz für 2Peas Billboard"
+ },
+ {
+  "family": "Special Elite",
+  "category": "dis",
+  "license": "OFL",
+  "source": "g",
+  "format": "TTF",
+  "note": "Schreibmaschine, abgenutzt"
+ },
+ {
+  "family": "Black Ops One",
+  "category": "dis",
+  "license": "OFL",
+  "source": "g",
+  "format": "TTF",
+  "note": "Ersatz für Capture it"
+ },
+ {
+  "family": "Lobster",
+  "category": "dek",
+  "license": "OFL",
+  "source": "g",
+  "format": "TTF",
+  "note": ""
+ },
+ {
+  "family": "Cinzel Decorative",
+  "category": "dek",
+  "license": "OFL",
+  "source": "g",
+  "format": "TTF",
+  "note": "römische Versalien"
+ },
+ {
+  "family": "Monoton",
+  "category": "dek",
+  "license": "OFL",
+  "source": "g",
+  "format": "TTF",
+  "note": "Linien, Neon"
+ },
+ {
+  "family": "Rye",
+  "category": "dek",
+  "license": "OFL",
+  "source": "g",
+  "format": "TTF",
+  "note": "Western"
+ },
+ {
+  "family": "Bungee Shade",
+  "category": "dek",
+  "license": "OFL",
+  "source": "g",
+  "format": "TTF",
+  "note": "mit Schatten"
+ },
+ {
+  "family": "Creepster",
+  "category": "dek",
+  "license": "OFL",
+  "source": "g",
+  "format": "TTF",
+  "note": "Halloween"
+ },
+ {
+  "family": "Fredericka the Great",
+  "category": "dek",
+  "license": "OFL",
+  "source": "g",
+  "format": "TTF",
+  "note": "Kreide"
+ },
+ {
+  "family": "Limelight",
+  "category": "dek",
+  "license": "OFL",
+  "source": "g",
+  "format": "TTF",
+  "note": "Art déco"
+ },
+ {
+  "family": "Poiret One",
+  "category": "dek",
+  "license": "OFL",
+  "source": "g",
+  "format": "TTF",
+  "note": "Art déco, fein"
+ },
+ {
+  "family": "Sancreek",
+  "category": "dek",
+  "license": "OFL",
+  "source": "g",
+  "format": "TTF",
+  "note": ""
+ },
+ {
+  "family": "Fascinate",
+  "category": "dek",
+  "license": "OFL",
+  "source": "g",
+  "format": "TTF",
+  "note": ""
+ },
+ {
+  "family": "Ewert",
+  "category": "dek",
+  "license": "OFL",
+  "source": "g",
+  "format": "TTF",
+  "note": "Holzschrift"
+ },
+ {
+  "family": "Chewy",
+  "category": "dek",
+  "license": "OFL",
+  "source": "g",
+  "format": "TTF",
+  "note": "Ersatz für Porky's"
+ },
+ {
+  "family": "Rubik Distressed",
+  "category": "dek",
+  "license": "OFL",
+  "source": "g",
+  "format": "TTF",
+  "note": "Ersatz für HandVetica"
+ },
+ {
+  "family": "Rubik Dirt",
+  "category": "dek",
+  "license": "OFL",
+  "source": "g",
+  "format": "TTF",
+  "note": "Ersatz für Base 05"
+ },
+ {
+  "family": "Rubik Wet Paint",
+  "category": "dek",
+  "license": "OFL",
+  "source": "g",
+  "format": "TTF",
+  "note": "Farbe läuft herunter"
+ },
+ {
+  "family": "UnifrakturMaguntia",
+  "category": "hist",
+  "license": "OFL",
+  "source": "g",
+  "format": "TTF",
+  "note": "Fraktur"
+ },
+ {
+  "family": "UnifrakturCook",
+  "category": "hist",
+  "license": "OFL",
+  "source": "g",
+  "format": "TTF",
+  "note": "Fraktur, fett"
+ },
+ {
+  "family": "Grenze Gotisch",
+  "category": "hist",
+  "license": "OFL",
+  "source": "g",
+  "format": "TTF",
+  "note": "Gotisch, mehrere Schnitte"
+ },
+ {
+  "family": "Pirata One",
+  "category": "hist",
+  "license": "OFL",
+  "source": "g",
+  "format": "TTF",
+  "note": "gebrochen, modern"
+ },
+ {
+  "family": "MedievalSharp",
+  "category": "hist",
+  "license": "OFL",
+  "source": "g",
+  "format": "TTF",
+  "note": "mittelalterlich"
+ },
+ {
+  "family": "Uncial Antiqua",
+  "category": "hist",
+  "license": "OFL",
+  "source": "g",
+  "format": "TTF",
+  "note": "Unziale"
+ },
+ {
+  "family": "IM Fell English",
+  "category": "hist",
+  "license": "OFL",
+  "source": "g",
+  "format": "TTF",
+  "note": "Buchdruck 17. Jh."
+ },
+ {
+  "family": "Caveat",
+  "category": "hand",
+  "license": "OFL",
+  "source": "g",
+  "format": "TTF",
+  "note": "Notizen"
+ },
+ {
+  "family": "Dancing Script",
+  "category": "hand",
+  "license": "OFL",
+  "source": "g",
+  "format": "TTF",
+  "note": ""
+ },
+ {
+  "family": "Great Vibes",
+  "category": "hand",
+  "license": "OFL",
+  "source": "g",
+  "format": "TTF",
+  "note": "Einladungen"
+ },
+ {
+  "family": "Kalam",
+  "category": "hand",
+  "license": "OFL",
+  "source": "g",
+  "format": "TTF",
+  "note": ""
+ },
+ {
+  "family": "Patrick Hand",
+  "category": "hand",
+  "license": "OFL",
+  "source": "g",
+  "format": "TTF",
+  "note": ""
+ },
+ {
+  "family": "Indie Flower",
+  "category": "hand",
+  "license": "OFL",
+  "source": "g",
+  "format": "TTF",
+  "note": ""
+ },
+ {
+  "family": "Shadows Into Light",
+  "category": "hand",
+  "license": "OFL",
+  "source": "g",
+  "format": "TTF",
+  "note": ""
+ },
+ {
+  "family": "Homemade Apple",
+  "category": "hand",
+  "license": "Apache 2.0",
+  "source": "g",
+  "format": "TTF",
+  "note": ""
+ },
+ {
+  "family": "Satisfy",
+  "category": "hand",
+  "license": "Apache 2.0",
+  "source": "g",
+  "format": "TTF",
+  "note": ""
+ },
+ {
+  "family": "Sacramento",
+  "category": "hand",
+  "license": "OFL",
+  "source": "g",
+  "format": "TTF",
+  "note": ""
+ },
+ {
+  "family": "Parisienne",
+  "category": "hand",
+  "license": "OFL",
+  "source": "g",
+  "format": "TTF",
+  "note": ""
+ },
+ {
+  "family": "Allura",
+  "category": "hand",
+  "license": "OFL",
+  "source": "g",
+  "format": "TTF",
+  "note": ""
+ },
+ {
+  "family": "Pinyon Script",
+  "category": "hand",
+  "license": "OFL",
+  "source": "g",
+  "format": "TTF",
+  "note": "Kalligrafie"
+ },
+ {
+  "family": "Amatic SC",
+  "category": "hand",
+  "license": "OFL",
+  "source": "g",
+  "format": "TTF",
+  "note": "schmal, Kreide"
+ },
+ {
+  "family": "Permanent Marker",
+  "category": "hand",
+  "license": "Apache 2.0",
+  "source": "g",
+  "format": "TTF",
+  "note": "Filzstift"
+ },
+ {
+  "family": "Rock Salt",
+  "category": "hand",
+  "license": "Apache 2.0",
+  "source": "g",
+  "format": "TTF",
+  "note": ""
+ },
+ {
+  "family": "Kaushan Script",
+  "category": "hand",
+  "license": "OFL",
+  "source": "g",
+  "format": "TTF",
+  "note": "Ersatz für Banff (Pinselschrift)"
+ },
+ {
+  "family": "Damion",
+  "category": "hand",
+  "license": "OFL",
+  "source": "g",
+  "format": "TTF",
+  "note": "Pinselschrift wie Banff"
+ },
+ {
+  "family": "Courgette",
+  "category": "hand",
+  "license": "OFL",
+  "source": "g",
+  "format": "TTF",
+  "note": ""
+ },
+ {
+  "family": "Yellowtail",
+  "category": "hand",
+  "license": "Apache 2.0",
+  "source": "g",
+  "format": "TTF",
+  "note": "Retro"
+ },
+ {
+  "family": "Pacifico",
+  "category": "hand",
+  "license": "OFL",
+  "source": "g",
+  "format": "TTF",
+  "note": "Surf-Schrift"
+ },
+ {
+  "family": "Playwrite DE Grund",
+  "category": "hand",
+  "license": "OFL",
+  "source": "g",
+  "format": "TTF",
+  "note": "Deutsche Grundschrift"
+ },
+ {
+  "family": "Strato",
+  "category": "hand",
+  "license": "OFL",
+  "source": "strato",
+  "format": "OTF/TTF",
+  "note": "Wunsch ROKA"
+ },
+ {
+  "family": "JetBrains Mono",
+  "category": "tech",
+  "license": "OFL",
+  "source": "g",
+  "format": "TTF",
+  "note": "Code"
+ },
+ {
+  "family": "Fira Code",
+  "category": "tech",
+  "license": "OFL",
+  "source": "g",
+  "format": "TTF",
+  "note": "Code mit Ligaturen"
+ },
+ {
+  "family": "Source Code Pro",
+  "category": "tech",
+  "license": "OFL",
+  "source": "g",
+  "format": "TTF",
+  "note": "Adobe"
+ },
+ {
+  "family": "IBM Plex Mono",
+  "category": "tech",
+  "license": "OFL",
+  "source": "g",
+  "format": "TTF",
+  "note": ""
+ },
+ {
+  "family": "Inconsolata",
+  "category": "tech",
+  "license": "OFL",
+  "source": "g",
+  "format": "TTF",
+  "note": ""
+ },
+ {
+  "family": "Space Mono",
+  "category": "tech",
+  "license": "OFL",
+  "source": "g",
+  "format": "TTF",
+  "note": ""
+ },
+ {
+  "family": "Courier Prime",
+  "category": "tech",
+  "license": "OFL",
+  "source": "g",
+  "format": "TTF",
+  "note": "Schreibmaschine"
+ },
+ {
+  "family": "Share Tech Mono",
+  "category": "tech",
+  "license": "OFL",
+  "source": "g",
+  "format": "TTF",
+  "note": ""
+ },
+ {
+  "family": "B612",
+  "category": "tech",
+  "license": "OFL",
+  "source": "g",
+  "format": "TTF",
+  "note": "Airbus-Cockpitschrift"
+ },
+ {
+  "family": "B612 Mono",
+  "category": "tech",
+  "license": "OFL",
+  "source": "g",
+  "format": "TTF",
+  "note": ""
+ },
+ {
+  "family": "Martian Mono",
+  "category": "tech",
+  "license": "OFL",
+  "source": "g",
+  "format": "TTF",
+  "note": ""
+ },
+ {
+  "family": "Red Hat Mono",
+  "category": "tech",
+  "license": "OFL",
+  "source": "g",
+  "format": "TTF",
+  "note": ""
+ },
+ {
+  "family": "Chakra Petch",
+  "category": "tech",
+  "license": "OFL",
+  "source": "g",
+  "format": "TTF",
+  "note": "technisch, eckig"
+ },
+ {
+  "family": "Rajdhani",
+  "category": "tech",
+  "license": "OFL",
+  "source": "g",
+  "format": "TTF",
+  "note": "Anzeigen, Armaturen"
+ },
+ {
+  "family": "Exo 2",
+  "category": "tech",
+  "license": "OFL",
+  "source": "g",
+  "format": "TTF",
+  "note": ""
+ },
+ {
+  "family": "Cascadia Code",
+  "category": "tech",
+  "license": "OFL",
+  "source": "ms",
+  "format": "TTF",
+  "note": "Microsoft"
+ },
+ {
+  "family": "Iosevka",
+  "category": "tech",
+  "license": "OFL",
+  "source": "ios",
+  "format": "TTF",
+  "note": "schmal, sehr viele Varianten"
+ },
+ {
+  "family": "Hack",
+  "category": "tech",
+  "license": "MIT",
+  "source": "hack",
+  "format": "TTF",
+  "note": ""
+ },
+ {
+  "family": "osifont",
+  "category": "tech",
+  "license": "GPL + Font-Ausnahme",
+  "source": "osi",
+  "format": "TTF",
+  "note": "Ersatz für Technical: Normschrift ISO 3098"
+ },
+ {
+  "family": "Liberation Mono",
+  "category": "tech",
+  "license": "OFL",
+  "source": "lfo",
+  "format": "TTF",
+  "note": "Ersatz für Courier New"
+ },
+ {
+  "family": "PT Serif",
+  "category": "ser",
+  "license": "OFL",
+  "source": "g",
+  "format": "TTF",
+  "note": "Ergänzung 03.12."
+ },
+ {
+  "family": "Libre Caslon Text",
+  "category": "ser",
+  "license": "OFL",
+  "source": "g",
+  "format": "TTF",
+  "note": "Ergänzung 03.12."
+ },
+ {
+  "family": "Cardo",
+  "category": "ser",
+  "license": "OFL",
+  "source": "g",
+  "format": "TTF",
+  "note": "Ergänzung 03.12."
+ },
+ {
+  "family": "Domine",
+  "category": "ser",
+  "license": "OFL",
+  "source": "g",
+  "format": "TTF",
+  "note": "Ergänzung 03.12."
+ },
+ {
+  "family": "Noticia Text",
+  "category": "ser",
+  "license": "OFL",
+  "source": "g",
+  "format": "TTF",
+  "note": "Ergänzung 03.12."
+ },
+ {
+  "family": "Cormorant",
+  "category": "ser",
+  "license": "OFL",
+  "source": "g",
+  "format": "TTF",
+  "note": "Ergänzung 03.12."
+ },
+ {
+  "family": "Old Standard TT",
+  "category": "ser",
+  "license": "OFL",
+  "source": "g",
+  "format": "TTF",
+  "note": "Ergänzung 03.12."
+ },
+ {
+  "family": "Rokkitt",
+  "category": "ser",
+  "license": "OFL",
+  "source": "g",
+  "format": "TTF",
+  "note": "Ergänzung 03.12."
+ },
+ {
+  "family": "PT Sans",
+  "category": "san",
+  "license": "OFL",
+  "source": "g",
+  "format": "TTF",
+  "note": "Ergänzung 03.12."
+ },
+ {
+  "family": "Poppins",
+  "category": "san",
+  "license": "OFL",
+  "source": "g",
+  "format": "TTF",
+  "note": "Ergänzung 03.12."
+ },
+ {
+  "family": "Mulish",
+  "category": "san",
+  "license": "OFL",
+  "source": "g",
+  "format": "TTF",
+  "note": "Ergänzung 03.12."
+ },
+ {
+  "family": "Karla",
+  "category": "san",
+  "license": "OFL",
+  "source": "g",
+  "format": "TTF",
+  "note": "Ergänzung 03.12."
+ },
+ {
+  "family": "Quicksand",
+  "category": "san",
+  "license": "OFL",
+  "source": "g",
+  "format": "TTF",
+  "note": "Ergänzung 03.12."
+ },
+ {
+  "family": "Josefin Sans",
+  "category": "san",
+  "license": "OFL",
+  "source": "g",
+  "format": "TTF",
+  "note": "Ergänzung 03.12."
+ },
+ {
+  "family": "Rubik",
+  "category": "san",
+  "license": "OFL",
+  "source": "g",
+  "format": "TTF",
+  "note": "Ergänzung 03.12."
+ },
+ {
+  "family": "Cabin",
+  "category": "san",
+  "license": "OFL",
+  "source": "g",
+  "format": "TTF",
+  "note": "Ergänzung 03.12."
+ },
+ {
+  "family": "Titillium Web",
+  "category": "san",
+  "license": "OFL",
+  "source": "g",
+  "format": "TTF",
+  "note": "Ergänzung 03.12."
+ },
+ {
+  "family": "Archivo",
+  "category": "san",
+  "license": "OFL",
+  "source": "g",
+  "format": "TTF",
+  "note": "Ergänzung 03.12."
+ },
+ {
+  "family": "Signika",
+  "category": "san",
+  "license": "OFL",
+  "source": "g",
+  "format": "TTF",
+  "note": "Ergänzung 03.12."
+ },
+ {
+  "family": "Comfortaa",
+  "category": "san",
+  "license": "OFL",
+  "source": "g",
+  "format": "TTF",
+  "note": "Ergänzung 03.12."
+ },
+ {
+  "family": "Varela Round",
+  "category": "san",
+  "license": "OFL",
+  "source": "g",
+  "format": "TTF",
+  "note": "Ergänzung 03.12."
+ },
+ {
+  "family": "Encode Sans",
+  "category": "san",
+  "license": "OFL",
+  "source": "g",
+  "format": "TTF",
+  "note": "Ergänzung 03.12."
+ },
+ {
+  "family": "Figtree",
+  "category": "san",
+  "license": "OFL",
+  "source": "g",
+  "format": "TTF",
+  "note": "Ergänzung 03.12."
+ },
+ {
+  "family": "Outfit",
+  "category": "san",
+  "license": "OFL",
+  "source": "g",
+  "format": "TTF",
+  "note": "Ergänzung 03.12."
+ },
+ {
+  "family": "Staatliches",
+  "category": "dis",
+  "license": "OFL",
+  "source": "g",
+  "format": "TTF",
+  "note": "Ergänzung 03.12."
+ },
+ {
+  "family": "Teko",
+  "category": "dis",
+  "license": "OFL",
+  "source": "g",
+  "format": "TTF",
+  "note": "Ergänzung 03.12."
+ },
+ {
+  "family": "Russo One",
+  "category": "dis",
+  "license": "OFL",
+  "source": "g",
+  "format": "TTF",
+  "note": "Ergänzung 03.12."
+ },
+ {
+  "family": "Passion One",
+  "category": "dis",
+  "license": "OFL",
+  "source": "g",
+  "format": "TTF",
+  "note": "Ergänzung 03.12."
+ },
+ {
+  "family": "Squada One",
+  "category": "dis",
+  "license": "OFL",
+  "source": "g",
+  "format": "TTF",
+  "note": "Ergänzung 03.12."
+ },
+ {
+  "family": "Six Caps",
+  "category": "dis",
+  "license": "OFL",
+  "source": "g",
+  "format": "TTF",
+  "note": "Ergänzung 03.12."
+ },
+ {
+  "family": "Titan One",
+  "category": "dis",
+  "license": "OFL",
+  "source": "g",
+  "format": "TTF",
+  "note": "Ergänzung 03.12."
+ },
+ {
+  "family": "Fredoka",
+  "category": "dis",
+  "license": "OFL",
+  "source": "g",
+  "format": "TTF",
+  "note": "Ergänzung 03.12."
+ },
+ {
+  "family": "Lilita One",
+  "category": "dis",
+  "license": "OFL",
+  "source": "g",
+  "format": "TTF",
+  "note": "Ergänzung 03.12."
+ },
+ {
+  "family": "Luckiest Guy",
+  "category": "dis",
+  "license": "OFL",
+  "source": "g",
+  "format": "TTF",
+  "note": "Ergänzung 03.12."
+ },
+ {
+  "family": "Bowlby One",
+  "category": "dis",
+  "license": "OFL",
+  "source": "g",
+  "format": "TTF",
+  "note": "Ergänzung 03.12."
+ },
+ {
+  "family": "Gravitas One",
+  "category": "dis",
+  "license": "OFL",
+  "source": "g",
+  "format": "TTF",
+  "note": "Ergänzung 03.12."
+ },
+ {
+  "family": "Patua One",
+  "category": "dis",
+  "license": "OFL",
+  "source": "g",
+  "format": "TTF",
+  "note": "Ergänzung 03.12."
+ },
+ {
+  "family": "Lobster Two",
+  "category": "dek",
+  "license": "OFL",
+  "source": "g",
+  "format": "TTF",
+  "note": "Ergänzung 03.12."
+ },
+ {
+  "family": "Cinzel",
+  "category": "dek",
+  "license": "OFL",
+  "source": "g",
+  "format": "TTF",
+  "note": "Ergänzung 03.12."
+ },
+ {
+  "family": "Megrim",
+  "category": "dek",
+  "license": "OFL",
+  "source": "g",
+  "format": "TTF",
+  "note": "Ergänzung 03.12."
+ },
+ {
+  "family": "Bungee Inline",
+  "category": "dek",
+  "license": "OFL",
+  "source": "g",
+  "format": "TTF",
+  "note": "Ergänzung 03.12."
+ },
+ {
+  "family": "Frijole",
+  "category": "dek",
+  "license": "OFL",
+  "source": "g",
+  "format": "TTF",
+  "note": "Ergänzung 03.12."
+ },
+ {
+  "family": "Henny Penny",
+  "category": "dek",
+  "license": "OFL",
+  "source": "g",
+  "format": "TTF",
+  "note": "Ergänzung 03.12."
+ },
+ {
+  "family": "Mountains of Christmas",
+  "category": "dek",
+  "license": "OFL",
+  "source": "g",
+  "format": "TTF",
+  "note": "Ergänzung 03.12."
+ },
+ {
+  "family": "Sniglet",
+  "category": "dek",
+  "license": "OFL",
+  "source": "g",
+  "format": "TTF",
+  "note": "Ergänzung 03.12."
+ },
+ {
+  "family": "Jacquard 24",
+  "category": "hist",
+  "license": "OFL",
+  "source": "g",
+  "format": "TTF",
+  "note": "Ergänzung 03.12."
+ },
+ {
+  "family": "Germania One",
+  "category": "hist",
+  "license": "OFL",
+  "source": "g",
+  "format": "TTF",
+  "note": "Ergänzung 03.12."
+ },
+ {
+  "family": "New Rocker",
+  "category": "hist",
+  "license": "OFL",
+  "source": "g",
+  "format": "TTF",
+  "note": "Ergänzung 03.12."
+ },
+ {
+  "family": "Almendra",
+  "category": "hist",
+  "license": "OFL",
+  "source": "g",
+  "format": "TTF",
+  "note": "Ergänzung 03.12."
+ },
+ {
+  "family": "Cookie",
+  "category": "hand",
+  "license": "OFL",
+  "source": "g",
+  "format": "TTF",
+  "note": "Ergänzung 03.12."
+ },
+ {
+  "family": "Marck Script",
+  "category": "hand",
+  "license": "OFL",
+  "source": "g",
+  "format": "TTF",
+  "note": "Ergänzung 03.12."
+ },
+ {
+  "family": "Italianno",
+  "category": "hand",
+  "license": "OFL",
+  "source": "g",
+  "format": "TTF",
+  "note": "Ergänzung 03.12."
+ },
+ {
+  "family": "Petit Formal Script",
+  "category": "hand",
+  "license": "OFL",
+  "source": "g",
+  "format": "TTF",
+  "note": "Ergänzung 03.12."
+ },
+ {
+  "family": "Mrs Saint Delafield",
+  "category": "hand",
+  "license": "OFL",
+  "source": "g",
+  "format": "TTF",
+  "note": "Ergänzung 03.12."
+ },
+ {
+  "family": "Herr Von Muellerhoff",
+  "category": "hand",
+  "license": "OFL",
+  "source": "g",
+  "format": "TTF",
+  "note": "Ergänzung 03.12."
+ },
+ {
+  "family": "Nothing You Could Do",
+  "category": "hand",
+  "license": "OFL",
+  "source": "g",
+  "format": "TTF",
+  "note": "Ergänzung 03.12."
+ },
+ {
+  "family": "Reenie Beanie",
+  "category": "hand",
+  "license": "OFL",
+  "source": "g",
+  "format": "TTF",
+  "note": "Ergänzung 03.12."
+ },
+ {
+  "family": "Gochi Hand",
+  "category": "hand",
+  "license": "OFL",
+  "source": "g",
+  "format": "TTF",
+  "note": "Ergänzung 03.12."
+ },
+ {
+  "family": "Handlee",
+  "category": "hand",
+  "license": "OFL",
+  "source": "g",
+  "format": "TTF",
+  "note": "Ergänzung 03.12."
+ },
+ {
+  "family": "Covered By Your Grace",
+  "category": "hand",
+  "license": "OFL",
+  "source": "g",
+  "format": "TTF",
+  "note": "Ergänzung 03.12."
+ },
+ {
+  "family": "Gloria Hallelujah",
+  "category": "hand",
+  "license": "OFL",
+  "source": "g",
+  "format": "TTF",
+  "note": "Ergänzung 03.12."
+ },
+ {
+  "family": "Architects Daughter",
+  "category": "hand",
+  "license": "OFL",
+  "source": "g",
+  "format": "TTF",
+  "note": "Ergänzung 03.12."
+ },
+ {
+  "family": "Alex Brush",
+  "category": "hand",
+  "license": "OFL",
+  "source": "g",
+  "format": "TTF",
+  "note": "Ergänzung 03.12."
+ },
+ {
+  "family": "Playwrite DE SAS",
+  "category": "hand",
+  "license": "OFL",
+  "source": "g",
+  "format": "TTF",
+  "note": "Ergänzung 03.12."
+ },
+ {
+  "family": "Playwrite DE VA",
+  "category": "hand",
+  "license": "OFL",
+  "source": "g",
+  "format": "TTF",
+  "note": "Ergänzung 03.12."
+ },
+ {
+  "family": "Playwrite DE LA",
+  "category": "hand",
+  "license": "OFL",
+  "source": "g",
+  "format": "TTF",
+  "note": "Ergänzung 03.12."
+ },
+ {
+  "family": "Share Tech",
+  "category": "tech",
+  "license": "OFL",
+  "source": "g",
+  "format": "TTF",
+  "note": "Ergänzung 03.12."
+ },
+ {
+  "family": "Audiowide",
+  "category": "tech",
+  "license": "OFL",
+  "source": "g",
+  "format": "TTF",
+  "note": "Ergänzung 03.12."
+ },
+ {
+  "family": "Michroma",
+  "category": "tech",
+  "license": "OFL",
+  "source": "g",
+  "format": "TTF",
+  "note": "Ergänzung 03.12."
+ },
+ {
+  "family": "Oxanium",
+  "category": "tech",
+  "license": "OFL",
+  "source": "g",
+  "format": "TTF",
+  "note": "Ergänzung 03.12."
+ },
+ {
+  "family": "Major Mono Display",
+  "category": "tech",
+  "license": "OFL",
+  "source": "g",
+  "format": "TTF",
+  "note": "Ergänzung 03.12."
+ },
+ {
+  "family": "VT323",
+  "category": "tech",
+  "license": "OFL",
+  "source": "g",
+  "format": "TTF",
+  "note": "Ergänzung 03.12."
+ },
+ {
+  "family": "Press Start 2P",
+  "category": "tech",
+  "license": "OFL",
+  "source": "g",
+  "format": "TTF",
+  "note": "Ergänzung 03.12."
+ },
+ {
+  "family": "Silkscreen",
+  "category": "tech",
+  "license": "OFL",
+  "source": "g",
+  "format": "TTF",
+  "note": "Ergänzung 03.12."
+ },
+ {
+  "family": "Ubuntu Mono",
+  "category": "tech",
+  "license": "OFL",
+  "source": "g",
+  "format": "TTF",
+  "note": "Ergänzung 03.12."
+ },
+ {
+  "family": "Anonymous Pro",
+  "category": "tech",
+  "license": "OFL",
+  "source": "g",
+  "format": "TTF",
+  "note": "Ergänzung 03.12."
+ }
+]

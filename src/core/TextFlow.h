@@ -121,6 +121,8 @@ private:
         QPainterPath cap;
         double capIndent = 0.0;
         std::optional<Color> color;
+        QString leader;     // Füllzeichen der Tabulatorlücken
+        double em = 0.0;    // Schriftgrösse (Layout-Einheiten) für die Füllzeichen
     };
     std::vector<BlockExtra> m_extras;
     std::vector<std::unique_ptr<QTextLayout>> m_layouts; // je Absatz

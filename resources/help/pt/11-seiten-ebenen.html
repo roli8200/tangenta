@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Páginas, camadas e guias</title><style>
+body { font-size: 10pt; color: #1d1d1d; }
+h1 { font-size: 18pt; color: #1f2d3a; margin-top: 4px; margin-bottom: 10px; }
+h2 { font-size: 13pt; color: #1f2d3a; margin-top: 18px; margin-bottom: 6px; }
+h3 { font-size: 11pt; color: #1f2d3a; margin-top: 12px; margin-bottom: 4px; }
+p, li { line-height: 135%; }
+code { font-family: Consolas, 'DejaVu Sans Mono', monospace; background-color: #f2f3f5; }
+pre { font-family: Consolas, 'DejaVu Sans Mono', monospace; background-color: #f2f3f5; padding: 6px; }
+table { border-collapse: collapse; margin-top: 4px; margin-bottom: 8px; }
+th { background-color: #e4ecf6; text-align: left; padding: 3px 8px; }
+td { padding: 3px 8px; }
+blockquote { background-color: #fff6e5; margin: 6px 0px; padding: 4px 10px; }
+a { color: #1f5fae; }
+</style></head>
+<body>
+<h1 id="p-ginas-camadas-e-guias"><a name="p-ginas-camadas-e-guias"></a>Páginas, camadas e guias</h1>
+<p>Um documento pode ter muitas páginas, além de uma página mestre para tudo o que deve aparecer em todas as páginas. Este capítulo mostra como adicionar, organizar e redimensionar páginas, como trabalhar com camadas e com o Gerenciador de objetos, e como linhas-guia, grades e réguas ajudam você a posicionar objetos com precisão.</p>
+<h2 id="pages"><a name="pages"></a>Páginas</h2>
+<h3 id="alternando-entre-p-ginas"><a name="alternando-entre-p-ginas"></a>Alternando entre páginas</h3>
+<ul>
+<li>Clique na aba de uma página na parte inferior da janela do documento.</li>
+<li>Pressione <code>Page Up</code> / <code>Page Down</code> ou escolha <strong>Layout &gt; Página anterior</strong> / <strong>Layout &gt; Próxima página</strong>.</li>
+<li>Dê um clique duplo em uma miniatura na janela de encaixe <a href="#docker-pages">Páginas</a>.</li>
+</ul>
+<h3 id="inserindo-excluindo-e-organizando-p-ginas"><a name="inserindo-excluindo-e-organizando-p-ginas"></a>Inserindo, excluindo e organizando páginas</h3>
+<p>Você encontra os comandos de página no menu <strong>Layout</strong>, no menu de contexto de uma aba de página (clique com o botão direito) e na janela de encaixe <strong>Páginas</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>Comando</th>
+<th>Efeito</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Inserir página</strong></td>
+<td>abre o diálogo <strong>Inserir páginas</strong>: <strong>Número de páginas:</strong>, <strong>Inserir:</strong> <strong>Antes</strong> ou <strong>Depois</strong>, em relação a <strong>Página:</strong></td>
+</tr>
+<tr>
+<td><strong>Inserir página antes</strong> / <strong>Inserir página depois</strong></td>
+<td>uma página vazia diretamente ao lado da atual (menu de contexto)</td>
+</tr>
+<tr>
+<td><strong>Duplicar página …</strong></td>
+<td>copia a página; você escolhe <strong>Antes da página selecionada</strong> ou <strong>Depois da página selecionada</strong> e <strong>Copiar somente as camadas</strong> (página vazia com as mesmas camadas) ou <strong>Copiar camadas e conteúdo</strong></td>
+</tr>
+<tr>
+<td><strong>Renomear página …</strong></td>
+<td>um <strong>Nome da página:</strong> próprio; se o campo continuar como "Página n", a página mantém seu nome automático</td>
+</tr>
+<tr>
+<td><strong>Mover página …</strong></td>
+<td>move a página para uma <strong>Nova posição:</strong></td>
+</tr>
+<tr>
+<td><strong>Excluir página</strong></td>
+<td>remove a página atual, incluindo seu conteúdo</td>
+</tr>
+<tr>
+<td><strong>Alternar orientação da página</strong></td>
+<td>alterna entre retrato e paisagem</td>
+</tr>
+</tbody>
+</table>
+<p>A maneira mais rápida de reordenar páginas é arrastar uma aba de página para uma nova posição.</p>
+<blockquote>
+<p><strong>Dica:</strong> Se você excluiu uma página por engano, <strong>Editar &gt; Desfazer</strong> a traz de volta.</p>
+</blockquote>
+<h3 id="tamanho-da-p-gina"><a name="tamanho-da-p-gina"></a>Tamanho da página</h3>
+<p>Quando nada está selecionado, a barra de propriedades da ferramenta Seleção mostra as configurações da página:</p>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Efeito</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Tamanho do papel</strong></td>
+<td>um tamanho padrão como A4, ou <strong>Personalizado</strong></td>
+</tr>
+<tr>
+<td><strong>Largura da página</strong>, <strong>Altura da página</strong></td>
+<td>dimensões personalizadas</td>
+</tr>
+<tr>
+<td><strong>Retrato</strong>, <strong>Paisagem</strong></td>
+<td>orientação</td>
+</tr>
+<tr>
+<td><strong>Todas as páginas</strong> / <strong>Página atual</strong></td>
+<td>se o tamanho vale para todas as páginas ou apenas para a atual</td>
+</tr>
+<tr>
+<td><strong>Unidades:</strong></td>
+<td>unidade de medida das réguas e de todos os campos numéricos</td>
+</tr>
+<tr>
+<td><strong>Distância de deslocamento (teclas de seta)</strong></td>
+<td>quanto um toque em uma tecla de seta move um objeto</td>
+</tr>
+<tr>
+<td><strong>Distância de duplicação horizontal</strong> / <strong>Distância de duplicação vertical</strong></td>
+<td>deslocamento ao duplicar</td>
+</tr>
+</tbody>
+</table>
+<p>Para mais opções, vá em <strong>Ferramentas &gt; Opções … &gt; Documento &gt; Tamanho da página</strong> (<code>Ctrl+J</code>), incluindo <strong>Aplicar o tamanho somente à página atual</strong>, <strong>Mostrar borda da página</strong> e <strong>Sangria:</strong>.</p>
+<p>Na exibição de várias páginas, você também pode redimensionar uma página com o mouse (veja abaixo).</p>
+<p><a href="https://www.youtube.com/watch?v=snarzYb2rqY">Vídeo: Gerenciando várias páginas – janela de encaixe Páginas e exibição de várias páginas</a></p>
+<h2 id="docker-pages"><a name="docker-pages"></a>Janela de encaixe Páginas</h2>
+<p>A janela de encaixe <strong>Páginas</strong> (<strong>Janela &gt; Janelas de encaixe &gt; Páginas</strong>) mostra todas as páginas como miniaturas.</p>
+<ul>
+<li><strong>Pesquisar</strong>: filtra as páginas pelo nome.</li>
+<li><strong>Adicionar página</strong>: insere uma página vazia depois da página atual.</li>
+<li><strong>Excluir página</strong>: exclui a página atual.</li>
+<li><strong>Exibição de várias páginas</strong>: ativa e desativa a exibição de várias páginas.</li>
+<li><strong>Configurações da exibição de várias páginas</strong> (ícone de engrenagem): <strong>Disposição:</strong> <strong>Grade</strong>, <strong>Horizontal</strong> ou <strong>Vertical</strong>, além de <strong>Colunas:</strong> e <strong>Espaçamento:</strong>.</li>
+<li><strong>Opções</strong>: todos os comandos de página como menu.</li>
+<li>Na parte inferior, escolha <strong>Exibição em lista</strong> ou <strong>Exibição em grade</strong> e use o controle deslizante para definir o <strong>Tamanho das miniaturas</strong>.</li>
+</ul>
+<p>Arraste uma miniatura para outra posição para mover a página; uma linha azul mostra o ponto de inserção. Dê um clique duplo em uma miniatura para exibir a página.</p>
+<p><img alt="Janela de encaixe Páginas na exibição em grade com seis miniaturas" src="../img/en/docker-pages.png" width="274" /></p>
+<h2 id="exibi-o-de-v-rias-p-ginas"><a name="exibi-o-de-v-rias-p-ginas"></a>Exibição de várias páginas</h2>
+<p><strong>Exibir &gt; Exibição de várias páginas</strong> mostra todas as páginas lado a lado; todas continuam editáveis. <strong>Exibir &gt; Ajustar a todas as páginas</strong> aplica um zoom que deixa todas as páginas visíveis.</p>
+<ul>
+<li>Clique dentro de uma página para torná-la a página atual.</li>
+<li>Arraste objetos de uma página para outra.</li>
+<li>Clique no nome de uma página para selecionar a página; clique nele com o botão direito para mostrar os comandos de página.</li>
+<li>Quando uma página está selecionada, arraste as alças dela para aumentá-la ou diminuí-la. Mantenha <code>Shift</code> pressionado para mantê-la centralizada.</li>
+</ul>
+<p>Você define a disposição na janela de encaixe <strong>Páginas</strong>, no ícone de engrenagem.</p>
+<h2 id="book-view"><a name="book-view"></a>Visualização de livro</h2>
+<p><strong>Exibir &gt; Visualização de livro</strong> mostra o documento como um livreto sobre a mesa à sua frente. No início, você vê apenas a capa; a borda à direita mostra as páginas que ainda vêm. Depois disso, há sempre duas páginas abertas lado a lado: 2 e 3, 4 e 5 … A última página (contracapa) fica sozinha à esquerda.</p>
+<ul>
+<li><strong>Virar as páginas:</strong> clique na orelha no canto inferior direito; ela se levanta quando o mouse está sobre ela. A folha gira em torno da lombada e, em seguida, a próxima página dupla fica à sua frente. A orelha no canto inferior esquerdo volta as páginas. <code>Page Down</code> e <code>Page Up</code> também viram as páginas.</li>
+<li><strong>Criar o layout:</strong> as duas páginas da página dupla podem ser editadas; um clique na outra página atua ali imediatamente. Objetos podem atravessar a lombada (o meio), por exemplo uma imagem sobre as duas páginas: ela aparece nas duas páginas, também no PDF e na impressão.</li>
+<li><strong>Lombada:</strong> a sombra no meio e as bordas das páginas são mostradas apenas na tela.</li>
+<li><strong>Outras visualizações:</strong> um objeto pertence à página em que você o criou. Se você desativar a visualização de livro, o documento continua sendo um livro: o que atravessa a lombada também é mostrado na página vizinha, e o PDF e a impressão o reproduzem nas duas páginas – cada página individual com sua parte, cortada na lombada. Você edita o objeto na própria página dele. Você pode desativar isso em <strong>Ferramentas &gt; Opções … &gt; Documento &gt; Layout</strong> (com a visualização de livro desativada) com <strong>Livro: imprimir nas duas páginas os objetos que atravessam a lombada</strong>.</li>
+<li><strong>Texto sobre a lombada:</strong> uma manchete pode passar pelas duas páginas; deixe um pequeno espaço no meio para que nenhuma letra desapareça na dobra.</li>
+<li><strong>Idiomas:</strong> as abas de idioma alternam o idioma do livro inteiro; <strong>Lado a lado</strong> coloca a página dupla do segundo idioma embaixo (veja <a href="#languages">Documentos multilíngues</a>).</li>
+</ul>
+<p>Para criar um novo livro, use <strong>Novo documento …</strong> na página inicial ou <strong>Arquivo &gt; Novo</strong> com a visualização <strong>Visualização de livro (livro, livreto)</strong>. Se <strong>Arquivo &gt; Novo</strong> criar um documento imediatamente sem perguntar, ative "Mostrar a caixa de diálogo 'Novo documento'" em <strong>Ferramentas &gt; Opções … &gt; Área de trabalho &gt; Geral</strong>. Para livretos grampeados, escolha um número de páginas divisível por 4. A visualização de livro é salva com o documento.</p>
+<h2 id="p-gina-mestre"><a name="p-gina-mestre"></a>Página mestre</h2>
+<p>A página mestre contém tudo o que deve aparecer em <strong>todas</strong> as páginas, como um logotipo, um cabeçalho, um fundo ou uma borda de página.</p>
+<ul>
+<li><strong>Organizar &gt; Mover para a página mestre</strong> move os objetos selecionados para a página mestre. Eles passam então a aparecer em todas as páginas.</li>
+<li><strong>Organizar &gt; Mover para a página atual</strong> os move de volta para a página atual.</li>
+</ul>
+<p>Quando um objeto da página mestre está selecionado, a barra de status mostra o sufixo "(página mestre)". No <a href="#docker-objects">Gerenciador de objetos</a>, a página mestre fica no topo.</p>
+<h2 id="languages"><a name="languages"></a>Documentos multilíngues</h2>
+<p>Um documento pode existir em vários idiomas, por exemplo um folheto em alemão, inglês e francês. Cada página existe então em cada idioma como uma página própria: textos, imagens e layout podem ser alterados livremente por idioma, e a estrutura de páginas permanece compartilhada.</p>
+<h3 id="adicionando-um-idioma"><a name="adicionando-um-idioma"></a>Adicionando um idioma</h3>
+<ol>
+<li>Escolha <strong>Layout &gt; Idiomas &gt; Novo idioma …</strong>.</li>
+<li>Na primeira vez, escolha o idioma do documento (por exemplo "Deutsch (Schweiz)") e, em seguida, o novo idioma.</li>
+<li>Com <strong>Traduzir agora todas as páginas com IA</strong>, o TANGENTA traduz todas as páginas usando o acesso à IA de <strong>Ferramentas &gt; Opções &gt; Global &gt; IA</strong> (veja <a href="09-ki.html">IA</a>). Sem essa opção, cada página é criada como cópia; você traduz depois página por página ou à mão.</li>
+</ol>
+<h3 id="alternando-idiomas"><a name="alternando-idiomas"></a>Alternando idiomas</h3>
+<ul>
+<li><strong>Barra de idiomas acima da régua:</strong> uma aba por idioma. O ponto na aba mostra o estado da página atual: verde traduzida, cinza ainda não traduzida (cópia do original), laranja desatualizada. "+" adiciona outro idioma.</li>
+<li><strong>Seletor rápido ao lado das abas de página:</strong> o código do idioma ativo, por exemplo "EN"; um clique mostra todos os idiomas e os comandos.</li>
+<li>A página continua a mesma quando você alterna. Em um idioma traduzido, as abas de página trazem o mesmo ponto colorido.</li>
+</ul>
+<h3 id="traduzindo"><a name="traduzindo"></a>Traduzindo</h3>
+<ul>
+<li><strong>Traduzir página</strong> (à direita da barra de idiomas) traduz a página atual a partir do original. A formatação dentro de um parágrafo (negrito, itálico, cor) é mantida, assim como os números de página; células de tabela com texto também são traduzidas.</li>
+<li><strong>Traduzir todas as páginas</strong> (menu "⋯" ou <strong>Layout &gt; Idiomas</strong>) percorre todas as páginas que não estão traduzidas ou estão desatualizadas. Enquanto isso, você pode continuar trabalhando; <strong>Cancelar</strong> interrompe.</li>
+<li>Se depois você alterar a página original, a tradução é marcada como <strong>desatualizada</strong>. Na visualização traduzida, cada ponto alterado fica <strong>emoldurado</strong>: laranja "texto alterado" ou "alterado" (posição, tamanho, formato, imagem), verde tracejado "novo no original", vermelho tracejado "eliminado no original". Aponte o mouse para uma moldura para ver a comparação palavra por palavra: palavras removidas em vermelho e riscadas, palavras novas em verde.</li>
+<li><strong>Traduzir alterações</strong> assume do original apenas esses pontos e traduz somente os textos alterados e novos. Todo o resto da página, inclusive suas próprias correções, permanece. Um único Desfazer reverte as duas coisas.</li>
+<li><strong>Traduzir de novo a página inteira</strong> (menu "⋯") substitui a página por uma nova tradução do original. Em documentos de versões mais antigas, que ainda não memorizavam o estado no momento da tradução, o botão se chama <strong>Traduzir novamente</strong> e faz isso.</li>
+<li><strong>Copiar novamente a página do original</strong> redefine a página para o original sem traduzir.</li>
+</ul>
+<p>Cada uma dessas etapas pode ser desfeita com <code>Ctrl+Z</code>.</p>
+<h3 id="languages-compare"><a name="languages-compare"></a>Idiomas lado a lado</h3>
+<p><strong>Lado a lado</strong> na barra de idiomas mostra a mesma página em um segundo idioma ao lado; a seta escolhe o idioma. Com <strong>Páginas lado a lado</strong>, a página dupla do segundo idioma fica embaixo, linha por linha. Um clique no segundo idioma alterna para ele.</p>
+<h3 id="o-que-vale-por-idioma"><a name="o-que-vale-por-idioma"></a>O que vale por idioma</h3>
+<ul>
+<li><strong>Páginas:</strong> páginas novas, excluídas, movidas e duplicadas valem para todos os idiomas. O tamanho da página é o mesmo em todos os idiomas.</li>
+<li><strong>Quadros de texto vinculados</strong> fluem pela mesma cadeia em cada idioma separadamente; o excesso de texto aparece apenas no idioma afetado.</li>
+<li>A <strong>Hifenização</strong> segue o idioma da página (alemão, inglês, francês, italiano, espanhol, português).</li>
+<li>A <strong>Verificação ortográfica</strong> alterna com o idioma exibido (dicionários para alemão, inglês, francês, italiano, espanhol e português estão incluídos).</li>
+<li><strong>Página mestre:</strong> é compartilhada por todos os idiomas.</li>
+<li><strong>Compartilhar como PDF</strong> pergunta, em documentos multilíngues: <strong>Todos os idiomas (um PDF cada)</strong> grava, por exemplo, <code>brochure-de-CH.pdf</code> e <code>brochure-en-US.pdf</code>. A impressão e a exportação usam o idioma exibido.</li>
+<li><strong>Remover idioma</strong> (menu "⋯") exclui um idioma com todas as suas páginas; o idioma original sempre permanece.</li>
+</ul>
+<h2 id="layers"><a name="layers"></a>Camadas</h2>
+<p>Cada página contém objetos em camadas. Em um documento novo, cada página tem a camada "Camada 1", e a página mestre tem a camada "Camada mestre 1". Arquivos de outros programas, como arquivos CDR, trazem suas próprias camadas.</p>
+<p>Você gerencia as camadas no <a href="#docker-objects">Gerenciador de objetos</a>:</p>
+<ul>
+<li><strong>Camada ativa</strong>: clique no nome de uma camada para torná-la a camada ativa (em negrito). Os novos objetos vão para essa camada.</li>
+<li><strong>Nova camada</strong> cria uma camada acima da ativa; <strong>Nova camada mestre (em todas as páginas)</strong> cria uma camada da página mestre cujo conteúdo aparece em todas as páginas.</li>
+<li><strong>Renomear</strong>: dê um clique duplo no nome. Isso também funciona para objetos.</li>
+<li>Os três ícones à direita alternam a camada entre <strong>visível/oculta</strong>, <strong>impressa/não impressa</strong> e <strong>bloqueada/editável</strong>. Objetos em camadas ocultas ou bloqueadas não podem ser selecionados; camadas não imprimíveis são deixadas de fora na impressão e na exportação.</li>
+<li><strong>Subir camada</strong> / <strong>Descer camada</strong> alteram a ordem das camadas.</li>
+<li><strong>Mover a seleção para a camada ativa</strong> coloca os objetos selecionados na camada ativa (ou na camada clicada).</li>
+<li><strong>Excluir camada</strong> remove a camada junto com seu conteúdo. A última camada de uma página permanece.</li>
+</ul>
+<p>Os mesmos comandos estão disponíveis no menu de contexto (clique com o botão direito) do Gerenciador de objetos.</p>
+<p>Dentro de uma camada, você organiza os objetos com <strong>Organizar &gt; Ordem</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>Comando</th>
+<th>Atalho</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Para a frente da página</strong></td>
+<td><code>Ctrl+Home</code></td>
+</tr>
+<tr>
+<td><strong>Para trás da página</strong></td>
+<td><code>Ctrl+End</code></td>
+</tr>
+<tr>
+<td><strong>Para a frente da camada</strong></td>
+<td><code>Shift+Page Up</code></td>
+</tr>
+<tr>
+<td><strong>Para trás da camada</strong></td>
+<td><code>Shift+Page Down</code></td>
+</tr>
+<tr>
+<td><strong>Avançar um</strong></td>
+<td><code>Ctrl+Page Up</code></td>
+</tr>
+<tr>
+<td><strong>Recuar um</strong></td>
+<td><code>Ctrl+Page Down</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="docker-objects"><a name="docker-objects"></a>Gerenciador de objetos</h2>
+<p>O <strong>Gerenciador de objetos</strong> (<strong>Janela &gt; Janelas de encaixe &gt; Gerenciador de objetos</strong>) mostra a estrutura do documento como uma árvore: a <strong>Página mestre</strong> no topo, depois as páginas, as camadas dentro de cada página e os objetos dentro das camadas. O objeto mais à frente fica sempre no topo.</p>
+<ul>
+<li>A página atual é mostrada em negrito e expandida.</li>
+<li>Grupos podem ser expandidos ("Grupo de 3 objetos").</li>
+<li>Objetos com nome próprio aparecem com esse nome. Você atribui o nome na janela de encaixe <a href="05-fuellung-kontur.html#docker-properties">Propriedades do objeto</a>.</li>
+<li>Camadas ocultas aparecem acinzentadas, e a camada ativa em negrito.</li>
+<li>A barra acima da árvore contém os comandos para <a href="#layers">camadas</a>.</li>
+</ul>
+<p>Clique em uma entrada para selecionar o objeto; use <code>Ctrl</code>+clique ou <code>Shift</code>+clique para selecionar vários. Se o objeto estiver em outra página, o TANGENTA muda para essa página. Inversamente, o Gerenciador de objetos sempre destaca o que você seleciona na área de desenho – útil para encontrar um objeto escondido.</p>
+<p><img alt="Gerenciador de objetos com página mestre, duas páginas e um grupo expandido" src="../img/en/docker-objects.png" width="274" /></p>
+<h2 id="page-numbers"><a name="page-numbers"></a>Números de página</h2>
+<p><strong>Layout &gt; Inserir número de página</strong> adiciona números de página numerados automaticamente:</p>
+<ul>
+<li><strong>Em todas as páginas</strong> coloca o número de página na parte inferior central, na camada mestre "Números de página". Cada página mostra seu próprio número.</li>
+<li><strong>Na camada ativa</strong> o coloca apenas na página atual.</li>
+<li><strong>Número de página como campo de texto</strong> e <strong>Total de páginas como campo de texto</strong> inserem um campo no cursor enquanto você edita um texto, por exemplo "Página # de #".</li>
+</ul>
+<p>Durante a edição, um campo aparece como "#"; caso contrário, mostra o número de página. Os campos podem ser formatados como qualquer outro texto e ficam corretos na impressão, na exportação e na exibição de várias páginas.</p>
+<h2 id="text-variables"><a name="text-variables"></a>Variáveis de texto</h2>
+<p><strong>Texto &gt; Inserir</strong> (ou <strong>clique com o botão direito &gt; Inserir</strong> enquanto você digita) insere uma variável cujo valor o TANGENTA preenche por página: no
+cursor enquanto você digita, caso contrário no fim do texto selecionado; sem nada selecionado, número de página, "Página x de y",
+data, nome do arquivo e cabeçalho criam um novo texto na parte inferior central da página. <strong>Número de página em todas as páginas</strong> e
+<strong>Índice …</strong> também estão aqui:</p>
+<table>
+<thead>
+<tr>
+<th>Variável</th>
+<th>Valor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>«Página x de y»</strong></td>
+<td>insere "Página # de #" com os dois campos de número de página</td>
+</tr>
+<tr>
+<td><strong>Cabeçalho (parágrafo de um estilo)</strong></td>
+<td>o texto do primeiro ou do último parágrafo da página com o estilo de parágrafo escolhido, p. ex. o título do capítulo. Se a página não tiver nenhum, é usado o último anterior a ela.</td>
+</tr>
+<tr>
+<td><strong>Data (hoje)</strong></td>
+<td>a data de hoje ao exibir, imprimir e exportar</td>
+</tr>
+<tr>
+<td><strong>Nome do arquivo</strong></td>
+<td>o nome do arquivo sem a extensão</td>
+</tr>
+<tr>
+<td><strong>Nota de rodapé …</strong></td>
+<td>uma nota de rodapé: um número sobrescrito no texto (numerado ao longo de todo o documento) e, na parte inferior do quadro de texto de parágrafo, um fio curto e o texto da nota em tamanho menor; o texto acima sobe de acordo. Para alterá-la, exclua a nota de rodapé e insira-a novamente.</td>
+</tr>
+<tr>
+<td><strong>Referência cruzada …</strong></td>
+<td>uma referência a um parágrafo com um estilo de parágrafo (p. ex. um título): "veja a página 12", apenas o número de página, o texto do destino ou "‹Texto›, página 12". A página e o texto permanecem atualizados mesmo que o destino seja movido ou renomeado; se o destino estiver faltando, aparece "??".</td>
+</tr>
+</tbody>
+</table>
+<p>Durante a edição, uma variável aparece como etiqueta, p. ex. "‹Cabeçalho: Título 1›"; caso contrário, aparece seu valor. Um cabeçalho
+normalmente pertence à página mestre (cabeçalho de página): cada página mostra então o capítulo em que está, e ele acompanha imediatamente quando
+você altera um título. Ao contrário dos campos de data nos modelos ([DD], [MMM] …), que são preenchidos uma única vez quando o modelo é
+aberto, as variáveis de texto permanecem dinâmicas. Elas são mantidas quando uma página é traduzida.</p>
+<h2 id="toc"><a name="toc"></a>Índice</h2>
+<p><strong>Layout &gt; Índice …</strong> cria um índice a partir de todos os parágrafos com determinados estilos de parágrafo
+(Janela &gt; Janelas de encaixe &gt; Estilos), p. ex. "Título 1" e "Título 2":</p>
+<ol>
+<li>No diálogo, marque os estilos de parágrafo e escolha para cada um o nível em <strong>Nível</strong> (o nível 2 e os mais profundos ficam recuados, o nível 1
+   em negrito). Estilos com "Heading", "Título" ou "Capítulo" no nome já vêm sugeridos.</li>
+<li><strong>Título:</strong> título do índice (vazio = nenhum).</li>
+<li><strong>Caractere de preenchimento:</strong> pontos, linha, traços ou nada entre a entrada e o número de página; <strong>Números de página alinhados à direita</strong> coloca o número
+   de página na margem direita.</li>
+</ol>
+<p>O índice é criado como texto de parágrafo na página atual e pode ser movido, redimensionado, vinculado e formatado como qualquer
+texto. <strong>Os números de página se mantêm atualizados sozinhos</strong>, mesmo quando páginas são adicionadas. Se você alterar o texto de um
+título, <strong>Layout &gt; Atualizar índices</strong> busca as novas entradas. Com um índice selecionado, <strong>Layout &gt; Índice …</strong> abre as configurações dele para alteração.</p>
+<h2 id="guides"><a name="guides"></a>Linhas-guia</h2>
+<p>Linhas-guia são linhas que você usa para alinhar objetos. Elas não são impressas nem exportadas.</p>
+<h3 id="criando-e-alterando-linhas-guia"><a name="criando-e-alterando-linhas-guia"></a>Criando e alterando linhas-guia</h3>
+<ol>
+<li>Mostre as réguas (<strong>Exibir &gt; Réguas</strong>).</li>
+<li>Arraste uma linha-guia horizontal da régua superior ou uma linha-guia vertical da régua esquerda para a página.</li>
+</ol>
+<ul>
+<li><strong>Mover</strong>: clique na linha-guia e arraste-a.</li>
+<li><strong>Excluir</strong>: arraste-a de volta para a régua ou selecione-a e pressione <code>Del</code>.</li>
+<li><strong>Girar</strong>: clique duas vezes na linha-guia. Alças de rotação aparecem nas extremidades; você pode mover livremente o centro de rotação ⊙, até mesmo para fora da linha.</li>
+</ul>
+<p>Quando uma linha-guia está selecionada, a barra de propriedades mostra:</p>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Efeito</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Ponto de ancoragem x</strong> / <strong>Ponto de ancoragem y</strong></td>
+<td>posição da linha-guia</td>
+</tr>
+<tr>
+<td><strong>Ângulo da linha-guia (sentido anti-horário)</strong></td>
+<td>linhas-guia inclinadas</td>
+</tr>
+<tr>
+<td><strong>Tornar horizontal</strong> / <strong>Tornar vertical</strong></td>
+<td>define o ângulo como 0° ou 90°</td>
+</tr>
+<tr>
+<td><strong>Linha-guia em todas as páginas</strong> / <strong>Linha-guia só nesta página</strong></td>
+<td>se a linha-guia vale para todas as páginas (padrão) ou apenas para a atual</td>
+</tr>
+</tbody>
+</table>
+<h3 id="exibi-o-e-ajuste"><a name="exibi-o-e-ajuste"></a>Exibição e ajuste</h3>
+<ul>
+<li><strong>Exibir &gt; Linhas-guia</strong> mostra e oculta as linhas-guia.</li>
+<li><strong>Exibir &gt; Ajustar a &gt; Linhas-guia</strong> faz os objetos se ajustarem às linhas-guia quando você os move.</li>
+<li><strong>Exibir &gt; Ajustar a &gt; Guias dinâmicas</strong> (<code>Alt+Shift+D</code>) mostra linhas-guia temporárias derivadas dos pontos de outros objetos enquanto você desenha e move.</li>
+<li><strong>Exibir &gt; Ajustar a &gt; Guias de alinhamento</strong> (<code>Alt+Shift+A</code>) mostra linhas assim que as bordas ou os centros de dois objetos se alinham.</li>
+</ul>
+<h3 id="inserindo-linhas-guia-com-precis-o"><a name="inserindo-linhas-guia-com-precis-o"></a>Inserindo linhas-guia com precisão</h3>
+<p>Em <strong>Ferramentas &gt; Opções … &gt; Documento &gt; Linhas-guia</strong>, você cria linhas-guia com números:</p>
+<ul>
+<li><strong>Horizontal</strong> e <strong>Vertical</strong>: digite uma posição e clique em <strong>Adicionar</strong>; <strong>Mover</strong> ou <strong>Excluir</strong> as entradas selecionadas, ou <strong>Excluir tudo</strong>. <strong>Somente nesta página</strong> restringe uma nova linha-guia à página atual.</li>
+<li><strong>Linhas-guia</strong>: linhas-guia inclinadas com um ponto e um <strong>Ângulo:</strong>.</li>
+<li><strong>Predefinições</strong>: conjuntos prontos como <strong>Margens de um centímetro</strong>, <strong>Área de sangria</strong>, <strong>Bordas da página</strong>, <strong>Área imprimível</strong>, <strong>Boletim de três colunas</strong> ou <strong>Grade básica</strong>. Em <strong>Predefinições do usuário</strong>, você mesmo define <strong>Margens:</strong>, <strong>Colunas:</strong>, <strong>Largura da medianiz:</strong> e a grade. <strong>Aplicar predefinição</strong> cria as linhas-guia.</li>
+</ul>
+<p>Na página <strong>Linhas-guia</strong> de nível superior, você define <strong>Mostrar linhas-guia</strong>, <strong>Ajustar às linhas-guia</strong> e as cores.</p>
+<p><a href="https://www.youtube.com/watch?v=mnA88k2pVYM">Vídeo: Criando a capa de um livro com uma forma de gota – Preenchimento inteligente e linhas-guia</a></p>
+<h2 id="grade"><a name="grade"></a>Grade</h2>
+<p>A grade do documento é uma grade regular sobre a página.</p>
+<ul>
+<li><strong>Exibir &gt; Grade</strong> a mostra e oculta.</li>
+<li><strong>Exibir &gt; Ajustar a &gt; Grade</strong> (<code>Ctrl+Y</code>) faz os objetos se ajustarem à grade.</li>
+</ul>
+<p>Configurações em <strong>Ferramentas &gt; Opções … &gt; Documento &gt; Grade</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>Configuração</th>
+<th>Efeito</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Especificar:</strong></td>
+<td><strong>Linhas de grade por milímetro</strong> ou <strong>Espaçamento em milímetros</strong></td>
+</tr>
+<tr>
+<td><strong>Horizontal:</strong> / <strong>Vertical:</strong></td>
+<td>densidade ou espaçamento nas duas direções</td>
+</tr>
+<tr>
+<td><strong>Ajustar à grade</strong>, <strong>Mostrar grade</strong></td>
+<td>igual ao menu <strong>Exibir</strong></td>
+</tr>
+<tr>
+<td><strong>Como linhas</strong> / <strong>Como pontos</strong></td>
+<td>como a grade é exibida</td>
+</tr>
+</tbody>
+</table>
+<p>Na mesma página, você define a <a href="06-text.html#baseline-grid">grade de linha de base</a> para o texto de parágrafo e a <strong>Grade de pixels</strong>. A grade de pixels só aparece a partir de 800% de ampliação; <strong>Ajustar aos pixels</strong> faz os objetos se ajustarem a pixels inteiros.</p>
+<h2 id="r-guas"><a name="r-guas"></a>Réguas</h2>
+<p><strong>Exibir &gt; Réguas</strong> mostra e oculta as réguas na parte superior e à esquerda. Elas mostram as medidas na unidade do documento e a posição do mouse.</p>
+<ul>
+<li><strong>Mover a origem</strong>: arraste do canto entre as duas réguas para a área de desenho. A origem passa a ficar ali.</li>
+<li><strong>Opções da régua</strong>: dê um clique duplo no canto entre as réguas.</li>
+<li><strong>Alterar a unidade</strong>: sem nada selecionado, escolha a unidade na barra de propriedades em <strong>Unidades:</strong>. Você também pode digitar outra unidade nos campos numéricos, como <code>10 pt</code> ou <code>3 cm</code>; o TANGENTA faz a conversão.</li>
+</ul>
+<p>Em <strong>Ferramentas &gt; Opções … &gt; Documento &gt; Réguas</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>Configuração</th>
+<th>Efeito</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Distância de deslocamento:</strong></td>
+<td>movimento a cada toque em uma tecla de seta</td>
+</tr>
+<tr>
+<td><strong>Superdeslocamento (Shift): ×</strong> / <strong>Microdeslocamento (Ctrl): ÷</strong></td>
+<td>fator para as teclas de seta com <code>Shift</code> ou <code>Ctrl</code></td>
+</tr>
+<tr>
+<td><strong>Unidades</strong> – <strong>Horizontal:</strong> / <strong>Vertical:</strong></td>
+<td>unidades de medida das réguas</td>
+</tr>
+<tr>
+<td><strong>Origem</strong> – <strong>Horizontal:</strong> / <strong>Vertical:</strong></td>
+<td>posição da origem</td>
+</tr>
+<tr>
+<td><strong>Divisões da escala por unidade:</strong></td>
+<td>marcas de divisão nas réguas</td>
+</tr>
+<tr>
+<td><strong>Mostrar réguas</strong></td>
+<td>igual a <strong>Exibir &gt; Réguas</strong></td>
+</tr>
+<tr>
+<td><strong>Escala do desenho</strong> – <strong>1 mm na página equivale a (mm):</strong></td>
+<td>para desenhos em escala: com 100, as réguas e a barra de status mostram as dimensões reais para 1:100</td>
+</tr>
+</tbody>
+</table>
+<p>Ao editar texto de parágrafo, você define tabulações na régua superior; veja <a href="06-text.html">Texto</a>.</p>
+</body></html>

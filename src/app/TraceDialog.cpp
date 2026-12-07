@@ -731,7 +731,7 @@ void TraceDialog::updateEnabled()
     m_mergeAdjacent->setEnabled(outline);
     m_removeOverlap->setEnabled(outline);
     m_groupByColor->setEnabled(outline);
-    m_gradients->setEnabled(outline);
+    m_gradients->setEnabled(!centerline); // auch Konturlinien: keine Linien an Stufen im Verlauf
     const bool background = m_removeBackground->isChecked() && !centerline;
     m_backgroundAuto->setEnabled(background);
     m_backgroundGiven->setEnabled(background);

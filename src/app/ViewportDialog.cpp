@@ -3,11 +3,17 @@
 #include "Canvas.h"
 #include "TableFormula.h"
 
+#include <QComboBox>
 #include <QDialog>
 #include <QDialogButtonBox>
+#include <QFileInfo>
 #include <QGridLayout>
+#include <QGroupBox>
+#include <QGuiApplication>
 #include <QHBoxLayout>
 #include <QLabel>
+#include <QRadioButton>
+#include <QScreen>
 #include <QLineEdit>
 #include <QMouseEvent>
 #include <QPainter>
@@ -39,7 +45,7 @@ SheetPreview::SheetPreview(QWidget* parent) : QAbstractScrollArea(parent)
 {
     setMouseTracking(true);
     viewport()->setMouseTracking(true);
-    setMinimumHeight(280);
+    setMinimumHeight(180);
     m_autoScroll.setInterval(40);
     connect(&m_autoScroll, &QTimer::timeout, this, [this] {
         if (m_drag == Drag::None) {
@@ -523,6 +529,9 @@ ViewportPicker::ViewportPicker(QWidget* parent) : QWidget(parent)
     layout->addLayout(fields);
     m_summary = new QLabel(this);
     m_summary->setWordWrap(true);
+    m_summary->setAlignment(Qt::AlignLeft | Qt::AlignTop);
+    // Platz für drei Zeilen: sonst springen Vorschau und Felder, wenn der Text kürzer wird («Alles zeigen»)
+    m_summary->setMinimumHeight(m_summary->fontMetrics().lineSpacing() * 3 + 2);
     layout->addWidget(m_summary);
 
     connect(m_from, &QLineEdit::editingFinished, this, &ViewportPicker::takeFields);
@@ -650,7 +659,8 @@ QString ViewportPicker::summary() const
                                                   .arg(cols)
                                             : tr("alle %1 Spalten").arg(cols);
     if (m_window.colCount > 0 && m_window.headCols > 0)
-        colText += tr(", dazu feste Spalten A–%1").arg(tablecalc::columnName(m_window.headCols - 1));
+        colText += m_window.headCols == 1 ? tr(", dazu feste Spalte A")
+                                          : tr(", dazu feste Spalten A–%1").arg(tablecalc::columnName(m_window.headCols - 1));
     QString out = tr("Sichtbar: %1; %2.").arg(rowText, colText);
     if (m_window.rowCount > 0 || m_window.colCount > 0)
         out += QLatin1Char(' ') + tr("Auf der Seite blättern: Mausrad, Umschalt+Mausrad oder die Bildlaufleisten.");
@@ -677,6 +687,114 @@ bool editTableWindow(QWidget* parent, TableObject& table)
         return false;
     table.setWindow(picker->window());
     return true;
+}
+
+// --- Dialog «Tabelle importieren» -----------------------------------------------------------------------
+
+TableImportDialog::TableImportDialog(const QString& path, const QStringList& sheets,
+                                     std::function<TableObject::Window(const sheet::Data&)> suggest, QWidget* parent)
+    : QDialog(parent), m_path(path), m_sheet(sheets.value(0)), m_suggest(std::move(suggest))
+{
+    build(tr("%1 als Tabelle einfügen.").arg(QFileInfo(path).fileName()), sheets, true);
+}
+
+TableImportDialog::TableImportDialog(const sheet::Data& data, const QString& source,
+                                     std::function<TableObject::Window(const sheet::Data&)> suggest, QWidget* parent)
+    : QDialog(parent), m_data(data), m_suggest(std::move(suggest))
+{
+    build(tr("%n Zeile(n) aus %1 als Tabelle einfügen. Die Formate kommen nicht mit; wählen Sie den sichtbaren Ausschnitt.", nullptr,
+             int(data.rows.size()))
+              .arg(source),
+          {}, false);
+}
+
+void TableImportDialog::build(const QString& intro, const QStringList& sheets, bool canLink)
+{
+    setWindowTitle(tr("Tabelle importieren"));
+    auto* layout = new QVBoxLayout(this);
+    auto* introLabel = new QLabel(intro, this);
+    introLabel->setWordWrap(true);
+    layout->addWidget(introLabel);
+    QComboBox* sheetBox = nullptr;
+    if (sheets.size() > 1) {
+        auto* row = new QHBoxLayout;
+        row->addWidget(new QLabel(tr("Tabellenblatt:"), this));
+        sheetBox = new QComboBox(this);
+        sheetBox->setObjectName(QStringLiteral("sheetBox"));
+        sheetBox->addItems(sheets);
+        row->addWidget(sheetBox, 1);
+        layout->addLayout(row);
+    }
+    auto* copy = new QRadioButton(tr("&Importieren: eine Kopie der Daten, unabhängig von der Datei"), this);
+    m_link = new QRadioButton(tr("&Verknüpfen: ändert sich die Datei, übernimmt TANGENTA die Änderungen automatisch"), this);
+    copy->setChecked(true);
+    layout->addWidget(copy);
+    layout->addWidget(m_link);
+    copy->setVisible(canLink); // aus der Zwischenablage gibt es nur die Kopie
+    m_link->setVisible(canLink);
+    auto* box = new QGroupBox(tr("Sichtbarer Ausschnitt"), this);
+    auto* boxLayout = new QVBoxLayout(box);
+    m_picker = new ViewportPicker(box);
+    m_picker->setObjectName(QStringLiteral("viewportPicker"));
+    boxLayout->addWidget(m_picker);
+    layout->addWidget(box, 1);
+    if (m_path.isEmpty())
+        showData();
+    else
+        load(m_sheet);
+    if (sheetBox)
+        connect(sheetBox, &QComboBox::currentTextChanged, this, [this](const QString& name) { load(name); });
+    auto* buttons = new QDialogButtonBox(QDialogButtonBox::Ok | QDialogButtonBox::Cancel, this);
+    buttons->button(QDialogButtonBox::Ok)->setText(tr("Einfügen"));
+    buttons->button(QDialogButtonBox::Cancel)->setText(tr("Abbrechen"));
+    connect(buttons, &QDialogButtonBox::accepted, this, &QDialog::accept);
+    connect(buttons, &QDialogButtonBox::rejected, this, &QDialog::reject);
+    layout->addWidget(buttons);
+    // So gross, wie der Inhalt braucht (umbrochene Hinweise, Vorschau), mindestens 900 x 760, höchstens der
+    // Bildschirm: sonst schieben sich bei der Standardgrösse die Felder über die Vorschau (Video 54)
+    QSize want = sizeHint().expandedTo(QSize(900, 760));
+    const QScreen* screen = parentWidget() ? parentWidget()->screen() : QGuiApplication::primaryScreen();
+    if (screen)
+        want = want.boundedTo(screen->availableGeometry().size() * 0.92);
+    resize(want);
+}
+
+TableImportDialog::~TableImportDialog() = default;
+
+void TableImportDialog::load(const QString& name)
+{
+    m_sheet = name;
+    m_data = sheet::read(m_path, name);
+    showData();
+}
+
+void TableImportDialog::showData()
+{
+    m_picker->setTable(nullptr);
+    m_preview.reset();
+    if (!m_data.error.isEmpty() || m_data.rows.isEmpty())
+        return;
+    // Vorschau: das Blatt mit Formaten, wie es eingefügt würde (ganzes Blatt, auch bei Ausschnitt)
+    // Masse wie beim Einfügen (CSV und Zwischenablage haben keine: sonst sehr schmale Spalten, Video 61)
+    sheet::Data shown = m_data;
+    sheet::completeMeasures(shown);
+    m_preview = std::make_unique<TableObject>(QSizeF(10, 10), 1, 1);
+    m_preview->applySheet(shown);
+    m_picker->setTable(m_preview.get());
+    if (m_suggest)
+        m_picker->setWindow(m_suggest(m_data));
+}
+
+bool TableImportDialog::linked() const
+{
+    return m_link->isChecked();
+}
+
+std::optional<TableObject::Window> TableImportDialog::window() const
+{
+    if (!m_preview)
+        return std::nullopt;
+    return m_picker->window();
 }
 
 } // namespace vek

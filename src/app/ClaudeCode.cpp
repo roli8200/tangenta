@@ -2,6 +2,7 @@
 
 #include "Options.h"
 
+#include <QCoreApplication>
 #include <QDir>
 #include <QFileInfo>
 #include <QJsonArray>
@@ -356,7 +357,7 @@ void ClaudeCode::test(const QString& model, std::function<void(bool, const QStri
     }, Qt::SingleShotConnection);
     connect(this, &ClaudeCode::failed, this, [done](const QString& message) { done(false, message); }, Qt::SingleShotConnection);
     Request o;
-    o.system = QStringLiteral("Antworte mit dem Wort: bereit.");
+    o.system = QCoreApplication::translate("vek::ai", "Antworte mit dem Wort: bereit.");
     o.model = model;
     o.keepSession = false;
     o.directory = QDir::tempPath();

@@ -90,6 +90,9 @@ public:
 
     Cell cell(int row, int column) const;
     void setCellText(int row, int column, const QString& text);
+    // Werte ab (row, column) einsetzen, Formatierung bleibt; fehlende Zeilen/Spalten kommen dazu (Format wie die letzte
+    // Zeile/Spalte); verdeckte Zellen verbundener Bereiche werden übersprungen. Anzahl gesetzter Zellen
+    int pasteValues(const QList<QStringList>& rows, int row, int column);
     // Angezeigter Text: Formeln («=SUMME(A1:A3)») ausgewertet, sonst der Zelltext (TableFormula.h)
     QString displayText(int row, int column) const;
     // Während der Bearbeitung zeigt diese Zelle ihre Formel statt des Ergebnisses (-1 = keine); nicht gespeichert
@@ -112,6 +115,9 @@ public:
     static int borderStyle(int code) { return code & 0xF; }
     static std::optional<Color> borderColor(int code);
     static int borderCode(int style, const std::optional<Color>& color);
+    // Gültiger Code: Stil 0–5 samt Farbe (Kennbit 0x10), sonst 0. Früher wurde auf 0–4 geklemmt – das zerstörte
+    // Farbe und Haarlinie aus Excel beim Speichern und Öffnen (Video 61)
+    static int validBorder(int code);
     // Stärke zum Vergleich zweier Nachbarn (die kräftigere Linie gewinnt): keine < Haar < dünn < mittel < kräftig
     static int borderRank(int code);
     // Spaltenbreite/Zeilenhöhe von Hand (wie in Excel): die Tabelle wird breiter bzw. höher
@@ -166,6 +172,10 @@ public:
     std::optional<Color> shownFill(int row, int column) const;
     // Inhalt (Zellen, Masse, Schrift, Ausschnitt, Verknüpfung) von einer anderen Tabelle übernehmen bzw. vergleichen
     void copyContentFrom(const TableObject& other);
+    // Was edited gegenüber base geändert hat (Zellen, Spaltenbreiten, Zeilenhöhen, Ausschnitt), hier übernehmen,
+    // soweit es Platz hat; verbundene Zellen bleiben, wie sie hier sind (Tabellenwerkzeug, wenn sich die Tabelle
+    // während der Bearbeitung von aussen ändert)
+    void mergeEditsFrom(const TableObject& base, const TableObject& edited);
     bool sameContent(const TableObject& other) const;
     // Verknüpfte Tabellendatei (CSV, Excel, Calc): Änderungen der Datei erscheinen in der Tabelle; leer = keine
     QString link() const { return m_link; }

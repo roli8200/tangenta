@@ -17,9 +17,32 @@ a { color: #1f5fae; }
 <h1 id="erste-schritte"><a name="erste-schritte"></a>Erste Schritte</h1>
 <p>Dieses Kapitel führt Sie von der Installation bis zur ersten gespeicherten Zeichnung: TANGENTA einrichten, ein Dokument anlegen, eine Form zeichnen, speichern, wieder öffnen und Schritte rückgängig machen.</p>
 <h2 id="installation"><a name="installation"></a>Installation</h2>
-<p>Die Installationspakete finden Sie auf der Download-Seite (https://tangenta.ch/download.html) und auf GitHub (https://github.com/roli8200/tangenta/releases/latest). In den folgenden Beispielen steht <code>0.92</code> für die Versionsnummer; setzen Sie die Nummer Ihrer Datei ein.</p>
+<p>Die Installationspakete finden Sie auf der Download-Seite (https://tangenta.ch/download.html) und auf GitHub (https://github.com/roli8200/tangenta/releases/latest). In den folgenden Beispielen steht <code>0.94</code> für die Versionsnummer; setzen Sie die Nummer Ihrer Datei ein.</p>
+<p>Zu TANGENTA gehören auf allen Systemen drei Zusätze, die Sie mitinstallieren oder weglassen können:</p>
+<table>
+<thead>
+<tr>
+<th>Zusatz</th>
+<th>Inhalt</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Vorlagen</td>
+<td>156 Vorlagen für Flyer, Karten, Kalender, Briefe und mehr (siehe <a href="12-dateien.html#templates">Vorlagen</a>)</td>
+</tr>
+<tr>
+<td>Schriften</td>
+<td>226 freie Schriftfamilien, die die Vorlagen verwenden; unter Windows wählen Sie nach der Installation, welche installiert werden</td>
+</tr>
+<tr>
+<td>KI-Modelle</td>
+<td>Modelle für «Bild freistellen» und die Zeichenstile; ohne sie lädt TANGENTA sie beim ersten Gebrauch aus dem Internet</td>
+</tr>
+</tbody>
+</table>
+<p>Der Stiltransfer gehört immer zum Programm.</p>
 <h3 id="windows-10-und-11"><a name="windows-10-und-11"></a>Windows 10 und 11</h3>
-<p>Es gibt zwei Pakete:</p>
 <table>
 <thead>
 <tr>
@@ -29,18 +52,23 @@ a { color: #1f5fae; }
 </thead>
 <tbody>
 <tr>
-<td><code>TANGENTA-0.92-x64-setup.exe</code></td>
-<td>Installation mit Assistent, für den einzelnen Rechner</td>
+<td><code>TANGENTA-0.94-x64-setup.exe</code></td>
+<td>Installation mit Assistent; lädt die KI-Modelle beim Installieren</td>
 </tr>
 <tr>
-<td><code>TANGENTA-0.92-x64.msi</code></td>
-<td>Verteilung im Netzwerk, zum Beispiel über GPO, Intune oder ein Skript</td>
+<td><code>TANGENTA-0.94-x64-setup-offline.exe</code></td>
+<td>dasselbe mit eingebauten KI-Modellen, ohne Internet</td>
+</tr>
+<tr>
+<td><code>TANGENTA-0.94-x64.msi</code></td>
+<td>Verteilung im Netzwerk, zum Beispiel über GPO, Intune oder ein Skript; enthält die KI-Modelle</td>
 </tr>
 </tbody>
 </table>
 <ol>
-<li>Laden Sie <code>TANGENTA-0.92-x64-setup.exe</code> herunter.</li>
+<li>Laden Sie <code>TANGENTA-0.94-x64-setup.exe</code> herunter.</li>
 <li>Doppelklicken Sie die Datei und folgen Sie dem Assistenten.</li>
+<li>Am Ende öffnet das Setup die Auswahl der mitgelieferten Schriften. Setzen Sie die Haken bei den Schriften, die Sie installieren möchten, und klicken Sie <strong>Übernehmen</strong> (siehe <a href="06-text.html#dlg-fonts">Mitgelieferte Schriften installieren</a>). Sie können die Auswahl auch schliessen und später unter <strong>Extras &gt; Schriften installieren</strong> treffen.</li>
 <li>Starten Sie TANGENTA über das Startmenü.</li>
 </ol>
 <p>Die Pakete sind noch nicht signiert. Zeigt Windows die Meldung «Der Computer wurde durch Windows geschützt», klicken Sie auf <strong>Weitere Informationen</strong> und dann auf <strong>Trotzdem ausführen</strong>.</p>
@@ -55,45 +83,72 @@ a { color: #1f5fae; }
 <tbody>
 <tr>
 <td>Setup, ohne Fragen</td>
-<td><code>TANGENTA-0.92-x64-setup.exe /quiet</code></td>
+<td><code>TANGENTA-0.94-x64-setup.exe /quiet</code></td>
 </tr>
 <tr>
 <td>Setup mit Fortschrittsanzeige</td>
-<td><code>TANGENTA-0.92-x64-setup.exe /passive</code></td>
+<td><code>TANGENTA-0.94-x64-setup.exe /passive</code></td>
 </tr>
 <tr>
 <td>Zielordner und Desktopverknüpfung</td>
-<td><code>TANGENTA-0.92-x64-setup.exe /quiet InstallFolder="D:\Programme\TANGENTA" DesktopShortcut=1</code></td>
+<td><code>TANGENTA-0.94-x64-setup.exe /quiet InstallFolder="D:\Programme\TANGENTA" DesktopShortcut=1</code></td>
+</tr>
+<tr>
+<td>Setup ohne Zeichen- bzw. Freistellmodelle</td>
+<td><code>TANGENTA-0.94-x64-setup.exe /quiet InstallDrawingModels=0 InstallMattingModel=0</code></td>
 </tr>
 <tr>
 <td>Setup entfernen</td>
-<td><code>TANGENTA-0.92-x64-setup.exe /uninstall /quiet</code></td>
+<td><code>TANGENTA-0.94-x64-setup.exe /uninstall /quiet</code></td>
 </tr>
 <tr>
 <td>MSI, ohne Fragen</td>
-<td><code>msiexec /i TANGENTA-0.92-x64.msi /qn</code></td>
+<td><code>msiexec /i TANGENTA-0.94-x64.msi /qn</code></td>
 </tr>
 <tr>
 <td>MSI mit Zielordner</td>
-<td><code>msiexec /i TANGENTA-0.92-x64.msi /qn INSTALLFOLDER="D:\Programme\TANGENTA" DESKTOPSHORTCUT=1</code></td>
+<td><code>msiexec /i TANGENTA-0.94-x64.msi /qn INSTALLFOLDER="D:\Programme\TANGENTA" DESKTOPSHORTCUT=1</code></td>
+</tr>
+<tr>
+<td>MSI ohne KI-Modelle</td>
+<td><code>msiexec /i TANGENTA-0.94-x64.msi /qn MODELS=None</code></td>
+</tr>
+<tr>
+<td>MSI nur mit bestimmten Schriften</td>
+<td><code>msiexec /i TANGENTA-0.94-x64.msi /qn FONTS=Sans,Serif</code></td>
 </tr>
 <tr>
 <td>MSI mit Protokolldatei</td>
-<td><code>msiexec /i TANGENTA-0.92-x64.msi /qn /l*v C:\Temp\tangenta.log</code></td>
+<td><code>msiexec /i TANGENTA-0.94-x64.msi /qn /l*v C:\Temp\tangenta.log</code></td>
 </tr>
 <tr>
 <td>MSI entfernen</td>
-<td><code>msiexec /x TANGENTA-0.92-x64.msi /qn</code></td>
+<td><code>msiexec /x TANGENTA-0.94-x64.msi /qn</code></td>
 </tr>
 </tbody>
 </table>
+<p>Werte für <strong>MODELS</strong>: <code>All</code> (Vorgabe), <code>None</code>, <code>Drawing</code> (Zeichenmodelle), <code>Matting</code> (Freistellen) oder <code>Drawing,Matting</code>. Werte für <strong>FONTS</strong> (gilt auch für das Setup): <code>Default</code> (Vorgabe bei stiller Installation: alle, solange auf dem Rechner noch nie eine Auswahl getroffen wurde; bei einer Aktualisierung bleibt die bisherige Auswahl), <code>All</code>, <code>None</code>, <code>Ask</code> (Schriftenauswahl nach der Installation; Vorgabe, wenn Setup oder MSI mit Oberfläche laufen) oder eine Liste der Gruppen <code>Sans</code>, <code>Serif</code>, <code>Display</code>, <code>Script</code>, <code>Mono</code>, <code>Decorative</code>, <code>Historic</code>. Alle Schriftdateien liegen im Programmordner unter <code>fonts</code>; installiert werden nur die gewählten, und zwar für alle Benutzer. Schriften, die auf dem Rechner schon vorhanden sind, lässt TANGENTA aus. Beim Entfernen von TANGENTA verschwinden die Schriften wieder, die TANGENTA für alle Benutzer installiert hat.</p>
 <h3 id="macos-13-oder-neuer"><a name="macos-13-oder-neuer"></a>macOS 13 oder neuer</h3>
-<p><code>TANGENTA-0.92-macos.dmg</code> läuft auf Macs mit Apple-Chip und mit Intel-Prozessor.</p>
-<ol>
-<li>Öffnen Sie das Disk-Image mit einem Doppelklick.</li>
-<li>Ziehen Sie TANGENTA in den Ordner <strong>Programme</strong>.</li>
-<li>Starten Sie TANGENTA aus dem Ordner Programme.</li>
-</ol>
+<p>Beide Dateien laufen auf Macs mit Apple-Chip und mit Intel-Prozessor:</p>
+<table>
+<thead>
+<tr>
+<th>Datei</th>
+<th>Wofür</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>TANGENTA-0.94-macos.pkg</code></td>
+<td>Installationsprogramm; unter <strong>Anpassen</strong> wählen Sie Vorlagen, Schriften und KI-Modelle</td>
+</tr>
+<tr>
+<td><code>TANGENTA-0.94-macos.dmg</code></td>
+<td>nur das Programm zum Hineinziehen in den Ordner <strong>Programme</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Mit dem <code>.pkg</code> doppelklicken Sie die Datei und folgen dem Installationsprogramm. Mit dem <code>.dmg</code> öffnen Sie das Disk-Image, ziehen TANGENTA in den Ordner <strong>Programme</strong> und starten es dort.</p>
 <p>Die Mac-Fassung ist noch nicht von Apple beglaubigt. Beim ersten Start verweigert macOS deshalb das Öffnen:</p>
 <ol>
 <li>Öffnen Sie <strong>Systemeinstellungen &gt; Datenschutz &amp; Sicherheit</strong>.</li>
@@ -102,20 +157,51 @@ a { color: #1f5fae; }
 <p>Alternativ entfernen Sie die Quarantäne-Markierung im Terminal:</p>
 <pre><code class="language-sh">xattr -dr com.apple.quarantine /Applications/TANGENTA.app
 </code></pre>
-<h3 id="debian-und-ubuntu"><a name="debian-und-ubuntu"></a>Debian und Ubuntu</h3>
-<p>Es gibt je ein Paket für Debian 12, Debian 13, Ubuntu 24.04 und Ubuntu 26.04. Qt 6.10 ist im Paket enthalten. Wählen Sie das Paket für Ihr System und installieren Sie es im Terminal:</p>
-<pre><code class="language-sh">sudo apt install ./tangenta_0.92-1.debian12_amd64.deb
+<p>Stille Installation für die IT, mit allen Teilen:</p>
+<pre><code class="language-sh">sudo installer -pkg TANGENTA-0.94-macos.pkg -target /
 </code></pre>
-<p>Entfernen: <code>sudo apt remove tangenta</code></p>
+<p>Für eine Auswahl schreiben Sie die Teile mit <code>installer -showChoiceChangesXML -pkg TANGENTA-0.94-macos.pkg &gt; choices.xml</code> in eine Datei, passen sie an und installieren mit <code>-applyChoiceChangesXML choices.xml</code>. Die Schriften landen unter <code>/Library/Fonts/TANGENTA</code>, Vorlagen und Modelle unter <code>/Library/Application Support/Tangenta</code>.</p>
+<h3 id="debian-und-ubuntu"><a name="debian-und-ubuntu"></a>Debian und Ubuntu</h3>
+<p>Es gibt je ein Programmpaket für Debian 12, Debian 13, Ubuntu 24.04 und Ubuntu 26.04 und drei Zusatzpakete für alle: <code>tangenta-templates</code>, <code>tangenta-fonts</code> und <code>tangenta-models</code>. Qt 6.10 ist im Programmpaket enthalten. Legen Sie die Pakete in einen Ordner und installieren Sie im Terminal:</p>
+<pre><code class="language-sh">sudo apt install ./tangenta_0.94-1.debian13_amd64.deb ./tangenta-templates_0.94-1_all.deb \
+     ./tangenta-fonts_0.94-1_all.deb ./tangenta-models_0.94-1_all.deb
+</code></pre>
+<p>Ein Zusatz, den Sie nicht wollen, lassen Sie im Befehl weg. Entfernen: <code>sudo apt remove tangenta tangenta-templates tangenta-fonts tangenta-models</code></p>
+<h3 id="fedora-almalinux-rocky-linux-rhel-und-opensuse"><a name="fedora-almalinux-rocky-linux-rhel-und-opensuse"></a>Fedora, AlmaLinux, Rocky Linux, RHEL und openSUSE</h3>
+<p>Es gibt je ein Programmpaket für Fedora 43 (<code>fc43</code>), AlmaLinux, Rocky Linux und RHEL 9 und 10 (<code>el9</code>, <code>el10</code>), openSUSE Tumbleweed (<code>suse.tw</code>) und openSUSE Leap 16 (<code>suse.lp160</code>) und dieselben drei Zusatzpakete wie bei Debian:</p>
+<pre><code class="language-sh">sudo dnf install ./tangenta-0.94-1.fc43.x86_64.rpm ./tangenta-templates-0.94-1.noarch.rpm \
+     ./tangenta-fonts-0.94-1.noarch.rpm ./tangenta-models-0.94-1.noarch.rpm
+</code></pre>
+<p>Unter openSUSE nehmen Sie <code>sudo zypper install</code> mit denselben Dateien. Entfernen: <code>sudo dnf remove tangenta</code> bzw. <code>sudo zypper remove tangenta</code> (die Zusatzpakete ebenso).</p>
 <h3 id="andere-linux-systeme-flatpak"><a name="andere-linux-systeme-flatpak"></a>Andere Linux-Systeme (Flatpak)</h3>
-<p>Für Fedora, openSUSE, Arch, Mint und alle anderen Systeme mit Flatpak. Flatpak holt die KDE-Laufzeit (Qt 6.10) bei der Installation von Flathub.</p>
-<pre><code class="language-sh">flatpak install --user TANGENTA-0.92-x86_64.flatpak
+<p>Für Arch, Mint und alle anderen Systeme mit Flatpak. Vorlagen, Schriften und Stiltransfer sind im Paket enthalten; die Schriften sieht nur TANGENTA. Es gibt zwei Pakete, Sie installieren das eine oder das andere:</p>
+<table>
+<thead>
+<tr>
+<th>Datei</th>
+<th>Inhalt</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>TANGENTA-0.94-x86_64.flatpak</code></td>
+<td>lädt die übrigen KI-Modelle bei Bedarf aus dem Internet</td>
+</tr>
+<tr>
+<td><code>TANGENTA-0.94-x86_64-models.flatpak</code></td>
+<td>mit allen KI-Modellen, ohne Internet</td>
+</tr>
+</tbody>
+</table>
+<p>Flatpak holt die KDE-Laufzeit (Qt 6.10) bei der Installation von Flathub.</p>
+<pre><code class="language-sh">flatpak install --user TANGENTA-0.94-x86_64.flatpak
 flatpak run ch.tangenta.Tangenta
 </code></pre>
+<p>Wie die IT unter Linux und macOS einen gemeinsamen Vorlagenordner vorgibt, steht unter <a href="12-dateien.html#template-folders-linux-mac">Vorlagenordner</a>.</p>
 <blockquote>
-<p><strong>Tipp:</strong> Ob die heruntergeladenen Dateien unverändert sind, prüfen Sie mit der Prüfsummendatei <code>SHA256SUMS-0.92.txt</code>: <code>sha256sum --ignore-missing -c SHA256SUMS-0.92.txt</code></p>
+<p><strong>Tipp:</strong> Ob die heruntergeladenen Dateien unverändert sind, prüfen Sie mit der Prüfsummendatei <code>SHA256SUMS-0.94.txt</code>: <code>sha256sum --ignore-missing -c SHA256SUMS-0.94.txt</code></p>
 </blockquote>
-<h2 id="der-erste-start"><a name="der-erste-start"></a>Der erste Start</h2>
+<h2 id="first-start"><a name="first-start"></a>Der erste Start</h2>
 <p>Beim Start zeigt TANGENTA kurz ein Startbild mit der Versionsnummer. Danach öffnet sich das Hauptfenster mit einem leeren Dokument im Format A4 hoch.</p>
 <p>Die Oberfläche folgt der Sprache Ihres Systems. Eine andere Sprache wählen Sie unter <strong>Ansicht &gt; Sprache</strong>; sie gilt ab dem nächsten Start (siehe <a href="13-anpassen.html">Anpassen</a>).</p>
 <p>Was beim Start geschieht, legen Sie unter <strong>Extras &gt; Optionen &gt; Arbeitsbereich &gt; Allgemein</strong> fest, im Feld «Beim Starten von TANGENTA:»:</p>
@@ -133,7 +219,7 @@ flatpak run ch.tangenta.Tangenta
 </tr>
 <tr>
 <td>Neues Dokument aus Vorlage</td>
-<td>fragt nach einer Datei und öffnet sie als neues, unbenanntes Dokument</td>
+<td>zeigt den Vorlagen-Dialog und öffnet die gewählte Vorlage als neues, unbenanntes Dokument</td>
 </tr>
 <tr>
 <td>Dokument öffnen</td>
@@ -145,10 +231,11 @@ flatpak run ch.tangenta.Tangenta
 </tr>
 <tr>
 <td>Nichts / Begrüssungsbildschirm</td>
-<td>leeres Dokument; einen Begrüssungsbildschirm hat TANGENTA nicht</td>
+<td>Startseite ohne Dokument: <strong>Neues Dokument</strong>, <strong>Öffnen</strong> und die zuletzt geöffneten Dateien</td>
 </tr>
 </tbody>
 </table>
+<p>Öffnen Sie eine Datei per Doppelklick im Explorer, zeigt TANGENTA bis zum fertigen Laden Dateiname und Fortschritt an, keine leere Seite.</p>
 <p>Einen Überblick über Menüs, Leisten und Andockfenster gibt das Kapitel <a href="02-oberflaeche.html">Die Oberfläche</a>.</p>
 <h2 id="ein-neues-dokument-anlegen"><a name="ein-neues-dokument-anlegen"></a>Ein neues Dokument anlegen</h2>
 <p>Wählen Sie <strong>Datei &gt; Neu</strong> (<code>Strg+N</code>). TANGENTA legt ein neues Dokument mit einer A4-Seite in einem eigenen Dokumentfenster an.</p>
@@ -245,6 +332,19 @@ flatpak run ch.tangenta.Tangenta
 </ul>
 <p>Unter Windows können Sie <code>.vek</code>-Dateien mit TANGENTA verknüpfen, damit sie sich per Doppelklick öffnen: <strong>Extras &gt; Optionen &gt; Global &gt; Filter &gt; Verknüpfen</strong>.</p>
 <p>Mehr zu Formaten, Import und Export steht im Kapitel <a href="12-dateien.html#formats">Dateien</a>.</p>
+<h3 id="remote"><a name="remote"></a>Im ThurWiki oder auf dem SharePoint-Server bearbeiten</h3>
+<p>TANGENTA kann eine Zeichnung direkt aus dem <strong>ThurWiki</strong>, von einem <strong>SharePoint-Server im Haus</strong> oder einem anderen WebDAV-Speicher bearbeiten und dorthin zurückspeichern – wie Word und Excel.</p>
+<ul>
+<li><strong>Aus dem ThurWiki</strong>: In der Bibliothek beim Dokument <strong>In TANGENTA bearbeiten</strong> wählen. Der Browser fragt beim ersten Mal, ob er TANGENTA öffnen darf.</li>
+<li><strong>Mit der Adresse</strong>: <strong>Datei &gt; Von Adresse öffnen …</strong> und die Adresse des Dokuments einfügen (zum Beispiel aus SharePoint kopiert).</li>
+</ul>
+<p>Während Sie arbeiten, ist die Zeichnung für andere <strong>gesperrt</strong>; die Titelleiste nennt den Server. <strong>Speichern</strong> (Strg+S) schreibt sie zurück, im ThurWiki entsteht dabei jedes Mal eine neue Fassung («Gespeichert mit TANGENTA»). Beim Schliessen gibt TANGENTA die Sperre wieder frei.</p>
+<ul>
+<li><strong>Anmeldung</strong>: Im Firmennetz meldet sich TANGENTA beim SharePoint-Server meist von selbst mit Ihrem Windows-Konto an. Sonst fragt es nach Benutzer und Passwort, beim ThurWiki nach Ihrem Benutzernamen und einem <strong>App-Passwort</strong> aus Ihrem Profil. Mit <strong>Anmeldung auf diesem Computer merken</strong> landet sie in der Windows-Anmeldeinformationsverwaltung.</li>
+<li><strong>Bearbeitet gerade jemand anderes</strong> die Zeichnung, bietet TANGENTA an, sie nur zum Lesen zu öffnen. Ihre Änderungen sichern Sie dann mit <strong>Speichern unter</strong> als eigene Datei.</li>
+<li><strong>Speichern unter</strong> macht aus der Zeichnung eine eigene Datei auf Ihrem Computer und gibt die Sperre auf dem Server frei.</li>
+<li>Unter <strong>Zuletzt geöffnete Dateien</strong> steht die Adresse; ein Klick öffnet die Zeichnung wieder vom Server.</li>
+</ul>
 <h2 id="r-ckg-ngig-machen"><a name="r-ckg-ngig-machen"></a>Rückgängig machen</h2>
 <ul>
 <li><strong>Bearbeiten &gt; Rückgängig</strong> (<code>Strg+Z</code>) nimmt den letzten Schritt zurück. Der Menüeintrag nennt den Schritt, zum Beispiel «Rückgängig: Füllung».</li>
@@ -258,6 +358,7 @@ flatpak run ch.tangenta.Tangenta
 <h2 id="dokument-schliessen-und-beenden"><a name="dokument-schliessen-und-beenden"></a>Dokument schliessen und beenden</h2>
 <ul>
 <li><strong>Datei &gt; Schliessen</strong> (<code>Strg+F4</code>) schliesst das aktuelle Dokument, <strong>Datei &gt; Alle schliessen</strong> alle Dokumente.</li>
+<li>Ist das letzte Dokument geschlossen, zeigt TANGENTA die Startseite: <strong>Neues Dokument</strong>, <strong>Öffnen</strong>, <strong>Erste Schritte</strong>, <strong>Tutorial-Videos</strong> und die zuletzt geöffneten Dateien zum Anklicken. Dateien lassen sich auch auf diese Fläche ziehen. Werkzeuge, Leisten und Andockfenster erscheinen wieder, sobald ein Dokument offen ist.</li>
 <li><strong>Datei &gt; Beenden</strong> (<code>Alt+F4</code>) beendet TANGENTA.</li>
 </ul>
 <p>Hat ein Dokument ungespeicherte Änderungen, fragt TANGENTA vorher: «Das Dokument wurde geändert. Änderungen speichern?» Wählen Sie Speichern, Verwerfen oder Abbrechen.</p>

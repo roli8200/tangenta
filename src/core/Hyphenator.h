@@ -12,6 +12,10 @@ class Hyphenator {
 public:
     // Gemeinsame Instanz mit den deutschen Mustern
     static const Hyphenator& german();
+    // Muster für eine Sprache («de-CH», «en-GB», «fr» …; mehrsprachige Dokumente, ROKA 30.11.): Deutsch, Englisch (US
+    // und GB), Französisch, Italienisch, Spanisch, Portugiesisch aus hyph-utf8. Leer = Deutsch wie bisher; nullptr =
+    // für diese Sprache gibt es keine Muster (dann wird nicht getrennt).
+    static const Hyphenator* forLanguage(const QString& code);
 
     explicit Hyphenator(const QString& patterns, int leftMin = 2, int rightMin = 2);
 

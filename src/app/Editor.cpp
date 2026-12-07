@@ -22,6 +22,7 @@
 #include "Serialization.h"
 #include "TiledClones.h"
 #include "Transaction.h"
+#include "Languages.h"
 
 #include <QClipboard>
 #include <QCursor>
@@ -82,6 +83,7 @@ void Editor::install(std::unique_ptr<Document> doc, const QString& filePath)
         m_doc->disconnect(this);
     m_doc = std::move(doc);
     m_filePath = filePath;
+    m_doc->setFileName(filePath); // Textvariable «Dateiname»
     m_currentPage = 0;
     m_selection.clear();
     m_selectedGuide = -1;
@@ -222,7 +224,7 @@ NodeId Editor::createTiledClones(const TileSettings& s)
                 tx.insert(groupId, -1, std::move(clone));
                 continue;
             }
-            std::unique_ptr<Node> copy = serial::fromJson(serial::toJson(*original, serial::Ids::Drop), serial::Ids::Drop);
+            std::unique_ptr<Node> copy = serial::fromJson(serial::toJson(*original), serial::Ids::Drop);
             auto* d = dynamic_cast<DrawObject*>(copy.get());
             if (!d)
                 continue;
@@ -773,6 +775,21 @@ const DrawObject* Editor::objectAt(const QPointF& point, double tolerance) const
     return nullptr;
 }
 
+const DrawObject* Editor::innermostObjectAt(const QPointF& point, double tolerance) const
+{
+    const DrawObject* hit = objectAt(point, tolerance);
+    while (const auto* group = node_cast<GroupObject>(hit)) {
+        const DrawObject* inner = nullptr;
+        for (int i = group->childCount() - 1; i >= 0 && !inner; --i)
+            if (const auto* o = node_cast<DrawObject>(group->child(i)); o && o->hitTest(point, tolerance, m_treatAllAsFilled))
+                inner = o;
+        if (!inner)
+            break;
+        hit = inner;
+    }
+    return hit;
+}
+
 QList<NodeId> Editor::topLevelSelection(bool includeLocked) const
 {
     QList<const DrawObject*> objects = selectedObjects();
@@ -813,8 +830,26 @@ NodeId Editor::addObject(std::unique_ptr<DrawObject> object, const QString& labe
                     }
                 curve->setSubPaths(paths);
                 curve->setTransform(QTransform());
+            } else if (const QRectF box = object->path().boundingRect(); m_dragCorners && box.width() > 0 && box.height() > 0) {
+                // die beiden gezogenen Ecken (je nach Zugrichtung z.B. links unten und rechts oben) landen genau dort
+                auto nearestCorner = [&box](const QPointF& p) {
+                    QPointF best = box.topLeft();
+                    for (const QPointF& c : {box.topRight(), box.bottomLeft(), box.bottomRight()})
+                        if (QLineF(c, p).length() < QLineF(best, p).length())
+                            best = c;
+                    return best;
+                };
+                const QPointF from = nearestCorner(m_dragCorners->first), to = nearestCorner(m_dragCorners->second);
+                const QPointF fromFlat = flat.map(from), toFlat = flat.map(to);
+                const double dx = to.x() - from.x(), dy = to.y() - from.y();
+                if (std::abs(dx) > 1e-9 && std::abs(dy) > 1e-9) {
+                    QTransform fit;
+                    fit.translate(fromFlat.x(), fromFlat.y());
+                    fit.scale((toFlat.x() - fromFlat.x()) / dx, (toFlat.y() - fromFlat.y()) / dy);
+                    fit.translate(-from.x(), -from.y());
+                    object->applyTransform(fit);
+                }
             } else {
-                const QRectF box = object->path().boundingRect();
                 const QRectF target = QRectF(flat.map(box.topLeft()), flat.map(box.bottomRight())).normalized();
                 if (box.width() > 0 && box.height() > 0) {
                     QTransform fit;
@@ -826,6 +861,7 @@ NodeId Editor::addObject(std::unique_ptr<DrawObject> object, const QString& labe
             }
         }
     }
+    m_dragCorners.reset(); // gilt nur für dieses Objekt
     // Symmetrie-Zeichnen: neue Formen bekommen den Symmetrie-Effekt (vor der Perspektive: Kopien auf der Ebene)
     if ((m_drawingSymmetry || m_drawingPerspective) && shape) {
         QList<PathEffect> effects = object->pathEffects();
@@ -910,6 +946,7 @@ QList<int> Editor::importPages(std::vector<ImportedPage> pages, std::optional<QP
     clearSelection();
     Transaction tx(*m_doc, label);
     QList<int> filled;
+    QList<NodeId> newPages;
     int last = index;
     for (std::size_t k = 0; k < pages.size(); ++k) {
         NodeId layer = InvalidNodeId;
@@ -923,6 +960,7 @@ QList<int> Editor::importPages(std::vector<ImportedPage> pages, std::optional<QP
             const NodeId page = tx.insert(m_doc->root().id(), last + 1, createPage(size, tr("Ebene 1")));
             layer = m_doc->find(page)->child(0)->id();
             filled << last;
+            newPages << page;
         }
         // wie Gruppierung aufheben: die Objekte einzeln auf die Ebene
         const NodeId groupId = tx.insert(layer, -1, std::move(pages[k].group));
@@ -932,6 +970,7 @@ QList<int> Editor::importPages(std::vector<ImportedPage> pages, std::optional<QP
             tx.move(inserted->child(0)->id(), layer, pos++);
         tx.remove(groupId);
     }
+    doclang::addVariantsFor(tx, *m_doc, newPages); // mehrsprachig: neue Seiten in jeder Sprache
     tx.commit();
     setCurrentPageIndex(filled.first());
     return filled;
@@ -1208,8 +1247,10 @@ QMimeData* Editor::selectionMimeData() const
     if (ids.isEmpty())
         return nullptr;
     QJsonArray objects;
+    // Mit Ids: beim Einfügen bekommen die Objekte neue, Verweise innerhalb der Auswahl (Text am Pfad, Klone,
+    // Verbinder) zeigen dann auf die eingefügten Kopien (Transaction::relinkCopies)
     for (NodeId id : ids)
-        objects.append(serial::toJson(*m_doc->find(id), serial::Ids::Drop));
+        objects.append(serial::toJson(*m_doc->find(id)));
     auto* mime = new QMimeData;
     mime->setData(clipboardMime(), QJsonDocument(objects).toJson(QJsonDocument::Compact));
     return mime;
@@ -1812,7 +1853,7 @@ void Editor::duplicateSelection()
     Transaction tx(*m_doc, tr("Duplizieren"));
     for (NodeId id : ids) {
         const Node* original = m_doc->find(id);
-        std::unique_ptr<Node> copy = serial::fromJson(serial::toJson(*original, serial::Ids::Drop), serial::Ids::Drop);
+        std::unique_ptr<Node> copy = serial::fromJson(serial::toJson(*original), serial::Ids::Drop);
         if (auto* obj = node_cast<DrawObject>(copy.get()))
             obj->applyTransform(xform::translation(duplicateOffset()));
         copies.append(tx.insert(original->parent()->id(), -1, std::move(copy)));
@@ -1830,7 +1871,7 @@ void Editor::duplicateSelectionWith(const QTransform& m, const QString& label)
     Transaction tx(*m_doc, label);
     for (NodeId id : ids) {
         const Node* original = m_doc->find(id);
-        std::unique_ptr<Node> copy = serial::fromJson(serial::toJson(*original, serial::Ids::Drop), serial::Ids::Drop);
+        std::unique_ptr<Node> copy = serial::fromJson(serial::toJson(*original), serial::Ids::Drop);
         if (auto* obj = node_cast<DrawObject>(copy.get()))
             obj->applyTransform(m);
         copies.append(tx.insert(original->parent()->id(), -1, std::move(copy)));
@@ -1858,7 +1899,7 @@ void Editor::transformSelectionStamped(const QList<QTransform>& stamps, const QT
         QList<NodeId> copies;
         for (NodeId id : ids) {
             const Node* original = m_doc->find(id);
-            std::unique_ptr<Node> copy = serial::fromJson(serial::toJson(*original, serial::Ids::Drop), serial::Ids::Drop);
+            std::unique_ptr<Node> copy = serial::fromJson(serial::toJson(*original), serial::Ids::Drop);
             if (auto* obj = node_cast<DrawObject>(copy.get()))
                 obj->applyTransform(m);
             copies.append(tx.insert(original->parent()->id(), -1, std::move(copy)));
@@ -2160,6 +2201,26 @@ void Editor::setSuperClipContentsLocked(bool locked)
     for (NodeId id : topLevelSelection())
         if (const auto* clip = m_doc->findAs<SuperClipObject>(id); clip && clip->contentsLocked() != locked)
             tx.modify<SuperClipObject>(id, [locked](SuperClipObject& c) { c.setContentsLocked(locked); });
+    if (!tx.isEmpty())
+        tx.commit();
+}
+
+void Editor::setSuperClipCutOut(bool on)
+{
+    Transaction tx(*m_doc, on ? tr("SuperClip: aussen zeigen") : tr("SuperClip: innen zeigen"));
+    for (NodeId id : topLevelSelection())
+        if (const auto* clip = m_doc->findAs<SuperClipObject>(id); clip && clip->cutOut() != on)
+            tx.modify<SuperClipObject>(id, [on](SuperClipObject& c) { c.setCutOut(on); });
+    if (!tx.isEmpty())
+        tx.commit();
+}
+
+void Editor::setSuperClipFrameHidden(bool hidden)
+{
+    Transaction tx(*m_doc, hidden ? tr("SuperClip-Rahmen ausblenden") : tr("SuperClip-Rahmen zeigen"));
+    for (NodeId id : topLevelSelection())
+        if (const auto* clip = m_doc->findAs<SuperClipObject>(id); clip && clip->frameHidden() != hidden)
+            tx.modify<SuperClipObject>(id, [hidden](SuperClipObject& c) { c.setFrameHidden(hidden); });
     if (!tx.isEmpty())
         tx.commit();
 }
@@ -3024,7 +3085,7 @@ void Editor::transformSelectionCopies(const QTransform& m, int copies, const QSt
         QList<NodeId> next;
         for (NodeId id : current) {
             const Node* original = m_doc->find(id);
-            std::unique_ptr<Node> copy = serial::fromJson(serial::toJson(*original, serial::Ids::Drop), serial::Ids::Drop);
+            std::unique_ptr<Node> copy = serial::fromJson(serial::toJson(*original), serial::Ids::Drop);
             if (auto* obj = node_cast<DrawObject>(copy.get()))
                 obj->applyTransform(m);
             next << tx.insert(original->parent()->id(), -1, std::move(copy));
@@ -3199,24 +3260,7 @@ NodeId Editor::importTable(const QList<QStringList>& rows, const QString& link, 
 }
 
 namespace {
-// fehlende Masse (CSV): Spaltenbreite nach dem längsten Text (10 pt: rund 2 mm je Zeichen), Zeilen 7 mm
-void completeMeasures(sheet::Data& d)
-{
-    int cols = 0;
-    for (const QStringList& r : d.rows)
-        cols = std::max(cols, int(r.size()));
-    if (d.columnWidths.isEmpty())
-        for (int c = 0; c < cols; ++c) {
-            int chars = 2;
-            for (const QStringList& r : d.rows)
-                for (const QString& line : r.value(c).split(QLatin1Char('\n')))
-                    chars = std::max(chars, int(line.startsWith(u'=') ? 8 : line.size()));
-            d.columnWidths << std::clamp(chars * 2.0 + 4.0, 12.0, 60.0);
-        }
-    if (d.rowHeights.isEmpty())
-        for (int r = 0; r < d.rows.size(); ++r)
-            d.rowHeights << 7.0;
-}
+using sheet::completeMeasures;
 
 bool inWindow(int i, int first, int count, int heads)
 {
@@ -3482,6 +3526,50 @@ void Editor::setImagePixels(NodeId id, const QImage& pixels, const QString& labe
         return;
     Transaction tx(*m_doc, label);
     tx.modify<ImageObject>(id, [&key](ImageObject& o) { o.setKey(key); });
+    tx.commit();
+}
+
+int Editor::pasteTableValues(NodeId id, const QList<QStringList>& rows, int row, int column)
+{
+    const auto* table = m_doc->findAs<TableObject>(id);
+    if (!table || isLocked(id) || rows.isEmpty())
+        return 0;
+    int written = 0;
+    Transaction tx(*m_doc, tr("Werte einfügen"));
+    tx.modify<TableObject>(id, [&](TableObject& t) { written = t.pasteValues(rows, row, column); });
+    tx.commit();
+    return written;
+}
+
+void Editor::expandImage(NodeId id, const QImage& pixels, const QMarginsF& margins, const QString& label)
+{
+    const auto* image = m_doc->findAs<ImageObject>(id);
+    if (!image || isLocked(id) || pixels.isNull())
+        return;
+    const QString key = imagepool::addImage(pixels, imagepool::sourceBits(image->key()));
+    if (key.isEmpty())
+        return;
+    const bool plainFrame = !image->isCropped();
+    const QPointF shift(margins.left(), margins.top());
+    QList<SubPath> frame = image->frame();
+    for (SubPath& sp : frame)
+        for (CurveNode& n : sp.nodes) {
+            n.point += shift;
+            n.c1 += shift;
+            n.c2 += shift;
+        }
+    const QSizeF size(image->size().width() + margins.left() + margins.right(), image->size().height() + margins.top() + margins.bottom());
+    Transaction tx(*m_doc, label);
+    tx.modify<ImageObject>(id, [&](ImageObject& o) {
+        o.setKey(key);
+        o.setSize(size);
+        if (plainFrame)
+            o.resetFrame();
+        else
+            o.setFrame(frame);
+        // Neuer Ursprung liegt margins links/oben vom alten: das Original bleibt, wo es war
+        o.setTransform(QTransform::fromTranslate(-shift.x(), -shift.y()) * o.transform());
+    });
     tx.commit();
 }
 
@@ -3782,6 +3870,25 @@ bool usesStyles(const DrawObject& o)
 StyleSheet Editor::styles() const
 {
     return m_doc->styles();
+}
+
+void Editor::setPaletteColors(const QList<Color>& colors, const QString& label)
+{
+    if (colors == m_doc->paletteColors())
+        return;
+    QJsonArray json;
+    for (const Color& c : colors)
+        json.append(c.toHex());
+    Transaction tx(*m_doc, label);
+    tx.modify<Page>(m_doc->masterPage().id(), [&json](Page& p) {
+        QJsonObject o = p.options();
+        if (json.isEmpty())
+            o.remove(QStringLiteral("palette"));
+        else
+            o[QStringLiteral("palette")] = json;
+        p.setOptions(o);
+    });
+    tx.commit();
 }
 
 void Editor::setStyles(const StyleSheet& sheet, const QString& label)
@@ -4194,14 +4301,35 @@ void Editor::moveSelectionToMaster()
     tx.commit();
 }
 
-bool Editor::relocateSelectionForDesktop(const QString& label)
+const Layer* Editor::desktopLayer() const
 {
-    const QRectF pageRect(QPointF(0, 0), currentPage().size());
     const Page& master = m_doc->masterPage();
     const Layer* desktop = nullptr;
     for (int i = 0; i < master.childCount(); ++i)
         if (auto* l = node_cast<Layer>(master.child(i)); l && l->name() == desktopLayerName())
             desktop = l;
+    return desktop;
+}
+
+void Editor::shiftDesktop(double dx)
+{
+    const Layer* desktop = desktopLayer();
+    if (!desktop || desktop->childCount() == 0 || std::abs(dx) < 1e-9)
+        return;
+    // Gehört zur Ansicht (Ursprung der Doppelseite), darum kein Rückgängig-Schritt
+    const QTransform m = QTransform::fromTranslate(dx, 0);
+    Transaction tx(*m_doc, tr("Arbeitsfläche"));
+    for (int i = 0; i < desktop->childCount(); ++i)
+        if (node_cast<DrawObject>(desktop->child(i)))
+            tx.modifySubtree<DrawObject>(desktop->child(i)->id(), [&m](DrawObject& o) { o.applyTransform(m); });
+    tx.commitWithoutUndo();
+}
+
+bool Editor::relocateSelectionForDesktop(const QString& label, const QRectF& keep)
+{
+    const QRectF pageRect = keep.isValid() ? keep : QRectF(QPointF(0, 0), currentPage().size());
+    const Page& master = m_doc->masterPage();
+    const Layer* desktop = desktopLayer();
     QList<NodeId> toDesktop, toPage;
     for (NodeId id : topLevelSelection()) {
         const auto* o = m_doc->findAs<DrawObject>(id);
@@ -4251,8 +4379,9 @@ void Editor::insertPage(int index)
 {
     index = std::clamp(index, 0, m_doc->pageCount());
     Transaction tx(*m_doc, tr("Seite einfügen"));
-    // +1: Kind 0 der Wurzel ist die Masterseite
-    tx.insert(m_doc->root().id(), index + 1, createPage(currentPage().size(), tr("Ebene 1")));
+    // +1: Kind 0 der Wurzel ist die Masterseite; die Originalseiten stehen vor den Sprachfassungen
+    const NodeId page = tx.insert(m_doc->root().id(), index + 1, createPage(currentPage().size(), tr("Ebene 1")));
+    doclang::addVariantsFor(tx, *m_doc, {page}); // mehrsprachig: die Seite gibt es in jeder Sprache
     tx.commit();
     setCurrentPageIndex(index);
 }
@@ -4263,7 +4392,11 @@ void Editor::deletePage(int index)
         return;
     clearSelection();
     Transaction tx(*m_doc, tr("Seite löschen"));
-    tx.remove(m_doc->page(index).id());
+    // In allen Sprachen: erst die Fassungen, dann das Original
+    const Page& original = m_doc->originalPage(index);
+    for (const Page* v : m_doc->variants(original.id()))
+        tx.remove(v->id());
+    tx.remove(original.id());
     tx.commit();
     setCurrentPageIndex(std::min(index, m_doc->pageCount() - 1));
 }
@@ -4272,12 +4405,19 @@ void Editor::setPageSize(const QSizeF& size, bool allPages)
 {
     Transaction tx(*m_doc, tr("Seitengrösse"));
     auto resize = [&size](Page& p) { p.setSize(size); };
+    // Eine Seite hat in jeder Sprache dieselbe Grösse
+    auto resizeEverywhere = [&](const Page& page) {
+        const Page& original = m_doc->originalOf(page);
+        tx.modify<Page>(original.id(), resize);
+        for (const Page* v : m_doc->variants(original.id()))
+            tx.modify<Page>(v->id(), resize);
+    };
     if (allPages) {
         tx.modify<Page>(m_doc->masterPage().id(), resize);
         for (int i = 0; i < m_doc->pageCount(); ++i)
-            tx.modify<Page>(m_doc->page(i).id(), resize);
+            resizeEverywhere(m_doc->page(i));
     } else {
-        tx.modify<Page>(currentPage().id(), resize);
+        resizeEverywhere(currentPage());
     }
     tx.commit();
 }
@@ -4298,8 +4438,10 @@ void Editor::insertPages(int index, int count)
     index = std::clamp(index, 0, m_doc->pageCount());
     Transaction tx(*m_doc, count == 1 ? tr("Seite einfügen") : tr("Seiten einfügen"));
     const QSizeF size = currentPage().size();
+    QList<NodeId> added;
     for (int i = 0; i < count; ++i)
-        tx.insert(m_doc->root().id(), index + 1 + i, createPage(size, tr("Ebene 1")));
+        added << tx.insert(m_doc->root().id(), index + 1 + i, createPage(size, tr("Ebene 1")));
+    doclang::addVariantsFor(tx, *m_doc, added);
     tx.commit();
     setCurrentPageIndex(index);
 }
@@ -4308,11 +4450,11 @@ int Editor::duplicatePage(int index, bool withContent, bool after)
 {
     if (index < 0 || index >= m_doc->pageCount())
         return -1;
-    const Page& source = m_doc->page(index);
-    std::unique_ptr<Node> copy = serial::fromJson(serial::toJson(source, serial::Ids::Drop), serial::Ids::Drop);
-    if (!copy)
-        return -1;
-    if (!withContent) {
+    // Mehrsprachig: das Original samt seinen Fassungen
+    const Page& original = m_doc->originalPage(index);
+    auto duplicate = [withContent](const Page& source) -> std::unique_ptr<Node> {
+        if (withContent)
+            return serial::fromJson(serial::toJson(source), serial::Ids::Drop);
         // Nur die Ebenen: Kopie mit leeren Ebenen gleicher Eigenschaften neu aufbauen
         auto empty = std::make_unique<Page>();
         empty->readProperties(serial::properties(source));
@@ -4321,11 +4463,21 @@ int Editor::duplicatePage(int index, bool withContent, bool after)
             layer->readProperties(serial::properties(*source.child(l)));
             attachDetachedChild(*empty, std::move(layer));
         }
-        copy = std::move(empty);
-    }
+        return empty;
+    };
+    std::unique_ptr<Node> copy = duplicate(original);
+    if (!copy)
+        return -1;
     const int target = after ? index + 1 : index;
     Transaction tx(*m_doc, tr("Seite duplizieren"));
-    tx.insert(m_doc->root().id(), target + 1, std::move(copy));
+    const NodeId added = tx.insert(m_doc->root().id(), target + 1, std::move(copy));
+    for (const Page* v : m_doc->variants(original.id())) {
+        std::unique_ptr<Node> variantCopy = duplicate(*v);
+        if (auto* page = dynamic_cast<Page*>(variantCopy.get())) {
+            page->setVariantOf(added);
+            tx.insert(m_doc->root().id(), -1, std::move(variantCopy));
+        }
+    }
     tx.commit();
     clearSelection();
     setCurrentPageIndex(target);
@@ -4338,7 +4490,8 @@ void Editor::movePage(int from, int to)
     if (from < 0 || from >= count || to < 0 || to >= count || from == to)
         return;
     const NodeId current = currentPage().id();
-    const NodeId moved = m_doc->page(from).id();
+    // Verschoben wird das Original; seine Fassungen folgen ihm in jeder Sprache
+    const NodeId moved = m_doc->originalPage(from).id();
     Transaction tx(*m_doc, tr("Seite verschieben"));
     // +1: Kind 0 der Wurzel ist die Masterseite
     tx.move(moved, m_doc->root().id(), to + 1);
@@ -4348,6 +4501,126 @@ void Editor::movePage(int from, int to)
     tx.commit();
     if (m_currentPage != oldIndex)
         emit currentPageChanged(m_currentPage);
+}
+
+void Editor::setLanguage(const QString& code)
+{
+    if (code == m_doc->activeLanguage())
+        return;
+    clearSelection();
+    if (m_clipEdit != InvalidNodeId) {
+        m_clipEdit = InvalidNodeId;
+        emit superClipEditChanged(InvalidNodeId);
+    }
+    m_doc->setActiveLanguage(code);
+    syncFieldContext();
+    emit currentPageChanged(m_currentPage);
+}
+
+bool Editor::addLanguage(const QString& code, const QString& originalCode)
+{
+    Transaction tx(*m_doc, tr("Sprache hinzufügen: %1").arg(doclang::displayName(code)));
+    if (!doclang::addLanguage(tx, *m_doc, code, originalCode)) {
+        tx.rollback();
+        return false;
+    }
+    tx.commit();
+    setLanguage(code);
+    return true;
+}
+
+bool Editor::removeLanguage(const QString& code)
+{
+    if (m_doc->activeLanguage() == code)
+        setLanguage(m_doc->originalLanguage());
+    Transaction tx(*m_doc, tr("Sprache entfernen: %1").arg(doclang::displayName(code)));
+    if (!doclang::removeLanguage(tx, *m_doc, code)) {
+        tx.rollback();
+        return false;
+    }
+    tx.commit();
+    return true;
+}
+
+void Editor::refreshPageVariant(int index, bool translated)
+{
+    const QString code = m_doc->activeLanguage();
+    if (index < 0 || index >= m_doc->originalPageCount() || code == m_doc->originalLanguage())
+        return;
+    clearSelection();
+    Transaction tx(*m_doc, tr("Seite neu aus dem Original"));
+    doclang::refreshVariant(tx, *m_doc, m_doc->originalPage(index).id(), code, translated);
+    tx.commit();
+}
+
+void Editor::applyTranslation(int index, const QString& code, const PageTranslation& translation, bool refreshFirst)
+{
+    if (code.isEmpty() || index < 0 || index >= m_doc->originalPageCount() || code == m_doc->originalLanguage())
+        return;
+    clearSelection();
+    const NodeId originalId = m_doc->originalPage(index).id();
+    Transaction tx(*m_doc, tr("Seite übersetzen: %1").arg(doclang::displayName(code)));
+    // Veraltete Fassung: zuerst eine frische Kopie des Originals; die Texte darin haben die Originale als Quelle
+    NodeId variantId = InvalidNodeId;
+    if (refreshFirst || !m_doc->variant(originalId, code))
+        variantId = doclang::refreshVariant(tx, *m_doc, originalId, code, false);
+    else
+        variantId = m_doc->variant(originalId, code)->id();
+    const Page* variant = m_doc->findAs<Page>(variantId);
+    if (!variant) {
+        tx.rollback();
+        return;
+    }
+    // Die Übersetzung nennt die Objekte der Originalseite (bzw. der Fassung); auf die Fassung abbilden
+    QHash<NodeId, NodeId> bySource;
+    std::function<void(const Node&)> walk = [&](const Node& n) {
+        bySource.insert(n.id(), n.id());
+        if (n.sourceId() != InvalidNodeId)
+            bySource.insert(n.sourceId(), n.id());
+        for (int c = 0; c < n.childCount(); ++c)
+            walk(*n.child(c));
+    };
+    walk(*variant);
+    for (auto it = translation.texts.cbegin(); it != translation.texts.cend(); ++it) {
+        const NodeId target = bySource.value(it.key(), InvalidNodeId);
+        if (!m_doc->findAs<TextObject>(target))
+            continue;
+        const QList<TextParagraph> paragraphs = it.value();
+        tx.modify<TextObject>(target, [&paragraphs](TextObject& t) { t.setParagraphs(paragraphs); });
+    }
+    for (auto it = translation.cells.cbegin(); it != translation.cells.cend(); ++it) {
+        const NodeId target = bySource.value(it.key(), InvalidNodeId);
+        if (!m_doc->findAs<TableObject>(target))
+            continue;
+        const auto cells = it.value();
+        tx.modify<TableObject>(target, [&cells](TableObject& table) {
+            for (auto c = cells.cbegin(); c != cells.cend(); ++c)
+                if (c.key().first < table.rows() && c.key().second < table.columns())
+                    table.setCellText(c.key().first, c.key().second, c.value());
+        });
+    }
+    const QString hash = m_doc->contentHash(m_doc->originalPage(index));
+    const QJsonObject snapshot = doclang::snapshotOf(m_doc->originalPage(index));
+    tx.modify<Page>(variantId, [&hash, &snapshot](Page& p) {
+        p.setTranslated(true);
+        p.setSourceHash(hash);
+        p.setSourceSnapshot(snapshot);
+    });
+    tx.commit();
+}
+
+QList<NodeId> Editor::takeOverSourceChanges(int index, const QString& code)
+{
+    if (code.isEmpty() || index < 0 || index >= m_doc->originalPageCount() || code == m_doc->originalLanguage())
+        return {};
+    const Page* variant = m_doc->variant(m_doc->originalPage(index).id(), code);
+    if (!variant)
+        return {};
+    clearSelection();
+    Transaction tx(*m_doc, tr("Änderungen aus dem Original übernehmen"));
+    const QList<NodeId> ids = doclang::applySourceChanges(tx, *m_doc, *variant);
+    tx.commit();
+    return ids;
 }
 
 bool Editor::isPageLandscape(int index) const

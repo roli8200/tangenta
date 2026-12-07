@@ -33,6 +33,7 @@ This chapter describes all tools in the **Toolbox** on the left edge of the wind
 Use the **Pick** tool to select, move, scale, rotate, and skew objects.
 
 - **Click** an object to select it; `Shift`+click adds it to or removes it from the selection.
+- `Ctrl`+click selects a single object inside a group without ungrouping it (not with the "Windows standard" key assignment, where `Ctrl` duplicates while dragging).
 - **Dragging in an empty area** draws a selection marquee. Only objects that lie completely inside the marquee are selected. With `Shift`, they are added to the existing selection.
 - **Dragging an object** moves the selection. While you drag, the original stays in place and the new position appears as a blue outline.
 - **Corner handles** scale proportionally, **side handles** in one direction only.
@@ -283,6 +284,15 @@ The **Text** tool (`F8`):
 - `Shift`+click or dragging across cells selects a range.
 - A palette color (left-click) colors the background of the current cell.
 - `Esc` or a click outside ends editing.
+
+### Paste from Excel or Calc {#table-paste}
+
+Copy cells in Excel or LibreOffice Calc and paste them into TANGENTA with `Ctrl+V`:
+
+- **Nothing selected:** TANGENTA recognizes the cells as a table (not as an image) and opens **Import Table**; there you choose the visible area.
+- **A table selected:** only the values are replaced, starting at the first cell. Font, colors, borders, and column widths stay; missing rows or columns are added in the format of the last one. This way you bring a nicely designed table up to date with new numbers.
+- **Table being edited:** the values start at the current cell; afterwards, the pasted range is selected.
+- A single cell without a selected table becomes text. **Edit > Paste Special …** also offers **Table (Excel, Calc)** or **Image** to choose from.
 
 In the **Table** menu, you find **Create New Table …**, **Convert Text to Table …**, inserting, selecting, and deleting rows and columns, **Distribute Rows Evenly**, **Distribute Columns Evenly**, and **Merge Cells** (`Ctrl+M`).
 

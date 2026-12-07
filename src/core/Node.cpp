@@ -53,11 +53,14 @@ void Node::writeProperties(QJsonObject& out) const
 {
     if (!m_name.isEmpty())
         out[QStringLiteral("name")] = m_name;
+    if (m_source != InvalidNodeId)
+        out[QStringLiteral("source")] = QString::number(m_source); // als Text wie die Ids
 }
 
 void Node::readProperties(const QJsonObject& in)
 {
     m_name = in.value(QStringLiteral("name")).toString();
+    m_source = in.value(QStringLiteral("source")).toString().toULongLong();
 }
 
 } // namespace vek

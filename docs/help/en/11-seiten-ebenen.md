@@ -77,6 +77,19 @@ You set the arrangement in the **Pages** docker under the gear icon.
 
 <!-- Image: Multi-page view with four pages in a grid, one page selected -->
 
+## Book view {#book-view}
+
+**View > Book View** shows the document like a booklet lying in front of you on the table. At first you see only the cover; the edge on the right shows the pages still to come. After that, two pages always lie open side by side: 2 and 3, 4 and 5 … The last page (back cover) lies alone on the left.
+
+- **Turning pages:** click the dog-ear at the bottom right; it lifts when the mouse is over it. The sheet turns around the spine, then the next spread lies in front of you. The dog-ear at the bottom left turns back. `Page Down` and `Page Up` turn pages too.
+- **Designing:** both pages of the spread can be edited; a click on the other page acts there right away. Objects may reach across the gutter (the middle), for example an image across both pages: it appears on both pages, in the PDF and in print as well.
+- **Gutter:** the shadow in the middle and the page edges are shown on screen only.
+- **Other views:** an object belongs to the page on which you created it. If you turn the book view off, the document still remains a book: whatever reaches across the gutter is also shown on the neighbouring page, and PDF and print output it on both pages – each single page with its part, cut at the gutter. You edit the object on its own page. You can turn this off under **Tools > Options … > Document > Layout** (with the book view off) with **Book: output objects across the gutter on both pages**.
+- **Text across the gutter:** a headline may run across both pages; leave a small gap in the middle so that no letter disappears into the fold.
+- **Languages:** the language tabs switch the language of the whole book; **Side by side** places the spread of the second language below (see [Multilingual documents](#languages)).
+
+To create a new book, use **New Document …** on the start page or **File > New** with the view **Book view (book, booklet)**. If **File > New** creates a document right away without asking, turn on "Show 'New Document' dialog box" under **Tools > Options … > Workspace > General**. For stapled booklets choose a page count divisible by 4. The book view is saved with the document.
+
 ## Master page
 
 The master page contains everything that should appear on **every** page, such as a logo, header, background, or page border.
@@ -85,6 +98,47 @@ The master page contains everything that should appear on **every** page, such a
 - **Arrange > Move to Current Page** moves them back to the current page.
 
 When an object on the master page is selected, the status bar shows the suffix "(Master Page)". In the [Object Manager](#docker-objects), the master page is at the top.
+
+## Multilingual documents {#languages}
+
+A document can exist in several languages, for example a brochure in German, English and French. Each page then exists in every language as a page of its own: texts, images and layout can be changed freely per language, the page structure stays shared.
+
+### Adding a language
+
+1. Choose **Layout > Languages > New Language …**.
+2. The first time, choose the language of the document (for example "Deutsch (Schweiz)"), then the new language.
+3. With **Translate all pages with AI right away**, TANGENTA translates all pages using the AI account from **Tools > Options > Global > AI** (see [AI](09-ki.md)). Without it, every page is created as a copy; you translate page by page later or by hand.
+
+### Switching languages
+
+- **Language bar above the ruler:** one tab per language. The dot on the tab shows the state of the current page: green translated, grey not translated yet (copy of the original), orange out of date. "+" adds another language.
+- **Quick switch next to the page tabs:** the code of the active language, for example "EN"; a click shows all languages and the commands.
+- The page stays the same when you switch. In a translated language, the page tabs carry the same coloured dot.
+
+### Translating
+
+- **Translate page** (on the right of the language bar) translates the current page from the original. Formatting inside a paragraph (bold, italic, colour) is kept, so are page numbers; table cells with text are translated as well.
+- **Translate all pages** (menu "⋯" or **Layout > Languages**) works through all pages that are not translated or out of date. You can keep working meanwhile; **Cancel** stops.
+- If you change the original page afterwards, the translation is marked **out of date**. In the translated view every changed spot is **framed**: orange "text changed" or "changed" (position, size, format, image), green dashed "new in the original", red dashed "deleted in the original". Point at a frame with the mouse to see the comparison word by word: removed words red and struck through, new words green.
+- **Translate changes** takes over only these spots from the original and translates only the changed and new texts. Everything else on the page, including your own corrections, stays. One Undo reverts both.
+- **Translate whole page again** (menu "⋯") replaces the page with a fresh translation of the original. For documents from older versions that did not yet remember the state at translation time, the button is called **Translate again** and does this.
+- **Copy page anew from the original** resets the page to the original without translating.
+
+Each of these steps can be undone with `Ctrl+Z`.
+
+### Languages side by side {#languages-compare}
+
+**Side by side** in the language bar shows the same page in a second language next to it; the arrow chooses the language. With **Facing pages**, the spread of the second language lies below, row by row. A click on the second language switches to it.
+
+### What applies per language
+
+- **Pages:** new, deleted, moved and duplicated pages apply to all languages. The page size is the same in all languages.
+- **Linked text frames** flow through the same chain in each language on their own; overflow shows only in the affected language.
+- **Hyphenation** follows the language of the page (German, English, French, Italian, Spanish, Portuguese).
+- **Spell checking** switches with the language shown (dictionaries for German, English, French, Italian, Spanish and Portuguese are included).
+- **Master page:** it is shared by all languages.
+- **Share as PDF** asks for multilingual documents: **All languages (one PDF each)** writes for example `brochure-de-CH.pdf` and `brochure-en-US.pdf`. Printing and exporting use the language shown.
+- **Remove language** (menu "⋯") deletes a language with all its pages; the original language always stays.
 
 ## Layers {#layers}
 
@@ -136,6 +190,43 @@ Click an entry to select the object; use `Ctrl`+click or `Shift`+click to select
 - **Page number as text field** and **Page count as text field** insert a field at the cursor while you edit a text, for example "Page # of #".
 
 While you edit, a field appears as "#"; otherwise it shows the page number. Fields can be formatted like other text, and they are correct when printing, exporting and in the multi-page view.
+
+## Text variables {#text-variables}
+
+**Text > Insert** (or **right-click > Insert** while you type) inserts a variable whose value TANGENTA fills in per page: at
+the cursor while you type, otherwise at the end of the selected text; with nothing selected, page number, "Page x of y",
+date, file name and running header create a new text at the bottom centre of the page. **Page number on all pages** and
+**Table of contents …** are here too:
+
+| Variable | Value |
+|---|---|
+| **"Page x of y"** | inserts "Page # of #" with the two page number fields |
+| **Running header (paragraph of a style)** | the text of the first or last paragraph with the chosen paragraph style on the page, e.g. the chapter heading. If the page has none, the last one before it is used. |
+| **Date (today)** | today's date when displaying, printing and exporting |
+| **File name** | the name of the file without its extension |
+| **Footnote …** | a footnote: a superscript number in the text (numbered through the whole document), and at the bottom of the paragraph text frame a short rule and the footnote text in a smaller size; the text above moves up accordingly. To change it, delete the footnote and insert it again. |
+| **Cross-reference …** | a reference to a paragraph with a paragraph style (e.g. a heading): "see page 12", just the page number, the text of the target or "‹Text›, page 12". Page and text stay up to date even if the target moves or is renamed; if the target is missing, "??" appears. |
+
+While you edit, a variable appears as a tag, e.g. "‹Running header: Heading 1›", otherwise as its value. A running header
+usually belongs on the master page (page header): every page then shows the chapter it is in, and it follows at once when
+you change a heading. Unlike the date fields in templates ([DD], [MMM] …), which are filled in once when the template is
+opened, text variables stay live. They are kept when a page is translated.
+
+## Table of contents {#toc}
+
+**Layout > Table of contents …** creates a table of contents from all paragraphs with certain paragraph styles
+(Window > Dockers > Styles), e.g. "Heading 1" and "Heading 2":
+
+1. In the dialog, tick the paragraph styles and choose a **Level** for each (level 2 and deeper are indented, level 1 is
+   bold). Styles with "Heading", "Chapter" or "Title" in their name are suggested.
+2. **Title:** heading of the table (empty = none).
+3. **Leader:** dots, line, dashes or none between entry and page number; **Page numbers right-aligned** puts the page
+   number at the right edge.
+
+The table is created as paragraph text on the current page and can be moved, resized, linked and formatted like any
+text. **The page numbers stay up to date by themselves**, even when pages are added. If you change the text of a
+heading, **Layout > Update tables of contents** fetches the new entries. With a table selected, **Layout > Table of
+contents …** opens its settings for changing.
 
 ## Guidelines {#guides}
 

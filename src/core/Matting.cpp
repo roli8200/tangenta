@@ -4,9 +4,12 @@
 #include <QDir>
 #include <QFile>
 #include <QFileInfo>
+#include <QHash>
 #include <QLibrary>
 #include <QMutex>
 #include <QMutexLocker>
+#include <QColor>
+#include <QPainter>
 #include <QScopeGuard>
 #include <QStandardPaths>
 #include <QThread>
@@ -111,10 +114,9 @@ bool failed(OrtStatus* status, QString* error)
 // Sitzung je Modelldatei (das Laden dauert), bleibt bis zum Programmende
 OrtSession* session(const QString& path, QString* error)
 {
-    static QString loadedPath;
-    static OrtSession* loaded = nullptr;
-    if (loaded && loadedPath == path)
-        return loaded;
+    static QHash<QString, OrtSession*> loaded;
+    if (OrtSession* s = loaded.value(path))
+        return s;
     Runtime& r = runtime();
     OrtSessionOptions* options = nullptr;
     if (failed(r.api->CreateSessionOptions(&options), error))
@@ -131,10 +133,7 @@ OrtSession* session(const QString& path, QString* error)
     r.api->ReleaseSessionOptions(options);
     if (bad)
         return nullptr;
-    if (loaded)
-        r.api->ReleaseSession(loaded);
-    loaded = s;
-    loadedPath = path;
+    loaded.insert(path, s);
     return s;
 }
 
@@ -155,6 +154,433 @@ const Model& defaultModel()
     return m;
 }
 
+const Model& lineArtModel()
+{
+    static const Model m = [] {
+        Model x;
+        x.file = QStringLiteral("informative-drawings-lineart.onnx");
+        x.name = QStringLiteral("Informative Drawings (Line-Art)");
+        x.url = QStringLiteral("https://huggingface.co/rocca/informative-drawings-line-art-onnx/resolve/main/model.onnx");
+        x.sha256 = QByteArrayLiteral("1fef40b8f7126d827e30fbebccf95ae9b0b391795df926bf9366a821bad4f498");
+        x.bytes = 17193338;
+        x.license = QStringLiteral("MIT");
+        x.size = 0; // beliebige Grösse (Achterschritte)
+        x.sigmoid = false;
+        return x;
+    }();
+    return m;
+}
+
+const Model& sketchModel()
+{
+    static const Model m = [] {
+        Model x;
+        x.file = QStringLiteral("informative-drawings-opensketch.onnx");
+        x.name = QStringLiteral("Informative Drawings (OpenSketch)");
+        x.url = QStringLiteral("https://huggingface.co/backnotprop/informative-drawings-image-to-opensketch-onnx/resolve/main/model.onnx");
+        x.sha256 = QByteArrayLiteral("4ed7a5c28aadf8655fbbafe0ed5340be2beab9ad1baa84894bbabeb5d5c9bb4b");
+        x.bytes = 17198443;
+        x.license = QStringLiteral("MIT");
+        x.size = 0;
+        x.sigmoid = false;
+        return x;
+    }();
+    return m;
+}
+
+const Model& depthModel()
+{
+    static const Model m = [] {
+        Model x;
+        x.file = QStringLiteral("depth-anything-v2-small-q.onnx");
+        x.name = QStringLiteral("Depth Anything V2 Small");
+        x.url = QStringLiteral("https://huggingface.co/onnx-community/depth-anything-v2-small/resolve/main/onnx/model_quantized.onnx");
+        x.sha256 = QByteArrayLiteral("fcf51f1b230362b28690bb9d1809bf0431f29cad20534e3f589bd7285547f20d");
+        x.bytes = 27258801;
+        x.license = QStringLiteral("Apache-2.0");
+        x.size = 518; // kurze Seite, Vielfache von 14
+        x.sigmoid = false;
+        return x;
+    }();
+    return m;
+}
+
+bool depthModelReady()
+{
+    if (qEnvironmentVariableIsSet("VEK_NO_DRAWING_MODELS"))
+        return false;
+    return modelPresent(depthModel()) && runtimeAvailable();
+}
+
+QImage depthMap(const QImage& image, const Model& model, QString* error)
+{
+    QMutexLocker lock(&mutex());
+    Runtime& r = runtime();
+    if (!r.api) {
+        if (error)
+            *error = r.error;
+        return {};
+    }
+    if (image.isNull())
+        return {};
+    OrtSession* s = session(modelPath(model), error);
+    if (!s)
+        return {};
+    // kurze Seite model.size, beide Seiten Vielfache von 14 (Seitenverhältnis bleibt ungefähr)
+    const double k = double(model.size) / std::max(1, std::min(image.width(), image.height()));
+    const int w = std::max(14, int(std::lround(image.width() * k / 14.0)) * 14);
+    const int h = std::max(14, int(std::lround(image.height() * k / 14.0)) * 14);
+    const QImage rgb = image.convertToFormat(QImage::Format_RGB888).scaled(w, h, Qt::IgnoreAspectRatio, Qt::SmoothTransformation);
+    std::vector<float> input(std::size_t(3) * w * h);
+    for (int y = 0; y < h; ++y) {
+        const uchar* line = rgb.constScanLine(y);
+        for (int x = 0; x < w; ++x)
+            for (int c = 0; c < 3; ++c)
+                input[std::size_t(c) * w * h + std::size_t(y) * w + x] = (line[x * 3 + c] / 255.0f - model.mean[c]) / model.std[c];
+    }
+    OrtAllocator* allocator = nullptr;
+    if (failed(r.api->GetAllocatorWithDefaultOptions(&allocator), error))
+        return {};
+    char* inName = nullptr;
+    char* outName = nullptr;
+    if (failed(r.api->SessionGetInputName(s, 0, allocator, &inName), error))
+        return {};
+    if (failed(r.api->SessionGetOutputName(s, 0, allocator, &outName), error)) {
+        r.api->AllocatorFree(allocator, inName);
+        return {};
+    }
+    auto freeNames = qScopeGuard([&] {
+        r.api->AllocatorFree(allocator, inName);
+        r.api->AllocatorFree(allocator, outName);
+    });
+    OrtMemoryInfo* memory = nullptr;
+    if (failed(r.api->CreateCpuMemoryInfo(OrtArenaAllocator, OrtMemTypeDefault, &memory), error))
+        return {};
+    const int64_t shape[4] = {1, 3, h, w};
+    OrtValue* in = nullptr;
+    const bool badTensor = failed(r.api->CreateTensorWithDataAsOrtValue(memory, input.data(), input.size() * sizeof(float), shape, 4,
+                                                                        ONNX_TENSOR_ELEMENT_DATA_TYPE_FLOAT, &in), error);
+    r.api->ReleaseMemoryInfo(memory);
+    if (badTensor)
+        return {};
+    OrtValue* out = nullptr;
+    const char* inNames[] = {inName};
+    const char* outNames[] = {outName};
+    const bool badRun = failed(r.api->Run(s, nullptr, inNames, &in, 1, outNames, 1, &out), error);
+    r.api->ReleaseValue(in);
+    if (badRun)
+        return {};
+    auto releaseOut = qScopeGuard([&] { r.api->ReleaseValue(out); });
+    OrtTensorTypeAndShapeInfo* info = nullptr;
+    if (failed(r.api->GetTensorTypeAndShape(out, &info), error))
+        return {};
+    size_t dims = 0;
+    r.api->GetDimensionsCount(info, &dims);
+    std::vector<int64_t> d(dims);
+    r.api->GetDimensions(info, d.data(), dims);
+    r.api->ReleaseTensorTypeAndShapeInfo(info);
+    if (dims < 2) {
+        if (error)
+            *error = QStringLiteral("Unerwartete Ausgabe des Modells");
+        return {};
+    }
+    const int oh = int(d[dims - 2]), ow = int(d[dims - 1]);
+    float* data = nullptr;
+    if (failed(r.api->GetTensorMutableData(out, reinterpret_cast<void**>(&data)), error))
+        return {};
+    // relative inverse Tiefe (gross = nah) auf 0..255; die äussersten 1 % gekappt
+    std::vector<float> values(data, data + std::size_t(oh) * ow);
+    std::vector<float> sorted = values;
+    auto pick = [&sorted](double f) {
+        auto it = sorted.begin() + std::ptrdiff_t(f * double(sorted.size() - 1));
+        std::nth_element(sorted.begin(), it, sorted.end());
+        return *it;
+    };
+    const float lo = pick(0.01), hi = pick(0.99);
+    QImage near(ow, oh, QImage::Format_Grayscale8);
+    for (int y = 0; y < oh; ++y) {
+        uchar* line = near.scanLine(y);
+        for (int x = 0; x < ow; ++x)
+            line[x] = uchar(std::clamp(int(std::lround((values[std::size_t(y) * ow + x] - lo) / std::max(1e-6f, hi - lo) * 255.f)), 0, 255));
+    }
+    return near.scaled(image.size(), Qt::IgnoreAspectRatio, Qt::SmoothTransformation);
+}
+
+const Model& styleEncoderModel()
+{
+    static const Model m = [] {
+        Model x;
+        x.file = QStringLiteral("adain-encoder.onnx");
+        x.name = QStringLiteral("AdaIN Encoder (VGG-19 bis relu4_1)");
+        x.sha256 = QByteArrayLiteral("10d2fc0194446dd61e33f05621d052e24b77c0cd93a6afd9006da5fb00de3aca");
+        x.bytes = 14040039;
+        x.license = QStringLiteral("MIT");
+        x.size = 0;
+        x.sigmoid = false;
+        return x;
+    }();
+    return m;
+}
+
+const Model& styleDecoderModel()
+{
+    static const Model m = [] {
+        Model x;
+        x.file = QStringLiteral("adain-decoder.onnx");
+        x.name = QStringLiteral("AdaIN Decoder");
+        x.sha256 = QByteArrayLiteral("65b35b26985ceed5e7706bd0860a3daf9bcfbb66ca91c0495a8cea217df70dc9");
+        x.bytes = 14038065;
+        x.license = QStringLiteral("MIT");
+        x.size = 0;
+        x.sigmoid = false;
+        return x;
+    }();
+    return m;
+}
+
+bool styleTransferReady()
+{
+    if (qEnvironmentVariableIsSet("VEK_NO_STYLE_TRANSFER"))
+        return false;
+    return modelPresent(styleEncoderModel()) && modelPresent(styleDecoderModel()) && runtimeAvailable();
+}
+
+QImage styleTransfer(const QImage& content, const QImage& style, double alpha, int maxSide, QString* error)
+{
+    QMutexLocker lock(&mutex());
+    Runtime& r = runtime();
+    if (!r.api) {
+        if (error)
+            *error = r.error;
+        return {};
+    }
+    if (content.isNull() || style.isNull())
+        return {};
+    OrtSession* enc = session(modelPath(styleEncoderModel()), error);
+    OrtSession* dec = enc ? session(modelPath(styleDecoderModel()), error) : nullptr;
+    if (!enc || !dec)
+        return {};
+    // ein Lauf: Eingabe (NCHW float) -> erste Ausgabe mit Form
+    auto run = [&](OrtSession* s, std::vector<float>& input, const std::vector<int64_t>& shape, std::vector<int64_t>& outShape,
+                   std::vector<float>& output) {
+        OrtAllocator* allocator = nullptr;
+        if (failed(r.api->GetAllocatorWithDefaultOptions(&allocator), error))
+            return false;
+        char* inName = nullptr;
+        char* outName = nullptr;
+        if (failed(r.api->SessionGetInputName(s, 0, allocator, &inName), error))
+            return false;
+        if (failed(r.api->SessionGetOutputName(s, 0, allocator, &outName), error)) {
+            r.api->AllocatorFree(allocator, inName);
+            return false;
+        }
+        auto freeNames = qScopeGuard([&] {
+            r.api->AllocatorFree(allocator, inName);
+            r.api->AllocatorFree(allocator, outName);
+        });
+        OrtMemoryInfo* memory = nullptr;
+        if (failed(r.api->CreateCpuMemoryInfo(OrtArenaAllocator, OrtMemTypeDefault, &memory), error))
+            return false;
+        OrtValue* in = nullptr;
+        const bool badTensor = failed(r.api->CreateTensorWithDataAsOrtValue(memory, input.data(), input.size() * sizeof(float), shape.data(),
+                                                                            shape.size(), ONNX_TENSOR_ELEMENT_DATA_TYPE_FLOAT, &in), error);
+        r.api->ReleaseMemoryInfo(memory);
+        if (badTensor)
+            return false;
+        OrtValue* out = nullptr;
+        const char* inNames[] = {inName};
+        const char* outNames[] = {outName};
+        const bool badRun = failed(r.api->Run(s, nullptr, inNames, &in, 1, outNames, 1, &out), error);
+        r.api->ReleaseValue(in);
+        if (badRun)
+            return false;
+        auto releaseOut = qScopeGuard([&] { r.api->ReleaseValue(out); });
+        OrtTensorTypeAndShapeInfo* info = nullptr;
+        if (failed(r.api->GetTensorTypeAndShape(out, &info), error))
+            return false;
+        size_t dims = 0;
+        r.api->GetDimensionsCount(info, &dims);
+        outShape.assign(dims, 0);
+        r.api->GetDimensions(info, outShape.data(), dims);
+        r.api->ReleaseTensorTypeAndShapeInfo(info);
+        float* data = nullptr;
+        if (failed(r.api->GetTensorMutableData(out, reinterpret_cast<void**>(&data)), error))
+            return false;
+        std::size_t n = 1;
+        for (int64_t d : outShape)
+            n *= std::size_t(std::max<int64_t>(1, d));
+        output.assign(data, data + n);
+        return true;
+    };
+    // Bild -> NCHW, Seiten in Achterschritten
+    auto tensor = [](const QImage& img, int side, int& w, int& h) {
+        const double k = double(side) / std::max(img.width(), img.height());
+        w = std::max(16, int(std::lround(img.width() * k / 8.0)) * 8);
+        h = std::max(16, int(std::lround(img.height() * k / 8.0)) * 8);
+        QImage rgb = img.convertToFormat(QImage::Format_ARGB32);
+        if (rgb.hasAlphaChannel()) { // durchsichtig = Leinwand
+            QImage flat(rgb.size(), QImage::Format_RGB32);
+            flat.fill(QColor(235, 228, 214));
+            QPainter(&flat).drawImage(0, 0, rgb);
+            rgb = flat;
+        }
+        rgb = rgb.convertToFormat(QImage::Format_RGB888).scaled(w, h, Qt::IgnoreAspectRatio, Qt::SmoothTransformation);
+        std::vector<float> t(std::size_t(3) * w * h);
+        for (int y = 0; y < h; ++y) {
+            const uchar* line = rgb.constScanLine(y);
+            for (int x = 0; x < w; ++x)
+                for (int c = 0; c < 3; ++c)
+                    t[std::size_t(c) * w * h + std::size_t(y) * w + x] = line[x * 3 + c] / 255.f;
+        }
+        return t;
+    };
+    int cw = 0, ch = 0, sw = 0, sh = 0;
+    std::vector<float> c = tensor(content, std::max(64, maxSide), cw, ch);
+    std::vector<float> s = tensor(style, std::min(768, std::max(256, maxSide)), sw, sh);
+    std::vector<int64_t> fcShape, fsShape, outShape;
+    std::vector<float> fc, fs, out;
+    if (!run(enc, c, {1, 3, ch, cw}, fcShape, fc) || !run(enc, s, {1, 3, sh, sw}, fsShape, fs))
+        return {};
+    if (fcShape.size() != 4 || fsShape.size() != 4) {
+        if (error)
+            *error = QStringLiteral("Unerwartete Ausgabe des Modells");
+        return {};
+    }
+    // AdaIN: Mittel und Streuung jedes Merkmalskanals des Inhalts auf die des Stils setzen
+    const int channels = int(fcShape[1]);
+    const std::size_t nc = std::size_t(fcShape[2] * fcShape[3]), ns = std::size_t(fsShape[2] * fsShape[3]);
+    const float a = float(std::clamp(alpha, 0.0, 1.0));
+    for (int k = 0; k < channels; ++k) {
+        auto stats = [](const float* p, std::size_t n) {
+            double sum = 0, sum2 = 0;
+            for (std::size_t i = 0; i < n; ++i) {
+                sum += p[i];
+                sum2 += double(p[i]) * p[i];
+            }
+            const double mean = sum / n;
+            return std::pair<double, double>{mean, std::sqrt(std::max(1e-10, sum2 / n - mean * mean))};
+        };
+        float* pc = fc.data() + std::size_t(k) * nc;
+        const auto [mc, sc] = stats(pc, nc);
+        const auto [ms, ss] = stats(fs.data() + std::size_t(k) * ns, ns);
+        for (std::size_t i = 0; i < nc; ++i) {
+            const float styled = float((pc[i] - mc) / sc * ss + ms);
+            pc[i] = a * styled + (1 - a) * pc[i];
+        }
+    }
+    if (!run(dec, fc, fcShape, outShape, out) || outShape.size() != 4)
+        return {};
+    const int oh = int(outShape[2]), ow = int(outShape[3]);
+    QImage img(ow, oh, QImage::Format_ARGB32);
+    for (int y = 0; y < oh; ++y) {
+        auto* line = reinterpret_cast<QRgb*>(img.scanLine(y));
+        for (int x = 0; x < ow; ++x) {
+            auto at = [&](int ch2) {
+                return std::clamp(int(std::lround(out[std::size_t(ch2) * ow * oh + std::size_t(y) * ow + x] * 255.f)), 0, 255);
+            };
+            line[x] = qRgb(at(0), at(1), at(2));
+        }
+    }
+    return img.scaled(content.size(), Qt::IgnoreAspectRatio, Qt::SmoothTransformation);
+}
+
+bool drawingModelsReady()
+{
+    if (qEnvironmentVariableIsSet("VEK_NO_DRAWING_MODELS")) // Tests: Rechnung ohne Modell
+        return false;
+    return modelPresent(lineArtModel()) && modelPresent(sketchModel()) && runtimeAvailable();
+}
+
+QImage lineDrawing(const QImage& image, const Model& model, int maxSide, QString* error)
+{
+    QMutexLocker lock(&mutex());
+    Runtime& r = runtime();
+    if (!r.api) {
+        if (error)
+            *error = r.error;
+        return {};
+    }
+    if (image.isNull())
+        return {};
+    OrtSession* s = session(modelPath(model), error);
+    if (!s)
+        return {};
+    // Rechengrösse: lange Seite maxSide, in Achterschritten (die Kanten wiederholt statt schwarz aufgefüllt). Kleine Bilder
+    // (Vorschau) werden hochgerechnet: das Modell sieht dann gleich viel wie beim fertigen Bild
+    const double k = std::min(3.0, double(std::max(64, maxSide)) / std::max(image.width(), image.height()));
+    const QImage small = image.convertToFormat(QImage::Format_RGB888)
+                             .scaled(std::max(8, int(image.width() * k)), std::max(8, int(image.height() * k)), Qt::IgnoreAspectRatio,
+                                     Qt::SmoothTransformation);
+    const int w = small.width(), h = small.height();
+    const int w8 = (w + 7) / 8 * 8, h8 = (h + 7) / 8 * 8;
+    std::vector<float> input(std::size_t(3) * w8 * h8);
+    for (int y = 0; y < h8; ++y) {
+        const uchar* line = small.constScanLine(std::min(y, h - 1));
+        for (int x = 0; x < w8; ++x)
+            for (int c = 0; c < 3; ++c)
+                input[std::size_t(c) * w8 * h8 + std::size_t(y) * w8 + x] = line[std::min(x, w - 1) * 3 + c] / 255.0f;
+    }
+    OrtAllocator* allocator = nullptr;
+    if (failed(r.api->GetAllocatorWithDefaultOptions(&allocator), error))
+        return {};
+    char* inName = nullptr;
+    char* outName = nullptr;
+    if (failed(r.api->SessionGetInputName(s, 0, allocator, &inName), error))
+        return {};
+    if (failed(r.api->SessionGetOutputName(s, 0, allocator, &outName), error)) {
+        r.api->AllocatorFree(allocator, inName);
+        return {};
+    }
+    auto freeNames = qScopeGuard([&] {
+        r.api->AllocatorFree(allocator, inName);
+        r.api->AllocatorFree(allocator, outName);
+    });
+    OrtMemoryInfo* memory = nullptr;
+    if (failed(r.api->CreateCpuMemoryInfo(OrtArenaAllocator, OrtMemTypeDefault, &memory), error))
+        return {};
+    const int64_t shape[4] = {1, 3, h8, w8};
+    OrtValue* in = nullptr;
+    const bool badTensor = failed(r.api->CreateTensorWithDataAsOrtValue(memory, input.data(), input.size() * sizeof(float), shape, 4,
+                                                                        ONNX_TENSOR_ELEMENT_DATA_TYPE_FLOAT, &in), error);
+    r.api->ReleaseMemoryInfo(memory);
+    if (badTensor)
+        return {};
+    OrtValue* out = nullptr;
+    const char* inNames[] = {inName};
+    const char* outNames[] = {outName};
+    const bool badRun = failed(r.api->Run(s, nullptr, inNames, &in, 1, outNames, 1, &out), error);
+    r.api->ReleaseValue(in);
+    if (badRun)
+        return {};
+    auto releaseOut = qScopeGuard([&] { r.api->ReleaseValue(out); });
+    OrtTensorTypeAndShapeInfo* info = nullptr;
+    if (failed(r.api->GetTensorTypeAndShape(out, &info), error))
+        return {};
+    size_t dims = 0;
+    r.api->GetDimensionsCount(info, &dims);
+    std::vector<int64_t> d(dims);
+    r.api->GetDimensions(info, d.data(), dims);
+    r.api->ReleaseTensorTypeAndShapeInfo(info);
+    if (dims < 2) {
+        if (error)
+            *error = QStringLiteral("Unerwartete Ausgabe des Modells");
+        return {};
+    }
+    const int oh = int(d[dims - 2]), ow = int(d[dims - 1]);
+    float* data = nullptr;
+    if (failed(r.api->GetTensorMutableData(out, reinterpret_cast<void**>(&data)), error))
+        return {};
+    QImage lines(w, h, QImage::Format_Grayscale8);
+    for (int y = 0; y < h; ++y) {
+        uchar* line = lines.scanLine(y);
+        for (int x = 0; x < w; ++x) {
+            const float v = (y < oh && x < ow) ? data[std::size_t(y) * ow + x] : 1.f;
+            line[x] = uchar(std::clamp(int(std::lround(v * 255.f)), 0, 255));
+        }
+    }
+    return lines.size() == image.size() ? lines : lines.scaled(image.size(), Qt::IgnoreAspectRatio, Qt::SmoothTransformation);
+}
+
 QString modelDirectory()
 {
     if (const QString env = qEnvironmentVariable("VEK_MATTING_MODEL_DIR"); !env.isEmpty())
@@ -164,6 +590,17 @@ QString modelDirectory()
 
 QString modelPath(const Model& model)
 {
+    // mit dem Programm geliefert (Ordner «models» daneben bzw. im Mac-Paket unter Resources) hat Vorrang
+    const QString appDir = QCoreApplication::applicationDirPath();
+    for (const QString& bundled : {appDir + QStringLiteral("/models/"), appDir + QStringLiteral("/../Resources/models/"),
+                                   appDir + QStringLiteral("/../share/tangenta/models/"),
+                                   // Modellpakete: Linux tangenta-models, Mac Teil «KI-Modelle» des Installers
+                                   QStringLiteral("/usr/share/tangenta/models/"),
+                                   QStringLiteral("/Library/Application Support/Tangenta/models/")}) {
+        const QFileInfo info(bundled + model.file);
+        if (info.isFile() && info.size() == model.bytes)
+            return info.absoluteFilePath();
+    }
     return modelDirectory() + QLatin1Char('/') + model.file;
 }
 

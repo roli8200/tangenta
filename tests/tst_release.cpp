@@ -26,6 +26,7 @@
 #include "TextObject.h"
 
 #include <QAbstractButton>
+#include <QAbstractScrollArea>
 #include <QApplication>
 #include <QBuffer>
 #include <QCheckBox>
@@ -374,8 +375,13 @@ private:
                 continue;
             if (b->width() + 2 < b->sizeHint().width())
                 problem(QStringLiteral("Text abgeschnitten: «%1» (%2 statt %3 px)").arg(clean(b->text())).arg(b->width()).arg(b->sizeHint().width()));
+            // In einem Rollbereich (z. B. Bedienspalte des Freistellungs-Assistenten) erreicht man Elemente durch Rollen
+            bool scrolled = false;
+            for (QWidget* p = b->parentWidget(); p && p != w && !scrolled; p = p->parentWidget())
+                if (auto* area = qobject_cast<QAbstractScrollArea*>(p->parentWidget()); area && area->viewport() == p)
+                    scrolled = true;
             const QRect r(b->mapTo(w, QPoint()), b->size());
-            if (!w->rect().adjusted(-1, -1, 1, 1).contains(r))
+            if (!scrolled && !w->rect().adjusted(-1, -1, 1, 1).contains(r))
                 problem(QStringLiteral("«%1» ragt aus dem Fenster").arg(clean(b->text())));
         }
         // Vorschau, wo ein Dialog das Bild verändert
@@ -1078,6 +1084,10 @@ private slots:
             for (const QList<NodeId>& sel : QList<QList<NodeId>>{{m_rect}, {m_rect, m_ellipse}, {m_text}, {m_image}, {m_table}, {}}) {
                 editor().setSelection(sel);
                 QTest::qWait(30);
+                if (const QString dir = qEnvironmentVariable("VEK_SCREENSHOT_DIR"); !dir.isEmpty() && sel.size() == 2)
+                    for (QToolBar* bar : m_window->findChildren<QToolBar*>())
+                        if (bar->isVisible() && bar->findChild<QCheckBox*>(QStringLiteral("shapingMarginOn")))
+                            bar->grab().save(dir + QStringLiteral("/eigenschaftsleiste-zwei-objekte-%1.png").arg(size.width()));
                 if (canvas->mapTo(m_window.get(), QPoint()) != canvasAt) {
                     m_current = QStringLiteral("Eigenschaftsleiste %1 px").arg(size.width());
                     problem(QStringLiteral("Zeichenfläche springt beim Wechsel der Auswahl (%1 Objekte)").arg(sel.size()));

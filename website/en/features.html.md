@@ -120,7 +120,7 @@ From the first line to the printed sheet: everything TANGENTA can do, at a glanc
 
 ### Interface
 
-- In seven languages
+- In seven languages, help (F1) included
 - Your own shortcut for every command
 - Dockers as tabs or stacked
 - Number fields that calculate (297/2)

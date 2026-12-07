@@ -89,6 +89,27 @@ QList<Definition> makeDefinitions()
              adjust::Basic b{v[0], v[1], v[2], v[3], v[4], v[5], v[6], v[7]};
              return adjust::apply(v[8] ? adjust::autoAdjust(i) : i, b);
          }});
+    // Andockfenster «Anpassungen» (ROKA 03.12.): eigene Abschnitte, nicht in den Menüs
+    add({QStringLiteral("panel.whitebalance"), QStringLiteral("panel"), QT_TRANSLATE_NOOP("vek::MainWindow", "Weissabgleich"), QT_TRANSLATE_NOOP("vek::MainWindow", "Weissabgleich"), Dialog::Sliders,
+         {{QT_TRANSLATE_NOOP("vek::MainWindow", "Temperatur:")}, {QT_TRANSLATE_NOOP("vek::MainWindow", "Tönung:")}}, {},
+         [](const QImage& i, V v, C) {
+             adjust::Basic b;
+             b.temperature = v[0];
+             b.tint = v[1];
+             return adjust::apply(i, b);
+         }});
+    add({QStringLiteral("panel.light"), QStringLiteral("panel"), QT_TRANSLATE_NOOP("vek::MainWindow", "Licht"), QT_TRANSLATE_NOOP("vek::MainWindow", "Licht"), Dialog::Sliders,
+         {{QT_TRANSLATE_NOOP("vek::MainWindow", "Helligkeit:")}, {QT_TRANSLATE_NOOP("vek::MainWindow", "Kontrast:")}, {QT_TRANSLATE_NOOP("vek::MainWindow", "Glanzlichter:")},
+          {QT_TRANSLATE_NOOP("vek::MainWindow", "Schatten:")}, {QT_TRANSLATE_NOOP("vek::MainWindow", "Mitteltöne:")}}, {},
+         [](const QImage& i, V v, C) {
+             adjust::Basic b;
+             b.brightness = v[0];
+             b.contrast = v[1];
+             b.highlights = v[2];
+             b.shadows = v[3];
+             b.midtones = v[4];
+             return adjust::apply(i, b);
+         }});
     // Bitmaps > Modus
     add({QStringLiteral("mode.bw"), QStringLiteral("mode"), QT_TRANSLATE_NOOP("vek::MainWindow", "&Schwarzweiss (1 Bit) …"), QT_TRANSLATE_NOOP("vek::MainWindow", "Schwarzweiss"), Dialog::Sliders,
          {{QT_TRANSLATE_NOOP("vek::MainWindow", "Schwelle:"), 0, 255, 128}}, {}, [](const QImage& i, V v, C) { return filters::toBlackWhite(i, v[0]); }});
@@ -128,17 +149,84 @@ QList<Definition> makeDefinitions()
     add({QStringLiteral("art.posterize"), QStringLiteral("art"), QT_TRANSLATE_NOOP("vek::MainWindow", "Posterisieren"), QT_TRANSLATE_NOOP("vek::MainWindow", "Posterisieren"), Dialog::Sliders,
          {{QT_TRANSLATE_NOOP("vek::MainWindow", "Stufen:"), 2, 32, 6}}, {}, [](const QImage& i, V v, C) { return filters::posterize(i, v[0]); }});
     add({QStringLiteral("art.charcoal"), QStringLiteral("art"), QT_TRANSLATE_NOOP("vek::MainWindow", "Kohle"), QT_TRANSLATE_NOOP("vek::MainWindow", "Kohle"), Dialog::Sliders,
-         {{QT_TRANSLATE_NOOP("vek::MainWindow", "Grösse:"), 1, 20, 3, true}, {QT_TRANSLATE_NOOP("vek::MainWindow", "Kante:"), 0, 100, 50}}, {},
-         [](const QImage& i, V v, C) { return filters::charcoalDrawing(i, v[0], v[1]); }});
+         {{QT_TRANSLATE_NOOP("vek::MainWindow", "Grösse:"), 1, 20, 3, true},
+          {QT_TRANSLATE_NOOP("vek::MainWindow", "Kante:"), 0, 100, 50},
+          {QT_TRANSLATE_NOOP("vek::MainWindow", "Details (sparsam – viel):"), 0, 100, 40},
+          {QT_TRANSLATE_NOOP("vek::MainWindow", "Lockerheit (sauber – gestisch):"), 0, 100, 65},
+          {QT_TRANSLATE_NOOP("vek::MainWindow", "Kohle auf Flächen:"), 0, 100, 60},
+          {QT_TRANSLATE_NOOP("vek::MainWindow", "Verwischen:"), 0, 100, 50},
+          {QT_TRANSLATE_NOOP("vek::MainWindow", "Lichter herausradieren:"), 0, 100, 50},
+          {QT_TRANSLATE_NOOP("vek::MainWindow", "Papierstruktur:"), 0, 100, 50},
+          {QT_TRANSLATE_NOOP("vek::MainWindow", "Handwinkel (Grad):"), -90, 90, -55},
+          {QT_TRANSLATE_NOOP("vek::MainWindow", "Offener Rand:"), 0, 100, 0}}, {},
+         [](const QImage& i, V v, C) {
+             filters::CharcoalSettings s;
+             s.size = v.value(0, 3);
+             s.edge = v.value(1, 50);
+             s.details = v.value(2, 40);
+             s.looseness = v.value(3, 65);
+             s.shading = v.value(4, 60);
+             s.smudge = v.value(5, 50);
+             s.lights = v.value(6, 50);
+             s.paper = v.value(7, 50);
+             s.handAngle = v.value(8, -55);
+             s.openEdge = v.value(9, 0);
+             return filters::charcoalDrawing(i, s);
+         }});
     add({QStringLiteral("art.impressionism"), QStringLiteral("art"), QT_TRANSLATE_NOOP("vek::MainWindow", "Impressionismus"), QT_TRANSLATE_NOOP("vek::MainWindow", "Impressionismus"), Dialog::Sliders,
          {{QT_TRANSLATE_NOOP("vek::MainWindow", "Strichgrösse (Pixel):"), 3, 100, 16, true}, {QT_TRANSLATE_NOOP("vek::MainWindow", "Färbung:"), 0, 100, 30}, {QT_TRANSLATE_NOOP("vek::MainWindow", "Helligkeit:"), -100, 100, 0},
-          {QT_TRANSLATE_NOOP("vek::MainWindow", "Auflösung (detailliert – locker):"), 0, 100, 40}}, {},
-         // ältere Dateien haben nur drei Werte: Auflösung dann wie vorgegeben
-         [](const QImage& i, V v, C) { return filters::impressionismStrokes(i, v[0], v[1], v[2], v.value(3, 40)); }});
+          {QT_TRANSLATE_NOOP("vek::MainWindow", "Auflösung (detailliert – locker):"), 0, 100, 40},
+          // Stil (ROKA 29.11.): steht im Dialog oben; neu Monet, ältere Dateien ohne Vorbild wie bisher
+          {QT_TRANSLATE_NOOP("vek::MainWindow", "Stil:"), 0, 7, 1, false,
+           {QT_TRANSLATE_NOOP("vek::MainWindow", "Ohne Vorbild"), QT_TRANSLATE_NOOP("vek::MainWindow", "Monet – Impression, Licht und Dunst"),
+            QT_TRANSLATE_NOOP("vek::MainWindow", "Renoir – weich und warm"), QT_TRANSLATE_NOOP("vek::MainWindow", "Pissarro – dichte, gekreuzte Striche"),
+            QT_TRANSLATE_NOOP("vek::MainWindow", "Sisley – licht und kühl"), QT_TRANSLATE_NOOP("vek::MainWindow", "Van Gogh – geschwungene Pinselzüge"),
+            QT_TRANSLATE_NOOP("vek::MainWindow", "Seurat – Punkte reiner Farbe"), QT_TRANSLATE_NOOP("vek::MainWindow", "Cézanne – Farbflächen und Konturen")}},
+          {QT_TRANSLATE_NOOP("vek::MainWindow", "Strichlänge (kurz – lang):"), 0, 100, 50},
+          {QT_TRANSLATE_NOOP("vek::MainWindow", "Farbige Schatten:"), 0, 100, 50},
+          {QT_TRANSLATE_NOOP("vek::MainWindow", "Leinwand sichtbar:"), 0, 100, 0},
+          {QT_TRANSLATE_NOOP("vek::MainWindow", "Konturen:"), 0, 100, 0},
+          // Stiltransfer (ROKA 01.12.): die Malstruktur von Monets Bild über das vorbereitete Bild
+          {QT_TRANSLATE_NOOP("vek::MainWindow", "Malstruktur des Vorbilds:"), 0, 100, 80},
+          {QT_TRANSLATE_NOOP("vek::MainWindow", "Farben (Foto – Vorbild):"), 0, 100, 0}}, {},
+         // ältere Dateien haben nur drei bzw. vier Werte: dann wie vorgegeben, ohne Vorbild
+         [](const QImage& i, V v, C) {
+             filters::ImpressionismSettings s;
+             s.strokeSize = v.value(0, 16);
+             s.coloration = v.value(1, 30);
+             s.brightness = v.value(2, 0);
+             s.looseness = v.value(3, 40);
+             s.style = v.value(4, 0);
+             s.strokeLength = v.value(5, 50);
+             s.coloredShadows = v.value(6, 50);
+             s.canvas = v.value(7, 0);
+             s.outlines = v.value(8, 0);
+             s.paintTexture = v.value(9, 80);
+             s.styleColors = v.value(10, 0);
+             return filters::impressionismStrokes(i, s);
+         }});
     add({QStringLiteral("art.watercolor"), QStringLiteral("art"), QT_TRANSLATE_NOOP("vek::MainWindow", "Wasserfarben"), QT_TRANSLATE_NOOP("vek::MainWindow", "Wasserfarben"), Dialog::Sliders,
          {{QT_TRANSLATE_NOOP("vek::MainWindow", "Pinselgrösse:"), 1, 50, 5, true}, {QT_TRANSLATE_NOOP("vek::MainWindow", "Körnung:"), 0, 100, 50}, {QT_TRANSLATE_NOOP("vek::MainWindow", "Wassermenge:"), 0, 100, 50}, {QT_TRANSLATE_NOOP("vek::MainWindow", "Helligkeit:"), -100, 100, 0},
-          {QT_TRANSLATE_NOOP("vek::MainWindow", "Auflösung (detailliert – locker):"), 0, 100, 40}},
-         {}, [](const QImage& i, V v, C) { return filters::watercolorStrokes(i, v[0], v[1], v[2], v[3], v.value(4, 40)); }});
+          {QT_TRANSLATE_NOOP("vek::MainWindow", "Auflösung (detailliert – locker):"), 0, 100, 40},
+          {QT_TRANSLATE_NOOP("vek::MainWindow", "Details (sparsam – viel):"), 0, 100, 50},
+          {QT_TRANSLATE_NOOP("vek::MainWindow", "Bleistift-Vorzeichnung:"), 0, 100, 30},
+          {QT_TRANSLATE_NOOP("vek::MainWindow", "Lichter aussparen:"), 0, 100, 30},
+          {QT_TRANSLATE_NOOP("vek::MainWindow", "Farbkraft:"), 0, 100, 50},
+          {QT_TRANSLATE_NOOP("vek::MainWindow", "Offener Rand:"), 0, 100, 0}},
+         {}, [](const QImage& i, V v, C) {
+             filters::WatercolorSettings s;
+             s.brushSize = v.value(0, 5);
+             s.granulation = v.value(1, 50);
+             s.water = v.value(2, 50);
+             s.brightness = v.value(3, 0);
+             s.looseness = v.value(4, 40);
+             s.details = v.value(5, 50);
+             s.underdrawing = v.value(6, 30);
+             s.lights = v.value(7, 30);
+             s.saturation = v.value(8, 50);
+             s.openEdge = v.value(9, 0);
+             return filters::watercolorStrokes(i, s);
+         }});
     add({QStringLiteral("art.scraperboard"), QStringLiteral("art"), QT_TRANSLATE_NOOP("vek::MainWindow", "Papierschnitzel"), QT_TRANSLATE_NOOP("vek::MainWindow", "Papierschnitzel"), Dialog::Sliders,
          {{QT_TRANSLATE_NOOP("vek::MainWindow", "Dichte:"), 1, 100, 50}, {QT_TRANSLATE_NOOP("vek::MainWindow", "Strichbreite:"), 1, 100, 50}, {QT_TRANSLATE_NOOP("vek::MainWindow", "Farbig (1/0):"), 0, 1, 0}}, {},
          [](const QImage& i, V v, C) { return filters::scraperboard(i, v[0], v[1], v[2] == 1); }});
@@ -193,9 +281,38 @@ QList<Definition> makeDefinitions()
          {{QT_TRANSLATE_NOOP("vek::MainWindow", "Stärke (− ein, + aus):"), -100, 100, 50}}, {},
          [](const QImage& i, V v, C) { return filters::pinch(i, v[0]); }});
     // Künstlerische Striche (Fortsetzung)
+    // Skizzenblock (ROKA 29.11.: «deutlich mehr Regler»); ältere Dateien haben nur die Strichbreite
     add({QStringLiteral("art.sketch"), QStringLiteral("art"), QT_TRANSLATE_NOOP("vek::MainWindow", "Skizzenblock"), QT_TRANSLATE_NOOP("vek::MainWindow", "Skizzenblock"), Dialog::Sliders,
-         {{QT_TRANSLATE_NOOP("vek::MainWindow", "Strichbreite (Pixel):"), 1, 20, 3, true}}, {},
-         [](const QImage& i, V v, C) { return filters::pencilSketch(i, v[0]); }, 2.0});
+         {{QT_TRANSLATE_NOOP("vek::MainWindow", "Strichbreite (Pixel):"), 1, 20, 3, true},
+          {QT_TRANSLATE_NOOP("vek::MainWindow", "Details (sparsam – viel):"), 0, 100, 50},
+          {QT_TRANSLATE_NOOP("vek::MainWindow", "Linien:"), 0, 100, 70},
+          {QT_TRANSLATE_NOOP("vek::MainWindow", "Lockerheit (sauber – skizziert):"), 0, 100, 40},
+          {QT_TRANSLATE_NOOP("vek::MainWindow", "Schraffur:"), 0, 100, 60},
+          {QT_TRANSLATE_NOOP("vek::MainWindow", "Schraffurabstand (eng – weit):"), 0, 100, 50},
+          {QT_TRANSLATE_NOOP("vek::MainWindow", "Richtung (Form – Hand):"), 0, 100, 25},
+          {QT_TRANSLATE_NOOP("vek::MainWindow", "Handwinkel (Grad):"), -90, 90, -50},
+          {QT_TRANSLATE_NOOP("vek::MainWindow", "Kreuzschraffur:"), 0, 100, 50},
+          {QT_TRANSLATE_NOOP("vek::MainWindow", "Lichter freilassen:"), 0, 100, 50},
+          {QT_TRANSLATE_NOOP("vek::MainWindow", "Bleistift (H – 6B):"), 0, 100, 50},
+          {QT_TRANSLATE_NOOP("vek::MainWindow", "Papierstruktur:"), 0, 100, 50},
+          {QT_TRANSLATE_NOOP("vek::MainWindow", "Offener Rand:"), 0, 100, 0}}, {},
+         [](const QImage& i, V v, C) {
+             filters::PencilSettings s;
+             s.strokeWidth = v.value(0, 3);
+             s.details = v.value(1, 50);
+             s.lines = v.value(2, 70);
+             s.looseness = v.value(3, 40);
+             s.shading = v.value(4, 60);
+             s.spacing = v.value(5, 50);
+             s.direction = v.value(6, 25);
+             s.handAngle = v.value(7, -50);
+             s.crossHatch = v.value(8, 50);
+             s.lights = v.value(9, 50);
+             s.hardness = v.value(10, 50);
+             s.paper = v.value(11, 50);
+             s.openEdge = v.value(12, 0);
+             return filters::pencilSketch(i, s);
+         }, 2.0});
     add({QStringLiteral("art.oilpaint"), QStringLiteral("art"), QT_TRANSLATE_NOOP("vek::MainWindow", "Ölfarbe"), QT_TRANSLATE_NOOP("vek::MainWindow", "Ölfarbe"), Dialog::Sliders,
          {{QT_TRANSLATE_NOOP("vek::MainWindow", "Pinselgrösse:"), 1, 8, 3}, {QT_TRANSLATE_NOOP("vek::MainWindow", "Farbstufen:"), 2, 64, 20}}, {},
          [](const QImage& i, V v, C) { return filters::oilPaint(i, v[0], v[1]); }, 4.0});

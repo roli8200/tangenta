@@ -27,7 +27,8 @@ void setInterfaceScale(const InterfaceScale& scale)
 
 QList<double> interfaceScaleSteps()
 {
-    return {0.8, 0.9, 1.0, 1.1, 1.25, 1.5, 1.75, 2.0};
+    // 70/75 %: kompakte Oberfläche auf 4K-Bildschirmen mit hoher Systemskalierung (ROKA 06.12.)
+    return {0.7, 0.75, 0.8, 0.9, 1.0, 1.1, 1.25, 1.5, 1.75, 2.0};
 }
 
 void applyInterfaceScale()

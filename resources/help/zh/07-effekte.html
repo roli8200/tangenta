@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>效果</title><style>
+body { font-size: 10pt; color: #1d1d1d; }
+h1 { font-size: 18pt; color: #1f2d3a; margin-top: 4px; margin-bottom: 10px; }
+h2 { font-size: 13pt; color: #1f2d3a; margin-top: 18px; margin-bottom: 6px; }
+h3 { font-size: 11pt; color: #1f2d3a; margin-top: 12px; margin-bottom: 4px; }
+p, li { line-height: 135%; }
+code { font-family: Consolas, 'DejaVu Sans Mono', monospace; background-color: #f2f3f5; }
+pre { font-family: Consolas, 'DejaVu Sans Mono', monospace; background-color: #f2f3f5; padding: 6px; }
+table { border-collapse: collapse; margin-top: 4px; margin-bottom: 8px; }
+th { background-color: #e4ecf6; text-align: left; padding: 3px 8px; }
+td { padding: 3px 8px; }
+blockquote { background-color: #fff6e5; margin: 6px 0px; padding: 4px 10px; }
+a { color: #1f5fae; }
+</style></head>
+<body>
+<h1 id="_1"><a name="_1"></a>效果</h1>
+<p>效果可以改变对象的外观，而不会破坏对象本身：调和、轮廓图、阴影、立体化、封套、透明度、透镜等。大多数效果在拆分或转换之前都可以继续调整。本章介绍所有效果、SuperClip、符号和克隆以及二维码。</p>
+<h2 id="_2"><a name="_2"></a>概述</h2>
+<p>您可以通过 <strong>效果</strong> 菜单以及工具箱中交互式工具的展开工具栏使用这些效果（参见<a href="03-werkzeuge.html#tool-effects">工具</a>）。属性栏显示每种效果的设置。</p>
+<table>
+<thead>
+<tr>
+<th>效果</th>
+<th>菜单 / 工具</th>
+<th>快捷键</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>调和</td>
+<td><strong>效果 &gt; 调和</strong></td>
+<td></td>
+</tr>
+<tr>
+<td>沿路径调和</td>
+<td><strong>效果 &gt; 沿路径调和 …</strong></td>
+<td></td>
+</tr>
+<tr>
+<td>轮廓图</td>
+<td><strong>效果 &gt; 轮廓图</strong></td>
+<td><code>Ctrl+F9</code></td>
+</tr>
+<tr>
+<td>封套</td>
+<td><strong>效果 &gt; 封套</strong></td>
+<td><code>Ctrl+F7</code></td>
+</tr>
+<tr>
+<td>立体化</td>
+<td><strong>效果 &gt; 立体化</strong></td>
+<td></td>
+</tr>
+<tr>
+<td>变形</td>
+<td><strong>效果 &gt; 变形</strong></td>
+<td></td>
+</tr>
+<tr>
+<td>斜角</td>
+<td><strong>效果 &gt; 斜角 …</strong></td>
+<td></td>
+</tr>
+<tr>
+<td>透镜</td>
+<td><strong>效果 &gt; 透镜 …</strong></td>
+<td><code>Alt+F3</code></td>
+</tr>
+<tr>
+<td>透视</td>
+<td><strong>效果 &gt; 添加透视</strong></td>
+<td></td>
+</tr>
+<tr>
+<td>透明度</td>
+<td><strong>效果 &gt; 透明度 …</strong></td>
+<td></td>
+</tr>
+<tr>
+<td>模糊</td>
+<td><strong>效果 &gt; 模糊 …</strong></td>
+<td></td>
+</tr>
+<tr>
+<td>阴影、内阴影</td>
+<td><strong>阴影</strong> 工具</td>
+<td></td>
+</tr>
+<tr>
+<td>块阴影</td>
+<td><strong>块阴影</strong> 工具</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>适用于所有效果：</p>
+<ul>
+<li><strong>效果 &gt; 清除效果</strong> 删除所选对象的效果。</li>
+<li><strong>效果 &gt; 复制效果 &gt; 复制效果自 …</strong> 和 <strong>效果 &gt; 克隆效果 &gt; 复制效果自 …</strong>：选择目标对象，选择该命令，然后单击要应用其效果的对象。</li>
+<li><strong>效果 &gt; 克隆效果 &gt; 链接到 …</strong> 以相同方式应用效果，但保持链接：以后更改源对象的效果时，目标对象的效果也随之更改。<strong>取消链接</strong> 结束链接；效果保持原样。</li>
+<li><strong>对象 &gt; 拆分</strong>（<code>Ctrl+K</code>）将调和、轮廓图、立体化和块阴影拆分为单独的普通对象。</li>
+</ul>
+<h2 id="_3"><a name="_3"></a>调和</h2>
+<p>调和在两个对象之间创建一系列中间步骤，使形状和颜色逐渐从一个对象过渡到另一个对象。</p>
+<ol>
+<li>绘制两个对象，例如两个颜色不同的星形。</li>
+<li>选择 <strong>效果 &gt; 调和</strong>（或 <strong>调和</strong> 工具）。</li>
+<li>从第一个对象拖动到第二个对象。</li>
+</ol>
+<p>选中调和时，属性栏显示：</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>调和步长</strong></td>
+<td>中间步骤的数量（1 到 999，默认 20）</td>
+</tr>
+<tr>
+<td><strong>调和方向（旋转）</strong></td>
+<td>额外旋转中间步骤，单位为度</td>
+</tr>
+<tr>
+<td><strong>新路径：将调和附加到路径</strong></td>
+<td>见下文</td>
+</tr>
+<tr>
+<td><strong>反转顺序（终点在最下）</strong></td>
+<td>将终点对象移到最后面</td>
+</tr>
+</tbody>
+</table>
+<p>如果随后更改两个端点对象之一（形状、颜色、位置），调和会随之更新。</p>
+<h3 id="_4"><a name="_4"></a>沿路径调和</h3>
+<ol>
+<li>选择调和和一条路径（例如曲线或圆），然后选择 <strong>效果 &gt; 沿路径调和 …</strong>。</li>
+<li>如果只选择了调和，请在选择命令后单击路径。</li>
+</ol>
+<p>调和附加到路径后，属性栏会增加：</p>
+<ul>
+<li><strong>从路径分离</strong></li>
+<li><strong>沿整条路径调和</strong>：将步骤分布在路径的整个长度上。</li>
+<li><strong>旋转所有对象（沿路径方向）</strong>：使每个步骤与路径方向对齐。</li>
+</ul>
+<p><a href="https://www.youtube.com/watch?v=AO6bjf3GnCc">视频：用两个圆制作螺旋弹簧：沿路径调和</a></p>
+<h2 id="_5"><a name="_5"></a>轮廓图</h2>
+<p>轮廓图效果会创建轮廓向内或向外均匀偏移的副本，就像地图上的等高线。</p>
+<ol>
+<li>选择 <strong>效果 &gt; 轮廓图</strong>（<code>Ctrl+F9</code>）。</li>
+<li>在对象上拖动：远离中心为向外，朝向中心为向内。拖动的长度决定偏移量。</li>
+</ol>
+<p>属性栏中的设置：</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>到中心</strong>、<strong>内部轮廓</strong>、<strong>外部轮廓</strong></td>
+<td>方向；<strong>到中心</strong> 将对象一直填充到中心</td>
+</tr>
+<tr>
+<td><strong>轮廓图步长</strong></td>
+<td>线条数量</td>
+</tr>
+<tr>
+<td><strong>轮廓图偏移</strong></td>
+<td>线条之间的距离</td>
+</tr>
+<tr>
+<td><strong>填充色</strong>、<strong>轮廓色</strong></td>
+<td>最后一个步骤的颜色；中间步骤从对象的颜色过渡到该颜色</td>
+</tr>
+<tr>
+<td><strong>清除轮廓</strong></td>
+<td>删除该效果</td>
+</tr>
+</tbody>
+</table>
+<p><a href="https://www.youtube.com/watch?v=iQoI5JG7NBE">视频：设计学校传单 – 辐射渐变、调和、焊接、SuperClip、轮廓图</a></p>
+<h2 id="_6"><a name="_6"></a>变形</h2>
+<p><strong>变形</strong> 工具（<strong>效果 &gt; 变形</strong>）使对象的轮廓变形。从对象向外拖动；拖动的长度决定强度。在此过程中，对象会变成曲线。</p>
+<p>在属性栏中选择类型：</p>
+<ul>
+<li><strong>推拉</strong>：将边缘向外或向内拉（花朵或星形）。</li>
+<li><strong>拉链</strong>：在轮廓上添加锯齿。<strong>拉链频率</strong> 设置锯齿的数量。此外还有：<strong>随机</strong>（振幅变化）、<strong>平滑</strong>（波浪代替锯齿）和 <strong>局部</strong>（振幅从中心向外递减）。</li>
+<li><strong>扭曲</strong>：使轮廓围绕中心螺旋扭转。</li>
+</ul>
+<h2 id="_7"><a name="_7"></a>阴影和内阴影</h2>
+<p><strong>阴影</strong> 工具（位于交互式工具的展开工具栏中）在对象下方或对象内部放置柔和的阴影。</p>
+<ol>
+<li>选择该工具并在对象上拖动。
+   - 从中心拖动：平面阴影，沿拖动方向偏移。
+   - 从下边缘或上边缘拖动：透视阴影，看起来像投射在地面上。</li>
+<li>拖动终点手柄可更改阴影。线上的小滑块设置不透明度。</li>
+</ol>
+<p>属性栏中的设置：</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>预设</strong></td>
+<td>现成的阴影，例如 <strong>右下平面</strong>、<strong>辉光（中心）</strong>、<strong>上方透视</strong>；内阴影有 <strong>内边缘</strong>、<strong>内发光</strong>、<strong>左上内侧</strong> 等</td>
+</tr>
+<tr>
+<td><strong>阴影类型</strong></td>
+<td><strong>阴影</strong>（在对象下方）或 <strong>内阴影</strong>（在对象内部，沿内边缘）</td>
+</tr>
+<tr>
+<td><strong>阴影角度</strong>、<strong>阴影延展</strong></td>
+<td>透视阴影的倾斜度和长度</td>
+</tr>
+<tr>
+<td><strong>水平阴影偏移</strong> / <strong>垂直</strong></td>
+<td>平面阴影的偏移</td>
+</tr>
+<tr>
+<td><strong>阴影不透明度</strong></td>
+<td>阴影的不透明程度</td>
+</tr>
+<tr>
+<td><strong>阴影羽化</strong></td>
+<td>边缘淡出的柔和程度</td>
+</tr>
+<tr>
+<td><strong>阴影淡出</strong></td>
+<td>透视阴影向末端逐渐变浅</td>
+</tr>
+<tr>
+<td><strong>阴影颜色</strong></td>
+<td>阴影的颜色</td>
+</tr>
+<tr>
+<td><strong>阴影合并模式</strong></td>
+<td>新阴影与背景正片叠底</td>
+</tr>
+<tr>
+<td><strong>清除阴影</strong></td>
+<td>删除阴影</td>
+</tr>
+</tbody>
+</table>
+<p><a href="https://www.youtube.com/watch?v=WC3aLc3fIvE">视频：带花卉图案和内阴影的文字 – 文本中的 SuperClip</a></p>
+<h2 id="_8"><a name="_8"></a>块阴影</h2>
+<p><strong>块阴影</strong> 工具创建一个没有柔和边缘的实心矢量阴影，就像一个被推向深处的块体。</p>
+<ol>
+<li>选择该工具，从对象向所需方向拖动。按住 <code>Ctrl</code> 时，方向以 15° 为步长对齐。</li>
+<li>拖动终点手柄可更改方向和深度。</li>
+</ol>
+<p>属性栏中有：<strong>块阴影深度</strong>、<strong>块阴影方向</strong>、<strong>块阴影颜色</strong>、<strong>扩展块阴影</strong>、<strong>简化：省略对象下方的部分</strong>、<strong>移除孔洞</strong>、<strong>包含对象轮廓</strong>、<strong>拆分块阴影 (Ctrl+K)</strong> 和 <strong>清除块阴影</strong>。</p>
+<h2 id="_9"><a name="_9"></a>封套</h2>
+<p>封套在对象周围放置一个可变形的框；对象会适应框的形状。文本仍可作为文本编辑。</p>
+<ol>
+<li>选择对象，然后选择 <strong>效果 &gt; 封套</strong>（<code>Ctrl+F7</code>）。<strong>封套</strong> 泊坞窗随即打开。</li>
+<li>单击 <strong>新建封套</strong>：对象周围出现一个矩形封套。</li>
+<li>拖动封套的手柄使其变形。</li>
+</ol>
+<p>在泊坞窗和属性栏中：</p>
+<ul>
+<li><strong>选择预设：</strong> 现成的形状，例如 <strong>上弧形</strong>、<strong>下弧形</strong>、<strong>凸出</strong>、<strong>收腰</strong>、<strong>旗形</strong>、<strong>透视</strong>、<strong>圆形</strong>、<strong>菱形</strong>、<strong>枕形</strong>、<strong>桶形</strong>、<strong>盾形</strong>、<strong>心形</strong> 或 <strong>波形</strong>。</li>
+<li><strong>从对象创建封套…</strong>：使用另一个对象的形状作为封套；随后单击该对象。</li>
+<li>拖动手柄的模式：<strong>直线模式</strong>、<strong>单弧模式</strong>、<strong>双弧模式</strong>、<strong>非强制模式</strong>。</li>
+<li><strong>映射：</strong> 对象如何映射到封套中：<strong>无约束</strong>、<strong>水平</strong>、<strong>原始</strong>、<strong>自由变形</strong> 或 <strong>垂直</strong>。</li>
+<li><strong>在现有封套上添加新封套</strong>：新封套在现有封套的基础上额外起作用。</li>
+<li><strong>清除封套</strong>、<strong>应用</strong>。</li>
+</ul>
+<p>使用交互式工具展开工具栏中的 <strong>封套</strong> 工具时，也可以使用相同的设置。</p>
+<p><a href="https://www.youtube.com/watch?v=mULVFW4GiXg">视频：将文本弯曲成形：从对象创建封套、金色渐变和双重轮廓</a></p>
+<h2 id="_10"><a name="_10"></a>立体化</h2>
+<p>立体化将对象向深处延伸，使其看起来具有三维效果。</p>
+<ol>
+<li>选择 <strong>效果 &gt; 立体化</strong>（或 <strong>立体化</strong> 工具）。</li>
+<li>从对象向外拖动。侧面延伸到鼠标指针处。</li>
+<li>然后拖动灭点手柄以更改方向和深度。</li>
+</ol>
+<p>属性栏中的设置：</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>立体化类型</strong></td>
+<td><strong>小后端（灭点）</strong>：后端变小；<strong>平行后端</strong>：后端保持相同大小</td>
+</tr>
+<tr>
+<td><strong>立体化深度</strong></td>
+<td>侧面的深度</td>
+</tr>
+<tr>
+<td><strong>立体化颜色</strong></td>
+<td>侧面的颜色</td>
+</tr>
+<tr>
+<td><strong>照明（侧面明暗）</strong></td>
+<td>根据侧面的方向将其着色得更亮或更暗</td>
+</tr>
+<tr>
+<td><strong>清除立体化</strong></td>
+<td>删除该效果</td>
+</tr>
+</tbody>
+</table>
+<h3 id="_11"><a name="_11"></a>在空间中旋转立体化</h3>
+<p>在 <strong>旋转立体化</strong> 下有一个球体：拖动它可在空间中自由旋转立体化；按住 <code>Shift</code> 时，围绕视线轴旋转。在字段中输入精确值：</p>
+<ul>
+<li><strong>X：</strong> 围绕水平轴旋转（俯仰）</li>
+<li><strong>Y：</strong> 围绕垂直轴旋转（左右转动）</li>
+<li><strong>Z：</strong> 在平面内旋转</li>
+</ul>
+<p><strong>重置旋转</strong> 将所有角度设为 0。</p>
+<h2 id="_12"><a name="_12"></a>透视</h2>
+<p><strong>效果 &gt; 添加透视</strong> 在所选对象上放置一个带有四个角手柄的四边形。拖动这些角可使对象产生透视变形，例如使其看起来像放在倾斜的表面上。在此过程中，对象会被转换为曲线。按 <code>Esc</code> 结束该工具。</p>
+<p><a href="https://www.youtube.com/watch?v=pBJzuD48PWU">视频：由线条组成的凹槽 3D 文字 – 透视、变形、调和</a></p>
+<h2 id="_13"><a name="_13"></a>透明度</h2>
+<p><strong>效果 &gt; 透明度 …</strong> 选择 <strong>透明度</strong> 工具。在对象上拖动可创建透明度渐变。在属性栏中选择类型：</p>
+<ul>
+<li><strong>无</strong>、<strong>均匀</strong>、<strong>线性</strong>、<strong>辐射</strong>、<strong>圆锥</strong> 或 <strong>图样</strong></li>
+<li><strong>开始：</strong> 和 <strong>结束：</strong> 渐变开始和结束处的透明度（对于 <strong>均匀</strong>，只有 <strong>开始：</strong>）</li>
+<li><strong>合并模式</strong>：见下文</li>
+<li>对于 <strong>图样</strong>：<strong>选择透明度图样…</strong></li>
+</ul>
+<p>单击渐变的一个节点时，旁边的小窗口会显示该节点的透明度。</p>
+<p>您也可以在<a href="05-fuellung-kontur.html#docker-properties">对象属性</a>泊坞窗中设置简单的均匀透明度。</p>
+<h2 id="_14"><a name="_14"></a>模糊</h2>
+<p><strong>效果 &gt; 模糊 …</strong> 选择 <strong>模糊</strong> 工具。它的用法与透明度工具相同：可以均匀应用，也可以作为在对象上拖出的渐变。模糊适用于任何对象，包括组合、文本和图像；路径保持清晰且可编辑。</p>
+<h2 id="_15"><a name="_15"></a>合并模式</h2>
+<p>合并模式决定对象如何与其下方的所有内容组合。您可以在透明度工具的属性栏中设置，也可以在 <strong>对象属性</strong> 泊坞窗中的 <strong>合并模式：</strong> 下设置。</p>
+<p>可选项包括 <strong>正常</strong>、<strong>正片叠底</strong>、<strong>滤色</strong>、<strong>叠加</strong>、<strong>柔光</strong>、<strong>强光</strong>、<strong>颜色减淡</strong>、<strong>颜色加深</strong>、<strong>添加</strong>、<strong>减去</strong>、<strong>差异</strong>、<strong>排除</strong>、<strong>如果更亮</strong>、<strong>如果更暗</strong>、<strong>色度</strong>、<strong>饱和度</strong>、<strong>颜色</strong>、<strong>亮度</strong> 和 <strong>反转</strong>。</p>
+<blockquote>
+<p><strong>提示：</strong> <strong>正片叠底</strong> 可为照片着色而不会使暗部变亮 – 例如，在黑白图像上放置一个红色矩形。</p>
+</blockquote>
+<p><a href="https://www.youtube.com/watch?v=ErBpKuSLqDo">视频：带磨损边框和红色色调的照片 – 边框效果和正片叠底</a></p>
+<h2 id="docker-lens"><a name="docker-lens"></a>透镜</h2>
+<p>透镜会改变其下方所有内容的外观 – 透镜对象就像滤镜或放大镜一样起作用。</p>
+<ol>
+<li>在对象上方绘制一个形状，例如一个圆，然后选择它。</li>
+<li>选择 <strong>效果 &gt; 透镜 …</strong>（<code>Alt+F3</code>）。<strong>透镜</strong> 泊坞窗随即打开。</li>
+<li>在 <strong>类型：</strong> 下选择透镜，设置数值，然后单击 <strong>应用</strong>。</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>类型</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>变亮</strong></td>
+<td>变亮（或变暗）</td>
+</tr>
+<tr>
+<td><strong>颜色添加</strong></td>
+<td>添加一种颜色</td>
+</tr>
+<tr>
+<td><strong>色彩限度</strong></td>
+<td>只让一种颜色通过</td>
+</tr>
+<tr>
+<td><strong>自定义彩色图</strong></td>
+<td>将亮度映射到两种颜色之间的范围（<strong>从：</strong> / <strong>到：</strong>）</td>
+</tr>
+<tr>
+<td><strong>鱼眼</strong></td>
+<td>使透镜下方的图像凸出（<strong>比率：</strong>）</td>
+</tr>
+<tr>
+<td><strong>热图</strong></td>
+<td>像热成像相机一样的伪彩色（<strong>调色板旋转：</strong>）</td>
+</tr>
+<tr>
+<td><strong>反转</strong></td>
+<td>反转颜色</td>
+</tr>
+<tr>
+<td><strong>放大</strong></td>
+<td>放大镜（<strong>数量：</strong>）</td>
+</tr>
+<tr>
+<td><strong>灰度浓淡</strong></td>
+<td>一种颜色的灰度</td>
+</tr>
+<tr>
+<td><strong>透明度</strong></td>
+<td>使透镜半透明</td>
+</tr>
+<tr>
+<td><strong>线框</strong></td>
+<td>仅以下方对象自身的轮廓色和填充色将其显示为轮廓</td>
+</tr>
+<tr>
+<td><strong>位图效果</strong></td>
+<td>对透镜下方的区域应用位图效果（<strong>效果：</strong>）</td>
+</tr>
+</tbody>
+</table>
+<p>更多设置：</p>
+<ul>
+<li><strong>冻结</strong>：透镜当前显示的内容将变成可以移动的独立对象。</li>
+<li><strong>视点</strong>：透镜显示此点（<strong>X：</strong>、<strong>Y：</strong>）周围的内容，而不是正下方的内容。</li>
+</ul>
+<h2 id="_16"><a name="_16"></a>斜角</h2>
+<p><strong>效果 &gt; 斜角 …</strong> 为所选区域添加具有三维光照效果的边缘。</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>样式：</strong></td>
+<td><strong>无</strong>、<strong>柔和边缘</strong> 或 <strong>浮雕</strong></td>
+</tr>
+<tr>
+<td><strong>偏移：</strong></td>
+<td><strong>到中心</strong> 或距边缘固定的 <strong>距离：</strong>（mm）</td>
+</tr>
+<tr>
+<td><strong>强度：</strong></td>
+<td>光照和阴影的强度</td>
+</tr>
+<tr>
+<td><strong>光源方向：</strong></td>
+<td>光线照射的方向（0 到 360°）</td>
+</tr>
+<tr>
+<td><strong>光源高度：</strong></td>
+<td>光源的高度（1 到 89°）</td>
+</tr>
+</tbody>
+</table>
+<h2 id="superclip"><a name="superclip"></a>SuperClip</h2>
+<p>使用 SuperClip 可以将照片、图样或图形放入框中：放入形状、圆，甚至文本中。只有框内的内容可见；内容仍可移动和替换。</p>
+<p><strong>将内容放入框中：</strong></p>
+<ol>
+<li>选择内容，例如一张照片。</li>
+<li>选择 <strong>效果 &gt; SuperClip &gt; 置于图框内部 …</strong>。</li>
+<li>单击框。</li>
+</ol>
+<p>拖动更快：使用选择工具将内容拖到框上，并在松开之前按 <code>W</code> – 内容即进入框中（添加到现有内容）。如果按 <code>R</code> 而不是 <code>W</code>，则替换现有内容。</p>
+<p><strong>效果 &gt; SuperClip 菜单中的更多命令：</strong></p>
+<table>
+<thead>
+<tr>
+<th>命令</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>提取内容</strong></td>
+<td>将内容从框中取出</td>
+</tr>
+<tr>
+<td><strong>编辑 SuperClip</strong></td>
+<td>选择内容，以便移动、缩放或更改它们</td>
+</tr>
+<tr>
+<td><strong>结束编辑</strong></td>
+<td>返回到框</td>
+</tr>
+<tr>
+<td><strong>创建空 SuperClip 图框</strong></td>
+<td>将所选对象变为空框，以便稍后添加内容</td>
+</tr>
+<tr>
+<td><strong>将内容锁定到 SuperClip</strong></td>
+<td>内容随框一起移动</td>
+</tr>
+<tr>
+<td><strong>显示外部（挖空形状）</strong></td>
+<td>只在框外显示内容：框的形状变成一个孔</td>
+</tr>
+<tr>
+<td><strong>隐藏框架（仅作蒙版）</strong></td>
+<td>不显示框本身，它只作为蒙版起作用</td>
+</tr>
+<tr>
+<td><strong>内容居中</strong>、<strong>按比例调整内容</strong>、<strong>按比例填充图框</strong>、<strong>将内容拉伸至图框</strong></td>
+<td>使内容适合框</td>
+</tr>
+</tbody>
+</table>
+<p>选中 SuperClip 时，绘图上方会出现一个小工具栏，其中包含 <strong>编辑 SuperClip</strong>、<strong>选择 SuperClip 内容</strong>、<strong>提取内容</strong>、<strong>锁定内容（随图框一起移动）</strong> 和 <strong>适合内容</strong>。编辑时，用 <strong>完成</strong> 或 <code>Esc</code> 结束。</p>
+<h3 id="_17"><a name="_17"></a>图像作为蒙版</h3>
+<p>图像也可以作为框。如果图像已被抠出（参见<a href="08-bitmaps.html">抠图助手</a>），起裁剪作用的就不是图像矩形，而是主体：
+图像不透明的地方显示内容，透明的地方不显示。这样，您可以例如用图样或第二张照片填充人物的剪影。</p>
+<p><strong>显示外部（挖空形状）</strong> 的作用相反：内容中出现一个主体形状的孔，例如挖空了剪影的文字。<strong>隐藏框架</strong> 不再显示图像本身；
+图像只作为蒙版起作用。您也可以在 SuperClip 上的工具栏中切换这两个选项。所有操作都是非破坏性的：<strong>提取内容</strong> 可恢复原始对象。</p>
+<p>最快的方法是使用造形命令（参见<a href="04-objekte.html">对象</a>一章）：以抠出的图像作为工具执行 <strong>修剪</strong>，会从目标中剪掉其主体；
+<strong>相交</strong> 只保留目标中位于主体内的部分。反过来也可以：照片可以用矢量形状修剪，而无需将其转换为曲线。</p>
+<p><a href="https://www.youtube.com/watch?v=2BEWZDCxU9A">视频：设计一份完整的房地产传单 – 照片框、SuperClip 和版式</a></p>
+<h2 id="docker-adjustments"><a name="docker-adjustments"></a>调整</h2>
+<p><strong>调整</strong> 泊坞窗（<strong>窗口 &gt; 泊坞窗 &gt; 调整</strong>）无需对话框，直接用滑块校正图像。它作用于所选对象 – 图像以及矢量对象、文本和组合。调整作为实时效果添加到效果堆栈中：对象本身保持不变，数值可以随时更改。</p>
+<table>
+<thead>
+<tr>
+<th>部分</th>
+<th>滑块</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>白平衡</strong></td>
+<td>色温（更冷–更暖）、色调（绿色–洋红）</td>
+</tr>
+<tr>
+<td><strong>光线</strong></td>
+<td>亮度、对比度、高光、阴影、中间调</td>
+</tr>
+<tr>
+<td><strong>颜色</strong></td>
+<td>色度、饱和度、明度</td>
+</tr>
+<tr>
+<td><strong>色彩平衡</strong></td>
+<td>青色–红色、洋红–绿色、黄色–蓝色</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>单击标题可展开或折叠某个部分。</li>
+<li>右侧的 <strong>复选框</strong> 关闭或重新打开某个部分 – 便于与原图比较。</li>
+<li><strong>重置</strong> 箭头将某个部分恢复为零，底部的 <strong>全部重置</strong> 重置所有内容。</li>
+<li>顶部的 <strong>预设</strong> 可同时设置多个滑块（例如 <em>更暖</em>、<em>提亮阴影</em>、<em>鲜艳色彩</em>、<em>黑白</em>）。使用 <strong>+</strong> 将当前设置保存为自己的预设。</li>
+<li><strong>应用</strong> 将对象连同其所有效果转换为图像；之后无法再更改调整。</li>
+</ul>
+<p>松开滑块会创建一个撤销步骤。这些部分也会出现在 <strong>效果</strong> 泊坞窗中，可以在那里重新排序。</p>
+<h2 id="docker-effects"><a name="docker-effects"></a>矢量对象上的位图效果</h2>
+<p><strong>位图</strong> 菜单中的滤镜（模糊、艺术效果、边框等）也适用于矢量对象和文本。在这些对象上，滤镜不会改变对象，而是作为 <strong>实时效果</strong> 附加：对象仍可编辑，每次更改时都会重新计算效果。而在图像上，滤镜会改变像素。<a href="08-bitmaps.html#dlg-bitmap-effects">位图</a>一章介绍了各个滤镜。</p>
+<p><strong>效果</strong> 泊坞窗（<strong>窗口 &gt; 泊坞窗 &gt; 效果</strong>）列出所选对象的实时效果，从上到下按应用顺序排列。</p>
+<table>
+<thead>
+<tr>
+<th>控件</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>复选标记（眼睛）</td>
+<td>打开或关闭效果</td>
+</tr>
+<tr>
+<td>双击效果、<strong>编辑…</strong></td>
+<td>打开效果的设置</td>
+</tr>
+<tr>
+<td><strong>上移（较早应用）</strong> / <strong>下移（较晚应用）</strong></td>
+<td>更改顺序</td>
+</tr>
+<tr>
+<td><strong>删除效果</strong></td>
+<td>删除效果</td>
+</tr>
+<tr>
+<td><strong>应用效果</strong></td>
+<td>将对象连同其效果转换为位图</td>
+</tr>
+</tbody>
+</table>
+<p><a href="https://www.youtube.com/watch?v=zhL5F3JGeNI">视频：位图效果一览：一张照片上的 8 种效果</a></p>
+<h2 id="docker-path-effects"><a name="docker-path-effects"></a>路径效果</h2>
+<p>路径效果可以改变对象的形状而不破坏它：您继续编辑原始形状（例如使用形状工具），而绘制和导出的是结果。<strong>路径效果</strong> 泊坞窗（<strong>窗口 &gt; 泊坞窗 &gt; 路径效果</strong>）列出所选对象的效果；它们按顺序起作用。</p>
+<table>
+<thead>
+<tr>
+<th>效果</th>
+<th>对形状的作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>粗糙化</strong></td>
+<td>沿垂直于线条的方向随机位移线条：<strong>间距：</strong> 点之间的距离，<strong>强度：</strong> 位移的强度，<strong>随机种子：</strong> 用于生成不同的图案，<strong>平滑</strong> 用于产生圆滑而非锯齿状的过渡</td>
+</tr>
+<tr>
+<td><strong>圆角</strong></td>
+<td>用 <strong>半径：</strong> 将所有尖角倒圆</td>
+</tr>
+<tr>
+<td><strong>弯曲</strong></td>
+<td>使形状沿圆弧弯曲；<strong>弯曲度：</strong> 以半圆的 % 表示，负值向下弯曲</td>
+</tr>
+<tr>
+<td><strong>沿路径图案</strong></td>
+<td>沿线条重复某个形状（<strong>重复</strong>），或将其一次性拉伸到整个长度；<strong>间距：</strong> 重复之间的距离，<strong>宽度：</strong> 垂直于线条的宽度</td>
+</tr>
+<tr>
+<td><strong>镜像对称</strong></td>
+<td>添加沿通过 <strong>中心 X：</strong> / <strong>中心 Y：</strong>、角度为 <strong>轴：</strong> 的轴的镜像</td>
+</tr>
+<tr>
+<td><strong>旋转对称</strong></td>
+<td>围绕中心添加 <strong>数量：</strong> 个旋转副本</td>
+</tr>
+</tbody>
+</table>
+<p>在顶部的列表中选择效果，然后单击 <strong>添加</strong>。对于 <strong>沿路径图案</strong>，请同时选择线条和图案形状；所选对象中最上面的一个成为图案。效果前面的复选框可关闭或打开该效果，<strong>上移</strong> / <strong>下移</strong> 更改顺序，<strong>移除</strong> 将其删除。<strong>对象 &gt; 转换为曲线</strong> 将结果变为固定的曲线。</p>
+<h3 id="_18"><a name="_18"></a>对称绘图</h3>
+<p>启用 <strong>对称绘制新形状</strong> 后，所有新绘制的曲线、矩形、椭圆和多边形都会自动获得对称效果：沿某个轴 <strong>镜像</strong>（角度 <strong>轴：</strong>）或以 <strong>数量：</strong> 个副本 <strong>旋转</strong>。使用 <strong>页面中心</strong>、<strong>选区中心</strong> 或数值设置中心。该模式开启时，绘图区会以橙色虚线显示轴或辐条。</p>
+<h3 id="_19"><a name="_19"></a>透视绘图</h3>
+<p>在 <strong>透视绘图</strong> 区域中，打开 <strong>在平面上绘制新形状</strong>，然后选择 <strong>平面：</strong> <strong>地面</strong>、<strong>左墙</strong>、<strong>右墙</strong> 或 <strong>来自所选对象</strong>。对于最后一项，请先选择一个四边形，例如具有四个节点的曲线，然后单击 <strong>使用所选四边形</strong>。平面显示为蓝色网格。</p>
+<p>您现在使用矩形、椭圆、多边形或曲线工具绘制的所有内容都位于该平面上：矩形在网格中变为梯形，圆变为透视椭圆。您拖动的角会停留在拖动到的位置。这些形状保留 <strong>透视</strong> 路径效果，并且仍可以平面方式编辑；与对称绘图一起使用时，副本会在平面上创建。</p>
+<h2 id="docker-symbols"><a name="docker-symbols"></a>符号和克隆</h2>
+<p>符号和克隆是对原始对象的引用：更改原始对象时，所有引用都会随之更改。这样可以在处理多次出现的徽标、图标或装饰元素时节省工作量。</p>
+<h3 id="_20"><a name="_20"></a>克隆</h3>
+<ol>
+<li>选择一个对象。</li>
+<li>选择 <strong>编辑 &gt; 克隆</strong>。</li>
+</ol>
+<p>您可以移动、缩放和旋转克隆。它的形状、颜色和效果均取自原始对象。</p>
+<h3 id="dlg-tiled-clones"><a name="dlg-tiled-clones"></a>平铺克隆</h3>
+<p><strong>编辑 &gt; 平铺克隆…</strong> 用所选对象创建由行和列组成的图案。预览会立即显示结果。</p>
+<table>
+<thead>
+<tr>
+<th>设置</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>行：</strong> / <strong>列：</strong></td>
+<td>网格的大小；原始对象构成左上角的图块</td>
+</tr>
+<tr>
+<td><strong>对称：</strong></td>
+<td><strong>平移</strong>、<strong>镜像列</strong>、<strong>镜像列和行</strong>、<strong>交替旋转 180°</strong> 或 <strong>旋转 90°（四向花饰）</strong></td>
+</tr>
+<tr>
+<td><strong>水平间距：</strong> / <strong>垂直间距：</strong></td>
+<td>图块之间的间距，以对象大小的 % 表示（负值：重叠）</td>
+</tr>
+<tr>
+<td><strong>每行偏移：</strong></td>
+<td>将每一行偏移宽度的 %，例如 50 % 可形成砖墙图案</td>
+</tr>
+<tr>
+<td><strong>旋转：</strong> / <strong>缩放：</strong></td>
+<td>以度为单位的旋转和以 % 为单位的大小变化，逐列（左侧字段）或逐行（右侧字段）递增</td>
+</tr>
+<tr>
+<td><strong>链接克隆（跟随原始对象）</strong></td>
+<td>图块是克隆：更改原始对象时，整个图案都会更改。不选此选项时，将创建独立的副本</td>
+</tr>
+<tr>
+<td><strong>色相（仅副本）：</strong></td>
+<td>对于副本，按给定角度逐列或逐行旋转填充和轮廓的色相</td>
+</tr>
+</tbody>
+</table>
+<p>图块放在原始对象旁边的组合“平铺克隆”中。</p>
+<h3 id="_21"><a name="_21"></a>符号</h3>
+<ol>
+<li>选择一个或多个对象。</li>
+<li>选择 <strong>编辑 &gt; 符号 &gt; 新建符号…</strong> 并输入名称。</li>
+</ol>
+<p>这些对象成为符号定义；符号的一个实例取代它们的位置。</p>
+<p><strong>符号管理器</strong> 泊坞窗（<strong>编辑 &gt; 符号 &gt; 符号管理器</strong>，<code>Ctrl+F3</code>）列出文档中的所有符号及其实例数量：</p>
+<ul>
+<li><strong>插入</strong>（或双击）：在当前页面中心放置一个实例。</li>
+<li><strong>重命名…</strong>：为符号指定新名称。</li>
+<li><strong>删除</strong>：删除符号。只有在没有实例使用时才能删除。</li>
+</ul>
+<h3 id="_22"><a name="_22"></a>恢复为普通对象</h3>
+<p><strong>编辑 &gt; 符号 &gt; 转换回对象</strong> 将所选克隆或符号实例变为不再跟随原始对象的独立对象。</p>
+<h2 id="dlg-qrcode"><a name="dlg-qrcode"></a>二维码</h2>
+<p><strong>编辑 &gt; 插入二维码 …</strong> 将二维码创建为矢量对象。它仍可编辑：选中二维码时，属性栏中的 <strong>编辑二维码 …</strong> 会打开同一个对话框。</p>
+<ol>
+<li>在 <strong>内容：</strong> 下选择类型：<strong>文本</strong>、<strong>网站</strong>、<strong>电子邮件</strong>、<strong>电话</strong>、<strong>短信</strong>、<strong>Wi-Fi</strong> 或 <strong>名片</strong>。</li>
+<li>填写字段，例如网址，或者对于 Wi-Fi 填写 <strong>网络名称：</strong>、<strong>密码：</strong> 和 <strong>加密方式：</strong>。</li>
+<li>在 <strong>外观</strong> 下设置外观，然后单击 <strong>确定</strong>。</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>设置</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>纠错级别：</strong></td>
+<td><strong>L – 7 %</strong>、<strong>M – 15 %</strong>、<strong>Q – 25 %</strong> 或 <strong>H – 30 %</strong>。纠错级别越高，即使有污损或中心有徽标也能识别，但需要更多模块</td>
+</tr>
+<tr>
+<td><strong>模块：</strong></td>
+<td><strong>方块</strong> 或 <strong>圆点</strong></td>
+</tr>
+<tr>
+<td><strong>静区：</strong></td>
+<td>代码周围的空白边距，以模块为单位；标准要求为 4</td>
+</tr>
+<tr>
+<td><strong>颜色：</strong></td>
+<td>模块的颜色</td>
+</tr>
+<tr>
+<td><strong>背景：</strong></td>
+<td>背景的复选框和颜色</td>
+</tr>
+<tr>
+<td><strong>大小：</strong></td>
+<td>边长，单位为 mm（仅在插入时）</td>
+</tr>
+</tbody>
+</table>
+<p>对话框在预览下方显示版本、模块数量和数据量。如果模块对于打印来说太小，它会发出警告。</p>
+<blockquote>
+<p><strong>提示：</strong> 打印前务必用手机测试二维码。</p>
+</blockquote>
+<p><a href="https://www.youtube.com/watch?v=VYYiiuXrGNw">视频：带照片马赛克和二维码的公司传单 – 旋转矩形、SuperClip、合并模式</a></p>
+<h2 id="barcode"><a name="barcode"></a>条形码</h2>
+<p><strong>编辑 &gt; 插入条形码</strong> 在页面中心放置一个条形码。它仍是可编辑的对象：在属性栏中选择类型（<strong>EAN-13</strong>、<strong>EAN-8</strong>、<strong>UPC-A</strong>、<strong>Code 128</strong> 或 <strong>ITF（交叉二五码）</strong>），输入内容，并打开或关闭条下方的可读文本。</p>
+<ul>
+<li>对于 EAN 和 UPC，输入不含校验位的数字即可；TANGENTA 会自动添加校验位。错误的校验位会被报告，此时代码显示为空框。</li>
+<li>Code 128 接受字母、数字和标点符号（不含变音字母）；偶数长度的纯数字内容会以特别紧凑的方式编码。</li>
+<li>条使用对象的填充色。缩放会改变模块宽度和高度；用于打印时，EAN 模块宽度不应小于 0.26 mm（默认大小 0.33 mm）。</li>
+</ul>
+<h2 id="_23"><a name="_23"></a>照片马赛克和点彩化</h2>
+<p><strong>效果 &gt; 照片马赛克…</strong> 用一个文件夹中的图像重建所选图像，<strong>效果 &gt; 点彩化…</strong> 将其重建为由圆、方块或第二个所选形状组成的矢量网格。<strong>效果 &gt; 调整</strong> 和 <strong>效果 &gt; 校正</strong> 下的效果作用于图像。<a href="08-bitmaps.html">位图</a>一章介绍了这两者。</p>
+</body></html>

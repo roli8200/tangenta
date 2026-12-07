@@ -1,0 +1,224 @@
+[
+ {
+  "datei": "Verein/Plakat-Generalversammlung.vte",
+  "titel_de": "Plakat Generalversammlung",
+  "titel_en": "General meeting poster",
+  "kategorie": "Verein",
+  "format": "A3 hoch (297×420 mm)",
+  "seiten": 1,
+  "schriften": [
+   "League Gothic",
+   "Source Serif 4"
+  ],
+  "bilder": [
+   {
+    "datei": "gv-saal.png",
+    "herkunft": "OpenAI gpt-image-2 (über ~/Claude/gen_image.py; gpt-image-1 ist abgelöst), Prompt: Interior of a warmly lit traditional Swiss village community hall in the evening, wooden ceiling beams, rows of empty wooden chairs neatly set up facing a small stage with a lectern and a few potted plants, large windows showing blue dusk and snowy hills outside, cosy and inviting, no people.",
+    "dpi": 206
+   }
+  ],
+  "quelle": "Vorbild: Vereinsplakat/Einladung Generalversammlung, eigene Gestaltung"
+ },
+ {
+  "datei": "Verein/Mitgliederausweis-Bergsport.vte",
+  "titel_de": "Mitgliederausweis Bergsportverein",
+  "titel_en": "Membership card",
+  "kategorie": "Verein",
+  "format": "85,6×54 mm (Kreditkarte), Vorder- und Rückseite",
+  "seiten": 2,
+  "schriften": [
+   "Space Grotesk",
+   "Space Mono"
+  ],
+  "bilder": [
+   {
+    "datei": "ausweis-grat.png",
+    "herkunft": "OpenAI gpt-image-2 (über ~/Claude/gen_image.py; gpt-image-1 ist abgelöst), Prompt: A dramatic alpine ridge at golden hour, a rocky mountain crest with a narrow trail, small distant hiker silhouettes far away, layered blue mountain ranges behind, crisp clear air, wide cinematic composition with calm sky on the right half.",
+    "dpi": 300
+   }
+  ],
+  "quelle": "Vorbild: Mitgliedskarte/Clubausweis, eigene Gestaltung"
+ },
+ {
+  "datei": "Verein/Vereinsnewsletter-Turnverein.vte",
+  "titel_de": "Vereinsnewsletter Turnverein",
+  "titel_en": "Club newsletter",
+  "kategorie": "Verein",
+  "format": "A4 hoch",
+  "seiten": 2,
+  "schriften": [
+   "Newsreader",
+   "Overpass"
+  ],
+  "bilder": [
+   {
+    "datei": "nl-turnfest.png",
+    "herkunft": "OpenAI gpt-image-2 (über ~/Claude/gen_image.py; gpt-image-1 ist abgelöst), Prompt: Outdoor gymnastics festival on a green sports field in a Swiss village in summer, a group of young gymnasts in matching dark blue outfits performing a synchronised floor routine seen from a distance, small spectators in the background, white tents, hills and blue sky, joyful, no readable faces.",
+    "dpi": 260
+   },
+   {
+    "datei": "nl-kinder.png",
+    "herkunft": "OpenAI gpt-image-2 (über ~/Claude/gen_image.py; gpt-image-1 ist abgelöst), Prompt: Bright school gymnasium, children around 8 years old balancing on a low beam and jumping over a vaulting box during a club training session, seen from the side at medium distance, colourful mats, wall bars, motion and fun, faces not in focus.",
+    "dpi": 260
+   },
+   {
+    "datei": "nl-wanderung.png",
+    "herkunft": "OpenAI gpt-image-2 (über ~/Claude/gen_image.py; gpt-image-1 ist abgelöst), Prompt: A small group of adult hikers of different ages walking on a meadow trail in the Swiss pre-alps in autumn, seen from behind, golden larches and a wooden fence, soft afternoon light, mountains in the distance.",
+    "dpi": 260
+   }
+  ],
+  "quelle": "Vorbild: Vereinszeitung/Newsletter, eigene Gestaltung"
+ },
+ {
+  "datei": "Verein/Briefpapier-Musikgesellschaft.vte",
+  "titel_de": "Briefpapier Musikgesellschaft",
+  "titel_en": "Club letterhead",
+  "kategorie": "Verein",
+  "format": "A4 hoch",
+  "seiten": 1,
+  "schriften": [
+   "Alegreya",
+   "Cabin",
+   "Petit Formal Script"
+  ],
+  "bilder": [],
+  "quelle": "Vorbild: Vereinsbriefpapier mit Musterbrief, eigene Gestaltung"
+ },
+ {
+  "datei": "Schule/Stundenplan-Primarschule.vte",
+  "titel_de": "Stundenplan Primarschule",
+  "titel_en": "School timetable",
+  "kategorie": "Schule",
+  "format": "A4 quer",
+  "seiten": 1,
+  "schriften": [
+   "Fredoka",
+   "Varela Round"
+  ],
+  "bilder": [
+   {
+    "datei": "schulsachen.png",
+    "herkunft": "OpenAI gpt-image-2 (über ~/Claude/gen_image.py; gpt-image-1 ist abgelöst), Prompt: Flat vector-style illustration on a plain white background: cheerful school supplies arranged loosely along the bottom edge - coloured pencils, a ruler, an open notebook, a globe, an apple, a paint palette and a small potted plant, pastel colours, clean modern style, lots of empty white space above, no text.",
+    "dpi": 300
+   }
+  ],
+  "quelle": "Vorbild: Stundenplan-Vorlagen (Canva/Adobe Express), eigene Gestaltung"
+ },
+ {
+  "datei": "Schule/Arbeitsblatt-Igel.vte",
+  "titel_de": "Arbeitsblatt Primarschule (Igel)",
+  "titel_en": "Primary school worksheet (hedgehog)",
+  "kategorie": "Schule",
+  "format": "A4 hoch",
+  "seiten": 1,
+  "schriften": [
+   "Atkinson Hyperlegible",
+   "Playwrite DE Grund"
+  ],
+  "bilder": [
+   {
+    "datei": "igel.png",
+    "herkunft": "OpenAI gpt-image-2 (über ~/Claude/gen_image.py; gpt-image-1 ist abgelöst), Prompt: Children's book illustration in soft watercolour and fine ink lines: a friendly hedgehog walking through autumn leaves with a few apples and mushrooms around it, plain white background around the scene, gentle warm colours, no text.",
+    "dpi": 300
+   }
+  ],
+  "quelle": "Vorbild: NMG-/Sachunterricht-Arbeitsblatt mit Lückentext, eigene Gestaltung und Texte"
+ },
+ {
+  "datei": "Gutscheine-Urkunden/Zertifikat-Weiterbildung.vte",
+  "titel_de": "Kurszertifikat Weiterbildung",
+  "titel_en": "Course certificate",
+  "kategorie": "Gutscheine-Urkunden",
+  "format": "A4 quer",
+  "seiten": 1,
+  "schriften": [
+   "Cinzel",
+   "Cormorant",
+   "Petit Formal Script"
+  ],
+  "bilder": [],
+  "quelle": "Vorbild: Abschlusszertifikat Weiterbildung, eigene Gestaltung"
+ },
+ {
+  "datei": "Buero/Rechnung-Offerte-Informatik.vte",
+  "titel_de": "Rechnung und Offerte (mit QR-Zahlteil)",
+  "titel_en": "Invoice and quotation (Swiss QR bill)",
+  "kategorie": "Buero",
+  "format": "A4 hoch",
+  "seiten": 2,
+  "schriften": [
+   "IBM Plex Sans",
+   "Liberation Sans",
+   "Petit Formal Script"
+  ],
+  "bilder": [],
+  "quelle": "Vorbild: Schweizer Rechnungsvorlage mit QR-Zahlteil (SIX-Gestaltung), eigene Gestaltung"
+ },
+ {
+  "datei": "Buero/Namensschilder-Tagung.vte",
+  "titel_de": "Namensschilder und Tischaufsteller",
+  "titel_en": "Name badges and table tent",
+  "kategorie": "Buero",
+  "format": "A4 hoch (10 Schilder 90×54 mm; Tischaufsteller zum Falten)",
+  "seiten": 2,
+  "schriften": [
+   "Rubik"
+  ],
+  "bilder": [],
+  "quelle": "Vorbild: Namensschilder/Tischkarten für Konferenzen, eigene Gestaltung"
+ },
+ {
+  "datei": "Plakate/Infografik-Trinkwasser.vte",
+  "titel_de": "Infografik Trinkwasser",
+  "titel_en": "Infographic drinking water",
+  "kategorie": "Plakate",
+  "format": "A3 hoch (297×420 mm)",
+  "seiten": 1,
+  "schriften": [
+   "Hind",
+   "Unbounded"
+  ],
+  "bilder": [
+   {
+    "datei": "wasser.png",
+    "herkunft": "OpenAI gpt-image-2 (über ~/Claude/gen_image.py; gpt-image-1 ist abgelöst), Prompt: Clean editorial illustration in a modern flat style with soft gradients: a cross-section landscape showing how drinking water travels from snowy mountains and a forest spring through underground pipes to a reservoir and into a small village with houses, calm blues and greens, plenty of sky space at the top, no text, no labels.",
+    "dpi": 215
+   }
+  ],
+  "quelle": "Vorbild: Infografik-Poster mit Kennzahlen und Diagrammen, eigene Gestaltung"
+ },
+ {
+  "datei": "Buero/Medienmitteilung-Bibliothek.vte",
+  "titel_de": "Medienmitteilung",
+  "titel_en": "Press release",
+  "kategorie": "Buero",
+  "format": "A4 hoch",
+  "seiten": 1,
+  "schriften": [
+   "Literata",
+   "Mulish"
+  ],
+  "bilder": [
+   {
+    "datei": "presse-bibliothek.png",
+    "herkunft": "OpenAI gpt-image-2 (über ~/Claude/gen_image.py; gpt-image-1 ist abgelöst), Prompt: Modern bright public library in a small town, light wooden shelves, a cosy reading corner with armchairs and green plants, large windows with daylight, a self-service checkout terminal in the foreground, no people, architectural interior photography.",
+    "dpi": 229
+   }
+  ],
+  "quelle": "Vorbild: Medienmitteilung nach BAFU-Tipps (eine Seite, Kontaktblock), eigene Gestaltung"
+ },
+ {
+  "datei": "Visitenkarten/Visitenkarte-Designstudio.vte",
+  "titel_de": "Visitenkarte modern (Designstudio)",
+  "titel_en": "Modern business card",
+  "kategorie": "Visitenkarten",
+  "format": "85×55 mm, Vorder- und Rückseite",
+  "seiten": 2,
+  "schriften": [
+   "Red Hat Display",
+   "Red Hat Mono"
+  ],
+  "bilder": [],
+  "quelle": "Vorbild: moderne Visitenkarte mit Verlauf und vCard-QR, eigene Gestaltung"
+ }
+]

@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Pages, calques et repères</title><style>
+body { font-size: 10pt; color: #1d1d1d; }
+h1 { font-size: 18pt; color: #1f2d3a; margin-top: 4px; margin-bottom: 10px; }
+h2 { font-size: 13pt; color: #1f2d3a; margin-top: 18px; margin-bottom: 6px; }
+h3 { font-size: 11pt; color: #1f2d3a; margin-top: 12px; margin-bottom: 4px; }
+p, li { line-height: 135%; }
+code { font-family: Consolas, 'DejaVu Sans Mono', monospace; background-color: #f2f3f5; }
+pre { font-family: Consolas, 'DejaVu Sans Mono', monospace; background-color: #f2f3f5; padding: 6px; }
+table { border-collapse: collapse; margin-top: 4px; margin-bottom: 8px; }
+th { background-color: #e4ecf6; text-align: left; padding: 3px 8px; }
+td { padding: 3px 8px; }
+blockquote { background-color: #fff6e5; margin: 6px 0px; padding: 4px 10px; }
+a { color: #1f5fae; }
+</style></head>
+<body>
+<h1 id="pages-calques-et-rep-res"><a name="pages-calques-et-rep-res"></a>Pages, calques et repères</h1>
+<p>Un document peut comporter de nombreuses pages, ainsi qu'une page maître pour tout ce qui doit apparaître sur chaque page. Ce chapitre explique comment ajouter, organiser et redimensionner des pages, comment travailler avec les calques et le Gestionnaire d'objets, et comment les repères, les grilles et les règles vous aident à placer les objets avec précision.</p>
+<h2 id="pages"><a name="pages"></a>Pages</h2>
+<h3 id="changer-de-page"><a name="changer-de-page"></a>Changer de page</h3>
+<ul>
+<li>Cliquez sur l'onglet d'une page en bas de la fenêtre du document.</li>
+<li>Appuyez sur <code>Page Up</code> / <code>Page Down</code> ou choisissez <strong>Mise en page &gt; Page précédente</strong> / <strong>Mise en page &gt; Page suivante</strong>.</li>
+<li>Double-cliquez sur une miniature dans le menu fixe <a href="#docker-pages">Pages</a>.</li>
+</ul>
+<h3 id="ins-rer-supprimer-et-organiser-des-pages"><a name="ins-rer-supprimer-et-organiser-des-pages"></a>Insérer, supprimer et organiser des pages</h3>
+<p>Vous trouvez les commandes de page dans le menu <strong>Mise en page</strong>, dans le menu contextuel d'un onglet de page (clic droit) et dans le menu fixe <strong>Pages</strong> :</p>
+<table>
+<thead>
+<tr>
+<th>Commande</th>
+<th>Effet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Insérer une page</strong></td>
+<td>ouvre la boîte de dialogue <strong>Insérer des pages</strong> : <strong>Nombre de pages :</strong>, <strong>Insérer :</strong> <strong>Avant</strong> ou <strong>Après</strong>, par rapport à <strong>Page :</strong></td>
+</tr>
+<tr>
+<td><strong>Insérer une page avant</strong> / <strong>Insérer une page après</strong></td>
+<td>une page vide directement à côté de la page active (menu contextuel)</td>
+</tr>
+<tr>
+<td><strong>Dupliquer la page …</strong></td>
+<td>copie la page ; vous choisissez <strong>Avant la page sélectionnée</strong> ou <strong>Après la page sélectionnée</strong> et <strong>Copier uniquement les calques</strong> (page vide avec les mêmes calques) ou <strong>Copier les calques et leur contenu</strong></td>
+</tr>
+<tr>
+<td><strong>Renommer la page …</strong></td>
+<td>un <strong>Nom de la page :</strong> personnalisé ; si le champ reste à « Page n », la page conserve son nom automatique</td>
+</tr>
+<tr>
+<td><strong>Déplacer la page …</strong></td>
+<td>déplace la page vers une <strong>Nouvelle position :</strong></td>
+</tr>
+<tr>
+<td><strong>Supprimer la page</strong></td>
+<td>supprime la page active, contenu compris</td>
+</tr>
+<tr>
+<td><strong>Changer l'orientation de la page</strong></td>
+<td>bascule entre portrait et paysage</td>
+</tr>
+</tbody>
+</table>
+<p>Le moyen le plus rapide de réordonner les pages consiste à faire glisser un onglet de page vers une nouvelle position.</p>
+<blockquote>
+<p><strong>Astuce :</strong> Si vous avez supprimé une page par erreur, <strong>Édition &gt; Annuler</strong> la rétablit.</p>
+</blockquote>
+<h3 id="taille-de-page"><a name="taille-de-page"></a>Taille de page</h3>
+<p>Lorsque rien n'est sélectionné, la barre de propriétés de l'outil Sélecteur affiche les paramètres de la page :</p>
+<table>
+<thead>
+<tr>
+<th>Champ</th>
+<th>Effet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Format de papier</strong></td>
+<td>un format standard comme A4, ou <strong>Personnalisé</strong></td>
+</tr>
+<tr>
+<td><strong>Largeur de la page</strong>, <strong>Hauteur de la page</strong></td>
+<td>dimensions personnalisées</td>
+</tr>
+<tr>
+<td><strong>Portrait</strong>, <strong>Paysage</strong></td>
+<td>orientation</td>
+</tr>
+<tr>
+<td><strong>Toutes les pages</strong> / <strong>Page active</strong></td>
+<td>si la taille s'applique à toutes les pages ou seulement à la page active</td>
+</tr>
+<tr>
+<td><strong>Unités :</strong></td>
+<td>unité de mesure des règles et de tous les champs numériques</td>
+</tr>
+<tr>
+<td><strong>Distance de décalage (touches fléchées)</strong></td>
+<td>distance parcourue par un objet à chaque pression sur une touche fléchée</td>
+</tr>
+<tr>
+<td><strong>Distance de duplication horizontale</strong> / <strong>Vertical</strong></td>
+<td>décalage lors de la duplication</td>
+</tr>
+</tbody>
+</table>
+<p>Pour d'autres options, allez dans <strong>Outils &gt; Options … &gt; Document &gt; Taille de page</strong> (<code>Ctrl+J</code>), notamment <strong>Appliquer la taille à la page active uniquement</strong>, <strong>Afficher le bord de la page</strong> et <strong>Fond perdu :</strong>.</p>
+<p>Dans l'affichage multipage, vous pouvez aussi redimensionner une page avec la souris (voir ci-dessous).</p>
+<p><a href="https://www.youtube.com/watch?v=snarzYb2rqY">Vidéo : gérer plusieurs pages : menu fixe Pages et affichage multipage</a></p>
+<h2 id="docker-pages"><a name="docker-pages"></a>Menu fixe Pages</h2>
+<p>Le menu fixe <strong>Pages</strong> (<strong>Fenêtre &gt; Menus fixes &gt; Pages</strong>) affiche toutes les pages sous forme de miniatures.</p>
+<ul>
+<li><strong>Rechercher</strong> : filtre les pages par nom.</li>
+<li><strong>Ajouter une page</strong> : insère une page vide après la page active.</li>
+<li><strong>Supprimer la page</strong> : supprime la page active.</li>
+<li><strong>Affichage multipage</strong> : active ou désactive l'affichage multipage.</li>
+<li><strong>Paramètres de l'affichage multipage</strong> (icône d'engrenage) : <strong>Disposition :</strong> <strong>Grille</strong>, <strong>Horizontal</strong> ou <strong>Vertical</strong>, ainsi que <strong>Colonnes :</strong> et <strong>Espacement :</strong>.</li>
+<li><strong>Options</strong> : toutes les commandes de page sous forme de menu.</li>
+<li>En bas, choisissez <strong>Affichage en liste</strong> ou <strong>Affichage en grille</strong>, et réglez la <strong>Taille des miniatures</strong> avec le curseur.</li>
+</ul>
+<p>Faites glisser une miniature vers une autre position pour déplacer la page ; une ligne bleue indique le point d'insertion. Double-cliquez sur une miniature pour afficher la page.</p>
+<p><img alt="Menu fixe Pages en affichage en grille avec six miniatures" src="../img/en/docker-pages.png" width="274" /></p>
+<h2 id="affichage-multipage"><a name="affichage-multipage"></a>Affichage multipage</h2>
+<p><strong>Affichage &gt; Affichage multipage</strong> affiche toutes les pages côte à côte ; toutes restent modifiables. <strong>Affichage &gt; Zoom sur toutes les pages</strong> zoome de façon à rendre toutes les pages visibles.</p>
+<ul>
+<li>Cliquez à l'intérieur d'une page pour en faire la page active.</li>
+<li>Faites glisser des objets d'une page à une autre.</li>
+<li>Cliquez sur le nom d'une page pour sélectionner la page ; faites un clic droit dessus pour afficher les commandes de page.</li>
+<li>Lorsqu'une page est sélectionnée, faites glisser ses poignées pour l'agrandir ou la réduire. Maintenez <code>Shift</code> enfoncée pour la garder centrée.</li>
+</ul>
+<p>Vous définissez la disposition dans le menu fixe <strong>Pages</strong>, sous l'icône d'engrenage.</p>
+<h2 id="book-view"><a name="book-view"></a>Vue livre</h2>
+<p><strong>Affichage &gt; Vue livre</strong> affiche le document comme une brochure posée devant vous sur la table. Au début, vous ne voyez que la couverture ; la tranche à droite montre les pages encore à venir. Ensuite, deux pages sont toujours ouvertes côte à côte : 2 et 3, 4 et 5 … La dernière page (quatrième de couverture) est seule à gauche.</p>
+<ul>
+<li><strong>Tourner les pages :</strong> cliquez sur le coin corné en bas à droite ; il se soulève lorsque la souris passe dessus. La feuille tourne autour du dos, puis la double page suivante s'ouvre devant vous. Le coin corné en bas à gauche permet de revenir en arrière. <code>Page Down</code> et <code>Page Up</code> tournent aussi les pages.</li>
+<li><strong>Mettre en page :</strong> les deux pages de la double page sont modifiables ; un clic sur l'autre page agit immédiatement sur celle-ci. Les objets peuvent passer par-dessus la reliure (le milieu), par exemple une image sur les deux pages : elle apparaît sur les deux pages, dans le PDF comme à l'impression.</li>
+<li><strong>Reliure :</strong> l'ombre au milieu et les bords des pages ne sont affichés qu'à l'écran.</li>
+<li><strong>Autres affichages :</strong> un objet appartient à la page sur laquelle vous l'avez créé. Si vous désactivez la vue livre, le document reste un livre : ce qui passe par-dessus la reliure est aussi affiché sur la page voisine, et le PDF et l'impression le restituent sur les deux pages, chaque page avec sa partie, coupée à la reliure. Vous modifiez l'objet sur sa propre page. Vous pouvez désactiver ce comportement sous <strong>Outils &gt; Options … &gt; Document &gt; Mise en page</strong> (vue livre désactivée) avec <strong>Livre : imprimer les objets qui passent la reliure sur les deux pages</strong>.</li>
+<li><strong>Texte par-dessus la reliure :</strong> un titre peut s'étendre sur les deux pages ; laissez un petit espace au milieu pour qu'aucune lettre ne disparaisse dans le pli.</li>
+<li><strong>Langues :</strong> les onglets de langue changent la langue de tout le livre ; <strong>Côte à côte</strong> place en dessous la double page de la deuxième langue (voir <a href="#languages">Documents multilingues</a>).</li>
+</ul>
+<p>Pour créer un nouveau livre, utilisez <strong>Nouveau document …</strong> sur la page d'accueil ou <strong>Fichier &gt; Nouveau</strong> avec l'affichage <strong>Vue livre (livre, brochure)</strong>. Si <strong>Fichier &gt; Nouveau</strong> crée immédiatement un document sans rien demander, activez « Afficher la boîte de dialogue « Nouveau document » » sous <strong>Outils &gt; Options … &gt; Espace de travail &gt; Général</strong>. Pour les brochures agrafées, choisissez un nombre de pages divisible par 4. La vue livre est enregistrée avec le document.</p>
+<h2 id="page-ma-tre"><a name="page-ma-tre"></a>Page maître</h2>
+<p>La page maître contient tout ce qui doit apparaître sur <strong>chaque</strong> page, comme un logo, un en-tête, un arrière-plan ou une bordure de page.</p>
+<ul>
+<li><strong>Disposition &gt; Déplacer vers la page maître</strong> déplace les objets sélectionnés vers la page maître. Ils apparaissent alors sur toutes les pages.</li>
+<li><strong>Disposition &gt; Déplacer vers la page actuelle</strong> les ramène sur la page active.</li>
+</ul>
+<p>Lorsqu'un objet de la page maître est sélectionné, la barre d'état affiche le suffixe « (page maître) ». Dans le <a href="#docker-objects">Gestionnaire d'objets</a>, la page maître se trouve tout en haut.</p>
+<h2 id="languages"><a name="languages"></a>Documents multilingues</h2>
+<p>Un document peut exister en plusieurs langues, par exemple une brochure en allemand, en anglais et en français. Chaque page existe alors dans chaque langue comme une page à part entière : les textes, les images et la mise en page peuvent être modifiés librement pour chaque langue, la structure des pages reste commune.</p>
+<h3 id="ajouter-une-langue"><a name="ajouter-une-langue"></a>Ajouter une langue</h3>
+<ol>
+<li>Choisissez <strong>Mise en page &gt; Langues &gt; Nouvelle langue …</strong>.</li>
+<li>La première fois, choisissez la langue du document (par exemple « Deutsch (Schweiz) »), puis la nouvelle langue.</li>
+<li>Avec <strong>Traduire tout de suite toutes les pages avec l’IA</strong>, TANGENTA traduit toutes les pages à l'aide de l'accès IA défini sous <strong>Outils &gt; Options &gt; Global &gt; IA</strong> (voir <a href="09-ki.html">IA</a>). Sans cette option, chaque page est créée sous forme de copie ; vous traduisez plus tard page par page ou à la main.</li>
+</ol>
+<h3 id="changer-de-langue"><a name="changer-de-langue"></a>Changer de langue</h3>
+<ul>
+<li><strong>Barre des langues au-dessus de la règle :</strong> un onglet par langue. Le point sur l'onglet indique l'état de la page active : vert traduite, gris pas encore traduite (copie de l'original), orange obsolète. « + » ajoute une autre langue.</li>
+<li><strong>Choix rapide à côté des onglets de page, en bas :</strong> le code de la langue active, par exemple « EN » ; un clic affiche toutes les langues et les commandes.</li>
+<li>La page reste la même lorsque vous changez de langue. Dans une langue traduite, les onglets de page portent le même point de couleur.</li>
+</ul>
+<h3 id="traduire"><a name="traduire"></a>Traduire</h3>
+<ul>
+<li><strong>Traduire la page</strong> (à droite de la barre des langues) traduit la page active à partir de l'original. La mise en forme à l'intérieur d'un paragraphe (gras, italique, couleur) est conservée, de même que les numéros de page ; les cellules de tableau contenant du texte sont également traduites.</li>
+<li><strong>Traduire toutes les pages</strong> (menu « ⋯ » ou <strong>Mise en page &gt; Langues</strong>) traite toutes les pages non traduites ou obsolètes. Vous pouvez continuer à travailler pendant ce temps ; <strong>Annuler</strong> interrompt l'opération.</li>
+<li>Si vous modifiez ensuite la page d'origine, la traduction est marquée comme <strong>obsolète</strong>. Dans l'affichage traduit, chaque endroit modifié est <strong>encadré</strong> : orange « texte modifié » ou « modifié » (position, taille, format, image), vert en tirets « nouveau dans l’original », rouge en tirets « supprimé dans l’original ». Pointez un cadre avec la souris pour voir la comparaison mot à mot : mots supprimés en rouge et barrés, nouveaux mots en vert.</li>
+<li><strong>Traduire les modifications</strong> reprend uniquement ces endroits de l'original et ne traduit que les textes modifiés et nouveaux. Tout le reste de la page, y compris vos propres corrections, est conservé. Une seule annulation revient sur les deux.</li>
+<li><strong>Retraduire toute la page</strong> (menu « ⋯ ») remplace la page par une nouvelle traduction de l'original. Pour les documents provenant de versions antérieures, qui ne mémorisaient pas encore l'état au moment de la traduction, le bouton s'appelle <strong>Retraduire</strong> et fait cela.</li>
+<li><strong>Recopier la page depuis l’original</strong> rétablit la page à l'état de l'original sans la traduire.</li>
+</ul>
+<p>Chacune de ces étapes peut être annulée avec <code>Ctrl+Z</code>.</p>
+<h3 id="languages-compare"><a name="languages-compare"></a>Langues côte à côte</h3>
+<p><strong>Côte à côte</strong> dans la barre des langues affiche à côté la même page dans une deuxième langue ; la flèche permet de choisir la langue. Avec <strong>Pages en vis-à-vis</strong>, la double page de la deuxième langue se trouve en dessous, rangée par rangée. Un clic sur la deuxième langue bascule vers celle-ci.</p>
+<h3 id="ce-qui-s-applique-par-langue"><a name="ce-qui-s-applique-par-langue"></a>Ce qui s'applique par langue</h3>
+<ul>
+<li><strong>Pages :</strong> les pages nouvelles, supprimées, déplacées et dupliquées s'appliquent à toutes les langues. La taille de page est la même dans toutes les langues.</li>
+<li><strong>Les cadres de texte chaînés</strong> suivent la même chaîne dans chaque langue de manière indépendante ; un débordement n'apparaît que dans la langue concernée.</li>
+<li><strong>Césure</strong> suit la langue de la page (allemand, anglais, français, italien, espagnol, portugais).</li>
+<li><strong>Vérification orthographique</strong> change avec la langue affichée (les dictionnaires pour l'allemand, l'anglais, le français, l'italien, l'espagnol et le portugais sont inclus).</li>
+<li><strong>Page maître :</strong> elle est commune à toutes les langues.</li>
+<li><strong>Partager en PDF</strong> pose la question pour les documents multilingues : <strong>Toutes les langues (un PDF chacune)</strong> écrit par exemple <code>brochure-de-CH.pdf</code> et <code>brochure-en-US.pdf</code>. L'impression et l'exportation utilisent la langue affichée.</li>
+<li><strong>Supprimer la langue</strong> (menu « ⋯ ») supprime une langue avec toutes ses pages ; la langue d'origine est toujours conservée.</li>
+</ul>
+<h2 id="layers"><a name="layers"></a>Calques</h2>
+<p>Chaque page contient des objets répartis en calques. Dans un nouveau document, chaque page possède le calque « Calque 1 » et la page maître le calque « Calque maître 1 ». Les fichiers provenant d'autres programmes, comme les fichiers CDR, apportent leurs propres calques.</p>
+<p>Vous gérez les calques dans le <a href="#docker-objects">Gestionnaire d'objets</a> :</p>
+<ul>
+<li><strong>Calque actif</strong> : cliquez sur le nom d'un calque pour en faire le calque actif (en gras). Les nouveaux objets vont dans ce calque.</li>
+<li><strong>Nouveau calque</strong> crée un calque au-dessus du calque actif ; <strong>Nouveau calque maître (sur toutes les pages)</strong> crée un calque de page maître dont le contenu apparaît sur chaque page.</li>
+<li><strong>Renommer</strong> : double-cliquez sur le nom. Cela fonctionne aussi pour les objets.</li>
+<li>Les trois icônes à droite font basculer le calque entre <strong>visible/masqué</strong>, <strong>imprimé/non imprimé</strong> et <strong>verrouillé/modifiable</strong>. Les objets des calques masqués ou verrouillés ne peuvent pas être sélectionnés ; les calques non imprimables sont omis à l'impression et à l'exportation.</li>
+<li><strong>Monter le calque</strong> / <strong>Descendre le calque</strong> modifient l'ordre des calques.</li>
+<li><strong>Déplacer la sélection vers le calque actif</strong> place les objets sélectionnés dans le calque actif (ou dans celui sur lequel vous avez cliqué).</li>
+<li><strong>Supprimer le calque</strong> supprime le calque avec son contenu. Le dernier calque d'une page est conservé.</li>
+</ul>
+<p>Les mêmes commandes sont disponibles dans le menu contextuel (clic droit) du Gestionnaire d'objets.</p>
+<p>À l'intérieur d'un calque, vous organisez les objets avec <strong>Disposition &gt; Ordre</strong> :</p>
+<table>
+<thead>
+<tr>
+<th>Commande</th>
+<th>Raccourci</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Premier plan de la page</strong></td>
+<td><code>Ctrl+Home</code></td>
+</tr>
+<tr>
+<td><strong>Arrière-plan de la page</strong></td>
+<td><code>Ctrl+End</code></td>
+</tr>
+<tr>
+<td><strong>Premier plan du calque</strong></td>
+<td><code>Shift+Page Up</code></td>
+</tr>
+<tr>
+<td><strong>Arrière-plan du calque</strong></td>
+<td><code>Shift+Page Down</code></td>
+</tr>
+<tr>
+<td><strong>Avancer d'un plan</strong></td>
+<td><code>Ctrl+Page Up</code></td>
+</tr>
+<tr>
+<td><strong>Reculer d'un plan</strong></td>
+<td><code>Ctrl+Page Down</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="docker-objects"><a name="docker-objects"></a>Gestionnaire d'objets</h2>
+<p>Le <strong>Gestionnaire d'objets</strong> (<strong>Fenêtre &gt; Menus fixes &gt; Gestionnaire d'objets</strong>) affiche la structure du document sous forme d'arborescence : la <strong>Page maître</strong> en haut, puis les pages, les calques de chaque page et les objets de chaque calque. L'objet situé au premier plan est toujours en haut.</p>
+<ul>
+<li>La page active est affichée en gras et dépliée.</li>
+<li>Les groupes peuvent être dépliés (« Groupe de 3 objets »).</li>
+<li>Les objets portant un nom personnalisé apparaissent sous ce nom. Vous attribuez le nom dans le menu fixe <a href="05-fuellung-kontur.html#docker-properties">Propriétés de l'objet</a>.</li>
+<li>Les calques masqués apparaissent grisés, le calque actif en gras.</li>
+<li>La barre au-dessus de l'arborescence contient les commandes des <a href="#layers">calques</a>.</li>
+</ul>
+<p>Cliquez sur une entrée pour sélectionner l'objet ; utilisez <code>Ctrl</code>+clic ou <code>Shift</code>+clic pour en sélectionner plusieurs. Si l'objet se trouve sur une autre page, TANGENTA passe à cette page. Inversement, le Gestionnaire d'objets met toujours en évidence ce que vous sélectionnez dans la zone de dessin, ce qui est utile pour retrouver un objet caché.</p>
+<p><img alt="Gestionnaire d'objets avec page maître, deux pages et un groupe déplié" src="../img/en/docker-objects.png" width="274" /></p>
+<h2 id="page-numbers"><a name="page-numbers"></a>Numéros de page</h2>
+<p><strong>Mise en page &gt; Insérer le numéro de page</strong> ajoute des numéros de page automatiques :</p>
+<ul>
+<li><strong>Sur toutes les pages</strong> place le numéro de page en bas au centre, sur le calque maître « Numéros de page ». Chaque page affiche son propre numéro.</li>
+<li><strong>Sur le calque actif</strong> le place uniquement sur la page active.</li>
+<li><strong>Numéro de page comme champ de texte</strong> et <strong>Nombre de pages comme champ de texte</strong> insèrent un champ au curseur pendant que vous modifiez un texte, par exemple « Page # sur # ».</li>
+</ul>
+<p>Pendant la modification, un champ apparaît sous la forme « # » ; sinon, il affiche le numéro de page. Les champs peuvent être mis en forme comme le reste du texte, et ils sont corrects à l'impression, à l'exportation et dans l'affichage multipage.</p>
+<h2 id="text-variables"><a name="text-variables"></a>Variables de texte</h2>
+<p><strong>Texte &gt; Insérer</strong> (ou <strong>clic droit &gt; Insérer</strong> pendant la saisie) insère une variable dont TANGENTA remplit la valeur pour chaque page : au
+curseur pendant la saisie, sinon à la fin du texte sélectionné ; si rien n'est sélectionné, le numéro de page, « Page x sur y »,
+la date, le nom du fichier et le titre courant créent un nouveau texte en bas au centre de la page. <strong>Numéro de page sur toutes les pages</strong> et
+<strong>Table des matières …</strong> se trouvent également ici :</p>
+<table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>Valeur</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>« Page x sur y »</strong></td>
+<td>insère « Page # sur # » avec les deux champs de numéro de page</td>
+</tr>
+<tr>
+<td><strong>Titre courant (paragraphe d’un style)</strong></td>
+<td>le texte du premier ou du dernier paragraphe de la page ayant le style de paragraphe choisi, par exemple le titre du chapitre. Si la page n'en contient pas, le dernier qui précède est utilisé.</td>
+</tr>
+<tr>
+<td><strong>Date (aujourd’hui)</strong></td>
+<td>la date du jour à l'affichage, à l'impression et à l'exportation</td>
+</tr>
+<tr>
+<td><strong>Nom du fichier</strong></td>
+<td>le nom du fichier sans son extension</td>
+</tr>
+<tr>
+<td><strong>Note de bas de page …</strong></td>
+<td>une note de bas de page : un numéro en exposant dans le texte (numéroté sur tout le document) et, en bas du cadre de texte de paragraphe, un court filet et le texte de la note dans une taille plus petite ; le texte au-dessus remonte en conséquence. Pour la modifier, supprimez la note et insérez-la de nouveau.</td>
+</tr>
+<tr>
+<td><strong>Renvoi …</strong></td>
+<td>une référence à un paragraphe ayant un style de paragraphe (par exemple un titre) : « voir page 12 », uniquement le numéro de page, le texte de la cible ou « ‹Texte›, page 12 ». La page et le texte restent à jour même si la cible est déplacée ou renommée ; si la cible manque, « ?? » apparaît.</td>
+</tr>
+</tbody>
+</table>
+<p>Pendant la modification, une variable apparaît sous forme de balise, par exemple « ‹Titre courant : Titre 1› », sinon sous forme de sa valeur. Un titre courant
+a généralement sa place sur la page maître (en-tête de page) : chaque page affiche alors le chapitre dans lequel elle se trouve, et il suit immédiatement lorsque
+vous modifiez un titre. Contrairement aux champs de date des modèles ([DD], [MMM] …), qui sont remplis une seule fois à l'ouverture du modèle,
+les variables de texte restent dynamiques. Elles sont conservées lorsqu'une page est traduite.</p>
+<h2 id="toc"><a name="toc"></a>Table des matières</h2>
+<p><strong>Mise en page &gt; Table des matières …</strong> crée une table des matières à partir de tous les paragraphes ayant certains styles de paragraphe
+(Fenêtre &gt; Menus fixes &gt; Styles), par exemple « Titre 1 » et « Titre 2 » :</p>
+<ol>
+<li>Dans la boîte de dialogue, cochez les styles de paragraphe et choisissez pour chacun un niveau (colonne <strong>Niveau</strong>) (le niveau 2 et les suivants sont en retrait, le niveau 1
+   est en gras). Les styles dont le nom contient « Titre », « Chapitre » ou « Intitulé » sont proposés.</li>
+<li><strong>Titre :</strong> titre de la table (vide = aucun).</li>
+<li><strong>Points de conduite :</strong> points, ligne, tirets ou rien entre l'entrée et le numéro de page ; <strong>Numéros de page alignés à droite</strong> place le numéro
+   de page au bord droit.</li>
+</ol>
+<p>La table est créée sous forme de texte de paragraphe sur la page active et peut être déplacée, redimensionnée, chaînée et mise en forme comme n'importe quel
+texte. <strong>Les numéros de page restent à jour d'eux-mêmes</strong>, même lorsque des pages sont ajoutées. Si vous modifiez le texte d'un
+titre, <strong>Mise en page &gt; Mettre à jour les tables des matières</strong> récupère les nouvelles entrées. Lorsqu'une table est sélectionnée, <strong>Mise en page &gt; Table des
+matières …</strong> ouvre ses paramètres pour les modifier.</p>
+<h2 id="guides"><a name="guides"></a>Repères</h2>
+<p>Les repères sont des lignes qui vous servent à aligner les objets. Ils ne sont ni imprimés ni exportés.</p>
+<h3 id="cr-er-et-modifier-des-rep-res"><a name="cr-er-et-modifier-des-rep-res"></a>Créer et modifier des repères</h3>
+<ol>
+<li>Affichez les règles (<strong>Affichage &gt; Règles</strong>).</li>
+<li>Faites glisser un repère horizontal depuis la règle supérieure ou un repère vertical depuis la règle de gauche sur la page.</li>
+</ol>
+<ul>
+<li><strong>Déplacer</strong> : cliquez sur le repère et faites-le glisser.</li>
+<li><strong>Supprimer</strong> : faites-le glisser dans la règle, ou sélectionnez-le et appuyez sur <code>Del</code>.</li>
+<li><strong>Rotation</strong> : cliquez deux fois sur le repère. Des poignées de rotation apparaissent aux extrémités ; vous pouvez déplacer librement le centre de rotation ⊙, même en dehors de la ligne.</li>
+</ul>
+<p>Lorsqu'un repère est sélectionné, la barre de propriétés affiche :</p>
+<table>
+<thead>
+<tr>
+<th>Champ</th>
+<th>Effet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Point d'ancrage x</strong> / <strong>Point d'ancrage y</strong></td>
+<td>position du repère</td>
+</tr>
+<tr>
+<td><strong>Angle du repère (sens antihoraire)</strong></td>
+<td>repères inclinés</td>
+</tr>
+<tr>
+<td><strong>Rendre horizontal</strong> / <strong>Rendre vertical</strong></td>
+<td>règle l'angle sur 0° ou 90°</td>
+</tr>
+<tr>
+<td><strong>Repère sur toutes les pages</strong> / <strong>Repère sur cette page uniquement</strong></td>
+<td>si le repère s'applique à toutes les pages (par défaut) ou seulement à la page active</td>
+</tr>
+</tbody>
+</table>
+<h3 id="afficher-et-aligner"><a name="afficher-et-aligner"></a>Afficher et aligner</h3>
+<ul>
+<li><strong>Affichage &gt; Repères</strong> affiche et masque les repères.</li>
+<li><strong>Affichage &gt; Aligner sur &gt; Repères</strong> fait s'aligner les objets sur les repères lorsque vous les déplacez.</li>
+<li><strong>Affichage &gt; Aligner sur &gt; Repères dynamiques</strong> (<code>Alt+Shift+D</code>) affiche des repères temporaires dérivés des points d'autres objets pendant que vous dessinez et déplacez.</li>
+<li><strong>Affichage &gt; Aligner sur &gt; Repères d'alignement</strong> (<code>Alt+Shift+A</code>) affiche des lignes dès que les bords ou les centres de deux objets sont alignés.</li>
+</ul>
+<h3 id="saisir-des-rep-res-avec-pr-cision"><a name="saisir-des-rep-res-avec-pr-cision"></a>Saisir des repères avec précision</h3>
+<p>Sous <strong>Outils &gt; Options … &gt; Document &gt; Repères</strong>, vous créez des repères avec des valeurs numériques :</p>
+<ul>
+<li><strong>Horizontal</strong> et <strong>Vertical</strong> : saisissez une position et cliquez sur <strong>Ajouter</strong> ; <strong>Déplacer</strong> ou <strong>Supprimer</strong> les entrées sélectionnées, ou <strong>Tout supprimer</strong>. <strong>Sur cette page uniquement</strong> limite un nouveau repère à la page active.</li>
+<li><strong>Repères</strong> : repères inclinés avec un point et un <strong>Angle :</strong>.</li>
+<li><strong>Prédéfinitions</strong> : ensembles tout prêts comme <strong>Marges d'un centimètre</strong>, <strong>Zone de fond perdu</strong>, <strong>Bords de page</strong>, <strong>Zone imprimable</strong>, <strong>Bulletin à trois colonnes</strong> ou <strong>Grille de base</strong>. Sous <strong>Prédéfinitions personnalisées</strong>, vous définissez vous-même les <strong>Marges :</strong>, les <strong>Colonnes :</strong>, la <strong>Gouttière :</strong> et la grille. <strong>Appliquer la prédéfinition</strong> crée les repères.</li>
+</ul>
+<p>Sur la page principale <strong>Repères</strong>, vous réglez <strong>Afficher les repères</strong>, <strong>Aligner sur les repères</strong> et les couleurs.</p>
+<p><a href="https://www.youtube.com/watch?v=mnA88k2pVYM">Vidéo : créer une couverture de livre avec une forme de goutte : Remplissage intelligent et repères</a></p>
+<h2 id="grille"><a name="grille"></a>Grille</h2>
+<p>La grille du document est un quadrillage régulier sur la page.</p>
+<ul>
+<li><strong>Affichage &gt; Grille</strong> l'affiche et la masque.</li>
+<li><strong>Affichage &gt; Aligner sur &gt; Grille</strong> (<code>Ctrl+Y</code>) fait s'aligner les objets sur la grille.</li>
+</ul>
+<p>Paramètres sous <strong>Outils &gt; Options … &gt; Document &gt; Grille</strong> :</p>
+<table>
+<thead>
+<tr>
+<th>Paramètre</th>
+<th>Effet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Définir :</strong></td>
+<td><strong>Lignes de grille par millimètre</strong> ou <strong>Espacement en millimètres</strong></td>
+</tr>
+<tr>
+<td><strong>Horizontal :</strong> / <strong>Vertical :</strong></td>
+<td>densité ou espacement dans les deux directions</td>
+</tr>
+<tr>
+<td><strong>Aligner sur la grille</strong>, <strong>Afficher la grille</strong></td>
+<td>comme dans le menu <strong>Affichage</strong></td>
+</tr>
+<tr>
+<td><strong>En lignes</strong> / <strong>En points</strong></td>
+<td>mode d'affichage de la grille</td>
+</tr>
+</tbody>
+</table>
+<p>Sur la même page, vous réglez la <a href="06-text.html#baseline-grid">Grille de ligne de base</a> pour le texte de paragraphe et la <strong>Grille de pixels</strong>. La grille de pixels n'apparaît qu'à partir d'un grossissement de 800% ; <strong>Aligner sur les pixels</strong> fait s'aligner les objets sur des pixels entiers.</p>
+<h2 id="r-gles"><a name="r-gles"></a>Règles</h2>
+<p><strong>Affichage &gt; Règles</strong> affiche et masque les règles en haut et à gauche. Elles indiquent les mesures dans l'unité du document et la position de la souris.</p>
+<ul>
+<li><strong>Déplacer l'origine</strong> : faites glisser depuis le coin situé entre les deux règles jusque dans la zone de dessin. L'origine est alors placée à cet endroit.</li>
+<li><strong>Options des règles</strong> : double-cliquez sur le coin entre les règles.</li>
+<li><strong>Changer d'unité</strong> : lorsque rien n'est sélectionné, choisissez l'unité dans la barre de propriétés sous <strong>Unités :</strong>. Vous pouvez aussi saisir une autre unité dans les champs numériques, comme <code>10 pt</code> ou <code>3 cm</code> ; TANGENTA la convertit.</li>
+</ul>
+<p>Sous <strong>Outils &gt; Options … &gt; Document &gt; Règles</strong> :</p>
+<table>
+<thead>
+<tr>
+<th>Paramètre</th>
+<th>Effet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Décalage :</strong></td>
+<td>déplacement à chaque pression sur une touche fléchée</td>
+</tr>
+<tr>
+<td><strong>Super décalage (Maj) : ×</strong> / <strong>Micro décalage (Ctrl) : ÷</strong></td>
+<td>facteur pour les touches fléchées avec <code>Shift</code> ou <code>Ctrl</code></td>
+</tr>
+<tr>
+<td><strong>Unités</strong> – <strong>Horizontal :</strong> / <strong>Vertical :</strong></td>
+<td>unités de mesure des règles</td>
+</tr>
+<tr>
+<td><strong>Origine</strong> – <strong>Horizontal :</strong> / <strong>Vertical :</strong></td>
+<td>position de l'origine</td>
+</tr>
+<tr>
+<td><strong>Graduations par unité :</strong></td>
+<td>graduations sur les règles</td>
+</tr>
+<tr>
+<td><strong>Afficher les règles</strong></td>
+<td>comme <strong>Affichage &gt; Règles</strong></td>
+</tr>
+<tr>
+<td><strong>Échelle du dessin</strong> – <strong>1 mm sur la page équivaut à (mm) :</strong></td>
+<td>pour les dessins à l'échelle : avec 100, les règles et la barre d'état affichent les dimensions réelles pour 1:100</td>
+</tr>
+</tbody>
+</table>
+<p>Lorsque vous modifiez un texte de paragraphe, vous placez les tabulations dans la règle supérieure ; voir <a href="06-text.html">Texte</a>.</p>
+</body></html>

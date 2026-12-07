@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>File, importazione, esportazione e stampa</title><style>
+body { font-size: 10pt; color: #1d1d1d; }
+h1 { font-size: 18pt; color: #1f2d3a; margin-top: 4px; margin-bottom: 10px; }
+h2 { font-size: 13pt; color: #1f2d3a; margin-top: 18px; margin-bottom: 6px; }
+h3 { font-size: 11pt; color: #1f2d3a; margin-top: 12px; margin-bottom: 4px; }
+p, li { line-height: 135%; }
+code { font-family: Consolas, 'DejaVu Sans Mono', monospace; background-color: #f2f3f5; }
+pre { font-family: Consolas, 'DejaVu Sans Mono', monospace; background-color: #f2f3f5; padding: 6px; }
+table { border-collapse: collapse; margin-top: 4px; margin-bottom: 8px; }
+th { background-color: #e4ecf6; text-align: left; padding: 3px 8px; }
+td { padding: 3px 8px; }
+blockquote { background-color: #fff6e5; margin: 6px 0px; padding: 4px 10px; }
+a { color: #1f5fae; }
+</style></head>
+<body>
+<h1 id="file-importazione-esportazione-e-stampa"><a name="file-importazione-esportazione-e-stampa"></a>File, importazione, esportazione e stampa</h1>
+<p>Questo capitolo descrive quali formati di file TANGENTA legge e scrive e come salvare, esportare, produrre PDF, stampare e imporre i documenti per la stampa.</p>
+<h2 id="formats"><a name="formats"></a>Formati di file</h2>
+<table>
+<thead>
+<tr>
+<th>Formato</th>
+<th>Apri / Importa</th>
+<th>Esporta</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>VEK (documento TANGENTA)</td>
+<td>sì</td>
+<td>Salva</td>
+</tr>
+<tr>
+<td>CDR, CMX</td>
+<td>sì</td>
+<td>CDR (versione 16/X6 e 13/X3)</td>
+</tr>
+<tr>
+<td>PDF</td>
+<td>sì</td>
+<td>sì</td>
+</tr>
+<tr>
+<td>AI (Adobe Illustrator)</td>
+<td>sì</td>
+<td>sì</td>
+</tr>
+<tr>
+<td>SVG</td>
+<td>sì</td>
+<td>sì</td>
+</tr>
+<tr>
+<td>EPS, PS</td>
+<td>sì (tramite Ghostscript)</td>
+<td>EPS</td>
+</tr>
+<tr>
+<td>DXF</td>
+<td>sì</td>
+<td>sì</td>
+</tr>
+<tr>
+<td>PNG, JPEG, TIFF, WebP, BMP, GIF</td>
+<td>sì</td>
+<td>sì</td>
+</tr>
+<tr>
+<td>PSD, PCX</td>
+<td>sì</td>
+<td>sì</td>
+</tr>
+<tr>
+<td>ICO</td>
+<td>sì</td>
+<td>sì</td>
+</tr>
+<tr>
+<td>Dati raw delle fotocamere (NEF, CR2, CR3, ARW, DNG, RAF, ORF …)</td>
+<td>sì</td>
+<td></td>
+</tr>
+<tr>
+<td>HTML</td>
+<td></td>
+<td>sì</td>
+</tr>
+<tr>
+<td>TTF (glifi di font)</td>
+<td></td>
+<td>sì</td>
+</tr>
+</tbody>
+</table>
+<h3 id="aprire-e-importare"><a name="aprire-e-importare"></a>Aprire e importare</h3>
+<ul>
+<li><strong>File &gt; Apri …</strong> (<code>Ctrl+O</code>) apre un file come documento separato. I file vettoriali (CDR, CMX, PDF, AI, SVG, EPS, PS, DXF) ricevono un nuovo documento nel loro formato di pagina; ogni pagina del file diventa una pagina del documento. Le immagini si aprono in un nuovo documento A4.</li>
+<li><strong>File &gt; Importa …</strong> (<code>Ctrl+I</code>) colloca uno o più file nel documento corrente. Un file vettoriale arriva come gruppo sulla pagina corrente.</li>
+</ul>
+<p>Se un file TANGENTA contiene lo stesso numero di oggetto più di una volta (ad esempio da uno script che genera file), TANGENTA rende univoci i numeri all'apertura. Riferimenti come testo su tracciato, cloni e connettori puntano allora all'oggetto sulla stessa pagina. Un messaggio indica quanti numeri e riferimenti sono stati corretti; controllare il documento e salvarlo. Il testo su tracciato segue solo un tracciato sulla stessa pagina o sulla pagina master.</p>
+<p>I file vettoriali vengono letti come curve e testo modificabili. Se mancano font usati nel file, TANGENTA chiede se sostituirli o convertirli in curve (vedere <a href="06-text.html#dlg-font-match">Sostituzione dei font all'apertura</a>).</p>
+<table>
+<thead>
+<tr>
+<th>Formato</th>
+<th>Note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PDF, AI</td>
+<td>TANGENTA legge direttamente i file PDF e i file AI compatibili con PDF; i file AI più vecchi tramite Ghostscript.</td>
+</tr>
+<tr>
+<td>EPS, PS</td>
+<td>vengono convertiti in PDF tramite Ghostscript e poi letti</td>
+</tr>
+<tr>
+<td>SVG</td>
+<td>anche i file di Inkscape</td>
+</tr>
+<tr>
+<td>DXF</td>
+<td>disegni di programmi CAD</td>
+</tr>
+<tr>
+<td>Immagini</td>
+<td>vedere <a href="08-bitmaps.html">Bitmap</a></td>
+</tr>
+</tbody>
+</table>
+<h3 id="cdr"><a name="cdr"></a>File CorelDRAW (CDR, CMX)</h3>
+<p>TANGENTA apre direttamente i file CDR e CMX, senza alcun programma aggiuntivo. Importa curve, riempimenti (compresi riempimenti sfumati e riempimenti a maglia), contorni, trasparenza, contenuti PowerClip (come SuperClip in TANGENTA), testo, livelli e tutte le pagine.</p>
+<p>Durante l'esportazione, scegliere come tipo di file tra <strong>CDR – disegno vettoriale (versione 16, X6)</strong> e <strong>CDR – disegno vettoriale (versione 13, X3)</strong>. Vengono scritti curve, riempimenti, contorni, livelli e pagine.</p>
+<h2 id="salvare"><a name="salvare"></a>Salvare</h2>
+<ul>
+<li><strong>File &gt; Salva</strong> (<code>Ctrl+S</code>) salva nel formato TANGENTA <code>.vek</code>.</li>
+<li><strong>File &gt; Salva con nome …</strong> (<code>Ctrl+Shift+S</code>) salva con un nuovo nome.</li>
+</ul>
+<p>I file TANGENTA (<code>.vek</code>) sono archivi ZIP; le immagini inserite vi vengono memorizzate senza modifiche. Sotto <strong>Strumenti &gt; Opzioni &gt; Area di lavoro &gt; Salvataggio</strong> attivare <strong>Crea copia di backup al salvataggio</strong>.</p>
+<p>Su Windows si può fare in modo che i file <code>.vek</code> si aprano in TANGENTA con un doppio clic sotto <strong>Strumenti &gt; Opzioni &gt; Globale &gt; Filtri &gt; Associa</strong>.</p>
+<h2 id="templates"><a name="templates"></a>Modelli</h2>
+<p>Un modello (estensione <strong>.vte</strong>) è un documento da cui si creano sempre nuovi documenti: carta intestata, un calendario, un volantino con impaginazione fissa. Si comporta come un modello di Word:</p>
+<ul>
+<li><strong>File &gt; Salva come modello …</strong> memorizza una copia del documento come modello nella <strong>propria cartella dei modelli</strong> (predefinita "TANGENTA-Vorlagen" sotto Documenti), con un'immagine di anteprima della prima pagina. Una sottocartella diventa una categoria nella finestra di dialogo dei modelli. Il documento aperto mantiene il suo nome.</li>
+<li><strong>File &gt; Nuovo da modello …</strong> (anche nella pagina iniziale) apre la <strong>finestra di dialogo dei modelli</strong>: a sinistra le categorie (Volantini, Inviti, Biglietti da visita …, più "Tutti i modelli" e "I miei modelli"), a destra i modelli come tessere con immagini di anteprima, in alto una casella di ricerca. Un doppio clic oppure <strong>Nuovo documento</strong> apre un <strong>nuovo documento senza titolo</strong> con il contenuto del modello; il modello stesso resta invariato. <strong>Sfoglia …</strong> sceglie un modello o un disegno da un'altra cartella. Anche un doppio clic su un file .vte in Esplora risorse produce un nuovo documento.</li>
+</ul>
+<h3 id="template-folders"><a name="template-folders"></a>Cartelle dei modelli</h3>
+<p>TANGENTA legge i modelli da due cartelle, entrambe impostate sotto <strong>Strumenti &gt; Opzioni … &gt; Globale &gt; Modelli</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>Cartella</th>
+<th>Predefinita</th>
+<th>Contenuto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Globale</strong> (per tutti gli utenti)</td>
+<td><code>C:\ProgramData\Tangenta\Vorlagen</code></td>
+<td>i modelli forniti (installati dal Setup) e i modelli aziendali dell'IT; solo gli amministratori possono scrivere</td>
+</tr>
+<tr>
+<td><strong>Personale</strong> (locale, per utente)</td>
+<td><code>Documents\TANGENTA-Vorlagen</code></td>
+<td>i propri modelli</td>
+</tr>
+</tbody>
+</table>
+<p>L'IT può impostare le cartelle anche tramite il registro di sistema o i criteri di gruppo, ad esempio un'unità di rete con i modelli aziendali:</p>
+<table>
+<thead>
+<tr>
+<th>Chiave</th>
+<th>Valore</th>
+<th>Significato</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>HKLM\Software\TANGENTA</code></td>
+<td><code>GlobalTemplateFolder</code></td>
+<td>cartella globale per tutti gli utenti (il Setup scrive il valore predefinito)</td>
+</tr>
+<tr>
+<td><code>HKLM\Software\TANGENTA</code></td>
+<td><code>GlobalTemplateFolderHasPriority</code></td>
+<td><code>1</code>: questa cartella vale sempre, il campo nelle opzioni è bloccato; <code>0</code> (predefinito): la scelta dell'utente ha la precedenza</td>
+</tr>
+<tr>
+<td><code>HKCU\Software\TANGENTA</code></td>
+<td><code>GlobalTemplateFolder</code></td>
+<td>cartella globale scelta dall'utente (TANGENTA la scrive quando viene modificata nelle opzioni)</td>
+</tr>
+<tr>
+<td><code>HKCU\Software\TANGENTA</code></td>
+<td><code>LocalTemplateFolder</code></td>
+<td>la cartella dei modelli personale dell'utente</td>
+</tr>
+</tbody>
+</table>
+<p>Ordine per la cartella globale: impostazione dell'IT con priorità, altrimenti la scelta dell'utente (opzioni o HKCU), altrimenti l'impostazione dell'IT senza priorità, altrimenti <code>C:\ProgramData\Tangenta\Vorlagen</code>. Un aggiornamento di TANGENTA sostituisce solo i modelli forniti; quelli aggiunti vengono mantenuti.</p>
+<h4 id="template-folders-linux-mac"><a name="template-folders-linux-mac"></a>Linux e macOS</h4>
+<table>
+<thead>
+<tr>
+<th>Sistema</th>
+<th>Cartella globale (predefinita)</th>
+<th>Impostazione dell'IT</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Linux (.deb, .rpm)</td>
+<td><code>/usr/share/tangenta/vorlagen</code> (pacchetto <strong>tangenta-templates</strong>)</td>
+<td>file <code>/etc/tangenta/tangenta.ini</code></td>
+</tr>
+<tr>
+<td>Linux (Flatpak)</td>
+<td><code>/app/share/tangenta/vorlagen</code> (incluso nel pacchetto)</td>
+<td>lo stesso file <code>/etc/tangenta/tangenta.ini</code> del computer</td>
+</tr>
+<tr>
+<td>macOS</td>
+<td><code>/Library/Application Support/Tangenta/Vorlagen</code> (parte "Templates" del pacchetto di installazione)</td>
+<td>profilo o file <code>ch.tangenta.Tangenta.plist</code></td>
+</tr>
+</tbody>
+</table>
+<p>Su Linux i pacchetti creano solo la cartella vuota <code>/etc/tangenta</code>; <strong>senza</strong> <code>tangenta.ini</code> ogni utente può scegliere la cartella globale nelle opzioni. Se l'IT vuole impostarla, crea (come root) questo file:</p>
+<pre><code class="language-ini"># /etc/tangenta/tangenta.ini
+[Templates]
+GlobalTemplateFolder=/srv/company/tangenta-templates
+# 1 (default): this folder always applies, the field in the options is locked
+# 0: only a suggestion, the user's choice comes first
+GlobalTemplateFolderHasPriority=1
+</code></pre>
+<ul>
+<li>Se <code>GlobalTemplateFolderHasPriority</code> manca, vale <code>1</code>: chi crea il file stabilisce la cartella. <code>0</code> o <code>false</code> la trasforma in un semplice suggerimento.</li>
+<li>Se <code>GlobalTemplateFolder</code> è vuoto o il file manca, vale la scelta dell'utente o il valore predefinito della tabella.</li>
+<li>Il Flatpak legge il file del computer in sola lettura (all'interno della sandbox in <code>/run/host/etc/tangenta/tangenta.ini</code>). La cartella deve essere visibile al Flatpak, cioè trovarsi nella cartella home, sotto <code>/media</code> o <code>/run/media</code>; altrimenti concedere l'accesso con <code>flatpak override --filesystem=&lt;folder&gt;:ro ch.tangenta.Tangenta</code>.</li>
+<li>TANGENTA legge il file quando si aprono le opzioni o la finestra di dialogo dei modelli; non serve riavviare.</li>
+</ul>
+<p>Su macOS valgono le stesse chiavi <code>GlobalTemplateFolder</code> (testo) e <code>GlobalTemplateFolderHasPriority</code> (numero o yes/no, predefinito 1) al livello superiore delle impostazioni per <code>ch.tangenta.Tangenta</code>. TANGENTA legge prima un profilo di configurazione distribuito (<code>/Library/Managed Preferences/ch.tangenta.Tangenta.plist</code>, MDM), altrimenti <code>/Library/Preferences/ch.tangenta.Tangenta.plist</code>, creato ad esempio con:</p>
+<pre><code class="language-sh">sudo defaults write /Library/Preferences/ch.tangenta.Tangenta GlobalTemplateFolder &quot;/Volumes/Company/TANGENTA-Templates&quot;
+sudo defaults write /Library/Preferences/ch.tangenta.Tangenta GlobalTemplateFolderHasPriority -int 1
+</code></pre>
+<p>Su Linux e macOS TANGENTA memorizza la scelta dell'utente solo nelle proprie impostazioni (nessun registro di sistema).</p>
+<h4 id="lavorare-con-i-modelli"><a name="lavorare-con-i-modelli"></a>Lavorare con i modelli</h4>
+<ul>
+<li><strong>Salva</strong> chiede un nome la prima volta (suggerimento: il nome del modello) e scrive un documento normale. Il modello stesso resta invariato.</li>
+<li><strong>Campi data:</strong> scrivere nel modello campi tra parentesi quadre e TANGENTA inserisce la data odierna all'apertura: <strong>[YYYY]</strong> anno (2027), <strong>[YY]</strong> (27), <strong>[YYYY+1]</strong> anno successivo o <strong>[YYYY-1]</strong> anno precedente (ad es. per i biglietti di Capodanno a dicembre), <strong>[MM]</strong> mese (03), <strong>[M]</strong> (3), <strong>[MMM]</strong> nome del mese (marzo), <strong>[DD]</strong> giorno (06), <strong>[D]</strong> (6), <strong>[DDDD]</strong> giorno della settimana (sabato), <strong>[HH]</strong> ora (09), <strong>[H]</strong> (9), <strong>[mm]</strong> minuto, <strong>[ss]</strong> secondo. Maiuscole e minuscole contano (<strong>[MM]</strong> mese, <strong>[mm]</strong> minuto). I nomi dei mesi e dei giorni della settimana sono nella lingua della pagina. Esempio: "Lugano, [D] [MMM] [YYYY]". Nel modello stesso i campi restano come sono.</li>
+<li>Per modificare un modello, crearne un documento, adattarlo e memorizzarlo con <strong>Salva come modello …</strong> con lo stesso nome.</li>
+</ul>
+<p>Sotto <strong>Strumenti &gt; Opzioni … &gt; Area di lavoro &gt; Generale</strong>, <strong>All'avvio di TANGENTA: Nuovo documento da modello</strong> avvia subito con la scelta di un modello.</p>
+<h2 id="dlg-export"><a name="dlg-export"></a>Esportare</h2>
+<p><strong>File &gt; Esporta …</strong> (<code>Ctrl+E</code>) scrive il documento o la selezione in un altro formato.</p>
+<ol>
+<li>Nella finestra di dialogo dei file scegliere il <strong>tipo di file</strong> e il nome. Se non si digita un'estensione, TANGENTA aggiunge quella del tipo selezionato. TANGENTA memorizza cartella e formato.</li>
+<li>A seconda del formato segue una finestra di dialogo <strong>Esporta – …</strong> con le impostazioni.</li>
+<li>Fare clic su <strong>Esporta</strong>.</li>
+</ol>
+<p><img alt="Finestra di dialogo Esporta – PNG con risoluzione, larghezza e altezza" src="../img/en/dlg-export.png" width="520" /></p>
+<p><strong>Solo oggetti selezionati</strong> esporta solo la selezione (un rettangolo attorno agli oggetti selezionati). Se è selezionato qualcosa, la casella di spunta è già attivata. Sotto viene mostrata la dimensione dell'area in mm.</p>
+<h3 id="formati-vettoriali"><a name="formati-vettoriali"></a>Formati vettoriali</h3>
+<table>
+<thead>
+<tr>
+<th>Formato</th>
+<th>Note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>SVG – Scalable Vector Graphics</strong></td>
+<td>per siti web e altri programmi vettoriali</td>
+</tr>
+<tr>
+<td><strong>AI – Adobe Illustrator</strong></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>EPS – Encapsulated PostScript</strong></td>
+<td>Il formato non può rappresentare trasparenza, ombre, sfocatura o lenti. Queste aree vengono inserite insieme a ciò che si trova sotto di esse come immagine esattamente nella loro forma; tutto ciò che è opaco resta vettoriale. La risoluzione si sceglie sotto <strong>Rasterizza le trasparenze a:</strong>.</td>
+</tr>
+<tr>
+<td><strong>DXF – AutoCAD</strong></td>
+<td>per CAD, laser e plotter; trasparenza come per EPS</td>
+</tr>
+<tr>
+<td><strong>CDR – disegno vettoriale</strong></td>
+<td>versione 16 (X6) o 13 (X3), vedere <a href="#cdr">CDR</a></td>
+</tr>
+<tr>
+<td><strong>TTF – Font TrueType (selezione come glifo)</strong></td>
+<td>Gli oggetti selezionati diventano un glifo di un font. Si indicano <strong>Nome font:</strong>, <strong>Carattere:</strong>, <strong>Altezza oggetto:</strong>, <strong>Bordo inferiore (linea di base = 0):</strong> e <strong>Spaziatura a sinistra e a destra:</strong> in unità del font (un em = 1000 unità). Un font TANGENTA esistente viene ampliato.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="formati-immagine"><a name="formati-immagine"></a>Formati immagine</h3>
+<p>PNG, JPEG, TIFF, WebP, BMP, GIF, ICO, PSD e PCX:</p>
+<table>
+<thead>
+<tr>
+<th>Impostazione</th>
+<th>Effetto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Risoluzione</strong></td>
+<td>in dpi; la dimensione in pixel risulta dall'area e dalla risoluzione</td>
+</tr>
+<tr>
+<td><strong>Larghezza</strong>, <strong>Altezza</strong></td>
+<td>in pixel; modificandole cambia la risoluzione, le proporzioni vengono mantenute</td>
+</tr>
+<tr>
+<td><strong>Modalità colore:</strong></td>
+<td><strong>Colore RGB (24 bit)</strong>, <strong>Scala di grigi (8 bit)</strong> oppure <strong>Bianco e nero (1 bit)</strong></td>
+</tr>
+<tr>
+<td><strong>Sfondo trasparente</strong></td>
+<td>solo per i formati con trasparenza (PNG, TIFF, WebP, GIF, ICO, PSD)</td>
+</tr>
+<tr>
+<td><strong>Qualità:</strong></td>
+<td>per JPEG e WebP, 1–100% (predefinito 90%)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="html"><a name="html"></a>HTML</h3>
+<p><strong>HTML – tutte le pagine</strong> come tipo di file, oppure <strong>File &gt; Pubblica sul Web: HTML …</strong>, scrive tutte le pagine del documento come pagina web.</p>
+<h2 id="dlg-pdf"><a name="dlg-pdf"></a>PDF</h2>
+<p>Un PDF si può creare in due modi:</p>
+<ul>
+<li><strong>File &gt; Condividi come PDF …</strong>: nella finestra di dialogo di salvataggio scegliere un predefinito sotto <strong>Predef. PDF:</strong>; <strong>Impostazioni …</strong> apre tutte le impostazioni.</li>
+<li><strong>File &gt; Esporta …</strong> con il tipo di file PDF apre direttamente la finestra di dialogo <strong>Impostazioni PDF</strong>. Se è selezionato qualcosa, l'intervallo di esportazione è impostato su <strong>Selezione</strong>.</li>
+</ul>
+<p>I predefiniti integrati sono <strong>Prestampa</strong>, <strong>Web</strong>, <strong>Distribuzione documenti</strong>, <strong>Modifica</strong>, <strong>PDF/X-1a</strong>, <strong>PDF/X-3</strong>, <strong>Archiviazione (CMYK)</strong> e <strong>Archiviazione (RGB)</strong>. Con <strong>+</strong> si salvano le impostazioni attuali come predefinito personalizzato e con <strong>−</strong> si elimina un predefinito personalizzato. TANGENTA memorizza l'ultimo predefinito usato.</p>
+<p><img alt="Impostazioni PDF, scheda Generale" src="../img/en/dlg-pdf.png" width="700" /></p>
+<table>
+<thead>
+<tr>
+<th>Scheda</th>
+<th>Impostazioni principali</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Generale</strong></td>
+<td><strong>Intervallo di esportazione</strong> (<strong>Documento corrente</strong>, <strong>Selezione</strong>, <strong>Pagina corrente</strong>, <strong>Pagine:</strong> ad es. <code>1-3, 5</code>), <strong>Dimensioni pagina</strong> (<strong>Come definito in TANGENTA</strong> oppure <strong>Determinata dagli oggetti selezionati</strong>), <strong>Predef. PDF:</strong>, <strong>Compatibilità:</strong> (da Acrobat 4.0 a 9.0, PDF/X-1a, PDF/X-3, PDF/A-1b, PDF/A-2b)</td>
+</tr>
+<tr>
+<td><strong>Colore</strong></td>
+<td><strong>Esporta colori come:</strong> <strong>Nativo</strong> (come nel documento, RGB), <strong>RGB</strong>, <strong>CMYK</strong> oppure <strong>Scala di grigi</strong>; <strong>Incorpora profilo colore: sRGB IEC61966-2.1</strong>; <strong>Mantieni sovrastampa del documento</strong></td>
+</tr>
+<tr>
+<td><strong>Documento</strong></td>
+<td><strong>Autore:</strong>, <strong>Parole chiave:</strong>, <strong>Oggetto:</strong>, <strong>Ottimizza per visualizzazione web veloce</strong>, <strong>Genera segnalibri</strong> (uno per pagina con il suo nome), <strong>Genera miniature</strong>, <strong>All'avvio, mostra:</strong>, <strong>Codifica</strong> ASCII 85 o Binario</td>
+</tr>
+<tr>
+<td><strong>Oggetti</strong></td>
+<td><strong>Compressione bitmap</strong> (Nessuna, ZIP, JPEG con qualità JPEG), <strong>Sottocampionamento bitmap</strong> per colore, scala di grigi e monocromatico, <strong>Comprimi testo e grafica al tratto</strong>, <strong>Esporta tutto il testo come curve</strong>, <strong>Incorpora font nel documento</strong>, <strong>Incorpora font Base 14</strong>, <strong>Sottoinsiemi di font</strong>, <strong>Rendi i riempimenti complessi come bitmap</strong> (per fotounità più vecchie)</td>
+</tr>
+<tr>
+<td><strong>Prestampa</strong></td>
+<td><strong>Limite abbondanza:</strong> in mm, <strong>Segni di stampa</strong>: <strong>Segni di taglio</strong>, <strong>Crocini di registro</strong>, <strong>Informazioni file</strong>, <strong>Scale densitometriche</strong>. Con abbondanza o segni, la pagina PDF diventa più grande; il formato finito (TrimBox) e l'abbondanza (BleedBox) vengono memorizzati nel PDF.</td>
+</tr>
+<tr>
+<td><strong>Sicurezza</strong></td>
+<td><strong>Password per aprire il documento</strong>, <strong>Password delle autorizzazioni</strong>, <strong>Stampa consentita:</strong>, <strong>Modifiche consentite:</strong>, <strong>Consenti la copia di testo, immagini e altri contenuti</strong></td>
+</tr>
+<tr>
+<td><strong>Nessun problema</strong> / <strong>Problemi</strong></td>
+<td>Verifica preliminare: elenca i possibili problemi con una spiegazione. <strong>Non controllare più</strong> la disattiva. Se segnala errori, TANGENTA chiede conferma prima di scrivere il file.</td>
+</tr>
+</tbody>
+</table>
+<p>Alcune impostazioni richiedono Ghostscript: output CMYK e in scala di grigi, PDF/X, PDF/A-2b, protezione con password, autore e parole chiave, segnalibri, miniature e visualizzazione web veloce. Se Ghostscript manca, TANGENTA scrive comunque il PDF e segnala ciò che manca. La verifica preliminare avvisa in anticipo.</p>
+<h2 id="dlg-print"><a name="dlg-print"></a>Stampa</h2>
+<ul>
+<li><strong>File &gt; Stampa …</strong> (<code>Ctrl+P</code>) apre la finestra di dialogo di stampa del sistema. Si possono stampare tutte le pagine, la pagina corrente o un intervallo di pagine.</li>
+<li><strong>File &gt; Anteprima di stampa …</strong> mostra le pagine prima della stampa.</li>
+</ul>
+<p>Sotto <strong>Strumenti &gt; Opzioni &gt; Globale &gt; Stampa</strong> si stabilisce se per impostazione predefinita viene stampata solo la pagina corrente. Sotto <strong>Compatibilità driver</strong>, <strong>La stampante può adattare le dimensioni delle pagine del documento</strong> determina come la pagina viene collocata sulla carta: senza questa opzione il foglio viene centrato sulla carta e ridotto se necessario. Il testo viene sempre stampato come curve.</p>
+<p>Etichette e layout come "Libro" delle opzioni del documento vengono distribuiti sui fogli durante la stampa.</p>
+<h2 id="dlg-print-merge"><a name="dlg-print-merge"></a>Stampa unione</h2>
+<p>La stampa unione stampa un documento più volte con dati variabili, ad esempio cartellini con il nome, inviti o buoni.</p>
+<ol>
+<li>Scrivere segnaposto nei testi, ad esempio "Gentile {Nome} {Cognome}". I nomi dei campi sono racchiusi tra parentesi graffe { }. I segnaposto tra le virgolette « » dei documenti più vecchi funzionano ancora.</li>
+<li>Creare una tabella dati come file CSV, ad esempio in un foglio di calcolo. La prima riga contiene i nomi dei campi (Nome, Cognome …), ogni riga successiva un record. TANGENTA riconosce da sé il separatore (punto e virgola, virgola, tabulazione).</li>
+<li>Scegliere <strong>File &gt; Stampa unione …</strong> e <strong>Apri tabella dati …</strong>.</li>
+<li>Con <strong>Anteprima record:</strong> o con un clic nella tabella, l'area di disegno mostra l'aspetto di un record. <strong>Mostra segnaposto</strong> mostra di nuovo i campi.</li>
+<li>Se necessario, limitare l'output sotto <strong>Record:</strong>, ad esempio "1-3, 7". Vuoto significa tutti.</li>
+<li><strong>Salva come PDF …</strong> scrive tutti i record in un unico PDF (ogni record con tutte le pagine), <strong>Stampa …</strong> li invia alla stampante.</li>
+</ol>
+<p>La finestra di dialogo mostra quali segnaposto contiene il documento e quali di essi non hanno una colonna nella tabella. I segnaposto senza colonna restano invariati.</p>
+<h2 id="collect-output"><a name="collect-output"></a>Raccogli per l'output</h2>
+<p><strong>File &gt; Raccogli per l’output …</strong> mette tutto ciò che serve a una tipografia o a un altro computer in una nuova cartella "‹Nome› – Output" nella cartella di destinazione scelta:</p>
+<ul>
+<li>una copia del documento (.tng) e un PDF di tutte le pagine,</li>
+<li>nella cartella "Caratteri", i file dei font di tutti i font usati nel documento,</li>
+<li>nella cartella "Immagini", le immagini nella loro forma originale,</li>
+<li>il rapporto "Info-output.txt" con dimensioni delle pagine, font, immagini e la loro risoluzione effettiva.</li>
+</ul>
+<p>I font senza file di font e le immagini sotto i 200 dpi vengono segnalati alla fine e nel rapporto.</p>
+<blockquote>
+<p><strong>Attenzione:</strong> Prima di passare ad altri i file dei font, verificare la licenza del font.</p>
+</blockquote>
+<h2 id="dlg-imposition"><a name="dlg-imposition"></a>Imposizione</h2>
+<p><strong>File &gt; Imposizione …</strong> dispone le pagine su fogli più grandi per la stampa, ad esempio per un opuscolo o per più biglietti da visita su un foglio. A destra si vede un'anteprima di ogni foglio con fronte e retro.</p>
+<table>
+<thead>
+<tr>
+<th>Impostazione</th>
+<th>Significato</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Disposizione:</strong></td>
+<td><strong>Prepara per la stampa (formato finito + abbondanza)</strong>, <strong>Opuscolo – punto metallico (2 pagine per facciata del foglio)</strong>, <strong>Segnatura da 8 pagine – piega a croce (4 pagine per facciata del foglio)</strong>, <strong>Più pose (pagine in sequenza)</strong>, <strong>Ripeti la posa (ad es. biglietti da visita)</strong>, <strong>Pagine singole (con abbondanza e segni)</strong></td>
+</tr>
+<tr>
+<td><strong>Carta:</strong></td>
+<td>A4, A3, SRA3, A5, SRA4, A2, Letter, Tabloid oppure <strong>Personalizzato</strong> con larghezza e altezza proprie</td>
+</tr>
+<tr>
+<td><strong>Pagine:</strong></td>
+<td>quali pagine del documento (da … <strong>a</strong> …)</td>
+</tr>
+<tr>
+<td><strong>Capovolgimento fronte/retro:</strong></td>
+<td><strong>sul lato corto</strong> oppure <strong>sul lato lungo</strong>, secondo come la stampante gira il foglio nella stampa fronte/retro (solo opuscolo e segnatura). Per un opuscolo su A4 orizzontale: lato corto.</td>
+</tr>
+<tr>
+<td><strong>Segnature:</strong></td>
+<td><strong>inserite (punto metallico)</strong> oppure <strong>in sequenza (brossura fresata)</strong> (solo segnatura da 8 pagine)</td>
+</tr>
+<tr>
+<td><strong>Colonne / righe:</strong></td>
+<td>numero di copie per foglio; <strong>auto</strong> ne fa entrare il maggior numero possibile (più pose, ripeti la posa)</td>
+</tr>
+<tr>
+<td><strong>Spaziatura:</strong></td>
+<td>tra le copie; per le segnature, la rifilatura di testa</td>
+</tr>
+<tr>
+<td><strong>Abbondanza:</strong></td>
+<td>margine stampato oltre il formato finito</td>
+</tr>
+<tr>
+<td><strong>Completa l’abbondanza mancante (rifletti il bordo pagina)</strong></td>
+<td>Dove nulla sporge oltre il bordo della pagina, il bordo più esterno della pagina viene riflesso nell'abbondanza. Così dopo la rifilatura non resta alcun bordo bianco, anche se immagini e aree terminano esattamente al bordo della pagina. Ciò che sporge davvero oltre il bordo ha la precedenza.</td>
+</tr>
+<tr>
+<td><strong>Scorrimento:</strong></td>
+<td>Le pagine dei fogli interni si spostano verso il dorso, in modo che dopo la piegatura non risultino spostate verso l'esterno (solo opuscolo e segnatura).</td>
+</tr>
+<tr>
+<td><strong>Segni:</strong></td>
+<td><strong>Segni di taglio</strong>, <strong>Segni di piega</strong>, <strong>Informazioni file</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Sotto l'anteprima, TANGENTA descrive il risultato e, per opuscoli e segnature, come raccogliere, piegare e cucire i fogli dopo la stampa.</p>
+<p><strong>Stampa …</strong> stampa i fogli imposti; <strong>Salva come PDF …</strong> li scrive in un file PDF.</p>
+<h3 id="print-ready"><a name="print-ready"></a>Preparare per la stampa</h3>
+<p>Le tipografie vogliono di solito i dati come PDF nel <strong>formato finito più abbondanza</strong>: per un calendario A3 con 2 mm di abbondanza, ogni pagina PDF misura 301 x 424 mm (297 + 2 x 2 mm, 420 + 2 x 2 mm). Dopo la stampa viene rifilato al formato finito.</p>
+<ol>
+<li>Aprire <strong>File &gt; Imposizione …</strong> e sotto <strong>Disposizione</strong> scegliere <strong>Prepara per la stampa (formato finito + abbondanza)</strong>.</li>
+<li>Impostare l'<strong>Abbondanza</strong>, ad esempio <strong>2 mm</strong> (TANGENTA suggerisce 2 mm). TANGENTA disattiva segni di taglio e informazioni file, perché di solito le tipografie non li vogliono.</li>
+<li><strong>Dimensione:</strong> <strong>Dimensione originale</strong> se il documento ha già il formato finito; altrimenti, ad esempio, <strong>A A3</strong> per ingrandire pagine A4 ad A3.</li>
+<li>Lasciare attivo <strong>Completa l’abbondanza mancante (rifletti il bordo pagina)</strong> se foto o aree terminano esattamente al bordo della pagina.</li>
+<li><strong>Salva come PDF …</strong>: il nome suggerito è "… – pronto-per-la-stampa.pdf".</li>
+</ol>
+<p>Il PDF contiene per ogni pagina il formato finito (TrimBox) e l'abbondanza (BleedBox), in modo che la tipografia rifili correttamente. Il formato della carta qui non ha importanza: ogni pagina diventa un foglio PDF a sé.</p>
+</body></html>

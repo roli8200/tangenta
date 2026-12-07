@@ -7,6 +7,7 @@ class QDoubleSpinBox;
 class QLabel;
 class QListWidget;
 class QPushButton;
+class QCheckBox;
 class QSpinBox;
 
 namespace vek {
@@ -53,6 +54,11 @@ private:
     QDoubleSpinBox* m_left = nullptr;
     QDoubleSpinBox* m_right = nullptr;
     QDoubleSpinBox* m_first = nullptr;
+    QCheckBox* m_keep = nullptr;
+    QSpinBox* m_keepLines = nullptr;
+    QCheckBox* m_rightTab = nullptr;
+    QComboBox* m_gridAlign = nullptr;
+    QComboBox* m_leader = nullptr;
     QSpinBox* m_columns = nullptr;
     QDoubleSpinBox* m_gutter = nullptr;
     QComboBox* m_wrap = nullptr;
@@ -82,6 +88,8 @@ private:
     void refresh();
     QString currentName() const;
     void create();
+    void edit();
+    bool editTextStyle(const QString& original);
     void redefine();
     void rename();
     void remove();
@@ -94,6 +102,7 @@ private:
     QPushButton* m_redefine = nullptr;
     QPushButton* m_apply = nullptr;
     QPushButton* m_applyStroke = nullptr;
+    QPushButton* m_edit = nullptr;
     QPushButton* m_rename = nullptr;
     QPushButton* m_delete = nullptr;
     QLabel* m_hint = nullptr;

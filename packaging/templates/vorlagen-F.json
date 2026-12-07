@@ -1,0 +1,233 @@
+[
+ {
+  "datei": "Flyer/Osterflyer-Hof.vte",
+  "titel_de": "Osterflyer Ostermarkt und Eiersuche",
+  "titel_en": "Easter flyer (market and egg hunt)",
+  "kategorie": "Flyer",
+  "format": "A5 hoch",
+  "seiten": 1,
+  "schriften": [
+   "Lobster Two",
+   "Quicksand"
+  ],
+  "bilder": [
+   {
+    "datei": "ostern.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt «Photograph of a spring Easter egg hunt on a lush green meadow full of daisies and dandelions, a wicker basket with hand-dyed pastel Easter eggs in the grass in the foreground, a blossoming cherry tree and a traditional Swiss farmhouse softly blurred in the background, bright morning sunlight, shallow depth of field, fresh and joyful. No text, no letters, no logos, no flags, no watermarks.»"
+   }
+  ],
+  "quelle": "Vorbild: Osterflyer / Eiersuche-Einladung (Canva, Gemeinde-Flyer), eigene Gestaltung"
+ },
+ {
+  "datei": "Karten/Muttertagskarte-Pfingstrosen.vte",
+  "titel_de": "Muttertagskarte (Postkarte)",
+  "titel_en": "Mother's Day card (postcard)",
+  "kategorie": "Karten",
+  "format": "A6 quer (Postkarte)",
+  "seiten": 2,
+  "schriften": [
+   "Italianno",
+   "Josefin Sans"
+  ],
+  "bilder": [
+   {
+    "datei": "muttertag.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt «Loose elegant watercolor bouquet of blush pink peonies, coral ranunculus, white sweet peas and sage-green eucalyptus leaves, tied with a thin silk ribbon, delicate brush strokes and soft paint blooms, isolated on a pure white background, generous white margin around the bouquet. No text, no letters, no logos, no flags, no watermarks.»"
+   }
+  ],
+  "quelle": "Vorbild: Muttertagskarte mit Aquarellblumen (Canva, Edraw), eigene Gestaltung"
+ },
+ {
+  "datei": "Karten/Valentinskarte-Papierherzen.vte",
+  "titel_de": "Valentinskarte (quadratisch)",
+  "titel_en": "Valentine's card (square)",
+  "kategorie": "Karten",
+  "format": "148×148 mm",
+  "seiten": 2,
+  "schriften": [
+   "Abril Fatface",
+   "Alex Brush",
+   "Karla"
+  ],
+  "bilder": [
+   {
+    "datei": "valentin.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt «Layered 3D papercraft artwork of many hearts in shades of crimson red, raspberry and soft pink, cut paper with subtle shadows and depth, hearts arranged in a lush cluster filling the lower right of the frame, deep red paper background, elegant, studio lighting. No text, no letters, no logos, no flags, no watermarks.»"
+   }
+  ],
+  "quelle": "Vorbild: Valentinskarte (Adobe Express, Vistacreate), eigene Gestaltung"
+ },
+ {
+  "datei": "Plakate/Plakat-Sommerfest-Seepark.vte",
+  "titel_de": "Plakat Sommerfest (Retro)",
+  "titel_en": "Summer party poster (retro)",
+  "kategorie": "Plakate",
+  "format": "A3 hoch",
+  "seiten": 1,
+  "schriften": [
+   "Lilita One",
+   "Outfit"
+  ],
+  "bilder": [
+   {
+    "datei": "sommerfest.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt «Mid-century retro poster illustration of a summer festival in a small Swiss lakeside park at golden hour: string lights between trees, long wooden tables, a small band stage, people as small silhouettes, sailboats on the lake, green hills and mountains behind, a big warm sun low in the sky, flat textured screenprint style, palette of turquoise, coral, mustard yellow and cream, empty sky at the top for a headline. No text, no letters, no logos, no flags, no watermarks.»"
+   }
+  ],
+  "quelle": "Vorbild: Sommerfest-/Quartierfest-Plakat im Retro-Siebdruckstil (Canva), eigene Gestaltung"
+ },
+ {
+  "datei": "Plakate/Plakat-1-August-Feier.vte",
+  "titel_de": "Plakat 1.-August-Feier (Gemeinde)",
+  "titel_en": "Swiss National Day poster (municipality)",
+  "kategorie": "Plakate",
+  "format": "A4 hoch",
+  "seiten": 1,
+  "schriften": [
+   "Fjalla One",
+   "Source Serif 4"
+  ],
+  "bilder": [
+   {
+    "datei": "augustfeier.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt «Cinematic photograph of a large bonfire burning on an alpine ridge at blue hour on Swiss national day, a small village with warm lights and lanterns in the valley below, distant colorful fireworks over a lake, dramatic mountain silhouettes, deep blue sky with first stars, empty sky in the upper third. No text, no letters, no logos, no flags, no watermarks.»"
+   }
+  ],
+  "quelle": "Vorbild: 1.-August-Flyer Schweizer Gemeinden (Nottwil, Biezwil, Maschwanden), eigene Gestaltung"
+ },
+ {
+  "datei": "Flyer/Flyer-Herbstmarkt.vte",
+  "titel_de": "Flyer Herbstmarkt",
+  "titel_en": "Autumn market flyer",
+  "kategorie": "Flyer",
+  "format": "A4 hoch",
+  "seiten": 1,
+  "schriften": [
+   "Amatic SC",
+   "Bitter"
+  ],
+  "bilder": [
+   {
+    "datei": "herbstmarkt.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt «Photograph of a rustic autumn farmers market stall outdoors: piles of orange and green pumpkins and squash, baskets of red apples and pears, roasted chestnuts, sunflowers, wooden crates, burlap, colorful autumn leaves, warm golden afternoon light, shallow depth of field. No text, no letters, no logos, no flags, no watermarks.»"
+   }
+  ],
+  "quelle": "Vorbild: Herbstmarkt-/Kürbisfest-Flyer (Canva «Herbst Markt Fest»), eigene Gestaltung"
+ },
+ {
+  "datei": "Plakate/Plakat-Chilbi-Erntedank.vte",
+  "titel_de": "Plakat Chilbi und Erntedank",
+  "titel_en": "Village fair and harvest festival poster",
+  "kategorie": "Plakate",
+  "format": "A3 hoch",
+  "seiten": 1,
+  "schriften": [
+   "Barlow Semi Condensed",
+   "Rye"
+  ],
+  "bilder": [
+   {
+    "datei": "chilbi.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt «Nostalgic illustrated poster art of a Swiss village fair (Chilbi) at dusk: a glowing chain swing carousel in the center, a small Ferris wheel, booths with gingerbread hearts and candy floss, garlands of light bulbs, church steeple in the background, warm golden and deep teal tones, vintage lithograph texture, empty dusk sky at the top. No text, no letters, no logos, no flags, no watermarks.»"
+   }
+  ],
+  "quelle": "Vorbild: Chilbi-/Erntedankplakate Schweizer Gemeinden (Urdorf, Stans), Vintage-Jahrmarktplakat, eigene Gestaltung"
+ },
+ {
+  "datei": "Einladungen/Einladung-Halloween-Party.vte",
+  "titel_de": "Einladung Halloween-Party",
+  "titel_en": "Halloween party invitation",
+  "kategorie": "Einladungen",
+  "format": "A5 hoch",
+  "seiten": 1,
+  "schriften": [
+   "Creepster",
+   "Figtree"
+  ],
+  "bilder": [
+   {
+    "datei": "halloween.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt «Atmospheric photograph of carved glowing jack-o-lanterns with friendly spooky faces on old wooden porch steps, autumn leaves, candles, a full moon behind bare twisted trees, bats in the purple misty night sky, cinematic orange and violet light, dark empty sky at the top. No text, no letters, no logos, no flags, no watermarks.»"
+   }
+  ],
+  "quelle": "Vorbild: Halloween-Partyeinladung (Canva «gruselig schöne Halloween-Einladungen»), eigene Gestaltung"
+ },
+ {
+  "datei": "Plakate/Plakat-Weihnachtsmarkt.vte",
+  "titel_de": "Plakat Weihnachtsmarkt",
+  "titel_en": "Christmas market poster",
+  "kategorie": "Plakate",
+  "format": "A3 hoch",
+  "seiten": 1,
+  "schriften": [
+   "Cinzel",
+   "Raleway"
+  ],
+  "bilder": [
+   {
+    "datei": "weihnachtsmarkt.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt «Cinematic photograph of a Christmas market in a snowy Swiss old town square at evening, wooden chalet stalls with warm lights and fir garlands, a tall decorated Christmas tree, historic facades, gentle snowfall, bokeh lights, cosy and magical, deep blue evening sky at the top. No text, no letters, no logos, no flags, no watermarks.»"
+   }
+  ],
+  "quelle": "Vorbild: Weihnachtsmarkt-Plakat (Canva «Weihnachtsmarkt», klassisch-elegant), eigene Gestaltung"
+ },
+ {
+  "datei": "Kalender/Adventskalender-Zahlen.vte",
+  "titel_de": "Adventskalender-Zahlen zum Ausdrucken",
+  "titel_en": "Advent calendar number tags (printable)",
+  "kategorie": "Kalender",
+  "format": "A4 hoch, 2 Seiten (24 Anhänger Ø 52 mm)",
+  "seiten": 2,
+  "schriften": [
+   "DM Serif Display",
+   "Mountains of Christmas",
+   "Mulish"
+  ],
+  "bilder": [
+   {
+    "datei": "advent.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt «Watercolor clip art set of Christmas decorations scattered with space between them on a pure white background: fir branches, pine cones, red holly berries, small gold stars, a tiny red gift box, cinnamon sticks, a dried orange slice, a little gingerbread heart, fine delicate painting. No text, no letters, no logos, no flags, no watermarks.»"
+   }
+  ],
+  "quelle": "Vorbild: Adventskalenderzahlen zum Ausdrucken (kribbelbunt.de, WWF-Familienkalender, Canva), eigene Gestaltung"
+ },
+ {
+  "datei": "Einladungen/Einladung-Neujahrsapero.vte",
+  "titel_de": "Einladung Neujahrsapéro",
+  "titel_en": "New Year's reception invitation",
+  "kategorie": "Einladungen",
+  "format": "A5 quer",
+  "seiten": 1,
+  "schriften": [
+   "Cabin",
+   "Limelight",
+   "Poiret One"
+  ],
+  "bilder": [
+   {
+    "datei": "neujahr.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt «Elegant photograph of two crystal champagne flutes clinking with sparkling wine, golden sparkles and bokeh, festive confetti in gold, dark midnight blue background, the glasses on the right side, empty dark space on the left. No text, no letters, no logos, no flags, no watermarks.»"
+   }
+  ],
+  "quelle": "Vorbild: Silvester-/Neujahrsapéro-Einladung im Art-déco-Stil (Canva), eigene Gestaltung"
+ },
+ {
+  "datei": "Plakate/Plakat-Fasnacht.vte",
+  "titel_de": "Plakat Fasnacht",
+  "titel_en": "Carnival poster (Fasnacht)",
+  "kategorie": "Plakate",
+  "format": "A3 hoch",
+  "seiten": 1,
+  "schriften": [
+   "Luckiest Guy",
+   "Rubik"
+  ],
+  "bilder": [
+   {
+    "datei": "fasnacht.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt «Vibrant poster illustration for Swiss carnival (Fasnacht): exuberant hand-carved wooden carnival masks with wild hair, Guggenmusik brass instruments (trumpet, sousaphone, big drum), flying confetti and paper streamers, bold saturated colors magenta, yellow, cyan, orange, on a dark navy background, dynamic composition at the bottom two thirds, empty space at top. No text, no letters, no logos, no flags, no watermarks.»"
+   }
+  ],
+  "quelle": "Vorbild: Fasnachtsprogramme Schweizer Orte (Baden, Luzern, Schaan), Karnevalsflyer (tutkit), eigene Gestaltung"
+ }
+]

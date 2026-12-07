@@ -1,5 +1,6 @@
 #include "PrintMerge.h"
 
+#include "Busy.h"
 #include "Canvas.h"
 #include "Editor.h"
 
@@ -149,7 +150,9 @@ bool paintAll(const Canvas& canvas, Device& device, QPainter& p, const Data& dat
 {
     const Document& doc = canvas.editor().document();
     bool first = true;
+    int done = 0;
     for (int row : rows) {
+        busy::step(done++, int(rows.size())); // Fortschritt je Datensatz unten rechts
         const TextObject::MergeRecord record = data.record(row);
         const TextObject::MergeScope scope(record);
         for (int page = 0; page < doc.pageCount(); ++page) {
@@ -197,8 +200,12 @@ bool writePdf(const Canvas& canvas, const Data& data, const QList<int>& rowsIn, 
             *error = QObject::tr("%1 lässt sich nicht schreiben.").arg(QDir::toNativeSeparators(path));
         return false;
     }
+    // Text als Text (Glyphen, Schrift eingebettet) wie beim PDF-Export – vorher als Kurven, 5,7 MB für 48 Seiten (Video 62)
+    auto& c = const_cast<Canvas&>(canvas);
+    c.setTextAsGlyphs(true);
     const bool ok = paintAll(canvas, writer, p, data, rows, writer.resolution() / 25.4, true);
     p.end();
+    c.setTextAsGlyphs(false);
     return ok;
 }
 
@@ -233,7 +240,7 @@ PrintMergeDialog::PrintMergeDialog(Editor& editor, Canvas& canvas, QWidget* pare
     setWindowTitle(tr("Seriendruck"));
     setProperty("helpTopic", QStringLiteral("dlg-print-merge"));
     auto* layout = new QVBoxLayout(this);
-    auto* intro = new QLabel(tr("Schreiben Sie Platzhalter wie «Name» in Ihre Texte. Jede Zeile der Datentabelle ergibt einen "
+    auto* intro = new QLabel(tr("Schreiben Sie Platzhalter wie {Name} in Ihre Texte. Jede Zeile der Datentabelle ergibt einen "
                                 "Ausdruck des ganzen Dokuments, die Spaltenköpfe sind die Feldnamen."),
                              this);
     intro->setWordWrap(true);
@@ -325,9 +332,9 @@ void PrintMergeDialog::refresh()
     QStringList missing;
     for (const QString& f : used)
         if (!m_data.fields.contains(f))
-            missing << QStringLiteral("«%1»").arg(f);
+            missing << QStringLiteral("{%1}").arg(f);
     QString text = used.isEmpty() ? tr("Im Dokument stehen noch keine Platzhalter.")
-                                  : tr("Platzhalter im Dokument: %1").arg(QStringList(used).replaceInStrings(QRegularExpression(QStringLiteral("^(.*)$")), QStringLiteral("«\\1»")).join(QStringLiteral(", ")));
+                                  : tr("Platzhalter im Dokument: %1").arg(QStringList(used).replaceInStrings(QRegularExpression(QStringLiteral("^(.*)$")), QStringLiteral("{\\1}")).join(QStringLiteral(", ")));
     if (!m_data.fields.isEmpty() && !missing.isEmpty())
         text += QLatin1Char('\n') + tr("Ohne Spalte in der Datentabelle: %1").arg(missing.join(QStringLiteral(", ")));
     if (!m_data.fields.isEmpty())
@@ -367,13 +374,18 @@ void PrintMergeDialog::exportPdf()
         m_status->setText(tr("Öffnen Sie zuerst eine Datentabelle."));
         return;
     }
-    const QString path = QFileDialog::getSaveFileName(this, tr("Seriendruck als PDF"), QString(), tr("PDF (*.pdf)"));
+    QString path = QFileDialog::getSaveFileName(this, tr("Seriendruck als PDF"), QString(), tr("PDF (*.pdf)"));
     if (path.isEmpty())
         return;
+    // Ohne Endung getippt: .pdf anhängen (Video 62: Datei «Einladungen» ohne Endung)
+    if (QFileInfo(path).suffix().compare(QLatin1String("pdf"), Qt::CaseInsensitive) != 0)
+        path += QStringLiteral(".pdf");
     QString error;
-    QApplication::setOverrideCursor(Qt::WaitCursor);
-    const bool ok = merge::writePdf(m_canvas, m_data, selectedRows(), path, &error);
-    QApplication::restoreOverrideCursor();
+    bool ok = false;
+    {
+        busy::Scope busy(tr("Seriendruck wird als PDF geschrieben …"));
+        ok = merge::writePdf(m_canvas, m_data, selectedRows(), path, &error);
+    }
     if (!ok)
         QMessageBox::warning(this, tr("Seriendruck"), error);
     else
@@ -391,9 +403,11 @@ void PrintMergeDialog::printAll()
     if (dialog.exec() != QDialog::Accepted)
         return;
     QString error;
-    QApplication::setOverrideCursor(Qt::WaitCursor);
-    const bool ok = merge::print(m_canvas, printer, m_data, selectedRows(), &error);
-    QApplication::restoreOverrideCursor();
+    bool ok = false;
+    {
+        busy::Scope busy(tr("Seriendruck wird gedruckt …"));
+        ok = merge::print(m_canvas, printer, m_data, selectedRows(), &error);
+    }
     if (!ok)
         QMessageBox::warning(this, tr("Seriendruck"), error);
 }

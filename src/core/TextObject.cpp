@@ -4,6 +4,8 @@
 
 #include "Hyphenator.h"
 
+#include <QFontDatabase>
+#include <QMutex>
 #include <QFont>
 #include <QHash>
 #include <QJsonArray>
@@ -31,6 +33,7 @@ constexpr int kTrackingProperty = QTextFormat::UserProperty + 2;
 constexpr int kCharStyleProperty = QTextFormat::UserProperty + 3;
 constexpr int kParagraphStyleProperty = QTextFormat::UserProperty + 4;
 constexpr int kFieldProperty = TextObject::kFieldFormatProperty; // Feld (Seitenzahl …) beim Bearbeiten
+constexpr int kVariableProperty = TextObject::kVariableFormatProperty; // Textvariable beim Bearbeiten (Angabe)
 constexpr double kPtToUnits = 25.4 / 72.0 * TextObject::kUnitsPerMm;
 
 int pixelSize(double sizePt)
@@ -38,14 +41,72 @@ int pixelSize(double sizePt)
     return std::max(1, int(std::lround(sizePt * 25.4 / 72.0 * TextObject::kUnitsPerMm)));
 }
 
+// «Familie Schnitt» (z. B. «Sniglet ExtraBold», Vorlagen Teil M): kennt das System den Namen nicht als Familie, aber
+// die Familie ohne den Schnitt, wird der Schnitt zur Stärke bzw. Kursiven. Ergebnis je Name zwischengespeichert.
+struct ResolvedFamily {
+    QString family;
+    int weight = 0; // 0 = aus «fett» ableiten
+    bool italic = false;
+};
+
+ResolvedFamily resolveFamily(const QString& name)
+{
+    static QHash<QString, ResolvedFamily> cache;
+    static QMutex mutex;
+    QMutexLocker lock(&mutex);
+    if (auto it = cache.constFind(name); it != cache.constEnd())
+        return *it;
+    ResolvedFamily r{name, 0, false};
+    if (!name.isEmpty() && !QFontDatabase::hasFamily(name)) {
+        static const QList<std::pair<QString, int>> weights{
+            {QStringLiteral("Thin"), 100},       {QStringLiteral("Hairline"), 100},  {QStringLiteral("ExtraLight"), 200},
+            {QStringLiteral("UltraLight"), 200}, {QStringLiteral("Light"), 300},     {QStringLiteral("Regular"), 400},
+            {QStringLiteral("Book"), 400},       {QStringLiteral("Normal"), 400},    {QStringLiteral("Medium"), 500},
+            {QStringLiteral("SemiBold"), 600},   {QStringLiteral("DemiBold"), 600},  {QStringLiteral("Bold"), 700},
+            {QStringLiteral("ExtraBold"), 800},  {QStringLiteral("UltraBold"), 800}, {QStringLiteral("Black"), 900},
+            {QStringLiteral("Heavy"), 900}};
+        QStringList words = name.split(QLatin1Char(' '), Qt::SkipEmptyParts);
+        ResolvedFamily t{QString(), 0, false};
+        while (words.size() > 1) {
+            const QString last = words.last();
+            if (last.compare(QLatin1String("Italic"), Qt::CaseInsensitive) == 0 || last.compare(QLatin1String("Oblique"), Qt::CaseInsensitive) == 0) {
+                t.italic = true;
+                words.removeLast();
+                continue;
+            }
+            const auto w = std::find_if(weights.begin(), weights.end(),
+                                        [&last](const auto& p) { return p.first.compare(last, Qt::CaseInsensitive) == 0; });
+            if (w == weights.end())
+                break;
+            t.weight = w->second;
+            words.removeLast();
+        }
+        const QString base = words.join(QLatin1Char(' '));
+        if (base != name && QFontDatabase::hasFamily(base)) {
+            t.family = base;
+            r = t;
+        }
+    }
+    cache.insert(name, r);
+    return r;
+}
+
 QTextCharFormat toQtImpl(const CharFormat& f)
 {
     QTextCharFormat cf;
     QFont font;
-    font.setFamilies({f.family});
+    const ResolvedFamily family = resolveFamily(f.family);
+    font.setFamilies({family.family});
     font.setPixelSize(pixelSize(f.sizePt));
-    font.setBold(f.bold);
-    font.setItalic(f.italic);
+    const int weight = family.weight > 0 ? std::max(family.weight, f.bold ? 700 : 0) : (f.bold ? 700 : 400);
+    if (family.weight > 0)
+        font.setWeight(QFont::Weight(weight));
+    else
+        font.setBold(f.bold);
+    // Variable Schriften: Stärke auch über die Gewichtsachse, sonst blieb «fett» bei manchen (Mulish, Red Hat Display)
+    // wirkungslos und Schriften mit dünnem Grundzustand (Source Sans 3: ExtraLight) zu dünn; feste Schnitte ignorieren das
+    font.setVariableAxis(QFont::Tag("wght"), float(weight));
+    font.setItalic(f.italic || family.italic);
     font.setUnderline(f.underline);
     font.setHintingPreference(QFont::PreferNoHinting);
     font.setKerning(true);
@@ -123,6 +184,18 @@ QTextBlockFormat blockFormat(const TextParagraph& p)
         bf.setProperty(TextObject::kBulletProperty, true);
     if (p.dropCap > 0)
         bf.setProperty(TextObject::kDropCapProperty, p.dropCap);
+    if (p.keepFirst > 1)
+        bf.setProperty(TextObject::kKeepFirstProperty, p.keepFirst);
+    if (p.keepLast > 1)
+        bf.setProperty(TextObject::kKeepLastProperty, p.keepLast);
+    if (p.rightTab)
+        bf.setProperty(TextObject::kRightTabProperty, true);
+    if (p.gridAlign != TextParagraph::GridAlign::AllLines)
+        bf.setProperty(TextObject::kGridAlignProperty, int(p.gridAlign));
+    if (!p.tabLeader.isEmpty())
+        bf.setProperty(TextObject::kTabLeaderProperty, p.tabLeader);
+    if (!p.anchor.isEmpty())
+        bf.setProperty(TextObject::kAnchorProperty, p.anchor);
     // Abstände in Layout-Einheiten; TextFlow setzt sie beim Zeilenfall um
     bf.setLeftMargin(p.indentLeft * TextObject::kUnitsPerMm);
     bf.setRightMargin(p.indentRight * TextObject::kUnitsPerMm);
@@ -145,6 +218,12 @@ void readBlockFormat(const QTextBlockFormat& bf, TextParagraph& p)
     p.spaceAfter = bf.bottomMargin() / kPtToUnits;
     p.lineSpacing = bf.lineHeightType() == QTextBlockFormat::ProportionalHeight ? bf.lineHeight() : 100.0;
     p.style = bf.stringProperty(kParagraphStyleProperty);
+    p.keepFirst = std::max(1, bf.intProperty(TextObject::kKeepFirstProperty));
+    p.keepLast = std::max(1, bf.intProperty(TextObject::kKeepLastProperty));
+    p.rightTab = bf.boolProperty(TextObject::kRightTabProperty);
+    p.gridAlign = TextParagraph::GridAlign(std::clamp(bf.intProperty(TextObject::kGridAlignProperty), 0, 2));
+    p.tabLeader = bf.stringProperty(TextObject::kTabLeaderProperty);
+    p.anchor = bf.stringProperty(TextObject::kAnchorProperty);
 }
 
 QJsonObject formatToJson(const CharFormat& f)
@@ -340,6 +419,14 @@ QList<QList<double>> TextObject::flowGrids() const
     return grids;
 }
 
+void TextObject::setHyphenationLanguage(const QString& code) const
+{
+    if (m_hyphenLanguage != code) {
+        m_hyphenLanguage = code;
+        invalidate();
+    }
+}
+
 void TextObject::setHyphenate(bool on)
 {
     m_hyphenate = on;
@@ -348,11 +435,13 @@ void TextObject::setHyphenate(bool on)
 
 std::unique_ptr<QTextDocument> TextObject::toDocument(bool withHyphens) const
 {
-    const bool hyphens = withHyphens && m_hyphenate && m_kind == Kind::Paragraph;
+    const Hyphenator* hyphenator = Hyphenator::forLanguage(m_hyphenLanguage);
+    const bool hyphens = withHyphens && m_hyphenate && m_kind == Kind::Paragraph && hyphenator;
     auto doc = std::make_unique<QTextDocument>();
     doc->setUndoRedoEnabled(false);
     doc->setDocumentMargin(0);
     QTextCursor cursor(doc.get());
+    int footnoteNumber = -1; // erste Nummer erst bei der ersten Fussnote holen
     for (int i = 0; i < m_paragraphs.size(); ++i) {
         const TextParagraph& p = m_paragraphs[i];
         const QTextCharFormat first = toQtImpl(p.runs.isEmpty() ? CharFormat{} : p.runs.first().format);
@@ -365,7 +454,7 @@ std::unique_ptr<QTextDocument> TextObject::toDocument(bool withHyphens) const
         for (const TextRun& run : p.runs) {
             const QTextCharFormat cf = toQtImpl(run.format);
             if (!hasFields()) {
-                cursor.insertText(hyphens ? Hyphenator::german().withSoftHyphens(run.text) : run.text, cf);
+                cursor.insertText(hyphens ? hyphenator->withSoftHyphens(run.text) : run.text, cf);
                 continue;
             }
             // Seriendruck: im Satz die Werte des Datensatzes
@@ -377,10 +466,40 @@ std::unique_ptr<QTextDocument> TextObject::toDocument(bool withHyphens) const
             QString plain;
             auto flush = [&] {
                 if (!plain.isEmpty())
-                    cursor.insertText(hyphens ? Hyphenator::german().withSoftHyphens(plain) : plain, cf);
+                    cursor.insertText(hyphens ? hyphenator->withSoftHyphens(plain) : plain, cf);
                 plain.clear();
             };
-            for (const QChar ch : r.text) {
+            for (qsizetype k = 0; k < r.text.size(); ++k) {
+                const QChar ch = r.text.at(k);
+                if (ch == QChar(kVariableStart)) {
+                    const qsizetype end = r.text.indexOf(QChar(kVariableEnd), k + 1);
+                    if (end > k) {
+                        flush();
+                        const QString spec = r.text.mid(k + 1, end - k - 1);
+                        if (withHyphens && spec.startsWith(QLatin1String("fn:"))) {
+                            // Fussnote: hochgestellte Nummer (fortlaufend im Dokument), Text als Eigenschaft für den Satz
+                            if (footnoteNumber < 0)
+                                footnoteNumber = (m_variables ? m_variables(ctx.page, QStringLiteral("fnbase:%1").arg(chainHead())).toInt() : 0) + 1;
+                            QTextCharFormat mark = cf;
+                            mark.setVerticalAlignment(QTextCharFormat::AlignSuperScript);
+                            mark.setProperty(kFootnoteFormatProperty, spec.mid(3));
+                            cursor.insertText(QString::number(footnoteNumber++), mark);
+                            k = end;
+                            continue;
+                        }
+                        if (withHyphens) {
+                            const QString value = m_variables ? m_variables(ctx.page, spec) : QString();
+                            if (!value.isEmpty())
+                                cursor.insertText(value, cf);
+                        } else {
+                            QTextCharFormat field = cf;
+                            field.setProperty(kVariableProperty, spec);
+                            cursor.insertText(variableLabel(spec), field);
+                        }
+                        k = end;
+                        continue;
+                    }
+                }
                 if (ch != QChar(kPageNumberField) && ch != QChar(kPageCountField)) {
                     plain += ch;
                     continue;
@@ -419,6 +538,7 @@ void TextObject::prepareLayout(QTextDocument& doc) const
 void TextObject::setFromDocument(const QTextDocument& doc)
 {
     QList<TextParagraph> list;
+    QSet<QString> anchors;
     for (QTextBlock block = doc.begin(); block.isValid(); block = block.next()) {
         TextParagraph p;
         const QTextBlockFormat bf = block.blockFormat();
@@ -428,6 +548,12 @@ void TextObject::setFromDocument(const QTextDocument& doc)
         p.bullet = bf.property(kBulletProperty).toBool();
         p.dropCap = bf.property(kDropCapProperty).toInt();
         readBlockFormat(bf, p);
+        if (!p.anchor.isEmpty()) {
+            if (anchors.contains(p.anchor))
+                p.anchor.clear(); // Kopie durch Absatzumbruch: der erste behält den Anker
+            else
+                anchors.insert(p.anchor);
+        }
         for (auto it = block.begin(); !it.atEnd(); ++it) {
             const QTextFragment fragment = it.fragment();
             if (!fragment.isValid())
@@ -437,6 +563,14 @@ void TextObject::setFromDocument(const QTextDocument& doc)
             QString text = fragment.text();
             if (const int field = fragment.charFormat().property(kFieldProperty).toInt(); field > 0)
                 text = QString(text.size(), QChar(char16_t(field)));
+            if (const QString spec = fragment.charFormat().property(kVariableProperty).toString(); !spec.isEmpty()) {
+                // ein Schild je Variable; nebeneinander gleiche teilen sich ein Fragment
+                const qsizetype label = std::max<qsizetype>(1, variableLabel(spec).size());
+                const qsizetype n = std::max<qsizetype>(1, (text.size() + label / 2) / label);
+                text.clear();
+                for (qsizetype i = 0; i < n; ++i)
+                    text += variableText(spec);
+            }
             // Nachbarn mit gleichem Format zusammenfassen
             if (!p.runs.isEmpty() && p.runs.last().format == f)
                 p.runs.last().text += text;
@@ -457,7 +591,8 @@ TextObject::MergeRecord s_defaultMerge;
 thread_local const TextObject::MergeRecord* t_merge = nullptr;
 const QRegularExpression& mergePattern()
 {
-    static const QRegularExpression re(QStringLiteral("«([^«»\n]{1,64})»"));
+    // {Feldname} (ROKA 01.12.: geschweifte Klammern gibt es auf jeder Tastatur); «Feldname» aus älteren Dokumenten
+    static const QRegularExpression re(QStringLiteral("\\{([^{}\n]{1,64})\\}|«([^«»\n]{1,64})»"));
     return re;
 }
 } // namespace
@@ -487,7 +622,8 @@ QStringList TextObject::mergeFieldNames(const QString& text)
 {
     QStringList out;
     for (auto it = mergePattern().globalMatch(text); it.hasNext();) {
-        const QString name = it.next().captured(1).trimmed();
+        const QRegularExpressionMatch m = it.next();
+        const QString name = (m.capturedLength(1) > 0 ? m.captured(1) : m.captured(2)).trimmed();
         if (!out.contains(name))
             out << name;
     }
@@ -496,18 +632,74 @@ QStringList TextObject::mergeFieldNames(const QString& text)
 
 QString TextObject::applyMerge(const QString& text, const MergeRecord& record)
 {
-    if (record.id == 0 || !text.contains(QChar(0x00AB)))
+    if (record.id == 0 || (!text.contains(QLatin1Char('{')) && !text.contains(QChar(0x00AB))))
         return text;
     QString out;
     int last = 0;
     for (auto it = mergePattern().globalMatch(text); it.hasNext();) {
         const QRegularExpressionMatch m = it.next();
-        const QString name = m.captured(1).trimmed();
+        const QString name = (m.capturedLength(1) > 0 ? m.captured(1) : m.captured(2)).trimmed();
         out += text.mid(last, m.capturedStart() - last);
         out += record.values.contains(name) ? record.values.value(name) : m.captured(0);
         last = m.capturedEnd();
     }
     return out + text.mid(last);
+}
+
+QString TextObject::variableText(const QString& spec)
+{
+    return QChar(kVariableStart) + spec + QChar(kVariableEnd);
+}
+
+QStringList TextObject::variableSpecs(const QString& text)
+{
+    QStringList out;
+    qsizetype from = 0;
+    while ((from = text.indexOf(QChar(kVariableStart), from)) >= 0) {
+        const qsizetype end = text.indexOf(QChar(kVariableEnd), from + 1);
+        if (end < 0)
+            break;
+        out << text.mid(from + 1, end - from - 1);
+        from = end + 1;
+    }
+    return out;
+}
+
+QString TextObject::variableLabel(const QString& spec)
+{
+    const QString kind = spec.section(QLatin1Char(':'), 0, 0);
+    QString name;
+    if (kind == QLatin1String("heading"))
+        name = QObject::tr("Kolumnentitel: %1").arg(spec.section(QLatin1Char(':'), 1, 1));
+    else if (kind == QLatin1String("date"))
+        name = QObject::tr("Datum");
+    else if (kind == QLatin1String("file"))
+        name = QObject::tr("Dateiname");
+    else if (kind == QLatin1String("ref"))
+        name = QObject::tr("Querverweis");
+    else if (kind == QLatin1String("fn"))
+        name = QObject::tr("Fussnote: %1").arg(spec.mid(3).left(24) + (spec.size() > 27 ? QStringLiteral("…") : QString()));
+    else
+        name = kind;
+    return QStringLiteral("\u2039") + name + QStringLiteral("\u203A");
+}
+
+void TextObject::setVariableResolver(VariableResolver resolver, quint64 revision) const
+{
+    m_variables = std::move(resolver);
+    m_variableRevision = revision;
+}
+
+bool TextObject::hasVariables() const
+{
+    if (m_hasVariables < 0) {
+        m_hasVariables = 0;
+        for (const TextParagraph& p : m_paragraphs)
+            for (const TextRun& r : p.runs)
+                if (r.text.contains(QChar(kVariableStart)))
+                    m_hasVariables = 1;
+    }
+    return m_hasVariables == 1;
 }
 
 void TextObject::setDefaultFieldContext(const FieldContext& context)
@@ -537,7 +729,9 @@ bool TextObject::hasFields() const
         m_hasFields = 0;
         for (const TextParagraph& p : m_paragraphs)
             for (const TextRun& r : p.runs)
-                if (r.text.contains(QChar(kPageNumberField)) || r.text.contains(QChar(kPageCountField)) || r.text.contains(QChar(0x00AB)))
+                if (r.text.contains(QChar(kPageNumberField)) || r.text.contains(QChar(kPageCountField)) || r.text.contains(QChar(0x00AB))
+                    || r.text.contains(QChar(kVariableStart))
+                    || r.text.contains(QLatin1Char('{')))
                     m_hasFields = 1;
     }
     return m_hasFields == 1;
@@ -547,7 +741,7 @@ const TextObject::Cache& TextObject::cache() const
 {
     if (hasFields()) {
         const FieldContext f = fieldContext();
-        std::shared_ptr<const Cache>& slot = m_fieldCaches[{f.page, f.count, mergeRecord().id}];
+        std::shared_ptr<const Cache>& slot = m_fieldCaches[{f.page, f.count, mergeRecord().id, hasVariables() ? m_variableRevision : 0}];
         if (!slot)
             slot = buildCache();
         m_cache = slot; // Folgerahmen teilen den zuletzt gesetzten
@@ -566,10 +760,89 @@ std::shared_ptr<const TextObject::Cache> TextObject::buildCache() const
         QList<QSizeF> frames;
         if (m_kind == Kind::Paragraph)
             frames << m_frame << m_followerSizes;
-        const TextFlow flow(*doc, frames, m_kind == Kind::Paragraph, flowGrids(), flowOptions());
+        // Fussnoten (Mengentext): Nummern im Text finden, je Rahmen unten Platz für ihre Texte lassen und neu setzen,
+        // bis die Verteilung stabil ist
+        struct Note {
+            int position = 0;
+            QString number, text;
+            QTextCharFormat format;
+        };
+        QList<Note> notes;
+        if (m_kind == Kind::Paragraph) {
+            for (QTextBlock block = doc->begin(); block.isValid(); block = block.next())
+                for (auto it = block.begin(); !it.atEnd(); ++it)
+                    if (const QTextFragment fr = it.fragment(); fr.isValid() && fr.charFormat().hasProperty(kFootnoteFormatProperty))
+                        notes << Note{fr.position(), fr.text(), fr.charFormat().property(kFootnoteFormatProperty).toString(), fr.charFormat()};
+        }
+        std::vector<double> reserved(std::size_t(frames.size()), 0.0);
+        std::vector<std::unique_ptr<TextFlow>> noteFlows(std::size_t(frames.size()));
+        std::vector<std::unique_ptr<QTextDocument>> notesDocs;
+        std::unique_ptr<TextFlow> flowPtr;
+        for (int pass = 0; pass < 4; ++pass) {
+            QList<QSizeF> sized = frames;
+            for (int i = 0; i < sized.size(); ++i)
+                sized[i].setHeight(std::max(1.0, sized[i].height() - reserved[std::size_t(i)]));
+            flowPtr = std::make_unique<TextFlow>(*doc, sized, m_kind == Kind::Paragraph, flowGrids(), flowOptions());
+            if (notes.isEmpty())
+                break;
+            std::vector<double> needed(std::size_t(frames.size()), 0.0);
+            for (int i = 0; i < frames.size(); ++i) {
+                // Fussnotentexte dieses Rahmens: Nummer, Halbgeviert, Text; 80 % der Schrift
+                auto notesDoc = std::make_unique<QTextDocument>();
+                notesDoc->setDocumentMargin(0);
+                QTextCursor nc(notesDoc.get());
+                bool any = false;
+                for (const Note& n : notes) {
+                    if (flowPtr->caret(n.position).frame != i)
+                        continue;
+                    QTextCharFormat f = n.format;
+                    f.clearProperty(kFootnoteFormatProperty);
+                    f.setVerticalAlignment(QTextCharFormat::AlignNormal);
+                    QFont font = f.font();
+                    font.setPixelSize(std::max(1, int(std::lround(font.pixelSize() * 0.8))));
+                    f.setFont(font);
+                    if (any)
+                        nc.insertBlock();
+                    nc.setBlockCharFormat(f);
+                    nc.insertText(n.number + QChar(0x2002) + n.text, f);
+                    any = true;
+                }
+                if (!any) {
+                    noteFlows[std::size_t(i)].reset();
+                    continue;
+                }
+                auto nf = std::make_unique<TextFlow>(*notesDoc, QList<QSizeF>{QSizeF(frames[i].width(), 100000.0)}, true);
+                needed[std::size_t(i)] = nf->extent().height() + 3.0; // Abstand und Trennlinie darüber
+                noteFlows[std::size_t(i)] = std::move(nf);
+                notesDocs.push_back(std::move(notesDoc));
+            }
+            if (needed == reserved)
+                break;
+            reserved = needed;
+        }
+        const TextFlow& flow = *flowPtr;
         for (int i = 0; i < flow.frameCount(); ++i) {
             FrameContent f;
             f.pieces = flow.pieces(i);
+            if (std::size_t(i) < noteFlows.size() && noteFlows[std::size_t(i)] && reserved[std::size_t(i)] > 0.0) {
+                const double top = frames[i].height() - reserved[std::size_t(i)];
+                Piece rule;
+                rule.path.addRect(QRectF(0.0, top + 1.0, std::min(30.0, frames[i].width() * 0.3), 0.2));
+                rule.extras = rule.path;
+                f.pieces << rule;
+                for (Piece p : noteFlows[std::size_t(i)]->pieces(0)) {
+                    const QTransform shift = QTransform::fromTranslate(0.0, top + 3.0);
+                    p.path = shift.map(p.path);
+                    p.extras = shift.map(p.extras);
+                    for (QGlyphRun& run : p.runs) {
+                        QList<QPointF> pos = run.positions();
+                        for (QPointF& q : pos)
+                            q += QPointF(0.0, (top + 3.0) * kUnitsPerMm);
+                        run.setPositions(pos);
+                    }
+                    f.pieces << p;
+                }
+            }
             f.all.setFillRule(Qt::WindingFill);
             for (const Piece& p : f.pieces)
                 f.all.addPath(p.path);
@@ -895,6 +1168,8 @@ void TextObject::writeProperties(QJsonObject& out) const
         out[QStringLiteral("height")] = m_frame.height();
         if (m_hyphenate)
             out[QStringLiteral("hyphenate")] = true;
+        if (!m_generator.isEmpty())
+            out[QStringLiteral("generator")] = m_generator;
         if (!m_followGrid)
             out[QStringLiteral("baselineGrid")] = false;
         if (m_columns > 1) {
@@ -923,6 +1198,20 @@ void TextObject::writeProperties(QJsonObject& out) const
             po[QStringLiteral("lineSpacing")] = p.lineSpacing;
         if (p.spaceBefore != 0.0)
             po[QStringLiteral("spaceBefore")] = p.spaceBefore;
+        if (p.keepFirst > 1)
+            po[QStringLiteral("keepFirst")] = p.keepFirst;
+        if (p.keepLast > 1)
+            po[QStringLiteral("keepLast")] = p.keepLast;
+        if (p.rightTab)
+            po[QStringLiteral("rightTab")] = true;
+        if (p.gridAlign == TextParagraph::GridAlign::FirstLine)
+            po[QStringLiteral("grid")] = QStringLiteral("first");
+        else if (p.gridAlign == TextParagraph::GridAlign::None)
+            po[QStringLiteral("grid")] = QStringLiteral("none");
+        if (!p.tabLeader.isEmpty())
+            po[QStringLiteral("tabLeader")] = p.tabLeader;
+        if (!p.anchor.isEmpty())
+            po[QStringLiteral("anchor")] = p.anchor;
         if (p.spaceAfter != 0.0)
             po[QStringLiteral("spaceAfter")] = p.spaceAfter;
         if (p.indentLeft != 0.0)
@@ -958,6 +1247,7 @@ void TextObject::readProperties(const QJsonObject& in)
     m_kind = in.value(QStringLiteral("kind")).toString() == QLatin1String("paragraph") ? Kind::Paragraph : Kind::Artistic;
     m_frame = QSizeF(in.value(QStringLiteral("width")).toDouble(), in.value(QStringLiteral("height")).toDouble());
     m_hyphenate = in.value(QStringLiteral("hyphenate")).toBool();
+    m_generator = in.value(QStringLiteral("generator")).toObject();
     m_followGrid = in.value(QStringLiteral("baselineGrid")).toBool(true);
     m_columns = std::clamp(in.value(QStringLiteral("columns")).toInt(1), 1, 20);
     m_gutter = in.value(QStringLiteral("gutter")).toDouble(5.0);
@@ -982,6 +1272,17 @@ void TextObject::readProperties(const QJsonObject& in)
         p.dropCap = std::clamp(po.value(QStringLiteral("dropCap")).toInt(), 0, 10);
         p.lineSpacing = std::clamp(po.value(QStringLiteral("lineSpacing")).toDouble(100.0), 10.0, 1000.0);
         p.spaceBefore = po.value(QStringLiteral("spaceBefore")).toDouble();
+        p.keepFirst = std::max(1, po.value(QStringLiteral("keepFirst")).toInt(1));
+        p.keepLast = std::max(1, po.value(QStringLiteral("keepLast")).toInt(1));
+        p.rightTab = po.value(QStringLiteral("rightTab")).toBool();
+        {
+            const QString grid = po.value(QStringLiteral("grid")).toString();
+            p.gridAlign = grid == QLatin1String("first") ? TextParagraph::GridAlign::FirstLine
+                          : grid == QLatin1String("none") ? TextParagraph::GridAlign::None
+                                                          : TextParagraph::GridAlign::AllLines;
+        }
+        p.tabLeader = po.value(QStringLiteral("tabLeader")).toString();
+        p.anchor = po.value(QStringLiteral("anchor")).toString();
         p.spaceAfter = po.value(QStringLiteral("spaceAfter")).toDouble();
         p.indentLeft = po.value(QStringLiteral("indentLeft")).toDouble();
         p.indentRight = po.value(QStringLiteral("indentRight")).toDouble();

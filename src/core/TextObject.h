@@ -67,6 +67,21 @@ struct TextParagraph {
     double indentRight = 0.0;   // Einzug rechts (mm)
     double indentFirst = 0.0;   // Einzug der ersten Zeile, relativ zu links (mm, negativ = hängend)
     QString style;              // Absatzstil (Name), leer = keiner
+    // Hurenkinder und Schusterjungen (ROKA 02.12.): bricht der Absatz in die nächste Spalte bzw. den nächsten Rahmen um,
+    // bleiben mindestens so viele Zeilen am Anfang (keepFirst, gegen Schusterjungen) und am Ende (keepLast, gegen
+    // Hurenkinder) beisammen; 1 = aus
+    int keepFirst = 1;
+    int keepLast = 1;
+    // Rechter Tabulator (Inhaltsverzeichnis, Preislisten): der letzte Tabulator springt rechtsbündig an den Rahmenrand;
+    // tabLeader füllt die Lücke («.» Punkte, «_» Linie, «-» Striche; leer = frei)
+    bool rightTab = false;
+    QString tabLeader;
+    // Fester Anker des Absatzes für Verweise (Inhaltsverzeichnis, Querverweise); leer = keiner
+    QString anchor;
+    // Verhalten zum Grundlinienraster des Dokuments (ROKA 03.12., wie InDesign): alle Zeilen (Fliesstext), nur die
+    // erste Zeile (Überschriften: weitere Zeilen im eigenen Zeilenabstand) oder gar nicht (Legenden, Fussnoten)
+    enum class GridAlign { AllLines, FirstLine, None };
+    GridAlign gridAlign = GridAlign::AllLines;
 
     friend bool operator==(const TextParagraph&, const TextParagraph&) = default;
 };
@@ -93,6 +108,12 @@ public:
     // Absatzeigenschaften im QTextBlockFormat (QTextFormat::UserProperty + n)
     static constexpr int kBulletProperty = 0x100000 + 10;
     static constexpr int kDropCapProperty = 0x100000 + 11;
+    static constexpr int kKeepFirstProperty = 0x100000 + 40;
+    static constexpr int kKeepLastProperty = 0x100000 + 41;
+    static constexpr int kRightTabProperty = 0x100000 + 42;
+    static constexpr int kTabLeaderProperty = 0x100000 + 43;
+    static constexpr int kAnchorProperty = 0x100000 + 44;
+    static constexpr int kGridAlignProperty = 0x100000 + 45;
     // Standard-Tabulatorabstand (0,5 Zoll)
     static constexpr double kDefaultTabMm = 12.7;
 
@@ -131,12 +152,18 @@ public:
     void setAlignment(TextParagraph::Align align);
     // Silbentrennung (Mengentext): weiche Trennstriche nur beim Setzen, nie im gespeicherten Text
     bool hyphenate() const { return m_hyphenate; }
+    // Erzeugter Inhalt (Inhaltsverzeichnis …): Einstellungen, aus denen der Text neu aufgebaut wird; leer = gewöhnlicher Text
+    QJsonObject generator() const { return m_generator; }
+    void setGenerator(const QJsonObject& spec) { m_generator = spec; }
     void setHyphenate(bool on);
     // Mengentext: Zeilen am Grundlinienraster ausrichten, wenn das Dokument es verlangt (Vorgabe ja)
     bool followsBaselineGrid() const { return m_followGrid; }
     void setFollowsBaselineGrid(bool on);
     // Rasterlinien in mm lokal zum Rahmen; setzt Document::updateTextFlow, leer = kein Raster
     const QList<double>& baselineGridLines() const { return m_grid; }
+    // Sprache für die Silbentrennung (Sprache der Seite, setzt das Dokument); leer = Deutsch wie bisher
+    void setHyphenationLanguage(const QString& code) const;
+    QString hyphenationLanguage() const { return m_hyphenLanguage; }
     void setBaselineGridLines(const QList<double>& lines) const;
     // Spalten im Mengentextrahmen
     int columns() const { return m_columns; }
@@ -196,6 +223,23 @@ public:
     static constexpr char16_t kPageCountField = 0xE101;
     // Eigenschaft des «#» im QTextDocument beim Bearbeiten (Wert: Feldzeichen)
     static constexpr int kFieldFormatProperty = QTextFormat::UserProperty + 5;
+    // Textvariablen (ROKA 02.12.): lebender Kolumnentitel, Datum, Dateiname, später Querverweise. Im Text als
+    // kVariableStart + «Art:Parameter» + kVariableEnd gespeichert, im Satz durch den Wert ersetzt, den das Dokument je
+    // Seite liefert (setVariableResolver), beim Bearbeiten als ein Zeichen-Schild «‹Name›» mit der Angabe als Eigenschaft.
+    static constexpr char16_t kVariableStart = 0xE102;
+    static constexpr char16_t kVariableEnd = 0xE103;
+    static constexpr int kVariableFormatProperty = QTextFormat::UserProperty + 6;
+    // Fussnote (ROKA 02.12.): Variable «fn:<Text>»; im Satz hochgestellte Nummer, der Text unten im Rahmen
+    static constexpr int kFootnoteFormatProperty = QTextFormat::UserProperty + 7;
+    static QString variableText(const QString& spec);
+    // Schild beim Bearbeiten, z. B. «‹Kolumnentitel: Überschrift 1›»
+    static QString variableLabel(const QString& spec);
+    // Angaben aller Variablen in einem Text (in Reihenfolge)
+    static QStringList variableSpecs(const QString& text);
+    using VariableResolver = std::function<QString(int page, const QString& spec)>;
+    // Vom Dokument nach jeder Änderung gesetzt; revision ändert sich mit jeder Änderung (Zwischenspeicher)
+    void setVariableResolver(VariableResolver resolver, quint64 revision) const;
+    bool hasVariables() const;
     struct FieldContext {
         int page = 1;  // 1-basiert
         int count = 1;
@@ -215,7 +259,7 @@ public:
         const FieldContext* m_saved;
     };
     bool hasFields() const;
-    // Seriendruck: «Feldname» im Text wird im Satz durch den Wert des aktuellen Datensatzes ersetzt
+    // Seriendruck: {Feldname} (älter «Feldname») im Text wird im Satz durch den Wert des aktuellen Datensatzes ersetzt
     // (MergeScope beim Ausgeben, setDefaultMergeRecord für die Vorschau; id 0 = kein Datensatz)
     struct MergeRecord {
         int id = 0;
@@ -242,6 +286,11 @@ public:
     static QTextCharFormat toQtFormat(const CharFormat& format);
     static CharFormat fromQtFormat(const QTextCharFormat& format);
     static Qt::Alignment toQtAlignment(TextParagraph::Align align);
+    // Ankerpunkt von Grafiktext entlang der Breite: links 0, zentriert 0.5, rechts 1 (bleibt beim Tippen stehen)
+    static double anchorFactor(TextParagraph::Align align)
+    {
+        return align == TextParagraph::Align::Center ? 0.5 : align == TextParagraph::Align::Right ? 1.0 : 0.0;
+    }
     // Absatzeigenschaften (ohne Läufe) <-> Blockformat des QTextDocument
     static TextParagraph paragraphFormat(const QTextBlockFormat& format);
     static QTextBlockFormat blockFormatFor(const TextParagraph& paragraph);
@@ -275,6 +324,7 @@ private:
         m_cache.reset();
         m_fieldCaches.clear();
         m_hasFields = -1;
+        m_hasVariables = -1;
     }
     std::shared_ptr<const Cache> buildCache() const;
     void clearChain() const;
@@ -283,8 +333,10 @@ private:
     QSizeF m_frame;
     QList<TextParagraph> m_paragraphs;
     bool m_hyphenate = false;
+    QJsonObject m_generator;
     bool m_followGrid = true;
     mutable QList<double> m_grid;
+    mutable QString m_hyphenLanguage;
     mutable QList<QList<double>> m_followerGrids;
     int m_columns = 1;
     double m_gutter = 5.0;
@@ -307,8 +359,11 @@ private:
     };
     mutable FitCache m_fit;
     mutable std::shared_ptr<const Cache> m_cache;
-    mutable std::map<std::tuple<int, int, int>, std::shared_ptr<const Cache>> m_fieldCaches;
+    mutable std::map<std::tuple<int, int, int, quint64>, std::shared_ptr<const Cache>> m_fieldCaches;
     mutable int m_hasFields = -1;
+    mutable int m_hasVariables = -1;
+    mutable VariableResolver m_variables;
+    mutable quint64 m_variableRevision = 0;
     // Von linkChains gesetzt: Kette, eigene Stelle darin, Grössen der Folgerahmen (nur erster
     // Rahmen) und dessen Satz (nur Folgerahmen)
     mutable std::shared_ptr<const QList<NodeId>> m_chain;

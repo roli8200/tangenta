@@ -1,0 +1,1145 @@
+{
+ "chapters": [
+  {
+   "file": "00-index.html",
+   "title": "Aide de TANGENTA",
+   "sections": [
+    {
+     "id": "qu-est-ce-que-tangenta",
+     "title": "Qu'est-ce que TANGENTA ?"
+    },
+    {
+     "id": "organisation-de-cette-aide",
+     "title": "Organisation de cette aide"
+    },
+    {
+     "id": "tutoriels-vid-o",
+     "title": "Tutoriels vidéo"
+    }
+   ]
+  },
+  {
+   "file": "01-erste-schritte.html",
+   "title": "Premiers pas",
+   "sections": [
+    {
+     "id": "installation",
+     "title": "Installation"
+    },
+    {
+     "id": "first-start",
+     "title": "Le premier démarrage"
+    },
+    {
+     "id": "cr-er-un-nouveau-document",
+     "title": "Créer un nouveau document"
+    },
+    {
+     "id": "modifier-le-format-de-page",
+     "title": "Modifier le format de page"
+    },
+    {
+     "id": "dessiner-votre-premi-re-forme",
+     "title": "Dessiner votre première forme"
+    },
+    {
+     "id": "enregistrer",
+     "title": "Enregistrer"
+    },
+    {
+     "id": "ouvrir",
+     "title": "Ouvrir"
+    },
+    {
+     "id": "annuler",
+     "title": "Annuler"
+    },
+    {
+     "id": "fermer-un-document-et-quitter",
+     "title": "Fermer un document et quitter"
+    }
+   ]
+  },
+  {
+   "file": "02-oberflaeche.html",
+   "title": "L'interface",
+   "sections": [
+    {
+     "id": "la-fen-tre-principale-en-un-coup-d-il",
+     "title": "La fenêtre principale en un coup d'œil"
+    },
+    {
+     "id": "barre-de-menus",
+     "title": "Barre de menus"
+    },
+    {
+     "id": "barre-d-outils-standard",
+     "title": "Barre d'outils standard"
+    },
+    {
+     "id": "barre-de-propri-t-s",
+     "title": "Barre de propriétés"
+    },
+    {
+     "id": "bo-te-outils",
+     "title": "Boîte à outils"
+    },
+    {
+     "id": "palette-de-couleurs",
+     "title": "Palette de couleurs"
+    },
+    {
+     "id": "menus-fixes",
+     "title": "Menus fixes"
+    },
+    {
+     "id": "zone-de-dessin-r-gles-et-onglets-de-page",
+     "title": "Zone de dessin, règles et onglets de page"
+    },
+    {
+     "id": "barre-d-tat",
+     "title": "Barre d'état"
+    },
+    {
+     "id": "zoom-et-affichage",
+     "title": "Zoom et affichage"
+    },
+    {
+     "id": "windows",
+     "title": "Plusieurs documents"
+    },
+    {
+     "id": "clipboard",
+     "title": "Presse-papiers et autres programmes"
+    }
+   ]
+  },
+  {
+   "file": "03-werkzeuge.html",
+   "title": "Outils",
+   "sections": [
+    {
+     "id": "la-bo-te-outils",
+     "title": "La boîte à outils"
+    },
+    {
+     "id": "tool-pick",
+     "title": "Sélecteur"
+    },
+    {
+     "id": "tool-shape",
+     "title": "Forme et outils de mise en forme"
+    },
+    {
+     "id": "tool-transform",
+     "title": "Transformation libre"
+    },
+    {
+     "id": "tool-crop",
+     "title": "Rognage, Couteau, Gomme"
+    },
+    {
+     "id": "tool-zoom",
+     "title": "Zoom et Panoramique"
+    },
+    {
+     "id": "tool-curve",
+     "title": "Dessiner des courbes"
+    },
+    {
+     "id": "tool-artistic",
+     "title": "Média artistique"
+    },
+    {
+     "id": "tool-rectangle",
+     "title": "Rectangle"
+    },
+    {
+     "id": "tool-ellipse",
+     "title": "Ellipse"
+    },
+    {
+     "id": "tool-polygon",
+     "title": "Polygone, Étoile, Spirale, Papier millimétré"
+    },
+    {
+     "id": "tool-shapes",
+     "title": "Formes parfaites"
+    },
+    {
+     "id": "tool-text",
+     "title": "Texte"
+    },
+    {
+     "id": "tool-table",
+     "title": "Tableau"
+    },
+    {
+     "id": "tool-dimension",
+     "title": "Cote"
+    },
+    {
+     "id": "tool-connector",
+     "title": "Connecteur"
+    },
+    {
+     "id": "tool-eyedropper",
+     "title": "Pipettes"
+    },
+    {
+     "id": "tool-outline",
+     "title": "Contour et Remplissage"
+    },
+    {
+     "id": "tool-fill",
+     "title": "Remplissage interactif"
+    },
+    {
+     "id": "tool-mesh",
+     "title": "Remplissage maillé"
+    },
+    {
+     "id": "tool-smartfill",
+     "title": "Remplissage intelligent"
+    },
+    {
+     "id": "tool-effects",
+     "title": "Outils d'effets interactifs"
+    }
+   ]
+  },
+  {
+   "file": "04-objekte.html",
+   "title": "Modifier des objets",
+   "sections": [
+    {
+     "id": "s-lectionner",
+     "title": "Sélectionner"
+    },
+    {
+     "id": "transformer",
+     "title": "Transformer"
+    },
+    {
+     "id": "docker-transform",
+     "title": "Menu fixe Transformations"
+    },
+    {
+     "id": "ordre",
+     "title": "Ordre"
+    },
+    {
+     "id": "docker-align",
+     "title": "Aligner et distribuer"
+    },
+    {
+     "id": "grouper-et-combiner",
+     "title": "Grouper et combiner"
+    },
+    {
+     "id": "verrouiller",
+     "title": "Verrouiller"
+    },
+    {
+     "id": "mise-en-forme-souder-d-couper-intersection",
+     "title": "Mise en forme : souder, découper, intersection"
+    },
+    {
+     "id": "convertir-en-courbes",
+     "title": "Convertir en courbes"
+    },
+    {
+     "id": "modifier-les-n-uds-avec-l-outil-forme",
+     "title": "Modifier les nœuds avec l'outil Forme"
+    },
+    {
+     "id": "docker-corners",
+     "title": "Menu fixe Angles"
+    },
+    {
+     "id": "snapping",
+     "title": "Alignement magnétique"
+    }
+   ]
+  },
+  {
+   "file": "05-fuellung-kontur.html",
+   "title": "Remplissage et contour",
+   "sections": [
+    {
+     "id": "vue-d-ensemble",
+     "title": "Vue d'ensemble"
+    },
+    {
+     "id": "palette-de-couleurs",
+     "title": "Palette de couleurs"
+    },
+    {
+     "id": "palette-du-document",
+     "title": "Palette du document"
+    },
+    {
+     "id": "dlg-color",
+     "title": "Choisir une couleur"
+    },
+    {
+     "id": "remplissage-uniforme",
+     "title": "Remplissage uniforme"
+    },
+    {
+     "id": "dlg-gradient",
+     "title": "Remplissage dégradé"
+    },
+    {
+     "id": "dlg-pattern",
+     "title": "Remplissage motif et texture"
+    },
+    {
+     "id": "remplissage-maill",
+     "title": "Remplissage maillé"
+    },
+    {
+     "id": "contour",
+     "title": "Contour"
+    },
+    {
+     "id": "docker-properties",
+     "title": "Propriétés de l'objet"
+    },
+    {
+     "id": "pr-lever-des-couleurs-avec-la-pipette",
+     "title": "Prélever des couleurs avec la pipette"
+    }
+   ]
+  },
+  {
+   "file": "06-text.html",
+   "title": "Texte",
+   "sections": [
+    {
+     "id": "saisir-du-texte",
+     "title": "Saisir du texte"
+    },
+    {
+     "id": "mettre-en-forme-les-caract-res-et-les-paragraphes",
+     "title": "Mettre en forme les caractères et les paragraphes"
+    },
+    {
+     "id": "docker-text",
+     "title": "Espacements, retraits et colonnes"
+    },
+    {
+     "id": "docker-styles",
+     "title": "Styles"
+    },
+    {
+     "id": "lier-des-cadres-de-texte-courant",
+     "title": "Lier des cadres de texte courant"
+    },
+    {
+     "id": "texte-sur-trajet",
+     "title": "Texte sur trajet"
+    },
+    {
+     "id": "dlg-spell",
+     "title": "Vérifier l'orthographe"
+    },
+    {
+     "id": "correction-rapide",
+     "title": "Correction rapide"
+    },
+    {
+     "id": "dlg-fonts",
+     "title": "Installer les polices fournies"
+    },
+    {
+     "id": "dlg-font-match",
+     "title": "Substitution de polices à l'ouverture"
+    },
+    {
+     "id": "baseline-grid",
+     "title": "Grille de ligne de base"
+    }
+   ]
+  },
+  {
+   "file": "07-effekte.html",
+   "title": "Effets",
+   "sections": [
+    {
+     "id": "vue-d-ensemble",
+     "title": "Vue d'ensemble"
+    },
+    {
+     "id": "m-lange",
+     "title": "Mélange"
+    },
+    {
+     "id": "contour",
+     "title": "Contour"
+    },
+    {
+     "id": "distorsion",
+     "title": "Distorsion"
+    },
+    {
+     "id": "ombre-port-e-et-ombre-int-rieure",
+     "title": "Ombre portée et ombre intérieure"
+    },
+    {
+     "id": "ombre-bloc",
+     "title": "Ombre bloc"
+    },
+    {
+     "id": "enveloppe",
+     "title": "Enveloppe"
+    },
+    {
+     "id": "extrusion",
+     "title": "Extrusion"
+    },
+    {
+     "id": "perspective",
+     "title": "Perspective"
+    },
+    {
+     "id": "transparence",
+     "title": "Transparence"
+    },
+    {
+     "id": "flou",
+     "title": "Flou"
+    },
+    {
+     "id": "modes-de-fusion",
+     "title": "Modes de fusion"
+    },
+    {
+     "id": "docker-lens",
+     "title": "Lentille"
+    },
+    {
+     "id": "biseau",
+     "title": "Biseau"
+    },
+    {
+     "id": "superclip",
+     "title": "SuperClip"
+    },
+    {
+     "id": "docker-adjustments",
+     "title": "Ajustements"
+    },
+    {
+     "id": "docker-effects",
+     "title": "Effets bitmap sur les objets vectoriels"
+    },
+    {
+     "id": "docker-path-effects",
+     "title": "Effets de tracé"
+    },
+    {
+     "id": "docker-symbols",
+     "title": "Symboles et clones"
+    },
+    {
+     "id": "dlg-qrcode",
+     "title": "Code QR"
+    },
+    {
+     "id": "barcode",
+     "title": "Code-barres"
+    },
+    {
+     "id": "photomosa-que-et-pointillisme",
+     "title": "Photomosaïque et pointillisme"
+    }
+   ]
+  },
+  {
+   "file": "08-bitmaps.html",
+   "title": "Bitmaps",
+   "sections": [
+    {
+     "id": "importer-des-images",
+     "title": "Importer des images"
+    },
+    {
+     "id": "convertir-en-bitmap",
+     "title": "Convertir en bitmap"
+    },
+    {
+     "id": "rogner-le-bitmap-masque-de-couleur-mode",
+     "title": "Rogner le bitmap, masque de couleur, mode"
+    },
+    {
+     "id": "bo-tes-de-dialogue-avec-aper-u",
+     "title": "Boîtes de dialogue avec aperçu"
+    },
+    {
+     "id": "dlg-image-adjust",
+     "title": "Éditeur de réglage d'image"
+    },
+    {
+     "id": "dlg-tone-curve",
+     "title": "Courbe de tonalité"
+    },
+    {
+     "id": "dlg-bitmap-effects",
+     "title": "Effets bitmap"
+    },
+    {
+     "id": "dlg-trace",
+     "title": "SuperTrace et vectorisation rapide"
+    },
+    {
+     "id": "trace-centerline",
+     "title": "Vectorisation par ligne médiane"
+    },
+    {
+     "id": "dlg-ai-image",
+     "title": "Optimiser l'image avec l'IA"
+    },
+    {
+     "id": "dlg-ai-expand",
+     "title": "Agrandir l'image avec l'IA"
+    },
+    {
+     "id": "dlg-cutout-assistant",
+     "title": "Assistant de détourage"
+    }
+   ]
+  },
+  {
+   "file": "09-ki.html",
+   "title": "Assistant IA et accès IA",
+   "sections": [
+    {
+     "id": "docker-ai",
+     "title": "Assistant IA"
+    },
+    {
+     "id": "dlg-ai-accounts",
+     "title": "Accès IA"
+    },
+    {
+     "id": "dlg-mcp",
+     "title": "Interface MCP pour programmes externes"
+    },
+    {
+     "id": "recherche-web",
+     "title": "Recherche web"
+    }
+   ]
+  },
+  {
+   "file": "10-bildersuche.html",
+   "title": "Recherche d'images",
+   "sections": [
+    {
+     "id": "dlg-image-search",
+     "title": "Recherche d'images"
+    },
+    {
+     "id": "archives-et-cl-s",
+     "title": "Archives et clés"
+    }
+   ]
+  },
+  {
+   "file": "11-seiten-ebenen.html",
+   "title": "Pages, calques et repères",
+   "sections": [
+    {
+     "id": "pages",
+     "title": "Pages"
+    },
+    {
+     "id": "docker-pages",
+     "title": "Menu fixe Pages"
+    },
+    {
+     "id": "affichage-multipage",
+     "title": "Affichage multipage"
+    },
+    {
+     "id": "book-view",
+     "title": "Vue livre"
+    },
+    {
+     "id": "page-ma-tre",
+     "title": "Page maître"
+    },
+    {
+     "id": "languages",
+     "title": "Documents multilingues"
+    },
+    {
+     "id": "layers",
+     "title": "Calques"
+    },
+    {
+     "id": "docker-objects",
+     "title": "Gestionnaire d'objets"
+    },
+    {
+     "id": "page-numbers",
+     "title": "Numéros de page"
+    },
+    {
+     "id": "text-variables",
+     "title": "Variables de texte"
+    },
+    {
+     "id": "toc",
+     "title": "Table des matières"
+    },
+    {
+     "id": "guides",
+     "title": "Repères"
+    },
+    {
+     "id": "grille",
+     "title": "Grille"
+    },
+    {
+     "id": "r-gles",
+     "title": "Règles"
+    }
+   ]
+  },
+  {
+   "file": "12-dateien.html",
+   "title": "Fichiers, importation, exportation et impression",
+   "sections": [
+    {
+     "id": "formats",
+     "title": "Formats de fichier"
+    },
+    {
+     "id": "enregistrer",
+     "title": "Enregistrer"
+    },
+    {
+     "id": "templates",
+     "title": "Modèles"
+    },
+    {
+     "id": "dlg-export",
+     "title": "Exporter"
+    },
+    {
+     "id": "dlg-pdf",
+     "title": "PDF"
+    },
+    {
+     "id": "dlg-print",
+     "title": "Imprimer"
+    },
+    {
+     "id": "dlg-print-merge",
+     "title": "Publipostage"
+    },
+    {
+     "id": "collect-output",
+     "title": "Rassembler pour la sortie"
+    },
+    {
+     "id": "dlg-imposition",
+     "title": "Imposition"
+    }
+   ]
+  },
+  {
+   "file": "13-anpassen.html",
+   "title": "Personnaliser",
+   "sections": [
+    {
+     "id": "dlg-options",
+     "title": "La boîte de dialogue Options"
+    },
+    {
+     "id": "dlg-customize-toolbars",
+     "title": "Barres d'outils personnalisées"
+    },
+    {
+     "id": "dlg-shortcuts",
+     "title": "Modifier les raccourcis"
+    },
+    {
+     "id": "langue-de-l-interface",
+     "title": "Langue de l'interface"
+    },
+    {
+     "id": "taille-de-l-interface",
+     "title": "Taille de l'interface"
+    },
+    {
+     "id": "autres-personnalisations",
+     "title": "Autres personnalisations"
+    }
+   ]
+  },
+  {
+   "file": "14-skripte.html",
+   "title": "Scripts JavaScript",
+   "sections": [
+    {
+     "id": "docker-script",
+     "title": "Menu fixe Scripts"
+    },
+    {
+     "id": "dossier-des-scripts-et-menu-scripts",
+     "title": "Dossier des scripts et menu Scripts"
+    },
+    {
+     "id": "principes-de-l-interface",
+     "title": "Principes de l'interface"
+    },
+    {
+     "id": "l-objet-tg",
+     "title": "L'objet tg"
+    },
+    {
+     "id": "objets",
+     "title": "Objets"
+    },
+    {
+     "id": "exemples",
+     "title": "Exemples"
+    }
+   ]
+  },
+  {
+   "file": "15-tastenkuerzel.html",
+   "title": "Raccourcis clavier",
+   "sections": [
+    {
+     "id": "fichier",
+     "title": "Fichier"
+    },
+    {
+     "id": "dition",
+     "title": "Édition"
+    },
+    {
+     "id": "affichage-et-zoom",
+     "title": "Affichage et zoom"
+    },
+    {
+     "id": "pages",
+     "title": "Pages"
+    },
+    {
+     "id": "disposition",
+     "title": "Disposition"
+    },
+    {
+     "id": "remplissage-et-contour",
+     "title": "Remplissage et contour"
+    },
+    {
+     "id": "effets-et-bitmaps",
+     "title": "Effets et bitmaps"
+    },
+    {
+     "id": "texte-et-tableau",
+     "title": "Texte et tableau"
+    },
+    {
+     "id": "outils-et-fen-tre",
+     "title": "Outils et fenêtre"
+    },
+    {
+     "id": "outils",
+     "title": "Outils"
+    },
+    {
+     "id": "dans-la-zone-de-dessin",
+     "title": "Dans la zone de dessin"
+    },
+    {
+     "id": "avec-la-souris-et-le-clavier",
+     "title": "Avec la souris et le clavier"
+    },
+    {
+     "id": "dans-les-bo-tes-de-dialogue-et-les-menus-fixes",
+     "title": "Dans les boîtes de dialogue et les menus fixes"
+    }
+   ]
+  },
+  {
+   "file": "16-fragen.html",
+   "title": "Questions fréquentes",
+   "sections": [
+    {
+     "id": "installation-et-d-marrage",
+     "title": "Installation et démarrage"
+    },
+    {
+     "id": "ia",
+     "title": "IA"
+    },
+    {
+     "id": "images",
+     "title": "Images"
+    },
+    {
+     "id": "utilisation",
+     "title": "Utilisation"
+    },
+    {
+     "id": "fichiers-et-param-tres",
+     "title": "Fichiers et paramètres"
+    },
+    {
+     "id": "aide-suppl-mentaire",
+     "title": "Aide supplémentaire"
+    }
+   ]
+  }
+ ],
+ "anchors": {
+  "aide-de-tangenta": "00-index",
+  "qu-est-ce-que-tangenta": "00-index",
+  "organisation-de-cette-aide": "00-index",
+  "ouvrir-l-aide": "00-index",
+  "conventions-de-cette-aide": "00-index",
+  "tutoriels-vid-o": "00-index",
+  "premiers-pas": "01-erste-schritte",
+  "installation": "01-erste-schritte",
+  "windows-10-et-11": "01-erste-schritte",
+  "macos-13-ou-version-ult-rieure": "01-erste-schritte",
+  "debian-et-ubuntu": "01-erste-schritte",
+  "fedora-almalinux-rocky-linux-rhel-et-opensuse": "01-erste-schritte",
+  "autres-syst-mes-linux-flatpak": "01-erste-schritte",
+  "first-start": "01-erste-schritte",
+  "cr-er-un-nouveau-document": "01-erste-schritte",
+  "modifier-le-format-de-page": "01-erste-schritte",
+  "dessiner-votre-premi-re-forme": "01-erste-schritte",
+  "enregistrer": "01-erste-schritte",
+  "copies-de-sauvegarde": "01-erste-schritte",
+  "ouvrir": "01-erste-schritte",
+  "remote": "01-erste-schritte",
+  "annuler": "01-erste-schritte",
+  "fermer-un-document-et-quitter": "01-erste-schritte",
+  "l-interface": "02-oberflaeche",
+  "la-fen-tre-principale-en-un-coup-d-il": "02-oberflaeche",
+  "barre-de-menus": "02-oberflaeche",
+  "barre-d-outils-standard": "02-oberflaeche",
+  "barre-de-propri-t-s": "02-oberflaeche",
+  "bo-te-outils": "02-oberflaeche",
+  "palette-de-couleurs": "02-oberflaeche",
+  "menus-fixes": "02-oberflaeche",
+  "zone-de-dessin-r-gles-et-onglets-de-page": "02-oberflaeche",
+  "barre-d-tat": "02-oberflaeche",
+  "zoom-et-affichage": "02-oberflaeche",
+  "zoomer-et-faire-d-filer": "02-oberflaeche",
+  "modes-d-affichage": "02-oberflaeche",
+  "windows": "02-oberflaeche",
+  "clipboard": "02-oberflaeche",
+  "copier-depuis-tangenta": "02-oberflaeche",
+  "coller-dans-tangenta": "02-oberflaeche",
+  "outils": "03-werkzeuge",
+  "la-bo-te-outils": "03-werkzeuge",
+  "tool-pick": "03-werkzeuge",
+  "tool-shape": "03-werkzeuge",
+  "forme": "03-werkzeuge",
+  "barbouillage-tourbillon-attraction-r-pulsion-maculage-rendre-rugueux": "03-werkzeuge",
+  "tool-transform": "03-werkzeuge",
+  "tool-crop": "03-werkzeuge",
+  "rognage": "03-werkzeuge",
+  "couteau": "03-werkzeuge",
+  "gomme": "03-werkzeuge",
+  "supprimer-le-segment-virtuel": "03-werkzeuge",
+  "tool-zoom": "03-werkzeuge",
+  "tool-curve": "03-werkzeuge",
+  "main-lev-e": "03-werkzeuge",
+  "ligne-2-points": "03-werkzeuge",
+  "tool-livesketch": "03-werkzeuge",
+  "b-zier": "03-werkzeuge",
+  "plume": "03-werkzeuge",
+  "dessin-intelligent": "03-werkzeuge",
+  "b-spline": "03-werkzeuge",
+  "polyligne": "03-werkzeuge",
+  "courbe-3-points": "03-werkzeuge",
+  "tool-artistic": "03-werkzeuge",
+  "tool-rectangle": "03-werkzeuge",
+  "tool-ellipse": "03-werkzeuge",
+  "tool-polygon": "03-werkzeuge",
+  "tool-shapes": "03-werkzeuge",
+  "tool-text": "03-werkzeuge",
+  "tool-table": "03-werkzeuge",
+  "table-paste": "03-werkzeuge",
+  "tool-dimension": "03-werkzeuge",
+  "tool-connector": "03-werkzeuge",
+  "tool-eyedropper": "03-werkzeuge",
+  "pipette-couleur": "03-werkzeuge",
+  "pipette-d-attributs": "03-werkzeuge",
+  "tool-outline": "03-werkzeuge",
+  "tool-fill": "03-werkzeuge",
+  "tool-mesh": "03-werkzeuge",
+  "tool-smartfill": "03-werkzeuge",
+  "tool-effects": "03-werkzeuge",
+  "m-lange": "03-werkzeuge",
+  "contour": "03-werkzeuge",
+  "d-former": "03-werkzeuge",
+  "ombre-port-e": "03-werkzeuge",
+  "ombre-bloc": "03-werkzeuge",
+  "enveloppe": "03-werkzeuge",
+  "extrusion": "03-werkzeuge",
+  "transparence-et-flou": "03-werkzeuge",
+  "modifier-des-objets": "04-objekte",
+  "s-lectionner": "04-objekte",
+  "transformer": "04-objekte",
+  "d-placer": "04-objekte",
+  "d-caler-avec-les-touches-fl-ch-es": "04-objekte",
+  "mettre-l-chelle-et-tirer": "04-objekte",
+  "faire-pivoter-et-incliner": "04-objekte",
+  "appliquer-un-miroir": "04-objekte",
+  "copier-en-faisant-glisser": "04-objekte",
+  "dupliquer": "04-objekte",
+  "docker-transform": "04-objekte",
+  "ordre": "04-objekte",
+  "docker-align": "04-objekte",
+  "alignement-rapide": "04-objekte",
+  "bo-te-de-dialogue-aligner-et-distribuer": "04-objekte",
+  "grouper-et-combiner": "04-objekte",
+  "verrouiller": "04-objekte",
+  "mise-en-forme-souder-d-couper-intersection": "04-objekte",
+  "docker-shaping": "04-objekte",
+  "convertir-en-courbes": "04-objekte",
+  "modifier-les-n-uds-avec-l-outil-forme": "04-objekte",
+  "s-lectionner-et-d-placer-des-n-uds": "04-objekte",
+  "ajouter-et-supprimer-des-n-uds": "04-objekte",
+  "commandes-de-n-ud": "04-objekte",
+  "transformer-plusieurs-n-uds": "04-objekte",
+  "formes-de-base-sans-conversion": "04-objekte",
+  "docker-corners": "04-objekte",
+  "snapping": "04-objekte",
+  "remplissage-et-contour": "05-fuellung-kontur",
+  "vue-d-ensemble": "05-fuellung-kontur",
+  "palette-du-document": "05-fuellung-kontur",
+  "dlg-color": "05-fuellung-kontur",
+  "remplissage-uniforme": "05-fuellung-kontur",
+  "dlg-gradient": "05-fuellung-kontur",
+  "modifier-le-d-grad-directement-dans-l-objet": "05-fuellung-kontur",
+  "dlg-pattern": "05-fuellung-kontur",
+  "remplissage-maill": "05-fuellung-kontur",
+  "dlg-outline-pen": "05-fuellung-kontur",
+  "docker-properties": "05-fuellung-kontur",
+  "pr-lever-des-couleurs-avec-la-pipette": "05-fuellung-kontur",
+  "copier-des-propri-t-s": "05-fuellung-kontur",
+  "texte": "06-text",
+  "saisir-du-texte": "06-text",
+  "mettre-en-forme-les-caract-res-et-les-paragraphes": "06-text",
+  "rechercher-une-police": "06-text",
+  "tabulations": "06-text",
+  "puces-et-lettrines": "06-text",
+  "s-parer-un-texte-artistique-et-le-convertir-en-courbes": "06-text",
+  "rechercher-et-remplacer-du-texte": "06-text",
+  "docker-text": "06-text",
+  "habillage-du-texte": "06-text",
+  "docker-styles": "06-text",
+  "lier-des-cadres-de-texte-courant": "06-text",
+  "texte-sur-trajet": "06-text",
+  "dlg-spell": "06-text",
+  "pendant-la-saisie": "06-text",
+  "v-rifier-tout-le-document": "06-text",
+  "r-glages": "06-text",
+  "correction-rapide": "06-text",
+  "dlg-fonts": "06-text",
+  "dlg-font-match": "06-text",
+  "baseline-grid": "06-text",
+  "afficher-et-configurer": "06-text",
+  "aligner-le-texte-courant-sur-la-grille": "06-text",
+  "grid-per-paragraph": "06-text",
+  "modifier-les-lignes-avec-la-souris": "06-text",
+  "effets": "07-effekte",
+  "m-lange-le-long-d-un-trac": "07-effekte",
+  "distorsion": "07-effekte",
+  "ombre-port-e-et-ombre-int-rieure": "07-effekte",
+  "faire-pivoter-l-extrusion-dans-l-espace": "07-effekte",
+  "perspective": "07-effekte",
+  "transparence": "07-effekte",
+  "flou": "07-effekte",
+  "modes-de-fusion": "07-effekte",
+  "docker-lens": "07-effekte",
+  "biseau": "07-effekte",
+  "superclip": "07-effekte",
+  "images-comme-masques": "07-effekte",
+  "docker-adjustments": "07-effekte",
+  "docker-effects": "07-effekte",
+  "docker-path-effects": "07-effekte",
+  "dessin-sym-trique": "07-effekte",
+  "dessin-en-perspective": "07-effekte",
+  "docker-symbols": "07-effekte",
+  "clones": "07-effekte",
+  "dlg-tiled-clones": "07-effekte",
+  "symboles": "07-effekte",
+  "retour-des-objets-ordinaires": "07-effekte",
+  "dlg-qrcode": "07-effekte",
+  "barcode": "07-effekte",
+  "photomosa-que-et-pointillisme": "07-effekte",
+  "bitmaps": "08-bitmaps",
+  "importer-des-images": "08-bitmaps",
+  "fichiers-raw-d-appareil-photo": "08-bitmaps",
+  "convertir-en-bitmap": "08-bitmaps",
+  "rogner-le-bitmap-masque-de-couleur-mode": "08-bitmaps",
+  "bo-tes-de-dialogue-avec-aper-u": "08-bitmaps",
+  "dlg-image-adjust": "08-bitmaps",
+  "autres-corrections-de-couleur": "08-bitmaps",
+  "dlg-tone-curve": "08-bitmaps",
+  "dlg-bitmap-effects": "08-bitmaps",
+  "bo-tes-de-dialogue-particuli-res": "08-bitmaps",
+  "dessiner-et-peindre-comme-la-main": "08-bitmaps",
+  "dlg-ai-art": "08-bitmaps",
+  "dlg-trace": "08-bitmaps",
+  "aper-u": "08-bitmaps",
+  "onglet-param-tres": "08-bitmaps",
+  "onglet-couleurs": "08-bitmaps",
+  "r-sultat": "08-bitmaps",
+  "trace-centerline": "08-bitmaps",
+  "dlg-ai-image": "08-bitmaps",
+  "pourquoi-le-champ-acc-s-ia-est-gris": "08-bitmaps",
+  "l-ia-retouche-l-image": "08-bitmaps",
+  "appliquer-couleur-et-lumi-re-ou-image-ia": "08-bitmaps",
+  "variantes-intensit-et-r-glage-fin": "08-bitmaps",
+  "l-ia-propose-des-valeurs-de-r-glage": "08-bitmaps",
+  "co-ts": "08-bitmaps",
+  "dlg-ai-expand": "08-bitmaps",
+  "dlg-cutout-assistant": "08-bitmaps",
+  "dlg-cutout": "08-bitmaps",
+  "proc-dure-la-main": "08-bitmaps",
+  "aper-u_1": "08-bitmaps",
+  "bords": "08-bitmaps",
+  "r-sultat_1": "08-bitmaps",
+  "assistant-ia-et-acc-s-ia": "09-ki",
+  "docker-ai": "09-ki",
+  "disposition": "09-ki",
+  "ce-que-l-assistant-sait-faire": "09-ki",
+  "r-diger-des-demandes": "09-ki",
+  "peut-modifier": "09-ki",
+  "arr-ter-et-annuler": "09-ki",
+  "limites-co-ts-et-tokens": "09-ki",
+  "dlg-ai-accounts": "09-ki",
+  "cr-er-un-acc-s": "09-ki",
+  "boutons-de-la-liste": "09-ki",
+  "configurer-claude-via-l-abonnement": "09-ki",
+  "dlg-mcp": "09-ki",
+  "recherche-web": "09-ki",
+  "recherche-d-images": "10-bildersuche",
+  "dlg-image-search": "10-bildersuche",
+  "rechercher": "10-bildersuche",
+  "consulter-les-r-sultats": "10-bildersuche",
+  "insertion-et-r-solution": "10-bildersuche",
+  "mention-de-la-source-dans-le-nom-de-l-objet": "10-bildersuche",
+  "archives-et-cl-s": "10-bildersuche",
+  "pages-calques-et-rep-res": "11-seiten-ebenen",
+  "pages": "11-seiten-ebenen",
+  "changer-de-page": "11-seiten-ebenen",
+  "ins-rer-supprimer-et-organiser-des-pages": "11-seiten-ebenen",
+  "taille-de-page": "11-seiten-ebenen",
+  "docker-pages": "11-seiten-ebenen",
+  "affichage-multipage": "11-seiten-ebenen",
+  "book-view": "11-seiten-ebenen",
+  "page-ma-tre": "11-seiten-ebenen",
+  "languages": "11-seiten-ebenen",
+  "ajouter-une-langue": "11-seiten-ebenen",
+  "changer-de-langue": "11-seiten-ebenen",
+  "traduire": "11-seiten-ebenen",
+  "languages-compare": "11-seiten-ebenen",
+  "ce-qui-s-applique-par-langue": "11-seiten-ebenen",
+  "layers": "11-seiten-ebenen",
+  "docker-objects": "11-seiten-ebenen",
+  "page-numbers": "11-seiten-ebenen",
+  "text-variables": "11-seiten-ebenen",
+  "toc": "11-seiten-ebenen",
+  "guides": "11-seiten-ebenen",
+  "cr-er-et-modifier-des-rep-res": "11-seiten-ebenen",
+  "afficher-et-aligner": "11-seiten-ebenen",
+  "saisir-des-rep-res-avec-pr-cision": "11-seiten-ebenen",
+  "grille": "11-seiten-ebenen",
+  "r-gles": "11-seiten-ebenen",
+  "fichiers-importation-exportation-et-impression": "12-dateien",
+  "formats": "12-dateien",
+  "ouvrir-et-importer": "12-dateien",
+  "cdr": "12-dateien",
+  "templates": "12-dateien",
+  "template-folders": "12-dateien",
+  "template-folders-linux-mac": "12-dateien",
+  "travailler-avec-des-mod-les": "12-dateien",
+  "dlg-export": "12-dateien",
+  "formats-vectoriels": "12-dateien",
+  "formats-d-image": "12-dateien",
+  "html": "12-dateien",
+  "dlg-pdf": "12-dateien",
+  "dlg-print": "12-dateien",
+  "dlg-print-merge": "12-dateien",
+  "collect-output": "12-dateien",
+  "dlg-imposition": "12-dateien",
+  "print-ready": "12-dateien",
+  "personnaliser": "13-anpassen",
+  "dlg-options": "13-anpassen",
+  "espace-de-travail": "13-anpassen",
+  "document": "13-anpassen",
+  "global": "13-anpassen",
+  "dlg-customize-toolbars": "13-anpassen",
+  "cr-er-une-barre-d-outils": "13-anpassen",
+  "ajouter-des-commandes": "13-anpassen",
+  "organiser-s-parateurs-retirer": "13-anpassen",
+  "d-placer-les-barres": "13-anpassen",
+  "dlg-shortcuts": "13-anpassen",
+  "langue-de-l-interface": "13-anpassen",
+  "taille-de-l-interface": "13-anpassen",
+  "autres-personnalisations": "13-anpassen",
+  "scripts-javascript": "14-skripte",
+  "docker-script": "14-skripte",
+  "crire-et-ex-cuter-un-script": "14-skripte",
+  "dossier-des-scripts-et-menu-scripts": "14-skripte",
+  "principes-de-l-interface": "14-skripte",
+  "l-objet-tg": "14-skripte",
+  "objets": "14-skripte",
+  "exemples": "14-skripte",
+  "raccourcis-clavier": "15-tastenkuerzel",
+  "fichier": "15-tastenkuerzel",
+  "dition": "15-tastenkuerzel",
+  "affichage-et-zoom": "15-tastenkuerzel",
+  "aligner-et-distribuer": "15-tastenkuerzel",
+  "transformations-menu-fixe": "15-tastenkuerzel",
+  "effets-et-bitmaps": "15-tastenkuerzel",
+  "texte-et-tableau": "15-tastenkuerzel",
+  "outils-et-fen-tre": "15-tastenkuerzel",
+  "dans-la-zone-de-dessin": "15-tastenkuerzel",
+  "avec-la-souris-et-le-clavier": "15-tastenkuerzel",
+  "dans-les-bo-tes-de-dialogue-et-les-menus-fixes": "15-tastenkuerzel",
+  "questions-fr-quentes": "16-fragen",
+  "installation-et-d-marrage": "16-fragen",
+  "windows-affiche-windows-a-prot-g-votre-ordinateur": "16-fragen",
+  "macos-refuse-d-ouvrir-tangenta": "16-fragen",
+  "l-interface-s-affiche-dans-la-mauvaise-langue": "16-fragen",
+  "les-ic-nes-et-les-barres-sont-trop-petites-ou-trop-grandes": "16-fragen",
+  "comment-tre-inform-des-nouvelles-versions": "16-fragen",
+  "ia": "16-fragen",
+  "le-champ-d-acc-s-ia-est-gris": "16-fragen",
+  "l-assistant-ia-signale-que-claude-code-n-est-pas-install-ou-pas-connect": "16-fragen",
+  "puis-je-annuler-ce-que-l-ia-a-modifi": "16-fragen",
+  "images": "16-fragen",
+  "le-d-tourage-local-signale-onnx-runtime-est-introuvable": "16-fragen",
+  "les-fichiers-eps-ou-postscript-ne-s-ouvrent-pas": "16-fragen",
+  "une-capture-d-cran-coll-e-est-plus-petite-que-pr-vu": "16-fragen",
+  "utilisation": "16-fragen",
+  "une-touche-comme-espace-ou-les-touches-fl-ch-es-ne-fonctionne-pas": "16-fragen",
+  "un-menu-fixe-a-disparu": "16-fragen",
+  "un-champ-des-options-est-gris": "16-fragen",
+  "la-fen-tre-principale-ne-r-agit-pas-pendant-que-les-options-sont-ouvertes": "16-fragen",
+  "combien-d-tapes-puis-je-annuler": "16-fragen",
+  "fichiers-et-param-tres": "16-fragen",
+  "o-trouver-mes-sauvegardes-automatiques": "16-fragen",
+  "o-tangenta-enregistre-t-il-ses-param-tres": "16-fragen",
+  "comment-r-tablir-les-param-tres-par-d-faut-de-tangenta": "16-fragen",
+  "les-fichiers-vek-ne-s-ouvrent-pas-par-un-double-clic": "16-fragen",
+  "puis-je-ouvrir-des-fichiers-coreldraw": "16-fragen",
+  "aide-suppl-mentaire": "16-fragen"
+ }
+}

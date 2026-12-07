@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Texte</title><style>
+body { font-size: 10pt; color: #1d1d1d; }
+h1 { font-size: 18pt; color: #1f2d3a; margin-top: 4px; margin-bottom: 10px; }
+h2 { font-size: 13pt; color: #1f2d3a; margin-top: 18px; margin-bottom: 6px; }
+h3 { font-size: 11pt; color: #1f2d3a; margin-top: 12px; margin-bottom: 4px; }
+p, li { line-height: 135%; }
+code { font-family: Consolas, 'DejaVu Sans Mono', monospace; background-color: #f2f3f5; }
+pre { font-family: Consolas, 'DejaVu Sans Mono', monospace; background-color: #f2f3f5; padding: 6px; }
+table { border-collapse: collapse; margin-top: 4px; margin-bottom: 8px; }
+th { background-color: #e4ecf6; text-align: left; padding: 3px 8px; }
+td { padding: 3px 8px; }
+blockquote { background-color: #fff6e5; margin: 6px 0px; padding: 4px 10px; }
+a { color: #1f5fae; }
+</style></head>
+<body>
+<h1 id="texte"><a name="texte"></a>Texte</h1>
+<p>TANGENTA propose deux sortes de texte : le texte artistique pour les titres, les lettrages et les courtes légendes, et le texte courant pour les textes plus longs dans des cadres. Ce chapitre vous montre comment saisir du texte, le mettre en forme, l'adapter à un trajet, le faire passer d'un cadre à l'autre, l'aligner sur la grille de ligne de base et vérifier son orthographe.</p>
+<h2 id="saisir-du-texte"><a name="saisir-du-texte"></a>Saisir du texte</h2>
+<p>Choisissez l'outil <strong>Texte</strong> (<code>F8</code>), voir aussi <a href="03-werkzeuge.html#tool-text">Outils</a>.</p>
+<ul>
+<li><strong>Texte artistique</strong> : cliquez sur la zone de dessin et commencez à taper. La ligne de base de la première ligne se trouve au point cliqué. Le texte artistique n'a pas de cadre ; vous commencez chaque nouvelle ligne avec <code>Enter</code>.</li>
+<li><strong>Texte courant</strong> : tracez un cadre et tapez. Le texte passe automatiquement à la ligne au bord du cadre.</li>
+</ul>
+<p>Pour modifier un texte existant, cliquez dessus avec l'outil Texte. <code>Esc</code> met fin à la modification. Un texte dont vous avez supprimé tous les caractères disparaît lorsque vous terminez la modification.</p>
+<p>Pendant la saisie, les touches suivantes s'appliquent :</p>
+<table>
+<thead>
+<tr>
+<th>Touche</th>
+<th>Effet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Enter</code></td>
+<td>nouveau paragraphe</td>
+</tr>
+<tr>
+<td><code>Tab</code></td>
+<td>insérer une tabulation</td>
+</tr>
+<tr>
+<td><code>Ctrl+Left arrow</code> / <code>Ctrl+Right arrow</code></td>
+<td>un mot en arrière / en avant</td>
+</tr>
+<tr>
+<td><code>Home</code> / <code>End</code></td>
+<td>début de ligne / fin de ligne</td>
+</tr>
+<tr>
+<td><code>Ctrl+Home</code> / <code>Ctrl+End</code></td>
+<td>début du texte / fin du texte</td>
+</tr>
+<tr>
+<td><code>Ctrl+Backspace</code> / <code>Ctrl+Del</code></td>
+<td>supprimer le mot à gauche / à droite</td>
+</tr>
+<tr>
+<td><code>Shift</code>+clic ou glisser</td>
+<td>sélectionner du texte</td>
+</tr>
+<tr>
+<td><code>Ctrl+B</code> / <code>Ctrl+I</code> / <code>Ctrl+U</code></td>
+<td>gras / italique / souligné</td>
+</tr>
+<tr>
+<td><code>Esc</code></td>
+<td>terminer la modification</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>Astuce :</strong> Pendant la saisie, toutes les touches appartiennent au texte. Les raccourcis à une lettre comme <code>F</code> ou <code>T</code> ne changent alors pas d'outil.</p>
+</blockquote>
+<h2 id="mettre-en-forme-les-caract-res-et-les-paragraphes"><a name="mettre-en-forme-les-caract-res-et-les-paragraphes"></a>Mettre en forme les caractères et les paragraphes</h2>
+<p>Avec l'outil Texte et lorsqu'un texte est sélectionné, la barre de propriétés affiche :</p>
+<table>
+<thead>
+<tr>
+<th>Champ</th>
+<th>Effet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Police</strong></td>
+<td>choisir ou rechercher une police (voir ci-dessous)</td>
+</tr>
+<tr>
+<td><strong>Taille de police</strong></td>
+<td>taille en points</td>
+</tr>
+<tr>
+<td><strong>Gras</strong>, <strong>Italique</strong>, <strong>Souligné</strong></td>
+<td>style des caractères sélectionnés</td>
+</tr>
+<tr>
+<td><strong>Aligné à gauche</strong>, <strong>Centré</strong>, <strong>Aligné à droite</strong>, <strong>Justifié</strong></td>
+<td>alignement des paragraphes</td>
+</tr>
+<tr>
+<td><strong>Utiliser la césure</strong></td>
+<td>texte courant uniquement : coupe les mots en fin de ligne</td>
+</tr>
+<tr>
+<td><strong>Aligner sur la grille de lignes de base</strong></td>
+<td>texte courant uniquement, voir <a href="#baseline-grid">Grille de ligne de base</a></td>
+</tr>
+</tbody>
+</table>
+<p>Pendant la saisie, la police, la taille et le style s'appliquent aux caractères sélectionnés ou à ce que vous tapez ensuite. Si l'objet texte est seulement sélectionné (et non en cours de modification), les réglages s'appliquent à tout le texte.</p>
+<p>Pour le <strong>texte artistique</strong>, l'alignement détermine aussi quel point reste fixe lorsque le texte s'allonge ou se raccourcit : aligné à gauche, le bord gauche ; <strong>centré, le milieu</strong> ; <strong>aligné à droite, le bord droit</strong>. Un texte artistique aligné à droite s'étend donc vers la gauche pendant la saisie, un texte centré des deux côtés. Cela vaut aussi lorsque vous changez la police ou la taille ou lorsqu'un champ de date d'un modèle est rempli. Modifier uniquement l'alignement ne déplace pas le texte.</p>
+<p>Vous choisissez la <strong>couleur du texte</strong> comme pour tout objet : un clic gauche sur une couleur de la palette remplit les lettres, un clic droit leur donne un contour. Pour en savoir plus, voir <a href="05-fuellung-kontur.html">Remplissage et contour</a>.</p>
+<h3 id="rechercher-une-police"><a name="rechercher-une-police"></a>Rechercher une police</h3>
+<p>Dans le champ <strong>Police</strong>, tapez une partie du nom, par exemple <code>pop</code>. La liste affiche toutes les polices dont le nom contient ce texte à un endroit quelconque ; les majuscules et les minuscules n'ont pas d'importance. Si plusieurs polices correspondent, la liste des résultats reste ouverte et vous en choisissez une. Si vous tapez un nom complet et appuyez sur <code>Enter</code>, cette police est sélectionnée. Les polices utilisées récemment apparaissent en haut de la liste.</p>
+<p>Vous définissez les polices affichées dans la liste sous <strong>Outils &gt; Options … &gt; Espace de travail &gt; Texte &gt; Polices</strong>.</p>
+<h3 id="tabulations"><a name="tabulations"></a>Tabulations</h3>
+<p>Lorsque vous modifiez un texte courant, la règle supérieure met le cadre en évidence.</p>
+<ul>
+<li>Cliquez dans la règle au-dessus du cadre pour placer une tabulation.</li>
+<li>Faites glisser une tabulation latéralement pour la déplacer.</li>
+<li>Faites-la glisser vers le bas hors de la règle pour la supprimer.</li>
+</ul>
+<p><code>Tab</code> déplace le texte jusqu'au taquet de tabulation suivant.</p>
+<h3 id="puces-et-lettrines"><a name="puces-et-lettrines"></a>Puces et lettrines</h3>
+<p>Dans le menu <strong>Texte</strong>, vous activez et désactivez deux formats de paragraphe :</p>
+<ul>
+<li><strong>Texte &gt; Puces</strong> : place une puce devant le paragraphe.</li>
+<li><strong>Texte &gt; Lettrine</strong> : agrandit la première lettre du paragraphe sur trois lignes.</li>
+</ul>
+<p>Pendant la saisie, les deux commandes s'appliquent au paragraphe contenant le curseur ou à tous les paragraphes sélectionnés ; si un objet texte est seulement sélectionné, elles s'appliquent à tout le texte.</p>
+<h3 id="s-parer-un-texte-artistique-et-le-convertir-en-courbes"><a name="s-parer-un-texte-artistique-et-le-convertir-en-courbes"></a>Séparer un texte artistique et le convertir en courbes</h3>
+<ul>
+<li><strong>Disposition &gt; Séparer</strong> (<code>Ctrl+K</code>) divise un texte artistique : un texte sur plusieurs lignes en lignes, une ligne en mots, un mot en caractères isolés. Les parties restent du texte et restent au même endroit.</li>
+<li><strong>Disposition &gt; Convertir en courbes</strong> (<code>Ctrl+Q</code>) transforme le texte en courbes. Ensuite, vous ne pouvez plus modifier le texte, mais vous pouvez remodeler chaque lettre avec l'outil Forme.</li>
+</ul>
+<h3 id="rechercher-et-remplacer-du-texte"><a name="rechercher-et-remplacer-du-texte"></a>Rechercher et remplacer du texte</h3>
+<ul>
+<li><strong>Édition &gt; Tout sélectionner &gt; Texte</strong> sélectionne tous les objets texte.</li>
+<li><strong>Édition &gt; Rechercher et remplacer &gt; Remplacer le texte …</strong> remplace un texte dans tout le document.</li>
+</ul>
+<p><a href="https://www.youtube.com/watch?v=2BEWZDCxU9A">Vidéo : Créer un flyer immobilier complet – cadres photo, SuperClip et typographie</a></p>
+<h2 id="docker-text"><a name="docker-text"></a>Espacements, retraits et colonnes</h2>
+<p>Le menu fixe <strong>Propriétés du texte</strong> (<strong>Fenêtre &gt; Menus fixes &gt; Propriétés du texte</strong>) règle les espacements et les colonnes. Pendant que vous modifiez avec l'outil Texte, il agit sur les caractères sélectionnés ou sur les paragraphes contenant le curseur ; sinon, il agit sur l'ensemble des textes sélectionnés.</p>
+<table>
+<thead>
+<tr>
+<th>Réglage</th>
+<th>Effet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Caractère</strong> – <strong>Interlettrage :</strong></td>
+<td>espace entre les lettres en millièmes de la taille de police (‰ cadratin) ; les valeurs négatives rapprochent les lettres</td>
+</tr>
+<tr>
+<td><strong>Paragraphe</strong> – <strong>Interligne :</strong></td>
+<td>distance entre les lignes en % de la hauteur de ligne normale</td>
+</tr>
+<tr>
+<td><strong>Espace avant :</strong> / <strong>Espace après :</strong></td>
+<td>espace avant ou après le paragraphe en points (aucun espace n'est ajouté avant le premier paragraphe d'un cadre)</td>
+</tr>
+<tr>
+<td><strong>Retrait gauche :</strong> / <strong>Retrait droit :</strong></td>
+<td>distance du paragraphe par rapport au bord du cadre en mm</td>
+</tr>
+<tr>
+<td><strong>Première ligne :</strong></td>
+<td>retrait supplémentaire de la première ligne ; les valeurs négatives donnent un retrait suspendu</td>
+</tr>
+<tr>
+<td><strong>Éviter les veuves et les orphelines</strong> / <strong>Au moins :</strong></td>
+<td>lorsqu'un paragraphe passe dans la colonne suivante ou dans un cadre lié, au moins ce nombre de lignes restent ensemble au début et à la fin du paragraphe (2 à 5). Une <strong>orpheline</strong> (première ligne seule en bas) fait passer tout le paragraphe ; contre une <strong>veuve</strong> (dernière ligne seule en haut), davantage de lignes sont déplacées. Un <strong>mot seul sur la dernière ligne</strong> d'un paragraphe est également évité : TANGENTA descend le mot précédent sur la dernière ligne. Le texte courant nouveau a ce réglage activé avec 2 lignes ; il fait aussi partie des styles de paragraphe.</td>
+</tr>
+<tr>
+<td><strong>Dernière tabulation alignée à droite sur le bord</strong> / <strong>Points de conduite :</strong></td>
+<td>la dernière tabulation du paragraphe saute, alignée à droite, jusqu'au bord du cadre ; des points, une ligne ou des tirets remplissent l'espace (table des matières, liste de prix : « Café ....... 4.50 »)</td>
+</tr>
+<tr>
+<td><strong>Cadre</strong> – <strong>Colonnes :</strong> / <strong>Gouttière :</strong></td>
+<td>divise un cadre de texte courant en colonnes de largeur égale ; le texte passe de colonne en colonne, puis dans les cadres liés</td>
+</tr>
+</tbody>
+</table>
+<h3 id="habillage-du-texte"><a name="habillage-du-texte"></a>Habillage du texte</h3>
+<p>Le texte courant peut contourner d'autres objets. Sélectionnez l'objet (image, forme, courbe) et réglez la zone <strong>Habillage du texte</strong> du menu fixe :</p>
+<ul>
+<li><strong>Habillage :</strong> <strong>Aucun</strong>, <strong>Contour</strong> (le texte suit la forme de l'objet) ou <strong>Rectangle</strong> (le texte évite le rectangle englobant).</li>
+<li><strong>Écart :</strong> espace entre l'objet et le texte en mm.</li>
+</ul>
+<p>L'habillage concerne tout le texte courant de la même page ; les objets de la page maître concernent toutes les pages. Lorsque vous déplacez l'objet, le texte se recompose immédiatement. Une ligne occupe le premier espace libre à côté de l'objet qui est suffisamment large.</p>
+<h2 id="docker-styles"><a name="docker-styles"></a>Styles</h2>
+<p>Les styles enregistrent une mise en forme sous un nom. Lorsque vous modifiez un style, chaque objet qui l'utilise change aussi. Le menu fixe <strong>Styles</strong> (<strong>Fenêtre &gt; Menus fixes &gt; Styles</strong>) gère quatre sortes de styles :</p>
+<ul>
+<li><strong>Styles de paragraphe</strong> : police, alignement, espacements et retraits d'un paragraphe.</li>
+<li><strong>Styles de caractère</strong> : police, taille, style, couleur et interlettrage de caractères isolés. Un style de caractère prime sur le style de paragraphe.</li>
+<li><strong>Styles d'objet</strong> : remplissage et contour d'une forme.</li>
+<li><strong>Styles de couleur</strong> : une couleur nommée pour le remplissage ou le contour.</li>
+</ul>
+<p>Comment travailler avec les styles :</p>
+<p>Les <strong>styles de paragraphe et de caractère</strong> se créent avec <strong>Nouveau …</strong> et se modifient avec <strong>Modifier …</strong>. Une boîte de dialogue affiche toutes les propriétés :</p>
+<ul>
+<li><strong>Nom</strong>, <strong>Basé sur</strong> (reprend les valeurs d'un style existant comme point de départ) et <strong>Style du paragraphe
+  suivant</strong> (après Entrée à la fin d'un tel paragraphe, la saisie se poursuit dans ce style, p. ex. « Corps de texte » après
+  « Titre 1 »).</li>
+<li><strong>Police</strong> : police, taille, gras, italique, souligné, couleur du texte (ou <strong>Couleur de l’objet</strong>), interlettrage.</li>
+<li><strong>Paragraphe</strong> (styles de paragraphe uniquement) : alignement, interligne, espace avant et après, retraits, puce, lettrine,
+  <strong>Éviter les veuves et les orphelines</strong> et <strong>Dernière tabulation alignée à droite sur le bord</strong> avec des points de conduite.</li>
+<li>Un <strong>aperçu</strong> et une ligne récapitulant toutes les valeurs.</li>
+</ul>
+<p>Si un texte est sélectionné ou en cours de modification lorsque vous créez le style, la boîte de dialogue reprend sa mise en forme et attribue
+immédiatement le nouveau style. Modifiez un style avec <strong>Modifier …</strong> et tous les textes utilisant ce style suivent.</p>
+<p>Pour les styles d'objet et de couleur :</p>
+<ol>
+<li>Mettez en forme un objet ou un texte tel que le style doit apparaître, puis sélectionnez-le.</li>
+<li>Choisissez la sorte de style en haut et cliquez sur <strong>Nouveau …</strong>. Saisissez un nom. Le style est créé et appliqué immédiatement à l'objet sélectionné.</li>
+<li>Appliquez le style à d'autres objets en double-cliquant dessus dans la liste ou avec <strong>Appliquer</strong>. Avec l'outil Texte, cela ne concerne que les caractères ou les paragraphes sélectionnés.</li>
+<li>Pour modifier un style, remettez en forme un objet qui l'utilise, sélectionnez-le et cliquez sur <strong>Redéfinir</strong>. Tous les objets ayant ce style suivent.</li>
+</ol>
+<p>Pour les styles de couleur, <strong>Nouveau …</strong> définit la couleur dans la boîte de dialogue des couleurs ; <strong>Comme remplissage</strong> et <strong>Comme contour</strong> l'appliquent, et <strong>Modifier la couleur …</strong> la change pour tous les objets. <strong>Renommer …</strong> et <strong>Supprimer</strong> existent pour toutes les sortes de styles ; après une suppression, les objets conservent leur apparence, mais ne sont plus liés au style. Les styles sont enregistrés dans le document, et chaque modification peut être annulée.</p>
+<h2 id="lier-des-cadres-de-texte-courant"><a name="lier-des-cadres-de-texte-courant"></a>Lier des cadres de texte courant</h2>
+<p>Si un texte ne tient pas dans son cadre, faites-le continuer dans d'autres cadres. Les cadres liés forment une chaîne ; le texte passe d'un cadre au suivant.</p>
+<p><strong>Avec l'onglet du cadre :</strong></p>
+<ol>
+<li>Modifiez le texte courant avec l'outil Texte.</li>
+<li>Cliquez sur l'onglet au bord inférieur du cadre.</li>
+<li>Tracez un nouveau cadre – ou cliquez sur un cadre de texte courant existant. Un clic dans une zone vide crée un nouveau cadre de la taille du cadre actuel.</li>
+</ol>
+<p><strong>Avec le menu :</strong></p>
+<ol>
+<li>Sélectionnez les cadres dans l'ordre souhaité (le premier d'abord, les suivants avec <code>Shift</code>+clic).</li>
+<li>Choisissez <strong>Texte &gt; Cadres de texte courant &gt; Lier</strong>.</li>
+</ol>
+<p><strong>Texte &gt; Cadres de texte courant &gt; Délier</strong> rompt la chaîne ; chaque cadre conserve le texte qu'il contient à ce moment-là.</p>
+<p>Sous <strong>Outils &gt; Options … &gt; Espace de travail &gt; Texte &gt; Cadres de texte courant</strong>, vous activez ou désactivez <strong>Afficher la liaison des cadres de texte</strong> et <strong>Afficher les cadres de texte</strong>.</p>
+<h2 id="texte-sur-trajet"><a name="texte-sur-trajet"></a>Texte sur trajet</h2>
+<p>Un texte peut suivre une ligne ou le contour d'un objet, par exemple un cercle.</p>
+<ol>
+<li>Sélectionnez le texte et le trajet (<code>Shift</code>+clic) et choisissez <strong>Texte &gt; Adapter le texte au trajet</strong>.</li>
+<li>Ou bien : sélectionnez uniquement le texte, choisissez <strong>Texte &gt; Adapter le texte au trajet</strong>, puis cliquez sur l'objet dont le texte doit suivre le contour.</li>
+</ol>
+<p>Lorsqu'un texte sur trajet est sélectionné, la barre de propriétés affiche :</p>
+<table>
+<thead>
+<tr>
+<th>Champ</th>
+<th>Effet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Distance du trajet</strong></td>
+<td>éloigne le texte du trajet (en mm)</td>
+</tr>
+<tr>
+<td><strong>Décalage le long du trajet</strong></td>
+<td>déplace le début du texte le long du trajet</td>
+</tr>
+<tr>
+<td><strong>Inverser le côté (texte de l'autre côté)</strong></td>
+<td>place le texte de l'autre côté du trajet</td>
+</tr>
+<tr>
+<td><strong>Redresser le texte</strong></td>
+<td>détache à nouveau le texte du trajet</td>
+</tr>
+<tr>
+<td><strong>Convertir en courbes (Ctrl+Q)</strong></td>
+<td>transforme le texte en courbes</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Texte &gt; Redresser le texte</strong> détache aussi le texte du trajet.</p>
+<h2 id="dlg-spell"><a name="dlg-spell"></a>Vérifier l'orthographe</h2>
+<h3 id="pendant-la-saisie"><a name="pendant-la-saisie"></a>Pendant la saisie</h3>
+<p>Si la vérification automatique est activée, TANGENTA souligne en rouge les mots inconnus. Le mot situé juste avant le curseur n'est vérifié que lorsque vous continuez à taper.</p>
+<p>Cliquez avec le bouton droit sur un mot souligné en rouge :</p>
+<ul>
+<li>Une suggestion (en gras) remplace le mot.</li>
+<li><strong>Ignorer tout</strong> ignore le mot dans tout le document.</li>
+<li><strong>Ajouter au dictionnaire</strong> ajoute le mot à votre dictionnaire personnel.</li>
+</ul>
+<h3 id="v-rifier-tout-le-document"><a name="v-rifier-tout-le-document"></a>Vérifier tout le document</h3>
+<p><strong>Texte &gt; Vérification orthographique …</strong> (<code>Ctrl+F12</code>) vérifie tous les textes l'un après l'autre. Si un texte est sélectionné, la vérification commence à cet endroit.</p>
+<table>
+<thead>
+<tr>
+<th>Champ / bouton</th>
+<th>Effet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Absent du dictionnaire :</strong></td>
+<td>le mot trouvé, dans son contexte</td>
+</tr>
+<tr>
+<td><strong>Remplacer par :</strong></td>
+<td>le remplacement ; un clic sur une suggestion de la liste la place ici, un double-clic remplace immédiatement</td>
+</tr>
+<tr>
+<td><strong>Remplacer</strong></td>
+<td>remplace le mot et poursuit la recherche</td>
+</tr>
+<tr>
+<td><strong>Ignorer</strong></td>
+<td>ignore cette occurrence</td>
+</tr>
+<tr>
+<td><strong>Ignorer tout</strong></td>
+<td>ignore le mot partout</td>
+</tr>
+<tr>
+<td><strong>Ajouter</strong></td>
+<td>ajoute le mot à votre dictionnaire personnel</td>
+</tr>
+</tbody>
+</table>
+<p>Lorsque la vérification ne trouve plus rien, elle affiche « Vérification orthographique terminée. ».</p>
+<h3 id="r-glages"><a name="r-glages"></a>Réglages</h3>
+<p>Sous <strong>Outils &gt; Options … &gt; Espace de travail &gt; Texte &gt; Vérification orthographique</strong> :</p>
+<ul>
+<li><strong>Effectuer la vérification orthographique automatique</strong></li>
+<li><strong>Visibilité des erreurs :</strong> dans tous les cadres de texte ou uniquement dans le cadre sélectionné</li>
+<li><strong>Afficher (suggestions orthographiques) :</strong> nombre de suggestions dans le menu contextuel</li>
+<li><strong>Ajouter les corrections à la Correction rapide</strong> : lorsque vous choisissez une suggestion dans le menu contextuel, la correction est ajoutée à la Correction rapide comme texte de remplacement et appliquée ensuite automatiquement pendant la saisie.</li>
+<li><strong>Afficher les erreurs ignorées</strong></li>
+</ul>
+<p>Le dictionnaire suit la langue que vous définissez sous <strong>Correction rapide</strong>.</p>
+<h2 id="correction-rapide"><a name="correction-rapide"></a>Correction rapide</h2>
+<p>La Correction rapide améliore le texte pendant la saisie. Vous la configurez sous <strong>Outils &gt; Options … &gt; Espace de travail &gt; Texte &gt; Correction rapide</strong> :</p>
+<table>
+<thead>
+<tr>
+<th>Réglage</th>
+<th>Effet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Mettre une majuscule à la première lettre des phrases</strong></td>
+<td>met en majuscule la première lettre après la fin d'une phrase</td>
+</tr>
+<tr>
+<td><strong>Corriger deux majuscules consécutives en début de mot</strong></td>
+<td>« TAngenta » devient « Tangenta »</td>
+</tr>
+<tr>
+<td><strong>Mettre une majuscule aux noms des jours</strong></td>
+<td>les jours de la semaine commencent par une majuscule</td>
+</tr>
+<tr>
+<td><strong>Langue :</strong></td>
+<td>Allemand (Suisse), Allemand (Allemagne), Anglais ou Français ; détermine aussi le dictionnaire de la vérification orthographique</td>
+</tr>
+<tr>
+<td><strong>Remplacer les guillemets droits par des guillemets typographiques</strong></td>
+<td>remplace <code>"</code> et <code>'</code> pendant la saisie par les caractères définis sous <strong>Simples : ouvrant</strong> / <strong>fermant</strong> et <strong>Doubles : ouvrant</strong> / <strong>fermant</strong></td>
+</tr>
+<tr>
+<td><strong>Utiliser des guillemets droits après les chiffres</strong></td>
+<td>conserve droits les signes de pouce et de minute après les chiffres</td>
+</tr>
+<tr>
+<td><strong>Remplacer le texte lors de la frappe</strong></td>
+<td>remplace les abréviations par le texte de remplacement</td>
+</tr>
+<tr>
+<td><strong>Texte de remplacement :</strong></td>
+<td>entrées de la forme <code>old=new</code>, séparées par des points-virgules ou des sauts de ligne, p. ex. <code>eg=e.g.;br=Best regards</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="dlg-fonts"><a name="dlg-fonts"></a>Installer les polices fournies</h2>
+<p>Sous Windows, TANGENTA est livré avec 226 familles de polices libres (licences OFL, Apache et similaires). Le setup les place dans le dossier du programme et ouvre cette boîte de dialogue à la fin ; par la suite, vous y accédez via <strong>Outils &gt; Installer des polices</strong>. Les polices installées sont disponibles dans tous les programmes, par exemple aussi dans Word.</p>
+<table>
+<thead>
+<tr>
+<th>Élément</th>
+<th>Rôle</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Liste à gauche</td>
+<td>polices par groupe (sans empattement, à empattements, titrage, manuscrites, techniques, décoratives, historiques) ; pour chaque famille, le nombre de styles, la licence et l'état</td>
+</tr>
+<tr>
+<td><strong>Rechercher</strong></td>
+<td>n'affiche que les familles dont le nom, le groupe ou la licence contient le texte recherché</td>
+</tr>
+<tr>
+<td>Aperçu à droite</td>
+<td>tous les styles de la famille choisie avec votre propre texte d'essai et dans une taille au choix ; l'aperçu provient directement du fichier de police, rien n'est installé pour cela</td>
+</tr>
+<tr>
+<td><strong>Toutes</strong>, <strong>Aucune</strong>, <strong>Comme installé</strong></td>
+<td>coche toutes les cases, les décoche toutes ou rétablit l'état actuel</td>
+</tr>
+<tr>
+<td><strong>Pour tous les utilisateurs de cet ordinateur</strong></td>
+<td>installe dans <code>C:\Windows\Fonts</code> ; Windows demande les droits d'administrateur</td>
+</tr>
+<tr>
+<td><strong>Uniquement pour moi</strong></td>
+<td>installe uniquement pour l'utilisateur connecté, sans droits d'administrateur</td>
+</tr>
+</tbody>
+</table>
+<p>Une case cochée signifie : installer ou laisser installée. Si vous décochez une famille installée, <strong>Appliquer</strong> la supprime. La colonne <strong>Statut</strong> indique à l'avance ce qui va se passer (« sera installée », « sera supprimée »), la ligne du bas indique le total. Les familles déjà présentes sur l'ordinateur par un autre moyen apparaissent dans la liste comme « déjà présente dans le système » ; TANGENTA ne les modifie pas.</p>
+<p>Même sans installation, les modèles et documents qui utilisent les polices fournies s'affichent correctement dans TANGENTA : à l'ouverture, TANGENTA charge les polices manquantes pour son propre usage. Vous ne devez les installer que si vous en avez aussi besoin dans d'autres programmes ou si vous voulez toujours les voir dans la liste des polices.</p>
+<p>Sous macOS, vous choisissez les polices dans le programme d'installation (<strong>Personnaliser</strong>), sous Linux avec le paquet <code>tangenta-fonts</code>.</p>
+<h2 id="dlg-font-match"><a name="dlg-font-match"></a>Substitution de polices à l'ouverture</h2>
+<p>Lorsque vous ouvrez ou importez un fichier d'un autre programme (p. ex. CDR ou PDF) dont les polices ne sont pas installées sur votre ordinateur, la boîte de dialogue <strong>Substitution de polices</strong> apparaît. Pour chaque police manquante, elle indique :</p>
+<table>
+<thead>
+<tr>
+<th>Colonne</th>
+<th>Contenu</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Police dans le fichier</strong></td>
+<td>nom et style (gras, italique), et si les contours sont incorporés dans le fichier</td>
+</tr>
+<tr>
+<td><strong>Comme dans le fichier</strong></td>
+<td>échantillon de texte tel qu'il apparaît dans le fichier (s'il est incorporé)</td>
+</tr>
+<tr>
+<td><strong>Remplacer par</strong></td>
+<td>la police de remplacement</td>
+</tr>
+<tr>
+<td><strong>Après l'importation</strong></td>
+<td>échantillon de texte avec la police de remplacement choisie</td>
+</tr>
+</tbody>
+</table>
+<p>Sous <strong>Remplacer par</strong>, vous pouvez choisir :</p>
+<ul>
+<li>des polices installées similaires, avec un pourcentage indiquant leur degré de correspondance. Le texte reste modifiable.</li>
+<li><strong>En courbes – exactement comme dans le fichier</strong> : uniquement avec des contours incorporés. Le texte apparaît exactement comme l'original, mais ne peut plus être modifié en tant que texte.</li>
+<li><strong>Autre police …</strong> : n'importe quelle police installée.</li>
+</ul>
+<p><strong>Obtenir la police</strong> ouvre la police sur Google Fonts (si elle y est disponible), des alternatives libres ou une recherche web sur son nom. Si vous avez installé une police entre-temps, cliquez sur <strong>Recharger les polices</strong> : TANGENTA charge les nouvelles polices et compare à nouveau.</p>
+<p>Cliquez sur <strong>Importer</strong> pour ouvrir le fichier avec ces substitutions, ou sur <strong>Annuler</strong>.</p>
+<h2 id="baseline-grid"><a name="baseline-grid"></a>Grille de ligne de base</h2>
+<p>La grille de ligne de base est un ensemble de lignes horizontales régulièrement espacées sur la page. Le texte courant peut y placer ses lignes, de sorte que les lignes des colonnes et des cadres voisins se trouvent exactement à la même hauteur.</p>
+<h3 id="afficher-et-configurer"><a name="afficher-et-configurer"></a>Afficher et configurer</h3>
+<ul>
+<li><strong>Affichage &gt; Grille de ligne de base</strong> affiche et masque la grille.</li>
+<li><strong>Affichage &gt; Aligner sur &gt; Grille de ligne de base</strong> aligne les objets sur les lignes lorsque vous les déplacez.</li>
+<li>Vous définissez les valeurs sous <strong>Outils &gt; Options … &gt; Document &gt; Grille</strong>, dans la section <strong>Grille de ligne de base</strong> :</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Réglage</th>
+<th>Effet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Ligne supérieure (depuis le haut) :</strong></td>
+<td>distance de la première ligne par rapport au bord supérieur de la page</td>
+</tr>
+<tr>
+<td><strong>Espacement des lignes :</strong></td>
+<td>distance d'une ligne à l'autre (en mm)</td>
+</tr>
+<tr>
+<td><strong>Ligne inférieure (depuis le bas) :</strong></td>
+<td>distance minimale de la dernière ligne par rapport au bord inférieur de la page</td>
+</tr>
+<tr>
+<td><strong>Couleur :</strong></td>
+<td>couleur des lignes</td>
+</tr>
+<tr>
+<td><strong>Aligner sur la grille</strong></td>
+<td>alignement sur les lignes (comme dans le menu <strong>Affichage &gt; Aligner sur</strong>)</td>
+</tr>
+<tr>
+<td><strong>Afficher la grille</strong></td>
+<td>grille visible (comme avec <strong>Affichage &gt; Grille de ligne de base</strong>)</td>
+</tr>
+<tr>
+<td><strong>Aligner le texte courant sur la grille</strong></td>
+<td>permet au texte courant de placer ses lignes sur la grille</td>
+</tr>
+<tr>
+<td><strong>Réinitialiser les lignes déplacées (n)</strong></td>
+<td>remet à leur place toutes les lignes déplacées individuellement</td>
+</tr>
+</tbody>
+</table>
+<h3 id="aligner-le-texte-courant-sur-la-grille"><a name="aligner-le-texte-courant-sur-la-grille"></a>Aligner le texte courant sur la grille</h3>
+<ol>
+<li>Sous <strong>Outils &gt; Options … &gt; Document &gt; Grille</strong>, activez <strong>Aligner le texte courant sur la grille</strong>.</li>
+<li>Sélectionnez un cadre de texte courant ou modifiez-le avec l'outil Texte.</li>
+<li>Dans la barre de propriétés, cliquez sur <strong>Aligner sur la grille de lignes de base</strong>.</li>
+</ol>
+<p>Les lignes du cadre reposent maintenant sur les lignes de la grille. Pour les cadres liés, le réglage s'applique à toute la chaîne. Le bouton n'est actif que pour le texte courant et seulement si le document autorise l'alignement sur la grille.</p>
+<p>La grille appartient au <strong>document</strong> : tous les cadres de toutes les pages s'alignent sur les mêmes lignes, de sorte que les lignes des colonnes et des cadres voisins se trouvent à la même hauteur. Le bouton du cadre ne fait qu'exclure un cadre entier.</p>
+<h3 id="grid-per-paragraph"><a name="grid-per-paragraph"></a>Styles de paragraphe et grille de ligne de base</h3>
+<p>La façon dont un paragraphe suit la grille se règle dans le <strong>style de paragraphe</strong> (boîte de dialogue des styles, onglet <strong>Espacements et retraits</strong>, ou menu fixe <strong>Propriétés du texte</strong>), champ <strong>Grille de ligne de base :</strong></p>
+<table>
+<thead>
+<tr>
+<th>Réglage</th>
+<th>typique pour</th>
+<th>Effet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Toutes les lignes</strong></td>
+<td>corps de texte (par défaut)</td>
+<td>chaque ligne repose sur une ligne de la grille</td>
+</tr>
+<tr>
+<td><strong>Première ligne seulement</strong></td>
+<td>titres</td>
+<td>la première ligne repose sur la grille, les lignes suivantes utilisent leur propre interligne, plus serré</td>
+</tr>
+<tr>
+<td><strong>Ne pas aligner</strong></td>
+<td>légendes, notes de bas de page, citations en petits caractères</td>
+<td>interligne propre, indépendant de la grille</td>
+</tr>
+</tbody>
+</table>
+<p>Le paragraphe suivant avec <strong>Toutes les lignes</strong> se réaligne toujours, de sorte que le corps de texte continue sur la grille après un titre ou une légende.</p>
+<ul>
+<li>L'<strong>espace au-dessus/en dessous</strong> est arrondi au nombre entier de lignes de grille supérieur. La boîte de dialogue des styles indique en dessous à combien de lignes de grille correspond l'espacement.</li>
+<li><strong>Interligne = grille</strong> choisit l'interligne de sorte que chaque ligne occupe exactement un pas de grille (deux pas ou plus pour les grands corps). Recommandé pour le corps de texte : il n'y a alors pas de trous.</li>
+</ul>
+<h3 id="modifier-les-lignes-avec-la-souris"><a name="modifier-les-lignes-avec-la-souris"></a>Modifier les lignes avec la souris</h3>
+<p>Lorsque la grille est affichée, des poignées apparaissent sur les lignes à côté de la page. Faites-les glisser avec l'outil Sélecteur :</p>
+<table>
+<thead>
+<tr>
+<th>Poignée</th>
+<th>Effet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>glisser la première ou la dernière ligne</td>
+<td>étire ou comprime la grille ; l'autre ligne d'extrémité reste en place</td>
+</tr>
+<tr>
+<td>glisser une autre ligne</td>
+<td>déplace uniquement cette ligne, p. ex. pour les titres et sous-titres</td>
+</tr>
+<tr>
+<td><code>Ctrl</code>+glisser</td>
+<td>déplace uniquement la ligne glissée (y compris la première ou la dernière)</td>
+</tr>
+<tr>
+<td><code>Shift</code>+glisser</td>
+<td>déplace toute la grille</td>
+</tr>
+<tr>
+<td>double-clic sur une poignée</td>
+<td>réinitialise une ligne déplacée</td>
+</tr>
+<tr>
+<td>clic droit sur une poignée</td>
+<td>menu avec <strong>Réinitialiser la ligne de base</strong>, <strong>Réinitialiser toutes les lignes de base</strong> et <strong>Configurer la grille de lignes de base …</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Une ligne déplacée conserve son décalage même si vous modifiez ensuite l'espacement ou la ligne supérieure de la grille.</p>
+</body></html>

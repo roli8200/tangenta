@@ -192,8 +192,8 @@ void TransformDocker::refresh()
         break;
     case Page::Size:
         m_title->setText(tr("Grösse"));
-        m_labelA->setText(tr("B:"));
-        m_labelB->setText(tr("H:"));
+        m_labelA->setText(tr("B:", "Breite"));
+        m_labelB->setText(tr("H:", "Höhe"));
         m_a->setSuffix(QStringLiteral(" mm"));
         m_b->setSuffix(QStringLiteral(" mm"));
         m_a->setValue(r.width());

@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Scripts JavaScript</title><style>
+body { font-size: 10pt; color: #1d1d1d; }
+h1 { font-size: 18pt; color: #1f2d3a; margin-top: 4px; margin-bottom: 10px; }
+h2 { font-size: 13pt; color: #1f2d3a; margin-top: 18px; margin-bottom: 6px; }
+h3 { font-size: 11pt; color: #1f2d3a; margin-top: 12px; margin-bottom: 4px; }
+p, li { line-height: 135%; }
+code { font-family: Consolas, 'DejaVu Sans Mono', monospace; background-color: #f2f3f5; }
+pre { font-family: Consolas, 'DejaVu Sans Mono', monospace; background-color: #f2f3f5; padding: 6px; }
+table { border-collapse: collapse; margin-top: 4px; margin-bottom: 8px; }
+th { background-color: #e4ecf6; text-align: left; padding: 3px 8px; }
+td { padding: 3px 8px; }
+blockquote { background-color: #fff6e5; margin: 6px 0px; padding: 4px 10px; }
+a { color: #1f5fae; }
+</style></head>
+<body>
+<h1 id="scripts-javascript"><a name="scripts-javascript"></a>Scripts JavaScript</h1>
+<p>Avec des scripts en JavaScript, vous automatisez les tâches répétitives : créer des formes en grille, modifier de nombreux objets à la fois, calculer des valeurs. Ce chapitre présente le menu fixe Scripts, le dossier des scripts et l'interface de script.</p>
+<h2 id="docker-script"><a name="docker-script"></a>Menu fixe Scripts</h2>
+<p>Ouvrez le menu fixe avec <strong>Outils &gt; Scripts &gt; Éditeur de scripts</strong> ou via <strong>Fenêtre &gt; Menus fixes &gt; Scripts</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Zone</th>
+<th>Fonction</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Liste déroulante en haut</td>
+<td><strong>(Nouveau script)</strong> ou un script du dossier des scripts ; la sélection le charge dans l'éditeur</td>
+</tr>
+<tr>
+<td>Bouton <strong>Exécuter</strong></td>
+<td>exécute le script de l'éditeur ; <code>Ctrl+Enter</code> dans l'éditeur fait de même</td>
+</tr>
+<tr>
+<td>Bouton <strong>Enregistrer dans le dossier des scripts</strong></td>
+<td>demande un nom et l'enregistre comme fichier <code>.js</code></td>
+</tr>
+<tr>
+<td>Bouton <strong>Ouvrir le dossier des scripts</strong></td>
+<td>ouvre le dossier dans le gestionnaire de fichiers</td>
+</tr>
+<tr>
+<td>Éditeur</td>
+<td>le code source ; à la première ouverture, il contient un script d'exemple</td>
+</tr>
+<tr>
+<td>Sortie</td>
+<td>ce que le script affiche avec <code>console.log</code> ; les messages d'erreur apparaissent en rouge</td>
+</tr>
+</tbody>
+</table>
+<h3 id="crire-et-ex-cuter-un-script"><a name="crire-et-ex-cuter-un-script"></a>Écrire et exécuter un script</h3>
+<ol>
+<li>Choisissez <strong>(Nouveau script)</strong> ou un script enregistré.</li>
+<li>Écrivez ou modifiez le code dans l'éditeur.</li>
+<li>Appuyez sur <code>Ctrl+Enter</code> ou cliquez sur <strong>Exécuter</strong>.</li>
+<li>Si le résultat ne vous convient pas, <code>Ctrl+Z</code> annule toute l'exécution.</li>
+</ol>
+<p>Bon à savoir :</p>
+<ul>
+<li>Une exécution constitue <strong>une</strong> étape d'annulation.</li>
+<li>Si une erreur se produit, le document reste inchangé ; le message d'erreur apparaît dans la sortie.</li>
+<li>Si un script dure plus longtemps que la limite de temps (30 secondes par défaut), il est interrompu.</li>
+<li>Les scripts n'ont accès ni aux fichiers, ni au réseau, ni aux autres programmes.</li>
+</ul>
+<h2 id="dossier-des-scripts-et-menu-scripts"><a name="dossier-des-scripts-et-menu-scripts"></a>Dossier des scripts et menu Scripts</h2>
+<p>Les scripts enregistrés sont stockés sous forme de fichiers <code>.js</code> dans le dossier des scripts. Le menu <strong>Outils &gt; Scripts</strong> contient :</p>
+<ul>
+<li><strong>Éditeur de scripts</strong> : ouvre le menu fixe.</li>
+<li><strong>Exécuter un script …</strong> : permet de choisir n'importe quel fichier <code>.js</code> et l'exécute.</li>
+<li>tous les scripts du dossier des scripts, prêts à être exécutés directement</li>
+<li><strong>Ouvrir le dossier des scripts</strong></li>
+</ul>
+<p>Si un script lancé depuis le menu échoue, le menu fixe s'ouvre avec le message d'erreur.</p>
+<p>Sous <strong>Outils &gt; Options &gt; Espace de travail &gt; Scripts</strong>, vous définissez :</p>
+<table>
+<thead>
+<tr>
+<th>Paramètre</th>
+<th>Signification</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Dossier des scripts :</strong></td>
+<td>dossier des scripts ; vide = dossier <code>Skripte</code> dans le dossier de données du programme (sous Windows <code>%APPDATA%\Tangenta\Tangenta\Skripte</code>)</td>
+</tr>
+<tr>
+<td><strong>Interrompre le script après :</strong></td>
+<td>limite de temps en secondes (1–3600)</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>Astuce :</strong> Enregistrez les scripts que vous utilisez souvent dans le dossier des scripts. Ils apparaissent alors directement dans le menu <strong>Outils &gt; Scripts</strong>.</p>
+</blockquote>
+<h2 id="principes-de-l-interface"><a name="principes-de-l-interface"></a>Principes de l'interface</h2>
+<p>Les scripts sont écrits en JavaScript (ECMAScript 7) et agissent sur le document par l'intermédiaire de l'objet <code>tg</code>.</p>
+<ul>
+<li>Dimensions en <strong>millimètres</strong>, coordonnées de la page : (0,0) se trouve en haut à gauche, y augmente vers le bas.</li>
+<li>Couleurs sous la forme <code>"#rrggbb"</code>, <code>"#rrggbbaa"</code> ou de noms comme <code>"orange"</code> ou <code>"royalblue"</code> ; <code>null</code> signifie aucune couleur.</li>
+<li>Les nouveaux objets reçoivent le remplissage et le contour par défaut. Après l'exécution, le dernier objet créé est sélectionné (ou ce que <code>tg.select</code> a défini).</li>
+</ul>
+<h2 id="l-objet-tg"><a name="l-objet-tg"></a>L'objet tg</h2>
+<table>
+<thead>
+<tr>
+<th>Propriété / fonction</th>
+<th>Signification</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>tg.pageCount</code></td>
+<td>nombre de pages</td>
+</tr>
+<tr>
+<td><code>tg.currentPage</code></td>
+<td>page active (à partir de 1), modifiable</td>
+</tr>
+<tr>
+<td><code>tg.pageWidth</code>, <code>tg.pageHeight</code></td>
+<td>taille de la page active en mm</td>
+</tr>
+<tr>
+<td><code>tg.version</code></td>
+<td>version de l'interface de script</td>
+</tr>
+<tr>
+<td><code>tg.rectangle(x, y, w, h, radius?)</code></td>
+<td>rectangle, éventuellement avec des coins arrondis</td>
+</tr>
+<tr>
+<td><code>tg.ellipse(x, y, w, h)</code></td>
+<td>ellipse</td>
+</tr>
+<tr>
+<td><code>tg.polygon(x, y, w, h, corners?, star?)</code></td>
+<td>polygone ou étoile (5 sommets par défaut)</td>
+</tr>
+<tr>
+<td><code>tg.line(x1, y1, x2, y2)</code></td>
+<td>ligne</td>
+</tr>
+<tr>
+<td><code>tg.polyline([[x, y], …], closed?)</code></td>
+<td>ligne brisée</td>
+</tr>
+<tr>
+<td><code>tg.text(x, y, text, pt?, font?)</code></td>
+<td>texte artistique (24 pt par défaut)</td>
+</tr>
+<tr>
+<td><code>tg.selection()</code></td>
+<td>objets sélectionnés</td>
+</tr>
+<tr>
+<td><code>tg.select(obj)</code> ou <code>tg.select([obj, …])</code></td>
+<td>définir la sélection</td>
+</tr>
+<tr>
+<td><code>tg.objects()</code></td>
+<td>tous les objets de la page active</td>
+</tr>
+<tr>
+<td><code>tg.find(id)</code></td>
+<td>objet d'après son numéro</td>
+</tr>
+<tr>
+<td><code>console.log(…)</code>, <code>tg.print(…)</code></td>
+<td>sortie dans le menu fixe</td>
+</tr>
+</tbody>
+</table>
+<h2 id="objets"><a name="objets"></a>Objets</h2>
+<p>Les fonctions de <code>tg</code> renvoient des objets dotés de ces propriétés et fonctions :</p>
+<table>
+<thead>
+<tr>
+<th>Propriété / fonction</th>
+<th>Signification</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code>, <code>type</code></td>
+<td>numéro et type (<code>rectangle</code>, <code>ellipse</code>, <code>polygon</code>, <code>curve</code>, <code>text</code>, <code>table</code>, <code>image</code> …)</td>
+</tr>
+<tr>
+<td><code>x</code>, <code>y</code>, <code>width</code>, <code>height</code></td>
+<td>rectangle englobant ; les modifier déplace ou met à l'échelle l'objet</td>
+</tr>
+<tr>
+<td><code>fill</code>, <code>stroke</code>, <code>strokeWidth</code></td>
+<td>couleur de remplissage, couleur de contour, épaisseur du contour en mm</td>
+</tr>
+<tr>
+<td><code>text</code></td>
+<td>contenu d'un objet texte</td>
+</tr>
+<tr>
+<td><code>name</code></td>
+<td>nom dans le Gestionnaire d'objets</td>
+</tr>
+<tr>
+<td><code>move(dx, dy)</code>, <code>moveTo(x, y)</code></td>
+<td>déplacer, de manière relative ou vers une position</td>
+</tr>
+<tr>
+<td><code>rotate(degrees, cx?, cy?)</code></td>
+<td>faire pivoter dans le sens antihoraire ; sans centre, autour du milieu</td>
+</tr>
+<tr>
+<td><code>scale(sx, sy?)</code></td>
+<td>mettre à l'échelle autour du centre</td>
+</tr>
+<tr>
+<td><code>duplicate(dx?, dy?)</code></td>
+<td>copier ; renvoie le nouvel objet</td>
+</tr>
+<tr>
+<td><code>remove()</code></td>
+<td>supprimer</td>
+</tr>
+<tr>
+<td><code>properties()</code>, <code>get(name)</code>, <code>set(name, value)</code></td>
+<td>lire et définir les valeurs de la barre de propriétés, par exemple <code>points</code> pour un polygone, <code>rows</code>/<code>columns</code> pour un tableau</td>
+</tr>
+</tbody>
+</table>
+<h2 id="exemples"><a name="exemples"></a>Exemples</h2>
+<p>Grille de cercles, couleur par colonne :</p>
+<pre><code class="language-js">const colors = [&quot;crimson&quot;, &quot;orange&quot;, &quot;gold&quot;, &quot;seagreen&quot;, &quot;royalblue&quot;];
+for (let r = 0; r &lt; 4; r++)
+    for (let c = 0; c &lt; colors.length; c++) {
+        const k = tg.ellipse(20 + c * 30, 20 + r * 30, 24, 24);
+        k.fill = colors[c];
+        k.stroke = null;
+    }
+</code></pre>
+<p>Déplacer tous les objets sélectionnés de 5 mm vers la droite et leur donner un contour rouge :</p>
+<pre><code class="language-js">for (const o of tg.selection()) {
+    o.move(5, 0);
+    o.stroke = &quot;red&quot;;
+}
+</code></pre>
+<p>Afficher les informations de la page :</p>
+<pre><code class="language-js">console.log(tg.currentPage, &quot;/&quot;, tg.pageCount, &quot;–&quot;, tg.pageWidth, &quot;x&quot;, tg.pageHeight, &quot;mm&quot;);
+</code></pre>
+<blockquote>
+<p><strong>Astuce :</strong> L'<a href="09-ki.html#docker-ai">Assistant IA</a> dessine lui-même des formes simples à l'aide de scripts comme ceux-ci.</p>
+</blockquote>
+</body></html>

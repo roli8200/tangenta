@@ -33,7 +33,9 @@ SuperClipBar::SuperClipBar(Canvas& canvas)
         return b;
     };
     m_edit = button(QStringLiteral("clip-edit"), tr("SuperClip bearbeiten"), [&ed] {
-        if (ed.selectSuperClipContents())
+        // Ein Inhalt bleibt gewählt (wie im Menü und in der Hilfe; Bitmap-Befehle gleich verfügbar, Video 58);
+        // bei mehreren wählt man den gewünschten selbst
+        if (ed.selectSuperClipContents() && ed.selection().size() > 1)
             ed.clearSelection();
     });
     m_select = button(QStringLiteral("clip-select"), tr("SuperClip-Inhalt auswählen"), [&ed] { ed.selectSuperClipContents(); });
@@ -49,6 +51,12 @@ SuperClipBar::SuperClipBar(Canvas& canvas)
                                     std::pair{Fit::FillProportional, tr("Rahmen proportional &füllen")}, std::pair{Fit::Stretch, tr("Inhalt auf Rahmengrösse &strecken")}})
         fitMenu->addAction(text, this, [&ed, f = fit] { ed.fitSuperClipContents(f); });
     m_fit->setMenu(fitMenu);
+    m_cutOut = button(QStringLiteral("clip-cutout"), tr("Aussen zeigen: die Rahmenform aus dem Inhalt ausstanzen"), {});
+    m_cutOut->setCheckable(true);
+    connect(m_cutOut, &QToolButton::toggled, this, [&ed](bool on) { ed.setSuperClipCutOut(on); });
+    m_frameHidden = button(QStringLiteral("clip-frame-hidden"), tr("Rahmen ausblenden (nur als Maske)"), {});
+    m_frameHidden->setCheckable(true);
+    connect(m_frameHidden, &QToolButton::toggled, this, [&ed](bool on) { ed.setSuperClipFrameHidden(on); });
     m_finish = new QToolButton(this);
     m_finish->setIcon(icon(QStringLiteral("clip-finish")));
     m_finish->setText(tr("Fertig"));
@@ -60,13 +68,15 @@ SuperClipBar::SuperClipBar(Canvas& canvas)
     hide();
 }
 
-void SuperClipBar::sync(bool editing, bool locked)
+void SuperClipBar::sync(bool editing, bool locked, bool cutOut, bool frameHidden)
 {
-    for (QToolButton* b : {m_edit, m_select, m_extract, m_lock, m_fit})
+    for (QToolButton* b : {m_edit, m_select, m_extract, m_lock, m_fit, m_cutOut, m_frameHidden})
         b->setVisible(!editing);
     m_finish->setVisible(editing);
-    const QSignalBlocker block(m_lock);
+    const QSignalBlocker block(m_lock), blockCut(m_cutOut), blockFrame(m_frameHidden);
     m_lock->setChecked(locked);
+    m_cutOut->setChecked(cutOut);
+    m_frameHidden->setChecked(frameHidden);
     adjustSize();
 }
 

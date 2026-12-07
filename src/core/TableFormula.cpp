@@ -12,6 +12,34 @@
 
 namespace vek::tablecalc {
 
+namespace {
+QChar g_group = QChar(0x2019);
+} // namespace
+
+void setGroupSeparator(QChar separator)
+{
+    g_group = separator;
+}
+
+QChar groupSeparator()
+{
+    return g_group;
+}
+
+namespace {
+
+// Zahlen in Tabellen auf jedem Rechner gleich und so, wie das Menü es verspricht: 1’234.50 (eingetippt wird mit
+// Punkt oder Komma). Vorher folgten sie dem Gebietsschema des Systems: ein deutsches zeigte «CHF 67,50» (Video 54)
+QString swissNumber(double value, int decimals, bool thousands)
+{
+    QLocale l(QLocale::German, QLocale::Switzerland);
+    l.setNumberOptions(thousands ? QLocale::DefaultNumberOptions : QLocale::OmitGroupSeparator);
+    // typografischer Apostroph wie im Menü (Qt setzt den geraden)
+    return l.toString(value, 'f', decimals).replace(QChar(u'\''), g_group);
+}
+
+} // namespace
+
 QString columnName(int column)
 {
     QString name;
@@ -78,6 +106,9 @@ std::optional<double> parseNumber(const QString& textIn)
     }
     t.remove(u'\'');
     t.remove(QChar(0x2019)); // ’ (Schweizer Tausendertrennzeichen)
+    t.remove(QChar(0x202f)); // schmales Leerzeichen (Französisch, Italienisch …)
+    if (g_group == u',' && t.count(u',') >= 1 && t.contains(u'.'))
+        t.remove(u','); // englische Oberfläche: 1,234.50
     t.remove(QChar(0x00a0));
     t.remove(u' ');
     const qsizetype dot = t.lastIndexOf(u'.'), comma = t.lastIndexOf(u',');
@@ -115,9 +146,7 @@ QString formatNumber(double value)
         if (std::abs(scaled - std::round(scaled)) < 1e-9 * std::max(1.0, std::abs(scaled)))
             break;
     }
-    QLocale locale;
-    locale.setNumberOptions(QLocale::OmitGroupSeparator);
-    return locale.toString(value, 'f', decimals);
+    return swissNumber(value, decimals, false);
 }
 
 std::optional<double> parseTime(const QString& textIn)
@@ -164,6 +193,26 @@ std::optional<double> parseDate(const QString& textIn)
         if (d.isValid())
             break;
     }
+    // Mit Schrägstrich (englisches Excel/Calc, Video 61): ist ein Teil grösser als 12, ist er der Tag; sonst entscheidet
+    // das Gebietsschema (USA: Monat zuerst, Grossbritannien/Frankreich/Italien: Tag zuerst)
+    if (!d.isValid() && t.count(u'/') == 2) {
+        const QStringList parts = t.split(u'/');
+        bool okA = false, okB = false, okY = false;
+        const int a = parts[0].toInt(&okA), b = parts[1].toInt(&okB);
+        int y = parts[2].toInt(&okY);
+        if (okA && okB && okY && (parts[2].size() == 4 || parts[2].size() == 2)) {
+            if (parts[2].size() == 2)
+                y += y < 50 ? 2000 : 1900;
+            bool monthFirst = QLocale().dateFormat(QLocale::ShortFormat).trimmed().startsWith(u'M');
+            if (a > 12)
+                monthFirst = false;
+            else if (b > 12)
+                monthFirst = true;
+            d = monthFirst ? QDate(y, a, b) : QDate(y, b, a);
+            if (d.isValid())
+                return double(QDate(1899, 12, 30).daysTo(d));
+        }
+    }
     if (!d.isValid())
         return std::nullopt;
     if (d.year() < 1950 && t.count(u'.') == 2 && t.section(u'.', 2).size() == 2)
@@ -196,11 +245,9 @@ QString formatValue(const Value& v, const QString& format)
                                                 : v.time ? formatTime(v.number) : formatNumber(v.number))
                                              : v.text;
     const QStringList p = format.split(u':');
-    const QLocale locale;
-    auto grouped = [&locale](double x, int decimals, bool thousands) {
-        QLocale l = locale;
-        l.setNumberOptions(thousands ? QLocale::DefaultNumberOptions : QLocale::OmitGroupSeparator);
-        return l.toString(x, 'f', std::clamp(decimals, 0, 10));
+    const QLocale locale; // Monats- und Tagesnamen
+    auto grouped = [](double x, int decimals, bool thousands) {
+        return swissNumber(x, std::clamp(decimals, 0, 10), thousands);
     };
     const QString kind = p.value(0);
     if (kind == QLatin1String("n"))
@@ -493,9 +540,7 @@ QString renderNumber(double v, const QString& body)
             if (pattern[i] == u'0' || pattern[i] == u'#' || pattern[i] == u'?')
                 ++decimals;
     const bool thousands = pattern.left(dot < 0 ? pattern.size() : dot).contains(u',');
-    QLocale l;
-    l.setNumberOptions(thousands ? QLocale::DefaultNumberOptions : QLocale::OmitGroupSeparator);
-    QString num = l.toString(percent ? v * 100.0 : v, 'f', decimals);
+    QString num = swissNumber(percent ? v * 100.0 : v, decimals, thousands);
     if (percent && !suffix.contains(u'%'))
         num += u'%';
     return prefix + num + suffix;

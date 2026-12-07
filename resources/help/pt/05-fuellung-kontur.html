@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Preenchimento e contorno</title><style>
+body { font-size: 10pt; color: #1d1d1d; }
+h1 { font-size: 18pt; color: #1f2d3a; margin-top: 4px; margin-bottom: 10px; }
+h2 { font-size: 13pt; color: #1f2d3a; margin-top: 18px; margin-bottom: 6px; }
+h3 { font-size: 11pt; color: #1f2d3a; margin-top: 12px; margin-bottom: 4px; }
+p, li { line-height: 135%; }
+code { font-family: Consolas, 'DejaVu Sans Mono', monospace; background-color: #f2f3f5; }
+pre { font-family: Consolas, 'DejaVu Sans Mono', monospace; background-color: #f2f3f5; padding: 6px; }
+table { border-collapse: collapse; margin-top: 4px; margin-bottom: 8px; }
+th { background-color: #e4ecf6; text-align: left; padding: 3px 8px; }
+td { padding: 3px 8px; }
+blockquote { background-color: #fff6e5; margin: 6px 0px; padding: 4px 10px; }
+a { color: #1f5fae; }
+</style></head>
+<body>
+<h1 id="preenchimento-e-contorno"><a name="preenchimento-e-contorno"></a>Preenchimento e contorno</h1>
+<p>Todo objeto tem um preenchimento (a área) e um contorno (a linha da borda). Este capítulo mostra como escolher cores, criar preenchimentos gradientes, padrões e preenchimentos de malha e definir contornos com largura, estilo de linha, cantos e pontas de seta.</p>
+<h2 id="vis-o-geral"><a name="vis-o-geral"></a>Visão geral</h2>
+<p>Você chega ao preenchimento e ao contorno de várias formas:</p>
+<ul>
+<li><strong>Paleta de cores</strong> na borda direita da janela: o clique esquerdo preenche, o clique direito colore o contorno.</li>
+<li><strong>Organizar &gt; Preenchimento</strong> e <strong>Organizar &gt; Contorno</strong>, com todos os tipos de preenchimento e comandos de contorno. Os mesmos comandos estão nos submenus <strong>Preenchimento</strong> e <strong>Contorno</strong> da caixa de ferramentas.</li>
+<li><strong>Barra de propriedades</strong>: largura do contorno, estilo de linha e pontas de seta do objeto selecionado.</li>
+<li><strong>Janela de encaixe Propriedades do objeto</strong> (<code>Alt+Enter</code>): preenchimento, contorno, transparência e modo de mesclagem em um só lugar.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Comando</th>
+<th>Atalho</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Preenchimento uniforme …</td>
+<td><code>Shift+F11</code></td>
+</tr>
+<tr>
+<td>Preenchimento gradiente …</td>
+<td><code>F11</code></td>
+</tr>
+<tr>
+<td>Caneta de contorno …</td>
+<td><code>F12</code></td>
+</tr>
+<tr>
+<td>Cor do contorno …</td>
+<td><code>Shift+F12</code></td>
+</tr>
+<tr>
+<td>Preenchimento interativo (ferramenta)</td>
+<td><code>G</code></td>
+</tr>
+<tr>
+<td>Preenchimento de malha (ferramenta)</td>
+<td><code>M</code></td>
+</tr>
+<tr>
+<td>Propriedades do objeto</td>
+<td><code>Alt+Enter</code></td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>Dica:</strong> Se nada estiver selecionado quando você escolher uma cor, ela se torna o padrão para os objetos que você desenhar depois.</p>
+</blockquote>
+<h2 id="paleta-de-cores"><a name="paleta-de-cores"></a>Paleta de cores</h2>
+<p>A paleta de cores mostra as cores padrão como amostras de cor. A amostra <strong>Nenhuma</strong> (riscada) remove o preenchimento ou o contorno.</p>
+<ul>
+<li><strong>Clique esquerdo</strong> em uma amostra de cor: preenchimento dos objetos selecionados.</li>
+<li><strong>Clique direito</strong> em uma amostra de cor: cor do contorno dos objetos selecionados.</li>
+<li><strong>Arrastar uma cor</strong>: se você arrastar uma amostra de cor com o botão esquerdo do mouse até um objeto, esse objeto recebe a cor como preenchimento – mesmo que não esteja selecionado. Com a ferramenta <strong>Preenchimento interativo</strong>, uma cor arrastada colore um nó do preenchimento gradiente ou adiciona um novo nó na linha do gradiente.</li>
+<li>O botão no topo da paleta (<strong>Expandir paleta de cores</strong>) mostra todas as cores em colunas lado a lado.</li>
+<li>Se nem todas as cores couberem na barra, role com as setas ou com a roda do mouse.</li>
+<li>Quando você passa o mouse sobre uma amostra de cor, a dica de ferramenta mostra o nome, os valores RGB e o valor hexadecimal da cor.</li>
+</ul>
+<p>Você adiciona cores próprias com o <strong>Conta-gotas de cor</strong> (veja "Capturar cores com o conta-gotas" abaixo).</p>
+<h2 id="paleta-do-documento"><a name="paleta-do-documento"></a>Paleta do documento</h2>
+<p>A <strong>paleta do documento</strong> é a barra de cores embaixo, acima da barra de status (<strong>Janela &gt; Paleta do documento</strong>). Ela pertence ao documento e é salva com ele.</p>
+<ul>
+<li>Na frente ficam <strong>+</strong> (nova cor) e o campo <strong>nenhuma</strong>, seguidos das suas <strong>cores próprias</strong>. Depois de uma linha fina, aparecem automaticamente todas as outras cores usadas no documento (preenchimentos, cores de gradientes, contornos, cores de texto).</li>
+<li>O <strong>clique esquerdo</strong> colore o preenchimento da seleção, o <strong>clique direito</strong> o contorno. Uma amostra pode ser arrastada para a área de desenho exatamente como na paleta de cores.</li>
+<li><strong>Nova cor</strong>: clique em <strong>+</strong> para abrir a caixa de diálogo de cores.</li>
+<li><strong>Trazer cores da paleta de cores</strong>: arraste uma amostra da paleta de cores à direita (ou da caixa de diálogo de cores) para a paleta do documento.</li>
+<li><strong>Menu</strong>: clique com o botão direito em um ponto vazio ou mantenha o botão direito pressionado sobre uma amostra. Ele oferece <strong>Nova cor …</strong>, <strong>Adicionar cores da seleção</strong>, para as cores próprias <strong>Editar cor …</strong> e <strong>Remover da paleta</strong> e, para as cores usadas, <strong>Manter a cor na paleta</strong>.</li>
+</ul>
+<p>As alterações na paleta do documento podem ser desfeitas.</p>
+<h2 id="dlg-color"><a name="dlg-color"></a>Escolher uma cor</h2>
+<p>A caixa de diálogo de cores aparece sempre que você define uma única cor: com <strong>Organizar &gt; Preenchimento &gt; Preenchimento uniforme …</strong> (<code>Shift+F11</code>), <strong>Organizar &gt; Contorno &gt; Cor do contorno …</strong> (<code>Shift+F12</code>) e em todos os campos de cor de outras caixas de diálogo.</p>
+<p>A caixa de diálogo tem duas abas:</p>
+<ul>
+<li><strong>Modelos</strong>: em <strong>Modelo:</strong>, escolha entre RGB e HSB. No campo grande, você define a saturação e o brilho; na faixa vertical ao lado, o matiz.</li>
+<li><strong>Paletas</strong>: a <strong>Paleta RGB padrão</strong> em forma de grade. Com o controle deslizante <strong>Tonalidade:</strong>, você clareia a cor escolhida (100 = cor plena).</li>
+</ul>
+<p>No lado direito da caixa de diálogo:</p>
+<ul>
+<li><strong>Conta-gotas</strong> (ícone no canto superior esquerdo): clique nele e depois em qualquer lugar da tela para capturar uma cor – mesmo fora do TANGENTA.</li>
+<li><strong>Visualização</strong>: a cor anterior em cima, a nova cor embaixo.</li>
+<li><strong>Hex</strong>: o valor da cor como número hexadecimal, por exemplo <code>1F5FAE</code>. Você pode digitá-lo diretamente.</li>
+<li>Três campos numéricos com os valores do modelo escolhido (R, G, B ou H, S, B).</li>
+<li><strong>Nome:</strong> escolha uma cor com nome da paleta padrão.</li>
+</ul>
+<p>Confirme com <strong>OK</strong>.</p>
+<h2 id="preenchimento-uniforme"><a name="preenchimento-uniforme"></a>Preenchimento uniforme</h2>
+<p>Um preenchimento uniforme é uma única cor.</p>
+<ol>
+<li>Selecione o objeto.</li>
+<li>Clique em uma cor da paleta – ou escolha <strong>Organizar &gt; Preenchimento &gt; Preenchimento uniforme …</strong> (<code>Shift+F11</code>) e defina a cor na <a href="#dlg-color">caixa de diálogo de cores</a>.</li>
+</ol>
+<p><strong>Organizar &gt; Preenchimento &gt; Sem preenchimento</strong> torna o interior do objeto transparente; só o contorno continua visível.</p>
+<h2 id="dlg-gradient"><a name="dlg-gradient"></a>Preenchimento gradiente</h2>
+<p>Um preenchimento gradiente passa de uma cor para outra, por quantas cores intermediárias você quiser. Abra a caixa de diálogo com <strong>Organizar &gt; Preenchimento &gt; Preenchimento gradiente …</strong> (<code>F11</code>). Se o objeto ainda não tiver um preenchimento gradiente, a caixa de diálogo começa com um preenchimento linear da cor de preenchimento anterior até o branco.</p>
+<p>Configurações da caixa de diálogo <strong>Preenchimento gradiente</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Efeito</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Tipo:</strong></td>
+<td><strong>Linear</strong> (reto), <strong>Radial</strong> (circular a partir do centro) ou <strong>Cônico</strong> (em volta do ponto central)</td>
+</tr>
+<tr>
+<td><strong>Deslocamento do centro</strong> – <strong>Horizontal:</strong> / <strong>Vertical:</strong></td>
+<td>move o centro dos preenchimentos radiais e cônicos, em porcentagem do tamanho do objeto</td>
+</tr>
+<tr>
+<td><strong>Ângulo:</strong></td>
+<td>direção do preenchimento em graus</td>
+</tr>
+<tr>
+<td><strong>Preenchimento da borda:</strong></td>
+<td>parte no início e no fim que mostra a cor final sem alteração (0 a 49 %)</td>
+</tr>
+</tbody>
+</table>
+<p>Em <strong>Mistura de cores</strong>, escolha:</p>
+<ul>
+<li><strong>Duas cores</strong>: <strong>De:</strong> e <strong>Até:</strong> definem a cor inicial e a final; o controle deslizante <strong>Ponto médio:</strong> move o ponto em que as duas cores se misturam meio a meio.</li>
+<li><strong>Personalizado</strong>: na barra de cores, você adiciona quantas paradas de cor quiser. Um clique seleciona uma parada de cor, arrastar a move, um clique duplo adiciona uma nova, <code>Del</code> exclui a selecionada. Para a parada selecionada, defina <strong>Posição:</strong> (em %) e <strong>Cor:</strong>.</li>
+</ul>
+<p>A visualização mostra o preenchimento nas proporções do objeto.</p>
+<p><img alt="Caixa de diálogo Preenchimento gradiente com um preenchimento personalizado de três paradas de cor" src="../img/en/dlg-gradient.png" width="720" /></p>
+<h3 id="editar-o-preenchimento-diretamente-no-objeto"><a name="editar-o-preenchimento-diretamente-no-objeto"></a>Editar o preenchimento diretamente no objeto</h3>
+<p>Com a ferramenta <strong>Preenchimento interativo</strong> (<code>G</code>), você cria preenchimentos gradientes diretamente na área de desenho; veja também <a href="03-werkzeuge.html#tool-fill">Ferramentas</a>.</p>
+<ol>
+<li>Selecione o objeto e pressione <code>G</code>.</li>
+<li>Arraste sobre o objeto: é criado um preenchimento linear da cor de preenchimento anterior até o branco ao longo da linha arrastada.</li>
+<li>Arraste os pontos das extremidades para alterar a direção e o comprimento.</li>
+</ol>
+<p>Outras ações:</p>
+<ul>
+<li><strong>Clicar em um nó</strong>: aparece ao lado do nó uma pequena janela com a cor, o conta-gotas, a transparência do nó e – nos nós intermediários – a posição dele.</li>
+<li><strong>Clicar duas vezes na linha do gradiente</strong>: adiciona ali um nó com a cor desse ponto.</li>
+<li><strong>Clicar com o botão direito em um nó intermediário</strong> ou pressionar <code>Del</code>: remove-o.</li>
+<li><strong>Clicar em uma cor da paleta</strong> enquanto um nó está selecionado: colore o nó.</li>
+<li><strong>Arrastar uma cor da paleta até um nó ou até a linha</strong>: colore o nó ou adiciona um novo nó nessa cor.</li>
+<li>Com duas cores, mova o ponto médio com o controle deslizante no meio da linha.</li>
+</ul>
+<p>Na barra de propriedades, você define <strong>Tipo de preenchimento</strong> (Sem preenchimento, Uniforme, Linear, Radial, Cônico), <strong>Cor inicial</strong>, <strong>Cor final</strong>, <strong>Ângulo do gradiente</strong> e <strong>Preenchimento da borda</strong>. <strong>Preenchimento gradiente …</strong> abre a caixa de diálogo.</p>
+<p><a href="https://www.youtube.com/watch?v=kMmbYMK-XjA">Vídeo: Letra T como uma fita dobrada – Preenchimento inteligente e preenchimento gradiente</a>
+<a href="https://www.youtube.com/watch?v=WIikt-8EeLI">Vídeo: Infográfico com fitas de papel dobradas – preenchimentos gradientes, realce e matiz</a>
+<a href="https://www.youtube.com/watch?v=WoF8l2iVe-w">Vídeo: Design de logotipo: gota de lótus com a ferramenta Bézier e preenchimentos gradientes</a></p>
+<h2 id="dlg-pattern"><a name="dlg-pattern"></a>Preenchimento de padrão e de textura</h2>
+<p><strong>Organizar &gt; Preenchimento &gt; Preenchimento de padrão …</strong> e <strong>Organizar &gt; Preenchimento &gt; Preenchimento de textura …</strong> abrem a caixa de diálogo <strong>Preenchimento de padrão e de textura</strong>. No topo, escolha o tipo:</p>
+<ul>
+<li><strong>Duas cores</strong>: um padrão da lista em duas cores. <strong>Primeiro plano:</strong> e <strong>Fundo:</strong> definem as cores.</li>
+<li><strong>Bitmap</strong>: uma imagem é repetida lado a lado. Com <strong>Carregar imagem …</strong>, escolha um arquivo de imagem próprio (PNG, JPEG, BMP, GIF, TIFF).</li>
+<li><strong>Textura</strong>: uma estrutura gerada da lista em duas cores (<strong>Cor 1:</strong>, <strong>Cor 2:</strong>). <strong>Aleatorizar</strong> cria uma nova variante da mesma textura.</li>
+</ul>
+<p><strong>Bloco:</strong> define o tamanho de um bloco do padrão em milímetros. A visualização à direita mostra o resultado.</p>
+<h2 id="preenchimento-de-malha"><a name="preenchimento-de-malha"></a>Preenchimento de malha</h2>
+<p>Um preenchimento de malha coloca uma grade de nós sobre o objeto; cada nó tem a sua própria cor, e as cores se misturam suavemente entre eles. Isso cria transições de cor em várias direções, por exemplo para realces ou tecidos.</p>
+<ol>
+<li>Escolha a ferramenta <strong>Preenchimento de malha</strong> (<code>M</code>); veja também <a href="03-werkzeuge.html#tool-mesh">Ferramentas</a>.</li>
+<li>Clique dentro do objeto. A malha é criada com a cor de preenchimento anterior.</li>
+<li>Clique em um nó e depois em uma cor da paleta.</li>
+</ol>
+<p>Outras ações:</p>
+<ul>
+<li><strong>Arrastar nós</strong>: move os nós selecionados.</li>
+<li><code>Shift</code>+clique: adiciona nós à seleção ou os remove dela.</li>
+<li>Arrastar dentro do objeto ao lado dos nós: moldura de seleção sobre vários nós.</li>
+<li>Na barra de propriedades, defina o <strong>Número de colunas da malha</strong> e o <strong>Número de linhas da malha</strong>. <strong>Limpar malha</strong> volta a ser um preenchimento uniforme.</li>
+</ul>
+<p>O padrão para novas malhas está em <strong>Ferramentas &gt; Opções … &gt; Área de trabalho &gt; Caixa de ferramentas &gt; Preenchimento de malha</strong>.</p>
+<h2 id="contorno"><a name="contorno"></a>Contorno</h2>
+<p>O contorno é a linha que delimita um objeto ou que forma uma linha aberta.</p>
+<p>O caminho rápido:</p>
+<ul>
+<li><strong>Clique direito</strong> em uma cor da paleta: cor do contorno.</li>
+<li><strong>Organizar &gt; Contorno</strong>: <strong>Linha fina</strong>, <strong>0,25 mm</strong>, <strong>0,5 mm</strong>, <strong>1 mm</strong>, <strong>2 mm</strong> definem a largura diretamente; <strong>Sem contorno</strong> o remove.</li>
+<li><strong>Barra de propriedades</strong>: o campo <strong>Largura do contorno</strong> e a lista <strong>Estilo de linha</strong>. Em linhas com extremidades abertas, são adicionados <strong>Ponta de seta no início</strong> e <strong>Ponta de seta no fim</strong>.</li>
+</ul>
+<p>Se quiser continuar editando o contorno como um objeto separado e preenchível, escolha <strong>Organizar &gt; Converter contorno em objeto</strong> (<code>Ctrl+Shift+Q</code>).</p>
+<h3 id="dlg-outline-pen"><a name="dlg-outline-pen"></a>Caneta de contorno</h3>
+<p>Você encontra todas as configurações de contorno na caixa de diálogo <strong>Caneta de contorno</strong>: <strong>Organizar &gt; Contorno &gt; Caneta de contorno …</strong> (<code>F12</code>).</p>
+<table>
+<thead>
+<tr>
+<th>Configuração</th>
+<th>Efeito</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Cor:</strong></td>
+<td>cor do contorno; <strong>Sem contorno</strong> remove o contorno</td>
+</tr>
+<tr>
+<td><strong>Largura:</strong></td>
+<td>largura da linha em mm</td>
+</tr>
+<tr>
+<td><strong>Estilo:</strong></td>
+<td>sólida ou tracejada/pontilhada</td>
+</tr>
+<tr>
+<td><strong>Cantos</strong></td>
+<td><strong>Pontiagudo</strong>, <strong>Arredondado</strong> ou <strong>Chanfrado</strong></td>
+</tr>
+<tr>
+<td><strong>Pontas da linha</strong></td>
+<td><strong>Plana</strong>, <strong>Arredondado</strong> ou <strong>Quadrada</strong></td>
+</tr>
+<tr>
+<td><strong>Posição do contorno</strong></td>
+<td><strong>Centralizado</strong> no caminho, totalmente <strong>Interno</strong> ou totalmente <strong>Externo</strong></td>
+</tr>
+<tr>
+<td><strong>Pontas de seta</strong> – <strong>Início:</strong> / <strong>Fim:</strong></td>
+<td>ponta de seta nas extremidades da linha, por exemplo Seta aberta, Triângulo, Farpa, Círculo, Quadrado, Losango, Barra, Seta dupla, Ponto</td>
+</tr>
+<tr>
+<td><strong>Atrás do preenchimento</strong></td>
+<td>o contorno fica atrás do preenchimento; de contornos largos, só a metade externa continua visível</td>
+</tr>
+<tr>
+<td><strong>Dimensionar com o objeto</strong></td>
+<td>a largura do contorno aumenta e diminui quando você dimensiona o objeto</td>
+</tr>
+<tr>
+<td><strong>Caligrafia</strong> – <strong>Esticar:</strong> / <strong>Ângulo:</strong></td>
+<td>dá à ponta a forma de uma elipse: abaixo de 100 %, a ponta fica mais achatada, e o ângulo a gira. Assim a linha fica mais grossa ou mais fina conforme a direção. <strong>Padrão</strong> volta a 100 % e 0°</td>
+</tr>
+<tr>
+<td><strong>Largura variável</strong></td>
+<td>a largura muda ao longo da linha: predefinições como <strong>Afilado nas duas pontas</strong>, <strong>Afilado no fim</strong>, <strong>Bojudo</strong>, <strong>Estrangulado</strong> ou <strong>Pincelada</strong>. No perfil abaixo, arraste os pontos (largura como múltiplo da largura do contorno); um clique duplo adiciona um ponto, um clique direito o remove</td>
+</tr>
+</tbody>
+</table>
+<p>A <strong>Visualização:</strong> à direita mostra uma área e uma linha aberta com as configurações atuais.</p>
+<p><img alt="Caixa de diálogo Caneta de contorno com pontas de seta e ponta caligráfica" src="../img/en/dlg-outline-pen.png" width="568" /></p>
+<p><a href="https://www.youtube.com/watch?v=mULVFW4GiXg">Vídeo: Curvar texto em uma forma: envelope a partir de objeto, gradiente dourado e contorno duplo</a></p>
+<h2 id="docker-properties"><a name="docker-properties"></a>Propriedades do objeto</h2>
+<p>A janela de encaixe <strong>Propriedades do objeto</strong> mostra as propriedades mais importantes da seleção e permite alterá-las diretamente. Abra-a com <strong>Editar &gt; Propriedades do objeto</strong> (<code>Alt+Enter</code>) ou <strong>Janela &gt; Janelas de encaixe &gt; Propriedades do objeto</strong>.</p>
+<p>No topo aparece o que está selecionado (um objeto com o seu tipo, ou o número de objetos). Abaixo disso:</p>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Efeito</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Nome:</strong></td>
+<td>nome próprio do objeto; ele aparece no Gerenciador de objetos e na barra de status (somente para um único objeto)</td>
+</tr>
+<tr>
+<td><strong>Preenchimento:</strong></td>
+<td>mostra o tipo ou a cor do preenchimento; um clique abre a caixa de diálogo de cores para um preenchimento uniforme</td>
+</tr>
+<tr>
+<td><strong>Contorno:</strong></td>
+<td>mostra a cor do contorno; um clique abre a caixa de diálogo de cores</td>
+</tr>
+<tr>
+<td><strong>Largura do contorno:</strong></td>
+<td>largura em mm</td>
+</tr>
+<tr>
+<td><strong>Estilo de linha:</strong></td>
+<td><strong>Sólida</strong> ou um dos estilos tracejados</td>
+</tr>
+<tr>
+<td><strong>Transparência:</strong></td>
+<td>transparência uniforme em porcentagem</td>
+</tr>
+<tr>
+<td><strong>Modo de mesclagem:</strong></td>
+<td>como o objeto é combinado com o que está abaixo dele; veja <a href="07-effekte.html">Efeitos</a></td>
+</tr>
+<tr>
+<td><strong>Desfoque:</strong></td>
+<td>desfoque gaussiano em mm</td>
+</tr>
+<tr>
+<td><strong>Bloqueado</strong></td>
+<td>bloqueia o objeto contra seleção e alterações</td>
+</tr>
+</tbody>
+</table>
+<h2 id="capturar-cores-com-o-conta-gotas"><a name="capturar-cores-com-o-conta-gotas"></a>Capturar cores com o conta-gotas</h2>
+<p>Os conta-gotas compartilham um submenu na caixa de ferramentas; veja também <a href="03-werkzeuge.html#tool-eyedropper">Ferramentas</a>.</p>
+<h3 id="conta-gotas-de-cor"><a name="conta-gotas-de-cor"></a>Conta-gotas de cor</h3>
+<ol>
+<li>Escolha o <strong>Conta-gotas de cor</strong>.</li>
+<li>Clique em um ponto do desenho. A cor é capturada e aparece como uma amostra de cor ao lado do ponteiro do mouse; o ponteiro vira um balde de tinta.</li>
+<li>Clique dentro de um objeto para preenchê-lo com a cor. Um clique na borda do objeto (ou com a tecla <code>Shift</code> pressionada) define, em vez disso, a cor do contorno.</li>
+</ol>
+<ul>
+<li><code>Ctrl</code>+clique captura uma nova cor, <code>Esc</code> descarta a cor capturada.</li>
+<li><strong>Selecionar da área de trabalho</strong> na barra de propriedades: captura uma cor em qualquer ponto da tela, mesmo em outro programa.</li>
+<li><strong>Adicionar à paleta</strong>: a cor capturada aparece como cor própria na paleta de cores.</li>
+</ul>
+<h3 id="conta-gotas-de-atributos"><a name="conta-gotas-de-atributos"></a>Conta-gotas de atributos</h3>
+<p>O <strong>Conta-gotas de atributos</strong> transfere propriedades inteiras de um objeto para outros.</p>
+<ol>
+<li>Na barra de propriedades, escolha o que é transferido: <strong>Propriedades (preenchimento, contorno, texto)</strong>, <strong>Transformações (tamanho, rotação)</strong> e/ou <strong>Efeitos (transparência, desfoque)</strong>.</li>
+<li>Clique no objeto de origem.</li>
+<li>Clique, um após o outro, nos objetos que devem receber as propriedades.</li>
+</ol>
+<p><code>Ctrl</code>+clique captura um novo objeto de origem, <code>Esc</code> conclui.</p>
+<h3 id="copiar-propriedades"><a name="copiar-propriedades"></a>Copiar propriedades</h3>
+<p><strong>Editar &gt; Copiar propriedades de …</strong> transfere propriedades de forma específica para os objetos selecionados: marque <strong>Caneta de contorno (largura, estilo de linha, setas)</strong>, <strong>Cor do contorno</strong>, <strong>Preenchimento</strong> e/ou <strong>Propriedades do texto</strong> e depois clique no objeto do qual vêm as propriedades.</p>
+</body></html>

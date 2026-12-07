@@ -53,16 +53,16 @@ Ein Kapitel = eine Datei, Name `NN-kurzname.md` (Reihenfolge = Inhaltsverzeichni
 ## Vergebene Kennungen (F1)
 
 Werkzeuge: `tool-pick`, `tool-shape`, `tool-transform`, `tool-crop`, `tool-zoom`, `tool-curve`, `tool-artistic`,
-`tool-rectangle`, `tool-ellipse`, `tool-polygon`, `tool-shapes`, `tool-text`, `tool-table`, `tool-dimension`,
+`tool-rectangle`, `tool-ellipse`, `tool-polygon`, `tool-shapes`, `tool-text`, `tool-table`, `table-paste`, `tool-dimension`,
 `tool-connector`, `tool-livesketch`, `tool-effects`, `tool-fill`, `tool-mesh`, `tool-smartfill`, `tool-eyedropper`, `tool-outline`
 
 Andockfenster: `docker-objects`, `docker-properties`, `docker-transform`, `docker-shaping`, `docker-align`,
 `docker-pages`, `docker-symbols`, `docker-effects`, `docker-lens`, `docker-corners`, `docker-script`,
 `docker-ai`, `docker-artistic`, `docker-changes`, `docker-text`, `docker-styles`, `docker-path-effects`
 
-Dialoge: `dlg-options`, `dlg-customize-toolbars`, `dlg-shortcuts`, `dlg-ai-image`, `dlg-cutout`,
+Dialoge: `dlg-options`, `dlg-customize-toolbars`, `dlg-shortcuts`, `dlg-ai-image`, `dlg-ai-expand`, `dlg-ai-art`, `dlg-cutout`,
 `dlg-cutout-assistant`, `dlg-trace`, `dlg-image-adjust`, `dlg-tone-curve`, `dlg-bitmap-effects`,
-`dlg-image-search`, `dlg-export`, `dlg-pdf`, `dlg-print`, `dlg-imposition`, `dlg-color`, `dlg-gradient`,
+`dlg-image-search`, `dlg-export`, `dlg-pdf`, `dlg-print`, `dlg-imposition`, `print-ready`, `dlg-color`, `dlg-gradient`,
 `dlg-pattern`, `dlg-outline-pen`, `dlg-spell`, `dlg-qrcode`, `dlg-font-match`, `dlg-ai-accounts`, `dlg-print-merge`, `dlg-tiled-clones`, `dlg-mcp`
 
-Themen: `baseline-grid`, `pages`, `layers`, `guides`, `snapping`, `cdr`, `formats`, `clipboard`, `windows`, `page-numbers`, `barcode`, `trace-centerline`, `collect-output`
+Themen: `baseline-grid`, `pages`, `layers`, `guides`, `snapping`, `cdr`, `formats`, `templates`, `clipboard`, `windows`, `page-numbers`, `barcode`, `trace-centerline`, `collect-output`, `first-start`, `languages`, `languages-compare`, `book-view`

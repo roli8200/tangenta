@@ -1486,7 +1486,14 @@ private:
         const int step = st.cid ? 2 : 1;
         for (qsizetype i = 0; i + step - 1 < bytes.size(); i += step) {
             const quint32 code = st.cid ? (quint32(quint8(bytes[i])) << 8) | quint8(bytes[i + 1]) : quint8(bytes[i]);
-            const QString u = unicodeFor(st, code);
+            QString u = unicodeFor(st, code);
+            // Teilschriften (z.B. aus Ghostscript) legen das Leerzeichen auf einen Steuercode (Tabulator 9) ohne Eintrag
+            // in ToUnicode: ohne Umriss ist es ein Leerzeichen (sonst wurden daraus Tabsprünge, Video 57)
+            if (u.size() == 1 && u.at(0).unicode() < 0x20) {
+                const int g = glyphFor(st, code, u);
+                if (g < 0 || outline(st, g).isEmpty())
+                    u = QStringLiteral(" ");
+            }
             const double w0 = widthFor(st, code);
             if (!invisible) {
                 *m_text += u;

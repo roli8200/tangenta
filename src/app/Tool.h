@@ -36,6 +36,9 @@ public:
     // true: diese Taste gehört gerade dem Werkzeug, auch wenn ein Tastaturbefehl auf ihr liegt
     // (z.B. Leertaste beim Ziehen = Kopie stempeln)
     virtual bool claimsKey(const QKeyEvent*) const { return false; }
+    // true: trotz capturesKeyboard() soll der Tastaturbefehl auf dieser Taste ausgeführt werden (Strg+M beim Tippen
+    // in einer Tabellenzelle verbindet die Zellen)
+    virtual bool releasesShortcut(const QKeyEvent*) const { return false; }
     // Schubsen (Tastaturbefehle "Schubsen …"); true = vom Werkzeug ausgeführt
     virtual bool nudge(const QPointF& /*delta*/) { return false; }
     // Farbe aus der Palette; true = vom Werkzeug verbraucht

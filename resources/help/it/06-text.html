@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Testo</title><style>
+body { font-size: 10pt; color: #1d1d1d; }
+h1 { font-size: 18pt; color: #1f2d3a; margin-top: 4px; margin-bottom: 10px; }
+h2 { font-size: 13pt; color: #1f2d3a; margin-top: 18px; margin-bottom: 6px; }
+h3 { font-size: 11pt; color: #1f2d3a; margin-top: 12px; margin-bottom: 4px; }
+p, li { line-height: 135%; }
+code { font-family: Consolas, 'DejaVu Sans Mono', monospace; background-color: #f2f3f5; }
+pre { font-family: Consolas, 'DejaVu Sans Mono', monospace; background-color: #f2f3f5; padding: 6px; }
+table { border-collapse: collapse; margin-top: 4px; margin-bottom: 8px; }
+th { background-color: #e4ecf6; text-align: left; padding: 3px 8px; }
+td { padding: 3px 8px; }
+blockquote { background-color: #fff6e5; margin: 6px 0px; padding: 4px 10px; }
+a { color: #1f5fae; }
+</style></head>
+<body>
+<h1 id="testo"><a name="testo"></a>Testo</h1>
+<p>TANGENTA dispone di due tipi di testo: il testo artistico per titoli, scritte ed etichette brevi e il testo paragrafo per testi più lunghi in cornici. Questo capitolo mostra come digitare il testo, formattarlo, adattarlo a un tracciato, farlo scorrere in più cornici, allinearlo alla griglia delle linee di base e controllarne l'ortografia.</p>
+<h2 id="digitare-il-testo"><a name="digitare-il-testo"></a>Digitare il testo</h2>
+<p>Scegliere lo strumento <strong>Testo</strong> (<code>F8</code>), vedere anche <a href="03-werkzeuge.html#tool-text">Strumenti</a>.</p>
+<ul>
+<li><strong>Testo artistico</strong>: fare clic sull'area di disegno e iniziare a digitare. La linea di base della prima riga si trova nel punto del clic. Il testo artistico non ha una cornice; ogni nuova riga si inizia con <code>Enter</code>.</li>
+<li><strong>Testo paragrafo</strong>: trascinare una cornice e digitare. Il testo va a capo automaticamente sul bordo della cornice.</li>
+</ul>
+<p>Per modificare un testo esistente, farvi clic con lo strumento Testo. <code>Esc</code> termina la modifica. Un testo da cui sono stati eliminati tutti i caratteri scompare al termine della modifica.</p>
+<p>Durante la digitazione valgono questi tasti:</p>
+<table>
+<thead>
+<tr>
+<th>Tasto</th>
+<th>Effetto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Enter</code></td>
+<td>nuovo paragrafo</td>
+</tr>
+<tr>
+<td><code>Tab</code></td>
+<td>inserisce una tabulazione</td>
+</tr>
+<tr>
+<td><code>Ctrl+Left arrow</code> / <code>Ctrl+Right arrow</code></td>
+<td>una parola indietro / avanti</td>
+</tr>
+<tr>
+<td><code>Home</code> / <code>End</code></td>
+<td>inizio riga / fine riga</td>
+</tr>
+<tr>
+<td><code>Ctrl+Home</code> / <code>Ctrl+End</code></td>
+<td>inizio del testo / fine del testo</td>
+</tr>
+<tr>
+<td><code>Ctrl+Backspace</code> / <code>Ctrl+Del</code></td>
+<td>elimina la parola a sinistra / a destra</td>
+</tr>
+<tr>
+<td><code>Shift</code>+clic o trascinamento</td>
+<td>seleziona il testo</td>
+</tr>
+<tr>
+<td><code>Ctrl+B</code> / <code>Ctrl+I</code> / <code>Ctrl+U</code></td>
+<td>grassetto / corsivo / sottolineato</td>
+</tr>
+<tr>
+<td><code>Esc</code></td>
+<td>termina la modifica</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>Suggerimento:</strong> Durante la digitazione tutti i tasti appartengono al testo. Le scorciatoie con lettere come <code>F</code> o <code>T</code> non cambiano quindi strumento.</p>
+</blockquote>
+<h2 id="formattare-caratteri-e-paragrafi"><a name="formattare-caratteri-e-paragrafi"></a>Formattare caratteri e paragrafi</h2>
+<p>Con lo strumento Testo e con un testo selezionato, la barra delle proprietà mostra:</p>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Effetto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Font</strong></td>
+<td>scegliere o cercare un font (vedere sotto)</td>
+</tr>
+<tr>
+<td><strong>Dimensione font</strong></td>
+<td>dimensione in punti</td>
+</tr>
+<tr>
+<td><strong>Grassetto</strong>, <strong>Corsivo</strong>, <strong>Sottolineato</strong></td>
+<td>stile dei caratteri selezionati</td>
+</tr>
+<tr>
+<td><strong>Allineato a sinistra</strong>, <strong>Centrato</strong>, <strong>Allineato a destra</strong>, <strong>Giustificato</strong></td>
+<td>allineamento dei paragrafi</td>
+</tr>
+<tr>
+<td><strong>Usa sillabazione</strong></td>
+<td>solo testo paragrafo: sillaba le parole a fine riga</td>
+</tr>
+<tr>
+<td><strong>Allinea alla griglia delle linee di base</strong></td>
+<td>solo testo paragrafo, vedere <a href="#baseline-grid">Griglia delle linee di base</a></td>
+</tr>
+</tbody>
+</table>
+<p>Durante la digitazione, font, dimensione e stile valgono per i caratteri selezionati o per ciò che si digita in seguito. Se l'oggetto di testo è soltanto selezionato (non in modifica), le impostazioni valgono per l'intero testo.</p>
+<p>Per il <strong>testo artistico</strong>, l'allineamento stabilisce anche quale punto resta fermo quando il testo diventa più lungo o più corto: con l'allineamento a sinistra il bordo sinistro, <strong>con il centrato il centro</strong>, <strong>con l'allineamento a destra il bordo destro</strong>. Un testo artistico allineato a destra cresce quindi verso sinistra durante la digitazione, uno centrato verso entrambi i lati. Questo vale anche quando si cambia il font o la dimensione o quando viene compilato un campo data di un modello. La sola modifica dell'allineamento non sposta il testo.</p>
+<p>Il <strong>colore del testo</strong> si sceglie come per qualsiasi oggetto: clic sinistro su un colore della tavolozza per riempire le lettere, clic destro per dar loro un contorno. Per maggiori informazioni, vedere <a href="05-fuellung-kontur.html">Riempimento e contorno</a>.</p>
+<h3 id="cercare-un-font"><a name="cercare-un-font"></a>Cercare un font</h3>
+<p>Nel campo <strong>Font</strong> digitare una parte del nome, ad es. <code>pop</code>. L'elenco mostra tutti i font che contengono questo testo in un punto qualsiasi del nome; maiuscole e minuscole non contano. Se corrispondono più font, l'elenco dei risultati resta aperto e se ne sceglie uno. Se si digita un nome completo e si preme <code>Enter</code>, viene selezionato quel font. I font usati di recente compaiono in cima all'elenco.</p>
+<p>Quali font mostra l'elenco si imposta in <strong>Strumenti &gt; Opzioni … &gt; Area di lavoro &gt; Testo &gt; Caratteri</strong>.</p>
+<h3 id="tabulazioni"><a name="tabulazioni"></a>Tabulazioni</h3>
+<p>Quando si modifica un testo paragrafo, il righello superiore evidenzia la cornice.</p>
+<ul>
+<li>Fare clic nel righello sopra la cornice per impostare una tabulazione.</li>
+<li>Trascinare una tabulazione lateralmente per spostarla.</li>
+<li>Trascinarla verso il basso fuori dal righello per rimuoverla.</li>
+</ul>
+<p><code>Tab</code> sposta il testo alla tabulazione successiva.</p>
+<h3 id="elenchi-puntati-e-capolettera"><a name="elenchi-puntati-e-capolettera"></a>Elenchi puntati e capolettera</h3>
+<p>Nel menu <strong>Testo</strong> si attivano e disattivano due formati di paragrafo:</p>
+<ul>
+<li><strong>Testo &gt; Elenchi puntati</strong>: mette un punto elenco davanti al paragrafo.</li>
+<li><strong>Testo &gt; Capolettera</strong>: ingrandisce la prima lettera del paragrafo su tre righe.</li>
+</ul>
+<p>Durante la digitazione, entrambi i comandi valgono per il paragrafo che contiene il cursore o per tutti i paragrafi selezionati; se un oggetto di testo è soltanto selezionato, valgono per l'intero testo.</p>
+<h3 id="separare-il-testo-artistico-e-convertirlo-in-curve"><a name="separare-il-testo-artistico-e-convertirlo-in-curve"></a>Separare il testo artistico e convertirlo in curve</h3>
+<ul>
+<li><strong>Disponi &gt; Separa</strong> (<code>Ctrl+K</code>) scompone il testo artistico: un testo su più righe in righe, una riga in parole, una parola in singoli caratteri. Le parti restano testo e rimangono nella stessa posizione.</li>
+<li><strong>Disponi &gt; Converti in curve</strong> (<code>Ctrl+Q</code>) trasforma il testo in curve. In seguito non è più possibile modificare il testo, ma si può rimodellare ogni lettera con lo strumento Forma.</li>
+</ul>
+<h3 id="trovare-e-sostituire-testo"><a name="trovare-e-sostituire-testo"></a>Trovare e sostituire testo</h3>
+<ul>
+<li><strong>Modifica &gt; Seleziona tutto &gt; Testo</strong> seleziona tutti gli oggetti di testo.</li>
+<li><strong>Modifica &gt; Trova e sostituisci &gt; Sostituisci testo …</strong> sostituisce un testo nell'intero documento.</li>
+</ul>
+<p><a href="https://www.youtube.com/watch?v=2BEWZDCxU9A">Video: Creare un volantino immobiliare completo – cornici per foto, SuperClip e tipografia</a></p>
+<h2 id="docker-text"><a name="docker-text"></a>Spaziature, rientri e colonne</h2>
+<p>La finestra mobile <strong>Proprietà testo</strong> (<strong>Finestra &gt; Finestre mobili &gt; Proprietà testo</strong>) imposta spaziature e colonne. Durante la modifica con lo strumento Testo agisce sui caratteri selezionati o sui paragrafi che contengono il cursore; altrimenti agisce sugli interi testi selezionati.</p>
+<table>
+<thead>
+<tr>
+<th>Impostazione</th>
+<th>Effetto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Carattere</strong> – <strong>Spaziatura caratteri:</strong></td>
+<td>spazio tra le lettere in millesimi della dimensione del carattere (‰ em); i valori negativi avvicinano le lettere</td>
+</tr>
+<tr>
+<td><strong>Paragrafo</strong> – <strong>Interlinea:</strong></td>
+<td>distanza tra le righe in % dell'altezza normale della riga</td>
+</tr>
+<tr>
+<td><strong>Spazio prima:</strong> / <strong>Spazio dopo:</strong></td>
+<td>spazio prima o dopo il paragrafo in punti (prima del primo paragrafo di una cornice non viene aggiunto spazio)</td>
+</tr>
+<tr>
+<td><strong>Rientro sinistro:</strong> / <strong>Rientro destro:</strong></td>
+<td>distanza del paragrafo dal bordo della cornice in mm</td>
+</tr>
+<tr>
+<td><strong>Prima riga:</strong></td>
+<td>rientro aggiuntivo della prima riga; i valori negativi danno un rientro sporgente</td>
+</tr>
+<tr>
+<td><strong>Evita righe vedove e orfane</strong> / <strong>Almeno:</strong></td>
+<td>quando un paragrafo prosegue nella colonna successiva o nella cornice collegata successiva, all'inizio e alla fine restano unite almeno queste righe (da 2 a 5). Una riga <strong>orfana</strong> (prima riga da sola in basso) porta con sé l'intero paragrafo; contro una riga <strong>vedova</strong> (ultima riga da sola in alto) si spostano altre righe. Si evita anche una <strong>singola parola da sola sull'ultima riga</strong> di un paragrafo: TANGENTA porta allora sull'ultima riga anche la parola precedente. Nei nuovi testi paragrafo l'impostazione è attivata con 2 righe; fa parte anche degli stili di paragrafo.</td>
+</tr>
+<tr>
+<td><strong>Ultima tabulazione allineata a destra sul bordo</strong> / <strong>Carattere di riempimento:</strong></td>
+<td>l'ultima tabulazione del paragrafo salta, allineata a destra, sul bordo della cornice; punti, una linea o trattini riempiono lo spazio (indice, listino prezzi: «Caffè ....... 4.50»)</td>
+</tr>
+<tr>
+<td><strong>Cornice</strong> – <strong>Colonne:</strong> / <strong>Spaziatura colonne:</strong></td>
+<td>divide una cornice di testo paragrafo in colonne di uguale larghezza; il testo scorre da colonna a colonna e poi nelle cornici collegate</td>
+</tr>
+</tbody>
+</table>
+<h3 id="avvolgimento-testo"><a name="avvolgimento-testo"></a>Avvolgimento testo</h3>
+<p>Il testo paragrafo può scorrere attorno ad altri oggetti. Selezionare l'oggetto (immagine, forma, curva) e impostare l'area <strong>Avvolgimento testo</strong> della finestra mobile:</p>
+<ul>
+<li><strong>Avvolgimento:</strong> <strong>Nessuno</strong>, <strong>Contorno</strong> (il testo segue la forma dell'oggetto) o <strong>Rettangolo</strong> (il testo evita il rettangolo circostante).</li>
+<li><strong>Distanza:</strong> spazio tra l'oggetto e il testo in mm.</li>
+</ul>
+<p>Il contorno testo agisce su tutto il testo paragrafo della stessa pagina; gli oggetti sulla pagina master agiscono su tutte le pagine. Quando si sposta l'oggetto, il testo si ridispone immediatamente. Una riga occupa il primo spazio libero accanto all'oggetto abbastanza largo.</p>
+<h2 id="docker-styles"><a name="docker-styles"></a>Stili</h2>
+<p>Gli stili memorizzano formattazioni con un nome. Quando si modifica uno stile, cambiano anche tutti gli oggetti che lo usano. La finestra mobile <strong>Stili</strong> (<strong>Finestra &gt; Finestre mobili &gt; Stili</strong>) gestisce quattro tipi:</p>
+<ul>
+<li><strong>Stili di paragrafo</strong>: font, allineamento, spaziature e rientri di un paragrafo.</li>
+<li><strong>Stili di carattere</strong>: font, dimensione, stile, colore e spaziatura di singoli caratteri. Uno stile di carattere ha la precedenza sullo stile di paragrafo.</li>
+<li><strong>Stili oggetto</strong>: riempimento e contorno di una forma.</li>
+<li><strong>Stili colore</strong>: un colore con nome per il riempimento o il contorno.</li>
+</ul>
+<p>Come lavorare con gli stili:</p>
+<p>Gli <strong>stili di paragrafo e di carattere</strong> si creano con <strong>Nuovo …</strong> e si modificano con <strong>Modifica …</strong>. Una finestra di dialogo mostra tutte le proprietà:</p>
+<ul>
+<li><strong>Nome</strong>, <strong>Basato su</strong> (prende come punto di partenza i valori di uno stile esistente) e <strong>Stile del paragrafo
+  successivo</strong> (dopo Enter alla fine di un paragrafo di questo tipo, la digitazione continua in quello stile, ad es. «Corpo del testo» dopo
+  «Titolo 1»).</li>
+<li><strong>Carattere</strong>: tipo di carattere, dimensione, grassetto, corsivo, sottolineato, colore del testo (o <strong>Colore dell’oggetto</strong>), spaziatura.</li>
+<li><strong>Paragrafo</strong> (solo stili di paragrafo): allineamento, interlinea, spazio prima e dopo, rientri, punto elenco, capolettera,
+  <strong>Evita righe vedove e orfane</strong> e <strong>Ultima tabulazione allineata a destra sul bordo</strong> con carattere di riempimento.</li>
+<li>Un'<strong>anteprima</strong> e una riga con tutti i valori.</li>
+</ul>
+<p>Se al momento della creazione dello stile un testo è selezionato o in modifica, la finestra di dialogo ne riprende il formato e assegna subito
+il nuovo stile. Se si modifica uno stile con <strong>Modifica …</strong>, tutti i testi con quello stile si adeguano.</p>
+<p>Per gli stili oggetto e colore:</p>
+<ol>
+<li>Formattare un oggetto o un testo come deve apparire lo stile e selezionarlo.</li>
+<li>Scegliere il tipo in alto e fare clic su <strong>Nuovo …</strong>. Inserire un nome. Lo stile viene creato e applicato subito all'oggetto selezionato.</li>
+<li>Applicare lo stile ad altri oggetti con un doppio clic nell'elenco o con <strong>Applica</strong>. Nello strumento Testo, questo agisce solo sui caratteri o sui paragrafi selezionati.</li>
+<li>Per modificare uno stile, riformattare un oggetto che lo usa, selezionarlo e fare clic su <strong>Ridefinisci</strong>. Tutti gli oggetti con questo stile si adeguano.</li>
+</ol>
+<p>Per gli stili colore, <strong>Nuovo …</strong> imposta il colore nella finestra di dialogo del colore; <strong>Come riempimento</strong> e <strong>Come contorno</strong> lo applicano e <strong>Modifica colore …</strong> lo cambia per tutti gli oggetti. <strong>Rinomina …</strong> ed <strong>Elimina</strong> esistono per tutti i tipi; dopo l'eliminazione, gli oggetti mantengono il loro aspetto ma non sono più collegati allo stile. Gli stili vengono salvati nel documento e ogni modifica si può annullare.</p>
+<h2 id="collegare-cornici-di-testo-paragrafo"><a name="collegare-cornici-di-testo-paragrafo"></a>Collegare cornici di testo paragrafo</h2>
+<p>Se un testo non entra nella sua cornice, lo si fa scorrere in altre cornici. Le cornici collegate formano una catena; il testo scorre da una cornice alla successiva.</p>
+<p><strong>Con la linguetta sulla cornice:</strong></p>
+<ol>
+<li>Modificare il testo paragrafo con lo strumento Testo.</li>
+<li>Fare clic sulla linguetta sul bordo inferiore della cornice.</li>
+<li>Trascinare una nuova cornice, oppure fare clic su una cornice di testo paragrafo esistente. Un clic in un'area vuota crea una nuova cornice delle dimensioni di quella corrente.</li>
+</ol>
+<p><strong>Con il menu:</strong></p>
+<ol>
+<li>Selezionare le cornici nell'ordine desiderato (prima la prima, le altre con <code>Shift</code>+clic).</li>
+<li>Scegliere <strong>Testo &gt; Cornici testo paragrafo &gt; Collega</strong>.</li>
+</ol>
+<p><strong>Testo &gt; Cornici testo paragrafo &gt; Scollega</strong> interrompe la catena; ogni cornice mantiene il testo che contiene in quel momento.</p>
+<p>In <strong>Strumenti &gt; Opzioni … &gt; Area di lavoro &gt; Testo &gt; Cornici testo paragrafo</strong> si attivano o disattivano <strong>Mostra il collegamento delle cornici di testo</strong> e <strong>Mostra le cornici di testo</strong>.</p>
+<h2 id="testo-lungo-un-tracciato"><a name="testo-lungo-un-tracciato"></a>Testo lungo un tracciato</h2>
+<p>Il testo può seguire una linea o il contorno di un oggetto, ad esempio un cerchio.</p>
+<ol>
+<li>Selezionare il testo e il tracciato (<code>Shift</code>+clic) e scegliere <strong>Testo &gt; Adatta testo al tracciato</strong>.</li>
+<li>In alternativa: selezionare solo il testo, scegliere <strong>Testo &gt; Adatta testo al tracciato</strong> e poi fare clic sull'oggetto il cui contorno il testo deve seguire.</li>
+</ol>
+<p>Quando è selezionato un testo lungo un tracciato, la barra delle proprietà mostra:</p>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Effetto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Distanza dal tracciato</strong></td>
+<td>solleva il testo dal tracciato (in mm)</td>
+</tr>
+<tr>
+<td><strong>Offset lungo il tracciato</strong></td>
+<td>sposta l'inizio del testo lungo il tracciato</td>
+</tr>
+<tr>
+<td><strong>Inverti lato (testo sull'altro lato)</strong></td>
+<td>mette il testo sull'altro lato del tracciato</td>
+</tr>
+<tr>
+<td><strong>Raddrizza testo</strong></td>
+<td>stacca di nuovo il testo dal tracciato</td>
+</tr>
+<tr>
+<td><strong>Converti in curve (Ctrl+Q)</strong></td>
+<td>trasforma il testo in curve</td>
+</tr>
+</tbody>
+</table>
+<p>Anche <strong>Testo &gt; Raddrizza testo</strong> stacca il testo dal tracciato.</p>
+<h2 id="dlg-spell"><a name="dlg-spell"></a>Controllare l'ortografia</h2>
+<h3 id="durante-la-digitazione"><a name="durante-la-digitazione"></a>Durante la digitazione</h3>
+<p>Se il controllo automatico è attivo, TANGENTA sottolinea in rosso le parole sconosciute. La parola subito prima del cursore viene controllata solo quando si continua a digitare.</p>
+<p>Fare clic con il pulsante destro su una parola sottolineata in rosso:</p>
+<ul>
+<li>Un suggerimento (in grassetto) sostituisce la parola.</li>
+<li><strong>Ignora tutto</strong> salta la parola nell'intero documento.</li>
+<li><strong>Aggiungi al dizionario</strong> aggiunge la parola al proprio dizionario.</li>
+</ul>
+<h3 id="controllare-l-intero-documento"><a name="controllare-l-intero-documento"></a>Controllare l'intero documento</h3>
+<p><strong>Testo &gt; Controllo ortografico …</strong> (<code>Ctrl+F12</code>) controlla tutti i testi uno dopo l'altro. Se un testo è selezionato, il controllo inizia da lì.</p>
+<table>
+<thead>
+<tr>
+<th>Campo / pulsante</th>
+<th>Effetto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Non nel dizionario:</strong></td>
+<td>la parola trovata, nel suo contesto</td>
+</tr>
+<tr>
+<td><strong>Sostituisci con:</strong></td>
+<td>la sostituzione; un clic su un suggerimento nell'elenco lo inserisce qui, un doppio clic sostituisce subito</td>
+</tr>
+<tr>
+<td><strong>Sostituisci</strong></td>
+<td>sostituisce la parola e continua la ricerca</td>
+</tr>
+<tr>
+<td><strong>Ignora</strong></td>
+<td>salta questa occorrenza</td>
+</tr>
+<tr>
+<td><strong>Ignora tutto</strong></td>
+<td>salta la parola ovunque</td>
+</tr>
+<tr>
+<td><strong>Aggiungi</strong></td>
+<td>aggiunge la parola al proprio dizionario</td>
+</tr>
+</tbody>
+</table>
+<p>Quando il controllo non trova più nulla, segnala «Controllo ortografico completato.».</p>
+<h3 id="impostazioni"><a name="impostazioni"></a>Impostazioni</h3>
+<p>In <strong>Strumenti &gt; Opzioni … &gt; Area di lavoro &gt; Testo &gt; Controllo ortografico</strong>:</p>
+<ul>
+<li><strong>Esegui il controllo ortografico automatico</strong></li>
+<li><strong>Visibilità degli errori:</strong> in tutte le cornici di testo o solo in quella selezionata</li>
+<li><strong>Mostra (suggerimenti ortografici):</strong> numero di suggerimenti nel menu contestuale</li>
+<li><strong>Aggiungi le correzioni alla Correzione rapida</strong>: quando si sceglie un suggerimento nel menu contestuale, la correzione viene aggiunta alla Correzione rapida come testo sostitutivo e da quel momento viene applicata automaticamente durante la digitazione.</li>
+<li><strong>Mostra errori ignorati</strong></li>
+</ul>
+<p>Il dizionario segue la lingua impostata in <strong>Correzione rapida</strong>.</p>
+<h2 id="correzione-rapida"><a name="correzione-rapida"></a>Correzione rapida</h2>
+<p>La Correzione rapida migliora il testo durante la digitazione. La si configura in <strong>Strumenti &gt; Opzioni … &gt; Area di lavoro &gt; Testo &gt; Correzione rapida</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>Impostazione</th>
+<th>Effetto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Maiuscola all'inizio delle frasi</strong></td>
+<td>mette in maiuscolo la prima lettera dopo la fine di una frase</td>
+</tr>
+<tr>
+<td><strong>Correggi due maiuscole consecutive a inizio parola</strong></td>
+<td>«TAngenta» diventa «Tangenta»</td>
+</tr>
+<tr>
+<td><strong>Iniziale maiuscola per i nomi dei giorni</strong></td>
+<td>i giorni della settimana iniziano con la lettera maiuscola</td>
+</tr>
+<tr>
+<td><strong>Lingua:</strong></td>
+<td>Tedesco (Svizzera), Tedesco (Germania), Inglese o Francese; determina anche il dizionario del controllo ortografico</td>
+</tr>
+<tr>
+<td><strong>Sostituisci le virgolette dritte con virgolette tipografiche</strong></td>
+<td>sostituisce <code>"</code> e <code>'</code> durante la digitazione con i caratteri indicati in <strong>Singole: apertura</strong> / <strong>chiusura</strong> e <strong>Doppie: apertura</strong> / <strong>chiusura</strong></td>
+</tr>
+<tr>
+<td><strong>Usa virgolette dritte dopo i numeri</strong></td>
+<td>mantiene dritti i segni di pollice e di minuto dopo i numeri</td>
+</tr>
+<tr>
+<td><strong>Sostituisci il testo durante la digitazione</strong></td>
+<td>sostituisce le abbreviazioni con il testo sostitutivo</td>
+</tr>
+<tr>
+<td><strong>Testo sostitutivo:</strong></td>
+<td>voci nella forma <code>vecchio=nuovo</code>, separate da punto e virgola o da a capo, ad es. <code>eg=e.g.;br=Best regards</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="dlg-fonts"><a name="dlg-fonts"></a>Installare i font forniti</h2>
+<p>In Windows TANGENTA include 226 famiglie di font libere (licenze OFL, Apache e simili). Il setup le copia nella cartella del programma e alla fine apre questa finestra di dialogo; in seguito la si raggiunge da <strong>Strumenti &gt; Installa caratteri</strong>. I font installati sono disponibili in tutti i programmi, ad esempio anche in Word.</p>
+<table>
+<thead>
+<tr>
+<th>Parte</th>
+<th>Funzione</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Elenco a sinistra</td>
+<td>font per gruppi (senza grazie, con grazie, per titoli, scrittura a mano, tecnici, decorativi, storici); per ogni famiglia il numero di stili, la licenza e lo stato</td>
+</tr>
+<tr>
+<td><strong>Cerca</strong></td>
+<td>mostra solo le famiglie il cui nome, gruppo o licenza contiene il testo cercato</td>
+</tr>
+<tr>
+<td>Anteprima a destra</td>
+<td>tutti gli stili della famiglia selezionata con un testo di prova personalizzato e in una dimensione a scelta; l'anteprima proviene direttamente dal file del font, non viene installato nulla</td>
+</tr>
+<tr>
+<td><strong>Tutti</strong>, <strong>Nessuno</strong>, <strong>Come installato</strong></td>
+<td>seleziona tutte le caselle, le deseleziona tutte o ripristina lo stato attuale</td>
+</tr>
+<tr>
+<td><strong>Per tutti gli utenti di questo computer</strong></td>
+<td>installa in <code>C:\Windows\Fonts</code>; Windows chiede i diritti di amministratore</td>
+</tr>
+<tr>
+<td><strong>Solo per me</strong></td>
+<td>installa solo per l'utente connesso, senza diritti di amministratore</td>
+</tr>
+</tbody>
+</table>
+<p>Una casella selezionata significa: installare o lasciare installato. Se si deseleziona una famiglia installata, <strong>Applica</strong> la rimuove. La colonna <strong>Stato</strong> mostra in anticipo che cosa succederà («verrà installato», «verrà rimosso»), la riga in basso mostra il totale. Le famiglie già presenti sul computer per altra via compaiono nell'elenco come «già presente nel sistema»; TANGENTA non le modifica.</p>
+<p>Anche senza installazione, i modelli e i documenti con i font forniti vengono visualizzati correttamente in TANGENTA: all'apertura TANGENTA carica i font mancanti per uso proprio. È necessario installarli solo se servono anche in altri programmi o se si desidera vederli sempre nell'elenco dei font.</p>
+<p>In macOS i font si scelgono nel programma di installazione (<strong>Personalizza</strong>), in Linux con il pacchetto <code>tangenta-fonts</code>.</p>
+<h2 id="dlg-font-match"><a name="dlg-font-match"></a>Sostituzione dei font all'apertura</h2>
+<p>Quando si apre o si importa un file di un altro programma (ad es. CDR o PDF) i cui font non sono installati sul computer, compare la finestra di dialogo <strong>Sostituzione font</strong>. Per ogni font mancante elenca:</p>
+<table>
+<thead>
+<tr>
+<th>Colonna</th>
+<th>Contenuto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Font nel file</strong></td>
+<td>nome e stile (grassetto, corsivo) e se i contorni sono incorporati nel file</td>
+</tr>
+<tr>
+<td><strong>Come nel file</strong></td>
+<td>campione di testo come appare nel file (se incorporato)</td>
+</tr>
+<tr>
+<td><strong>Sostituisci con</strong></td>
+<td>il font sostitutivo</td>
+</tr>
+<tr>
+<td><strong>Dopo l'importazione</strong></td>
+<td>campione di testo con il font sostitutivo scelto</td>
+</tr>
+</tbody>
+</table>
+<p>In <strong>Sostituisci con</strong> si può scegliere:</p>
+<ul>
+<li>font installati simili, con una percentuale che indica quanto corrispondono. Il testo resta modificabile.</li>
+<li><strong>Come curve – esattamente come nel file</strong>: solo con contorni incorporati. Il testo appare esattamente come l'originale, ma non si può più modificare come testo.</li>
+<li><strong>Altro font …</strong>: un qualsiasi font installato.</li>
+</ul>
+<p><strong>Procura font</strong> apre il font su Google Fonts (se vi è disponibile), alternative gratuite o una ricerca sul web del nome. Se nel frattempo si è installato un font, fare clic su <strong>Ricarica font</strong>: TANGENTA carica i nuovi font ed esegue di nuovo il confronto.</p>
+<p>Fare clic su <strong>Importa</strong> per aprire il file con queste sostituzioni, oppure su <strong>Annulla</strong>.</p>
+<h2 id="baseline-grid"><a name="baseline-grid"></a>Griglia delle linee di base</h2>
+<p>La griglia delle linee di base è un insieme di linee orizzontali equidistanti che attraversano la pagina. Il testo paragrafo può posizionarvi le sue righe, così che le righe in colonne e cornici adiacenti si trovino esattamente alla stessa altezza.</p>
+<h3 id="mostrare-e-configurare"><a name="mostrare-e-configurare"></a>Mostrare e configurare</h3>
+<ul>
+<li><strong>Visualizza &gt; Griglia delle linee di base</strong> mostra e nasconde la griglia.</li>
+<li><strong>Visualizza &gt; Aggancia a &gt; Griglia delle linee di base</strong> fa sì che gli oggetti si aggancino alle linee quando li si sposta.</li>
+<li>I valori si impostano in <strong>Strumenti &gt; Opzioni … &gt; Documento &gt; Griglia</strong> nella sezione <strong>Griglia delle linee di base</strong>:</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Impostazione</th>
+<th>Effetto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Linea superiore (dall'alto):</strong></td>
+<td>distanza della prima linea dal bordo superiore della pagina</td>
+</tr>
+<tr>
+<td><strong>Spaziatura linee:</strong></td>
+<td>distanza da linea a linea (in mm)</td>
+</tr>
+<tr>
+<td><strong>Linea inferiore (dal basso):</strong></td>
+<td>distanza minima dell'ultima linea dal bordo inferiore della pagina</td>
+</tr>
+<tr>
+<td><strong>Colore:</strong></td>
+<td>colore delle linee</td>
+</tr>
+<tr>
+<td><strong>Aggancia alla griglia</strong></td>
+<td>aggancio alle linee (come nel menu <strong>Visualizza &gt; Aggancia a</strong>)</td>
+</tr>
+<tr>
+<td><strong>Mostra griglia</strong></td>
+<td>griglia visibile (come con <strong>Visualizza &gt; Griglia delle linee di base</strong>)</td>
+</tr>
+<tr>
+<td><strong>Allinea testo paragrafo alla griglia</strong></td>
+<td>consente al testo paragrafo di posizionare le sue righe sulla griglia</td>
+</tr>
+<tr>
+<td><strong>Ripristina linee spostate (n)</strong></td>
+<td>riporta al loro posto tutte le linee spostate singolarmente</td>
+</tr>
+</tbody>
+</table>
+<h3 id="allineare-il-testo-paragrafo-alla-griglia"><a name="allineare-il-testo-paragrafo-alla-griglia"></a>Allineare il testo paragrafo alla griglia</h3>
+<ol>
+<li>In <strong>Strumenti &gt; Opzioni … &gt; Documento &gt; Griglia</strong>, attivare <strong>Allinea testo paragrafo alla griglia</strong>.</li>
+<li>Selezionare una cornice di testo paragrafo o modificarla con lo strumento Testo.</li>
+<li>Nella barra delle proprietà, fare clic su <strong>Allinea alla griglia delle linee di base</strong>.</li>
+</ol>
+<p>Le righe della cornice si trovano ora sulle linee della griglia. Per le cornici collegate, l'impostazione vale per l'intera catena. Il pulsante è attivo solo per il testo paragrafo e solo se il documento consente l'aggancio alla griglia.</p>
+<p>La griglia appartiene al <strong>documento</strong>: tutte le cornici di tutte le pagine si allineano alle stesse linee, così che le righe in colonne e cornici vicine si trovino alla stessa altezza. Il pulsante sulla cornice esclude soltanto un'intera cornice.</p>
+<h3 id="grid-per-paragraph"><a name="grid-per-paragraph"></a>Stili di paragrafo e griglia delle linee di base</h3>
+<p>Quanto strettamente un paragrafo segue la griglia si imposta nello <strong>stile di paragrafo</strong> (finestra di dialogo dello stile, scheda <strong>Spaziature e rientri</strong>, oppure finestra mobile <strong>Proprietà testo</strong>), campo <strong>Griglia linea di base:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Impostazione</th>
+<th>tipica per</th>
+<th>Effetto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Tutte le righe</strong></td>
+<td>corpo del testo (predefinito)</td>
+<td>ogni riga si trova su una linea della griglia</td>
+</tr>
+<tr>
+<td><strong>Solo la prima riga</strong></td>
+<td>titoli</td>
+<td>la prima riga si trova sulla griglia, le righe successive usano la propria interlinea, più stretta</td>
+</tr>
+<tr>
+<td><strong>Non allineare</strong></td>
+<td>didascalie, note a piè di pagina, citazioni in corpo piccolo</td>
+<td>interlinea propria, indipendente dalla griglia</td>
+</tr>
+</tbody>
+</table>
+<p>Il paragrafo successivo con <strong>Tutte le righe</strong> si riaggancia sempre, così il corpo del testo continua sulla griglia dopo un titolo o una didascalia.</p>
+<ul>
+<li><strong>Spazio sopra/sotto</strong> viene arrotondato per eccesso a linee intere della griglia. La finestra di dialogo dello stile mostra sotto quante linee della griglia risultano dalla spaziatura.</li>
+<li><strong>Interlinea = griglia</strong> sceglie l'interlinea in modo che ogni riga sia alta esattamente un passo della griglia (due o più passi per i caratteri grandi). Consigliato per il corpo del testo: così non ci sono spazi vuoti.</li>
+</ul>
+<h3 id="modificare-le-linee-con-il-mouse"><a name="modificare-le-linee-con-il-mouse"></a>Modificare le linee con il mouse</h3>
+<p>Quando la griglia è visibile, accanto alla pagina compaiono delle maniglie sulle linee. Trascinarle con lo strumento Puntatore:</p>
+<table>
+<thead>
+<tr>
+<th>Maniglia</th>
+<th>Effetto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>trascinare la prima o l'ultima linea</td>
+<td>allunga o comprime la griglia; l'altra linea finale resta ferma</td>
+</tr>
+<tr>
+<td>trascinare un'altra linea qualsiasi</td>
+<td>sposta solo questa linea, ad es. per titoli e sottotitoli</td>
+</tr>
+<tr>
+<td><code>Ctrl</code>+trascinamento</td>
+<td>sposta solo la linea trascinata (anche la prima o l'ultima)</td>
+</tr>
+<tr>
+<td><code>Shift</code>+trascinamento</td>
+<td>sposta l'intera griglia</td>
+</tr>
+<tr>
+<td>doppio clic su una maniglia</td>
+<td>ripristina una linea spostata</td>
+</tr>
+<tr>
+<td>clic destro su una maniglia</td>
+<td>menu con <strong>Ripristina linea di base</strong>, <strong>Ripristina tutte le linee di base</strong> e <strong>Imposta griglia delle linee di base …</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Una linea spostata mantiene il suo scostamento anche se in seguito si cambia la spaziatura o la linea superiore della griglia.</p>
+</body></html>

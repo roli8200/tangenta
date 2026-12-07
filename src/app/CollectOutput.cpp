@@ -33,8 +33,8 @@ quint32 u32(const QByteArray& d, qsizetype at)
     return at + 4 <= d.size() ? qFromBigEndian<quint32>(d.constData() + at) : 0;
 }
 
-// Namen (ID 1 Familie, 16 typografische Familie) eines sfnt ab offset
-void namesAt(const QByteArray& d, quint32 offset, QStringList& out)
+// Namen mit den gesuchten IDs (1 Familie, 2 Schnitt, 16 typografische Familie) eines sfnt ab offset
+void namesAt(const QByteArray& d, quint32 offset, QStringList& out, std::initializer_list<int> ids = {1, 16})
 {
     const int tables = u16(d, offset + 4);
     for (int i = 0; i < tables; ++i) {
@@ -47,7 +47,7 @@ void namesAt(const QByteArray& d, quint32 offset, QStringList& out)
         for (int k = 0; k < count; ++k) {
             const qsizetype r = base + 6 + k * 12;
             const int platform = u16(d, r), nameId = u16(d, r + 6), length = u16(d, r + 8), off = u16(d, r + 10);
-            if (nameId != 1 && nameId != 16)
+            if (std::find(ids.begin(), ids.end(), nameId) == ids.end())
                 continue;
             const QByteArray raw = d.mid(strings + off, length);
             QString name;
@@ -63,6 +63,71 @@ void namesAt(const QByteArray& d, quint32 offset, QStringList& out)
         }
         return;
     }
+}
+
+// Eine Schrift in einer Datei: Familie (ID 1), typografische Familie (ID 16), Schnitt (ID 2)
+struct Face {
+    QString path;
+    QStringList family, typographic;
+    bool bold = false, italic = false;
+};
+
+QList<Face> facesOf(const QString& path)
+{
+    QFile f(path);
+    if (!f.open(QIODevice::ReadOnly))
+        return {};
+    const QByteArray d = f.readAll();
+    QList<quint32> offsets{0};
+    if (d.startsWith("ttcf")) {
+        offsets.clear();
+        for (quint32 i = 0; i < std::min<quint32>(u32(d, 8), 64); ++i)
+            offsets << u32(d, 12 + i * 4);
+    }
+    QList<Face> out;
+    for (const quint32 offset : std::as_const(offsets)) {
+        Face face;
+        face.path = path;
+        namesAt(d, offset, face.family, {1});
+        namesAt(d, offset, face.typographic, {16});
+        QStringList style;
+        namesAt(d, offset, style, {2});
+        const QString st = style.join(QLatin1Char(' ')).toLower();
+        face.bold = st.contains(QLatin1String("bold"));
+        face.italic = st.contains(QLatin1String("italic")) || st.contains(QLatin1String("oblique"));
+        out << face;
+    }
+    return out;
+}
+
+QStringList fontFiles()
+{
+    QStringList dirs;
+#ifdef Q_OS_WIN
+    dirs << qEnvironmentVariable("WINDIR", QStringLiteral("C:/Windows")) + QStringLiteral("/Fonts")
+         << qEnvironmentVariable("LOCALAPPDATA") + QStringLiteral("/Microsoft/Windows/Fonts");
+#elif defined(Q_OS_MACOS)
+    dirs << QDir::homePath() + QStringLiteral("/Library/Fonts") << QStringLiteral("/Library/Fonts") << QStringLiteral("/System/Library/Fonts");
+#else
+    dirs << QDir::homePath() + QStringLiteral("/.local/share/fonts") << QDir::homePath() + QStringLiteral("/.fonts")
+         << QStringLiteral("/usr/share/fonts") << QStringLiteral("/usr/local/share/fonts");
+#endif
+    QStringList out;
+    for (const QString& dir : std::as_const(dirs)) {
+        QDirIterator it(dir, {QStringLiteral("*.ttf"), QStringLiteral("*.otf"), QStringLiteral("*.ttc"), QStringLiteral("*.TTF"), QStringLiteral("*.OTF"), QStringLiteral("*.TTC")},
+                        QDir::Files, QDirIterator::Subdirectories);
+        while (it.hasNext())
+            out << it.next();
+    }
+    return out;
+}
+
+QList<Face> installedFaces()
+{
+    QList<Face> out;
+    for (const QString& path : fontFiles())
+        out << facesOf(path);
+    return out;
 }
 
 QString unique(const QDir& dir, const QString& name)
@@ -130,7 +195,8 @@ Report run(const Canvas& canvas, const QString& folder, const QString& baseNameI
     }
     const Document& doc = canvas.editor().document();
     QString error;
-    if (!io::save(doc, dir.filePath(baseName + QStringLiteral(".tng")), &error)) {
+    const QString docName = baseName + QLatin1Char('.') + QLatin1String(io::FileSuffix);
+    if (!io::save(doc, dir.filePath(docName), &error)) {
         report.error = error;
         return report;
     }
@@ -141,27 +207,52 @@ Report run(const Canvas& canvas, const QString& folder, const QString& baseNameI
         report.error = error;
         return report;
     }
-    // Schriften: alle Familien der Texte
-    QSet<QString> families;
+    // Schriften: die benutzten Schnitte (fett/kursiv) je Familie der Texte
+    QHash<QString, QSet<int>> families; // Familie -> Schnitte (Bit 1 fett, Bit 2 kursiv)
     for (const DrawObject* o : doc.allObjects())
         if (const auto* t = node_cast<TextObject>(o))
             for (const TextParagraph& p : t->paragraphs())
                 for (const TextRun& r : p.runs)
                     if (!r.format.family.isEmpty())
-                        families.insert(r.format.family);
+                        families[r.format.family].insert((r.format.bold ? 1 : 0) | (r.format.italic ? 2 : 0));
     if (!families.isEmpty()) {
-        const QHash<QString, QStringList> files = installedFontFiles();
+        const QList<Face> faces = installedFaces();
         QDir fontDir(dir.filePath(QObject::tr("Schriften")));
         fontDir.mkpath(QStringLiteral("."));
-        QStringList sorted(families.begin(), families.end());
+        QStringList sorted = families.keys();
         sorted.sort(Qt::CaseInsensitive);
         for (const QString& family : std::as_const(sorted)) {
-            const QStringList paths = files.value(family.toLower());
-            if (paths.isEmpty()) {
+            // Zuerst die Schriften mit genau diesem Familiennamen (ID 1), erst sonst die typografische Familie (ID 16):
+            // «Poppins» brachte sonst alle 16 Poppins-Schnitte mit (Video 67)
+            QList<const Face*> candidates;
+            for (const Face& f : faces)
+                if (f.family.contains(family, Qt::CaseInsensitive))
+                    candidates << &f;
+            if (candidates.isEmpty())
+                for (const Face& f : faces)
+                    if (f.typographic.contains(family, Qt::CaseInsensitive))
+                        candidates << &f;
+            if (candidates.isEmpty()) {
                 report.fontsMissing << family;
                 continue;
             }
-            for (const QString& path : paths) {
+            // Davon nur die benutzten Schnitte; fehlt ein passender (z.B. künstlich fett), die normalen
+            const QSet<int>& used = families[family];
+            QStringList paths;
+            for (const int wanted : {-1, 0}) {
+                for (const Face* f : std::as_const(candidates)) {
+                    const int style = (f->bold ? 1 : 0) | (f->italic ? 2 : 0);
+                    if ((wanted < 0 ? used.contains(style) : style == 0) && !paths.contains(f->path))
+                        paths << f->path;
+                }
+                if (!paths.isEmpty())
+                    break;
+            }
+            if (paths.isEmpty())
+                for (const Face* f : std::as_const(candidates))
+                    if (!paths.contains(f->path))
+                        paths << f->path;
+            for (const QString& path : std::as_const(paths)) {
                 const QString name = QFileInfo(path).fileName();
                 if (!QFileInfo::exists(fontDir.filePath(name)))
                     QFile::copy(path, fontDir.filePath(name));
@@ -199,7 +290,7 @@ Report run(const Canvas& canvas, const QString& folder, const QString& baseNameI
     if (info.open(QIODevice::WriteOnly | QIODevice::Text)) {
         QTextStream out(&info);
         out << QObject::tr("TANGENTA – Für Ausgabe gesammelt am %1").arg(QLocale().toString(QDateTime::currentDateTime(), QLocale::ShortFormat)) << "\n\n";
-        out << QObject::tr("Dokument: %1").arg(baseName + QStringLiteral(".tng")) << "\n";
+        out << QObject::tr("Dokument: %1").arg(docName) << "\n";
         out << QObject::tr("Seiten: %1").arg(doc.pageCount()) << "\n";
         for (int i = 0; i < doc.pageCount(); ++i)
             out << QStringLiteral("  %1: %2 x %3 mm\n").arg(i + 1).arg(doc.page(i).size().width(), 0, 'f', 1).arg(doc.page(i).size().height(), 0, 'f', 1);

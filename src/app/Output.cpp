@@ -195,6 +195,37 @@ bool print(const Canvas& canvas, QPrinter& printer, const QList<int>& pages, QSt
 }
 
 
+void paintMirroredBleed(QPainter& p, const QRectF& trim, const QMarginsF& bleed, const std::function<void()>& draw)
+{
+    // Acht Felder um das Endformat: Streifen an den Kanten und Ecken; jedes zeigt den angrenzenden Seitenrand gespiegelt
+    for (int dy = -1; dy <= 1; ++dy) {
+        for (int dx = -1; dx <= 1; ++dx) {
+            if (dx == 0 && dy == 0)
+                continue;
+            const double x0 = dx < 0 ? trim.left() - bleed.left() : dx > 0 ? trim.right() : trim.left();
+            const double x1 = dx < 0 ? trim.left() : dx > 0 ? trim.right() + bleed.right() : trim.right();
+            const double y0 = dy < 0 ? trim.top() - bleed.top() : dy > 0 ? trim.bottom() : trim.top();
+            const double y1 = dy < 0 ? trim.top() : dy > 0 ? trim.bottom() + bleed.bottom() : trim.bottom();
+            if (x1 - x0 <= 1e-9 || y1 - y0 <= 1e-9)
+                continue;
+            p.save();
+            p.setClipRect(QRectF(QPointF(x0, y0), QPointF(x1, y1)), Qt::IntersectClip);
+            if (dx != 0) {
+                const double edge = dx < 0 ? trim.left() : trim.right();
+                p.translate(2 * edge, 0);
+                p.scale(-1, 1);
+            }
+            if (dy != 0) {
+                const double edge = dy < 0 ? trim.top() : trim.bottom();
+                p.translate(0, 2 * edge);
+                p.scale(1, -1);
+            }
+            draw();
+            p.restore();
+        }
+    }
+}
+
 void paintImposedSide(const Canvas& canvas, QPainter& p, const impose::Result& result, const impose::Side& side, const QList<int>& pages,
                       double pxPerMm, const QString& info)
 {
@@ -203,14 +234,23 @@ void paintImposedSide(const Canvas& canvas, QPainter& p, const impose::Result& r
             continue; // Leerseite
         const int index = pages[pl.page];
         const QSizeF size = pageSize(canvas, index);
+        auto draw = [&] {
+            p.save();
+            // Seitenmitte auf die Mitte des Endformats, Bundzuwachs waagrecht auf dem Bogen
+            p.translate((pl.trim.center() + QPointF(pl.shift, 0)) * pxPerMm);
+            p.rotate(pl.rotation);
+            p.scale(result.scale, result.scale); // verkleinert ausgeschossen
+            p.translate(-size.width() / 2 * pxPerMm, -size.height() / 2 * pxPerMm);
+            canvas.renderPage(p, index, pxPerMm, QPointF(0, 0), true);
+            p.restore();
+        };
         p.save();
         p.setClipRect(QRectF(pl.trim.marginsAdded(pl.bleed).topLeft() * pxPerMm, pl.trim.marginsAdded(pl.bleed).size() * pxPerMm));
-        // Seitenmitte auf die Mitte des Endformats, Bundzuwachs waagrecht auf dem Bogen
-        p.translate((pl.trim.center() + QPointF(pl.shift, 0)) * pxPerMm);
-        p.rotate(pl.rotation);
-        p.scale(result.scale, result.scale); // verkleinert ausgeschossen
-        p.translate(-size.width() / 2 * pxPerMm, -size.height() / 2 * pxPerMm);
-        canvas.renderPage(p, index, pxPerMm, QPointF(0, 0), true);
+        // Fehlender Anschnitt: zuerst der gespiegelte Seitenrand, darüber die Seite – was wirklich über den Rand
+        // reicht, liegt oben und gewinnt
+        if (result.mirrorBleed && !pl.bleed.isNull())
+            paintMirroredBleed(p, QRectF(pl.trim.topLeft() * pxPerMm, pl.trim.size() * pxPerMm), pl.bleed * pxPerMm, draw);
+        draw();
         p.restore();
     }
     // Marken in Passerschwarz, 0,25 pt
@@ -306,12 +346,137 @@ bool exportImposedPdf(const Canvas& canvas, const QString& path, const impose::R
         setError(error, result.error);
         return false;
     }
-    QPdfWriter writer(path);
-    writer.setResolution(600);
-    writer.setCreator(QStringLiteral("TANGENTA"));
-    writer.setTitle(title);
-    writer.setPageLayout(layoutFor(result.sheet));
-    return paintImposed(canvas, writer, result, pages, title, writer.resolution(), error);
+    {
+        QPdfWriter writer(path);
+        writer.setResolution(600);
+        writer.setCreator(QStringLiteral("TANGENTA"));
+        writer.setTitle(title);
+        writer.setPageLayout(layoutFor(result.sheet));
+        if (!paintImposed(canvas, writer, result, pages, title, writer.resolution(), error))
+            return false;
+    }
+    // Druckfertig: Endformat und Anschnitt im PDF kennzeichnen, damit die Druckerei richtig beschneidet
+    if (result.printReady) {
+        QList<PdfPageBoxes> boxes;
+        for (const impose::Sheet& sheet : result.sheets)
+            for (const impose::Placement& pl : sheet.front.pages)
+                boxes << PdfPageBoxes{result.sheet, pl.trim, pl.trim.marginsAdded(pl.bleed)};
+        addPdfPageBoxes(path, boxes);
+    }
+    return true;
+}
+
+bool addPdfPageBoxes(const QString& path, const QList<PdfPageBoxes>& boxes)
+{
+    // Inkrementelle Aktualisierung (PDF 7.5.6): geänderte Seitenobjekte und eine neue xref-Tabelle hinten anhängen;
+    // der Rest der Datei bleibt Byte für Byte, wie QPdfWriter ihn geschrieben hat
+    QFile file(path);
+    if (!file.open(QIODevice::ReadOnly))
+        return false;
+    const QByteArray pdf = file.readAll();
+    file.close();
+    const qsizetype trailerAt = pdf.lastIndexOf("trailer");
+    const qsizetype startAt = pdf.lastIndexOf("startxref");
+    if (trailerAt < 0 || startAt < trailerAt)
+        return false; // Querverweis-Strom oder Unbekanntes: lieber nichts ändern
+    static const QRegularExpression sizeRe(QStringLiteral("/Size\\s+(\\d+)")), rootRe(QStringLiteral("/Root\\s+(\\d+)\\s+0\\s+R")),
+        infoRe(QStringLiteral("/Info\\s+(\\d+)\\s+0\\s+R")), startRe(QStringLiteral("startxref\\s+(\\d+)")),
+        idRe(QStringLiteral("/ID\\s*\\[[^\\]]*\\]"));
+    const QString trailerText = QString::fromLatin1(pdf.mid(trailerAt, startAt - trailerAt));
+    const auto size = sizeRe.match(trailerText), root = rootRe.match(trailerText), info = infoRe.match(trailerText),
+               id = idRe.match(trailerText);
+    const auto start = startRe.match(QString::fromLatin1(pdf.mid(startAt, 64)));
+    if (!size.hasMatch() || !root.hasMatch() || !start.hasMatch())
+        return false;
+    // Objekt "n 0 obj << … >>": Wörterbuch mit verschachtelten << >> bis zur passenden Klammer (letzte Fassung gewinnt)
+    auto objectDict = [&pdf](int number) -> QByteArray {
+        const QByteArray head = QByteArray::number(number) + " 0 obj";
+        qsizetype at = -1;
+        for (qsizetype from = 0; (from = pdf.indexOf(head, from)) >= 0; from += head.size())
+            if (from == 0 || pdf[from - 1] == '\n' || pdf[from - 1] == '\r' || pdf[from - 1] == ' ')
+                at = from;
+        if (at < 0)
+            return {};
+        const qsizetype open = pdf.indexOf("<<", at);
+        if (open < 0)
+            return {};
+        int depth = 0;
+        for (qsizetype i = open; i + 1 < pdf.size(); ++i) {
+            if (pdf[i] == '<' && pdf[i + 1] == '<') {
+                ++depth;
+                ++i;
+            } else if (pdf[i] == '>' && pdf[i + 1] == '>') {
+                if (--depth == 0)
+                    return pdf.mid(open, i + 2 - open);
+                ++i;
+            }
+        }
+        return {};
+    };
+    // Seiten in Reihenfolge: /Kids des Seitenbaums (QPdfWriter schreibt einen flachen /Pages-Knoten)
+    static const QRegularExpression refRe(QStringLiteral("(\\d+)\\s+0\\s+R")), pagesRe(QStringLiteral("/Pages\\s+(\\d+)\\s+0\\s+R")),
+        kidsRe(QStringLiteral("/Kids\\s*\\[([^\\]]*)\\]"));
+    const auto pagesRef = pagesRe.match(QString::fromLatin1(objectDict(root.captured(1).toInt())));
+    if (!pagesRef.hasMatch())
+        return false;
+    const auto kids = kidsRe.match(QString::fromLatin1(objectDict(pagesRef.captured(1).toInt())));
+    if (!kids.hasMatch())
+        return false;
+    QList<int> pageObjects;
+    for (auto it = refRe.globalMatch(kids.captured(1)); it.hasNext();)
+        pageObjects << it.next().captured(1).toInt();
+    if (pageObjects.size() != boxes.size())
+        return false;
+    static const QRegularExpression mediaRe(QStringLiteral("/MediaBox\\s*\\[\\s*([-\\d.]+)\\s+([-\\d.]+)\\s+([-\\d.]+)\\s+([-\\d.]+)\\s*\\]")),
+        oldBoxRe(QStringLiteral("/(TrimBox|BleedBox)\\s*\\[[^\\]]*\\]\\s*"));
+    QByteArray tail = "\n";
+    QList<std::pair<int, qsizetype>> offsets;
+    for (int i = 0; i < pageObjects.size(); ++i) {
+        QString dict = QString::fromLatin1(objectDict(pageObjects[i]));
+        const auto media = mediaRe.match(dict);
+        if (dict.size() < 4 || !media.hasMatch())
+            return false;
+        // QPdfWriter rundet das Blatt auf ganze Punkte: vom tatsächlichen MediaBox aus rechnen (Inhalt liegt ab oben links)
+        QRectF mediaPt(QPointF(media.captured(1).toDouble(), media.captured(2).toDouble()),
+                       QPointF(media.captured(3).toDouble(), media.captured(4).toDouble()));
+        if (boxes[i].exactMedia && !boxes[i].media.isEmpty()) {
+            // genaues Format; die linke obere Ecke bleibt, wo QPdfWriter den Inhalt hingelegt hat
+            constexpr double pt = 72.0 / 25.4;
+            mediaPt = QRectF(QPointF(mediaPt.left(), mediaPt.bottom() - boxes[i].media.height() * pt),
+                             QPointF(mediaPt.left() + boxes[i].media.width() * pt, mediaPt.bottom()));
+            auto n = [](double v) { return QString::number(v, 'f', 3); };
+            dict.replace(media.capturedStart(), media.capturedLength(),
+                         QStringLiteral("/MediaBox [%1 %2 %3 %4]").arg(n(mediaPt.left()), n(mediaPt.top()), n(mediaPt.right()), n(mediaPt.bottom())));
+        }
+        auto box = [&mediaPt](const QRectF& r) {
+            // mm, Ursprung oben links -> PDF-Punkte, Ursprung unten links, innerhalb des MediaBox
+            constexpr double pt = 72.0 / 25.4;
+            auto x = [&](double mm) { return std::clamp(mediaPt.left() + mm * pt, mediaPt.left(), mediaPt.right()); };
+            auto y = [&](double mm) { return std::clamp(mediaPt.bottom() - mm * pt, mediaPt.top(), mediaPt.bottom()); };
+            auto n = [](double v) { return QString::number(v, 'f', 3); };
+            return QStringLiteral("[%1 %2 %3 %4]").arg(n(x(r.left())), n(y(r.bottom())), n(x(r.right())), n(y(r.top())));
+        };
+        dict.remove(oldBoxRe); // QPdfWriter schreibt selbst eine TrimBox = MediaBox
+        dict.chop(2);
+        if (!dict.endsWith(QLatin1Char('\n')))
+            dict += QLatin1Char('\n');
+        dict += QStringLiteral("/TrimBox %1\n/BleedBox %2\n>>").arg(box(boxes[i].trim), box(boxes[i].bleed));
+        offsets.append({pageObjects[i], pdf.size() + tail.size()});
+        tail += QByteArray::number(pageObjects[i]) + " 0 obj\n" + dict.toLatin1() + "\nendobj\n";
+    }
+    const qsizetype xrefAt = pdf.size() + tail.size();
+    tail += "xref\n0 1\n0000000000 65535 f \n";
+    for (const auto& [number, offset] : offsets)
+        tail += QByteArray::number(number) + " 1\n" + QByteArray::number(offset).rightJustified(10, '0') + " 00000 n \n";
+    tail += "trailer\n<< /Size " + size.captured(1).toLatin1() + " /Root " + root.captured(1).toLatin1() + " 0 R";
+    if (info.hasMatch())
+        tail += " /Info " + info.captured(1).toLatin1() + " 0 R";
+    if (id.hasMatch())
+        tail += " " + id.captured(0).toLatin1();
+    tail += " /Prev " + start.captured(1).toLatin1() + " >>\nstartxref\n" + QByteArray::number(xrefAt) + "\n%%EOF\n";
+    if (!file.open(QIODevice::Append))
+        return false;
+    return file.write(tail) == tail.size();
 }
 
 bool exportPdf(const Canvas& canvas, const QString& path, const QList<int>& pages, QString* error)
@@ -388,7 +553,7 @@ QRectF exportArea(const Canvas& canvas, const ExportOptions& options)
             grow += fx::margin(o->bitmapEffects()) / fx::referencePxPerMm();
         QRectF r = o->boundingRect().adjusted(-grow, -grow, grow, grow);
         if (o->shadow().active)
-            r = r.united(Canvas::shadowTransform(o->boundingRect(), o->shadow()).mapRect(o->boundingRect())
+            r = r.united(Canvas::shadowTransform(Canvas::shadowBounds(*o), o->shadow()).mapRect(o->boundingRect())
                              .adjusted(-2 * o->shadow().feather, -2 * o->shadow().feather, 2 * o->shadow().feather, 2 * o->shadow().feather));
         if (o->blockShadow().active)
             r = r.united(Canvas::blockShadowShape(*o, o->blockShadow()).boundingRect());

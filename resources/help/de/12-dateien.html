@@ -98,6 +98,7 @@ a { color: #1f5fae; }
 <li><strong>Datei &gt; Öffnen …</strong> (<code>Strg+O</code>) öffnet eine Datei als eigenes Dokument. Vektordateien (CDR, CMX, PDF, AI, SVG, EPS, PS, DXF) erhalten ein neues Dokument in ihrer Seitengrösse; jede Seite der Datei wird eine Seite des Dokuments. Bilder öffnen sich in einem neuen A4-Dokument.</li>
 <li><strong>Datei &gt; Importieren …</strong> (<code>Strg+I</code>) setzt eine oder mehrere Dateien in das aktuelle Dokument. Eine Vektordatei kommt dabei als Gruppe auf die aktuelle Seite.</li>
 </ul>
+<p>Enthält eine TANGENTA-Datei dieselbe Objektnummer mehrmals (etwa aus einem Skript, das Dateien erzeugt), macht TANGENTA die Nummern beim Öffnen eindeutig. Verweise wie Text am Pfad, Klone und Verbinder zeigen danach auf das Objekt derselben Seite. Eine Meldung nennt, wie viele Nummern und Verweise angepasst wurden; prüfen Sie das Dokument und speichern Sie es. Text am Pfad folgt nur einem Pfad auf derselben Seite oder der Masterseite.</p>
 <p>Vektordateien werden als bearbeitbare Kurven und Texte eingelesen. Fehlen Schriften, die in der Datei verwendet werden, fragt TANGENTA, ob sie ersetzt oder als Kurven übernommen werden sollen (siehe <a href="06-text.html#dlg-font-match">Schriftersetzung beim Öffnen</a>).</p>
 <table>
 <thead>
@@ -139,6 +140,121 @@ a { color: #1f5fae; }
 </ul>
 <p>TANGENTA-Dateien (<code>.vek</code>) sind ZIP-Archive; eingefügte Bilder werden darin unverändert abgelegt. Unter <strong>Extras &gt; Optionen &gt; Arbeitsbereich &gt; Speichern</strong> schalten Sie <strong>Sicherungskopie beim Speichern erstellen</strong> ein.</p>
 <p>Unter Windows lässt sich unter <strong>Extras &gt; Optionen &gt; Global &gt; Filter &gt; Verknüpfen</strong> festlegen, dass sich <code>.vek</code>-Dateien per Doppelklick in TANGENTA öffnen.</p>
+<h2 id="templates"><a name="templates"></a>Vorlagen</h2>
+<p>Eine Vorlage (Endung <strong>.vte</strong>) ist ein Dokument, aus dem Sie immer wieder neue Dokumente machen: Briefpapier, ein Kalender, ein Flyer mit festem Aufbau. Sie verhält sich wie eine Word-Vorlage:</p>
+<ul>
+<li><strong>Datei &gt; Als Vorlage speichern …</strong> legt eine Kopie des Dokuments als Vorlage in Ihren <strong>eigenen Vorlagenordner</strong> ab (Vorgabe «TANGENTA-Vorlagen» unter Dokumente), mit einem Vorschaubild der ersten Seite. Ein Unterordner wird im Vorlagen-Dialog zur Kategorie. Das offene Dokument behält seinen Namen.</li>
+<li><strong>Datei &gt; Neu aus Vorlage …</strong> (auch auf der Startseite) öffnet den <strong>Vorlagen-Dialog</strong>: links die Kategorien (Flyer, Einladungen, Visitenkarten …, dazu «Alle Vorlagen» und «Eigene Vorlagen»), rechts die Vorlagen als Kacheln mit Vorschaubild, oben eine Suche. Ein Doppelklick oder <strong>Neues Dokument</strong> öffnet ein <strong>neues, unbenanntes Dokument</strong> mit dem Inhalt der Vorlage; die Vorlage selbst bleibt unverändert. <strong>Durchsuchen …</strong> wählt eine Vorlage oder Zeichnung aus einem anderen Ordner. Auch ein Doppelklick auf eine .vte-Datei im Explorer gibt ein neues Dokument.</li>
+</ul>
+<h3 id="template-folders"><a name="template-folders"></a>Vorlagenordner</h3>
+<p>TANGENTA liest Vorlagen aus zwei Ordnern, beide unter <strong>Extras &gt; Optionen … &gt; Global &gt; Vorlagen</strong> einstellbar:</p>
+<table>
+<thead>
+<tr>
+<th>Ordner</th>
+<th>Vorgabe</th>
+<th>Inhalt</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Global</strong> (für alle Benutzer)</td>
+<td><code>C:\ProgramData\Tangenta\Vorlagen</code></td>
+<td>die mitgelieferten Vorlagen (vom Setup installiert) und Firmenvorlagen der IT; schreiben dürfen nur Administratoren</td>
+</tr>
+<tr>
+<td><strong>Eigene</strong> (lokal, je Benutzer)</td>
+<td><code>Dokumente\TANGENTA-Vorlagen</code></td>
+<td>Ihre eigenen Vorlagen</td>
+</tr>
+</tbody>
+</table>
+<p>Die IT kann die Ordner auch über die Registry bzw. Gruppenrichtlinien vorgeben, zum Beispiel ein Netzlaufwerk mit den Firmenvorlagen:</p>
+<table>
+<thead>
+<tr>
+<th>Schlüssel</th>
+<th>Wert</th>
+<th>Bedeutung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>HKLM\Software\TANGENTA</code></td>
+<td><code>GlobalTemplateFolder</code></td>
+<td>globaler Ordner für alle Benutzer (das Setup schreibt die Vorgabe)</td>
+</tr>
+<tr>
+<td><code>HKLM\Software\TANGENTA</code></td>
+<td><code>GlobalTemplateFolderHasPriority</code></td>
+<td><code>1</code>: dieser Ordner gilt immer, in den Optionen ist das Feld gesperrt; <code>0</code> (Vorgabe): die Wahl des Benutzers geht vor</td>
+</tr>
+<tr>
+<td><code>HKCU\Software\TANGENTA</code></td>
+<td><code>GlobalTemplateFolder</code></td>
+<td>vom Benutzer gewählter globaler Ordner (TANGENTA schreibt ihn mit, wenn man ihn in den Optionen ändert)</td>
+</tr>
+<tr>
+<td><code>HKCU\Software\TANGENTA</code></td>
+<td><code>LocalTemplateFolder</code></td>
+<td>eigener Vorlagenordner des Benutzers</td>
+</tr>
+</tbody>
+</table>
+<p>Rangfolge für den globalen Ordner: Vorgabe der IT mit Vorrang, sonst die Wahl des Benutzers (Optionen bzw. HKCU), sonst die Vorgabe der IT ohne Vorrang, sonst <code>C:\ProgramData\Tangenta\Vorlagen</code>. Ein Update von TANGENTA ersetzt nur die mitgelieferten Vorlagen; dazugelegte bleiben erhalten.</p>
+<h4 id="template-folders-linux-mac"><a name="template-folders-linux-mac"></a>Linux und macOS</h4>
+<table>
+<thead>
+<tr>
+<th>System</th>
+<th>Globaler Ordner (Vorgabe)</th>
+<th>Vorgabe der IT</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Linux (.deb, .rpm)</td>
+<td><code>/usr/share/tangenta/vorlagen</code> (Paket <strong>tangenta-templates</strong>)</td>
+<td>Datei <code>/etc/tangenta/tangenta.ini</code></td>
+</tr>
+<tr>
+<td>Linux (Flatpak)</td>
+<td><code>/app/share/tangenta/vorlagen</code> (im Paket enthalten)</td>
+<td>dieselbe Datei <code>/etc/tangenta/tangenta.ini</code> des Rechners</td>
+</tr>
+<tr>
+<td>macOS</td>
+<td><code>/Library/Application Support/Tangenta/Vorlagen</code> (Teil «Vorlagen» im Installationspaket)</td>
+<td>Profil bzw. Datei <code>ch.tangenta.Tangenta.plist</code></td>
+</tr>
+</tbody>
+</table>
+<p>Unter Linux legen die Pakete nur den leeren Ordner <code>/etc/tangenta</code> an; <strong>ohne</strong> <code>tangenta.ini</code> kann jeder Benutzer den globalen Ordner in den Optionen selbst wählen. Will die IT ihn vorgeben, legt sie (als root) diese Datei an:</p>
+<pre><code class="language-ini"># /etc/tangenta/tangenta.ini
+[Templates]
+GlobalTemplateFolder=/srv/firma/tangenta-vorlagen
+# 1 (Vorgabe): dieser Ordner gilt immer, das Feld in den Optionen ist gesperrt
+# 0: nur Vorschlag, die Wahl des Benutzers geht vor
+GlobalTemplateFolderHasPriority=1
+</code></pre>
+<ul>
+<li>Fehlt <code>GlobalTemplateFolderHasPriority</code>, gilt <code>1</code>: Wer die Datei anlegt, gibt den Ordner vor. <code>0</code> oder <code>false</code> macht ihn zum blossen Vorschlag.</li>
+<li>Ist <code>GlobalTemplateFolder</code> leer oder fehlt die Datei, gilt die Wahl des Benutzers bzw. die Vorgabe aus der Tabelle.</li>
+<li>Das Flatpak liest die Datei des Rechners schreibgeschützt (in der Sandbox unter <code>/run/host/etc/tangenta/tangenta.ini</code>). Der vorgegebene Ordner muss für das Flatpak sichtbar sein, also im Benutzerordner, unter <code>/media</code> oder <code>/run/media</code> liegen; sonst geben Sie ihn mit <code>flatpak override --filesystem=&lt;Ordner&gt;:ro ch.tangenta.Tangenta</code> frei.</li>
+<li>TANGENTA liest die Datei beim Öffnen der Optionen und des Vorlagen-Dialogs; ein Neustart ist nicht nötig.</li>
+</ul>
+<p>Unter macOS gelten dieselben Schlüssel <code>GlobalTemplateFolder</code> (Text) und <code>GlobalTemplateFolderHasPriority</code> (Zahl oder Ja/Nein, Vorgabe 1) auf oberster Ebene der Einstellungen für <code>ch.tangenta.Tangenta</code>. TANGENTA liest zuerst ein verteiltes Konfigurationsprofil (<code>/Library/Managed Preferences/ch.tangenta.Tangenta.plist</code>, MDM), sonst <code>/Library/Preferences/ch.tangenta.Tangenta.plist</code>, zum Beispiel angelegt mit:</p>
+<pre><code class="language-sh">sudo defaults write /Library/Preferences/ch.tangenta.Tangenta GlobalTemplateFolder &quot;/Volumes/Firma/TANGENTA-Vorlagen&quot;
+sudo defaults write /Library/Preferences/ch.tangenta.Tangenta GlobalTemplateFolderHasPriority -int 1
+</code></pre>
+<p>Unter Linux und macOS merkt sich TANGENTA die Wahl des Benutzers nur in den eigenen Einstellungen (keine Registry).</p>
+<h4 id="mit-vorlagen-arbeiten"><a name="mit-vorlagen-arbeiten"></a>Mit Vorlagen arbeiten</h4>
+<ul>
+<li><strong>Speichern</strong> fragt beim ersten Mal nach einem Namen (Vorschlag: der Name der Vorlage) und schreibt ein gewöhnliches Dokument. Die Vorlage selbst bleibt unverändert.</li>
+<li><strong>Datumsfelder:</strong> Schreiben Sie in der Vorlage Felder in eckigen Klammern, setzt TANGENTA beim Öffnen das heutige Datum ein: <strong>[YYYY]</strong> Jahr (2027), <strong>[YY]</strong> (27), <strong>[YYYY+1]</strong> nächstes bzw. <strong>[YYYY-1]</strong> letztes Jahr (z. B. für Neujahrskarten im Dezember), <strong>[MM]</strong> Monat (03), <strong>[M]</strong> (3), <strong>[MMM]</strong> Monat ausgeschrieben (März), <strong>[DD]</strong> Tag (06), <strong>[D]</strong> (6), <strong>[DDDD]</strong> Wochentag (Samstag), <strong>[HH]</strong> Stunde (09), <strong>[H]</strong> (9), <strong>[mm]</strong> Minute, <strong>[ss]</strong> Sekunde. Gross- und Kleinschreibung zählt (<strong>[MM]</strong> Monat, <strong>[mm]</strong> Minute). Monats- und Wochentagsnamen stehen in der Sprache der Seite. Beispiel: «Bern, [D]. [MMM] [YYYY]». In der Vorlage selbst bleiben die Felder stehen.</li>
+<li>Eine Vorlage ändern Sie, indem Sie ein Dokument daraus machen, es anpassen und mit <strong>Als Vorlage speichern …</strong> unter demselben Namen ablegen.</li>
+</ul>
+<p>Unter <strong>Extras &gt; Optionen … &gt; Arbeitsbereich &gt; Allgemein</strong> startet <strong>Beim Starten von TANGENTA: Neues Dokument aus Vorlage</strong> gleich mit der Wahl einer Vorlage.</p>
 <h2 id="dlg-export"><a name="dlg-export"></a>Exportieren</h2>
 <p><strong>Datei &gt; Exportieren …</strong> (<code>Strg+E</code>) schreibt das Dokument oder die Auswahl in ein anderes Format.</p>
 <ol>
@@ -274,7 +390,7 @@ a { color: #1f5fae; }
 <h2 id="dlg-print-merge"><a name="dlg-print-merge"></a>Seriendruck</h2>
 <p>Mit dem Seriendruck drucken Sie ein Dokument mehrmals mit wechselnden Angaben, etwa Namensschilder, Einladungen oder Gutscheine.</p>
 <ol>
-<li>Schreiben Sie Platzhalter in Ihre Texte, z. B. «Liebe «Vorname» «Name»». Die Platzhalter stehen in Anführungszeichen « ».</li>
+<li>Schreiben Sie Platzhalter in Ihre Texte, z. B. «Liebe {Vorname} {Name}». Die Feldnamen stehen in geschweiften Klammern { } (Tastatur Schweiz: Alt Gr + à bzw. Alt Gr + $, Deutschland: Alt Gr + 7 bzw. Alt Gr + 0). Platzhalter in Anführungszeichen « » aus älteren Dokumenten gelten weiter.</li>
 <li>Erstellen Sie eine Datentabelle als CSV-Datei, z. B. in einer Tabellenkalkulation. Die erste Zeile enthält die Feldnamen (Vorname, Name …), jede weitere Zeile einen Datensatz. Trennzeichen (Semikolon, Komma, Tabulator) erkennt TANGENTA selbst.</li>
 <li>Wählen Sie <strong>Datei &gt; Seriendruck …</strong> und <strong>Datentabelle öffnen …</strong>.</li>
 <li>Mit <strong>Vorschau Datensatz:</strong> oder einem Klick in die Tabelle sehen Sie auf der Zeichenfläche, wie ein Datensatz aussieht. <strong>Platzhalter zeigen</strong> zeigt wieder die Felder.</li>
@@ -306,7 +422,7 @@ a { color: #1f5fae; }
 <tbody>
 <tr>
 <td><strong>Anordnung</strong></td>
-<td><strong>Heft – Rückendrahtheftung (2 Seiten je Bogenseite)</strong>, <strong>Falzbogen 8 Seiten – Kreuzbruch (4 Seiten je Bogenseite)</strong>, <strong>Mehrfachnutzen (Seiten der Reihe nach)</strong>, <strong>Nutzen wiederholen (z.B. Visitenkarten)</strong>, <strong>Einzelseiten (mit Anschnitt und Marken)</strong></td>
+<td><strong>Für den Druck vorbereiten (Endformat + Anschnitt)</strong>, <strong>Heft – Rückendrahtheftung (2 Seiten je Bogenseite)</strong>, <strong>Falzbogen 8 Seiten – Kreuzbruch (4 Seiten je Bogenseite)</strong>, <strong>Mehrfachnutzen (Seiten der Reihe nach)</strong>, <strong>Nutzen wiederholen (z.B. Visitenkarten)</strong>, <strong>Einzelseiten (mit Anschnitt und Marken)</strong></td>
 </tr>
 <tr>
 <td><strong>Papier</strong></td>
@@ -337,6 +453,10 @@ a { color: #1f5fae; }
 <td>Rand, der über das Endformat hinausgedruckt wird</td>
 </tr>
 <tr>
+<td><strong>Fehlenden Anschnitt ergänzen (Seitenrand spiegeln)</strong></td>
+<td>Wo nichts über den Seitenrand hinausreicht, wird der äusserste Rand der Seite in den Anschnitt gespiegelt. So entsteht nach dem Schneiden kein weisser Rand, auch wenn Bilder und Flächen genau an der Seitenkante enden. Was wirklich über den Rand reicht, hat Vorrang.</td>
+</tr>
+<tr>
 <td><strong>Bundzuwachs</strong></td>
 <td>Die Seiten der inneren Bogen rücken zum Bund, damit sie nach dem Falzen nicht nach aussen wandern (nur Heft und Falzbogen).</td>
 </tr>
@@ -348,4 +468,14 @@ a { color: #1f5fae; }
 </table>
 <p>Unter der Vorschau beschreibt TANGENTA das Ergebnis und, beim Heft und Falzbogen, wie Sie die Bogen nach dem Druck zusammenlegen, falzen und heften.</p>
 <p><strong>Drucken …</strong> druckt die ausgeschossenen Bogen, <strong>Als PDF speichern …</strong> schreibt sie in eine PDF-Datei.</p>
+<h3 id="print-ready"><a name="print-ready"></a>Für den Druck vorbereiten</h3>
+<p>Druckereien verlangen die Daten meist als PDF im <strong>Endformat plus Anschnitt</strong>: Für einen Kalender in A3 mit 2 mm Anschnitt ist jede PDF-Seite 301 x 424 mm gross (297 + 2 x 2 mm, 420 + 2 x 2 mm). Nach dem Druck wird auf das Endformat geschnitten.</p>
+<ol>
+<li><strong>Datei &gt; Ausschiessen …</strong> öffnen und bei <strong>Anordnung</strong> <strong>Für den Druck vorbereiten (Endformat + Anschnitt)</strong> wählen.</li>
+<li><strong>Anschnitt</strong> einstellen, zum Beispiel <strong>2 mm</strong> (TANGENTA schlägt 2 mm vor). Schnittmarken und Dateiinformation schaltet TANGENTA dabei aus, weil Druckereien sie meist nicht wollen.</li>
+<li><strong>Grösse:</strong> <strong>Originalgrösse</strong>, wenn das Dokument schon im Endformat angelegt ist; sonst zum Beispiel <strong>Auf A3</strong>, um A4-Seiten auf A3 zu vergrössern.</li>
+<li><strong>Fehlenden Anschnitt ergänzen (Seitenrand spiegeln)</strong> eingeschaltet lassen, wenn Fotos oder Flächen genau an der Seitenkante enden.</li>
+<li><strong>Als PDF speichern …</strong> – der Vorschlag heisst «… – druckfertig.pdf».</li>
+</ol>
+<p>Im PDF stehen Endformat (TrimBox) und Anschnitt (BleedBox) je Seite, so dass die Druckerei richtig beschneidet. Das Papierformat spielt hier keine Rolle: Jede Seite wird ein eigenes PDF-Blatt.</p>
 </body></html>

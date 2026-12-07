@@ -40,7 +40,7 @@ DropShadow ShadowTool::shadowFor(const DrawObject& o, const QPointF& press, cons
 {
     DropShadow s = base;
     s.active = true;
-    const QRectF b = o.boundingRect();
+    const QRectF b = Canvas::shadowBounds(o);
     const double edge = std::max(1.0, b.height() * 0.15);
     // Innenschatten: immer flach mit Versatz
     const bool bottom = !base.inner && std::abs(press.y() - b.bottom()) <= edge;
@@ -66,7 +66,7 @@ DropShadow ShadowTool::shadowFor(const DrawObject& o, const QPointF& press, cons
 
 std::pair<QPointF, QPointF> ShadowTool::handles(const DrawObject& o, const DropShadow& s)
 {
-    const QRectF b = o.boundingRect();
+    const QRectF b = Canvas::shadowBounds(o);
     if (!s.perspective)
         return {b.center(), b.center() + s.offset * kGearing};
     const QPointF base0(b.center().x(), s.fromTop ? b.top() : b.bottom());

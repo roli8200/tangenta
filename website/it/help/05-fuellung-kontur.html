@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Riempimento e contorno – Guida utente – TANGENTA</title>
+  <meta name="description" content="Guida utente: Riempimento e contorno">
+  <link rel="canonical" href="https://tangenta.ch/it/help/05-fuellung-kontur.html">
+  <link rel="icon" href="../../img/favicon.png">
+  <link rel="stylesheet" href="../../styles.css?v=3e65514c00">
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="../../it/index.html"><img src="../../img/tangenta.svg" alt="" width="32" height="32"><span>TANGENTA</span></a>
+  <nav class="links"><a href="../../it/features.html">Funzioni</a><a href="../../it/tutorials.html">Tutorial</a><a href="../../it/ai.html">Assistente IA</a><a href="../../it/help/00-index.html" aria-current="page">Guida</a><a href="../../it/download.html">Download</a><a href="https://github.com/roli8200/tangenta">GitHub</a></nav>
+  <details class="lang"><summary aria-label="Lingua">IT</summary><div class="lang-menu"><a href="../../help.html" hreflang="de" lang="de"><b>DE</b> Deutsch</a><a href="../../en/help.html" hreflang="en" lang="en"><b>EN</b> English</a><a href="../../fr/help.html" hreflang="fr" lang="fr"><b>FR</b> Français</a><a href="../../it/help.html" hreflang="it" lang="it" aria-current="true"><b>IT</b> Italiano</a></div></details>
+  <a class="btn btn-primary btn-small" href="../../it/download.html">Scarica</a>
+  <details class="menu"><summary aria-label="Menu"><span></span><span></span><span></span></summary><div class="menu-panel"><a href="../../it/features.html">Funzioni</a><a href="../../it/tutorials.html">Tutorial</a><a href="../../it/ai.html">Assistente IA</a><a href="../../it/help/00-index.html" aria-current="page">Guida</a><a href="../../it/download.html">Download</a><a href="https://github.com/roli8200/tangenta">GitHub</a></div></details>
+</header>
+
+<main class="help">
+  <aside class="help-toc"><h2>Indice</h2><ol><li><a href="00-index.html">Guida di TANGENTA</a></li><li><a href="01-erste-schritte.html">Primi passi</a></li><li><a href="02-oberflaeche.html">L&#x27;interfaccia</a></li><li><a href="03-werkzeuge.html">Strumenti</a></li><li><a href="04-objekte.html">Modificare gli oggetti</a></li><li class="current"><a href="05-fuellung-kontur.html" aria-current="page">Riempimento e contorno</a></li><li><a href="06-text.html">Testo</a></li><li><a href="07-effekte.html">Effetti</a></li><li><a href="08-bitmaps.html">Bitmap</a></li><li><a href="09-ki.html">Assistente IA e accessi IA</a></li><li><a href="10-bildersuche.html">Ricerca immagini</a></li><li><a href="11-seiten-ebenen.html">Pagine, livelli e linee guida</a></li><li><a href="12-dateien.html">File, importazione, esportazione e stampa</a></li><li><a href="13-anpassen.html">Personalizzare</a></li><li><a href="14-skripte.html">Script JavaScript</a></li><li><a href="15-tastenkuerzel.html">Scorciatoie da tastiera</a></li><li><a href="16-fragen.html">Domande frequenti</a></li></ol></aside>
+  <article class="help-body">
+<h1 id="riempimento-e-contorno">Riempimento e contorno</h1>
+<p>Ogni oggetto ha un riempimento (l'area) e un contorno (la linea di bordo). Questo capitolo mostra come scegliere i colori, creare riempimenti sfumati, motivi e riempimenti a maglia e impostare i contorni con larghezza, stile linea, angoli e punte di freccia.</p>
+<h2 id="panoramica">Panoramica</h2>
+<p>Al riempimento e al contorno si accede in diversi modi:</p>
+<ul>
+<li><strong>Tavolozza colori</strong> sul bordo destro della finestra: il clic sinistro riempie, il clic destro colora il contorno.</li>
+<li><strong>Disponi &gt; Riempimento</strong> e <strong>Disponi &gt; Contorno</strong> con tutti i tipi di riempimento e i comandi del contorno. Gli stessi comandi si trovano nei menu a comparsa <strong>Riempimento</strong> e <strong>Contorno</strong> della casella degli strumenti.</li>
+<li><strong>Barra delle proprietà</strong>: larghezza del contorno, stile linea e punte di freccia dell'oggetto selezionato.</li>
+<li><strong>Finestra mobile Proprietà oggetto</strong> (<code>Alt+Enter</code>): riempimento, contorno, trasparenza e modalità di fusione a colpo d'occhio.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Comando</th>
+<th>Scorciatoia</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Riempimento uniforme …</td>
+<td><code>Shift+F11</code></td>
+</tr>
+<tr>
+<td>Riempimento sfumato …</td>
+<td><code>F11</code></td>
+</tr>
+<tr>
+<td>Penna contorno …</td>
+<td><code>F12</code></td>
+</tr>
+<tr>
+<td>Colore contorno …</td>
+<td><code>Shift+F12</code></td>
+</tr>
+<tr>
+<td>Riempimento interattivo (strumento)</td>
+<td><code>G</code></td>
+</tr>
+<tr>
+<td>Riempimento a maglia (strumento)</td>
+<td><code>M</code></td>
+</tr>
+<tr>
+<td>Proprietà oggetto</td>
+<td><code>Alt+Enter</code></td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>Suggerimento:</strong> Se al momento della scelta di un colore nulla è selezionato, il colore diventa il predefinito per gli oggetti disegnati in seguito.</p>
+</blockquote>
+<h2 id="tavolozza-colori">Tavolozza colori</h2>
+<p>La tavolozza colori mostra i colori standard come campioni di colore. Il campione <strong>Nessuno</strong> (barrato) rimuove il riempimento o il contorno.</p>
+<ul>
+<li><strong>Clic sinistro</strong> su un campione di colore: riempimento degli oggetti selezionati.</li>
+<li><strong>Clic destro</strong> su un campione di colore: colore del contorno degli oggetti selezionati.</li>
+<li><strong>Trascinare un colore</strong>: se si trascina un campione di colore con il pulsante sinistro del mouse su un oggetto, quell'oggetto riceve il colore come riempimento, anche se non è selezionato. Con lo strumento <strong>Riempimento interattivo</strong>, un colore trascinato colora un nodo del riempimento sfumato o aggiunge un nuovo nodo sulla linea della sfumatura.</li>
+<li>Il pulsante in cima alla tavolozza (<strong>Espandi tavolozza colori</strong>) mostra tutti i colori in colonne affiancate.</li>
+<li>Se non tutti i colori trovano posto nella barra, scorrere con le frecce o con la rotellina del mouse.</li>
+<li>Quando si sposta il mouse su un campione di colore, il suggerimento mostra il nome, i valori RGB e il valore esadecimale del colore.</li>
+</ul>
+<p>I colori propri si aggiungono con il <strong>Contagocce colore</strong> (vedere «Prelevare i colori con il contagocce» più avanti).</p>
+<h2 id="tavolozza-del-documento">Tavolozza del documento</h2>
+<p>La <strong>tavolozza del documento</strong> è la barra dei colori in basso, sopra la barra di stato (<strong>Finestra &gt; Tavolozza del documento</strong>). Appartiene al documento e viene salvata con esso.</p>
+<ul>
+<li>All'inizio si trovano <strong>+</strong> (nuovo colore) e il campo <strong>nessuno</strong>, seguiti dai <strong>colori propri</strong>. Dopo una sottile linea compaiono automaticamente tutti gli altri colori usati nel documento (riempimenti, colori delle sfumature, contorni, colori del testo).</li>
+<li>Il <strong>clic sinistro</strong> colora il riempimento della selezione, il <strong>clic destro</strong> il contorno. Un campione si può trascinare sull'area di disegno proprio come nella tavolozza colori.</li>
+<li><strong>Nuovo colore</strong>: fare clic su <strong>+</strong> per aprire la finestra di dialogo del colore.</li>
+<li><strong>Prendere colori dalla tavolozza colori</strong>: trascinare un campione dalla tavolozza colori a destra (o dalla finestra di dialogo del colore) nella tavolozza del documento.</li>
+<li><strong>Menu</strong>: fare clic con il pulsante destro su un punto vuoto, oppure tenere premuto il pulsante destro su un campione. Offre <strong>Nuovo colore …</strong>, <strong>Aggiungi i colori della selezione</strong>, per i colori propri <strong>Modifica colore …</strong> e <strong>Rimuovi dalla tavolozza</strong> e per i colori usati <strong>Mantieni il colore nella tavolozza</strong>.</li>
+</ul>
+<p>Le modifiche alla tavolozza del documento si possono annullare.</p>
+<h2 id="dlg-color">Scegliere un colore</h2>
+<p>La finestra di dialogo del colore compare ovunque si imposti un singolo colore: con <strong>Disponi &gt; Riempimento &gt; Riempimento uniforme …</strong> (<code>Shift+F11</code>), <strong>Disponi &gt; Contorno &gt; Colore contorno …</strong> (<code>Shift+F12</code>) e con ogni campo colore in altre finestre di dialogo.</p>
+<p>La finestra di dialogo ha due schede:</p>
+<ul>
+<li><strong>Modelli</strong>: in <strong>Modello:</strong> si sceglie tra RGB e HSB. Nel campo grande si impostano saturazione e luminosità; nella striscia verticale accanto, la tonalità.</li>
+<li><strong>Tavolozze</strong>: la <strong>Tavolozza RGB predefinita</strong> come griglia. Con il cursore <strong>Tinta:</strong> si schiarisce il colore scelto (100 = colore pieno).</li>
+</ul>
+<p>Sul lato destro della finestra di dialogo:</p>
+<ul>
+<li><strong>Contagocce</strong> (icona in alto a sinistra): fare clic su di essa e poi in un punto qualsiasi dello schermo per prelevare un colore, anche al di fuori di TANGENTA.</li>
+<li><strong>Anteprima</strong>: in alto il colore precedente, in basso il nuovo colore.</li>
+<li><strong>Hex</strong>: il valore del colore come numero esadecimale, ad esempio <code>1F5FAE</code>. Lo si può digitare direttamente.</li>
+<li>Tre campi numerici con i valori del modello scelto (R, G, B oppure H, S, B).</li>
+<li><strong>Nome:</strong> scegliere un colore con nome dalla tavolozza standard.</li>
+</ul>
+<p>Confermare con <strong>OK</strong>.</p>
+<h2 id="riempimento-uniforme">Riempimento uniforme</h2>
+<p>Un riempimento uniforme è un unico colore.</p>
+<ol>
+<li>Selezionare l'oggetto.</li>
+<li>Fare clic su un colore nella tavolozza, oppure scegliere <strong>Disponi &gt; Riempimento &gt; Riempimento uniforme …</strong> (<code>Shift+F11</code>) e impostare il colore nella <a href="#dlg-color">finestra di dialogo del colore</a>.</li>
+</ol>
+<p><strong>Disponi &gt; Riempimento &gt; Nessun riempimento</strong> rende trasparente l'interno dell'oggetto; resta visibile solo il contorno.</p>
+<h2 id="dlg-gradient">Riempimento sfumato</h2>
+<p>Un riempimento sfumato passa da un colore a un altro, attraverso un numero qualsiasi di colori intermedi. La finestra di dialogo si apre con <strong>Disponi &gt; Riempimento &gt; Riempimento sfumato …</strong> (<code>F11</code>). Se l'oggetto non ha ancora un riempimento sfumato, la finestra di dialogo parte con un riempimento lineare dal colore di riempimento precedente al bianco.</p>
+<p>Impostazioni nella finestra di dialogo <strong>Riempimento sfumato</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Effetto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Tipo:</strong></td>
+<td><strong>Lineare</strong> (diritto), <strong>Radiale</strong> (circolare dal centro) o <strong>Conico</strong> (attorno al punto centrale)</td>
+</tr>
+<tr>
+<td><strong>Spostamento del centro</strong> – <strong>Orizzontale:</strong> / <strong>Verticale:</strong></td>
+<td>sposta il centro dei riempimenti radiali e conici, in percentuale delle dimensioni dell'oggetto</td>
+</tr>
+<tr>
+<td><strong>Angolo:</strong></td>
+<td>direzione del riempimento in gradi</td>
+</tr>
+<tr>
+<td><strong>Riempimento bordo:</strong></td>
+<td>porzione all'inizio e alla fine che mostra il colore finale invariato (da 0 a 49 %)</td>
+</tr>
+</tbody>
+</table>
+<p>In <strong>Fusione colori</strong> si sceglie:</p>
+<ul>
+<li><strong>Due colori</strong>: <strong>Da:</strong> e <strong>A:</strong> impostano il colore iniziale e quello finale; il cursore <strong>Punto medio:</strong> sposta il punto in cui i due colori sono mescolati in parti uguali.</li>
+<li><strong>Personalizzato</strong>: sulla barra dei colori si aggiungono quanti punti di colore si desidera. Un clic seleziona un punto di colore, il trascinamento lo sposta, un doppio clic ne aggiunge uno nuovo, <code>Del</code> elimina quello selezionato. Per il punto selezionato si impostano <strong>Posizione:</strong> (in %) e <strong>Colore:</strong>.</li>
+</ul>
+<p>L'anteprima mostra il riempimento nelle proporzioni dell'oggetto.</p>
+<p><img loading="lazy" alt="Finestra di dialogo Riempimento sfumato con un riempimento personalizzato composto da tre punti di colore" src="../../hilfe/img/en/dlg-gradient.png" /></p>
+<h3 id="modificare-il-riempimento-direttamente-nelloggetto">Modificare il riempimento direttamente nell'oggetto</h3>
+<p>Con lo strumento <strong>Riempimento interattivo</strong> (<code>G</code>) si creano riempimenti sfumati direttamente sull'area di disegno; vedere anche <a href="03-werkzeuge.html#tool-fill">Strumenti</a>.</p>
+<ol>
+<li>Selezionare l'oggetto e premere <code>G</code>.</li>
+<li>Trascinare sull'oggetto: lungo la linea trascinata viene creato un riempimento lineare dal colore di riempimento precedente al bianco.</li>
+<li>Trascinare i punti finali per cambiare direzione e lunghezza.</li>
+</ol>
+<p>Altre azioni:</p>
+<ul>
+<li><strong>Fare clic su un nodo</strong>: accanto al nodo compare una piccola finestra con il colore, il contagocce, la trasparenza del nodo e, per i nodi intermedi, la sua posizione.</li>
+<li><strong>Doppio clic sulla linea della sfumatura</strong>: aggiunge lì un nodo con il colore in quel punto.</li>
+<li><strong>Clic destro su un nodo intermedio</strong> o <code>Del</code>: lo rimuove.</li>
+<li><strong>Fare clic su un colore della tavolozza</strong> mentre un nodo è selezionato: colora il nodo.</li>
+<li><strong>Trascinare un colore della tavolozza su un nodo o sulla linea</strong>: colora il nodo o aggiunge un nuovo nodo in questo colore.</li>
+<li>Con due colori, spostare il punto medio con il cursore al centro della linea.</li>
+</ul>
+<p>Nella barra delle proprietà si impostano <strong>Tipo di riempimento</strong> (Nessun riempimento, Uniforme, Lineare, Radiale, Conico), <strong>Colore iniziale</strong>, <strong>Colore finale</strong>, <strong>Angolo sfumatura</strong> e <strong>Riempimento bordi</strong>. <strong>Riempimento sfumato …</strong> apre la finestra di dialogo.</p>
+<p><a href="https://www.youtube.com/watch?v=kMmbYMK-XjA">Video: Lettera T come nastro piegato – Riempimento intelligente e riempimento sfumato</a>
+<a href="https://www.youtube.com/watch?v=WIikt-8EeLI">Video: Infografica con nastri di carta piegati – riempimenti sfumati, riflessi e tonalità</a>
+<a href="https://www.youtube.com/watch?v=WoF8l2iVe-w">Video: Creare un logo: goccia di loto con lo strumento Bézier e riempimenti sfumati</a></p>
+<h2 id="dlg-pattern">Riempimento a motivo e texture</h2>
+<p><strong>Disponi &gt; Riempimento &gt; Riempimento a motivo …</strong> e <strong>Disponi &gt; Riempimento &gt; Riempimento texture …</strong> aprono la finestra di dialogo <strong>Riempimento a motivo e texture</strong>. In alto si sceglie il tipo:</p>
+<ul>
+<li><strong>Bicolore</strong>: un motivo dall'elenco in due colori. <strong>Primo piano:</strong> e <strong>Sfondo:</strong> impostano i colori.</li>
+<li><strong>Bitmap</strong>: un'immagine viene affiancata a mosaico. Con <strong>Carica immagine …</strong> si sceglie un proprio file immagine (PNG, JPEG, BMP, GIF, TIFF).</li>
+<li><strong>Texture</strong>: una struttura generata dall'elenco in due colori (<strong>Colore 1:</strong>, <strong>Colore 2:</strong>). <strong>Casuale</strong> crea una nuova variante della stessa texture.</li>
+</ul>
+<p><strong>Tessera:</strong> imposta le dimensioni di una tessera del motivo in millimetri. L'anteprima a destra mostra il risultato.</p>
+<h2 id="riempimento-a-maglia">Riempimento a maglia</h2>
+<p>Un riempimento a maglia pone sull'oggetto una griglia di nodi; ogni nodo ha un proprio colore e i colori si fondono morbidamente tra loro. In questo modo si creano passaggi di colore in più direzioni, ad esempio per riflessi o tessuti.</p>
+<ol>
+<li>Scegliere lo strumento <strong>Riempimento a maglia</strong> (<code>M</code>); vedere anche <a href="03-werkzeuge.html#tool-mesh">Strumenti</a>.</li>
+<li>Fare clic all'interno dell'oggetto. La maglia viene creata con il colore di riempimento precedente.</li>
+<li>Fare clic su un nodo e poi su un colore nella tavolozza.</li>
+</ol>
+<p>Altre azioni:</p>
+<ul>
+<li><strong>Trascinare i nodi</strong>: sposta i nodi selezionati.</li>
+<li><code>Shift</code>+clic: aggiunge nodi alla selezione o li toglie da essa.</li>
+<li>Trascinare all'interno dell'oggetto accanto ai nodi: riquadro di selezione su più nodi.</li>
+<li>Nella barra delle proprietà si impostano il <strong>Numero di colonne della maglia</strong> e il <strong>Numero di righe della maglia</strong>. <strong>Elimina maglia</strong> lo trasforma di nuovo in un riempimento uniforme.</li>
+</ul>
+<p>Il valore predefinito per le nuove maglie si trova in <strong>Strumenti &gt; Opzioni … &gt; Area di lavoro &gt; Casella degli strumenti &gt; Riempimento a maglia</strong>.</p>
+<h2 id="contorno">Contorno</h2>
+<p>Il contorno è la linea che delimita un oggetto o che forma una linea aperta.</p>
+<p>Il modo rapido:</p>
+<ul>
+<li><strong>Clic destro</strong> su un colore della tavolozza: colore del contorno.</li>
+<li><strong>Disponi &gt; Contorno</strong>: <strong>Linea sottile</strong>, <strong>0,25 mm</strong>, <strong>0,5 mm</strong>, <strong>1 mm</strong>, <strong>2 mm</strong> impostano direttamente la larghezza; <strong>Nessun contorno</strong> lo rimuove.</li>
+<li><strong>Barra delle proprietà</strong>: il campo <strong>Larghezza contorno</strong> e l'elenco <strong>Stile linea</strong>. Per le linee con estremità aperte si aggiungono <strong>Punta di freccia all'inizio</strong> e <strong>Punta di freccia alla fine</strong>.</li>
+</ul>
+<p>Per continuare a modificare il contorno come oggetto separato e riempibile, scegliere <strong>Disponi &gt; Converti contorno in oggetto</strong> (<code>Ctrl+Shift+Q</code>).</p>
+<h3 id="dlg-outline-pen">Penna contorno</h3>
+<p>Tutte le impostazioni del contorno si trovano nella finestra di dialogo <strong>Penna contorno</strong>: <strong>Disponi &gt; Contorno &gt; Penna contorno …</strong> (<code>F12</code>).</p>
+<table>
+<thead>
+<tr>
+<th>Impostazione</th>
+<th>Effetto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Colore:</strong></td>
+<td>colore del contorno; <strong>Nessun contorno</strong> rimuove il contorno</td>
+</tr>
+<tr>
+<td><strong>Spessore:</strong></td>
+<td>larghezza della linea in mm</td>
+</tr>
+<tr>
+<td><strong>Stile:</strong></td>
+<td>continuo o tratteggiato/punteggiato</td>
+</tr>
+<tr>
+<td><strong>Angoli</strong></td>
+<td><strong>Vivo</strong>, <strong>Arrotondato</strong> o <strong>Smussato</strong></td>
+</tr>
+<tr>
+<td><strong>Terminali linea</strong></td>
+<td><strong>Piatto</strong>, <strong>Arrotondato</strong> o <strong>Quadrato</strong></td>
+</tr>
+<tr>
+<td><strong>Posizione contorno</strong></td>
+<td><strong>Centrato</strong> sul tracciato, completamente <strong>Interno</strong> o completamente <strong>Esterno</strong></td>
+</tr>
+<tr>
+<td><strong>Punte di freccia</strong> – <strong>Inizio:</strong> / <strong>Fine:</strong></td>
+<td>punta di freccia alle estremità della linea, ad esempio Freccia aperta, Triangolo, Uncino, Cerchio, Quadrato, Rombo, Barra, Doppia freccia, Punto</td>
+</tr>
+<tr>
+<td><strong>Dietro il riempimento</strong></td>
+<td>il contorno si trova dietro il riempimento; dei contorni larghi resta visibile solo la metà esterna</td>
+</tr>
+<tr>
+<td><strong>Scala con l'oggetto</strong></td>
+<td>la larghezza del contorno aumenta e diminuisce quando si ridimensiona l'oggetto</td>
+</tr>
+<tr>
+<td><strong>Calligrafia</strong> – <strong>Allungamento:</strong> / <strong>Angolo:</strong></td>
+<td>dà al pennino la forma di un'ellisse: sotto il 100 % il pennino diventa più piatto e l'angolo lo ruota. In questo modo la linea diventa più spessa o più sottile a seconda della sua direzione. <strong>Predefinito</strong> ripristina 100 % e 0°</td>
+</tr>
+<tr>
+<td><strong>Larghezza variabile</strong></td>
+<td>la larghezza cambia lungo la linea: predefiniti come <strong>Affusolato alle due estremità</strong>, <strong>Affusolato alla fine</strong>, <strong>Panciuto</strong>, <strong>Strozzato</strong> o <strong>Pennellata</strong>. Nel profilo sottostante, trascinare i punti (larghezza come multiplo della larghezza del contorno); un doppio clic aggiunge un punto, un clic destro lo rimuove</td>
+</tr>
+</tbody>
+</table>
+<p>L'<strong>Anteprima:</strong> a destra mostra un'area e una linea aperta con le impostazioni correnti.</p>
+<p><img loading="lazy" alt="Finestra di dialogo Penna contorno con punte di freccia e pennino calligrafico" src="../../hilfe/img/en/dlg-outline-pen.png" /></p>
+<p><a href="https://www.youtube.com/watch?v=mULVFW4GiXg">Video: Piegare il testo in una forma: inviluppo da oggetto, sfumatura oro e doppio contorno</a></p>
+<h2 id="docker-properties">Proprietà oggetto</h2>
+<p>La finestra mobile <strong>Proprietà oggetto</strong> mostra le proprietà più importanti della selezione e permette di modificarle direttamente. Si apre con <strong>Modifica &gt; Proprietà oggetto</strong> (<code>Alt+Enter</code>) o <strong>Finestra &gt; Finestre mobili &gt; Proprietà oggetto</strong>.</p>
+<p>In alto è indicato che cosa è selezionato (un oggetto con il suo tipo, oppure il numero di oggetti). Sotto:</p>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Effetto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Nome:</strong></td>
+<td>nome personalizzato dell'oggetto; compare in Gestione oggetti e nella barra di stato (solo per un singolo oggetto)</td>
+</tr>
+<tr>
+<td><strong>Riempimento:</strong></td>
+<td>mostra il tipo o il colore di riempimento; un clic apre la finestra di dialogo del colore per un riempimento uniforme</td>
+</tr>
+<tr>
+<td><strong>Contorno:</strong></td>
+<td>mostra il colore del contorno; un clic apre la finestra di dialogo del colore</td>
+</tr>
+<tr>
+<td><strong>Spessore contorno:</strong></td>
+<td>larghezza in mm</td>
+</tr>
+<tr>
+<td><strong>Stile linea:</strong></td>
+<td><strong>Continua</strong> o uno degli stili tratteggiati</td>
+</tr>
+<tr>
+<td><strong>Trasparenza:</strong></td>
+<td>trasparenza uniforme in percentuale</td>
+</tr>
+<tr>
+<td><strong>Modalità di fusione:</strong></td>
+<td>come l'oggetto viene combinato con ciò che si trova sotto di esso; vedere <a href="07-effekte.html">Effetti</a></td>
+</tr>
+<tr>
+<td><strong>Sfocatura:</strong></td>
+<td>sfocatura gaussiana in mm</td>
+</tr>
+<tr>
+<td><strong>Bloccato</strong></td>
+<td>blocca l'oggetto contro la selezione e le modifiche</td>
+</tr>
+</tbody>
+</table>
+<h2 id="prelevare-i-colori-con-il-contagocce">Prelevare i colori con il contagocce</h2>
+<p>I contagocce condividono un menu a comparsa nella casella degli strumenti; vedere anche <a href="03-werkzeuge.html#tool-eyedropper">Strumenti</a>.</p>
+<h3 id="contagocce-colore">Contagocce colore</h3>
+<ol>
+<li>Scegliere il <strong>Contagocce colore</strong>.</li>
+<li>Fare clic su un punto del disegno. Il colore viene prelevato e mostrato come campione accanto al puntatore del mouse; il puntatore diventa un secchiello.</li>
+<li>Fare clic all'interno di un oggetto per riempirlo con il colore. Un clic sul bordo dell'oggetto (o tenendo premuto il tasto <code>Shift</code>) imposta invece il colore del contorno.</li>
+</ol>
+<ul>
+<li><code>Ctrl</code>+clic preleva un nuovo colore, <code>Esc</code> scarta il colore prelevato.</li>
+<li><strong>Selezione dal desktop</strong> nella barra delle proprietà: preleva un colore in qualsiasi punto dello schermo, anche in un altro programma.</li>
+<li><strong>Aggiungi alla tavolozza</strong>: il colore prelevato compare come colore personalizzato nella tavolozza colori.</li>
+</ul>
+<h3 id="contagocce-attributi">Contagocce attributi</h3>
+<p>Il <strong>Contagocce attributi</strong> trasferisce intere proprietà da un oggetto ad altri.</p>
+<ol>
+<li>Nella barra delle proprietà, scegliere che cosa viene trasferito: <strong>Proprietà (riempimento, contorno, testo)</strong>, <strong>Trasformazioni (dimensioni, rotazione)</strong> e/o <strong>Effetti (trasparenza, sfocatura)</strong>.</li>
+<li>Fare clic sull'oggetto di origine.</li>
+<li>Fare clic uno dopo l'altro sugli oggetti che devono ricevere le proprietà.</li>
+</ol>
+<p><code>Ctrl</code>+clic preleva un nuovo oggetto di origine, <code>Esc</code> termina.</p>
+<h3 id="copiare-le-proprieta">Copiare le proprietà</h3>
+<p><strong>Modifica &gt; Copia proprietà da …</strong> trasferisce proprietà in modo mirato agli oggetti selezionati: selezionare <strong>Penna contorno (larghezza, stile linea, frecce)</strong>, <strong>Colore contorno</strong>, <strong>Riempimento</strong> e/o <strong>Proprietà testo</strong>, quindi fare clic sull'oggetto da cui provengono le proprietà.</p>
+  </article>
+</main>
+<footer class="footer">
+  <div class="footer-cols">
+    <div>
+      <a class="brand" href="../../it/index.html"><img src="../../img/tangenta.svg" alt="" width="28" height="28"><span>TANGENTA</span></a>
+      <p>Grafica vettoriale libera per Windows, macOS e Linux.</p>
+    </div>
+    <div><h4>Programma</h4><a href="../../it/features.html">Funzioni</a><a href="../../it/tutorials.html">Tutorial</a><a href="../../it/ai.html">Assistente IA</a><a href="../../it/help/00-index.html">Guida</a><a href="../../it/download.html">Download</a></div>
+    <div><h4>Progetto</h4><a href="https://github.com/roli8200/tangenta">GitHub</a><a href="https://www.youtube.com/channel/UCaCO4A6aae508OXRuN7OF1g">YouTube</a><a href="https://github.com/roli8200/tangenta/blob/main/BUILD.md">Compilare da sé</a><a href="https://github.com/roli8200/tangenta/issues">Segnalare un errore</a></div>
+    <div><h4>Editore</h4><a href="https://intersoft-networks.ch">Intersoft Networks</a><a href="https://github.com/roli8200/tangenta/blob/main/LICENSE">Licenza GPLv3</a></div>
+  </div>
+  <p class="fine">© 2026 Intersoft Networks · TANGENTA è software libero sotto licenza GPLv3. Foto nella ricerca di immagini: Wikimedia Commons, licenze indicate su ogni riquadro.</p>
+</footer>
+
+</body>
+</html>

@@ -1,4 +1,6 @@
 #include "DocumentIO.h"
+
+#include "BundledFonts.h"
 #include "Busy.h"
 
 #include "ImageObject.h"
@@ -8,13 +10,18 @@
 #include "Page.h"
 #include "ImagePool.h"
 #include "Serialization.h"
+#include "TextObject.h"
 
 #include <QCoreApplication>
 #include <QFile>
 #include <QJsonDocument>
+#include <QSet>
 #include <QSaveFile>
 
 #include <miniz.h>
+
+#include <algorithm>
+#include <functional>
 
 namespace vek::io {
 
@@ -23,6 +30,7 @@ namespace {
 const char* const kMimetypeEntry = "mimetype";
 const char* const kManifestEntry = "manifest.json";
 const char* const kDocumentEntry = "document.json";
+const char* const kThumbnailEntry = "thumbnail.png";
 const QString kImagePrefix = QStringLiteral("images/");
 const QString kMeshPrefix = QStringLiteral("meshes/");
 
@@ -156,7 +164,7 @@ private:
 
 } // namespace
 
-QByteArray saveToBytes(const Document& doc, QString* error)
+QByteArray saveToBytes(const Document& doc, QString* error, const QByteArray& thumbnailPng)
 {
     QJsonObject manifest;
     manifest[QStringLiteral("format")] = QStringLiteral("vektoreditor");
@@ -181,6 +189,9 @@ QByteArray saveToBytes(const Document& doc, QString* error)
                                        static_cast<size_t>(manifestBytes.size()), MZ_DEFAULT_COMPRESSION)
               && mz_zip_writer_add_mem(&zip, kDocumentEntry, bodyBytes.constData(),
                                        static_cast<size_t>(bodyBytes.size()), MZ_DEFAULT_COMPRESSION);
+    if (!thumbnailPng.isEmpty())
+        ok = ok && mz_zip_writer_add_mem(&zip, kThumbnailEntry, thumbnailPng.constData(), static_cast<size_t>(thumbnailPng.size()),
+                                         MZ_NO_COMPRESSION);
     // Bilder unverändert (JPEG bleibt JPEG) und ohne erneute Kompression
     QStringList images;
     collectImages(doc.root(), images);
@@ -229,7 +240,10 @@ QByteArray saveToBytes(const Document& doc, QString* error)
     return result;
 }
 
-std::unique_ptr<Document> loadFromBytes(const QByteArray& data, QString* error)
+namespace {
+
+// Öffnen: Lesen der Datei bis 40 %, Bilder bis 90 %, danach der Baum (Promille an die Statusleiste)
+std::unique_ptr<Document> loadFromBytes(const QByteArray& data, QString* error, int progressFrom)
 {
     using Result = std::unique_ptr<Document>;
     ZipReader zip(data);
@@ -261,7 +275,10 @@ std::unique_ptr<Document> loadFromBytes(const QByteArray& data, QString* error)
         return fail<Result>(error, tr("Nicht unterstützte Masseinheit."));
 
     // Bilder zuerst in den Bildpool; der Schlüssel ergibt sich wieder aus dem Inhalt
-    for (const QString& name : zip.names()) {
+    const QStringList entries = zip.names();
+    for (qsizetype i = 0; i < entries.size(); ++i) {
+        const QString& name = entries[i];
+        busy::step(progressFrom + int((900 - progressFrom) * i / std::max<qsizetype>(1, entries.size())), 1000);
         QByteArray bytes;
         if (name.startsWith(kImagePrefix) && zip.read(name.toUtf8().constData(), bytes))
             imagepool::add(bytes, false); // erst dekodieren, wenn die Seite zu sehen ist
@@ -271,16 +288,52 @@ std::unique_ptr<Document> loadFromBytes(const QByteArray& data, QString* error)
             d3::hdrpool::add(bytes);
     }
 
+    busy::step(900, 1000);
     QString treeError;
-    std::unique_ptr<Node> root = serial::fromJson(body.value(QStringLiteral("root")).toObject(), serial::Ids::Keep, &treeError);
+    // Doppelte Ids (z.B. von fremden Generatoren) eindeutig machen, Verweise auf die eigene Seite (Fehlerbericht 05.12.)
+    QJsonObject rootJson = body.value(QStringLiteral("root")).toObject();
+    const serial::IdRepair repaired = serial::repairDuplicateIds(rootJson);
+    std::unique_ptr<Node> root = serial::fromJson(rootJson, serial::Ids::Keep, &treeError);
     if (!root)
         return fail<Result>(error, treeError);
-    return Document::fromTree(std::move(root), error);
+    busy::step(970, 1000);
+    std::unique_ptr<Document> doc = Document::fromTree(std::move(root), error);
+    // Mitgelieferte, aber nicht installierte Schriften des Dokuments für TANGENTA laden (ROKA 06.12.2026)
+    if (doc) {
+        QSet<QString> families;
+        const std::function<void(const Node&)> collect = [&](const Node& node) {
+            if (const auto* text = dynamic_cast<const TextObject*>(&node))
+                for (const TextParagraph& p : text->paragraphs())
+                    for (const TextRun& r : p.runs)
+                        families.insert(r.format.family);
+            for (int i = 0; i < node.childCount(); ++i)
+                collect(*node.child(i));
+        };
+        collect(doc->root());
+        bundledfonts::loadForDocument(families);
+    }
+    if (doc && repaired.renumbered > 0) {
+        doc->setLoadNotice(QCoreApplication::translate("vek::io", "Die Datei enthielt %n doppelte Objektnummer(n). TANGENTA hat sie "
+                                                                  "eindeutig gemacht und %1 Verweis(e) (Text am Pfad, Klone, "
+                                                                  "Verbinder) auf das Objekt derselben Seite gesetzt. Bitte prüfen "
+                                                                  "und speichern.",
+                                                       nullptr, repaired.renumbered)
+                               .arg(repaired.rewritten));
+        qWarning("Laden: %d doppelte Ids neu nummeriert, %d Verweise angepasst", repaired.renumbered, repaired.rewritten);
+    }
+    return doc;
 }
 
-bool save(const Document& doc, const QString& path, QString* error)
+} // namespace
+
+std::unique_ptr<Document> loadFromBytes(const QByteArray& data, QString* error)
 {
-    const QByteArray bytes = saveToBytes(doc, error);
+    return loadFromBytes(data, error, 0);
+}
+
+bool save(const Document& doc, const QString& path, QString* error, const QByteArray& thumbnailPng)
+{
+    const QByteArray bytes = saveToBytes(doc, error, thumbnailPng);
     if (bytes.isEmpty())
         return false;
     // QSaveFile schreibt in eine Hilfsdatei und ersetzt erst am Ende: kein halbes Dokument bei Absturz
@@ -290,12 +343,39 @@ bool save(const Document& doc, const QString& path, QString* error)
     return true;
 }
 
+QImage thumbnail(const QString& path)
+{
+    QFile file(path);
+    if (!file.open(QIODevice::ReadOnly))
+        return {};
+    const QByteArray data = file.readAll();
+    ZipReader zip(data);
+    QByteArray png;
+    if (!zip.ok() || !zip.read(kThumbnailEntry, png))
+        return {};
+    return QImage::fromData(png, "PNG");
+}
+
 std::unique_ptr<Document> load(const QString& path, QString* error)
 {
     QFile file(path);
     if (!file.open(QIODevice::ReadOnly))
         return fail<std::unique_ptr<Document>>(error, file.errorString());
-    return loadFromBytes(file.readAll(), error);
+    // In Stücken lesen, damit die Statusleiste bei grossen Dateien vorwärtskommt
+    const qint64 size = file.size();
+    QByteArray data;
+    data.reserve(qsizetype(std::max<qint64>(0, size)));
+    while (!file.atEnd()) {
+        const QByteArray chunk = file.read(8 << 20);
+        if (chunk.isEmpty())
+            break;
+        data += chunk;
+        if (size > 0)
+            busy::step(int(400 * std::min<qint64>(data.size(), size) / size), 1000);
+    }
+    if (file.error() != QFileDevice::NoError)
+        return fail<std::unique_ptr<Document>>(error, file.errorString());
+    return loadFromBytes(data, error, 400);
 }
 
 } // namespace vek::io

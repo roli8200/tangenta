@@ -2,7 +2,7 @@
 AddDefaultCharset utf-8
 AddType text/markdown .md
 AddCharset utf-8 .md .txt .xml .css
-DirectoryIndex index.html
+DirectoryIndex index.html 00-index.html
 Options -Indexes
 
 # Quellen der Seite gehören nicht ins Netz

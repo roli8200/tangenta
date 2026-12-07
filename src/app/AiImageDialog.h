@@ -155,6 +155,7 @@ public:
 private:
     void setStage(int stage);
     void updateBar();
+    void scrollLogToEnd();
 
     QLabel* m_title = nullptr;
     QLabel* m_detail = nullptr;

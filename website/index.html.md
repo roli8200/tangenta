@@ -12,7 +12,7 @@ TANGENTA bringt die Werkzeuge, die Sie kennen, als freie Software. Dazu kommt ei
 
 [Herunterladen](https://tangenta.ch/download.html) [Quellcode auf GitHub](https://github.com/roli8200/tangenta)
 
-Windows 10 / 11 · macOS 13+ · Debian 12 / 13 · Ubuntu 24.04 / 26.04
+Windows 10 / 11 · macOS 13+ · Debian · Ubuntu · Fedora · RHEL · openSUSE · Flatpak
 
 Keine Lizenzgebühr. Kein Abo. GPLv3.
 
@@ -204,63 +204,102 @@ Einladungen, Etiketten und Vereinslogos, kostenlos und ohne Abo.
 
 ### Windows 10 / 11
 
-Setup mit Assistent oder MSI für die Verteilung im Netzwerk, still installierbar.
+Setup mit Assistent, das die KI-Modelle beim Installieren lädt, Offline-Setup mit eingebauten Modellen oder MSI mit Modellen für die Verteilung im Netzwerk. Alle still installierbar.
 
-[Setup herunterladen](https://github.com/roli8200/tangenta/releases/download/v0.93/TANGENTA-0.93-x64-setup.exe)
+[Setup herunterladen](https://github.com/roli8200/tangenta/releases/download/v0.94/TANGENTA-0.94-x64-setup.exe)
 
-[MSI für die Verteilung →](https://github.com/roli8200/tangenta/releases/download/v0.93/TANGENTA-0.93-x64.msi)
+- [Offline-Setup mit KI-Modellen](https://github.com/roli8200/tangenta/releases/download/v0.94/TANGENTA-0.94-x64-setup-offline.exe)
+- [MSI für die Verteilung](https://github.com/roli8200/tangenta/releases/download/v0.94/TANGENTA-0.94-x64.msi)
 
 ```
-TANGENTA-0.93-x64-setup.exe /quiet
-msiexec /i TANGENTA-0.93-x64.msi /qn
+TANGENTA-0.94-x64-setup.exe /quiet
+msiexec /i TANGENTA-0.94-x64.msi /qn
 ```
 
 ### macOS 13 oder neuer
 
-Ein Programm für Macs mit Apple-Chip und mit Intel-Prozessor, als Disk-Image.
+Installationspaket für Macs mit Apple-Chip und mit Intel-Prozessor. Vorlagen, Schriften und KI-Modelle wählen Sie beim Installieren.
 
-[Disk-Image herunterladen](https://github.com/roli8200/tangenta/releases/download/v0.93/TANGENTA-0.93-macos.dmg)
+[Installationspaket herunterladen](https://github.com/roli8200/tangenta/releases/download/v0.94/TANGENTA-0.94-macos.pkg)
+
+- [Disk-Image, nur das Programm](https://github.com/roli8200/tangenta/releases/download/v0.94/TANGENTA-0.94-macos.dmg)
 
 ```
-xattr -dr com.apple.quarantine /Applications/TANGENTA.app
+sudo installer -pkg TANGENTA-0.94-macos.pkg -target /
 ```
 
 ### Debian und Ubuntu
 
-Pakete für Debian 12, Debian 13, Ubuntu 24.04 und 26.04, mit eigenem Qt 6.10.
+Je ein Programmpaket für Debian 12, Debian 13, Ubuntu 24.04 und 26.04, mit eigenem Qt 6.10, dazu drei Zusatzpakete für alle.
 
-[.deb herunterladen (Debian 13)](https://github.com/roli8200/tangenta/releases/download/v0.93/tangenta_0.93-1.debian13_amd64.deb)
+[.deb herunterladen (Debian 13)](https://github.com/roli8200/tangenta/releases/download/v0.94/tangenta_0.94-1.debian13_amd64.deb)
 
-Pakete je System:
+Programm je System:
 
-- [Debian 12](https://github.com/roli8200/tangenta/releases/download/v0.93/tangenta_0.93-1.debian12_amd64.deb)
-- [Debian 13](https://github.com/roli8200/tangenta/releases/download/v0.93/tangenta_0.93-1.debian13_amd64.deb)
-- [Ubuntu 24.04](https://github.com/roli8200/tangenta/releases/download/v0.93/tangenta_0.93-1.ubuntu24.04_amd64.deb)
-- [Ubuntu 26.04](https://github.com/roli8200/tangenta/releases/download/v0.93/tangenta_0.93-1.ubuntu26.04_amd64.deb)
+- [Debian 12](https://github.com/roli8200/tangenta/releases/download/v0.94/tangenta_0.94-1.debian12_amd64.deb)
+- [Debian 13](https://github.com/roli8200/tangenta/releases/download/v0.94/tangenta_0.94-1.debian13_amd64.deb)
+- [Ubuntu 24.04](https://github.com/roli8200/tangenta/releases/download/v0.94/tangenta_0.94-1.ubuntu24.04_amd64.deb)
+- [Ubuntu 26.04](https://github.com/roli8200/tangenta/releases/download/v0.94/tangenta_0.94-1.ubuntu26.04_amd64.deb)
+
+Zusatzpakete für alle:
+
+- [Vorlagen](https://github.com/roli8200/tangenta/releases/download/v0.94/tangenta-templates_0.94-1_all.deb)
+- [Schriften](https://github.com/roli8200/tangenta/releases/download/v0.94/tangenta-fonts_0.94-1_all.deb)
+- [KI-Modelle](https://github.com/roli8200/tangenta/releases/download/v0.94/tangenta-models_0.94-1_all.deb)
 
 ```
-sudo apt install ./tangenta_0.93-1.debian13_amd64.deb
+sudo apt install ./tangenta_0.94-1.debian13_amd64.deb ./tangenta-templates_0.94-1_all.deb \
+./tangenta-fonts_0.94-1_all.deb ./tangenta-models_0.94-1_all.deb
+```
+
+### Fedora, RHEL und openSUSE
+
+Je ein Programmpaket für Fedora 43, AlmaLinux, Rocky Linux und RHEL 9 und 10 sowie openSUSE Tumbleweed und Leap 16, dazu dieselben drei Zusatzpakete. Unter openSUSE installieren Sie mit `zypper`.
+
+[.rpm herunterladen (Fedora 43)](https://github.com/roli8200/tangenta/releases/download/v0.94/tangenta-0.94-1.fc43.x86_64.rpm)
+
+Programm je System:
+
+- [Fedora 43](https://github.com/roli8200/tangenta/releases/download/v0.94/tangenta-0.94-1.fc43.x86_64.rpm)
+- [AlmaLinux / Rocky / RHEL 9](https://github.com/roli8200/tangenta/releases/download/v0.94/tangenta-0.94-1.el9.x86_64.rpm)
+- [AlmaLinux / Rocky / RHEL 10](https://github.com/roli8200/tangenta/releases/download/v0.94/tangenta-0.94-1.el10.x86_64.rpm)
+- [openSUSE Tumbleweed](https://github.com/roli8200/tangenta/releases/download/v0.94/tangenta-0.94-1.suse.tw.x86_64.rpm)
+- [openSUSE Leap 16](https://github.com/roli8200/tangenta/releases/download/v0.94/tangenta-0.94-1.suse.lp160.x86_64.rpm)
+
+Zusatzpakete für alle:
+
+- [Vorlagen](https://github.com/roli8200/tangenta/releases/download/v0.94/tangenta-templates-0.94-1.noarch.rpm)
+- [Schriften](https://github.com/roli8200/tangenta/releases/download/v0.94/tangenta-fonts-0.94-1.noarch.rpm)
+- [KI-Modelle](https://github.com/roli8200/tangenta/releases/download/v0.94/tangenta-models-0.94-1.noarch.rpm)
+
+```
+sudo dnf install ./tangenta-0.94-1.fc43.x86_64.rpm ./tangenta-templates-0.94-1.noarch.rpm \
+./tangenta-fonts-0.94-1.noarch.rpm ./tangenta-models-0.94-1.noarch.rpm
 ```
 
 ### Andere Linux-Systeme
 
-Flatpak für Fedora, openSUSE, Arch, Mint und alle Systeme mit Flatpak. Die Laufzeit kommt von Flathub.
+Flatpak für Arch, Mint und alle anderen Systeme mit Flatpak, mit Vorlagen, Schriften und Stiltransfer. Die Laufzeit kommt von Flathub.
 
-[Flatpak herunterladen](https://github.com/roli8200/tangenta/releases/download/v0.93/TANGENTA-0.93-x86_64.flatpak)
+[Flatpak herunterladen](https://github.com/roli8200/tangenta/releases/download/v0.94/TANGENTA-0.94-x86_64.flatpak)
+
+- [Mit allen KI-Modellen, ohne Internet](https://github.com/roli8200/tangenta/releases/download/v0.94/TANGENTA-0.94-x86_64-models.flatpak)
 
 ```
-flatpak install --user TANGENTA-0.93-x86_64.flatpak
+flatpak install --user TANGENTA-0.94-x86_64.flatpak
 flatpak run ch.tangenta.Tangenta
 ```
 
 ### GitHub
 
-[Alle Dateien und Prüfsummen →](https://github.com/roli8200/tangenta/releases/tag/v0.93)
+Alle Pakete liegen auf GitHub. Mit den Prüfsummen kontrollieren Sie die heruntergeladenen Dateien.
 
-[SHA256SUMS-0.93.txt](https://github.com/roli8200/tangenta/releases/download/v0.93/SHA256SUMS-0.93.txt)
+[SHA256SUMS-0.94.txt](https://github.com/roli8200/tangenta/releases/download/v0.94/SHA256SUMS-0.94.txt)
+
+- [Alle Dateien und Prüfsummen →](https://github.com/roli8200/tangenta/releases/tag/v0.94)
 
 ```
-sha256sum --ignore-missing -c SHA256SUMS-0.93.txt
+sha256sum --ignore-missing -c SHA256SUMS-0.94.txt
 ```
 
 [Alle Pakete, Systemanforderungen und stille Installation →](https://tangenta.ch/download.html)
@@ -287,7 +326,7 @@ Nein. Ohne Häkchen bei „darf ändern“ liest er nur. Und was er in einer Ant
 
 **In welcher Sprache ist die Oberfläche?**
 
-In sieben Sprachen: Deutsch, Englisch, Französisch, Italienisch, Spanisch, Portugiesisch (Brasilien) und vereinfachtes Chinesisch. TANGENTA folgt der Systemsprache; umstellen können Sie unter Ansicht › Sprache. Die Rechtschreibprüfung kennt Deutsch (Schweiz und Deutschland), Englisch und Französisch.
+In sieben Sprachen: Deutsch, Englisch, Französisch, Italienisch, Spanisch, Portugiesisch (Brasilien) und vereinfachtes Chinesisch. TANGENTA folgt der Systemsprache; umstellen können Sie unter Ansicht › Sprache. Die Hilfe (F1) gibt es in denselben sieben Sprachen. Die Rechtschreibprüfung kennt Deutsch (Schweiz und Deutschland), Englisch und Französisch.
 
 **Läuft TANGENTA auf dem Mac?**
 

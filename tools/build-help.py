@@ -97,13 +97,18 @@ def build(lang):
         # Bilder je Sprache (img/<sprache>/), im Hilfefenster höchstens 760 Punkte breit
         def image(m):
             name = m.group(1)
-            path = os.path.join(SRC, 'img', lang, name)
+            folder = lang
+            path = os.path.join(SRC, 'img', folder, name)
+            if not os.path.exists(path) and lang not in ('de', 'en'):
+                # fr, it, es, pt, zh: noch keine eigenen Bildschirmfotos, die englischen zeigen (ROKA 06.12.)
+                folder = 'en'
+                path = os.path.join(SRC, 'img', folder, name)
             if not os.path.exists(path):
                 errors.append(f'{lang}/{name}: Bild fehlt')
                 return m.group(0)
             from PIL import Image
             width = min(Image.open(path).width, 760)
-            return 'src="../img/%s/%s" width="%d"' % (lang, name, width)
+            return 'src="../img/%s/%s" width="%d"' % (folder, name, width)
         body = re.sub(r'src="img/([^"]+)"', image, body)
         pages[name] = body
     return pages, toc, ids, errors

@@ -159,6 +159,7 @@ The status bar at the bottom shows:
 - on the left, the position of the mouse pointer on the page
 - in the middle, information about the selection and short messages, such as "Saved: …" or hints from the active tool
 - on the right, the fill and outline of the selection
+- during longer work (opening, saving, importing, exporting, PDF, printing, print merge, tracing, effects), a spinning circle on the right, text with percentage and a blue progress bar; the mouse pointer turns into an hourglass (into an arrow with hourglass when TANGENTA keeps calculating in the background – then you can keep working)
 
 ## Zoom and view
 

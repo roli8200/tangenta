@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Remplissage et contour</title><style>
+body { font-size: 10pt; color: #1d1d1d; }
+h1 { font-size: 18pt; color: #1f2d3a; margin-top: 4px; margin-bottom: 10px; }
+h2 { font-size: 13pt; color: #1f2d3a; margin-top: 18px; margin-bottom: 6px; }
+h3 { font-size: 11pt; color: #1f2d3a; margin-top: 12px; margin-bottom: 4px; }
+p, li { line-height: 135%; }
+code { font-family: Consolas, 'DejaVu Sans Mono', monospace; background-color: #f2f3f5; }
+pre { font-family: Consolas, 'DejaVu Sans Mono', monospace; background-color: #f2f3f5; padding: 6px; }
+table { border-collapse: collapse; margin-top: 4px; margin-bottom: 8px; }
+th { background-color: #e4ecf6; text-align: left; padding: 3px 8px; }
+td { padding: 3px 8px; }
+blockquote { background-color: #fff6e5; margin: 6px 0px; padding: 4px 10px; }
+a { color: #1f5fae; }
+</style></head>
+<body>
+<h1 id="remplissage-et-contour"><a name="remplissage-et-contour"></a>Remplissage et contour</h1>
+<p>Chaque objet possède un remplissage (la surface) et un contour (la ligne de bordure). Ce chapitre montre comment choisir des couleurs, créer des dégradés, des motifs et des remplissages maillés, et définir des contours avec épaisseur, style de ligne, angles et pointes de flèche.</p>
+<h2 id="vue-d-ensemble"><a name="vue-d-ensemble"></a>Vue d'ensemble</h2>
+<p>Vous accédez au remplissage et au contour de plusieurs façons :</p>
+<ul>
+<li><strong>Palette de couleurs</strong> sur le bord droit de la fenêtre : un clic gauche remplit, un clic droit colore le contour.</li>
+<li><strong>Disposition &gt; Remplissage</strong> et <strong>Disposition &gt; Contour</strong> avec tous les types de remplissage et toutes les commandes de contour. Les mêmes commandes se trouvent dans les menus déroulants <strong>Remplissage</strong> et <strong>Contour</strong> de la boîte à outils.</li>
+<li><strong>Barre de propriétés</strong> : épaisseur du contour, style de ligne et pointes de flèche de l'objet sélectionné.</li>
+<li><strong>Menu fixe Propriétés de l'objet</strong> (<code>Alt+Enter</code>) : remplissage, contour, transparence et mode de fusion en un coup d'œil.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Commande</th>
+<th>Raccourci</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Remplissage uniforme …</td>
+<td><code>Shift+F11</code></td>
+</tr>
+<tr>
+<td>Remplissage dégradé …</td>
+<td><code>F11</code></td>
+</tr>
+<tr>
+<td>Plume de contour …</td>
+<td><code>F12</code></td>
+</tr>
+<tr>
+<td>Couleur de contour …</td>
+<td><code>Shift+F12</code></td>
+</tr>
+<tr>
+<td>Remplissage interactif (outil)</td>
+<td><code>G</code></td>
+</tr>
+<tr>
+<td>Remplissage maillé (outil)</td>
+<td><code>M</code></td>
+</tr>
+<tr>
+<td>Propriétés de l'objet</td>
+<td><code>Alt+Enter</code></td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>Astuce :</strong> Si rien n'est sélectionné lorsque vous choisissez une couleur, celle-ci devient la valeur par défaut pour les objets que vous dessinez ensuite.</p>
+</blockquote>
+<h2 id="palette-de-couleurs"><a name="palette-de-couleurs"></a>Palette de couleurs</h2>
+<p>La palette de couleurs affiche les couleurs standard sous forme de nuances. La nuance <strong>Aucun</strong> (barrée) supprime le remplissage ou le contour.</p>
+<ul>
+<li><strong>Clic gauche</strong> sur une nuance : remplissage des objets sélectionnés.</li>
+<li><strong>Clic droit</strong> sur une nuance : couleur de contour des objets sélectionnés.</li>
+<li><strong>Glisser une couleur</strong> : si vous faites glisser une nuance avec le bouton gauche de la souris sur un objet, cet objet reçoit la couleur comme remplissage – même s'il n'est pas sélectionné. Avec l'outil <strong>Remplissage interactif</strong>, une couleur glissée colore un nœud de dégradé ou ajoute un nouveau nœud sur la ligne de dégradé.</li>
+<li>Le bouton en haut de la palette (<strong>Déplier la palette de couleurs</strong>) affiche toutes les couleurs en colonnes côte à côte.</li>
+<li>Si toutes les couleurs ne tiennent pas dans la barre, faites défiler avec les flèches ou la molette de la souris.</li>
+<li>Lorsque vous passez la souris sur une nuance, l'info-bulle affiche le nom, les valeurs RVB et la valeur hexadécimale de la couleur.</li>
+</ul>
+<p>Vous ajoutez vos propres couleurs avec la <strong>Pipette couleur</strong> (voir « Prélever des couleurs avec la pipette » ci-dessous).</p>
+<h2 id="palette-du-document"><a name="palette-du-document"></a>Palette du document</h2>
+<p>La <strong>palette du document</strong> est la barre de couleurs située en bas, au-dessus de la barre d'état (<strong>Fenêtre &gt; Palette du document</strong>). Elle appartient au document et est enregistrée avec lui.</p>
+<ul>
+<li>En tête se trouvent <strong>+</strong> (nouvelle couleur) et la case <strong>aucune</strong>, suivies de vos <strong>couleurs personnelles</strong>. Après un trait fin apparaissent automatiquement toutes les autres couleurs utilisées dans le document (remplissages, couleurs de dégradé, contours, couleurs de texte).</li>
+<li>Un <strong>clic gauche</strong> colore le remplissage de la sélection, un <strong>clic droit</strong> le contour. Une nuance peut être glissée sur la zone de dessin comme dans la palette de couleurs.</li>
+<li><strong>Nouvelle couleur</strong> : cliquez sur <strong>+</strong> pour ouvrir la boîte de dialogue des couleurs.</li>
+<li><strong>Reprendre des couleurs de la palette de couleurs</strong> : faites glisser une nuance de la palette de couleurs de droite (ou de la boîte de dialogue des couleurs) dans la palette du document.</li>
+<li><strong>Menu</strong> : clic droit sur un emplacement vide, ou maintenez le bouton droit de la souris enfoncé sur une nuance. Il propose <strong>Nouvelle couleur …</strong>, <strong>Ajouter les couleurs de la sélection</strong>, pour les couleurs personnelles <strong>Modifier la couleur …</strong> et <strong>Retirer de la palette</strong>, et pour les couleurs utilisées <strong>Conserver la couleur dans la palette</strong>.</li>
+</ul>
+<p>Les modifications de la palette du document peuvent être annulées.</p>
+<h2 id="dlg-color"><a name="dlg-color"></a>Choisir une couleur</h2>
+<p>La boîte de dialogue des couleurs apparaît partout où vous définissez une couleur unique : avec <strong>Disposition &gt; Remplissage &gt; Remplissage uniforme …</strong> (<code>Shift+F11</code>), <strong>Disposition &gt; Contour &gt; Couleur de contour …</strong> (<code>Shift+F12</code>) et avec chaque champ de couleur dans d'autres boîtes de dialogue.</p>
+<p>La boîte de dialogue comporte deux onglets :</p>
+<ul>
+<li><strong>Modèles</strong> : sous <strong>Modèle :</strong>, choisissez entre RGB et HSB. Dans le grand champ, vous réglez la saturation et la luminosité ; dans la bande verticale à côté, la teinte.</li>
+<li><strong>Palettes</strong> : la <strong>Palette RVB par défaut</strong> sous forme de grille. Avec le curseur <strong>Teinte :</strong>, vous éclaircissez la couleur choisie (100 = couleur pleine).</li>
+</ul>
+<p>Sur le côté droit de la boîte de dialogue :</p>
+<ul>
+<li><strong>Pipette</strong> (icône en haut à gauche) : cliquez dessus, puis n'importe où sur l'écran pour prélever une couleur – même en dehors de TANGENTA.</li>
+<li><strong>Aperçu</strong> : l'ancienne couleur en haut, la nouvelle couleur en bas.</li>
+<li><strong>Hex</strong> : la valeur de la couleur sous forme de nombre hexadécimal, par exemple <code>1F5FAE</code>. Vous pouvez la saisir directement.</li>
+<li>Trois champs numériques avec les valeurs du modèle choisi (R, G, B ou H, S, B).</li>
+<li><strong>Nom :</strong> choisissez une couleur nommée de la palette standard.</li>
+</ul>
+<p>Confirmez avec <strong>OK</strong>.</p>
+<h2 id="remplissage-uniforme"><a name="remplissage-uniforme"></a>Remplissage uniforme</h2>
+<p>Un remplissage uniforme est une couleur unique.</p>
+<ol>
+<li>Sélectionnez l'objet.</li>
+<li>Cliquez sur une couleur de la palette – ou choisissez <strong>Disposition &gt; Remplissage &gt; Remplissage uniforme …</strong> (<code>Shift+F11</code>) et réglez la couleur dans la <a href="#dlg-color">boîte de dialogue des couleurs</a>.</li>
+</ol>
+<p><strong>Disposition &gt; Remplissage &gt; Aucun remplissage</strong> rend l'intérieur de l'objet transparent ; seul le contour reste visible.</p>
+<h2 id="dlg-gradient"><a name="dlg-gradient"></a>Remplissage dégradé</h2>
+<p>Un dégradé passe d'une couleur à une autre, en traversant autant de couleurs intermédiaires que souhaité. Ouvrez la boîte de dialogue avec <strong>Disposition &gt; Remplissage &gt; Remplissage dégradé …</strong> (<code>F11</code>). Si l'objet n'a pas encore de dégradé, la boîte de dialogue commence par un dégradé linéaire de la couleur de remplissage précédente vers le blanc.</p>
+<p>Réglages de la boîte de dialogue <strong>Remplissage dégradé</strong> :</p>
+<table>
+<thead>
+<tr>
+<th>Champ</th>
+<th>Effet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Type :</strong></td>
+<td><strong>Linéaire</strong> (rectiligne), <strong>Radial</strong> (circulaire à partir du centre) ou <strong>Conique</strong> (autour du point central)</td>
+</tr>
+<tr>
+<td><strong>Décalage du centre</strong> – <strong>Horizontal :</strong> / <strong>Vertical :</strong></td>
+<td>déplace le centre des dégradés radiaux et coniques, en pourcentage de la taille de l'objet</td>
+</tr>
+<tr>
+<td><strong>Angle :</strong></td>
+<td>direction du dégradé en degrés</td>
+</tr>
+<tr>
+<td><strong>Remplissage du bord :</strong></td>
+<td>part au début et à la fin qui affiche la couleur d'extrémité sans changement (0 à 49 %)</td>
+</tr>
+</tbody>
+</table>
+<p>Sous <strong>Mélange de couleurs</strong>, choisissez :</p>
+<ul>
+<li><strong>Deux couleurs</strong> : <strong>De :</strong> et <strong>À :</strong> définissent la couleur de départ et la couleur de fin ; le curseur <strong>Point médian :</strong> déplace le point où les deux couleurs sont mélangées à parts égales.</li>
+<li><strong>Personnalisé</strong> : sur la barre de couleurs, vous ajoutez autant de points de couleur que vous le souhaitez. Un clic sélectionne un point de couleur, un glissement le déplace, un double-clic en ajoute un nouveau, <code>Del</code> supprime le point sélectionné. Pour le point sélectionné, réglez <strong>Position :</strong> (en %) et <strong>Couleur :</strong>.</li>
+</ul>
+<p>L'aperçu affiche le dégradé dans les proportions de l'objet.</p>
+<p><img alt="Boîte de dialogue Remplissage dégradé avec un dégradé personnalisé composé de trois points de couleur" src="../img/en/dlg-gradient.png" width="720" /></p>
+<h3 id="modifier-le-d-grad-directement-dans-l-objet"><a name="modifier-le-d-grad-directement-dans-l-objet"></a>Modifier le dégradé directement dans l'objet</h3>
+<p>Avec l'outil <strong>Remplissage interactif</strong> (<code>G</code>), vous créez des dégradés directement sur la zone de dessin ; voir aussi <a href="03-werkzeuge.html#tool-fill">Outils</a>.</p>
+<ol>
+<li>Sélectionnez l'objet et appuyez sur <code>G</code>.</li>
+<li>Faites glisser sur l'objet : un dégradé linéaire de la couleur de remplissage précédente vers le blanc est créé le long de la ligne tracée.</li>
+<li>Faites glisser les extrémités pour modifier la direction et la longueur.</li>
+</ol>
+<p>Autres actions :</p>
+<ul>
+<li><strong>Cliquer sur un nœud</strong> : une petite fenêtre apparaît à côté du nœud avec la couleur, la pipette, la transparence du nœud et – pour les nœuds intermédiaires – sa position.</li>
+<li><strong>Double-cliquer sur la ligne de dégradé</strong> : ajoute à cet endroit un nœud de la couleur présente en ce point.</li>
+<li><strong>Clic droit sur un nœud intermédiaire</strong> ou <code>Del</code> : le supprime.</li>
+<li><strong>Cliquer sur une couleur de la palette</strong> pendant qu'un nœud est sélectionné : colore le nœud.</li>
+<li><strong>Glisser une couleur de la palette sur un nœud ou sur la ligne</strong> : colore le nœud ou ajoute un nouveau nœud de cette couleur.</li>
+<li>Avec deux couleurs, déplacez le point médian avec le curseur au milieu de la ligne.</li>
+</ul>
+<p>Dans la barre de propriétés, vous définissez le <strong>Type de remplissage</strong> (Aucun remplissage, Uniforme, Linéaire, Radial, Conique), la <strong>Couleur de départ</strong>, la <strong>Couleur de fin</strong>, l'<strong>Angle du dégradé</strong> et le <strong>Remplissage des bords</strong>. <strong>Remplissage dégradé …</strong> ouvre la boîte de dialogue.</p>
+<p><a href="https://www.youtube.com/watch?v=kMmbYMK-XjA">Vidéo : La lettre T en ruban plié – Remplissage intelligent et dégradé</a>
+<a href="https://www.youtube.com/watch?v=WIikt-8EeLI">Vidéo : Infographie avec des rubans de papier pliés – dégradés, reflet et teinte</a>
+<a href="https://www.youtube.com/watch?v=WoF8l2iVe-w">Vidéo : Création de logo : goutte de lotus avec l'outil Bézier et des dégradés</a></p>
+<h2 id="dlg-pattern"><a name="dlg-pattern"></a>Remplissage motif et texture</h2>
+<p><strong>Disposition &gt; Remplissage &gt; Remplissage motif …</strong> et <strong>Disposition &gt; Remplissage &gt; Remplissage texture …</strong> ouvrent la boîte de dialogue <strong>Remplissage motif et texture</strong>. En haut, choisissez le type :</p>
+<ul>
+<li><strong>Bicolore</strong> : un motif de la liste en deux couleurs. <strong>Premier plan :</strong> et <strong>Arrière-plan :</strong> définissent les couleurs.</li>
+<li><strong>Bitmap</strong> : une image est répétée en mosaïque. Avec <strong>Charger une image …</strong>, choisissez votre propre fichier image (PNG, JPEG, BMP, GIF, TIFF).</li>
+<li><strong>Texture</strong> : une structure générée de la liste en deux couleurs (<strong>Couleur 1 :</strong>, <strong>Couleur 2 :</strong>). <strong>Aléatoire</strong> crée une nouvelle variante de la même texture.</li>
+</ul>
+<p><strong>Mosaïque :</strong> définit la taille d'un carreau du motif en millimètres. L'aperçu à droite montre le résultat.</p>
+<h2 id="remplissage-maill"><a name="remplissage-maill"></a>Remplissage maillé</h2>
+<p>Un remplissage maillé place une grille de nœuds sur l'objet ; chaque nœud a sa propre couleur, et les couleurs se fondent en douceur entre eux. Vous obtenez ainsi des transitions de couleur dans plusieurs directions, par exemple pour des reflets ou des tissus.</p>
+<ol>
+<li>Choisissez l'outil <strong>Remplissage maillé</strong> (<code>M</code>) ; voir aussi <a href="03-werkzeuge.html#tool-mesh">Outils</a>.</li>
+<li>Cliquez à l'intérieur de l'objet. Le maillage est créé avec la couleur de remplissage précédente.</li>
+<li>Cliquez sur un nœud, puis sur une couleur de la palette.</li>
+</ol>
+<p>Autres actions :</p>
+<ul>
+<li><strong>Glisser des nœuds</strong> : déplace les nœuds sélectionnés.</li>
+<li><code>Shift</code>+clic : ajoute des nœuds à la sélection ou les en retire.</li>
+<li>Glisser à l'intérieur de l'objet à côté des nœuds : cadre de sélection sur plusieurs nœuds.</li>
+<li>Dans la barre de propriétés, réglez le <strong>Nombre de colonnes du maillage</strong> et le <strong>Nombre de lignes du maillage</strong>. <strong>Supprimer le maillage</strong> le retransforme en remplissage uniforme.</li>
+</ul>
+<p>La valeur par défaut pour les nouveaux maillages se trouve sous <strong>Outils &gt; Options … &gt; Espace de travail &gt; Boîte à outils &gt; Remplissage maillé</strong>.</p>
+<h2 id="contour"><a name="contour"></a>Contour</h2>
+<p>Le contour est la ligne qui borde un objet ou qui forme une ligne ouverte.</p>
+<p>La méthode rapide :</p>
+<ul>
+<li><strong>Clic droit</strong> sur une couleur de la palette : couleur du contour.</li>
+<li><strong>Disposition &gt; Contour</strong> : <strong>Filet</strong>, <strong>0.25 mm</strong>, <strong>0.5 mm</strong>, <strong>1 mm</strong>, <strong>2 mm</strong> définissent directement l'épaisseur ; <strong>Aucun contour</strong> le supprime.</li>
+<li><strong>Barre de propriétés</strong> : le champ <strong>Largeur de contour</strong> et la liste <strong>Style de ligne</strong>. Pour les lignes aux extrémités ouvertes, <strong>Pointe de flèche au début</strong> et <strong>Pointe de flèche à la fin</strong> s'y ajoutent.</li>
+</ul>
+<p>Si vous souhaitez continuer à modifier le contour comme un objet distinct et remplissable, choisissez <strong>Disposition &gt; Convertir le contour en objet</strong> (<code>Ctrl+Shift+Q</code>).</p>
+<h3 id="dlg-outline-pen"><a name="dlg-outline-pen"></a>Plume de contour</h3>
+<p>Vous trouvez tous les réglages du contour dans la boîte de dialogue <strong>Plume de contour</strong> : <strong>Disposition &gt; Contour &gt; Plume de contour …</strong> (<code>F12</code>).</p>
+<table>
+<thead>
+<tr>
+<th>Réglage</th>
+<th>Effet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Couleur :</strong></td>
+<td>couleur du contour ; <strong>Aucun contour</strong> supprime le contour</td>
+</tr>
+<tr>
+<td><strong>Largeur :</strong></td>
+<td>épaisseur de la ligne en mm</td>
+</tr>
+<tr>
+<td><strong>Style :</strong></td>
+<td>continu ou en tirets/pointillés</td>
+</tr>
+<tr>
+<td><strong>Angles</strong></td>
+<td><strong>En pointe</strong>, <strong>Arrondi</strong> ou <strong>Biseauté</strong></td>
+</tr>
+<tr>
+<td><strong>Extrémités de ligne</strong></td>
+<td><strong>Plate</strong>, <strong>Arrondi</strong> ou <strong>Carrée</strong></td>
+</tr>
+<tr>
+<td><strong>Position du contour</strong></td>
+<td><strong>Centré</strong> sur le tracé, entièrement <strong>Intérieur</strong> ou entièrement <strong>Extérieur</strong></td>
+</tr>
+<tr>
+<td><strong>Pointes de flèche</strong> – <strong>Début :</strong> / <strong>Fin :</strong></td>
+<td>pointe de flèche aux extrémités de la ligne, par exemple Flèche ouverte, Triangle, Barbelé, Cercle, Carré, Losange, Barre, Double flèche, Point</td>
+</tr>
+<tr>
+<td><strong>Derrière le remplissage</strong></td>
+<td>le contour se trouve derrière le remplissage ; des contours épais, seule la moitié extérieure reste visible</td>
+</tr>
+<tr>
+<td><strong>Mettre à l'échelle avec l'objet</strong></td>
+<td>l'épaisseur du contour augmente et diminue lorsque vous mettez l'objet à l'échelle</td>
+</tr>
+<tr>
+<td><strong>Calligraphie</strong> – <strong>Étirement :</strong> / <strong>Angle :</strong></td>
+<td>donne à la plume la forme d'une ellipse : en dessous de 100 %, la plume s'aplatit, et l'angle la fait pivoter. La ligne devient ainsi plus épaisse ou plus fine selon sa direction. <strong>Par défaut</strong> rétablit 100 % et 0°</td>
+</tr>
+<tr>
+<td><strong>Largeur variable</strong></td>
+<td>l'épaisseur varie le long de la ligne : préréglages comme <strong>Effilé aux deux extrémités</strong>, <strong>Effilé à la fin</strong>, <strong>Bombé</strong>, <strong>Pincé</strong> ou <strong>Coup de pinceau</strong>. Dans le profil en dessous, faites glisser les points (épaisseur en multiple de l'épaisseur du contour) ; un double-clic ajoute un point, un clic droit le supprime</td>
+</tr>
+</tbody>
+</table>
+<p>L'<strong>Aperçu :</strong> à droite affiche une surface et une ligne ouverte avec les réglages actuels.</p>
+<p><img alt="Boîte de dialogue Plume de contour avec pointes de flèche et plume calligraphique" src="../img/en/dlg-outline-pen.png" width="568" /></p>
+<p><a href="https://www.youtube.com/watch?v=mULVFW4GiXg">Vidéo : Mettre un texte en forme : enveloppe à partir d'un objet, dégradé doré et double contour</a></p>
+<h2 id="docker-properties"><a name="docker-properties"></a>Propriétés de l'objet</h2>
+<p>Le menu fixe <strong>Propriétés de l'objet</strong> affiche les principales propriétés de la sélection et vous permet de les modifier directement. Ouvrez-le avec <strong>Édition &gt; Propriétés de l'objet</strong> (<code>Alt+Enter</code>) ou <strong>Fenêtre &gt; Menus fixes &gt; Propriétés de l'objet</strong>.</p>
+<p>En haut s'affiche ce qui est sélectionné (un objet avec son type, ou le nombre d'objets). En dessous :</p>
+<table>
+<thead>
+<tr>
+<th>Champ</th>
+<th>Effet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Nom :</strong></td>
+<td>nom personnalisé de l'objet ; il apparaît dans le Gestionnaire d'objets et dans la barre d'état (uniquement pour un objet seul)</td>
+</tr>
+<tr>
+<td><strong>Remplissage :</strong></td>
+<td>affiche le type ou la couleur de remplissage ; un clic ouvre la boîte de dialogue des couleurs pour un remplissage uniforme</td>
+</tr>
+<tr>
+<td><strong>Contour :</strong></td>
+<td>affiche la couleur du contour ; un clic ouvre la boîte de dialogue des couleurs</td>
+</tr>
+<tr>
+<td><strong>Largeur du contour :</strong></td>
+<td>épaisseur en mm</td>
+</tr>
+<tr>
+<td><strong>Style de ligne :</strong></td>
+<td><strong>Continu</strong> ou l'un des styles de tirets</td>
+</tr>
+<tr>
+<td><strong>Transparence :</strong></td>
+<td>transparence uniforme en pourcentage</td>
+</tr>
+<tr>
+<td><strong>Mode de fusion :</strong></td>
+<td>manière dont l'objet est combiné avec ce qui se trouve en dessous ; voir <a href="07-effekte.html">Effets</a></td>
+</tr>
+<tr>
+<td><strong>Flou :</strong></td>
+<td>flou gaussien en mm</td>
+</tr>
+<tr>
+<td><strong>Verrouillé</strong></td>
+<td>protège l'objet contre la sélection et les modifications</td>
+</tr>
+</tbody>
+</table>
+<h2 id="pr-lever-des-couleurs-avec-la-pipette"><a name="pr-lever-des-couleurs-avec-la-pipette"></a>Prélever des couleurs avec la pipette</h2>
+<p>Les pipettes partagent un menu déroulant dans la boîte à outils ; voir aussi <a href="03-werkzeuge.html#tool-eyedropper">Outils</a>.</p>
+<h3 id="pipette-couleur"><a name="pipette-couleur"></a>Pipette couleur</h3>
+<ol>
+<li>Choisissez la <strong>Pipette couleur</strong>.</li>
+<li>Cliquez sur un point du dessin. La couleur est prélevée et affichée sous forme de nuance à côté du pointeur de la souris ; le pointeur se transforme en pot de peinture.</li>
+<li>Cliquez à l'intérieur d'un objet pour le remplir avec cette couleur. Un clic sur le bord de l'objet (ou avec la touche <code>Shift</code> enfoncée) définit plutôt la couleur du contour.</li>
+</ol>
+<ul>
+<li><code>Ctrl</code>+clic prélève une nouvelle couleur, <code>Esc</code> abandonne la couleur prélevée.</li>
+<li><strong>Sélection depuis le bureau</strong> dans la barre de propriétés : prélever une couleur n'importe où sur l'écran, même dans un autre programme.</li>
+<li><strong>Ajouter à la palette</strong> : la couleur prélevée apparaît comme couleur personnalisée dans la palette de couleurs.</li>
+</ul>
+<h3 id="pipette-d-attributs"><a name="pipette-d-attributs"></a>Pipette d'attributs</h3>
+<p>La <strong>Pipette d'attributs</strong> transfère des propriétés entières d'un objet à d'autres.</p>
+<ol>
+<li>Dans la barre de propriétés, choisissez ce qui est transféré : <strong>Propriétés (remplissage, contour, texte)</strong>, <strong>Transformations (taille, rotation)</strong> et/ou <strong>Effets (transparence, flou)</strong>.</li>
+<li>Cliquez sur l'objet source.</li>
+<li>Cliquez l'un après l'autre sur les objets qui doivent recevoir les propriétés.</li>
+</ol>
+<p><code>Ctrl</code>+clic prélève un nouvel objet source, <code>Esc</code> termine.</p>
+<h3 id="copier-des-propri-t-s"><a name="copier-des-propri-t-s"></a>Copier des propriétés</h3>
+<p><strong>Édition &gt; Copier les propriétés de …</strong> transfère des propriétés de façon ciblée aux objets sélectionnés : cochez <strong>Plume de contour (largeur, style de ligne, flèches)</strong>, <strong>Couleur de contour</strong>, <strong>Remplissage</strong> et/ou <strong>Propriétés du texte</strong>, puis cliquez sur l'objet dont proviennent les propriétés.</p>
+</body></html>

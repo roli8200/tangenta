@@ -3,7 +3,7 @@ cmake_minimum_required(VERSION 3.21)
 if(APPLE AND NOT CMAKE_OSX_DEPLOYMENT_TARGET)
     set(CMAKE_OSX_DEPLOYMENT_TARGET 13.0 CACHE STRING "Älteste unterstützte macOS-Version")
 endif()
-project(Tangenta VERSION 0.93 LANGUAGES C CXX)
+project(Tangenta VERSION 0.94 LANGUAGES C CXX)
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -33,6 +33,17 @@ add_library(miniz STATIC third_party/miniz/miniz.c)
 target_include_directories(miniz PUBLIC third_party/miniz)
 if(NOT MSVC)
     target_compile_options(miniz PRIVATE -w)
+endif()
+
+# --- Explorer-Vorschau (.vek/.vte): COM-DLL ohne Qt, liest thumbnail.png aus dem Container -------------------
+if(WIN32)
+    add_library(tangenta-thumbs SHARED src/shell/ThumbnailProvider.cpp)
+    target_link_libraries(tangenta-thumbs PRIVATE miniz ole32 windowscodecs shlwapi shell32 uuid advapi32 gdi32)
+    set_target_properties(tangenta-thumbs PROPERTIES PREFIX "")
+    if(NOT MSVC)
+        # läuft im Explorer-Hilfsprozess: keine MinGW-Laufzeit-DLLs nachladen müssen
+        target_link_options(tangenta-thumbs PRIVATE -static -static-libgcc -static-libstdc++)
+    endif()
 endif()
 
 # --- Potrace 1.16 (Kurvenanpassung der Vektorisierung; GPL 2 oder neuer) -----
@@ -143,6 +154,7 @@ add_library(vekcore STATIC
     src/core/TextObject.cpp
     src/core/Hyphenator.cpp
     src/core/ImageObject.cpp
+    src/core/ImageExpand.cpp
     src/core/ImageAdjust.cpp
     src/core/ImageCorrect.cpp
     src/core/ImagePool.cpp
@@ -153,6 +165,10 @@ add_library(vekcore STATIC
     src/core/History.cpp
     src/core/Transaction.cpp
     src/core/Document.cpp
+    src/core/Languages.cpp
+    src/core/TemplateFields.cpp
+    src/core/TableOfContents.cpp
+    src/core/SceneSight.cpp
     src/core/PerfectShape.cpp
     src/core/Patterns.cpp
     src/core/ImageCodecs.cpp
@@ -162,6 +178,7 @@ add_library(vekcore STATIC
     src/core/FontFile.cpp
     src/core/FontPrograms.cpp
     src/core/FontMatch.cpp
+    src/core/BundledFonts.cpp
     src/core/Imposition.cpp
     src/core/DocumentIO.cpp
     src/core/Busy.cpp
@@ -185,6 +202,10 @@ target_include_directories(vekcore PRIVATE third_party/onnxruntime/include)
 # Vulkan-Header (Khronos, Apache 2.0) für den Raytracer über Qt RHI; die Bibliothek lädt Qt zur Laufzeit
 target_include_directories(vekcore PRIVATE third_party/vulkan-headers/include)
 target_link_libraries(vekcore PUBLIC Qt6::Core Qt6::Gui PRIVATE Qt6::GuiPrivate miniz libraw hunspell potrace qrcodegen vek_cdr)
+if(WIN32)
+    # Mitgelieferte Schriften: Installation über die Shell, Entfernen (RemoveFontResource, WM_FONTCHANGE), Rechteprüfung
+    target_link_libraries(vekcore PRIVATE gdi32 user32 advapi32 ole32 shell32 uuid)
+endif()
 # Freistellungs-Assistent rechnet auf allen Kernen
 if(OpenMP_CXX_FOUND)
     target_link_libraries(vekcore PRIVATE OpenMP::OpenMP_CXX)
@@ -193,9 +214,14 @@ target_compile_definitions(vekcore PUBLIC VEK_DICTIONARY_SOURCE="${VEK_DICTIONAR
 target_compile_definitions(vekcore PUBLIC VEK_MATERIALS3D_SOURCE="${VEK_MATERIALS3D_SOURCE}")
 # Deutsche Trennmuster (hyph-utf8, MIT) für die Silbentrennung im Mengentext
 qt_add_resources(vekcore "hyphenation" PREFIX "/hyphenation" BASE resources/hyphenation
-    FILES resources/hyphenation/hyph-de-1996.pat)
+    FILES resources/hyphenation/hyph-de-1996.pat resources/hyphenation/hyph-en-us.pat resources/hyphenation/hyph-en-gb.pat
+          resources/hyphenation/hyph-fr.pat resources/hyphenation/hyph-it.pat resources/hyphenation/hyph-es.pat
+          resources/hyphenation/hyph-pt.pat)
 # Google-Fonts-Familien (tools/google-fonts-list.py) für die Schriftersetzung beim PDF-Import
 qt_add_resources(vekcore "fonts" PREFIX "/fonts" BASE resources/fonts FILES resources/fonts/googlefonts.tsv)
+# Stilvorlagen für den Stiltransfer (gemeinfrei): Monet, «Impression, soleil levant» (1872)
+qt_add_resources(vekcore "styles" PREFIX "/styles" BASE resources/styles FILES resources/styles/monet-impression-soleil-levant.jpg
+    resources/styles/shishkin-waldlichtung-bleistift.jpg resources/styles/seurat-zwei-maenner-feld-conte.jpg)
 # Raytracer-Kern für die GPU (tools/build-rt-kernels.py): Compute-Shader für Qt RHI und CUDA-PTX
 qt_add_resources(vekcore "rt" PREFIX "/rt" BASE resources/rt FILES resources/rt/raytrace.qsb resources/rt/raytrace.ptx)
 # Voreinstellungen für den CDR-Export (tools/cdr-template.py)
@@ -225,6 +251,7 @@ if(VEK_BUILD_APP)
         src/app/ExportDialog.cpp
         src/app/VectorRecorder.cpp
         src/app/FontMatchDialog.cpp
+        src/app/FontInstallDialog.cpp
         src/app/ImpositionDialog.cpp
         src/app/PdfSettings.cpp
         src/app/PdfExport.cpp
@@ -274,6 +301,11 @@ if(VEK_BUILD_APP)
         src/app/ObjectManager.cpp
         src/app/PagesDocker.cpp
         src/app/ColorPalette.cpp
+        src/app/DocumentPalette.cpp
+        src/app/AdjustmentsDocker.cpp
+        src/app/RemoteDocument.cpp
+        src/app/TemplateLibrary.cpp
+        src/app/TemplateDialog.cpp
         src/app/ExpressionSpinBox.cpp
         src/app/Blur.cpp
         src/app/ArtisticMediaTool.cpp
@@ -287,10 +319,17 @@ if(VEK_BUILD_APP)
         src/app/AiChat.cpp
         src/app/AiPanel.cpp
         src/app/AiImageDialog.cpp
+        src/app/AiExpandDialog.cpp
+        src/app/AiImageJob.cpp
+        src/app/AiArtDialog.cpp
+        src/app/TocDialog.cpp
+        src/app/CrossRefDialog.cpp
+        src/app/StyleDialog.cpp
         src/app/MenuIcons.cpp
         src/app/CustomToolbars.cpp
         src/app/CutoutAssistant.cpp
         src/app/SubjectFinder.cpp
+        src/app/ModelDownload.cpp
         src/app/McpServer.cpp
         src/app/ClaudeCode.cpp
         src/app/WebSearch.cpp
@@ -304,6 +343,11 @@ if(VEK_BUILD_APP)
         src/app/UiScale.cpp
         src/app/TangentaStyle.cpp
         src/app/Splash.cpp
+        src/app/StartPanel.cpp
+        src/app/BusyStripe.cpp
+        src/app/LanguageBar.cpp
+        src/app/LanguagePicker.cpp
+        src/app/PageTranslator.cpp
         src/app/UpdateCheck.cpp
         src/app/MaterialDownloader.cpp
         src/app/HelpWindow.cpp
@@ -435,12 +479,18 @@ if(VEK_BUILD_TESTS)
     qt_add_executable(tst_render tests/tst_render.cpp)
     target_link_libraries(tst_render PRIVATE vekcore Qt6::Test Qt6::GuiPrivate)
     target_compile_definitions(tst_render PRIVATE VEK_SOURCE_DIR="${CMAKE_CURRENT_SOURCE_DIR}")
+    target_compile_definitions(tst_core PRIVATE VEK_SOURCE_DIR="${CMAKE_CURRENT_SOURCE_DIR}")
     add_test(NAME tst_render COMMAND tst_render)
     set_tests_properties(tst_render PROPERTIES ENVIRONMENT "${VEK_TEST_ENV}")
 
     if(VEK_BUILD_APP)
-        qt_add_executable(tst_tools tests/tst_tools.cpp)
+        qt_add_executable(tst_tools tests/tst_tools.cpp tests/thumbs_probe.cpp)
         target_link_libraries(tst_tools PRIVATE vekapp Qt6::Test)
+        if(WIN32)
+            # Explorer-Vorschau: Test lädt die DLL aus dem Bauordner
+            add_dependencies(tst_tools tangenta-thumbs)
+            target_link_libraries(tst_tools PRIVATE shlwapi)
+        endif()
         # Viele Tests in einer Datei: MinGW braucht das grosse Objektformat
         if(MINGW)
             target_compile_options(tst_tools PRIVATE -Wa,-mbig-obj)

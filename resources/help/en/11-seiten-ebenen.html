@@ -132,6 +132,17 @@ a { color: #1f5fae; }
 <li>When a page is selected, drag its handles to make it larger or smaller. Hold <code>Shift</code> to keep it centered.</li>
 </ul>
 <p>You set the arrangement in the <strong>Pages</strong> docker under the gear icon.</p>
+<h2 id="book-view"><a name="book-view"></a>Book view</h2>
+<p><strong>View &gt; Book View</strong> shows the document like a booklet lying in front of you on the table. At first you see only the cover; the edge on the right shows the pages still to come. After that, two pages always lie open side by side: 2 and 3, 4 and 5 … The last page (back cover) lies alone on the left.</p>
+<ul>
+<li><strong>Turning pages:</strong> click the dog-ear at the bottom right; it lifts when the mouse is over it. The sheet turns around the spine, then the next spread lies in front of you. The dog-ear at the bottom left turns back. <code>Page Down</code> and <code>Page Up</code> turn pages too.</li>
+<li><strong>Designing:</strong> both pages of the spread can be edited; a click on the other page acts there right away. Objects may reach across the gutter (the middle), for example an image across both pages: it appears on both pages, in the PDF and in print as well.</li>
+<li><strong>Gutter:</strong> the shadow in the middle and the page edges are shown on screen only.</li>
+<li><strong>Other views:</strong> an object belongs to the page on which you created it. If you turn the book view off, the document still remains a book: whatever reaches across the gutter is also shown on the neighbouring page, and PDF and print output it on both pages – each single page with its part, cut at the gutter. You edit the object on its own page. You can turn this off under <strong>Tools &gt; Options … &gt; Document &gt; Layout</strong> (with the book view off) with <strong>Book: output objects across the gutter on both pages</strong>.</li>
+<li><strong>Text across the gutter:</strong> a headline may run across both pages; leave a small gap in the middle so that no letter disappears into the fold.</li>
+<li><strong>Languages:</strong> the language tabs switch the language of the whole book; <strong>Side by side</strong> places the spread of the second language below (see <a href="#languages">Multilingual documents</a>).</li>
+</ul>
+<p>To create a new book, use <strong>New Document …</strong> on the start page or <strong>File &gt; New</strong> with the view <strong>Book view (book, booklet)</strong>. If <strong>File &gt; New</strong> creates a document right away without asking, turn on "Show 'New Document' dialog box" under <strong>Tools &gt; Options … &gt; Workspace &gt; General</strong>. For stapled booklets choose a page count divisible by 4. The book view is saved with the document.</p>
 <h2 id="master-page"><a name="master-page"></a>Master page</h2>
 <p>The master page contains everything that should appear on <strong>every</strong> page, such as a logo, header, background, or page border.</p>
 <ul>
@@ -139,6 +150,42 @@ a { color: #1f5fae; }
 <li><strong>Arrange &gt; Move to Current Page</strong> moves them back to the current page.</li>
 </ul>
 <p>When an object on the master page is selected, the status bar shows the suffix "(Master Page)". In the <a href="#docker-objects">Object Manager</a>, the master page is at the top.</p>
+<h2 id="languages"><a name="languages"></a>Multilingual documents</h2>
+<p>A document can exist in several languages, for example a brochure in German, English and French. Each page then exists in every language as a page of its own: texts, images and layout can be changed freely per language, the page structure stays shared.</p>
+<h3 id="adding-a-language"><a name="adding-a-language"></a>Adding a language</h3>
+<ol>
+<li>Choose <strong>Layout &gt; Languages &gt; New Language …</strong>.</li>
+<li>The first time, choose the language of the document (for example "Deutsch (Schweiz)"), then the new language.</li>
+<li>With <strong>Translate all pages with AI right away</strong>, TANGENTA translates all pages using the AI account from <strong>Tools &gt; Options &gt; Global &gt; AI</strong> (see <a href="09-ki.html">AI</a>). Without it, every page is created as a copy; you translate page by page later or by hand.</li>
+</ol>
+<h3 id="switching-languages"><a name="switching-languages"></a>Switching languages</h3>
+<ul>
+<li><strong>Language bar above the ruler:</strong> one tab per language. The dot on the tab shows the state of the current page: green translated, grey not translated yet (copy of the original), orange out of date. "+" adds another language.</li>
+<li><strong>Quick switch next to the page tabs:</strong> the code of the active language, for example "EN"; a click shows all languages and the commands.</li>
+<li>The page stays the same when you switch. In a translated language, the page tabs carry the same coloured dot.</li>
+</ul>
+<h3 id="translating"><a name="translating"></a>Translating</h3>
+<ul>
+<li><strong>Translate page</strong> (on the right of the language bar) translates the current page from the original. Formatting inside a paragraph (bold, italic, colour) is kept, so are page numbers; table cells with text are translated as well.</li>
+<li><strong>Translate all pages</strong> (menu "⋯" or <strong>Layout &gt; Languages</strong>) works through all pages that are not translated or out of date. You can keep working meanwhile; <strong>Cancel</strong> stops.</li>
+<li>If you change the original page afterwards, the translation is marked <strong>out of date</strong>. In the translated view every changed spot is <strong>framed</strong>: orange "text changed" or "changed" (position, size, format, image), green dashed "new in the original", red dashed "deleted in the original". Point at a frame with the mouse to see the comparison word by word: removed words red and struck through, new words green.</li>
+<li><strong>Translate changes</strong> takes over only these spots from the original and translates only the changed and new texts. Everything else on the page, including your own corrections, stays. One Undo reverts both.</li>
+<li><strong>Translate whole page again</strong> (menu "⋯") replaces the page with a fresh translation of the original. For documents from older versions that did not yet remember the state at translation time, the button is called <strong>Translate again</strong> and does this.</li>
+<li><strong>Copy page anew from the original</strong> resets the page to the original without translating.</li>
+</ul>
+<p>Each of these steps can be undone with <code>Ctrl+Z</code>.</p>
+<h3 id="languages-compare"><a name="languages-compare"></a>Languages side by side</h3>
+<p><strong>Side by side</strong> in the language bar shows the same page in a second language next to it; the arrow chooses the language. With <strong>Facing pages</strong>, the spread of the second language lies below, row by row. A click on the second language switches to it.</p>
+<h3 id="what-applies-per-language"><a name="what-applies-per-language"></a>What applies per language</h3>
+<ul>
+<li><strong>Pages:</strong> new, deleted, moved and duplicated pages apply to all languages. The page size is the same in all languages.</li>
+<li><strong>Linked text frames</strong> flow through the same chain in each language on their own; overflow shows only in the affected language.</li>
+<li><strong>Hyphenation</strong> follows the language of the page (German, English, French, Italian, Spanish, Portuguese).</li>
+<li><strong>Spell checking</strong> switches with the language shown (dictionaries for German, English, French, Italian, Spanish and Portuguese are included).</li>
+<li><strong>Master page:</strong> it is shared by all languages.</li>
+<li><strong>Share as PDF</strong> asks for multilingual documents: <strong>All languages (one PDF each)</strong> writes for example <code>brochure-de-CH.pdf</code> and <code>brochure-en-US.pdf</code>. Printing and exporting use the language shown.</li>
+<li><strong>Remove language</strong> (menu "⋯") deletes a language with all its pages; the original language always stays.</li>
+</ul>
 <h2 id="layers"><a name="layers"></a>Layers</h2>
 <p>Each page contains objects in layers. In a new document, each page has the layer "Layer 1", and the master page has the layer "Master Layer 1". Files from other programs, such as CDR files, bring their own layers.</p>
 <p>You manage layers in the <a href="#docker-objects">Object Manager</a>:</p>
@@ -206,6 +253,63 @@ a { color: #1f5fae; }
 <li><strong>Page number as text field</strong> and <strong>Page count as text field</strong> insert a field at the cursor while you edit a text, for example "Page # of #".</li>
 </ul>
 <p>While you edit, a field appears as "#"; otherwise it shows the page number. Fields can be formatted like other text, and they are correct when printing, exporting and in the multi-page view.</p>
+<h2 id="text-variables"><a name="text-variables"></a>Text variables</h2>
+<p><strong>Text &gt; Insert</strong> (or <strong>right-click &gt; Insert</strong> while you type) inserts a variable whose value TANGENTA fills in per page: at
+the cursor while you type, otherwise at the end of the selected text; with nothing selected, page number, "Page x of y",
+date, file name and running header create a new text at the bottom centre of the page. <strong>Page number on all pages</strong> and
+<strong>Table of contents …</strong> are here too:</p>
+<table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>"Page x of y"</strong></td>
+<td>inserts "Page # of #" with the two page number fields</td>
+</tr>
+<tr>
+<td><strong>Running header (paragraph of a style)</strong></td>
+<td>the text of the first or last paragraph with the chosen paragraph style on the page, e.g. the chapter heading. If the page has none, the last one before it is used.</td>
+</tr>
+<tr>
+<td><strong>Date (today)</strong></td>
+<td>today's date when displaying, printing and exporting</td>
+</tr>
+<tr>
+<td><strong>File name</strong></td>
+<td>the name of the file without its extension</td>
+</tr>
+<tr>
+<td><strong>Footnote …</strong></td>
+<td>a footnote: a superscript number in the text (numbered through the whole document), and at the bottom of the paragraph text frame a short rule and the footnote text in a smaller size; the text above moves up accordingly. To change it, delete the footnote and insert it again.</td>
+</tr>
+<tr>
+<td><strong>Cross-reference …</strong></td>
+<td>a reference to a paragraph with a paragraph style (e.g. a heading): "see page 12", just the page number, the text of the target or "‹Text›, page 12". Page and text stay up to date even if the target moves or is renamed; if the target is missing, "??" appears.</td>
+</tr>
+</tbody>
+</table>
+<p>While you edit, a variable appears as a tag, e.g. "‹Running header: Heading 1›", otherwise as its value. A running header
+usually belongs on the master page (page header): every page then shows the chapter it is in, and it follows at once when
+you change a heading. Unlike the date fields in templates ([DD], [MMM] …), which are filled in once when the template is
+opened, text variables stay live. They are kept when a page is translated.</p>
+<h2 id="toc"><a name="toc"></a>Table of contents</h2>
+<p><strong>Layout &gt; Table of contents …</strong> creates a table of contents from all paragraphs with certain paragraph styles
+(Window &gt; Dockers &gt; Styles), e.g. "Heading 1" and "Heading 2":</p>
+<ol>
+<li>In the dialog, tick the paragraph styles and choose a <strong>Level</strong> for each (level 2 and deeper are indented, level 1 is
+   bold). Styles with "Heading", "Chapter" or "Title" in their name are suggested.</li>
+<li><strong>Title:</strong> heading of the table (empty = none).</li>
+<li><strong>Leader:</strong> dots, line, dashes or none between entry and page number; <strong>Page numbers right-aligned</strong> puts the page
+   number at the right edge.</li>
+</ol>
+<p>The table is created as paragraph text on the current page and can be moved, resized, linked and formatted like any
+text. <strong>The page numbers stay up to date by themselves</strong>, even when pages are added. If you change the text of a
+heading, <strong>Layout &gt; Update tables of contents</strong> fetches the new entries. With a table selected, <strong>Layout &gt; Table of
+contents …</strong> opens its settings for changing.</p>
 <h2 id="guides"><a name="guides"></a>Guidelines</h2>
 <p>Guidelines are lines you use to align objects. They are neither printed nor exported.</p>
 <h3 id="creating-and-changing-guidelines"><a name="creating-and-changing-guidelines"></a>Creating and changing guidelines</h3>

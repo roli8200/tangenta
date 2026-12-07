@@ -300,9 +300,16 @@ QPainterPath BarcodeObject::localPath() const
     out.setFillRule(Qt::WindingFill);
     const barcode::Encoded& e = encoded();
     if (!e.ok()) {
-        // Ungültiger Inhalt: durchgestrichener Rahmen statt Strichen
-        out.addRect(QRectF(QPointF(0, 0), m_size));
-        out.addRect(QRectF(QPointF(0, 0), m_size).adjusted(0.3, 0.3, -0.3, -0.3));
+        // Ungültiger Inhalt: leerer Rahmen statt Strichen. Der innere Rand gegenläufig, sonst füllte WindingFill
+        // beide Rechtecke zu einem schwarzen Block (Video 67)
+        const QRectF outer(QPointF(0, 0), m_size);
+        const QRectF inner = outer.adjusted(0.3, 0.3, -0.3, -0.3);
+        out.addRect(outer);
+        out.moveTo(inner.topLeft());
+        out.lineTo(inner.bottomLeft());
+        out.lineTo(inner.bottomRight());
+        out.lineTo(inner.topRight());
+        out.closeSubpath();
         return out;
     }
     const bool ean = m_type == barcode::Type::Ean13 || m_type == barcode::Type::Ean8 || m_type == barcode::Type::UpcA;
@@ -407,6 +414,8 @@ QVariant BarcodeObject::propertyValue(const QString& id) const
         return m_data;
     if (id == kText)
         return m_showText;
+    if (id == kData + QStringLiteral(":problem"))
+        return encoded().error;
     return {};
 }
 

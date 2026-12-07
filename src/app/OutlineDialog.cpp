@@ -282,7 +282,7 @@ OutlinePenDialog::OutlinePenDialog(const Style& style, QWidget* parent)
                             {{joinIcon(Qt::MiterJoin), tr("Spitz")}, {joinIcon(Qt::RoundJoin), tr("Rund")}, {joinIcon(Qt::BevelJoin), tr("Abgeschrägt")}},
                             int(style.join), &m_join));
     shapes->addWidget(group(tr("Linienenden"),
-                            {{capIcon(Qt::FlatCap), tr("Flach")}, {capIcon(Qt::RoundCap), tr("Rund")}, {capIcon(Qt::SquareCap), tr("Eckig")}},
+                            {{capIcon(Qt::FlatCap), tr("Flach", "Linienende")}, {capIcon(Qt::RoundCap), tr("Rund", "Linienende")}, {capIcon(Qt::SquareCap), tr("Eckig", "Linienende")}},
                             int(style.cap), &m_cap));
     shapes->addWidget(group(tr("Konturposition"),
                             {{positionIcon(0), tr("Mittig")}, {positionIcon(1), tr("Innen")}, {positionIcon(2), tr("Aussen")}},

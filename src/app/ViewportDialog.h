@@ -1,17 +1,22 @@
 #pragma once
 
+#include "SpreadsheetImport.h"
 #include "TableObject.h"
 
 #include <QAbstractScrollArea>
+#include <QDialog>
 #include <QTimer>
 #include <QWidget>
 
 #include <functional>
 #include <memory>
+#include <optional>
 #include <vector>
 
+class QComboBox;
 class QLabel;
 class QLineEdit;
+class QRadioButton;
 class QSpinBox;
 
 namespace vek {
@@ -115,5 +120,38 @@ private:
 
 // Dialog «Ausschnitt festlegen» für eine Tabelle; true = übernommen
 bool editTableWindow(QWidget* parent, TableObject& table);
+
+// Dialog «Tabelle importieren»: Tabellenblatt (bei mehreren), Kopie oder Verknüpfung, sichtbarer Ausschnitt in der
+// Vorschau. suggest liefert den Vorschlag für den Ausschnitt (passend zur Seite).
+class TableImportDialog : public QDialog {
+    Q_OBJECT
+public:
+    TableImportDialog(const QString& path, const QStringList& sheets, std::function<TableObject::Window(const sheet::Data&)> suggest,
+                      QWidget* parent = nullptr);
+    // Schon gelesene Daten (Zwischenablage): nur als Kopie, ohne Blattwahl
+    TableImportDialog(const sheet::Data& data, const QString& source, std::function<TableObject::Window(const sheet::Data&)> suggest,
+                      QWidget* parent = nullptr);
+    ~TableImportDialog() override;
+    bool linked() const;
+    QString sheetName() const { return m_sheet; }
+    // gelesene Daten des gewählten Blatts (Fehler in data().error)
+    const sheet::Data& data() const { return m_data; }
+    // gewählter Ausschnitt; leer, wenn das Blatt nicht gelesen werden konnte
+    std::optional<TableObject::Window> window() const;
+    ViewportPicker* picker() const { return m_picker; }
+
+private:
+    void load(const QString& name);
+    void build(const QString& intro, const QStringList& sheets, bool canLink);
+    void showData();
+
+    QString m_path;
+    QString m_sheet;
+    sheet::Data m_data;
+    std::function<TableObject::Window(const sheet::Data&)> m_suggest;
+    std::unique_ptr<TableObject> m_preview;
+    ViewportPicker* m_picker = nullptr;
+    QRadioButton* m_link = nullptr;
+};
 
 } // namespace vek

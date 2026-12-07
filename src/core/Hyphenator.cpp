@@ -1,5 +1,10 @@
 #include "Hyphenator.h"
 
+#include <QMutex>
+#include <QMutexLocker>
+
+#include <memory>
+
 #include <QFile>
 
 #include <algorithm>
@@ -16,6 +21,47 @@ const Hyphenator& Hyphenator::german()
         return Hyphenator(text);
     }();
     return instance;
+}
+
+const Hyphenator* Hyphenator::forLanguage(const QString& code)
+{
+    const QString lower = code.toLower();
+    const QString primary = lower.section(QLatin1Char('-'), 0, 0).section(QLatin1Char('_'), 0, 0);
+    if (primary.isEmpty() || primary == QLatin1String("de"))
+        return &german();
+    // Datei und Mindestlängen (links, rechts) wie in den Kopfzeilen der Muster
+    struct Entry {
+        const char* file;
+        int left, right;
+    };
+    Entry entry{nullptr, 2, 2};
+    if (primary == QLatin1String("en"))
+        entry = lower.startsWith(QLatin1String("en-gb")) || lower.startsWith(QLatin1String("en_gb")) ? Entry{"hyph-en-gb.pat", 2, 3}
+                                                                                                  : Entry{"hyph-en-us.pat", 2, 3};
+    else if (primary == QLatin1String("fr"))
+        entry = {"hyph-fr.pat", 2, 2};
+    else if (primary == QLatin1String("it"))
+        entry = {"hyph-it.pat", 2, 2};
+    else if (primary == QLatin1String("es"))
+        entry = {"hyph-es.pat", 2, 2};
+    else if (primary == QLatin1String("pt"))
+        entry = {"hyph-pt.pat", 2, 3};
+    if (!entry.file)
+        return nullptr;
+    // Einmal laden, danach geteilt (auch aus Hintergrundfäden)
+    static QMutex mutex;
+    static QHash<QString, std::shared_ptr<const Hyphenator>> cache;
+    const QString key = QString::fromLatin1(entry.file);
+    QMutexLocker lock(&mutex);
+    if (const auto it = cache.constFind(key); it != cache.constEnd())
+        return it->get();
+    QFile file(QStringLiteral(":/hyphenation/") + key);
+    QString text;
+    if (file.open(QIODevice::ReadOnly))
+        text = QString::fromUtf8(file.readAll());
+    auto h = std::make_shared<const Hyphenator>(text, entry.left, entry.right);
+    cache.insert(key, h);
+    return h.get();
 }
 
 Hyphenator::Hyphenator(const QString& patterns, int leftMin, int rightMin) : m_leftMin(leftMin), m_rightMin(rightMin)

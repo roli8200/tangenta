@@ -75,6 +75,15 @@ void RectangleTool::mouseRelease(QMouseEvent* event, const QPointF& doc)
     Editor& ed = m_canvas.editor();
     std::unique_ptr<DrawObject> object = create(r);
     object->setStyle(ed.defaultStyle());
+    // gezogene Ecken in Zugrichtung (mit Umschalt: vom Mittelpunkt aus, also die Gegenecke zum Ende)
+    {
+        QPointF d = m_current - m_start;
+        if (event->modifiers() & Qt::ControlModifier) {
+            const double side = std::max(std::abs(d.x()), std::abs(d.y()));
+            d = QPointF(std::copysign(side, d.x()), std::copysign(side, d.y()));
+        }
+        ed.setDragCorners((event->modifiers() & Qt::ShiftModifier) ? m_start - d : m_start, m_start + d);
+    }
     ed.addObject(std::move(object), label());
     // Nach dem Zeichnen zurück zur Auswahl, das neue Objekt ist ausgewählt
     m_canvas.setTool(ToolId::Pick);

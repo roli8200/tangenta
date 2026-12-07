@@ -205,6 +205,8 @@ std::unique_ptr<DrawObject> frozenCopy(const DrawObject& o, const Freeze& fz)
             return nullptr;
         auto out = std::make_unique<SuperClipObject>();
         out->setContentsLocked(clip->contentsLocked());
+        out->setCutOut(clip->cutOut());
+        out->setFrameHidden(clip->frameHidden());
         std::unique_ptr<DrawObject> frame = frozenCopy(*clip->frame(), fz);
         if (!frame)
             return nullptr;
@@ -507,6 +509,19 @@ void Editor::setBitmapEffects(NodeId id, const QList<BitmapEffect>& effects, con
     Transaction tx(*m_doc, label);
     tx.modify<DrawObject>(id, [&effects](DrawObject& d) { d.setBitmapEffects(effects); });
     tx.commit();
+}
+
+void Editor::setBitmapEffects(const QList<std::pair<NodeId, QList<BitmapEffect>>>& changes, const QString& label)
+{
+    Transaction tx(*m_doc, label);
+    for (const auto& [id, effects] : changes) {
+        const DrawObject* o = m_doc->findAs<DrawObject>(id);
+        if (!o || isLocked(id) || o->bitmapEffects() == effects)
+            continue;
+        tx.modify<DrawObject>(id, [&effects](DrawObject& d) { d.setBitmapEffects(effects); });
+    }
+    if (!tx.isEmpty())
+        tx.commit();
 }
 
 NodeId Editor::bakeBitmapEffects(NodeId id, const QImage& pixels, const QRectF& bounds, const QString& label)

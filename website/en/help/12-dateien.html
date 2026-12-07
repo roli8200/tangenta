@@ -105,6 +105,7 @@
 <li><strong>File &gt; Open …</strong> (<code>Ctrl+O</code>) opens a file as a separate document. Vector files (CDR, CMX, PDF, AI, SVG, EPS, PS, DXF) get a new document in their page size; each page of the file becomes a page of the document. Images open in a new A4 document.</li>
 <li><strong>File &gt; Import …</strong> (<code>Ctrl+I</code>) places one or more files into the current document. A vector file arrives as a group on the current page.</li>
 </ul>
+<p>If a TANGENTA file contains the same object number more than once (for example from a script that generates files), TANGENTA makes the numbers unique when opening it. References such as text on path, clones, and connectors then point to the object on the same page. A message states how many numbers and references were adjusted; check the document and save it. Text on path only follows a path on the same page or on the master page.</p>
 <p>Vector files are read as editable curves and text. If fonts used in the file are missing, TANGENTA asks whether to substitute them or convert them to curves (see <a href="06-text.html#dlg-font-match">Font substitution when opening</a>).</p>
 <table>
 <thead>
@@ -146,6 +147,121 @@
 </ul>
 <p>TANGENTA files (<code>.vek</code>) are ZIP archives; inserted images are stored in them unchanged. Under <strong>Tools &gt; Options &gt; Workspace &gt; Save</strong>, turn on <strong>Make backup copy on save</strong>.</p>
 <p>On Windows, you can set <code>.vek</code> files to open in TANGENTA when you double-click them under <strong>Tools &gt; Options &gt; Global &gt; Filters &gt; Associate</strong>.</p>
+<h2 id="templates">Templates</h2>
+<p>A template (extension <strong>.vte</strong>) is a document from which you create new documents again and again: letterhead, a calendar, a flyer with a fixed layout. It behaves like a Word template:</p>
+<ul>
+<li><strong>File &gt; Save as Template …</strong> stores a copy of the document as a template in your <strong>own template folder</strong> (default "TANGENTA-Vorlagen" under Documents), with a preview image of the first page. A subfolder becomes a category in the template dialog. The open document keeps its name.</li>
+<li><strong>File &gt; New from Template …</strong> (also on the start page) opens the <strong>template dialog</strong>: categories on the left (Flyers, Invitations, Business cards …, plus "All templates" and "My templates"), the templates as tiles with preview images on the right, a search box at the top. A double-click or <strong>New document</strong> opens a <strong>new, untitled document</strong> with the template's content; the template itself stays unchanged. <strong>Browse …</strong> picks a template or drawing from another folder. A double-click on a .vte file in Explorer also gives a new document.</li>
+</ul>
+<h3 id="template-folders">Template folders</h3>
+<p>TANGENTA reads templates from two folders, both set under <strong>Tools &gt; Options … &gt; Global &gt; Templates</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>Folder</th>
+<th>Default</th>
+<th>Contents</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Global</strong> (for all users)</td>
+<td><code>C:\ProgramData\Tangenta\Vorlagen</code></td>
+<td>the bundled templates (installed by Setup) and company templates from IT; only administrators may write</td>
+</tr>
+<tr>
+<td><strong>Own</strong> (local, per user)</td>
+<td><code>Documents\TANGENTA-Vorlagen</code></td>
+<td>your own templates</td>
+</tr>
+</tbody>
+</table>
+<p>IT can also set the folders through the registry or group policies, for example a network drive with company templates:</p>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Value</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>HKLM\Software\TANGENTA</code></td>
+<td><code>GlobalTemplateFolder</code></td>
+<td>global folder for all users (Setup writes the default)</td>
+</tr>
+<tr>
+<td><code>HKLM\Software\TANGENTA</code></td>
+<td><code>GlobalTemplateFolderHasPriority</code></td>
+<td><code>1</code>: this folder always applies, the field in the options is locked; <code>0</code> (default): the user's choice comes first</td>
+</tr>
+<tr>
+<td><code>HKCU\Software\TANGENTA</code></td>
+<td><code>GlobalTemplateFolder</code></td>
+<td>global folder chosen by the user (TANGENTA writes it when it is changed in the options)</td>
+</tr>
+<tr>
+<td><code>HKCU\Software\TANGENTA</code></td>
+<td><code>LocalTemplateFolder</code></td>
+<td>the user's own template folder</td>
+</tr>
+</tbody>
+</table>
+<p>Order for the global folder: IT setting with priority, otherwise the user's choice (options or HKCU), otherwise the IT setting without priority, otherwise <code>C:\ProgramData\Tangenta\Vorlagen</code>. An update of TANGENTA only replaces the bundled templates; added ones are kept.</p>
+<h4 id="template-folders-linux-mac">Linux and macOS</h4>
+<table>
+<thead>
+<tr>
+<th>System</th>
+<th>Global folder (default)</th>
+<th>IT setting</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Linux (.deb, .rpm)</td>
+<td><code>/usr/share/tangenta/vorlagen</code> (package <strong>tangenta-templates</strong>)</td>
+<td>file <code>/etc/tangenta/tangenta.ini</code></td>
+</tr>
+<tr>
+<td>Linux (Flatpak)</td>
+<td><code>/app/share/tangenta/vorlagen</code> (included in the package)</td>
+<td>the same file <code>/etc/tangenta/tangenta.ini</code> of the computer</td>
+</tr>
+<tr>
+<td>macOS</td>
+<td><code>/Library/Application Support/Tangenta/Vorlagen</code> ("Templates" part of the installer package)</td>
+<td>profile or file <code>ch.tangenta.Tangenta.plist</code></td>
+</tr>
+</tbody>
+</table>
+<p>On Linux the packages only create the empty folder <code>/etc/tangenta</code>; <strong>without</strong> <code>tangenta.ini</code> every user can choose the global folder in the options. If IT wants to set it, it creates (as root) this file:</p>
+<pre><code class="language-ini"># /etc/tangenta/tangenta.ini
+[Templates]
+GlobalTemplateFolder=/srv/company/tangenta-templates
+# 1 (default): this folder always applies, the field in the options is locked
+# 0: only a suggestion, the user's choice comes first
+GlobalTemplateFolderHasPriority=1
+</code></pre>
+<ul>
+<li>If <code>GlobalTemplateFolderHasPriority</code> is missing, <code>1</code> applies: whoever creates the file sets the folder. <code>0</code> or <code>false</code> turns it into a mere suggestion.</li>
+<li>If <code>GlobalTemplateFolder</code> is empty or the file is missing, the user's choice or the default from the table applies.</li>
+<li>The Flatpak reads the computer's file read-only (inside the sandbox at <code>/run/host/etc/tangenta/tangenta.ini</code>). The folder must be visible to the Flatpak, i.e. lie in the home folder, under <code>/media</code> or <code>/run/media</code>; otherwise grant access with <code>flatpak override --filesystem=&lt;folder&gt;:ro ch.tangenta.Tangenta</code>.</li>
+<li>TANGENTA reads the file when the options or the template dialog open; no restart is needed.</li>
+</ul>
+<p>On macOS the same keys <code>GlobalTemplateFolder</code> (text) and <code>GlobalTemplateFolderHasPriority</code> (number or yes/no, default 1) apply at the top level of the settings for <code>ch.tangenta.Tangenta</code>. TANGENTA first reads a deployed configuration profile (<code>/Library/Managed Preferences/ch.tangenta.Tangenta.plist</code>, MDM), otherwise <code>/Library/Preferences/ch.tangenta.Tangenta.plist</code>, created for example with:</p>
+<pre><code class="language-sh">sudo defaults write /Library/Preferences/ch.tangenta.Tangenta GlobalTemplateFolder &quot;/Volumes/Company/TANGENTA-Templates&quot;
+sudo defaults write /Library/Preferences/ch.tangenta.Tangenta GlobalTemplateFolderHasPriority -int 1
+</code></pre>
+<p>On Linux and macOS TANGENTA remembers the user's choice only in its own settings (no registry).</p>
+<h4 id="working-with-templates">Working with templates</h4>
+<ul>
+<li><strong>Save</strong> asks for a name the first time (suggestion: the name of the template) and writes an ordinary document. The template itself stays unchanged.</li>
+<li><strong>Date fields:</strong> Write fields in square brackets in the template and TANGENTA fills in today's date when you open it: <strong>[YYYY]</strong> year (2027), <strong>[YY]</strong> (27), <strong>[YYYY+1]</strong> next or <strong>[YYYY-1]</strong> previous year (e.g. for New Year cards in December), <strong>[MM]</strong> month (03), <strong>[M]</strong> (3), <strong>[MMM]</strong> month name (March), <strong>[DD]</strong> day (06), <strong>[D]</strong> (6), <strong>[DDDD]</strong> weekday (Saturday), <strong>[HH]</strong> hour (09), <strong>[H]</strong> (9), <strong>[mm]</strong> minute, <strong>[ss]</strong> second. Upper and lower case matter (<strong>[MM]</strong> month, <strong>[mm]</strong> minute). Month and weekday names are in the language of the page. Example: "London, [D] [MMM] [YYYY]". In the template itself the fields stay as they are.</li>
+<li>To change a template, create a document from it, adjust it, and store it with <strong>Save as Template …</strong> under the same name.</li>
+</ul>
+<p>Under <strong>Tools &gt; Options … &gt; Workspace &gt; General</strong>, <strong>On TANGENTA startup: New Document from Template</strong> starts right away with the choice of a template.</p>
 <h2 id="dlg-export">Exporting</h2>
 <p><strong>File &gt; Export …</strong> (<code>Ctrl+E</code>) writes the document or the selection to another format.</p>
 <ol>
@@ -281,7 +397,7 @@
 <h2 id="dlg-print-merge">Print merge</h2>
 <p>Print merge prints a document several times with changing details, for example name badges, invitations or vouchers.</p>
 <ol>
-<li>Write placeholders in your texts, for example "Dear «FirstName» «Name»". Placeholders are enclosed in the quotation marks « ».</li>
+<li>Write placeholders in your texts, for example "Dear {FirstName} {Name}". Field names are enclosed in curly braces { }. Placeholders in the quotation marks « » from older documents still work.</li>
 <li>Create a data table as a CSV file, for example in a spreadsheet. The first row contains the field names (FirstName, Name …), every further row one record. TANGENTA recognises the separator (semicolon, comma, tab) by itself.</li>
 <li>Choose <strong>File &gt; Print merge …</strong> and <strong>Open data table …</strong>.</li>
 <li>With <strong>Preview record:</strong> or a click in the table, the drawing area shows what a record looks like. <strong>Show placeholders</strong> shows the fields again.</li>
@@ -313,7 +429,7 @@
 <tbody>
 <tr>
 <td><strong>Layout:</strong></td>
-<td><strong>Booklet – saddle stitching (2 pages per sheet side)</strong>, <strong>8-page signature – right-angle fold (4 pages per sheet side)</strong>, <strong>Multiple-up (pages in sequence)</strong>, <strong>Repeat the layout (e.g. business cards)</strong>, <strong>Single pages (with bleed and marks)</strong></td>
+<td><strong>Prepare for print (final format + bleed)</strong>, <strong>Booklet – saddle stitching (2 pages per sheet side)</strong>, <strong>8-page signature – right-angle fold (4 pages per sheet side)</strong>, <strong>Multiple-up (pages in sequence)</strong>, <strong>Repeat the layout (e.g. business cards)</strong>, <strong>Single pages (with bleed and marks)</strong></td>
 </tr>
 <tr>
 <td><strong>Paper:</strong></td>
@@ -344,6 +460,10 @@
 <td>margin printed beyond the final format</td>
 </tr>
 <tr>
+<td><strong>Fill missing bleed (mirror the page edge)</strong></td>
+<td>Where nothing reaches beyond the page edge, the outermost edge of the page is mirrored into the bleed. This way no white edge remains after trimming, even if images and areas end exactly at the page edge. Whatever really reaches beyond the edge takes precedence.</td>
+</tr>
+<tr>
 <td><strong>Creep:</strong></td>
 <td>The pages of the inner sheets move toward the spine so that they do not shift outward after folding (booklet and signature only).</td>
 </tr>
@@ -355,6 +475,16 @@
 </table>
 <p>Below the preview, TANGENTA describes the result and, for booklets and signatures, how to gather, fold, and staple the sheets after printing.</p>
 <p><strong>Print …</strong> prints the imposed sheets; <strong>Save as PDF …</strong> writes them to a PDF file.</p>
+<h3 id="print-ready">Prepare for print</h3>
+<p>Print shops usually want the data as a PDF in the <strong>final format plus bleed</strong>: for an A3 calendar with 2 mm bleed, each PDF page is 301 x 424 mm (297 + 2 x 2 mm, 420 + 2 x 2 mm). After printing, it is trimmed to the final format.</p>
+<ol>
+<li>Open <strong>File &gt; Imposition …</strong> and choose <strong>Prepare for print (final format + bleed)</strong> under <strong>Layout</strong>.</li>
+<li>Set the <strong>Bleed</strong>, for example <strong>2 mm</strong> (TANGENTA suggests 2 mm). TANGENTA turns crop marks and file information off, because print shops usually do not want them.</li>
+<li><strong>Size:</strong> <strong>Original size</strong> if the document already has the final format; otherwise, for example, <strong>To A3</strong> to enlarge A4 pages to A3.</li>
+<li>Leave <strong>Fill missing bleed (mirror the page edge)</strong> on if photos or areas end exactly at the page edge.</li>
+<li><strong>Save as PDF …</strong> – the suggested name is "… – print-ready.pdf".</li>
+</ol>
+<p>The PDF contains the final format (TrimBox) and the bleed (BleedBox) for each page so that the print shop trims correctly. The paper format does not matter here: each page becomes its own PDF sheet.</p>
   </article>
 </main>
 <footer class="footer">

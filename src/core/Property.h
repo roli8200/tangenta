@@ -18,6 +18,7 @@ struct PropertyDescriptor {
         Action, // Befehlsknopf ohne Wert
         List,   // Auswahlliste (choiceLabels); Wert = Index
         Text,   // kurzes Textfeld
+        Font,   // Schriftfamilie (Auswahl der Schriften); Wert = Name
     };
 
     QString id;
@@ -31,6 +32,7 @@ struct PropertyDescriptor {
     bool stackWithNext = false; // mit der nächsten Eigenschaft übereinander anordnen (wie x/y)
     bool separatorBefore = false;
     int textWidth = 70; // nur Text: Breite des Feldes in Pixeln
+    int decimals = -1;  // nur Number: Nachkommastellen, -1 = ganze Zahlen
 };
 
 } // namespace vek

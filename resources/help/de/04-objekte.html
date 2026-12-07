@@ -378,6 +378,17 @@ a { color: #1f5fae; }
 </tbody>
 </table>
 <p>Über Menü und Eigenschaftsleiste ist das <strong>Ziel</strong> von Verschmelzen, Zuschneiden und Schnittmenge das zuletzt ausgewählte Objekt. Das Ergebnis übernimmt den Stil des Ziels. Offene Linien bleiben als Linienstücke erhalten, soweit sie in der Fläche des anderen Objekts liegen.</p>
+<p><strong>Mit Bildern:</strong> Ist ein Bild beteiligt, entsteht keine Kurve, sondern ein SuperClip mit einer Maske; Bild und Form
+bleiben erhalten. Ein freigestelltes Bild schneidet dabei mit seinem Motiv, nicht mit dem Bildrechteck: Zuschneiden
+stanzt das Motiv aus dem Ziel aus, Schnittmenge lässt vom Ziel nur stehen, was im Motiv liegt. Verschmelzen und
+Vereinfachen gehen mit Bildern nicht. Siehe <a href="07-effekte.html">Bilder als Maske</a>.</p>
+<p><strong>Mit Abstand:</strong> Rechts neben den Knöpfen für Zuschneiden und Schnittmenge in der Eigenschaftsleiste schaltet der
+Haken <strong>Abstand</strong> einen Abstand ein; Regler (bis 20 mm) und Feld (bis 1000 mm) stellen ihn ein. Beim <strong>Zuschneiden</strong>
+wirkt das schneidende Objekt um den Abstand grösser: rings um das Werkzeug bleibt Luft, das Werkzeug selbst bleibt
+unverändert (z. B. Text über einer Fläche mit 2 mm Luft um die Buchstaben). Die <strong>Schnittmenge</strong> wird um den Abstand
+verkleinert und hält so zu beiden Originalen Abstand. Die Ecken des Abstands sind rund wie beim Hilfsmittel Kontur.
+Der Abstand gilt auch über das Menü; mit Bildern wird der Rahmen des SuperClips entsprechend grösser bzw. kleiner
+(ist das Werkzeug selbst ein Bild, schneidet es ohne Abstand).</p>
 <p><a href="https://www.youtube.com/watch?v=DI_K6VM9rEI">Video: Speisekarte komplett gestalten – Muster, Verschmelzen, Fotos und Typografie</a></p>
 <h3 id="docker-shaping"><a name="docker-shaping"></a>Andockfenster Formen</h3>
 <p><strong>Anordnen &gt; Formen &gt; Formen …</strong> öffnet das Andockfenster <strong>Formen</strong>. Es zeigt eine Vorschau der gewählten Operation und lässt Sie bestimmen, was von den Originalen bleibt.</p>
@@ -475,6 +486,11 @@ a { color: #1f5fae; }
 <p><a href="https://www.youtube.com/watch?v=-cqhIu04bSM">Video: Würfel-Muster aus Sechsecken – Ecken abrunden und Smart-Füllung</a></p>
 <h2 id="snapping"><a name="snapping"></a>Einrasten</h2>
 <p>Beim Zeichnen, Verschieben und Skalieren rasten Punkte an anderen Objekten, Hilfslinien, dem Gitter und der Seite ein. Ein Hinweis neben der Einrast-Stelle zeigt, woran.</p>
+<ul>
+<li><strong>Proportional skalieren</strong> (an einer Ecke ziehen): Die gezogene Ecke rastet ein, das Seitenverhältnis bleibt. Rastet sie an einer senkrechten oder waagrechten Hilfslinie, bestimmt diese die neue Grösse.</li>
+<li><strong>Form-Werkzeug:</strong> Knoten und Steuerpunkte rasten beim Ziehen ebenfalls ein, auch beim Ändern der Form eines Bildes.</li>
+<li>Der Fangbereich ist in Bildschirmpixeln angegeben (<strong>Ausrichtungsradius</strong>, siehe unten). Ausgezoomt umfasst er darum mehr Millimeter auf der Seite, eingezoomt weniger.</li>
+</ul>
 <p>Ein- und ausschalten unter <strong>Ansicht &gt; Ausrichten an</strong>:</p>
 <table>
 <thead>

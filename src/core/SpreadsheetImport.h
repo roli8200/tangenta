@@ -59,6 +59,12 @@ QStringList odsSheetNames(const QByteArray& bytes);
 // sheet leer = erstes Blatt
 Data read(const QString& path, const QString& sheet = {});
 Data readCsv(const QByteArray& bytes);
+// Fehlende Masse (CSV, Zwischenablage): Spaltenbreite nach dem längsten Text (10 pt: rund 2 mm je Zeichen), Zeilen 7 mm
+void completeMeasures(Data& d);
+// Text aus der Zwischenablage (Excel, Calc): immer Tabulator als Trennzeichen
+Data readTsv(const QString& text);
+// Zellen mit Trennzeichen sep (Anführungszeichen wie in CSV) an d.rows anhängen
+void parseDelimited(const QString& text, QChar sep, Data& d);
 Data readXlsx(const QByteArray& bytes, const QString& sheet = {});
 Data readOds(const QByteArray& bytes, const QString& sheet = {});
 

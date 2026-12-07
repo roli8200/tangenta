@@ -25,18 +25,25 @@ PAGES = ['index', 'features', 'tutorials', 'ai', 'download']
 DOMAIN = 'https://tangenta.ch'
 GITHUB = 'https://github.com/roli8200/tangenta'
 RELEASES = GITHUB + '/releases/latest'
-# Direkte Links auf die Dateien der aktuellen Version (GitHub ersetzt ~ im Namen durch .)
+# Direkte Links auf die Dateien der aktuellen Version (GitHub ersetzt ~ im Namen durch ., asset() ebenso;
+# angezeigt werden die Namen, wie man sie herunterlädt)
 ASSETS = GITHUB + '/releases/download/v{}/'
-VERSION = '0.93'
+VERSION = '0.94'
 DEBS = ['debian12', 'debian13', 'ubuntu24.04', 'ubuntu26.04']
 DEB_NAMES = {'debian12': 'Debian 12', 'debian13': 'Debian 13', 'ubuntu24.04': 'Ubuntu 24.04', 'ubuntu26.04': 'Ubuntu 26.04'}
+RPMS = ['fc43', 'el9', 'el10', 'suse.tw', 'suse.lp160']
+RPM_NAMES = {'fc43': 'Fedora 43', 'el9': 'AlmaLinux / Rocky / RHEL 9', 'el10': 'AlmaLinux / Rocky / RHEL 10',
+             'suse.tw': 'openSUSE Tumbleweed', 'suse.lp160': 'openSUSE Leap 16'}
+# Zusatzpakete für alle Linux-Systeme (Vorlagen, Schriften, KI-Modelle), Reihenfolge wie die Texte 'extras'
+EXTRAS = ['templates', 'fonts', 'models']
 PUBLISHER = {'@type': 'Organization', 'name': 'Intersoft Networks', 'url': 'https://intersoft-networks.ch'}
 # Vorschaubild je Seite (Open Graph, Twitter, JSON-LD)
 OG_IMAGE = {'index': '01-hauptfenster.png', 'features': '06-andockfenster.png', 'tutorials': '01-hauptfenster.png',
             'ai': '02-ki-assistent.png', 'download': '01-hauptfenster.png'}
 # Stand der Gestaltung im Link: Browser halten styles.css 7 Tage, eine Änderung soll sofort gelten
 CSS_VERSION = hashlib.sha256(open(os.path.join(SITE, 'styles.css'), 'rb').read()).hexdigest()[:10]
-SYSTEMS = 'Windows 10, Windows 11, macOS 13 or later, Debian 12, Debian 13, Ubuntu 24.04, Ubuntu 26.04'
+SYSTEMS = ('Windows 10, Windows 11, macOS 13 or later, Debian 12, Debian 13, Ubuntu 24.04, Ubuntu 26.04, Fedora 43, '
+           'AlmaLinux, Rocky Linux and RHEL 9 and 10, openSUSE Tumbleweed, openSUSE Leap 16')
 # Tutorials: Rubriken in dieser Reihenfolge; Videos und Vorschaubilder erzeugt web_tutorials.py (YouTube-Werkzeuge)
 CHANNEL = 'https://www.youtube.com/channel/UCaCO4A6aae508OXRuN7OF1g'
 CATEGORIES = ['basics', 'program', 'logos', 'patterns', 'lettering', 'photos', 'flyers']
@@ -57,9 +64,9 @@ def prefix(lang):
 
 
 # Benutzerhilfe: docs/help/<sprache>/*.md, deutsch unter /hilfe/, sonst /<sprache>/help/ (fehlt eine
-# Sprache, zeigt der Link die englische Hilfe)
+# Sprache, zeigt der Link die englische Hilfe). Nur die Sprachen der Webseite, die Hilfe hat noch mehr.
 HELP_SRC = os.path.join(os.path.dirname(SITE), 'docs', 'help')
-HELP_LANGS = [l for l in ('de', 'en') if os.path.isdir(os.path.join(HELP_SRC, l))]
+HELP_LANGS = [l for l in LANGS if os.path.isdir(os.path.join(HELP_SRC, l))]
 
 
 def help_lang(lang):
@@ -261,30 +268,61 @@ def youtube_player(v, lang, lazy=True):
 
 
 def asset(name):
-    return ASSETS.format(VERSION) + name
+    return ASSETS.format(VERSION) + name.replace('~', '.')
+
+
+def v(s):
+    """Setzt die Versionsnummer in Texte mit {v} ein."""
+    return s.replace('{v}', VERSION)
 
 
 def deb_file(target):
-    return f'tangenta_{VERSION}-1.{target}_amd64.deb'
+    return f'tangenta_{VERSION}-1.{target}_amd64.deb'  # so liefert GitHub die Datei aus (~ wird zu .)
+
+
+def deb_extra(name):
+    return f'tangenta-{name}_{VERSION}-1_all.deb'
+
+
+def rpm_file(target):
+    return f'tangenta-{VERSION}-1.{target}.x86_64.rpm'
+
+
+def rpm_extra(name):
+    return f'tangenta-{name}-{VERSION}-1.noarch.rpm'
+
+
+def install_cmd(tool, files):
+    """Installationsbefehl für Programm- und Zusatzpakete, zwei Dateien je Zeile."""
+    files = ['./' + f for f in files]
+    lines = [' '.join(files[i:i + 2]) for i in range(0, len(files), 2)]
+    return f'sudo {tool} install ' + ' \\\n     '.join(lines)
 
 
 def downloads_cards(t, lang):
     d = t['download_cards']
-    debs = ''.join(f'<li><a class="more" href="{asset(deb_file(x))}">{DEB_NAMES[x]}</a></li>' for x in DEBS)
+    link = lambda f, text: f'<li><a class="more" href="{asset(f)}">{text}</a></li>'
+    debs = ''.join(link(deb_file(x), DEB_NAMES[x]) for x in DEBS)
+    deb_extras = ''.join(link(deb_extra(x), n) for x, n in zip(EXTRAS, d['extras']))
+    rpms = ''.join(link(rpm_file(x), RPM_NAMES[x]) for x in RPMS)
+    rpm_extras = ''.join(link(rpm_extra(x), n) for x, n in zip(EXTRAS, d['extras']))
+    apt = install_cmd('apt', [deb_file('debian13')] + [deb_extra(x) for x in EXTRAS])
+    dnf = install_cmd('dnf', [rpm_file('fc43')] + [rpm_extra(x) for x in EXTRAS])
     return f'''<div class="downloads">
       <article class="card">
         <h3>{d['win_h']}</h3>
         <p>{d['win_p']}</p>
         <a class="btn btn-primary" href="{asset(f'TANGENTA-{VERSION}-x64-setup.exe')}">{d['win_btn']}</a>
-        <p><a class="more" href="{asset(f'TANGENTA-{VERSION}-x64.msi')}">{d['msi']} →</a></p>
+        <ul class="dl-list">{link(f'TANGENTA-{VERSION}-x64-setup-offline.exe', d['offline'])}{link(f'TANGENTA-{VERSION}-x64.msi', d['msi'])}</ul>
         <pre><code>TANGENTA-{VERSION}-x64-setup.exe /quiet
 msiexec /i TANGENTA-{VERSION}-x64.msi /qn</code></pre>
       </article>
       <article class="card">
         <h3>{d['mac_h']}</h3>
         <p>{d['mac_p']}</p>
-        <a class="btn btn-primary" href="{asset(f'TANGENTA-{VERSION}-macos.dmg')}">{d['mac_btn']}</a>
-        <pre><code>xattr -dr com.apple.quarantine /Applications/TANGENTA.app</code></pre>
+        <a class="btn btn-primary" href="{asset(f'TANGENTA-{VERSION}-macos.pkg')}">{d['mac_btn']}</a>
+        <ul class="dl-list">{link(f'TANGENTA-{VERSION}-macos.dmg', d['dmg'])}</ul>
+        <pre><code>sudo installer -pkg TANGENTA-{VERSION}-macos.pkg -target /</code></pre>
       </article>
       <article class="card">
         <h3>{d['lin_h']}</h3>
@@ -292,19 +330,33 @@ msiexec /i TANGENTA-{VERSION}-x64.msi /qn</code></pre>
         <a class="btn btn-primary" href="{asset(deb_file('debian13'))}">{d['lin_btn']} (Debian 13)</a>
         <p>{d['debs_h']}</p>
         <ul class="dl-list">{debs}</ul>
-        <pre><code>sudo apt install ./{deb_file('debian13')}</code></pre>
+        <p>{d['extras_h']}</p>
+        <ul class="dl-list">{deb_extras}</ul>
+        <pre><code>{apt}</code></pre>
+      </article>
+      <article class="card">
+        <h3>{d['rpm_h']}</h3>
+        <p>{d['rpm_p']}</p>
+        <a class="btn btn-primary" href="{asset(rpm_file('fc43'))}">{d['rpm_btn']} (Fedora 43)</a>
+        <p>{d['debs_h']}</p>
+        <ul class="dl-list">{rpms}</ul>
+        <p>{d['extras_h']}</p>
+        <ul class="dl-list">{rpm_extras}</ul>
+        <pre><code>{dnf}</code></pre>
       </article>
       <article class="card">
         <h3>{d['flat_h']}</h3>
         <p>{d['flat_p']}</p>
         <a class="btn btn-primary" href="{asset(f'TANGENTA-{VERSION}-x86_64.flatpak')}">{d['flat_btn']}</a>
+        <ul class="dl-list">{link(f'TANGENTA-{VERSION}-x86_64-models.flatpak', d['flat_models'])}</ul>
         <pre><code>flatpak install --user TANGENTA-{VERSION}-x86_64.flatpak
 flatpak run ch.tangenta.Tangenta</code></pre>
       </article>
-      <article class="card full">
+      <article class="card">
         <h3>GitHub</h3>
-        <p><a class="more" href="{GITHUB}/releases/tag/v{VERSION}">{d['all']} →</a></p>
+        <p>{d['gh_p']}</p>
         <a class="btn btn-primary" href="{asset(f'SHA256SUMS-{VERSION}.txt')}">SHA256SUMS-{VERSION}.txt</a>
+        <ul class="dl-list"><li><a class="more" href="{GITHUB}/releases/tag/v{VERSION}">{d['all']} →</a></li></ul>
         <pre><code>sha256sum --ignore-missing -c SHA256SUMS-{VERSION}.txt</code></pre>
       </article>
     </div>'''
@@ -336,7 +388,7 @@ def home(t, lang):
       <a class="btn btn-primary" href="{r('download')}">{hero['cta']}</a>
       <a class="btn btn-ghost" href="{GITHUB}">{hero['cta2']}</a>
     </div>
-    <p class="platforms">Windows 10 / 11 · macOS 13+ · Debian 12 / 13 · Ubuntu 24.04 / 26.04</p>
+    <p class="platforms">Windows 10 / 11 · macOS 13+ · Debian · Ubuntu · Fedora · RHEL · openSUSE · Flatpak</p>
     <p class="note">{hero['note']}</p>
     <div class="hero-video">{youtube_player(video(INTRO_VIDEO), lang, lazy=False) if video(INTRO_VIDEO) else ''}</div>
   </section>
@@ -620,14 +672,18 @@ def ai_page(t, lang):
 def download_page(t, lang):
     d = t['download']
     req = ''.join(f'<tr><td>{a}</td><td>{b}</td><td>{c}</td></tr>' for a, b, c in d['req']['rows'])
-    win = ''.join(f'<li>{s}</li>' for s in d['win']['steps'])
-    lin = ''.join(f'<li>{s}</li>' for s in d['lin']['steps'])
-    mac = ''.join(f'<li>{s}</li>' for s in d['mac']['steps'])
-    debs = '\n'.join(deb_file(x) for x in DEBS)
-    silent = ''.join(f'<tr><td>{label_}</td><td><code>{cmd.replace("{v}", VERSION)}</code></td></tr>' for label_, cmd in d['silent']['rows'])
+    win = ''.join(f'<li>{v(s)}</li>' for s in d['win']['steps'])
+    lin = ''.join(f'<li>{v(s)}</li>' for s in d['lin']['steps'])
+    mac = ''.join(f'<li>{v(s)}</li>' for s in d['mac']['steps'])
+    extras_deb = [deb_extra(x) for x in EXTRAS]
+    extras_rpm = [rpm_extra(x) for x in EXTRAS]
+    commands = (f"# Debian, Ubuntu\n{install_cmd('apt', [deb_file('debian13')] + extras_deb)}\n\n"
+                f"# Fedora, AlmaLinux, Rocky Linux, RHEL\n{install_cmd('dnf', [rpm_file('el10')] + extras_rpm)}\n\n"
+                f"# openSUSE\n{install_cmd('zypper', [rpm_file('suse.tw')] + extras_rpm)}")
+    silent = ''.join(f'<tr><td>{label_}</td><td><code>{v(cmd)}</code></td></tr>' for label_, cmd in d['silent']['rows'])
     notes = ''.join(f'<li>{n}</li>' for n in d['notes']['items'])
     return f'''<main id="top">
-  {page_hero(d['hero'])}
+  {page_hero(dict(d['hero'], eyebrow=v(d['hero']['eyebrow'])))}
 
   <section class="section">
     {downloads_cards(t, lang)}
@@ -644,7 +700,7 @@ def download_page(t, lang):
       {label('02', 'Linux')}
       <h2>{d['lin']['h2']}</h2>
       <ol class="steps">{lin}</ol>
-      <pre><code>{debs}</code></pre>
+      <pre><code>{commands}</code></pre>
     </div>
   </section>
 
@@ -652,7 +708,7 @@ def download_page(t, lang):
     {label('03', 'macOS')}
     <h2>{d['mac']['h2']}</h2>
     <ol class="steps">{mac}</ol>
-    <p class="sub small">{d['mac']['note']}</p>
+    <p class="sub small">{v(d['mac']['note'])}</p>
   </section>
 
   <section class="section narrow">
@@ -845,7 +901,8 @@ def llms_txt(texts):
     lines = ['# TANGENTA', '', f'> {de["meta"]["index"][1]}', '',
              f'TANGENTA ist freie Software (GPLv3) von Intersoft Networks (https://intersoft-networks.ch, '
              f'IT-Dienstleister in Frauenfeld), Version {VERSION}, '
-             'für Windows 10/11, macOS 13 und neuer, Debian 12/13 und Ubuntu 24.04/26.04. Quellcode und Downloads: '
+             'für Windows 10/11, macOS 13 und neuer, Debian 12/13, Ubuntu 24.04/26.04, Fedora 43, AlmaLinux/Rocky Linux/RHEL 9 und 10, '
+             'openSUSE Tumbleweed und Leap 16 sowie als Flatpak. Quellcode und Downloads: '
              f'{GITHUB}. Die Seiten gibt es auf Deutsch, Englisch, Französisch und Italienisch; '
              'jede Seite liegt zusätzlich als Markdown unter ihrer Adresse mit angehängtem .md.', '']
     for l in LANGS:
@@ -856,7 +913,7 @@ def llms_txt(texts):
     lines += ['## Optional', '',
               f'- [Quellcode auf GitHub]({GITHUB}): Programm, Tests und Bauanleitung',
               f'- [Bauanleitung]({GITHUB}/blob/main/BUILD.md): eigene Build-Umgebung für Windows und Linux',
-              f'- [Neueste Version]({RELEASES}): Setup, MSI, Disk-Image für macOS, .deb-Pakete und Flatpak',
+              f'- [Neueste Version]({RELEASES}): Setup (online und offline), MSI, Installationspaket und Disk-Image für macOS, .deb- und .rpm-Pakete, Flatpak',
               f'- [Tutorial-Videos auf YouTube]({CHANNEL}): {len(VIDEOS)} Anleitungen, gesprochen auf Deutsch, mit englischer Tonspur', '']
     return '\n'.join(lines)
 
@@ -893,10 +950,12 @@ def help_pages(texts):
     count = 0
     urls = []
     for hl in HELP_LANGS:
-        t = texts['en' if hl == 'en' else 'de']
+        t = texts[hl]
         folder = os.path.join(SITE, *help_dir(hl).split('/'))
         os.makedirs(folder, exist_ok=True)
         files = sorted(f for f in os.listdir(os.path.join(HELP_SRC, hl)) if _re.match(r'\d\d-.*\.md$', f))
+        # Bildschirmfotos gibt es nur auf Deutsch und Englisch, die übrigen Sprachen zeigen die englischen
+        img_lang = hl if os.path.isdir(os.path.join(HELP_SRC, 'img', hl)) else 'en'
         img_src = os.path.join(HELP_SRC, 'img', hl)
         if os.path.isdir(img_src):
             import shutil as _sh
@@ -914,7 +973,7 @@ def help_pages(texts):
         for name, title, text in chapters:
             body = md_lib.markdown(text, extensions=['attr_list', 'tables', 'fenced_code', 'sane_lists', 'toc'])
             body = _re.sub(r'href="([0-9][0-9]-[a-z0-9-]+)\.md', r'href="\1.html', body)
-            body = body.replace('src="img/', 'src="' + up + 'hilfe/img/' + hl + '/').replace('<img ', '<img loading="lazy" ')
+            body = body.replace('src="img/', 'src="' + up + 'hilfe/img/' + img_lang + '/').replace('<img ', '<img loading="lazy" ')
             url = f'{DOMAIN}/{help_dir(hl)}/{name}.html'
             urls.append(url)
             nav_toc = toc.replace(f'<li><a href="{name}.html">', f'<li class="current"><a href="{name}.html" aria-current="page">')

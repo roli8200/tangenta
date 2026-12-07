@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>文本</title><style>
+body { font-size: 10pt; color: #1d1d1d; }
+h1 { font-size: 18pt; color: #1f2d3a; margin-top: 4px; margin-bottom: 10px; }
+h2 { font-size: 13pt; color: #1f2d3a; margin-top: 18px; margin-bottom: 6px; }
+h3 { font-size: 11pt; color: #1f2d3a; margin-top: 12px; margin-bottom: 4px; }
+p, li { line-height: 135%; }
+code { font-family: Consolas, 'DejaVu Sans Mono', monospace; background-color: #f2f3f5; }
+pre { font-family: Consolas, 'DejaVu Sans Mono', monospace; background-color: #f2f3f5; padding: 6px; }
+table { border-collapse: collapse; margin-top: 4px; margin-bottom: 8px; }
+th { background-color: #e4ecf6; text-align: left; padding: 3px 8px; }
+td { padding: 3px 8px; }
+blockquote { background-color: #fff6e5; margin: 6px 0px; padding: 4px 10px; }
+a { color: #1f5fae; }
+</style></head>
+<body>
+<h1 id="_1"><a name="_1"></a>文本</h1>
+<p>TANGENTA 有两种文本：用于标题、艺术字和简短标签的美术字，以及用于文本框中较长文本的段落文本。本章介绍如何输入文本、设置文本格式、使文本适合路径、让文本在多个文本框中流动、将文本对齐到基线网格以及检查拼写。</p>
+<h2 id="_2"><a name="_2"></a>输入文本</h2>
+<p>选择 <strong>文本</strong> 工具（<code>F8</code>），另请参见<a href="03-werkzeuge.html#tool-text">工具</a>。</p>
+<ul>
+<li><strong>美术字</strong>：在绘图区上单击并开始输入。第一行的基线位于单击点。美术字没有文本框；每开始新的一行都按 <code>Enter</code>。</li>
+<li><strong>段落文本</strong>：拖出一个文本框并输入。文本会在文本框边缘自动换行。</li>
+</ul>
+<p>要编辑现有文本，请用文本工具单击它。<code>Esc</code> 结束编辑。如果删除了文本中的所有字符，结束编辑时该文本会消失。</p>
+<p>输入时，以下按键有效：</p>
+<table>
+<thead>
+<tr>
+<th>按键</th>
+<th>效果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Enter</code></td>
+<td>新段落</td>
+</tr>
+<tr>
+<td><code>Tab</code></td>
+<td>插入制表符</td>
+</tr>
+<tr>
+<td><code>Ctrl+Left arrow</code> / <code>Ctrl+Right arrow</code></td>
+<td>后退 / 前进一个单词</td>
+</tr>
+<tr>
+<td><code>Home</code> / <code>End</code></td>
+<td>行首 / 行尾</td>
+</tr>
+<tr>
+<td><code>Ctrl+Home</code> / <code>Ctrl+End</code></td>
+<td>文本开头 / 文本末尾</td>
+</tr>
+<tr>
+<td><code>Ctrl+Backspace</code> / <code>Ctrl+Del</code></td>
+<td>删除左侧 / 右侧的单词</td>
+</tr>
+<tr>
+<td><code>Shift</code>+单击或拖动</td>
+<td>选择文本</td>
+</tr>
+<tr>
+<td><code>Ctrl+B</code> / <code>Ctrl+I</code> / <code>Ctrl+U</code></td>
+<td>粗体 / 斜体 / 下划线</td>
+</tr>
+<tr>
+<td><code>Esc</code></td>
+<td>结束编辑</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>提示：</strong> 输入时，所有按键都属于文本。此时 <code>F</code> 或 <code>T</code> 等字母快捷键不会切换工具。</p>
+</blockquote>
+<h2 id="_3"><a name="_3"></a>设置字符和段落格式</h2>
+<p>使用文本工具并选中文本时，属性栏显示：</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>效果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>字体</strong></td>
+<td>选择或搜索字体（见下文）</td>
+</tr>
+<tr>
+<td><strong>字号</strong></td>
+<td>以磅为单位的大小</td>
+</tr>
+<tr>
+<td><strong>粗体</strong>、<strong>斜体</strong>、<strong>下划线</strong></td>
+<td>所选字符的样式</td>
+</tr>
+<tr>
+<td><strong>左对齐</strong>、<strong>居中</strong>、<strong>右对齐</strong>、<strong>两端对齐</strong></td>
+<td>段落的对齐方式</td>
+</tr>
+<tr>
+<td><strong>使用断字</strong></td>
+<td>仅限段落文本：在行尾处为单词断字</td>
+</tr>
+<tr>
+<td><strong>贴齐基线网格</strong></td>
+<td>仅限段落文本，参见<a href="#baseline-grid">基线网格</a></td>
+</tr>
+</tbody>
+</table>
+<p>输入时，字体、大小和样式应用于所选字符或接下来输入的内容。如果文本对象只是被选中（未处于编辑状态），则设置应用于整个文本。</p>
+<p>对于 <strong>美术字</strong>，对齐方式还决定了文本变长或变短时哪个点保持不动：左对齐时为左边缘，<strong>居中时为中点</strong>，<strong>右对齐时为右边缘</strong>。因此，右对齐的美术字在输入时向左增长，居中的美术字向两侧增长。更改字体或大小，或者填入模板的日期字段时，同样如此。仅更改对齐方式不会移动文本。</p>
+<p><strong>文本颜色</strong> 的选择方式与任何对象相同：左键单击调色板颜色可填充字母，右键单击可为其添加轮廓。更多信息请参见<a href="05-fuellung-kontur.html">填充和轮廓</a>。</p>
+<h3 id="_4"><a name="_4"></a>搜索字体</h3>
+<p>在 <strong>字体</strong> 字段中输入名称的一部分，例如 <code>pop</code>。列表会显示名称中任意位置包含该文本的所有字体；不区分大小写。如果有多个字体匹配，匹配列表会保持打开，您可以从中选择一个。如果您输入完整的名称并按 <code>Enter</code>，就会选中该字体。最近使用的字体显示在列表顶部。</p>
+<p>在 <strong>工具 &gt; 选项 &gt; 工作区 &gt; 文本 &gt; 字体</strong> 中设置列表显示哪些字体。</p>
+<h3 id="_5"><a name="_5"></a>制表位</h3>
+<p>编辑段落文本时，顶部标尺会突出显示文本框。</p>
+<ul>
+<li>在文本框上方的标尺中单击可设置制表位。</li>
+<li>横向拖动制表位可移动它。</li>
+<li>将其向下拖出标尺可删除它。</li>
+</ul>
+<p><code>Tab</code> 将文本移到下一个制表位。</p>
+<h3 id="_6"><a name="_6"></a>项目符号和首字下沉</h3>
+<p>在 <strong>文本</strong> 菜单中，您可以打开和关闭两种段落格式：</p>
+<ul>
+<li><strong>文本 &gt; 项目符号</strong>：在段落前面添加项目符号。</li>
+<li><strong>文本 &gt; 首字下沉</strong>：将段落的第一个字母放大，跨越三行。</li>
+</ul>
+<p>输入时，这两个命令应用于光标所在的段落或所有选中的段落；如果只是选中了文本对象，则应用于整个文本。</p>
+<h3 id="_7"><a name="_7"></a>拆分美术字并将其转换为曲线</h3>
+<ul>
+<li><strong>对象 &gt; 拆分</strong>（<code>Ctrl+K</code>）拆分美术字：多行文本拆分为行，一行拆分为单词，一个单词拆分为单个字符。各部分仍是文本，且保持在原位。</li>
+<li><strong>对象 &gt; 转换为曲线</strong>（<code>Ctrl+Q</code>）将文本变为曲线。之后，您将无法再编辑文本，但可以用形状工具重新调整每个字母的形状。</li>
+</ul>
+<h3 id="_8"><a name="_8"></a>查找和替换文本</h3>
+<ul>
+<li><strong>编辑 &gt; 全选 &gt; 文本</strong> 选择所有文本对象。</li>
+<li><strong>编辑 &gt; 查找和替换 &gt; 替换文本</strong> 在整个文档中替换文本。</li>
+</ul>
+<p><a href="https://www.youtube.com/watch?v=2BEWZDCxU9A">视频：设计一份完整的房地产传单——照片框、SuperClip 和排版</a></p>
+<h2 id="docker-text"><a name="docker-text"></a>间距、缩进和分栏</h2>
+<p><strong>文本属性</strong> 泊坞窗（<strong>窗口 &gt; 泊坞窗 &gt; 文本属性</strong>）用于设置间距和分栏。使用文本工具编辑时，它作用于所选字符或光标所在的段落；否则作用于所选的整个文本。</p>
+<table>
+<thead>
+<tr>
+<th>设置</th>
+<th>效果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>字符</strong> – <strong>字符间距：</strong></td>
+<td>字母之间的间距，以字号的千分之一（‰ em）为单位；负值使字母靠得更近</td>
+</tr>
+<tr>
+<td><strong>段落</strong> – <strong>行距：</strong></td>
+<td>行与行之间的距离，以正常行高的 % 表示</td>
+</tr>
+<tr>
+<td><strong>段前间距：</strong> / <strong>段后间距：</strong></td>
+<td>段落前后的间距，以磅为单位（文本框的第一个段落前不添加间距）</td>
+</tr>
+<tr>
+<td><strong>左缩进：</strong> / <strong>右缩进：</strong></td>
+<td>段落与文本框边缘的距离，以 mm 为单位</td>
+</tr>
+<tr>
+<td><strong>首行：</strong></td>
+<td>第一行的额外缩进；负值产生悬挂缩进</td>
+</tr>
+<tr>
+<td><strong>避免孤行与寡行</strong> / <strong>至少：</strong></td>
+<td>当段落跨入下一栏或链接的文本框时，其开头和结尾至少有这么多行保持在一起（2 到 5 行）。出现 <strong>孤行</strong>（第一行单独位于底部）时，整个段落会移过去；为避免 <strong>寡行</strong>（最后一行单独位于顶部），会有更多行一起移过去。段落最后一行上 <strong>只有一个单词</strong>（短尾行）的情况也会避免：TANGENTA 会将它前面的单词移到最后一行。新段落文本默认开启此设置，值为 2 行；它也是段落样式的一部分。</td>
+</tr>
+<tr>
+<td><strong>最后一个制表位右对齐到边缘</strong> / <strong>前导符：</strong></td>
+<td>段落中的最后一个制表位以右对齐方式跳到文本框边缘；点、线或短划线填充空隙（目录、价目表：“咖啡 ....... 4.50”）</td>
+</tr>
+<tr>
+<td><strong>文本框</strong> – <strong>栏数：</strong> / <strong>栏间距：</strong></td>
+<td>将段落文本框划分为宽度相等的栏；文本从一栏流到另一栏，然后流入链接的文本框</td>
+</tr>
+</tbody>
+</table>
+<h3 id="_9"><a name="_9"></a>文本绕排</h3>
+<p>段落文本可以绕开其他对象排列。选择该对象（图像、形状、曲线），然后设置泊坞窗的 <strong>文本绕排</strong> 区域：</p>
+<ul>
+<li><strong>绕排：</strong> <strong>无</strong>、<strong>轮廓</strong>（文本沿对象的形状排列）或 <strong>矩形</strong>（文本避开外接矩形）。</li>
+<li><strong>间距：</strong> 对象与文本之间的间距，以 mm 为单位。</li>
+</ul>
+<p>绕排会影响同一页面上的所有段落文本；主页面上的对象会影响所有页面。移动对象时，文本会立即重新排列。一行文本会占用对象旁边第一个足够宽的空位。</p>
+<h2 id="docker-styles"><a name="docker-styles"></a>样式</h2>
+<p>样式以名称保存格式设置。更改样式时，使用该样式的每个对象也会随之更改。<strong>样式</strong> 泊坞窗（<strong>窗口 &gt; 泊坞窗 &gt; 样式</strong>）管理四种样式：</p>
+<ul>
+<li><strong>段落样式</strong>：段落的字体、对齐方式、间距和缩进。</li>
+<li><strong>字符样式</strong>：单个字符的字体、大小、样式、颜色和字符间距。字符样式优先于段落样式。</li>
+<li><strong>对象样式</strong>：形状的填充和轮廓。</li>
+<li><strong>颜色样式</strong>：用于填充或轮廓的命名颜色。</li>
+</ul>
+<p>如何使用样式：</p>
+<p><strong>段落样式和字符样式</strong> 使用 <strong>新建</strong> 创建，使用 <strong>编辑</strong> 更改。对话框会显示所有属性：</p>
+<ul>
+<li><strong>名称</strong>、<strong>基于</strong>（以现有样式的数值为起点）和 <strong>后续段落样式</strong>（在此类段落末尾按 Enter 后，接下来以该样式继续输入，例如“标题 1”之后为“正文”）。</li>
+<li><strong>字体</strong>：字体、大小、粗体、斜体、下划线、字体颜色（或 <strong>对象颜色</strong>）、字距。</li>
+<li><strong>段落</strong>（仅限段落样式）：对齐方式、行距、段前和段后间距、缩进、项目符号、首字下沉、<strong>避免孤行与寡行</strong> 以及带前导符的 <strong>最后一个制表位右对齐到边缘</strong>。</li>
+<li><strong>预览</strong> 和一行列出所有数值的文字。</li>
+</ul>
+<p>如果创建样式时有文本被选中或正在编辑，对话框会采用其格式并立即为其指定新样式。使用 <strong>编辑</strong> 更改样式后，所有使用该样式的文本都会随之更改。</p>
+<p>对于对象样式和颜色样式：</p>
+<ol>
+<li>按样式应有的外观设置对象或文本的格式，然后选中它。</li>
+<li>在顶部选择样式种类，然后单击 <strong>新建</strong>。输入名称。样式随即创建，并立即应用于所选对象。</li>
+<li>在列表中双击样式或使用 <strong>应用</strong>，可将样式应用于其他对象。在文本工具中，这只影响所选字符或段落。</li>
+<li>要更改样式，请重新设置使用该样式的某个对象的格式，选中它并单击 <strong>重新定义</strong>。所有使用此样式的对象都会随之更改。</li>
+</ol>
+<p>对于颜色样式，<strong>新建</strong> 会在颜色对话框中设置颜色；<strong>作为填充</strong> 和 <strong>作为轮廓</strong> 用于应用颜色，<strong>更改颜色</strong> 会为所有对象更改该颜色。所有种类都有 <strong>重命名</strong> 和 <strong>删除</strong>；删除后，对象保持其外观，但不再与该样式关联。样式保存在文档中，每次更改都可以撤销。</p>
+<h2 id="_10"><a name="_10"></a>链接段落文本框</h2>
+<p>如果文本无法放入其文本框，可以让它流入更多文本框。链接的文本框构成一条链；文本从一个文本框流入下一个文本框。</p>
+<p><strong>使用文本框上的标签：</strong></p>
+<ol>
+<li>用文本工具编辑段落文本。</li>
+<li>单击文本框底部边缘的标签。</li>
+<li>拖出一个新文本框——或单击现有的段落文本框。单击空白区域会创建一个与当前文本框大小相同的新文本框。</li>
+</ol>
+<p><strong>使用菜单：</strong></p>
+<ol>
+<li>按所需顺序选择文本框（先选第一个，用 <code>Shift</code>+单击选择更多）。</li>
+<li>选择 <strong>文本 &gt; 段落文本框 &gt; 链接</strong>。</li>
+</ol>
+<p><strong>文本 &gt; 段落文本框 &gt; 取消链接</strong> 会断开链；每个文本框保留其当前包含的文本。</p>
+<p>在 <strong>工具 &gt; 选项 &gt; 工作区 &gt; 文本 &gt; 段落文本框</strong> 中，可以打开或关闭 <strong>显示文本框链接</strong> 和 <strong>显示文本框</strong>。</p>
+<h2 id="_11"><a name="_11"></a>路径文本</h2>
+<p>文本可以沿着线条或对象（例如圆形）的轮廓排列。</p>
+<ol>
+<li>选择文本和路径（<code>Shift</code>+单击），然后选择 <strong>文本 &gt; 使文本适合路径</strong>。</li>
+<li>或者：只选择文本，选择 <strong>文本 &gt; 使文本适合路径</strong>，然后单击文本应沿其轮廓排列的对象。</li>
+</ol>
+<p>选中路径文本时，属性栏显示：</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>效果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>与路径的距离</strong></td>
+<td>使文本离开路径（以 mm 为单位）</td>
+</tr>
+<tr>
+<td><strong>沿路径偏移</strong></td>
+<td>沿路径移动文本的起点</td>
+</tr>
+<tr>
+<td><strong>镜像边（文本移到另一侧）</strong></td>
+<td>将文本放到路径的另一侧</td>
+</tr>
+<tr>
+<td><strong>矫正文本</strong></td>
+<td>使文本再次脱离路径</td>
+</tr>
+<tr>
+<td><strong>转换为曲线 (Ctrl+Q)</strong></td>
+<td>将文本变为曲线</td>
+</tr>
+</tbody>
+</table>
+<p><strong>文本 &gt; 矫正文本</strong> 同样会使文本脱离路径。</p>
+<h2 id="dlg-spell"><a name="dlg-spell"></a>检查拼写</h2>
+<h3 id="_12"><a name="_12"></a>输入时</h3>
+<p>如果自动检查已开启，TANGENTA 会用红色下划线标出未知单词。光标正前方的单词只有在您继续输入后才会被检查。</p>
+<p>右键单击带红色下划线的单词：</p>
+<ul>
+<li>建议（粗体）会替换该单词。</li>
+<li><strong>全部忽略</strong> 在整个文档中跳过该单词。</li>
+<li><strong>添加到词典</strong> 将该单词添加到您自己的词典中。</li>
+</ul>
+<h3 id="_13"><a name="_13"></a>检查整个文档</h3>
+<p><strong>文本 &gt; 拼写检查</strong>（<code>Ctrl+F12</code>）依次检查所有文本。如果选中了某个文本，检查会从该处开始。</p>
+<table>
+<thead>
+<tr>
+<th>字段 / 按钮</th>
+<th>效果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>不在词典中：</strong></td>
+<td>找到的单词及其上下文</td>
+</tr>
+<tr>
+<td><strong>替换为：</strong></td>
+<td>替换内容；单击列表中的建议会将其放到这里，双击会立即替换</td>
+</tr>
+<tr>
+<td><strong>替换</strong></td>
+<td>替换该单词并继续搜索</td>
+</tr>
+<tr>
+<td><strong>忽略</strong></td>
+<td>跳过这一处</td>
+</tr>
+<tr>
+<td><strong>全部忽略</strong></td>
+<td>在所有位置跳过该单词</td>
+</tr>
+<tr>
+<td><strong>添加</strong></td>
+<td>将该单词添加到您自己的词典中</td>
+</tr>
+</tbody>
+</table>
+<p>当检查找不到更多内容时，会报告“拼写检查完成。”。</p>
+<h3 id="_14"><a name="_14"></a>设置</h3>
+<p>在 <strong>工具 &gt; 选项 &gt; 工作区 &gt; 文本 &gt; 拼写检查</strong> 中：</p>
+<ul>
+<li><strong>执行自动拼写检查</strong></li>
+<li><strong>错误可见性：</strong> 在所有文本框中或仅在所选文本框中</li>
+<li><strong>显示（拼写建议）：</strong> 上下文菜单中的建议数量</li>
+<li><strong>将更正添加到快速更正</strong>：在上下文菜单中选择建议时，该更正会作为替换文本添加到快速更正中，此后在输入时自动应用。</li>
+<li><strong>显示已忽略的错误</strong></li>
+</ul>
+<p>词典跟随您在 <strong>快速更正</strong> 中设置的语言。</p>
+<h2 id="_15"><a name="_15"></a>快速更正</h2>
+<p>快速更正会在您输入时改进文本。在 <strong>工具 &gt; 选项 &gt; 工作区 &gt; 文本 &gt; 快速更正</strong> 中进行设置：</p>
+<table>
+<thead>
+<tr>
+<th>设置</th>
+<th>效果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>句首字母大写</strong></td>
+<td>将句子结束后的第一个字母大写</td>
+</tr>
+<tr>
+<td><strong>更正前两个字母连续大写</strong></td>
+<td>“TAngenta”变为“Tangenta”</td>
+</tr>
+<tr>
+<td><strong>星期名称首字母大写</strong></td>
+<td>星期名称以大写字母开头</td>
+</tr>
+<tr>
+<td><strong>语言：</strong></td>
+<td>德语（瑞士）、德语（德国）、英语或法语；同时决定拼写检查所用的词典</td>
+</tr>
+<tr>
+<td><strong>将直引号改为印刷引号</strong></td>
+<td>输入时将 <code>"</code> 和 <code>'</code> 替换为 <strong>单引号：左</strong> / <strong>右</strong> 和 <strong>双引号：左</strong> / <strong>右</strong> 中设置的字符</td>
+</tr>
+<tr>
+<td><strong>数字后使用直引号</strong></td>
+<td>在数字后保留直的英寸和分钟符号</td>
+</tr>
+<tr>
+<td><strong>键入时替换文本</strong></td>
+<td>将缩写替换为替换文本</td>
+</tr>
+<tr>
+<td><strong>替换文本：</strong></td>
+<td><code>old=new</code> 形式的条目，以分号或换行分隔，例如 <code>eg=e.g.;br=Best regards</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="dlg-fonts"><a name="dlg-fonts"></a>安装附带的字体</h2>
+<p>在 Windows 上，TANGENTA 附带 226 个免费字体系列（许可证为 OFL、Apache 等）。安装程序会将它们放入程序文件夹，并在结束时打开此对话框；之后可通过 <strong>工具 &gt; 安装字体</strong> 打开它。已安装的字体可在所有程序中使用，例如也可在 Word 中使用。</p>
+<table>
+<thead>
+<tr>
+<th>部分</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>左侧列表</td>
+<td>按分组列出字体（无衬线、衬线、标题、手写、技术、装饰、历史）；每个字体系列显示样式数量、许可证和状态</td>
+</tr>
+<tr>
+<td><strong>搜索</strong></td>
+<td>只显示名称、分组或许可证中包含搜索文本的字体系列</td>
+</tr>
+<tr>
+<td>右侧预览</td>
+<td>以自定义的示例文本和可选的大小显示所选字体系列的所有样式；预览直接读取字体文件，无需为此安装任何内容</td>
+</tr>
+<tr>
+<td><strong>全部</strong>、<strong>无</strong>、<strong>恢复当前状态</strong></td>
+<td>勾选全部复选框、全部取消勾选或恢复当前状态</td>
+</tr>
+<tr>
+<td><strong>此计算机的所有用户</strong></td>
+<td>安装到 <code>C:\Windows\Fonts</code>；Windows 会要求管理员权限</td>
+</tr>
+<tr>
+<td><strong>仅限我自己</strong></td>
+<td>仅为当前登录的用户安装，无需管理员权限</td>
+</tr>
+</tbody>
+</table>
+<p>勾选表示：安装或保持已安装。如果取消勾选某个已安装的字体系列，<strong>应用</strong> 会将其移除。<strong>状态</strong> 列会事先显示将要发生的操作（“将安装”“将移除”），底部一行显示合计。已通过其他方式存在于计算机上的字体系列在列表中显示为“系统中已有”；TANGENTA 不会对其做任何更改。</p>
+<p>即使不安装，使用附带字体的模板和文档在 TANGENTA 中也能正确显示：打开时，TANGENTA 会为自身加载缺少的字体。只有当您也需要在其他程序中使用这些字体，或希望它们始终出现在字体列表中时，才需要安装。</p>
+<p>在 macOS 上，您可以在安装程序中（<strong>自定</strong>）选择字体；在 Linux 上，则通过 <code>tangenta-fonts</code> 软件包选择。</p>
+<h2 id="dlg-font-match"><a name="dlg-font-match"></a>打开时的字体替换</h2>
+<p>当您打开或导入来自其他程序的文件（例如 CDR 或 PDF），而其字体未安装在您的计算机上时，会出现 <strong>字体替换</strong> 对话框。对于每种缺少的字体，它会列出：</p>
+<table>
+<thead>
+<tr>
+<th>列</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>文件中的字体</strong></td>
+<td>名称和样式（粗体、斜体），以及轮廓是否嵌入在文件中</td>
+</tr>
+<tr>
+<td><strong>文件中的样子</strong></td>
+<td>文本在文件中的样子示例（如果已嵌入）</td>
+</tr>
+<tr>
+<td><strong>替换为</strong></td>
+<td>替代字体</td>
+</tr>
+<tr>
+<td><strong>导入后的样式</strong></td>
+<td>使用所选替代字体的文本示例</td>
+</tr>
+</tbody>
+</table>
+<p>在 <strong>替换为</strong> 下，您可以选择：</p>
+<ul>
+<li>已安装的相似字体，并以百分比显示匹配程度。文本仍可编辑。</li>
+<li><strong>转为曲线——与文件中完全相同</strong>：仅适用于嵌入了轮廓的情况。文本看起来与原件完全相同，但无法再作为文本编辑。</li>
+<li><strong>其他字体</strong>：任何已安装的字体。</li>
+</ul>
+<p><strong>获取字体</strong> 会在 Google Fonts 上打开该字体（如果那里提供）、免费替代字体，或者以该名称进行网络搜索。如果您在此期间安装了字体，请单击 <strong>重新加载字体</strong>：TANGENTA 会加载新字体并重新比较。</p>
+<p>单击 <strong>导入</strong> 以使用这些替换打开文件，或单击 <strong>取消</strong>。</p>
+<h2 id="baseline-grid"><a name="baseline-grid"></a>基线网格</h2>
+<p>基线网格是一组横贯页面、间距均匀的水平线。段落文本可以将其各行放在这些线上，使相邻栏和文本框中的行处于完全相同的高度。</p>
+<h3 id="_16"><a name="_16"></a>显示和设置</h3>
+<ul>
+<li><strong>视图 &gt; 基线网格</strong> 显示和隐藏网格。</li>
+<li><strong>视图 &gt; 贴齐 &gt; 基线网格</strong> 使对象在移动时贴齐到这些线。</li>
+<li>在 <strong>工具 &gt; 选项 &gt; 文档 &gt; 网格</strong> 的 <strong>基线网格</strong> 部分中设置数值：</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>设置</th>
+<th>效果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>最上方线（距顶部）：</strong></td>
+<td>第一条线与页面上边缘的距离</td>
+</tr>
+<tr>
+<td><strong>线间距：</strong></td>
+<td>线与线之间的距离（以 mm 为单位）</td>
+</tr>
+<tr>
+<td><strong>最下方线（距底部）：</strong></td>
+<td>最后一条线与页面下边缘的最小距离</td>
+</tr>
+<tr>
+<td><strong>颜色：</strong></td>
+<td>线条的颜色</td>
+</tr>
+<tr>
+<td><strong>贴齐网格</strong></td>
+<td>贴齐到这些线（与 <strong>视图 &gt; 贴齐</strong> 菜单中相同）</td>
+</tr>
+<tr>
+<td><strong>显示网格</strong></td>
+<td>网格可见（与 <strong>视图 &gt; 基线网格</strong> 相同）</td>
+</tr>
+<tr>
+<td><strong>段落文本贴齐网格</strong></td>
+<td>允许段落文本将其各行放在网格上</td>
+</tr>
+<tr>
+<td><strong>重置已移动的线（n）</strong></td>
+<td>将所有单独移动过的线恢复到原位</td>
+</tr>
+</tbody>
+</table>
+<h3 id="_17"><a name="_17"></a>将段落文本对齐到网格</h3>
+<ol>
+<li>在 <strong>工具 &gt; 选项 &gt; 文档 &gt; 网格</strong> 中，打开 <strong>段落文本贴齐网格</strong>。</li>
+<li>选择一个段落文本框，或用文本工具编辑它。</li>
+<li>在属性栏中，单击 <strong>贴齐基线网格</strong>。</li>
+</ol>
+<p>现在，文本框中的行位于网格线上。对于链接的文本框，该设置适用于整条链。只有对于段落文本，并且只有在文档允许贴齐网格时，该按钮才处于活动状态。</p>
+<p>网格属于 <strong>文档</strong>：所有页面上的所有文本框都对齐到相同的线，因此相邻栏和文本框中的行处于相同的高度。文本框上的按钮只能让整个文本框不受网格约束。</p>
+<h3 id="grid-per-paragraph"><a name="grid-per-paragraph"></a>段落样式和基线网格</h3>
+<p>段落遵循网格的紧密程度在 <strong>段落样式</strong>（样式对话框的 <strong>间距与缩进</strong> 选项卡，或 <strong>文本属性</strong> 泊坞窗）的 <strong>基线网格：</strong> 字段中设置：</p>
+<table>
+<thead>
+<tr>
+<th>设置</th>
+<th>典型用途</th>
+<th>效果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>所有行</strong></td>
+<td>正文（默认）</td>
+<td>每一行都位于网格线上</td>
+</tr>
+<tr>
+<td><strong>仅第一行</strong></td>
+<td>标题</td>
+<td>第一行位于网格上，其余行使用自身更紧凑的行距</td>
+</tr>
+<tr>
+<td><strong>不对齐</strong></td>
+<td>图注、脚注、小字号引文</td>
+<td>使用自身行距，与网格无关</td>
+</tr>
+</tbody>
+</table>
+<p>下一个设置为 <strong>所有行</strong> 的段落总会重新对齐网格，因此在标题或图注之后，正文会继续位于网格上。</p>
+<ul>
+<li><strong>上方/下方间距</strong> 会向上取整为整数个网格行。样式对话框会在下方显示间距相当于多少个网格行。</li>
+<li><strong>行距 = 网格</strong> 会选择合适的行距，使每一行正好占一个网格步长（大字号占两个或更多步长）。推荐用于正文：这样就不会出现空隙。</li>
+</ul>
+<h3 id="_18"><a name="_18"></a>用鼠标编辑线条</h3>
+<p>显示网格时，页面旁边的线条上会出现控制手柄。用选择工具拖动它们：</p>
+<table>
+<thead>
+<tr>
+<th>控制手柄</th>
+<th>效果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>拖动第一条或最后一条线</td>
+<td>拉伸或压缩网格；另一端的线保持不动</td>
+</tr>
+<tr>
+<td>拖动其他任意线</td>
+<td>只移动这条线，例如用于标题和副标题</td>
+</tr>
+<tr>
+<td><code>Ctrl</code>+拖动</td>
+<td>只移动所拖动的线（包括第一条或最后一条）</td>
+</tr>
+<tr>
+<td><code>Shift</code>+拖动</td>
+<td>移动整个网格</td>
+</tr>
+<tr>
+<td>双击控制手柄</td>
+<td>重置已移动的线</td>
+</tr>
+<tr>
+<td>右键单击控制手柄</td>
+<td>包含 <strong>重置基线</strong>、<strong>重置所有基线</strong> 和 <strong>设置基线网格</strong> 的菜单</td>
+</tr>
+</tbody>
+</table>
+<p>即使之后更改网格的间距或最上方线，已移动的线也会保持其偏移量。</p>
+</body></html>

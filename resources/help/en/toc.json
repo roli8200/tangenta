@@ -27,7 +27,7 @@
      "title": "Installation"
     },
     {
-     "id": "the-first-start",
+     "id": "first-start",
      "title": "The first start"
     },
     {
@@ -275,6 +275,10 @@
      "title": "Color palette"
     },
     {
+     "id": "document-palette",
+     "title": "Document palette"
+    },
+    {
      "id": "dlg-color",
      "title": "Choosing a color"
     },
@@ -343,6 +347,10 @@
     {
      "id": "quickcorrect",
      "title": "QuickCorrect"
+    },
+    {
+     "id": "dlg-fonts",
+     "title": "Installing bundled fonts"
     },
     {
      "id": "dlg-font-match",
@@ -419,6 +427,10 @@
      "title": "SuperClip"
     },
     {
+     "id": "docker-adjustments",
+     "title": "Adjustments"
+    },
+    {
      "id": "docker-effects",
      "title": "Bitmap effects on vector objects"
     },
@@ -489,6 +501,10 @@
      "title": "Optimize Image with AI"
     },
     {
+     "id": "dlg-ai-expand",
+     "title": "Expand Image with AI"
+    },
+    {
      "id": "dlg-cutout-assistant",
      "title": "Cutout Assistant"
     }
@@ -547,8 +563,16 @@
      "title": "Multi-page view"
     },
     {
+     "id": "book-view",
+     "title": "Book view"
+    },
+    {
      "id": "master-page",
      "title": "Master page"
+    },
+    {
+     "id": "languages",
+     "title": "Multilingual documents"
     },
     {
      "id": "layers",
@@ -561,6 +585,14 @@
     {
      "id": "page-numbers",
      "title": "Page numbers"
+    },
+    {
+     "id": "text-variables",
+     "title": "Text variables"
+    },
+    {
+     "id": "toc",
+     "title": "Table of contents"
     },
     {
      "id": "guides",
@@ -587,6 +619,10 @@
     {
      "id": "saving",
      "title": "Saving"
+    },
+    {
+     "id": "templates",
+     "title": "Templates"
     },
     {
      "id": "dlg-export",
@@ -775,14 +811,16 @@
   "windows-10-and-11": "01-erste-schritte",
   "macos-13-or-later": "01-erste-schritte",
   "debian-and-ubuntu": "01-erste-schritte",
+  "fedora-almalinux-rocky-linux-rhel-and-opensuse": "01-erste-schritte",
   "other-linux-systems-flatpak": "01-erste-schritte",
-  "the-first-start": "01-erste-schritte",
+  "first-start": "01-erste-schritte",
   "creating-a-new-document": "01-erste-schritte",
   "changing-the-page-size": "01-erste-schritte",
   "drawing-your-first-shape": "01-erste-schritte",
   "saving": "01-erste-schritte",
   "backup-copies": "01-erste-schritte",
   "opening": "01-erste-schritte",
+  "remote": "01-erste-schritte",
   "undo": "01-erste-schritte",
   "closing-a-document-and-exiting": "01-erste-schritte",
   "the-user-interface": "02-oberflaeche",
@@ -832,6 +870,7 @@
   "tool-shapes": "03-werkzeuge",
   "tool-text": "03-werkzeuge",
   "tool-table": "03-werkzeuge",
+  "table-paste": "03-werkzeuge",
   "tool-dimension": "03-werkzeuge",
   "tool-connector": "03-werkzeuge",
   "tool-eyedropper": "03-werkzeuge",
@@ -880,6 +919,7 @@
   "snapping": "04-objekte",
   "fill-and-outline": "05-fuellung-kontur",
   "overview": "05-fuellung-kontur",
+  "document-palette": "05-fuellung-kontur",
   "dlg-color": "05-fuellung-kontur",
   "uniform-fill": "05-fuellung-kontur",
   "dlg-gradient": "05-fuellung-kontur",
@@ -909,10 +949,12 @@
   "checking-the-entire-document": "06-text",
   "settings": "06-text",
   "quickcorrect": "06-text",
+  "dlg-fonts": "06-text",
   "dlg-font-match": "06-text",
   "baseline-grid": "06-text",
   "showing-and-setting-up": "06-text",
   "aligning-paragraph-text-to-the-grid": "06-text",
+  "grid-per-paragraph": "06-text",
   "editing-lines-with-the-mouse": "06-text",
   "effects": "07-effekte",
   "blend-along-a-path": "07-effekte",
@@ -926,6 +968,8 @@
   "docker-lens": "07-effekte",
   "bevel": "07-effekte",
   "superclip": "07-effekte",
+  "images-as-masks": "07-effekte",
+  "docker-adjustments": "07-effekte",
   "docker-effects": "07-effekte",
   "docker-path-effects": "07-effekte",
   "symmetry-drawing": "07-effekte",
@@ -949,6 +993,8 @@
   "dlg-tone-curve": "08-bitmaps",
   "dlg-bitmap-effects": "08-bitmaps",
   "special-dialogs": "08-bitmaps",
+  "drawing-and-painting-as-if-by-hand": "08-bitmaps",
+  "dlg-ai-art": "08-bitmaps",
   "dlg-trace": "08-bitmaps",
   "preview": "08-bitmaps",
   "settings-tab": "08-bitmaps",
@@ -962,6 +1008,7 @@
   "variants-amount-and-fine-tuning": "08-bitmaps",
   "ai-suggests-slider-values": "08-bitmaps",
   "costs": "08-bitmaps",
+  "dlg-ai-expand": "08-bitmaps",
   "dlg-cutout-assistant": "08-bitmaps",
   "dlg-cutout": "08-bitmaps",
   "procedure-by-hand": "08-bitmaps",
@@ -996,10 +1043,19 @@
   "page-size": "11-seiten-ebenen",
   "docker-pages": "11-seiten-ebenen",
   "multi-page-view": "11-seiten-ebenen",
+  "book-view": "11-seiten-ebenen",
   "master-page": "11-seiten-ebenen",
+  "languages": "11-seiten-ebenen",
+  "adding-a-language": "11-seiten-ebenen",
+  "switching-languages": "11-seiten-ebenen",
+  "translating": "11-seiten-ebenen",
+  "languages-compare": "11-seiten-ebenen",
+  "what-applies-per-language": "11-seiten-ebenen",
   "layers": "11-seiten-ebenen",
   "docker-objects": "11-seiten-ebenen",
   "page-numbers": "11-seiten-ebenen",
+  "text-variables": "11-seiten-ebenen",
+  "toc": "11-seiten-ebenen",
   "guides": "11-seiten-ebenen",
   "creating-and-changing-guidelines": "11-seiten-ebenen",
   "showing-and-snapping": "11-seiten-ebenen",
@@ -1010,6 +1066,10 @@
   "formats": "12-dateien",
   "opening-and-importing": "12-dateien",
   "cdr": "12-dateien",
+  "templates": "12-dateien",
+  "template-folders": "12-dateien",
+  "template-folders-linux-mac": "12-dateien",
+  "working-with-templates": "12-dateien",
   "dlg-export": "12-dateien",
   "vector-formats": "12-dateien",
   "image-formats": "12-dateien",
@@ -1019,6 +1079,7 @@
   "dlg-print-merge": "12-dateien",
   "collect-output": "12-dateien",
   "dlg-imposition": "12-dateien",
+  "print-ready": "12-dateien",
   "customizing": "13-anpassen",
   "dlg-options": "13-anpassen",
   "workspace": "13-anpassen",

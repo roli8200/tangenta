@@ -34,7 +34,9 @@
 #include <QScrollBar>
 #include <QWheelEvent>
 #include <QComboBox>
+#include <QCheckBox>
 #include <QDoubleSpinBox>
+#include <QSignalBlocker>
 #include <QHash>
 #include <QHBoxLayout>
 #include <QLabel>
@@ -1896,7 +1898,7 @@ void PropertyBar::buildTypeSection(const QList<PropertyDescriptor>& descriptors)
                                                         : QString();
             auto field = [&](QBoxLayout* into, const PropertyDescriptor& p) {
                 QDoubleSpinBox* spin = addField(
-                    into, p.icon, p.label, suffix, d.kind == K::Number ? 0 : 3,
+                    into, p.icon, p.label, suffix, p.decimals >= 0 ? p.decimals : d.kind == K::Number ? 0 : 3,
                     [=, this] { return value(p.id).toDouble(); },
                     [this, p](double v) { m_editor.setObjectProperty(p.id, v, p.label); });
                 spin->setRange(p.minimum, p.maximum);
@@ -1965,6 +1967,34 @@ void PropertyBar::buildTypeSection(const QList<PropertyDescriptor>& descriptors)
             m_refreshers.append([=, this] {
                 const QSignalBlocker block(edit);
                 edit->setText(value(d.id).toString());
+                // Ungültiger Inhalt (Objekt liefert "<id>:problem"): rot umrandet, Grund im Tooltip und in der
+                // Statusleiste (Video 67: die falsche Prüfziffer wurde nirgends gemeldet)
+                const QString problem = value(d.id + QStringLiteral(":problem")).toString();
+                edit->setStyleSheet(problem.isEmpty() ? QString() : QStringLiteral("QLineEdit { border: 2px solid #d03030; }"));
+                edit->setToolTip(problem.isEmpty() ? d.label : d.label + QLatin1Char('\n') + problem);
+                edit->setProperty("problem", problem);
+                if (!problem.isEmpty())
+                    emit problemReported(problem);
+            });
+            break;
+        }
+        case K::Font: {
+            if (!d.icon.isEmpty()) {
+                auto* fontIcon = new QLabel(m_host);
+                fontIcon->setPixmap(icon(d.icon).pixmap(18));
+                m_row->addWidget(fontIcon);
+            }
+            auto* font = new FontBox(m_editor, m_host);
+            font->setToolTip(d.label);
+            font->setFixedWidth(170);
+            m_row->addWidget(font);
+            connect(font, &FontBox::familyActivated, this, [this, d](const QString& family) {
+                FontBox::noteUsed(family);
+                m_editor.setObjectProperty(d.id, family, d.label);
+            });
+            m_refreshers.append([=, this] {
+                const QSignalBlocker block(font);
+                font->setCurrentFamily(value(d.id).toString());
             });
             break;
         }
@@ -2106,7 +2136,57 @@ void PropertyBar::buildShapingSection()
                                 std::pair{Op::Boundary, QStringLiteral("shape-boundary")}}) {
         QToolButton* b = addButton(iconName, Editor::shapeOpName(op), [this, op] { m_editor.shapeSelection(op); });
         m_refreshers.append([this, b, op] { b->setEnabled(m_editor.canShapeSelection(op)); });
+        if (op == Op::Intersect)
+            buildShapingMargin();
     }
+}
+
+void PropertyBar::buildShapingMargin()
+{
+    // Abstand für Zuschneiden und Schnittmenge (ROKA 02.12.): Haken schaltet ein, Regler und Feld stellen ihn ein (mm)
+    Options& o = Options::instance();
+    auto* on = new QCheckBox(tr("Abstand"), m_host);
+    on->setObjectName(QStringLiteral("shapingMarginOn"));
+    on->setToolTip(tr("Zuschneiden und Schnittmenge mit Abstand: Zuschneiden lässt rings um das schneidende Objekt Luft, "
+                      "die Schnittmenge hält Abstand zu beiden Originalen"));
+    on->setChecked(o.integer(QStringLiteral("ws/tools/shaping/marginOn")) != 0);
+    m_row->addWidget(on);
+    auto* slider = new QSlider(Qt::Horizontal, m_host);
+    slider->setObjectName(QStringLiteral("shapingMarginSlider"));
+    slider->setRange(0, 200); // 0 … 20 mm in Zehnteln
+    slider->setFixedWidth(90);
+    slider->setToolTip(tr("Abstand in mm"));
+    m_row->addWidget(slider);
+    auto* spin = new QDoubleSpinBox(m_host);
+    spin->setObjectName(QStringLiteral("shapingMargin"));
+    spin->setRange(0.0, 1000.0);
+    spin->setDecimals(2);
+    spin->setSingleStep(0.5);
+    spin->setSuffix(QStringLiteral(" mm"));
+    spin->setToolTip(tr("Abstand in mm"));
+    spin->setAccessibleName(tr("Abstand in mm"));
+    m_row->addWidget(spin);
+    const double stored = o.number(QStringLiteral("ws/tools/shaping/margin"));
+    spin->setValue(stored);
+    slider->setValue(int(std::lround(std::min(stored, 20.0) * 10)));
+    auto enable = [slider, spin](bool b) {
+        slider->setEnabled(b);
+        spin->setEnabled(b);
+    };
+    enable(on->isChecked());
+    connect(on, &QCheckBox::toggled, this, [enable](bool b) {
+        Options::instance().set(QStringLiteral("ws/tools/shaping/marginOn"), b ? 1 : 0);
+        enable(b);
+    });
+    connect(slider, &QSlider::valueChanged, this, [spin](int v) {
+        if (std::abs(spin->value() - v / 10.0) > 0.049 && (spin->value() <= 20.0 || v < 200))
+            spin->setValue(v / 10.0);
+    });
+    connect(spin, &QDoubleSpinBox::valueChanged, this, [slider](double v) {
+        Options::instance().set(QStringLiteral("ws/tools/shaping/margin"), v);
+        const QSignalBlocker block(slider);
+        slider->setValue(int(std::lround(std::min(v, 20.0) * 10)));
+    });
 }
 
 void PropertyBar::buildBlurSlider()

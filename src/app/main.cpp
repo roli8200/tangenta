@@ -1,4 +1,6 @@
+#include "BundledFonts.h"
 #include "FontBox.h"
+#include "FontInstallDialog.h"
 #include "Language.h"
 #include "MainWindow.h"
 #include "Options.h"
@@ -6,7 +8,9 @@
 #include "TangentaStyle.h"
 #include "UiScale.h"
 
+#include <QUrl>
 #include <QApplication>
+#include <QCoreApplication>
 #include <QElapsedTimer>
 
 #include <algorithm>
@@ -17,6 +21,14 @@
 
 int main(int argc, char* argv[])
 {
+    // Schriften still installieren/entfernen (Setup, Deinstallation, erhöhter Hilfsprozess des Dialogs): ohne Oberfläche
+    for (int i = 1; i < argc; ++i) {
+        const QByteArray a(argv[i]);
+        if (a == "--install-fonts" || a == "--remove-fonts" || a == "--apply-fonts") {
+            QCoreApplication core(argc, argv);
+            return vek::bundledfonts::runCommandLine(QCoreApplication::arguments());
+        }
+    }
     QApplication::setOrganizationName(QStringLiteral("Tangenta"));
     QApplication::setApplicationName(QStringLiteral("Tangenta"));
     vek::applyInterfaceScale();
@@ -35,6 +47,17 @@ int main(int argc, char* argv[])
         icon.addFile(QStringLiteral(":/brand/tangenta-%1.png").arg(size), QSize(size, size));
     QApplication::setWindowIcon(icon);
 
+    // Vom Setup am Ende geöffnet: nur die Auswahl der mitgelieferten Schriften
+    if (QApplication::arguments().contains(QLatin1String("--fonts-dialog"))) {
+        if (!vek::FontInstallDialog::available())
+            return 0;
+        vek::FontInstallDialog dialog;
+        dialog.show();
+        dialog.raise();
+        dialog.activateWindow();
+        return dialog.exec() == QDialog::Accepted ? 0 : 1;
+    }
+
     // Startbild, solange das Hauptfenster aufgebaut wird (mindestens kurz, damit es nicht nur aufblitzt)
     QElapsedTimer started;
     started.start();
@@ -50,13 +73,18 @@ int main(int argc, char* argv[])
             mcpPort = 0;
         else if (a.startsWith(QLatin1String("--mcp=")))
             mcpPort = a.mid(6).toInt();
+        else if (a.startsWith(QLatin1String("file://")))
+            args << QUrl(a).toLocalFile(); // Linux: Exec=tangenta %u (Dateien und tangenta:-Links)
         else
             args << a;
     }
     if (mcpPort >= 0)
         window.enableMcp(mcpPort);
-    if (args.size() > 1)
-        splash.setStatus(QObject::tr("Öffne %1 …").arg(QFileInfo(args.at(1)).fileName()));
+    // Datei per Doppelklick im Explorer (oder «Letztes Dokument öffnen»): das Fenster zeigt von Anfang an die
+    // Ladeanzeige, nie eine leere Seite (ROKA 30.11.)
+    const QString initialFile = window.prepareStartup(args.size() > 1 ? args.at(1) : QString());
+    if (!initialFile.isEmpty())
+        splash.setStatus(QObject::tr("Öffne %1 …").arg(QFileInfo(initialFile).fileName()));
     window.show();
     QTimer::singleShot(std::max<qint64>(0, 1200 - started.elapsed()), &splash, [&splash, &window] { splash.finish(&window); });
     // Neue Version? Erst nach dem Start nachfragen, still und nur wenn eingeschaltet
@@ -74,7 +102,9 @@ int main(int argc, char* argv[])
             if (event->type() != QEvent::FileOpen)
                 return QObject::eventFilter(watched, event);
             opened = true;
-            window->openFile(static_cast<QFileOpenEvent*>(event)->file());
+            // Dateien als Pfad, Links (tangenta:ofe|u|…) als Adresse
+            const auto* open = static_cast<QFileOpenEvent*>(event);
+            window->openFile(open->file().isEmpty() ? open->url().toString() : open->file());
             return true;
         }
     } fileOpen;
@@ -83,8 +113,8 @@ int main(int argc, char* argv[])
 #endif
     // Schriftliste im Hintergrund vorbereiten: das erste Umschalten aufs Textwerkzeug ist dann sofort bereit
     vek::FontBox::prepareFamilies();
-    if (args.size() > 1)
-        window.openFile(args.at(1));
+    if (!initialFile.isEmpty())
+        window.openFile(initialFile);
     else
         QTimer::singleShot(0, &window, [&] {
 #ifdef Q_OS_MACOS

@@ -42,9 +42,30 @@ Your files stay with you.
   and the page, dynamic guides.
 - **Fast and lean**: a native program in C++ and Qt 6. It starts in seconds and installs with one
   click or silently across the network.
-- **Your language**: the interface speaks English, German, French, Italian, Spanish, Portuguese and Simplified Chinese (View > Language).
+- **Your language**: seven interface languages, chosen automatically from your system (see [Languages](#languages)).
 - **Open**: your document is a plain file. Opens CDR, CMX, PDF, AI, SVG, EPS and DXF. Exports PDF, SVG,
   EPS, DXF and all common image formats. Scripting in JavaScript.
+
+## Languages
+
+TANGENTA is available in seven languages:
+
+| Language | Interface | Built-in help |
+|---|---|---|
+| English | ✓ | ✓ |
+| German | ✓ | ✓ |
+| French | ✓ | ✓ |
+| Italian | ✓ | ✓ |
+| Spanish | ✓ | ✓ |
+| Portuguese (Brazil) | ✓ | ✓ |
+| Simplified Chinese | ✓ | ✓ |
+
+On first start TANGENTA uses the language of your operating system. On a Swiss French system that is French,
+on a German one German. If your system language is not among them, TANGENTA starts in English. You can switch
+at any time under **View > Language** or in **Options > Workspace > General**; the menu always says
+"Language" as well, so you find your way back from a language you cannot read. The change takes effect at the
+next start. The standard dialogs (open, save, print) follow the same language, and so do the instructions
+TANGENTA gives the AI.
 
 ## An AI assistant that really draws
 
@@ -118,10 +139,28 @@ rows and columns; on the page you scroll through the rest.
 
 ## Layout and typography for real documents
 
-Paragraph and character styles, columns, text wrap around objects, character and line spacing, indents, a
-baseline grid, automatic page numbers, a layer manager with master layers, **mail merge** from CSV data,
-**imposition** for booklets that scales pages (for example A4 pages as an A5 booklet), and **collect for output**
-with document, PDF, fonts and images in one folder.
+Paragraph and character styles with a style dialog modelled on Word, columns, text wrap around objects, character
+and line spacing, indents, a baseline grid per paragraph style, a layer manager with master layers, **mail merge**
+from CSV data, **imposition** for booklets that scales pages (for example A4 pages as an A5 booklet), and
+**collect for output** with document, PDF, fonts and images in one folder.
+
+For **long documents**: page numbers and "page 3 of 12", running heads, a **table of contents** with leader dots
+that stays current, **footnotes**, **cross references** ("see page 12"), and no widows or orphans.
+
+## Multilingual documents and a book view
+
+Add languages to a document: every page exists once per language and shares pictures and layout with the
+original. The **AI translates** a page or the whole document, marks what has changed in the original and
+translates only that. The **book view** shows the document like a booklet on the table – turn the pages with the
+dog-ear, see the languages side by side, keep sketches on the desk next to it – and prepares it for saddle
+stitching.
+
+## 156 templates
+
+Flyers, invitations, business cards, calendars, brochures, menus, vouchers, posters, labels and more, in 15
+categories, with 226 free font families. Templates work like Word templates (opening one gives a new
+document), date fields such as `[YYYY+1]` are filled in when you open them, and IT can set a shared template
+folder for everybody on Windows, macOS and Linux.
 
 ## Millions of free images, right inside the program
 
@@ -160,25 +199,34 @@ Help > Tutorial Videos.
 
 ### Windows 10 / 11
 
-[Download the latest version](https://github.com/roli8200/tangenta/releases/latest). There are two
+[Download the latest version](https://github.com/roli8200/tangenta/releases/latest). There are three
 packages:
-- `TANGENTA-<version>-x64-setup.exe` with a setup wizard
-- `TANGENTA-<version>-x64.msi` for network deployment
+- `TANGENTA-<version>-x64-setup.exe` with a setup wizard; downloads the AI models during installation
+- `TANGENTA-<version>-x64-setup-offline.exe` the same with the AI models built in
+- `TANGENTA-<version>-x64.msi` for network deployment, with the AI models
 
 Silent installation, e.g. via GPO, Intune or a script:
 
 ```bat
-TANGENTA-0.93-x64-setup.exe /quiet
-msiexec /i TANGENTA-0.93-x64.msi /qn INSTALLFOLDER="D:\Programs\TANGENTA" DESKTOPSHORTCUT=1
+TANGENTA-0.94-x64-setup.exe /quiet
+msiexec /i TANGENTA-0.94-x64.msi /qn INSTALLFOLDER="D:\Programs\TANGENTA" DESKTOPSHORTCUT=1
+msiexec /i TANGENTA-0.94-x64.msi /qn MODELS=None FONTS=Sans,Serif
 ```
+
+`MODELS` takes `All` (default), `None`, `Drawing`, `Matting`; `FONTS` takes `Default` (silent default: all fonts,
+unless a choice was already made on this computer), `All`, `None`, `Ask` (font picker after installing; default with
+a user interface) or groups of `Sans`, `Serif`, `Display`, `Script`, `Mono`, `Decorative`, `Historic`. The font files
+always go to the program folder (`fonts`); only the chosen ones are installed. Later: *Tools > Install fonts*.
 
 The packages are not signed yet. If Windows shows "Windows protected your PC", click *More info* →
 *Run anyway*.
 
 ### macOS 13 or newer
 
-`TANGENTA-0.93-macos.dmg` runs on Macs with Apple silicon and with Intel processors. Open the disk image
-and drag TANGENTA into *Applications*.
+`TANGENTA-0.94-macos.pkg` installs TANGENTA with templates, fonts and AI models (choose them under
+*Customize*; silent: `sudo installer -pkg TANGENTA-0.94-macos.pkg -target /`). `TANGENTA-0.94-macos.dmg`
+contains only the program: open the disk image and drag TANGENTA into *Applications*. Both run on Macs with
+Apple silicon and with Intel processors.
 
 The Mac version is not signed by Apple yet. On first start macOS refuses to open it: open
 *System Settings* → *Privacy & Security*, scroll down and click *Open Anyway* next to TANGENTA. Or in the
@@ -189,19 +237,35 @@ Windows and Linux versions. Feedback is welcome.
 
 ### Debian and Ubuntu
 
-One package each for Debian 12, Debian 13, Ubuntu 24.04 and Ubuntu 26.04. Qt 6.10 is included.
+One program package each for Debian 12, Debian 13, Ubuntu 24.04 and Ubuntu 26.04 (Qt 6.10 included), plus
+`tangenta-templates`, `tangenta-fonts` and `tangenta-models` for all of them:
 
 ```sh
-sudo apt install ./tangenta_0.93-1.debian12_amd64.deb
+sudo apt install ./tangenta_0.94-1.debian13_amd64.deb ./tangenta-templates_0.94-1_all.deb \
+     ./tangenta-fonts_0.94-1_all.deb ./tangenta-models_0.94-1_all.deb
 ```
+
+### Fedora, AlmaLinux, Rocky Linux, RHEL and openSUSE
+
+One program package each for Fedora 43, AlmaLinux/Rocky/RHEL 9 and 10, openSUSE Tumbleweed and Leap 16, plus
+the same three extra packages:
+
+```sh
+sudo dnf install ./tangenta-0.94-1.fc43.x86_64.rpm ./tangenta-templates-0.94-1.noarch.rpm \
+     ./tangenta-fonts-0.94-1.noarch.rpm ./tangenta-models-0.94-1.noarch.rpm
+```
+
+On openSUSE use `sudo zypper install` with the same files. IT can set a shared template folder in
+`/etc/tangenta/tangenta.ini` (see the built-in help, chapter Files).
 
 ### Other Linux systems (Flatpak)
 
-For Fedora, openSUSE, Arch, Mint and every other system with Flatpak. Flatpak fetches the KDE runtime
-(Qt 6.10) from Flathub during installation.
+For Arch, Mint and every other system with Flatpak. Templates, fonts and style transfer are included;
+`TANGENTA-0.94-x86_64-models.flatpak` also contains all AI models for computers without internet access.
+Flatpak fetches the KDE runtime (Qt 6.10) from Flathub during installation.
 
 ```sh
-flatpak install --user TANGENTA-0.93-x86_64.flatpak
+flatpak install --user TANGENTA-0.94-x86_64.flatpak
 flatpak run ch.tangenta.Tangenta
 ```
 
@@ -233,6 +297,10 @@ Bundled with it:
 - [Hunspell](https://hunspell.github.io/) (LGPL/MPL)
 - [libcdr](https://wiki.documentfoundation.org/DLP/Libraries/libcdr) and librevenge (MPL 2.0) for CDR and CMX files
 - [Little CMS](https://www.littlecms.com/) (MIT)
+- Hyphenation patterns from [hyph-utf8](https://github.com/hyphenation/tex-hyphen): German, English (US, GB), French,
+  Italian, Spanish (MIT), Portuguese (BSD-3); the licence text is at the top of each file in `resources/hyphenation`
+- Spelling dictionaries from [LibreOffice](https://github.com/LibreOffice/dictionaries) (German, English US/GB, French,
+  Italian, Spanish, Portuguese PT/BR; GPL, LGPL or MPL, see the README and licence files in `resources/dictionaries`)
 
 For EPS/PS import TANGENTA uses [Ghostscript](https://www.ghostscript.com/) (AGPL).
 

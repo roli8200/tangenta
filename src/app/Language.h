@@ -24,5 +24,8 @@ void installTranslations();
 // Schrift der Oberfläche für die Sprache: Chinesisch braucht chinesische Ersatzschriften, sonst
 // nimmt Qt eine japanische, der die vereinfachten Zeichen fehlen
 void applyLanguageFont(const QString& code);
+// Deutsche Quelltexte mit Anzahl («%n Effekt(e)», «%n Stelle(n)», «%n Bild(er)»): Einzahl ohne, Mehrzahl mit
+// der Endung in Klammern
+QString germanPlural(const QString& text, int n);
 
 } // namespace vek

@@ -142,7 +142,7 @@ bool load(Api& a)
         if (a.device)
             a.commitDevice(a.device);
         if (!a.device || a.getError(a.device, &msg) != kErrorNone) {
-            a.why = QStringLiteral("Open Image Denoise: %1").arg(QString::fromUtf8(msg ? msg : "kein Gerät"));
+            a.why = QStringLiteral("Open Image Denoise: %1").arg(msg ? QString::fromUtf8(msg) : QCoreApplication::translate("vek::rt", "kein Gerät"));
             return false;
         }
     }

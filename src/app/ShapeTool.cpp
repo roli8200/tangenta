@@ -306,6 +306,7 @@ void ShapeTool::mousePress(QMouseEvent* event, const QPointF& doc)
         m_control = *ctl;
         m_drag = Drag::Control;
         beginPreview();
+        m_snapEngine.emplace(m_canvas, ed.selection());
         return;
     }
     if (const auto n = nodeAt(pos)) {
@@ -321,6 +322,10 @@ void ShapeTool::mousePress(QMouseEvent* event, const QPointF& doc)
         if (m_selected.contains(*n)) {
             m_drag = Drag::Nodes;
             beginPreview();
+            // Der angefasste Knoten rastet ein; die eigene Kurve zählt nicht (sonst hielte ihn seine alte Lage fest)
+            const CurveObject* c = curve();
+            m_grabDoc = c->transform().map(c->subPaths().at(n->path).nodes.at(n->node).point);
+            m_snapEngine.emplace(m_canvas, ed.selection());
         }
         return;
     }
@@ -374,12 +379,36 @@ void ShapeTool::mouseMove(QMouseEvent* event, const QPointF& doc)
     }
     const QTransform toLocal = c->transform().inverted();
     QPointF docDelta = doc - m_pressDoc;
+    QPointF controlDoc = doc;
+    m_snap = SnapResult();
     if (m_drag == Drag::Nodes && (event->modifiers() & Qt::ControlModifier)) {
-        // Strg: nur waagrecht oder senkrecht
-        if (std::abs(docDelta.x()) > std::abs(docDelta.y()))
+        // Strg: nur waagrecht oder senkrecht; in der freien Richtung rastet der Knoten weiter ein (ROKA 06.12.:
+        // waagrecht ziehen und an einer senkrechten Hilfslinie einrasten)
+        const bool horizontal = std::abs(docDelta.x()) > std::abs(docDelta.y());
+        if (horizontal)
             docDelta.setY(0);
         else
             docDelta.setX(0);
+        if (m_snapEngine) {
+            const SnapResult r = m_snapEngine->snap(m_grabDoc + docDelta);
+            const double moved = horizontal ? r.point.x() - (m_grabDoc + docDelta).x() : r.point.y() - (m_grabDoc + docDelta).y();
+            if (r.snapped() && std::abs(moved) > 1e-9) {
+                if (horizontal)
+                    docDelta.setX(r.point.x() - m_grabDoc.x());
+                else
+                    docDelta.setY(r.point.y() - m_grabDoc.y());
+                m_snap = r;
+                m_snap.point = m_grabDoc + docDelta;
+            }
+        }
+    } else if (m_drag == Drag::Nodes && m_snapEngine) {
+        m_snap = m_snapEngine->snap(m_grabDoc + docDelta);
+        if (m_snap.snapped())
+            docDelta = m_snap.point - m_grabDoc;
+    } else if (m_drag == Drag::Control && m_snapEngine) {
+        m_snap = m_snapEngine->snap(doc);
+        if (m_snap.snapped())
+            controlDoc = m_snap.point;
     }
     const QPointF localDelta = toLocal.map(m_pressDoc + docDelta) - toLocal.map(m_pressDoc);
     m_preview->setSubPaths(c->subPaths());
@@ -388,7 +417,7 @@ void ShapeTool::mouseMove(QMouseEvent* event, const QPointF& doc)
         m_preview->moveNodes(m_selected, localDelta);
         break;
     case Drag::Control:
-        m_preview->moveControl(m_control.owner, m_control.incoming, toLocal.map(doc));
+        m_preview->moveControl(m_control.owner, m_control.incoming, toLocal.map(controlDoc));
         break;
     case Drag::Segment:
         m_preview->bendSegment(m_segment.end, m_segment.t, localDelta);
@@ -409,6 +438,8 @@ void ShapeTool::mouseRelease(QMouseEvent* event, const QPointF& doc)
         return;
     const Drag drag = m_drag;
     m_drag = Drag::None;
+    m_snapEngine.reset();
+    m_snap = SnapResult();
     switch (drag) {
     case Drag::Nodes:
         commitPreview(QObject::tr("Knoten verschieben"));
@@ -1014,6 +1045,8 @@ void ShapeTool::paintOverlay(QPainter& p)
         p.drawLine(c - QPointF(0, 4), c + QPointF(0, 4));
     }
     p.restore();
+    if (m_drag != Drag::None && m_moved)
+        m_canvas.paintSnapHint(p, m_snap);
 }
 
 void ShapeTool::paintBasicOverlay(QPainter& p)

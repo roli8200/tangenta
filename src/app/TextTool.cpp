@@ -1,4 +1,5 @@
 #include "TextTool.h"
+#include "StyleSheet.h"
 #include "Canvas.h"
 #include "TableTool.h"
 
@@ -36,8 +37,9 @@ namespace {
 void plainAfterField(QTextCursor& cursor)
 {
     QTextCharFormat cf = cursor.charFormat();
-    if (cf.hasProperty(TextObject::kFieldFormatProperty)) {
+    if (cf.hasProperty(TextObject::kFieldFormatProperty) || cf.hasProperty(TextObject::kVariableFormatProperty)) {
         cf.clearProperty(TextObject::kFieldFormatProperty);
+        cf.clearProperty(TextObject::kVariableFormatProperty);
         cursor.setCharFormat(cf);
     }
 }
@@ -73,6 +75,19 @@ const TextFlow& TextTool::flow() const
         }
         const bool paragraph = m_proto->kind() == TextObject::Kind::Paragraph;
         m_flow = std::make_unique<TextFlow>(*m_doc, paragraph ? sizes : QList<QSizeF>(), paragraph, grids, options);
+        if (!paragraph && !m_frames.isEmpty()) {
+            // Grafiktext zentriert/rechtsbündig wächst nach beiden Seiten bzw. nach links
+            const QRectF extent = m_flow->extent();
+            if (m_anchorExtent) {
+                const double k = TextObject::anchorFactor(TextObject::fromQtAlignment(m_doc->begin().blockFormat().alignment()));
+                const double dx = (m_anchorExtent->left() + k * m_anchorExtent->width()) - (extent.left() + k * extent.width());
+                if (std::abs(dx) > 1e-9) {
+                    m_frames[0].transform = QTransform::fromTranslate(dx, 0) * m_frames[0].transform;
+                    m_anchorShift += dx;
+                }
+            }
+            m_anchorExtent = extent;
+        }
     }
     return *m_flow;
 }
@@ -122,10 +137,18 @@ void TextTool::startEditing(std::unique_ptr<TextObject> proto, NodeId target, co
 {
     m_proto = std::move(proto);
     m_frames = frames;
+    m_anchorExtent.reset();
+    m_anchorShift = 0.0;
     m_doc = m_proto->toDocument();
     m_doc->setUndoRedoEnabled(true);
     // Auch Änderungen von aussen (Eigenschaftsleiste über cursor()) setzen den Text neu
-    QObject::connect(m_doc.get(), &QTextDocument::contentsChanged, m_doc.get(), [this] { m_flow.reset(); });
+    QObject::connect(m_doc.get(), &QTextDocument::contentsChanged, m_doc.get(), [this] {
+        m_flow.reset();
+        // Grafiktext: Anker (Mitte bzw. rechte Kante) sofort nachführen, nicht erst beim Zeichnen; sonst stand der
+        // neue Buchstabe einen Tastendruck lang rechts angehängt (ROKA 06.12.: zentriert wuchs scheinbar nach rechts)
+        if (m_proto && m_proto->kind() == TextObject::Kind::Artistic)
+            flow();
+    });
     m_cursor = QTextCursor(m_doc.get());
     m_cursor.movePosition(QTextCursor::End);
     m_target = target;
@@ -143,6 +166,8 @@ void TextTool::stopEditing()
     m_doc.reset();
     m_proto.reset();
     m_frames.clear();
+    m_anchorExtent.reset();
+    m_anchorShift = 0.0;
     m_target = 0;
     m_canvas.setHiddenObjects({});
     changed();
@@ -180,8 +205,12 @@ void TextTool::finishEditing()
     if (!editing())
         return;
     Editor& ed = m_canvas.editor();
+    flow(); // Lage des Grafiktexts nachführen (Anker)
     std::unique_ptr<TextObject> result = std::move(m_proto);
     result->setFromDocument(*m_doc);
+    // Neuer Grafiktext: die beim Tippen nachgeführte Lage (bestehender Text: Transaction::modify hält den Anker)
+    if (m_target == 0 && result->kind() == TextObject::Kind::Artistic && !m_frames.isEmpty())
+        result->setTransform(m_frames[0].transform);
     const NodeId target = m_target;
     const NodeId select = m_selectAfter ? m_selectAfter : target;
     const bool chained = m_frames.size() > 1;
@@ -463,9 +492,17 @@ void TextTool::mousePress(QMouseEvent* event, const QPointF& doc)
         return;
     }
     if (event->button() == Qt::RightButton && editing() && frameAt(doc) >= 0) {
-        // Rechtschreibvorschläge
+        // Rechtschreibvorschläge, darunter «Einfügen» (Fussnote, Querverweis, Felder)
         QMenu menu;
-        if (fillSpellMenu(menu, positionAt(doc)))
+        const int at = positionAt(doc);
+        const bool spell = fillSpellMenu(menu, at);
+        if (m_contextExtension) {
+            m_cursor.setPosition(at); // eingefügt wird an der angeklickten Stelle
+            if (spell)
+                menu.addSeparator();
+            m_contextExtension(menu);
+        }
+        if (!menu.isEmpty())
             menu.exec(QCursor::pos());
         return;
     }
@@ -558,6 +595,12 @@ void TextTool::mouseRelease(QMouseEvent* event, const QPointF& doc)
     } else {
         proto = std::make_unique<TextObject>(TextObject::Kind::Paragraph, r.size());
         proto->setPlainText(QString(), d.paragraphText);
+        if (const int keep = Options::instance().integer(QStringLiteral("ws/text/keepLines")); keep > 1) {
+            QList<TextParagraph> ps = proto->paragraphs();
+            for (TextParagraph& p : ps)
+                p.keepFirst = p.keepLast = keep;
+            proto->setParagraphs(ps);
+        }
         proto->setTransform(QTransform::fromTranslate(r.left(), r.top()));
     }
     proto->setStyle(textStyle());
@@ -652,9 +695,27 @@ bool TextTool::keyPress(QKeyEvent* e)
         finishEditing();
         return true;
     case Qt::Key_Return:
-    case Qt::Key_Enter:
+    case Qt::Key_Enter: {
+        // Stil für folgenden Absatz (Absatzstil «next»): nur am Absatzende, wie in der Textverarbeitung
+        const QString style = currentParagraph().style;
+        const bool atEnd = m_cursor.atBlockEnd() && !m_cursor.hasSelection();
         typeText(QStringLiteral("\n"));
+        if (atEnd && !style.isEmpty()) {
+            const StyleSheet sheet = m_canvas.editor().styles();
+            const ParagraphStyle* s = sheet.paragraph(style);
+            if (s && !s->next.isEmpty() && s->next != style)
+                if (const ParagraphStyle* next = sheet.paragraph(s->next)) {
+                    const QString name = next->name;
+                    applyParagraphFormat([&sheet, name](TextParagraph& p) { sheet.applyParagraph(p, name); });
+                    const CharFormat chars = next->chars;
+                    applyFormatToParagraphs([chars](CharFormat& f) { f = chars; });
+                    QTextCharFormat cf = m_cursor.charFormat();
+                    cf.merge(TextObject::toQtFormat(chars));
+                    m_cursor.setCharFormat(cf);
+                }
+        }
         return true;
+    }
     case Qt::Key_Tab:
         plainAfterField(m_cursor);
         m_cursor.insertText(QStringLiteral("\t"));
@@ -786,6 +847,44 @@ void TextTool::insertField(char16_t field)
     changed();
 }
 
+void TextTool::insertVariable(const QString& spec)
+{
+    if (!editing() || spec.isEmpty())
+        return;
+    QTextCharFormat cf = m_cursor.charFormat();
+    cf.clearProperty(TextObject::kFieldFormatProperty);
+    cf.setProperty(TextObject::kVariableFormatProperty, spec);
+    m_cursor.insertText(TextObject::variableLabel(spec), cf);
+    plainAfterField(m_cursor);
+    changed();
+}
+
+void TextTool::insertCrossReference(const QString& anchor, int form)
+{
+    if (!editing() || anchor.isEmpty())
+        return;
+    const QString page = QStringLiteral("ref:") + anchor + QStringLiteral(":page");
+    const QString text = QStringLiteral("ref:") + anchor + QStringLiteral(":text");
+    switch (form) {
+    case 0: // Seitenzahl
+        insertVariable(page);
+        break;
+    case 1: // Text
+        insertVariable(text);
+        break;
+    case 2: // «Text», Seite n
+        typeText(QStringLiteral("\u00AB"));
+        insertVariable(text);
+        typeText(QStringLiteral("\u00BB, ") + QObject::tr("Seite") + QLatin1Char(' '));
+        insertVariable(page);
+        break;
+    default: // siehe Seite n
+        typeText(QObject::tr("siehe Seite") + QLatin1Char(' '));
+        insertVariable(page);
+        break;
+    }
+}
+
 void TextTool::typeText(const QString& text)
 {
     if (!editing())
@@ -871,9 +970,11 @@ void TextTool::syncFrames()
 {
     if (!editing() || m_target == 0)
         return;
-    const QList<TextFrameGeometry> now = m_canvas.textChainGeometry(m_target);
+    QList<TextFrameGeometry> now = m_canvas.textChainGeometry(m_target);
     if (now.size() != m_frames.size())
         return;
+    if (!now.isEmpty() && m_anchorShift != 0.0) // beim Tippen nachgeführter Anker des Grafiktexts
+        now[0].transform = QTransform::fromTranslate(m_anchorShift, 0) * now[0].transform;
     bool moved = false, resized = false;
     for (int i = 0; i < now.size(); ++i) {
         moved = moved || now[i].transform != m_frames[i].transform || now[i].visible != m_frames[i].visible;

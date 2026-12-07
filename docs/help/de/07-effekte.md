@@ -278,13 +278,50 @@ Schneller per Ziehen: Ziehen Sie den Inhalt mit dem Auswahlwerkzeug über den Ra
 | **Bearbeitung beenden** | kehrt zum Rahmen zurück |
 | **Leeren SuperClip-Rahmen erstellen** | macht aus dem ausgewählten Objekt einen leeren Rahmen, in den Sie später Inhalt setzen |
 | **Inhalt in SuperClip sperren** | der Inhalt bewegt sich mit dem Rahmen mit |
+| **Aussen zeigen (Form ausstanzen)** | zeigt den Inhalt nur ausserhalb des Rahmens: die Rahmenform wird zum Loch |
+| **Rahmen ausblenden (nur als Maske)** | der Rahmen selbst ist nicht zu sehen und wirkt nur als Maske |
 | **Inhalt zentrieren**, **Inhalt proportional einpassen**, **Rahmen proportional füllen**, **Inhalt auf Rahmengrösse strecken** | passt den Inhalt an den Rahmen an |
 
 Ist ein SuperClip ausgewählt, erscheint über der Zeichnung eine kleine Leiste mit **SuperClip bearbeiten**, **SuperClip-Inhalt auswählen**, **Inhalt extrahieren**, **Inhalt sperren (bewegt sich mit dem Rahmen)** und **Inhalt einpassen**. Beim Bearbeiten beenden Sie mit **Fertig** oder `Esc`.
 
 <!-- Bild: Foto in einem Schriftzug als SuperClip, mit SuperClip-Leiste -->
 
+### Bilder als Maske
+
+Auch ein Bild kann der Rahmen sein. Ist es freigestellt (siehe [Freistellungs-Assistent](08-bitmaps.md)), schneidet
+nicht das Bildrechteck, sondern das Motiv: Wo das Bild deckt, ist der Inhalt zu sehen, wo es durchsichtig ist, nicht.
+So füllen Sie zum Beispiel die Silhouette einer Person mit einem Muster oder einem zweiten Foto.
+
+Mit **Aussen zeigen (Form ausstanzen)** kehrt sich das um: Der Inhalt bekommt ein Loch in der Form des Motivs, etwa ein
+Schriftzug, aus dem die Silhouette ausgespart ist. **Rahmen ausblenden** zeigt das Bild selbst nicht mehr, es wirkt
+dann nur als Maske. Beides schalten Sie auch in der Leiste am SuperClip um. Alles bleibt zerstörungsfrei: **Inhalt
+extrahieren** holt die Originale wieder hervor.
+
+Am schnellsten geht es mit den Formbefehlen (Kapitel [Objekte](04-objekte.md)): **Zuschneiden** mit einem
+freigestellten Bild als Werkzeug stanzt sein Motiv aus dem Ziel aus, **Schnittmenge** lässt vom Ziel nur stehen, was
+im Motiv liegt. Das funktioniert auch umgekehrt: Ein Foto lässt sich mit einer Vektorform zuschneiden, ohne dass es zu
+einer Kurve wird.
+
 [Video: Immobilien-Flyer komplett gestalten – Fotofelder, SuperClip und Typografie](https://www.youtube.com/watch?v=2BEWZDCxU9A)
+
+## Anpassungen {#docker-adjustments}
+
+Das Andockfenster **Anpassungen** (**Fenster > Andockfenster > Anpassungen**) korrigiert Bilder direkt mit Reglern, ohne Dialog. Es wirkt auf das ausgewählte Objekt, auf Bilder genauso wie auf Vektorobjekte, Text und Gruppen. Die Anpassungen kommen als Live-Effekte in den Effektstapel: Das Objekt bleibt unverändert und die Werte lassen sich jederzeit wieder ändern.
+
+| Abschnitt | Regler |
+|---|---|
+| **Weissabgleich** | Temperatur (kälter–wärmer), Tönung (Grün–Magenta) |
+| **Licht** | Helligkeit, Kontrast, Glanzlichter, Schatten, Mitteltöne |
+| **Farbe** | Farbton, Sättigung, Helligkeit |
+| **Farbbalance** | Cyan–Rot, Magenta–Grün, Gelb–Blau |
+
+- Ein Klick auf den Titel klappt einen Abschnitt auf oder zu.
+- Das **Häkchen** rechts schaltet einen Abschnitt aus und wieder ein – praktisch zum Vergleichen mit dem Original.
+- Der Pfeil **Zurücksetzen** stellt einen Abschnitt auf null, **Alle zurücksetzen** unten alle.
+- **Vorgaben** oben setzt mehrere Regler auf einmal (zum Beispiel *Wärmer*, *Schatten aufhellen*, *Lebhafte Farben*, *Schwarzweiss*). Mit **+** speichern Sie die aktuellen Einstellungen als eigene Vorgabe.
+- **Anwenden** wandelt das Objekt samt allen Effekten in ein Bild um; danach sind die Anpassungen nicht mehr veränderbar.
+
+Ein Regler erzeugt beim Loslassen einen Rückgängig-Schritt. Die Abschnitte erscheinen auch im Andockfenster **Effekte** und lassen sich dort umordnen.
 
 ## Bitmap-Effekte auf Vektorobjekten {#docker-effects}
 

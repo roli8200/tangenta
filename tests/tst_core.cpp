@@ -1,3 +1,6 @@
+#include "BundledFonts.h"
+#include <QFontDatabase>
+#include <QSettings>
 #include "TableFormula.h"
 #include "SpreadsheetImport.h"
 #include "TableObject.h"
@@ -19,6 +22,7 @@
 #include "Hyphenator.h"
 #include "ImageAdjust.h"
 #include "ImageObject.h"
+#include "ImageExpand.h"
 #include "ImagePool.h"
 #include <QScopeGuard>
 #include <QThreadPool>
@@ -36,13 +40,19 @@
 #include "BitmapEffect.h"
 #include "BitmapFrame.h"
 #include "Imposition.h"
+#include "PdfImport.h"
 #include <QPainter>
 #include <QTemporaryDir>
 #include "SpellChecker.h"
 #include "Serialization.h"
 #include "SuperClipObject.h"
+#include "TextFlow.h"
 #include "TextObject.h"
+#include "StyleSheet.h"
 #include "Transaction.h"
+#include "Languages.h"
+#include "TemplateFields.h"
+#include "SceneSight.h"
 #include "Vectorizer.h"
 
 #include <QPainter>
@@ -53,6 +63,8 @@
 #include <QFile>
 #include <QElapsedTimer>
 #include <QSignalSpy>
+#include <QTextBlock>
+#include <QFontDatabase>
 #include <QTextDocument>
 #include <QtTest>
 #include <QtMath>
@@ -1348,6 +1360,13 @@ private slots:
         QCOMPARE(loaded.data(), QStringLiteral("ABC-123"));
         loaded.setContent(Type::Ean8, QStringLiteral("12"));
         QCOMPARE(loaded.localPath().toSubpathPolygons().size(), 2);
+        // Leerer Rahmen, kein schwarzer Block (Video 67); der Grund steht als "barcodeData:problem" bereit
+        QVERIFY(!loaded.localPath().contains(QRectF(QPointF(0, 0), loaded.size()).center()));
+        loaded.setContent(Type::Ean13, QStringLiteral("4006381333932"));
+        QVERIFY(!loaded.localPath().contains(QRectF(QPointF(0, 0), loaded.size()).center()));
+        QVERIFY(!loaded.propertyValue(QStringLiteral("barcodeData:problem")).toString().isEmpty());
+        loaded.setContent(Type::Ean13, QStringLiteral("4006381333931"));
+        QVERIFY(loaded.propertyValue(QStringLiteral("barcodeData:problem")).toString().isEmpty());
     }
 
     // Mittellinienvektorisierung: dicke Striche werden zu Linien in ihrer Mitte mit passender Breite
@@ -2157,6 +2176,131 @@ private slots:
                  qPrintable(QStringLiteral("%1 mit, %2 ohne").arg(smooth.shapes.size()).arg(stepped.shapes.size())));
         for (const trace::Shape& s : stepped.shapes)
             QVERIFY(!s.gradient);
+
+        // Weisse Schrift auf einem Verlaufsband bleibt Schrift (Video 65: der Verlauf kroch über die Kantenpixel in die
+        // Buchstaben, bis nur noch «RU» übrig war)
+        QImage band(320, 120, QImage::Format_RGB32);
+        {
+            QPainter p(&band);
+            QLinearGradient blue(0, 0, 320, 0);
+            blue.setColorAt(0, QColor(90, 150, 230));
+            blue.setColorAt(1, QColor(20, 50, 140));
+            p.fillRect(band.rect(), blue);
+            p.setRenderHint(QPainter::Antialiasing);
+            p.setBrush(Qt::white);
+            p.setPen(Qt::NoPen);
+            for (int i = 0; i < 4; ++i)
+                p.drawRoundedRect(QRectF(30 + i * 70, 35, 34, 50), 6, 6);
+        }
+        trace::Settings logo = trace::presetSettings(trace::Preset::Logo);
+        logo.gradients = true;
+        const trace::Result letters = trace::run(band, logo);
+        double whiteArea = 0;
+        bool bandGradient = false;
+        for (const trace::Shape& s : letters.shapes) {
+            if (!s.gradient && s.color.red() > 220 && s.color.green() > 220 && s.color.blue() > 220)
+                whiteArea += s.area;
+            bandGradient = bandGradient || (s.gradient && s.area > 0.5 * 320 * 120);
+        }
+        QVERIFY2(whiteArea > 0.8 * 4 * 34 * 50, qPrintable(QStringLiteral("weiss %1 von %2").arg(whiteArea).arg(4 * 34 * 50)));
+        QVERIFY(bandGradient);
+    }
+
+    // Punkte (Video 65): der Punkt im «!» bleibt bei Umriss (Strichgrafik, Hintergrund entfernt) und bei der
+    // Mittellinie erhalten; ein kleinerer Staubkrümel nicht
+    void traceKeepsDots()
+    {
+        QImage img(1000, 667, QImage::Format_RGB32);
+        img.fill(QColor(232, 230, 226));
+        {
+            QPainter p(&img);
+            p.setRenderHint(QPainter::Antialiasing);
+            p.setPen(QPen(QColor(60, 60, 60), 4, Qt::SolidLine, Qt::RoundCap));
+            p.drawLine(100, 600, 300, 560); // Schreibschrift-Striche
+            p.drawLine(320, 640, 420, 570);
+            p.drawEllipse(QPointF(550, 600), 30, 40);
+            p.drawLine(800, 560, 800, 640); // «!»
+            p.setPen(Qt::NoPen);
+            p.setBrush(QColor(60, 60, 60));
+            p.drawEllipse(QPointF(800, 660), 3.2, 3.2); // Punkt, etwas dicker als der Strich
+            p.drawRect(QRectF(300, 300, 2, 2));       // Staub
+        }
+        auto covers = [](const trace::Result& r, const QPointF& at, double tolerance) {
+            for (const trace::Shape& shape : r.shapes) {
+                const QPainterPath path = CurveObject::toPainterPath(shape.paths);
+                if (shape.strokeWidth <= 0 && path.contains(at))
+                    return true;
+                if (shape.strokeWidth > 0)
+                    for (const QPolygonF& poly : path.toSubpathPolygons())
+                        if (QLineF(poly.boundingRect().center(), at).length() < tolerance)
+                            return true;
+            }
+            return false;
+        };
+        trace::Settings outline = trace::presetSettings(trace::Preset::LineArt);
+        outline.removeBackground = true;
+        outline.detail = 69;
+        const trace::Result filled = trace::traceImage(img, outline);
+        QVERIFY(covers(filled, QPointF(800, 600), 0)); // Strich
+        QVERIFY2(covers(filled, QPointF(800, 660), 0), qPrintable(QStringLiteral("%1 Formen").arg(filled.shapes.size())));
+        QVERIFY(!covers(filled, QPointF(301, 301), 0));
+        trace::Settings centre = outline;
+        centre.kind = trace::Kind::Centerline;
+        centre.detail = 100;
+        const trace::Result lines = trace::traceImage(img, centre);
+        QVERIFY2(covers(lines, QPointF(800, 660), 2.5), qPrintable(QStringLiteral("%1 Formen").arg(lines.shapes.size())));
+        QVERIFY(!covers(lines, QPointF(301, 301), 2.5));
+    }
+
+    // Kleine Schrift (F2, Video 65): dünne dunkelblaue Buchstaben unter einem Kreis mit Türkis-Blau-Verlauf bekommen
+    // die Farbe ihres Kerns, nicht die des Kreises. Mit VEK_TRACE_LOGO ein eigenes Logo (Video-65-Logo)
+    void traceSmallTextColor()
+    {
+        QImage logo;
+        QRect textArea;
+        if (const QString file = qEnvironmentVariable("VEK_TRACE_LOGO"); !file.isEmpty()) {
+            logo = QImage(file);
+            textArea = QRect(40, int(logo.height() * 0.88), logo.width() - 80, int(logo.height() * 0.1));
+        } else {
+            logo = QImage(300, 350, QImage::Format_RGB32);
+            logo.fill(Qt::white);
+            QPainter p(&logo);
+            p.setRenderHint(QPainter::Antialiasing);
+            QLinearGradient g(60, 20, 240, 220);
+            g.setColorAt(0, QColor(60, 190, 160));
+            g.setColorAt(1, QColor(40, 80, 170));
+            p.setBrush(g);
+            p.setPen(Qt::NoPen);
+            p.drawEllipse(QRectF(55, 15, 190, 190));
+            p.setRenderHint(QPainter::TextAntialiasing);
+            QFont f(QStringLiteral("Arial"));
+            f.setPixelSize(11);
+            f.setLetterSpacing(QFont::AbsoluteSpacing, 3);
+            p.setFont(f);
+            p.setPen(QColor(25, 40, 80));
+            p.drawText(QRect(0, 300, 300, 30), Qt::AlignCenter, QStringLiteral("VELOWERKSTATT"));
+            textArea = QRect(20, 300, 260, 30);
+        }
+        trace::Settings settings = trace::presetSettings(trace::Preset::Logo);
+        settings.colors = std::max(settings.colors, 6);
+        const trace::Result result = trace::traceImage(logo, settings);
+        int letters = 0, wrong = 0;
+        QStringList colors;
+        for (const trace::Shape& shape : result.shapes)
+            for (const SubPath& sp : shape.paths) {
+            QRectF box;
+            for (const CurveNode& node : sp.nodes)
+                box = box.isNull() ? QRectF(node.point, QSizeF(0.01, 0.01)) : box.united(QRectF(node.point, QSizeF(0.01, 0.01)));
+            if (!textArea.contains(box.center().toPoint()) || box.width() > 40 || shape.color.lightness() > 230)
+                continue;
+            ++letters;
+            colors << shape.color.name();
+            // dunkel und eher grau-blau, nicht Türkis oder helles Blau
+            if (shape.color.lightness() > 110 || shape.color.green() > shape.color.red() + 60)
+                ++wrong;
+        }
+        QVERIFY2(letters >= 5, qPrintable(QString::number(letters)));
+        QVERIFY2(wrong == 0, qPrintable(colors.join(QLatin1Char(' '))));
     }
 
     void traceKinds()
@@ -2188,6 +2332,22 @@ private slots:
         settings.kind = trace::Kind::Outline;
         for (const trace::Shape& s : trace::traceImage(drawing, settings).shapes)
             QCOMPARE(s.strokeWidth, 0.0);
+        // Konturlinien mit «Verläufe erkennen»: keine Linien an den Farbstufen eines Verlaufs (Video 65)
+        QImage band(300, 120, QImage::Format_RGB32);
+        {
+            QPainter p(&band);
+            QLinearGradient blue(0, 0, 300, 0);
+            blue.setColorAt(0, QColor(90, 150, 230));
+            blue.setColorAt(1, QColor(20, 50, 140));
+            p.fillRect(band.rect(), blue);
+        }
+        trace::Settings contour = trace::presetSettings(trace::Preset::Logo);
+        contour.kind = trace::Kind::Contours;
+        const qsizetype stepped = trace::traceImage(band, contour).shapes.size();
+        contour.gradients = true;
+        const trace::Result smooth = trace::traceImage(band, contour);
+        QVERIFY2(smooth.shapes.size() == 1 && stepped > 1, qPrintable(QStringLiteral("%1 mit, %2 ohne").arg(smooth.shapes.size()).arg(stepped)));
+        QVERIFY(!smooth.shapes.first().gradient);
     }
 
     void traceOfNoisyPhotoIsQuick()
@@ -3722,6 +3882,21 @@ private slots:
         for (auto it = lines.cbegin(); it != lines.cend(); ++it)
             hair = hair || TableObject::borderStyle(it.key()) == 5;
         QVERIFY(hair);
+        // Speichern und Öffnen behält Haarlinie und Farbe (vorher auf 0-4 geklemmt), auch beim Setzen von Hand
+        {
+            auto copy = serial::fromJson(serial::toJson(ot), serial::Ids::Keep);
+            const auto* back = node_cast<TableObject>(copy.get());
+            QVERIFY(back);
+            QCOMPARE(back->cell(1, 0).borders, ot.cell(1, 0).borders);
+            QCOMPARE(TableObject::borderStyle(back->cell(1, 0).borders[0]), 5);
+            QVERIFY(TableObject::borderColor(back->cell(1, 0).borders[0]).has_value());
+            TableObject manual(QSizeF(20, 10), 1, 1);
+            const int red = TableObject::borderCode(3, Color(200, 30, 30));
+            manual.setCellBorder(0, 0, 2, red);
+            QCOMPARE(manual.cell(0, 0).borders[2], red);
+            manual.setCellBorder(0, 0, 1, 9); // Stil 9 gibt es nicht: keine Linie
+            QCOMPARE(manual.cell(0, 0).borders[1], 0);
+        }
         QCOMPARE(ot.displayText(0, 0), QStringLiteral("01.11.2026"));
         QCOMPARE(ot.cell(0, 0).sizePt, 12.0);   // Titel grösser als die Tabellenschrift
         QCOMPARE(ot.cell(0, 1).sizePt, 0.0);    // wie die Tabelle
@@ -3749,7 +3924,16 @@ private slots:
         QCOMPARE(formatExcel(number(serial), QStringLiteral("dd")), QStringLiteral("28"));
         QCOMPARE(formatExcel(number(serial), QStringLiteral("dddd")), QLocale().dayName(6, QLocale::LongFormat));
         QCOMPARE(formatExcel(number(serial), QStringLiteral("mmmm\\ yyyy")), QLocale().monthName(11, QLocale::LongFormat) + QStringLiteral(" 2026"));
-        QCOMPARE(formatExcel(number(2.5), QStringLiteral("0.00")), QLocale().toString(2.5, 'f', 2));
+        QCOMPARE(formatExcel(number(2.5), QStringLiteral("0.00")), QStringLiteral("2.50"));
+        QCOMPARE(formatExcel(number(1234.5), QStringLiteral("#,##0.00")), QStringLiteral("1’234.50"));
+        // Tausendertrennung nach Oberflächensprache (Video 61: ’ auch bei englischer Oberfläche)
+        setGroupSeparator(QChar(u','));
+        QCOMPARE(formatExcel(number(1234.5), QStringLiteral("#,##0.00")), QStringLiteral("1,234.50"));
+        QCOMPARE(*parseNumber(QStringLiteral("1,234.50")), 1234.5);
+        setGroupSeparator(QChar(0x202f));
+        QCOMPARE(formatExcel(number(1234.5), QStringLiteral("#,##0.00")), QString(QStringLiteral("1") + QChar(0x202f) + QStringLiteral("234.50")));
+        QCOMPARE(*parseNumber(QString(QStringLiteral("1") + QChar(0x202f) + QStringLiteral("234.50"))), 1234.5);
+        setGroupSeparator(QChar(0x2019));
         QCOMPARE(shiftFormula(QStringLiteral("WEEKDAY($A4,2)=6"), 2, 3), QStringLiteral("WEEKDAY($A6,2)=6"));
         QCOMPARE(shiftFormula(QStringLiteral("OR(B4<>\"B4\",C$1)"), 1, 1), QStringLiteral("OR(C5<>\"B4\",D$1)"));
         TableObject f(QSizeF(60, 30), 3, 3);
@@ -3780,13 +3964,19 @@ private slots:
         QCOMPARE(*parseDate(QStringLiteral("28.11.2026")), double(QDate(1899, 12, 30).daysTo(QDate(2026, 11, 28))));
         QCOMPARE(*parseDate(QStringLiteral("1.2.26")), double(QDate(1899, 12, 30).daysTo(QDate(2026, 2, 1))));
         QVERIFY(!parseDate(QStringLiteral("31.02.2026")));
+        // Schrägstrich: eindeutig, wenn ein Teil grösser als 12 ist (Video 61: englisches Calc)
+        QCOMPARE(*parseDate(QStringLiteral("11/25/2026")), double(QDate(1899, 12, 30).daysTo(QDate(2026, 11, 25))));
+        QCOMPARE(*parseDate(QStringLiteral("25/11/2026")), double(QDate(1899, 12, 30).daysTo(QDate(2026, 11, 25))));
+        QCOMPARE(*parseDate(QStringLiteral("25/11/26")), double(QDate(1899, 12, 30).daysTo(QDate(2026, 11, 25))));
+        QVERIFY(parseDate(QStringLiteral("11/02/2026")).has_value()); // je nach Gebietsschema 2. Nov. oder 11. Feb.
+        QVERIFY(!parseDate(QStringLiteral("13/13/2026")));
         QVERIFY(!parseDate(QStringLiteral("12.5")));
-        const QLocale locale;
-        // mit Tausendertrennung (auch im Gebietsschema «C», das sie sonst weglässt)
+        // Schweizer Schreibweise auf jedem Rechner (Video 54: deutsches System zeigte 67,50)
+        const QLocale locale(QLocale::German, QLocale::Switzerland);
         auto grouped = [&locale](double x, int d) {
             QLocale l = locale;
             l.setNumberOptions(QLocale::DefaultNumberOptions);
-            return l.toString(x, 'f', d);
+            return l.toString(x, 'f', d).replace(QChar(u'\''), QChar(0x2019)); // typografischer Apostroph wie im Menü
         };
         auto plain = [&locale](double x, int d) {
             QLocale l = locale;
@@ -3805,6 +3995,19 @@ private slots:
         t.setCellText(2, 0, QStringLiteral("=A1*2"));
         t.setCellNumberFormat(2, 0, QStringLiteral("c:2:CHF"));
         QCOMPARE(t.displayText(2, 0), QStringLiteral("CHF ") + grouped(2469, 2));
+        QCOMPARE(t.displayText(2, 0), QStringLiteral("CHF 2’469.00"));
+        {
+            // auch wenn das System deutsch (Deutschland) eingestellt ist
+            const QLocale previous;
+            QLocale::setDefault(QLocale(QLocale::German, QLocale::Germany));
+            t.setCellText(7, 0, QStringLiteral("67.5"));
+            t.setCellNumberFormat(7, 0, QStringLiteral("c:2:CHF"));
+            const QString shown = t.displayText(7, 0);
+            QLocale::setDefault(previous);
+            QCOMPARE(shown, QStringLiteral("CHF 67.50"));
+            t.setCellText(7, 0, QString());
+            t.setCellNumberFormat(7, 0, QString());
+        }
         t.setCellNumberFormat(2, 0, QStringLiteral("c:2:EUR"));
         QCOMPARE(t.displayText(2, 0), grouped(2469, 2) + QStringLiteral(" €"));
         t.setCellText(3, 0, QStringLiteral("8:45"));
@@ -3818,9 +4021,10 @@ private slots:
         t.setCellText(5, 1, QStringLiteral("=A5+30"));            // Datum + Tage = Datum
         QCOMPARE(t.displayText(5, 1), QStringLiteral("28.12.2026"));
         t.setCellNumberFormat(5, 1, QStringLiteral("d:long"));
-        QCOMPARE(t.displayText(5, 1), locale.toString(QDate(2026, 12, 28), QStringLiteral("d. MMMM yyyy")));
+        // Monats- und Tagesnamen in der Systemsprache (wie die Oberfläche), nicht fest Deutsch
+        QCOMPARE(t.displayText(5, 1), QLocale().toString(QDate(2026, 12, 28), QStringLiteral("d. MMMM yyyy")));
         t.setCellNumberFormat(4, 0, QStringLiteral("d:wd"));
-        QCOMPARE(t.displayText(4, 0), locale.toString(QDate(2026, 11, 28), QStringLiteral("dddd, dd.MM.yyyy")));
+        QCOMPARE(t.displayText(4, 0), QLocale().toString(QDate(2026, 11, 28), QStringLiteral("dddd, dd.MM.yyyy")));
         t.setCellNumberFormat(4, 0, QStringLiteral("d:dmyy"));
         QCOMPARE(t.displayText(4, 0), QStringLiteral("28.11.26"));
         t.setCellText(6, 1, QStringLiteral("=MAX(A5:A6)"));
@@ -3929,6 +4133,128 @@ private slots:
 
     // Künstlerische Striche als Zeichnung (ROKA 28.11.): Papier bleibt hell, Dunkles wird aus einzelnen Strichen
     // aufgebaut (Struktur statt glatter Fläche), Umrisse an den Kanten, Transparenz bleibt
+    // Prüfstand für die Zeichnungen an einem echten Foto (nur mit VEK_ART_IN; Bilder nach VEK_SCREENSHOT_DIR)
+    void artOnPhoto()
+    {
+        const QString path = qEnvironmentVariable("VEK_ART_IN");
+        if (path.isEmpty())
+            QSKIP("nur mit VEK_ART_IN");
+        QImage photo(path);
+        QVERIFY(!photo.isNull());
+        const int width = qEnvironmentVariableIntValue("VEK_ART_WIDTH");
+        if (width > 0)
+            photo = photo.scaledToWidth(width, Qt::SmoothTransformation);
+        const QString dir = qEnvironmentVariable("VEK_SCREENSHOT_DIR");
+        QString runtimeError;
+        const bool runtime = matting::runtimeAvailable(&runtimeError);
+        qInfo("Zeichenmodelle: %d (Laufzeit %d %s, Ordner %s, Line-Art %d, OpenSketch %d)", int(matting::drawingModelsReady()), int(runtime),
+              qPrintable(runtimeError), qPrintable(matting::modelDirectory()), int(matting::modelPresent(matting::lineArtModel())),
+              int(matting::modelPresent(matting::sketchModel())));
+        const double k = photo.width() / 1536.0; // Regler beziehen sich auf die volle Breite
+        // VEK_ART_ONLY=skizze,kohle,aquarell,impression: nur diese rechnen
+        const QStringList only = qEnvironmentVariable("VEK_ART_ONLY").split(QLatin1Char(','), Qt::SkipEmptyParts);
+        auto want = [&](const char* name) { return only.isEmpty() || only.contains(QLatin1String(name)); };
+        auto keep = [&](const QImage& image, const QString& name) {
+            QVERIFY(!image.isNull());
+            if (!dir.isEmpty())
+                image.save(dir + QStringLiteral("/foto-%1.png").arg(name));
+        };
+        QElapsedTimer t;
+        t.start();
+        if (want("skizze")) {
+            keep(filters::pencilSketch(photo, 3 * k, 1), QStringLiteral("skizze"));
+            qInfo("Skizzenblock %d x %d: %lld ms", photo.width(), photo.height(), t.restart());
+        }
+        if (want("kohle")) {
+            keep(filters::charcoalDrawing(photo, 3 * k, 50, 1), QStringLiteral("kohle"));
+            qInfo("Kohle: %lld ms", t.restart());
+        }
+        if (want("aquarell")) {
+            filters::WatercolorSettings s;
+            s.brushSize = 5 * k;
+            keep(filters::watercolorStrokes(photo, s, 1), QStringLiteral("aquarell"));
+            qInfo("Wasserfarben: %lld ms", t.restart());
+        }
+        if (only.contains(QLatin1String("varianten"))) {
+            // was die Regler bewirken (nur auf Wunsch, dauert)
+            const QList<std::pair<QString, filters::PencilSettings>> pencil = [&] {
+                QList<std::pair<QString, filters::PencilSettings>> list;
+                filters::PencilSettings s;
+                s.strokeWidth = 3 * k;
+                auto add = [&](const QString& name, auto change) {
+                    filters::PencilSettings c = s;
+                    change(c);
+                    list.append({name, c});
+                };
+                add(QStringLiteral("skizze-details-10"), [](filters::PencilSettings& c) { c.details = 10; });
+                add(QStringLiteral("skizze-details-90"), [](filters::PencilSettings& c) { c.details = 90; });
+                add(QStringLiteral("skizze-locker-90-6B"), [](filters::PencilSettings& c) { c.looseness = 90; c.hardness = 95; });
+                add(QStringLiteral("skizze-nur-linien"), [](filters::PencilSettings& c) { c.shading = 0; });
+                add(QStringLiteral("skizze-hand-offen"), [](filters::PencilSettings& c) { c.direction = 100; c.openEdge = 70; c.lights = 80; });
+                return list;
+            }();
+            for (const auto& [name, s] : pencil) {
+                keep(filters::pencilSketch(photo, s, 1), name);
+                qInfo("%s: %lld ms", qPrintable(name), t.restart());
+            }
+            filters::CharcoalSettings c;
+            c.size = 3 * k;
+            c.details = 15;
+            c.smudge = 100;
+            keep(filters::charcoalDrawing(photo, c, 1), QStringLiteral("kohle-sparsam-verwischt"));
+            filters::WatercolorSettings w;
+            w.brushSize = 5 * k;
+            w.underdrawing = 0;
+            w.openEdge = 70;
+            w.lights = 70;
+            keep(filters::watercolorStrokes(photo, w, 1), QStringLiteral("aquarell-offen-ohne-vorzeichnung"));
+            qInfo("Kohle/Aquarell-Varianten: %lld ms", t.restart());
+        }
+        if (only.contains(QLatin1String("sicht"))) { // was das Bild «sieht»: Nähe, Motiv, Wichtigkeit
+            const sight::View view = sight::look(photo);
+            qInfo("Sicht: Tiefe aus Modell %d, Motiv aus Modell %d: %lld ms", int(view.depthFromModel), int(view.subjectFromModel), t.restart());
+            if (!dir.isEmpty()) {
+                view.nearness.save(dir + QStringLiteral("/sicht-naehe.png"));
+                view.importance.save(dir + QStringLiteral("/sicht-wichtig.png"));
+                if (!view.subject.isNull())
+                    view.subject.save(dir + QStringLiteral("/sicht-motiv.png"));
+            }
+        }
+        if (only.contains(QLatin1String("monetrand"))) { // wie im Effektdialog: Objektraster mit durchsichtigem Rand
+            const int pad = photo.width() / 10;
+            QImage framed(photo.width() + 2 * pad, photo.height() + 2 * pad, QImage::Format_ARGB32_Premultiplied);
+            framed.fill(Qt::transparent);
+            QPainter(&framed).drawImage(pad, pad, photo);
+            filters::ImpressionismSettings s;
+            s.strokeSize = 16 * k;
+            s.style = 1;
+            keep(filters::impressionismStrokes(framed, s, 1), QStringLiteral("monet-rand"));
+            qInfo("Monet mit Rand: %lld ms", t.restart());
+        }
+        if (only.contains(QLatin1String("monet"))) { // nur Monet (Malweise «Impression, soleil levant»)
+            filters::ImpressionismSettings s;
+            s.strokeSize = 16 * k;
+            s.style = 1;
+            if (qEnvironmentVariableIsSet("VEK_ART_STROKE"))
+                s.strokeSize = qEnvironmentVariable("VEK_ART_STROKE").toDouble() * k;
+            if (qEnvironmentVariableIsSet("VEK_ART_LOOSE"))
+                s.looseness = qEnvironmentVariable("VEK_ART_LOOSE").toDouble();
+            if (qEnvironmentVariableIsSet("VEK_ART_TEXTURE"))
+                s.paintTexture = qEnvironmentVariable("VEK_ART_TEXTURE").toDouble();
+            keep(filters::impressionismStrokes(photo, s, 1), QStringLiteral("monet"));
+            qInfo("Monet: %lld ms", t.restart());
+        }
+        if (want("impression")) {
+            for (int style = 0; style <= 7; ++style) {
+                filters::ImpressionismSettings s;
+                s.strokeSize = 16 * k;
+                s.style = style;
+                keep(filters::impressionismStrokes(photo, s, 1), QStringLiteral("impression-%1").arg(style));
+                qInfo("Impressionismus Stil %d: %lld ms", style, t.restart());
+            }
+        }
+    }
+
     void drawnArtStrokes()
     {
         using namespace filters;
@@ -5819,6 +6145,985 @@ private slots:
         QVERIFY(!Bevel::fromJson(old).toCenter);
     }
 
+    // Mehrsprachige Dokumente (ROKA 30.11.): jede Seite in jeder Sprache, Textketten je Sprache, «veraltet»
+    // Bild mit KI erweitern (ROKA 30.11.): Ränder je Ziel, Anfrage mit Maske, Zusammensetzen mit weicher Naht
+    // Prüfhilfe: importierte Texte eines PDFs ausgeben (nur mit VEK_PDF_PROBE)
+    void pdfProbeTexts()
+    {
+        const QString path = qEnvironmentVariable("VEK_PDF_PROBE");
+        if (path.isEmpty())
+            QSKIP("VEK_PDF_PROBE nicht gesetzt");
+        QFile f(path);
+        QVERIFY(f.open(QIODevice::ReadOnly));
+        QString error;
+        const std::vector<svg::Import> pages = pdf::read(f.readAll(), &error);
+        QVERIFY2(!pages.empty(), qPrintable(error));
+        std::function<void(const Node*)> walk = [&](const Node* n) {
+            if (const auto* t = node_cast<TextObject>(n)) {
+                const QString text = t->plainText();
+                QStringList codes;
+                for (const QChar c : text.left(30))
+                    codes << QString::number(c.unicode(), 16);
+                qInfo("TEXT [%s] %s | %s", qPrintable(text.left(60)), qPrintable(t->paragraphs().first().runs.first().format.family),
+                      qPrintable(codes.join(QLatin1Char(' '))));
+            }
+            for (int i = 0; i < n->childCount(); ++i)
+                walk(n->child(i));
+        };
+        walk(pages.front().group.get());
+    }
+
+    // Ränder einzeln (ROKA 01.12., Restnaht Video 58): schmale Ränder nacheinander, jeder mit Ausschnitt an seiner Kante
+    void imageExpandStrips()
+    {
+        QImage photo(400, 300, QImage::Format_ARGB32);
+        for (int y = 0; y < 300; ++y)
+            for (int x = 0; x < 400; ++x)
+                photo.setPixelColor(x, y, QColor(x * 255 / 399, y * 255 / 299, 90));
+        const QMargins m(10, 0, 20, 6);
+        QVERIFY(expand::preferStrips(photo.size(), m));
+        QVERIFY(!expand::preferStrips(photo.size(), QMargins(0, 0, 200, 0))); // breit: als Ganzes
+        const QList<expand::Strip> list = expand::strips(m);
+        QCOMPARE(list.size(), 3);
+        QCOMPARE(int(list[0].side), int(expand::Side::Right));
+        QImage current = photo;
+        for (const expand::Strip& s : list) {
+            const QRect crop = expand::stripCrop(current.size(), s);
+            QVERIFY(crop.width() < current.width() || crop.height() < current.height()); // nur ein Ausschnitt
+            const QMargins sm = expand::stripMargins(s);
+            const QSize area(crop.width() + sm.left() + sm.right(), crop.height() + sm.top() + sm.bottom());
+            const expand::Request r = expand::prepare(current.copy(crop), sm, QSize(1024, 1024).scaled(area, Qt::KeepAspectRatioByExpanding));
+            // «Antwort» des Modells: das Gesendete, neue Bereiche grün
+            QImage answer = r.image.convertToFormat(QImage::Format_ARGB32);
+            for (int y = 0; y < answer.height(); ++y)
+                for (int x = 0; x < answer.width(); ++x)
+                    if (qAlpha(answer.pixel(x, y)) < 128)
+                        answer.setPixelColor(x, y, QColor(20, 200, 40));
+            current = expand::applyStrip(current, s, answer, r);
+            QVERIFY(!current.isNull());
+        }
+        QCOMPARE(current.size(), QSize(430, 306));
+        // Original an seinem Platz (Inneres unverändert), neuer Rand grünlich
+        const QColor inner = current.pixelColor(10 + 200, 150);
+        QVERIFY(std::abs(inner.red() - photo.pixelColor(200, 150).red()) <= 2);
+        QVERIFY(current.pixelColor(428, 150).green() > 150);
+        QVERIFY(current.pixelColor(2, 150).green() > 150);
+        QVERIFY(current.pixelColor(200, 304).green() > 150);
+        // gleich neben der alten Kante schon die Antwort des Modells, kein Spiegelbild des Originals (Video 58: Kaleidoskop)
+        QVERIFY(current.pixelColor(10 + 400 + 1, 150).green() > 150);
+        QVERIFY(current.pixelColor(8, 150).green() > 150);
+        QVERIFY(current.pixelColor(200, 6 + 300).green() > 150 || current.pixelColor(200, 300 + 0).green() > 150);
+    }
+
+    // Modell malt den Ausschnitt verkleinert und verschoben (Video 58: Massstab 0,83): Massstab und Verschiebung erkennen
+    void imageExpandScaledAnswer()
+    {
+        QImage photo(600, 900, QImage::Format_RGB32);
+        for (int y = 0; y < 900; ++y)
+            for (int x = 0; x < 600; ++x) {
+                const double v = 0.5 + 0.25 * std::sin(x * 0.031 + std::sin(y * 0.013) * 3) + 0.25 * std::cos(y * 0.027 - x * 0.007);
+                photo.setPixel(x, y, qRgb(int(255 * v), int(200 * (1 - v)) + 30, int(120 + 100 * std::sin(x * 0.011 + y * 0.017))));
+            }
+        const expand::Strip strip{expand::Side::Right, 40};
+        const QRect crop = expand::stripCrop(photo.size(), strip);
+        const expand::Request r = expand::prepare(photo.copy(crop), expand::stripMargins(strip), QSize(1024, 1536));
+        // Antwort(u) = Gesendetes(x) mit u = 0,85 x + (60, 40)
+        QImage answer(r.image.size(), QImage::Format_ARGB32);
+        answer.fill(QColor(90, 90, 90));
+        {
+            QPainter p(&answer);
+            p.setRenderHint(QPainter::SmoothPixmapTransform);
+            p.setTransform(QTransform(0.85, 0, 0, 0.85, 60, 40));
+            p.drawImage(0, 0, r.image);
+        }
+        const expand::Placement pl = expand::answerPlacement(answer, r);
+        QVERIFY2(std::abs(pl.sx - 0.85) < 0.01 && std::abs(pl.tx - 60) < 6 && std::abs(pl.ty - 40) < 6,
+                 qPrintable(QStringLiteral("%1 %2 %3").arg(pl.sx).arg(pl.tx).arg(pl.ty)));
+    }
+
+    // Gespeicherte Antwort eines Randstreifens erneut einsetzen (VEK_STRIP_REPLAY=<Ordner> mit foto.png, streifen-2-antwort.png,
+    // VEK_STRIP_RIGHT=<Pixel>): Ausrichtung prüfen ohne neue KI-Anfrage
+    void imageExpandStripReplay()
+    {
+        const QString dir = qEnvironmentVariable("VEK_STRIP_REPLAY");
+        if (dir.isEmpty())
+            QSKIP("VEK_STRIP_REPLAY nicht gesetzt");
+        const QImage photo = QImage(dir + QStringLiteral("/foto.png")).convertToFormat(QImage::Format_RGB32);
+        const QImage answer(dir + QStringLiteral("/streifen-2-antwort.png"));
+        QVERIFY(!photo.isNull() && !answer.isNull());
+        const expand::Strip strip{expand::Side::Right, qEnvironmentVariable("VEK_STRIP_RIGHT").toInt()};
+        const QRect crop = expand::stripCrop(photo.size(), strip);
+        const QMargins sm = expand::stripMargins(strip);
+        const QSize area(crop.width() + sm.left() + sm.right(), crop.height() + sm.top() + sm.bottom());
+        const expand::Request r = expand::prepare(photo.copy(crop), sm, answer.size());
+        const expand::Placement pl = expand::answerPlacement(answer.convertToFormat(QImage::Format_ARGB32), r);
+        qInfo("Placement s %.3f/%.3f t %.1f/%.1f (Fläche %dx%d)", pl.sx, pl.sy, pl.tx, pl.ty, area.width(), area.height());
+        const QImage out = expand::applyStrip(photo, strip, answer, r);
+        QVERIFY(!out.isNull());
+        out.save(dir + QStringLiteral("/replay.png"));
+    }
+
+    void imageExpandCore()
+    {
+        using namespace vek::expand;
+        // Seitenverhältnis: 100 x 100 mm auf 16:9 -> links und rechts je 38,9 mm
+        const QMarginsF wide = toAspect(QSizeF(100, 100), 16.0 / 9.0);
+        QVERIFY(std::abs(wide.left() - 38.8889) < 1e-3 && std::abs(wide.right() - 38.8889) < 1e-3 && wide.top() == 0);
+        const QMarginsF tall = toAspect(QSizeF(160, 90), 1.0);
+        QVERIFY(std::abs(tall.top() - 35) < 1e-9 && tall.left() == 0);
+        // Bedecken mit Skalierung 2: 10 mm im Dokument = 5 mm lokal
+        const QTransform t = QTransform::fromScale(2, 2) * QTransform::fromTranslate(20, 30);
+        const QMarginsF cover = toCover(QSizeF(50, 40), t, QRectF(10, 30, 120, 80));
+        QVERIFY2(std::abs(cover.left() - 5) < 1e-9 && cover.top() == 0 && std::abs(cover.right() - 5) < 1e-9 && cover.bottom() == 0,
+                 qPrintable(QStringLiteral("%1 %2 %3 %4").arg(cover.left()).arg(cover.top()).arg(cover.right()).arg(cover.bottom())));
+        QCOMPARE(toDocument(cover, t), QMarginsF(10, 0, 10, 0));
+        QCOMPARE(fromDocument(QMarginsF(10, 0, 10, 0), t), cover);
+        // Seitenrand: Bild oben links 5 mm vom Rand, unten weit weg -> nur links und oben bis -2 mm
+        const QMarginsF edge = toPageEdge(QSizeF(100, 80), QTransform::fromTranslate(5, 5), QSizeF(297, 420), 2.0);
+        QVERIFY(std::abs(edge.left() - 7) < 1e-9 && std::abs(edge.top() - 7) < 1e-9 && edge.right() == 0 && edge.bottom() == 0);
+        // Pixel: 1000 x 800 Pixel auf 100 x 80 mm -> 10 px/mm
+        const QMargins px = pixelMargins(QSize(1000, 800), QSizeF(100, 80), QMarginsF(7, 7, 0, 0.04));
+        QCOMPARE(px, QMargins(70, 70, 0, 0));
+        QCOMPARE(exactMargins(QSize(1000, 800), QSizeF(100, 80), QMargins(70, 70, 0, 5)), QMarginsF(7, 7, 0, 0.5));
+
+        // Anfrage: Original rot 400 x 300, rechts 200 px Rand -> 600 x 300 = 2:1, Modellformat 1536 x 1024
+        QImage original(400, 300, QImage::Format_ARGB32);
+        original.fill(QColor(200, 40, 40));
+        const QMargins right(0, 0, 200, 0);
+        const Request request = prepare(original, right, QSize(1536, 1024));
+        QCOMPARE(request.image.size(), QSize(1536, 1024));
+        QCOMPARE(request.content.size(), QSize(1536, 768)); // 2:1 eingepasst
+        QCOMPARE(request.original, QRect(0, 128, 1024, 768));
+        QCOMPARE(qAlpha(request.image.pixel(1300, 500)), 0);          // neuer Rand durchsichtig
+        QCOMPARE(request.image.pixelColor(500, 500), QColor(200, 40, 40));
+        QCOMPARE(qAlpha(request.mask.pixel(500, 500)), 255);           // Original bleibt
+        QCOMPARE(qAlpha(request.mask.pixel(1023, 500)), 0);            // Kante zum Rand wird mitgemalt
+        QCOMPARE(qAlpha(request.mask.pixel(1300, 500)), 0);
+        QCOMPARE(qAlpha(request.mask.pixel(500, 50)), 0);              // Auffüllung oben ebenfalls malen
+        QVERIFY(prompt(QString()).contains(QLatin1String("Do not change")));
+        QVERIFY(prompt(QStringLiteral("more sky")).endsWith(QLatin1String("more sky")));
+        QCOMPARE(withGreyBorder(request).pixelColor(1300, 500), QColor(128, 128, 128));
+
+        // Antwort des Modells: alles grün -> neuer Rand grün, Original innen unverändert rot, an der Naht gemischt
+        QImage answer(1536, 1024, QImage::Format_RGB32);
+        answer.fill(QColor(30, 160, 60));
+        const QImage done = compose(original, right, answer, request, 10);
+        QCOMPARE(done.size(), QSize(600, 300));
+        QCOMPARE(done.pixelColor(550, 150), QColor(30, 160, 60));
+        QCOMPARE(done.pixelColor(200, 150), QColor(200, 40, 40));
+        QCOMPARE(done.pixelColor(0, 0), QColor(200, 40, 40));          // links nicht erweitert: keine Naht
+        QCOMPARE(done.pixelColor(389, 150), QColor(200, 40, 40));      // knapp vor der Naht
+        const QColor seam = done.pixelColor(397, 150);
+        QVERIFY2(seam.red() < 200 && seam.red() > 30 && seam.green() > 40, qPrintable(seam.name()));
+        // 16 Bit bleibt 16 Bit
+        QImage deep = original.convertToFormat(QImage::Format_RGBA64);
+        QCOMPARE(compose(deep, right, answer, request, 10).format(), QImage::Format_RGBA64);
+        QVERIFY(!describe(QSizeF(100, 75), QMarginsF(0, 0, 50, 0), QSize(400, 300), right).isEmpty());
+
+        // Ausrichten: Das Modell hat alles um (7, -5) Pixel verrückt und etwas aufgehellt -> zurückgeschoben und angeglichen
+        QImage scene(400, 300, QImage::Format_RGB32);
+        {
+            QPainter p(&scene);
+            QLinearGradient sky(0, 0, 0, 300);
+            sky.setColorAt(0, QColor(60, 110, 190));
+            sky.setColorAt(1, QColor(200, 210, 190));
+            p.fillRect(scene.rect(), sky);
+            p.setRenderHint(QPainter::Antialiasing);
+            for (int i = 0; i < 25; ++i) {
+                p.setBrush(QColor(40 + i * 7 % 180, 120 + i * 13 % 100, 60 + i * 29 % 150));
+                p.setPen(Qt::NoPen);
+                p.drawEllipse(QPointF(20 + i * 37 % 360, 30 + i * 53 % 240), 8 + i % 5 * 4, 6 + i % 3 * 5);
+            }
+        }
+        const Request sceneRequest = prepare(scene, right, QSize(1536, 1024));
+        QImage moved(sceneRequest.image.size(), QImage::Format_RGB32);
+        moved.fill(QColor(120, 140, 160));
+        {
+            QPainter p(&moved);
+            p.drawImage(QPoint(7, -5), sceneRequest.image);
+            p.fillRect(moved.rect(), QColor(255, 255, 255, 18)); // aufgehellt
+        }
+        QCOMPARE(answerOffset(moved, sceneRequest), QPoint(7, -5));
+        // Leicht vergrössert (Video 58: Naht nur rechts): Massstab und Verschiebung je Achse
+        QImage zoomed(sceneRequest.image.size(), QImage::Format_RGB32);
+        zoomed.fill(QColor(120, 140, 160));
+        {
+            QPainter p(&zoomed);
+            p.setRenderHint(QPainter::SmoothPixmapTransform);
+            p.setTransform(QTransform(1.015, 0, 0, 1.015, -6, 4)); // gesendet x -> Antwort 1,015 x - 6
+            p.drawImage(0, 0, sceneRequest.image);
+        }
+        const Placement zoomPlace = answerPlacement(zoomed, sceneRequest);
+        QVERIFY2(std::abs(zoomPlace.sx - 1.015) < 0.004 && std::abs(zoomPlace.sy - 1.015) < 0.004,
+                 qPrintable(QStringLiteral("%1 %2 %3 %4").arg(zoomPlace.sx).arg(zoomPlace.sy).arg(zoomPlace.tx).arg(zoomPlace.ty)));
+        const QImage zoomAligned = alignAnswer(zoomed, sceneRequest);
+        for (const QPoint& probe : {QPoint(sceneRequest.original.left() + 40, sceneRequest.original.center().y()),
+                                    QPoint(sceneRequest.original.right() - 40, sceneRequest.original.center().y())}) {
+            const QColor want = sceneRequest.image.pixelColor(probe), got = zoomAligned.pixelColor(probe);
+            QVERIFY2(std::abs(want.red() - got.red()) + std::abs(want.green() - got.green()) + std::abs(want.blue() - got.blue()) <= 30,
+                     qPrintable(QStringLiteral("%1,%2: %3 statt %4").arg(probe.x()).arg(probe.y()).arg(got.name(), want.name())));
+        }
+        const QImage aligned = alignAnswer(moved, sceneRequest);
+        const QPoint probe = sceneRequest.original.center();
+        const QColor want = sceneRequest.image.pixelColor(probe), got = aligned.pixelColor(probe);
+        QVERIFY2(std::abs(want.red() - got.red()) <= 4 && std::abs(want.green() - got.green()) <= 4 && std::abs(want.blue() - got.blue()) <= 4,
+                 qPrintable(want.name() + QLatin1Char(' ') + got.name()));
+    }
+
+    // Was hat sich am Original geändert (ROKA 01.12.): Schnappschuss je Fassung, Änderungsarten, Wortvergleich und
+    // «Geändertes übernehmen», das eigene Korrekturen in unveränderten Texten stehen lässt
+    // Datumsfelder in Vorlagen (ROKA 01.12.): [YYYY] [MM] [MMM] … beim Öffnen, Monatsname in der Sprache der Seite
+    // Stiltransfer (ROKA 01.12.): AdaIN-Modelle neben dem Programm; Ergebnis in Bildgrösse, Monets Malstruktur verändert das Bild
+    void styleTransferModel()
+    {
+        if (!matting::styleTransferReady())
+            QSKIP("Stiltransfer-Modelle oder ONNX Runtime fehlen");
+        QImage photo(320, 200, QImage::Format_ARGB32);
+        photo.fill(QColor(200, 120, 60));
+        QPainter(&photo).fillRect(QRect(40, 40, 120, 80), QColor(30, 60, 140));
+        const QImage monet(QStringLiteral(":/styles/monet-impression-soleil-levant.jpg"));
+        QVERIFY(!monet.isNull());
+        QString error;
+        const QImage styled = matting::styleTransfer(photo, monet, 0.8, 256, &error);
+        QVERIFY2(!styled.isNull(), qPrintable(error));
+        QCOMPARE(styled.size(), photo.size());
+        QVERIFY(styled.pixelColor(100, 80) != photo.pixelColor(100, 80));
+    }
+
+    // Rechter Tabulator mit Füllzeichen (Inhaltsverzeichnis): Seitenzahl bündig am rechten Rand, Punkte dazwischen
+    void rightTabVariableFont()
+    {
+        // Vorlagen Teil A (03.12.): rechter Tabulator mit Füllpunkten brach bei variabler Schrift (Source Sans 3) um
+        const int id = QFontDatabase::addApplicationFont(QStringLiteral(VEK_SOURCE_DIR "/tests/data/SourceSans3-VF.ttf"));
+        QVERIFY(id >= 0);
+        const QString family = QFontDatabase::applicationFontFamilies(id).value(0);
+        QVERIFY(!family.isEmpty());
+        const QStringList rows{QStringLiteral("Präsidentin\tAndrea Bachmann"), QStringLiteral("Vizepräsident\tLukas Gerber"),
+                               QStringLiteral("Kassier\tMarco Steiner"), QStringLiteral("Aktuarin\tSabine Huber-Keller")};
+        for (const QString& text : rows) {
+            TextObject t(TextObject::Kind::Paragraph, QSizeF(170, 30));
+            t.setPlainText(text, CharFormat(family, 10.5));
+            QList<TextParagraph> ps = t.paragraphs();
+            ps[0].rightTab = true;
+            ps[0].tabLeader = QStringLiteral(".");
+            t.setParagraphs(ps);
+            std::unique_ptr<QTextDocument> doc = t.toDocument(true);
+            TextFlow flow(*doc, {QSizeF(170, 30)}, true);
+            const int last = int(text.size()) - 1;
+            QVERIFY2(std::abs(flow.caret(last).top.y() - flow.caret(0).top.y()) < 0.01, qPrintable(text + QStringLiteral(": umgebrochen")));
+            QRectF r;
+            for (const TextPiece& piece : flow.pieces(0))
+                r = r.united(piece.path.boundingRect());
+            QVERIFY2(std::abs(r.right() - 170.0) < 1.0, qPrintable(text + QStringLiteral(": rechts bei ") + QString::number(r.right())));
+        }
+        // Fett über die Gewichtsachse: breiter als normal (Vorlagen Teil E: «fett» blieb bei variablen Schriften normal)
+        auto widthOf = [&](bool bold) {
+            TextObject t(TextObject::Kind::Artistic, QSizeF());
+            CharFormat cf(family, 20);
+            cf.bold = bold;
+            t.setPlainText(QStringLiteral("Mustermann Bold"), cf);
+            std::unique_ptr<QTextDocument> doc = t.toDocument(false);
+            TextFlow flow(*doc, {QSizeF(500, 100)}, false);
+            QRectF r;
+            for (const TextPiece& piece : flow.pieces(0))
+                r = r.united(piece.path.boundingRect());
+            return r.width();
+        };
+        // Teil C: Bodoni Moda kursiv (variabel, Achsen wght+opsz), 7,5 pt, Rahmen 75 mm – Preis brach in die nächste Zeile
+        {
+            const int bid = QFontDatabase::addApplicationFont(QStringLiteral(VEK_SOURCE_DIR "/tests/data/BodoniModa-Italic-VF.ttf"));
+            QVERIFY(bid >= 0);
+            const QString bodoni = QFontDatabase::applicationFontFamilies(bid).value(0);
+            const QString text = QStringLiteral("Chasselas · Rebhang · 26\t6.50");
+            TextObject t(TextObject::Kind::Paragraph, QSizeF(75, 20));
+            CharFormat cf(bodoni, 7.5);
+            cf.italic = true;
+            t.setPlainText(text, cf);
+            QList<TextParagraph> ps = t.paragraphs();
+            ps[0].rightTab = true;
+            t.setParagraphs(ps);
+            std::unique_ptr<QTextDocument> doc = t.toDocument(true);
+            TextFlow flow(*doc, {QSizeF(75, 20)}, true);
+            QVERIFY2(std::abs(flow.caret(int(text.size()) - 1).top.y() - flow.caret(0).top.y()) < 0.01, "Bodoni kursiv: umgebrochen");
+            QRectF r;
+            for (const TextPiece& piece : flow.pieces(0))
+                r = r.united(piece.path.boundingRect());
+            QVERIFY2(std::abs(r.right() - 75.0) < 1.0, qPrintable(QStringLiteral("Bodoni kursiv: rechts bei %1").arg(r.right())));
+            QFontDatabase::removeApplicationFont(bid);
+        }
+        const double regular = widthOf(false), bold = widthOf(true);
+        // Qt trägt die Gewichtsachse nicht durch QTextCharFormat; fett kommt dann nur über die benannten Schnitte.
+        // Ältere fontconfig (Debian 13) meldet bei nachgeladenen variablen Schriften nur einen Schnitt.
+        if (QFontDatabase::styles(family).size() < 2)
+            QEXPECT_FAIL("", "variable Schrift ohne benannte Schnitte (fontconfig): Gewichtsachse geht im Textformat verloren", Continue);
+        QVERIFY2(bold > regular * 1.03, qPrintable(QStringLiteral("normal %1, fett %2").arg(regular).arg(bold)));
+        // «Familie Schnitt» (Teil M: «Sniglet ExtraBold»): Schnitt im Namen wird zur Stärke
+        {
+            TextObject t(TextObject::Kind::Artistic, QSizeF());
+            t.setPlainText(QStringLiteral("Mustermann Bold"), CharFormat(family + QStringLiteral(" Black"), 20));
+            std::unique_ptr<QTextDocument> doc = t.toDocument(false);
+            TextFlow flow(*doc, {QSizeF(500, 100)}, false);
+            QRectF r;
+            for (const TextPiece& piece : flow.pieces(0))
+                r = r.united(piece.path.boundingRect());
+            // Dieselbe fontconfig-Grenze: ohne benannte Schnitte gibt es auch kein Black. Betrifft im Programm nur Schriften,
+            // die bei laufendem TANGENTA nachinstalliert werden (fontmatch::reloadInstalledFonts); nach dem Neustart kommen sie
+            // über fontconfig mit allen Schnitten.
+            if (QFontDatabase::styles(family).size() < 2)
+                QEXPECT_FAIL("", "variable Schrift ohne benannte Schnitte (fontconfig): kein Black", Continue);
+            QVERIFY2(r.width() > bold, qPrintable(QStringLiteral("Black %1, fett %2").arg(r.width()).arg(bold)));
+        }
+        QFontDatabase::removeApplicationFont(id);
+    }
+
+    void rightTabWithLeader()
+    {
+        auto flowOf = [](bool right, const QString& leader, QRectF* extent, int* dots) {
+            TextObject t(TextObject::Kind::Paragraph, QSizeF(80, 30));
+            t.setPlainText(QStringLiteral("Kapitel eins	12"), CharFormat(QStringLiteral("Arial"), 11));
+            QList<TextParagraph> ps = t.paragraphs();
+            ps[0].rightTab = right;
+            ps[0].tabLeader = leader;
+            t.setParagraphs(ps);
+            std::unique_ptr<QTextDocument> doc = t.toDocument(true);
+            TextFlow flow(*doc, {QSizeF(80, 30)}, true);
+            QRectF r;
+            int n = 0;
+            for (const TextPiece& piece : flow.pieces(0)) {
+                r = r.united(piece.path.boundingRect());
+                n += int(piece.extras.toSubpathPolygons().size());
+            }
+            *extent = r;
+            *dots = n;
+        };
+        QRectF plain, right;
+        int plainDots = 0, rightDots = 0;
+        flowOf(false, QString(), &plain, &plainDots);
+        flowOf(true, QStringLiteral("."), &right, &rightDots);
+        QVERIFY2(std::abs(right.right() - 80.0) < 1.0, qPrintable(QString::number(right.right())));
+        QVERIFY(plain.right() < 60.0);
+        QCOMPARE(plainDots, 0);
+        QVERIFY2(rightDots > 20, qPrintable(QString::number(rightDots)));
+        // eingerückter Absatz (Inhaltsverzeichnis Ebene 2): Punkte beginnen gleich nach dem Text, nicht um den Einzug versetzt
+        {
+            TextObject t(TextObject::Kind::Paragraph, QSizeF(80, 30));
+            t.setPlainText(QStringLiteral("Kapitel eins	12"), CharFormat(QStringLiteral("Arial"), 11));
+            QList<TextParagraph> ps = t.paragraphs();
+            ps[0].rightTab = true;
+            ps[0].tabLeader = QStringLiteral(".");
+            ps[0].indentLeft = 10.0;
+            t.setParagraphs(ps);
+            std::unique_ptr<QTextDocument> doc = t.toDocument(true);
+            TextFlow flow(*doc, {QSizeF(80, 30)}, true);
+            QRectF dots, all;
+            for (const TextPiece& piece : flow.pieces(0)) {
+                dots = dots.united(piece.extras.boundingRect());
+                all = all.united(piece.path.boundingRect());
+            }
+            // Text «Kapitel eins» (11 pt) ist rund 22 mm breit, ab 10 mm Einzug -> Punkte ab etwa 33 mm, nicht ab 43 mm
+            QVERIFY2(dots.left() < 38.0 && dots.left() > 28.0, qPrintable(QString::number(dots.left())));
+            QVERIFY2(dots.right() < all.right() - 3.0, qPrintable(QStringLiteral("%1 %2").arg(dots.right()).arg(all.right())));
+        }
+        // Speichern und Laden
+        TextObject t(TextObject::Kind::Paragraph, QSizeF(80, 30));
+        t.setPlainText(QStringLiteral("a	b"), CharFormat(QStringLiteral("Arial"), 11));
+        QList<TextParagraph> ps = t.paragraphs();
+        ps[0].rightTab = true;
+        ps[0].tabLeader = QStringLiteral(".");
+        ps[0].anchor = QStringLiteral("k1");
+        t.setParagraphs(ps);
+        std::unique_ptr<Node> back = serial::fromJson(serial::toJson(t));
+        const TextParagraph& b = node_cast<TextObject>(back.get())->paragraphs()[0];
+        QVERIFY(b.rightTab);
+        QCOMPARE(b.tabLeader, QStringLiteral("."));
+        QCOMPARE(b.anchor, QStringLiteral("k1"));
+    }
+
+    // Hurenkinder und Schusterjungen (ROKA 02.12.): zwei verkettete Rahmen, Absatz 2 mit vier Zeilen
+    void baselineGridPerParagraph()
+    {
+        // ROKA 03.12. (wie InDesign): Absatz folgt dem Dokumentraster mit allen Zeilen, nur der ersten oder gar nicht
+        const QString heading = QStringLiteral("Jahresbericht des Naturschutzvereins Erlenmoos");
+        const QString body = QStringLiteral("eins zwei drei vier fünf sechs sieben acht neun zehn elf zwölf dreizehn vierzehn");
+        QList<double> lines;
+        for (int i = 0; i < 60; ++i)
+            lines << 5.0 + 5.0 * i;
+        auto measure = [&](TextParagraph::GridAlign mode) {
+            TextObject t(TextObject::Kind::Paragraph, QSizeF(60, 300));
+            t.setPlainText(heading + QLatin1Char('\n') + body, CharFormat(QStringLiteral("Arial"), 10));
+            QList<TextParagraph> ps = t.paragraphs();
+            for (TextRun& r : ps[0].runs)
+                r.format.sizePt = 20;
+            ps[0].gridAlign = mode;
+            t.setParagraphs(ps);
+            std::unique_ptr<QTextDocument> doc = t.toDocument(true);
+            TextFlow flow(*doc, {QSizeF(60, 300)}, true, {lines});
+            // Zeilenanfänge über die Caret-Höhen: erste und zweite Zeile der Überschrift, zwei Zeilen des Fliesstexts
+            QList<double> tops;
+            double last = -1;
+            for (int i = 0; i < doc->characterCount() - 1; ++i) {
+                const double y = flow.caret(i).top.y();
+                if (y > last + 0.01) {
+                    tops << y;
+                    last = y;
+                }
+            }
+            return tops;
+        };
+        const QList<double> all = measure(TextParagraph::GridAlign::AllLines);
+        const QList<double> first = measure(TextParagraph::GridAlign::FirstLine);
+        const QList<double> none = measure(TextParagraph::GridAlign::None);
+        QVERIFY2(all.size() >= 4 && first.size() >= 4 && none.size() >= 4, qPrintable(QString::number(all.size())));
+        auto onGrid = [](double d) { return std::abs(d / 5.0 - std::round(d / 5.0)) < 0.002; };
+        // Alle Zeilen: Abstand der Überschriftzeilen ein Vielfaches des Rasters (grosse Schrift -> 2 Schritte)
+        QVERIFY2(onGrid(all[1] - all[0]) && all[1] - all[0] >= 9.99, qPrintable(QString::number(all[1] - all[0])));
+        // Nur erste Zeile: eigener, engerer Zeilenabstand
+        QVERIFY2(first[1] - first[0] < all[1] - all[0] - 0.5, qPrintable(QStringLiteral("%1 %2").arg(first[1] - first[0]).arg(all[1] - all[0])));
+        QCOMPARE(first[0], all[0]); // erste Zeile auf derselben Rasterlinie
+        // Nicht ausrichten: erste Zeile ganz oben, nicht auf die Rasterlinie geschoben
+        QVERIFY2(none[0] < all[0] - 0.01 || !onGrid(none[1] - none[0]), qPrintable(QStringLiteral("%1 %2").arg(none[0]).arg(all[0])));
+        // Der Fliesstext danach rastet in allen Fällen wieder ein: seine Zeilen liegen 5 mm auseinander
+        for (const QList<double>& t : {all, first, none})
+            QVERIFY2(std::abs((t[t.size() - 1] - t[t.size() - 2]) - 5.0) < 0.01, qPrintable(QString::number(t[t.size() - 1] - t[t.size() - 2])));
+        // Speichern und Laden, Stil überträgt die Einstellung
+        TextParagraph p;
+        p.gridAlign = TextParagraph::GridAlign::FirstLine;
+        StyleSheet sheet;
+        ParagraphStyle h;
+        h.name = QStringLiteral("Überschrift 1");
+        h.paragraph = p;
+        sheet.paragraphs << h;
+        const StyleSheet back = StyleSheet::fromJson(sheet.toJson());
+        TextParagraph target;
+        back.applyParagraph(target, QStringLiteral("Überschrift 1"));
+        QCOMPARE(target.gridAlign, TextParagraph::GridAlign::FirstLine);
+    }
+
+    void tabJumpsToHangingIndent()
+    {
+        // Vorlagen Teil L (03.12.): Tabulator nach der Nummer bei hängendem Einzug sprang auf den Standard-Tabstopp
+        // (12,5 mm) statt wie in Word auf den linken Einzug
+        TextObject t(TextObject::Kind::Paragraph, QSizeF(100, 30));
+        t.setPlainText(QStringLiteral("1	Marktplatz"), CharFormat(QStringLiteral("Arial"), 10));
+        QList<TextParagraph> ps = t.paragraphs();
+        ps[0].indentLeft = 8.0; // erste Zeile beginnt bei 3 mm, Text danach bei 8 mm
+        ps[0].indentFirst = -5.0;
+        t.setParagraphs(ps);
+        std::unique_ptr<QTextDocument> doc = t.toDocument(true);
+        TextFlow flow(*doc, {QSizeF(100, 30)}, true);
+        QList<double> lefts;
+        for (const TextPiece& piece : flow.pieces(0))
+            for (const QPolygonF& poly : piece.path.toSubpathPolygons())
+                lefts << poly.boundingRect().left();
+        std::sort(lefts.begin(), lefts.end());
+        QVERIFY(!lefts.isEmpty());
+        // erste Glyphe «1» am Rand, «M» beim Einzug 5 mm
+        double text = 1e9;
+        for (double l : lefts)
+            if (l > lefts.first() + 2.0)
+                text = std::min(text, l);
+        QVERIFY2(std::abs(text - lefts.first() - 5.0) < 0.8, qPrintable(QStringLiteral("Rand %1, Text %2").arg(lefts.first()).arg(text)));
+    }
+
+    void bulletFollowsIndent()
+    {
+        // Vorlagen Teil G (03.12.): der Aufzählungspunkt blieb bei Absatzeinzug am Rahmenrand stehen
+        auto gap = [](double indent) {
+            TextObject t(TextObject::Kind::Paragraph, QSizeF(100, 30));
+            t.setPlainText(QStringLiteral("Aufgabe"), CharFormat(QStringLiteral("Arial"), 10));
+            QList<TextParagraph> ps = t.paragraphs();
+            ps[0].bullet = true;
+            ps[0].indentLeft = indent;
+            t.setParagraphs(ps);
+            std::unique_ptr<QTextDocument> doc = t.toDocument(true);
+            TextFlow flow(*doc, {QSizeF(100, 30)}, true);
+            double bulletLeft = 1e9, textLeft = 1e9;
+            for (const TextPiece& piece : flow.pieces(0)) {
+                const QRectF all = piece.path.boundingRect();
+                const QRectF extras = piece.extras.boundingRect();
+                bulletLeft = std::min(bulletLeft, extras.left());
+                // Text = Glyphen ohne den Punkt: rechts vom Punkt
+                for (const QPolygonF& poly : piece.path.toSubpathPolygons())
+                    if (poly.boundingRect().left() > extras.right() + 0.01)
+                        textLeft = std::min(textLeft, poly.boundingRect().left());
+                Q_UNUSED(all);
+            }
+            return std::pair{bulletLeft, textLeft - bulletLeft};
+        };
+        const auto [b0, g0] = gap(0.0);
+        const auto [b3, g3] = gap(3.0);
+        QVERIFY2(std::abs((b3 - b0) - 3.0) < 0.05, qPrintable(QStringLiteral("Punkt %1 -> %2").arg(b0).arg(b3)));
+        QVERIFY2(std::abs(g3 - g0) < 0.05, qPrintable(QStringLiteral("Abstand %1 -> %2").arg(g0).arg(g3)));
+    }
+
+    void keepLinesTogetherSingleWord()
+    {
+        // ROKA 03.12. (Video 70): ein einzelnes Wort allein auf der letzten Zeile ist ebenfalls ein Hurenkind
+        const CharFormat font(QStringLiteral("Arial"), 10);
+        const QString text = QStringLiteral("Am ersten Samstag des Monats zeigen wir dort, wie eine Röstung abläuft und Sie dürfen "
+                                            "die frischen Bohnen gleich probieren.");
+        auto lastLineWords = [&](int keep, double width) {
+            TextObject t(TextObject::Kind::Paragraph, QSizeF(width, 500));
+            t.setPlainText(text, font);
+            QList<TextParagraph> ps = t.paragraphs();
+            for (TextParagraph& para : ps)
+                para.keepFirst = para.keepLast = keep;
+            t.setParagraphs(ps);
+            std::unique_ptr<QTextDocument> doc = t.toDocument(true);
+            TextFlow flow(*doc, {QSizeF(width, 500)}, true);
+            const double lastTop = flow.caret(int(text.size())).top.y();
+            int words = 0;
+            for (int i = 0; i < text.size(); ++i)
+                if ((i == 0 || text.at(i - 1) == QLatin1Char(' ')) && text.at(i) != QLatin1Char(' ')
+                    && std::abs(flow.caret(i).top.y() - lastTop) < 0.01)
+                    ++words;
+            return words;
+        };
+        // Breite suchen, bei der ohne Regel nur «probieren.» auf der letzten Zeile steht
+        double width = 0;
+        for (double w = 30; w <= 120 && width == 0; w += 0.5)
+            if (lastLineWords(1, w) == 1)
+                width = w;
+        QVERIFY2(width > 0, "keine Breite mit einzelnem Wort gefunden");
+        QCOMPARE(lastLineWords(1, width), 1);
+        QVERIFY2(lastLineWords(2, width) >= 2, qPrintable(QString::number(width)));
+    }
+
+    void keepLinesTogether()
+    {
+        const CharFormat font(QStringLiteral("Arial"), 10);
+        const QString second = QStringLiteral("eins zwei drei vier fünf sechs sieben acht neun zehn elf zwölf dreizehn vierzehn "
+                                              "fünfzehn sechzehn siebzehn achtzehn neunzehn zwanzig einundzwanzig");
+        auto makeDoc = [&](int keep) {
+            TextObject t(TextObject::Kind::Paragraph, QSizeF(40, 500));
+            t.setPlainText(QStringLiteral("Erster\n") + second, font);
+            QList<TextParagraph> ps = t.paragraphs();
+            for (TextParagraph& para : ps)
+                para.keepFirst = para.keepLast = keep;
+            t.setParagraphs(ps);
+            return t.toDocument(true);
+        };
+        // Zeilenhöhe und Zeilenzahl von Absatz 2 messen (ein hoher Rahmen)
+        std::unique_ptr<QTextDocument> probe = makeDoc(1);
+        const int secondStart = probe->findBlockByNumber(1).position();
+        double lineH = 0;
+        int secondLines = 0;
+        {
+            TextFlow tall(*probe, {QSizeF(40, 500)}, true);
+            lineH = tall.caret(0).height;
+            const double top2 = tall.caret(secondStart).top.y();
+            const double bottom = tall.caret(probe->characterCount() - 1).top.y();
+            secondLines = int(std::lround((bottom - top2) / lineH)) + 1;
+        }
+        QVERIFY2(lineH > 1 && secondLines >= 4, qPrintable(QStringLiteral("%1 %2").arg(lineH).arg(secondLines)));
+        auto firstInSecondFrame = [&](int keep, double frameLines) {
+            std::unique_ptr<QTextDocument> doc = makeDoc(keep);
+            TextFlow flow(*doc, {QSizeF(40, lineH * frameLines), QSizeF(40, 500)}, true);
+            return flow.frameRange(1).first;
+        };
+        // Schusterjunge: Platz für Absatz 1 und eine Zeile von Absatz 2
+        const int orphanOff = firstInSecondFrame(1, 2.5);
+        const int orphanOn = firstInSecondFrame(2, 2.5);
+        QVERIFY2(orphanOff > secondStart, qPrintable(QString::number(orphanOff))); // ohne: eine Zeile bleibt zurück
+        QCOMPARE(orphanOn, secondStart);                                            // mit: ganzer Absatz hinüber
+        // Hurenkind: Platz für alles ausser der letzten Zeile von Absatz 2
+        const double room = 1 + secondLines - 1 + 0.5;
+        const int widowOff = firstInSecondFrame(1, room);
+        const int widowOn = firstInSecondFrame(2, room);
+        QVERIFY2(widowOn < widowOff && widowOn > secondStart, qPrintable(QStringLiteral("%1 %2 %3").arg(widowOn).arg(widowOff).arg(secondStart)));
+        // genau zwei Zeilen im zweiten Rahmen
+        {
+            std::unique_ptr<QTextDocument> doc = makeDoc(2);
+            TextFlow flow(*doc, {QSizeF(40, lineH * room), QSizeF(40, 500)}, true);
+            const double a = flow.caret(flow.frameRange(1).first).top.y(), b = flow.caret(doc->characterCount() - 1).top.y();
+            QCOMPARE(int(std::lround((b - a) / lineH)) + 1, 2);
+        }
+        // Speichern/Laden und Absatzstil
+        TextObject t(TextObject::Kind::Paragraph, QSizeF(40, 50));
+        t.setPlainText(QStringLiteral("x"), font);
+        QList<TextParagraph> ps = t.paragraphs();
+        ps[0].keepFirst = 3;
+        ps[0].keepLast = 2;
+        t.setParagraphs(ps);
+        std::unique_ptr<Node> back = serial::fromJson(serial::toJson(t));
+        QCOMPARE(node_cast<TextObject>(back.get())->paragraphs()[0].keepFirst, 3);
+        QCOMPARE(node_cast<TextObject>(back.get())->paragraphs()[0].keepLast, 2);
+    }
+
+    void duplicateIdsOnLoadAndCopy()
+    {
+        // Fehlerbericht 05.12. (Kalender 2027): doppelte Ids in der Datei. Die Linie auf Seite 2 hatte dieselbe Id wie
+        // eine Linie auf Seite 1; der Text am Pfad auf Seite 2 hing danach an der Linie von Seite 1.
+        QString error;
+        std::unique_ptr<Document> doc = io::load(QStringLiteral(VEK_SOURCE_DIR "/tests/data/doppelte-ids.vek"), &error);
+        QVERIFY2(doc, qPrintable(error));
+        QVERIFY(doc->loadNotice().contains(QStringLiteral("doppelte")));
+        QCOMPARE(doc->pageOf(500), &doc->page(0)); // erstes Vorkommen behält seine Id
+        const TextObject* text = nullptr;
+        std::function<void(const Node&)> findText = [&](const Node& n) {
+            if (const auto* t = node_cast<TextObject>(&n); t && t->onPath())
+                text = t;
+            for (int i = 0; i < n.childCount(); ++i)
+                findText(*n.child(i));
+        };
+        findText(doc->page(1));
+        QVERIFY(text);
+        QVERIFY(text->pathObject() != 500);
+        QCOMPARE(doc->pageOf(text->pathObject()), &doc->page(1));
+        QVERIFY2(text->path().boundingRect().center().y() > 250,
+                 qPrintable(QString::number(text->path().boundingRect().center().y())));
+
+        // Keine Kaskade: neue Ids liegen über der grössten; eindeutige Knoten (auch 13, das ein Zähler ab 13 träfe) bleiben
+        {
+            auto node = [](const QString& id, const QJsonArray& children = {}) {
+                QJsonObject o{{QStringLiteral("id"), id}};
+                if (!children.isEmpty())
+                    o[QStringLiteral("children")] = children;
+                return o;
+            };
+            QJsonObject root = node(QStringLiteral("1"), {node(QStringLiteral("2"), {node(QStringLiteral("10")), node(QStringLiteral("12"))}),
+                                                          node(QStringLiteral("3"), {node(QStringLiteral("12")), node(QStringLiteral("13"))})});
+            const serial::IdRepair r = serial::repairDuplicateIds(root);
+            QCOMPARE(r.renumbered, 1);
+            const QJsonArray second = root[QStringLiteral("children")].toArray()[1].toObject()[QStringLiteral("children")].toArray();
+            QCOMPARE(second[0].toObject()[QStringLiteral("id")].toString(), QStringLiteral("14"));
+            QCOMPARE(second[1].toObject()[QStringLiteral("id")].toString(), QStringLiteral("13"));
+        }
+
+        // Kopieren (Ids::Drop): kopierter Text am Pfad folgt der kopierten Linie, nicht dem Original
+        Document d;
+        NodeId curve = InvalidNodeId, onPath = InvalidNodeId;
+        const NodeId layer = d.page(0).child(0)->id();
+        {
+            Transaction tx(d, QStringLiteral("Aufbau"));
+            auto c = std::make_unique<CurveObject>();
+            c->setSubPaths({SubPath{{CurveNode{QPointF(20, 100)}, CurveNode{QPointF(180, 100)}}, false}});
+            curve = tx.insert(layer, -1, std::move(c));
+            auto t = std::make_unique<TextObject>(TextObject::Kind::Artistic);
+            t->setPlainText(QStringLiteral("Am Pfad"), CharFormat(QStringLiteral("Arial"), 20));
+            t->setPathFit(curve, 0, 0, false);
+            onPath = tx.insert(layer, -1, std::move(t));
+            tx.commit();
+        }
+        {
+            Transaction tx(d, QStringLiteral("Duplizieren"));
+            tx.insert(layer, -1, serial::fromJson(serial::toJson(*d.find(onPath)), serial::Ids::Drop)); // Text zuerst
+            tx.insert(layer, -1, serial::fromJson(serial::toJson(*d.find(curve)), serial::Ids::Drop));
+            tx.commit();
+        }
+        const Node& lay = *d.page(0).child(0);
+        const auto* copyText = node_cast<TextObject>(lay.child(2));
+        const auto* copyCurve = node_cast<CurveObject>(lay.child(3));
+        QVERIFY(copyText && copyCurve);
+        QCOMPARE(copyText->pathObject(), copyCurve->id());
+        QCOMPARE(d.findAs<TextObject>(onPath)->pathObject(), curve);
+        d.undo();
+        QCOMPARE(lay.childCount(), 2);
+        d.redo();
+        QCOMPARE(node_cast<TextObject>(d.page(0).child(0)->child(2))->pathObject(), d.page(0).child(0)->child(3)->id());
+    }
+
+    void templateDateFields()
+    {
+        const QDateTime when(QDate(2027, 3, 6), QTime(9, 5, 4));
+        const QLocale de(QStringLiteral("de_CH")), fr(QStringLiteral("fr_FR"));
+        QCOMPARE(templatefields::fill(QStringLiteral("Bern, [DD].[MM].[YYYY] um [HH]:[mm]"), when, de), QStringLiteral("Bern, 06.03.2027 um 09:05"));
+        QCOMPARE(templatefields::fill(QStringLiteral("[D]. [MMM] [YY], [DDDD], [H]:[mm]:[ss]"), when, de), QStringLiteral("6. März 27, Samstag, 9:05:04"));
+        QCOMPARE(templatefields::fill(QStringLiteral("[MMM] [M]"), when, fr), QStringLiteral("mars 3"));
+        // Jahr mit Versatz (Neujahrskarte im Dezember); bei anderen Feldern bleibt der Versatz stehen
+        QCOMPARE(templatefields::fill(QStringLiteral("Prosit [YYYY+1]! Rückblick [YYYY-1], [YY+1]"), when, de),
+                 QStringLiteral("Prosit 2028! Rückblick 2026, 28"));
+        QCOMPARE(templatefields::fill(QStringLiteral("[MM+1]"), when, de), QStringLiteral("[MM+1]"));
+        // Zentrierter Grafiktext: Mitte bleibt stehen, wenn das Datum kürzer ist als das Feld (Vorlagen Teil I)
+        {
+            Document d;
+            NodeId id = InvalidNodeId;
+            {
+                Transaction tx(d, QStringLiteral("Aufbau"));
+                auto t = std::make_unique<TextObject>(TextObject::Kind::Artistic);
+                t->setPlainText(QStringLiteral("Bezug [YYYY+1] im Frühling"), CharFormat(QStringLiteral("Arial"), 20));
+                QList<TextParagraph> ps = t->paragraphs();
+                ps[0].align = TextParagraph::Align::Center;
+                t->setParagraphs(ps);
+                t->setTransform(QTransform::fromTranslate(50, 50));
+                id = tx.insert(d.page(0).child(0)->id(), -1, std::move(t));
+                tx.commit();
+            }
+            const double centerBefore = d.findAs<TextObject>(id)->path().boundingRect().center().x();
+            QCOMPARE(templatefields::fillDocument(d, when), 1);
+            const auto* filled = d.findAs<TextObject>(id);
+            QVERIFY(filled && filled->paragraphs().first().runs.first().text.contains(QStringLiteral("2028")));
+            QVERIFY2(std::abs(filled->path().boundingRect().center().x() - centerBefore) < 0.05,
+                     qPrintable(QStringLiteral("%1 -> %2").arg(centerBefore).arg(filled->path().boundingRect().center().x())));
+        }
+        QCOMPARE(templatefields::fill(QStringLiteral("[XX] [mm] [Mm]"), when, de), QStringLiteral("[XX] 05 [Mm]")); // nur bekannte Felder
+        QVERIFY(!templatefields::contains(QStringLiteral("Preis [CHF]")));
+        Document doc;
+        NodeId text = InvalidNodeId, table = InvalidNodeId;
+        {
+            Transaction tx(doc, QStringLiteral("Aufbau"));
+            auto t = std::make_unique<TextObject>(TextObject::Kind::Artistic);
+            t->setPlainText(QStringLiteral("Rechnung vom [DD].[MM].[YYYY]"));
+            text = tx.insert(doc.page(0).child(0)->id(), -1, std::move(t));
+            auto tb = std::make_unique<TableObject>(QSizeF(60, 20), 2, 2);
+            tb->setCellText(1, 1, QStringLiteral("[MMM] [YYYY]"));
+            table = tx.insert(doc.page(0).child(0)->id(), -1, std::move(tb));
+            tx.commit();
+        }
+        doc.setClean();
+        const int steps = doc.undoCount();
+        QCOMPARE(templatefields::fillDocument(doc, when), 2);
+        QCOMPARE(doc.findAs<TextObject>(text)->plainText(), QStringLiteral("Rechnung vom 06.03.2027"));
+        QVERIFY(doc.findAs<TableObject>(table)->cell(1, 1).text.endsWith(QStringLiteral(" 2027")));
+        QCOMPARE(doc.undoCount(), steps);
+        QCOMPARE(templatefields::fillDocument(doc, when), 0);
+        // Seite ohne eigene Sprache: Oberflächensprache (Video 61: englische Oberfläche, deutsches System -> «Dezember»)
+        templatefields::setFallbackLanguage(QStringLiteral("en"));
+        {
+            Transaction tx(doc, QStringLiteral("Feld"));
+            tx.modify<TableObject>(table, [](TableObject& t) { t.setCellText(0, 0, QStringLiteral("[MMM]")); });
+            tx.commit();
+        }
+        templatefields::fillDocument(doc, when);
+        templatefields::setFallbackLanguage(QString());
+        QCOMPARE(doc.findAs<TableObject>(table)->cell(0, 0).text, QStringLiteral("March"));
+    }
+
+    void multilingualSourceChanges()
+    {
+        Document doc;
+        NodeId title = InvalidNodeId, body = InvalidNodeId, box = InvalidNodeId, gone = InvalidNodeId;
+        const NodeId layer = doc.page(0).child(0)->id();
+        {
+            Transaction tx(doc, QStringLiteral("Aufbau"));
+            auto t1 = std::make_unique<TextObject>(TextObject::Kind::Artistic);
+            t1->setPlainText(QStringLiteral("Schaukäserei Bergwies"));
+            title = tx.insert(layer, -1, std::move(t1));
+            auto t2 = std::make_unique<TextObject>(TextObject::Kind::Paragraph, QSizeF(80, 30));
+            t2->setPlainText(QStringLiteral("Führungen jeden Samstag um 10 Uhr."));
+            body = tx.insert(layer, -1, std::move(t2));
+            box = tx.insert(layer, -1, std::make_unique<RectangleObject>(QSizeF(20, 10)));
+            auto t3 = std::make_unique<TextObject>(TextObject::Kind::Artistic);
+            t3->setPlainText(QStringLiteral("Nur im Sommer"));
+            gone = tx.insert(layer, -1, std::move(t3));
+            tx.commit();
+        }
+        {
+            Transaction tx(doc, QStringLiteral("Sprache"));
+            QVERIFY(doclang::addLanguage(tx, doc, QStringLiteral("en"), QStringLiteral("de")));
+            tx.commit();
+        }
+        doc.setActiveLanguage(QStringLiteral("en"));
+        const Page* en = &doc.page(0);
+        QVERIFY(!en->sourceSnapshot().isEmpty());
+        QCOMPARE(en->sourceSnapshot().size(), 4);
+        QVERIFY(doclang::sourceChanges(doc, *en).isEmpty());
+        // «Übersetzung» von Hand inkl. eigener Korrektur im Titel
+        auto counterpart = [&doc](NodeId original) {
+            NodeId found = InvalidNodeId;
+            std::function<void(const Node&)> walk = [&](const Node& n) {
+                if (n.sourceId() == original)
+                    found = n.id();
+                for (int c = 0; c < n.childCount(); ++c)
+                    walk(*n.child(c));
+            };
+            walk(doc.page(0));
+            return found;
+        };
+        {
+            Transaction tx(doc, QStringLiteral("Übersetzt"));
+            tx.modify<TextObject>(counterpart(title), [](TextObject& t) { t.setPlainText(QStringLiteral("Bergwies Show Dairy")); });
+            tx.modify<TextObject>(counterpart(body), [](TextObject& t) { t.setPlainText(QStringLiteral("Guided tours every Saturday at 10 am.")); });
+            tx.commit();
+        }
+        // Original ändern: Text, Lage, neu, gelöscht
+        doc.setActiveLanguage(QStringLiteral("de"));
+        {
+            Transaction tx(doc, QStringLiteral("Original"));
+            tx.modify<TextObject>(body, [](TextObject& t) { t.setPlainText(QStringLiteral("Führungen jeden Sonntag um 11 Uhr.")); });
+            tx.modifySubtree<DrawObject>(box, [](DrawObject& o) { o.applyTransform(QTransform::fromTranslate(30, 5)); });
+            auto t4 = std::make_unique<TextObject>(TextObject::Kind::Artistic);
+            t4->setPlainText(QStringLiteral("Eintritt frei"));
+            tx.insert(layer, -1, std::move(t4));
+            tx.remove(gone);
+            tx.commit();
+        }
+        doc.setActiveLanguage(QStringLiteral("en"));
+        en = &doc.page(0);
+        QCOMPARE(doc.variantState(0, QStringLiteral("en")), Document::VariantState::Outdated);
+        const QList<doclang::SourceChange> changes = doclang::sourceChanges(doc, *en);
+        QCOMPARE(changes.size(), 4);
+        QHash<int, doclang::SourceChange> byKind;
+        for (const doclang::SourceChange& c : changes)
+            byKind.insert(int(c.kind), c);
+        const doclang::SourceChange text = byKind.value(int(doclang::SourceChange::Kind::Text));
+        QCOMPARE(text.originalId, body);
+        QCOMPARE(text.before, QStringLiteral("Führungen jeden Samstag um 10 Uhr."));
+        QCOMPARE(text.after, QStringLiteral("Führungen jeden Sonntag um 11 Uhr."));
+        QCOMPARE(text.variantId, counterpart(body));
+        QCOMPARE(byKind.value(int(doclang::SourceChange::Kind::Changed)).originalId, box);
+        QCOMPARE(byKind.value(int(doclang::SourceChange::Kind::Added)).after, QStringLiteral("Eintritt frei"));
+        QCOMPARE(byKind.value(int(doclang::SourceChange::Kind::Removed)).before, QStringLiteral("Nur im Sommer"));
+        // Wortvergleich: nur die geänderten Wörter markiert
+        const QString diff = doclang::wordDiffHtml(text.before, text.after);
+        QVERIFY2(diff.contains(QStringLiteral("line-through\">Samstag</span>")), qPrintable(diff));
+        QVERIFY2(diff.contains(QStringLiteral("font-weight:600\">Sonntag</span>")), qPrintable(diff));
+        QVERIFY(diff.startsWith(QStringLiteral("Führungen jeden ")));
+        QVERIFY(diff.contains(QStringLiteral(" um ")));
+        QVERIFY2(diff.contains(QStringLiteral("Samstag</span>&#8201;→&#8201;<span")), qPrintable(diff)); // nicht aneinander
+        // Nur Geändertes übernehmen
+        QList<NodeId> retranslate;
+        {
+            Transaction tx(doc, QStringLiteral("Übernehmen"));
+            retranslate = doclang::applySourceChanges(tx, doc, doc.page(0));
+            tx.commit();
+        }
+        en = &doc.page(0);
+        QCOMPARE(retranslate.size(), 2); // geänderter Text und neuer Text
+        QVERIFY(retranslate.contains(counterpart(body)));
+        QCOMPARE(doc.findAs<TextObject>(counterpart(body))->plainText(), QStringLiteral("Führungen jeden Sonntag um 11 Uhr."));
+        QCOMPARE(doc.findAs<TextObject>(counterpart(title))->plainText(), QStringLiteral("Bergwies Show Dairy")); // Korrektur bleibt
+        QCOMPARE(counterpart(gone), InvalidNodeId);
+        QVERIFY(qAbs(doc.findAs<DrawObject>(counterpart(box))->boundingRect().left()
+                     - doc.findAs<DrawObject>(box)->boundingRect().left()) < 1e-6);
+        QVERIFY(doc.variantState(0, QStringLiteral("en")) != Document::VariantState::Outdated);
+        QVERIFY(doclang::sourceChanges(doc, *en).isEmpty());
+        // Speichern und Laden behalten den Schnappschuss
+        const QJsonObject json = serial::toJson(*en, serial::Ids::Keep);
+        QVERIFY(json.contains(QStringLiteral("sourceSnapshot")));
+        std::unique_ptr<Node> back = serial::fromJson(json, serial::Ids::Keep);
+        QCOMPARE(node_cast<Page>(back.get())->sourceSnapshot(), en->sourceSnapshot());
+    }
+
+    void multilingualDocument()
+    {
+        Document doc;
+        NodeId p1 = doc.page(0).id();
+        NodeId first = InvalidNodeId, second = InvalidNodeId, p2 = InvalidNodeId;
+        {
+            Transaction tx(doc, QStringLiteral("Aufbau"));
+            p2 = tx.insert(doc.root().id(), 2, createPage(Page::A4, QStringLiteral("Ebene 1")));
+            auto a = std::make_unique<TextObject>(TextObject::Kind::Paragraph, QSizeF(60, 20));
+            a->setPlainText(QStringLiteral("Guten Tag, dies ist ein langer Text, der auf die nächste Seite weiterläuft."));
+            first = tx.insert(doc.page(0).child(0)->id(), -1, std::move(a));
+            second = tx.insert(doc.find(p2)->child(0)->id(), -1, std::make_unique<TextObject>(TextObject::Kind::Paragraph, QSizeF(60, 20)));
+            tx.modify<TextObject>(first, [second](TextObject& t) { t.setNextFrame(second); });
+            tx.commit();
+        }
+        QVERIFY(!doc.isMultilingual());
+        QCOMPARE(doc.pageCount(), 2);
+
+        // Neue Sprache: Kopie jeder Seite, Kette zeigt auf die Kopien
+        {
+            Transaction tx(doc, QStringLiteral("Sprache"));
+            QVERIFY(doclang::addLanguage(tx, doc, QStringLiteral("en"), QStringLiteral("de")));
+            tx.commit();
+        }
+        QCOMPARE(doc.languages(), (QStringList{QStringLiteral("de"), QStringLiteral("en")}));
+        QVERIFY(doc.isMultilingual());
+        QCOMPARE(doc.originalPageCount(), 2);
+        QCOMPARE(doc.root().childCount(), 5);
+        QCOMPARE(doc.activeLanguage(), QStringLiteral("de"));
+        QCOMPARE(doc.page(0).id(), p1);
+        doc.setActiveLanguage(QStringLiteral("en"));
+        QCOMPARE(doc.pageCount(), 2);
+        const Page& en1 = doc.page(0);
+        const Page& en2 = doc.page(1);
+        QVERIFY(en1.isVariant() && en2.isVariant());
+        QCOMPARE(en1.language(), QStringLiteral("en"));
+        QCOMPARE(en1.variantOf(), p1);
+        QCOMPARE(en2.variantOf(), p2);
+        QCOMPARE(doc.pageIndex(en2.id()), 1);
+        QCOMPARE(doc.pageIndex(p1), -1); // Original gehört nicht zur englischen Seitenfolge
+        const auto* enFirst = node_cast<TextObject>(en1.child(0)->child(0));
+        const auto* enSecond = node_cast<TextObject>(en2.child(0)->child(0));
+        QVERIFY(enFirst && enSecond);
+        QVERIFY(enFirst->id() != first);
+        QCOMPARE(enFirst->sourceId(), first);
+        QCOMPARE(enFirst->nextFrame(), enSecond->id());
+        QCOMPARE(enFirst->chain(), (QList<NodeId>{enFirst->id(), enSecond->id()}));
+        QCOMPARE(doc.findAs<TextObject>(first)->chain(), (QList<NodeId>{first, second}));
+        // Silbentrennung in der Sprache der Seite
+        QCOMPARE(enFirst->hyphenationLanguage(), QStringLiteral("en"));
+        QCOMPARE(doc.findAs<TextObject>(first)->hyphenationLanguage(), QStringLiteral("de"));
+        QCOMPARE(Hyphenator::forLanguage(QString()), &Hyphenator::german());
+        QCOMPARE(Hyphenator::forLanguage(QStringLiteral("zh-CN")), nullptr);
+        QCOMPARE(Hyphenator::forLanguage(QStringLiteral("en-US"))->hyphenated(QStringLiteral("hyphenation")), QStringLiteral("hy-phen-ation"));
+        for (const auto& [code, word] : {std::pair{"fr", "ordinateur"}, std::pair{"it", "calcolatore"}, std::pair{"es", "computadora"},
+                                         std::pair{"pt", "computador"}, std::pair{"en-GB", "information"}}) {
+            const Hyphenator* h = Hyphenator::forLanguage(QString::fromLatin1(code));
+            QVERIFY2(h, code);
+            QVERIFY2(h->hyphenated(QString::fromLatin1(word)).count(QLatin1Char('-')) >= 2, qPrintable(h->hyphenated(QString::fromLatin1(word))));
+        }
+        QCOMPARE(doc.variantState(0, QStringLiteral("en")), Document::VariantState::Copy);
+        QCOMPARE(doc.variantState(0, QStringLiteral("de")), Document::VariantState::Original);
+
+        // Original ändern: Fassung veraltet; neu aus dem Original: übersetzt, Kette wieder auf die englische Seite 2
+        {
+            Transaction tx(doc, QStringLiteral("Text"));
+            tx.modify<TextObject>(first, [](TextObject& t) { t.setPlainText(QStringLiteral("Neuer Text")); });
+            tx.commit();
+        }
+        QCOMPARE(doc.variantState(0, QStringLiteral("en")), Document::VariantState::Outdated);
+        QCOMPARE(doc.variantState(1, QStringLiteral("en")), Document::VariantState::Copy);
+        {
+            Transaction tx(doc, QStringLiteral("Neu übersetzen"));
+            QVERIFY(doclang::refreshVariant(tx, doc, p1, QStringLiteral("en"), true) != InvalidNodeId);
+            tx.commit();
+        }
+        QCOMPARE(doc.variantState(0, QStringLiteral("en")), Document::VariantState::Translated);
+        const auto* renewed = node_cast<TextObject>(doc.page(0).child(0)->child(0));
+        QVERIFY(renewed);
+        QCOMPARE(renewed->plainText(), QStringLiteral("Neuer Text"));
+        QCOMPARE(renewed->nextFrame(), node_cast<TextObject>(doc.page(1).child(0)->child(0))->id());
+
+        // Speichern und Laden: Sprachen, Fassungen und Zustand bleiben
+        const QByteArray bytes = io::saveToBytes(doc);
+        QVERIFY(!bytes.isEmpty());
+        std::unique_ptr<Document> loaded = io::loadFromBytes(bytes);
+        QVERIFY(loaded);
+        QCOMPARE(loaded->languages(), doc.languages());
+        QCOMPARE(loaded->originalPageCount(), 2);
+        QCOMPARE(loaded->variantState(0, QStringLiteral("en")), Document::VariantState::Translated);
+        QCOMPARE(loaded->variantState(1, QStringLiteral("en")), Document::VariantState::Copy);
+        loaded->setActiveLanguage(QStringLiteral("en"));
+        QCOMPARE(node_cast<TextObject>(loaded->page(0).child(0)->child(0))->plainText(), QStringLiteral("Neuer Text"));
+
+        // Neue Seite: Fassung in jeder Sprache, leer gilt als übersetzt
+        {
+            Transaction tx(doc, QStringLiteral("Seite"));
+            const NodeId p3 = tx.insert(doc.root().id(), 3, createPage(Page::A4, QStringLiteral("Ebene 1")));
+            doclang::addVariantsFor(tx, doc, {p3});
+            tx.commit();
+        }
+        QCOMPARE(doc.originalPageCount(), 3);
+        QCOMPARE(doc.pageCount(), 3);
+        QVERIFY(doc.page(2).isVariant());
+        QCOMPARE(doc.variantState(2, QStringLiteral("en")), Document::VariantState::Translated);
+
+        // Rückgängig nimmt die Seite in allen Sprachen zurück; Sprache entfernen macht das Dokument einsprachig
+        doc.undo();
+        QCOMPARE(doc.originalPageCount(), 2);
+        QCOMPARE(doc.pageCount(), 2);
+        {
+            Transaction tx(doc, QStringLiteral("Sprache entfernen"));
+            QVERIFY(!doclang::removeLanguage(tx, doc, QStringLiteral("de")));
+            QVERIFY(doclang::removeLanguage(tx, doc, QStringLiteral("en")));
+            tx.commit();
+        }
+        QVERIFY(!doc.isMultilingual());
+        QCOMPARE(doc.root().childCount(), 3);
+        QCOMPARE(doc.page(0).id(), p1);
+        doc.undo();
+        QVERIFY(doc.isMultilingual());
+        QCOMPARE(doc.root().childCount(), 5);
+
+        QCOMPARE(doclang::primary(QStringLiteral("de-CH")), QStringLiteral("de"));
+        QCOMPARE(doclang::shortName(QStringLiteral("pt-BR")), QStringLiteral("PT-BR"));
+        QCOMPARE(doclang::shortName(QStringLiteral("en-US")), QStringLiteral("EN"));
+        QCOMPARE(doclang::displayName(QStringLiteral("fr")), QStringLiteral("Français"));
+    }
+
     void lensBitmapEffectFiltersBelow()
     {
         Lens l;
@@ -5844,6 +7149,129 @@ private slots:
             k.amount = 60;
             QVERIFY2(k.applyBitmapEffect(img, 2.0) != img, qPrintable(id));
         }
+    }
+
+
+    // Mitgelieferte Schriften (ROKA 06.12.2026): Testordner mit zwei Familien, Registry als Ini-Dateien
+    static void makeBundledFonts(const QString& fonts, const QString& root)
+    {
+        QDir().mkpath(fonts + QStringLiteral("/SourceSans"));
+        QDir().mkpath(fonts + QStringLiteral("/Bodoni"));
+        QDir().mkpath(root);
+        QFile::copy(QStringLiteral(VEK_SOURCE_DIR "/tests/data/SourceSans3-VF.ttf"), fonts + QStringLiteral("/SourceSans/SourceSans3-VF.ttf"));
+        QFile::copy(QStringLiteral(VEK_SOURCE_DIR "/tests/data/BodoniModa-Italic-VF.ttf"), fonts + QStringLiteral("/Bodoni/BodoniModa-Italic-VF.ttf"));
+        QFile index(fonts + QStringLiteral("/fonts-index.json"));
+        QVERIFY(index.open(QIODevice::WriteOnly));
+        index.write(R"([
+ {"family": "Source Sans 3", "style": "Regular", "fullname": "Source Sans 3 Regular", "kind": "TrueType",
+  "file": "SourceSans/SourceSans3-VF.ttf", "license": "OFL", "category": "san"},
+ {"family": "Source Sans 3 Black", "style": "Regular", "fullname": "Source Sans 3 Black", "kind": "TrueType",
+  "file": "SourceSans/SourceSans3-VF.ttf", "license": "OFL", "category": "san"},
+ {"family": "Bodoni Moda", "style": "Italic", "fullname": "Bodoni Moda Italic", "kind": "TrueType",
+  "file": "Bodoni/BodoniModa-Italic-VF.ttf", "license": "OFL", "category": "ser"},
+ {"family": "Fehlt", "style": "Regular", "fullname": "Fehlt Regular", "kind": "TrueType",
+  "file": "Fehlt/Fehlt.ttf", "license": "OFL", "category": "dek"}
+])");
+        index.close();
+        QFile approved(fonts + QStringLiteral("/fonts-approved.json"));
+        QVERIFY(approved.open(QIODevice::WriteOnly));
+        approved.write(R"([{"family": "Source Sans 3", "category": "san"}, {"family": "Bodoni Moda", "category": "ser"}])");
+        approved.close();
+        qputenv("TANGENTA_FONTS_DIR", fonts.toUtf8());
+        qputenv("TANGENTA_FONTS_TEST_ROOT", root.toUtf8());
+        vek::bundledfonts::refresh();
+    }
+
+    void bundledFontsInstallAndRemove()
+    {
+        using namespace vek::bundledfonts;
+        QTemporaryDir tmp;
+        const QString fonts = tmp.filePath(QStringLiteral("fonts")), root = tmp.filePath(QStringLiteral("reg"));
+        makeBundledFonts(fonts, root);
+        const auto cleanup = qScopeGuard([] {
+            qunsetenv("TANGENTA_FONTS_DIR");
+            qunsetenv("TANGENTA_FONTS_TEST_ROOT");
+            refresh();
+        });
+        QCOMPARE(folder(), fonts);
+        const QList<Family> all = families(fonts);
+        // Fehlende Datei wird nicht angeboten; Reihenfolge nach Kategorie (san vor ser)
+        QCOMPARE(all.size(), 2);
+        QCOMPARE(all.at(0).name, QStringLiteral("Source Sans 3"));
+        // «Source Sans 3 Black» (Windows-Familie) gehört zur freigegebenen Familie, Schnitt «Black»
+        QCOMPARE(all.at(0).faces.size(), 2);
+        QCOMPARE(all.at(0).faces.at(1).label, QStringLiteral("Black"));
+        QCOMPARE(all.at(1).name, QStringLiteral("Bodoni Moda"));
+        QVERIFY(all.at(0).bytes > 0);
+        QCOMPARE(select(all, QStringLiteral("Serif"), Scope::Machine).size(), 1);
+        QCOMPARE(select(all, QStringLiteral("None"), Scope::Machine).size(), 0);
+        QCOMPARE(select(all, QStringLiteral("Default"), Scope::Machine).size(), 3); // noch nie gewählt: alle
+
+        // Bodoni ist schon im System (fremd): wird weder installiert noch entfernt
+        {
+            QSettings reg(root + QStringLiteral("/hklm-fonts.ini"), QSettings::IniFormat);
+            reg.setValue(QStringLiteral("Bodoni Moda Italic (TrueType)"), QStringLiteral("fremd.ttf"));
+        }
+        refresh();
+        QCOMPARE(state(all.at(1).faces.at(0)).state, State::Present);
+
+        Result r = apply(select(all, QStringLiteral("All"), Scope::Machine), {}, Scope::Machine, fonts);
+        QVERIFY2(r.errors.isEmpty(), qPrintable(r.errors.join(QLatin1Char('\n'))));
+        // «Black» liegt hier in derselben Datei wie «Regular»: schon installiert (eigener Eintrag über den Dateinamen)
+        QCOMPARE(r.installed, 1);
+        QCOMPARE(r.skipped, 2);
+        QCOMPARE(state(all.at(0).faces.at(1)).state, State::Installed);
+        QVERIFY(QFileInfo::exists(root + QStringLiteral("/machine-fonts/SourceSans3-VF.ttf")));
+        {
+            QSettings reg(root + QStringLiteral("/hklm-fonts.ini"), QSettings::IniFormat);
+            QCOMPARE(reg.value(QStringLiteral("Source Sans 3 Regular (TrueType)")).toString(), QStringLiteral("SourceSans3-VF.ttf"));
+        }
+        const FaceState installed = state(all.at(0).faces.at(0));
+        QCOMPARE(installed.state, State::Installed);
+        QCOMPARE(installed.scope, Scope::Machine);
+        QVERIFY(chosen(Scope::Machine));
+        QCOMPARE(select(all, QStringLiteral("Default"), Scope::Machine).size(), 0); // gewählt: Default lässt alles, wie es ist
+
+        // Deinstallation: nur das Eigene geht weg, der fremde Eintrag bleibt
+        QCOMPARE(runCommandLine({QStringLiteral("tangenta"), QStringLiteral("--remove-fonts")}), 0);
+        refresh();
+        QVERIFY(!QFileInfo::exists(root + QStringLiteral("/machine-fonts/SourceSans3-VF.ttf")));
+        QCOMPARE(state(all.at(0).faces.at(0)).state, State::Missing);
+        QCOMPARE(state(all.at(1).faces.at(0)).state, State::Present);
+        QVERIFY(!chosen(Scope::Machine));
+
+        // Gleichnamige fremde Datei im Zielordner wird nie überschrieben
+        QDir().mkpath(root + QStringLiteral("/user-fonts"));
+        {
+            QFile other(root + QStringLiteral("/user-fonts/SourceSans3-VF.ttf"));
+            QVERIFY(other.open(QIODevice::WriteOnly));
+            other.write("fremde Datei");
+        }
+        QCOMPARE(runCommandLine({QStringLiteral("tangenta"), QStringLiteral("--install-fonts"), QStringLiteral("Sans"), QStringLiteral("--user")}), 0);
+        refresh();
+        QVERIFY(QFileInfo::exists(root + QStringLiteral("/user-fonts/SourceSans3-VF-tangenta.ttf")));
+        {
+            QFile other(root + QStringLiteral("/user-fonts/SourceSans3-VF.ttf"));
+            QVERIFY(other.open(QIODevice::ReadOnly));
+            QCOMPARE(other.readAll(), QByteArray("fremde Datei"));
+        }
+        QCOMPARE(state(all.at(0).faces.at(0)).scope, Scope::User);
+        // Entfernen über die Auswahl aus dem Dialog (JSON wie beim erhöhten Hilfsprozess)
+        const QString job = tmp.filePath(QStringLiteral("job.json"));
+        {
+            QFile f(job);
+            QVERIFY(f.open(QIODevice::WriteOnly));
+            f.write(R"({"scope": "user", "install": [], "remove": ["Source Sans 3 Regular", "nicht im Index"]})");
+        }
+        QCOMPARE(runCommandLine({QStringLiteral("tangenta"), QStringLiteral("--apply-fonts"), job}), 0);
+        refresh();
+        QVERIFY(!QFileInfo::exists(root + QStringLiteral("/user-fonts/SourceSans3-VF-tangenta.ttf")));
+        QVERIFY(QFileInfo::exists(root + QStringLiteral("/user-fonts/SourceSans3-VF.ttf")));
+        QCOMPARE(runCommandLine({QStringLiteral("tangenta"), QStringLiteral("--mcp")}), -1);
+
+        // Dokument mit mitgelieferter, nicht installierter Schrift: TANGENTA lädt sie für sich
+        loadForDocument({QStringLiteral("Source Sans 3")});
+        QVERIFY(QFontDatabase::families().contains(QStringLiteral("Source Sans 3")));
     }
 
 };

@@ -278,13 +278,49 @@ Faster by dragging: drag the content over the frame with the Pick tool and press
 | **Finish Editing** | returns to the frame |
 | **Create Empty SuperClip Frame** | turns the selected object into an empty frame for contents you add later |
 | **Lock Contents to SuperClip** | the contents move along with the frame |
+| **Show Outside (Cut Out Shape)** | shows the contents only outside the frame: the frame's shape becomes a hole |
+| **Hide Frame (Mask Only)** | the frame itself is not shown and only acts as a mask |
 | **Center Contents**, **Fit Contents Proportionally**, **Fill Frame Proportionally**, **Stretch Contents to Fit Frame** | fits the contents to the frame |
 
 When a SuperClip is selected, a small bar appears above the drawing with **Edit SuperClip**, **Select SuperClip contents**, **Extract Contents**, **Lock Contents (moves with the frame)**, and **Fit Contents**. When editing, finish with **Done** or `Esc`.
 
+### Images as masks
+
+An image can be the frame as well. If it is cut out (see [Cutout Assistant](08-bitmaps.md)), it is not the image
+rectangle that clips but the subject: where the image is opaque the contents show, where it is transparent they do
+not. This lets you fill the silhouette of a person with a pattern or a second photo, for example.
+
+**Show Outside (Cut Out Shape)** reverses this: the contents get a hole in the shape of the subject, such as lettering
+with the silhouette cut out of it. **Hide Frame** no longer shows the image itself; it then only acts as a mask. You can
+also switch both in the bar on the SuperClip. Everything stays non-destructive: **Extract Contents** brings the
+originals back.
+
+The quickest way is the shaping commands (chapter [Objects](04-objekte.md)): **Trim** with a cut-out image as the tool
+cuts its subject out of the target, **Intersect** keeps only the part of the target that lies within the subject. It
+also works the other way round: a photo can be trimmed with a vector shape without turning it into a curve.
+
 <!-- Image: photo inside lettering as a SuperClip, with the SuperClip bar -->
 
 [Video: Designing a complete real estate flyer – photo frames, SuperClip, and typography](https://www.youtube.com/watch?v=2BEWZDCxU9A)
+
+## Adjustments {#docker-adjustments}
+
+The **Adjustments** docker (**Window > Dockers > Adjustments**) corrects images directly with sliders, without a dialog. It works on the selected object – images as well as vector objects, text and groups. The adjustments are added to the effect stack as live effects: the object itself stays unchanged and the values can be changed at any time.
+
+| Section | Sliders |
+|---|---|
+| **White balance** | Temperature (cooler–warmer), Tint (green–magenta) |
+| **Light** | Brightness, Contrast, Highlights, Shadows, Midtones |
+| **Colour** | Hue, Saturation, Lightness |
+| **Colour balance** | Cyan–Red, Magenta–Green, Yellow–Blue |
+
+- Click a title to expand or collapse a section.
+- The **check box** on the right switches a section off and on again – handy for comparing with the original.
+- The **reset** arrow sets a section back to zero, **Reset all** at the bottom resets everything.
+- **Presets** at the top sets several sliders at once (for example *Warmer*, *Lighten shadows*, *Vivid colours*, *Black and white*). Use **+** to save the current settings as your own preset.
+- **Apply** converts the object with all its effects into an image; after that the adjustments can no longer be changed.
+
+Releasing a slider creates one undo step. The sections also appear in the **Effects** docker, where they can be reordered.
 
 ## Bitmap effects on vector objects {#docker-effects}
 

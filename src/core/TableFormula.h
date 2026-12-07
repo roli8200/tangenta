@@ -11,6 +11,11 @@
 
 namespace vek::tablecalc {
 
+// Tausendertrennung der Zahlenformate nach der Oberflächensprache (Dezimalzeichen bleibt der Punkt):
+// Deutsch ’ (Schweiz), Englisch/Chinesisch «,», sonst schmales Leerzeichen. Vorgabe ’.
+void setGroupSeparator(QChar separator);
+QChar groupSeparator();
+
 // Tabelle als kleine Tabellenkalkulation (ROKA 28.11.): Zellen mit «=» am Anfang sind Formeln.
 //  - Zahlen (12.5, 12,5, 1'234.50, 15%), Zellbezüge (A1, $B$2), Bereiche (A1:C3)
 //  - + - * / ^, Klammern, Vorzeichen

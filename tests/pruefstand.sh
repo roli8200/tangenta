@@ -1,7 +1,7 @@
 #!/bin/bash
 # Prüfstand: das GEBAUTE TANGENTA wie ein Mensch über die echte Oberfläche prüfen (Linux).
 #
-#   1. Version bauen          (cmake --build, -j4; mit --ohne-bau überspringen)
+#   1. Version bauen          (cmake --build mit allen Kernen; mit --ohne-bau überspringen)
 #   2. Version starten        (eigener virtueller Bildschirm, Fenstermanager, Barrierefreiheit AT-SPI)
 #   3. Bedienen und prüfen    (tests/pruefstand.py: echte Maus- und Tastatureingaben an die Stellen, an denen die
 #                              Bedienelemente auf dem Bildschirm stehen; Wirkung über Bildschirmbilder und AT-SPI)
@@ -34,7 +34,7 @@ done
 
 if [ "$BAUEN" = 1 ]; then
     echo "== 1. Bauen"
-    cmake --build "$BUILD" -j4 --target tangenta > /tmp/pruefstand-bau.log 2>&1 || { tail -20 /tmp/pruefstand-bau.log; exit 2; }
+    cmake --build "$BUILD" -j"$(nproc)" --target tangenta > /tmp/pruefstand-bau.log 2>&1 || { tail -20 /tmp/pruefstand-bau.log; exit 2; }
 fi
 [ -x "$BUILD/tangenta" ] || { echo "kein Programm in $BUILD"; exit 2; }
 

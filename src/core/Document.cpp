@@ -2,6 +2,14 @@
 
 #include <functional>
 
+#include <QCryptographicHash>
+#include <QSet>
+#include <QLocale>
+#include <QFileInfo>
+#include <QDate>
+#include <QJsonArray>
+#include <QJsonDocument>
+
 #include "BaselineGrid.h"
 
 #include "CloneObject.h"
@@ -56,20 +64,183 @@ const Page& Document::masterPage() const
 
 int Document::pageCount() const
 {
-    return m_root->childCount() - 1;
+    ensurePageList();
+    return int(m_pages.size());
 }
 
 const Page& Document::page(int index) const
 {
-    return *static_cast<const Page*>(m_root->child(index + 1));
+    ensurePageList();
+    return *m_pages[std::size_t(index)];
 }
 
 int Document::pageIndex(NodeId pageId) const
 {
-    const Node* n = find(pageId);
-    if (!n || n->parent() != m_root.get() || n == m_root->child(0))
-        return -1;
-    return n->indexInParent() - 1;
+    ensurePageList();
+    const auto it = m_pageIndex.find(pageId);
+    return it == m_pageIndex.end() ? -1 : it->second;
+}
+
+void Document::ensurePageList() const
+{
+    if (!m_listDirty)
+        return;
+    m_listDirty = false;
+    m_originals.clear();
+    m_pages.clear();
+    m_pageIndex.clear();
+    for (int i = 1; i < m_root->childCount(); ++i)
+        if (const auto* p = node_cast<Page>(m_root->child(i)); p && !p->master() && !p->isVariant())
+            m_originals.push_back(p);
+    const QString language = activeLanguage();
+    if (!isMultilingual() || language == originalLanguage()) {
+        m_pages = m_originals;
+    } else {
+        std::unordered_map<NodeId, const Page*> found;
+        for (int i = 1; i < m_root->childCount(); ++i)
+            if (const auto* p = node_cast<Page>(m_root->child(i)); p && p->isVariant() && p->language() == language)
+                found[p->variantOf()] = p;
+        for (const Page* o : m_originals) {
+            const auto it = found.find(o->id());
+            m_pages.push_back(it != found.end() ? it->second : o);
+        }
+    }
+    for (std::size_t i = 0; i < m_pages.size(); ++i)
+        m_pageIndex[m_pages[i]->id()] = int(i);
+}
+
+QStringList Document::languages() const
+{
+    QStringList out;
+    if (m_root->childCount() == 0)
+        return out;
+    for (const QJsonValue& v : masterPage().options().value(QStringLiteral("languages")).toArray())
+        if (const QString code = v.toString(); !code.isEmpty() && !out.contains(code))
+            out << code;
+    return out;
+}
+
+QString Document::originalLanguage() const
+{
+    return languages().value(0);
+}
+
+QString Document::activeLanguage() const
+{
+    const QStringList all = languages();
+    return !m_language.isEmpty() && all.contains(m_language) ? m_language : all.value(0);
+}
+
+void Document::setActiveLanguage(const QString& code)
+{
+    const QString wanted = code == originalLanguage() ? QString() : code;
+    if (wanted == m_language || (!wanted.isEmpty() && !languages().contains(wanted)))
+        return;
+    m_language = wanted;
+    m_listDirty = true;
+    emit languageChanged();
+    emit changed();
+}
+
+int Document::originalPageCount() const
+{
+    ensurePageList();
+    return int(m_originals.size());
+}
+
+const Page& Document::originalPage(int index) const
+{
+    ensurePageList();
+    return *m_originals[std::size_t(index)];
+}
+
+const Page* Document::variant(NodeId originalId, const QString& language) const
+{
+    for (int i = 1; i < m_root->childCount(); ++i)
+        if (const auto* p = node_cast<Page>(m_root->child(i)); p && p->variantOf() == originalId && p->language() == language)
+            return p;
+    return nullptr;
+}
+
+QList<const Page*> Document::variants(NodeId originalId) const
+{
+    QList<const Page*> out;
+    for (int i = 1; i < m_root->childCount(); ++i)
+        if (const auto* p = node_cast<Page>(m_root->child(i)); p && p->variantOf() == originalId)
+            out << p;
+    return out;
+}
+
+const Page& Document::page(int index, const QString& language) const
+{
+    const Page& original = originalPage(index);
+    if (language.isEmpty() || language == originalLanguage())
+        return original;
+    const Page* v = variant(original.id(), language);
+    return v ? *v : original;
+}
+
+const Page& Document::originalOf(const Page& page) const
+{
+    if (!page.isVariant())
+        return page;
+    const Page* original = findAs<Page>(page.variantOf());
+    return original ? *original : page;
+}
+
+QString Document::languageOf(const Page& page) const
+{
+    return page.isVariant() ? page.language() : originalLanguage();
+}
+
+Document::VariantState Document::variantState(int index, const QString& language) const
+{
+    if (index < 0 || index >= originalPageCount() || !isMultilingual() || language.isEmpty() || language == originalLanguage())
+        return VariantState::Original;
+    const Page& original = originalPage(index);
+    const Page* v = variant(original.id(), language);
+    if (!v)
+        return VariantState::Missing;
+    if (v->sourceHash() != contentHash(original))
+        return VariantState::Outdated;
+    return v->translated() ? VariantState::Translated : VariantState::Copy;
+}
+
+QString Document::contentHash(const Page& page) const
+{
+    const auto rev = m_pageRevision.find(page.id());
+    const quint64 revision = rev == m_pageRevision.end() ? 0 : rev->second;
+    if (const auto it = m_hashes.find(page.id()); it != m_hashes.end() && it->second.first == revision)
+        return it->second.second;
+    QJsonObject json = serial::toJson(page, serial::Ids::Keep);
+    // Nur der Inhalt zählt, nicht Name und Angaben zur Sprachfassung
+    for (const QString& key : {QStringLiteral("language"), QStringLiteral("variantOf"), QStringLiteral("translated"),
+                               QStringLiteral("sourceHash"), QStringLiteral("sourceSnapshot"), QStringLiteral("name")})
+        json.remove(key);
+    const QString hash = QString::fromLatin1(
+        QCryptographicHash::hash(QJsonDocument(json).toJson(QJsonDocument::Compact), QCryptographicHash::Md5).toHex());
+    m_hashes[page.id()] = {revision, hash};
+    return hash;
+}
+
+void Document::touchNode(NodeId id)
+{
+    const Node* n = find(id);
+    if (!n)
+        return;
+    if (node_cast<Page>(n) || n == m_root.get())
+        m_listDirty = true;
+    if (const Page* p = pageOf(id))
+        ++m_pageRevision[p->id()];
+}
+
+void Document::touch(const Change& change)
+{
+    touchNode(change.id);
+    touchNode(change.parentId);
+    if (change.kind == Change::Kind::Modify)
+        for (auto it = change.after.begin(); it != change.after.end(); ++it)
+            touchNode(it.key().toULongLong());
 }
 
 const Node* Document::find(NodeId id) const
@@ -125,11 +296,13 @@ NodeId Document::insertNode(NodeId parentId, int index, std::unique_ptr<Node> no
     Node* raw = node.get();
     siblings.insert(siblings.begin() + index, std::move(node));
     indexSubtree(*raw);
+    touchNode(raw->m_id);
     return raw->m_id;
 }
 
 std::unique_ptr<Node> Document::detachNode(NodeId id)
 {
+    touchNode(id);
     Node* node = findMutable(id);
     Q_ASSERT(node && node->m_parent);
     auto& siblings = node->m_parent->m_children;
@@ -163,6 +336,7 @@ void Document::apply(const Change& change, bool forward)
             Node* n = findMutable(it.key().toULongLong());
             Q_ASSERT(n);
             n->readProperties(it.value().toObject());
+            touchNode(n->m_id);
         }
         break;
     }
@@ -171,6 +345,10 @@ void Document::apply(const Change& change, bool forward)
 
 void Document::commitChanges(ChangeSet set)
 {
+    // Änderungen an Eigenschaften liefen direkt am Knoten: Seitenlisten und Fingerabdrücke nachführen
+    for (const Change& c : set.changes)
+        if (c.kind == Change::Kind::Modify)
+            touch(c);
     const bool wasModified = isModified();
     m_history.push(std::move(set));
     emitChanged(wasModified);
@@ -224,6 +402,15 @@ void Document::setClean()
         emit modifiedChanged(false);
 }
 
+QList<Color> Document::paletteColors() const
+{
+    QList<Color> out;
+    for (const QJsonValue& v : masterPage().options().value(QStringLiteral("palette")).toArray())
+        if (const std::optional<Color> c = Color::fromHex(v.toString()))
+            out << *c;
+    return out;
+}
+
 StyleSheet Document::styles() const
 {
     return StyleSheet::fromJson(masterPage().options().value(QStringLiteral("styles")).toObject());
@@ -244,6 +431,7 @@ QList<const DrawObject*> Document::allObjects() const
 
 void Document::updateTextFlow()
 {
+    ++m_flowRevision;
     std::vector<const TextObject*> texts;
     std::vector<const ConnectorObject*> connectors;
     std::vector<const CloneObject*> clones;
@@ -263,10 +451,25 @@ void Document::updateTextFlow()
         if (!changed)
             break;
     }
+    // Silbentrennung in der Sprache der Seite (mehrsprachige Dokumente); einsprachig wie bisher
+    const bool multilingual = isMultilingual();
+    for (const TextObject* t : texts) {
+        const Page* page = multilingual ? pageOf(t->id()) : nullptr;
+        t->setHyphenationLanguage(page ? languageOf(*page) : QString());
+    }
     // Text an Pfad: Umriss des Pfadobjekts übernehmen
+    // Nur ein Pfad auf derselben Seite (oder der Masterseite) zählt (Fehlerbericht 05.12.: Text folgte nach doppelten
+    // Ids einer Linie auf einer anderen Seite)
     for (const TextObject* t : texts)
         if (t->onPath())
-            t->resolvePath([this](NodeId id) { return findAs<DrawObject>(id); });
+            t->resolvePath([this, t](NodeId id) -> const DrawObject* {
+                const DrawObject* path = findAs<DrawObject>(id);
+                if (!path)
+                    return nullptr;
+                const Page* own = pageOf(t->id());
+                const Page* other = pageOf(id);
+                return !own || !other || own == other || other->master() ? path : nullptr;
+            });
     // Grundlinienraster: Mengentextrahmen bekommen die Rasterlinien ihrer Seite (lokal zum Rahmen)
     // (Beim Einlesen läuft das schon im Konstruktor; ein leerer Baum hat noch keine Masterseite)
     const Page* master = m_root->childCount() > 0 ? node_cast<Page>(m_root->child(0)) : nullptr;
@@ -320,10 +523,167 @@ void Document::updateTextFlow()
         }
         t->setWrapObstacles(local);
     }
+    // Textvariablen: Werte kommen je Seite aus diesem Dokument
+    for (const TextObject* t : texts)
+        if (t->hasVariables())
+            t->setVariableResolver([this](int page, const QString& spec) { return variableValue(page, spec); }, m_flowRevision);
     TextObject::linkChains(std::move(texts));
     // Verbindungslinien folgen ihren Objekten
     for (const ConnectorObject* c : connectors)
         c->resolve([this](NodeId id) { return findAs<DrawObject>(id); });
+}
+
+const QList<Document::PlacedParagraph>& Document::placedParagraphs() const
+{
+    if (m_placedRevision == m_flowRevision && m_flowRevision != 0)
+        return m_placed;
+    struct Entry {
+        PlacedParagraph p;
+        double y = 0, x = 0;
+        int order = 0;
+    };
+    std::vector<Entry> entries;
+    int order = 0;
+    auto plain = [](const TextParagraph& p) {
+        QString t;
+        for (const TextRun& r : p.runs)
+            t += r.text;
+        // Felder und Variablen gehören nicht in Kolumnentitel und Verzeichnisse
+        for (const QString& spec : TextObject::variableSpecs(t))
+            t.remove(TextObject::variableText(spec));
+        t.remove(QChar(TextObject::kPageNumberField));
+        t.remove(QChar(TextObject::kPageCountField));
+        return t.simplified();
+    };
+    for (int pi = 0; pi < pageCount(); ++pi) {
+        std::function<void(const Node&)> walk = [&](const Node& n) {
+            if (const auto* t = node_cast<TextObject>(&n); t && !t->isFollower()) {
+                const QList<NodeId> chain = t->chain();
+                QList<QList<TextParagraph>> byFrame;
+                if (chain.size() > 1)
+                    byFrame = t->paragraphsByFrame();
+                else
+                    byFrame << t->paragraphs();
+                int index = 0;
+                for (int f = 0; f < byFrame.size(); ++f) {
+                    const TextObject* frame = f < chain.size() ? findAs<TextObject>(chain[f]) : t;
+                    if (!frame)
+                        frame = t;
+                    const Page* fp = pageOf(frame->id());
+                    const int framePage = fp ? pageIndex(fp->id()) : pi;
+                    const QPointF at = frame->transform().map(QPointF(0, 0));
+                    for (const TextParagraph& para : byFrame[f]) {
+                        entries.push_back({{framePage, plain(para), para.style, para.anchor, t->id(), index}, at.y(), at.x(), order++});
+                        ++index;
+                    }
+                }
+                return;
+            }
+            for (int i = 0; i < n.childCount(); ++i)
+                walk(*n.child(i));
+        };
+        walk(page(pi));
+    }
+    std::stable_sort(entries.begin(), entries.end(), [](const Entry& a, const Entry& b) {
+        if (a.p.page != b.p.page)
+            return a.p.page < b.p.page;
+        if (a.p.object == b.p.object)
+            return a.order < b.order;
+        if (std::abs(a.y - b.y) > 0.5)
+            return a.y < b.y;
+        if (std::abs(a.x - b.x) > 0.5)
+            return a.x < b.x;
+        return a.order < b.order;
+    });
+    m_placed.clear();
+    for (const Entry& e : entries)
+        m_placed << e.p;
+    m_placedRevision = m_flowRevision;
+    return m_placed;
+}
+
+const Document::PlacedParagraph* Document::paragraphWithAnchor(const QString& anchor) const
+{
+    if (anchor.isEmpty())
+        return nullptr;
+    for (const PlacedParagraph& p : placedParagraphs())
+        if (p.anchor == anchor)
+            return &p;
+    return nullptr;
+}
+
+QList<Document::StyledParagraph> Document::paragraphsWithStyle(const QString& style) const
+{
+    QList<StyledParagraph> out;
+    for (const PlacedParagraph& p : placedParagraphs())
+        if (p.style == style && !p.text.isEmpty())
+            out << StyledParagraph{p.page, p.text, p.object, p.paragraph};
+    return out;
+}
+
+QString Document::variableValue(int page, const QString& spec) const
+{
+    // Schutz: eine Variable, deren Wert den Satz eines Textes braucht, der selbst Variablen hat
+    static thread_local int depth = 0;
+    if (depth > 0)
+        return {};
+    ++depth;
+    struct Leave {
+        ~Leave() { --depth; }
+    } leave;
+    const QString kind = spec.section(QLatin1Char(':'), 0, 0);
+    if (kind == QLatin1String("heading")) {
+        const QString style = spec.section(QLatin1Char(':'), 1, 1);
+        const bool last = spec.section(QLatin1Char(':'), 2, 2) == QLatin1String("last");
+        const QList<StyledParagraph> list = paragraphsWithStyle(style);
+        QString before, first, latest;
+        for (const StyledParagraph& p : list) {
+            if (p.page < page - 1)
+                before = p.text;
+            else if (p.page == page - 1) {
+                if (first.isEmpty())
+                    first = p.text;
+                latest = p.text;
+            }
+        }
+        if (!first.isEmpty())
+            return last ? latest : first;
+        return before;
+    }
+    if (kind == QLatin1String("date")) {
+        const QString format = spec.section(QLatin1Char(':'), 1);
+        const QDate today = QDate::currentDate();
+        return format.isEmpty() ? QLocale().toString(today, QLocale::ShortFormat) : today.toString(format);
+    }
+    if (kind == QLatin1String("file"))
+        return QFileInfo(m_fileName).completeBaseName();
+    if (kind == QLatin1String("fnbase")) {
+        // Fussnoten vor diesem Text (Lesereihenfolge der Texte); gezählt werden die fn-Variablen
+        const NodeId head = spec.section(QLatin1Char(':'), 1, 1).toULongLong();
+        int count = 0;
+        QSet<NodeId> seen;
+        for (const PlacedParagraph& p : placedParagraphs()) {
+            if (p.object == head)
+                return QString::number(count);
+            if (seen.contains(p.object))
+                continue;
+            seen.insert(p.object);
+            if (const auto* t = findAs<TextObject>(p.object))
+                for (const TextParagraph& para : t->paragraphs())
+                    for (const TextRun& r : para.runs)
+                        for (const QString& v : TextObject::variableSpecs(r.text))
+                            count += v.startsWith(QLatin1String("fn:")) ? 1 : 0;
+        }
+        return QString::number(count);
+    }
+    if (kind == QLatin1String("ref")) {
+        // ref:<Anker>:page|text – Seite bzw. Text des verankerten Absatzes (Inhaltsverzeichnis, Querverweise)
+        const PlacedParagraph* target = paragraphWithAnchor(spec.section(QLatin1Char(':'), 1, 1));
+        if (!target)
+            return QStringLiteral("??");
+        return spec.section(QLatin1Char(':'), 2, 2) == QLatin1String("text") ? target->text : QString::number(target->page + 1);
+    }
+    return {};
 }
 
 void Document::emitChanged(bool wasModified)

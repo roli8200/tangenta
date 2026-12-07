@@ -44,6 +44,8 @@ With the Text tool and with text selected, the property bar shows:
 
 While you type, font, size, and style apply to the selected characters or to what you type next. If the text object is only selected (not being edited), the settings apply to the entire text.
 
+For **artistic text**, the alignment also decides which point stays put when the text gets longer or shorter: left-aligned the left edge, **centered the middle**, **right-aligned the right edge**. A right-aligned artistic text therefore grows to the left as you type, a centered one to both sides. This also applies when you change the font or size or when a date field of a template is filled in. Changing the alignment alone does not move the text.
+
 You choose the **text color** as for any object: left-click a palette color to fill the letters, right-click to give them an outline. For more, see [Fill and outline](05-fuellung-kontur.md).
 
 ### Searching for a font
@@ -96,6 +98,8 @@ The **Text properties** docker (**Window > Dockers > Text properties**) sets spa
 | **Space before:** / **Space after:** | space before or after the paragraph in points (no space is added before the first paragraph of a frame) |
 | **Left indent:** / **Right indent:** | distance of the paragraph from the frame edge in mm |
 | **First line:** | additional indent of the first line; negative values give a hanging indent |
+| **Avoid widows and orphans** / **At least:** | when a paragraph breaks into the next column or linked frame, at least this many lines stay together at its start and end (2 to 5). An **orphan** (first line alone at the bottom) moves the whole paragraph over; against a **widow** (last line alone at the top) more lines move along. A **single word alone on the last line** of a paragraph (a runt) is avoided too: TANGENTA moves the word before it down to the last line. New paragraph text has the setting switched on with 2 lines; it is also part of paragraph styles. |
+| **Last tab right-aligned at the edge** / **Leader:** | the last tab in the paragraph jumps right-aligned to the frame edge; dots, a line or dashes fill the gap (table of contents, price list: "Coffee ....... 4.50") |
 | **Frame** – **Columns:** / **Column gap:** | divides a paragraph text frame into columns of equal width; text flows from column to column and then into linked frames |
 
 ### Text wrap
@@ -117,6 +121,21 @@ Styles store formatting under a name. When you change a style, every object that
 - **Colour styles**: a named colour for fill or outline.
 
 How to work with styles:
+
+**Paragraph and character styles** are created with **New …** and changed with **Edit …**. A dialog shows all properties:
+
+- **Name**, **Based on** (takes the values of an existing style as a starting point) and **Style for following
+  paragraph** (after Enter at the end of such a paragraph, typing continues in that style, e.g. "Body text" after
+  "Heading 1").
+- **Font**: typeface, size, bold, italic, underline, font colour (or **Object colour**), tracking.
+- **Paragraph** (paragraph styles only): alignment, line spacing, space before and after, indents, bullet, drop cap,
+  **Avoid widows and orphans** and **Last tab right-aligned at the edge** with a leader.
+- A **preview** and a line listing all values.
+
+If a text is selected or being edited when you create the style, the dialog takes its format and assigns the new style
+right away. Change a style with **Edit …** and all texts with that style follow.
+
+For object and colour styles:
 
 1. Format an object or a text the way the style should look and select it.
 2. Choose the kind at the top and click **New …**. Enter a name. The style is created and applied to the selected object at once.
@@ -221,6 +240,27 @@ QuickCorrect improves text as you type. You set it up under **Tools > Options �
 | **Replace text while typing** | replaces abbreviations with the replacement text |
 | **Replacement text:** | entries of the form `old=new`, separated by semicolons or new lines, e.g. `eg=e.g.;br=Best regards` |
 
+## Installing bundled fonts {#dlg-fonts}
+
+On Windows, TANGENTA comes with 226 free font families (licenses OFL, Apache and similar). The setup places them in the program folder and opens this dialog at the end; later you reach it under **Tools > Install fonts**. Installed fonts are available in all programs, for example in Word too.
+
+| Part | Purpose |
+|---|---|
+| List on the left | fonts by group (sans-serif, serif, display, handwriting, technical, decorative, historic); for each family the number of styles, the license and the status |
+| **Search** | shows only families whose name, group or license contains the search text |
+| Preview on the right | all styles of the selected family with your own sample text and in a size you choose; the preview comes directly from the font file, nothing is installed for it |
+| **All**, **None**, **As installed** | checks all boxes, clears all of them or restores the current state |
+| **For all users of this computer** | installs to `C:\Windows\Fonts`; Windows asks for administrator rights |
+| **Only for me** | installs only for the signed-in user, without administrator rights |
+
+A check mark means: install or keep installed. If you clear the check mark of an installed family, **Apply** removes it again. The **Status** column shows beforehand what will happen ("will be installed", "will be removed"), the line at the bottom shows the total. Families that are already on the computer from another source are shown in the list as "already on the system"; TANGENTA does not change them.
+
+Even without installing them, templates and documents with bundled fonts look right in TANGENTA: when opening, TANGENTA loads the missing fonts for its own use. You only need to install them if you also need them in other programs or want to see them in the font list at all times.
+
+On macOS you choose the fonts in the installer (**Customize**), on Linux with the package `tangenta-fonts`.
+
+<!-- Image: Install fonts dialog with a preview of Barlow -->
+
 ## Font substitution when opening {#dlg-font-match}
 
 When you open or import a file from another program (e.g. CDR or PDF) whose fonts are not installed on your computer, the **Font Substitution** dialog appears. For each missing font, it lists:
@@ -272,6 +312,24 @@ The baseline grid is a set of evenly spaced horizontal lines across the page. Pa
 3. In the property bar, click **Snap to baseline grid**.
 
 The lines of the frame now sit on the lines of the grid. For linked frames, the setting applies to the entire chain. The button is only active for paragraph text and only if the document allows snapping to the grid.
+
+The grid belongs to the **document**: all frames on all pages align to the same lines, so lines in neighbouring columns and frames sit at the same height. The button on the frame only exempts a whole frame.
+
+### Paragraph styles and the baseline grid {#grid-per-paragraph}
+
+How closely a paragraph follows the grid is set in the **paragraph style** (style dialog, **Spacing and indents** tab, or the **Text properties** docker), field **Baseline grid:**
+
+| Setting | typical for | Effect |
+|---|---|---|
+| **All lines** | body text (default) | every line sits on a grid line |
+| **First line only** | headings | the first line sits on the grid, further lines use their own, tighter line spacing |
+| **Do not align** | captions, footnotes, quotes in small type | own line spacing, independent of the grid |
+
+The next paragraph with **All lines** always snaps back, so body text continues on the grid after a heading or caption.
+
+- **Space above/below** is rounded up to whole grid lines. The style dialog shows below how many grid lines the spacing results in.
+- **Line spacing = grid** chooses the line spacing so that every line is exactly one grid step high (two or more steps for large type). Recommended for body text: then there are no gaps.
+
 
 ### Editing lines with the mouse
 

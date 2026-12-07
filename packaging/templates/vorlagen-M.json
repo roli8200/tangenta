@@ -1,0 +1,235 @@
+[
+ {
+  "datei": "Etiketten/Etiketten-Gefrierdosen.vte",
+  "titel_de": "Gefrierdosen-Etiketten",
+  "titel_en": "Freezer container labels",
+  "kategorie": "Etiketten",
+  "format": "A4 hoch (Bogen: 24 Etiketten 70×36 mm, wie Zweckform 3475)",
+  "seiten": 1,
+  "schriften": [
+   "Encode Sans",
+   "Gochi Hand",
+   "Sniglet"
+  ],
+  "bilder": [],
+  "quelle": "Vorbild: Gefrieretiketten mit Feldern für Inhalt und Datum (Handelsware Tupperware/Lecokit, Canva «Küchenetiketten»), eigene Gestaltung"
+ },
+ {
+  "datei": "Karten/Umzugskarte-Neues-Zuhause.vte",
+  "titel_de": "Umzugskarte «Wir sind umgezogen»",
+  "titel_en": "Moving announcement card",
+  "kategorie": "Karten",
+  "format": "A6 quer (Postkarte), Vorder- und Rückseite",
+  "seiten": 2,
+  "schriften": [
+   "Marck Script",
+   "Work Sans"
+  ],
+  "bilder": [
+   {
+    "datei": "umzug.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt «Charming gouache and watercolor illustration of a cosy moving day scene: a small pastel-colored Swiss townhouse with green shutters and an open front door, cardboard moving boxes stacked in front, a potted monstera plant, a lamp and a bicycle with a basket, a little cat peeking out of a box, autumn tree, soft warm light, sage green, terracotta and cream palette, lots of calm sky on the left half. No text, no letters, no numbers, no logos, no brand names, no watermarks.»"
+   }
+  ],
+  "quelle": "Vorbild: Umzugs-/Adressänderungskarten (Canva «Umzugskarten», Vistaprint), eigene Gestaltung"
+ },
+ {
+  "datei": "Haushalt/Putzplan-WG.vte",
+  "titel_de": "Putzplan für WG und Familie",
+  "titel_en": "Cleaning schedule (shared flat / family)",
+  "kategorie": "Haushalt",
+  "format": "A4 quer",
+  "seiten": 1,
+  "schriften": [
+   "Comfortaa",
+   "Outfit"
+  ],
+  "bilder": [
+   {
+    "datei": "putzen.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt «Cute flat watercolor illustration set of cleaning tools arranged in a row with space between them: a pastel blue bucket with a sponge, a wooden broom, a spray bottle without label, a feather duster, rubber gloves, a small potted plant, soft pastel mint, blush and butter yellow colors, isolated on a pure white background, generous white space around every element. No text, no letters, no numbers, no logos, no brand names, no watermarks.»"
+   }
+  ],
+  "quelle": "Vorbild: WG-/Familien-Putzpläne (wg-gesucht.de, Rossmann, Vorwerk Kobold, Canva «Putzplan»), eigene Gestaltung"
+ },
+ {
+  "datei": "Haushalt/Budgetplaner-Haushalt.vte",
+  "titel_de": "Budgetplaner Haushalt (Monat und Jahr)",
+  "titel_en": "Household budget planner (month and year)",
+  "kategorie": "Haushalt",
+  "format": "A4 hoch, 2 Seiten (rechnende Tabellen)",
+  "seiten": 2,
+  "schriften": [
+   "Libre Baskerville",
+   "Titillium Web"
+  ],
+  "bilder": [
+   {
+    "datei": "budget.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt «Watercolor illustration of a glass jar filled with coins with a small green plant sprouting from the top, beside a little stack of coins and a small terracotta pot, soft sage and warm ochre colors, fine brush strokes, isolated on a pure white background, generous white space around every element. No text, no letters, no numbers, no logos, no brand names, no watermarks.»"
+   }
+  ],
+  "quelle": "Vorbild: Budgetvorlagen (ZKB Budgetvorlage, Budgetberatung Schweiz/Magic Heidi, Adobe «Budgetvorlagen», Canva «Budget»), eigene Gestaltung"
+ },
+ {
+  "datei": "Haushalt/Reise-Checkliste-Packliste.vte",
+  "titel_de": "Reise-Checkliste / Packliste",
+  "titel_en": "Travel checklist / packing list",
+  "kategorie": "Haushalt",
+  "format": "A4 hoch",
+  "seiten": 1,
+  "schriften": [
+   "Covered By Your Grace",
+   "Poppins"
+  ],
+  "bilder": [
+   {
+    "datei": "reise.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt «Top-down flat lay photograph of travel essentials neatly arranged on a warm light sand-colored linen background: a straw sun hat, round sunglasses, a folded paper map without readable text, a leather passport cover without emblems, a small camera without brand, a linen shirt, sandals, sunscreen bottle without label, a small succulent, soft natural daylight, items mostly at the right and bottom, empty space top left. No text, no letters, no numbers, no logos, no brand names, no watermarks.»"
+   }
+  ],
+  "quelle": "Vorbild: Packlisten zum Ausdrucken (Canva «Packliste», Reiseblogs, Adobe Express «Checkliste»), eigene Gestaltung"
+ },
+ {
+  "datei": "Karten/Rezeptkarten-A6.vte",
+  "titel_de": "Rezeptkarten A6 (Vorder- und Rückseite)",
+  "titel_en": "Recipe cards A6 (front and back)",
+  "kategorie": "Karten",
+  "format": "A6 quer, 2 Rezepte mit Vorder- und Rückseite (4 Seiten)",
+  "seiten": 4,
+  "schriften": [
+   "Cardo",
+   "PT Sans"
+  ],
+  "bilder": [
+   {
+    "datei": "magronen.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt «Food photograph of Swiss Aelplermagronen: macaroni with potatoes, melted mountain cheese and crispy fried onion rings in a black cast iron pan, a small bowl of homemade applesauce beside it, rustic wooden table, linen napkin, warm side light, shallow depth of field, appetizing. No text, no letters, no numbers, no logos, no brand names, no watermarks.»"
+   },
+   {
+    "datei": "waehe.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt «Food photograph of a Swiss plum tart (Zwetschgenwaehe) with halved dark purple plums arranged in circles on a thin crust, dusted with cinnamon sugar, one slice cut out on a vintage plate, on a light wooden table with a few fresh plums, soft natural daylight, top-down three-quarter view. No text, no letters, no numbers, no logos, no brand names, no watermarks.»"
+   }
+  ],
+  "quelle": "Vorbild: Rezeptkarten zum Ausdrucken (Canva «Rezeptkarten», Adobe Acrobat «Rezeptkarten-Vorlagen»), eigene Gestaltung und eigene Rezepte"
+ },
+ {
+  "datei": "Haushalt/Notizblock-Wildblumen.vte",
+  "titel_de": "Notizblock-Seiten Wildblumen (Notizen, To-do)",
+  "titel_en": "Notepad pages with wildflowers (notes, to-do)",
+  "kategorie": "Haushalt",
+  "format": "A5 hoch, 2 Seiten",
+  "seiten": 2,
+  "schriften": [
+   "Handlee",
+   "Raleway"
+  ],
+  "bilder": [
+   {
+    "datei": "zweig.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt «Delicate botanical watercolor illustration of a horizontal arrangement of wildflowers and grasses: chamomile, cornflowers, small pink clover, oat grass and fern leaves, soft muted colors, fine brush strokes, isolated on a pure white background, generous white space around every element. No text, no letters, no numbers, no logos, no brand names, no watermarks.»"
+   }
+  ],
+  "quelle": "Vorbild: Notizblock-/Planer-Seiten (Canva «Notizblock», Etsy-Planer «Daily To-do»), eigene Gestaltung"
+ },
+ {
+  "datei": "Plakate/Plakat-Flohmarkt.vte",
+  "titel_de": "Plakat Quartier-Flohmarkt",
+  "titel_en": "Neighbourhood flea market poster",
+  "kategorie": "Plakate",
+  "format": "A3 hoch",
+  "seiten": 1,
+  "schriften": [
+   "Rokkitt",
+   "Special Elite",
+   "Ultra"
+  ],
+  "bilder": [
+   {
+    "datei": "flohmarkt.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt «Photograph of a charming outdoor flea market table in a Swiss old town courtyard on a sunny morning: vintage teacups and floral porcelain, old vinyl records without labels, a brass lamp, an old film camera, wicker baskets, picture frames, stacks of old books with plain spines, a retro radio, colourful glass vases, string of bunting flags, warm golden light, shallow depth of field, upper third calm blurred background. No text, no letters, no numbers, no logos, no brand names, no watermarks.»"
+   }
+  ],
+  "quelle": "Vorbild: Flohmarkt-Flyer und -Plakate (Canva «Flohmarkt-Flyer», Adobe Express «Flohmarkt Flyer»), eigene Gestaltung"
+ },
+ {
+  "datei": "Plakate/Aushang-Vermisst-Gefunden.vte",
+  "titel_de": "Aushang «Vermisst» / «Gefunden» mit Abreisszetteln",
+  "titel_en": "Lost / found notice with tear-off tabs",
+  "kategorie": "Plakate",
+  "format": "A4 hoch, 2 Seiten (je 10 Abreisszettel)",
+  "seiten": 2,
+  "schriften": [
+   "Anton",
+   "Roboto"
+  ],
+  "bilder": [
+   {
+    "datei": "katze.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt «Sharp friendly photograph of a domestic cat: a grey-and-brown tabby cat with a white chest and white paws and green eyes, sitting on a wooden floor and looking at the camera, plain soft beige wall background, natural daylight, centered. No text, no letters, no numbers, no logos, no brand names, no watermarks.»"
+   },
+   {
+    "datei": "schluessel.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt «Photograph of a set of house keys on a plain key ring with a small red knitted pompom keychain, lying on a weathered wooden park bench, soft daylight, shallow depth of field, keys in the center. No text, no letters, no numbers, no logos, no brand names, no watermarks.»"
+   }
+  ],
+  "quelle": "Vorbild: Vermisst-Plakate für Haustiere (Tasso/Findefix-Suchplakat, Catster, Vista Create «Vermisstenposter»), Abreisszettel-Aushänge, eigene Gestaltung"
+ },
+ {
+  "datei": "Etiketten/Tuerschild-Klingelschilder.vte",
+  "titel_de": "Türschild, Briefkasten- und Klingelschilder",
+  "titel_en": "Door sign, mailbox and doorbell labels",
+  "kategorie": "Etiketten",
+  "format": "A4 hoch (Türschild 170×92 und 170×46 mm, 2 Briefkasten 80×26 mm, 6 Klingel 54×16 mm)",
+  "seiten": 1,
+  "schriften": [
+   "Libre Caslon Text",
+   "Outfit"
+  ],
+  "bilder": [
+   {
+    "datei": "kranz.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt «Elegant watercolor wreath of eucalyptus leaves, olive branches and small white flowers forming an open circle with a gap at the bottom, soft sage green tones, delicate painting, empty center, isolated on a pure white background, generous white space around every element. No text, no letters, no numbers, no logos, no brand names, no watermarks.»"
+   }
+  ],
+  "quelle": "Vorbild: Familien-Türschilder und Klingelschilder (Canva «Türschild», Etsy «Klingelschild zum Ausdrucken»), eigene Gestaltung"
+ },
+ {
+  "datei": "Etiketten/Pflanzenstecker-Kraeuter.vte",
+  "titel_de": "Pflanzen-Stecketiketten Kräuter",
+  "titel_en": "Herb plant markers (stakes)",
+  "kategorie": "Etiketten",
+  "format": "A4 hoch (Bogen: 8 Stecker 42×134 mm)",
+  "seiten": 1,
+  "schriften": [
+   "Alegreya",
+   "Shadows Into Light"
+  ],
+  "bilder": [
+   {
+    "datei": "kraeuter.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt «Botanical watercolor illustrations of eight different culinary herbs, each one a small upright bunch or sprig, arranged in a neat grid of 4 columns and 2 rows with clear separation: basil, rosemary, thyme, flat-leaf parsley, mint, chives with a purple blossom, sage, oregano. All sprigs the same height, fine detailed painting, fresh greens, isolated on a pure white background, generous white space around every element. No text, no letters, no numbers, no logos, no brand names, no watermarks.»"
+   }
+  ],
+  "quelle": "Vorbild: Kräuter-Stecker und Pflanzenetiketten (Canva «Küchenetiketten», heimwerker.de «Pflanzenstecker selber machen»), eigene Gestaltung"
+ },
+ {
+  "datei": "Etiketten/Geschenkanhaenger.vte",
+  "titel_de": "Geschenkanhänger (10 Motive)",
+  "titel_en": "Gift tags (10 designs)",
+  "kategorie": "Etiketten",
+  "format": "A4 hoch (Bogen: 10 Anhänger 90×50 mm)",
+  "seiten": 1,
+  "schriften": [
+   "Cookie",
+   "Domine"
+  ],
+  "bilder": [
+   {
+    "datei": "geschenk.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt «Watercolor illustration set of six separate festive decorative elements arranged in a grid of 3 columns and 2 rows with clear separation: a eucalyptus sprig, a small bunch of dried lavender, a dried orange slice with star anise, a sprig of red berries, a small bouquet of pink and white flowers, a pine branch with a cone. Fine loose brush strokes, isolated on a pure white background, generous white space around every element. No text, no letters, no numbers, no logos, no brand names, no watermarks.»"
+   }
+  ],
+  "quelle": "Vorbild: Geschenkanhänger zum Ausdrucken (Canva «Etiketten», Adobe Express «Geschenkanhänger»), eigene Gestaltung"
+ }
+]

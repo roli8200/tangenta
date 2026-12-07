@@ -1,0 +1,303 @@
+# Modifier des objets
+
+Ce chapitre montre comment sélectionner, déplacer, mettre à l'échelle, faire pivoter et ordonner des objets, comment les aligner, les grouper et les combiner en nouvelles formes, et comment modifier des courbes nœud par nœud.
+
+## Sélectionner
+
+La plupart des commandes agissent sur la sélection. Vous sélectionnez avec l'outil [Sélecteur](03-werkzeuge.md#tool-pick).
+
+| Action | Effet |
+|---|---|
+| clic sur un objet | le sélectionne |
+| `Shift`+clic | ajoute un objet à la sélection ou l'en retire |
+| glisser dans une zone vide | cadre de sélection : sélectionne les objets qui s'y trouvent entièrement |
+| `Shift`+glisser dans une zone vide | complète la sélection avec le cadre |
+| `Ctrl+A` | **Édition > Tout sélectionner > Tout sélectionner** |
+| `Esc` ou clic dans une zone vide | annule la sélection |
+
+Sous **Édition > Tout sélectionner**, vous trouvez aussi **Texte** (tous les objets texte) et **Nœuds** (tous les nœuds de la courbe en cours de modification avec l'outil Forme). **Édition > Rechercher et remplacer > Rechercher des objets …** sélectionne des objets selon leurs propriétés.
+
+La barre d'état indique ce qui est sélectionné. Les objets verrouillés affichent de petits cadenas au lieu des poignées.
+
+## Transformer
+
+<!-- Image: selection in scale mode and in rotate/skew mode -->
+
+### Déplacer
+
+- Faites glisser l'objet. `Ctrl` limite le mouvement à l'horizontale ou à la verticale.
+- Pendant le glissement, l'original reste en place et la nouvelle position apparaît sous forme de contour bleu. Une étape d'annulation n'est créée qu'au relâchement.
+- Pendant le déplacement, la sélection s'aligne sur les nœuds, les centres, les bords, les repères et la page (voir [Alignement magnétique](#snapping)).
+- Saisissez des valeurs exactes dans **Position x (centre)** et **Position y (centre)** dans la barre de propriétés.
+
+### Décaler avec les touches fléchées
+
+| Touche | Effet |
+|---|---|
+| touche fléchée | décale de la distance de décalage de la page (par défaut 0.1 mm) |
+| `Shift`+touche fléchée | super-décalage : un multiple de la distance |
+| `Ctrl`+touche fléchée | micro-décalage : une fraction de la distance |
+
+Définissez la distance dans la barre de propriétés lorsque rien n'est sélectionné : **Distance de décalage (touches fléchées)**. Définissez les facteurs du super-décalage et du micro-décalage (par défaut ×2 et ÷2) sous **Outils > Options …**, page **Règles**, dans **Super décalage (Maj)** et **Micro décalage (Ctrl)**. Les touches fléchées ne fonctionnent que lorsque la zone de dessin a le focus.
+
+### Mettre à l'échelle et étirer
+
+- Faites glisser une **poignée d'angle** : mise à l'échelle proportionnelle.
+- Faites glisser une **poignée latérale** : uniquement plus large/plus étroit ou plus haut/plus bas.
+- `Shift` : à partir du centre. `Ctrl` : par pas de 100 %.
+- Valeurs exactes : **Largeur**, **Hauteur**, **Échelle horizontale**, **Échelle verticale** dans la barre de propriétés. Avec **Conserver les proportions**, les deux directions changent ensemble. Une échelle en pourcentage se rapporte à la taille actuelle ; ensuite, le champ revient à 100 %.
+
+### Faire pivoter et incliner
+
+1. Cliquez une seconde fois sur l'objet sélectionné. Les poignées deviennent des doubles flèches et le centre de rotation ⊙ apparaît au milieu.
+2. Faites glisser une **poignée d'angle** pour faire pivoter (`Ctrl` : pas de 15°), ou une **poignée latérale** pour incliner.
+3. Vous pouvez auparavant faire glisser le centre de rotation ⊙ à un autre endroit.
+
+Un nouveau clic revient à la mise à l'échelle. Vous pouvez aussi saisir l'angle directement dans **Angle de rotation (sens antihoraire)**. Pour faire pivoter, appliquer un miroir, mettre à l'échelle et incliner librement autour d'un point quelconque, utilisez l'outil [Transformation libre](03-werkzeuge.md#tool-transform).
+
+### Appliquer un miroir
+
+- Boutons **Miroir horizontal** et **Miroir vertical** dans la barre de propriétés ou dans le menu **Disposition**.
+- Ou faites glisser une poignée avec `Ctrl` au-delà du côté opposé (−100 %).
+
+**Disposition > Effacer les transformations** supprime à nouveau la rotation, l'inclinaison et le miroir.
+
+### Copier en faisant glisser
+
+| Action | Effet |
+|---|---|
+| clic droit pendant le glissement (déplacement, mise à l'échelle, rotation, inclinaison) | l'original reste, une copie est créée à la nouvelle position au relâchement (une étape d'annulation) |
+| `Space` pendant le glissement | dépose immédiatement une copie à la position actuelle, et vous continuez à faire glisser |
+| glisser avec le bouton droit de la souris | au relâchement, un menu demande : **Déplacer ici**, **Copier ici**, **Copier le remplissage ici**, **Copier le contour ici**, **Copier toutes les propriétés ici**, **SuperClip à l'intérieur** |
+
+### Dupliquer
+
+| Commande | Touche | Effet |
+|---|---|---|
+| **Édition > Dupliquer** | `Ctrl+D` | copie décalée de la distance de duplication |
+| **Édition > Dupliquer sur place** | `+` du pavé numérique | copie sans décalage |
+| **Édition > Duplication multiple …** | `Ctrl+Shift+D` | nombre de copies avec décalage horizontal et vertical |
+| **Édition > Répéter** | `Ctrl+R` | répète la dernière commande sur la sélection actuelle |
+
+Définissez la distance de duplication dans la barre de propriétés lorsque rien n'est sélectionné (**Distance de duplication horizontale**, **Distance de duplication verticale**).
+
+[Vidéo : L'outil Sélecteur – mettre à l'échelle, miroir, rotation, inclinaison, dupliquer](https://www.youtube.com/watch?v=NiArYGaMrtI)
+
+## Menu fixe Transformations {#docker-transform}
+
+Le menu fixe **Transformations** transforme la sélection avec des valeurs exactes. Ouvrez-le via **Disposition > Transformations** ou directement avec un raccourci :
+
+| Page | Touche | Champs |
+|---|---|---|
+| Position | `Alt+F7` | H, V en mm ; **Position relative** déplace de ces valeurs au lieu de déplacer à cette position |
+| Rotation | `Alt+F8` | angle en degrés (sens antihoraire) |
+| Mise à l'échelle et miroir | `Alt+F9` | H, V en % ; **Miroir horizontal**, **Miroir vertical**, **Proportionnel** |
+| Taille | `Alt+F10` | L, H en mm ; **Proportionnel** |
+| Inclinaison | – | H, V en degrés |
+
+<!-- Image: Transformations docker, Rotate page with reference point -->
+
+1. Choisissez la page en haut et saisissez les valeurs.
+2. Dans la grille 3×3, choisissez le **Point de référence** sur le cadre de délimitation de la sélection (par exemple l'angle autour duquel faire pivoter).
+3. Saisissez un nombre sous **Copies** si vous souhaitez créer des copies. Chaque copie est transformée par rapport à la précédente ; vous créez ainsi par exemple des rangées ou des rosaces.
+4. Cliquez sur **Appliquer**.
+
+## Ordre
+
+Modifiez l'ordre d'empilement sous **Disposition > Ordre** ou dans le menu contextuel :
+
+| Commande | Touche |
+|---|---|
+| Premier plan de la page | `Ctrl+Home` |
+| Arrière-plan de la page | `Ctrl+End` |
+| Premier plan du calque | `Shift+Page Up` |
+| Arrière-plan du calque | `Shift+Page Down` |
+| Avancer d'un plan | `Ctrl+Page Up` |
+| Reculer d'un plan | `Ctrl+Page Down` |
+| Devant … / Derrière … | cliquez ensuite sur l'objet devant ou derrière lequel la sélection est placée (`Esc` annule) |
+| Inverser l'ordre | – |
+
+**Premier plan du calque** et **Arrière-plan du calque** sont aussi disponibles sous forme de boutons dans la barre de propriétés. Le chapitre [Pages et calques](11-seiten-ebenen.md) décrit les calques et les pages.
+
+## Aligner et distribuer {#docker-align}
+
+### Alignement rapide
+
+Pour les cas les plus courants, il existe sous **Disposition > Aligner et distribuer** des commandes accessibles avec une seule touche :
+
+| Commande | Touche |
+|---|---|
+| Aligner à gauche / Aligner à droite | `L` / `R` |
+| Aligner en haut / Aligner en bas | `T` / `B` |
+| Centrer horizontalement / Centrer verticalement | `E` / `C` |
+| Centrer sur la page | `P` |
+| Centrer horizontalement sur la page / Centrer verticalement sur la page | – |
+
+La référence est l'**objet sélectionné en dernier** (dans l'ordre où vous avez cliqué). Si vous avez sélectionné avec un cadre, il s'agit de l'objet en haut à gauche. Un objet seul s'aligne sur la page.
+
+### Boîte de dialogue Aligner et distribuer
+
+**Disposition > Aligner et distribuer > Aligner et distribuer …** (`Ctrl+Shift+A`, également disponible sous forme de bouton dans la barre de propriétés lorsque plusieurs objets sont sélectionnés) ouvre une fenêtre avec deux onglets. Elle reste ouverte ; **Appliquer** agit toujours sur la sélection actuelle.
+
+![Boîte de dialogue Aligner et distribuer, onglet Aligner](img/dlg-align.png)
+
+- Onglet **Aligner** : **Gauche**, **Centré** ou **Droite** et **Haut**, **Milieu** ou **Bas**. Sous **Aligner les objets sur :**, choisissez la référence : **Objets actifs**, **Bord de la page**, **Centre de la page**, **Grille** ou **Point spécifié** (avec x et y en mm). Le texte est aligné selon son cadre de délimitation.
+- Onglet **Distribuer** : horizontalement **Gauche**, **Centré**, **Espacement**, **Droite**, verticalement **Haut**, **Milieu**, **Espacement**, **Bas**. **Espacement** crée des intervalles égaux entre les objets. Sous **Distribuer sur**, choisissez **Étendue de la sélection** (entre les objets les plus éloignés) ou **Étendue de la page** (sur toute la page).
+
+## Grouper et combiner
+
+| Commande (menu Disposition) | Touche | Effet |
+|---|---|---|
+| Grouper | `Ctrl+G` | réunit la sélection en un groupe ; les objets restent indépendants |
+| Dissocier | `Ctrl+U` | dissout le groupe sélectionné |
+| Dissocier tout | – | dissout aussi les groupes imbriqués |
+| Fusionner | `Ctrl+L` | transforme plusieurs objets en une courbe comportant plusieurs sous-tracés |
+| Séparer | `Ctrl+K` | divise une courbe en ses sous-tracés |
+
+`Ctrl+K` sépare aussi le mélange, le contour, l'extrusion et l'ombre bloc de l'objet source. Le texte artistique se divise en lignes, une ligne seule en mots, un mot seul en caractères ; le texte reste du texte et reste en place.
+
+## Verrouiller
+
+- **Disposition > Verrouiller l'objet** : l'objet peut être sélectionné, mais ne peut plus être déplacé ni modifié. Il affiche de petits cadenas au lieu des poignées.
+- **Disposition > Déverrouiller l'objet** supprime le verrouillage de la sélection, **Déverrouiller tous les objets** celui de tous les objets.
+
+Le menu contextuel affiche toujours celui des deux éléments qui convient.
+
+## Mise en forme : souder, découper, intersection
+
+Avec les commandes de mise en forme, vous combinez plusieurs objets en de nouveaux contours. Elles sont disponibles sous **Disposition > Mise en forme**, sous forme de boutons dans la barre de propriétés (dès qu'au moins deux objets sont sélectionnés) et dans le menu fixe **Mise en forme**.
+
+<!-- Image: result of Weld, Trim, and Intersect on two circles -->
+
+| Commande | Résultat |
+|---|---|
+| Souder | tous les objets sont fusionnés en un seul contour |
+| Découper | la cible perd ce que les autres objets recouvrent ; les autres restent |
+| Intersection | nouvel objet à partir de la surface commune ; les originaux restent |
+| Simplifier | chaque objet perd ce qui est recouvert par les objets situés au-dessus |
+| Avant moins arrière | l'objet le plus en avant moins tous les autres ; les autres disparaissent |
+| Arrière moins avant | l'objet le plus en arrière moins tous les autres ; les autres disparaissent |
+| Limite | nouveau contour autour de l'ensemble, sans trous et sans remplissage, au-dessus des objets ; les originaux restent |
+
+Via le menu et la barre de propriétés, la **cible** de Souder, Découper et Intersection est l'objet sélectionné en dernier. Le résultat reprend le style de la cible. Les lignes ouvertes sont conservées sous forme de segments de ligne dans la mesure où elles se trouvent dans la surface de l'autre objet.
+
+**Avec des images :** lorsqu'une image est concernée, le résultat n'est pas une courbe mais un SuperClip avec un masque ; l'image et la
+forme sont conservées. Une image détourée découpe selon son sujet, et non selon le rectangle de l'image : Découper retire le sujet de la
+cible, Intersection ne conserve que la partie de la cible située dans le sujet. Souder et Simplifier ne fonctionnent pas avec des images. Voir
+[Images comme masques](07-effekte.md).
+
+**Avec un espacement :** à droite des boutons Découper et Intersection dans la barre de propriétés, la case **Espacement** active
+un espacement ; le curseur (jusqu'à 20 mm) et le champ (jusqu'à 1000 mm) le règlent. Lors du **découpage**, l'objet découpant agit comme
+s'il était agrandi de l'espacement : un espace subsiste tout autour de l'outil, l'outil lui-même reste inchangé (p. ex. un texte sur une
+surface avec 2 mm d'espace autour des lettres). L'**intersection** est réduite de l'espacement et garde ainsi sa distance
+avec les deux originaux. Les angles de l'espacement sont arrondis comme avec l'outil Contour. L'espacement s'applique aussi via le
+menu ; avec des images, le cadre du SuperClip est agrandi ou réduit en conséquence (si l'outil lui-même est une image, il découpe
+sans espacement).
+
+[Vidéo : Créer une carte de menu complète – motifs, souder, photos et typographie](https://www.youtube.com/watch?v=DI_K6VM9rEI)
+
+### Menu fixe Mise en forme {#docker-shaping}
+
+**Disposition > Mise en forme > Mise en forme …** ouvre le menu fixe **Mise en forme**. Il affiche un aperçu de l'opération choisie et vous permet de décider ce qui reste des originaux.
+
+1. Sélectionnez les objets source.
+2. Choisissez l'opération dans le menu fixe.
+3. Cochez ou décochez **Conserver l'objet source d'origine** et **Conserver l'objet cible d'origine**. Par défaut : Découper conserve la source, Intersection conserve les deux.
+4. Cliquez sur **Souder à**, **Découper** ou **Intersection avec**, puis cliquez sur l'objet cible. Pour les autres opérations, cliquez sur **Appliquer** ; elles s'appliquent à la sélection.
+
+**Lignes ouvertes épaisses comme surfaces (dès 0,5 mm de contour)** (activé) : les lignes ouvertes avec un contour épais sont soudées, découpées et intersectées selon leur largeur visible. Vous pouvez ainsi, par exemple, découper un lettrage en bandes avec des traits épais. Pour les lignes plus fines, ou avec l'option désactivée : uniquement la ligne elle-même, comme auparavant.
+
+## Convertir en courbes
+
+- **Disposition > Convertir en courbes** (`Ctrl+Q`) transforme un rectangle, une ellipse, un polygone, un texte et les autres formes de base en une courbe dont vous pouvez modifier librement les nœuds. Les traits de média artistique sont alors décomposés. Les propriétés de la forme de base (par exemple le rayon des angles) ne peuvent plus être modifiées ensuite.
+- **Disposition > Convertir le contour en objet** (`Ctrl+Shift+Q`) transforme le contour en une surface remplie, par exemple pour les traceurs de découpe.
+- **Disposition > Joindre les courbes** relie les extrémités proches les unes des autres des courbes ouvertes sélectionnées. Si l'extrémité rencontre son propre point de départ, la courbe est fermée.
+
+## Modifier les nœuds avec l'outil Forme
+
+Modifiez les courbes avec l'outil [Forme](03-werkzeuge.md#tool-shape) (`F10`). Sélectionnez la courbe et passez à l'outil Forme, ou cliquez sur la courbe avec l'outil Forme.
+
+<!-- Image: curve with selected nodes, control points, and node menu -->
+
+### Sélectionner et déplacer des nœuds
+
+- Un clic sur un nœud le sélectionne, `Shift`+clic ajoute à la sélection, un cadre tracé dans une zone vide en sélectionne plusieurs. **Édition > Tout sélectionner > Nœuds** (`Ctrl+Shift+Alt+A`) les sélectionne tous.
+- Un glissement déplace les nœuds sélectionnés ; `Ctrl` limite le mouvement à l'horizontale ou à la verticale.
+- Un clic sur un segment sélectionne son nœud final. Faire glisser un segment de courbe le courbe.
+- Les nœuds sélectionnés affichent les points de contrôle des segments de courbe adjacents ; faites-les glisser pour modifier la courbure.
+
+### Ajouter et supprimer des nœuds
+
+- Un double-clic sur la ligne y ajoute un nœud.
+- Un double-clic sur un nœud le supprime, `Del` supprime tous les nœuds sélectionnés.
+- **Ajouter un nœud** dans la barre de propriétés ajoute un nouveau nœud au milieu du segment qui précède chaque nœud sélectionné.
+
+### Commandes de nœud
+
+Les commandes se trouvent dans la barre de propriétés et dans le menu des nœuds (clic droit sur un nœud) :
+
+| Commande | Effet |
+|---|---|
+| Ajouter un nœud / Supprimer le nœud | voir ci-dessus |
+| Convertir en ligne | le segment devient droit |
+| Convertir en courbe | le segment reçoit des points de contrôle et peut être courbé |
+| Nœud angulaire | les points de contrôle sont indépendants : un angle est créé |
+| Nœud lisse | les points de contrôle sont alignés, mais peuvent avoir des longueurs différentes |
+| Nœud symétrique | les points de contrôle sont alignés et ont la même longueur |
+| Fermer/ouvrir la courbe | relie le début et la fin, ou ouvre la courbe |
+| Inverser le sens | inverse le sens du tracé (important par exemple pour les pointes de flèche) |
+
+Les types de nœud n'existent que pour les nœuds ayant des segments des deux côtés. Pour joindre des courbes séparées, utilisez **Disposition > Joindre les courbes** ; pour séparer des sous-tracés, utilisez **Séparer** (`Ctrl+K`).
+
+### Transformer plusieurs nœuds
+
+Lorsque plusieurs nœuds sont sélectionnés, **Étirer et mettre à l'échelle les nœuds** ou **Faire pivoter ou incliner les nœuds** place un cadre autour d'eux, et vous les transformez comme des objets (`Shift` : à partir du centre, `Ctrl` : pas de 15° lors de la rotation). **Miroir horizontal des nœuds** et **Miroir vertical des nœuds** appliquent un miroir aux nœuds sélectionnés.
+
+[Vidéo : Bordure ornementale à partir d'un carré – faire pivoter des nœuds avec l'outil Forme](https://www.youtube.com/watch?v=pE20JQipODE)
+
+### Formes de base sans conversion
+
+- **Rectangle :** faire glisser un nœud d'angle arrondit les angles, même pour les rectangles pivotés ou inclinés. Si **Coins identiques** est désactivé, seul cet angle change.
+- **Ellipse :** faire glisser le nœud vers l'intérieur crée un secteur, vers l'extérieur un arc (`Ctrl` : pas de 15°).
+- **Polygone et étoile :** un nœud entraîne tous les nœuds correspondants. Faire glisser les sommets crée une étoile ; faire glisser les milieux des côtés crée un polygone à côtés courbes. `Ctrl` limite le mouvement à la direction radiale.
+
+## Menu fixe Angles {#docker-corners}
+
+Le menu fixe **Angles** (**Fenêtre > Menus fixes > Angles**) modifie les angles vifs des courbes et des formes de base.
+
+1. Sélectionnez les objets. Si seuls certains angles doivent changer, sélectionnez ces nœuds avec l'outil Forme.
+2. Choisissez **Congé**, **Feston** ou **Chanfrein**.
+3. Saisissez le **Rayon** (pour le chanfrein, la **Distance**) en mm.
+4. Cliquez sur **Appliquer**.
+
+La remarque dans le menu fixe indique sur quoi il agit : tous les angles vifs de la sélection ou uniquement les nœuds sélectionnés. Les formes de base sont alors converties en courbes ; la position, le style et les effets sont conservés. Le rayon est en mm, même pour les objets mis à l'échelle.
+
+[Vidéo : Motif de cubes à partir d'hexagones – arrondir les angles et Remplissage intelligent](https://www.youtube.com/watch?v=-cqhIu04bSM)
+
+## Alignement magnétique {#snapping}
+
+Lorsque vous dessinez, déplacez et mettez à l'échelle, les points s'alignent sur d'autres objets, les repères, la grille et la page. Une indication à côté du point d'alignement montre sur quoi l'alignement s'est fait.
+
+- **Mise à l'échelle proportionnelle** (glisser un angle) : l'angle déplacé s'aligne et les proportions sont conservées. S'il s'aligne sur un repère vertical ou horizontal, cette ligne détermine la nouvelle taille.
+- **Outil Forme :** les nœuds et les points de contrôle s'alignent aussi pendant que vous les faites glisser, y compris lorsque vous modifiez la forme d'une image.
+- La portée d'alignement est indiquée en pixels d'écran (**Rayon d'alignement**, voir ci-dessous). En zoom arrière, elle couvre donc davantage de millimètres sur la page, en zoom avant moins.
+
+Activez et désactivez l'alignement sous **Affichage > Aligner sur** :
+
+| Élément | Touche |
+|---|---|
+| Repères | – |
+| Objets | `Alt+Z` |
+| Page | – |
+| Grille | `Ctrl+Y` |
+| Repères dynamiques | `Alt+Shift+D` |
+| Repères d'alignement | `Alt+Shift+A` |
+| Grille de ligne de base | – |
+
+**Affichage > Aligner sur > Paramètres …** ouvre la page **Aligner sur les objets** dans les options. Vous y définissez :
+
+- le **Rayon d'alignement** en pixels : la distance à laquelle la souris doit s'approcher.
+- **Afficher les marques de position d'alignement** et **Info-bulle à l'écran**.
+- les types d'alignement : **Nœud**, **Intersection**, **Point médian**, **Quadrant**, **Tangente**, **Perpendiculaire**, **Bord**, **Centre**, **Ligne de base du texte**.
+
+Les **Repères dynamiques** affichent des lignes temporaires passant par les points d'alignement pendant que vous dessinez (avec une info-bulle indiquant l'angle et la distance). Les **Repères d'alignement** indiquent quand les bords ou les centres de l'objet déplacé s'alignent avec d'autres objets. Leurs réglages se trouvent sur les pages d'options du même nom. Le chapitre [Pages et calques](11-seiten-ebenen.md#guides) décrit les repères, la grille et la grille de ligne de base.

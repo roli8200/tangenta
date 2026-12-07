@@ -97,6 +97,15 @@ ICONS = {
     # --- Standardleiste --------------------------------------------------------------------
     'doc-new': f'<path d="M5 2.5h9l5 5v14H5z" fill="url(#paper)" {S}/><path d="M14 2.5v5h5" fill="#e9eef3" {S}/>'
                f'<path d="M18.5 1l.9 2.2 2.3.2-1.8 1.5.6 2.3-2-1.3-2 1.3.6-2.3-1.8-1.5 2.3-.2z" fill="#ffd23f" stroke="#c48a00" stroke-width="0.5"/>',
+    'doc-template': f'<path d="M5 2.5h9l5 5v14H5z" fill="url(#paper)" {S}/><path d="M14 2.5v5h5" fill="#e9eef3" {S}/>'
+                    f'<rect x="7.5" y="9.5" width="9" height="3.5" fill="none" stroke="#1f5fae" stroke-width="0.9" stroke-dasharray="1.4 0.9"/>'
+                    f'<rect x="7.5" y="14.5" width="4" height="4.5" fill="none" stroke="#1f5fae" stroke-width="0.9" stroke-dasharray="1.4 0.9"/>'
+                    f'<path d="M13 15.5h3.5M13 17.5h3.5" stroke="#9fb3c8" stroke-width="0.9"/>',
+    'doc-save-template': f'<path d="M4 2.5h9l5 5v13H4z" fill="url(#paper)" {S}/><path d="M13 2.5v5h5" fill="#e9eef3" {S}/>'
+                         f'<rect x="6.5" y="9.5" width="8" height="3" fill="none" stroke="#1f5fae" stroke-width="0.9" stroke-dasharray="1.4 0.9"/>'
+                         f'<path d="M13 13.5h8l1.5 1.5v7.5H13z" fill="url(#blue)" stroke="#173f73" stroke-width="0.9" stroke-linejoin="round"/>'
+                         f'<rect x="15" y="13.5" width="4.5" height="2.8" fill="#e8eef5" stroke="#173f73" stroke-width="0.6"/>'
+                         f'<rect x="14.8" y="18.3" width="6" height="3.6" fill="#ffffff" stroke="#173f73" stroke-width="0.6"/>',
     'doc-open': f'<path d="M2.5 6h6l2 2h9v3H6.8l-3.3 9H2.5z" fill="url(#folder)" stroke="#9c6d0a" stroke-width="1" stroke-linejoin="round"/>'
                 f'<path d="M6.8 11h15.2l-3.6 9.5H3.2z" fill="#ffe08a" stroke="#9c6d0a" stroke-width="1" stroke-linejoin="round"/>',
     'doc-save': f'<path d="M3.5 3.5h14l3 3v14h-17z" fill="url(#blue)" stroke="#173f73" stroke-width="1" stroke-linejoin="round"/>'
@@ -321,6 +330,8 @@ ICONS = {
     'clip-extract': '<rect x="3.5" y="9.5" width="11" height="11" fill="none" stroke="#1f5fae"/><path d="M10 14L20 4M14 4h6v6" fill="none" stroke="#e2740c" stroke-width="1.6"/>',
     'clip-lock': '<rect x="6" y="11" width="12" height="9" rx="1" fill="#ffd967" stroke="#3a3a3a"/><path d="M8.5 11V8a3.5 3.5 0 0 1 7 0v3" fill="none" stroke="#3a3a3a" stroke-width="1.5"/>',
     'clip-fit': '<rect x="3.5" y="3.5" width="17" height="17" fill="none" stroke="#1f5fae"/><rect x="7" y="7" width="10" height="10" fill="#9cc3ef"/><path d="M4 4l3 3M20 4l-3 3M4 20l3-3M20 20l-3-3" stroke="#3a3a3a"/>',
+    'clip-cutout': '<rect x="3.5" y="5.5" width="17" height="13" fill="#9cc3ef" stroke="#1f5fae"/><circle cx="12" cy="10" r="2.6" fill="#fff" stroke="#3a3a3a"/><path d="M7.5 18.5c0.6-3.4 2.4-5 4.5-5s3.9 1.6 4.5 5z" fill="#fff" stroke="#3a3a3a"/>',
+    'clip-frame-hidden': '<rect x="3.5" y="3.5" width="17" height="17" rx="2" fill="none" stroke="#1f5fae" stroke-dasharray="2 1.5"/><path d="M5 12c2-3.2 4.4-4.6 7-4.6s5 1.4 7 4.6c-2 3.2-4.4 4.6-7 4.6S7 15.2 5 12z" fill="#fff" stroke="#3a3a3a"/><circle cx="12" cy="12" r="2" fill="#3a3a3a"/><path d="M5 19L19 5" stroke="#d22" stroke-width="1.6"/>',
     'clip-finish': '<circle cx="12" cy="12" r="8.5" fill="#43a047" stroke="#2e7d32"/><path d="M7.5 12.5l3 3 6-7" fill="none" stroke="#fff" stroke-width="2"/>',
     'tool-smart': f'<path d="M3 18c3-8 6-11 9-9s2 7 5 6s3-6 4-9" fill="none" {S}/><rect x="13.5" y="3.5" width="7" height="5" fill="none" stroke="#1f5fae" stroke-width="1.2"/><circle cx="7" cy="7" r="3.2" fill="none" stroke="#1f5fae" stroke-width="1.2"/>',
     'guide-horizontal': f'<path d="M2.5 12h19" stroke="#2b5cd6" stroke-width="1.6" stroke-dasharray="3 2"/>'
@@ -517,6 +528,11 @@ ICONS = {
                  f'<path d="M4.5 15.5l3.5-4.5 2.5 3 2-2 3 3.5z" fill="#1f5fae"/><circle cx="8" cy="8.5" r="1.3" fill="#e2740c"/>'
                  f'<path d="M18.5 12.5l1 2.6 2.6 1-2.6 1-1 2.6-1-2.6-2.6-1 2.6-1z" fill="#e2740c" stroke="#ffffff" stroke-width="0.6"/>'
                  f'<path d="M20.5 3.5l.5 1.3 1.3.5-1.3.5-.5 1.3-.5-1.3-1.3-.5 1.3-.5z" fill="#e2740c"/>',
+    'bitmap-expand': f'<rect x="2.5" y="4.5" width="19" height="15" fill="none" stroke="#1f5fae" stroke-width="1" stroke-dasharray="1.6 1.1"/>'
+                     f'<rect x="7" y="8" width="10" height="8" fill="#ffffff" {S}/>'
+                     f'<path d="M8 15.2l2.4-3 1.7 2 1.3-1.3 2.6 2.3z" fill="#1f5fae"/><circle cx="10" cy="10.3" r="0.9" fill="#e2740c"/>'
+                     f'<path d="M5.3 12H3.3M4.3 11l-1 1 1 1M18.7 12h2M19.7 11l1 1-1 1" fill="none" stroke="{INK}" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>'
+                     f'<path d="M19.5 1.2l.6 1.5 1.5.6-1.5.6-.6 1.5-.6-1.5-1.5-.6 1.5-.6z" fill="#e2740c"/>',
     'baseline-grid': f'<path d="M2.5 8.5h19M2.5 14h19M2.5 19.5h19" fill="none" stroke="#1f5fae" stroke-width="1" stroke-dasharray="1.5 1"/>'
                      f'<path d="M4 5.5h13M4 11h16M4 16.5h10" fill="none" stroke="{INK}" stroke-width="2.6"/>',
     'doc-import': f'<path d="M5 3.5h9l4.5 4.5v12.5H5z" fill="url(#paper)" {S}/>'

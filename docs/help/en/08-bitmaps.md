@@ -119,9 +119,36 @@ Every effect with settings opens a preview dialog with sliders. **Reset** restor
 - **Page Curl**: choose the **Corner**, **Direction** vertical or horizontal, **Paper** opaque or transparent, **Curl color**, **Background color** (or transparent), width and height of the curl.
 - **Frame** (Creative): Under **Frame template**, choose an edge shape (for example frayed paper, brushstroke, soft edge, stamp). **Mode** **Mask (transparent edge)** makes the edge transparent, **Colored edge** paints it in the **Frame color**. In addition, there are edge width, opacity, softness, scale, rotation, and variation. On a SuperClip frame, the contents are clipped at the calculated edge.
 
+### Drawing and painting as if by hand
+
+**Sketch pad**, **Charcoal**, **Watercolor**, and **Impressionist** work like an artist: they first simplify the picture (foliage, nets, and small clutter become calm areas), then draw the outlines, and finally add tone, hatching, or color. A control with the same name works the same way in all of them:
+
+- **Detail (sparse – rich)**: on the left a quick sketch of the large shapes, on the right every detail.
+- **Looseness**: on the left clean, continuous lines, on the right loose sketch strokes with searching lines.
+- **Leave / Erase / Reserve Highlights**: how much of the bright areas stays white paper.
+- **Open Edge**: the drawing fades irregularly into the paper toward the edge of the picture.
+
+In **Sketch pad** you also control hatching, hatch spacing, direction (following the form or always at the **Hand Angle**), cross-hatching in the shadows, the **pencil grade** from H (light and fine) to 6B (soft and dark), and the paper texture. **Charcoal** adds **Charcoal on Areas** and **Smudge**; **Watercolor** adds a **Pencil Underdrawing** that shows through the washes, and **Color Strength**.
+
+**Impressionist** has the **Style** list at the top: Monet (after "Impression, Sunrise": TANGENTA first looks at the image – what is near and essential is worked out, the distance only hinted in the haze –, lays a thin ground with a few deliberate marks and then paints it all by style transfer with the brushwork of Monet's painting; **Brushwork of the model** sets how strongly, **Colours (photo – model)** whether the photo's colours stay or Monet's colour harmony is used), Renoir (soft and warm), Pissarro (dense, crossed strokes), Sisley (light and cool), Van Gogh (long, sweeping brushstrokes with outlines), Seurat (dots of pure color), and Cézanne (slanted color planes with blue outlines). **Stroke Length** and **Colored Shadows** start from the chosen style (middle = like the painter); **Canvas Showing** and **Outlines** add to it.
+
+**Drawing models:** Sketch pad, Charcoal, and the Watercolor underdrawing draw the outlines as if by hand with the “Informative Drawings” models (MIT license). If they are missing, the dialog shows **Download Drawing Models** at the top (about 34 MB, once, with checksum). Without the models TANGENTA computes the lines itself; all controls still work. The effects compute in the background: the mouse pointer shows the hourglass, and a progress bar runs below the preview.
+
 [Video: Bitmap effects at a glance: 8 effects on one photo](https://www.youtube.com/watch?v=zhL5F3JGeNI)
 
 [Video: Photo with a frayed frame and red tint – frame effect and multiply](https://www.youtube.com/watch?v=ErBpKuSLqDo)
+
+### Draw with AI {#dlg-ai-art}
+
+**Bitmaps > Art Strokes > Draw with AI …** is the second opinion on the computed strokes: an image model (OpenAI or Google Gemini, account as in [Optimize Image with AI](#dlg-ai-image)) redraws the image.
+
+- **Style**: **Pencil sketch**, **Charcoal drawing**, **Ink drawing**, **Watercolor**, or **Impressionism** with **In the style of** Monet, Renoir, Pissarro, Sisley, van Gogh, Seurat, or Cézanne.
+- **Settings**: sliders as for the computed strokes, depending on the style, e.g. **Details**, **Outlines**/**Edge**, **Looseness**, **Hatching**, **Hardness**, **Smudge**, **Water**, **Color strength**, **Stroke size**, **Stroke length** and **Lights**. The image models have no style sliders of their own; TANGENTA writes the setting as an instruction into the request. In the middle (default) nothing is added, towards the ends ever more clearly. The effect is therefore less exact than with the computed effects. **Closeness to photo** applies to all styles: low = free interpretation of the subject, high = shapes and details as in the photo (with gpt-image-1 also the "input_fidelity" setting). The sliders are remembered per style.
+- **Wish**: in addition, e.g. "background only hinted".
+- **Draw** sends the image to the AI; each further request gives a new **variant**, with the original on the left for comparison.
+- **Apply** replaces the pixels of the image (can be undone). Cut-out images stay cut out.
+
+The AI keeps composition and proportions but invents details anew. The computed effects, on the other hand, work without the internet, exactly on the original, and as live effects.
 
 ## SuperTrace and Quick Trace {#dlg-trace}
 
@@ -150,8 +177,15 @@ At the top, you choose the **Preview**: **Before and After**, **Large Preview**,
 | **Merge adjacent objects of the same color** | fewer, larger curves |
 | **Remove object overlap** | Each color area lies only in its own region instead of being stacked on top of each other. |
 | **Group objects by color** | Curves of the same color go into one group. |
+| **Detect gradients** | Color gradients become real gradient fills instead of many color steps. For logos with a background, turn on **Remove background** first. With **Contour lines**, this avoids lines at the color steps of a gradient. |
 
-The only **Trace type** currently available is **Outline**.
+At the top right, you choose the **Trace type**:
+
+- **Outline (areas)**: colored areas, as described above.
+- **Centerline (strokes)**: dark lines become strokes along their middle, with an adjustable outline width. Suited to line drawings, plans, and handwriting.
+- **Contour lines (outlines only)**: only the outlines of the areas as lines, for example for cutting plotters or lasers.
+
+While TANGENTA recalculates after a change, the preview shows **Recalculating …**; afterwards it shows the current state.
 
 ### Colors tab
 
@@ -246,6 +280,28 @@ Each further click on **Another Variant** sends a new request and creates anothe
 
 Billing is by usage with the provider, not by TANGENTA. For image editing, TANGENTA sends the image at a maximum of 1536 pixels; for slider suggestions, a reduced copy.
 
+## Expand Image with AI {#dlg-ai-expand}
+
+**Bitmaps > Expand Image with AI …** paints a missing border onto a photo, matching the image: more sky, more meadow, the continuation of a wall. This is often needed in layout work: a portrait photo has to fill a landscape frame, or a few millimetres of bleed are missing at the page edge for printing.
+
+The original is kept pixel for pixel. Only at the expanded edges does it blend softly into the new border in a narrow band. The image grows by the new border and stays in place.
+
+| Setting | Meaning |
+|---|---|
+| **Expand** | **Fill frame**: up to the frame, if the image sits in a SuperClip frame or its frame was enlarged with the Shape tool. **To the page edge with bleed**: on the sides that are close to the page edge, beyond the edge. **Aspect ratio**: evenly on both sides, e.g. to 16:9 or the A format. **Free**: your own values per side. |
+| **Bleed** | how far the image reaches beyond the page edge (print shops usually want 2 or 3 mm) |
+| **New border** | Left, Top, Right, Bottom in mm as they appear in the document. Changing a value here switches to **Free**. Below, you see the new size in mm and pixels and the share of the new border in the area. |
+| **In the new border** | empty = continue the image fittingly; otherwise a wish, e.g. "more sky with clouds" |
+| **AI account**, **Image model** | access to OpenAI or Google Gemini with an API key, as in [Optimize Image with AI](#dlg-ai-image) |
+
+**Expand** sends the image to the AI; the progress window shows what is happening. Each further request (**Another Variant**) gives a new variant; browse with the arrows. **Apply** inserts the variant shown; **Edit > Undo** restores the original image.
+
+Good to know:
+
+- The AI works with at most about 1500 pixels. With large photos, the new border is therefore less sharp than the original; for a few millimetres of bleed this is not noticeable.
+- The larger the new border compared to the image, the more the AI has to invent. If it is larger than the image itself, the dialog warns you.
+- For bleed without AI, imposition offers **Fill missing bleed (mirror the page edge)**, see [Prepare for print](12-dateien.md#print-ready).
+
 ## Cutout Assistant {#dlg-cutout-assistant}
 
 **Bitmaps > Cutout Assistant …** removes the background of a photo. Try AI first: **Cut out with AI** finds the subject and marks it. If that is not quite right, touch it up by hand or mark everything by hand: you paint a band over the edge, fill the inside, and TANGENTA calculates the opacity of each pixel in the band. Fine hair is preserved, and color fringes from the old background can be removed.
@@ -267,22 +323,20 @@ The first time you cut out locally, TANGENTA asks whether it should download the
 
 ### Procedure by hand
 
-1. **Marker**: Draw a closed line over the edge of the object, half on the object, half on the background. For hair and fur, paint wider so that all fine strands lie within the green band. The image border closes the line.
-2. **Fill**: Click inside the marking (not on the band) to fill the object. If almost the entire image is filled afterward, the marking has a gap: undo the step, close the gap with the marker, and fill again.
+1. **Draw Edge**: Drag a band across the edge of the object, half on the object and half on the background. For hair and fur, paint wider so that all the fine strands lie inside the green band. The edge of the image closes the band.
+2. **Fill**: Click inside the edge (not on the band) to fill the object. If almost the whole image is filled afterwards, the edge has a gap: undo the step, close the gap with **Draw Edge**, and fill again.
 3. Click **Preview**. TANGENTA calculates the edges; a progress bar shows the status. Once the preview has been calculated, it is recalculated automatically after every change.
-4. Check the result on different backgrounds and touch it up with the detail brushes.
+4. Check the result on different backgrounds. If something is missing or background is left over, correct the edge there with **Draw Edge** and the **Eraser** and fill again with **Fill**.
 5. Choose the **Result** and click **OK**.
 
 ### Tools
 
 | Tool | Effect |
 |---|---|
-| **Marker** | paints the green band over the edge |
-| **Eraser** | removes marking, fill, and detail brush strokes |
-| **Fill** | fills the inside of the marking |
-| **Keep detail** | Paint over parts of the object that are missing in the preview. |
-| **Remove detail** | Paint over remnants of the background that remain in the preview. |
-| **Hand** | pans the image; also with the `Space` bar held down or the middle mouse button |
+| **Draw Edge** | paints the green band over the edge |
+| **Eraser** | removes the drawn edge and the fill again |
+| **Fill** | fills the inside of the edge |
+| **Hand** | moves the image; also with the `Space` bar held down or the middle mouse button |
 
 Under **Tool Options**, you set the **Nib size** in pixels; the `[` and `]` keys decrease and increase it. The mouse wheel zooms; the buttons above the image zoom in, zoom out, and show the image at **Actual Size (1:1)** or as the **Whole Image**. The **Tips** area explains the currently selected tool.
 

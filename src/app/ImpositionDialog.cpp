@@ -1,5 +1,6 @@
 #include "ImpositionDialog.h"
 
+#include "Busy.h"
 #include "Canvas.h"
 #include "Document.h"
 #include "Editor.h"
@@ -18,6 +19,7 @@
 #include <QFormLayout>
 #include <QHBoxLayout>
 #include <QLabel>
+#include <QLocale>
 #include <QMessageBox>
 #include <QPainter>
 #include <QPrintDialog>
@@ -139,13 +141,25 @@ void ImpositionPreview::paintEvent(QPaintEvent*)
         const double pxPerMm = img.text(QStringLiteral("pxPerMm")).toDouble();
         p.save();
         const QRectF clip = QRectF(pl.trim.marginsAdded(pl.bleed).topLeft() * scale, pl.trim.marginsAdded(pl.bleed).size() * scale);
-        p.setClipRect(clip);
-        p.translate((pl.trim.center() + QPointF(pl.shift, 0)) * scale);
-        p.rotate(pl.rotation);
         const double k = scale / pxPerMm * m_result.scale;
-        p.drawImage(QRectF(-img.width() * k / 2, -img.height() * k / 2, img.width() * k, img.height() * k), img);
+        const QRectF target(-img.width() * k / 2, -img.height() * k / 2, img.width() * k, img.height() * k);
         p.restore();
-        // Seitennummer (Kopf oben bzw. unten)
+        auto draw = [&] {
+            p.save();
+            p.translate((pl.trim.center() + QPointF(pl.shift, 0)) * scale);
+            p.rotate(pl.rotation);
+            p.drawImage(target, img);
+            p.restore();
+        };
+        p.save();
+        p.setClipRect(clip);
+        if (m_result.mirrorBleed && !pl.bleed.isNull())
+            output::paintMirroredBleed(p, trim, pl.bleed * scale, draw);
+        draw();
+        p.restore();
+        // Seitennummer (Kopf oben bzw. unten); druckfertig: eine Seite je Blatt, die Nummer steht im Blätterer
+        if (m_result.printReady)
+            continue;
         p.save();
         QFont f = font();
         f.setPixelSize(std::max(10, int(trim.height() * 0.12)));
@@ -186,13 +200,19 @@ ImpositionDialog::ImpositionDialog(Canvas& canvas, const QString& title, QWidget
     left->addLayout(form);
 
     m_layout = new QComboBox(this);
-    for (impose::Layout l : {impose::Layout::Booklet, impose::Layout::Signature8, impose::Layout::NUp, impose::Layout::StepRepeat, impose::Layout::Single})
+    for (impose::Layout l : {impose::Layout::PrintReady, impose::Layout::Booklet, impose::Layout::Signature8, impose::Layout::NUp,
+                             impose::Layout::StepRepeat, impose::Layout::Single})
         m_layout->addItem(impose::layoutName(l), int(l));
+    m_layout->setItemData(m_layout->findData(int(impose::Layout::PrintReady)),
+                          tr("Jede Seite als eigenes PDF-Blatt im Endformat plus Anschnitt rundum, so wie Druckereien die Daten "
+                             "verlangen (z.B. A3 + 2 mm = 301 x 424 mm). Endformat und Anschnitt stehen im PDF."),
+                          Qt::ToolTipRole);
     form->addRow(tr("Anordnung:"), m_layout);
 
     m_paper = new QComboBox(this);
     for (const Paper& paper : kPapers)
-        m_paper->addItem(QStringLiteral("%1 (%2 x %3 mm)").arg(QLatin1String(paper.name)).arg(paper.w).arg(paper.h), QSizeF(paper.w, paper.h));
+        m_paper->addItem(QStringLiteral("%1 (%2 x %3 mm)").arg(QLatin1String(paper.name), QLocale().toString(paper.w), QLocale().toString(paper.h)),
+                         QSizeF(paper.w, paper.h));
     m_paper->addItem(tr("Benutzerdefiniert"), QSizeF());
     form->addRow(tr("Papier:"), m_paper);
     auto* custom = new QHBoxLayout;
@@ -269,7 +289,15 @@ ImpositionDialog::ImpositionDialog(Canvas& canvas, const QString& title, QWidget
     m_gap->setToolTip(tr("Abstand zwischen den Nutzen; beim Falzbogen der Kopfbeschnitt"));
     form->addRow(tr("Abstand:"), m_gap);
     m_bleed = mm(20);
+    m_bleed->setToolTip(tr("So viel mm wird um jede Seite mitgedruckt und nach dem Druck weggeschnitten (Druckereien verlangen "
+                           "meist 2 oder 3 mm)"));
     form->addRow(tr("Anschnitt:"), m_bleed);
+    m_mirror = new QCheckBox(tr("Fehlenden Anschnitt ergänzen (Seitenrand spiegeln)"), this);
+    m_mirror->setObjectName(QStringLiteral("mirrorBleed"));
+    m_mirror->setToolTip(tr("Wo nichts über den Seitenrand hinausreicht, wird der äusserste Rand der Seite in den Anschnitt "
+                            "gespiegelt. So bleibt nach dem Schneiden kein weisser Blitzer, auch wenn Bilder und Flächen genau an "
+                            "der Seitenkante enden."));
+    form->addRow(QString(), m_mirror);
     m_creep = mm(5);
     m_creep->setToolTip(tr("Bundzuwachs: Die Seiten des innersten Bogens rücken so viel zum Bund, damit sie nach dem Falzen "
                            "nicht über die äusseren hinausstehen"));
@@ -307,6 +335,12 @@ ImpositionDialog::ImpositionDialog(Canvas& canvas, const QString& title, QWidget
     m_printButton = buttons->addButton(tr("Drucken …"), QDialogButtonBox::AcceptRole);
     m_pdfButton = buttons->addButton(tr("Als PDF speichern …"), QDialogButtonBox::ActionRole);
     buttons->addButton(tr("Schliessen"), QDialogButtonBox::RejectRole);
+    m_saved = new QLabel(this);
+    m_saved->setObjectName(QStringLiteral("savedNote"));
+    m_saved->setWordWrap(true);
+    m_saved->setTextInteractionFlags(Qt::TextSelectableByMouse);
+    m_saved->hide();
+    left->addWidget(m_saved);
     left->addWidget(buttons);
     connect(m_printButton, &QPushButton::clicked, this, &ImpositionDialog::print);
     connect(m_pdfButton, &QPushButton::clicked, this, &ImpositionDialog::savePdf);
@@ -355,13 +389,24 @@ ImpositionDialog::ImpositionDialog(Canvas& canvas, const QString& title, QWidget
     connect(new QShortcut(QKeySequence(Qt::Key_PageDown), this), &QShortcut::activated, m_next, &QPushButton::click);
 
     loadSettings();
+    // Wechsel auf «Für den Druck vorbereiten»: übliche Werte der Druckereien (vor update() verbunden)
+    connect(m_layout, &QComboBox::currentIndexChanged, this, [this] {
+        if (m_loading || impose::Layout(m_layout->currentData().toInt()) != impose::Layout::PrintReady)
+            return;
+        const QSignalBlocker b1(m_bleed), b2(m_cropMarks), b3(m_info), b4(m_mirror);
+        if (m_bleed->value() <= 0)
+            m_bleed->setValue(2.0);
+        m_cropMarks->setChecked(false);
+        m_info->setChecked(false);
+        m_mirror->setChecked(true);
+    });
     for (QComboBox* c : {m_layout, m_paper, m_flip, m_binding, m_scaleMode})
         connect(c, &QComboBox::currentIndexChanged, this, [this] { update(); });
     for (QSpinBox* s : {m_from, m_to, m_columns, m_rows, m_scalePercent})
         connect(s, &QSpinBox::valueChanged, this, [this] { update(); });
     for (QDoubleSpinBox* s : {m_paperW, m_paperH, m_gap, m_bleed, m_creep})
         connect(s, &QDoubleSpinBox::valueChanged, this, [this] { update(); });
-    for (QCheckBox* c : {m_cropMarks, m_foldMarks, m_info})
+    for (QCheckBox* c : {m_cropMarks, m_foldMarks, m_info, m_mirror})
         connect(c, &QCheckBox::toggled, this, [this] { update(); });
     update();
     resize(1000, 640);
@@ -389,6 +434,7 @@ impose::Settings ImpositionDialog::settings() const
     s.cropMarks = m_cropMarks->isChecked();
     s.foldMarks = m_foldMarks->isChecked();
     s.info = m_info->isChecked();
+    s.mirrorBleed = m_mirror->isChecked();
     return s;
 }
 
@@ -397,9 +443,14 @@ void ImpositionDialog::update()
     if (m_loading)
         return;
     const impose::Settings s = settings();
+    const bool printReady = s.layout == impose::Layout::PrintReady;
     const bool custom = m_paper->currentData().toSizeF().isEmpty();
-    m_paperW->setEnabled(custom);
-    m_paperH->setEnabled(custom);
+    m_paper->setEnabled(!printReady); // das Blatt ergibt sich aus Endformat und Anschnitt
+    m_paperW->setEnabled(custom && !printReady);
+    m_paperH->setEnabled(custom && !printReady);
+    m_gap->setEnabled(!printReady && s.layout != impose::Layout::Single && s.layout != impose::Layout::Booklet);
+    m_foldMarks->setVisible(!printReady && s.layout != impose::Layout::Single); // dort gibt es keine Falze (Video 58)
+    m_mirror->setEnabled(s.bleed > 0);
     const bool duplexLayout = s.layout == impose::Layout::Booklet || s.layout == impose::Layout::Signature8;
     m_flip->setEnabled(duplexLayout);
     m_creep->setEnabled(duplexLayout);
@@ -415,7 +466,9 @@ void ImpositionDialog::update()
     // Zielformate mit dem Massstab für diese Seiten beschriften
     for (const Paper& t : kTargets)
         m_scaleMode->setItemText(m_scaleMode->findData(QLatin1String(t.name)),
-                                 tr("Auf %1 (%2 x %3 mm): %4 %").arg(QLatin1String(t.name)).arg(t.w).arg(t.h).arg(std::lround(targetScale(page, t) * 100)));
+                                 tr("Auf %1 (%2 x %3 mm): %4 %")
+                                     .arg(QLatin1String(t.name), QLocale().toString(t.w), QLocale().toString(t.h))
+                                     .arg(std::lround(targetScale(page, t) * 100)));
     m_result = impose::arrange(s, int(m_pages.size()), page);
     if (mode != QLatin1String("custom")) {
         const QSignalBlocker block(m_scalePercent);
@@ -435,6 +488,10 @@ void ImpositionDialog::update()
         text += s.nested ? tr(".<br>Jeden Bogen zuerst quer (Köpfe aufeinander), dann längs falzen; Falzbogen ineinanderstecken, "
                               "heften und an Kopf und Vorderkante beschneiden.")
                          : tr(".<br>Jeden Bogen zuerst quer, dann längs falzen; Falzbogen der Reihe nach stapeln, binden und beschneiden.");
+    if (m_result.ok() && printReady)
+        text += tr(".<br>Jede Seite wird ein eigenes PDF-Blatt; die Druckerei schneidet auf das Endformat.");
+    if (m_result.ok() && s.mirrorBleed && s.bleed > 0)
+        text += tr("<br>Wo nichts über den Seitenrand reicht, wird der Rand in den Anschnitt gespiegelt.");
     if (!m_result.warning.isEmpty())
         text += QStringLiteral("<br><span style='color:#b35c00'>%1</span>").arg(m_result.warning);
     if (!m_result.ok())
@@ -501,9 +558,11 @@ void ImpositionDialog::print()
     // Der Druckerdialog darf Papier und Duplex nicht verstellen: Bogen wie berechnet
     output::setupImposedPrinter(printer, settings(), m_result);
     QString error;
-    QApplication::setOverrideCursor(Qt::WaitCursor);
-    const bool ok = output::printImposed(m_canvas, printer, m_result, m_pages, m_info->isChecked() ? m_title : QString(), &error);
-    QApplication::restoreOverrideCursor();
+    bool ok = false;
+    {
+        busy::Scope busy(tr("Wird gedruckt …"));
+        ok = output::printImposed(m_canvas, printer, m_result, m_pages, m_info->isChecked() ? m_title : QString(), &error);
+    }
     if (!ok)
         QMessageBox::warning(this, tr("Drucken"), error);
     else
@@ -514,16 +573,29 @@ void ImpositionDialog::savePdf()
 {
     QSettings settings;
     const QString dir = settings.value(QStringLiteral("files/exportDir"), QDir::homePath()).toString();
-    const QString path = QFileDialog::getSaveFileName(this, tr("Ausgeschossen als PDF speichern"),
-                                                      QDir(dir).filePath(m_title + tr(" – ausgeschossen.pdf")), tr("PDF (*.pdf)"));
+    const bool printReady = m_result.printReady;
+    QString path = QFileDialog::getSaveFileName(this, printReady ? tr("Druckfertiges PDF speichern") : tr("Ausgeschossen als PDF speichern"),
+                                                QDir(dir).filePath(m_title + (printReady ? tr(" – druckfertig.pdf") : tr(" – ausgeschossen.pdf"))),
+                                                tr("PDF (*.pdf)"));
     if (path.isEmpty())
         return;
+    if (QFileInfo(path).suffix().compare(QLatin1String("pdf"), Qt::CaseInsensitive) != 0)
+        path += QStringLiteral(".pdf"); // ohne Endung getippt (wie beim Seriendruck, Video 62)
     QString error;
-    QApplication::setOverrideCursor(Qt::WaitCursor);
-    const bool ok = output::exportImposedPdf(m_canvas, path, m_result, m_pages, m_info->isChecked() ? m_title : QString(), &error);
-    QApplication::restoreOverrideCursor();
-    if (!ok)
+    bool ok = false;
+    {
+        busy::Scope busy(tr("PDF wird geschrieben: %1 …").arg(QFileInfo(path).fileName()));
+        ok = output::exportImposedPdf(m_canvas, path, m_result, m_pages, m_info->isChecked() ? m_title : QString(), &error);
+    }
+    if (!ok) {
         QMessageBox::warning(this, tr("Als PDF speichern"), error);
+        return;
+    }
+    // Rückmeldung mit Ort (Video 52: nach dem Speichern geschah sichtbar nichts)
+    settings.setValue(QStringLiteral("files/exportDir"), QFileInfo(path).absolutePath());
+    m_saved->setText(tr("Gespeichert: %1").arg(QDir::toNativeSeparators(path)));
+    m_saved->setToolTip(QDir::toNativeSeparators(path));
+    m_saved->show();
 }
 
 void ImpositionDialog::loadSettings()
@@ -547,6 +619,7 @@ void ImpositionDialog::loadSettings()
     m_cropMarks->setChecked(st.value(QStringLiteral("cropMarks"), true).toBool());
     m_foldMarks->setChecked(st.value(QStringLiteral("foldMarks"), true).toBool());
     m_info->setChecked(st.value(QStringLiteral("info"), true).toBool());
+    m_mirror->setChecked(st.value(QStringLiteral("mirrorBleed"), true).toBool());
     m_loading = false;
 }
 
@@ -570,6 +643,7 @@ void ImpositionDialog::storeSettings() const
     st.setValue(QStringLiteral("cropMarks"), m_cropMarks->isChecked());
     st.setValue(QStringLiteral("foldMarks"), m_foldMarks->isChecked());
     st.setValue(QStringLiteral("info"), m_info->isChecked());
+    st.setValue(QStringLiteral("mirrorBleed"), m_mirror->isChecked());
 }
 
 } // namespace vek

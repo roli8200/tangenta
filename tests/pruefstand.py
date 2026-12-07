@@ -950,6 +950,15 @@ def hauptaktion_ausfuehren(pfad, grund, box, erwartet_aenderung=None):
     if d is None:
         hinweis(f"{pfad}: Ausführen", "beim zweiten Aufruf ging kein Fenster auf")
         return None
+    # Ausgegraute Hauptaktion (Querverweis ohne Ziel, Dateifenster ohne Datei): richtig so, nicht drücken (Prüfstand 06.12.)
+    gesperrt = hauptaktion_gesperrt(d)
+    if gesperrt:
+        hinweis(f"{pfad}: «{gesperrt}»", "ausgegraut, das Fenster braucht im Prüfdokument erst eine Eingabe")
+        for _ in range(3):
+            if d not in UI.dialoge() or not zeigt(d):
+                break
+            taste("Escape", warte=.4)
+        return None
     knopf = hauptaktion_druecken(d)
     zu = False
     for _ in range(40):
@@ -1336,14 +1345,16 @@ def heller_als_rot(v, n, r, e, ov, on):
 
 
 def weiche_kante(v, n, r, e, ov, on):
+    # Gezogen wird von innen (Anfang 0 mm) nach rechts unten hinaus (Ende 2 mm): weich wird die rechte Kante,
+    # die linke liegt vor dem Anfang und bleibt scharf (Prüfstand 06.12.: vorher an der linken Kante gemessen)
     x0, y0, w, h = [int(q) for q in r]
-    band = (x0 - 14, y0 + h // 3, 28, h // 3)
+    band = (x0 + w - 14, y0 + h // 3, 28, h // 3)
     k = 0
     for yy in range(band[1], band[1] + band[3], 2):
         for xx in range(band[0], band[0] + band[2]):
             R, G, B = n.getpixel((xx, yy))
             k += R > 120 and 40 < G < 225 and abs(G - B) < 40
-    return k > 30, f"an der linken Kante nur {k} Übergangspunkte (Kante nicht weich)"
+    return k > 30, f"an der rechten Kante nur {k} Übergangspunkte (Kante nicht weich)"
 
 
 def verlauf(v, n, r, e, ov, on):
@@ -1816,15 +1827,35 @@ def waehle(punkt):
     klick(*punkt, warte=.3)
 
 
-def hauptaktion_druecken(d):
-    """Knopf ganz rechts in der Knopfreihe, der nicht abbricht (OK, Speichern, Anwenden …)."""
+HAUPT = ("ok", "anwenden", "übernehmen", "erstellen", "einfügen", "speichern")
+
+
+def hauptknopf(d):
+    """Knopf der Hauptaktion: ganz rechts in der Knopfreihe, der nicht abbricht (OK, Speichern, Anwenden …).
+    Dateifenster haben «Öffnen»/«Speichern» über der Reihe mit «Abbrechen»: dann dort suchen."""
     reihe = knopfreihe(d)
     haupt = [k for k in reihe if text_ohne_kuerzel(name(k)).lower() not in ABBRECHEN | NEBEN]
-    bevorzugt = [k for k in haupt if text_ohne_kuerzel(name(k)).lower() in ("ok", "anwenden", "übernehmen", "erstellen", "einfügen", "speichern")]
+    bevorzugt = [k for k in haupt if text_ohne_kuerzel(name(k)).lower() in HAUPT]
     haupt = bevorzugt or haupt
     if haupt:
-        beschriftung = text_ohne_kuerzel(name(haupt[-1]))   # vor dem Klick lesen: danach ist das Fenster evtl. schon zu
-        klick(*mitte(haupt[-1]), warte=.8)
+        return haupt[-1]
+    alle = [k for k in suche(d, lambda c: rolle(c) in KNOPF, tiefe=8) if lage(k)[2] > 0
+            and text_ohne_kuerzel(name(k)).lower() in HAUPT + ("öffnen",)]
+    return alle[-1] if alle else None
+
+
+def hauptaktion_gesperrt(d):
+    """Beschriftung der Hauptaktion, wenn sie ausgegraut ist (das Fenster braucht erst eine Eingabe), sonst None."""
+    k = hauptknopf(d)
+    return text_ohne_kuerzel(name(k)) if k is not None and not aktiv(k) else None
+
+
+def hauptaktion_druecken(d):
+    """Hauptaktion auslösen (Knopf, sonst Eingabetaste)."""
+    k = hauptknopf(d)
+    if k is not None:
+        beschriftung = text_ohne_kuerzel(name(k))   # vor dem Klick lesen: danach ist das Fenster evtl. schon zu
+        klick(*mitte(k), warte=.8)
         return beschriftung
     taste("Return", warte=.8)
     return "Eingabetaste"

@@ -2,11 +2,18 @@
 #include "Editor.h"
 
 #include "GroupObject.h"
+#include "ImageObject.h"
 #include "Object3D.h"
 #include "Options.h"
 #include "PathOps.h"
 #include "RectangleObject.h"
+#include "Serialization.h"
+#include "SuperClipObject.h"
 #include "Transaction.h"
+#include <QHash>
+#include <QSet>
+#include "TextObject.h"
+#include "TableOfContents.h"
 
 #include <QPainterPathStroker>
 
@@ -72,6 +79,66 @@ pathops::Geometry cutterGeometry(const DrawObject& o)
     return g;
 }
 
+// Bild darin (auch in Gruppen oder SuperClips): Formen arbeiten dann mit einer Maske statt mit Pfaden
+bool hasPixels(const DrawObject& o)
+{
+    if (node_cast<ImageObject>(&o))
+        return true;
+    for (int i = 0; i < o.childCount(); ++i)
+        if (const auto* c = node_cast<DrawObject>(o.child(i)); c && hasPixels(*c))
+            return true;
+    return false;
+}
+
+std::unique_ptr<DrawObject> copyOf(const DrawObject& o)
+{
+    std::unique_ptr<Node> n = serial::fromJson(serial::toJson(o, serial::Ids::Drop), serial::Ids::Drop);
+    auto* d = node_cast<DrawObject>(n.get());
+    if (!d)
+        return nullptr;
+    n.release();
+    return std::unique_ptr<DrawObject>(d);
+}
+
+// Zerstörungsfrei: keep in einem SuperClip, dessen unsichtbarer Rahmen die Werkzeuge sind (Kopien; mehrere als
+// Gruppe). cutOut: die Form der Werkzeuge ausstanzen (Zuschneiden), sonst nur ihre Form zeigen (Schnittmenge)
+std::unique_ptr<SuperClipObject> maskedCopy(const DrawObject& keep, const QList<const DrawObject*>& tools, bool cutOut)
+{
+    auto clip = std::make_unique<SuperClipObject>();
+    clip->setName(keep.name());
+    clip->setCutOut(cutOut);
+    clip->setFrameHidden(true);
+    std::unique_ptr<DrawObject> frame;
+    if (tools.size() == 1) {
+        frame = copyOf(*tools.first());
+    } else {
+        auto group = std::make_unique<GroupObject>();
+        for (const DrawObject* t : tools)
+            if (std::unique_ptr<DrawObject> c = copyOf(*t))
+                attachDetachedChild(*group, std::move(c));
+        frame = std::move(group);
+    }
+    std::unique_ptr<DrawObject> content = copyOf(keep);
+    if (!frame || !content)
+        return nullptr;
+    attachDetachedChild(*clip, std::move(frame));
+    attachDetachedChild(*clip, std::move(content));
+    return clip;
+}
+
+// Fläche um d vergrössern (d > 0) oder verkleinern (d < 0), Ecken rund wie beim Hilfsmittel Kontur
+QPainterPath offsetArea(const QPainterPath& area, double d)
+{
+    if (area.isEmpty() || std::abs(d) < 1e-6)
+        return area;
+    QPainterPathStroker st;
+    st.setWidth(2.0 * std::abs(d));
+    st.setJoinStyle(Qt::RoundJoin);
+    st.setCapStyle(Qt::RoundCap);
+    const QPainterPath band = st.createStroke(area);
+    return d > 0 ? pathops::united(area, band) : pathops::subtracted(area, band);
+}
+
 std::unique_ptr<CurveObject> result(const DrawObject& styleFrom, const pathops::Geometry& g)
 {
     std::unique_ptr<CurveObject> curve = pathops::rebuild(styleFrom, g, kShapeTolerance);
@@ -81,6 +148,14 @@ std::unique_ptr<CurveObject> result(const DrawObject& styleFrom, const pathops::
 }
 
 } // namespace
+
+double Editor::shapeMargin()
+{
+    const Options& o = Options::instance();
+    if (o.integer(QStringLiteral("ws/tools/shaping/marginOn")) == 0)
+        return 0.0;
+    return std::clamp(o.number(QStringLiteral("ws/tools/shaping/margin")), 0.0, 1000.0);
+}
 
 QString Editor::shapeOpName(ShapeOp op)
 {
@@ -115,6 +190,50 @@ bool Editor::shapeWithTarget(ShapeOp op, const QList<NodeId>& sourceIds, NodeId 
     if (sources.isEmpty())
         return false;
 
+    // Mit Bildern (freigestellte Fotos): Maske statt Pfad, das Bild bleibt erhalten und bearbeitbar
+    const bool pixels = hasPixels(*target) || std::any_of(sources.begin(), sources.end(), [](const DrawObject* s) { return hasPixels(*s); });
+    if (pixels) {
+        if (op == ShapeOp::Weld)
+            return false; // Bilder lassen sich nicht zu einer Kurve verschmelzen
+        std::unique_ptr<SuperClipObject> masked = maskedCopy(*target, sources, op == ShapeOp::Trim);
+        if (!masked)
+            return false;
+        // Abstand: vektorielle Werkzeuge als vergrösserte (Zuschneiden) bzw. verkleinerte (Schnittmenge) Form; ein Bild als
+        // Werkzeug bleibt, wie es ist (seine Deckkraft lässt sich nicht als Pfad versetzen)
+        if (const double margin = shapeMargin();
+            margin > 0.0 && (op == ShapeOp::Trim || op == ShapeOp::Intersect)
+            && std::none_of(sources.begin(), sources.end(), [](const DrawObject* s) { return hasPixels(*s); })) {
+            QList<QPainterPath> toolAreas;
+            for (const DrawObject* s : sources)
+                toolAreas << cutterGeometry(*s).area;
+            pathops::Geometry fg;
+            fg.area = offsetArea(unionOf(toolAreas), op == ShapeOp::Trim ? margin : -margin);
+            if (fg.area.isEmpty())
+                return false;
+            std::unique_ptr<CurveObject> frame = result(*sources.first(), fg);
+            if (!frame)
+                return false;
+            auto clip = std::make_unique<SuperClipObject>();
+            clip->setName(masked->name());
+            clip->setCutOut(masked->cutOut());
+            clip->setFrameHidden(true);
+            attachDetachedChild(*clip, std::move(frame));
+            if (std::unique_ptr<DrawObject> content = copyOf(*target))
+                attachDetachedChild(*clip, std::move(content));
+            masked = std::move(clip);
+        }
+        Transaction tx(*m_doc, shapeOpName(op));
+        const NodeId created = tx.insert(target->parent()->id(), target->indexInParent() + 1, std::move(masked));
+        if (!keepTarget)
+            tx.remove(targetId);
+        if (!keepSources)
+            for (const DrawObject* s : sources)
+                tx.remove(s->id());
+        tx.commit();
+        setSelection({created});
+        return true;
+    }
+
     const pathops::Geometry t = pathops::geometryOf(*target);
     QList<QPainterPath> areas;
     QList<QPolygonF> sourceLines;
@@ -124,23 +243,30 @@ bool Editor::shapeWithTarget(ShapeOp op, const QList<NodeId>& sourceIds, NodeId 
         sourceLines << g.lines;
     }
     const QPainterPath sourceArea = unionOf(areas);
+    const double margin = (op == ShapeOp::Trim || op == ShapeOp::Intersect) ? shapeMargin() : 0.0;
     pathops::Geometry g;
     switch (op) {
     case ShapeOp::Weld:
         g.area = unionOf({t.area, sourceArea});
         g.lines = t.lines + sourceLines;
         break;
-    case ShapeOp::Trim:
-        g.area = pathops::subtracted(t.area, sourceArea);
-        g.lines = pathops::clipLines(t.lines, sourceArea, false);
+    case ShapeOp::Trim: {
+        // mit Abstand: das Werkzeug wirkt um den Abstand grösser, ringsum bleibt Luft
+        const QPainterPath cutter = offsetArea(sourceArea, margin);
+        g.area = pathops::subtracted(t.area, cutter);
+        g.lines = pathops::clipLines(t.lines, cutter, false);
         break;
-    case ShapeOp::Intersect:
-        // Offene Linien auf beiden Seiten: es bleiben ihre Stücke innerhalb der Fläche der anderen
-        g.area = pathops::intersected(t.area, sourceArea);
-        g.lines = pathops::clipLines(t.lines, sourceArea, true);
+    }
+    case ShapeOp::Intersect: {
+        // Offene Linien auf beiden Seiten: es bleiben ihre Stücke innerhalb der Fläche der anderen.
+        // Mit Abstand: beide Flächen um den Abstand verkleinert = Schnittmenge mit Luft zu beiden Originalen
+        const QPainterPath inSource = offsetArea(sourceArea, -margin), inTarget = offsetArea(t.area, -margin);
+        g.area = pathops::intersected(inTarget, inSource);
+        g.lines = pathops::clipLines(t.lines, inSource, true);
         if (!t.area.isEmpty())
-            g.lines += pathops::clipLines(sourceLines, t.area, true);
+            g.lines += pathops::clipLines(sourceLines, inTarget, true);
         break;
+    }
     default:
         return false;
     }
@@ -171,6 +297,11 @@ bool Editor::canShapeSelection(ShapeOp op) const
     // 3D-Objekte: nur Verschmelzen, Zuschneiden, Schnittmenge, und nur unter sich
     if (const int k = shapeKind3D(ids); k != 0)
         return k > 0 && count >= 2 && (op == ShapeOp::Weld || op == ShapeOp::Trim || op == ShapeOp::Intersect);
+    // Bilder: zuschneiden, Schnittmenge und Vorn/Hinten minus über eine Maske; verschmelzen und vereinfachen nicht
+    if (op == ShapeOp::Weld || op == ShapeOp::Simplify)
+        for (NodeId id : ids)
+            if (const auto* o = m_doc->findAs<DrawObject>(id); o && hasPixels(*o))
+                return false;
     return op == ShapeOp::Boundary ? count >= 1 : count >= 2;
 }
 
@@ -231,6 +362,23 @@ bool Editor::shapeSelection(ShapeOp op)
         // Das vorderste bzw. hinterste Objekt minus alle anderen; die anderen verschwinden
         const bool front = op == ShapeOp::FrontMinusBack;
         const DrawObject* keep = front ? stack.last() : stack.first();
+        if (std::any_of(stack.begin(), stack.end(), [](const DrawObject* o) { return hasPixels(*o); })) {
+            // mit Bildern: das behaltene Objekt bekommt die anderen als ausgestanzte Maske
+            QList<const DrawObject*> tools;
+            for (const DrawObject* o : stack)
+                if (o != keep)
+                    tools << o;
+            std::unique_ptr<SuperClipObject> masked = maskedCopy(*keep, tools, true);
+            if (!masked)
+                return false;
+            Transaction tx(*m_doc, shapeOpName(op));
+            const NodeId created = tx.insert(keep->parent()->id(), keep->indexInParent() + 1, std::move(masked));
+            for (NodeId id : ids)
+                tx.remove(id);
+            tx.commit();
+            setSelection({created});
+            return true;
+        }
         QList<QPainterPath> others;
         for (const DrawObject* o : stack) {
             if (o != keep)
@@ -364,6 +512,141 @@ bool Editor::applyCorners(pathops::CornerOp op, double radius, const QList<NodeR
     tx.commit();
     setSelection(result);
     return true;
+}
+
+namespace {
+
+// Anker für einen Absatz ohne Anker: kurz und im Dokument eindeutig
+QString newAnchor(const Document& doc)
+{
+    QSet<QString> used;
+    for (const Document::PlacedParagraph& p : doc.placedParagraphs())
+        if (!p.anchor.isEmpty())
+            used.insert(p.anchor);
+    for (int n = int(used.size()) + 1;; ++n) {
+        const QString a = QStringLiteral("p%1").arg(n);
+        if (!used.contains(a))
+            return a;
+    }
+}
+
+} // namespace
+
+bool Editor::updateTableOfContents(NodeId id, const QJsonObject& settingsIn)
+{
+    const auto* text = m_doc->findAs<TextObject>(id);
+    if (!text)
+        return false;
+    const QJsonObject spec = settingsIn.isEmpty() ? text->generator() : settingsIn;
+    if (spec.value(QStringLiteral("type")).toString() != toc::generatorType() && settingsIn.isEmpty())
+        return false;
+    const toc::Settings settings = toc::Settings::fromJson(spec);
+    const QList<Document::PlacedParagraph> list = toc::entries(*m_doc, settings, id);
+    // fehlende Anker setzen (je Text ein Änderungsschritt im selben Rückgängig-Schritt)
+    QHash<NodeId, QList<std::pair<int, QString>>> wanted;
+    QList<QString> anchors;
+    QSet<QString> fresh;
+    for (const Document::PlacedParagraph& p : list) {
+        QString a = p.anchor;
+        if (a.isEmpty()) {
+            a = newAnchor(*m_doc);
+            while (fresh.contains(a))
+                a = a + QStringLiteral("x");
+            fresh.insert(a);
+            wanted[p.object] << std::pair{p.paragraph, a};
+        }
+        anchors << a;
+    }
+    CharFormat base = m_shapeDefaults.paragraphText;
+    // Schrift des Dokuments statt der Vorgabe für neuen Text: die des obersten Überschriftenstils (Video 69: Arial statt Poppins)
+    if (!settings.levels.isEmpty()) {
+        int best = 99;
+        const StyleSheet sheet = m_doc->styles(); // Kopie halten: paragraph() zeigt hinein
+        for (const toc::Level& l : settings.levels)
+            if (const ParagraphStyle* ps = sheet.paragraph(l.style); ps && l.level < best && !ps->chars.family.isEmpty()) {
+                base.family = ps->chars.family;
+                best = l.level;
+            }
+    }
+    if (!text->paragraphs().isEmpty() && text->paragraphs().size() > (settings.title.isEmpty() ? 0 : 1)) {
+        // Schrift des bestehenden Verzeichnisses beibehalten (Eintrag nach dem Titel)
+        base = text->paragraphs().value(settings.title.isEmpty() ? 0 : 1).runs.value(0).format;
+        base.bold = false;
+    }
+    const QList<TextParagraph> paragraphs = toc::build(list, anchors, settings, base);
+    Transaction tx(*m_doc, tr("Inhaltsverzeichnis aktualisieren"));
+    for (auto it = wanted.cbegin(); it != wanted.cend(); ++it) {
+        const QList<std::pair<int, QString>> set = it.value();
+        tx.modify<TextObject>(it.key(), [set](TextObject& t) {
+            QList<TextParagraph> ps = t.paragraphs();
+            for (const auto& [index, anchor] : set)
+                if (index >= 0 && index < ps.size())
+                    ps[index].anchor = anchor;
+            t.setParagraphs(ps);
+        });
+    }
+    tx.modify<TextObject>(id, [&](TextObject& t) {
+        t.setParagraphs(paragraphs);
+        t.setGenerator(settings.toJson());
+    });
+    tx.commit();
+    return true;
+}
+
+NodeId Editor::insertTableOfContents(const QJsonObject& settings)
+{
+    // Rahmen im Satzspiegel der Seite (20 mm Rand), danach anpassbar
+    const QSizeF page = currentPage().size();
+    auto text = std::make_unique<TextObject>(TextObject::Kind::Paragraph, QSizeF(std::max(40.0, page.width() - 40.0),
+                                                                                 std::max(40.0, page.height() - 40.0)));
+    text->setPlainText(QStringLiteral(" "), m_shapeDefaults.paragraphText);
+    text->setTransform(QTransform::fromTranslate(20.0, 20.0));
+    Style ink;
+    ink.fill = Fill::solid(Color(0, 0, 0));
+    ink.stroke.reset();
+    text->setStyle(ink);
+    text->setGenerator(settings);
+    const std::size_t mark = m_doc->undoMark();
+    const NodeId id = addObject(std::move(text), tr("Inhaltsverzeichnis"));
+    if (id == InvalidNodeId)
+        return id;
+    updateTableOfContents(id, settings);
+    m_doc->mergeUndo(mark, tr("Inhaltsverzeichnis"));
+    setSelection({id});
+    return id;
+}
+
+QString Editor::ensureAnchor(NodeId id, int paragraph)
+{
+    const auto* text = m_doc->findAs<TextObject>(id);
+    if (!text || paragraph < 0 || paragraph >= text->paragraphs().size())
+        return {};
+    if (const QString a = text->paragraphs()[paragraph].anchor; !a.isEmpty())
+        return a;
+    const QString anchor = newAnchor(*m_doc);
+    Transaction tx(*m_doc, tr("Querverweis"));
+    tx.modify<TextObject>(id, [paragraph, anchor](TextObject& t) {
+        QList<TextParagraph> ps = t.paragraphs();
+        ps[paragraph].anchor = anchor;
+        t.setParagraphs(ps);
+    });
+    tx.commit();
+    return anchor;
+}
+
+int Editor::updateAllTablesOfContents()
+{
+    QList<NodeId> ids;
+    for (const DrawObject* o : m_doc->allObjects())
+        if (const auto* t = node_cast<TextObject>(o); t && t->generator().value(QStringLiteral("type")).toString() == toc::generatorType())
+            ids << t->id();
+    const std::size_t mark = m_doc->undoMark();
+    int n = 0;
+    for (NodeId id : ids)
+        n += updateTableOfContents(id) ? 1 : 0;
+    if (n > 0)
+        m_doc->mergeUndo(mark, tr("Inhaltsverzeichnisse aktualisieren"));
+    return n;
 }
 
 } // namespace vek

@@ -69,6 +69,23 @@ public:
     const QJsonObject& options() const { return m_options; }
     void setOptions(const QJsonObject& options) { m_options = options; }
 
+    // Mehrsprachige Dokumente (ROKA 30.11.): jede Seite gibt es in jeder Sprache. Die Seiten der Originalsprache
+    // haben keine Sprache und keinen Verweis; eine Sprachfassung trägt ihren Sprachcode («en», «fr-FR») und die Id
+    // der Originalseite. translated: schon übersetzt (sonst eine Kopie des Originals); sourceHash: Fingerabdruck
+    // des Originals beim Übersetzen bzw. Kopieren, weicht er ab, ist die Fassung veraltet.
+    QString language() const { return m_language; }
+    void setLanguage(const QString& code) { m_language = code; }
+    NodeId variantOf() const { return m_variantOf; }
+    void setVariantOf(NodeId id) { m_variantOf = id; }
+    bool isVariant() const { return m_variantOf != InvalidNodeId; }
+    bool translated() const { return m_translated; }
+    void setTranslated(bool on) { m_translated = on; }
+    QString sourceHash() const { return m_sourceHash; }
+    void setSourceHash(const QString& hash) { m_sourceHash = hash; }
+    // Kurzfassung des Originals beim Übersetzen (doclang::snapshotOf): zeigt später, WAS sich geändert hat
+    const QJsonObject& sourceSnapshot() const { return m_sourceSnapshot; }
+    void setSourceSnapshot(const QJsonObject& snapshot) { m_sourceSnapshot = snapshot; }
+
     void writeProperties(QJsonObject& out) const override;
     void readProperties(const QJsonObject& in) override;
 
@@ -79,6 +96,11 @@ private:
     double m_nudge = 0.1;
     QPointF m_duplicateOffset = QPointF(5.0, 5.0);
     QJsonObject m_options;
+    QString m_language;
+    NodeId m_variantOf = InvalidNodeId;
+    bool m_translated = false;
+    QString m_sourceHash;
+    QJsonObject m_sourceSnapshot;
 };
 
 // Ebene innerhalb einer Seite; enthält die Zeichenobjekte.

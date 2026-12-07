@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>编辑对象</title><style>
+body { font-size: 10pt; color: #1d1d1d; }
+h1 { font-size: 18pt; color: #1f2d3a; margin-top: 4px; margin-bottom: 10px; }
+h2 { font-size: 13pt; color: #1f2d3a; margin-top: 18px; margin-bottom: 6px; }
+h3 { font-size: 11pt; color: #1f2d3a; margin-top: 12px; margin-bottom: 4px; }
+p, li { line-height: 135%; }
+code { font-family: Consolas, 'DejaVu Sans Mono', monospace; background-color: #f2f3f5; }
+pre { font-family: Consolas, 'DejaVu Sans Mono', monospace; background-color: #f2f3f5; padding: 6px; }
+table { border-collapse: collapse; margin-top: 4px; margin-bottom: 8px; }
+th { background-color: #e4ecf6; text-align: left; padding: 3px 8px; }
+td { padding: 3px 8px; }
+blockquote { background-color: #fff6e5; margin: 6px 0px; padding: 4px 10px; }
+a { color: #1f5fae; }
+</style></head>
+<body>
+<h1 id="_1"><a name="_1"></a>编辑对象</h1>
+<p>本章介绍如何选择、移动、缩放、旋转对象以及调整其顺序，如何对齐、组合对象并将其合成为新形状，以及如何逐个节点地编辑曲线。</p>
+<h2 id="_2"><a name="_2"></a>选择</h2>
+<p>大多数命令都作用于所选对象。使用<a href="03-werkzeuge.html#tool-pick">选择</a>工具进行选择。</p>
+<table>
+<thead>
+<tr>
+<th>操作</th>
+<th>效果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>单击对象</td>
+<td>选中该对象</td>
+</tr>
+<tr>
+<td><code>Shift</code>+单击</td>
+<td>将对象添加到所选对象中或从中移除</td>
+</tr>
+<tr>
+<td>在空白区域拖动</td>
+<td>选取框：选中完全位于其中的对象</td>
+</tr>
+<tr>
+<td>在空白区域 <code>Shift</code>+拖动</td>
+<td>用选取框添加到所选对象中</td>
+</tr>
+<tr>
+<td><code>Ctrl+A</code></td>
+<td><strong>编辑 &gt; 全选 &gt; 全选</strong></td>
+</tr>
+<tr>
+<td><code>Esc</code> 或在空白区域单击</td>
+<td>取消选择</td>
+</tr>
+</tbody>
+</table>
+<p>在 <strong>编辑 &gt; 全选</strong> 下，还有 <strong>文本</strong>（所有文本对象）和 <strong>节点</strong>（当前正用形状工具编辑的曲线的所有节点）。<strong>编辑 &gt; 查找和替换 &gt; 查找对象</strong> 可按属性选择对象。</p>
+<p>状态栏显示选中的内容。锁定的对象会显示小锁，而不是控制手柄。</p>
+<h2 id="_3"><a name="_3"></a>变换</h2>
+<h3 id="_4"><a name="_4"></a>移动</h3>
+<ul>
+<li>拖动对象。<code>Ctrl</code> 将移动限制为水平或垂直方向。</li>
+<li>拖动时，原对象保持原位，新位置以蓝色轮廓显示。只有松开鼠标时才会创建撤销步骤。</li>
+<li>移动时，所选对象会贴齐到节点、中心、边缘、辅助线和页面（参见<a href="#snapping">贴齐</a>）。</li>
+<li>在属性栏的 <strong>位置 x（中心）</strong> 和 <strong>位置 y（中心）</strong> 中输入精确数值。</li>
+</ul>
+<h3 id="_5"><a name="_5"></a>用方向键微调</h3>
+<table>
+<thead>
+<tr>
+<th>按键</th>
+<th>效果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>方向键</td>
+<td>按页面的微调距离移动（默认 0.1 mm）</td>
+</tr>
+<tr>
+<td><code>Shift</code>+方向键</td>
+<td>精密微调：距离的倍数</td>
+</tr>
+<tr>
+<td><code>Ctrl</code>+方向键</td>
+<td>细微调：距离的分数</td>
+</tr>
+</tbody>
+</table>
+<p>未选择任何对象时，在属性栏中设置距离：<strong>微调距离（方向键）</strong>。在 <strong>工具 &gt; 选项</strong> 的 <strong>标尺</strong> 页面中，通过 <strong>精密微调（Shift）</strong> 和 <strong>细微调（Ctrl）</strong> 设置精密微调和细微调的系数（默认 ×2 和 ÷2）。只有当绘图区具有焦点时，方向键才起作用。</p>
+<h3 id="_6"><a name="_6"></a>缩放和拉伸</h3>
+<ul>
+<li>拖动 <strong>角控制手柄</strong>：按比例缩放。</li>
+<li>拖动 <strong>边控制手柄</strong>：只变宽/变窄或变高/变矮。</li>
+<li><code>Shift</code>：从中心。<code>Ctrl</code>：以 100 % 为步长。</li>
+<li>精确数值：属性栏中的 <strong>宽度</strong>、<strong>高度</strong>、<strong>水平缩放</strong>、<strong>垂直缩放</strong>。启用 <strong>锁定纵横比</strong> 时，两个方向会一起变化。以百分比表示的缩放比例相对于当前大小；之后字段会恢复为 100 %。</li>
+</ul>
+<h3 id="_7"><a name="_7"></a>旋转和倾斜</h3>
+<ol>
+<li>再次单击所选对象。控制手柄变为双向箭头，旋转中心 ⊙ 出现在中间。</li>
+<li>拖动 <strong>角控制手柄</strong> 进行旋转（<code>Ctrl</code>：以 15° 为步长），或拖动 <strong>边控制手柄</strong> 进行倾斜。</li>
+<li>您可以事先将旋转中心 ⊙ 拖到其他位置。</li>
+</ol>
+<p>再次单击会切换回缩放模式。您也可以直接在 <strong>旋转角度（逆时针）</strong> 中输入角度。要围绕任意点自由旋转、镜像、缩放和倾斜，请使用<a href="03-werkzeuge.html#tool-transform">自由变换</a>工具。</p>
+<h3 id="_8"><a name="_8"></a>镜像</h3>
+<ul>
+<li>属性栏中或 <strong>对象</strong> 菜单中的 <strong>水平镜像</strong> 和 <strong>垂直镜像</strong> 按钮。</li>
+<li>或者按住 <code>Ctrl</code> 将控制手柄拖过对边（−100 %）。</li>
+</ul>
+<p><strong>对象 &gt; 清除变换</strong> 会再次移除旋转、倾斜和镜像。</p>
+<h3 id="_9"><a name="_9"></a>拖动时复制</h3>
+<table>
+<thead>
+<tr>
+<th>操作</th>
+<th>效果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>拖动时（移动、缩放、旋转、倾斜）右键单击</td>
+<td>原对象保留，松开时在新位置创建副本（一个撤销步骤）</td>
+</tr>
+<tr>
+<td>拖动时按 <code>Space</code></td>
+<td>立即在当前位置盖印一个副本，并继续拖动</td>
+</tr>
+<tr>
+<td>按住鼠标右键拖动</td>
+<td>松开时，菜单会询问：<strong>移动到此处</strong>、<strong>复制到此处</strong>、<strong>复制填充到此处</strong>、<strong>复制轮廓到此处</strong>、<strong>复制所有属性到此处</strong>、<strong>SuperClip 内部</strong></td>
+</tr>
+</tbody>
+</table>
+<h3 id="_10"><a name="_10"></a>再制</h3>
+<table>
+<thead>
+<tr>
+<th>命令</th>
+<th>按键</th>
+<th>效果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>编辑 &gt; 再制</strong></td>
+<td><code>Ctrl+D</code></td>
+<td>按再制距离偏移的副本</td>
+</tr>
+<tr>
+<td><strong>编辑 &gt; 原位再制</strong></td>
+<td>数字小键盘 <code>+</code></td>
+<td>无偏移的副本</td>
+</tr>
+<tr>
+<td><strong>编辑 &gt; 步长和重复</strong></td>
+<td><code>Ctrl+Shift+D</code></td>
+<td>带水平和垂直偏移的多个副本</td>
+</tr>
+<tr>
+<td><strong>编辑 &gt; 重复</strong></td>
+<td><code>Ctrl+R</code></td>
+<td>对当前所选对象重复最后一个命令</td>
+</tr>
+</tbody>
+</table>
+<p>未选择任何对象时，在属性栏中设置再制距离（<strong>水平再制距离</strong>、<strong>垂直再制距离</strong>）。</p>
+<p><a href="https://www.youtube.com/watch?v=NiArYGaMrtI">视频：选择工具——缩放、镜像、旋转、倾斜、再制</a></p>
+<h2 id="docker-transform"><a name="docker-transform"></a>变换泊坞窗</h2>
+<p><strong>变换</strong> 泊坞窗使用精确数值变换所选对象。通过 <strong>对象 &gt; 变换</strong> 或直接使用快捷键打开它：</p>
+<table>
+<thead>
+<tr>
+<th>页面</th>
+<th>按键</th>
+<th>字段</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>位置</td>
+<td><code>Alt+F7</code></td>
+<td>H、V，单位 mm；<strong>相对位置</strong> 按这些数值移动，而不是移动到该位置</td>
+</tr>
+<tr>
+<td>旋转</td>
+<td><code>Alt+F8</code></td>
+<td>以度为单位的角度（逆时针）</td>
+</tr>
+<tr>
+<td>缩放和镜像</td>
+<td><code>Alt+F9</code></td>
+<td>H、V，单位 %；<strong>水平镜像</strong>、<strong>垂直镜像</strong>、<strong>按比例</strong></td>
+</tr>
+<tr>
+<td>大小</td>
+<td><code>Alt+F10</code></td>
+<td>W、H，单位 mm；<strong>按比例</strong></td>
+</tr>
+<tr>
+<td>倾斜</td>
+<td>–</td>
+<td>H、V，单位为度</td>
+</tr>
+</tbody>
+</table>
+<ol>
+<li>在顶部选择页面并输入数值。</li>
+<li>在 3×3 网格中，选择所选对象边框上的 <strong>参考点</strong>（例如作为旋转中心的角）。</li>
+<li>如果要创建副本，请在 <strong>副本</strong> 中输入数量。每个副本都相对于前一个副本进行变换；例如，这样可以生成行或玫瑰花形图案。</li>
+<li>单击 <strong>应用</strong>。</li>
+</ol>
+<h2 id="_11"><a name="_11"></a>顺序</h2>
+<p>在 <strong>对象 &gt; 顺序</strong> 或上下文菜单中更改堆叠顺序：</p>
+<table>
+<thead>
+<tr>
+<th>命令</th>
+<th>按键</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>到页面前面</td>
+<td><code>Ctrl+Home</code></td>
+</tr>
+<tr>
+<td>到页面背面</td>
+<td><code>Ctrl+End</code></td>
+</tr>
+<tr>
+<td>到图层前面</td>
+<td><code>Shift+Page Up</code></td>
+</tr>
+<tr>
+<td>到图层后面</td>
+<td><code>Shift+Page Down</code></td>
+</tr>
+<tr>
+<td>向前一层</td>
+<td><code>Ctrl+Page Up</code></td>
+</tr>
+<tr>
+<td>向后一层</td>
+<td><code>Ctrl+Page Down</code></td>
+</tr>
+<tr>
+<td>置于此对象前 / 置于此对象后</td>
+<td>然后单击要将所选对象放在其前面或后面的对象（<code>Esc</code> 取消）</td>
+</tr>
+<tr>
+<td>逆序</td>
+<td>–</td>
+</tr>
+</tbody>
+</table>
+<p><strong>到图层前面</strong> 和 <strong>到图层后面</strong> 也作为按钮出现在属性栏中。<a href="11-seiten-ebenen.html">页面和图层</a>一章介绍了图层和页面。</p>
+<h2 id="docker-align"><a name="docker-align"></a>对齐与分布</h2>
+<h3 id="_12"><a name="_12"></a>快速对齐</h3>
+<p>对于最常见的情况，<strong>对象 &gt; 对齐与分布</strong> 下有只需一个按键的命令：</p>
+<table>
+<thead>
+<tr>
+<th>命令</th>
+<th>按键</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>左对齐 / 右对齐</td>
+<td><code>L</code> / <code>R</code></td>
+</tr>
+<tr>
+<td>顶端对齐 / 底端对齐</td>
+<td><code>T</code> / <code>B</code></td>
+</tr>
+<tr>
+<td>水平居中 / 垂直居中</td>
+<td><code>E</code> / <code>C</code></td>
+</tr>
+<tr>
+<td>在页面居中</td>
+<td><code>P</code></td>
+</tr>
+<tr>
+<td>在页面水平居中 / 在页面垂直居中</td>
+<td>–</td>
+</tr>
+</tbody>
+</table>
+<p>参照对象是 <strong>最后选择的对象</strong>（按您单击的顺序）。如果使用选取框进行选择，则为左上角的对象。单个对象会对齐到页面。</p>
+<h3 id="_13"><a name="_13"></a>对齐与分布对话框</h3>
+<p><strong>对象 &gt; 对齐与分布 &gt; 对齐与分布</strong>（<code>Ctrl+Shift+A</code>，选中多个对象时也作为属性栏中的按钮）会打开一个带两个选项卡的窗口。该窗口保持打开状态；<strong>应用</strong> 始终作用于当前所选对象。</p>
+<p><img alt="对齐与分布对话框，对齐选项卡" src="../img/en/dlg-align.png" width="425" /></p>
+<ul>
+<li><strong>对齐</strong> 选项卡：<strong>左</strong>、<strong>居中</strong> 或 <strong>右</strong>，以及 <strong>顶端</strong>、<strong>中部</strong> 或 <strong>底端</strong>。在 <strong>对象对齐到：</strong> 下选择参照：<strong>活动对象</strong>、<strong>页面边缘</strong>、<strong>页面中心</strong>、<strong>网格</strong> 或 <strong>指定点</strong>（带以 mm 为单位的 x 和 y）。文本按其边框对齐。</li>
+<li><strong>分布</strong> 选项卡：水平方向为 <strong>左</strong>、<strong>居中</strong>、<strong>间距</strong>、<strong>右</strong>，垂直方向为 <strong>顶端</strong>、<strong>中部</strong>、<strong>间距</strong>、<strong>底端</strong>。<strong>间距</strong> 会在对象之间创建相等的间隙。在 <strong>分布到</strong> 下选择 <strong>选定范围</strong>（在最外侧的对象之间）或 <strong>页面范围</strong>（跨整个页面）。</li>
+</ul>
+<h2 id="_14"><a name="_14"></a>组合与合并</h2>
+<table>
+<thead>
+<tr>
+<th>命令（对象菜单）</th>
+<th>按键</th>
+<th>效果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>组合</td>
+<td><code>Ctrl+G</code></td>
+<td>将所选对象组合成群组；各对象仍保持独立</td>
+</tr>
+<tr>
+<td>取消组合</td>
+<td><code>Ctrl+U</code></td>
+<td>解散所选群组</td>
+</tr>
+<tr>
+<td>取消全部组合</td>
+<td>–</td>
+<td>同时解散嵌套的群组</td>
+</tr>
+<tr>
+<td>合并</td>
+<td><code>Ctrl+L</code></td>
+<td>将多个对象变为一条带有多个子路径的曲线</td>
+</tr>
+<tr>
+<td>拆分</td>
+<td><code>Ctrl+K</code></td>
+<td>将曲线拆分为其子路径</td>
+</tr>
+</tbody>
+</table>
+<p><code>Ctrl+K</code> 还可以将调和、轮廓图、立体化和块阴影与源对象分离。美术字会拆分为行，单行拆分为单词，单个单词拆分为字符；文本仍是文本，且保持在原位。</p>
+<h2 id="_15"><a name="_15"></a>锁定</h2>
+<ul>
+<li><strong>对象 &gt; 锁定对象</strong>：该对象可以被选中，但不能再移动或更改。它会显示小锁，而不是控制手柄。</li>
+<li><strong>对象 &gt; 解锁对象</strong> 解除所选对象的锁定，<strong>解锁全部对象</strong> 解除所有对象的锁定。</li>
+</ul>
+<p>上下文菜单始终显示这两项中相应的一项。</p>
+<h2 id="_16"><a name="_16"></a>造形：焊接、修剪、相交</h2>
+<p>使用造形命令，您可以将多个对象合成为新的轮廓。这些命令位于 <strong>对象 &gt; 造形</strong> 下、属性栏中（只要至少选中两个对象）以及 <strong>造形</strong> 泊坞窗中。</p>
+<table>
+<thead>
+<tr>
+<th>命令</th>
+<th>结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>焊接</td>
+<td>所有对象合并为一个轮廓</td>
+</tr>
+<tr>
+<td>修剪</td>
+<td>目标对象失去被其他对象覆盖的部分；其他对象保留</td>
+</tr>
+<tr>
+<td>相交</td>
+<td>由共同区域生成新对象；原对象保留</td>
+</tr>
+<tr>
+<td>简化</td>
+<td>每个对象失去被其上方对象覆盖的部分</td>
+</tr>
+<tr>
+<td>移除后面对象</td>
+<td>最前面的对象减去所有其他对象；其他对象消失</td>
+</tr>
+<tr>
+<td>移除前面对象</td>
+<td>最后面的对象减去所有其他对象；其他对象消失</td>
+</tr>
+<tr>
+<td>边界</td>
+<td>在对象上方生成一个包围所有内容的新轮廓，不带孔洞，也不带填充；原对象保留</td>
+</tr>
+</tbody>
+</table>
+<p>通过菜单和属性栏操作时，焊接、修剪和相交的 <strong>目标</strong> 是最后选择的对象。结果采用目标对象的样式。开放线条只要位于另一个对象的区域内，就会作为线段保留。</p>
+<p><strong>使用图像时：</strong> 如果涉及图像，结果不是曲线，而是带有遮罩的 SuperClip；图像和形状都会保留。抠图后的图像按其主体而不是图像矩形进行剪裁：修剪会从目标对象中切除主体，相交只保留目标对象位于主体内的部分。焊接和简化不适用于图像。参见<a href="07-effekte.html">将图像用作遮罩</a>。</p>
+<p><strong>使用间距时：</strong> 在属性栏中修剪和相交按钮的右侧，<strong>间距</strong> 复选框用于开启间距；滑块（最大 20 mm）和字段（最大 1000 mm）用于设置间距。<strong>修剪</strong> 时，切割对象的作用效果就像它扩大了该间距一样：工具对象四周会留出空隙，工具对象本身保持不变（例如，文本位于一个区域上方，字母周围留出 2 mm 的空隙）。<strong>相交</strong> 结果会按该间距缩小，从而与两个原对象保持距离。间距的角会像轮廓图工具那样变圆。通过菜单操作时间距同样有效；对于图像，SuperClip 框会相应变大或变小（如果工具对象本身是图像，则不使用间距进行切割）。</p>
+<p><a href="https://www.youtube.com/watch?v=DI_K6VM9rEI">视频：设计一份完整的菜单卡——图样、焊接、照片和排版</a></p>
+<h3 id="docker-shaping"><a name="docker-shaping"></a>造形泊坞窗</h3>
+<p><strong>对象 &gt; 造形 &gt; 造形</strong> 打开 <strong>造形</strong> 泊坞窗。它会显示所选操作的预览，并让您决定原对象保留哪些部分。</p>
+<ol>
+<li>选择源对象。</li>
+<li>在泊坞窗中选择操作。</li>
+<li>选中或清除 <strong>保留原始源对象</strong> 和 <strong>保留原始目标对象</strong>。默认：修剪保留源对象，相交保留两者。</li>
+<li>单击 <strong>焊接到</strong>、<strong>修剪</strong> 或 <strong>相交对象</strong>，然后单击目标对象。对于其他操作，单击 <strong>应用</strong>；它们作用于所选对象。</li>
+</ol>
+<p><strong>粗开放线条视为区域（轮廓宽度 0.5 毫米起）</strong>（已开启）：带粗轮廓的开放线条以其可见宽度进行焊接、修剪和相交。例如，这样您就可以用粗笔画将艺术字切割成条纹。较细的线条，或关闭该选项时：只处理线条本身，与以前一样。</p>
+<h2 id="_17"><a name="_17"></a>转换为曲线</h2>
+<ul>
+<li><strong>对象 &gt; 转换为曲线</strong>（<code>Ctrl+Q</code>）将矩形、椭圆形、多边形、文本和其他基本形状变为可以自由编辑节点的曲线。在此过程中，艺术笔笔触会被拆分。之后将无法再更改基本形状的属性（例如圆角半径）。</li>
+<li><strong>对象 &gt; 将轮廓转换为对象</strong>（<code>Ctrl+Shift+Q</code>）将轮廓变为填充区域，例如用于刻绘机。</li>
+<li><strong>对象 &gt; 连接曲线</strong> 连接所选开放曲线中彼此靠近的端点。如果终点与其自身的起点相遇，曲线就会闭合。</li>
+</ul>
+<h2 id="_18"><a name="_18"></a>使用形状工具编辑节点</h2>
+<p>使用<a href="03-werkzeuge.html#tool-shape">形状</a>工具（<code>F10</code>）编辑曲线。选择曲线并切换到形状工具，或用形状工具单击曲线。</p>
+<h3 id="_19"><a name="_19"></a>选择和移动节点</h3>
+<ul>
+<li>单击节点可选中它，<code>Shift</code>+单击可添加到所选内容中，在空白区域拖出选取框可选择多个节点。<strong>编辑 &gt; 全选 &gt; 节点</strong>（<code>Ctrl+Shift+Alt+A</code>）选择所有节点。</li>
+<li>拖动可移动所选节点；<code>Ctrl</code> 将移动限制为水平或垂直方向。</li>
+<li>单击线段会选中其终止节点。拖动曲线段会使其弯曲。</li>
+<li>选中的节点会显示相邻曲线段的控制点；拖动控制点可更改弯曲度。</li>
+</ul>
+<h3 id="_20"><a name="_20"></a>添加和删除节点</h3>
+<ul>
+<li>双击线条会在该处添加节点。</li>
+<li>双击节点会将其删除，<code>Del</code> 删除所有选中的节点。</li>
+<li>属性栏中的 <strong>添加节点</strong> 会在每个所选节点之前的线段中间添加一个新节点。</li>
+</ul>
+<h3 id="_21"><a name="_21"></a>节点命令</h3>
+<p>这些命令位于属性栏和节点菜单（右键单击节点）中：</p>
+<table>
+<thead>
+<tr>
+<th>命令</th>
+<th>效果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>添加节点 / 删除节点</td>
+<td>见上文</td>
+</tr>
+<tr>
+<td>转换为直线</td>
+<td>线段变为直线</td>
+</tr>
+<tr>
+<td>转换为曲线</td>
+<td>线段获得控制点，可以弯曲</td>
+</tr>
+<tr>
+<td>尖突节点</td>
+<td>控制点相互独立：形成一个角</td>
+</tr>
+<tr>
+<td>平滑节点</td>
+<td>控制点位于一条直线上，但长度可以不同</td>
+</tr>
+<tr>
+<td>对称节点</td>
+<td>控制点位于一条直线上，且长度相同</td>
+</tr>
+<tr>
+<td>闭合/断开曲线</td>
+<td>连接起点和终点，或断开曲线</td>
+</tr>
+<tr>
+<td>反转方向</td>
+<td>反转路径的方向（例如对箭头很重要）</td>
+</tr>
+</tbody>
+</table>
+<p>只有两侧都有线段的节点才有节点类型。要连接单独的曲线，请使用 <strong>对象 &gt; 连接曲线</strong>；要分离子路径，请使用 <strong>拆分</strong>（<code>Ctrl+K</code>）。</p>
+<h3 id="_22"><a name="_22"></a>变换多个节点</h3>
+<p>选中多个节点时，<strong>拉伸和缩放节点</strong> 或 <strong>旋转或倾斜节点</strong> 会在它们周围放置一个框，您可以像变换对象一样变换它们（<code>Shift</code>：从中心，<code>Ctrl</code>：旋转时以 15° 为步长）。<strong>水平镜像节点</strong> 和 <strong>垂直镜像节点</strong> 会镜像所选节点。</p>
+<p><a href="https://www.youtube.com/watch?v=pE20JQipODE">视频：用正方形制作装饰边框——使用形状工具旋转节点</a></p>
+<h3 id="_23"><a name="_23"></a>无需转换的基本形状</h3>
+<ul>
+<li><strong>矩形：</strong> 拖动角节点会使角变圆，即使是旋转或倾斜的矩形也可以。如果 <strong>所有角相同</strong> 已关闭，则只改变那一个角。</li>
+<li><strong>椭圆形：</strong> 向内拖动节点会生成饼形，向外拖动会生成弧形（<code>Ctrl</code>：以 15° 为步长）。</li>
+<li><strong>多边形和星形：</strong> 一个节点会带动所有对应的节点。拖动角会生成星形；拖动边中点会生成带弯曲边的多边形。<code>Ctrl</code> 将移动限制在径向方向上。</li>
+</ul>
+<h2 id="docker-corners"><a name="docker-corners"></a>角泊坞窗</h2>
+<p><strong>角</strong> 泊坞窗（<strong>窗口 &gt; 泊坞窗 &gt; 角</strong>）用于编辑曲线和基本形状的尖角。</p>
+<ol>
+<li>选择对象。如果只需更改某些角，请用形状工具选择这些节点。</li>
+<li>选择 <strong>圆角</strong>、<strong>扇形角</strong> 或 <strong>倒角</strong>。</li>
+<li>以 mm 为单位输入 <strong>半径</strong>（对于倒角，输入 <strong>距离</strong>）。</li>
+<li>单击 <strong>应用</strong>。</li>
+</ol>
+<p>泊坞窗中的提示会显示其作用对象：所选对象的所有尖角，或仅所选节点。在此过程中，基本形状会被转换为曲线；位置、样式和效果保持不变。即使对于缩放过的对象，半径也以 mm 为单位。</p>
+<p><a href="https://www.youtube.com/watch?v=-cqhIu04bSM">视频：用六边形制作立方体图案——圆角和智能填充</a></p>
+<h2 id="snapping"><a name="snapping"></a>贴齐</h2>
+<p>在绘制、移动和缩放时，点会贴齐到其他对象、辅助线、网格和页面。贴齐位置旁的提示会显示贴齐到了什么。</p>
+<ul>
+<li><strong>按比例缩放</strong>（拖动角）：拖动的角会贴齐，纵横比保持不变。如果贴齐到垂直或水平辅助线，则由该线确定新大小。</li>
+<li><strong>形状工具：</strong> 拖动节点和控制点时它们也会贴齐，包括更改图像形状时。</li>
+<li>贴齐范围以屏幕像素为单位（<strong>贴齐半径</strong>，见下文）。因此，缩小时它在页面上覆盖的毫米数更多，放大时更少。</li>
+</ul>
+<p>在 <strong>视图 &gt; 贴齐</strong> 下打开和关闭贴齐：</p>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>按键</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>辅助线</td>
+<td>–</td>
+</tr>
+<tr>
+<td>对象</td>
+<td><code>Alt+Z</code></td>
+</tr>
+<tr>
+<td>页面</td>
+<td>–</td>
+</tr>
+<tr>
+<td>网格</td>
+<td><code>Ctrl+Y</code></td>
+</tr>
+<tr>
+<td>动态辅助线</td>
+<td><code>Alt+Shift+D</code></td>
+</tr>
+<tr>
+<td>对齐辅助线</td>
+<td><code>Alt+Shift+A</code></td>
+</tr>
+<tr>
+<td>基线网格</td>
+<td>–</td>
+</tr>
+</tbody>
+</table>
+<p><strong>视图 &gt; 贴齐 &gt; 设置</strong> 会打开选项中的 <strong>贴齐对象</strong> 页面。您可以在其中设置：</p>
+<ul>
+<li>以像素为单位的 <strong>贴齐半径</strong>：鼠标必须靠得多近。</li>
+<li><strong>显示贴齐位置标记</strong> 和 <strong>屏幕提示</strong>。</li>
+<li>贴齐类型：<strong>节点</strong>、<strong>交点</strong>、<strong>中点</strong>、<strong>象限</strong>、<strong>切线</strong>、<strong>垂直</strong>、<strong>边缘</strong>、<strong>中心</strong>、<strong>文本基线</strong>。</li>
+</ul>
+<p><strong>动态辅助线</strong> 在绘制时显示穿过贴齐点的临时线条（带有角度和距离屏幕提示）。<strong>对齐辅助线</strong> 显示拖动对象的边缘或中心何时与其他对象对齐。它们的设置位于同名的选项页面上。<a href="11-seiten-ebenen.html#guides">页面和图层</a>一章介绍了辅助线、网格和基线网格。</p>
+</body></html>

@@ -59,5 +59,7 @@ void apply(ImportedFont& font, const Choice& choice);
 
 // Seit dem Programmstart installierte Schriftdateien nachladen (ohne Neustart); Anzahl neuer Familien
 int reloadInstalledFonts();
+// Neue Familien wurden geladen (z.B. mitgelieferte für ein Dokument): Vergleichslisten neu aufbauen
+void familiesChanged();
 
 } // namespace vek::fontmatch

@@ -1,0 +1,615 @@
+{
+ "chapters": [
+  {
+   "file": "00-index.html",
+   "title": "TANGENTA 帮助",
+   "sections": [
+    {
+     "id": "tangenta_1",
+     "title": "TANGENTA 是什么？"
+    },
+    {
+     "id": "_1",
+     "title": "本帮助的结构"
+    },
+    {
+     "id": "_4",
+     "title": "教程视频"
+    }
+   ]
+  },
+  {
+   "file": "01-erste-schritte.html",
+   "title": "入门",
+   "sections": [
+    {
+     "id": "first-start",
+     "title": "首次启动"
+    },
+    {
+     "id": "_5",
+     "title": "绘制第一个形状"
+    },
+    {
+     "id": "_6",
+     "title": "保存"
+    },
+    {
+     "id": "_8",
+     "title": "打开"
+    },
+    {
+     "id": "_9",
+     "title": "撤销"
+    },
+    {
+     "id": "_10",
+     "title": "关闭文档和退出"
+    }
+   ]
+  },
+  {
+   "file": "02-oberflaeche.html",
+   "title": "用户界面",
+   "sections": [
+    {
+     "id": "_11",
+     "title": "缩放和视图"
+    },
+    {
+     "id": "windows",
+     "title": "多个文档"
+    },
+    {
+     "id": "clipboard",
+     "title": "剪贴板和其他程序"
+    }
+   ]
+  },
+  {
+   "file": "03-werkzeuge.html",
+   "title": "工具",
+   "sections": [
+    {
+     "id": "tool-pick",
+     "title": "选择"
+    },
+    {
+     "id": "tool-shape",
+     "title": "形状和造形工具"
+    },
+    {
+     "id": "tool-transform",
+     "title": "自由变换"
+    },
+    {
+     "id": "tool-crop",
+     "title": "裁剪、刻刀、橡皮擦"
+    },
+    {
+     "id": "tool-zoom",
+     "title": "缩放和平移"
+    },
+    {
+     "id": "tool-curve",
+     "title": "绘制曲线"
+    },
+    {
+     "id": "tool-artistic",
+     "title": "艺术笔"
+    },
+    {
+     "id": "tool-rectangle",
+     "title": "矩形"
+    },
+    {
+     "id": "tool-ellipse",
+     "title": "椭圆形"
+    },
+    {
+     "id": "tool-polygon",
+     "title": "多边形、星形、螺纹、图纸"
+    },
+    {
+     "id": "tool-shapes",
+     "title": "完美形状"
+    },
+    {
+     "id": "tool-text",
+     "title": "文本"
+    },
+    {
+     "id": "tool-table",
+     "title": "表格"
+    },
+    {
+     "id": "tool-dimension",
+     "title": "尺度"
+    },
+    {
+     "id": "tool-connector",
+     "title": "连接器"
+    },
+    {
+     "id": "tool-eyedropper",
+     "title": "滴管"
+    },
+    {
+     "id": "tool-outline",
+     "title": "轮廓和填充"
+    },
+    {
+     "id": "tool-fill",
+     "title": "交互式填充"
+    },
+    {
+     "id": "tool-mesh",
+     "title": "网状填充"
+    },
+    {
+     "id": "tool-smartfill",
+     "title": "智能填充"
+    },
+    {
+     "id": "tool-effects",
+     "title": "交互式效果工具"
+    }
+   ]
+  },
+  {
+   "file": "04-objekte.html",
+   "title": "编辑对象",
+   "sections": [
+    {
+     "id": "docker-transform",
+     "title": "变换泊坞窗"
+    },
+    {
+     "id": "docker-align",
+     "title": "对齐与分布"
+    },
+    {
+     "id": "docker-corners",
+     "title": "角泊坞窗"
+    },
+    {
+     "id": "snapping",
+     "title": "贴齐"
+    }
+   ]
+  },
+  {
+   "file": "05-fuellung-kontur.html",
+   "title": "填充和轮廓",
+   "sections": [
+    {
+     "id": "dlg-color",
+     "title": "选择颜色"
+    },
+    {
+     "id": "dlg-gradient",
+     "title": "渐变填充"
+    },
+    {
+     "id": "dlg-pattern",
+     "title": "图样和底纹填充"
+    },
+    {
+     "id": "docker-properties",
+     "title": "对象属性"
+    }
+   ]
+  },
+  {
+   "file": "06-text.html",
+   "title": "文本",
+   "sections": [
+    {
+     "id": "docker-text",
+     "title": "间距、缩进和分栏"
+    },
+    {
+     "id": "docker-styles",
+     "title": "样式"
+    },
+    {
+     "id": "dlg-spell",
+     "title": "检查拼写"
+    },
+    {
+     "id": "dlg-fonts",
+     "title": "安装附带的字体"
+    },
+    {
+     "id": "dlg-font-match",
+     "title": "打开时的字体替换"
+    },
+    {
+     "id": "baseline-grid",
+     "title": "基线网格"
+    }
+   ]
+  },
+  {
+   "file": "07-effekte.html",
+   "title": "效果",
+   "sections": [
+    {
+     "id": "docker-lens",
+     "title": "透镜"
+    },
+    {
+     "id": "superclip",
+     "title": "SuperClip"
+    },
+    {
+     "id": "docker-adjustments",
+     "title": "调整"
+    },
+    {
+     "id": "docker-effects",
+     "title": "矢量对象上的位图效果"
+    },
+    {
+     "id": "docker-path-effects",
+     "title": "路径效果"
+    },
+    {
+     "id": "docker-symbols",
+     "title": "符号和克隆"
+    },
+    {
+     "id": "dlg-qrcode",
+     "title": "二维码"
+    },
+    {
+     "id": "barcode",
+     "title": "条形码"
+    }
+   ]
+  },
+  {
+   "file": "08-bitmaps.html",
+   "title": "位图",
+   "sections": [
+    {
+     "id": "dlg-image-adjust",
+     "title": "图像调整编辑器"
+    },
+    {
+     "id": "dlg-tone-curve",
+     "title": "色调曲线"
+    },
+    {
+     "id": "dlg-bitmap-effects",
+     "title": "位图效果"
+    },
+    {
+     "id": "dlg-trace",
+     "title": "SuperTrace 和快速描摹"
+    },
+    {
+     "id": "trace-centerline",
+     "title": "中心线描摹"
+    },
+    {
+     "id": "dlg-ai-image",
+     "title": "用 AI 优化图像"
+    },
+    {
+     "id": "dlg-ai-expand",
+     "title": "用 AI 扩展图像"
+    },
+    {
+     "id": "dlg-cutout-assistant",
+     "title": "抠图助手"
+    }
+   ]
+  },
+  {
+   "file": "09-ki.html",
+   "title": "AI 助手和 AI 账户",
+   "sections": [
+    {
+     "id": "docker-ai",
+     "title": "AI 助手"
+    },
+    {
+     "id": "dlg-ai-accounts",
+     "title": "AI 账户"
+    },
+    {
+     "id": "dlg-mcp",
+     "title": "面向外部程序的 MCP 接口"
+    }
+   ]
+  },
+  {
+   "file": "10-bildersuche.html",
+   "title": "图片搜索",
+   "sections": [
+    {
+     "id": "dlg-image-search",
+     "title": "图片搜索"
+    }
+   ]
+  },
+  {
+   "file": "11-seiten-ebenen.html",
+   "title": "页面、图层和辅助线",
+   "sections": [
+    {
+     "id": "pages",
+     "title": "页面"
+    },
+    {
+     "id": "docker-pages",
+     "title": "页面泊坞窗"
+    },
+    {
+     "id": "book-view",
+     "title": "书本视图"
+    },
+    {
+     "id": "languages",
+     "title": "多语言文档"
+    },
+    {
+     "id": "layers",
+     "title": "图层"
+    },
+    {
+     "id": "docker-objects",
+     "title": "对象管理器"
+    },
+    {
+     "id": "page-numbers",
+     "title": "页码"
+    },
+    {
+     "id": "text-variables",
+     "title": "文本变量"
+    },
+    {
+     "id": "toc",
+     "title": "目录"
+    },
+    {
+     "id": "guides",
+     "title": "辅助线"
+    }
+   ]
+  },
+  {
+   "file": "12-dateien.html",
+   "title": "文件、导入、导出和打印",
+   "sections": [
+    {
+     "id": "formats",
+     "title": "文件格式"
+    },
+    {
+     "id": "templates",
+     "title": "模板"
+    },
+    {
+     "id": "dlg-export",
+     "title": "导出"
+    },
+    {
+     "id": "dlg-pdf",
+     "title": "PDF"
+    },
+    {
+     "id": "dlg-print",
+     "title": "打印"
+    },
+    {
+     "id": "dlg-print-merge",
+     "title": "套打"
+    },
+    {
+     "id": "collect-output",
+     "title": "收集输出"
+    },
+    {
+     "id": "dlg-imposition",
+     "title": "拼版"
+    }
+   ]
+  },
+  {
+   "file": "13-anpassen.html",
+   "title": "自定义",
+   "sections": [
+    {
+     "id": "dlg-options",
+     "title": "选项对话框"
+    },
+    {
+     "id": "dlg-customize-toolbars",
+     "title": "自定义工具栏"
+    },
+    {
+     "id": "dlg-shortcuts",
+     "title": "更改快捷键"
+    }
+   ]
+  },
+  {
+   "file": "14-skripte.html",
+   "title": "JavaScript 脚本",
+   "sections": [
+    {
+     "id": "docker-script",
+     "title": "脚本泊坞窗"
+    },
+    {
+     "id": "tg",
+     "title": "tg 对象"
+    }
+   ]
+  },
+  {
+   "file": "15-tastenkuerzel.html",
+   "title": "快捷键",
+   "sections": []
+  },
+  {
+   "file": "16-fragen.html",
+   "title": "常见问题",
+   "sections": [
+    {
+     "id": "ai",
+     "title": "AI"
+    }
+   ]
+  }
+ ],
+ "anchors": {
+  "tangenta": "00-index",
+  "tangenta_1": "00-index",
+  "_1": "00-index",
+  "_2": "00-index",
+  "_3": "00-index",
+  "_4": "00-index",
+  "windows-10-11": "01-erste-schritte",
+  "macos-13": "01-erste-schritte",
+  "debian-ubuntu": "01-erste-schritte",
+  "fedora-almalinux-rocky-linux-rhel-opensuse": "01-erste-schritte",
+  "linux-flatpak": "01-erste-schritte",
+  "first-start": "01-erste-schritte",
+  "_5": "01-erste-schritte",
+  "_6": "01-erste-schritte",
+  "_7": "01-erste-schritte",
+  "_8": "01-erste-schritte",
+  "remote": "01-erste-schritte",
+  "_9": "01-erste-schritte",
+  "_10": "01-erste-schritte",
+  "_11": "02-oberflaeche",
+  "_12": "02-oberflaeche",
+  "_13": "02-oberflaeche",
+  "windows": "02-oberflaeche",
+  "clipboard": "02-oberflaeche",
+  "tool-pick": "03-werkzeuge",
+  "tool-shape": "03-werkzeuge",
+  "tool-transform": "03-werkzeuge",
+  "tool-crop": "03-werkzeuge",
+  "tool-zoom": "03-werkzeuge",
+  "tool-curve": "03-werkzeuge",
+  "2": "03-werkzeuge",
+  "tool-livesketch": "03-werkzeuge",
+  "b": "03-werkzeuge",
+  "3": "03-werkzeuge",
+  "tool-artistic": "03-werkzeuge",
+  "tool-rectangle": "03-werkzeuge",
+  "tool-ellipse": "03-werkzeuge",
+  "tool-polygon": "03-werkzeuge",
+  "tool-shapes": "03-werkzeuge",
+  "tool-text": "03-werkzeuge",
+  "tool-table": "03-werkzeuge",
+  "table-paste": "03-werkzeuge",
+  "tool-dimension": "03-werkzeuge",
+  "tool-connector": "03-werkzeuge",
+  "tool-eyedropper": "03-werkzeuge",
+  "_14": "03-werkzeuge",
+  "_15": "03-werkzeuge",
+  "tool-outline": "03-werkzeuge",
+  "tool-fill": "03-werkzeuge",
+  "tool-mesh": "03-werkzeuge",
+  "tool-smartfill": "03-werkzeuge",
+  "tool-effects": "03-werkzeuge",
+  "_16": "03-werkzeuge",
+  "_17": "03-werkzeuge",
+  "_18": "03-werkzeuge",
+  "_19": "03-werkzeuge",
+  "_20": "03-werkzeuge",
+  "_21": "03-werkzeuge",
+  "_22": "03-werkzeuge",
+  "_23": "03-werkzeuge",
+  "docker-transform": "04-objekte",
+  "docker-align": "04-objekte",
+  "docker-shaping": "04-objekte",
+  "docker-corners": "04-objekte",
+  "snapping": "04-objekte",
+  "dlg-color": "05-fuellung-kontur",
+  "dlg-gradient": "05-fuellung-kontur",
+  "dlg-pattern": "05-fuellung-kontur",
+  "dlg-outline-pen": "05-fuellung-kontur",
+  "docker-properties": "05-fuellung-kontur",
+  "docker-text": "06-text",
+  "docker-styles": "06-text",
+  "dlg-spell": "06-text",
+  "dlg-fonts": "06-text",
+  "dlg-font-match": "06-text",
+  "baseline-grid": "06-text",
+  "grid-per-paragraph": "06-text",
+  "docker-lens": "07-effekte",
+  "superclip": "07-effekte",
+  "docker-adjustments": "07-effekte",
+  "docker-effects": "07-effekte",
+  "docker-path-effects": "07-effekte",
+  "docker-symbols": "07-effekte",
+  "dlg-tiled-clones": "07-effekte",
+  "dlg-qrcode": "07-effekte",
+  "barcode": "07-effekte",
+  "dlg-image-adjust": "08-bitmaps",
+  "dlg-tone-curve": "08-bitmaps",
+  "dlg-bitmap-effects": "08-bitmaps",
+  "dlg-ai-art": "08-bitmaps",
+  "dlg-trace": "08-bitmaps",
+  "trace-centerline": "08-bitmaps",
+  "dlg-ai-image": "08-bitmaps",
+  "ai": "08-bitmaps",
+  "ai_1": "08-bitmaps",
+  "ai_2": "08-bitmaps",
+  "ai_3": "08-bitmaps",
+  "dlg-ai-expand": "08-bitmaps",
+  "dlg-cutout-assistant": "08-bitmaps",
+  "dlg-cutout": "08-bitmaps",
+  "ai-ai": "09-ki",
+  "docker-ai": "09-ki",
+  "dlg-ai-accounts": "09-ki",
+  "claude": "09-ki",
+  "dlg-mcp": "09-ki",
+  "dlg-image-search": "10-bildersuche",
+  "pages": "11-seiten-ebenen",
+  "docker-pages": "11-seiten-ebenen",
+  "book-view": "11-seiten-ebenen",
+  "languages": "11-seiten-ebenen",
+  "languages-compare": "11-seiten-ebenen",
+  "layers": "11-seiten-ebenen",
+  "docker-objects": "11-seiten-ebenen",
+  "page-numbers": "11-seiten-ebenen",
+  "text-variables": "11-seiten-ebenen",
+  "toc": "11-seiten-ebenen",
+  "guides": "11-seiten-ebenen",
+  "formats": "12-dateien",
+  "cdr": "12-dateien",
+  "templates": "12-dateien",
+  "template-folders": "12-dateien",
+  "template-folders-linux-mac": "12-dateien",
+  "dlg-export": "12-dateien",
+  "html": "12-dateien",
+  "dlg-pdf": "12-dateien",
+  "dlg-print": "12-dateien",
+  "dlg-print-merge": "12-dateien",
+  "collect-output": "12-dateien",
+  "dlg-imposition": "12-dateien",
+  "print-ready": "12-dateien",
+  "dlg-options": "13-anpassen",
+  "dlg-customize-toolbars": "13-anpassen",
+  "dlg-shortcuts": "13-anpassen",
+  "javascript": "14-skripte",
+  "docker-script": "14-skripte",
+  "tg": "14-skripte",
+  "windows-windows": "16-fragen",
+  "macos-tangenta": "16-fragen",
+  "ai-claude-code": "16-fragen",
+  "onnx-runtime": "16-fragen",
+  "eps-postscript": "16-fragen",
+  "space": "16-fragen",
+  "vek": "16-fragen",
+  "coreldraw": "16-fragen"
+ }
+}

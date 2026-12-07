@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>常见问题</title><style>
+body { font-size: 10pt; color: #1d1d1d; }
+h1 { font-size: 18pt; color: #1f2d3a; margin-top: 4px; margin-bottom: 10px; }
+h2 { font-size: 13pt; color: #1f2d3a; margin-top: 18px; margin-bottom: 6px; }
+h3 { font-size: 11pt; color: #1f2d3a; margin-top: 12px; margin-bottom: 4px; }
+p, li { line-height: 135%; }
+code { font-family: Consolas, 'DejaVu Sans Mono', monospace; background-color: #f2f3f5; }
+pre { font-family: Consolas, 'DejaVu Sans Mono', monospace; background-color: #f2f3f5; padding: 6px; }
+table { border-collapse: collapse; margin-top: 4px; margin-bottom: 8px; }
+th { background-color: #e4ecf6; text-align: left; padding: 3px 8px; }
+td { padding: 3px 8px; }
+blockquote { background-color: #fff6e5; margin: 6px 0px; padding: 4px 10px; }
+a { color: #1f5fae; }
+</style></head>
+<body>
+<h1 id="_1"><a name="_1"></a>常见问题</h1>
+<p>这里是常见问题的解答，以及在某些功能未按预期工作时的帮助。</p>
+<h2 id="_2"><a name="_2"></a>安装和启动</h2>
+<h3 id="windows-windows"><a name="windows-windows"></a>Windows 报告“Windows 已保护你的电脑”</h3>
+<p>TANGENTA 的安装包尚未签名。因此，第一次运行安装程序时，Windows SmartScreen 会显示警告。</p>
+<ol>
+<li>在消息中单击 <strong>更多信息</strong>。</li>
+<li>单击 <strong>仍要运行</strong>。</li>
+</ol>
+<p>请只从 https://tangenta.ch 或项目的 GitHub 页面下载 TANGENTA。您可以使用文件 <code>SHA256SUMS-&lt;version&gt;.txt</code> 检查下载的文件是否被篡改。</p>
+<h3 id="macos-tangenta"><a name="macos-tangenta"></a>macOS 无法打开 TANGENTA</h3>
+<p>Mac 版本尚未经过 Apple 公证。因此，macOS 会拒绝第一次启动。</p>
+<ol>
+<li>打开 <strong>系统设置 &gt; 隐私与安全性</strong>。</li>
+<li>向下滚动，然后单击有关 TANGENTA 的提示旁边的 <strong>仍要打开</strong>。</li>
+</ol>
+<p>或者，在终端中删除隔离标记：</p>
+<pre><code class="language-sh">xattr -dr com.apple.quarantine /Applications/TANGENTA.app
+</code></pre>
+<p>之后，TANGENTA 即可正常启动。安装方法在<a href="01-erste-schritte.html">入门</a>一章中介绍。</p>
+<h3 id="_3"><a name="_3"></a>界面以错误的语言显示</h3>
+<p>TANGENTA 跟随您的系统语言；如果不支持该语言，则以英语显示。在 <strong>视图 &gt; 语言</strong>（德语：Ansicht &gt; Sprache）下选择语言。它在下次启动程序时生效。参见<a href="13-anpassen.html">自定义</a>。</p>
+<h3 id="_4"><a name="_4"></a>图标和工具栏太小或太大</h3>
+<p>在 <strong>视图 &gt; 界面大小</strong> 下设置其他级别（70% 到 200%），或选择“适合屏幕大小”。更改在重新启动后生效。</p>
+<h3 id="_5"><a name="_5"></a>如何得知新版本？</h3>
+<p><strong>帮助 &gt; 检查新版本…</strong> 向 GitHub 查询最新版本。如果 <strong>工具 &gt; 选项 &gt; 工作区 &gt; 常规</strong> 下的“启动时检查新版本”选项已打开，TANGENTA 每次启动时都会进行检查。只会查询公开的版本列表，不会发送任何有关您的信息。<strong>帮助 &gt; 关于 TANGENTA…</strong> 显示您安装的版本。</p>
+<h2 id="ai"><a name="ai"></a>AI</h2>
+<h3 id="ai_1"><a name="ai_1"></a>AI 访问字段显示为灰色</h3>
+<p>这涉及 <strong>位图 &gt; 用 AI 优化图像…</strong> 对话框。访问选择和请求按钮显示为灰色，其下方显示“尚无合适的 AI 访问。”</p>
+<p>原因：您只设置了“Claude（通过 Claude Code 订阅）”访问。该访问可用于 AI 助手，但无法传递图像。图像编辑需要一个使用自己 API 密钥的访问：</p>
+<ul>
+<li>对于“AI 编辑图像”，需要 OpenAI 或 Google Gemini 的访问。</li>
+<li>对于“AI 建议滑块数值”，任何带 API 密钥的访问均可（例如 Claude、OpenAI、Gemini 或 Ollama）。</li>
+</ul>
+<p>设置方法：</p>
+<ol>
+<li>在对话框中单击 <strong>设置…</strong>。这会打开 <strong>工具 &gt; 选项 &gt; 全局 &gt; AI</strong>。</li>
+<li>单击 <strong>新建…</strong>，选择提供商，然后输入您的 API 密钥。</li>
+<li>用 <strong>测试</strong> 检查访问，然后单击“确定”关闭选项。</li>
+</ol>
+<p>提供商会根据使用量向您收费。详细信息请参见<a href="09-ki.html#dlg-ai-accounts">AI 助手</a>和<a href="08-bitmaps.html#dlg-ai-image">位图</a>两章。</p>
+<blockquote>
+<p><strong>提示：</strong> <strong>抠图助手</strong> 中的本地抠图（<strong>用 AI 抠图</strong>，“本地，像素级精确（离线）”）不需要 AI 访问。</p>
+</blockquote>
+<h3 id="ai-claude-code"><a name="ai-claude-code"></a>AI 助手报告 Claude Code 未安装或未登录</h3>
+<p>“Claude（通过 Claude Code 订阅）”访问使用 Claude Code 程序以及您的 Claude 订阅（Pro 或 Max）。</p>
+<ol>
+<li>安装 Claude Code（claude.com/claude-code）。</li>
+<li>打开 <strong>工具 &gt; 选项 &gt; 全局 &gt; AI</strong>，选择该访问，然后单击 <strong>登录</strong>。登录在单独的窗口和浏览器中进行。</li>
+<li>然后单击 <strong>测试</strong>。</li>
+</ol>
+<p>如果 TANGENTA 找不到 Claude Code，请在“Claude Code 路径：”字段中输入路径。如果该字段为空，TANGENTA 会自行搜索（PATH、npm、<code>~/.local/bin</code>）。</p>
+<p><a href="https://www.youtube.com/watch?v=38FLp_RBsBg">视频：在 TANGENTA 中设置和使用 AI – 按要求生成徽标、文本和照片</a></p>
+<h3 id="ai_2"><a name="ai_2"></a>可以撤销 AI 所做的更改吗？</h3>
+<p>可以。按一次 <code>Ctrl+Z</code> 即可撤销 AI 助手在一次回复中所做的所有更改。如果不希望它进行更改，请取消选中 AI 窗口中的“允许修改”复选框。其默认值位于 <strong>工具 &gt; 选项 &gt; 全局 &gt; AI</strong> 下：“AI 可以修改文档（AI 窗口中的默认设置）”。</p>
+<h2 id="_6"><a name="_6"></a>图像</h2>
+<h3 id="onnx-runtime"><a name="onnx-runtime"></a>本地抠图报告“找不到 ONNX Runtime”</h3>
+<p>本地抠图需要 ONNX Runtime 库（版本 1.16 或更高）。从版本 0.93 起，它已包含在 Windows、Linux（.deb 和 Flatpak）以及配备 Apple 芯片的 Mac 的软件包中。如果仍然缺失，TANGENTA 会报告：“找不到 ONNX Runtime。”这涉及：</p>
+<ul>
+<li><strong>配备 Intel 处理器的 Mac</strong>：官方 ONNX Runtime 软件包不包含适用于这些 Mac 的版本。请自行安装 ONNX Runtime，例如通过 Homebrew，以便能够找到 <code>libonnxruntime.dylib</code>。</li>
+<li><strong>自行构建的版本</strong>：通过您的软件包管理器安装 ONNX Runtime，以便能够找到 <code>libonnxruntime.so.1</code>。</li>
+<li><strong>其他位置</strong>：在启动 TANGENTA 之前，将环境变量 <code>VEK_ONNXRUNTIME</code> 设置为该库的完整路径。</li>
+</ul>
+<p>抠图助手和 AI 图像编辑在没有 ONNX Runtime 的情况下也能工作。</p>
+<p>第一次使用本地抠图时，TANGENTA 还会一次性下载抠图模型（约 224 MB），并会事先询问您。参见<a href="08-bitmaps.html#dlg-cutout">位图</a>。</p>
+<h3 id="eps-postscript"><a name="eps-postscript"></a>无法打开 EPS 或 PostScript 文件</h3>
+<p>对于 EPS、PS 和较旧的 AI 文件，TANGENTA 使用 Ghostscript 程序。它包含在 Windows 软件包中。在 Linux 和 macOS 上，请自行安装 Ghostscript，例如使用 <code>sudo apt install ghostscript</code> 或通过 Homebrew。如果 TANGENTA 报告“无法启动 Ghostscript。”，则说明它缺失或不在搜索路径中。</p>
+<h3 id="_7"><a name="_7"></a>粘贴的屏幕截图比预期的小</h3>
+<p>粘贴时，TANGENTA 会将剪贴板中的大图像缩小到页面大小。之后请将图像缩放到所需的大小。参见<a href="02-oberflaeche.html#clipboard">剪贴板</a>。</p>
+<h2 id="_8"><a name="_8"></a>操作</h2>
+<h3 id="space"><a name="space"></a>Space 或方向键等按键不起作用</h3>
+<p>这些键只有在绘图区具有焦点时才起作用。如果光标位于属性栏或泊坞窗的字段中，按键归该字段所有。请在绘图区上单击一次，然后重试。</p>
+<p>输入文本时，按键也归文本工具所有。请先切换到选择工具。</p>
+<h3 id="_9"><a name="_9"></a>某个泊坞窗消失了</h3>
+<p>通过 <strong>窗口 &gt; 泊坞窗</strong> 重新显示它。如果多个泊坞窗以选项卡形式叠放，请单击右边缘的垂直选项卡。</p>
+<h3 id="_10"><a name="_10"></a>选项中的某个字段显示为灰色</h3>
+<p>灰色显示的字段属于 TANGENTA 尚不具备的功能。它们的工具提示为“将在 TANGENTA 的后续版本中提供”。</p>
+<h3 id="_11"><a name="_11"></a>选项打开时主窗口没有响应</h3>
+<p>这是有意设计的：<strong>工具 &gt; 选项</strong> 打开时，只有自定义工具栏仍可使用，以便您可以将命令拖到上面。单击“确定”或“取消”关闭选项。</p>
+<h3 id="_12"><a name="_12"></a>可以撤销多少步？</h3>
+<p>默认为 150 步。您可以在 <strong>工具 &gt; 选项 &gt; 工作区 &gt; 常规</strong> 的“常规：”字段中设置该数量。</p>
+<h2 id="_13"><a name="_13"></a>文件和设置</h2>
+<h3 id="_14"><a name="_14"></a>在哪里可以找到自动备份？</h3>
+<p>TANGENTA 每 20 分钟将已更改的文档备份为 <code>AutoBackup_of_&lt;name&gt;.vek</code>，默认保存在您的用户临时文件夹中。保存时，它还会将上一个版本作为 <code>Backup_of_&lt;file name&gt;</code> 放在文件旁边。您可以在 <strong>工具 &gt; 选项 &gt; 工作区 &gt; 保存</strong> 下设置这两项。</p>
+<h3 id="tangenta"><a name="tangenta"></a>TANGENTA 将设置存储在哪里？</h3>
+<p>设置（选项、快捷键、自定义工具栏、窗口位置、语言、界面大小、AI 访问和 API 密钥）按用户存储：</p>
+<table>
+<thead>
+<tr>
+<th>系统</th>
+<th>位置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Windows</td>
+<td>注册表中的 <code>HKEY_CURRENT_USER\Software\Tangenta\Tangenta</code></td>
+</tr>
+<tr>
+<td>macOS</td>
+<td><code>~/Library/Preferences/com.tangenta.Tangenta.plist</code></td>
+</tr>
+<tr>
+<td>Linux</td>
+<td><code>~/.config/Tangenta/Tangenta.conf</code></td>
+</tr>
+<tr>
+<td>Linux，Flatpak</td>
+<td><code>~/.var/app/ch.tangenta.Tangenta/config/Tangenta/Tangenta.conf</code></td>
+</tr>
+</tbody>
+</table>
+<p>其他文件位于用户的数据文件夹中：脚本文件夹 <code>Skripte</code>、用户词典 <code>benutzerwoerterbuch.txt</code>、艺术笔的自定义笔触以及 AI 助手的历史记录。</p>
+<table>
+<thead>
+<tr>
+<th>系统</th>
+<th>数据文件夹</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Windows</td>
+<td><code>%APPDATA%\Tangenta\Tangenta</code></td>
+</tr>
+<tr>
+<td>macOS</td>
+<td><code>~/Library/Application Support/Tangenta/Tangenta</code></td>
+</tr>
+<tr>
+<td>Linux</td>
+<td><code>~/.local/share/Tangenta/Tangenta</code></td>
+</tr>
+</tbody>
+</table>
+<p>抠图模型存储在本地数据文件夹的 <code>models</code> 子文件夹中（在 Windows 上为 <code>%LOCALAPPDATA%\Tangenta\Tangenta\models</code>）。</p>
+<blockquote>
+<p><strong>注意：</strong> API 密钥存储在这些设置中。请勿共享设置文件。</p>
+</blockquote>
+<h3 id="tangenta_1"><a name="tangenta_1"></a>如何将 TANGENTA 重置为默认设置？</h3>
+<p>退出 TANGENTA，然后删除上述注册表项或设置文件。下次启动时，TANGENTA 将使用默认设置。这也会删除自定义快捷键、工具栏和 AI 访问。</p>
+<p>只重置快捷键更简单：<strong>工具 &gt; 选项 &gt; 工作区 &gt; 自定义 &gt; 命令</strong>，“快捷键”选项卡，<strong>全部重置</strong>。</p>
+<h3 id="vek"><a name="vek"></a>双击 .vek 文件无法打开？</h3>
+<p>在 Windows 上，您可以在 <strong>工具 &gt; 选项 &gt; 全局 &gt; 过滤器 &gt; 关联</strong> 下关联文件类型。勾选“VEK (TANGENTA)”会使 TANGENTA 成为 <code>.vek</code> 文件的默认程序。SVG、NEF 和 PNG 会出现在资源管理器的“打开方式”下，而不会替换现有的默认程序。在 macOS 和 Linux 上，由应用程序包或桌面文件关联文件类型。</p>
+<h3 id="coreldraw"><a name="coreldraw"></a>可以打开 CorelDRAW 文件吗？</h3>
+<p>可以。<strong>文件 &gt; 打开…</strong> 将 CDR 和 CMX 文件读取为可编辑的曲线和文本。参见<a href="12-dateien.html#cdr">文件</a>。</p>
+<h2 id="_15"><a name="_15"></a>更多帮助</h2>
+<ul>
+<li>教程视频：https://tangenta.ch/tutorials.html</li>
+<li>报告错误和提出建议：https://github.com/roli8200/tangenta/issues</li>
+</ul>
+</body></html>

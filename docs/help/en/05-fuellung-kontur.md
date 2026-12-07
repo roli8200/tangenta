@@ -38,6 +38,18 @@ You add your own colors with the **Color Eyedropper** (see "Picking up colors wi
 
 <!-- Image: color palette, expanded on the right, with a tooltip over a color swatch -->
 
+## Document palette
+
+The **document palette** is the colour bar at the bottom above the status bar (**Window > Document palette**). It belongs to the document and is saved with it.
+
+- At the front are **+** (new colour) and the **none** field, followed by your **own colours**. After a thin line, all other colours used in the document appear automatically (fills, gradient colours, outlines, text colours).
+- **Left-click** colours the fill of the selection, **right-click** the outline. A swatch can be dragged onto the drawing area just like in the colour palette.
+- **New colour**: click **+** to open the colour dialog.
+- **Take colours from the colour palette**: drag a swatch from the colour palette on the right (or from the colour dialog) into the document palette.
+- **Menu**: right-click an empty spot, or hold the right mouse button on a swatch. It offers **New colour …**, **Add colours of the selection**, for own colours **Edit colour …** and **Remove from palette**, and for used colours **Keep colour in palette**.
+
+Changes to the document palette can be undone.
+
 ## Choosing a color {#dlg-color}
 
 The color dialog appears wherever you set a single color: with **Arrange > Fill > Uniform Fill …** (`Shift+F11`), **Arrange > Outline > Outline Color …** (`Shift+F12`), and with every color field in other dialogs.

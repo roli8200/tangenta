@@ -1,4 +1,5 @@
 #include "TextDockers.h"
+#include "StyleDialog.h"
 
 #include "Canvas.h"
 #include "ColorDialog.h"
@@ -7,6 +8,7 @@
 #include "StyleSheet.h"
 #include "TextTool.h"
 
+#include <QCheckBox>
 #include <QComboBox>
 #include <QFormLayout>
 #include <QGroupBox>
@@ -70,6 +72,37 @@ TextPropertiesDocker::TextPropertiesDocker(Editor& editor, Canvas& canvas, QWidg
     paraForm->addRow(tr("Einzug links:"), m_left);
     paraForm->addRow(tr("Einzug rechts:"), m_right);
     paraForm->addRow(tr("Erste Zeile:"), m_first);
+    // Hurenkinder und Schusterjungen (ROKA 02.12.)
+    m_keep = new QCheckBox(tr("Hurenkinder und Schusterjungen vermeiden"), para);
+    m_keep->setObjectName(QStringLiteral("keepLines"));
+    m_keep->setToolTip(tr("Bricht ein Absatz in die nächste Spalte oder den nächsten Rahmen um, bleiben am Anfang und am "
+                          "Ende mindestens so viele Zeilen beisammen"));
+    m_keepLines = new QSpinBox(para);
+    m_keepLines->setRange(2, 5);
+    m_keepLines->setValue(2);
+    m_keepLines->setSuffix(tr(" Zeilen"));
+    m_keepLines->setKeyboardTracking(false);
+    paraForm->addRow(m_keep);
+    paraForm->addRow(tr("Mindestens:"), m_keepLines);
+    // Grundlinienraster des Dokuments je Absatz (ROKA 03.12.)
+    m_gridAlign = new QComboBox(para);
+    m_gridAlign->setObjectName(QStringLiteral("gridAlign"));
+    m_gridAlign->addItem(tr("Alle Zeilen"), int(TextParagraph::GridAlign::AllLines));
+    m_gridAlign->addItem(tr("Nur erste Zeile"), int(TextParagraph::GridAlign::FirstLine));
+    m_gridAlign->addItem(tr("Nicht ausrichten"), int(TextParagraph::GridAlign::None));
+    m_gridAlign->setToolTip(tr("Wie der Absatz dem Grundlinienraster des Dokuments folgt"));
+    paraForm->addRow(tr("Grundlinienraster:"), m_gridAlign);
+    // rechter Tabulator mit Füllzeichen (Inhaltsverzeichnis, Preislisten)
+    m_rightTab = new QCheckBox(tr("Letzter Tabulator rechtsbündig am Rand"), para);
+    m_rightTab->setObjectName(QStringLiteral("rightTab"));
+    m_leader = new QComboBox(para);
+    m_leader->setObjectName(QStringLiteral("tabLeader"));
+    m_leader->addItem(tr("Keine"), QString());
+    m_leader->addItem(tr("Punkte ……"), QStringLiteral("."));
+    m_leader->addItem(tr("Linie ____"), QStringLiteral("_"));
+    m_leader->addItem(tr("Striche – – –"), QStringLiteral("-"));
+    paraForm->addRow(m_rightTab);
+    paraForm->addRow(tr("Füllzeichen:"), m_leader);
 
     auto* frame = new QGroupBox(tr("Rahmen"), this);
     auto* frameForm = new QFormLayout(frame);
@@ -120,6 +153,28 @@ TextPropertiesDocker::TextPropertiesDocker(Editor& editor, Canvas& canvas, QWidg
     connect(m_first, &QDoubleSpinBox::valueChanged, this, [this](double v) {
         applyParagraph([v](TextParagraph& p) { p.indentFirst = v; }, tr("Einzug"));
     });
+    auto applyKeep = [this] {
+        const int n = m_keep->isChecked() ? m_keepLines->value() : 1;
+        m_keepLines->setEnabled(m_keep->isChecked());
+        applyParagraph([n](TextParagraph& p) { p.keepFirst = p.keepLast = n; }, tr("Hurenkinder und Schusterjungen"));
+    };
+    connect(m_keep, &QCheckBox::toggled, this, applyKeep);
+    connect(m_gridAlign, &QComboBox::activated, this, [this] {
+        const auto mode = TextParagraph::GridAlign(m_gridAlign->currentData().toInt());
+        applyParagraph([mode](TextParagraph& p) { p.gridAlign = mode; }, tr("Grundlinienraster"));
+    });
+    auto applyTab = [this] {
+        const bool on = m_rightTab->isChecked();
+        const QString leader = m_leader->currentData().toString();
+        m_leader->setEnabled(on);
+        applyParagraph([on, leader](TextParagraph& p) {
+            p.rightTab = on;
+            p.tabLeader = on ? leader : QString();
+        }, tr("Rechter Tabulator"));
+    };
+    connect(m_rightTab, &QCheckBox::toggled, this, applyTab);
+    connect(m_leader, &QComboBox::currentIndexChanged, this, applyTab);
+    connect(m_keepLines, &QSpinBox::valueChanged, this, applyKeep);
     connect(m_columns, &QSpinBox::valueChanged, this, [this] { applyColumns(); });
     connect(m_gutter, &QDoubleSpinBox::valueChanged, this, [this] { applyColumns(); });
     connect(m_wrap, &QComboBox::currentIndexChanged, this, [this] { applyWrap(); });
@@ -160,6 +215,13 @@ void TextPropertiesDocker::refresh()
     m_left->setValue(p.indentLeft);
     m_right->setValue(p.indentRight);
     m_first->setValue(p.indentFirst);
+    m_keep->setChecked(std::max(p.keepFirst, p.keepLast) > 1);
+    m_keepLines->setValue(std::max(2, std::max(p.keepFirst, p.keepLast)));
+    m_keepLines->setEnabled(m_keep->isChecked());
+    m_rightTab->setChecked(p.rightTab);
+    m_gridAlign->setCurrentIndex(std::max(0, m_gridAlign->findData(int(p.gridAlign))));
+    m_leader->setCurrentIndex(std::max(0, m_leader->findData(p.tabLeader)));
+    m_leader->setEnabled(p.rightTab);
     const bool paragraph = text && text->kind() == TextObject::Kind::Paragraph;
     m_frameGroup->setEnabled(paragraph);
     m_columns->setValue(paragraph ? text->columns() : 1);
@@ -241,6 +303,8 @@ StylesDocker::StylesDocker(Editor& editor, Canvas& canvas, QWidget* parent)
     m_apply = new QPushButton(tr("Zuweisen"), this);
     m_applyStroke = new QPushButton(tr("Als Kontur"), this);
     m_rename = new QPushButton(tr("Umbenennen …"), this);
+    m_edit = new QPushButton(tr("Bearbeiten …"), this);
+    m_edit->setObjectName(QStringLiteral("styleEdit"));
     m_delete = new QPushButton(tr("Löschen"), this);
     auto* grid = new QGridLayout;
     grid->addWidget(m_new, 0, 0);
@@ -249,6 +313,7 @@ StylesDocker::StylesDocker(Editor& editor, Canvas& canvas, QWidget* parent)
     grid->addWidget(m_applyStroke, 1, 1);
     grid->addWidget(m_rename, 2, 0);
     grid->addWidget(m_delete, 2, 1);
+    grid->addWidget(m_edit, 3, 0, 1, 2);
     layout->addLayout(grid);
 
     connect(m_kind, &QComboBox::currentIndexChanged, this, &StylesDocker::refresh);
@@ -266,6 +331,7 @@ StylesDocker::StylesDocker(Editor& editor, Canvas& canvas, QWidget* parent)
     connect(m_apply, &QPushButton::clicked, this, [this] { applyCurrent(true); });
     connect(m_applyStroke, &QPushButton::clicked, this, [this] { applyCurrent(false); });
     connect(m_rename, &QPushButton::clicked, this, &StylesDocker::rename);
+    connect(m_edit, &QPushButton::clicked, this, &StylesDocker::edit);
     connect(m_delete, &QPushButton::clicked, this, &StylesDocker::remove);
     connect(&m_editor, &Editor::documentChanged, this, &StylesDocker::refresh);
     connect(&m_editor, &Editor::documentReplaced, this, &StylesDocker::refresh);
@@ -324,12 +390,16 @@ void StylesDocker::refresh()
             add(s.name, s.color.toHex(), swatch(s.color));
     }
     const bool color = k == QLatin1String("color");
+    m_edit->setVisible(k == QLatin1String("paragraph") || k == QLatin1String("character"));
     m_applyStroke->setVisible(color);
     m_apply->setText(color ? tr("Als Füllung") : tr("Zuweisen"));
     m_redefine->setText(color ? tr("Farbe ändern …") : tr("Neu festlegen"));
     m_hint->setText(color ? tr("Ändern Sie die Farbe, ändern sich alle Objekte, die sie verwenden.")
-                          : tr("Neu legt einen Stil aus dem gewählten Objekt an. Doppelklick weist ihn zu. Neu festlegen übernimmt "
-                               "das gewählte Objekt in den Stil, alle Objekte mit diesem Stil folgen."));
+                          : (k == QLatin1String("paragraph") || k == QLatin1String("character"))
+                                ? tr("Neu … und Bearbeiten … öffnen den Stil mit allen Eigenschaften (Schrift, Grösse, Farbe, Abstände …). "
+                                     "Doppelklick weist ihn zu; alle Texte mit diesem Stil folgen jeder Änderung.")
+                                : tr("Neu legt einen Stil aus dem gewählten Objekt an. Doppelklick weist ihn zu. Neu festlegen übernimmt "
+                                     "das gewählte Objekt in den Stil, alle Objekte mit diesem Stil folgen."));
     emit m_list->currentRowChanged(m_list->currentRow());
 }
 
@@ -364,9 +434,80 @@ void StylesDocker::applyCurrent(bool fill)
     m_editor.applyStyle(k, name, fill);
 }
 
+bool StylesDocker::editTextStyle(const QString& original)
+{
+    // Absatz-/Zeichenstil im Dialog (ROKA 03.12.): Werte aus dem Stil, sonst aus dem gewählten bzw. bearbeiteten Text
+    const QString k = kind();
+    const bool para = k == QLatin1String("paragraph");
+    const StyleSheet sheet = m_editor.styles();
+    CharFormat chars = m_editor.shapeDefaults().paragraphText;
+    TextParagraph paragraph;
+    if (para && sheet.paragraph(original)) {
+        chars = sheet.paragraph(original)->chars;
+        paragraph = sheet.paragraph(original)->paragraph;
+    } else if (!para && sheet.character(original)) {
+        chars = sheet.character(original)->chars;
+    } else if (TextTool* tool = activeTextTool(m_canvas)) {
+        chars = tool->currentFormat();
+        paragraph = tool->currentParagraph();
+    } else if (const QList<const TextObject*> texts = m_editor.selectedTexts(); !texts.isEmpty() && !texts.first()->paragraphs().isEmpty()) {
+        paragraph = texts.first()->paragraphs().first();
+        if (!paragraph.runs.isEmpty())
+            chars = paragraph.runs.first().format;
+    }
+    chars.style.clear();
+    paragraph.style.clear();
+    paragraph.anchor.clear();
+    StyleDialog dialog(m_editor, k, original, chars, paragraph, this);
+    if (dialog.exec() != QDialog::Accepted)
+        return false;
+    QString name = dialog.name();
+    // umbenennen zuerst (Verweise in den Texten folgen)
+    if (!original.isEmpty() && name != original)
+        m_editor.renameStyle(k, original, name);
+    StyleSheet updated = m_editor.styles();
+    if (para) {
+        ParagraphStyle s{name, dialog.chars(), dialog.paragraph(), dialog.nextStyle()};
+        auto it = std::find_if(updated.paragraphs.begin(), updated.paragraphs.end(), [&](const ParagraphStyle& p) { return p.name == name; });
+        if (it != updated.paragraphs.end())
+            *it = s;
+        else
+            updated.paragraphs << s;
+    } else {
+        CharacterStyle s{name, dialog.chars()};
+        auto it = std::find_if(updated.characters.begin(), updated.characters.end(), [&](const CharacterStyle& c) { return c.name == name; });
+        if (it != updated.characters.end())
+            *it = s;
+        else
+            updated.characters << s;
+    }
+    m_editor.setStyles(updated, original.isEmpty() ? tr("Neuer Stil") : tr("Stil ändern"));
+    // neuer Stil mit gewähltem Text: gleich zuweisen
+    if (original.isEmpty() && (activeTextTool(m_canvas) || !m_editor.selectedTexts().isEmpty())) {
+        refresh();
+        for (int i = 0; i < m_list->count(); ++i)
+            if (m_list->item(i)->data(Qt::UserRole).toString() == name)
+                m_list->setCurrentRow(i);
+        applyCurrent(true);
+    }
+    refresh();
+    return true;
+}
+
+void StylesDocker::edit()
+{
+    const QString name = currentName();
+    if (!name.isEmpty())
+        editTextStyle(name);
+}
+
 void StylesDocker::create()
 {
     const QString k = kind();
+    if (k == QLatin1String("paragraph") || k == QLatin1String("character")) {
+        editTextStyle(QString());
+        return;
+    }
     bool ok = false;
     const QString name = QInputDialog::getText(this, tr("Neuer Stil"), tr("Name:"), QLineEdit::Normal, QString(), &ok).trimmed();
     if (!ok || name.isEmpty())

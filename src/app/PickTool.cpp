@@ -349,7 +349,12 @@ void PickTool::mousePress(QMouseEvent* event, const QPointF& doc)
     }
 
     const bool shift = event->modifiers() & Qt::ShiftModifier;
-    const DrawObject* hit = ed.objectAt(doc, m_canvas.pixelsToDoc(4.0));
+    // Strg+Klick wählt ein Objekt innerhalb einer Gruppe (Video 65: ging nur über den Objekt-Manager). Bei der
+    // Belegung «Windows-Standard» ist Strg das Duplizieren beim Ziehen; dort bleibt es bei der ganzen Gruppe
+    const bool windowsKeys = Options::instance().integer(QStringLiteral("ws/tools/pick/modifiers")) == 1;
+    const DrawObject* hit = (event->modifiers() & Qt::ControlModifier) && !windowsKeys
+                                ? ed.innermostObjectAt(doc, m_canvas.pixelsToDoc(4.0))
+                                : ed.objectAt(doc, m_canvas.pixelsToDoc(4.0));
     if (hit) {
         const bool wasSelected = ed.isSelected(hit->id());
         if (shift) {
@@ -741,11 +746,23 @@ QTransform PickTool::computePreview(const QPointF& doc, Qt::KeyboardModifiers mo
     m_snapResult = SnapResult();
 
     if (m_drag == Drag::Move || m_drag == Drag::RightMove) {
-        if (ctrl) { // nur waagrecht oder senkrecht
-            if (std::abs(delta.x()) > std::abs(delta.y()))
+        if (ctrl) { // nur waagrecht oder senkrecht; die freie Richtung rastet weiter ein (ROKA 06.12.)
+            const bool horizontal = std::abs(delta.x()) > std::abs(delta.y());
+            if (horizontal)
                 delta.setY(0);
             else
                 delta.setX(0);
+            if (m_snapEngine) {
+                SnapResult r;
+                const QPointF snapped = m_snapEngine->snapDelta(m_snapSources, delta, &r);
+                if (r.snapped() && std::abs(horizontal ? snapped.x() - delta.x() : snapped.y() - delta.y()) > 1e-9) {
+                    if (horizontal)
+                        delta.setX(snapped.x());
+                    else
+                        delta.setY(snapped.y());
+                    m_snapResult = r;
+                }
+            }
         } else if (m_snapEngine) {
             const QPointF raw = delta;
             delta = m_snapEngine->snapDelta(m_snapSources, delta, &m_snapResult);
@@ -764,6 +781,33 @@ QTransform PickTool::computePreview(const QPointF& doc, Qt::KeyboardModifiers mo
     const QPointF anchor = shift ? b.center() : handleDocPoint((m_handle + 4) % HandleCount, b);
 
     if (m_mode == Mode::Scale) {
+        if (isCorner(m_handle) && !ctrl) {
+            // Ecke proportional (ROKA 06.12.): zuerst den Faktor aus der Diagonale, dann die so entstehende Ecke
+            // einrasten. Rastet sie an einer senkrechten bzw. waagrechten Linie, bestimmt diese den Faktor; sonst
+            // läge die Ecke nach der Projektion wieder neben der Hilfslinie.
+            const QPointF v0 = grabbed - anchor;
+            const double len2 = QPointF::dotProduct(v0, v0);
+            double s = len2 > 0.0 ? QPointF::dotProduct(grabbed + delta - anchor, v0) / len2 : 1.0;
+            if (m_snapEngine) {
+                const QPointF corner = anchor + v0 * s;
+                const SnapResult r = m_snapEngine->snap(corner);
+                if (r.snapped()) {
+                    const double dx = r.point.x() - corner.x(), dy = r.point.y() - corner.y();
+                    const bool useX = std::abs(v0.x()) > 1e-9 && std::abs(dx) > 1e-9;
+                    const bool useY = std::abs(v0.y()) > 1e-9 && std::abs(dy) > 1e-9;
+                    const double sx = useX ? (r.point.x() - anchor.x()) / v0.x() : s;
+                    const double sy = useY ? (r.point.y() - anchor.y()) / v0.y() : s;
+                    // Beide Richtungen verschoben (Knoten): die mit der kleineren Änderung des Faktors
+                    if (useX && (!useY || std::abs(sx - s) <= std::abs(sy - s)))
+                        s = sx;
+                    else if (useY)
+                        s = sy;
+                    m_snapResult = r;
+                    m_snapResult.point = anchor + v0 * s;
+                }
+            }
+            return xform::scaling(s, s, anchor);
+        }
         if (m_snapEngine && !ctrl) {
             m_snapResult = m_snapEngine->snap(grabbed + delta);
             if (m_snapResult.snapped())

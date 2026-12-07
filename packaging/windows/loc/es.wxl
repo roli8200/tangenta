@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Texte des TANGENTA-Setups (es-ES); Platzhalter in [eckigen Klammern] setzt Burn ein. -->
+<WixLocalization Culture="es-es" Language="3082" xmlns="http://wixtoolset.org/schemas/v4/wxl">
+  <String Id="Caption" Value="Instalación de [WixBundleName]" />
+  <String Id="Tagline" Value="Versión [WixBundleVersion] · Gráficos vectoriales libres y de código abierto" />
+  <String Id="LicenseHeader" Value="Licencia: GNU General Public License, versión 3" />
+  <String Id="LicenseIntro" Value="TANGENTA es software libre. Puede usarlo para cualquier fin, compartirlo y modificarlo. Es vinculante el texto original en inglés:" />
+  <String Id="FolderLabel" Value="Instalar en:" />
+  <String Id="BrowseButton" Value="&amp;Cambiar …" />
+  <String Id="ModelsLabel" Value="Instalar también los modelos de IA (se descargan de Internet):" />
+  <String Id="DrawingModelsCheckbox" Value="Modelos de &amp;dibujo para Bloc de bocetos, Carboncillo y Acuarela (34 MB)" />
+  <String Id="MattingModelCheckbox" Value="Modelo de &amp;recorte para «Recortar con IA» (224 MB)" />
+  <String Id="DesktopCheckbox" Value="&amp;Acceso directo en el escritorio" />
+  <String Id="InstallButton" Value="&amp;Instalar" />
+  <String Id="CancelButton" Value="Cancelar" />
+  <String Id="CloseButton" Value="&amp;Cerrar" />
+  <String Id="ProgressHeader" Value="Instalando TANGENTA …" />
+  <String Id="ProgressUninstallHeader" Value="Quitando TANGENTA …" />
+  <String Id="ProgressRepairHeader" Value="Reparando TANGENTA …" />
+  <String Id="OverallProgressPackageText" Value="Preparando …" />
+  <String Id="ProgressModelsNote" Value="Los modelos de IA proceden de huggingface.co y github.com. El instalador comprueba la suma de verificación de cada archivo. Según la conexión, tarda unos minutos." />
+  <String Id="ModifyHeader" Value="TANGENTA [WixBundleVersion] está instalado" />
+  <String Id="ModifyText" Value="Puede reparar TANGENTA o quitarlo de este equipo. Sus dibujos y ajustes se conservan." />
+  <String Id="UpdateButton" Value="&amp;Actualizar a la versión [WixStdBAUpdateAvailable]" />
+  <String Id="RepairButton" Value="&amp;Reparar" />
+  <String Id="UninstallButton" Value="&amp;Desinstalar" />
+  <String Id="SuccessHeader" Value="TANGENTA está instalado" />
+  <String Id="SuccessUninstallHeader" Value="TANGENTA se ha quitado" />
+  <String Id="SuccessRepairHeader" Value="TANGENTA se ha reparado" />
+  <String Id="SuccessText" Value="¡Disfrute creando! La ayuda y los tutoriales en vídeo están en el programa, en «Ayuda», y en tangenta.ch." />
+  <String Id="RestartText" Value="Reinicie el equipo antes de usar TANGENTA." />
+  <String Id="UninstallRestartText" Value="Reinicie el equipo para terminar de quitar el programa." />
+  <String Id="LaunchButton" Value="&amp;Iniciar TANGENTA" />
+  <String Id="RestartButton" Value="&amp;Reiniciar" />
+  <String Id="FailureHeader" Value="Error en la instalación" />
+  <String Id="FailureUninstallHeader" Value="Error al quitar" />
+  <String Id="FailureRepairHeader" Value="Error en la reparación" />
+  <String Id="FailureLogText" Value="No se pudo completar la instalación. Los detalles están en el &lt;a href=&quot;#&quot;&gt;archivo de registro&lt;/a&gt;." />
+  <String Id="FailureRestartText" Value="Reinicie el equipo para terminar de deshacer los cambios." />
+  <String Id="HelpHeader" Value="Ayuda de la instalación" />
+  <String Id="ConfirmCancelMessage" Value="¿Seguro que desea cancelar?" />
+  <String Id="ExecuteUpgradeRelatedBundleMessage" Value="Versión anterior" />
+  <String Id="ExecuteAddonRelatedBundleMessage" Value="Complemento" />
+  <String Id="ExecutePatchRelatedBundleMessage" Value="Revisión" />
+  <String Id="PauseAutomaticUpdatesMessage" Value="Pausando las actualizaciones automáticas de Windows" />
+  <String Id="SystemRestorePointMessage" Value="Creando un punto de restauración" />
+  <String Id="FilesInUseTitle" Value="Archivos en uso" />
+  <String Id="FilesInUseLabel" Value="Las siguientes aplicaciones usan archivos que deben actualizarse:" />
+  <String Id="FilesInUseNetfxCloseRadioButton" Value="&amp;Cerrar las aplicaciones." />
+  <String Id="FilesInUseCloseRadioButton" Value="&amp;Cerrar las aplicaciones y volver a iniciarlas después." />
+  <String Id="FilesInUseDontCloseRadioButton" Value="&amp;No cerrar las aplicaciones. Será necesario reiniciar." />
+  <String Id="FilesInUseRetryButton" Value="&amp;Reintentar" />
+  <String Id="FilesInUseIgnoreButton" Value="&amp;Omitir" />
+  <String Id="FilesInUseExitButton" Value="&amp;Salir" />
+  <String Id="HelpText" Value="/install | /repair | /uninstall | /layout &lt;carpeta&gt;&#xA;/passive | /quiet&#xA;/norestart&#xA;/log registro.txt&#xA;/lang 1031 | 1033 | 1036 | 1040 | 3082 | 2070 | 2052&#xA;&#xA;InstallFolder=&lt;carpeta&gt;&#xA;DesktopShortcut=1&#xA;InstallDrawingModels=0&#xA;InstallMattingModel=0" />
+</WixLocalization>

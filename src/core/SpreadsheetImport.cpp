@@ -264,6 +264,44 @@ Data readCsv(const QByteArray& bytes)
         const int best = int(std::max_element(counts, counts + 3) - counts);
         sep = best == 0 ? u';' : best == 1 ? u',' : u'\t';
     }
+    parseDelimited(text, sep, d);
+    tidy(d);
+    return d;
+}
+
+void completeMeasures(sheet::Data& d)
+{
+    int cols = 0;
+    for (const QStringList& r : d.rows)
+        cols = std::max(cols, int(r.size()));
+    if (d.columnWidths.isEmpty())
+        for (int c = 0; c < cols; ++c) {
+            int chars = 2;
+            for (const QStringList& r : d.rows)
+                for (const QString& line : r.value(c).split(QLatin1Char('\n')))
+                    chars = std::max(chars, int(line.startsWith(u'=') ? 8 : line.size()));
+            d.columnWidths << std::clamp(chars * 2.0 + 4.0, 12.0, 60.0);
+        }
+    if (d.rowHeights.isEmpty())
+        for (int r = 0; r < d.rows.size(); ++r)
+            d.rowHeights << 7.0;
+}
+
+Data readTsv(const QString& text)
+{
+    // Zwischenablage von Excel und Calc: Tabulator zwischen den Zellen, Zeilenende zwischen den Zeilen; Zellen mit
+    // Tabulator, Zeilenumbruch oder Anführungszeichen stehen in Anführungszeichen
+    Data d;
+    QString t = text;
+    if (t.startsWith(QChar(0xfeff)))
+        t.remove(0, 1);
+    parseDelimited(t, u'\t', d);
+    tidy(d);
+    return d;
+}
+
+void parseDelimited(const QString& text, QChar sep, Data& d)
+{
     QStringList row;
     QString cell;
     bool quoted = false;
@@ -300,8 +338,6 @@ Data readCsv(const QByteArray& bytes)
         row << cell;
         d.rows << row;
     }
-    tidy(d);
-    return d;
 }
 
 namespace {

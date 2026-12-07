@@ -29,6 +29,7 @@ public:
     bool keyPress(QKeyEvent* event) override;
     bool wheel(QWheelEvent* event, const QPointF& doc) override;
     bool capturesKeyboard() const override { return editing(); }
+    bool releasesShortcut(const QKeyEvent* event) const override;
     bool paletteColor(const std::optional<Color>& color, bool fill) override;
     void paintOverlay(QPainter& p) override;
 
@@ -43,6 +44,10 @@ public:
     void selectRange(const TableObject::Range& range);
     // Text der aktuellen Zelle während der Bearbeitung (Formel roh)
     QString currentText() const;
+    // Zellen aus der Zwischenablage (Excel, Calc) ab der aktuellen Zelle einsetzen; Formatierung bleibt, der eingefügte
+    // Bereich wird markiert. Nur ein Wert ohne Tabulator/Zeilenumbruch: an den Text der Zelle anhängen
+    void pasteCells(const QList<QStringList>& rows);
+    void pasteClipboard();
     // Zeigt die Formel der aktuellen Zelle gerade auf Zellen (Klick/Ziehen fügt Bezüge ein)?
     bool pointing() const { return m_pointing; }
     // Arbeitskopie während der Bearbeitung (für Tests und das Zellmenü)
@@ -96,6 +101,11 @@ private:
     int m_dragStartFirst = 0;
 
     std::unique_ptr<TableObject> m_proto; // Arbeitskopie während der Bearbeitung
+    std::unique_ptr<TableObject> m_base;  // Stand im Dokument, auf dem die Arbeitskopie aufbaut
+    QMetaObject::Connection m_follow;
+    // Hat sich die Tabelle im Dokument geändert (Eigenschaftsleiste, verknüpfte Datei, Skript), die Arbeitskopie
+    // auf den neuen Stand setzen und die eigenen Eingaben darauf übernehmen
+    void followDocument();
     NodeId m_target = 0;
     int m_row = 0;
     int m_col = 0;

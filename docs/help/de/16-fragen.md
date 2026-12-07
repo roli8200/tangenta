@@ -34,7 +34,7 @@ TANGENTA folgt der Sprache Ihres Systems; kennt es diese nicht, erscheint es auf
 
 ### Symbole und Leisten sind zu klein oder zu gross
 
-Stellen Sie unter **Ansicht > Oberflächengrösse** eine andere Stufe ein (80 % bis 200 %) oder wählen Sie «An Bildschirmgrösse anpassen». Die Änderung gilt nach einem Neustart.
+Stellen Sie unter **Ansicht > Oberflächengrösse** eine andere Stufe ein (70 % bis 200 %) oder wählen Sie «An Bildschirmgrösse anpassen». Die Änderung gilt nach einem Neustart.
 
 ### Wie erfahre ich von neuen Versionen?
 

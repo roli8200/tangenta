@@ -1,6 +1,7 @@
 #pragma once
 
 #include "CurveObject.h"
+#include "SnapEngine.h"
 #include "Tool.h"
 
 #include <QList>
@@ -112,6 +113,10 @@ private:
     ControlRef m_control;
     SegmentHit m_segment;
     std::unique_ptr<CurveObject> m_preview; // Vorschau während eines Zugs
+    // Einrasten beim Ziehen von Knoten und Steuerpunkten (Hilfslinien, andere Objekte; ROKA 06.12.)
+    std::optional<SnapEngine> m_snapEngine;
+    QPointF m_grabDoc;   // gezogener Knoten in Seitenkoordinaten beim Drücken
+    SnapResult m_snap;
     std::unique_ptr<DrawObject> m_basicPreview; // Vorschau beim Ziehen an einer Grundform
     NodeId m_basicId = InvalidNodeId;
     int m_basicNode = -1;

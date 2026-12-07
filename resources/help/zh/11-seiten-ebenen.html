@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>页面、图层和辅助线</title><style>
+body { font-size: 10pt; color: #1d1d1d; }
+h1 { font-size: 18pt; color: #1f2d3a; margin-top: 4px; margin-bottom: 10px; }
+h2 { font-size: 13pt; color: #1f2d3a; margin-top: 18px; margin-bottom: 6px; }
+h3 { font-size: 11pt; color: #1f2d3a; margin-top: 12px; margin-bottom: 4px; }
+p, li { line-height: 135%; }
+code { font-family: Consolas, 'DejaVu Sans Mono', monospace; background-color: #f2f3f5; }
+pre { font-family: Consolas, 'DejaVu Sans Mono', monospace; background-color: #f2f3f5; padding: 6px; }
+table { border-collapse: collapse; margin-top: 4px; margin-bottom: 8px; }
+th { background-color: #e4ecf6; text-align: left; padding: 3px 8px; }
+td { padding: 3px 8px; }
+blockquote { background-color: #fff6e5; margin: 6px 0px; padding: 4px 10px; }
+a { color: #1f5fae; }
+</style></head>
+<body>
+<h1 id="_1"><a name="_1"></a>页面、图层和辅助线</h1>
+<p>一个文档可以有许多页面，此外还有一个主页面，用于放置应出现在每个页面上的所有内容。本章介绍如何添加、排列页面以及更改页面大小，如何使用图层和对象管理器，以及辅助线、网格和标尺如何帮助您精确放置对象。</p>
+<h2 id="pages"><a name="pages"></a>页面</h2>
+<h3 id="_2"><a name="_2"></a>切换页面</h3>
+<ul>
+<li>单击文档窗口底部某个页面的选项卡。</li>
+<li>按 <code>Page Up</code> / <code>Page Down</code>，或选择 <strong>布局 &gt; 上一页</strong> / <strong>布局 &gt; 下一页</strong>。</li>
+<li>在<a href="#docker-pages">页面</a>泊坞窗中双击缩略图。</li>
+</ul>
+<h3 id="_3"><a name="_3"></a>插入、删除和排列页面</h3>
+<p>页面命令位于 <strong>布局</strong> 菜单、页面选项卡的上下文菜单（右键单击）以及 <strong>页面</strong> 泊坞窗中：</p>
+<table>
+<thead>
+<tr>
+<th>命令</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>插入页面</strong></td>
+<td>打开 <strong>插入页面</strong> 对话框：<strong>页数：</strong>、<strong>插入：</strong> <strong>之前</strong> 或 <strong>之后</strong>，相对于 <strong>页面：</strong></td>
+</tr>
+<tr>
+<td><strong>在前面插入页面</strong> / <strong>在后面插入页面</strong></td>
+<td>紧挨当前页面的一个空白页面（上下文菜单）</td>
+</tr>
+<tr>
+<td><strong>再制页面…</strong></td>
+<td>复制页面；您可以选择 <strong>在所选页面之前</strong> 或 <strong>在所选页面之后</strong>，以及 <strong>仅复制图层</strong>（具有相同图层的空白页面）或 <strong>复制图层及内容</strong></td>
+</tr>
+<tr>
+<td><strong>重命名页面…</strong></td>
+<td>自定义 <strong>页面名称：</strong>；如果字段保持为“第 n 页”，页面将保留其自动名称</td>
+</tr>
+<tr>
+<td><strong>移动页面…</strong></td>
+<td>将页面移动到 <strong>新位置：</strong></td>
+</tr>
+<tr>
+<td><strong>删除页面</strong></td>
+<td>删除当前页面及其内容</td>
+</tr>
+<tr>
+<td><strong>切换页面方向</strong></td>
+<td>在纵向和横向之间切换</td>
+</tr>
+</tbody>
+</table>
+<p>重新排列页面最快的方法是将页面选项卡拖到新位置。</p>
+<blockquote>
+<p><strong>提示：</strong> 如果误删了页面，<strong>编辑 &gt; 撤销</strong> 可以将其恢复。</p>
+</blockquote>
+<h3 id="_4"><a name="_4"></a>页面大小</h3>
+<p>未选择任何内容时，选择工具的属性栏显示页面设置：</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>纸张类型</strong></td>
+<td>标准尺寸（例如 A4）或 <strong>自定义</strong></td>
+</tr>
+<tr>
+<td><strong>页面宽度</strong>、<strong>页面高度</strong></td>
+<td>自定义尺寸</td>
+</tr>
+<tr>
+<td><strong>纵向</strong>、<strong>横向</strong></td>
+<td>方向</td>
+</tr>
+<tr>
+<td><strong>所有页面</strong> / <strong>当前页面</strong></td>
+<td>尺寸应用于所有页面还是仅应用于当前页面</td>
+</tr>
+<tr>
+<td><strong>单位：</strong></td>
+<td>标尺和所有数值字段的度量单位</td>
+</tr>
+<tr>
+<td><strong>微调距离（方向键）</strong></td>
+<td>按一次方向键移动对象的距离</td>
+</tr>
+<tr>
+<td><strong>水平再制距离</strong> / <strong>垂直再制距离</strong></td>
+<td>再制时的偏移</td>
+</tr>
+</tbody>
+</table>
+<p>更多选项位于 <strong>工具 &gt; 选项… &gt; 文档 &gt; 页面大小</strong>（<code>Ctrl+J</code>），包括 <strong>仅将尺寸应用于当前页面</strong>、<strong>显示页边框</strong> 和 <strong>出血：</strong>。</p>
+<p>在多页视图中，您也可以用鼠标调整页面大小（见下文）。</p>
+<p><a href="https://www.youtube.com/watch?v=snarzYb2rqY">视频：管理多个页面 – 页面泊坞窗和多页视图</a></p>
+<h2 id="docker-pages"><a name="docker-pages"></a>页面泊坞窗</h2>
+<p><strong>页面</strong> 泊坞窗（<strong>窗口 &gt; 泊坞窗 &gt; 页面</strong>）以缩略图形式显示所有页面。</p>
+<ul>
+<li><strong>搜索</strong>：按名称筛选页面。</li>
+<li><strong>添加页面</strong>：在当前页面之后插入一个空白页面。</li>
+<li><strong>删除页面</strong>：删除当前页面。</li>
+<li><strong>多页视图</strong>：打开和关闭多页视图。</li>
+<li><strong>多页视图设置</strong>（齿轮图标）：<strong>版式：</strong> <strong>网格</strong>、<strong>水平</strong> 或 <strong>垂直</strong>，以及 <strong>列：</strong> 和 <strong>间距：</strong>。</li>
+<li><strong>选项</strong>：以菜单形式提供所有页面命令。</li>
+<li>在底部选择 <strong>列表视图</strong> 或 <strong>网格视图</strong>，并用滑块设置 <strong>缩略图大小</strong>。</li>
+</ul>
+<p>将缩略图拖到其他位置可移动页面；一条蓝线显示插入点。双击缩略图可显示该页面。</p>
+<p><img alt="网格视图中带六个缩略图的页面泊坞窗" src="../img/en/docker-pages.png" width="274" /></p>
+<h2 id="_5"><a name="_5"></a>多页视图</h2>
+<p><strong>视图 &gt; 多页视图</strong> 并排显示所有页面；所有页面都保持可编辑。<strong>视图 &gt; 缩放到所有页面</strong> 进行缩放，使所有页面都可见。</p>
+<ul>
+<li>在页面内单击可使其成为当前页面。</li>
+<li>将对象从一个页面拖到另一个页面。</li>
+<li>单击页面名称可选择该页面；右键单击可显示页面命令。</li>
+<li>选中页面后，拖动其手柄可使页面变大或变小。按住 <code>Shift</code> 可保持居中。</li>
+</ul>
+<p>您可以在 <strong>页面</strong> 泊坞窗中的齿轮图标下设置排列方式。</p>
+<h2 id="book-view"><a name="book-view"></a>书本视图</h2>
+<p><strong>视图 &gt; 书本视图</strong> 将文档显示为一本放在您面前桌上的小册子。开始时只看到封面；右侧的边缘显示后面还有的页面。之后，总是有两页并排打开：2 和 3、4 和 5 …… 最后一页（封底）单独位于左侧。</p>
+<ul>
+<li><strong>翻页：</strong> 单击右下角的折角；鼠标悬停时它会翘起。纸张绕书脊翻转，然后下一个跨页就会展现在您面前。左下角的折角向回翻页。<code>Page Down</code> 和 <code>Page Up</code> 也可以翻页。</li>
+<li><strong>设计：</strong> 跨页的两页都可以编辑；在另一页上单击会立即在该页上生效。对象可以跨越装订线（中间），例如一张横跨两页的图像：它会出现在两页上，在 PDF 和打印中也是如此。</li>
+<li><strong>装订线：</strong> 中间的阴影和页面边缘只在屏幕上显示。</li>
+<li><strong>其他视图：</strong> 对象属于创建它的页面。关闭书本视图后，文档仍然是一本书：跨越装订线的内容也会显示在相邻页面上，PDF 和打印会在两页上输出它 – 每个单页输出属于自己的部分，在装订线处裁切。您在对象所属的页面上编辑它。您可以在 <strong>工具 &gt; 选项… &gt; 文档 &gt; 布局</strong> 下（关闭书本视图时）通过 <strong>书籍：跨越装订线的对象在两页都输出</strong> 关闭此功能。</li>
+<li><strong>跨越装订线的文本：</strong> 标题可以横跨两页；请在中间留一个小间隙，以免有字母消失在折缝中。</li>
+<li><strong>语言：</strong> 语言选项卡切换整本书的语言；<strong>并排</strong> 将第二种语言的跨页放在下方（参见<a href="#languages">多语言文档</a>）。</li>
+</ul>
+<p>要创建新书，请使用起始页上的 <strong>新建文档…</strong> 或 <strong>文件 &gt; 新建</strong>，并选择视图 <strong>书本视图（书籍、小册子）</strong>。如果 <strong>文件 &gt; 新建</strong> 不询问就直接创建文档，请在 <strong>工具 &gt; 选项… &gt; 工作区 &gt; 常规</strong> 下打开“显示「新建文档」对话框”。对于骑马钉装订的小册子，请选择可被 4 整除的页数。书本视图随文档一起保存。</p>
+<h2 id="_6"><a name="_6"></a>主页面</h2>
+<p>主页面包含应出现在 <strong>每个</strong> 页面上的所有内容，例如徽标、页眉、背景或页面边框。</p>
+<ul>
+<li><strong>对象 &gt; 移动到主页面</strong> 将所选对象移动到主页面。之后它们会出现在所有页面上。</li>
+<li><strong>对象 &gt; 移动到当前页面</strong> 将它们移回当前页面。</li>
+</ul>
+<p>选中主页面上的对象时，状态栏显示后缀“(主页面)”。在<a href="#docker-objects">对象管理器</a>中，主页面位于顶部。</p>
+<h2 id="languages"><a name="languages"></a>多语言文档</h2>
+<p>一个文档可以有多种语言版本，例如德语、英语和法语的宣传册。此时每个页面在每种语言中都作为独立的页面存在：文本、图像和布局可以按语言自由更改，页面结构保持共享。</p>
+<h3 id="_7"><a name="_7"></a>添加语言</h3>
+<ol>
+<li>选择 <strong>布局 &gt; 语言 &gt; 新建语言…</strong>。</li>
+<li>第一次时，先选择文档的语言（例如“Deutsch (Schweiz)”），然后选择新语言。</li>
+<li>选择 <strong>立即用 AI 翻译所有页面</strong> 时，TANGENTA 使用 <strong>工具 &gt; 选项 &gt; 全局 &gt; AI</strong> 中的 AI 账户翻译所有页面（参见<a href="09-ki.html">AI</a>）。不选此项时，每个页面都会创建为副本；您可以稍后逐页翻译或手动翻译。</li>
+</ol>
+<h3 id="_8"><a name="_8"></a>切换语言</h3>
+<ul>
+<li><strong>标尺上方的语言栏：</strong> 每种语言一个选项卡。选项卡上的圆点显示当前页面的状态：绿色表示已翻译，灰色表示尚未翻译（原文的副本），橙色表示已过时。“+”可添加另一种语言。</li>
+<li><strong>页面选项卡旁的快速切换：</strong> 显示当前语言的代码，例如“EN”；单击可显示所有语言和命令。</li>
+<li>切换时页面保持不变。在已翻译的语言中，页面选项卡带有相同颜色的圆点。</li>
+</ul>
+<h3 id="_9"><a name="_9"></a>翻译</h3>
+<ul>
+<li><strong>翻译页面</strong>（位于语言栏右侧）根据原文翻译当前页面。段落内的格式（粗体、斜体、颜色）会保留，页码也会保留；带文本的表格单元格也会被翻译。</li>
+<li><strong>翻译所有页面</strong>（菜单“⋯”或 <strong>布局 &gt; 语言</strong>）处理所有尚未翻译或已过时的页面。在此期间您可以继续工作；<strong>取消</strong> 可停止。</li>
+<li>如果之后更改了原文页面，译文会被标记为 <strong>已过时</strong>。在译文视图中，每处更改都会被 <strong>加框</strong>：橙色表示“文本已更改”或“已更改”（位置、大小、格式、图像），绿色虚线表示“原文中新增”，红色虚线表示“原文中已删除”。将鼠标指向某个框，可以逐词查看对比：删除的词显示为红色并带删除线，新词显示为绿色。</li>
+<li><strong>翻译更改</strong> 只从原文接收这些位置，并只翻译已更改和新增的文本。页面上的其他内容（包括您自己的修改）保持不变。一次撤销即可还原两者。</li>
+<li><strong>重新翻译整页</strong>（菜单“⋯”）用原文的全新翻译替换该页面。对于来自旧版本、尚未记录翻译时状态的文档，该按钮名为 <strong>重新翻译</strong>，执行的操作相同。</li>
+<li><strong>从原文重新复制页面</strong> 将页面重置为原文，不进行翻译。</li>
+</ul>
+<p>上述每个步骤都可以用 <code>Ctrl+Z</code> 撤销。</p>
+<h3 id="languages-compare"><a name="languages-compare"></a>并排显示语言</h3>
+<p>语言栏中的 <strong>并排</strong> 在旁边以第二种语言显示同一页面；箭头用于选择语言。选择 <strong>对开页</strong> 时，第二种语言的跨页逐行位于下方。单击第二种语言即可切换到该语言。</p>
+<h3 id="_10"><a name="_10"></a>哪些内容按语言分别适用</h3>
+<ul>
+<li><strong>页面：</strong> 新建、删除、移动和再制的页面适用于所有语言。所有语言中的页面大小相同。</li>
+<li><strong>链接的文本框</strong> 在每种语言中各自沿相同的链流动；溢出只在受影响的语言中显示。</li>
+<li><strong>断字</strong> 遵循页面的语言（德语、英语、法语、意大利语、西班牙语、葡萄牙语）。</li>
+<li><strong>拼写检查</strong> 随显示的语言切换（已包含德语、英语、法语、意大利语、西班牙语和葡萄牙语的词典）。</li>
+<li><strong>主页面：</strong> 由所有语言共享。</li>
+<li><strong>共享为 PDF</strong> 对于多语言文档会询问：<strong>所有语言（每种一个 PDF）</strong> 会写入例如 <code>brochure-de-CH.pdf</code> 和 <code>brochure-en-US.pdf</code>。打印和导出使用当前显示的语言。</li>
+<li><strong>移除语言</strong>（菜单“⋯”）删除一种语言及其所有页面；原始语言始终保留。</li>
+</ul>
+<h2 id="layers"><a name="layers"></a>图层</h2>
+<p>每个页面都在图层中包含对象。在新文档中，每个页面都有图层“图层 1”，主页面有图层“主图层 1”。来自其他程序的文件（例如 CDR 文件）会带有自己的图层。</p>
+<p>您可以在<a href="#docker-objects">对象管理器</a>中管理图层：</p>
+<ul>
+<li><strong>当前图层</strong>：单击图层名称可使其成为当前图层（粗体）。新对象会放入此图层。</li>
+<li><strong>新建图层</strong> 在当前图层上方创建一个图层；<strong>新建主图层（所有页面）</strong> 创建一个主页面图层，其内容会出现在每个页面上。</li>
+<li><strong>重命名</strong>：双击名称。这同样适用于对象。</li>
+<li>右侧的三个图标可在 <strong>可见/隐藏</strong>、<strong>打印/不打印</strong> 和 <strong>锁定/可编辑</strong> 之间切换图层。隐藏或锁定图层上的对象无法选择；不打印的图层在打印和导出时会被省略。</li>
+<li><strong>图层上移</strong> / <strong>图层下移</strong> 更改图层的顺序。</li>
+<li><strong>将所选对象移到当前图层</strong> 将所选对象放入当前图层（或单击的图层）。</li>
+<li><strong>删除图层</strong> 删除图层及其内容。页面的最后一个图层会保留。</li>
+</ul>
+<p>对象管理器的上下文菜单（右键单击）中也提供相同的命令。</p>
+<p>在图层内，可以使用 <strong>对象 &gt; 顺序</strong> 排列对象：</p>
+<table>
+<thead>
+<tr>
+<th>命令</th>
+<th>快捷键</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>到页面前面</strong></td>
+<td><code>Ctrl+Home</code></td>
+</tr>
+<tr>
+<td><strong>到页面背面</strong></td>
+<td><code>Ctrl+End</code></td>
+</tr>
+<tr>
+<td><strong>到图层前面</strong></td>
+<td><code>Shift+Page Up</code></td>
+</tr>
+<tr>
+<td><strong>到图层后面</strong></td>
+<td><code>Shift+Page Down</code></td>
+</tr>
+<tr>
+<td><strong>向前一层</strong></td>
+<td><code>Ctrl+Page Up</code></td>
+</tr>
+<tr>
+<td><strong>向后一层</strong></td>
+<td><code>Ctrl+Page Down</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="docker-objects"><a name="docker-objects"></a>对象管理器</h2>
+<p><strong>对象管理器</strong>（<strong>窗口 &gt; 泊坞窗 &gt; 对象管理器</strong>）以树形结构显示文档的结构：顶部是 <strong>主页面</strong>，然后是各页面、每个页面中的图层以及图层中的对象。最前面的对象始终位于顶部。</p>
+<ul>
+<li>当前页面以粗体显示并展开。</li>
+<li>组合可以展开（“3 个对象的组合”）。</li>
+<li>具有自定义名称的对象以该名称显示。您可以在<a href="05-fuellung-kontur.html#docker-properties">对象属性</a>泊坞窗中指定名称。</li>
+<li>隐藏的图层显示为灰色，当前图层显示为粗体。</li>
+<li>树上方的工具栏包含<a href="#layers">图层</a>命令。</li>
+</ul>
+<p>单击条目可选择对象；使用 <code>Ctrl</code>+单击或 <code>Shift</code>+单击可选择多个对象。如果对象位于其他页面上，TANGENTA 会切换到该页面。反之，对象管理器始终会突出显示您在绘图区中选择的内容 – 这对于查找隐藏的对象很有用。</p>
+<p><img alt="带主页面、两个页面和一个展开的组合的对象管理器" src="../img/en/docker-objects.png" width="274" /></p>
+<h2 id="page-numbers"><a name="page-numbers"></a>页码</h2>
+<p><strong>布局 &gt; 插入页码</strong> 添加自动编号的页码：</p>
+<ul>
+<li><strong>所有页面</strong> 将页码放在主图层“页码”的底部中央。每个页面显示自己的页码。</li>
+<li><strong>当前图层</strong> 只将页码放在当前页面上。</li>
+<li><strong>页码作为文本字段</strong> 和 <strong>总页数作为文本字段</strong> 在您编辑文本时在光标处插入一个字段，例如“第 # 页，共 # 页”。</li>
+</ul>
+<p>编辑时，字段显示为“#”；否则显示页码。字段可以像其他文本一样设置格式，并且在打印、导出和多页视图中都是正确的。</p>
+<h2 id="text-variables"><a name="text-variables"></a>文本变量</h2>
+<p><strong>文本 &gt; 插入</strong>（或在输入时 <strong>右键单击 &gt; 插入</strong>）插入一个变量，TANGENTA 会按页面填入其值：输入时插入在光标处，
+否则插入在所选文本的末尾；如果未选择任何内容，页码、“第 x 页，共 y 页”、日期、文件名和页眉标题会在页面底部中央创建新文本。
+<strong>所有页面上的页码</strong> 和 <strong>目录 …</strong> 也在这里：</p>
+<table>
+<thead>
+<tr>
+<th>变量</th>
+<th>值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>“第 x 页，共 y 页”</strong></td>
+<td>插入带有两个页码字段的“第 # 页，共 # 页”</td>
+</tr>
+<tr>
+<td><strong>页眉标题（某样式的段落）</strong></td>
+<td>页面上第一个或最后一个具有所选段落样式的段落的文本，例如章节标题。如果页面上没有，则使用之前的最后一个。</td>
+</tr>
+<tr>
+<td><strong>日期（今天）</strong></td>
+<td>显示、打印和导出时的当天日期</td>
+</tr>
+<tr>
+<td><strong>文件名</strong></td>
+<td>不带扩展名的文件名</td>
+</tr>
+<tr>
+<td><strong>脚注 …</strong></td>
+<td>一个脚注：文本中的上标数字（在整个文档中连续编号），以及在段落文本框底部的一条短线和字号较小的脚注文本；上方的文本会相应上移。要更改脚注，请删除后重新插入。</td>
+</tr>
+<tr>
+<td><strong>交叉引用 …</strong></td>
+<td>对具有段落样式的段落（例如标题）的引用：“见第 12 页”、仅页码、目标的文本或“‹文本›，第 12 页”。即使目标移动或重命名，页码和文本也会保持最新；如果目标丢失，会显示“??”。</td>
+</tr>
+</tbody>
+</table>
+<p>编辑时，变量显示为标签，例如“‹页眉标题：标题 1›”，否则显示其值。页眉标题通常放在主页面上（页眉）：
+这样每个页面都会显示它所在的章节，并且在您更改标题时会立即跟随更新。与模板中的日期字段（[DD]、[MMM] …）不同（这些字段在打开模板时只填写一次），
+文本变量始终保持实时更新。翻译页面时它们会被保留。</p>
+<h2 id="toc"><a name="toc"></a>目录</h2>
+<p><strong>布局 &gt; 目录 …</strong> 根据具有特定段落样式（窗口 &gt; 泊坞窗 &gt; 样式）的所有段落创建目录，
+例如“标题 1”和“标题 2”：</p>
+<ol>
+<li>在对话框中勾选段落样式，并为每种样式选择一个 <strong>级别</strong>（级别 2 及更深的级别会缩进，级别 1
+   为粗体）。名称中包含“Heading”、“Chapter”或“Title”的样式会被推荐。</li>
+<li><strong>标题：</strong> 目录的标题（留空 = 无标题）。</li>
+<li><strong>前导符：</strong> 条目和页码之间的点、线、短划线或无；<strong>页码右对齐</strong> 将页码
+   放在右边缘。</li>
+</ol>
+<p>目录作为段落文本创建在当前页面上，可以像任何文本一样移动、调整大小、链接和设置格式。<strong>页码会自动保持最新</strong>，
+即使添加了页面也是如此。如果更改了标题的文本，<strong>布局 &gt; 更新所有目录</strong> 会获取新条目。选中目录时，<strong>布局 &gt; 目录 …</strong>
+会打开其设置以便更改。</p>
+<h2 id="guides"><a name="guides"></a>辅助线</h2>
+<p>辅助线是用于对齐对象的线条。它们既不会被打印，也不会被导出。</p>
+<h3 id="_11"><a name="_11"></a>创建和更改辅助线</h3>
+<ol>
+<li>显示标尺（<strong>视图 &gt; 标尺</strong>）。</li>
+<li>从顶部标尺拖出水平辅助线，或从左侧标尺拖出垂直辅助线到页面上。</li>
+</ol>
+<ul>
+<li><strong>移动</strong>：单击辅助线并拖动。</li>
+<li><strong>删除</strong>：将其拖回标尺中，或选择它并按 <code>Del</code>。</li>
+<li><strong>旋转</strong>：单击辅助线两次。两端会出现旋转手柄；您可以自由移动旋转中心 ⊙，甚至可以移到线外。</li>
+</ul>
+<p>选中辅助线时，属性栏显示：</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>锚点 x</strong> / <strong>锚点 y</strong></td>
+<td>辅助线的位置</td>
+</tr>
+<tr>
+<td><strong>辅助线角度（逆时针）</strong></td>
+<td>倾斜的辅助线</td>
+</tr>
+<tr>
+<td><strong>设为水平</strong> / <strong>设为垂直</strong></td>
+<td>将角度设为 0° 或 90°</td>
+</tr>
+<tr>
+<td><strong>所有页面上的辅助线</strong> / <strong>仅在此页面上的辅助线</strong></td>
+<td>辅助线适用于所有页面（默认）还是仅适用于当前页面</td>
+</tr>
+</tbody>
+</table>
+<h3 id="_12"><a name="_12"></a>显示和贴齐</h3>
+<ul>
+<li><strong>视图 &gt; 辅助线</strong> 显示和隐藏辅助线。</li>
+<li><strong>视图 &gt; 贴齐 &gt; 辅助线</strong> 使对象在移动时贴齐辅助线。</li>
+<li><strong>视图 &gt; 贴齐 &gt; 动态辅助线</strong>（<code>Alt+Shift+D</code>）在绘制和移动时显示根据其他对象的点得出的临时辅助线。</li>
+<li><strong>视图 &gt; 贴齐 &gt; 对齐辅助线</strong>（<code>Alt+Shift+A</code>）在两个对象的边缘或中心对齐时立即显示线条。</li>
+</ul>
+<h3 id="_13"><a name="_13"></a>精确输入辅助线</h3>
+<p>在 <strong>工具 &gt; 选项… &gt; 文档 &gt; 辅助线</strong> 下，您可以用数值创建辅助线：</p>
+<ul>
+<li><strong>水平</strong> 和 <strong>垂直</strong>：输入位置并单击 <strong>添加</strong>；<strong>移动</strong> 或 <strong>删除</strong> 所选条目，或 <strong>全部删除</strong>。<strong>仅在此页面</strong> 将新辅助线限制在当前页面上。</li>
+<li><strong>辅助线</strong>：带有一个点和 <strong>角度：</strong> 的倾斜辅助线。</li>
+<li><strong>预设</strong>：现成的组合，例如 <strong>一厘米边距</strong>、<strong>出血区域</strong>、<strong>页边框</strong>、<strong>可打印区域</strong>、<strong>三栏简报</strong> 或 <strong>基本网格</strong>。在 <strong>用户定义的预设</strong> 下，您可以自行设置 <strong>边距：</strong>、<strong>列：</strong>、<strong>栏间距：</strong> 和网格。<strong>应用预设</strong> 创建辅助线。</li>
+</ul>
+<p>在顶层的 <strong>辅助线</strong> 页面上，您可以设置 <strong>显示辅助线</strong>、<strong>贴齐辅助线</strong> 和颜色。</p>
+<p><a href="https://www.youtube.com/watch?v=mnA88k2pVYM">视频：用水滴形状设计书籍封面 – 智能填充和辅助线</a></p>
+<h2 id="_14"><a name="_14"></a>网格</h2>
+<p>文档网格是覆盖在页面上的规则网格。</p>
+<ul>
+<li><strong>视图 &gt; 网格</strong> 显示和隐藏网格。</li>
+<li><strong>视图 &gt; 贴齐 &gt; 网格</strong>（<code>Ctrl+Y</code>）使对象贴齐网格。</li>
+</ul>
+<p><strong>工具 &gt; 选项… &gt; 文档 &gt; 网格</strong> 下的设置：</p>
+<table>
+<thead>
+<tr>
+<th>设置</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>指定：</strong></td>
+<td><strong>每毫米网格线数</strong> 或 <strong>间距（毫米）</strong></td>
+</tr>
+<tr>
+<td><strong>水平：</strong> / <strong>垂直：</strong></td>
+<td>两个方向上的密度或间距</td>
+</tr>
+<tr>
+<td><strong>贴齐网格</strong>、<strong>显示网格</strong></td>
+<td>与 <strong>视图</strong> 菜单中的相同</td>
+</tr>
+<tr>
+<td><strong>显示为线</strong> / <strong>显示为点</strong></td>
+<td>网格的显示方式</td>
+</tr>
+</tbody>
+</table>
+<p>在同一页面上，您还可以设置段落文本的<a href="06-text.html#baseline-grid">基线网格</a>和 <strong>像素网格</strong>。像素网格只在放大到 800% 或更高时才会显示；<strong>贴齐像素</strong> 使对象贴齐整像素。</p>
+<h2 id="_15"><a name="_15"></a>标尺</h2>
+<p><strong>视图 &gt; 标尺</strong> 显示和隐藏顶部和左侧的标尺。它们以文档的单位显示尺寸和鼠标位置。</p>
+<ul>
+<li><strong>移动原点</strong>：从两条标尺之间的角落拖到绘图区。原点随即设在该处。</li>
+<li><strong>标尺选项</strong>：双击两条标尺之间的角落。</li>
+<li><strong>更改单位</strong>：未选择任何内容时，在属性栏的 <strong>单位：</strong> 下选择单位。您也可以在数值字段中输入其他单位，例如 <code>10 pt</code> 或 <code>3 cm</code>；TANGENTA 会进行换算。</li>
+</ul>
+<p>在 <strong>工具 &gt; 选项… &gt; 文档 &gt; 标尺</strong> 下：</p>
+<table>
+<thead>
+<tr>
+<th>设置</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>微调距离：</strong></td>
+<td>每按一次方向键的移动距离</td>
+</tr>
+<tr>
+<td><strong>精密微调（Shift）：×</strong> / <strong>细微调（Ctrl）：÷</strong></td>
+<td>方向键与 <code>Shift</code> 或 <code>Ctrl</code> 组合使用时的系数</td>
+</tr>
+<tr>
+<td><strong>单位</strong> – <strong>水平：</strong> / <strong>垂直：</strong></td>
+<td>标尺的度量单位</td>
+</tr>
+<tr>
+<td><strong>原点</strong> – <strong>水平：</strong> / <strong>垂直：</strong></td>
+<td>原点的位置</td>
+</tr>
+<tr>
+<td><strong>每单位刻度分割数：</strong></td>
+<td>标尺上的刻度线</td>
+</tr>
+<tr>
+<td><strong>显示标尺</strong></td>
+<td>与 <strong>视图 &gt; 标尺</strong> 相同</td>
+</tr>
+<tr>
+<td><strong>绘图比例</strong> – <strong>页面上 1 mm 相当于 (mm)：</strong></td>
+<td>用于比例图：设为 100 时，标尺和状态栏按 1:100 显示实际尺寸</td>
+</tr>
+</tbody>
+</table>
+<p>编辑段落文本时，您可以在顶部标尺中设置制表位；参见<a href="06-text.html">文本</a>。</p>
+</body></html>

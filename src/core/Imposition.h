@@ -12,6 +12,7 @@ namespace vek::impose {
 // Ausschiessen für die Druckvorstufe: Seiten so auf Druckbogen verteilen, dass nach dem Drucken
 // (ein- oder beidseitig), Falzen und Beschneiden das fertige Produkt entsteht.
 enum class Layout {
+    PrintReady, // Für den Druck vorbereiten: je Seite ein PDF-Blatt = Endformat + Anschnitt rundum (Online-Druckerei)
     Single,     // je Bogenseite eine Seite (mit Anschnitt und Schnittmarken auf grösserem Papier)
     NUp,        // Mehrfachnutzen: Seiten der Reihe nach, Spalten x Zeilen je Bogen
     StepRepeat, // Nutzen wiederholen: jede Seite füllt einen Bogen (Visitenkarten, Etiketten)
@@ -40,6 +41,7 @@ struct Settings {
     double creep = 0.0;         // Bundzuwachs: innerster Bogen so viel mm zum Bund verschoben
     double scale = 1.0;         // Massstab der Seiten auf dem Bogen (1 = Originalgrösse, 0.05 bis 4)
     bool fit = false;           // Seiten so weit verkleinern (nie vergrössern), dass sie mit Rand und Anschnitt aufs Papier passen
+    bool mirrorBleed = false;   // fehlenden Anschnitt ergänzen: den Seitenrand in den Anschnitt spiegeln
 };
 
 struct Placement {
@@ -72,6 +74,8 @@ struct Result {
     QString warning;            // passt nur randlos
     double scale = 1.0;         // Massstab der Seiten auf dem Bogen
     double fitScale = 0.0;      // grösster Massstab (ganze Prozent), bei dem die Seiten mit Rand passen; 0 = nie
+    bool mirrorBleed = false;   // aus den Einstellungen: Anschnitt durch Spiegeln des Seitenrands ergänzen
+    bool printReady = false;    // je Blatt eine Seite (Endformat + Anschnitt): Endformat/Anschnitt als TrimBox/BleedBox ins PDF
     bool ok() const { return error.isEmpty() && !sheets.isEmpty(); }
 };
 

@@ -6,4 +6,10 @@
     <icon name="tangenta"/>
     <glob pattern="*.vek"/>
   </mime-type>
+  <mime-type type="application/x-tangenta-template">
+    <comment>TANGENTA template</comment>
+    <comment xml:lang="de">TANGENTA-Vorlage</comment>
+    <icon name="tangenta"/>
+    <glob pattern="*.vte"/>
+  </mime-type>
 </mime-info>

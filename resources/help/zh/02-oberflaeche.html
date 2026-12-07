@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>用户界面</title><style>
+body { font-size: 10pt; color: #1d1d1d; }
+h1 { font-size: 18pt; color: #1f2d3a; margin-top: 4px; margin-bottom: 10px; }
+h2 { font-size: 13pt; color: #1f2d3a; margin-top: 18px; margin-bottom: 6px; }
+h3 { font-size: 11pt; color: #1f2d3a; margin-top: 12px; margin-bottom: 4px; }
+p, li { line-height: 135%; }
+code { font-family: Consolas, 'DejaVu Sans Mono', monospace; background-color: #f2f3f5; }
+pre { font-family: Consolas, 'DejaVu Sans Mono', monospace; background-color: #f2f3f5; padding: 6px; }
+table { border-collapse: collapse; margin-top: 4px; margin-bottom: 8px; }
+th { background-color: #e4ecf6; text-align: left; padding: 3px 8px; }
+td { padding: 3px 8px; }
+blockquote { background-color: #fff6e5; margin: 6px 0px; padding: 4px 10px; }
+a { color: #1f5fae; }
+</style></head>
+<body>
+<h1 id="_1"><a name="_1"></a>用户界面</h1>
+<p>本章介绍主窗口中各部分的位置：菜单、各种栏、工具箱、调色板、泊坞窗、状态栏和标尺。此外还介绍缩放和视图模式、多个文档窗口以及通过剪贴板交换内容。</p>
+<h2 id="_2"><a name="_2"></a>主窗口概览</h2>
+<p><img alt="带有标注区域的主窗口（菜单栏、标准工具栏、属性栏、工具箱、带标尺的绘图区、页面标签、泊坞窗、调色板、状态栏）" src="../img/en/main-window.png" width="760" /></p>
+<table>
+<thead>
+<tr>
+<th>区域</th>
+<th>位置</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>菜单栏</td>
+<td>顶部</td>
+<td>所有命令，按主题分类</td>
+</tr>
+<tr>
+<td>标准工具栏</td>
+<td>菜单栏下方</td>
+<td>新建、打开、保存、剪贴板、撤销、缩放级别、贴齐</td>
+</tr>
+<tr>
+<td>属性栏</td>
+<td>其下方</td>
+<td>所选对象或工具的字段</td>
+</tr>
+<tr>
+<td>工具箱</td>
+<td>左侧</td>
+<td>绘图和编辑工具</td>
+</tr>
+<tr>
+<td>绘图区</td>
+<td>中间</td>
+<td>带标尺的页面，底部是页面标签</td>
+</tr>
+<tr>
+<td>泊坞窗</td>
+<td>右侧</td>
+<td>对象管理器、对象属性以及其他以标签形式显示的窗口</td>
+</tr>
+<tr>
+<td>调色板</td>
+<td>最右侧</td>
+<td>单击即可设置填充色和轮廓色</td>
+</tr>
+<tr>
+<td>状态栏</td>
+<td>底部</td>
+<td>鼠标位置、有关所选对象、填充和轮廓的信息</td>
+</tr>
+</tbody>
+</table>
+<p>要选择显示哪些栏，请使用 <strong>工具 &gt; 选项 &gt; 工作区 &gt; 自定义 &gt; 命令栏</strong>：菜单栏、状态栏、标准、属性栏、工具箱和标尺。</p>
+<p><a href="https://www.youtube.com/watch?v=Gho-_xoUqXM">视频：TANGENTA 新手基础——一门课程掌握所有重要工具</a></p>
+<h2 id="_3"><a name="_3"></a>菜单栏</h2>
+<table>
+<thead>
+<tr>
+<th>菜单</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>文件</td>
+<td>新建、打开、关闭、保存、导入、图片搜索、导出、共享为 PDF、打印、打印预览、拼版、退出</td>
+</tr>
+<tr>
+<td>编辑</td>
+<td>撤销、重复、剪贴板、符号、插入二维码、再制、克隆、步长和重复、全选、查找和替换、对象属性</td>
+</tr>
+<tr>
+<td>视图</td>
+<td>视图模式、多页视图、全屏预览、缩放、标尺、辅助线、网格、贴齐、界面大小、语言</td>
+</tr>
+<tr>
+<td>布局</td>
+<td>插入、再制、重命名、删除、移动和浏览页面，切换方向</td>
+</tr>
+<tr>
+<td>对象</td>
+<td>变换、对齐与分布、顺序、组合、转换为曲线、合并、造形、锁定、镜像、填充、轮廓</td>
+</tr>
+<tr>
+<td>效果</td>
+<td>模糊、透明度、调整、校正、调和、轮廓图、封套、立体化、透镜、透视、SuperClip 等</td>
+</tr>
+<tr>
+<td>位图</td>
+<td>图片搜索、用 AI 优化图像、抠图助手（也可使用 AI）、描摹、位图效果</td>
+</tr>
+<tr>
+<td>文本</td>
+<td>使文本适合路径、项目符号、首字下沉、段落文本框、拼写检查</td>
+</tr>
+<tr>
+<td>表格</td>
+<td>插入、选择、删除和分布表格，合并单元格</td>
+</tr>
+<tr>
+<td>工具</td>
+<td>选项、AI 助手、脚本</td>
+</tr>
+<tr>
+<td>窗口</td>
+<td>排列和切换文档窗口、泊坞窗</td>
+</tr>
+<tr>
+<td>帮助</td>
+<td>帮助内容、TANGENTA 网站、检查新版本、关于 TANGENTA</td>
+</tr>
+</tbody>
+</table>
+<p>大多数菜单命令旁边都显示图标，如有快捷键也会一并显示。右键单击对象时，TANGENTA 会显示上下文菜单：组合、转换为曲线、拆分、撤销、剪切、复制、删除、锁定对象和顺序。</p>
+<h2 id="_4"><a name="_4"></a>标准工具栏</h2>
+<p>标准工具栏从左到右包含：</p>
+<ul>
+<li><strong>新建</strong>、<strong>打开</strong>、<strong>保存</strong></li>
+<li><strong>剪切</strong>、<strong>复制</strong>、<strong>粘贴</strong></li>
+<li><strong>撤销</strong> 和 <strong>重做</strong></li>
+<li><strong>缩放级别</strong> 字段：“缩放到页面”或 10 % 到 1600 % 之间的固定级别；您也可以输入数字并按 <code>Enter</code> 确认</li>
+<li><strong>贴齐</strong> 按钮，其开关与 <strong>视图 &gt; 贴齐</strong> 相同（辅助线、对象、页面、网格、动态辅助线、对齐辅助线、基线网格）</li>
+</ul>
+<h2 id="_5"><a name="_5"></a>属性栏</h2>
+<p>属性栏会自动调整：它始终显示与当前工具和所选对象相关的字段。</p>
+<ul>
+<li><strong>未选择任何对象</strong>：纸张类型、页面宽度和高度、纵向或横向、“所有页面”或“当前页面”、单位、方向键的微调距离以及再制距离。</li>
+<li><strong>已选择对象</strong>：位置、大小、缩放比例、旋转角度、镜像、轮廓宽度、线条样式和箭头，以及取决于对象类型的字段（例如矩形的圆角半径或文本的字体）。</li>
+<li><strong>工具处于活动状态</strong>：该工具的设置，例如多边形的点数。</li>
+</ul>
+<p>数字字段可以计算：输入 <code>297/2</code> 或 <code>(210-20)*0.5</code>。也可以使用小数逗号。按 <code>Enter</code> 或离开字段即应用数值。如果在数字后面加上单位（<code>10 pt</code>、<code>2 in</code>、<code>3 cm</code>），TANGENTA 会自动换算数值。</p>
+<h2 id="_6"><a name="_6"></a>工具箱</h2>
+<p>左侧边缘的工具箱包含各种工具。单击即可选择工具；许多工具还有快捷键，会在工具提示中显示。</p>
+<ul>
+<li><strong>弹出式菜单</strong>：带有小三角形的按钮将相关工具归为一组。单击三角形或按住鼠标按钮即可打开弹出式菜单。之后按钮会显示最近选择的工具。</li>
+<li><strong>轮廓</strong> 和 <strong>填充</strong>：这两个按钮会打开命令列表，例如轮廓笔、轮廓色、细线或均匀填充、渐变填充、图样填充。</li>
+<li><strong>图片搜索</strong>：位于最底部；打开免费照片和图标的搜索。</li>
+<li>在绘图区按 <code>Space</code> 可在选择工具和最近使用的工具之间切换。</li>
+</ul>
+<p>各组从上到下依次为：</p>
+<table>
+<thead>
+<tr>
+<th>组</th>
+<th>工具</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>选择</td>
+<td>选择</td>
+</tr>
+<tr>
+<td>形状</td>
+<td>形状、沾染、转动、吸引、排斥、涂抹、粗糙、自由变换</td>
+</tr>
+<tr>
+<td>裁剪</td>
+<td>裁剪、刻刀、橡皮擦、删除虚拟线段</td>
+</tr>
+<tr>
+<td>缩放</td>
+<td>缩放、平移</td>
+</tr>
+<tr>
+<td>曲线</td>
+<td>手绘、2 点线、贝塞尔、艺术笔、智能绘图、钢笔、B 样条、折线、3 点曲线</td>
+</tr>
+<tr>
+<td>矩形</td>
+<td>矩形、3 点矩形</td>
+</tr>
+<tr>
+<td>椭圆形</td>
+<td>椭圆形、3 点椭圆形</td>
+</tr>
+<tr>
+<td>多边形</td>
+<td>多边形、星形、复杂星形、图纸、螺纹</td>
+</tr>
+<tr>
+<td>完美形状</td>
+<td>基本形状、箭头形状、流程图形状、标题与星形形状、标注形状</td>
+</tr>
+<tr>
+<td>文本、表格</td>
+<td>文本、表格</td>
+</tr>
+<tr>
+<td>尺度</td>
+<td>平行尺度、水平或垂直尺度、角度尺度</td>
+</tr>
+<tr>
+<td>连接器</td>
+<td>直线连接器、直角连接器、圆直角连接器</td>
+</tr>
+<tr>
+<td>滴管</td>
+<td>颜色滴管、属性滴管</td>
+</tr>
+<tr>
+<td>交互式工具</td>
+<td>交互式填充、网状填充、智能填充、调和、轮廓图、变形、阴影、块阴影、封套、立体化、透明度、模糊</td>
+</tr>
+</tbody>
+</table>
+<p><a href="03-werkzeuge.html">工具</a>一章介绍了每种工具。</p>
+<h2 id="_7"><a name="_7"></a>调色板</h2>
+<p>调色板是位于窗口右侧边缘、泊坞窗右边的一条窄栏。</p>
+<ul>
+<li><strong>左键单击</strong> 色样：设置所选对象的填充色。</li>
+<li><strong>右键单击</strong> 色样：设置所选对象的轮廓色。</li>
+<li>将色样 <strong>拖动</strong> 到对象上：填充该对象，即使该对象未被选中。</li>
+<li>调色板顶部的按钮可将其展开，以便一次查看更多颜色。</li>
+<li>使用交互式填充时，单击调色板可为所选的渐变节点着色。</li>
+</ul>
+<p>有关颜色的更多信息，请参见<a href="05-fuellung-kontur.html">填充和轮廓</a>一章。</p>
+<h2 id="_8"><a name="_8"></a>泊坞窗</h2>
+<p>泊坞窗是停靠在绘图区右侧的工作窗口。多个泊坞窗以标签形式叠放；标签沿停靠区域的右侧边缘竖向排列。单击标签即可将该窗口置于最前。</p>
+<p>显示或隐藏泊坞窗：<strong>窗口 &gt; 泊坞窗</strong> 及所需的项目。勾选标记表示哪些窗口已打开。</p>
+<table>
+<thead>
+<tr>
+<th>泊坞窗</th>
+<th>用途</th>
+<th>章节</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>对象管理器</td>
+<td>以树状结构显示页面、图层和对象</td>
+<td><a href="11-seiten-ebenen.html">页面和图层</a></td>
+</tr>
+<tr>
+<td>造形</td>
+<td>带预览的焊接、修剪、相交</td>
+<td><a href="04-objekte.html">编辑对象</a></td>
+</tr>
+<tr>
+<td>对象属性</td>
+<td>所选对象的所有属性（<code>Alt+Enter</code>）</td>
+<td><a href="04-objekte.html">编辑对象</a></td>
+</tr>
+<tr>
+<td>符号管理器</td>
+<td>文档中的符号（<code>Ctrl+F3</code>）</td>
+<td><a href="04-objekte.html">编辑对象</a></td>
+</tr>
+<tr>
+<td>变换</td>
+<td>位置、旋转、缩放和镜像、大小、倾斜</td>
+<td><a href="04-objekte.html">编辑对象</a></td>
+</tr>
+<tr>
+<td>脚本</td>
+<td>JavaScript 脚本编辑器</td>
+<td><a href="14-skripte.html">脚本</a></td>
+</tr>
+<tr>
+<td>透镜</td>
+<td>透镜效果（<code>Alt+F3</code>）</td>
+<td><a href="07-effekte.html">效果</a></td>
+</tr>
+<tr>
+<td>封套</td>
+<td>带预设的封套（<code>Ctrl+F7</code>）</td>
+<td><a href="07-effekte.html">效果</a></td>
+</tr>
+<tr>
+<td>角</td>
+<td>圆角、扇形角或倒角</td>
+<td><a href="04-objekte.html">编辑对象</a></td>
+</tr>
+<tr>
+<td>效果</td>
+<td>以堆栈形式显示对象的位图效果</td>
+<td><a href="08-bitmaps.html">位图</a></td>
+</tr>
+<tr>
+<td>艺术笔</td>
+<td>用于笔刷和喷涂的笔触库</td>
+<td><a href="03-werkzeuge.html">工具</a></td>
+</tr>
+<tr>
+<td>页面</td>
+<td>所有页面的缩略图</td>
+<td><a href="11-seiten-ebenen.html">页面和图层</a></td>
+</tr>
+<tr>
+<td>AI</td>
+<td>AI 助手（<code>Ctrl+Alt+K</code>）</td>
+<td><a href="09-ki.html">AI 助手</a></td>
+</tr>
+</tbody>
+</table>
+<p>移动泊坞窗：</p>
+<ul>
+<li>如果您按住泊坞窗的标题栏将其拖出停靠区域，它会自由浮动在主窗口上方。</li>
+<li>如果将其拖回窗口的右侧或左侧边缘，它会重新停靠。如果在另一个泊坞窗上方松开，它会成为那里的另一个标签。</li>
+</ul>
+<p>退出时，TANGENTA 会记住泊坞窗的位置和大小。</p>
+<p><img alt="带竖向标签的停靠区域，对象管理器在最前" src="../img/en/docker-objects.png" width="274" /></p>
+<h2 id="_9"><a name="_9"></a>绘图区、标尺和页面标签</h2>
+<p>绘图区显示当前页面。标尺位于左侧和顶部，使用您设置的度量单位。</p>
+<ul>
+<li><strong>拖出辅助线</strong>：从标尺拖到绘图区。将其拖回标尺或按 <code>Del</code> 可删除辅助线（参见<a href="11-seiten-ebenen.html#guides">页面和图层</a>）。</li>
+<li><strong>移动原点</strong>：从两条标尺之间的角落拖到绘图区。新原点即位于该点。</li>
+<li><strong>标尺设置</strong>：双击标尺之间的角落。这会打开 <strong>工具 &gt; 选项 &gt; 文档 &gt; 标尺</strong>。</li>
+<li><strong>显示或隐藏标尺</strong>：<strong>视图 &gt; 标尺</strong>。</li>
+</ul>
+<p>绘图区下方是页面栏：</p>
+<ul>
+<li>“第一页”、“上一页”、“下一页”、“最后一页”按钮，以及“在前面插入页面”和“在后面插入页面”</li>
+<li>页码显示，例如“1 / 3”</li>
+<li>每页一个标签：单击可切换页面，拖动可重新排列页面，右键单击可打开页面命令</li>
+</ul>
+<p><code>Page Up</code> 和 <code>Page Down</code> 转到上一页和下一页。</p>
+<h2 id="_10"><a name="_10"></a>状态栏</h2>
+<p>底部的状态栏显示：</p>
+<ul>
+<li>左侧：鼠标指针在页面上的位置</li>
+<li>中间：有关所选对象的信息和简短消息，例如“已保存：…”或当前工具的提示</li>
+<li>右侧：所选对象的填充和轮廓</li>
+<li>在较长的操作期间（打开、保存、导入、导出、PDF、打印、合并打印、描摹、效果），右侧会显示一个旋转的圆圈、带百分比的文字和蓝色进度条；鼠标指针变为沙漏（如果 TANGENTA 在后台继续计算，则变为带沙漏的箭头——此时您可以继续工作）</li>
+</ul>
+<h2 id="_11"><a name="_11"></a>缩放和视图</h2>
+<h3 id="_12"><a name="_12"></a>缩放和平移</h3>
+<table>
+<thead>
+<tr>
+<th>操作</th>
+<th>效果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>鼠标滚轮</td>
+<td>缩放</td>
+</tr>
+<tr>
+<td><code>Ctrl</code> + 鼠标滚轮、<code>Shift</code> + 鼠标滚轮</td>
+<td>平移视图</td>
+</tr>
+<tr>
+<td>按住鼠标中键拖动</td>
+<td>平移视图</td>
+</tr>
+<tr>
+<td><strong>视图 &gt; 放大</strong>（<code>Ctrl++</code>）</td>
+<td>放大</td>
+</tr>
+<tr>
+<td><strong>视图 &gt; 缩小</strong>（<code>F3</code>）</td>
+<td>缩小</td>
+</tr>
+<tr>
+<td><strong>视图 &gt; 缩放到页面</strong>（<code>Shift+F4</code>）</td>
+<td>显示整个页面</td>
+</tr>
+<tr>
+<td><strong>视图 &gt; 缩放到所选对象</strong>（<code>Shift+F2</code>）</td>
+<td>所选对象充满窗口</td>
+</tr>
+<tr>
+<td><strong>视图 &gt; 缩放到所有对象</strong>（<code>F4</code>）</td>
+<td>显示所有对象</td>
+</tr>
+<tr>
+<td>缩放工具（<code>Z</code>）</td>
+<td>单击放大，<code>Shift</code>+单击或右键单击缩小，拖出的矩形充满窗口</td>
+</tr>
+<tr>
+<td>平移工具（<code>H</code>）</td>
+<td>用鼠标平移视图</td>
+</tr>
+</tbody>
+</table>
+<p>要选择鼠标滚轮是缩放还是滚动，请使用 <strong>工具 &gt; 选项 &gt; 工作区 &gt; 显示</strong> 中的“鼠标滚轮的默认操作：”字段。更多缩放和平移设置位于 <strong>工具 &gt; 选项 &gt; 工作区 &gt; 工具箱 &gt; 缩放/平移</strong>。</p>
+<h3 id="_13"><a name="_13"></a>视图模式</h3>
+<p>在 <strong>视图</strong> 菜单中，您可以选择 TANGENTA 绘制的精细程度：</p>
+<table>
+<thead>
+<tr>
+<th>视图</th>
+<th>显示</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>简单线框</td>
+<td>仅显示轮廓；位图显示为框</td>
+</tr>
+<tr>
+<td>线框</td>
+<td>仅显示轮廓；位图以灰度显示</td>
+</tr>
+<tr>
+<td>草稿</td>
+<td>填充和轮廓不做抗锯齿处理，不显示模糊、透明度和混合模式；隐藏位图效果</td>
+</tr>
+<tr>
+<td>正常</td>
+<td>与草稿相同，但显示位图效果</td>
+</tr>
+<tr>
+<td>增强</td>
+<td>带抗锯齿的完整显示（默认）</td>
+</tr>
+<tr>
+<td>像素</td>
+<td>显示页面作为 96 dpi 像素图像时的效果，放大时不做平滑处理</td>
+</tr>
+</tbody>
+</table>
+<p>您也可以在 <strong>工具 &gt; 选项 &gt; 文档 &gt; 常规</strong> 的“视图模式：”字段中找到相同的设置。</p>
+<p>更多视图命令：</p>
+<ul>
+<li><strong>视图 &gt; 多页视图</strong> 并排显示所有页面且可编辑；<strong>视图 &gt; 缩放到所有页面</strong> 使所有页面适合窗口。</li>
+<li><strong>视图 &gt; 全屏预览</strong>（<code>F9</code>）显示不带窗口和栏的页面。<strong>视图 &gt; 预览选定的对象</strong> 仅显示所选对象。</li>
+<li><strong>视图 &gt; 标尺</strong>、<strong>辅助线</strong>、<strong>网格</strong> 和 <strong>基线网格</strong> 打开或关闭这些辅助工具。</li>
+<li><strong>视图 &gt; 贴齐</strong> 设置在绘制和移动时对象贴齐到哪些目标（参见<a href="04-objekte.html#snapping">编辑对象</a>）。</li>
+<li><strong>视图 &gt; 显示器色深</strong> 显示您的屏幕每个颜色通道使用多少位。</li>
+</ul>
+<h2 id="windows"><a name="windows"></a>多个文档</h2>
+<p>TANGENTA 在主窗口内以单独的文档窗口打开每个文档。最初，文档窗口处于最大化状态并充满整个绘图区；新的文档窗口会沿用此状态。使用 <strong>窗口 &gt; 层叠</strong> 或 <strong>窗口 &gt; 平铺</strong> 后，您可以同时看到多个文档。</p>
+<p><strong>窗口</strong> 菜单包含：</p>
+<table>
+<thead>
+<tr>
+<th>命令</th>
+<th>效果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>层叠</td>
+<td>以错开方式排列文档窗口</td>
+</tr>
+<tr>
+<td>平铺</td>
+<td>在所有文档窗口之间分配空间</td>
+</tr>
+<tr>
+<td>下一个窗口（<code>Ctrl+F6</code>）</td>
+<td>切换到下一个文档</td>
+</tr>
+<tr>
+<td>上一个窗口（<code>Ctrl+Shift+F6</code>）</td>
+<td>切换到上一个文档</td>
+</tr>
+<tr>
+<td>关闭（<code>Ctrl+F4</code>）</td>
+<td>关闭当前文档</td>
+</tr>
+<tr>
+<td>全部关闭</td>
+<td>关闭所有文档</td>
+</tr>
+<tr>
+<td>泊坞窗</td>
+<td>显示和隐藏泊坞窗</td>
+</tr>
+<tr>
+<td>编号列表</td>
+<td>所有打开的文档；当前文档带有勾选标记，单击可将文档置于最前</td>
+</tr>
+</tbody>
+</table>
+<p>提示：</p>
+<ul>
+<li>如果当前文档为空、未命名且未更改，新打开的文档会替换它，而不是再打开一个窗口。</li>
+<li>要将对象从一个文档复制到另一个文档，请使用 <code>Ctrl+C</code> 和 <code>Ctrl+V</code>。</li>
+<li>退出时，TANGENTA 会将每个已修改的文档置于最前，并询问是否保存。</li>
+</ul>
+<h2 id="clipboard"><a name="clipboard"></a>剪贴板和其他程序</h2>
+<p>TANGENTA 通过剪贴板与其他程序双向交换内容。</p>
+<h3 id="tangenta"><a name="tangenta"></a>从 TANGENTA 复制</h3>
+<p><strong>编辑 &gt; 复制</strong>（<code>Ctrl+C</code>）和 <strong>编辑 &gt; 剪切</strong>（<code>Ctrl+X</code>）会同时以多种形式将所选对象放到剪贴板上：</p>
+<ul>
+<li>作为 TANGENTA 对象，用于带全部属性粘贴到 TANGENTA 中</li>
+<li>作为 SVG 矢量图形，例如用于 Inkscape 或支持 SVG 的办公程序</li>
+<li>作为带透明度的 PNG 和位图，用于图像编辑、文字处理和电子邮件（最高 300 dpi，长边最多 4000 像素）</li>
+<li>作为文本，如果所选对象包含文本对象</li>
+</ul>
+<p>锁定的对象可以复制，但不能剪切。</p>
+<h3 id="tangenta_1"><a name="tangenta_1"></a>粘贴到 TANGENTA</h3>
+<p><strong>编辑 &gt; 粘贴</strong>（<code>Ctrl+V</code>）按以下顺序采用最佳可用格式：</p>
+<ol>
+<li>TANGENTA 对象</li>
+<li>文件（图像、矢量图形），例如从文件管理器复制的文件</li>
+<li>SVG 矢量图形，粘贴为可编辑的对象</li>
+<li>图像（PNG，带透明度）</li>
+<li>图像（位图）</li>
+<li>文本，作为美术字粘贴到页面中央</li>
+</ol>
+<p>粘贴时，TANGENTA 会将屏幕截图等大图像缩小到页面大小。粘贴和缩放共同构成一个撤销步骤。</p>
+<p>如果您需要特定格式，请选择 <strong>编辑 &gt; 选择性粘贴</strong>，并在“格式：”字段中选择所需格式。例如，这样就可以将网页中的文本作为文本而不是图像粘贴。</p>
+<blockquote>
+<p><strong>提示：</strong> 您也可以将图像从文件管理器或浏览器直接拖到绘图区。</p>
+</blockquote>
+</body></html>

@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>填充和轮廓</title><style>
+body { font-size: 10pt; color: #1d1d1d; }
+h1 { font-size: 18pt; color: #1f2d3a; margin-top: 4px; margin-bottom: 10px; }
+h2 { font-size: 13pt; color: #1f2d3a; margin-top: 18px; margin-bottom: 6px; }
+h3 { font-size: 11pt; color: #1f2d3a; margin-top: 12px; margin-bottom: 4px; }
+p, li { line-height: 135%; }
+code { font-family: Consolas, 'DejaVu Sans Mono', monospace; background-color: #f2f3f5; }
+pre { font-family: Consolas, 'DejaVu Sans Mono', monospace; background-color: #f2f3f5; padding: 6px; }
+table { border-collapse: collapse; margin-top: 4px; margin-bottom: 8px; }
+th { background-color: #e4ecf6; text-align: left; padding: 3px 8px; }
+td { padding: 3px 8px; }
+blockquote { background-color: #fff6e5; margin: 6px 0px; padding: 4px 10px; }
+a { color: #1f5fae; }
+</style></head>
+<body>
+<h1 id="_1"><a name="_1"></a>填充和轮廓</h1>
+<p>每个对象都有填充（区域）和轮廓（边界线）。本章介绍如何选择颜色，如何创建渐变填充、图样和网状填充，以及如何设置轮廓的宽度、线条样式、角和箭头。</p>
+<h2 id="_2"><a name="_2"></a>概述</h2>
+<p>您可以通过多种方式设置填充和轮廓：</p>
+<ul>
+<li>窗口右侧边缘的 <strong>调色板</strong>：左键单击设置填充，右键单击为轮廓着色。</li>
+<li><strong>对象 &gt; 填充</strong> 和 <strong>对象 &gt; 轮廓</strong>，包含所有填充类型和轮廓命令。工具箱中的 <strong>填充</strong> 和 <strong>轮廓</strong> 弹出式菜单中也有相同的命令。</li>
+<li><strong>属性栏</strong>：所选对象的轮廓宽度、线条样式和箭头。</li>
+<li><strong>对象属性泊坞窗</strong>（<code>Alt+Enter</code>）：一目了然地显示填充、轮廓、透明度和合并模式。</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>命令</th>
+<th>快捷键</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>均匀填充</td>
+<td><code>Shift+F11</code></td>
+</tr>
+<tr>
+<td>渐变填充</td>
+<td><code>F11</code></td>
+</tr>
+<tr>
+<td>轮廓笔</td>
+<td><code>F12</code></td>
+</tr>
+<tr>
+<td>轮廓色</td>
+<td><code>Shift+F12</code></td>
+</tr>
+<tr>
+<td>交互式填充（工具）</td>
+<td><code>G</code></td>
+</tr>
+<tr>
+<td>网状填充（工具）</td>
+<td><code>M</code></td>
+</tr>
+<tr>
+<td>对象属性</td>
+<td><code>Alt+Enter</code></td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>提示：</strong> 如果选择颜色时未选中任何对象，该颜色将成为之后绘制的对象的默认颜色。</p>
+</blockquote>
+<h2 id="_3"><a name="_3"></a>调色板</h2>
+<p>调色板以色样的形式显示标准颜色。<strong>无</strong> 色样（带叉号）会移除填充或轮廓。</p>
+<ul>
+<li><strong>左键单击</strong> 色样：设置所选对象的填充。</li>
+<li><strong>右键单击</strong> 色样：设置所选对象的轮廓色。</li>
+<li><strong>拖动颜色</strong>：如果用鼠标左键将色样拖到对象上，该对象就会获得该颜色作为填充——即使该对象未被选中。使用 <strong>交互式填充</strong> 工具时，拖动的颜色会为渐变节点着色，或在渐变线上添加新节点。</li>
+<li>调色板顶部的按钮（<strong>展开调色板</strong>）以多列并排的方式显示所有颜色。</li>
+<li>如果栏中无法容纳所有颜色，请使用箭头或鼠标滚轮滚动。</li>
+<li>将鼠标移到色样上时，工具提示会显示该颜色的名称、RGB 值和十六进制值。</li>
+</ul>
+<p>您可以使用 <strong>颜色滴管</strong> 添加自己的颜色（参见下文的“使用滴管吸取颜色”）。</p>
+<h2 id="_4"><a name="_4"></a>文档调色板</h2>
+<p><strong>文档调色板</strong> 是底部状态栏上方的颜色栏（<strong>窗口 &gt; 文档调色板</strong>）。它属于文档，并随文档一起保存。</p>
+<ul>
+<li>最前面是 <strong>+</strong>（新颜色）和 <strong>无</strong> 字段，后面是您 <strong>自己的颜色</strong>。在一条细线之后，会自动显示文档中使用的所有其他颜色（填充、渐变颜色、轮廓、文本颜色）。</li>
+<li><strong>左键单击</strong> 为所选对象的填充着色，<strong>右键单击</strong> 为轮廓着色。与调色板一样，色样可以拖到绘图区上。</li>
+<li><strong>新颜色</strong>：单击 <strong>+</strong> 打开颜色对话框。</li>
+<li><strong>从调色板采用颜色</strong>：将色样从右侧的调色板（或从颜色对话框）拖到文档调色板中。</li>
+<li><strong>菜单</strong>：右键单击空白处，或在色样上按住鼠标右键。菜单提供 <strong>新颜色</strong>、<strong>添加所选对象的颜色</strong>，对于自己的颜色还提供 <strong>编辑颜色</strong> 和 <strong>从调色板中删除</strong>，对于已使用的颜色提供 <strong>在调色板中保留颜色</strong>。</li>
+</ul>
+<p>对文档调色板的更改可以撤销。</p>
+<h2 id="dlg-color"><a name="dlg-color"></a>选择颜色</h2>
+<p>凡是设置单一颜色的地方都会出现颜色对话框：使用 <strong>对象 &gt; 填充 &gt; 均匀填充</strong>（<code>Shift+F11</code>）、<strong>对象 &gt; 轮廓 &gt; 轮廓色</strong>（<code>Shift+F12</code>）时，以及其他对话框中的每个颜色字段。</p>
+<p>该对话框有两个选项卡：</p>
+<ul>
+<li><strong>模型</strong>：在 <strong>模型：</strong> 下选择 RGB 或 HSB。在大字段中设置饱和度和亮度；在旁边的竖条中设置色相。</li>
+<li><strong>调色板</strong>：以网格形式显示的 <strong>默认 RGB 调色板</strong>。使用 <strong>色调：</strong> 滑块可使所选颜色变浅（100 = 全色）。</li>
+</ul>
+<p>对话框右侧：</p>
+<ul>
+<li><strong>滴管</strong>（左上角的图标）：单击它，然后单击屏幕上的任意位置即可吸取颜色——即使在 TANGENTA 之外也可以。</li>
+<li><strong>预览</strong>：上方为原来的颜色，下方为新颜色。</li>
+<li><strong>十六进制</strong>：以十六进制数表示的颜色值，例如 <code>1F5FAE</code>。您可以直接输入。</li>
+<li>三个数字字段，显示所选模型的数值（R、G、B 或 H、S、B）。</li>
+<li><strong>名称：</strong> 从标准调色板中选择一个命名颜色。</li>
+</ul>
+<p>单击 <strong>OK</strong> 确认。</p>
+<h2 id="_5"><a name="_5"></a>均匀填充</h2>
+<p>均匀填充是单一颜色。</p>
+<ol>
+<li>选择对象。</li>
+<li>单击调色板中的颜色——或选择 <strong>对象 &gt; 填充 &gt; 均匀填充</strong>（<code>Shift+F11</code>），然后在<a href="#dlg-color">颜色对话框</a>中设置颜色。</li>
+</ol>
+<p><strong>对象 &gt; 填充 &gt; 无填充</strong> 使对象内部变为透明；只有轮廓仍然可见。</p>
+<h2 id="dlg-gradient"><a name="dlg-gradient"></a>渐变填充</h2>
+<p>渐变填充从一种颜色过渡到另一种颜色，中间可以经过任意数量的中间颜色。使用 <strong>对象 &gt; 填充 &gt; 渐变填充</strong>（<code>F11</code>）打开对话框。如果对象还没有渐变填充，对话框会以从原填充色到白色的线性填充开始。</p>
+<p><strong>渐变填充</strong> 对话框中的设置：</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>效果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>类型：</strong></td>
+<td><strong>线性</strong>（直线）、<strong>辐射</strong>（从中心呈圆形）或 <strong>圆锥</strong>（围绕中心点）</td>
+</tr>
+<tr>
+<td><strong>中心位移</strong> – <strong>水平：</strong> / <strong>垂直：</strong></td>
+<td>移动辐射和圆锥填充的中心，以对象大小的百分比表示</td>
+</tr>
+<tr>
+<td><strong>角度：</strong></td>
+<td>填充的方向，以度为单位</td>
+</tr>
+<tr>
+<td><strong>边界填塞：</strong></td>
+<td>起点和终点处不变地显示端点颜色的部分（0 到 49 %）</td>
+</tr>
+</tbody>
+</table>
+<p>在 <strong>颜色调和</strong> 下选择：</p>
+<ul>
+<li><strong>双色</strong>：<strong>从：</strong> 和 <strong>到：</strong> 设置起始颜色和结束颜色；<strong>中点：</strong> 滑块可移动两种颜色各占一半混合的位置。</li>
+<li><strong>自定义</strong>：您可以在颜色条上添加任意数量的颜色节点。单击可选择颜色节点，拖动可移动它，双击可添加新节点，<code>Del</code> 删除所选节点。为所选节点设置 <strong>位置：</strong>（以 % 为单位）和 <strong>颜色：</strong>。</li>
+</ul>
+<p>预览以对象的比例显示填充效果。</p>
+<p><img alt="渐变填充对话框，带有由三个颜色节点组成的自定义填充" src="../img/en/dlg-gradient.png" width="720" /></p>
+<h3 id="_6"><a name="_6"></a>直接在对象中编辑填充</h3>
+<p>使用 <strong>交互式填充</strong> 工具（<code>G</code>），可以直接在绘图区上创建渐变填充；另请参见<a href="03-werkzeuge.html#tool-fill">工具</a>。</p>
+<ol>
+<li>选择对象并按 <code>G</code>。</li>
+<li>在对象上拖动：沿拖动的线条创建从原填充色到白色的线性填充。</li>
+<li>拖动端点可更改方向和长度。</li>
+</ol>
+<p>更多操作：</p>
+<ul>
+<li><strong>单击节点</strong>：节点旁会出现一个小窗口，其中包含该节点的颜色、滴管、透明度，以及（对于中间节点）其位置。</li>
+<li><strong>双击渐变线</strong>：在该处添加一个节点，颜色为该点的颜色。</li>
+<li><strong>右键单击中间节点</strong> 或按 <code>Del</code>：将其删除。</li>
+<li>选中节点时 <strong>单击调色板颜色</strong>：为该节点着色。</li>
+<li><strong>将调色板颜色拖到节点或线上</strong>：为节点着色，或以该颜色添加新节点。</li>
+<li>使用两种颜色时，可用线条中间的滑块移动中点。</li>
+</ul>
+<p>在属性栏中，可以设置 <strong>填充类型</strong>（无填充、均匀、线性、辐射、圆锥）、<strong>起始颜色</strong>、<strong>结束颜色</strong>、<strong>渐变角度</strong> 和 <strong>边界填塞</strong>。<strong>渐变填充</strong> 打开对话框。</p>
+<p><a href="https://www.youtube.com/watch?v=kMmbYMK-XjA">视频：折叠飘带形的字母 T——智能填充和渐变填充</a>
+<a href="https://www.youtube.com/watch?v=WIikt-8EeLI">视频：带折纸飘带的信息图——渐变填充、高光和色相</a>
+<a href="https://www.youtube.com/watch?v=WoF8l2iVe-w">视频：徽标设计：使用贝塞尔工具和渐变填充制作莲花水滴</a></p>
+<h2 id="dlg-pattern"><a name="dlg-pattern"></a>图样和底纹填充</h2>
+<p><strong>对象 &gt; 填充 &gt; 图样填充</strong> 和 <strong>对象 &gt; 填充 &gt; 底纹填充</strong> 会打开 <strong>图样和底纹填充</strong> 对话框。在顶部选择类型：</p>
+<ul>
+<li><strong>双色</strong>：列表中的双色图样。<strong>前景：</strong> 和 <strong>背景：</strong> 设置颜色。</li>
+<li><strong>位图</strong>：平铺一幅图像。使用 <strong>加载图像</strong> 可选择您自己的图像文件（PNG、JPEG、BMP、GIF、TIFF）。</li>
+<li><strong>底纹</strong>：列表中以两种颜色（<strong>颜色 1：</strong>、<strong>颜色 2：</strong>）生成的纹理结构。<strong>随机化</strong> 会生成同一底纹的新变体。</li>
+</ul>
+<p><strong>平铺：</strong> 以毫米为单位设置图样平铺块的大小。右侧的预览显示结果。</p>
+<h2 id="_7"><a name="_7"></a>网状填充</h2>
+<p>网状填充会在对象上放置一个节点网格；每个节点都有自己的颜色，节点之间的颜色平滑过渡。这样可以创建多个方向上的颜色过渡，例如用于高光或织物。</p>
+<ol>
+<li>选择 <strong>网状填充</strong> 工具（<code>M</code>）；另请参见<a href="03-werkzeuge.html#tool-mesh">工具</a>。</li>
+<li>在对象内部单击。会以原填充色创建网格。</li>
+<li>单击一个节点，然后单击调色板中的颜色。</li>
+</ol>
+<p>更多操作：</p>
+<ul>
+<li><strong>拖动节点</strong>：移动所选节点。</li>
+<li><code>Shift</code>+单击：将节点添加到选择中或从中移除。</li>
+<li>在对象内节点旁边拖动：用选取框选择多个节点。</li>
+<li>在属性栏中设置 <strong>网格列数</strong> 和 <strong>网格行数</strong>。<strong>清除网格</strong> 会将其恢复为均匀填充。</li>
+</ul>
+<p>新网格的默认设置位于 <strong>工具 &gt; 选项 &gt; 工作区 &gt; 工具箱 &gt; 网状填充</strong>。</p>
+<h2 id="_8"><a name="_8"></a>轮廓</h2>
+<p>轮廓是围住对象或构成开放线条的线。</p>
+<p>快速方法：</p>
+<ul>
+<li><strong>右键单击</strong> 调色板颜色：设置轮廓色。</li>
+<li><strong>对象 &gt; 轮廓</strong>：<strong>细线</strong>、<strong>0.25 mm</strong>、<strong>0.5 mm</strong>、<strong>1 mm</strong>、<strong>2 mm</strong> 直接设置宽度；<strong>无轮廓</strong> 移除轮廓。</li>
+<li><strong>属性栏</strong>：<strong>轮廓宽度</strong> 字段和 <strong>线条样式</strong> 列表。对于有开放端点的线条，还会增加 <strong>起始箭头</strong> 和 <strong>终止箭头</strong>。</li>
+</ul>
+<p>如果您想将轮廓作为单独的、可填充的对象继续编辑，请选择 <strong>对象 &gt; 将轮廓转换为对象</strong>（<code>Ctrl+Shift+Q</code>）。</p>
+<h3 id="dlg-outline-pen"><a name="dlg-outline-pen"></a>轮廓笔</h3>
+<p>所有轮廓设置都位于 <strong>轮廓笔</strong> 对话框中：<strong>对象 &gt; 轮廓 &gt; 轮廓笔</strong>（<code>F12</code>）。</p>
+<table>
+<thead>
+<tr>
+<th>设置</th>
+<th>效果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>颜色：</strong></td>
+<td>轮廓色；<strong>无轮廓</strong> 移除轮廓</td>
+</tr>
+<tr>
+<td><strong>宽度：</strong></td>
+<td>以 mm 为单位的线条宽度</td>
+</tr>
+<tr>
+<td><strong>样式：</strong></td>
+<td>实线或虚线/点线</td>
+</tr>
+<tr>
+<td><strong>角</strong></td>
+<td><strong>斜接角</strong>、<strong>圆角</strong> 或 <strong>斜切角</strong></td>
+</tr>
+<tr>
+<td><strong>线条端头</strong></td>
+<td><strong>平头</strong>、<strong>圆头</strong> 或 <strong>方头</strong></td>
+</tr>
+<tr>
+<td><strong>轮廓位置</strong></td>
+<td>在路径上 <strong>居中</strong>、完全在 <strong>内部</strong> 或完全在 <strong>外部</strong></td>
+</tr>
+<tr>
+<td><strong>箭头</strong> – <strong>起点：</strong> / <strong>终点：</strong></td>
+<td>线条端点处的箭头，例如开口箭头、三角形、倒钩、圆形、正方形、菱形、横条、双向箭头、圆点</td>
+</tr>
+<tr>
+<td><strong>填充之后</strong></td>
+<td>轮廓位于填充之后；对于较宽的轮廓，只有外侧一半可见</td>
+</tr>
+<tr>
+<td><strong>随对象缩放</strong></td>
+<td>缩放对象时，轮廓宽度随之增大和减小</td>
+</tr>
+<tr>
+<td><strong>书法</strong> – <strong>展开：</strong> / <strong>角度：</strong></td>
+<td>将笔尖变为椭圆形：低于 100 % 时笔尖变扁，角度使其旋转。这样线条会根据其方向变粗或变细。<strong>默认</strong> 恢复为 100 % 和 0°</td>
+</tr>
+<tr>
+<td><strong>可变宽度</strong></td>
+<td>宽度沿线条变化：预设有 <strong>两端尖细</strong>、<strong>末端尖细</strong>、<strong>鼓起</strong>、<strong>收窄</strong> 或 <strong>笔刷笔触</strong> 等。在下方的轮廓曲线中拖动各点（宽度为轮廓宽度的倍数）；双击添加点，右键单击删除点</td>
+</tr>
+</tbody>
+</table>
+<p>右侧的 <strong>预览：</strong> 以当前设置显示一个区域和一条开放线条。</p>
+<p><img alt="带箭头和书法笔尖的轮廓笔对话框" src="../img/en/dlg-outline-pen.png" width="568" /></p>
+<p><a href="https://www.youtube.com/watch?v=mULVFW4GiXg">视频：让文字弯曲成形：从对象创建封套、金色渐变和双重轮廓</a></p>
+<h2 id="docker-properties"><a name="docker-properties"></a>对象属性</h2>
+<p><strong>对象属性</strong> 泊坞窗显示所选对象最重要的属性，并允许您直接更改它们。使用 <strong>编辑 &gt; 对象属性</strong>（<code>Alt+Enter</code>）或 <strong>窗口 &gt; 泊坞窗 &gt; 对象属性</strong> 打开它。</p>
+<p>顶部显示选中的内容（一个对象及其类型，或对象的数量）。其下方为：</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>效果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>名称：</strong></td>
+<td>对象的自定义名称；它会显示在对象管理器和状态栏中（仅限单个对象）</td>
+</tr>
+<tr>
+<td><strong>填充：</strong></td>
+<td>显示填充类型或颜色；对于均匀填充，单击可打开颜色对话框</td>
+</tr>
+<tr>
+<td><strong>轮廓：</strong></td>
+<td>显示轮廓色；单击可打开颜色对话框</td>
+</tr>
+<tr>
+<td><strong>轮廓宽度：</strong></td>
+<td>以 mm 为单位的宽度</td>
+</tr>
+<tr>
+<td><strong>线条样式：</strong></td>
+<td><strong>实线</strong> 或某种虚线样式</td>
+</tr>
+<tr>
+<td><strong>透明度：</strong></td>
+<td>以百分比表示的均匀透明度</td>
+</tr>
+<tr>
+<td><strong>合并模式：</strong></td>
+<td>对象与其下方内容的合成方式；参见<a href="07-effekte.html">效果</a></td>
+</tr>
+<tr>
+<td><strong>模糊：</strong></td>
+<td>以 mm 为单位的高斯模糊</td>
+</tr>
+<tr>
+<td><strong>已锁定</strong></td>
+<td>锁定对象，使其无法被选择和更改</td>
+</tr>
+</tbody>
+</table>
+<h2 id="_9"><a name="_9"></a>使用滴管吸取颜色</h2>
+<p>滴管工具共用工具箱中的一个弹出式菜单；另请参见<a href="03-werkzeuge.html#tool-eyedropper">工具</a>。</p>
+<h3 id="_10"><a name="_10"></a>颜色滴管</h3>
+<ol>
+<li>选择 <strong>颜色滴管</strong>。</li>
+<li>单击绘图中的一个点。颜色会被吸取，并以色样形式显示在鼠标指针旁；指针变为油漆桶。</li>
+<li>在对象内部单击，即可用该颜色填充对象。单击对象的边缘（或按住 <code>Shift</code> 键单击）则改为设置轮廓色。</li>
+</ol>
+<ul>
+<li><code>Ctrl</code>+单击吸取新颜色，<code>Esc</code> 放弃已吸取的颜色。</li>
+<li>属性栏中的 <strong>从桌面选择</strong>：吸取屏幕上任意位置的颜色，即使在其他程序中也可以。</li>
+<li><strong>添加到调色板</strong>：吸取的颜色作为自定义颜色出现在调色板中。</li>
+</ul>
+<h3 id="_11"><a name="_11"></a>属性滴管</h3>
+<p><strong>属性滴管</strong> 可将整套属性从一个对象传递给其他对象。</p>
+<ol>
+<li>在属性栏中选择要传递的内容：<strong>属性（填充、轮廓、文本）</strong>、<strong>变换（大小、旋转）</strong> 和/或 <strong>效果（透明度、模糊）</strong>。</li>
+<li>单击源对象。</li>
+<li>依次单击要接收这些属性的对象。</li>
+</ol>
+<p><code>Ctrl</code>+单击吸取新的源对象，<code>Esc</code> 结束操作。</p>
+<h3 id="_12"><a name="_12"></a>复制属性</h3>
+<p><strong>编辑 &gt; 复制属性自</strong> 将属性有针对性地传递给所选对象：勾选 <strong>轮廓笔（宽度、线条样式、箭头）</strong>、<strong>轮廓色</strong>、<strong>填充</strong> 和/或 <strong>文本属性</strong>，然后单击提供这些属性的对象。</p>
+</body></html>

@@ -2,7 +2,8 @@
 
 The biggest TANGENTA release so far: **real 3D with a physically based path tracer**, **tables that work like a
 small spreadsheet** with Excel and Calc import, **imposition** that scales pages, **artistic strokes that are
-really drawn**, a much stronger **SuperTrace**, professional **typography and layout**, built-in **help**, and a
+really drawn**, **AI cut-out in one click** and a new **AI image editing** dialog, a much stronger
+**SuperTrace**, professional **typography and layout**, built-in **help**, and a
 large round of speed, memory and stability work.
 
 ### New: real 3D
@@ -62,11 +63,25 @@ large round of speed, memory and stability work.
   impressionism with a slider from detailed (Renoir) to loose (Monet), and watercolour with glazes.
 - **SuperTrace**: detects gradients and turns them into gradient fills, **centerline** and **contour line**
   tracing besides outline tracing, busy indicator while it recalculates.
-- **AI**: redesigned progress window with steps, token estimate and live preview while the image model works;
-  the Cutout Assistant can cut out with AI (local or OpenAI).
 - **PDF import** like images: drag and drop, choose pages, existing pages stay.
 - SuperClip by dragging with W (add) and R (replace).
 - Guides snap to objects and to the page while you drag them.
+
+### Improved: AI cut-out and AI image editing
+- **Cut Out with AI in one click** is now the first step of the Cutout Assistant (Bitmaps menu): locally with a
+  segmentation model (BiRefNet, no image leaves your computer) or via OpenAI. The AI finds the subject, draws the
+  edge band and fills it; you only touch up where needed. ONNX Runtime for the local model is included in every
+  package.
+- **Cutout Assistant for difficult edges** (hair, fur) reduced to three tools: *Draw Edge*, *Eraser* and *Fill*.
+  Drawing and preview are clearly separated; the edges are computed when you click *Preview*, on all processor
+  cores. Shift the edge inwards or outwards, edge width and hardness, remove colour fringes, check the result on
+  checkerboard, black, white, grey or green, scroll bars when zoomed in. Refilling replaces a wrong fill.
+- **Optimize Image with AI** (Bitmaps menu) has a new dialog with a **large preview**: zoom in with the mouse
+  wheel up to 16×, drag to move, and drag the **before/after split** across the picture to compare. Every request
+  adds a variant; colour and light can be transferred to your sharp original or the AI image taken as it is.
+- **Progress window** for both: provider and model, the steps *Send*, *AI working* and *Apply* with a progress
+  bar, a token estimate before the answer and the tokens used afterwards, and the **intermediate images** while
+  OpenAI is still painting (models without them are retried in one piece).
 
 ### New: help and integration
 - **Built-in user help** (Help → Help Contents) in English and German; **F1** jumps to the matching chapter for
@@ -96,7 +111,6 @@ large round of speed, memory and stability work.
 - The tool cursor stayed from the previous tool; value windows covered the handles while dragging.
 - Menu check marks were missing in the main window.
 - Font field: search and drop-down did not work; recently used fonts now stay on top.
-- The Cutout Assistant: refilling replaces a wrong fill, preview right after filling, scroll bars when zoomed in.
 - Transparency and blur "fade to edges" now fade evenly to all four edges.
 - Effect handles: an object shrank into its top-left corner while dragging.
 - 3D: the shadow catcher no longer darkens the open side; brushed gold, glass noise and several docker issues.

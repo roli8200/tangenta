@@ -17,7 +17,7 @@ class SuperClipBar final : public QFrame {
 public:
     explicit SuperClipBar(Canvas& canvas);
     // Knöpfe an den Zustand anpassen (Bearbeitung läuft, Inhalt gesperrt)
-    void sync(bool editing, bool locked);
+    void sync(bool editing, bool locked, bool cutOut = false, bool frameHidden = false);
 
 private:
     Canvas& m_canvas;
@@ -26,6 +26,8 @@ private:
     QToolButton* m_extract = nullptr;
     QToolButton* m_lock = nullptr;
     QToolButton* m_fit = nullptr;
+    QToolButton* m_cutOut = nullptr;
+    QToolButton* m_frameHidden = nullptr;
     QToolButton* m_finish = nullptr;
 };
 

@@ -169,6 +169,7 @@ const Entry kEntries[] = {
     {"&Andockfenster|Andockfenster", "Pfadeffekte", "docker-path-effects"},
     {"&Andockfenster|Andockfenster", "3D", "docker-3d"},
     {"&Andockfenster|Andockfenster", "Effe&kte|Effekte", "docker-effects"},
+    {"&Andockfenster|Andockfenster", "Anpassungen", "fx-adjust-lab"},
     {"&Andockfenster|Andockfenster", "Künstlerische Medien", "tool-media"},
     {"&Andockfenster|Andockfenster", "Seiten", "pages-list"},
     {"&Andockfenster|Andockfenster", "KI", "ai-assistant"},

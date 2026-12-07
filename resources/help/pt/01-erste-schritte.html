@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Primeiros passos</title><style>
+body { font-size: 10pt; color: #1d1d1d; }
+h1 { font-size: 18pt; color: #1f2d3a; margin-top: 4px; margin-bottom: 10px; }
+h2 { font-size: 13pt; color: #1f2d3a; margin-top: 18px; margin-bottom: 6px; }
+h3 { font-size: 11pt; color: #1f2d3a; margin-top: 12px; margin-bottom: 4px; }
+p, li { line-height: 135%; }
+code { font-family: Consolas, 'DejaVu Sans Mono', monospace; background-color: #f2f3f5; }
+pre { font-family: Consolas, 'DejaVu Sans Mono', monospace; background-color: #f2f3f5; padding: 6px; }
+table { border-collapse: collapse; margin-top: 4px; margin-bottom: 8px; }
+th { background-color: #e4ecf6; text-align: left; padding: 3px 8px; }
+td { padding: 3px 8px; }
+blockquote { background-color: #fff6e5; margin: 6px 0px; padding: 4px 10px; }
+a { color: #1f5fae; }
+</style></head>
+<body>
+<h1 id="primeiros-passos"><a name="primeiros-passos"></a>Primeiros passos</h1>
+<p>Este capítulo leva você da instalação até o seu primeiro desenho salvo: configurar o TANGENTA, criar um documento, desenhar uma forma, salvá-la, abri-la novamente e desfazer passos.</p>
+<h2 id="instala-o"><a name="instala-o"></a>Instalação</h2>
+<p>Você encontra os pacotes de instalação na página de download (https://tangenta.ch/download.html) e no GitHub (https://github.com/roli8200/tangenta/releases/latest). Nos exemplos a seguir, <code>0.94</code> representa o número da versão; use o número do seu arquivo.</p>
+<p>Em todos os sistemas, o TANGENTA traz três extras que você pode instalar ou deixar de fora:</p>
+<table>
+<thead>
+<tr>
+<th>Extra</th>
+<th>Conteúdo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Modelos</td>
+<td>156 modelos para folhetos, cartões, calendários, cartas e mais (veja <a href="12-dateien.html#templates">Modelos</a>)</td>
+</tr>
+<tr>
+<td>Fontes</td>
+<td>226 famílias de fontes gratuitas usadas pelos modelos; no Windows, você escolhe após a instalação quais serão instaladas</td>
+</tr>
+<tr>
+<td>Modelos de IA</td>
+<td>modelos para "Remover fundo" e para os estilos de desenho; sem eles, o TANGENTA os baixa da internet na primeira vez que forem usados</td>
+</tr>
+</tbody>
+</table>
+<p>A transferência de estilo sempre faz parte do programa.</p>
+<h3 id="windows-10-e-11"><a name="windows-10-e-11"></a>Windows 10 e 11</h3>
+<table>
+<thead>
+<tr>
+<th>Arquivo</th>
+<th>Finalidade</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>TANGENTA-0.94-x64-setup.exe</code></td>
+<td>Instalação com assistente; baixa os modelos de IA durante a instalação</td>
+</tr>
+<tr>
+<td><code>TANGENTA-0.94-x64-setup-offline.exe</code></td>
+<td>o mesmo com os modelos de IA incluídos, sem necessidade de internet</td>
+</tr>
+<tr>
+<td><code>TANGENTA-0.94-x64.msi</code></td>
+<td>Distribuição em rede, por exemplo via GPO, Intune ou script; contém os modelos de IA</td>
+</tr>
+</tbody>
+</table>
+<ol>
+<li>Baixe <code>TANGENTA-0.94-x64-setup.exe</code>.</li>
+<li>Clique duas vezes no arquivo e siga o assistente.</li>
+<li>Ao final, o setup abre a seleção das fontes incluídas. Marque as fontes que deseja instalar e clique em <strong>Aplicar</strong> (veja <a href="06-text.html#dlg-fonts">Instalar as fontes incluídas</a>). Você também pode fechar a seleção e fazê-la depois em <strong>Ferramentas &gt; Instalar fontes</strong>.</li>
+<li>Inicie o TANGENTA pelo menu Iniciar.</li>
+</ol>
+<p>Os pacotes ainda não são assinados. Se o Windows mostrar a mensagem "O Windows protegeu o computador", clique em <strong>Mais informações</strong> e depois em <strong>Executar assim mesmo</strong>.</p>
+<p>Instalação silenciosa para administradores:</p>
+<table>
+<thead>
+<tr>
+<th>Tarefa</th>
+<th>Comando</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Setup sem perguntas</td>
+<td><code>TANGENTA-0.94-x64-setup.exe /quiet</code></td>
+</tr>
+<tr>
+<td>Setup com exibição do progresso</td>
+<td><code>TANGENTA-0.94-x64-setup.exe /passive</code></td>
+</tr>
+<tr>
+<td>Pasta de destino e atalho na área de trabalho</td>
+<td><code>TANGENTA-0.94-x64-setup.exe /quiet InstallFolder="D:\Programme\TANGENTA" DesktopShortcut=1</code></td>
+</tr>
+<tr>
+<td>Setup sem modelos de desenho nem de remoção de fundo</td>
+<td><code>TANGENTA-0.94-x64-setup.exe /quiet InstallDrawingModels=0 InstallMattingModel=0</code></td>
+</tr>
+<tr>
+<td>Remover o setup</td>
+<td><code>TANGENTA-0.94-x64-setup.exe /uninstall /quiet</code></td>
+</tr>
+<tr>
+<td>MSI sem perguntas</td>
+<td><code>msiexec /i TANGENTA-0.94-x64.msi /qn</code></td>
+</tr>
+<tr>
+<td>MSI com pasta de destino</td>
+<td><code>msiexec /i TANGENTA-0.94-x64.msi /qn INSTALLFOLDER="D:\Programme\TANGENTA" DESKTOPSHORTCUT=1</code></td>
+</tr>
+<tr>
+<td>MSI sem modelos de IA</td>
+<td><code>msiexec /i TANGENTA-0.94-x64.msi /qn MODELS=None</code></td>
+</tr>
+<tr>
+<td>MSI apenas com determinadas fontes</td>
+<td><code>msiexec /i TANGENTA-0.94-x64.msi /qn FONTS=Sans,Serif</code></td>
+</tr>
+<tr>
+<td>MSI com arquivo de log</td>
+<td><code>msiexec /i TANGENTA-0.94-x64.msi /qn /l*v C:\Temp\tangenta.log</code></td>
+</tr>
+<tr>
+<td>Remover o MSI</td>
+<td><code>msiexec /x TANGENTA-0.94-x64.msi /qn</code></td>
+</tr>
+</tbody>
+</table>
+<p>Valores para <strong>MODELS</strong>: <code>All</code> (padrão), <code>None</code>, <code>Drawing</code> (modelos de desenho), <code>Matting</code> (remoção de fundo) ou <code>Drawing,Matting</code>. Valores para <strong>FONTS</strong> (também para o setup): <code>Default</code> (padrão na instalação silenciosa: todas, enquanto nunca tiver sido feita uma seleção no computador; em uma atualização, a seleção anterior é mantida), <code>All</code>, <code>None</code>, <code>Ask</code> (seleção de fontes após a instalação; padrão quando o setup ou o MSI são executados com interface) ou uma lista dos grupos <code>Sans</code>, <code>Serif</code>, <code>Display</code>, <code>Script</code>, <code>Mono</code>, <code>Decorative</code>, <code>Historic</code>. Todos os arquivos de fontes ficam na pasta do programa, em <code>fonts</code>; somente as escolhidas são instaladas, e para todos os usuários. O TANGENTA ignora as fontes que já existem no computador. Ao remover o TANGENTA, as fontes que o TANGENTA instalou para todos os usuários também são removidas.</p>
+<h3 id="macos-13-ou-posterior"><a name="macos-13-ou-posterior"></a>macOS 13 ou posterior</h3>
+<p>Os dois arquivos funcionam em Macs com Apple silicon e com processadores Intel:</p>
+<table>
+<thead>
+<tr>
+<th>Arquivo</th>
+<th>Finalidade</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>TANGENTA-0.94-macos.pkg</code></td>
+<td>Instalador; em <strong>Personalizar</strong> você escolhe modelos, fontes e modelos de IA</td>
+</tr>
+<tr>
+<td><code>TANGENTA-0.94-macos.dmg</code></td>
+<td>apenas o programa, para arrastar para a pasta <strong>Aplicativos</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Com o <code>.pkg</code>, clique duas vezes no arquivo e siga o instalador. Com o <code>.dmg</code>, abra a imagem de disco, arraste o TANGENTA para a pasta <strong>Aplicativos</strong> e inicie-o a partir dali.</p>
+<p>A versão para Mac ainda não foi autenticada (notarized) pela Apple. Por isso, o macOS se recusa a abri-la na primeira vez:</p>
+<ol>
+<li>Abra <strong>Ajustes do Sistema &gt; Privacidade e Segurança</strong>.</li>
+<li>Role para baixo e clique em <strong>Abrir Mesmo Assim</strong> ao lado do aviso sobre o TANGENTA.</li>
+</ol>
+<p>Como alternativa, remova a marca de quarentena no Terminal:</p>
+<pre><code class="language-sh">xattr -dr com.apple.quarantine /Applications/TANGENTA.app
+</code></pre>
+<p>Instalação silenciosa para a equipe de TI, com todas as partes:</p>
+<pre><code class="language-sh">sudo installer -pkg TANGENTA-0.94-macos.pkg -target /
+</code></pre>
+<p>Para uma seleção, grave as partes em um arquivo com <code>installer -showChoiceChangesXML -pkg TANGENTA-0.94-macos.pkg &gt; choices.xml</code>, ajuste-o e instale com <code>-applyChoiceChangesXML choices.xml</code>. As fontes vão para <code>/Library/Fonts/TANGENTA</code>, os modelos e os modelos de IA para <code>/Library/Application Support/Tangenta</code>.</p>
+<h3 id="debian-e-ubuntu"><a name="debian-e-ubuntu"></a>Debian e Ubuntu</h3>
+<p>Há um pacote do programa para cada um dos sistemas Debian 12, Debian 13, Ubuntu 24.04 e Ubuntu 26.04, além de três pacotes extras para todos eles: <code>tangenta-templates</code>, <code>tangenta-fonts</code> e <code>tangenta-models</code>. O Qt 6.10 está incluído no pacote do programa. Coloque os pacotes em uma pasta e instale-os em um terminal:</p>
+<pre><code class="language-sh">sudo apt install ./tangenta_0.94-1.debian13_amd64.deb ./tangenta-templates_0.94-1_all.deb \
+     ./tangenta-fonts_0.94-1_all.deb ./tangenta-models_0.94-1_all.deb
+</code></pre>
+<p>Deixe de fora qualquer extra que você não quiser. Remover: <code>sudo apt remove tangenta tangenta-templates tangenta-fonts tangenta-models</code></p>
+<h3 id="fedora-almalinux-rocky-linux-rhel-e-opensuse"><a name="fedora-almalinux-rocky-linux-rhel-e-opensuse"></a>Fedora, AlmaLinux, Rocky Linux, RHEL e openSUSE</h3>
+<p>Há um pacote do programa para cada um dos sistemas Fedora 43 (<code>fc43</code>), AlmaLinux, Rocky Linux e RHEL 9 e 10 (<code>el9</code>, <code>el10</code>), openSUSE Tumbleweed (<code>suse.tw</code>) e openSUSE Leap 16 (<code>suse.lp160</code>), além dos mesmos três pacotes extras do Debian:</p>
+<pre><code class="language-sh">sudo dnf install ./tangenta-0.94-1.fc43.x86_64.rpm ./tangenta-templates-0.94-1.noarch.rpm \
+     ./tangenta-fonts-0.94-1.noarch.rpm ./tangenta-models-0.94-1.noarch.rpm
+</code></pre>
+<p>No openSUSE, use <code>sudo zypper install</code> com os mesmos arquivos. Remover: <code>sudo dnf remove tangenta</code> ou <code>sudo zypper remove tangenta</code> (e os pacotes extras da mesma forma).</p>
+<h3 id="outros-sistemas-linux-flatpak"><a name="outros-sistemas-linux-flatpak"></a>Outros sistemas Linux (Flatpak)</h3>
+<p>Para Arch, Mint e todos os outros sistemas com Flatpak. Modelos, fontes e transferência de estilo estão incluídos no pacote; as fontes ficam visíveis apenas para o TANGENTA. Há dois pacotes; instale um ou outro:</p>
+<table>
+<thead>
+<tr>
+<th>Arquivo</th>
+<th>Conteúdo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>TANGENTA-0.94-x86_64.flatpak</code></td>
+<td>baixa os demais modelos de IA da internet quando necessário</td>
+</tr>
+<tr>
+<td><code>TANGENTA-0.94-x86_64-models.flatpak</code></td>
+<td>com todos os modelos de IA, sem necessidade de internet</td>
+</tr>
+</tbody>
+</table>
+<p>Durante a instalação, o Flatpak obtém o runtime do KDE (Qt 6.10) do Flathub.</p>
+<pre><code class="language-sh">flatpak install --user TANGENTA-0.94-x86_64.flatpak
+flatpak run ch.tangenta.Tangenta
+</code></pre>
+<p>Como a equipe de TI define uma pasta de modelos compartilhada no Linux e no macOS está descrito em <a href="12-dateien.html#template-folders-linux-mac">Pastas de modelos</a>.</p>
+<blockquote>
+<p><strong>Dica:</strong> Para verificar se os arquivos baixados não foram alterados, use o arquivo de somas de verificação <code>SHA256SUMS-0.94.txt</code>: <code>sha256sum --ignore-missing -c SHA256SUMS-0.94.txt</code></p>
+</blockquote>
+<h2 id="first-start"><a name="first-start"></a>A primeira inicialização</h2>
+<p>Ao iniciar, o TANGENTA mostra brevemente uma tela de abertura com o número da versão. Em seguida, a janela principal abre com um documento A4 vazio em formato retrato.</p>
+<p>A interface segue o idioma do seu sistema. Para escolher outro idioma, use <strong>Exibir &gt; Idioma</strong>; a alteração vale a partir da próxima inicialização (veja <a href="13-anpassen.html">Personalizar</a>).</p>
+<p>O que acontece na inicialização é definido em <strong>Ferramentas &gt; Opções &gt; Área de trabalho &gt; Geral</strong>, no campo "Ao iniciar o TANGENTA:":</p>
+<table>
+<thead>
+<tr>
+<th>Configuração</th>
+<th>Efeito</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Novo documento</td>
+<td>documento vazio (padrão)</td>
+</tr>
+<tr>
+<td>Novo documento a partir de modelo</td>
+<td>mostra a caixa de diálogo de modelos e abre o modelo escolhido como um documento novo, sem título</td>
+</tr>
+<tr>
+<td>Abrir documento</td>
+<td>mostra a caixa de diálogo Abrir</td>
+</tr>
+<tr>
+<td>Abrir o último documento editado</td>
+<td>abre o arquivo salvo ou aberto mais recentemente</td>
+</tr>
+<tr>
+<td>Nada / Tela de boas-vindas</td>
+<td>página inicial sem documento: <strong>Novo documento</strong>, <strong>Abrir</strong> e os arquivos abertos recentemente</td>
+</tr>
+</tbody>
+</table>
+<p>Se você abrir um arquivo clicando duas vezes nele no Explorer, o TANGENTA mostra o nome do arquivo e o progresso até terminar de carregá-lo, nunca uma página vazia.</p>
+<p>Para uma visão geral dos menus, barras e janelas de encaixe, veja o capítulo <a href="02-oberflaeche.html">A interface</a>.</p>
+<h2 id="criar-um-novo-documento"><a name="criar-um-novo-documento"></a>Criar um novo documento</h2>
+<p>Escolha <strong>Arquivo &gt; Novo</strong> (<code>Ctrl+N</code>). O TANGENTA cria um novo documento com uma página A4 em uma janela de documento própria.</p>
+<p>Se quiser escolher o tamanho e o número de páginas ao criar o documento, ative a opção "Mostrar a caixa de diálogo 'Novo documento'" em <strong>Ferramentas &gt; Opções &gt; Área de trabalho &gt; Geral</strong>. <strong>Arquivo &gt; Novo</strong> abre então a caixa de diálogo "Criar um novo documento":</p>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Significado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tamanho da página</td>
+<td>A3, A4, A5, A6, Letter, Legal ou Personalizado</td>
+</tr>
+<tr>
+<td>Largura, Altura</td>
+<td>tamanho da página em mm; os campos fazem cálculos (<code>297/2</code>)</td>
+</tr>
+<tr>
+<td>Paisagem</td>
+<td>troca largura e altura</td>
+</tr>
+<tr>
+<td>Número de páginas</td>
+<td>número de páginas do novo documento</td>
+</tr>
+<tr>
+<td>Exibição de páginas</td>
+<td>Exibição de página única ou Exibição de várias páginas (todas as páginas lado a lado)</td>
+</tr>
+<tr>
+<td>Sempre mostrar esta caixa de diálogo</td>
+<td>se desativada, a caixa de diálogo não aparece mais na próxima vez</td>
+</tr>
+</tbody>
+</table>
+<h2 id="alterar-o-tamanho-da-p-gina"><a name="alterar-o-tamanho-da-p-gina"></a>Alterar o tamanho da página</h2>
+<p>Você pode alterar o tamanho da página a qualquer momento na barra de propriedades:</p>
+<ol>
+<li>Escolha a ferramenta Seleção e clique em uma área vazia, de modo que nada fique selecionado.</li>
+<li>A barra de propriedades mostra agora os campos da página: "Tamanho do papel", "Largura da página", "Altura da página", os botões "Retrato" e "Paisagem" e "Todas as páginas" ou "Página atual".</li>
+<li>Escolha um tamanho ou digite a largura e a altura e confirme com <code>Enter</code>.</li>
+</ol>
+<p>Nesse mesmo estado, defina em "Unidades:" a unidade de medida das réguas e de todos os campos de comprimento. Se você digitar uma unidade em um campo de comprimento (<code>10 pt</code>, <code>2 in</code>, <code>3 cm</code>), o TANGENTA converte o valor.</p>
+<p>Outras formas:</p>
+<ul>
+<li><strong>Layout &gt; Alternar orientação da página</strong> alterna a página atual entre retrato e paisagem.</li>
+<li><strong>Ferramentas &gt; Opções &gt; Documento &gt; Tamanho da página</strong> contém tamanho, orientação, sangria e resolução.</li>
+</ul>
+<p>Para mais informações sobre páginas, veja o capítulo <a href="11-seiten-ebenen.html#pages">Páginas e camadas</a>.</p>
+<h2 id="desenhar-a-sua-primeira-forma"><a name="desenhar-a-sua-primeira-forma"></a>Desenhar a sua primeira forma</h2>
+<ol>
+<li>Pressione <code>F6</code> ou clique no retângulo na caixa de ferramentas à esquerda.</li>
+<li>Mantenha o botão do mouse pressionado e arraste um retângulo na página.
+   - Com <code>Ctrl</code>, ele vira um quadrado.
+   - Com <code>Shift</code>, ele cresce a partir do centro.</li>
+<li>Solte o botão do mouse. O retângulo permanece selecionado.</li>
+<li>Clique com o botão esquerdo em uma amostra de cor na paleta de cores na borda direita: o retângulo recebe esse preenchimento.</li>
+<li>Clique com o botão direito em uma amostra de cor: isso altera a cor do contorno.</li>
+<li>Pressione <code>Space</code> para mudar para a ferramenta Seleção. Agora você pode mover o retângulo ou dimensioná-lo com as alças. Pressionando <code>Space</code> novamente, você volta à ferramenta Retângulo.</li>
+</ol>
+<p>Use <code>F7</code> para desenhar elipses, <code>Y</code> para polígonos e <code>F5</code> para mão livre. O capítulo <a href="03-werkzeuge.html">Ferramentas</a> explica todas as ferramentas.</p>
+<p><a href="https://www.youtube.com/watch?v=Gho-_xoUqXM">Vídeo: Noções básicas do TANGENTA para iniciantes – todas as ferramentas importantes em um curso</a></p>
+<h2 id="salvar"><a name="salvar"></a>Salvar</h2>
+<p>O TANGENTA salva os desenhos em seu próprio formato "Documento TANGENTA", com a extensão <code>.vek</code>.</p>
+<ol>
+<li>Escolha <strong>Arquivo &gt; Salvar</strong> (<code>Ctrl+S</code>).</li>
+<li>Na primeira vez que você salva, o TANGENTA pede uma pasta e um nome de arquivo. A extensão <code>.vek</code> é adicionada se você não digitar uma.</li>
+<li>Depois disso, <code>Ctrl+S</code> salva no mesmo arquivo sem perguntar. A barra de status informa "Salvo: …".</li>
+</ol>
+<p>Use <strong>Arquivo &gt; Salvar como …</strong> (no Linux e no macOS <code>Ctrl+Shift+S</code>) para salvar com um novo nome ou em outro local.</p>
+<h3 id="c-pias-de-backup"><a name="c-pias-de-backup"></a>Cópias de backup</h3>
+<p>O TANGENTA protege o seu trabalho de duas formas. Você define ambas em <strong>Ferramentas &gt; Opções &gt; Área de trabalho &gt; Salvar</strong>.</p>
+<ul>
+<li><strong>Criar cópia de backup ao salvar</strong> (ativada): antes de sobrescrever, o TANGENTA coloca a versão anterior como <code>Backup_of_&lt;file name&gt;</code> na mesma pasta.</li>
+<li><strong>Fazer backup automaticamente</strong> (ativada, a cada 20 minutos): os documentos modificados são salvos como <code>AutoBackup_of_&lt;name&gt;.vek</code>, por padrão na pasta temporária do usuário. Em "Pasta padrão:", você pode escolher uma pasta específica.</li>
+</ul>
+<blockquote>
+<p><strong>Dica:</strong> Para criar outros formatos, como PDF, SVG ou PNG, use <strong>Arquivo &gt; Exportar …</strong> (<code>Ctrl+E</code>). Veja <a href="12-dateien.html">Arquivos</a>.</p>
+</blockquote>
+<h2 id="abrir"><a name="abrir"></a>Abrir</h2>
+<ol>
+<li>Escolha <strong>Arquivo &gt; Abrir …</strong> (<code>Ctrl+O</code>).</li>
+<li>Escolha o arquivo. A lista "Todos os arquivos compatíveis" mostra documentos do TANGENTA, desenhos de outros programas (CDR, CMX), PDF e Illustrator, SVG, PostScript e DXF, além de imagens.</li>
+</ol>
+<p>Cada arquivo aberto aparece em sua própria janela de documento. Se o documento atual ainda estiver vazio e sem alterações, o arquivo aberto o substitui. Para alternar entre documentos abertos, use <code>Ctrl+F6</code> ou o menu <strong>Janela</strong> (veja <a href="02-oberflaeche.html#windows">Vários documentos</a>).</p>
+<ul>
+<li>Se você abrir um arquivo de imagem, o TANGENTA cria um novo documento e coloca a imagem nele.</li>
+<li>Formatos de outros programas, como CDR, PDF ou SVG, são convertidos em objetos editáveis. Cada página do arquivo vira uma página do documento. Se faltarem fontes, o TANGENTA pergunta como substituí-las.</li>
+<li>Use <strong>Arquivo &gt; Importar …</strong> (<code>Ctrl+I</code>) para trazer imagens e gráficos vetoriais para o documento atual, em vez de abrir um novo.</li>
+<li>Você pode arrastar imagens do gerenciador de arquivos ou do navegador diretamente para a área de desenho.</li>
+</ul>
+<p>No Windows, você pode associar os arquivos <code>.vek</code> ao TANGENTA para que abram com um clique duplo: <strong>Ferramentas &gt; Opções &gt; Global &gt; Filtros &gt; Associar</strong>.</p>
+<p>Para mais informações sobre formatos, importação e exportação, veja o capítulo <a href="12-dateien.html#formats">Arquivos</a>.</p>
+<h3 id="remote"><a name="remote"></a>Editar no ThurWiki ou em um servidor SharePoint</h3>
+<p>O TANGENTA pode editar um desenho diretamente do <strong>ThurWiki</strong>, de um <strong>servidor SharePoint local</strong> ou de outro armazenamento WebDAV e salvá-lo de volta lá – assim como o Word e o Excel.</p>
+<ul>
+<li><strong>A partir do ThurWiki</strong>: na biblioteca, escolha <strong>Editar no TANGENTA</strong> no documento. Na primeira vez, o navegador pergunta se pode abrir o TANGENTA.</li>
+<li><strong>Com o endereço</strong>: <strong>Arquivo &gt; Abrir a partir de endereço …</strong> e cole o endereço do documento (por exemplo, copiado do SharePoint).</li>
+</ul>
+<p>Enquanto você trabalha, o desenho fica <strong>bloqueado</strong> para os outros; a barra de título mostra o servidor. <strong>Salvar</strong> (Ctrl+S) grava o desenho de volta; no ThurWiki, cada salvamento cria uma nova versão ("Salvo com o TANGENTA"). Quando você o fecha, o TANGENTA libera o bloqueio.</p>
+<ul>
+<li><strong>Login</strong>: na rede da empresa, o TANGENTA geralmente faz login no servidor SharePoint automaticamente com a sua conta do Windows. Caso contrário, ele pede nome de usuário e senha – no ThurWiki, o seu nome de usuário e uma <strong>senha de aplicativo</strong> do seu perfil. <strong>Lembrar o login neste computador</strong> guarda os dados no Gerenciador de Credenciais do Windows.</li>
+<li><strong>Se outra pessoa estiver editando</strong> o desenho, o TANGENTA oferece abri-lo somente para leitura. Guarde as suas alterações com <strong>Salvar como</strong> em um arquivo separado.</li>
+<li><strong>Salvar como</strong> transforma o desenho em um arquivo separado no seu computador e libera o bloqueio no servidor.</li>
+<li><strong>Abertos recentemente</strong> lista o endereço; um clique nele abre o desenho novamente a partir do servidor.</li>
+</ul>
+<h2 id="desfazer"><a name="desfazer"></a>Desfazer</h2>
+<ul>
+<li><strong>Editar &gt; Desfazer</strong> (<code>Ctrl+Z</code>) reverte o último passo. O item de menu indica o passo, por exemplo "Desfazer: Preenchimento".</li>
+<li><code>Ctrl+Shift+Z</code> restaura o passo desfeito (segundo item do menu <strong>Editar</strong>).</li>
+<li><strong>Editar &gt; Repetir</strong> (<code>Ctrl+R</code>) aplica o último comando novamente à seleção atual.</li>
+</ul>
+<p>Você também encontra os botões Desfazer e Refazer na barra padrão. Para definir quantos passos o TANGENTA guarda, use o campo "Normal:" em <strong>Ferramentas &gt; Opções &gt; Área de trabalho &gt; Geral</strong> (padrão: 150).</p>
+<blockquote>
+<p><strong>Dica:</strong> Tudo o que o Assistente de IA altera em uma resposta ou o que um script faz em uma execução é revertido com um único <code>Ctrl+Z</code>.</p>
+</blockquote>
+<h2 id="fechar-um-documento-e-sair"><a name="fechar-um-documento-e-sair"></a>Fechar um documento e sair</h2>
+<ul>
+<li><strong>Arquivo &gt; Fechar</strong> (<code>Ctrl+F4</code>) fecha o documento atual, <strong>Arquivo &gt; Fechar tudo</strong> fecha todos os documentos.</li>
+<li>Quando o último documento é fechado, o TANGENTA mostra a página inicial: <strong>Novo documento</strong>, <strong>Abrir</strong>, <strong>Primeiros passos</strong>, <strong>Vídeos tutoriais</strong> e os arquivos abertos recentemente para clicar. Você também pode arrastar arquivos para essa área. Ferramentas, barras e janelas de encaixe reaparecem assim que um documento é aberto.</li>
+<li><strong>Arquivo &gt; Sair</strong> (<code>Alt+F4</code>) encerra o TANGENTA.</li>
+</ul>
+<p>Se um documento tiver alterações não salvas, o TANGENTA pergunta primeiro: "O documento foi modificado. Salvar as alterações?" Escolha Salvar, Descartar ou Cancelar.</p>
+</body></html>

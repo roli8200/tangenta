@@ -1,4 +1,5 @@
 #include "OptionsDialog.h"
+#include "TemplateLibrary.h"
 #include "Render3DQueue.h"
 #include <QGuiApplication>
 #include <QClipboard>
@@ -463,7 +464,8 @@ void OptionsDialog::buildWorkspace()
     if (auto* box = qobject_cast<QCheckBox*>(field(QStringLiteral("ws/general/updateCheck"))))
         box->setToolTip(tr("Fragt nach dem Start bei GitHub die neueste Veröffentlichung ab (nur die öffentliche "
                            "Release-Liste, ohne Angaben zu Ihnen) und meldet eine neuere Version."));
-    note(tr("Einen Begrüssungsbildschirm hat TANGENTA nicht; dann startet es mit einem leeren Dokument."));
+    note(tr("«Begrüssungsbildschirm» und «Nichts» starten ohne Dokument mit der Startseite (Neu, Öffnen, zuletzt "
+            "geöffnete Dateien)."));
     endGroup();
     group(tr("Anzahl der Rückgängig-Schritte"));
     number(QStringLiteral("ws/general/undo"), tr("Normal:"), 1, 99999, 0);
@@ -1427,6 +1429,7 @@ void OptionsDialog::buildDocument()
         connect(type, &QComboBox::currentIndexChanged, this, refresh);
         refresh();
         check(QStringLiteral("doc/layout/facing"), tr("Doppelseiten anzeigen"));
+        check(QStringLiteral("doc/layout/spreads"), tr("Buch: Objekte über den Bund auf beiden Seiten ausgeben"));
         choice(QStringLiteral("doc/layout/startOn"), tr("Beginnen bei:"), {tr("Linke Seite"), tr("Rechte Seite")});
         m_appliers << [=, this] {
             const int now = type->currentIndex();
@@ -1927,6 +1930,53 @@ void OptionsDialog::buildGlobal()
     note(tr("Gilt für Effekte > Anpassen und Korrektur. 'Vollbild' zeigt wie 'Nur Ergebnis' die ganze "
             "Vorschau; in jedem Dialog lässt sich die Vorschau unter dem Bild umschalten."));
 
+    page(base + tr("/Vorlagen"), tr("Vorlagen"));
+    group(tr("Vorlagen für alle Benutzer (global)"));
+    textField(QStringLiteral("global/templates/global"), tr("Ordner:"));
+    if (templates::globalFolderLocked()) {
+        if (QWidget* field = m_fields.value(QStringLiteral("global/templates/global")))
+            field->setEnabled(false);
+#ifdef Q_OS_WIN
+        note(tr("Von der IT vorgegeben (Gruppenrichtlinie): %1").arg(QDir::toNativeSeparators(templates::globalFolder())));
+#else
+        note(tr("Von der IT vorgegeben: %1").arg(QDir::toNativeSeparators(templates::globalFolder())));
+#endif
+    }
+    button(tr("Durchsuchen …"), [this] {
+        if (templates::globalFolderLocked())
+            return;
+        const QString dir = QFileDialog::getExistingDirectory(this, tr("Globaler Vorlagenordner"));
+        if (!dir.isEmpty())
+            if (auto* edit = qobject_cast<QLineEdit*>(m_fields.value(QStringLiteral("global/templates/global"))))
+                edit->setText(dir);
+    });
+#if defined(Q_OS_WIN)
+    note(tr("Leer = %1. Hier installiert das Setup die mitgelieferten Vorlagen; die IT kann eigene dazulegen oder den "
+            "Ordner (z. B. ein Netzlaufwerk) unter HKLM\\Software\\TANGENTA (GlobalTemplateFolder) vorgeben; mit "
+            "GlobalTemplateFolderHasPriority = 1 hat ihre Vorgabe Vorrang vor der Wahl hier.")
+             .arg(QDir::toNativeSeparators(templates::defaultGlobalFolder())));
+#elif defined(Q_OS_MACOS)
+    note(tr("Leer = %1. Hier installiert das Installationsprogramm die mitgelieferten Vorlagen; die IT kann eigene "
+            "dazulegen oder den Ordner mit einem Profil für ch.tangenta.Tangenta (GlobalTemplateFolder) vorgeben.")
+             .arg(templates::defaultGlobalFolder()));
+#else
+    note(tr("Leer = %1. Hier legt das Paket tangenta-templates die mitgelieferten Vorlagen ab; die IT kann eigene "
+            "dazulegen oder den Ordner in /etc/tangenta/tangenta.ini ([Templates] GlobalTemplateFolder=…) vorgeben.")
+             .arg(templates::defaultGlobalFolder()));
+#endif
+    endGroup();
+    group(tr("Eigene Vorlagen (lokal)"));
+    textField(QStringLiteral("global/templates/local"), tr("Ordner:"));
+    button(tr("Durchsuchen …"), [this] {
+        const QString dir = QFileDialog::getExistingDirectory(this, tr("Eigener Vorlagenordner"));
+        if (!dir.isEmpty())
+            if (auto* edit = qobject_cast<QLineEdit*>(m_fields.value(QStringLiteral("global/templates/local"))))
+                edit->setText(dir);
+    });
+    note(tr("Leer = %1. Datei › Als Vorlage speichern legt hier ab; Unterordner erscheinen im Vorlagen-Dialog als Kategorien.")
+             .arg(QDir::toNativeSeparators(templates::defaultLocalFolder())));
+    endGroup();
+
     page(base + tr("/Filter"), tr("Filter"));
     note(tr("Importieren kann TANGENTA alle Bildformate von Qt (PNG, JPEG, TIFF 16 Bit, WebP, GIF, BMP, …) und "
             "Kamera-Rohdaten (NEF, CR2, CR3, ARW, DNG, RAF, ORF, …)."));
@@ -2332,7 +2382,13 @@ bool OptionsDialog::editAiAccount(ai::Account& account)
     form->addRow(hint);
     auto* label = new QLineEdit(account.label, &dialog);
     label->setObjectName(QStringLiteral("label"));
-    label->setPlaceholderText(tr("frei, z.B. „Claude privat“"));
+    // Beispiel passend zur Art (Video 55: «Claude privat» stand auch bei OpenAI)
+    auto placeholder = [kind, label] {
+        const QString provider = kind->currentText().section(QLatin1Char(' '), 0, 0);
+        label->setPlaceholderText(tr("frei, z.B. „%1 privat“").arg(provider.isEmpty() ? QStringLiteral("Claude") : provider));
+    };
+    placeholder();
+    connect(kind, &QComboBox::currentIndexChanged, &dialog, placeholder);
     form->addRow(tr("Bezeichnung:"), label);
     auto* key = new QLineEdit(account.key, &dialog);
     key->setObjectName(QStringLiteral("key"));

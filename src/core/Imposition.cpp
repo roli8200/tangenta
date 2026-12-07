@@ -1,6 +1,8 @@
 #include "Imposition.h"
 
+#include <QLocale>
 #include <QObject>
+#include <QRegularExpression>
 
 #include <algorithm>
 #include <cmath>
@@ -176,6 +178,7 @@ double fitScale(const Settings& s, const QSizeF& page)
     int cols = 1, rows = 1;
     double colGaps = 0.0, rowGaps = 0.0;
     switch (s.layout) {
+    case Layout::PrintReady:
     case Layout::Single:
         break;
     case Layout::NUp:
@@ -211,6 +214,38 @@ Result arrange(const Settings& s, int pageCount, const QSizeF& original)
     Result res;
     if (pageCount <= 0 || original.isEmpty()) {
         res.error = QObject::tr("Keine Seiten.");
+        return res;
+    }
+    res.mirrorBleed = s.mirrorBleed;
+    if (s.layout == Layout::PrintReady) {
+        // Für den Druck vorbereiten: das Blatt ist so gross wie das Endformat plus Anschnitt (plus Platz für Marken,
+        // falls gewünscht); kein Papierrand, keine Wahl des Papiers. «Einpassen» gibt es hier nicht.
+        res.printReady = true;
+        res.scale = s.fit ? 1.0 : std::clamp(s.scale, 0.05, 4.0);
+        res.fitScale = res.scale;
+        Grid g;
+        g.cell = original * res.scale;
+        const bool marks = s.cropMarks || s.info;
+        const double around = s.bleed + (marks ? s.markOffset + s.markLength : 0.0);
+        // PDF-Blätter haben ganze Punkte (QPdfWriter rundet ab, Video 58: rechts nur 1,92 mm Anschnitt): auf ganze
+        // Punkte aufrunden und das Endformat in die Mitte, so bleibt rundum mindestens der Anschnitt
+        auto wholePoints = [](double mm) { return std::ceil(mm * 72.0 / 25.4 - 1e-6) * 25.4 / 72.0; };
+        res.sheet = QSizeF(wholePoints(g.cell.width() + 2 * around), wholePoints(g.cell.height() + 2 * around));
+        const QPointF origin((res.sheet.width() - g.cell.width()) / 2, (res.sheet.height() - g.cell.height()) / 2);
+        Settings markSettings = s;
+        markSettings.foldMarks = false;
+        res.pageCount = pageCount;
+        for (int p = 0; p < pageCount; ++p) {
+            Sheet sheet;
+            if (marks)
+                addMarks(sheet.front, res.sheet, g, markSettings);
+            Placement pl;
+            pl.page = p;
+            pl.trim = QRectF(origin, g.cell);
+            pl.bleed = QMarginsF(s.bleed, s.bleed, s.bleed, s.bleed);
+            sheet.front.pages << pl;
+            res.sheets << sheet;
+        }
         return res;
     }
     // Verkleinern: Die Seiten liegen im Massstab auf dem Bogen, gerechnet wird mit dem verkleinerten Format
@@ -294,6 +329,7 @@ Result arrange(const Settings& s, int pageCount, const QSizeF& original)
     };
 
     switch (s.layout) {
+    case Layout::PrintReady: // oben erledigt
     case Layout::Single:
     case Layout::NUp: {
         res.pageCount = pageCount;
@@ -379,6 +415,7 @@ Result arrange(const Settings& s, int pageCount, const QSizeF& original)
 QString layoutName(Layout layout)
 {
     switch (layout) {
+    case Layout::PrintReady: return QObject::tr("Für den Druck vorbereiten (Endformat + Anschnitt)");
     case Layout::Single: return QObject::tr("Einzelseiten (mit Anschnitt und Marken)");
     case Layout::NUp: return QObject::tr("Mehrfachnutzen (Seiten der Reihe nach)");
     case Layout::StepRepeat: return QObject::tr("Nutzen wiederholen (z.B. Visitenkarten)");
@@ -392,6 +429,23 @@ QString describe(const Result& r)
 {
     if (!r.ok())
         return r.error;
+    if (r.printReady && !r.sheets.isEmpty()) {
+        const impose::Placement& pl = r.sheets.first().front.pages.first();
+        // Nennmass: Endformat plus Anschnitt (das PDF-Blatt ist auf ganze Punkte aufgerundet)
+        const QSizeF nominal = pl.trim.marginsAdded(pl.bleed).size();
+        QString text = QObject::tr("%n Seite(n) je %1 x %2 mm", nullptr, int(r.sheets.size()))
+                           .arg(QLocale().toString(nominal.width(), 'f', 1).remove(QRegularExpression(QStringLiteral("[.,]0$"))),
+                                QLocale().toString(nominal.height(), 'f', 1).remove(QRegularExpression(QStringLiteral("[.,]0$"))));
+        text += QObject::tr(" (Endformat %1 x %2 mm + %3 mm Anschnitt rundum)")
+                    .arg(QLocale().toString(pl.trim.width(), 'f', 1).remove(QRegularExpression(QStringLiteral("[.,]0$"))),
+                         QLocale().toString(pl.trim.height(), 'f', 1).remove(QRegularExpression(QStringLiteral("[.,]0$"))),
+                         QLocale().toString(pl.bleed.left(), 'f', 1).remove(QRegularExpression(QStringLiteral("[.,]0$"))));
+        if (r.scale < 0.9999)
+            text += QObject::tr(", Seiten auf %1 % verkleinert").arg(std::lround(r.scale * 100));
+        else if (r.scale > 1.0001)
+            text += QObject::tr(", Seiten auf %1 % vergrössert").arg(std::lround(r.scale * 100));
+        return text;
+    }
     QString text = r.duplex ? QObject::tr("%n Bogen beidseitig", nullptr, int(r.sheets.size())) : QObject::tr("%n Bogen einseitig", nullptr, int(r.sheets.size()));
     text += QObject::tr(", Bogen %1 x %2 mm").arg(r.sheet.width(), 0, 'f', 0).arg(r.sheet.height(), 0, 'f', 0);
     if (r.scale < 0.9999)

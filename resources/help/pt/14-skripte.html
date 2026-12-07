@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Scripts em JavaScript</title><style>
+body { font-size: 10pt; color: #1d1d1d; }
+h1 { font-size: 18pt; color: #1f2d3a; margin-top: 4px; margin-bottom: 10px; }
+h2 { font-size: 13pt; color: #1f2d3a; margin-top: 18px; margin-bottom: 6px; }
+h3 { font-size: 11pt; color: #1f2d3a; margin-top: 12px; margin-bottom: 4px; }
+p, li { line-height: 135%; }
+code { font-family: Consolas, 'DejaVu Sans Mono', monospace; background-color: #f2f3f5; }
+pre { font-family: Consolas, 'DejaVu Sans Mono', monospace; background-color: #f2f3f5; padding: 6px; }
+table { border-collapse: collapse; margin-top: 4px; margin-bottom: 8px; }
+th { background-color: #e4ecf6; text-align: left; padding: 3px 8px; }
+td { padding: 3px 8px; }
+blockquote { background-color: #fff6e5; margin: 6px 0px; padding: 4px 10px; }
+a { color: #1f5fae; }
+</style></head>
+<body>
+<h1 id="scripts-em-javascript"><a name="scripts-em-javascript"></a>Scripts em JavaScript</h1>
+<p>Com scripts em JavaScript, você automatiza tarefas repetitivas: criar formas em grades, alterar muitos objetos de uma vez, calcular valores. Este capítulo mostra a janela de encaixe Scripts, a pasta de scripts e a interface de scripts.</p>
+<h2 id="docker-script"><a name="docker-script"></a>Janela de encaixe Scripts</h2>
+<p>Abra a janela de encaixe com <strong>Ferramentas &gt; Scripts &gt; Editor de scripts</strong> ou em <strong>Janela &gt; Janelas de encaixe &gt; Scripts</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Área</th>
+<th>Função</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lista suspensa no alto</td>
+<td><strong>(Novo script)</strong> ou um script da pasta de scripts; ao selecionar um, ele é carregado no editor</td>
+</tr>
+<tr>
+<td>Botão <strong>Executar</strong></td>
+<td>executa o script que está no editor; <code>Ctrl+Enter</code> no editor faz o mesmo</td>
+</tr>
+<tr>
+<td>Botão <strong>Salvar na pasta de scripts</strong></td>
+<td>pede um nome e salva o script como arquivo <code>.js</code></td>
+</tr>
+<tr>
+<td>Botão <strong>Abrir pasta de scripts</strong></td>
+<td>abre a pasta no gerenciador de arquivos</td>
+</tr>
+<tr>
+<td>Editor</td>
+<td>o código-fonte; na primeira vez que você o abre, ele contém um script de exemplo</td>
+</tr>
+<tr>
+<td>Saída</td>
+<td>tudo o que o script gera com <code>console.log</code>; mensagens de erro aparecem em vermelho</td>
+</tr>
+</tbody>
+</table>
+<h3 id="escrevendo-e-executando-um-script"><a name="escrevendo-e-executando-um-script"></a>Escrevendo e executando um script</h3>
+<ol>
+<li>Escolha <strong>(Novo script)</strong> ou um script salvo.</li>
+<li>Escreva ou altere o código no editor.</li>
+<li>Pressione <code>Ctrl+Enter</code> ou clique em <strong>Executar</strong>.</li>
+<li>Se você não gostar do resultado, <code>Ctrl+Z</code> desfaz a execução inteira.</li>
+</ol>
+<p>É bom saber:</p>
+<ul>
+<li>Uma execução é <strong>uma</strong> etapa de desfazer.</li>
+<li>Se ocorrer um erro, o documento permanece inalterado; a mensagem de erro aparece na saída.</li>
+<li>Se um script for executado por mais tempo que o tempo limite (padrão 30 segundos), ele é interrompido.</li>
+<li>Scripts não têm acesso a arquivos, à rede nem a outros programas.</li>
+</ul>
+<h2 id="pasta-de-scripts-e-menu-scripts"><a name="pasta-de-scripts-e-menu-scripts"></a>Pasta de scripts e menu Scripts</h2>
+<p>Os scripts salvos são armazenados como arquivos <code>.js</code> na pasta de scripts. O menu <strong>Ferramentas &gt; Scripts</strong> contém:</p>
+<ul>
+<li><strong>Editor de scripts</strong>: abre a janela de encaixe.</li>
+<li><strong>Executar script …</strong>: permite escolher qualquer arquivo <code>.js</code> e o executa.</li>
+<li>todos os scripts da pasta de scripts, prontos para serem executados diretamente</li>
+<li><strong>Abrir pasta de scripts</strong></li>
+</ul>
+<p>Se um script executado pelo menu falhar, a janela de encaixe se abre com a mensagem de erro.</p>
+<p>Em <strong>Ferramentas &gt; Opções &gt; Área de trabalho &gt; Scripts</strong>, você define:</p>
+<table>
+<thead>
+<tr>
+<th>Configuração</th>
+<th>Significado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Pasta de scripts:</strong></td>
+<td>pasta para scripts; vazio = pasta <code>Skripte</code> na pasta de dados do programa (no Windows <code>%APPDATA%\Tangenta\Tangenta\Skripte</code>)</td>
+</tr>
+<tr>
+<td><strong>Interromper o script após:</strong></td>
+<td>tempo limite em segundos (1–3600)</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>Dica:</strong> Guarde na pasta de scripts os scripts que você usa com frequência. Eles aparecem então diretamente no menu <strong>Ferramentas &gt; Scripts</strong>.</p>
+</blockquote>
+<h2 id="no-es-b-sicas-da-interface"><a name="no-es-b-sicas-da-interface"></a>Noções básicas da interface</h2>
+<p>Os scripts são JavaScript (ECMAScript 7) e trabalham com o documento por meio do objeto <code>tg</code>.</p>
+<ul>
+<li>Medidas em <strong>milímetros</strong>, coordenadas da página: (0,0) é o canto superior esquerdo, y aumenta para baixo.</li>
+<li>Cores como <code>"#rrggbb"</code>, <code>"#rrggbbaa"</code> ou nomes como <code>"orange"</code> ou <code>"royalblue"</code>; <code>null</code> significa sem cor.</li>
+<li>Novos objetos recebem o preenchimento e o contorno padrão. Após a execução, o último objeto criado fica selecionado (ou o que <code>tg.select</code> tiver definido).</li>
+</ul>
+<h2 id="o-objeto-tg"><a name="o-objeto-tg"></a>O objeto tg</h2>
+<table>
+<thead>
+<tr>
+<th>Propriedade / função</th>
+<th>Significado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>tg.pageCount</code></td>
+<td>número de páginas</td>
+</tr>
+<tr>
+<td><code>tg.currentPage</code></td>
+<td>página atual (a partir de 1), pode ser definida</td>
+</tr>
+<tr>
+<td><code>tg.pageWidth</code>, <code>tg.pageHeight</code></td>
+<td>tamanho da página atual em mm</td>
+</tr>
+<tr>
+<td><code>tg.version</code></td>
+<td>versão da interface de scripts</td>
+</tr>
+<tr>
+<td><code>tg.rectangle(x, y, w, h, radius?)</code></td>
+<td>retângulo, opcionalmente com cantos arredondados</td>
+</tr>
+<tr>
+<td><code>tg.ellipse(x, y, w, h)</code></td>
+<td>elipse</td>
+</tr>
+<tr>
+<td><code>tg.polygon(x, y, w, h, corners?, star?)</code></td>
+<td>polígono ou estrela (padrão 5 cantos)</td>
+</tr>
+<tr>
+<td><code>tg.line(x1, y1, x2, y2)</code></td>
+<td>linha</td>
+</tr>
+<tr>
+<td><code>tg.polyline([[x, y], …], closed?)</code></td>
+<td>linha poligonal</td>
+</tr>
+<tr>
+<td><code>tg.text(x, y, text, pt?, font?)</code></td>
+<td>texto artístico (padrão 24 pt)</td>
+</tr>
+<tr>
+<td><code>tg.selection()</code></td>
+<td>objetos selecionados</td>
+</tr>
+<tr>
+<td><code>tg.select(obj)</code> ou <code>tg.select([obj, …])</code></td>
+<td>definir a seleção</td>
+</tr>
+<tr>
+<td><code>tg.objects()</code></td>
+<td>todos os objetos da página atual</td>
+</tr>
+<tr>
+<td><code>tg.find(id)</code></td>
+<td>objeto pelo seu número</td>
+</tr>
+<tr>
+<td><code>console.log(…)</code>, <code>tg.print(…)</code></td>
+<td>saída na janela de encaixe</td>
+</tr>
+</tbody>
+</table>
+<h2 id="objetos"><a name="objetos"></a>Objetos</h2>
+<p>As funções de <code>tg</code> retornam objetos com estas propriedades e funções:</p>
+<table>
+<thead>
+<tr>
+<th>Propriedade / função</th>
+<th>Significado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code>, <code>type</code></td>
+<td>número e tipo (<code>rectangle</code>, <code>ellipse</code>, <code>polygon</code>, <code>curve</code>, <code>text</code>, <code>table</code>, <code>image</code> …)</td>
+</tr>
+<tr>
+<td><code>x</code>, <code>y</code>, <code>width</code>, <code>height</code></td>
+<td>retângulo delimitador; defini-los move ou dimensiona o objeto</td>
+</tr>
+<tr>
+<td><code>fill</code>, <code>stroke</code>, <code>strokeWidth</code></td>
+<td>cor de preenchimento, cor do contorno, largura do contorno em mm</td>
+</tr>
+<tr>
+<td><code>text</code></td>
+<td>conteúdo de um objeto de texto</td>
+</tr>
+<tr>
+<td><code>name</code></td>
+<td>nome no Gerenciador de objetos</td>
+</tr>
+<tr>
+<td><code>move(dx, dy)</code>, <code>moveTo(x, y)</code></td>
+<td>mover, de forma relativa ou para uma posição</td>
+</tr>
+<tr>
+<td><code>rotate(degrees, cx?, cy?)</code></td>
+<td>girar no sentido anti-horário; sem centro, em torno do meio</td>
+</tr>
+<tr>
+<td><code>scale(sx, sy?)</code></td>
+<td>dimensionar em torno do centro</td>
+</tr>
+<tr>
+<td><code>duplicate(dx?, dy?)</code></td>
+<td>copiar; retorna o novo objeto</td>
+</tr>
+<tr>
+<td><code>remove()</code></td>
+<td>excluir</td>
+</tr>
+<tr>
+<td><code>properties()</code>, <code>get(name)</code>, <code>set(name, value)</code></td>
+<td>ler e definir valores da barra de propriedades, p. ex. <code>points</code> para um polígono, <code>rows</code>/<code>columns</code> para uma tabela</td>
+</tr>
+</tbody>
+</table>
+<h2 id="exemplos"><a name="exemplos"></a>Exemplos</h2>
+<p>Grade de círculos, cor por coluna:</p>
+<pre><code class="language-js">const colors = [&quot;crimson&quot;, &quot;orange&quot;, &quot;gold&quot;, &quot;seagreen&quot;, &quot;royalblue&quot;];
+for (let r = 0; r &lt; 4; r++)
+    for (let c = 0; c &lt; colors.length; c++) {
+        const k = tg.ellipse(20 + c * 30, 20 + r * 30, 24, 24);
+        k.fill = colors[c];
+        k.stroke = null;
+    }
+</code></pre>
+<p>Mover todos os objetos selecionados 5 mm para a direita e dar a eles um contorno vermelho:</p>
+<pre><code class="language-js">for (const o of tg.selection()) {
+    o.move(5, 0);
+    o.stroke = &quot;red&quot;;
+}
+</code></pre>
+<p>Gerar informações da página:</p>
+<pre><code class="language-js">console.log(tg.currentPage, &quot;/&quot;, tg.pageCount, &quot;–&quot;, tg.pageWidth, &quot;x&quot;, tg.pageHeight, &quot;mm&quot;);
+</code></pre>
+<blockquote>
+<p><strong>Dica:</strong> O <a href="09-ki.html#docker-ai">Assistente de IA</a> desenha formas simples por conta própria usando scripts como estes.</p>
+</blockquote>
+</body></html>

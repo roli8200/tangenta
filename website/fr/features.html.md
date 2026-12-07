@@ -120,7 +120,7 @@ De la première ligne à la feuille imprimée : tout ce que TANGENTA sait faire,
 
 ### Interface
 
-- En sept langues
+- En sept langues, aide (F1) comprise
 - Raccourci personnel pour chaque commande
 - Fenêtres ancrables en onglets ou empilées
 - Champs numériques qui calculent (297/2)

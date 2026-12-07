@@ -2,6 +2,7 @@
 
 #include "AiTools.h"
 
+#include <QCoreApplication>
 #include <QHostAddress>
 #include <QJsonArray>
 #include <QJsonDocument>
@@ -158,7 +159,7 @@ void McpServer::handle(const QByteArray& body, std::function<void(int, const QBy
     QJsonParseError error;
     const QJsonDocument doc = QJsonDocument::fromJson(body, &error);
     if (error.error != QJsonParseError::NoError || !doc.isObject())
-        return reply(400, rpcError(QJsonValue::Null, -32700, QStringLiteral("Parse error")));
+        return reply(400, rpcError(QJsonValue::Null, -32700, QCoreApplication::translate("vek::McpServer", "Parse error")));
     const QJsonObject msg = doc.object();
     const QString method = msg.value(QStringLiteral("method")).toString();
     const QJsonValue id = msg.value(QStringLiteral("id"));
@@ -172,7 +173,7 @@ void McpServer::handle(const QByteArray& body, std::function<void(int, const QBy
                                          {QStringLiteral("serverInfo"), QJsonObject{{QStringLiteral("name"), QStringLiteral("tangenta")},
                                                                                     {QStringLiteral("version"), QStringLiteral("1.0")}}},
                                          {QStringLiteral("instructions"),
-                                          QStringLiteral("Werkzeuge des Vektorgrafikprogramms TANGENTA für das gerade offene Dokument.")}}));
+                                          QCoreApplication::translate("vek::McpServer", "Werkzeuge des Vektorgrafikprogramms TANGENTA für das gerade offene Dokument.")}}));
     }
     if (method == QLatin1String("ping"))
         return reply(200, rpcResult(id, {}));
@@ -199,7 +200,7 @@ void McpServer::handle(const QByteArray& body, std::function<void(int, const QBy
         });
         return;
     }
-    reply(200, rpcError(id, -32601, QStringLiteral("Unbekannte Methode: %1").arg(method)));
+    reply(200, rpcError(id, -32601, QCoreApplication::translate("vek::McpServer", "Unbekannte Methode: %1").arg(method)));
 }
 
 } // namespace vek

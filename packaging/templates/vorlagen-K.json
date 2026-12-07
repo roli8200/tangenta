@@ -1,0 +1,338 @@
+[
+ {
+  "datei": "Schule/Kita-Infoblatt-Chaeferhuus.vte",
+  "titel_de": "Kita-Infoblatt für Eltern",
+  "titel_en": "Daycare information sheet",
+  "kategorie": "Schule",
+  "format": "A4 hoch",
+  "seiten": 1,
+  "schriften": [
+   "Fredoka",
+   "Nunito"
+  ],
+  "bilder": [
+   {
+    "datei": "kita-garten.png",
+    "herkunft": "OpenAI gpt-image-2 (über ~/Claude/gen_image.py), Prompt: Children's book illustration in soft gouache and coloured pencil texture, warm friendly colours, no text. A cosy kindergarten garden on a sunny spring morning: a small wooden playhouse with a red door, a sandpit with buckets and spades, a low wooden fence, an apple tree in blossom, colourful bunting between two trees, a little vegetable bed with sunflowers, soft green lawn, blue sky with a few round clouds, no people."
+   }
+  ],
+  "quelle": "Vorbild: Kita-Steckbrief/Elterninformation, eigene Gestaltung"
+ },
+ {
+  "datei": "Schule/Elternbrief-Schule.vte",
+  "titel_de": "Elternbrief mit Rückmeldetalon",
+  "titel_en": "Letter to parents with reply slip",
+  "kategorie": "Schule",
+  "format": "A4 hoch",
+  "seiten": 1,
+  "schriften": [
+   "Lexend",
+   "Playwrite DE Grund"
+  ],
+  "bilder": [
+   {
+    "datei": "elternbrief-schulhaus.png",
+    "herkunft": "OpenAI gpt-image-2 (über ~/Claude/gen_image.py), Prompt: Children's book illustration in soft gouache and coloured pencil texture, warm friendly colours, no text. A small traditional village schoolhouse with a little clock tower, light walls and green shutters, a chestnut tree and a few bicycles in front, autumn leaves, drawn as a loose vignette, plain white background. The motif sits on the right side of the image."
+   }
+  ],
+  "quelle": "Vorbild: Elternbrief Schule (bfu-Elternbrief, Schulfahrten-Bayern), eigene Gestaltung"
+ },
+ {
+  "datei": "Karten/Lesezeichen-Kinder.vte",
+  "titel_de": "Lesezeichen für Kinder (4 auf A4)",
+  "titel_en": "Bookmarks for kids (4 per sheet)",
+  "kategorie": "Karten",
+  "format": "A4 quer, 4 Lesezeichen 60×190 mm",
+  "seiten": 1,
+  "schriften": [
+   "Atkinson Hyperlegible",
+   "Sniglet"
+  ],
+  "bilder": [
+   {
+    "datei": "lz-fuchs.png",
+    "herkunft": "OpenAI gpt-image-2 (über ~/Claude/gen_image.py), Prompt: Children's book illustration in soft gouache and coloured pencil texture, warm friendly colours, no text. A little red fox sitting on a mossy tree stump in a twilight forest, reading a big open book by the light of a lantern, fireflies glowing, tall dark green fir trees, tall vertical composition with the fox in the lower half and calm dark blue sky above."
+   },
+   {
+    "datei": "lz-weltall.png",
+    "herkunft": "OpenAI gpt-image-2 (über ~/Claude/gen_image.py), Prompt: Children's book illustration in soft gouache and coloured pencil texture, warm friendly colours, no text. A small cat in a round astronaut helmet floating among colourful planets, a ringed planet, a crescent moon and twinkling stars in a deep violet night sky, a tiny rocket leaving a dotted trail, tall vertical composition."
+   },
+   {
+    "datei": "lz-meer.png",
+    "herkunft": "OpenAI gpt-image-2 (über ~/Claude/gen_image.py), Prompt: Children's book illustration in soft gouache and coloured pencil texture, warm friendly colours, no text. Under the sea: a friendly blue whale swimming upwards past coral, seaweed and a school of small yellow fish, light rays from the turquoise surface, bubbles, tall vertical composition with deep blue at the bottom and bright turquoise at the top."
+   },
+   {
+    "datei": "lz-drache.png",
+    "herkunft": "OpenAI gpt-image-2 (über ~/Claude/gen_image.py), Prompt: Children's book illustration in soft gouache and coloured pencil texture, warm friendly colours, no text. A small friendly green dragon curled up asleep on a tall stack of old books, a cup of tea and a candle next to it, warm library light, a window with a starry night sky, tall vertical composition."
+   }
+  ],
+  "quelle": "Vorbild: Kinder-Lesezeichen (Canva, Ausmal-Lesezeichen), eigene Gestaltung"
+ },
+ {
+  "datei": "Gutscheine-Urkunden/Sternen-Pass-Belohnungskarte.vte",
+  "titel_de": "Sternen-Pass (Belohnungs- und Stickerkarte)",
+  "titel_en": "Star pass (reward sticker chart)",
+  "kategorie": "Gutscheine-Urkunden",
+  "format": "A4 hoch, 2 Karten A5 quer",
+  "seiten": 1,
+  "schriften": [
+   "Quicksand",
+   "Titan One"
+  ],
+  "bilder": [
+   {
+    "datei": "sterne-baer.png",
+    "herkunft": "OpenAI gpt-image-2 (über ~/Claude/gen_image.py), Prompt: Children's book illustration in soft gouache and coloured pencil texture, warm friendly colours, no text. A cute little teddy bear astronaut in a white space suit waving happily while floating, holding a big golden star, a few small stars and a tiny planet around, plain white background."
+   }
+  ],
+  "quelle": "Vorbild: Belohnungs-/Stickerkarten für Kinder (Betzold, Adobe Express), eigene Gestaltung"
+ },
+ {
+  "datei": "Broschueren/Ferienpass-Programm.vte",
+  "titel_de": "Ferienpass-Programm",
+  "titel_en": "Holiday pass programme",
+  "kategorie": "Broschueren",
+  "format": "A4 hoch, 2 Seiten",
+  "seiten": 2,
+  "schriften": [
+   "Figtree",
+   "Lilita One"
+  ],
+  "bilder": [
+   {
+    "datei": "ferienpass.png",
+    "herkunft": "OpenAI gpt-image-2 (über ~/Claude/gen_image.py), Prompt: Children's book illustration in soft gouache and coloured pencil texture, warm friendly colours, no text. A cheerful summer holiday landscape by a lake in the Swiss pre-alps: a red canoe on the water, a small tent on the meadow, two bicycles leaning on a fence, a kite in the sky, a campfire circle with logs, a sailing boat, hills and distant mountains, bright summer sky, small children seen from far away playing, no faces in detail."
+   }
+  ],
+  "quelle": "Vorbild: Ferienpass-Hefte Schweizer Gemeinden (Pro Juventute feriennet), eigene Gestaltung"
+ },
+ {
+  "datei": "Schule/Vokabelkarten-Englisch-Tiere.vte",
+  "titel_de": "Vokabelkarten Englisch (Tiere)",
+  "titel_en": "English vocabulary cards (animals)",
+  "kategorie": "Schule",
+  "format": "A4 hoch, 2 Seiten (beidseitig), 9 Karten 63×88 mm",
+  "seiten": 2,
+  "schriften": [
+   "Lexend"
+  ],
+  "bilder": [
+   {
+    "datei": "tier-1-dog.png",
+    "herkunft": "OpenAI gpt-image-2 (über ~/Claude/gen_image.py), Prompt: A sheet of nine separate cute animal illustrations for children's vocabulary cards, arranged in a strict 3 by 3 grid with wide white gaps between them, each animal centred in its own equal square cell, plain pure white background, no borders, no frames, no shadows, no text, soft gouache style, friendly colours. Row 1: a dog, a cat, a fish. Row 2: a bird, a rabbit, a horse. Row 3: a cow, a duck, a mouse."
+   },
+   {
+    "datei": "tier-2-cat.png",
+    "herkunft": "OpenAI gpt-image-2 (über ~/Claude/gen_image.py), Prompt: A sheet of nine separate cute animal illustrations for children's vocabulary cards, arranged in a strict 3 by 3 grid with wide white gaps between them, each animal centred in its own equal square cell, plain pure white background, no borders, no frames, no shadows, no text, soft gouache style, friendly colours. Row 1: a dog, a cat, a fish. Row 2: a bird, a rabbit, a horse. Row 3: a cow, a duck, a mouse."
+   },
+   {
+    "datei": "tier-3-fish.png",
+    "herkunft": "OpenAI gpt-image-2 (über ~/Claude/gen_image.py), Prompt: A sheet of nine separate cute animal illustrations for children's vocabulary cards, arranged in a strict 3 by 3 grid with wide white gaps between them, each animal centred in its own equal square cell, plain pure white background, no borders, no frames, no shadows, no text, soft gouache style, friendly colours. Row 1: a dog, a cat, a fish. Row 2: a bird, a rabbit, a horse. Row 3: a cow, a duck, a mouse."
+   },
+   {
+    "datei": "tier-4-bird.png",
+    "herkunft": "OpenAI gpt-image-2 (über ~/Claude/gen_image.py), Prompt: A sheet of nine separate cute animal illustrations for children's vocabulary cards, arranged in a strict 3 by 3 grid with wide white gaps between them, each animal centred in its own equal square cell, plain pure white background, no borders, no frames, no shadows, no text, soft gouache style, friendly colours. Row 1: a dog, a cat, a fish. Row 2: a bird, a rabbit, a horse. Row 3: a cow, a duck, a mouse."
+   },
+   {
+    "datei": "tier-5-rabbit.png",
+    "herkunft": "OpenAI gpt-image-2 (über ~/Claude/gen_image.py), Prompt: A sheet of nine separate cute animal illustrations for children's vocabulary cards, arranged in a strict 3 by 3 grid with wide white gaps between them, each animal centred in its own equal square cell, plain pure white background, no borders, no frames, no shadows, no text, soft gouache style, friendly colours. Row 1: a dog, a cat, a fish. Row 2: a bird, a rabbit, a horse. Row 3: a cow, a duck, a mouse."
+   },
+   {
+    "datei": "tier-6-horse.png",
+    "herkunft": "OpenAI gpt-image-2 (über ~/Claude/gen_image.py), Prompt: A sheet of nine separate cute animal illustrations for children's vocabulary cards, arranged in a strict 3 by 3 grid with wide white gaps between them, each animal centred in its own equal square cell, plain pure white background, no borders, no frames, no shadows, no text, soft gouache style, friendly colours. Row 1: a dog, a cat, a fish. Row 2: a bird, a rabbit, a horse. Row 3: a cow, a duck, a mouse."
+   },
+   {
+    "datei": "tier-7-cow.png",
+    "herkunft": "OpenAI gpt-image-2 (über ~/Claude/gen_image.py), Prompt: A sheet of nine separate cute animal illustrations for children's vocabulary cards, arranged in a strict 3 by 3 grid with wide white gaps between them, each animal centred in its own equal square cell, plain pure white background, no borders, no frames, no shadows, no text, soft gouache style, friendly colours. Row 1: a dog, a cat, a fish. Row 2: a bird, a rabbit, a horse. Row 3: a cow, a duck, a mouse."
+   },
+   {
+    "datei": "tier-8-duck.png",
+    "herkunft": "OpenAI gpt-image-2 (über ~/Claude/gen_image.py), Prompt: A sheet of nine separate cute animal illustrations for children's vocabulary cards, arranged in a strict 3 by 3 grid with wide white gaps between them, each animal centred in its own equal square cell, plain pure white background, no borders, no frames, no shadows, no text, soft gouache style, friendly colours. Row 1: a dog, a cat, a fish. Row 2: a bird, a rabbit, a horse. Row 3: a cow, a duck, a mouse."
+   },
+   {
+    "datei": "tier-9-mouse.png",
+    "herkunft": "OpenAI gpt-image-2 (über ~/Claude/gen_image.py), Prompt: A sheet of nine separate cute animal illustrations for children's vocabulary cards, arranged in a strict 3 by 3 grid with wide white gaps between them, each animal centred in its own equal square cell, plain pure white background, no borders, no frames, no shadows, no text, soft gouache style, friendly colours. Row 1: a dog, a cat, a fish. Row 2: a bird, a rabbit, a horse. Row 3: a cow, a duck, a mouse."
+   }
+  ],
+  "quelle": "Vorbild: Vokabel-/Bildkarten Englisch Primarschule, eigene Gestaltung"
+ },
+ {
+  "datei": "Schule/Zahlenposter-1-bis-10.vte",
+  "titel_de": "Zahlenposter 1 bis 10",
+  "titel_en": "Numbers poster 1 to 10",
+  "kategorie": "Schule",
+  "format": "A3 hoch (297×420 mm)",
+  "seiten": 1,
+  "schriften": [
+   "Fredoka",
+   "Playwrite DE Grund"
+  ],
+  "bilder": [
+   {
+    "datei": "raupe-motiv.png",
+    "herkunft": "OpenAI gpt-image-2 (über ~/Claude/gen_image.py), Prompt: Children's book illustration in soft gouache and coloured pencil texture, warm friendly colours, no text. A long friendly green caterpillar with a smiling face crawling across the picture from left to right, a few ladybirds, a snail and small flowers along a grass line at the bottom, plain white background. wide flat composition."
+   }
+  ],
+  "quelle": "Vorbild: Lernposter Zahlen mit Zehnerfeld (Kindergarten/1. Klasse), eigene Gestaltung"
+ },
+ {
+  "datei": "Broschueren/Kinderbuch-Doppelseite.vte",
+  "titel_de": "Kinderbuch-Doppelseite",
+  "titel_en": "Picture book spread",
+  "kategorie": "Broschueren",
+  "format": "2 Seiten 210×210 mm als Doppelseite",
+  "seiten": 2,
+  "schriften": [
+   "Chewy",
+   "Literata"
+  ],
+  "bilder": [
+   {
+    "datei": "teich-links.png",
+    "herkunft": "OpenAI gpt-image-2 (über ~/Claude/gen_image.py), Prompt: Children's book illustration in soft gouache and coloured pencil texture, warm friendly colours, no text. Wide storybook double-page scene: a little grey mouse with a red scarf sailing in a walnut-shell boat with a leaf sail across a calm pond at golden sunset, water lilies, reeds and a dragonfly, a curious frog on a lily pad, a big soft peach and lilac sky that fills the upper left area with calm empty space, reflections on the water."
+   },
+   {
+    "datei": "teich-rechts.png",
+    "herkunft": "OpenAI gpt-image-2 (über ~/Claude/gen_image.py), Prompt: Children's book illustration in soft gouache and coloured pencil texture, warm friendly colours, no text. Wide storybook double-page scene: a little grey mouse with a red scarf sailing in a walnut-shell boat with a leaf sail across a calm pond at golden sunset, water lilies, reeds and a dragonfly, a curious frog on a lily pad, a big soft peach and lilac sky that fills the upper left area with calm empty space, reflections on the water."
+   }
+  ],
+  "quelle": "Vorbild: Bilderbuch-Doppelseite mit durchgehender Illustration, eigene Geschichte und Gestaltung"
+ },
+ {
+  "datei": "Kalender/Geburtstagszug-Kalender.vte",
+  "titel_de": "Geburtstagszug (immerwährender Geburtstagskalender)",
+  "titel_en": "Birthday train (perpetual birthday calendar)",
+  "kategorie": "Kalender",
+  "format": "A3 quer (420×297 mm)",
+  "seiten": 1,
+  "schriften": [
+   "Comfortaa",
+   "Patrick Hand"
+  ],
+  "bilder": [
+   {
+    "datei": "zug-wiese.png",
+    "herkunft": "OpenAI gpt-image-2 (über ~/Claude/gen_image.py), Prompt: Children's book illustration in soft gouache and coloured pencil texture, warm friendly colours, no text. Wide gentle landscape background without any vehicles: soft rolling green hills, a few round trees, tiny flowers in the meadow, a light blue sky with round fluffy clouds and a pale sun, very calm and simple, lots of plain sky and meadow, no buildings, no rails."
+   }
+  ],
+  "quelle": "Vorbild: Geburtstagszug/immerwährender Geburtstagskalender Kita, eigene Gestaltung"
+ },
+ {
+  "datei": "Schule/Natur-Bingo-Spielkarten.vte",
+  "titel_de": "Natur-Bingo (2 Spielkarten)",
+  "titel_en": "Nature bingo (2 game cards)",
+  "kategorie": "Schule",
+  "format": "A4 hoch, 2 Karten A5 quer",
+  "seiten": 1,
+  "schriften": [
+   "Luckiest Guy",
+   "Nunito"
+  ],
+  "bilder": [
+   {
+    "datei": "natur-01.png",
+    "herkunft": "OpenAI gpt-image-2 (über ~/Claude/gen_image.py), Prompt: A sticker sheet of sixteen separate cute nature illustrations for a children's nature bingo game, arranged in a strict 4 by 4 grid with wide white gaps, each item centred in its own equal square cell, plain pure white background, no borders, no frames, no text, soft gouache style. Row 1: a pine cone, an oak leaf, a snail, a red mushroom. Row 2: a feather, a smooth grey pebble, a daisy flower, a ladybird. Row 3: a small robin bird, an acorn, a spider web, a butterfly. Row 4: an ant, a forked stick, a fern frond, a hazelnut."
+   },
+   {
+    "datei": "natur-02.png",
+    "herkunft": "OpenAI gpt-image-2 (über ~/Claude/gen_image.py), Prompt: A sticker sheet of sixteen separate cute nature illustrations for a children's nature bingo game, arranged in a strict 4 by 4 grid with wide white gaps, each item centred in its own equal square cell, plain pure white background, no borders, no frames, no text, soft gouache style. Row 1: a pine cone, an oak leaf, a snail, a red mushroom. Row 2: a feather, a smooth grey pebble, a daisy flower, a ladybird. Row 3: a small robin bird, an acorn, a spider web, a butterfly. Row 4: an ant, a forked stick, a fern frond, a hazelnut."
+   },
+   {
+    "datei": "natur-03.png",
+    "herkunft": "OpenAI gpt-image-2 (über ~/Claude/gen_image.py), Prompt: A sticker sheet of sixteen separate cute nature illustrations for a children's nature bingo game, arranged in a strict 4 by 4 grid with wide white gaps, each item centred in its own equal square cell, plain pure white background, no borders, no frames, no text, soft gouache style. Row 1: a pine cone, an oak leaf, a snail, a red mushroom. Row 2: a feather, a smooth grey pebble, a daisy flower, a ladybird. Row 3: a small robin bird, an acorn, a spider web, a butterfly. Row 4: an ant, a forked stick, a fern frond, a hazelnut."
+   },
+   {
+    "datei": "natur-04.png",
+    "herkunft": "OpenAI gpt-image-2 (über ~/Claude/gen_image.py), Prompt: A sticker sheet of sixteen separate cute nature illustrations for a children's nature bingo game, arranged in a strict 4 by 4 grid with wide white gaps, each item centred in its own equal square cell, plain pure white background, no borders, no frames, no text, soft gouache style. Row 1: a pine cone, an oak leaf, a snail, a red mushroom. Row 2: a feather, a smooth grey pebble, a daisy flower, a ladybird. Row 3: a small robin bird, an acorn, a spider web, a butterfly. Row 4: an ant, a forked stick, a fern frond, a hazelnut."
+   },
+   {
+    "datei": "natur-05.png",
+    "herkunft": "OpenAI gpt-image-2 (über ~/Claude/gen_image.py), Prompt: A sticker sheet of sixteen separate cute nature illustrations for a children's nature bingo game, arranged in a strict 4 by 4 grid with wide white gaps, each item centred in its own equal square cell, plain pure white background, no borders, no frames, no text, soft gouache style. Row 1: a pine cone, an oak leaf, a snail, a red mushroom. Row 2: a feather, a smooth grey pebble, a daisy flower, a ladybird. Row 3: a small robin bird, an acorn, a spider web, a butterfly. Row 4: an ant, a forked stick, a fern frond, a hazelnut."
+   },
+   {
+    "datei": "natur-06.png",
+    "herkunft": "OpenAI gpt-image-2 (über ~/Claude/gen_image.py), Prompt: A sticker sheet of sixteen separate cute nature illustrations for a children's nature bingo game, arranged in a strict 4 by 4 grid with wide white gaps, each item centred in its own equal square cell, plain pure white background, no borders, no frames, no text, soft gouache style. Row 1: a pine cone, an oak leaf, a snail, a red mushroom. Row 2: a feather, a smooth grey pebble, a daisy flower, a ladybird. Row 3: a small robin bird, an acorn, a spider web, a butterfly. Row 4: an ant, a forked stick, a fern frond, a hazelnut."
+   },
+   {
+    "datei": "natur-07.png",
+    "herkunft": "OpenAI gpt-image-2 (über ~/Claude/gen_image.py), Prompt: A sticker sheet of sixteen separate cute nature illustrations for a children's nature bingo game, arranged in a strict 4 by 4 grid with wide white gaps, each item centred in its own equal square cell, plain pure white background, no borders, no frames, no text, soft gouache style. Row 1: a pine cone, an oak leaf, a snail, a red mushroom. Row 2: a feather, a smooth grey pebble, a daisy flower, a ladybird. Row 3: a small robin bird, an acorn, a spider web, a butterfly. Row 4: an ant, a forked stick, a fern frond, a hazelnut."
+   },
+   {
+    "datei": "natur-08.png",
+    "herkunft": "OpenAI gpt-image-2 (über ~/Claude/gen_image.py), Prompt: A sticker sheet of sixteen separate cute nature illustrations for a children's nature bingo game, arranged in a strict 4 by 4 grid with wide white gaps, each item centred in its own equal square cell, plain pure white background, no borders, no frames, no text, soft gouache style. Row 1: a pine cone, an oak leaf, a snail, a red mushroom. Row 2: a feather, a smooth grey pebble, a daisy flower, a ladybird. Row 3: a small robin bird, an acorn, a spider web, a butterfly. Row 4: an ant, a forked stick, a fern frond, a hazelnut."
+   },
+   {
+    "datei": "natur-09.png",
+    "herkunft": "OpenAI gpt-image-2 (über ~/Claude/gen_image.py), Prompt: A sticker sheet of sixteen separate cute nature illustrations for a children's nature bingo game, arranged in a strict 4 by 4 grid with wide white gaps, each item centred in its own equal square cell, plain pure white background, no borders, no frames, no text, soft gouache style. Row 1: a pine cone, an oak leaf, a snail, a red mushroom. Row 2: a feather, a smooth grey pebble, a daisy flower, a ladybird. Row 3: a small robin bird, an acorn, a spider web, a butterfly. Row 4: an ant, a forked stick, a fern frond, a hazelnut."
+   },
+   {
+    "datei": "natur-10.png",
+    "herkunft": "OpenAI gpt-image-2 (über ~/Claude/gen_image.py), Prompt: A sticker sheet of sixteen separate cute nature illustrations for a children's nature bingo game, arranged in a strict 4 by 4 grid with wide white gaps, each item centred in its own equal square cell, plain pure white background, no borders, no frames, no text, soft gouache style. Row 1: a pine cone, an oak leaf, a snail, a red mushroom. Row 2: a feather, a smooth grey pebble, a daisy flower, a ladybird. Row 3: a small robin bird, an acorn, a spider web, a butterfly. Row 4: an ant, a forked stick, a fern frond, a hazelnut."
+   },
+   {
+    "datei": "natur-11.png",
+    "herkunft": "OpenAI gpt-image-2 (über ~/Claude/gen_image.py), Prompt: A sticker sheet of sixteen separate cute nature illustrations for a children's nature bingo game, arranged in a strict 4 by 4 grid with wide white gaps, each item centred in its own equal square cell, plain pure white background, no borders, no frames, no text, soft gouache style. Row 1: a pine cone, an oak leaf, a snail, a red mushroom. Row 2: a feather, a smooth grey pebble, a daisy flower, a ladybird. Row 3: a small robin bird, an acorn, a spider web, a butterfly. Row 4: an ant, a forked stick, a fern frond, a hazelnut."
+   },
+   {
+    "datei": "natur-12.png",
+    "herkunft": "OpenAI gpt-image-2 (über ~/Claude/gen_image.py), Prompt: A sticker sheet of sixteen separate cute nature illustrations for a children's nature bingo game, arranged in a strict 4 by 4 grid with wide white gaps, each item centred in its own equal square cell, plain pure white background, no borders, no frames, no text, soft gouache style. Row 1: a pine cone, an oak leaf, a snail, a red mushroom. Row 2: a feather, a smooth grey pebble, a daisy flower, a ladybird. Row 3: a small robin bird, an acorn, a spider web, a butterfly. Row 4: an ant, a forked stick, a fern frond, a hazelnut."
+   },
+   {
+    "datei": "natur-13.png",
+    "herkunft": "OpenAI gpt-image-2 (über ~/Claude/gen_image.py), Prompt: A sticker sheet of sixteen separate cute nature illustrations for a children's nature bingo game, arranged in a strict 4 by 4 grid with wide white gaps, each item centred in its own equal square cell, plain pure white background, no borders, no frames, no text, soft gouache style. Row 1: a pine cone, an oak leaf, a snail, a red mushroom. Row 2: a feather, a smooth grey pebble, a daisy flower, a ladybird. Row 3: a small robin bird, an acorn, a spider web, a butterfly. Row 4: an ant, a forked stick, a fern frond, a hazelnut."
+   },
+   {
+    "datei": "natur-14.png",
+    "herkunft": "OpenAI gpt-image-2 (über ~/Claude/gen_image.py), Prompt: A sticker sheet of sixteen separate cute nature illustrations for a children's nature bingo game, arranged in a strict 4 by 4 grid with wide white gaps, each item centred in its own equal square cell, plain pure white background, no borders, no frames, no text, soft gouache style. Row 1: a pine cone, an oak leaf, a snail, a red mushroom. Row 2: a feather, a smooth grey pebble, a daisy flower, a ladybird. Row 3: a small robin bird, an acorn, a spider web, a butterfly. Row 4: an ant, a forked stick, a fern frond, a hazelnut."
+   },
+   {
+    "datei": "natur-15.png",
+    "herkunft": "OpenAI gpt-image-2 (über ~/Claude/gen_image.py), Prompt: A sticker sheet of sixteen separate cute nature illustrations for a children's nature bingo game, arranged in a strict 4 by 4 grid with wide white gaps, each item centred in its own equal square cell, plain pure white background, no borders, no frames, no text, soft gouache style. Row 1: a pine cone, an oak leaf, a snail, a red mushroom. Row 2: a feather, a smooth grey pebble, a daisy flower, a ladybird. Row 3: a small robin bird, an acorn, a spider web, a butterfly. Row 4: an ant, a forked stick, a fern frond, a hazelnut."
+   },
+   {
+    "datei": "natur-16.png",
+    "herkunft": "OpenAI gpt-image-2 (über ~/Claude/gen_image.py), Prompt: A sticker sheet of sixteen separate cute nature illustrations for a children's nature bingo game, arranged in a strict 4 by 4 grid with wide white gaps, each item centred in its own equal square cell, plain pure white background, no borders, no frames, no text, soft gouache style. Row 1: a pine cone, an oak leaf, a snail, a red mushroom. Row 2: a feather, a smooth grey pebble, a daisy flower, a ladybird. Row 3: a small robin bird, an acorn, a spider web, a butterfly. Row 4: an ant, a forked stick, a fern frond, a hazelnut."
+   }
+  ],
+  "quelle": "Vorbild: Wald-/Naturbingo zum Ausdrucken (Familienportal NRW, Kribbelbunt), eigene Gestaltung"
+ },
+ {
+  "datei": "Schule/Schulreise-Infoblatt.vte",
+  "titel_de": "Schulreise-Infoblatt mit Packliste",
+  "titel_en": "School trip information sheet",
+  "kategorie": "Schule",
+  "format": "A4 hoch",
+  "seiten": 1,
+  "schriften": [
+   "Atkinson Hyperlegible",
+   "Outfit"
+  ],
+  "bilder": [
+   {
+    "datei": "schulreise.png",
+    "herkunft": "OpenAI gpt-image-2 (über ~/Claude/gen_image.py), Prompt: Children's book illustration in soft gouache and coloured pencil texture, warm friendly colours, no text. A sunny Swiss mountain excursion scene: a turquoise alpine lake, a winding hiking path through flower meadows, a small red cable car gondola on a wire, a wooden signpost without writing, a picnic blanket with a basket, fir trees and grey rocky peaks with a little snow, a group of tiny hikers seen from far away, bright summer sky."
+   }
+  ],
+  "quelle": "Vorbild: bfu «Sichere Schulreise» (Elternbrief, Checkliste), eigene Gestaltung"
+ },
+ {
+  "datei": "Gutscheine-Urkunden/Kindergarten-Urkunde-Schulstart.vte",
+  "titel_de": "Kindergarten-Urkunde zum Schulstart",
+  "titel_en": "Kindergarten graduation certificate",
+  "kategorie": "Gutscheine-Urkunden",
+  "format": "A4 quer",
+  "seiten": 1,
+  "schriften": [
+   "Chewy",
+   "Nunito",
+   "Playwrite DE SAS"
+  ],
+  "bilder": [
+   {
+    "datei": "urkunde-thek.png",
+    "herkunft": "OpenAI gpt-image-2 (über ~/Claude/gen_image.py), Prompt: Children's book illustration in soft gouache and coloured pencil texture, warm friendly colours, no text. A colourful school backpack with two pencils, a ruler and a small reading book peeking out, a few golden stars and confetti dots around it, plain white background."
+   }
+  ],
+  "quelle": "Vorbild: Kindergarten-Abschlussurkunde (Canva «Urkunde Kinder»), eigene Gestaltung"
+ }
+]

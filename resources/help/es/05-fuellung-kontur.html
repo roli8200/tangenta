@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Relleno y contorno</title><style>
+body { font-size: 10pt; color: #1d1d1d; }
+h1 { font-size: 18pt; color: #1f2d3a; margin-top: 4px; margin-bottom: 10px; }
+h2 { font-size: 13pt; color: #1f2d3a; margin-top: 18px; margin-bottom: 6px; }
+h3 { font-size: 11pt; color: #1f2d3a; margin-top: 12px; margin-bottom: 4px; }
+p, li { line-height: 135%; }
+code { font-family: Consolas, 'DejaVu Sans Mono', monospace; background-color: #f2f3f5; }
+pre { font-family: Consolas, 'DejaVu Sans Mono', monospace; background-color: #f2f3f5; padding: 6px; }
+table { border-collapse: collapse; margin-top: 4px; margin-bottom: 8px; }
+th { background-color: #e4ecf6; text-align: left; padding: 3px 8px; }
+td { padding: 3px 8px; }
+blockquote { background-color: #fff6e5; margin: 6px 0px; padding: 4px 10px; }
+a { color: #1f5fae; }
+</style></head>
+<body>
+<h1 id="relleno-y-contorno"><a name="relleno-y-contorno"></a>Relleno y contorno</h1>
+<p>Cada objeto tiene un relleno (el área) y un contorno (la línea del borde). Este capítulo muestra cómo elegir colores, crear rellenos degradados, patrones y rellenos de malla, y cómo ajustar contornos con grosor, estilo de línea, esquinas y puntas de flecha.</p>
+<h2 id="visi-n-general"><a name="visi-n-general"></a>Visión general</h2>
+<p>Puede acceder al relleno y al contorno de varias maneras:</p>
+<ul>
+<li><strong>Paleta de colores</strong> en el borde derecho de la ventana: el clic izquierdo rellena, el clic derecho colorea el contorno.</li>
+<li><strong>Organizar &gt; Relleno</strong> y <strong>Organizar &gt; Contorno</strong> con todos los tipos de relleno y comandos de contorno. Los mismos comandos están en los menús desplegables <strong>Relleno</strong> y <strong>Contorno</strong> de la caja de herramientas.</li>
+<li><strong>Barra de propiedades</strong>: grosor de contorno, estilo de línea y puntas de flecha del objeto seleccionado.</li>
+<li><strong>Ventana acoplable Propiedades de objeto</strong> (<code>Alt+Enter</code>): relleno, contorno, transparencia y modo de fusión de un vistazo.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Comando</th>
+<th>Atajo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Relleno uniforme …</td>
+<td><code>Shift+F11</code></td>
+</tr>
+<tr>
+<td>Relleno degradado …</td>
+<td><code>F11</code></td>
+</tr>
+<tr>
+<td>Pluma de contorno …</td>
+<td><code>F12</code></td>
+</tr>
+<tr>
+<td>Color de contorno …</td>
+<td><code>Shift+F12</code></td>
+</tr>
+<tr>
+<td>Relleno interactivo (herramienta)</td>
+<td><code>G</code></td>
+</tr>
+<tr>
+<td>Relleno de malla (herramienta)</td>
+<td><code>M</code></td>
+</tr>
+<tr>
+<td>Propiedades de objeto</td>
+<td><code>Alt+Enter</code></td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>Consejo:</strong> Si no hay nada seleccionado al elegir un color, este se convierte en el predeterminado para los objetos que dibuje después.</p>
+</blockquote>
+<h2 id="paleta-de-colores"><a name="paleta-de-colores"></a>Paleta de colores</h2>
+<p>La paleta de colores muestra los colores estándar como muestras de color. La muestra <strong>Ninguno</strong> (tachada) quita el relleno o el contorno.</p>
+<ul>
+<li><strong>Clic izquierdo</strong> en una muestra de color: relleno de los objetos seleccionados.</li>
+<li><strong>Clic derecho</strong> en una muestra de color: color de contorno de los objetos seleccionados.</li>
+<li><strong>Arrastrar un color</strong>: si arrastra una muestra de color con el botón izquierdo del ratón sobre un objeto, ese objeto recibe el color como relleno, aunque no esté seleccionado. Con la herramienta <strong>Relleno interactivo</strong>, un color arrastrado colorea un nodo del relleno degradado o añade un nodo nuevo en la línea de degradado.</li>
+<li>El botón de la parte superior de la paleta (<strong>Desplegar paleta de colores</strong>) muestra todos los colores en columnas, uno junto a otro.</li>
+<li>Si no caben todos los colores en la barra, desplácese con las flechas o con la rueda del ratón.</li>
+<li>Al pasar el ratón por encima de una muestra de color, la información sobre herramientas muestra el nombre, los valores RGB y el valor hexadecimal del color.</li>
+</ul>
+<p>Los colores propios se añaden con el <strong>Cuentagotas de color</strong> (véase «Tomar colores con el cuentagotas» más abajo).</p>
+<h2 id="paleta-del-documento"><a name="paleta-del-documento"></a>Paleta del documento</h2>
+<p>La <strong>paleta del documento</strong> es la barra de colores de la parte inferior, encima de la barra de estado (<strong>Ventana &gt; Paleta del documento</strong>). Pertenece al documento y se guarda con él.</p>
+<ul>
+<li>Delante están <strong>+</strong> (color nuevo) y el campo <strong>Ninguno</strong>, seguidos de sus <strong>colores propios</strong>. Tras una línea fina aparecen automáticamente todos los demás colores usados en el documento (rellenos, colores de degradado, contornos, colores de texto).</li>
+<li>El <strong>clic izquierdo</strong> colorea el relleno de la selección; el <strong>clic derecho</strong>, el contorno. Una muestra se puede arrastrar al área de dibujo igual que en la paleta de colores.</li>
+<li><strong>Color nuevo</strong>: haga clic en <strong>+</strong> para abrir el diálogo de color.</li>
+<li><strong>Tomar colores de la paleta de colores</strong>: arrastre una muestra de la paleta de colores de la derecha (o del diálogo de color) a la paleta del documento.</li>
+<li><strong>Menú</strong>: haga clic con el botón derecho en un lugar vacío o mantenga pulsado el botón derecho sobre una muestra. Ofrece <strong>Nuevo color …</strong>, <strong>Añadir colores de la selección</strong>, para los colores propios <strong>Editar color …</strong> y <strong>Quitar de la paleta</strong>, y para los colores usados <strong>Conservar el color en la paleta</strong>.</li>
+</ul>
+<p>Los cambios en la paleta del documento se pueden deshacer.</p>
+<h2 id="dlg-color"><a name="dlg-color"></a>Elegir un color</h2>
+<p>El diálogo de color aparece siempre que se ajusta un único color: con <strong>Organizar &gt; Relleno &gt; Relleno uniforme …</strong> (<code>Shift+F11</code>), <strong>Organizar &gt; Contorno &gt; Color de contorno …</strong> (<code>Shift+F12</code>) y con cada campo de color de otros diálogos.</p>
+<p>El diálogo tiene dos pestañas:</p>
+<ul>
+<li><strong>Modelos</strong>: en <strong>Modelo:</strong>, elija entre RGB y HSB. En el campo grande ajusta la saturación y el brillo; en la franja vertical de al lado, el tono.</li>
+<li><strong>Paletas</strong>: la <strong>Paleta RGB predeterminada</strong> como cuadrícula. Con el control deslizante <strong>Tinta:</strong> aclara el color elegido (100 = color pleno).</li>
+</ul>
+<p>En el lado derecho del diálogo:</p>
+<ul>
+<li><strong>Cuentagotas</strong> (icono arriba a la izquierda): haga clic en él y luego en cualquier lugar de la pantalla para tomar un color, incluso fuera de TANGENTA.</li>
+<li><strong>Vista previa</strong>: el color anterior arriba, el color nuevo abajo.</li>
+<li><strong>Hex</strong>: el valor del color como número hexadecimal, por ejemplo <code>1F5FAE</code>. Puede escribirlo directamente.</li>
+<li>Tres campos numéricos con los valores del modelo elegido (R, G, B o H, S, B).</li>
+<li><strong>Nombre:</strong> elija un color con nombre de la paleta estándar.</li>
+</ul>
+<p>Confirme con <strong>Aceptar</strong>.</p>
+<h2 id="relleno-uniforme"><a name="relleno-uniforme"></a>Relleno uniforme</h2>
+<p>Un relleno uniforme es un solo color.</p>
+<ol>
+<li>Seleccione el objeto.</li>
+<li>Haga clic en un color de la paleta, o elija <strong>Organizar &gt; Relleno &gt; Relleno uniforme …</strong> (<code>Shift+F11</code>) y ajuste el color en el <a href="#dlg-color">diálogo de color</a>.</li>
+</ol>
+<p><strong>Organizar &gt; Relleno &gt; Sin relleno</strong> hace transparente el interior del objeto; solo queda visible el contorno.</p>
+<h2 id="dlg-gradient"><a name="dlg-gradient"></a>Relleno degradado</h2>
+<p>Un relleno degradado pasa de un color a otro, a través de tantos colores intermedios como desee. Abra el diálogo con <strong>Organizar &gt; Relleno &gt; Relleno degradado …</strong> (<code>F11</code>). Si el objeto todavía no tiene un relleno degradado, el diálogo empieza con un relleno lineal del color de relleno anterior a blanco.</p>
+<p>Ajustes del diálogo <strong>Relleno degradado</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Efecto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Tipo:</strong></td>
+<td><strong>Lineal</strong> (recto), <strong>Radial</strong> (circular desde el centro) o <strong>Cónico</strong> (alrededor del punto central)</td>
+</tr>
+<tr>
+<td><strong>Desplazamiento del centro</strong> – <strong>Horizontal:</strong> / <strong>Vertical:</strong></td>
+<td>desplaza el centro de los rellenos radiales y cónicos, en porcentaje del tamaño del objeto</td>
+</tr>
+<tr>
+<td><strong>Ángulo:</strong></td>
+<td>dirección del relleno en grados</td>
+</tr>
+<tr>
+<td><strong>Relleno de borde:</strong></td>
+<td>parte al inicio y al final que muestra el color final sin cambios (de 0 a 49 %)</td>
+</tr>
+</tbody>
+</table>
+<p>En <strong>Mezcla de colores</strong>, elija:</p>
+<ul>
+<li><strong>Dos colores</strong>: <strong>De:</strong> y <strong>A:</strong> definen el color inicial y el final; el control deslizante <strong>Punto medio:</strong> mueve el punto en el que ambos colores se mezclan a partes iguales.</li>
+<li><strong>Personalizado</strong>: en la barra de color añade tantos puntos de color como desee. Un clic selecciona un punto de color, arrastrar lo mueve, un doble clic añade uno nuevo, <code>Del</code> elimina el seleccionado. Para el punto seleccionado, ajuste <strong>Posición:</strong> (en %) y <strong>Color:</strong>.</li>
+</ul>
+<p>La vista previa muestra el relleno con las proporciones del objeto.</p>
+<p><img alt="Diálogo Relleno degradado con un relleno personalizado de tres puntos de color" src="../img/en/dlg-gradient.png" width="720" /></p>
+<h3 id="editar-el-relleno-directamente-en-el-objeto"><a name="editar-el-relleno-directamente-en-el-objeto"></a>Editar el relleno directamente en el objeto</h3>
+<p>Con la herramienta <strong>Relleno interactivo</strong> (<code>G</code>) crea rellenos degradados directamente en el área de dibujo; véase también <a href="03-werkzeuge.html#tool-fill">Herramientas</a>.</p>
+<ol>
+<li>Seleccione el objeto y pulse <code>G</code>.</li>
+<li>Arrastre sobre el objeto: se crea un relleno lineal del color de relleno anterior a blanco a lo largo de la línea arrastrada.</li>
+<li>Arrastre los puntos extremos para cambiar la dirección y la longitud.</li>
+</ol>
+<p>Más acciones:</p>
+<ul>
+<li><strong>Hacer clic en un nodo</strong>: junto al nodo aparece una pequeña ventana con el color, el cuentagotas, la transparencia del nodo y, en los nodos intermedios, su posición.</li>
+<li><strong>Doble clic en la línea de degradado</strong>: añade allí un nodo con el color de ese punto.</li>
+<li><strong>Clic derecho en un nodo intermedio</strong> o pulsar <code>Del</code>: lo quita.</li>
+<li><strong>Hacer clic en un color de la paleta</strong> con un nodo seleccionado: colorea el nodo.</li>
+<li><strong>Arrastrar un color de la paleta sobre un nodo o la línea</strong>: colorea el nodo o añade un nodo nuevo con ese color.</li>
+<li>Con dos colores, mueva el punto medio con el control deslizante del centro de la línea.</li>
+</ul>
+<p>En la barra de propiedades ajusta <strong>Tipo de relleno</strong> (Sin relleno, Uniforme, Lineal, Radial, Cónico), <strong>Color inicial</strong>, <strong>Color final</strong>, <strong>Ángulo del degradado</strong> y <strong>Relleno de borde</strong>. <strong>Relleno degradado …</strong> abre el diálogo.</p>
+<p><a href="https://www.youtube.com/watch?v=kMmbYMK-XjA">Vídeo: Letra T como cinta plegada – Relleno inteligente y relleno degradado</a>
+<a href="https://www.youtube.com/watch?v=WIikt-8EeLI">Vídeo: Infografía con cintas de papel plegadas – rellenos degradados, brillo y tono</a>
+<a href="https://www.youtube.com/watch?v=WoF8l2iVe-w">Vídeo: Diseño de logotipos: gota de loto con la herramienta Bézier y rellenos degradados</a></p>
+<h2 id="dlg-pattern"><a name="dlg-pattern"></a>Relleno de patrón y de textura</h2>
+<p><strong>Organizar &gt; Relleno &gt; Relleno de patrón …</strong> y <strong>Organizar &gt; Relleno &gt; Relleno de textura …</strong> abren el diálogo <strong>Relleno de patrón y de textura</strong>. En la parte superior, elija el tipo:</p>
+<ul>
+<li><strong>Dos colores</strong>: un patrón de la lista en dos colores. <strong>Primer plano:</strong> y <strong>Fondo:</strong> definen los colores.</li>
+<li><strong>Mapa de bits</strong>: una imagen se repite en mosaico. Con <strong>Cargar imagen …</strong> elige un archivo de imagen propio (PNG, JPEG, BMP, GIF, TIFF).</li>
+<li><strong>Textura</strong>: una estructura generada de la lista en dos colores (<strong>Color 1:</strong>, <strong>Color 2:</strong>). <strong>Aleatorizar</strong> crea una variante nueva de la misma textura.</li>
+</ul>
+<p><strong>Mosaico:</strong> define el tamaño de una pieza del patrón en milímetros. La vista previa de la derecha muestra el resultado.</p>
+<h2 id="relleno-de-malla"><a name="relleno-de-malla"></a>Relleno de malla</h2>
+<p>Un relleno de malla coloca una cuadrícula de nodos sobre el objeto; cada nodo tiene su propio color y los colores se mezclan suavemente entre ellos. Así se crean transiciones de color en varias direcciones, por ejemplo para brillos o tejidos.</p>
+<ol>
+<li>Elija la herramienta <strong>Relleno de malla</strong> (<code>M</code>); véase también <a href="03-werkzeuge.html#tool-mesh">Herramientas</a>.</li>
+<li>Haga clic dentro del objeto. La malla se crea con el color de relleno anterior.</li>
+<li>Haga clic en un nodo y luego en un color de la paleta.</li>
+</ol>
+<p>Más acciones:</p>
+<ul>
+<li><strong>Arrastrar nodos</strong>: mueve los nodos seleccionados.</li>
+<li><code>Shift</code>+clic: añade nodos a la selección o los quita de ella.</li>
+<li>Arrastrar dentro del objeto junto a los nodos: marco de selección sobre varios nodos.</li>
+<li>En la barra de propiedades, ajuste el <strong>Número de columnas de la malla</strong> y el <strong>Número de filas de la malla</strong>. <strong>Borrar malla</strong> lo convierte de nuevo en un relleno uniforme.</li>
+</ul>
+<p>El valor predeterminado para las mallas nuevas está en <strong>Herramientas &gt; Opciones … &gt; Espacio de trabajo &gt; Caja de herramientas &gt; Relleno de malla</strong>.</p>
+<h2 id="contorno"><a name="contorno"></a>Contorno</h2>
+<p>El contorno es la línea que bordea un objeto o que forma una línea abierta.</p>
+<p>La vía rápida:</p>
+<ul>
+<li><strong>Clic derecho</strong> en un color de la paleta: color de contorno.</li>
+<li><strong>Organizar &gt; Contorno</strong>: <strong>Línea finísima</strong>, <strong>0,25 mm</strong>, <strong>0,5 mm</strong>, <strong>1 mm</strong>, <strong>2 mm</strong> ajustan el grosor directamente; <strong>Sin contorno</strong> lo quita.</li>
+<li><strong>Barra de propiedades</strong>: el campo <strong>Grosor de contorno</strong> y la lista <strong>Estilo de línea</strong>. En las líneas con extremos abiertos se añaden <strong>Punta de flecha al inicio</strong> y <strong>Punta de flecha al final</strong>.</li>
+</ul>
+<p>Si desea seguir editando el contorno como un objeto independiente que se puede rellenar, elija <strong>Organizar &gt; Convertir contorno en objeto</strong> (<code>Ctrl+Shift+Q</code>).</p>
+<h3 id="dlg-outline-pen"><a name="dlg-outline-pen"></a>Pluma de contorno</h3>
+<p>Todos los ajustes del contorno se encuentran en el diálogo <strong>Pluma de contorno</strong>: <strong>Organizar &gt; Contorno &gt; Pluma de contorno …</strong> (<code>F12</code>).</p>
+<table>
+<thead>
+<tr>
+<th>Ajuste</th>
+<th>Efecto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Color:</strong></td>
+<td>color de contorno; <strong>Sin contorno</strong> quita el contorno</td>
+</tr>
+<tr>
+<td><strong>Anchura:</strong></td>
+<td>grosor de línea en mm</td>
+</tr>
+<tr>
+<td><strong>Estilo:</strong></td>
+<td>sólida o discontinua/punteada</td>
+</tr>
+<tr>
+<td><strong>Esquinas</strong></td>
+<td><strong>En ángulo</strong>, <strong>Redondeadas</strong> o <strong>Biseladas</strong></td>
+</tr>
+<tr>
+<td><strong>Extremos de línea</strong></td>
+<td><strong>Plano</strong>, <strong>Redondo</strong> o <strong>Cuadrado</strong></td>
+</tr>
+<tr>
+<td><strong>Posición del contorno</strong></td>
+<td><strong>Centrado</strong> en el trayecto, completamente en el <strong>Interior</strong> o completamente en el <strong>Exterior</strong></td>
+</tr>
+<tr>
+<td><strong>Puntas de flecha</strong> – <strong>Inicio:</strong> / <strong>Final:</strong></td>
+<td>punta de flecha en los extremos de la línea, por ejemplo Flecha abierta, Triángulo, Arpón, Círculo, Cuadrado, Rombo, Barra, Flecha doble, Punto</td>
+</tr>
+<tr>
+<td><strong>Detrás del relleno</strong></td>
+<td>el contorno queda detrás del relleno; de los contornos anchos solo sigue visible la mitad exterior</td>
+</tr>
+<tr>
+<td><strong>Escalar con el objeto</strong></td>
+<td>el grosor del contorno crece y disminuye al escalar el objeto</td>
+</tr>
+<tr>
+<td><strong>Caligrafía</strong> – <strong>Estirar:</strong> / <strong>Ángulo:</strong></td>
+<td>da a la plumilla forma de elipse: por debajo del 100 % la plumilla se vuelve más plana y el ángulo la gira. Así la línea es más gruesa o más fina según su dirección. <strong>Predeterminado</strong> restablece 100 % y 0°</td>
+</tr>
+<tr>
+<td><strong>Anchura variable</strong></td>
+<td>el grosor cambia a lo largo de la línea: valores preestablecidos como <strong>Afilado en ambos extremos</strong>, <strong>Afilado al final</strong>, <strong>Abombado</strong>, <strong>Estrangulado</strong> o <strong>Pincelada</strong>. En el perfil inferior, arrastre los puntos (grosor como múltiplo del grosor de contorno); un doble clic añade un punto, un clic derecho lo quita</td>
+</tr>
+</tbody>
+</table>
+<p>La <strong>Vista previa:</strong> de la derecha muestra un área y una línea abierta con los ajustes actuales.</p>
+<p><img alt="Diálogo Pluma de contorno con puntas de flecha y plumilla caligráfica" src="../img/en/dlg-outline-pen.png" width="568" /></p>
+<p><a href="https://www.youtube.com/watch?v=mULVFW4GiXg">Vídeo: Dar forma a un texto: envoltura a partir de objeto, degradado dorado y doble contorno</a></p>
+<h2 id="docker-properties"><a name="docker-properties"></a>Propiedades de objeto</h2>
+<p>La ventana acoplable <strong>Propiedades de objeto</strong> muestra las propiedades más importantes de la selección y permite cambiarlas directamente. Ábrala con <strong>Edición &gt; Propiedades de objeto</strong> (<code>Alt+Enter</code>) o <strong>Ventana &gt; Ventanas acoplables &gt; Propiedades de objeto</strong>.</p>
+<p>En la parte superior se muestra lo que está seleccionado (un objeto con su tipo, o el número de objetos). Debajo:</p>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Efecto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Nombre:</strong></td>
+<td>nombre propio del objeto; aparece en el Administrador de objetos y en la barra de estado (solo para un único objeto)</td>
+</tr>
+<tr>
+<td><strong>Relleno:</strong></td>
+<td>muestra el tipo o el color de relleno; un clic abre el diálogo de color para un relleno uniforme</td>
+</tr>
+<tr>
+<td><strong>Contorno:</strong></td>
+<td>muestra el color de contorno; un clic abre el diálogo de color</td>
+</tr>
+<tr>
+<td><strong>Grosor de contorno:</strong></td>
+<td>grosor en mm</td>
+</tr>
+<tr>
+<td><strong>Estilo de línea:</strong></td>
+<td><strong>Sólida</strong> o uno de los estilos discontinuos</td>
+</tr>
+<tr>
+<td><strong>Transparencia:</strong></td>
+<td>transparencia uniforme en porcentaje</td>
+</tr>
+<tr>
+<td><strong>Modo de fusión:</strong></td>
+<td>cómo se combina el objeto con lo que hay debajo; véase <a href="07-effekte.html">Efectos</a></td>
+</tr>
+<tr>
+<td><strong>Desenfoque:</strong></td>
+<td>desenfoque gaussiano en mm</td>
+</tr>
+<tr>
+<td><strong>Bloqueado</strong></td>
+<td>bloquea el objeto contra la selección y los cambios</td>
+</tr>
+</tbody>
+</table>
+<h2 id="tomar-colores-con-el-cuentagotas"><a name="tomar-colores-con-el-cuentagotas"></a>Tomar colores con el cuentagotas</h2>
+<p>Los cuentagotas comparten un menú desplegable en la caja de herramientas; véase también <a href="03-werkzeuge.html#tool-eyedropper">Herramientas</a>.</p>
+<h3 id="cuentagotas-de-color"><a name="cuentagotas-de-color"></a>Cuentagotas de color</h3>
+<ol>
+<li>Elija el <strong>Cuentagotas de color</strong>.</li>
+<li>Haga clic en un punto del dibujo. El color se toma y se muestra como muestra de color junto al puntero del ratón; el puntero se convierte en un bote de pintura.</li>
+<li>Haga clic dentro de un objeto para rellenarlo con el color. Un clic en el borde del objeto (o con la tecla <code>Shift</code> pulsada) aplica en cambio el color de contorno.</li>
+</ol>
+<ul>
+<li><code>Ctrl</code>+clic toma un color nuevo, <code>Esc</code> descarta el color tomado.</li>
+<li><strong>Seleccionar del escritorio</strong> en la barra de propiedades: toma un color de cualquier lugar de la pantalla, incluso en otro programa.</li>
+<li><strong>Añadir a la paleta</strong>: el color tomado aparece como color propio en la paleta de colores.</li>
+</ul>
+<h3 id="cuentagotas-de-atributos"><a name="cuentagotas-de-atributos"></a>Cuentagotas de atributos</h3>
+<p>El <strong>Cuentagotas de atributos</strong> transfiere propiedades completas de un objeto a otros.</p>
+<ol>
+<li>En la barra de propiedades, elija qué se transfiere: <strong>Propiedades (relleno, contorno, texto)</strong>, <strong>Transformaciones (tamaño, rotación)</strong> y/o <strong>Efectos (transparencia, desenfoque)</strong>.</li>
+<li>Haga clic en el objeto de origen.</li>
+<li>Haga clic, uno tras otro, en los objetos que deben recibir las propiedades.</li>
+</ol>
+<p><code>Ctrl</code>+clic toma un nuevo objeto de origen, <code>Esc</code> termina.</p>
+<h3 id="copiar-propiedades"><a name="copiar-propiedades"></a>Copiar propiedades</h3>
+<p><strong>Edición &gt; Copiar propiedades de …</strong> transfiere propiedades de forma selectiva a los objetos seleccionados: marque <strong>Pluma de contorno (grosor, estilo de línea, flechas)</strong>, <strong>Color de contorno</strong>, <strong>Relleno</strong> y/o <strong>Propiedades de texto</strong>, y luego haga clic en el objeto del que proceden las propiedades.</p>
+</body></html>

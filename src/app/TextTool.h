@@ -47,6 +47,12 @@ public:
     void typeText(const QString& text);
     // Feld (TextObject::kPageNumberField / kPageCountField) an der Schreibmarke
     void insertField(char16_t field);
+    // Textvariable (TextObject::variableText) an der Schreibmarke, z. B. «heading:Überschrift 1»
+    void insertVariable(const QString& spec);
+    // zusätzliche Einträge im Kontextmenü beim Schreiben (das Hauptfenster hängt «Einfügen» an)
+    void setContextMenuExtension(std::function<void(QMenu&)> extension) { m_contextExtension = std::move(extension); }
+    // Querverweis auf einen verankerten Absatz in der gewählten Form (siehe CrossRefDialog::Form, als int)
+    void insertCrossReference(const QString& anchor, int form);
     bool capturesKeyboard() const override { return editing() || linking(); }
     void paintOverlay(QPainter& p) override;
 
@@ -123,9 +129,14 @@ private:
     std::unique_ptr<QTextDocument> m_doc;
     QTextCursor m_cursor;
     NodeId m_target = 0;
+    std::function<void(QMenu&)> m_contextExtension;
     NodeId m_selectAfter = 0;          // beim Beenden auswählen (angeklickter Rahmen)
-    QList<TextFrameGeometry> m_frames; // Rahmen der Kette (bzw. der eine Rahmen)
+    // Rahmen der Kette (bzw. der eine Rahmen); bei Grafiktext verschiebt flow() die Lage, damit Mitte bzw. rechte
+    // Kante beim Tippen stehen bleiben
+    mutable QList<TextFrameGeometry> m_frames;
     mutable std::unique_ptr<TextFlow> m_flow;
+    mutable std::optional<QRectF> m_anchorExtent; // Ausdehnung des Grafiktexts beim letzten Setzen
+    mutable double m_anchorShift = 0.0;           // seit Beginn nachgeführt (mm, entlang der Textgrundlinie)
     mutable int m_spellRevision = -1;
     mutable QString m_spellLanguage;
     mutable QList<SpellChecker::Range> m_spellErrors;

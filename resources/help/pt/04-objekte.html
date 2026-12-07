@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Editar objetos</title><style>
+body { font-size: 10pt; color: #1d1d1d; }
+h1 { font-size: 18pt; color: #1f2d3a; margin-top: 4px; margin-bottom: 10px; }
+h2 { font-size: 13pt; color: #1f2d3a; margin-top: 18px; margin-bottom: 6px; }
+h3 { font-size: 11pt; color: #1f2d3a; margin-top: 12px; margin-bottom: 4px; }
+p, li { line-height: 135%; }
+code { font-family: Consolas, 'DejaVu Sans Mono', monospace; background-color: #f2f3f5; }
+pre { font-family: Consolas, 'DejaVu Sans Mono', monospace; background-color: #f2f3f5; padding: 6px; }
+table { border-collapse: collapse; margin-top: 4px; margin-bottom: 8px; }
+th { background-color: #e4ecf6; text-align: left; padding: 3px 8px; }
+td { padding: 3px 8px; }
+blockquote { background-color: #fff6e5; margin: 6px 0px; padding: 4px 10px; }
+a { color: #1f5fae; }
+</style></head>
+<body>
+<h1 id="editar-objetos"><a name="editar-objetos"></a>Editar objetos</h1>
+<p>Este capítulo mostra como selecionar, mover, dimensionar, girar e ordenar objetos, como alinhá-los, agrupá-los e combiná-los em novas formas e como editar curvas nó a nó.</p>
+<h2 id="selecionar"><a name="selecionar"></a>Selecionar</h2>
+<p>A maioria dos comandos age sobre a seleção. Você seleciona com a ferramenta <a href="03-werkzeuge.html#tool-pick">Seleção</a>.</p>
+<table>
+<thead>
+<tr>
+<th>Ação</th>
+<th>Efeito</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>clicar em um objeto</td>
+<td>seleciona-o</td>
+</tr>
+<tr>
+<td><code>Shift</code>+clique</td>
+<td>adiciona um objeto à seleção ou o remove dela</td>
+</tr>
+<tr>
+<td>arrastar em uma área vazia</td>
+<td>moldura de seleção: seleciona os objetos que ficam completamente dentro dela</td>
+</tr>
+<tr>
+<td><code>Shift</code>+arrastar em uma área vazia</td>
+<td>adiciona à seleção com a moldura</td>
+</tr>
+<tr>
+<td><code>Ctrl+A</code></td>
+<td><strong>Editar &gt; Selecionar tudo &gt; Selecionar tudo</strong></td>
+</tr>
+<tr>
+<td><code>Esc</code> ou clique em uma área vazia</td>
+<td>limpa a seleção</td>
+</tr>
+</tbody>
+</table>
+<p>Em <strong>Editar &gt; Selecionar tudo</strong>, há também <strong>Texto</strong> (todos os objetos de texto) e <strong>Nós</strong> (todos os nós da curva que está sendo editada com Forma). <strong>Editar &gt; Pesquisar e substituir &gt; Pesquisar objetos …</strong> seleciona objetos pelas suas propriedades.</p>
+<p>A barra de status mostra o que está selecionado. Objetos bloqueados mostram pequenos cadeados em vez de alças.</p>
+<h2 id="transformar"><a name="transformar"></a>Transformar</h2>
+<h3 id="mover"><a name="mover"></a>Mover</h3>
+<ul>
+<li>Arraste o objeto. <code>Ctrl</code> restringe o movimento à horizontal ou à vertical.</li>
+<li>Enquanto você arrasta, o original fica no lugar e a nova posição aparece como um contorno azul. Um passo de desfazer só é criado quando você solta.</li>
+<li>Ao mover, a seleção se ajusta a nós, centros, bordas, linhas-guia e à página (veja <a href="#snapping">Ajuste</a>).</li>
+<li>Digite valores exatos em <strong>Posição x (centro)</strong> e <strong>Posição y (centro)</strong> na barra de propriedades.</li>
+</ul>
+<h3 id="deslocar-com-as-teclas-de-seta"><a name="deslocar-com-as-teclas-de-seta"></a>Deslocar com as teclas de seta</h3>
+<table>
+<thead>
+<tr>
+<th>Tecla</th>
+<th>Efeito</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>tecla de seta</td>
+<td>desloca pela distância de deslocamento da página (padrão 0,1 mm)</td>
+</tr>
+<tr>
+<td><code>Shift</code>+tecla de seta</td>
+<td>superdeslocamento: um múltiplo da distância</td>
+</tr>
+<tr>
+<td><code>Ctrl</code>+tecla de seta</td>
+<td>microdeslocamento: uma fração da distância</td>
+</tr>
+</tbody>
+</table>
+<p>Defina a distância na barra de propriedades quando nada estiver selecionado: <strong>Distância de deslocamento (teclas de seta)</strong>. Defina os fatores de superdeslocamento e microdeslocamento (padrão ×2 e ÷2) em <strong>Ferramentas &gt; Opções …</strong>, página <strong>Réguas</strong>, em <strong>Superdeslocamento (Shift)</strong> e <strong>Microdeslocamento (Ctrl)</strong>. As teclas de seta só funcionam quando a área de desenho tem o foco.</p>
+<h3 id="dimensionar-e-esticar"><a name="dimensionar-e-esticar"></a>Dimensionar e esticar</h3>
+<ul>
+<li>Arraste uma <strong>alça de canto</strong>: dimensiona proporcionalmente.</li>
+<li>Arraste uma <strong>alça lateral</strong>: apenas mais largo/estreito ou mais alto/baixo.</li>
+<li><code>Shift</code>: a partir do centro. <code>Ctrl</code>: em passos de 100 %.</li>
+<li>Valores exatos: <strong>Largura</strong>, <strong>Altura</strong>, <strong>Escala horizontal</strong>, <strong>Escala vertical</strong> na barra de propriedades. Com <strong>Manter proporção</strong>, as duas direções mudam juntas. Uma escala em porcentagem é relativa ao tamanho atual; depois, o campo volta a 100 %.</li>
+</ul>
+<h3 id="girar-e-inclinar"><a name="girar-e-inclinar"></a>Girar e inclinar</h3>
+<ol>
+<li>Clique uma segunda vez no objeto selecionado. As alças viram setas duplas, e o centro de rotação ⊙ aparece no meio.</li>
+<li>Arraste uma <strong>alça de canto</strong> para girar (<code>Ctrl</code>: passos de 15°) ou uma <strong>alça lateral</strong> para inclinar.</li>
+<li>Antes disso, você pode arrastar o centro de rotação ⊙ para outra posição.</li>
+</ol>
+<p>Outro clique volta para o dimensionamento. Você também pode digitar o ângulo diretamente em <strong>Ângulo de rotação (sentido anti-horário)</strong>. Para girar, espelhar, dimensionar e inclinar livremente em torno de qualquer ponto, use a ferramenta <a href="03-werkzeuge.html#tool-transform">Transformação livre</a>.</p>
+<h3 id="espelhar"><a name="espelhar"></a>Espelhar</h3>
+<ul>
+<li>Botões <strong>Espelhar horizontalmente</strong> e <strong>Espelhar verticalmente</strong> na barra de propriedades ou no menu <strong>Organizar</strong>.</li>
+<li>Ou arraste uma alça com <code>Ctrl</code> além do lado oposto (−100 %).</li>
+</ul>
+<p><strong>Organizar &gt; Limpar transformações</strong> remove novamente a rotação, a inclinação e o espelhamento.</p>
+<h3 id="copiar-ao-arrastar"><a name="copiar-ao-arrastar"></a>Copiar ao arrastar</h3>
+<table>
+<thead>
+<tr>
+<th>Ação</th>
+<th>Efeito</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>clique direito ao arrastar (mover, dimensionar, girar, inclinar)</td>
+<td>o original fica, uma cópia é criada na nova posição ao soltar (um passo de desfazer)</td>
+</tr>
+<tr>
+<td><code>Space</code> ao arrastar</td>
+<td>carimba imediatamente uma cópia na posição atual, e você continua arrastando</td>
+</tr>
+<tr>
+<td>arrastar com o botão direito do mouse</td>
+<td>ao soltar, um menu pergunta: <strong>Mover para cá</strong>, <strong>Copiar para cá</strong>, <strong>Copiar preenchimento para cá</strong>, <strong>Copiar contorno para cá</strong>, <strong>Copiar todas as propriedades para cá</strong>, <strong>SuperClip dentro</strong></td>
+</tr>
+</tbody>
+</table>
+<h3 id="duplicar"><a name="duplicar"></a>Duplicar</h3>
+<table>
+<thead>
+<tr>
+<th>Comando</th>
+<th>Tecla</th>
+<th>Efeito</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Editar &gt; Duplicar</strong></td>
+<td><code>Ctrl+D</code></td>
+<td>cópia deslocada pela distância de duplicação</td>
+</tr>
+<tr>
+<td><strong>Editar &gt; Duplicar no lugar</strong></td>
+<td>teclado numérico <code>+</code></td>
+<td>cópia sem deslocamento</td>
+</tr>
+<tr>
+<td><strong>Editar &gt; Etapa e repetição …</strong></td>
+<td><code>Ctrl+Shift+D</code></td>
+<td>número de cópias com deslocamento horizontal e vertical</td>
+</tr>
+<tr>
+<td><strong>Editar &gt; Repetir</strong></td>
+<td><code>Ctrl+R</code></td>
+<td>repete o último comando na seleção atual</td>
+</tr>
+</tbody>
+</table>
+<p>Defina a distância de duplicação na barra de propriedades quando nada estiver selecionado (<strong>Distância de duplicação horizontal</strong>, <strong>Distância de duplicação vertical</strong>).</p>
+<p><a href="https://www.youtube.com/watch?v=NiArYGaMrtI">Vídeo: A ferramenta Seleção – dimensionar, espelhar, girar, inclinar, duplicar</a></p>
+<h2 id="docker-transform"><a name="docker-transform"></a>Janela de encaixe Transformações</h2>
+<p>A janela de encaixe <strong>Transformações</strong> transforma a seleção com valores exatos. Abra-a por <strong>Organizar &gt; Transformações</strong> ou diretamente com um atalho:</p>
+<table>
+<thead>
+<tr>
+<th>Página</th>
+<th>Tecla</th>
+<th>Campos</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Posição</td>
+<td><code>Alt+F7</code></td>
+<td>H, V em mm; <strong>Posição relativa</strong> desloca por esses valores em vez de para essa posição</td>
+</tr>
+<tr>
+<td>Girar</td>
+<td><code>Alt+F8</code></td>
+<td>ângulo em graus (sentido anti-horário)</td>
+</tr>
+<tr>
+<td>Dimensionar e espelhar</td>
+<td><code>Alt+F9</code></td>
+<td>H, V em %; <strong>Espelhar horizontalmente</strong>, <strong>Espelhar verticalmente</strong>, <strong>Proporcional</strong></td>
+</tr>
+<tr>
+<td>Tamanho</td>
+<td><code>Alt+F10</code></td>
+<td>L, A em mm; <strong>Proporcional</strong></td>
+</tr>
+<tr>
+<td>Inclinação</td>
+<td>–</td>
+<td>H, V em graus</td>
+</tr>
+</tbody>
+</table>
+<ol>
+<li>Escolha a página no topo e digite os valores.</li>
+<li>Na grade 3×3, escolha o <strong>Ponto de referência</strong> na caixa delimitadora da seleção (por exemplo, o canto em torno do qual girar).</li>
+<li>Digite um número em <strong>Cópias</strong> se quiser que sejam criadas cópias. Cada cópia é transformada em relação à anterior; assim surgem, por exemplo, fileiras ou rosáceas.</li>
+<li>Clique em <strong>Aplicar</strong>.</li>
+</ol>
+<h2 id="ordem"><a name="ordem"></a>Ordem</h2>
+<p>Altere a ordem de empilhamento em <strong>Organizar &gt; Ordem</strong> ou no menu de contexto:</p>
+<table>
+<thead>
+<tr>
+<th>Comando</th>
+<th>Tecla</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Para a frente da página</td>
+<td><code>Ctrl+Home</code></td>
+</tr>
+<tr>
+<td>Para trás da página</td>
+<td><code>Ctrl+End</code></td>
+</tr>
+<tr>
+<td>Para a frente da camada</td>
+<td><code>Shift+Page Up</code></td>
+</tr>
+<tr>
+<td>Para trás da camada</td>
+<td><code>Shift+Page Down</code></td>
+</tr>
+<tr>
+<td>Avançar um</td>
+<td><code>Ctrl+Page Up</code></td>
+</tr>
+<tr>
+<td>Recuar um</td>
+<td><code>Ctrl+Page Down</code></td>
+</tr>
+<tr>
+<td>Na frente de … / Atrás de …</td>
+<td>depois clique no objeto na frente do qual ou atrás do qual a seleção é colocada (<code>Esc</code> cancela)</td>
+</tr>
+<tr>
+<td>Inverter ordem</td>
+<td>–</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Para a frente da camada</strong> e <strong>Para trás da camada</strong> também estão disponíveis como botões na barra de propriedades. O capítulo <a href="11-seiten-ebenen.html">Páginas e camadas</a> descreve as camadas e as páginas.</p>
+<h2 id="docker-align"><a name="docker-align"></a>Alinhar e distribuir</h2>
+<h3 id="alinhamento-r-pido"><a name="alinhamento-r-pido"></a>Alinhamento rápido</h3>
+<p>Para os casos mais comuns, há comandos em <strong>Organizar &gt; Alinhar e distribuir</strong> com uma única tecla:</p>
+<table>
+<thead>
+<tr>
+<th>Comando</th>
+<th>Tecla</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Alinhar à esquerda / Alinhar à direita</td>
+<td><code>L</code> / <code>R</code></td>
+</tr>
+<tr>
+<td>Alinhar ao topo / Alinhar à base</td>
+<td><code>T</code> / <code>B</code></td>
+</tr>
+<tr>
+<td>Centralizar horizontalmente / Centralizar verticalmente</td>
+<td><code>E</code> / <code>C</code></td>
+</tr>
+<tr>
+<td>Centralizar na página</td>
+<td><code>P</code></td>
+</tr>
+<tr>
+<td>Centralizar horizontalmente na página / Centralizar verticalmente na página</td>
+<td>–</td>
+</tr>
+</tbody>
+</table>
+<p>A referência é o <strong>objeto selecionado por último</strong> (na ordem em que você clicou). Se você selecionou com uma moldura, é o objeto mais acima à esquerda. Um único objeto se alinha à página.</p>
+<h3 id="caixa-de-di-logo-alinhar-e-distribuir"><a name="caixa-de-di-logo-alinhar-e-distribuir"></a>Caixa de diálogo Alinhar e distribuir</h3>
+<p><strong>Organizar &gt; Alinhar e distribuir &gt; Alinhar e distribuir …</strong> (<code>Ctrl+Shift+A</code>, também como botão na barra de propriedades quando vários objetos estão selecionados) abre uma janela com duas abas. Ela permanece aberta; <strong>Aplicar</strong> sempre age sobre a seleção atual.</p>
+<p><img alt="Caixa de diálogo Alinhar e distribuir, aba Alinhar" src="../img/en/dlg-align.png" width="425" /></p>
+<ul>
+<li>Aba <strong>Alinhar</strong>: <strong>Esquerda</strong>, <strong>Centro</strong> ou <strong>Direita</strong> e <strong>Topo</strong>, <strong>Meio</strong> ou <strong>Base</strong>. Em <strong>Alinhar objetos a:</strong>, escolha a referência: <strong>Objetos ativos</strong>, <strong>Borda da página</strong>, <strong>Centro da página</strong>, <strong>Grade</strong> ou <strong>Ponto especificado</strong> (com x e y em mm). O texto é alinhado pela sua caixa delimitadora.</li>
+<li>Aba <strong>Distribuir</strong>: na horizontal <strong>Esquerda</strong>, <strong>Centro</strong>, <strong>Espaçamento</strong>, <strong>Direita</strong>, na vertical <strong>Topo</strong>, <strong>Meio</strong>, <strong>Espaçamento</strong>, <strong>Base</strong>. <strong>Espaçamento</strong> cria intervalos iguais entre os objetos. Em <strong>Distribuir para</strong>, escolha <strong>Extensão da seleção</strong> (entre os objetos mais externos) ou <strong>Extensão da página</strong> (por toda a página).</li>
+</ul>
+<h2 id="agrupar-e-combinar"><a name="agrupar-e-combinar"></a>Agrupar e combinar</h2>
+<table>
+<thead>
+<tr>
+<th>Comando (menu Organizar)</th>
+<th>Tecla</th>
+<th>Efeito</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Agrupar</td>
+<td><code>Ctrl+G</code></td>
+<td>reúne a seleção em um grupo; os objetos continuam independentes</td>
+</tr>
+<tr>
+<td>Desagrupar</td>
+<td><code>Ctrl+U</code></td>
+<td>desfaz o grupo selecionado</td>
+</tr>
+<tr>
+<td>Desagrupar tudo</td>
+<td>–</td>
+<td>desfaz também os grupos aninhados</td>
+</tr>
+<tr>
+<td>Combinar</td>
+<td><code>Ctrl+L</code></td>
+<td>transforma vários objetos em uma curva com vários subcaminhos</td>
+</tr>
+<tr>
+<td>Separar</td>
+<td><code>Ctrl+K</code></td>
+<td>divide uma curva em seus subcaminhos</td>
+</tr>
+</tbody>
+</table>
+<p><code>Ctrl+K</code> também separa mistura, contorno, extrusão e sombra em bloco do objeto de origem. O texto artístico se divide em linhas, uma única linha em palavras, uma única palavra em caracteres; o texto continua sendo texto e permanece no lugar.</p>
+<h2 id="bloquear"><a name="bloquear"></a>Bloquear</h2>
+<ul>
+<li><strong>Organizar &gt; Bloquear objeto</strong>: o objeto pode ser selecionado, mas não pode mais ser movido nem alterado. Ele mostra pequenos cadeados em vez de alças.</li>
+<li><strong>Organizar &gt; Desbloquear objeto</strong> remove o bloqueio da seleção, <strong>Desbloquear todos os objetos</strong> de todos os objetos.</li>
+</ul>
+<p>O menu de contexto sempre mostra o item adequado dos dois.</p>
+<h2 id="modelagem-soldar-aparar-interse-o"><a name="modelagem-soldar-aparar-interse-o"></a>Modelagem: soldar, aparar, interseção</h2>
+<p>Com os comandos de modelagem, você combina vários objetos em novos contornos. Eles estão disponíveis em <strong>Organizar &gt; Modelagem</strong>, como botões na barra de propriedades (assim que pelo menos dois objetos estiverem selecionados) e na janela de encaixe <strong>Modelagem</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Comando</th>
+<th>Resultado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Soldar</td>
+<td>todos os objetos são unidos em um único contorno</td>
+</tr>
+<tr>
+<td>Aparar</td>
+<td>o destino perde o que os outros objetos cobrem; os outros permanecem</td>
+</tr>
+<tr>
+<td>Interseção</td>
+<td>novo objeto a partir da área comum; os originais permanecem</td>
+</tr>
+<tr>
+<td>Simplificar</td>
+<td>cada objeto perde o que é coberto pelos objetos acima dele</td>
+</tr>
+<tr>
+<td>Frente menos verso</td>
+<td>o objeto mais à frente menos todos os outros; os outros desaparecem</td>
+</tr>
+<tr>
+<td>Verso menos frente</td>
+<td>o objeto mais atrás menos todos os outros; os outros desaparecem</td>
+</tr>
+<tr>
+<td>Limite</td>
+<td>novo contorno em volta de tudo, sem furos e sem preenchimento, acima dos objetos; os originais permanecem</td>
+</tr>
+</tbody>
+</table>
+<p>Pelo menu e pela barra de propriedades, o <strong>destino</strong> de Soldar, Aparar e Interseção é o objeto selecionado por último. O resultado adota o estilo do destino. As linhas abertas são mantidas como segmentos de linha na medida em que ficam dentro da área do outro objeto.</p>
+<p><strong>Com imagens:</strong> quando uma imagem está envolvida, o resultado não é uma curva, mas um SuperClip com uma máscara; a imagem e a
+forma são mantidas. Uma imagem recortada corta com o seu motivo, não com o retângulo da imagem: Aparar recorta o motivo do
+destino, Interseção mantém apenas a parte do destino dentro do motivo. Soldar e Simplificar não funcionam com imagens. Veja
+<a href="07-effekte.html">Imagens como máscaras</a>.</p>
+<p><strong>Com margem:</strong> à direita dos botões Aparar e Interseção na barra de propriedades, a caixa de seleção <strong>Espaçamento</strong> ativa
+uma margem; o controle deslizante (até 20 mm) e o campo (até 1000 mm) a definem. Ao <strong>aparar</strong>, o objeto que corta age como
+se fosse maior pela margem: fica um espaço em toda a volta da ferramenta, e a própria ferramenta não é alterada (por exemplo, texto sobre uma
+área com 2 mm de espaço em volta das letras). A <strong>interseção</strong> é reduzida pela margem e assim mantém distância
+dos dois originais. Os cantos da margem são arredondados como na ferramenta Contorno. A margem também vale pelo
+menu; com imagens, o quadro do SuperClip fica maior ou menor de acordo (se a própria ferramenta for uma imagem, ela corta
+sem margem).</p>
+<p><a href="https://www.youtube.com/watch?v=DI_K6VM9rEI">Vídeo: Criar um cardápio completo – padrões, soldar, fotos e tipografia</a></p>
+<h3 id="docker-shaping"><a name="docker-shaping"></a>Janela de encaixe Modelagem</h3>
+<p><strong>Organizar &gt; Modelagem &gt; Modelagem …</strong> abre a janela de encaixe <strong>Modelagem</strong>. Ela mostra uma visualização da operação escolhida e permite decidir o que resta dos originais.</p>
+<ol>
+<li>Selecione os objetos de origem.</li>
+<li>Escolha a operação na janela de encaixe.</li>
+<li>Marque ou desmarque <strong>Manter o objeto de origem original</strong> e <strong>Manter o objeto de destino original</strong>. Padrão: Aparar mantém a origem, Interseção mantém os dois.</li>
+<li>Clique em <strong>Soldar a</strong>, <strong>Aparar</strong> ou <strong>Interseção com</strong> e depois clique no objeto de destino. Nas outras operações, clique em <strong>Aplicar</strong>; elas valem para a seleção.</li>
+</ol>
+<p><strong>Linhas abertas grossas como áreas (a partir de 0,5 mm de contorno)</strong> (ativada): linhas abertas com contorno grosso são soldadas, aparadas e intersectadas com a sua largura visível. Assim você pode, por exemplo, cortar um letreiro em faixas com traços grossos. Linhas mais finas, ou com a opção desativada: apenas a própria linha, como antes.</p>
+<h2 id="converter-em-curvas"><a name="converter-em-curvas"></a>Converter em curvas</h2>
+<ul>
+<li><strong>Organizar &gt; Converter em curvas</strong> (<code>Ctrl+Q</code>) transforma um retângulo, uma elipse, um polígono, um texto e outras formas básicas em uma curva cujos nós você pode editar livremente. Os traços de mídia artística são divididos nesse processo. As propriedades da forma básica (por exemplo, o raio dos cantos) não podem mais ser alteradas depois.</li>
+<li><strong>Organizar &gt; Converter contorno em objeto</strong> (<code>Ctrl+Shift+Q</code>) transforma o contorno em uma área preenchida, por exemplo para plotters de recorte.</li>
+<li><strong>Organizar &gt; Unir curvas</strong> une as extremidades próximas entre si das curvas abertas selecionadas. Se a extremidade encontra o seu próprio início, a curva é fechada.</li>
+</ul>
+<h2 id="editar-n-s-com-forma"><a name="editar-n-s-com-forma"></a>Editar nós com Forma</h2>
+<p>Edite curvas com a ferramenta <a href="03-werkzeuge.html#tool-shape">Forma</a> (<code>F10</code>). Selecione a curva e mude para Forma, ou clique na curva com Forma.</p>
+<h3 id="selecionar-e-mover-n-s"><a name="selecionar-e-mover-n-s"></a>Selecionar e mover nós</h3>
+<ul>
+<li>Um clique em um nó o seleciona, <code>Shift</code>+clique adiciona à seleção, uma moldura em uma área vazia seleciona vários. <strong>Editar &gt; Selecionar tudo &gt; Nós</strong> (<code>Ctrl+Shift+Alt+A</code>) seleciona todos.</li>
+<li>Arrastar move os nós selecionados; <code>Ctrl</code> restringe à horizontal ou à vertical.</li>
+<li>Um clique em um segmento seleciona o nó final dele. Arrastar um segmento de curva o curva.</li>
+<li>Os nós selecionados mostram os pontos de controle dos segmentos de curva vizinhos; arraste-os para alterar a curvatura.</li>
+</ul>
+<h3 id="adicionar-e-excluir-n-s"><a name="adicionar-e-excluir-n-s"></a>Adicionar e excluir nós</h3>
+<ul>
+<li>Clicar duas vezes na linha adiciona um nó ali.</li>
+<li>Clicar duas vezes em um nó o exclui, <code>Del</code> exclui todos os nós selecionados.</li>
+<li><strong>Adicionar nó</strong> na barra de propriedades adiciona um novo nó no meio do segmento antes de cada nó selecionado.</li>
+</ul>
+<h3 id="comandos-de-n"><a name="comandos-de-n"></a>Comandos de nó</h3>
+<p>Os comandos estão na barra de propriedades e no menu de nós (clique com o botão direito em um nó):</p>
+<table>
+<thead>
+<tr>
+<th>Comando</th>
+<th>Efeito</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Adicionar nó / Excluir nó</td>
+<td>veja acima</td>
+</tr>
+<tr>
+<td>Converter em linha</td>
+<td>o segmento fica reto</td>
+</tr>
+<tr>
+<td>Converter em curva</td>
+<td>o segmento recebe pontos de controle e pode ser curvado</td>
+</tr>
+<tr>
+<td>Nó cúspide</td>
+<td>os pontos de controle são independentes: surge um canto</td>
+</tr>
+<tr>
+<td>Nó suave</td>
+<td>os pontos de controle ficam em uma linha, mas podem ter comprimentos diferentes</td>
+</tr>
+<tr>
+<td>Nó simétrico</td>
+<td>os pontos de controle ficam em uma linha e têm o mesmo comprimento</td>
+</tr>
+<tr>
+<td>Fechar/abrir curva</td>
+<td>liga o início e o fim, ou abre a curva</td>
+</tr>
+<tr>
+<td>Inverter direção</td>
+<td>inverte a direção do caminho (importante, por exemplo, para pontas de seta)</td>
+</tr>
+</tbody>
+</table>
+<p>Os tipos de nó só existem para nós com segmentos dos dois lados. Para unir curvas separadas, use <strong>Organizar &gt; Unir curvas</strong>; para separar subcaminhos, use <strong>Separar</strong> (<code>Ctrl+K</code>).</p>
+<h3 id="transformar-v-rios-n-s"><a name="transformar-v-rios-n-s"></a>Transformar vários nós</h3>
+<p>Quando vários nós estão selecionados, <strong>Esticar e dimensionar nós</strong> ou <strong>Girar ou inclinar nós</strong> coloca uma moldura em volta deles, e você os transforma como objetos (<code>Shift</code>: a partir do centro, <code>Ctrl</code>: passos de 15° ao girar). <strong>Espelhar nós horizontalmente</strong> e <strong>Espelhar nós verticalmente</strong> espelham os nós selecionados.</p>
+<p><a href="https://www.youtube.com/watch?v=pE20JQipODE">Vídeo: Borda ornamental a partir de um quadrado – girar nós com a ferramenta Forma</a></p>
+<h3 id="formas-b-sicas-sem-convers-o"><a name="formas-b-sicas-sem-convers-o"></a>Formas básicas sem conversão</h3>
+<ul>
+<li><strong>Retângulo:</strong> arrastar um nó de canto arredonda os cantos, mesmo em retângulos girados ou inclinados. Se <strong>Cantos iguais</strong> estiver desativado, apenas esse canto.</li>
+<li><strong>Elipse:</strong> arrastar o nó para dentro cria um setor, arrastá-lo para fora cria um arco (<code>Ctrl</code>: passos de 15°).</li>
+<li><strong>Polígono e estrela:</strong> um nó puxa todos os nós correspondentes junto. Arrastar os cantos cria uma estrela; arrastar os pontos médios dos lados cria um polígono de lados curvos. <code>Ctrl</code> restringe à direção radial.</li>
+</ul>
+<h2 id="docker-corners"><a name="docker-corners"></a>Janela de encaixe Cantos</h2>
+<p>A janela de encaixe <strong>Cantos</strong> (<strong>Janela &gt; Janelas de encaixe &gt; Cantos</strong>) edita os cantos agudos de curvas e formas básicas.</p>
+<ol>
+<li>Selecione os objetos. Se apenas determinados cantos devem mudar, selecione esses nós com Forma.</li>
+<li>Escolha <strong>Arredondar</strong>, <strong>Recortar</strong> ou <strong>Chanfrar</strong>.</li>
+<li>Digite o <strong>Raio</strong> (no chanfro, a <strong>Distância</strong>) em mm.</li>
+<li>Clique em <strong>Aplicar</strong>.</li>
+</ol>
+<p>A observação na janela de encaixe mostra sobre o que ela age: todos os cantos agudos da seleção ou apenas os nós selecionados. As formas básicas são convertidas em curvas nesse processo; a posição, o estilo e os efeitos permanecem. O raio é em mm, mesmo em objetos dimensionados.</p>
+<p><a href="https://www.youtube.com/watch?v=-cqhIu04bSM">Vídeo: Padrão de cubos a partir de hexágonos – arredondar cantos e Preenchimento inteligente</a></p>
+<h2 id="snapping"><a name="snapping"></a>Ajuste</h2>
+<p>Quando você desenha, move e dimensiona, os pontos se ajustam a outros objetos, às linhas-guia, à grade e à página. Uma indicação ao lado do ponto de ajuste mostra a que ele se ajustou.</p>
+<ul>
+<li><strong>Dimensionar proporcionalmente</strong> (arrastando um canto): o canto arrastado se ajusta e a proporção é mantida. Se ele se ajustar a uma linha-guia vertical ou horizontal, essa linha determina o novo tamanho.</li>
+<li><strong>Ferramenta Forma:</strong> os nós e os pontos de controle também se ajustam enquanto você os arrasta, inclusive quando você altera a forma de uma imagem.</li>
+<li>O alcance do ajuste é dado em pixels da tela (<strong>Raio de ajuste</strong>, veja abaixo). Com o zoom reduzido, ele cobre, portanto, mais milímetros na página; com o zoom aumentado, menos.</li>
+</ul>
+<p>Ative e desative o ajuste em <strong>Exibir &gt; Ajustar a</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Tecla</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Linhas-guia</td>
+<td>–</td>
+</tr>
+<tr>
+<td>Objetos</td>
+<td><code>Alt+Z</code></td>
+</tr>
+<tr>
+<td>Página</td>
+<td>–</td>
+</tr>
+<tr>
+<td>Grade</td>
+<td><code>Ctrl+Y</code></td>
+</tr>
+<tr>
+<td>Guias dinâmicas</td>
+<td><code>Alt+Shift+D</code></td>
+</tr>
+<tr>
+<td>Guias de alinhamento</td>
+<td><code>Alt+Shift+A</code></td>
+</tr>
+<tr>
+<td>Grade de linha de base</td>
+<td>–</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Exibir &gt; Ajustar a &gt; Configurações …</strong> abre a página <strong>Ajustar aos objetos</strong> nas opções. Lá você define:</p>
+<ul>
+<li><strong>Raio de ajuste</strong> em pixels: quão perto o mouse precisa chegar.</li>
+<li><strong>Mostrar marcas de posição de ajuste</strong> e <strong>Dica na tela</strong>.</li>
+<li>Os tipos de ajuste: <strong>Nó</strong>, <strong>Interseção</strong>, <strong>Ponto médio</strong>, <strong>Quadrante</strong>, <strong>Tangente</strong>, <strong>Perpendicular</strong>, <strong>Borda</strong>, <strong>Centro</strong>, <strong>Linha de base do texto</strong>.</li>
+</ul>
+<p>As <strong>Guias dinâmicas</strong> mostram linhas temporárias pelos pontos de ajuste enquanto você desenha (com uma dica na tela de ângulo e distância). As <strong>Guias de alinhamento</strong> mostram quando as bordas ou os centros do objeto arrastado se alinham com outros objetos. As configurações delas estão nas páginas de opções de mesmo nome. O capítulo <a href="11-seiten-ebenen.html#guides">Páginas e camadas</a> descreve as linhas-guia, a grade e a grade de linha de base.</p>
+</body></html>

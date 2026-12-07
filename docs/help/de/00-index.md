@@ -21,6 +21,8 @@ TANGENTA ist freie Software unter der GNU General Public License, Version 3. Sie
 
 Die Kapitel bauen aufeinander auf. Wenn Sie neu sind, beginnen Sie mit den ersten beiden.
 
+Diese Hilfe gibt es auf Deutsch, Englisch, Französisch, Italienisch, Spanisch, Portugiesisch und Chinesisch. Die Sprache richtet sich nach der Sprache der Oberfläche, die Sie unter **Ansicht > Sprache** einstellen.
+
 | Kapitel | Inhalt |
 |---|---|
 | [Erste Schritte](01-erste-schritte.md) | Installation, erstes Dokument, Seitengrösse, speichern, öffnen, rückgängig machen |

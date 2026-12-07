@@ -181,6 +181,19 @@ With the shaping commands, you combine several objects into new outlines. They a
 
 Via the menu and property bar, the **target** of Weld, Trim, and Intersect is the most recently selected object. The result takes on the style of the target. Open lines are kept as line segments as far as they lie within the area of the other object.
 
+**With images:** when an image is involved, the result is not a curve but a SuperClip with a mask; the image and the
+shape are kept. A cut-out image clips with its subject, not with the image rectangle: Trim cuts the subject out of the
+target, Intersect keeps only the part of the target within the subject. Weld and Simplify do not work with images. See
+[Images as masks](07-effekte.md).
+
+**With a margin:** To the right of the Trim and Intersect buttons in the property bar, the **Margin** check box switches
+on a margin; the slider (up to 20 mm) and the field (up to 1000 mm) set it. When **trimming**, the cutting object acts as
+if it were larger by the margin: space remains all around the tool, the tool itself stays unchanged (e.g. text over an
+area with 2 mm of space around the letters). The **intersection** is shrunk by the margin and so keeps its distance
+from both originals. The corners of the margin are rounded as with the Contour tool. The margin also applies via the
+menu; with images, the SuperClip frame becomes larger or smaller accordingly (if the tool itself is an image, it cuts
+without a margin).
+
 [Video: Designing a complete menu card – patterns, weld, photos, and typography](https://www.youtube.com/watch?v=DI_K6VM9rEI)
 
 ### Shaping docker {#docker-shaping}
@@ -264,6 +277,10 @@ The note in the docker shows what it acts on: all sharp corners of the selection
 ## Snapping {#snapping}
 
 When you draw, move, and scale, points snap to other objects, guidelines, the grid, and the page. A hint next to the snap location shows what it snapped to.
+
+- **Proportional scaling** (dragging a corner): the dragged corner snaps and the aspect ratio is kept. If it snaps to a vertical or horizontal guideline, that line determines the new size.
+- **Shape tool:** nodes and control points also snap while you drag them, including when you change the shape of an image.
+- The snap range is given in screen pixels (**Snap radius**, see below). When zoomed out it therefore covers more millimetres on the page, when zoomed in fewer.
 
 Turn snapping on and off under **View > Snap To**:
 

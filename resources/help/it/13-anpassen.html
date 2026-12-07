@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Personalizzare</title><style>
+body { font-size: 10pt; color: #1d1d1d; }
+h1 { font-size: 18pt; color: #1f2d3a; margin-top: 4px; margin-bottom: 10px; }
+h2 { font-size: 13pt; color: #1f2d3a; margin-top: 18px; margin-bottom: 6px; }
+h3 { font-size: 11pt; color: #1f2d3a; margin-top: 12px; margin-bottom: 4px; }
+p, li { line-height: 135%; }
+code { font-family: Consolas, 'DejaVu Sans Mono', monospace; background-color: #f2f3f5; }
+pre { font-family: Consolas, 'DejaVu Sans Mono', monospace; background-color: #f2f3f5; padding: 6px; }
+table { border-collapse: collapse; margin-top: 4px; margin-bottom: 8px; }
+th { background-color: #e4ecf6; text-align: left; padding: 3px 8px; }
+td { padding: 3px 8px; }
+blockquote { background-color: #fff6e5; margin: 6px 0px; padding: 4px 10px; }
+a { color: #1f5fae; }
+</style></head>
+<body>
+<h1 id="personalizzare"><a name="personalizzare"></a>Personalizzare</h1>
+<p>TANGENTA si può adattare al proprio modo di lavorare: impostazioni nella finestra di dialogo Opzioni, barre degli strumenti personalizzate, scorciatoie personalizzate, la lingua dell'interfaccia e la dimensione di icone e barre.</p>
+<h2 id="dlg-options"><a name="dlg-options"></a>La finestra di dialogo Opzioni</h2>
+<p>Aprire <strong>Strumenti &gt; Opzioni …</strong> (<code>Ctrl+J</code>). A sinistra si trova un albero di pagine, a destra la pagina selezionata con un titolo blu. In basso ci sono i pulsanti OK, Annulla e Guida.</p>
+<ul>
+<li><strong>OK</strong> applica tutte le modifiche; <strong>Annulla</strong> le scarta.</li>
+<li>I campi in grigio appartengono a funzioni che TANGENTA non ha ancora. La loro descrizione comando dice "In arrivo in una versione successiva di TANGENTA".</li>
+<li>Molti punti del programma aprono le opzioni direttamente sulla pagina corrispondente, ad esempio <strong>Visualizza &gt; Aggancia a &gt; Impostazioni …</strong>, un doppio clic sull'angolo tra i righelli oppure il pulsante ⚙ nella finestra dell'IA.</li>
+</ul>
+<p>L'albero ha tre aree principali.</p>
+<h3 id="area-di-lavoro"><a name="area-di-lavoro"></a>Area di lavoro</h3>
+<p>Impostazioni che valgono per il proprio lavoro con TANGENTA, indipendentemente dal documento.</p>
+<table>
+<thead>
+<tr>
+<th>Pagina</th>
+<th>Contenuto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Generale</td>
+<td>comportamento all'avvio, finestra di dialogo 'Nuovo documento', numero di livelli di annullamento, Lingua, centratura delle finestre di dialogo, ricerca di nuove versioni all'avvio</td>
+</tr>
+<tr>
+<td>Visualizzazione</td>
+<td>descrizioni comandi, anteprima a schermo intero con bordo pagina, azione predefinita della rotellina del mouse (zoom o scorrimento)</td>
+</tr>
+<tr>
+<td>Modifica</td>
+<td>vincolo dell'angolo (predefinito 15 gradi), modifica delle bitmap con doppio clic, comportamento delle nuove cornici SuperClip</td>
+</tr>
+<tr>
+<td>Aggancia agli oggetti</td>
+<td>aggancio attivato e disattivato (<code>Alt+Z</code>), raggio di aggancio, indicatori, suggerimento a schermo, aggancio alla pagina, modalità di aggancio nodo, bordo e centro</td>
+</tr>
+<tr>
+<td>Linee guida dinamiche</td>
+<td>attivate e disattivate (<code>Alt+Shift+D</code>), tacche, spaziatura, elenco degli angoli</td>
+</tr>
+<tr>
+<td>Linee guida di allineamento</td>
+<td>attivate e disattivate (<code>Alt+Shift+A</code>), colore, gruppi o singoli oggetti, margini</td>
+</tr>
+<tr>
+<td>Avvisi</td>
+<td>elenco dei messaggi di avviso</td>
+</tr>
+<tr>
+<td>Script</td>
+<td>cartella degli script e limite di tempo per gli script (vedere <a href="14-skripte.html">Script</a>)</td>
+</tr>
+<tr>
+<td>Salvataggio</td>
+<td>backup automatico e intervallo, cartella per i backup, copia di backup al salvataggio</td>
+</tr>
+<tr>
+<td>SuperTrace</td>
+<td>tipo di immagine per il ricalco rapido, prestazioni o qualità, unione dei colori (vedere <a href="08-bitmaps.html#dlg-trace">Bitmap</a>)</td>
+</tr>
+<tr>
+<td>Plug-in</td>
+<td>riservata alle cartelle dei plug-in</td>
+</tr>
+<tr>
+<td>Testo</td>
+<td>cornici di testo paragrafo, font, controllo ortografico, Correzione rapida (vedere <a href="06-text.html">Testo</a>)</td>
+</tr>
+<tr>
+<td>Casella degli strumenti</td>
+<td>impostazioni degli strumenti: Quota, Riconoscimento forme, Mano libera/Bézier, Strumento Puntatore, Strumento Ellisse, Strumento Gomma, Strumento Rettangolo, Strumento Tabella, Strumento Connettore, Riempimento a maglia, Coltello, Carta millimetrata, Spirale, Quota angolare, Zoom/Panoramica</td>
+</tr>
+<tr>
+<td>Personalizzazione</td>
+<td>Barre dei comandi, Comandi (scorciatoie), Tavolozza colori, Applicazione</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>Suggerimento:</strong> Sotto <strong>Casella degli strumenti &gt; Strumento Puntatore</strong> si sceglie come si comportano <code>Ctrl</code> e <code>Shift</code> durante il trascinamento: "Classico" (Ctrl = vincolo, Shift = dal centro) oppure "Standard Windows" (Ctrl = duplica l'originale, Shift = vincolo).</p>
+</blockquote>
+<h3 id="documento"><a name="documento"></a>Documento</h3>
+<p>Impostazioni che appartengono al documento corrente.</p>
+<table>
+<thead>
+<tr>
+<th>Pagina</th>
+<th>Contenuto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Generale</td>
+<td>riempimento delle curve aperte, modalità di visualizzazione, distanza di duplicazione</td>
+</tr>
+<tr>
+<td>Dimensioni pagina</td>
+<td>dimensioni e orientamento, bordo pagina, risoluzione di rendering, abbondanza</td>
+</tr>
+<tr>
+<td>Layout</td>
+<td>Pagina intera, Libro, Opuscolo, Biglietto a tenda, Piega laterale o Piega superiore, Piega parallela; pagine affiancate</td>
+</tr>
+<tr>
+<td>Etichetta</td>
+<td>carta normale o foglio di etichette</td>
+</tr>
+<tr>
+<td>Sfondo</td>
+<td>nessuno sfondo, colore pieno o bitmap</td>
+</tr>
+<tr>
+<td>Linee guida</td>
+<td>mostrare e agganciare le linee guida, colori; sottopagine Orizzontale, Verticale, Linee guida (inclinate) e Predefiniti</td>
+</tr>
+<tr>
+<td>Griglia</td>
+<td>griglia del documento, griglia delle linee di base, griglia pixel</td>
+</tr>
+<tr>
+<td>Righelli</td>
+<td>distanza di spostamento con i tasti freccia (maggiore con <code>Shift</code>, minore con <code>Ctrl</code>), unità, origine, suddivisioni, scala del disegno</td>
+</tr>
+<tr>
+<td>Salvataggio</td>
+<td>ottimizzazione del file salvato</td>
+</tr>
+<tr>
+<td>Esportazione HTML</td>
+<td>impostazioni per <strong>File &gt; Pubblica sul Web: HTML …</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Per maggiori informazioni, vedere i capitoli <a href="11-seiten-ebenen.html">Pagine e livelli</a> e <a href="12-dateien.html">File</a>.</p>
+<h3 id="globale"><a name="globale"></a>Globale</h3>
+<p>Impostazioni per l'intero programma.</p>
+<table>
+<thead>
+<tr>
+<th>Pagina</th>
+<th>Contenuto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Stampa</td>
+<td>stile di stampa predefinito, stampa solo della pagina corrente; sottopagina Compatibilità driver</td>
+</tr>
+<tr>
+<td>Effetti bitmap</td>
+<td>metodo di anteprima per gli effetti bitmap, ultimi valori usati</td>
+</tr>
+<tr>
+<td>Filtri</td>
+<td>formati di immagine supportati; sottopagina Associa (associare tipi di file a TANGENTA, su Windows)</td>
+</tr>
+<tr>
+<td>Colore</td>
+<td>colori spot (previsti)</td>
+</tr>
+<tr>
+<td>Ricerca immagini</td>
+<td>chiavi API per gli archivi di immagini, con prova (vedere <a href="10-bildersuche.html">Ricerca immagini</a>)</td>
+</tr>
+<tr>
+<td>IA</td>
+<td>accessi IA, impostazione predefinita per "può modificare", percorso di Claude Code (vedere <a href="09-ki.html#dlg-ai-accounts">Assistente IA</a>)</td>
+</tr>
+<tr>
+<td>Ricerca web</td>
+<td>il servizio di ricerca dell'IA: SearXNG o Brave Search</td>
+</tr>
+</tbody>
+</table>
+<h2 id="dlg-customize-toolbars"><a name="dlg-customize-toolbars"></a>Barre degli strumenti personalizzate</h2>
+<p>Mettere i comandi usati spesso su barre degli strumenti proprie. Ogni comando di menu può esservi collocato, compresi gli strumenti.</p>
+<p><a href="https://www.youtube.com/watch?v=Gho-_xoUqXM">Video: Nozioni di base di TANGENTA per principianti – tutti gli strumenti importanti in un corso</a></p>
+<h3 id="creare-una-barra-degli-strumenti"><a name="creare-una-barra-degli-strumenti"></a>Creare una barra degli strumenti</h3>
+<ol>
+<li>Aprire <strong>Strumenti &gt; Opzioni &gt; Area di lavoro &gt; Personalizzazione &gt; Barre dei comandi</strong>.</li>
+<li>Nell'area "Barre degli strumenti personalizzate" fare clic su <strong>Nuovo …</strong>.</li>
+<li>Inserire un nome e confermare con OK.</li>
+</ol>
+<p>La nuova barra compare in alto nella finestra principale, in una riga propria. Finché è vuota, mostra l'indicazione "Trascina qui i comandi".</p>
+<p>Nell'area "Barre degli strumenti personalizzate" si può inoltre:</p>
+<ul>
+<li>mostrare o nascondere una barra con la sua casella di spunta</li>
+<li>rinominare una barra con <strong>Rinomina …</strong></li>
+<li>rimuovere una barra con <strong>Elimina</strong> (con conferma)</li>
+</ul>
+<h3 id="aggiungere-comandi"><a name="aggiungere-comandi"></a>Aggiungere comandi</h3>
+<ol>
+<li>Con le opzioni aperte, passare alla pagina <strong>Area di lavoro &gt; Personalizzazione &gt; Comandi</strong>.</li>
+<li>In alto a sinistra scegliere il gruppo: un menu come "File" o "Disponi", "Casella degli strumenti" per gli strumenti oppure "Spostamento" per i comandi dei tasti freccia.</li>
+<li>Trascinare un comando dall'elenco sulla propria barra degli strumenti. Una linea nera mostra dove verrà inserito.</li>
+</ol>
+<p>Un comando compare al massimo una volta sulla stessa barra. Se lo si trascina una seconda volta, TANGENTA si limita a spostarlo.</p>
+<p><img alt="Opzioni, pagina Comandi, un comando trascinato su una barra degli strumenti personalizzata" src="../img/en/dlg-options-commands.png" width="760" /></p>
+<h3 id="disporre-separatori-rimuovere"><a name="disporre-separatori-rimuovere"></a>Disporre, separatori, rimuovere</h3>
+<p>Mentre la finestra di dialogo Opzioni è aperta, le barre degli strumenti personalizzate sono in modalità di modifica e contornate da un bordo blu tratteggiato. Il resto della finestra principale è bloccato durante questo tempo.</p>
+<ul>
+<li><strong>Sposta</strong>: trascinare un pulsante in un'altra posizione sulla stessa barra o su un'altra barra personalizzata.</li>
+<li><strong>Rimuovi</strong>: trascinare il pulsante fuori dalla barra e rilasciarlo in un punto qualsiasi.</li>
+<li><strong>Clic destro su un pulsante</strong>: "Inserisci separatore prima" oppure "Rimuovi dalla barra".</li>
+<li><strong>Clic destro su un'area vuota della barra</strong>: "Aggiungi separatore".</li>
+</ul>
+<p>Quando le opzioni non sono aperte, i pulsanti funzionano normalmente. Tenere premuto <code>Alt</code> per spostare un pulsante o trascinarlo fuori.</p>
+<h3 id="spostare-le-barre"><a name="spostare-le-barre"></a>Spostare le barre</h3>
+<p>Ogni barra degli strumenti personalizzata ha una maniglia all'inizio. Trascinare la maniglia per agganciare la barra a un altro bordo della finestra o per lasciarla fluttuare liberamente. TANGENTA memorizza contenuto e posizione delle barre.</p>
+<h2 id="dlg-shortcuts"><a name="dlg-shortcuts"></a>Modificare le scorciatoie</h2>
+<p>Ogni comando di menu, ogni strumento e i comandi di spostamento con i tasti freccia possono avere una propria scorciatoia. Le assegnazioni predefinite sono elencate nel capitolo <a href="15-tastenkuerzel.html">Scorciatoie da tastiera</a>.</p>
+<ol>
+<li>Aprire <strong>Strumenti &gt; Opzioni &gt; Area di lavoro &gt; Personalizzazione &gt; Comandi</strong>.</li>
+<li>In alto a sinistra scegliere il gruppo, poi il comando nell'elenco.</li>
+<li>A destra passare alla scheda <strong>Scelte rapide da tastiera</strong>.</li>
+<li>Fare clic nel campo "Nuova scelta rapida:" e premere la combinazione di tasti desiderata.</li>
+<li>Sotto "Attualmente assegnata a:" si vede se la scorciatoia appartiene già a un altro comando.</li>
+<li>Fare clic su <strong>Assegna</strong>.</li>
+<li>Chiudere le opzioni con OK.</li>
+</ol>
+<p>Una scorciatoia appartiene sempre a un solo comando. Se si assegna una scorciatoia già in uso, il comando precedente la perde.</p>
+<p>Altri pulsanti nella scheda Scelte rapide da tastiera:</p>
+<ul>
+<li><strong>Elimina</strong> rimuove la scorciatoia del comando selezionato. L'elenco "Scelte rapide attuali:" mostra la scorciatoia attuale.</li>
+<li><strong>Ripristina tutto</strong> riporta tutte le scorciatoie ai valori predefiniti.</li>
+</ul>
+<p>Le altre schede:</p>
+<ul>
+<li><strong>Generale</strong> mostra la breve descrizione del comando ("Guida della descrizione comando:") e dove si trova ("Attualmente disponibile in:"), comprese le proprie barre degli strumenti personalizzate.</li>
+<li><strong>Aspetto</strong> mostra il titolo e l'icona del comando.</li>
+</ul>
+<blockquote>
+<p><strong>Attenzione:</strong> Le scorciatoie dell'area di disegno come <code>Space</code> e i tasti freccia funzionano solo quando l'area di disegno ha lo stato attivo. Nei campi e negli elenchi delle finestre mobili questi tasti mantengono il loro significato normale.</p>
+</blockquote>
+<h2 id="lingua-dell-interfaccia"><a name="lingua-dell-interfaccia"></a>Lingua dell'interfaccia</h2>
+<p>TANGENTA parla Deutsch, English, Français, Italiano, Español, Português e 简体中文 (cinese semplificato). Se non si sceglie diversamente, segue la lingua del sistema; se TANGENTA non supporta quella lingua, compare in inglese.</p>
+<ol>
+<li>Scegliere <strong>Visualizza &gt; Lingua</strong>. In ogni lingua il nome del menu contiene anche "(Language)", in modo da poterlo trovare anche in una lingua sconosciuta.</li>
+<li>Scegliere una lingua oppure "Come il sistema".</li>
+<li>La nuova lingua ha effetto al successivo avvio del programma. TANGENTA chiede se riavviare subito. Se ci sono modifiche non salvate, chiede prima di riavviare.</li>
+</ol>
+<p>La stessa scelta si trova sotto <strong>Strumenti &gt; Opzioni &gt; Area di lavoro &gt; Generale</strong> nel campo "Lingua (Language):".</p>
+<blockquote>
+<p><strong>Suggerimento:</strong> La lingua del controllo ortografico ne è indipendente. Si imposta sotto <strong>Strumenti &gt; Opzioni &gt; Area di lavoro &gt; Testo &gt; Correzione rapida</strong> nel campo "Lingua:".</p>
+</blockquote>
+<h2 id="dimensioni-dell-interfaccia"><a name="dimensioni-dell-interfaccia"></a>Dimensioni dell'interfaccia</h2>
+<p>Se icone, barre e testo sono troppo piccoli o troppo grandi, impostare la dimensione sotto <strong>Visualizza &gt; Dimensioni interfaccia</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>Voce</th>
+<th>Effetto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Da 70% a 200%</td>
+<td>ingrandisce o riduce l'intera interfaccia a passi (70, 75, 80, 90, 100, 110, 125, 150, 175, 200%)</td>
+</tr>
+<tr>
+<td>Adatta alle dimensioni dello schermo (ora …%)</td>
+<td>icone, barre e tavolozza colori hanno la stessa dimensione su ogni schermo, indipendentemente dal ridimensionamento del sistema</td>
+</tr>
+</tbody>
+</table>
+<p>L'impostazione predefinita è 100% senza adattamento alle dimensioni dello schermo; TANGENTA segue allora il ridimensionamento del sistema come gli altri programmi. Se l'interfaccia occupa troppo spazio su uno schermo 4K con un ridimensionamento di sistema elevato, scegliere 90%, 80% o 75%: la pagina e l'area di disegno ottengono più spazio e il testo resta nitido. La nuova dimensione ha effetto al successivo avvio del programma; TANGENTA propone di riavviare subito.</p>
+<h2 id="altre-personalizzazioni"><a name="altre-personalizzazioni"></a>Altre personalizzazioni</h2>
+<ul>
+<li><strong>Mostrare e nascondere le barre</strong>: <strong>Strumenti &gt; Opzioni &gt; Area di lavoro &gt; Personalizzazione &gt; Barre dei comandi</strong>: Barra dei menu, Barra di stato, Standard, Barra delle proprietà, Casella degli strumenti, Righelli.</li>
+<li><strong>Finestre mobili</strong>: mostrarle e nasconderle tramite <strong>Finestra &gt; Finestre mobili</strong>, spostarle tramite la loro barra del titolo (vedere <a href="02-oberflaeche.html">L'interfaccia</a>).</li>
+<li><strong>Posizioni delle finestre</strong>: all'uscita, TANGENTA memorizza dimensione e posizione della finestra principale, delle finestre mobili e delle barre degli strumenti personalizzate.</li>
+<li><strong>Righelli calibrati</strong>: sotto <strong>Strumenti &gt; Opzioni &gt; Area di lavoro &gt; Casella degli strumenti &gt; Zoom/Panoramica</strong>, <strong>Calibra righelli …</strong> fa corrispondere il righello sullo schermo a un righello reale, in modo che lo zoom al 100% corrisponda alle dimensioni reali.</li>
+</ul>
+</body></html>

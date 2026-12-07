@@ -181,6 +181,19 @@ Mit den Formbefehlen verrechnen Sie mehrere Objekte zu neuen Umrissen. Sie stehe
 
 Über Menü und Eigenschaftsleiste ist das **Ziel** von Verschmelzen, Zuschneiden und Schnittmenge das zuletzt ausgewählte Objekt. Das Ergebnis übernimmt den Stil des Ziels. Offene Linien bleiben als Linienstücke erhalten, soweit sie in der Fläche des anderen Objekts liegen.
 
+**Mit Bildern:** Ist ein Bild beteiligt, entsteht keine Kurve, sondern ein SuperClip mit einer Maske; Bild und Form
+bleiben erhalten. Ein freigestelltes Bild schneidet dabei mit seinem Motiv, nicht mit dem Bildrechteck: Zuschneiden
+stanzt das Motiv aus dem Ziel aus, Schnittmenge lässt vom Ziel nur stehen, was im Motiv liegt. Verschmelzen und
+Vereinfachen gehen mit Bildern nicht. Siehe [Bilder als Maske](07-effekte.md).
+
+**Mit Abstand:** Rechts neben den Knöpfen für Zuschneiden und Schnittmenge in der Eigenschaftsleiste schaltet der
+Haken **Abstand** einen Abstand ein; Regler (bis 20 mm) und Feld (bis 1000 mm) stellen ihn ein. Beim **Zuschneiden**
+wirkt das schneidende Objekt um den Abstand grösser: rings um das Werkzeug bleibt Luft, das Werkzeug selbst bleibt
+unverändert (z. B. Text über einer Fläche mit 2 mm Luft um die Buchstaben). Die **Schnittmenge** wird um den Abstand
+verkleinert und hält so zu beiden Originalen Abstand. Die Ecken des Abstands sind rund wie beim Hilfsmittel Kontur.
+Der Abstand gilt auch über das Menü; mit Bildern wird der Rahmen des SuperClips entsprechend grösser bzw. kleiner
+(ist das Werkzeug selbst ein Bild, schneidet es ohne Abstand).
+
 [Video: Speisekarte komplett gestalten – Muster, Verschmelzen, Fotos und Typografie](https://www.youtube.com/watch?v=DI_K6VM9rEI)
 
 ### Andockfenster Formen {#docker-shaping}
@@ -264,6 +277,10 @@ Der Hinweis im Andockfenster zeigt, worauf es wirkt: auf alle spitzen Ecken der 
 ## Einrasten {#snapping}
 
 Beim Zeichnen, Verschieben und Skalieren rasten Punkte an anderen Objekten, Hilfslinien, dem Gitter und der Seite ein. Ein Hinweis neben der Einrast-Stelle zeigt, woran.
+
+- **Proportional skalieren** (an einer Ecke ziehen): Die gezogene Ecke rastet ein, das Seitenverhältnis bleibt. Rastet sie an einer senkrechten oder waagrechten Hilfslinie, bestimmt diese die neue Grösse.
+- **Form-Werkzeug:** Knoten und Steuerpunkte rasten beim Ziehen ebenfalls ein, auch beim Ändern der Form eines Bildes.
+- Der Fangbereich ist in Bildschirmpixeln angegeben (**Ausrichtungsradius**, siehe unten). Ausgezoomt umfasst er darum mehr Millimeter auf der Seite, eingezoomt weniger.
 
 Ein- und ausschalten unter **Ansicht > Ausrichten an**:
 

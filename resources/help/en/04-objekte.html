@@ -378,6 +378,17 @@ a { color: #1f5fae; }
 </tbody>
 </table>
 <p>Via the menu and property bar, the <strong>target</strong> of Weld, Trim, and Intersect is the most recently selected object. The result takes on the style of the target. Open lines are kept as line segments as far as they lie within the area of the other object.</p>
+<p><strong>With images:</strong> when an image is involved, the result is not a curve but a SuperClip with a mask; the image and the
+shape are kept. A cut-out image clips with its subject, not with the image rectangle: Trim cuts the subject out of the
+target, Intersect keeps only the part of the target within the subject. Weld and Simplify do not work with images. See
+<a href="07-effekte.html">Images as masks</a>.</p>
+<p><strong>With a margin:</strong> To the right of the Trim and Intersect buttons in the property bar, the <strong>Margin</strong> check box switches
+on a margin; the slider (up to 20 mm) and the field (up to 1000 mm) set it. When <strong>trimming</strong>, the cutting object acts as
+if it were larger by the margin: space remains all around the tool, the tool itself stays unchanged (e.g. text over an
+area with 2 mm of space around the letters). The <strong>intersection</strong> is shrunk by the margin and so keeps its distance
+from both originals. The corners of the margin are rounded as with the Contour tool. The margin also applies via the
+menu; with images, the SuperClip frame becomes larger or smaller accordingly (if the tool itself is an image, it cuts
+without a margin).</p>
 <p><a href="https://www.youtube.com/watch?v=DI_K6VM9rEI">Video: Designing a complete menu card – patterns, weld, photos, and typography</a></p>
 <h3 id="docker-shaping"><a name="docker-shaping"></a>Shaping docker</h3>
 <p><strong>Arrange &gt; Shaping &gt; Shaping …</strong> opens the <strong>Shaping</strong> docker. It shows a preview of the chosen operation and lets you decide what remains of the originals.</p>
@@ -475,6 +486,11 @@ a { color: #1f5fae; }
 <p><a href="https://www.youtube.com/watch?v=-cqhIu04bSM">Video: Cube pattern from hexagons – rounding corners and Smart Fill</a></p>
 <h2 id="snapping"><a name="snapping"></a>Snapping</h2>
 <p>When you draw, move, and scale, points snap to other objects, guidelines, the grid, and the page. A hint next to the snap location shows what it snapped to.</p>
+<ul>
+<li><strong>Proportional scaling</strong> (dragging a corner): the dragged corner snaps and the aspect ratio is kept. If it snaps to a vertical or horizontal guideline, that line determines the new size.</li>
+<li><strong>Shape tool:</strong> nodes and control points also snap while you drag them, including when you change the shape of an image.</li>
+<li>The snap range is given in screen pixels (<strong>Snap radius</strong>, see below). When zoomed out it therefore covers more millimetres on the page, when zoomed in fewer.</li>
+</ul>
 <p>Turn snapping on and off under <strong>View &gt; Snap To</strong>:</p>
 <table>
 <thead>

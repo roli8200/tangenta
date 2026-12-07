@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>A interface</title><style>
+body { font-size: 10pt; color: #1d1d1d; }
+h1 { font-size: 18pt; color: #1f2d3a; margin-top: 4px; margin-bottom: 10px; }
+h2 { font-size: 13pt; color: #1f2d3a; margin-top: 18px; margin-bottom: 6px; }
+h3 { font-size: 11pt; color: #1f2d3a; margin-top: 12px; margin-bottom: 4px; }
+p, li { line-height: 135%; }
+code { font-family: Consolas, 'DejaVu Sans Mono', monospace; background-color: #f2f3f5; }
+pre { font-family: Consolas, 'DejaVu Sans Mono', monospace; background-color: #f2f3f5; padding: 6px; }
+table { border-collapse: collapse; margin-top: 4px; margin-bottom: 8px; }
+th { background-color: #e4ecf6; text-align: left; padding: 3px 8px; }
+td { padding: 3px 8px; }
+blockquote { background-color: #fff6e5; margin: 6px 0px; padding: 4px 10px; }
+a { color: #1f5fae; }
+</style></head>
+<body>
+<h1 id="a-interface"><a name="a-interface"></a>A interface</h1>
+<p>Este capítulo mostra onde fica cada coisa na janela principal: menus, barras, caixa de ferramentas, paleta de cores, janelas de encaixe, barra de status e réguas. Ele também trata do zoom e dos modos de exibição, de várias janelas de documento e da troca de conteúdo pela área de transferência.</p>
+<h2 id="a-janela-principal-em-resumo"><a name="a-janela-principal-em-resumo"></a>A janela principal em resumo</h2>
+<p><img alt="janela principal com as áreas identificadas (barra de menus, barra padrão, barra de propriedades, caixa de ferramentas, área de desenho com réguas, abas de página, janelas de encaixe, paleta de cores, barra de status)" src="../img/en/main-window.png" width="760" /></p>
+<table>
+<thead>
+<tr>
+<th>Área</th>
+<th>Localização</th>
+<th>Finalidade</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Barra de menus</td>
+<td>em cima</td>
+<td>todos os comandos, organizados por tema</td>
+</tr>
+<tr>
+<td>Barra padrão</td>
+<td>abaixo da barra de menus</td>
+<td>Novo, Abrir, Salvar, área de transferência, Desfazer, Nível de zoom, Ajustar a</td>
+</tr>
+<tr>
+<td>Barra de propriedades</td>
+<td>logo abaixo</td>
+<td>campos do objeto ou da ferramenta selecionada</td>
+</tr>
+<tr>
+<td>Caixa de ferramentas</td>
+<td>à esquerda</td>
+<td>ferramentas de desenho e de edição</td>
+</tr>
+<tr>
+<td>Área de desenho</td>
+<td>no centro</td>
+<td>a página com as réguas, as abas de página embaixo</td>
+</tr>
+<tr>
+<td>Janelas de encaixe</td>
+<td>à direita</td>
+<td>Gerenciador de objetos, Propriedades do objeto e outras janelas como abas</td>
+</tr>
+<tr>
+<td>Paleta de cores</td>
+<td>totalmente à direita</td>
+<td>cor de preenchimento e de contorno com um clique</td>
+</tr>
+<tr>
+<td>Barra de status</td>
+<td>embaixo</td>
+<td>posição do mouse, informações sobre a seleção, o preenchimento e o contorno</td>
+</tr>
+</tbody>
+</table>
+<p>Para escolher quais barras ficam visíveis, use <strong>Ferramentas &gt; Opções &gt; Área de trabalho &gt; Personalização &gt; Barras de comandos</strong>: Barra de menus, Barra de status, Padrão, Barra de propriedades, Caixa de ferramentas e Réguas.</p>
+<p><a href="https://www.youtube.com/watch?v=Gho-_xoUqXM">Vídeo: Noções básicas do TANGENTA para iniciantes – todas as ferramentas importantes em um curso</a></p>
+<h2 id="barra-de-menus"><a name="barra-de-menus"></a>Barra de menus</h2>
+<table>
+<thead>
+<tr>
+<th>Menu</th>
+<th>Conteúdo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Arquivo</td>
+<td>Novo, Abrir, Fechar, Salvar, Importar, Pesquisa de imagens, Exportar, Compartilhar como PDF, Imprimir, Visualizar impressão, Imposição, Sair</td>
+</tr>
+<tr>
+<td>Editar</td>
+<td>Desfazer, Repetir, área de transferência, Símbolo, Inserir código QR, Duplicar, Clonar, Etapa e repetição, Selecionar tudo, Pesquisar e substituir, Propriedades do objeto</td>
+</tr>
+<tr>
+<td>Exibir</td>
+<td>modos de exibição, Exibição de várias páginas, Visualização em tela cheia, Zoom, Réguas, Linhas-guia, Grade, Ajustar a, Tamanho da interface, Idioma</td>
+</tr>
+<tr>
+<td>Layout</td>
+<td>inserir, duplicar, renomear, excluir, mover e percorrer páginas, alternar a orientação</td>
+</tr>
+<tr>
+<td>Organizar</td>
+<td>Transformações, Alinhar e distribuir, Ordem, Agrupar, Converter em curvas, Combinar, Modelagem, Bloquear, Espelhar, Preenchimento, Contorno</td>
+</tr>
+<tr>
+<td>Efeitos</td>
+<td>Desfoque, Transparência, Ajustar, Correção, Mistura, Contorno, Envelope, Extrudar, Lente, Perspectiva, SuperClip e outros</td>
+</tr>
+<tr>
+<td>Bitmaps</td>
+<td>Pesquisa de imagens, Otimizar imagem com IA, Assistente de recorte (também com IA), traçado, efeitos de bitmap</td>
+</tr>
+<tr>
+<td>Texto</td>
+<td>Ajustar texto ao caminho, Marcadores, Capitular, Quadros de texto de parágrafo, Verificação ortográfica</td>
+</tr>
+<tr>
+<td>Tabela</td>
+<td>inserir, selecionar, excluir e distribuir tabelas, mesclar células</td>
+</tr>
+<tr>
+<td>Ferramentas</td>
+<td>Opções, Assistente de IA, Scripts</td>
+</tr>
+<tr>
+<td>Janela</td>
+<td>organizar e alternar janelas de documento, Janelas de encaixe</td>
+</tr>
+<tr>
+<td>Ajuda</td>
+<td>Conteúdo da ajuda, TANGENTA na Web, Procurar nova versão, Sobre o TANGENTA</td>
+</tr>
+</tbody>
+</table>
+<p>A maioria dos comandos de menu mostra um ícone e, se houver, o atalho. Quando você clica com o botão direito em objetos, o TANGENTA mostra um menu de contexto: Agrupar, Converter em curvas, Separar, Desfazer, Recortar, Copiar, Excluir, Bloquear objeto e Ordem.</p>
+<h2 id="barra-padr-o"><a name="barra-padr-o"></a>Barra padrão</h2>
+<p>Da esquerda para a direita, a barra padrão contém:</p>
+<ul>
+<li><strong>Novo</strong>, <strong>Abrir</strong>, <strong>Salvar</strong></li>
+<li><strong>Recortar</strong>, <strong>Copiar</strong>, <strong>Colar</strong></li>
+<li><strong>Desfazer</strong> e <strong>Refazer</strong></li>
+<li>o campo <strong>Nível de zoom</strong>: "Ajustar à página" ou um nível fixo de 10 % a 1600 %; você também pode digitar um número e confirmar com <code>Enter</code></li>
+<li>o botão <strong>Ajustar a</strong> com os mesmos interruptores de <strong>Exibir &gt; Ajustar a</strong> (Linhas-guia, Objetos, Página, Grade, Guias dinâmicas, Guias de alinhamento, Grade de linha de base)</li>
+</ul>
+<h2 id="barra-de-propriedades"><a name="barra-de-propriedades"></a>Barra de propriedades</h2>
+<p>A barra de propriedades se adapta: ela sempre mostra os campos que pertencem à ferramenta ativa e à seleção.</p>
+<ul>
+<li><strong>Nada selecionado</strong>: tamanho do papel, largura e altura da página, retrato ou paisagem, "Todas as páginas" ou "Página atual", unidades, distância de deslocamento das teclas de seta e distância de duplicação.</li>
+<li><strong>Objeto selecionado</strong>: posição, tamanho, escala, ângulo de rotação, espelhar, largura do contorno, estilo de linha e pontas de seta, além de campos que dependem do tipo de objeto (por exemplo, raios dos cantos em um retângulo ou fonte em um texto).</li>
+<li><strong>Ferramenta ativa</strong>: as configurações da ferramenta, como o número de pontas do polígono.</li>
+</ul>
+<p>Os campos numéricos fazem cálculos: digite <code>297/2</code> ou <code>(210-20)*0.5</code>. Uma vírgula decimal também funciona. <code>Enter</code> ou sair do campo aplica o valor. Com uma unidade depois do número (<code>10 pt</code>, <code>2 in</code>, <code>3 cm</code>), o TANGENTA converte o valor.</p>
+<h2 id="caixa-de-ferramentas"><a name="caixa-de-ferramentas"></a>Caixa de ferramentas</h2>
+<p>A caixa de ferramentas na borda esquerda contém as ferramentas. Um clique seleciona uma ferramenta; muitas também têm um atalho, que aparece na dica de ferramenta.</p>
+<ul>
+<li><strong>Submenus desdobráveis</strong>: botões com um pequeno triângulo agrupam ferramentas relacionadas. Clique no triângulo ou mantenha o botão do mouse pressionado para abrir o submenu. Em seguida, o botão mostra a ferramenta escolhida por último.</li>
+<li><strong>Contorno</strong> e <strong>Preenchimento</strong>: esses dois botões abrem uma lista de comandos, por exemplo Caneta de contorno, Cor do contorno, Linha fina ou Preenchimento uniforme, Preenchimento gradiente, Preenchimento de padrão.</li>
+<li><strong>Pesquisa de imagens</strong>: bem embaixo; abre a pesquisa de fotos e ícones gratuitos.</li>
+<li><code>Space</code> na área de desenho alterna entre a ferramenta Seleção e a ferramenta usada por último.</li>
+</ul>
+<p>Os grupos, de cima para baixo:</p>
+<table>
+<thead>
+<tr>
+<th>Grupo</th>
+<th>Ferramentas</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Seleção</td>
+<td>Seleção</td>
+</tr>
+<tr>
+<td>Forma</td>
+<td>Forma, Borrar, Redemoinho, Atrair, Repelir, Esfumar, Tornar áspero, Transformação livre</td>
+</tr>
+<tr>
+<td>Cortar</td>
+<td>Cortar, Faca, Borracha, Excluir segmento virtual</td>
+</tr>
+<tr>
+<td>Zoom</td>
+<td>Zoom, Panorâmica</td>
+</tr>
+<tr>
+<td>Curvas</td>
+<td>Mão livre, Linha de 2 pontos, Bézier, Mídia artística, Desenho inteligente, Caneta, B-spline, Polilinha, Curva de 3 pontos</td>
+</tr>
+<tr>
+<td>Retângulo</td>
+<td>Retângulo, Retângulo de 3 pontos</td>
+</tr>
+<tr>
+<td>Elipse</td>
+<td>Elipse, Elipse de 3 pontos</td>
+</tr>
+<tr>
+<td>Polígono</td>
+<td>Polígono, Estrela, Estrela complexa, Papel milimetrado, Espiral</td>
+</tr>
+<tr>
+<td>Formas perfeitas</td>
+<td>Formas básicas, Formas de seta, Formas de fluxograma, Formas de faixa e estrela, Formas de balão</td>
+</tr>
+<tr>
+<td>Texto, Tabela</td>
+<td>Texto, Tabela</td>
+</tr>
+<tr>
+<td>Cota</td>
+<td>Cota paralela, Cota horizontal ou vertical, Cota angular</td>
+</tr>
+<tr>
+<td>Conector</td>
+<td>Conector de linha reta, Conector em ângulo reto, Conector em ângulo reto arredondado</td>
+</tr>
+<tr>
+<td>Conta-gotas</td>
+<td>Conta-gotas de cor, Conta-gotas de atributos</td>
+</tr>
+<tr>
+<td>Ferramentas interativas</td>
+<td>Preenchimento interativo, Preenchimento de malha, Preenchimento inteligente, Mistura, Contorno, Distorcer, Sombreamento, Sombra em bloco, Envelope, Extrusão, Transparência, Desfoque</td>
+</tr>
+</tbody>
+</table>
+<p>Cada ferramenta é descrita no capítulo <a href="03-werkzeuge.html">Ferramentas</a>.</p>
+<h2 id="paleta-de-cores"><a name="paleta-de-cores"></a>Paleta de cores</h2>
+<p>A paleta de cores é uma barra estreita na borda direita da janela, à direita das janelas de encaixe.</p>
+<ul>
+<li><strong>Clique esquerdo</strong> em uma amostra de cor: cor de preenchimento da seleção.</li>
+<li><strong>Clique direito</strong> em uma amostra de cor: cor do contorno da seleção.</li>
+<li><strong>Arraste</strong> uma amostra de cor até um objeto: preenche esse objeto, mesmo que ele não esteja selecionado.</li>
+<li>O botão no topo da paleta a expande, para que você veja mais cores de uma vez.</li>
+<li>Com o preenchimento interativo, um clique na paleta colore o nó selecionado do preenchimento gradiente.</li>
+</ul>
+<p>Para mais informações sobre cores, veja o capítulo <a href="05-fuellung-kontur.html">Preenchimento e contorno</a>.</p>
+<h2 id="janelas-de-encaixe"><a name="janelas-de-encaixe"></a>Janelas de encaixe</h2>
+<p>As janelas de encaixe são janelas de trabalho que se encaixam à direita da área de desenho. Várias janelas de encaixe ficam empilhadas como abas; as abas correm na vertical ao longo da borda direita da área de encaixe. Um clique em uma aba traz essa janela para a frente.</p>
+<p>Para mostrá-las ou ocultá-las: <strong>Janela &gt; Janelas de encaixe</strong> e o item desejado. Uma marca de seleção indica quais janelas estão abertas.</p>
+<table>
+<thead>
+<tr>
+<th>Janela de encaixe</th>
+<th>Finalidade</th>
+<th>Capítulo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Gerenciador de objetos</td>
+<td>páginas, camadas e objetos em forma de árvore</td>
+<td><a href="11-seiten-ebenen.html">Páginas e camadas</a></td>
+</tr>
+<tr>
+<td>Modelagem</td>
+<td>soldar, aparar, interseção com visualização</td>
+<td><a href="04-objekte.html">Editar objetos</a></td>
+</tr>
+<tr>
+<td>Propriedades do objeto</td>
+<td>todas as propriedades da seleção (<code>Alt+Enter</code>)</td>
+<td><a href="04-objekte.html">Editar objetos</a></td>
+</tr>
+<tr>
+<td>Gerenciador de símbolos</td>
+<td>símbolos do documento (<code>Ctrl+F3</code>)</td>
+<td><a href="04-objekte.html">Editar objetos</a></td>
+</tr>
+<tr>
+<td>Transformações</td>
+<td>Posição, Girar, Dimensionar e espelhar, Tamanho, Inclinação</td>
+<td><a href="04-objekte.html">Editar objetos</a></td>
+</tr>
+<tr>
+<td>Scripts</td>
+<td>editor de scripts para JavaScript</td>
+<td><a href="14-skripte.html">Scripts</a></td>
+</tr>
+<tr>
+<td>Lente</td>
+<td>efeitos de lente (<code>Alt+F3</code>)</td>
+<td><a href="07-effekte.html">Efeitos</a></td>
+</tr>
+<tr>
+<td>Envelope</td>
+<td>envelopes com predefinições (<code>Ctrl+F7</code>)</td>
+<td><a href="07-effekte.html">Efeitos</a></td>
+</tr>
+<tr>
+<td>Cantos</td>
+<td>arredondar, recortar ou chanfrar cantos</td>
+<td><a href="04-objekte.html">Editar objetos</a></td>
+</tr>
+<tr>
+<td>Efeitos</td>
+<td>efeitos de bitmap de um objeto em forma de pilha</td>
+<td><a href="08-bitmaps.html">Bitmaps</a></td>
+</tr>
+<tr>
+<td>Mídia artística</td>
+<td>biblioteca de traços para pincel e spray</td>
+<td><a href="03-werkzeuge.html">Ferramentas</a></td>
+</tr>
+<tr>
+<td>Páginas</td>
+<td>miniaturas de todas as páginas</td>
+<td><a href="11-seiten-ebenen.html">Páginas e camadas</a></td>
+</tr>
+<tr>
+<td>IA</td>
+<td>Assistente de IA (<code>Ctrl+Alt+K</code>)</td>
+<td><a href="09-ki.html">Assistente de IA</a></td>
+</tr>
+</tbody>
+</table>
+<p>Mover janelas de encaixe:</p>
+<ul>
+<li>Se você arrastar uma janela de encaixe pela barra de título para fora da área de encaixe, ela flutua livremente sobre a janela principal.</li>
+<li>Se você arrastá-la de volta para a borda direita ou esquerda da janela, ela se encaixa novamente. Se você soltá-la sobre outra janela de encaixe, ela vira mais uma aba ali.</li>
+</ul>
+<p>O TANGENTA memoriza a posição e o tamanho das janelas de encaixe quando você sai.</p>
+<p><img alt="área de encaixe com abas verticais, Gerenciador de objetos na frente" src="../img/en/docker-objects.png" width="274" /></p>
+<h2 id="rea-de-desenho-r-guas-e-abas-de-p-gina"><a name="rea-de-desenho-r-guas-e-abas-de-p-gina"></a>Área de desenho, réguas e abas de página</h2>
+<p>A área de desenho mostra a página atual. As réguas ficam à esquerda e em cima, na unidade de medida que você definiu.</p>
+<ul>
+<li><strong>Arrastar uma linha-guia</strong>: arraste a partir de uma régua para a área de desenho. Arrastá-la de volta para a régua ou pressionar <code>Del</code> remove a linha-guia (veja <a href="11-seiten-ebenen.html#guides">Páginas e camadas</a>).</li>
+<li><strong>Mover a origem</strong>: arraste a partir do canto entre as duas réguas para a área de desenho. A nova origem fica então nesse ponto.</li>
+<li><strong>Configurações das réguas</strong>: clique duas vezes no canto entre as réguas. Isso abre <strong>Ferramentas &gt; Opções &gt; Documento &gt; Réguas</strong>.</li>
+<li><strong>Mostrar ou ocultar as réguas</strong>: <strong>Exibir &gt; Réguas</strong>.</li>
+</ul>
+<p>Abaixo da área de desenho fica a barra de páginas:</p>
+<ul>
+<li>os botões "Primeira página", "Página anterior", "Próxima página", "Última página", além de "Inserir página antes" e "Inserir página depois"</li>
+<li>a indicação do número da página, por exemplo "1 de 3"</li>
+<li>uma aba por página: um clique troca de página, arrastar reordena as páginas, um clique com o botão direito abre os comandos de página</li>
+</ul>
+<p><code>Page Up</code> e <code>Page Down</code> vão para a página anterior e para a próxima.</p>
+<h2 id="barra-de-status"><a name="barra-de-status"></a>Barra de status</h2>
+<p>A barra de status, embaixo, mostra:</p>
+<ul>
+<li>à esquerda, a posição do ponteiro do mouse na página</li>
+<li>no meio, informações sobre a seleção e mensagens curtas, como "Salvo: …" ou dicas da ferramenta ativa</li>
+<li>à direita, o preenchimento e o contorno da seleção</li>
+<li>durante trabalhos mais longos (abrir, salvar, importar, exportar, PDF, imprimir, impressão em série, traçado, efeitos), um círculo girando à direita, um texto com porcentagem e uma barra de progresso azul; o ponteiro do mouse vira uma ampulheta (uma seta com ampulheta quando o TANGENTA continua calculando em segundo plano – então você pode continuar trabalhando)</li>
+</ul>
+<h2 id="zoom-e-exibi-o"><a name="zoom-e-exibi-o"></a>Zoom e exibição</h2>
+<h3 id="aplicar-zoom-e-deslocar-a-exibi-o"><a name="aplicar-zoom-e-deslocar-a-exibi-o"></a>Aplicar zoom e deslocar a exibição</h3>
+<table>
+<thead>
+<tr>
+<th>Ação</th>
+<th>Efeito</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>roda do mouse</td>
+<td>zoom</td>
+</tr>
+<tr>
+<td><code>Ctrl</code> + roda do mouse, <code>Shift</code> + roda do mouse</td>
+<td>deslocar a exibição</td>
+</tr>
+<tr>
+<td>arrastar com o botão do meio do mouse</td>
+<td>deslocar a exibição</td>
+</tr>
+<tr>
+<td><strong>Exibir &gt; Ampliar</strong> (<code>Ctrl++</code>)</td>
+<td>aumentar o zoom</td>
+</tr>
+<tr>
+<td><strong>Exibir &gt; Reduzir</strong> (<code>F3</code>)</td>
+<td>diminuir o zoom</td>
+</tr>
+<tr>
+<td><strong>Exibir &gt; Ajustar à página</strong> (<code>Shift+F4</code>)</td>
+<td>mostrar a página inteira</td>
+</tr>
+<tr>
+<td><strong>Exibir &gt; Zoom na seleção</strong> (<code>Shift+F2</code>)</td>
+<td>a seleção preenche a janela</td>
+</tr>
+<tr>
+<td><strong>Exibir &gt; Zoom em todos os objetos</strong> (<code>F4</code>)</td>
+<td>mostrar todos os objetos</td>
+</tr>
+<tr>
+<td>ferramenta Zoom (<code>Z</code>)</td>
+<td>um clique aumenta o zoom, <code>Shift</code>+clique ou clique direito diminui o zoom, um retângulo arrastado preenche a janela</td>
+</tr>
+<tr>
+<td>ferramenta Panorâmica (<code>H</code>)</td>
+<td>deslocar a exibição com o mouse</td>
+</tr>
+</tbody>
+</table>
+<p>Para escolher se a roda do mouse aplica zoom ou rola a exibição, use o campo "Ação padrão da roda do mouse:" em <strong>Ferramentas &gt; Opções &gt; Área de trabalho &gt; Exibição</strong>. Mais configurações de zoom e panorâmica estão em <strong>Ferramentas &gt; Opções &gt; Área de trabalho &gt; Caixa de ferramentas &gt; Zoom/Panorâmica</strong>.</p>
+<h3 id="modos-de-exibi-o"><a name="modos-de-exibi-o"></a>Modos de exibição</h3>
+<p>No menu <strong>Exibir</strong>, você escolhe com que precisão o TANGENTA desenha:</p>
+<table>
+<thead>
+<tr>
+<th>Exibição</th>
+<th>Representação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Aramado simples</td>
+<td>somente os contornos; bitmaps aparecem como quadros</td>
+</tr>
+<tr>
+<td>Aramado</td>
+<td>somente os contornos; bitmaps aparecem em tons de cinza</td>
+</tr>
+<tr>
+<td>Rascunho</td>
+<td>preenchimentos e contornos sem suavização de bordas, sem desfoque, transparência e modos de mesclagem; efeitos de bitmap ocultos</td>
+</tr>
+<tr>
+<td>Normal</td>
+<td>como Rascunho, mas com efeitos de bitmap</td>
+</tr>
+<tr>
+<td>Aprimorado</td>
+<td>exibição completa com suavização de bordas (padrão)</td>
+</tr>
+<tr>
+<td>Pixel</td>
+<td>como a página ficaria como imagem de pixels a 96 dpi, ampliada sem suavização</td>
+</tr>
+</tbody>
+</table>
+<p>Você encontra a mesma configuração em <strong>Ferramentas &gt; Opções &gt; Documento &gt; Geral</strong>, no campo "Modo de exibição:".</p>
+<p>Outros comandos de exibição:</p>
+<ul>
+<li><strong>Exibir &gt; Exibição de várias páginas</strong> mostra todas as páginas lado a lado e editáveis; <strong>Exibir &gt; Ajustar a todas as páginas</strong> encaixa todas elas na janela.</li>
+<li><strong>Exibir &gt; Visualização em tela cheia</strong> (<code>F9</code>) mostra a página sem janelas e barras. <strong>Exibir &gt; Visualizar objetos selecionados</strong> mostra apenas a seleção.</li>
+<li><strong>Exibir &gt; Réguas</strong>, <strong>Linhas-guia</strong>, <strong>Grade</strong> e <strong>Grade de linha de base</strong> ativam e desativam esses auxílios.</li>
+<li><strong>Exibir &gt; Ajustar a</strong> define a que os objetos se ajustam ao desenhar e mover (veja <a href="04-objekte.html#snapping">Editar objetos</a>).</li>
+<li><strong>Exibir &gt; Profundidade de cor da tela …</strong> mostra quantos bits por canal de cor as suas telas usam.</li>
+</ul>
+<h2 id="windows"><a name="windows"></a>Vários documentos</h2>
+<p>O TANGENTA abre cada documento em sua própria janela de documento dentro da janela principal. No início, a janela de documento fica maximizada e ocupa toda a área de desenho; as novas janelas de documento adotam esse estado. Depois de <strong>Janela &gt; Cascata</strong> ou <strong>Janela &gt; Lado a lado</strong>, você vê vários documentos ao mesmo tempo.</p>
+<p>O menu <strong>Janela</strong> contém:</p>
+<table>
+<thead>
+<tr>
+<th>Comando</th>
+<th>Efeito</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cascata</td>
+<td>organiza as janelas de documento de forma escalonada</td>
+</tr>
+<tr>
+<td>Lado a lado</td>
+<td>divide o espaço entre todas as janelas de documento</td>
+</tr>
+<tr>
+<td>Próxima janela (<code>Ctrl+F6</code>)</td>
+<td>muda para o próximo documento</td>
+</tr>
+<tr>
+<td>Janela anterior (<code>Ctrl+Shift+F6</code>)</td>
+<td>muda para o documento anterior</td>
+</tr>
+<tr>
+<td>Fechar (<code>Ctrl+F4</code>)</td>
+<td>fecha o documento atual</td>
+</tr>
+<tr>
+<td>Fechar tudo</td>
+<td>fecha todos os documentos</td>
+</tr>
+<tr>
+<td>Janelas de encaixe</td>
+<td>mostra e oculta janelas de encaixe</td>
+</tr>
+<tr>
+<td>lista numerada</td>
+<td>todos os documentos abertos; o ativo tem uma marca de seleção, um clique traz um documento para a frente</td>
+</tr>
+</tbody>
+</table>
+<p>Dicas:</p>
+<ul>
+<li>Se o documento atual estiver vazio, sem título e sem alterações, um documento recém-aberto o substitui, em vez de abrir outra janela.</li>
+<li>Para copiar objetos de um documento para outro, use <code>Ctrl+C</code> e <code>Ctrl+V</code>.</li>
+<li>Ao sair, o TANGENTA traz cada documento modificado para a frente e pergunta se deve salvá-lo.</li>
+</ul>
+<h2 id="clipboard"><a name="clipboard"></a>Área de transferência e outros programas</h2>
+<p>O TANGENTA troca conteúdo com outros programas pela área de transferência, nos dois sentidos.</p>
+<h3 id="copiar-do-tangenta"><a name="copiar-do-tangenta"></a>Copiar do TANGENTA</h3>
+<p><strong>Editar &gt; Copiar</strong> (<code>Ctrl+C</code>) e <strong>Editar &gt; Recortar</strong> (<code>Ctrl+X</code>) colocam a seleção na área de transferência em várias formas ao mesmo tempo:</p>
+<ul>
+<li>como objetos do TANGENTA, para colar no TANGENTA com todas as propriedades</li>
+<li>como gráfico vetorial SVG, por exemplo para o Inkscape ou programas de escritório que aceitam SVG</li>
+<li>como PNG com transparência e como bitmap, para edição de imagens, processamento de texto e e-mail (no máximo 300 dpi e 4000 pixels no lado maior)</li>
+<li>como texto, se a seleção contiver objetos de texto</li>
+</ul>
+<p>Objetos bloqueados podem ser copiados, mas não recortados.</p>
+<h3 id="colar-no-tangenta"><a name="colar-no-tangenta"></a>Colar no TANGENTA</h3>
+<p><strong>Editar &gt; Colar</strong> (<code>Ctrl+V</code>) usa o melhor formato disponível, nesta ordem:</p>
+<ol>
+<li>objetos do TANGENTA</li>
+<li>arquivos (imagens, gráficos vetoriais), por exemplo copiados do gerenciador de arquivos</li>
+<li>gráficos vetoriais SVG, colados como objetos editáveis</li>
+<li>imagem (PNG, com transparência)</li>
+<li>imagem (bitmap)</li>
+<li>texto, colado como texto artístico no centro da página</li>
+</ol>
+<p>O TANGENTA reduz imagens grandes, como capturas de tela, ao tamanho da página ao colar. Colar e dimensionar formam juntos um único passo de desfazer.</p>
+<p>Se quiser um formato específico, escolha <strong>Editar &gt; Colar especial …</strong> e o formato desejado no campo "Como:". Assim você pode, por exemplo, colar texto de uma página da web como texto em vez de como imagem.</p>
+<blockquote>
+<p><strong>Dica:</strong> Você também pode arrastar imagens diretamente do gerenciador de arquivos ou do navegador para a área de desenho.</p>
+</blockquote>
+</body></html>

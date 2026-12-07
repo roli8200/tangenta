@@ -1,0 +1,260 @@
+# 入门
+
+本章带您从安装一直到保存第一幅绘图：安装 TANGENTA、创建文档、绘制形状、保存、重新打开以及撤销操作步骤。
+
+## 安装
+
+安装包可在下载页面（https://tangenta.ch/download.html）和 GitHub（https://github.com/roli8200/tangenta/releases/latest）上获取。在下面的示例中，`0.94` 代表版本号；请使用您所下载文件的版本号。
+
+在每个系统上，TANGENTA 都附带三个附加组件，您可以选择安装或不安装：
+
+| 附加组件 | 内容 |
+|---|---|
+| 模板 | 156 个用于传单、卡片、日历、信函等的模板（参见[模板](12-dateien.md#templates)） |
+| 字体 | 226 个模板所使用的免费字体系列；在 Windows 上，您可以在安装后选择要安装哪些字体 |
+| AI 模型 | 用于“抠图”和绘图风格的模型；如果不安装，TANGENTA 会在首次使用时从互联网下载 |
+
+风格迁移始终是程序的一部分。
+
+### Windows 10 和 11
+
+| 文件 | 用途 |
+|---|---|
+| `TANGENTA-0.94-x64-setup.exe` | 通过向导安装；在安装过程中下载 AI 模型 |
+| `TANGENTA-0.94-x64-setup-offline.exe` | 同上，但已内置 AI 模型，无需联网 |
+| `TANGENTA-0.94-x64.msi` | 网络分发，例如通过 GPO、Intune 或脚本；包含 AI 模型 |
+
+1. 下载 `TANGENTA-0.94-x64-setup.exe`。
+2. 双击该文件并按照向导操作。
+3. 安装程序在结束时会打开附带字体的选择对话框。勾选要安装的字体，然后单击 **应用**（参见[安装附带的字体](06-text.md#dlg-fonts)）。您也可以关闭该对话框，稍后通过 **工具 > 安装字体** 进行选择。
+4. 从“开始”菜单启动 TANGENTA。
+
+安装包目前尚未签名。如果 Windows 显示“Windows 已保护你的电脑”消息，请单击 **更多信息**，然后单击 **仍要运行**。
+
+面向管理员的静默安装：
+
+| 任务 | 命令 |
+|---|---|
+| 安装程序，无提示 | `TANGENTA-0.94-x64-setup.exe /quiet` |
+| 安装程序，显示进度 | `TANGENTA-0.94-x64-setup.exe /passive` |
+| 目标文件夹和桌面快捷方式 | `TANGENTA-0.94-x64-setup.exe /quiet InstallFolder="D:\Programme\TANGENTA" DesktopShortcut=1` |
+| 安装程序，不含绘图模型或抠图模型 | `TANGENTA-0.94-x64-setup.exe /quiet InstallDrawingModels=0 InstallMattingModel=0` |
+| 卸载（安装程序） | `TANGENTA-0.94-x64-setup.exe /uninstall /quiet` |
+| MSI，无提示 | `msiexec /i TANGENTA-0.94-x64.msi /qn` |
+| MSI，指定目标文件夹 | `msiexec /i TANGENTA-0.94-x64.msi /qn INSTALLFOLDER="D:\Programme\TANGENTA" DESKTOPSHORTCUT=1` |
+| MSI，不含 AI 模型 | `msiexec /i TANGENTA-0.94-x64.msi /qn MODELS=None` |
+| MSI，仅含部分字体 | `msiexec /i TANGENTA-0.94-x64.msi /qn FONTS=Sans,Serif` |
+| MSI，生成日志文件 | `msiexec /i TANGENTA-0.94-x64.msi /qn /l*v C:\Temp\tangenta.log` |
+| 卸载（MSI） | `msiexec /x TANGENTA-0.94-x64.msi /qn` |
+
+**MODELS** 的取值：`All`（默认）、`None`、`Drawing`（绘图模型）、`Matting`（抠图）或 `Drawing,Matting`。**FONTS** 的取值（也适用于安装程序）：`Default`（静默安装时的默认值：只要该计算机上从未做过选择，就安装全部字体；更新时保留之前的选择）、`All`、`None`、`Ask`（安装后打开字体选择；以带界面的方式运行安装程序或 MSI 时的默认值）或由以下分组组成的列表：`Sans`、`Serif`、`Display`、`Script`、`Mono`、`Decorative`、`Historic`。所有字体文件都位于程序文件夹的 `fonts` 下；只安装所选的字体，并且为所有用户安装。TANGENTA 会跳过计算机上已有的字体。卸载 TANGENTA 时，TANGENTA 为所有用户安装的字体也会随之移除。
+
+### macOS 13 或更高版本
+
+两个文件均可在搭载 Apple 芯片和 Intel 处理器的 Mac 上运行：
+
+| 文件 | 用途 |
+|---|---|
+| `TANGENTA-0.94-macos.pkg` | 安装器；在 **自定** 下选择模板、字体和 AI 模型 |
+| `TANGENTA-0.94-macos.dmg` | 仅含程序，拖入 **应用程序** 文件夹即可 |
+
+使用 `.pkg` 时，双击该文件并按照安装器操作。使用 `.dmg` 时，打开磁盘映像，将 TANGENTA 拖入 **应用程序** 文件夹，然后从那里启动。
+
+Mac 版目前尚未经过 Apple 公证。因此 macOS 在首次打开时会拒绝运行：
+
+1. 打开 **系统设置 > 隐私与安全性**。
+2. 向下滚动，在关于 TANGENTA 的提示旁单击 **仍要打开**。
+
+您也可以在“终端”中移除隔离标记：
+
+```sh
+xattr -dr com.apple.quarantine /Applications/TANGENTA.app
+```
+
+面向 IT 部门的静默安装（包含所有组件）：
+
+```sh
+sudo installer -pkg TANGENTA-0.94-macos.pkg -target /
+```
+
+如需选择组件，请使用 `installer -showChoiceChangesXML -pkg TANGENTA-0.94-macos.pkg > choices.xml` 将组件写入文件，修改后使用 `-applyChoiceChangesXML choices.xml` 进行安装。字体安装到 `/Library/Fonts/TANGENTA`，模板和模型安装到 `/Library/Application Support/Tangenta`。
+
+### Debian 和 Ubuntu
+
+Debian 12、Debian 13、Ubuntu 24.04 和 Ubuntu 26.04 各有一个程序包，另外还有三个适用于所有这些系统的附加包：`tangenta-templates`、`tangenta-fonts` 和 `tangenta-models`。程序包中已包含 Qt 6.10。将这些包放在同一个文件夹中，然后在终端中安装：
+
+```sh
+sudo apt install ./tangenta_0.94-1.debian13_amd64.deb ./tangenta-templates_0.94-1_all.deb \
+     ./tangenta-fonts_0.94-1_all.deb ./tangenta-models_0.94-1_all.deb
+```
+
+不需要的附加组件可省略。卸载：`sudo apt remove tangenta tangenta-templates tangenta-fonts tangenta-models`
+
+### Fedora、AlmaLinux、Rocky Linux、RHEL 和 openSUSE
+
+Fedora 43（`fc43`）、AlmaLinux、Rocky Linux 和 RHEL 9 与 10（`el9`、`el10`）、openSUSE Tumbleweed（`suse.tw`）以及 openSUSE Leap 16（`suse.lp160`）各有一个程序包，另外还有与 Debian 相同的三个附加包：
+
+```sh
+sudo dnf install ./tangenta-0.94-1.fc43.x86_64.rpm ./tangenta-templates-0.94-1.noarch.rpm \
+     ./tangenta-fonts-0.94-1.noarch.rpm ./tangenta-models-0.94-1.noarch.rpm
+```
+
+在 openSUSE 上，对相同的文件使用 `sudo zypper install`。卸载：`sudo dnf remove tangenta` 或 `sudo zypper remove tangenta`（附加包同理）。
+
+### 其他 Linux 系统（Flatpak）
+
+适用于 Arch、Mint 以及所有其他支持 Flatpak 的系统。模板、字体和风格迁移已包含在包中；这些字体仅对 TANGENTA 可见。共有两个包，二选一安装：
+
+| 文件 | 内容 |
+|---|---|
+| `TANGENTA-0.94-x86_64.flatpak` | 需要时从互联网下载其他 AI 模型 |
+| `TANGENTA-0.94-x86_64-models.flatpak` | 包含所有 AI 模型，无需联网 |
+
+安装时，Flatpak 会从 Flathub 获取 KDE 运行时（Qt 6.10）。
+
+```sh
+flatpak install --user TANGENTA-0.94-x86_64.flatpak
+flatpak run ch.tangenta.Tangenta
+```
+
+IT 部门如何在 Linux 和 macOS 上设置共享模板文件夹，请参见[模板文件夹](12-dateien.md#template-folders-linux-mac)。
+
+> **提示：** 要检查下载的文件是否未被更改，请使用校验和文件 `SHA256SUMS-0.94.txt`：`sha256sum --ignore-missing -c SHA256SUMS-0.94.txt`
+
+## 首次启动 {#first-start}
+
+启动时，TANGENTA 会短暂显示带有版本号的启动画面。随后打开主窗口，其中有一个空白的 A4 纵向文档。
+
+用户界面跟随系统语言。要选择其他语言，请使用 **视图 > 语言**；更改在下次启动时生效（参见[自定义](13-anpassen.md)）。
+
+启动时执行的操作在 **工具 > 选项 > 工作区 > 常规** 中的“启动 TANGENTA 时：”字段里设置：
+
+| 设置 | 效果 |
+|---|---|
+| 新建文档 | 空白文档（默认） |
+| 从模板新建文档 | 显示模板对话框，并将所选模板作为新的未命名文档打开 |
+| 打开文档 | 显示“打开”对话框 |
+| 打开最近编辑的文档 | 打开最近保存或打开的文件 |
+| 无 / 欢迎屏幕 | 不含文档的首页：**新建文档**、**打开** 以及最近打开的文件 |
+
+如果您在资源管理器中双击打开文件，TANGENTA 会显示文件名和进度，直到加载完成，绝不会显示空白页面。
+
+<!-- Image: main window right after the first start -->
+
+有关菜单、各种栏和泊坞窗的概述，请参见[用户界面](02-oberflaeche.md)一章。
+
+## 创建新文档
+
+选择 **文件 > 新建**（`Ctrl+N`）。TANGENTA 会在单独的文档窗口中创建一个带有 A4 页面的新文档。
+
+如果您想在创建文档时选择大小和页数，请在 **工具 > 选项 > 工作区 > 常规** 中打开“显示「新建文档」对话框”选项。之后 **文件 > 新建** 会打开“创建新文档”对话框：
+
+| 字段 | 含义 |
+|---|---|
+| 页面大小 | A3、A4、A5、A6、Letter、Legal 或自定义 |
+| 宽度、高度 | 以 mm 为单位的页面大小；字段可以计算（`297/2`） |
+| 横向 | 交换宽度和高度 |
+| 页数 | 新文档中的页数 |
+| 页面视图 | 单页视图或多页视图（所有页面并排显示） |
+| 始终显示此对话框 | 关闭后，下次不再显示此对话框 |
+
+## 更改页面大小
+
+您可以随时在属性栏中更改页面大小：
+
+1. 选择选择工具，然后单击空白区域，使没有任何对象被选中。
+2. 此时属性栏显示页面字段：“纸张类型”、“页面宽度”、“页面高度”、“纵向”和“横向”按钮，以及“所有页面”或“当前页面”。
+3. 选择一种大小，或输入宽度和高度，然后按 `Enter` 确认。
+
+在同一状态下，可在“单位：”中设置标尺和所有长度字段的度量单位。如果您在长度字段中输入单位（`10 pt`、`2 in`、`3 cm`），TANGENTA 会自动换算数值。
+
+其他方法：
+
+- **布局 > 切换页面方向** 在纵向和横向之间切换当前页面。
+- **工具 > 选项 > 文档 > 页面大小** 包含大小、方向、出血和分辨率。
+
+有关页面的更多信息，请参见[页面和图层](11-seiten-ebenen.md#pages)一章。
+
+## 绘制第一个形状
+
+1. 按 `F6` 或单击左侧工具箱中的矩形。
+2. 按住鼠标按钮，在页面上拖出一个矩形。
+   - 按住 `Ctrl`，会绘制正方形。
+   - 按住 `Shift`，会从中心向外绘制。
+3. 松开鼠标按钮。矩形保持选中状态。
+4. 用鼠标左键单击右侧边缘调色板中的色样：矩形获得该填充色。
+5. 用鼠标右键单击色样：这会更改轮廓颜色。
+6. 按 `Space` 切换到选择工具。现在您可以移动矩形，或拖动控制手柄缩放它。再次按 `Space` 返回矩形工具。
+
+用 `F7` 绘制椭圆形，用 `Y` 绘制多边形，用 `F5` 手绘。[工具](03-werkzeuge.md)一章介绍了所有工具。
+
+<!-- Image: rectangle with selection handles, color palette next to it -->
+
+[视频：TANGENTA 新手基础——一门课程掌握所有重要工具](https://www.youtube.com/watch?v=Gho-_xoUqXM)
+
+## 保存
+
+TANGENTA 以自有格式“TANGENTA 文档”保存绘图，扩展名为 `.vek`。
+
+1. 选择 **文件 > 保存**（`Ctrl+S`）。
+2. 首次保存时，TANGENTA 会询问文件夹和文件名。如果您没有输入扩展名，会自动添加 `.vek`。
+3. 此后，`Ctrl+S` 会直接保存到同一文件，不再询问。状态栏显示“已保存：…”。
+
+使用 **文件 > 另存为**（在 Linux 和 macOS 上为 `Ctrl+Shift+S`）以新名称或在其他位置保存。
+
+### 备份副本
+
+TANGENTA 通过两种方式保护您的工作。两者都在 **工具 > 选项 > 工作区 > 保存** 中设置。
+
+- **保存时创建备份副本**（已开启）：在覆盖之前，TANGENTA 会将上一个版本以 `Backup_of_<file name>` 的形式存放在同一文件夹中。
+- **自动备份**（已开启，每 20 分钟）：已修改的文档会保存为 `AutoBackup_of_<name>.vek`，默认位于用户的临时文件夹中。您也可以在“默认文件夹：”中选择特定文件夹。
+
+> **提示：** 要创建 PDF、SVG 或 PNG 等其他格式，请使用 **文件 > 导出**（`Ctrl+E`）。参见[文件](12-dateien.md)。
+
+## 打开
+
+1. 选择 **文件 > 打开**（`Ctrl+O`）。
+2. 选择文件。“所有支持的文件”列表显示 TANGENTA 文档、其他程序的绘图（CDR、CMX）、PDF 和 Illustrator、SVG、PostScript 和 DXF，以及图像。
+
+每个打开的文件都显示在单独的文档窗口中。如果当前文档仍为空且未更改，打开的文件将替换它。要在打开的文档之间切换，请使用 `Ctrl+F6` 或 **窗口** 菜单（参见[多个文档](02-oberflaeche.md#windows)）。
+
+- 如果您打开图像文件，TANGENTA 会创建一个新文档并将图像放入其中。
+- CDR、PDF 或 SVG 等外部格式会被转换为可编辑的对象。文件的每一页都成为文档的一页。如果缺少字体，TANGENTA 会询问如何替换。
+- 使用 **文件 > 导入**（`Ctrl+I`）可将图像和矢量图形导入当前文档，而不是打开新文档。
+- 您可以将图像从文件管理器或浏览器直接拖到绘图区。
+
+在 Windows 上，您可以将 `.vek` 文件与 TANGENTA 关联，以便双击即可打开：**工具 > 选项 > 全局 > 过滤器 > 关联**。
+
+有关格式、导入和导出的更多信息，请参见[文件](12-dateien.md#formats)一章。
+
+### 在 ThurWiki 中或在 SharePoint 服务器上编辑 {#remote}
+
+TANGENTA 可以直接编辑来自 **ThurWiki**、**本地部署的 SharePoint 服务器** 或其他 WebDAV 存储的绘图，并将其保存回原处——就像 Word 和 Excel 一样。
+
+- **从 ThurWiki 打开**：在文档库中，对文档选择 **在 TANGENTA 中编辑**。首次使用时，浏览器会询问是否允许打开 TANGENTA。
+- **通过地址打开**：选择 **文件 > 从地址打开**，然后粘贴文档的地址（例如从 SharePoint 复制的地址）。
+
+在您工作期间，该绘图对其他人处于 **已锁定** 状态；标题栏显示服务器。**保存**（Ctrl+S）会将其写回；在 ThurWiki 中，每次保存都会创建一个新版本（“使用 TANGENTA 保存”）。关闭时，TANGENTA 会解除锁定。
+
+- **登录**：在公司网络中，TANGENTA 通常会使用您的 Windows 账户自动登录 SharePoint 服务器。否则它会询问用户名和密码——对于 ThurWiki，请使用您的用户名和个人资料中的 **应用密码**。**在此计算机上记住登录** 会将其存储在 Windows 凭据管理器中。
+- **如果其他人正在编辑** 该绘图，TANGENTA 会提供以只读方式打开。请使用 **另存为** 将您的更改保存为单独的文件。
+- **另存为** 会将绘图变为您计算机上的单独文件，并解除服务器上的锁定。
+- **最近打开的文件** 列出该地址；单击它会再次从服务器打开绘图。
+
+## 撤销
+
+- **编辑 > 撤销**（`Ctrl+Z`）撤销最后一步。菜单项会注明该步骤，例如“撤销：填充”。
+- `Ctrl+Shift+Z` 恢复已撤销的步骤（**编辑** 菜单中的第二项）。
+- **编辑 > 重复**（`Ctrl+R`）将最后一个命令再次应用于当前选择。
+
+您还可以在标准工具栏中找到撤销和重做按钮。要设置 TANGENTA 保留多少步，请使用 **工具 > 选项 > 工作区 > 常规** 中的“常规：”字段（默认：150）。
+
+> **提示：** AI 助手在一次回复中所做的更改，或脚本在一次运行中所做的操作，只需按一次 `Ctrl+Z` 即可全部撤销。
+
+## 关闭文档和退出
+
+- **文件 > 关闭**（`Ctrl+F4`）关闭当前文档，**文件 > 全部关闭** 关闭所有文档。
+- 关闭最后一个文档后，TANGENTA 会显示首页：**新建文档**、**打开**、**入门**、**教程视频** 以及可单击的最近打开的文件。您也可以将文件拖到此区域。打开文档后，工具、各种栏和泊坞窗会重新出现。
+- **文件 > 退出**（`Alt+F4`）退出 TANGENTA。
+
+如果文档有未保存的更改，TANGENTA 会先询问：“文档已修改。保存更改吗？”请选择保存、放弃或取消。

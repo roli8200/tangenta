@@ -12,7 +12,7 @@ TANGENTA réunit les outils que vous connaissez dans un logiciel libre. Avec en 
 
 [Télécharger](https://tangenta.ch/fr/download.html) [Code source sur GitHub](https://github.com/roli8200/tangenta)
 
-Windows 10 / 11 · macOS 13+ · Debian 12 / 13 · Ubuntu 24.04 / 26.04
+Windows 10 / 11 · macOS 13+ · Debian · Ubuntu · Fedora · RHEL · openSUSE · Flatpak
 
 Aucune licence à payer. Aucun abonnement. GPLv3.
 
@@ -204,63 +204,102 @@ Invitations, étiquettes et logos d’association, gratuitement et sans abonneme
 
 ### Windows 10 / 11
 
-Setup avec assistant ou MSI pour le déploiement en réseau, tous deux installables en silence.
+Setup avec assistant qui télécharge les modèles d’IA pendant l’installation, setup hors ligne avec les modèles intégrés ou MSI avec les modèles pour le déploiement en réseau. Tous installables en silence.
 
-[Télécharger le setup](https://github.com/roli8200/tangenta/releases/download/v0.93/TANGENTA-0.93-x64-setup.exe)
+[Télécharger le setup](https://github.com/roli8200/tangenta/releases/download/v0.94/TANGENTA-0.94-x64-setup.exe)
 
-[MSI pour le déploiement →](https://github.com/roli8200/tangenta/releases/download/v0.93/TANGENTA-0.93-x64.msi)
+- [Setup hors ligne avec modèles d’IA](https://github.com/roli8200/tangenta/releases/download/v0.94/TANGENTA-0.94-x64-setup-offline.exe)
+- [MSI pour le déploiement](https://github.com/roli8200/tangenta/releases/download/v0.94/TANGENTA-0.94-x64.msi)
 
 ```
-TANGENTA-0.93-x64-setup.exe /quiet
-msiexec /i TANGENTA-0.93-x64.msi /qn
+TANGENTA-0.94-x64-setup.exe /quiet
+msiexec /i TANGENTA-0.94-x64.msi /qn
 ```
 
 ### macOS 13 ou plus récent
 
-Un programme pour les Mac avec puce Apple et avec processeur Intel, en image disque.
+Paquet d’installation pour les Mac avec puce Apple et avec processeur Intel. Vous choisissez les modèles de documents, les polices et les modèles d’IA pendant l’installation.
 
-[Télécharger l’image disque](https://github.com/roli8200/tangenta/releases/download/v0.93/TANGENTA-0.93-macos.dmg)
+[Télécharger le paquet d’installation](https://github.com/roli8200/tangenta/releases/download/v0.94/TANGENTA-0.94-macos.pkg)
+
+- [Image disque, programme seul](https://github.com/roli8200/tangenta/releases/download/v0.94/TANGENTA-0.94-macos.dmg)
 
 ```
-xattr -dr com.apple.quarantine /Applications/TANGENTA.app
+sudo installer -pkg TANGENTA-0.94-macos.pkg -target /
 ```
 
 ### Debian et Ubuntu
 
-Paquets pour Debian 12, Debian 13, Ubuntu 24.04 et 26.04, avec leur propre Qt 6.10.
+Un paquet programme pour chacun de Debian 12, Debian 13, Ubuntu 24.04 et 26.04, avec son propre Qt 6.10, plus trois paquets complémentaires communs.
 
-[Télécharger le .deb (Debian 13)](https://github.com/roli8200/tangenta/releases/download/v0.93/tangenta_0.93-1.debian13_amd64.deb)
+[Télécharger le .deb (Debian 13)](https://github.com/roli8200/tangenta/releases/download/v0.94/tangenta_0.94-1.debian13_amd64.deb)
 
-Paquets par système :
+Programme par système :
 
-- [Debian 12](https://github.com/roli8200/tangenta/releases/download/v0.93/tangenta_0.93-1.debian12_amd64.deb)
-- [Debian 13](https://github.com/roli8200/tangenta/releases/download/v0.93/tangenta_0.93-1.debian13_amd64.deb)
-- [Ubuntu 24.04](https://github.com/roli8200/tangenta/releases/download/v0.93/tangenta_0.93-1.ubuntu24.04_amd64.deb)
-- [Ubuntu 26.04](https://github.com/roli8200/tangenta/releases/download/v0.93/tangenta_0.93-1.ubuntu26.04_amd64.deb)
+- [Debian 12](https://github.com/roli8200/tangenta/releases/download/v0.94/tangenta_0.94-1.debian12_amd64.deb)
+- [Debian 13](https://github.com/roli8200/tangenta/releases/download/v0.94/tangenta_0.94-1.debian13_amd64.deb)
+- [Ubuntu 24.04](https://github.com/roli8200/tangenta/releases/download/v0.94/tangenta_0.94-1.ubuntu24.04_amd64.deb)
+- [Ubuntu 26.04](https://github.com/roli8200/tangenta/releases/download/v0.94/tangenta_0.94-1.ubuntu26.04_amd64.deb)
+
+Compléments pour tous :
+
+- [Modèles](https://github.com/roli8200/tangenta/releases/download/v0.94/tangenta-templates_0.94-1_all.deb)
+- [Polices](https://github.com/roli8200/tangenta/releases/download/v0.94/tangenta-fonts_0.94-1_all.deb)
+- [Modèles d’IA](https://github.com/roli8200/tangenta/releases/download/v0.94/tangenta-models_0.94-1_all.deb)
 
 ```
-sudo apt install ./tangenta_0.93-1.debian13_amd64.deb
+sudo apt install ./tangenta_0.94-1.debian13_amd64.deb ./tangenta-templates_0.94-1_all.deb \
+./tangenta-fonts_0.94-1_all.deb ./tangenta-models_0.94-1_all.deb
+```
+
+### Fedora, RHEL et openSUSE
+
+Un paquet programme pour chacun de Fedora 43, AlmaLinux, Rocky Linux et RHEL 9 et 10, openSUSE Tumbleweed et Leap 16, plus les trois mêmes paquets complémentaires. Sous openSUSE, installez avec `zypper`.
+
+[Télécharger le .rpm (Fedora 43)](https://github.com/roli8200/tangenta/releases/download/v0.94/tangenta-0.94-1.fc43.x86_64.rpm)
+
+Programme par système :
+
+- [Fedora 43](https://github.com/roli8200/tangenta/releases/download/v0.94/tangenta-0.94-1.fc43.x86_64.rpm)
+- [AlmaLinux / Rocky / RHEL 9](https://github.com/roli8200/tangenta/releases/download/v0.94/tangenta-0.94-1.el9.x86_64.rpm)
+- [AlmaLinux / Rocky / RHEL 10](https://github.com/roli8200/tangenta/releases/download/v0.94/tangenta-0.94-1.el10.x86_64.rpm)
+- [openSUSE Tumbleweed](https://github.com/roli8200/tangenta/releases/download/v0.94/tangenta-0.94-1.suse.tw.x86_64.rpm)
+- [openSUSE Leap 16](https://github.com/roli8200/tangenta/releases/download/v0.94/tangenta-0.94-1.suse.lp160.x86_64.rpm)
+
+Compléments pour tous :
+
+- [Modèles](https://github.com/roli8200/tangenta/releases/download/v0.94/tangenta-templates-0.94-1.noarch.rpm)
+- [Polices](https://github.com/roli8200/tangenta/releases/download/v0.94/tangenta-fonts-0.94-1.noarch.rpm)
+- [Modèles d’IA](https://github.com/roli8200/tangenta/releases/download/v0.94/tangenta-models-0.94-1.noarch.rpm)
+
+```
+sudo dnf install ./tangenta-0.94-1.fc43.x86_64.rpm ./tangenta-templates-0.94-1.noarch.rpm \
+./tangenta-fonts-0.94-1.noarch.rpm ./tangenta-models-0.94-1.noarch.rpm
 ```
 
 ### Autres systèmes Linux
 
-Flatpak pour Fedora, openSUSE, Arch, Mint et tout système avec Flatpak. Le runtime vient de Flathub.
+Flatpak pour Arch, Mint et tous les autres systèmes avec Flatpak, avec modèles, polices et transfert de style. Le runtime vient de Flathub.
 
-[Télécharger le Flatpak](https://github.com/roli8200/tangenta/releases/download/v0.93/TANGENTA-0.93-x86_64.flatpak)
+[Télécharger le Flatpak](https://github.com/roli8200/tangenta/releases/download/v0.94/TANGENTA-0.94-x86_64.flatpak)
+
+- [Avec tous les modèles d’IA, sans Internet](https://github.com/roli8200/tangenta/releases/download/v0.94/TANGENTA-0.94-x86_64-models.flatpak)
 
 ```
-flatpak install --user TANGENTA-0.93-x86_64.flatpak
+flatpak install --user TANGENTA-0.94-x86_64.flatpak
 flatpak run ch.tangenta.Tangenta
 ```
 
 ### GitHub
 
-[Tous les fichiers et sommes de contrôle →](https://github.com/roli8200/tangenta/releases/tag/v0.93)
+Tous les paquets se trouvent sur GitHub. Les sommes de contrôle permettent de vérifier les fichiers téléchargés.
 
-[SHA256SUMS-0.93.txt](https://github.com/roli8200/tangenta/releases/download/v0.93/SHA256SUMS-0.93.txt)
+[SHA256SUMS-0.94.txt](https://github.com/roli8200/tangenta/releases/download/v0.94/SHA256SUMS-0.94.txt)
+
+- [Tous les fichiers et sommes de contrôle →](https://github.com/roli8200/tangenta/releases/tag/v0.94)
 
 ```
-sha256sum --ignore-missing -c SHA256SUMS-0.93.txt
+sha256sum --ignore-missing -c SHA256SUMS-0.94.txt
 ```
 
 [Tous les paquets, la configuration requise et l’installation silencieuse →](https://tangenta.ch/fr/download.html)
@@ -271,7 +310,7 @@ sha256sum --ignore-missing -c SHA256SUMS-0.93.txt
 
 **L’interface existe-t-elle en français ?**
 
-Oui. TANGENTA parle sept langues : français, allemand, anglais, italien, espagnol, portugais (Brésil) et chinois simplifié. Il suit la langue du système ; vous pouvez changer sous Affichage › Langue. Le correcteur orthographique connaît le français, l’allemand et l’anglais.
+Oui. TANGENTA parle sept langues : français, allemand, anglais, italien, espagnol, portugais (Brésil) et chinois simplifié. Il suit la langue du système ; vous pouvez changer sous Affichage › Langue. L’aide (F1) existe dans les mêmes sept langues. Le correcteur orthographique connaît le français, l’allemand et l’anglais.
 
 **TANGENTA ouvre-t-il les fichiers .cdr ?**
 

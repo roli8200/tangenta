@@ -1,0 +1,191 @@
+<title>Schriften für TANGENTA</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,800&family=Inter:wght@400;600&display=swap">
+<style>
+/* VOICE work: Referenzliste für einen Entscheid (welche Schriften ins Setup)
+   IDEA ein Schriftmusterbuch: jede Schrift zeigt sich in ihrer eigenen Gestalt
+   PICTURE die Musterzeilen selbst, gross, mit Lizenz und Quelle daneben
+   COLOUR weiss, schwarz, Signalrot #e4002b für Lizenzwarnungen und Zahlen, ein Grau
+   TYPE Archivo breit 800 für Titel/Zahlen + Inter
+   LAYOUT oben Titel links, Kennzahlen rechts; darunter Filterleiste; dann Musterzeilen (Muster links, Angaben rechts) */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#f1f1f1);--mut:light-dark(#666,#a3a3a3);--rule:light-dark(#dcdcdc,#2c2c2c);--red:light-dark(#e4002b,#ff4d6a);--chip:light-dark(#f3f3f3,#1c1c1c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;margin:0;overflow-x:clip}
+.band{padding-block:clamp(24px,3.5vw,52px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.top{border-top:10px solid var(--ink)}
+.head{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:32px;align-items:end}
+h1{font-family:Archivo,sans-serif;font-stretch:112%;font-weight:800;font-size:clamp(34px,5vw,52px);line-height:1.05;letter-spacing:-.02em;margin:0 0 12px}
+.lead{margin:0;max-width:62ch;font-size:17px}
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;border-left:3px solid var(--ink);padding-left:16px}
+.fig b{display:block;font-family:Archivo,sans-serif;font-stretch:112%;font-weight:800;font-size:clamp(28px,3.4vw,40px);line-height:1}
+.fig span{color:var(--mut);font-size:13px}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:2;background:var(--bg);border-block:1px solid var(--rule)}
+.bar .wrap{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;padding-block:10px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font:600 14px Inter,sans-serif;border:1px solid var(--rule);background:var(--chip);color:var(--ink);border-radius:20px;padding:6px 12px;cursor:pointer;min-height:36px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip small{font-weight:400;opacity:.7;margin-left:4px}
+.inp{font:16px Inter,sans-serif;border:1px solid var(--rule);background:var(--bg);color:var(--ink);border-radius:6px;padding:7px 10px;min-height:38px}
+#sample{flex:1 1 260px}#q{flex:0 1 190px}
+.count{color:var(--mut);font-size:14px;margin-left:auto}
+.list{list-style:none;margin:0;padding:0}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,320px);gap:24px;padding-block:18px;border-bottom:1px solid var(--rule)}
+.nm{font-size:30px;line-height:1.15;margin:0;overflow-wrap:anywhere}
+.sp{font-size:19px;line-height:1.35;margin:6px 0 0;color:var(--ink);overflow-wrap:anywhere}
+.nop{font-family:Inter,sans-serif!important;color:var(--mut)}
+.meta{font-size:14px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 12px;align-content:start}
+.meta dt{color:var(--mut)}.meta dd{margin:0}
+.meta a{color:var(--ink);overflow-wrap:anywhere}
+.tag{display:inline-block;font-size:12px;font-weight:600;border:1px solid var(--rule);border-radius:4px;padding:0 6px;margin:4px 6px 0 0;color:var(--mut)}
+.tag.warn{border-color:var(--red);color:var(--red)}.tag.sub{border-color:var(--ink);color:var(--ink)}
+h2{font-family:Archivo,sans-serif;font-stretch:112%;font-weight:800;font-size:28px;line-height:1.1;letter-spacing:-.02em;margin:0 0 14px}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.cols h3{font-size:17px;margin:0 0 6px}.cols p,.cols li{font-size:15px;margin:0 0 8px}.cols ul{padding-left:18px;margin:0}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-weight:600}td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.small{color:var(--mut);font-size:13px}
+.cmp{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:14px}.cmp figure{margin:0;border:1px solid var(--rule);background:#fff}.cmp img{display:block;width:100%;height:auto}
+.empty{padding:28px 0;color:var(--mut)}
+@media(max-width:900px){.head{grid-template-columns:1fr}.cols{grid-template-columns:1fr}}
+@media(max-width:640px){.row{grid-template-columns:1fr;gap:8px}.nm{font-size:26px}.figs{grid-template-columns:repeat(3,minmax(0,1fr))}.count{margin-left:0}}
+</style>
+
+<section class="band top"><div class="wrap head">
+  <div>
+    <h1>Schriften für das TANGENTA-Setup</h1>
+    <p class="lead">Vorschlag für den mitgelieferten Schriftsatz: Lesetext, Überschriften, Schmuck, Fraktur, Handschrift und Technik. Symbole und Weltschriften lässt TANGENTA weg (ROKA 03.12.): Windows bringt für Chinesisch und Japanisch eigene Schriften mit. Alle Schriften dürfen mit einem Programm weitergegeben werden. Jede Zeile zeigt die Schrift in ihrer eigenen Gestalt; den Mustertext können Sie oben ändern.</p>
+  </div>
+  <div class="figs" id="figs"></div>
+</div></section>
+
+<div class="bar band" style="padding-block:0"><div class="wrap">
+  <div class="chips" id="chips"></div>
+  <input class="inp" id="sample" aria-label="Mustertext" value="Zwölf Boxkämpfer jagen Viktor quer über den grossen Sylter Deich – 0123456789">
+  <input class="inp" id="q" type="search" aria-label="Suchen" placeholder="Name oder Lizenz">
+  <span class="count" id="count"></span>
+</div></div>
+
+<section class="band" style="padding-top:8px"><div class="wrap"><ul class="list" id="list"></ul></div></section>
+
+<section class="band" style="border-top:3px solid var(--ink)"><div class="wrap">
+  <h2>Wunschliste ROKA: was sich mitliefern lässt</h2>
+  <p class="small" style="margin:0 0 10px">Kataloge automatisch abgeglichen: Google Fonts (1961 Familien) und Fontsource (2103, Google und weitere freie Schriften) führen von den Wünschen nur Roboto, Barlow, Parisienne und Sansation; dazu gezielte Suche bei Font Squirrel, Open Font Library und GitHub. Kopien von Haettenschweiler auf GitHub sind ohne Erlaubnis weitergegebene Microsoft-Dateien.</p>
+  <p class="lead" style="margin-bottom:14px">5 der 23 Wünsche kommen selbst mit, für 17 kommt eine freie Schrift, die im Bildvergleich am nächsten liegt. Geprüft in den Schriftdateien auf diesem Rechner (Copyright- und Lizenzfeld) und bei den Quellen; die Vergleichsbilder stehen darunter.</p>
+  <div class="scroll"><table><thead><tr><th>Wunsch</th><th>Befund (Schriftdatei)</th><th>Im Setup</th></tr></thead><tbody>
+  <tr><td>Roboto</td><td>Google, OFL</td><td><b>ja</b></td></tr>
+  <tr><td>Barlow</td><td>Google, OFL</td><td><b>ja</b></td></tr>
+  <tr><td>Parisienne</td><td>Google, OFL</td><td><b>ja</b></td></tr>
+  <tr><td>Sansation, Sansation Light</td><td>Bernd Montag, OFL 1.1 (in der Datei bestätigt, auch bei Google Fonts)</td><td><b>ja</b></td></tr>
+  <tr><td>Strato</td><td>BSozoo; Open Font Library: OFL (die installierte Webfont-Datei nennt «All rights reserved»)</td><td><b>ja</b>, Fassung mit OFL-Lizenzdatei</td></tr>
+  <tr><td>DIN</td><td>FF DIN, FontShop (Albert-Jan Pool) – Handelsschrift</td><td><b>DINish</b>, <b>DINish Condensed</b>, <b>DINish Expanded</b> (OFL, je 14 Schnitte)</td></tr>
+  <tr><td>Bahnschrift</td><td>© 2018 Microsoft, «Microsoft supplied font»</td><td><b>DINish</b> (halbfett)</td></tr>
+  <tr><td>Frutiger Next</td><td>© 2000–2007 Linotype, «covered under the terms of a license agreement» – keine freie Schrift</td><td><b>Hind</b></td></tr>
+  <tr><td>Haettenschweiler</td><td>© 1995 Monotype/Microsoft</td><td><b>Anton</b></td></tr>
+  <tr><td>Stencil</td><td>© 1992 URW/Microsoft</td><td><b>Stardos Stencil</b> (Form), <b>Saira Stencil One</b> (Gewicht)</td></tr>
+  <tr><td>Banff</td><td>kommerzielle Pinsel-Schreibschrift</td><td><b>Kaushan Script</b></td></tr>
+  <tr><td>Park Avenue</td><td>Bitstream/URW, Handelsschrift (nicht installiert, kein Bildvergleich)</td><td><b>Great Vibes</b>, <b>Pinyon Script</b></td></tr>
+  <tr><td>Porky's</td><td>© 1998 Font-a-licious, nur privat frei</td><td><b>Chewy</b></td></tr>
+  <tr><td>HandVetica</td><td>© 2005 studio kmzero, Endbenutzer-Lizenz</td><td><b>Rubik Distressed</b></td></tr>
+  <tr><td>Base 05</td><td>© 2009 StereoType, All rights reserved</td><td><b>Rubik Dirt</b></td></tr>
+  <tr><td>2Peas Billboard</td><td>© 2003 Melissa Baxter, All Rights Reserved; ohne Umlaute</td><td><b>Bangers</b></td></tr>
+  <tr><td>Capture it</td><td>© 2008 Cpr.Sparhelt, All Rights Reserved, Verkauf verboten</td><td><b>Black Ops One</b></td></tr>
+  <tr><td>Technical</td><td>kommerzielle Beilage (nicht installiert)</td><td><b>osifont</b> (Normschrift ISO 3098, GPL mit Font-Ausnahme)</td></tr>
+  <tr><td>Promises Broken Dream</td><td>Gerzan Borge, All rights reserved (nicht installiert)</td><td><b>Bebas Neue</b></td></tr>
+  <tr><td>Stop</td><td>Linotype/URW, Handelsschrift</td><td>keine freie Entsprechung; Orbitron am ehesten</td></tr>
+  <tr><td>Context Reprise</td><td>Southern Software 1992, Handelsschrift</td><td>offen: Original nicht installiert</td></tr>
+  <tr><td>Simpleton (BRK)</td><td>Brian Kent, Freeware; Debian darf weitergeben (nicht installiert)</td><td><span class="tag warn" style="margin:0">prüfen</span> Readme</td></tr>
+  </tbody></table></div>
+  <h2 style="margin-top:28px">Bildvergleich: Original (gelb) und freie Kandidaten</h2>
+  <div class="cmp"><figure><img src="vergleich/v-frutiger-next.png" alt="Vergleich frutiger-next" loading="lazy"></figure><figure><img src="vergleich/v-din-ff-din.png" alt="Vergleich din-ff-din" loading="lazy"></figure><figure><img src="vergleich/v-bahnschrift.png" alt="Vergleich bahnschrift" loading="lazy"></figure><figure><img src="vergleich/v-haettenschweiler.png" alt="Vergleich haettenschweiler" loading="lazy"></figure><figure><img src="vergleich/v-stencil.png" alt="Vergleich stencil" loading="lazy"></figure><figure><img src="vergleich/v-banff.png" alt="Vergleich banff" loading="lazy"></figure><figure><img src="vergleich/v-porky-s.png" alt="Vergleich porky-s" loading="lazy"></figure><figure><img src="vergleich/v-handvetica.png" alt="Vergleich handvetica" loading="lazy"></figure><figure><img src="vergleich/v-base-05.png" alt="Vergleich base-05" loading="lazy"></figure><figure><img src="vergleich/v-2peas-billboard.png" alt="Vergleich 2peas-billboard" loading="lazy"></figure><figure><img src="vergleich/v-capture-it.png" alt="Vergleich capture-it" loading="lazy"></figure></div>
+  <p class="small">Quellen: Schriftdateien in C:\Windows\Fonts und im Benutzer-Schriftordner (Namensfelder 0, 13, 14) · github.com/playbeing/dinish · fonts.google.com/specimen/Sansation · fontlibrary.org/en/font/strato · lists.debian.org (osifont) · fontalternatives.com/alternatives/frutiger</p>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>Was die Lizenzen beim Mitliefern verlangen</h2>
+  <div class="scroll"><table id="lic"><thead><tr><th>Lizenz</th><th>Schriften</th><th>Bedingungen beim Mitliefern im Setup</th></tr></thead><tbody></tbody></table></div>
+  <p class="small">Allen gemeinsam: Die Schriften selbst dürfen nicht einzeln verkauft werden; zusammen mit TANGENTA verkauft oder verschenkt ist erlaubt. Je Schrift kommt ihr Lizenztext in den Ordner <code>fonts/&lt;Name&gt;/</code>.</p>
+</div></section>
+
+<section class="band"><div class="wrap cols">
+  <div>
+    <h3>Bewusst nicht aufgenommen</h3>
+    <ul>
+      <li><b>Fontshare, Dafont, «free for commercial use»</b>: frei nutzbar, aber nicht zum Weitergeben in einem Programm.</li>
+      <li><b>Adobe Fonts, Monotype, Linotype</b>: nur im Abo bzw. kostenpflichtig.</li>
+      <li><b>Schriften von Windows/macOS</b> (Arial, Calibri, Times): dürfen nicht mitgeliefert werden; dafür gibt es die metrisch gleichen Ersatzschriften (Markierung «Ersatz für …»).</li>
+    </ul>
+  </div>
+  <div>
+    <h3>Vorschlag für den Installer</h3>
+    <ul>
+      <li>Schriften in den TANGENTA-Ordner, beim Start mit <code>QFontDatabase::addApplicationFont</code> geladen: kein Eingriff ins System, Deinstallation hinterlässt nichts.</li>
+      <li>Im Setup ein Haken «Schriften auch für andere Programme installieren» (Windows: je Benutzer).</li>
+            <li>OTF lädt TANGENTA genauso wie TTF; wo es beides gibt, nehme ich TTF.</li>
+    </ul>
+  </div>
+  <div>
+    <h3>Vor dem Einbau prüfe ich je Schrift</h3>
+    <ul>
+      <li>Lizenzdatei im Download vorhanden und gleich wie hier angegeben (bei «prüfen» markiert).</li>
+      <li>Deutsche Umlaute, ß, «Guillemets», € und Schweizer Apostroph vorhanden.</li>
+      <li>Grösse: geschätzt 80 bis 150 MB, abhängig von der Zahl der Schnitte.</li>
+      <li>Vorlagen (Visitenkarte, Flyer, Briefpapier …) nutzen nur Schriften aus diesem Satz.</li>
+    </ul>
+  </div>
+</div>
+<p class="wrap small" style="margin-top:20px">Stand 03.12.2026, Wunschliste ROKA geprüft am selben Tag. Vorschau über Google Fonts; Schriften anderer Quellen (Velvetyne, League of Moveable Type, GUST, Red Hat, Microsoft u. a.) zeigt die Liste ohne Vorschau, mit Link zur Quelle. Angaben zu Lizenz und Format stammen aus den Quellen, wie sie mir bekannt sind, und werden beim Herunterladen nochmals geprüft.</p>
+</section>
+
+<script>
+{
+const CATS={ser:'Serifen (Lesetext)',san:'Serifenlos',dis:'Überschriften',dek:'Schmuck',hist:'Fraktur und historisch',hand:'Handschrift',tech:'Technisch und Monospace'};
+const SRC={g:['Google Fonts',''],adobe:['Adobe (GitHub)','https://github.com/adobe-fonts'],lib:['Libertinus (GitHub)','https://github.com/alerque/libertinus'],gust:['GUST e-foundry','https://www.gust.org.pl/projects/e-foundry/tex-gyre'],lfo:['Liberation Fonts (GitHub)','https://github.com/liberationfonts/liberation-fonts'],dej:['DejaVu','https://dejavu-fonts.github.io'],carl:['Google Croscore (GitHub)','https://github.com/googlefonts/carlito'],lomt:['League of Moveable Type','https://www.theleagueofmoveabletype.com'],velv:['Velvetyne','https://velvetyne.fr'],ms:['Microsoft (GitHub)','https://github.com/microsoft/cascadia-code'],ios:['Iosevka (GitHub)','https://github.com/be5invis/Iosevka'],hack:['Source Foundry (GitHub)','https://github.com/source-foundry/Hack'],ddin:['Datto','https://www.datto.com/fonts/d-din'],osi:['osifont (GitHub)','https://github.com/hikikomori82/osifont'],fa:['Font Awesome','https://fontawesome.com'],sans:['Bernd Montag (Font Squirrel)','https://www.fontsquirrel.com/fonts/sansation'],strato:['Open Font Library','https://fontlibrary.org/en/font/strato'],dinish:['DINish (GitHub)','https://github.com/playbeing/dinish'],wiegel:['Open Font Library','https://fontlibrary.org/en/font/u-din-1451-mittelschrift'],ospdin:['Font Squirrel','https://www.fontsquirrel.com/fonts/osp-din'],dinstencil:['GitHub (marians)','https://github.com/marians/din-schablonierschrift'],brk:['Ænigma Fonts (Debian)','https://metadata.ftp-master.debian.org/changelogs/main/t/ttf-aenigma/stable_copyright'],bra:['Steinberg (GitHub)','https://github.com/steinbergmedia/bravura']};
+// [Name, Bereich, Lizenz, Quelle, Format, Hinweis]
+const F=[
+['EB Garamond','ser','OFL','g','TTF','klassische Buchschrift'],['Cormorant Garamond','ser','OFL','g','TTF','elegant, auch für Titel'],['Crimson Pro','ser','OFL','g','TTF',''],['Libre Baskerville','ser','OFL','g','TTF',''],['Lora','ser','OFL','g','TTF',''],['Merriweather','ser','OFL','g','TTF','gut am Bildschirm'],['Literata','ser','OFL','g','TTF','für lange Texte'],['Source Serif 4','ser','OFL','g','TTF','Adobe'],['Noto Serif','ser','OFL','g','TTF','sehr viele Sprachen'],['IBM Plex Serif','ser','OFL','g','TTF',''],['Alegreya','ser','OFL','g','TTF',''],['Spectral','ser','OFL','g','TTF',''],['Vollkorn','ser','OFL','g','TTF','deutsche Herkunft'],['Newsreader','ser','OFL','g','TTF','Zeitungssatz'],['Fraunces','ser','OFL','g','TTF','verspielte Antiqua'],['Gentium Plus','ser','OFL','g','TTF','SIL, viele Sprachen'],['Libertinus Serif','ser','OFL','lib','OTF','Nachfolger Linux Libertine'],['TeX Gyre Pagella','ser','GUST','gust','OTF','ähnlich Palatino'],['Liberation Serif','ser','OFL','lfo','TTF','Ersatz für Times New Roman'],['Caladea','ser','Apache 2.0','g','TTF','Ersatz für Cambria'],['Bitter','ser','OFL','g','TTF','Slab'],['Zilla Slab','ser','OFL','g','TTF','Slab, Mozilla'],['Arvo','ser','OFL','g','TTF','Slab'],
+['Inter','san','OFL','g','TTF','Oberflächen, Tabellen'],['Source Sans 3','san','OFL','g','TTF','Adobe'],['IBM Plex Sans','san','OFL','g','TTF',''],['Fira Sans','san','OFL','g','TTF','Mozilla'],['Open Sans','san','OFL','g','TTF',''],['Noto Sans','san','OFL','g','TTF','sehr viele Sprachen'],['Lato','san','OFL','g','TTF',''],['Montserrat','san','OFL','g','TTF','geometrisch, beliebt für Titel'],['Work Sans','san','OFL','g','TTF',''],['Raleway','san','OFL','g','TTF',''],['Nunito','san','OFL','g','TTF','gerundet'],['Ubuntu','san','Ubuntu','g','TTF',''],['Red Hat Display','san','OFL','g','TTF','Red Hat'],['Atkinson Hyperlegible','san','OFL','g','TTF','besonders gut lesbar (Sehbehinderung)'],['Lexend','san','OFL','g','TTF','leseerleichternd'],['Public Sans','san','OFL','g','TTF','US-Behörden'],['Overpass','san','OFL','g','TTF','nach Highway Gothic'],['Manrope','san','OFL','g','TTF',''],['Barlow','san','OFL','g','TTF','Strassenschild-Anmutung'],['Barlow Semi Condensed','san','OFL','g','TTF','Barlow halbschmal'],['Barlow Condensed','san','OFL','g','TTF','Barlow schmal'],['Space Grotesk','san','OFL','g','TTF',''],['Jost','san','OFL','g','TTF','ähnlich Futura'],['Liberation Sans','san','OFL','lfo','TTF','Ersatz für Arial'],['Roboto','san','OFL','g','TTF','Wunsch ROKA'],['Hind','san','OFL','g','TTF','Ersatz für Frutiger'],['Sansation','san','OFL','g','TTF','Wunsch ROKA (Light, Regular, Bold)'],['DINish','san','OFL','dinish','TTF','DIN 1451, Ersatz für DIN und Bahnschrift: 7 Stärken + kursiv'],['DINish Condensed','san','OFL','dinish','TTF','DIN schmal: 7 Stärken + kursiv'],['DINish Expanded','san','OFL','dinish','TTF','DIN breit: 7 Stärken + kursiv'],['Carlito','san','OFL','carl','TTF','Ersatz für Calibri'],['TeX Gyre Heros','san','GUST','gust','OTF','ähnlich Helvetica'],['DejaVu Sans','san','Bitstream Vera','dej','TTF','sehr viele Zeichen'],
+['Bebas Neue','dis','OFL','g','TTF','Plakat, nur Versalien'],['Oswald','dis','OFL','g','TTF','schmal'],['Anton','dis','OFL','g','TTF','Ersatz für Haettenschweiler'],['League Gothic','dis','OFL','g','TTF','League of Moveable Type · Wunsch ROKA'],['Fjalla One','dis','OFL','g','TTF',''],['Big Shoulders Display','dis','OFL','g','TTF','Chicago'],['Archivo Black','dis','OFL','g','TTF',''],['Alfa Slab One','dis','OFL','g','TTF',''],['Abril Fatface','dis','OFL','g','TTF','Didot-Plakat'],['Playfair Display','dis','OFL','g','TTF','Zeitschriften-Titel'],['DM Serif Display','dis','OFL','g','TTF',''],['Bodoni Moda','dis','OFL','g','TTF',''],['Bungee','dis','OFL','g','TTF','Schilder, auch senkrecht'],['Righteous','dis','OFL','g','TTF',''],['Syne','dis','OFL','g','TTF',''],['Unbounded','dis','OFL','g','TTF',''],['Orbitron','dis','OFL','g','TTF','Science-Fiction'],['Ultra','dis','OFL','g','TTF',''],['Ostrich Sans','dis','OFL','lomt','OTF/TTF','sehr schmal'],['Avara','dis','OFL','velv','OTF/TTF','Velvetyne'],['Terminal Grotesque','dis','OFL','velv','OTF/TTF','Velvetyne, Pixel-Grotesk'],['Le Murmure','dis','OFL','velv','OTF/TTF','Velvetyne, schmal'],['Basteleur','dis','OFL','velv','OTF/TTF','Velvetyne'],['Stardos Stencil','dis','OFL','g','TTF','Ersatz für Stencil (Form)'],['Allerta Stencil','dis','OFL','g','TTF','Schablone'],['Saira Stencil One','dis','OFL','g','TTF','Ersatz für Stencil (Gewicht)'],['Big Shoulders Stencil Display','dis','OFL','g','TTF','Schablone'],['Bangers','dis','OFL','g','TTF','Ersatz für 2Peas Billboard'],['Special Elite','dis','OFL','g','TTF','Schreibmaschine, abgenutzt'],['Black Ops One','dis','OFL','g','TTF','Ersatz für Capture it'],
+['Lobster','dek','OFL','g','TTF',''],['Cinzel Decorative','dek','OFL','g','TTF','römische Versalien'],['Monoton','dek','OFL','g','TTF','Linien, Neon'],['Rye','dek','OFL','g','TTF','Western'],['Bungee Shade','dek','OFL','g','TTF','mit Schatten'],['Creepster','dek','OFL','g','TTF','Halloween'],['Fredericka the Great','dek','OFL','g','TTF','Kreide'],['Limelight','dek','OFL','g','TTF','Art déco'],['Poiret One','dek','OFL','g','TTF','Art déco, fein'],['Sancreek','dek','OFL','g','TTF',''],['Fascinate','dek','OFL','g','TTF',''],['Ewert','dek','OFL','g','TTF','Holzschrift'],['Chewy','dek','OFL','g','TTF','Ersatz für Porky\'s'],['Rubik Distressed','dek','OFL','g','TTF','Ersatz für HandVetica'],['Rubik Dirt','dek','OFL','g','TTF','Ersatz für Base 05'],['Rubik Wet Paint','dek','OFL','g','TTF','Farbe läuft herunter'],['Simpleton BRK','dek','prüfen','brk','TTF','Wunsch ROKA, Brian Kent'],
+['UnifrakturMaguntia','hist','OFL','g','TTF','Fraktur'],['UnifrakturCook','hist','OFL','g','TTF','Fraktur, fett'],['Grenze Gotisch','hist','OFL','g','TTF','Gotisch, mehrere Schnitte'],['Pirata One','hist','OFL','g','TTF','gebrochen, modern'],['MedievalSharp','hist','OFL','g','TTF','mittelalterlich'],['Uncial Antiqua','hist','OFL','g','TTF','Unziale'],['IM Fell English','hist','OFL','g','TTF','Buchdruck 17. Jh.'],
+['Caveat','hand','OFL','g','TTF','Notizen'],['Dancing Script','hand','OFL','g','TTF',''],['Great Vibes','hand','OFL','g','TTF','Einladungen'],['Kalam','hand','OFL','g','TTF',''],['Patrick Hand','hand','OFL','g','TTF',''],['Indie Flower','hand','OFL','g','TTF',''],['Shadows Into Light','hand','OFL','g','TTF',''],['Homemade Apple','hand','Apache 2.0','g','TTF',''],['Satisfy','hand','Apache 2.0','g','TTF',''],['Sacramento','hand','OFL','g','TTF',''],['Parisienne','hand','OFL','g','TTF',''],['Allura','hand','OFL','g','TTF',''],['Pinyon Script','hand','OFL','g','TTF','Kalligrafie'],['Amatic SC','hand','OFL','g','TTF','schmal, Kreide'],['Permanent Marker','hand','Apache 2.0','g','TTF','Filzstift'],['Rock Salt','hand','Apache 2.0','g','TTF',''],['Kaushan Script','hand','OFL','g','TTF','Ersatz für Banff (Pinselschrift)'],['Damion','hand','OFL','g','TTF','Pinselschrift wie Banff'],['Courgette','hand','OFL','g','TTF',''],['Yellowtail','hand','Apache 2.0','g','TTF','Retro'],['Pacifico','hand','OFL','g','TTF','Surf-Schrift'],['Playwrite DE Grund','hand','OFL','g','TTF','Deutsche Grundschrift'],['Playwrite CH','hand','OFL','g','TTF','Schweizer Schulschrift'],['Strato','hand','OFL','strato','OTF/TTF','Wunsch ROKA'],
+['JetBrains Mono','tech','OFL','g','TTF','Code'],['Fira Code','tech','OFL','g','TTF','Code mit Ligaturen'],['Source Code Pro','tech','OFL','g','TTF','Adobe'],['IBM Plex Mono','tech','OFL','g','TTF',''],['Inconsolata','tech','OFL','g','TTF',''],['Space Mono','tech','OFL','g','TTF',''],['Courier Prime','tech','OFL','g','TTF','Schreibmaschine'],['Share Tech Mono','tech','OFL','g','TTF',''],['B612','tech','OFL','g','TTF','Airbus-Cockpitschrift'],['B612 Mono','tech','OFL','g','TTF',''],['Martian Mono','tech','OFL','g','TTF',''],['Red Hat Mono','tech','OFL','g','TTF',''],['Chakra Petch','tech','OFL','g','TTF','technisch, eckig'],['Rajdhani','tech','OFL','g','TTF','Anzeigen, Armaturen'],['Exo 2','tech','OFL','g','TTF',''],['Cascadia Code','tech','OFL','ms','TTF','Microsoft'],['Iosevka','tech','OFL','ios','TTF','schmal, sehr viele Varianten'],['Hack','tech','MIT','hack','TTF',''],['osifont','tech','GPL + Font-Ausnahme','osi','TTF','Ersatz für Technical: Normschrift ISO 3098'],['Liberation Mono','tech','OFL','lfo','TTF','Ersatz für Courier New'],
+
+
+];
+const LIC={'OFL':'SIL Open Font License 1.1: Lizenztext mitliefern; geänderte Fassungen brauchen einen neuen Namen, wenn die Schrift reservierte Namen hat.','Apache 2.0':'Lizenztext (und eine NOTICE-Datei, falls vorhanden) mitliefern.','Ubuntu':'Ubuntu Font Licence 1.0: wie OFL, Lizenztext mitliefern.','GUST':'GUST Font License (LPPL): Lizenztext mitliefern; geänderte Fassungen umbenennen.','Bitstream Vera':'Bitstream-Vera-Lizenz bzw. gemeinfrei: Lizenztext mitliefern; geänderte Fassungen umbenennen.','MIT':'MIT (mit Bitstream-Vera-Anteilen): Copyright- und Lizenztext mitliefern.','GPL + Font-Ausnahme':'GPL 3 mit Font-Ausnahme: Lizenztext mitliefern und die Quelldatei (.sfd) zugänglich machen; Dokumente mit der Schrift bleiben frei.','prüfen':'Lizenz uneinheitlich oder ohne ausdrückliche Erlaubnis zum Mitliefern in Software: vor dem Einbau beim Urheber klären.'};
+
+// Vorschau: Google-Schriften in Paketen laden
+const goog=F.filter(f=>f[3]==='g').map(f=>f[0]);
+for(let i=0;i<goog.length;i+=24){const l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?'+goog.slice(i,i+24).map(n=>'family='+n.replace(/ /g,'+')).join('&')+'&display=swap';document.head.appendChild(l);}
+
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let cat='all';
+const $=id=>document.getElementById(id);
+const counts={};F.forEach(f=>counts[f[1]]=(counts[f[1]]||0)+1);
+$('chips').innerHTML=[['all','Alle',F.length]].concat(Object.keys(CATS).map(k=>[k,CATS[k],counts[k]])).map(([k,t,n])=>`<button class="chip" data-c="${k}" aria-pressed="${k===cat}">${esc(t)}<small>${n}</small></button>`).join('');
+const free=F.filter(f=>f[2]!=='prüfen').length, prev=goog.length;
+$('figs').innerHTML=`<div class="fig"><b>${F.length}</b><span>Schriften</span></div><div class="fig"><b>${Object.keys(CATS).length}</b><span>Bereiche</span></div><div class="fig"><b>${free}</b><span>sicher weitergebbar, ${F.length-free} prüfen</span></div>`;
+
+function render(){
+  const q=$('q').value.trim().toLowerCase(), s=$('sample').value||'Zwölf Boxkämpfer jagen Viktor';
+  const rows=F.filter(f=>(cat==='all'||f[1]===cat)&&(!q||(f[0]+' '+f[2]+' '+f[5]+' '+SRC[f[3]][0]).toLowerCase().includes(q)));
+  $('count').textContent=rows.length+' von '+F.length;
+  $('list').innerHTML=rows.length?rows.map(f=>{
+    const g=f[3]==='g', url=g?'https://fonts.google.com/specimen/'+f[0].replace(/ /g,'+'):SRC[f[3]][1];
+    const face=` style="font-family:'${esc(f[0])}',Inter,sans-serif"`;
+    const sub=/^Ersatz für/.test(f[5]);
+    return `<li class="row"><div><p ${g?'class="nm"'+face:'class="nm nop"'}>${esc(f[0])}</p><p ${g?'class="sp"'+face:'class="sp nop"'}>${g?esc(s):'Keine Vorschau – Schrift liegt nicht bei Google Fonts'}</p>${f[5]?`<span class="tag${sub?' sub':''}">${esc(f[5])}</span>`:''}</div>
+    <dl class="meta"><dt>Bereich</dt><dd>${esc(CATS[f[1]])}</dd><dt>Lizenz</dt><dd>${f[2]==='prüfen'?'<span class="tag warn" style="margin:0">prüfen</span>':esc(f[2])}</dd><dt>Quelle</dt><dd><a href="${esc(url)}">${esc(SRC[f[3]][0])}</a></dd><dt>Format</dt><dd>${esc(f[4])}</dd></dl></li>`;
+  }).join(''):'<li class="empty">Keine Schrift passt zur Suche.</li>';
+}
+$('chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;cat=b.dataset.c;document.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x===b));render();});
+$('q').addEventListener('input',render);$('sample').addEventListener('input',render);
+const lc={};F.forEach(f=>lc[f[2]]=(lc[f[2]]||0)+1);
+document.querySelector('#lic tbody').innerHTML=Object.keys(LIC).map(k=>`<tr><td>${esc(k)}</td><td class="n">${lc[k]||0}</td><td>${esc(LIC[k])}</td></tr>`).join('');
+render();
+}
+</script>
