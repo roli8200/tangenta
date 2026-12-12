@@ -313,7 +313,8 @@ architecture is described in [docs/architecture.md](docs/architecture.md), the s
 
 ## License
 
-TANGENTA is free software under the [GNU General Public License 3.0 or later](LICENSE).
+TANGENTA is developed by Roland Käser and is free software under the
+[GNU General Public License 3.0 or later](LICENSE).
 Bundled with it:
 - [miniz](https://github.com/richgel999/miniz) (MIT)
 - [Potrace](https://potrace.sourceforge.net/) (GPL)
