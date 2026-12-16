@@ -521,6 +521,10 @@
      "title": "Centerline trace"
     },
     {
+     "id": "dlg-ai-generate",
+     "title": "Generate Image with AI"
+    },
+    {
      "id": "dlg-ai-image",
      "title": "Optimize Image with AI"
     },
@@ -1123,6 +1127,10 @@
      "title": "Letters T, R, C and L"
     },
     {
+     "id": "simple-command-search",
+     "title": "Command Search"
+    },
+    {
      "id": "simple-context",
      "title": "The context bar"
     },
@@ -1149,6 +1157,10 @@
     {
      "id": "simple-download",
      "title": "Download"
+    },
+    {
+     "id": "simple-guides",
+     "title": "Safety margin, guidelines and columns"
     },
     {
      "id": "simple-hinweise",
@@ -1403,6 +1415,9 @@
   "colors-tab": "08-bitmaps",
   "result": "08-bitmaps",
   "trace-centerline": "08-bitmaps",
+  "dlg-ai-generate": "08-bitmaps",
+  "for-print-increasing-the-resolution": "08-bitmaps",
+  "ai-account-data-and-costs": "08-bitmaps",
   "dlg-ai-image": "08-bitmaps",
   "why-the-ai-account-field-is-grayed-out": "08-bitmaps",
   "ai-edits-the-image": "08-bitmaps",
@@ -1771,6 +1786,7 @@
   "simple-elemente-strokes": "21-einfach",
   "simple-elemente-graphics": "21-einfach",
   "simple-graphics-colors": "21-einfach",
+  "simple-elemente-ai": "21-einfach",
   "simple-elemente-icons": "21-einfach",
   "simple-elemente-stickers": "21-einfach",
   "simple-elemente-frames": "21-einfach",
@@ -1782,14 +1798,24 @@
   "simple-elemente-more": "21-einfach",
   "simple-text": "21-einfach",
   "simple-textfeld": "21-einfach",
+  "simple-text-combos": "21-einfach",
   "simple-fotos": "21-einfach",
   "simple-bildersuche": "21-einfach",
   "simple-marke": "21-einfach",
+  "simple-marke-styles": "21-einfach",
+  "simple-marke-roles": "21-einfach",
+  "simple-marke-palettes": "21-einfach",
+  "simple-marke-fonts": "21-einfach",
+  "simple-marke-keep": "21-einfach",
+  "simple-photo-colors": "21-einfach",
+  "simple-color-replace": "21-einfach",
   "simple-ki": "21-einfach",
   "simple-ebenen": "21-einfach",
   "simple-letters": "21-einfach",
+  "simple-command-search": "21-einfach",
   "simple-context": "21-einfach",
   "simple-context-text": "21-einfach",
+  "simple-text-effects": "21-einfach",
   "simple-context-lines": "21-einfach",
   "simple-position": "21-einfach",
   "simple-format-painter": "21-einfach",
@@ -1807,6 +1833,9 @@
   "simple-pages": "21-einfach",
   "simple-resize": "21-einfach",
   "simple-download": "21-einfach",
+  "simple-print-check": "21-einfach",
+  "simple-guides": "21-einfach",
+  "simple-columns": "21-einfach",
   "simple-hinweise": "21-einfach"
  }
 }

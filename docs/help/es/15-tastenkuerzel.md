@@ -139,6 +139,7 @@ Mientras escribe texto, las teclas pertenecen a la herramienta Texto. `Ctrl+B`, 
 |---|---|
 | `Ctrl+J` | **Herramientas > Opciones …** |
 | `Ctrl+Alt+K` | **Herramientas > Asistente de IA** |
+| `Ctrl+F` | **Ayuda > [Búsqueda de comandos …](21-einfach.md#simple-command-search)**: encontrar cualquier comando y la ayuda (en «Adobe® InDesign®», `Ctrl+F` busca texto) |
 | `Ctrl+F6` | **Ventana > Ventana siguiente** |
 | `Ctrl+Shift+F6` | **Ventana > Ventana anterior** |
 
@@ -173,6 +174,8 @@ En la perspectiva «Sencillo», una sola letra inserta al instante un objeto en 
 | `R` | rectángulo |
 | `C` | círculo |
 | `L` | línea |
+
+`/` abre en «Sencillo» la [Búsqueda de comandos](21-einfach.md#simple-command-search), también solo cuando no está escribiendo.
 
 Más información: [Las letras T, R, C y L](21-einfach.md#simple-letters).
 

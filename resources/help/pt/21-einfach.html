@@ -428,7 +428,7 @@ AskPerspective=0
 <tbody>
 <tr>
 <td><strong>Arquivo</strong></td>
-<td>Novo, Novo a partir de modelo, Abrir, Abertos recentemente, Salvar, Salvar como, Salvar como modelo, <strong>Redimensionar …</strong>, <strong>Baixar …</strong>, Compartilhar como PDF, Exportar, Imprimir, Sair</td>
+<td>Novo, Novo a partir de modelo, Abrir, Abertos recentemente, Salvar, Salvar como, Salvar como modelo, <strong>Redimensionar …</strong>, <strong>Baixar …</strong>, <strong>Verificar antes de imprimir …</strong>, Compartilhar como PDF, Exportar, Imprimir, Sair</td>
 </tr>
 <tr>
 <td><strong>Editar</strong></td>
@@ -436,7 +436,7 @@ AskPerspective=0
 </tr>
 <tr>
 <td><strong>Exibir</strong></td>
-<td>Ampliar, Reduzir, Ajustar à página, Visualização de livro, Idioma</td>
+<td>Ampliar, Reduzir, Ajustar à página, Visualização de livro, <strong>Mostrar margem de segurança</strong>, Linhas-guia, <strong>Colunas e margens …</strong>, Idioma</td>
 </tr>
 <tr>
 <td><strong>Organizar</strong></td>
@@ -448,11 +448,12 @@ AskPerspective=0
 </tr>
 <tr>
 <td><strong>Ajuda</strong></td>
-<td>como em "Avançado", mais <strong>Mostrar dicas novamente</strong></td>
+<td>como em "Avançado" (no topo, a <strong>Pesquisa de comandos …</strong>), mais <strong>Mostrar dicas novamente</strong></td>
 </tr>
 </tbody>
 </table>
 <p>Todos os atalhos de teclado valem nas duas perspectivas, inclusive os dos comandos que faltam nos menus curtos: <code>Ctrl+Z</code> desfaz, <code>F6</code> escolhe a ferramenta Retângulo, <code>Ctrl+Q</code> converte em curvas. Na perspectiva "Simples", somam-se a eles as <a href="#simple-letters">letras T, R, C e L</a>.</p>
+<p>O que os menus curtos não mostram, você encontra com a <a href="#simple-command-search">Pesquisa de comandos</a>: pressione <code>/</code> ou <code>Ctrl+F</code> e digite o que deseja fazer.</p>
 <h2 id="simple-start"><a name="simple-start"></a>A página inicial</h2>
 <p>A página inicial ajuda a começar: ela pergunta "O que você quer criar?" e mostra formatos e modelos para clicar. Ela aparece nas duas perspectivas quando nenhum documento está aberto (por exemplo, depois de fechar o último documento ou ao iniciar com <strong>Tela de boas-vindas</strong>). Na perspectiva "Simples", o botão <strong>Início</strong> na barra superior a abre a qualquer momento sobre o documento; um segundo clique volta.</p>
 <p><strong>Pesquisar:</strong> digite no campo de pesquisa o que você quer criar, por exemplo "cartaz festa de verão", "vale" ou "cartão de visita". A pesquisa encontra formatos e modelos por nome, categoria e palavra-chave, também sem acentos ("cartao" encontra "cartão"). Os resultados aparecem já durante a digitação. <code>Enter</code> abre o primeiro resultado; a seta para baixo vai para os resultados.</p>
@@ -539,6 +540,10 @@ AskPerspective=0
 <td>o mesmo documento em outro formato, veja <a href="#simple-resize">Redimensionar</a></td>
 </tr>
 <tr>
+<td><strong>Pesquisar</strong></td>
+<td>abre a <a href="#simple-command-search">Pesquisa de comandos</a>: encontrar qualquer comando e a ajuda, também com <code>/</code></td>
+</tr>
+<tr>
 <td><strong>Baixar</strong></td>
 <td>PDF para a gráfica, PDF para enviar, imagem ou SVG, veja <a href="#simple-download">Baixar</a></td>
 </tr>
@@ -568,7 +573,7 @@ AskPerspective=0
 </tr>
 <tr>
 <td><a href="#simple-text">Texto</a></td>
-<td>título, subtítulo, texto corrido e os estilos de parágrafo do documento</td>
+<td>título, subtítulo, texto corrido, os estilos de parágrafo do documento e <a href="#simple-text-combos">combinações de fontes</a> prontas</td>
 </tr>
 <tr>
 <td><a href="#simple-fotos">Fotos</a></td>
@@ -580,7 +585,7 @@ AskPerspective=0
 </tr>
 <tr>
 <td><a href="#simple-marke">Marca</a></td>
-<td>cores da marca, fontes, logotipos e estilos de parágrafo do pacote de CI</td>
+<td>cores da marca, fontes, logotipos e estilos de parágrafo do pacote de CI; <a href="#simple-marke-styles">paletas de cores e pares de fontes</a> para o documento inteiro</td>
 </tr>
 <tr>
 <td><a href="#simple-ki">IA</a></td>
@@ -678,10 +683,10 @@ AskPerspective=0
 <h3 id="simple-layouts-color"><a name="simple-layouts-color"></a>Com bloco de cor</h3>
 <p>Layouts com um bloco na cor principal do documento (com pacote de CI, na cor da marca dele): faixa de cor em cima, foto com faixa de cor embaixo, metade foto e metade cor, bloco de cor à esquerda, um cartão de convite sobre fundo levemente tingido, uma foto sobre um bloco de cor e uma citação entre duas fotos. Os textos sobre o bloco de cor são claros. A cor é alterada, como em qualquer objeto, na <a href="#simple-context">barra contextual</a>.</p>
 <h2 id="simple-elemente"><a name="simple-elemente"></a>Elementos</h2>
-<p>A aba <strong>Elementos</strong> contém tudo o que você precisa para criar. Em cima fica um campo de pesquisa e, abaixo dele, vêm as seções <strong>Formas</strong>, <strong>Linhas</strong>, <strong>Traços e destaques</strong>, <strong>Ilustrações</strong>, <strong>Ícones</strong>, <strong>Selos e adesivos</strong>, <strong>Molduras e grades</strong>, <strong>Tabelas</strong>, <strong>Gráficos</strong>, <strong>Fundos</strong>, <strong>Mockups</strong> e <strong>Mais</strong>. Cada seção mostra os elementos mais importantes; <strong>Ver tudo ›</strong> abre a seção inteira, <strong>‹ Elementos</strong> volta à visão geral.</p>
+<p>A aba <strong>Elementos</strong> contém tudo o que você precisa para criar. Em cima fica um campo de pesquisa e, abaixo dele, vêm as seções <strong>Formas</strong>, <strong>Linhas</strong>, <strong>Traços e destaques</strong>, <strong>Ilustrações</strong>, <strong>Imagens IA</strong> (veja <a href="#simple-elemente-ai">Gerar imagem com IA</a>), <strong>Ícones</strong>, <strong>Selos e adesivos</strong>, <strong>Molduras e grades</strong>, <strong>Tabelas</strong>, <strong>Gráficos</strong>, <strong>Fundos</strong>, <strong>Mockups</strong> e <strong>Mais</strong>. Cada seção mostra os elementos mais importantes; <strong>Ver tudo ›</strong> abre a seção inteira, <strong>‹ Elementos</strong> volta à visão geral.</p>
 <p>Ao clicar em um elemento, ele vai para o centro da página visível; ao arrastá-lo, ele vai para o lugar onde você o soltar. As cores seguem o documento: se houver um pacote de CI vinculado, o TANGENTA usa a cor principal dele. Depois, altere a cor na <a href="#simple-context">barra contextual</a>.</p>
 <p><strong>Favoritos e usados recentemente:</strong> a estrela que aparece no canto superior direito de uma miniatura quando você passa o mouse adiciona o elemento aos <strong>Favoritos</strong>; eles ficam no topo da aba. Abaixo, <strong>Usados recentemente</strong> mostra os elementos que você inseriu por último.</p>
-<p><strong>Pesquisar:</strong> digite no campo <strong>Pesquisar formas, ícones, adesivos …</strong>. Os resultados aparecem ordenados por tipo, os melhores primeiro. A pesquisa usa os nomes em português e em inglês, também sem acentos: "telefone", "phone", "seta", "coração" ou "sale". Em uma seção aberta, o campo <strong>Pesquisar em “…”</strong> pesquisa somente nela.</p>
+<p><strong>Pesquisar:</strong> digite no campo <strong>Pesquisar formas, ícones, adesivos …</strong>. Os resultados aparecem ordenados por tipo, os melhores primeiro. A pesquisa usa os nomes em português e em inglês, também sem acentos: "telefone", "phone", "seta", "coração" ou "sale". Em uma seção aberta, o campo <strong>Pesquisar em “…”</strong> pesquisa somente nela. Se a pesquisa não encontrar nada, a aba sugere <strong>Gerar imagem com IA: “…”</strong>: um clique abre a caixa de diálogo com o termo pesquisado como descrição (veja <a href="#simple-elemente-ai">Gerar imagem com IA</a>).</p>
 <h3 id="simple-elemente-shapes"><a name="simple-elemente-shapes"></a>Formas</h3>
 <p>Cerca de 290 formas em 16 grupos: <strong>Formas básicas</strong>, <strong>Polígonos</strong> (pentágono a dodecágono, também arredondados), <strong>Estrelas e selos</strong> (4 a 24 pontas, explosões, selos com arcos e com ondas, rosetas), <strong>Setas</strong> (setas de bloco, angulares, curvas, circulares e de retorno), <strong>Fluxograma</strong>, <strong>Balões de fala</strong>, <strong>Nuvens</strong>, <strong>Corações</strong>, <strong>Faixas e fitas</strong>, <strong>Gotas</strong>, <strong>Engrenagens</strong>, <strong>Asteriscos</strong>, <strong>Flores e formas orgânicas</strong>, <strong>Formas abstratas</strong>, <strong>Cruzes e sinais de mais</strong> e <strong>Formas de contorno</strong>.</p>
 <p><strong>Ver tudo ›</strong> mostra cada grupo em uma fileira; <strong>Todos (…) ›</strong> ao lado do nome do grupo abre o grupo inteiro, <strong>‹ Formas</strong> volta a todos os grupos. A pesquisa encontra formas em português e em inglês, também pelo nome do grupo: "engrenagem", "gear", "nuvem", "selo", "fluxograma".</p>
@@ -762,6 +767,47 @@ AskPerspective=0
 <p><strong>Nota sobre as licenças:</strong> Você pode usar as ilustrações livremente, também em impressos para venda. Quem repassa uma ilustração do OpenMoji cita a fonte, por exemplo "Ilustração: OpenMoji, CC BY-SA 4.0". Os logotipos são marcas de seus titulares: use-os somente onde a marca é mencionada (como em "Siga-nos no Instagram") e respeite as diretrizes da marca. Os textos das licenças acompanham o programa (LICENSE-FluentEmoji.txt, LICENSE-OpenMoji.txt, LICENSE-SimpleIcons.txt).</p>
 </blockquote>
 <p>As ilustrações ficam em um arquivo próprio junto ao programa (graphics/graphics.pack, cerca de 11 MB). Se ele estiver faltando, a seção mostra um aviso; nesse caso, repare a instalação.</p>
+<h3 id="simple-elemente-ai"><a name="simple-elemente-ai"></a>Gerar imagem com IA</h3>
+<p>Se não houver nenhuma foto nem ilustração adequada, uma IA cria uma imagem a partir da sua descrição: uma foto, uma ilustração, uma aquarela ou um gráfico plano.</p>
+<p>Assim você abre a caixa de diálogo <strong>Gerar imagem com IA</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>Onde</th>
+<th>O quê</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Aba <strong>Elementos</strong>, seção <strong>Imagens IA</strong> (depois das ilustrações)</td>
+<td>o botão grande <strong>Gerar imagem com IA …</strong>; os dois exemplos abaixo dele abrem a caixa de diálogo com essa frase</td>
+</tr>
+<tr>
+<td>Pesquisa na aba <strong>Elementos</strong> ou <a href="#simple-bildersuche">Pesquisa de imagens</a> sem resultados</td>
+<td><strong>Gerar imagem com IA: “…”</strong>, com o termo pesquisado como descrição</td>
+</tr>
+<tr>
+<td>Aba <a href="#simple-ki">IA</a></td>
+<td><strong>Gerar imagem com IA</strong></td>
+</tr>
+<tr>
+<td><a href="#simple-context">Barra contextual</a> de uma moldura de foto vazia</td>
+<td><strong>Imagem IA …</strong>: a imagem já é criada na proporção da moldura</td>
+</tr>
+</tbody>
+</table>
+<ol>
+<li>Descreva o que a imagem deve mostrar, por exemplo "lago de montanha com panorama dos Alpes no outono". Pode escrever em português.</li>
+<li>Clique em um <strong>Estilo</strong>: <strong>Foto</strong>, <strong>Ilustração</strong>, <strong>Aquarela</strong>, <strong>Plano</strong>, <strong>3D</strong>, <strong>Desenho</strong>, <strong>Pintura a óleo</strong> ou <strong>Quadrinhos</strong>.</li>
+<li>A <strong>Proporção</strong> já vem escolhida de forma adequada: como a moldura de foto selecionada, como a imagem selecionada ou, caso contrário, como a página. Em <strong>Variantes</strong>, escolha 2, 3 ou 4 imagens.</li>
+<li>Clique em <strong>Gerar imagens</strong> e depois na melhor variante.</li>
+<li><strong>Inserir</strong> a coloca no centro da página (na proporção da página, ocupando a página inteira), <strong>Colocar na moldura</strong>, na moldura de foto selecionada, e <strong>Substituir imagem</strong>, no lugar da imagem selecionada. Isso é uma etapa de desfazer.</li>
+</ol>
+<p>Acima do botão aparece para qual provedor vai a sua descrição; a cobrança é feita lá, conforme o uso, e cada variante é uma imagem própria. Para isso é preciso um acesso de IA ao OpenAI ou ao Google Gemini com chave de API; se ele faltar, <strong>Configurar IA …</strong> leva às opções.</p>
+<blockquote>
+<p><strong>Para impressão:</strong> Uma imagem da IA tem cerca de 1000 a 1500 pixels; em um panfleto A4, isso dá cerca de 125 dpi. Deixe marcada a opção <strong>Depois, aumentar a resolução para impressão</strong>: depois da inserção, abre-se <a href="08-bitmaps.html#dlg-ai-upscale">Aumentar resolução</a> com a nova imagem, que aumenta a resolução para 300 dpi no seu computador e sem custos.</p>
+</blockquote>
+<p>A origem e a descrição ficam depois no nome da imagem (aba <strong>Camadas</strong>), e a descrição também como texto alternativo. Todas as configurações em detalhe: <a href="08-bitmaps.html#dlg-ai-generate">Gerar imagem com IA</a>.</p>
 <h3 id="simple-elemente-icons"><a name="simple-elemente-icons"></a>Ícones</h3>
 <p>Mais de 5000 ícones da coleção gratuita <strong>Tabler Icons</strong> (licença MIT): telefone, e-mail, local, relógio, calendário, pessoa, casa, carro, coração, setas e muitos outros. Em <strong>Ver tudo ›</strong>, escolha em cima <strong>Contorno</strong> (linhas) ou <strong>Preenchido</strong> e, em <strong>Todas as categorias</strong>, uma categoria.</p>
 <p>Um ícone vai para a página como curvas vetoriais, na cor do texto do documento ou na cor do CI. Se você ampliar um ícone de contorno, a espessura do traço cresce junto, e o ícone mantém a sua aparência.</p>
@@ -1079,6 +1125,15 @@ AskPerspective=0
 <blockquote>
 <p><strong>Dica:</strong> A tecla <code>T</code> insere um texto na hora, veja <a href="#simple-letters">Letras T, R, C e L</a>.</p>
 </blockquote>
+<h3 id="simple-text-combos"><a name="simple-text-combos"></a>Combinações de fontes</h3>
+<p>Em <strong>Combinações de fontes</strong> há cerca de 40 composições de texto prontas: manchete com subtítulo, citação, preço, desconto, "Sale" triplo, inauguração, convite, Save the Date, show, feira de pulgas, horários, vale, data, capítulo, jubileu e outras. Cada uma é um grupo de textos em duas ou três fontes combinadas entre si, às vezes com uma linha ou uma faixa de cor.</p>
+<ul>
+<li><strong>Clicar</strong> insere a composição no centro da página, com no máximo três quintos da largura da página. <strong>Arrastar</strong> a coloca no lugar em que você soltar o botão do mouse. As duas ações são uma etapa de desfazer.</li>
+<li><strong>Alterar o texto:</strong> clique duas vezes em um texto do grupo e digite o seu.</li>
+<li><strong>Cores:</strong> as composições vêm nas cores do documento (pacote de CI ou <a href="#simple-marke-styles">paleta de cores</a>); depois, altere-as com <strong>Alterar cores</strong> na barra contextual.</li>
+<li><strong>Fontes:</strong> de fábrica, cada composição usa fontes livres que acompanham o TANGENTA. Se o documento tiver um pacote de CI ou um <a href="#simple-marke-fonts">par de fontes</a>, aparece acima delas a opção <strong>Nas fontes do CI</strong> ou <strong>Nas fontes do documento</strong>: ativada, os títulos vêm na fonte de título e os demais textos na fonte de texto. Se o CI não permitir fontes externas, a opção fica sempre ativada.</li>
+</ul>
+<p>Se uma das fontes previstas faltar no seu computador, o TANGENTA usa uma parecida que esteja instalada. Em <strong>Ferramentas &gt; Instalar fontes …</strong> você instala as fontes que acompanham o programa.</p>
 <h2 id="simple-fotos"><a name="simple-fotos"></a>Fotos</h2>
 <p>A aba <strong>Fotos</strong> é para as suas próprias imagens:</p>
 <ul>
@@ -1094,6 +1149,7 @@ AskPerspective=0
 <li>Clique em uma foto: ela vai para o centro da página. Ou arraste-a para o lugar desejado ou para uma moldura de foto.</li>
 <li>Se uma moldura de foto estiver selecionada, a foto clicada vai para a moldura. Um clique duplo mostra a foto em tamanho grande.</li>
 </ol>
+<p>Se a pesquisa não encontrar nada, aparece abaixo da observação <strong>Gerar imagem com IA: “…”</strong>: a IA cria o que você procurou (veja <a href="#simple-elemente-ai">Gerar imagem com IA</a>).</p>
 <p>Em <strong>Fotos e ícones</strong>, escolha o que será pesquisado; <strong>Fontes e licenças</strong> mostra os bancos, a opção <strong>somente de uso livre</strong> e as chaves. <strong>Mostrar:</strong> oculta resultados de bancos individuais, <strong>Carregar mais</strong> busca mais resultados, <strong>Resolução:</strong> define qual versão é inserida. Depois, o autor e a licença aparecem no nome da imagem (aba <strong>Camadas</strong> ou Gerenciador de objetos) e brevemente na barra de status. Alguns bancos exigem uma chave; como informá-la está explicado em <a href="10-bildersuche.html#dlg-image-search">Pesquisa de imagens</a>.</p>
 <blockquote>
 <p><strong>Atenção:</strong> Muitas licenças livres exigem a atribuição de autoria. Escreva o crédito no seu trabalho pronto, como a licença exige.</p>
@@ -1127,6 +1183,67 @@ AskPerspective=0
 </tbody>
 </table>
 <p>Se o documento não estiver vinculado a nenhum pacote de CI, a aba informa isso e oferece <strong>Vincular pacote de CI …</strong> (veja <a href="17-ci-projekte.html#dlg-ci-link">Vincular um documento a um CI</a>). Abaixo aparecem as <strong>Cores do documento</strong> para clicar.</p>
+<h3 id="simple-marke-styles"><a name="simple-marke-styles"></a>Estilo do documento</h3>
+<p>Em <strong>Estilo do documento</strong>, você altera as cores e as fontes do documento inteiro de uma só vez: todas as páginas, um clique, uma etapa de desfazer. Assim você adapta um modelo em segundos às cores da sua associação ou empresa, também sem pacote de CI.</p>
+<h4 id="simple-marke-roles"><a name="simple-marke-roles"></a>Funções das cores</h4>
+<p>O TANGENTA atribui as cores do documento a cinco funções e as mostra como campos redondos:</p>
+<table>
+<thead>
+<tr>
+<th>Função</th>
+<th>Embaixo do campo</th>
+<th>O que faz parte dela</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Cor principal</strong></td>
+<td>Principal</td>
+<td>a cor viva com a maior área, por exemplo uma faixa de cor ou o título</td>
+</tr>
+<tr>
+<td><strong>Cor secundária</strong></td>
+<td>Segunda</td>
+<td>a próxima cor viva</td>
+</tr>
+<tr>
+<td><strong>Destaque</strong></td>
+<td>Destaque</td>
+<td>a cor restante mais forte, muitas vezes pequenos chamarizes</td>
+</tr>
+<tr>
+<td><strong>Fundo</strong></td>
+<td>Fundo</td>
+<td>a cor de fundo das páginas ou o <a href="#simple-elemente-backgrounds">fundo</a></td>
+</tr>
+<tr>
+<td><strong>Texto</strong></td>
+<td>Texto</td>
+<td>a cor da maior parte do texto</td>
+</tr>
+</tbody>
+</table>
+<p>Um clique em um campo abre a escolha de cor; a nova cor substitui a função no documento inteiro. Tons mais claros e mais escuros da mesma cor acompanham: um tom suave da cor principal vira um tom suave da nova cor. Um campo tracejado indica que a função ainda não existe no documento; no fundo, um clique define então a cor de fundo das páginas.</p>
+<h4 id="simple-marke-palettes"><a name="simple-marke-palettes"></a>Paletas de cores</h4>
+<p>Cerca de 30 paletas de cinco cores cada, uma para cada função. Um clique recolore o documento: áreas, gradientes, padrões, contornos, texto, sombras em bloco, tabelas e gráficos, além dos estilos de parágrafo, da <a href="05-fuellung-kontur.html">paleta do documento</a> e da cor de fundo das páginas. Se o documento ainda não tiver fundo e o fundo da paleta não for branco, as páginas o recebem como cor de fundo, para que, por exemplo, o texto claro de uma paleta escura continue legível. Se, por outro lado, o fundo for escuro ou de uma cor forte (como um cartaz vermelho com texto branco) e a paleta for clara, o claro e o escuro ficam como estão: o fundo recebe a cor principal da paleta (ou a cor de texto escura dela), e o texto, o fundo claro dela. <strong>Mostrar todas as … paletas ›</strong> mostra todas. A paleta escolhida aparece com uma borda.</p>
+<p>Depois disso, a paleta vale como estilo do documento e é salva com ele: novas formas, adesivos, layouts, textos e combinações de fontes vêm nas cores dela.</p>
+<h4 id="simple-marke-fonts"><a name="simple-marke-fonts"></a>Pares de fontes</h4>
+<p>Cerca de 20 pares de uma fonte de título e uma fonte de texto, por exemplo <strong>Clássico</strong>, <strong>Moderno</strong>, <strong>Cartaz</strong>, <strong>Elegante</strong> ou <strong>Manuscrito</strong>. Um clique coloca todos os títulos na fonte de título e o restante do texto na fonte de texto. Conta como título o que é claramente maior que o texto corrido (pelo menos um quarto), os parágrafos com um estilo de título e os textos "Título" e "Subtítulo" da aba Texto. Os estilos de parágrafo mudam junto. Depois disso, os novos textos vêm no par de fontes. Um par exibido em cinza precisa de uma fonte que falta no seu computador; a dica de ferramenta dele indica qual.</p>
+<h4 id="simple-marke-keep"><a name="simple-marke-keep"></a>O que permanece</h4>
+<p>Objetos e camadas bloqueados mantêm cores e fontes (o fundo bloqueado na camada "Fundo" muda de cor junto), assim como fotos e mockups. Cores vinculadas a uma cor da marca do CI continuam ligadas ao CI.</p>
+<p>Com um pacote de CI, aparecem primeiro as <strong>Cores da marca</strong> como paleta e as <strong>Fontes</strong> do CI como par. Se o CI não permitir cores ou fontes externas, só há essas.</p>
+<h3 id="simple-photo-colors"><a name="simple-photo-colors"></a>Cores das fotos</h3>
+<p>Se o documento tiver fotos, a seção <strong>Cores das fotos</strong> mostra as cores principais delas (primeiro as fotos da página atual). Um clique em uma cor colore o objeto selecionado. <strong>Aplicar como paleta de cores</strong> transforma essas cores em uma paleta: as cores mais fortes viram a cor principal e a secundária, a mais clara (clareada) vira o fundo, e a mais escura, a cor do texto. As mesmas cores de fotos aparecem na escolha de cor da barra contextual, em <strong>Cores de fotos</strong>. As cores de uma única foto você aplica com o botão direito do mouse sobre a foto: <strong>Usar as cores da foto</strong>.</p>
+<h3 id="simple-color-replace"><a name="simple-color-replace"></a>Alterar a cor em todo lugar</h3>
+<p>Para substituir uma cor do documento por outra em todas as páginas:</p>
+<ol>
+<li>Na aba <strong>Marca</strong>, clique em <strong>Alterar a cor em todo lugar …</strong>.</li>
+<li>Em <strong>Qual cor substituir?</strong>, escolha uma cor do documento.</li>
+<li>Escolha a nova cor.</li>
+</ol>
+<p>É substituída exatamente essa cor, em todos os lugares onde ela aparece: preenchimentos, paradas de cor dos gradientes, padrões, contornos, texto, efeitos e estilos. A opacidade permanece. Objetos bloqueados e fotos ficam como estão. Tudo isso é uma etapa de desfazer.</p>
+<p>Pela barra contextual é mais rápido: com um objeto selecionado, abra a escolha de cor, ative embaixo <strong>Alterar em todo lugar</strong> e clique na nova cor. Então não só o objeto recebe a nova cor, mas todos os lugares do documento que tinham a cor anterior.</p>
+<p>Se houver objetos com essa cor como cor da marca vinculada ao CI, o TANGENTA pergunta na janela <strong>Alterar a cor em todo lugar</strong>: esses objetos continuam ligados ao CI e mantêm a sua cor; <strong>Alterar os demais</strong> substitui a cor em todos os outros lugares.</p>
 <h2 id="simple-ki"><a name="simple-ki"></a>IA</h2>
 <p>A aba <strong>IA</strong> reúne as funções de IA em botões grandes. Um botão fica acinzentado enquanto nada adequado estiver selecionado; a dica de ferramenta dele indica o motivo.</p>
 <table>
@@ -1138,6 +1255,11 @@ AskPerspective=0
 </tr>
 </thead>
 <tbody>
+<tr>
+<td><strong>Gerar imagem com IA</strong></td>
+<td>uma nova imagem a partir da sua descrição, de 2 a 4 variantes (veja <a href="#simple-elemente-ai">Gerar imagem com IA</a>)</td>
+<td>acesso de IA com modelo de imagem</td>
+</tr>
 <tr>
 <td><strong>Desenhar com IA</strong></td>
 <td>um modelo de imagem desenha a foto a lápis, a carvão ou em aquarela</td>
@@ -1219,6 +1341,44 @@ AskPerspective=0
 </tbody>
 </table>
 <p>As letras só funcionam quando você não está editando texto e nenhum campo de entrada está com o cursor. Ao digitar em um texto ou em um campo, elas escrevem normalmente. Em "Avançado", essas letras não têm esse efeito.</p>
+<h2 id="simple-command-search"><a name="simple-command-search"></a>Pesquisa de comandos</h2>
+<p>A <strong>Pesquisa de comandos</strong> encontra qualquer comando do TANGENTA, também os que faltam nos menus curtos da perspectiva "Simples", e, além disso, os trechos da ajuda que correspondem. Assim você chega, por exemplo, a "texto no caminho", "impressão em série" ou "imposição" sem mudar para "Avançado".</p>
+<p>Para abri-la:</p>
+<ul>
+<li>pressione <code>/</code> (somente na perspectiva "Simples", não ao digitar em um texto ou em um campo),</li>
+<li>pressione <code>Ctrl+F</code> (em qualquer perspectiva, exceto "Adobe® InDesign®": lá, <code>Ctrl+F</code> pesquisa texto, como de costume),</li>
+<li>clique em <strong>Pesquisar</strong> na <a href="#simple-topbar">barra superior</a> ou</li>
+<li>escolha <strong>Ajuda &gt; Pesquisa de comandos …</strong>.</li>
+</ul>
+<p>Digite o que deseja fazer, por exemplo "curvas", "sangria" ou "inserir página". Os resultados aparecem já durante a digitação, também sem acentos ("pagina" encontra "página") e com palavras em inglês ("export").</p>
+<table>
+<thead>
+<tr>
+<th>Parte da lista</th>
+<th>Significado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Comandos</strong></td>
+<td>o nome do comando, abaixo dele o seu menu (por exemplo <strong>Bitmaps</strong>), à direita o atalho de teclado; as opções mostram <strong>ligado</strong> ou <strong>desligado</strong></td>
+</tr>
+<tr>
+<td>comandos em cinza</td>
+<td>indisponíveis no momento; abaixo aparece o motivo, por exemplo "Primeiro selecione uma imagem."</td>
+</tr>
+<tr>
+<td><strong>Ajuda</strong></td>
+<td>seções da ajuda; um clique abre a ajuda nesse ponto</td>
+</tr>
+<tr>
+<td><strong>Pesquisar em toda a ajuda: “…”</strong></td>
+<td>abre a ajuda com todas as páginas que contêm estas palavras</td>
+</tr>
+</tbody>
+</table>
+<p>Sem termo de pesquisa, a lista mostra <strong>Usados recentemente</strong> e <strong>Sugestões</strong> de acordo com a seleção; com uma imagem, por exemplo, <strong>Aumentar resolução com IA …</strong>.</p>
+<p>Com <code>↑</code> e <code>↓</code> você escolhe um resultado, <code>Enter</code> o executa, <code>Esc</code> fecha a pesquisa; um clique em um resultado equivale a <code>Enter</code>. O comando funciona exatamente como no menu, com a sua própria etapa de desfazer. Em "Avançado", a Pesquisa de comandos também existe (<code>Ctrl+F</code>, <strong>Ajuda &gt; Pesquisa de comandos …</strong>).</p>
 <h2 id="simple-context"><a name="simple-context"></a>A barra contextual</h2>
 <p>A barra contextual em cima mostra apenas o essencial para o que você selecionou. É a barra de propriedades do "Avançado" em uma forma curta, com botões grandes.</p>
 <table>
@@ -1235,11 +1395,11 @@ AskPerspective=0
 </tr>
 <tr>
 <td>Texto</td>
-<td><strong>Fonte</strong>, <strong>Menor</strong>, tamanho da fonte, <strong>Maior</strong>, <strong>Cor</strong>, <strong>Negrito</strong>, <strong>Itálico</strong>, <strong>Alinhamento</strong> (à esquerda, centralizado, à direita, justificado), <strong>Sublinhado</strong>, <strong>Tachado</strong>, <strong>Maiúsculas e minúsculas</strong>, <strong>Lista</strong>, <strong>Espaçamentos</strong>, <strong>Transparência</strong>, veja <a href="#simple-context-text">Formatar texto</a></td>
+<td><strong>Fonte</strong>, <strong>Menor</strong>, tamanho da fonte, <strong>Maior</strong>, <strong>Cor</strong>, <strong>Negrito</strong>, <strong>Itálico</strong>, <strong>Alinhamento</strong> (à esquerda, centralizado, à direita, justificado), <strong>Sublinhado</strong>, <strong>Tachado</strong>, <strong>Maiúsculas e minúsculas</strong>, <strong>Lista</strong>, <strong>Espaçamentos</strong>, <strong>Efeitos</strong>, <strong>Transparência</strong>, veja <a href="#simple-context-text">Formatar texto</a> e <a href="#simple-text-effects">Efeitos de texto</a></td>
 </tr>
 <tr>
 <td>Forma, grupo, moldura de foto</td>
-<td><strong>Preenchimento</strong>, <strong>Contorno</strong> (espessura e cor, <strong>Sem contorno</strong>), <strong>Cantos</strong> (em retângulos), <strong>Transparência</strong>, <strong>Espelhar</strong></td>
+<td><strong>Preenchimento</strong>, <strong>Contorno</strong> (espessura e cor, <strong>Sem contorno</strong>), <strong>Cantos</strong> (em retângulos), <strong>Transparência</strong>, <strong>Espelhar</strong>; em uma moldura de foto vazia, primeiro <strong>Imagem IA …</strong> (veja <a href="#simple-elemente-ai">Gerar imagem com IA</a>)</td>
 </tr>
 <tr>
 <td>Ilustração multicolorida</td>
@@ -1266,7 +1426,7 @@ AskPerspective=0
 <p>Em qualquer seleção, há também: <strong>Posição</strong> (para a frente e para trás, alinhar à página, veja <a href="#simple-position">Posição</a>), <strong>Pincel de Formatação</strong> (veja <a href="#simple-format-painter">Pincel de Formatação</a>), <strong>Duplicar</strong> (<code>Ctrl+D</code>), <strong>Excluir</strong> (<code>Del</code>), <strong>Bloquear</strong> ou <strong>Desbloquear</strong> e <strong>Mais …</strong>.</p>
 <p>Se a janela for estreita, os botões mostram somente o ícone (o nome aparece então na dica de ferramenta), e o campo da fonte fica mais estreito.</p>
 <p><strong>Mais …</strong> abre as caixas de diálogo completas, como em "Avançado"; conforme a seleção, por exemplo <strong>Caractere e parágrafo …</strong>, <strong>Estilos …</strong>, <strong>Preenchimento …</strong>, <strong>Preenchimento gradiente …</strong>, <strong>Caneta de contorno …</strong>, <strong>Cantos …</strong>, <strong>Transformar …</strong> e <strong>Propriedades do objeto …</strong>. Se nada estiver selecionado, ele oferece <strong>Configurar página …</strong>, <strong>Fundo …</strong> e <strong>Gerenciar páginas …</strong>; com uma imagem, todos os comandos do menu <strong>Bitmaps</strong>.</p>
-<p><strong>Escolher cores:</strong> um botão de cor abre uma seleção com as <strong>Cores da marca</strong> do CI, as <strong>Cores do documento</strong> e as <strong>Cores básicas</strong>; <strong>Nenhuma</strong> remove a cor, <strong>Mais cores …</strong> abre a caixa de diálogo de cores completa. Uma cor da marca continua vinculada ao CI.</p>
+<p><strong>Escolher cores:</strong> um botão de cor abre uma seleção com as <strong>Cores da marca</strong> do CI, as <strong>Cores do documento</strong>, as <strong>Cores de fotos</strong> (cores principais das fotos do documento, veja <a href="#simple-photo-colors">Cores das fotos</a>) e as <strong>Cores básicas</strong>; <strong>Nenhuma</strong> remove a cor, <strong>Mais cores …</strong> abre a caixa de diálogo de cores completa. Uma cor da marca continua vinculada ao CI. Se a cor atual também aparecer em outros lugares do documento, embaixo há a opção <strong>Alterar em todo lugar</strong>: ativada, a cor escolhida a substitui em todas as páginas, veja <a href="#simple-color-replace">Alterar a cor em todo lugar</a>.</p>
 <p><strong>Sangria:</strong> até onde fundos e imagens podem ultrapassar a borda da página. As gráficas geralmente pedem 3 mm. O valor também vale para <strong>PDF para a gráfica</strong>.</p>
 <h3 id="simple-context-text"><a name="simple-context-text"></a>Formatar texto</h3>
 <p>Se você estiver editando um texto, os botões valem para a seleção ou para o parágrafo em que está o cursor; se o texto estiver apenas selecionado, valem para o texto inteiro.</p>
@@ -1300,6 +1460,96 @@ AskPerspective=0
 </tr>
 </tbody>
 </table>
+<h3 id="simple-text-effects"><a name="simple-text-effects"></a>Efeitos de texto</h3>
+<p><strong>Efeitos</strong> na barra contextual abre, com um texto selecionado, uma seleção com miniaturas: cada miniatura mostra os primeiros caracteres do seu texto, na fonte e na cor dele, com o efeito. Um clique aplica o efeito a todos os textos selecionados; abaixo, com o controle deslizante <strong>Intensidade</strong>, você ajusta a força do efeito.</p>
+<table>
+<thead>
+<tr>
+<th>Grupo</th>
+<th>Efeito</th>
+<th>Resultado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Estilo</strong></td>
+<td><strong>Nenhum</strong></td>
+<td>remove o efeito de estilo; um texto vazado volta a ser preenchido</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>Sombra</strong></td>
+<td>sombra inclinada sob o texto; Intensidade = distância e suavidade</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>Elevar</strong></td>
+<td>sombra suave logo abaixo: o texto flutua sobre a página</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>Vazado</strong></td>
+<td>só o contorno das letras, na cor do texto; Intensidade = espessura do traço</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>Contorno</strong></td>
+<td>borda colorida em volta das letras, o preenchimento permanece; Intensidade = largura da borda</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>Brilho</strong></td>
+<td>brilho suave na cor do texto (com texto preto ou cinza, na cor principal do documento)</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>Deslocado</strong></td>
+<td>letras vazadas sobre um bloco de cor deslocado</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>Fundo</strong></td>
+<td>bloco de cor atrás do texto para destacá-lo; Intensidade = quanto ele ultrapassa o texto</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>Bloco</strong></td>
+<td>sombra sólida, como recortada de um bloco</td>
+</tr>
+<tr>
+<td><strong>Forma</strong></td>
+<td><strong>Reto</strong></td>
+<td>remove a deformação</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>Arco</strong></td>
+<td>texto em arco; controle para a direita = por cima, para a esquerda = por baixo</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>Onda</strong></td>
+<td>texto em onda</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>Abaulamento</strong></td>
+<td>texto mais alto no meio</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>Perspectiva</strong></td>
+<td>o texto se afasta para o fundo</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Um estilo e uma forma podem ser combinados, por exemplo <strong>Sombra</strong> com <strong>Arco</strong>. O controle deslizante age sobre o efeito em que você clicou por último; o rótulo à esquerda dele o indica.</li>
+<li>Cada clique é uma etapa de desfazer, assim como cada movimento do controle deslizante.</li>
+<li>Contorno, Fundo, Deslocado e Bloco usam uma cor do documento que se destaca bem do texto (geralmente a cor secundária).</li>
+<li>O texto continua sendo texto: você continua a alterá-lo com um clique duplo. Se depois você alterar muito o texto ou a largura, clique na forma mais uma vez para que ela volte a se ajustar.</li>
+<li>Os efeitos são os do "Avançado": <a href="07-effekte.html">Sombreamento e sombra em bloco</a>, contorno do texto e <a href="07-effekte.html#docker-envelope">Envelope</a>. Lá você ajusta com precisão a cor, a direção e todo o resto. No PDF e na impressão, eles aparecem como na página.</li>
+</ul>
 <h3 id="simple-context-lines"><a name="simple-context-lines"></a>Linhas, borda e espelhar</h3>
 <table>
 <thead>
@@ -1445,6 +1695,10 @@ AskPerspective=0
 <tr>
 <td><strong>Link …</strong>, <strong>Texto alternativo …</strong></td>
 <td>um link ou uma descrição para leitores de tela no objeto</td>
+</tr>
+<tr>
+<td><strong>Usar as cores da foto</strong></td>
+<td>só em uma foto: as cores principais dela como paleta de cores para o documento inteiro, veja <a href="#simple-photo-colors">Cores das fotos</a></td>
 </tr>
 <tr>
 <td><strong>Bloquear objeto</strong> ou <strong>Desbloquear objeto</strong></td>
@@ -1722,11 +1976,123 @@ AskPerspective=0
 <li>Clique em <strong>Baixar</strong> e escolha a pasta e o nome do arquivo. Para a gráfica, o TANGENTA sugere "Nome – pronto-para-impressao.pdf".</li>
 </ol>
 <p>Depois, a barra de status informa onde o arquivo está. As imagens de várias páginas recebem um número no nome, por exemplo <code>Cartaz-1.png</code>, <code>Cartaz-2.png</code>. Os formatos de papel são gravados como imagem com 150 dpi; os formatos de tela, exatamente com os seus pixels.</p>
-<p>Se o documento estiver vinculado a um CI, o TANGENTA verifica as regras do CI antes de gerar um PDF, como em <strong>Compartilhar como PDF</strong>. CMYK exige o Ghostscript; se ele estiver faltando, o PDF é gerado mesmo assim, e a barra de status indica o que falta.</p>
+<p>Antes de um <strong>PDF para a gráfica</strong>, o TANGENTA verifica as páginas escolhidas, veja <a href="#simple-print-check">Verificar antes de imprimir</a>; isso inclui as regras de um CI vinculado. Antes de um <strong>PDF para enviar</strong>, ele verifica apenas as regras do CI, como em <strong>Compartilhar como PDF</strong>. CMYK exige o Ghostscript; se ele estiver faltando, o PDF é gerado mesmo assim, e a barra de status indica o que falta.</p>
 <blockquote>
 <p><strong>Atenção:</strong> Para a impressão, as fotos precisam de cerca de 300 dpi no tamanho impresso. Como encontrar fotos pequenas demais e aumentar a resolução delas é mostrado em <a href="18-ablaeufe.html#workflow-upscale">Aumentar a resolução de imagens para impressão</a>.</p>
 </blockquote>
 <p>Saiba mais: <a href="12-dateien.html#print-ready">Preparar para impressão</a>, <a href="12-dateien.html#dlg-pdf">PDF</a>, <a href="12-dateien.html#dlg-export">Exportando</a>.</p>
+<h3 id="simple-print-check"><a name="simple-print-check"></a>Verificar antes de imprimir</h3>
+<p>Antes de gerar um <strong>PDF para a gráfica</strong>, o TANGENTA verifica as páginas escolhidas quanto aos erros de impressão mais comuns. Se não encontrar nada, baixa o arquivo imediatamente. Caso contrário, mostra a lista <strong>Verificar antes de imprimir</strong>:</p>
+<ul>
+<li>Cada item indica o problema, a página e o que fazer.</li>
+<li><strong>Ir para</strong> mostra a página e seleciona o objeto. Nesse caso, o download não acontece; corrija o objeto e depois clique de novo em <strong>Baixar</strong>.</li>
+<li><strong>Corrigir</strong> resolve o problema com um clique, quando possível; depois, o TANGENTA verifica de novo. Cada <strong>Corrigir</strong> é uma etapa de desfazer.</li>
+<li><strong>Baixar mesmo assim</strong> gera o PDF como está; <strong>Cancelar</strong> não gera nada.</li>
+</ul>
+<p>Você também abre a lista sem baixar: <strong>Verificar antes de imprimir …</strong> no painel suspenso <strong>Baixar</strong>, em <strong>PDF para a gráfica</strong>, ou <strong>Arquivo &gt; Verificar antes de imprimir …</strong>. Ali, <strong>Baixar PDF para a gráfica …</strong> baixa em seguida, sem nova verificação.</p>
+<table>
+<thead>
+<tr>
+<th>O que é verificado</th>
+<th>Por quê</th>
+<th><strong>Corrigir</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Texto, código QR, código de barras, tabela ou gráfico na <a href="#simple-guides">margem de segurança</a> (4 mm do corte)</td>
+<td>a gráfica corta com precisão de cerca de 1 mm; o que fica tão perto da borda parece torto ou é cortado</td>
+<td>move para a área segura, se couber</td>
+</tr>
+<tr>
+<td>Texto que ultrapassa a borda da página</td>
+<td>uma parte se perde no corte</td>
+<td>move o texto para a área segura</td>
+</tr>
+<tr>
+<td>Formas e imagens pequenas rente à borda</td>
+<td>como no texto</td>
+<td>move para dentro</td>
+</tr>
+<tr>
+<td>Áreas, fotos e molduras que chegam à borda, mas não totalmente à sangria, ou que terminam pouco antes dela</td>
+<td>depois do corte fica um filete branco, ou a sangria espelhada fica visível</td>
+<td>estende até a borda da sangria: áreas esticadas; fotos, molduras e grupos ampliados proporcionalmente</td>
+</tr>
+<tr>
+<td>Imagens abaixo de 300 dpi no tamanho impresso</td>
+<td>ficam borradas na impressão</td>
+<td>abre <a href="08-bitmaps.html#dlg-ai-upscale">Aumentar resolução com IA</a> para essa imagem (se quiser, para todas as imagens)</td>
+</tr>
+<tr>
+<td>Molduras de foto vazias ("Arraste uma foto para cá") e células de imagem vazias de tabelas</td>
+<td>ficam vazias na impressão</td>
+<td>remove a moldura de foto vazia</td>
+</tr>
+<tr>
+<td>Texto de exemplo dos layouts e da aba <strong>Texto</strong>, por exemplo "Título", "Seu texto aqui …" ou "Lorem ipsum"</td>
+<td>iria assim para a impressão</td>
+<td>exclui o texto de exemplo</td>
+</tr>
+<tr>
+<td>Fonte abaixo de 6 pt</td>
+<td>quase ilegível na impressão</td>
+<td>aumenta os trechos pequenos para 6 pt</td>
+</tr>
+<tr>
+<td>Contraste fraco entre o texto e o fundo (abaixo de 3 : 1)</td>
+<td>impresso, o texto parece ainda mais pálido</td>
+<td>deixa o texto preto ou branco, o que for mais legível</td>
+</tr>
+<tr>
+<td>Cores e fontes que não pertencem ao CI vinculado</td>
+<td>a identidade visual não confere</td>
+<td>– (escolha uma cor da marca ou uma fonte na aba <a href="#simple-marke">Marca</a>)</td>
+</tr>
+<tr>
+<td>Outros itens da verificação prévia do PDF: fontes ausentes, fatura QR inválida, linhas finas, cores RGB …</td>
+<td>veja <a href="12-dateien.html#dlg-pdf">PDF</a></td>
+<td>–</td>
+</tr>
+</tbody>
+</table>
+<p>Os itens vermelhos são erros, os laranja são avisos. Itens com um <strong>i</strong> azul são observações e não impedem o download. Por exemplo, em uma área de cor única que chega exatamente até a borda, o TANGENTA completa a sangria por espelhamento ao baixar; isso não se nota.</p>
+<blockquote>
+<p><strong>Dica:</strong> Marque, no topo da lista, a opção <strong>Mostrar a margem de segurança na página</strong>. Assim você vê, já ao criar, a linha dentro da qual devem ficar o texto e os elementos importantes.</p>
+</blockquote>
+<h2 id="simple-guides"><a name="simple-guides"></a>Margem de segurança, linhas-guia e colunas</h2>
+<p>No menu <strong>Exibir</strong> da perspectiva "Simples" há três ajudas para alinhar com precisão. Elas aparecem só na tela, nunca na impressão, no PDF ou em imagens.</p>
+<table>
+<thead>
+<tr>
+<th>Comando</th>
+<th>Efeito</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Mostrar margem de segurança</strong></td>
+<td>uma linha tracejada laranja 4 mm para dentro da borda da página. Texto, logotipos e tudo o que é importante devem ficar dentro dessa linha; o que passar dela pode ser cortado no refile. Um segundo clique a oculta</td>
+</tr>
+<tr>
+<td><strong>Linhas-guia</strong></td>
+<td>mostra e oculta as linhas-guia</td>
+</tr>
+<tr>
+<td><strong>Colunas e margens …</strong></td>
+<td>cria linhas-guia para uma margem em toda a volta e colunas de largura igual, veja <a href="#simple-columns">Colunas e margens</a></td>
+</tr>
+</tbody>
+</table>
+<p>A linha tracejada vermelha fora da página é a sangria: até ali devem ir as fotos e as áreas sangradas. Você a define na <a href="#simple-context">barra contextual</a>, em <strong>Sangria:</strong>.</p>
+<h3 id="simple-columns"><a name="simple-columns"></a>Colunas e margens</h3>
+<ol>
+<li>Escolha <strong>Exibir &gt; Colunas e margens …</strong>.</li>
+<li>Ajuste <strong>Margem:</strong>, <strong>Colunas:</strong> e <strong>Espaço entre as colunas:</strong>. A visualização à direita mostra a página com as colunas.</li>
+<li>Com <strong>Em todas as páginas</strong>, as linhas vão para cada página; caso contrário, só para a atual.</li>
+<li>Clique em <strong>Criar linhas-guia</strong>.</li>
+</ol>
+<p>As linhas aparecem na cor padrão das opções (verde). Um novo <strong>Criar linhas-guia</strong> as substitui, e <strong>Remover colunas e margens</strong> as remove; as linhas-guia que você mesmo arrastou permanecem. As duas ações são uma etapa de desfazer. Mais possibilidades (grade, linhas individuais, cores) são oferecidas pelas <a href="11-seiten-ebenen.html#guides">Linhas-guia</a> em "Avançado".</p>
 <h2 id="simple-hinweise"><a name="simple-hinweise"></a>Dicas na primeira vez</h2>
 <p>Na primeira vez que você trabalha na perspectiva "Simples", o TANGENTA mostra três dicas curtas com uma seta:</p>
 <ol>

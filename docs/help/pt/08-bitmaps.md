@@ -7,6 +7,7 @@ Este capítulo descreve como trazer fotos e outras imagens de pixels para o TANG
 - **Arquivo > Importar …** (`Ctrl+I`) coloca uma ou mais imagens no documento atual.
 - **Arquivo > Abrir …** (`Ctrl+O`) abre uma imagem como novo documento (tamanho de página A4).
 - **Arquivo > Pesquisa de imagens …** ou **Bitmaps > Pesquisa de imagens …** procura fotos e ícones gratuitos na internet, veja [Pesquisa de imagens](10-bildersuche.md#dlg-image-search).
+- **Bitmaps > Gerar imagem com IA …** deixa uma IA criar uma imagem a partir da sua descrição, veja [Gerar imagem com IA](#dlg-ai-generate).
 
 O TANGENTA lê todos os formatos de imagem suportados pelo Qt (PNG, JPEG, TIFF inclusive 16 bits, WebP, GIF, BMP …), além de PSD e PCX.
 
@@ -244,6 +245,47 @@ Em **Número de cores**, você define quantas cores são usadas no traçado; **C
 
 A visualização mostra a imagem esmaecida com as linhas encontradas em vermelho. O resultado é colocado acima da imagem; os cruzamentos dividem as linhas em subcaminhos separados.
 
+## Gerar imagem com IA {#dlg-ai-generate}
+
+**Bitmaps > Gerar imagem com IA …** deixa um modelo de imagem criar uma imagem a partir da sua descrição: uma foto, uma ilustração, uma aquarela. Isso ajuda quando a [Pesquisa de imagens](10-bildersuche.md#dlg-image-search) não encontra nenhuma foto gratuita adequada. Na perspectiva "Simples", a mesma caixa de diálogo é aberta pela aba **Elementos**, pela aba **IA** e por **Imagem IA …** na barra contextual de uma moldura de foto vazia, veja [Gerar imagem com IA na perspectiva "Simples"](21-einfach.md#simple-elemente-ai).
+
+1. Em **O que a imagem deve mostrar?**, descreva o motivo com suas próprias palavras, por exemplo "campo de girassóis ao entardecer, com montanhas ao fundo". Pode escrever em português. `Enter` gera as imagens, `Shift+Enter` inicia uma nova linha.
+2. Escolha o **Estilo**: **Foto**, **Ilustração**, **Aquarela**, **Plano** (formas simples em cores nítidas, sem gradientes), **3D**, **Desenho**, **Pintura a óleo** ou **Quadrinhos**.
+3. Verifique a **Proporção:** (veja abaixo) e escolha em **Variantes:** quantas imagens a IA cria: 2, 3 ou 4.
+4. Clique em **Gerar imagens**. O [indicador de progresso](09-ki.md#ai-progress) mostra o que está acontecendo; nele é possível cancelar a solicitação. A IA costuma levar de meio minuto a dois minutos.
+5. Em **Variantes**, clique na melhor imagem. **Gerar mais variantes** pede novas imagens à IA; as variantes anteriores continuam lá.
+6. Insira a variante com um dos botões embaixo. Um clique duplo em uma variante equivale ao botão em negrito.
+
+| Proporção | Pré-selecionada quando … |
+|---|---|
+| **Como a moldura** | uma moldura de foto está selecionada |
+| **Como a imagem** | uma imagem está selecionada |
+| **Como a página**, por exemplo "(A4 Retrato)" | nada disso está selecionado |
+| **Quadrado (1:1)**, **Paisagem (3:2)**, **Retrato (2:3)**, **Widescreen (16:9)** | livre escolha |
+
+A OpenAI cria imagens com 1024 × 1024, 1536 × 1024 ou 1024 × 1536 pixels; o TANGENTA pede o formato mais próximo e o corta no centro na proporção escolhida. O Google Gemini recebe a proporção junto com a solicitação.
+
+| Botão | Efeito |
+|---|---|
+| **Inserir** ou **Inserir como nova imagem** | A variante entra como nova imagem no centro da página: na proporção da página, do tamanho da página; caso contrário, com no máximo 60 % da página. |
+| **Colocar na moldura** (uma moldura de foto está selecionada) | A variante preenche a moldura. Um clique duplo na moldura seleciona a imagem dentro dela, para movê-la. |
+| **Substituir imagem** (uma imagem está selecionada) | A variante substitui os pixels da imagem. Posição, tamanho, moldura e efeitos permanecem; se a proporção for outra, o TANGENTA corta a imagem no centro. |
+
+A inserção é uma etapa de desfazer. O nome da imagem (aba **Camadas** ou Gerenciador de objetos) indica a origem, por exemplo "Imagem IA (OpenAI, gpt-image-2): Campo de girassóis ao entardecer". A sua descrição vira o [texto alternativo](04-objekte.md#dlg-alt-text) da imagem.
+
+### Para impressão: aumentar a resolução
+
+Uma imagem da IA tem no máximo cerca de 1500 pixels. Em uma folha A4, isso dá cerca de 125 dpi; para impressão são necessários cerca de 300 dpi. Por isso, em formatos de papel, a caixa de diálogo mostra abaixo do botão quantos dpi a imagem tem no tamanho escolhido e oferece **Depois, aumentar a resolução para impressão** (ativado; o TANGENTA memoriza a escolha). Se a opção estiver marcada e a imagem tiver menos de 300 dpi, depois da inserção abre-se [Aumentar resolução com IA](#dlg-ai-upscale) com a nova imagem. O aumento de resolução é feito no seu computador e não custa nada. Em formatos de tela em pixels (Instagram, apresentação), essa opção não aparece; neles, a imagem da IA basta.
+
+### Acesso à IA, dados e custos
+
+- A caixa de diálogo precisa de um [acesso à IA](09-ki.md#dlg-ai-accounts) ao **OpenAI** ou ao **Google Gemini** com chave de API, como em [Otimizar imagem com IA](#dlg-ai-image). Em **Acesso à IA:**, escolha o acesso, o modelo de imagem e, na OpenAI, a qualidade (**Alta**, **Média** como padrão, **Baixa**). Sem um acesso adequado, a caixa de diálogo mostra uma observação com **Configurar IA …**.
+- Acima do botão **Gerar imagens** aparece para onde vai a descrição: a sua descrição (com o estilo, complementada em inglês) é enviada ao provedor escolhido e processada lá. Nenhuma imagem do seu documento é enviada pelo TANGENTA nesse processo.
+- A cobrança é feita pelo provedor, conforme o uso, e não pelo TANGENTA. Cada variante é uma imagem própria: 4 variantes custam cerca do dobro de 2. A OpenAI cria todas as variantes em uma única solicitação; o Gemini, uma após a outra.
+- A IA não coloca texto na imagem, a menos que a descrição peça. Títulos e textos ficam melhores como texto do TANGENTA por cima da imagem: eles continuam nítidos e editáveis.
+
+> **Atenção:** Verifique bem as imagens da IA antes de imprimir, principalmente mãos, rostos e textos. Para as imagens da IA valem os termos de uso do provedor.
+
 ## Otimizar imagem com IA {#dlg-ai-image}
 
 **Bitmaps > Otimizar imagem com IA …** melhora uma foto selecionada com um serviço de IA. Em **Método**, você escolhe entre duas abordagens:
@@ -265,7 +307,7 @@ O campo fica bloqueado se nenhum acesso adequado estiver configurado. O diálogo
 
 ### A IA edita a imagem
 
-1. Escolha o **Acesso à IA** e, em **Modelo de imagem**, o modelo do provedor (para OpenAI, por exemplo, gpt-image-2, gpt-image-1.5, gpt-image-1-mini; para Gemini, gemini-2.5-flash-image ou gemini-3-pro-image-preview). Você pode digitar nomes de modelo próprios. Para OpenAI, você também escolhe a qualidade **Alta**, **Médio** ou **Baixa**: mais alta é mais precisa, demora mais e custa mais.
+1. Escolha o **Acesso à IA** e, em **Modelo de imagem**, o modelo do provedor (para OpenAI, por exemplo, gpt-image-2, gpt-image-1.5, gpt-image-1-mini; para Gemini, gemini-2.5-flash-image ou gemini-3-pro-image-preview). Você pode digitar nomes de modelo próprios. Para OpenAI, você também escolhe a qualidade **Alta**, **Média** ou **Baixa**: mais alta é mais precisa, demora mais e custa mais.
 2. Em **Objetivo**, escolha a aparência desejada: **Natural e equilibrado**, **Vivo, cores intensas**, **Quente**, **Frio**, **Claro e agradável**, **Atmosférico, mais escuro** ou **Para impressão**.
 3. Em **Melhorar**, marque as tarefas:
     - **Remover dominante de cor, balanço de branco**

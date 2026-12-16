@@ -139,6 +139,7 @@ While you are typing text, the keys belong to the Text tool. `Ctrl+B`, `Ctrl+I`,
 |---|---|
 | `Ctrl+J` | **Tools > Options …** |
 | `Ctrl+Alt+K` | **Tools > AI Assistant** |
+| `Ctrl+F` | **Help > [Command Search …](21-einfach.md#simple-command-search)**: find every command and the help (in "Adobe® InDesign®", `Ctrl+F` searches text) |
 | `Ctrl+F6` | **Window > Next Window** |
 | `Ctrl+Shift+F6` | **Window > Previous Window** |
 
@@ -173,6 +174,8 @@ In the "Simple" perspective, a single letter immediately inserts an object in th
 | `R` | rectangle |
 | `C` | circle |
 | `L` | line |
+
+In "Simple", `/` opens the [Command Search](21-einfach.md#simple-command-search), likewise only when you are not typing.
 
 More information: [Letters T, R, C and L](21-einfach.md#simple-letters).
 

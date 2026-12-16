@@ -1342,6 +1342,30 @@
         <translation>Editar tabla</translation>
     </message>
     <message>
+        <source>Zahl (%1)</source>
+        <translation>Número (%1)</translation>
+    </message>
+    <message>
+        <source>Zahl mit Tausendertrennzeichen (%1)</source>
+        <translation>Número con separador de miles (%1)</translation>
+    </message>
+    <message>
+        <source>Prozent (%1)</source>
+        <translation>Porcentaje (%1)</translation>
+    </message>
+    <message>
+        <source>Währung CHF (%1)</source>
+        <translation>Moneda CHF (%1)</translation>
+    </message>
+    <message>
+        <source>Währung Euro (%1)</source>
+        <translation>Moneda euro (%1)</translation>
+    </message>
+    <message>
+        <source>Währung Dollar (%1)</source>
+        <translation>Moneda dólar (%1)</translation>
+    </message>
+    <message>
         <source>&amp;Fett</source>
         <translation>&amp;Negrita</translation>
     </message>
@@ -1380,38 +1404,6 @@
     <message>
         <source>&amp;Zahlenformat</source>
         <translation>Formato de &amp;número</translation>
-    </message>
-    <message>
-        <source>Zahl (1234)</source>
-        <translation>Número (1234)</translation>
-    </message>
-    <message>
-        <source>Zahl (1234.50)</source>
-        <translation>Número (1234.50)</translation>
-    </message>
-    <message>
-        <source>Zahl mit Tausendertrennzeichen (1’234.50)</source>
-        <translation>Número con separador de miles (1’234.50)</translation>
-    </message>
-    <message>
-        <source>Prozent (15 %)</source>
-        <translation>Porcentaje (15 %)</translation>
-    </message>
-    <message>
-        <source>Prozent (15.5 %)</source>
-        <translation>Porcentaje (15.5 %)</translation>
-    </message>
-    <message>
-        <source>Währung CHF (CHF 1’234.50)</source>
-        <translation>Moneda CHF (CHF 1’234.50)</translation>
-    </message>
-    <message>
-        <source>Währung Euro (1’234.50 €)</source>
-        <translation>Moneda euro (1’234.50 €)</translation>
-    </message>
-    <message>
-        <source>Währung Dollar ($1’234.50)</source>
-        <translation>Moneda dólar ($1’234.50)</translation>
     </message>
     <message>
         <source>Uhrzeit (8:45)</source>
@@ -4828,6 +4820,321 @@
     </message>
 </context>
 <context>
+    <name>vek::AiGenerateDialog</name>
+    <message>
+        <source>Foto</source>
+        <translation>Foto</translation>
+    </message>
+    <message>
+        <source>Illustration</source>
+        <translation>Ilustración</translation>
+    </message>
+    <message>
+        <source>Aquarell</source>
+        <translation>Acuarela</translation>
+    </message>
+    <message>
+        <source>Flach</source>
+        <translation>Plano</translation>
+    </message>
+    <message>
+        <source>3D</source>
+        <translation>3D</translation>
+    </message>
+    <message>
+        <source>Zeichnung</source>
+        <translation>Dibujo</translation>
+    </message>
+    <message>
+        <source>Ölgemälde</source>
+        <translation>Óleo</translation>
+    </message>
+    <message>
+        <source>Comic</source>
+        <translation>Cómic</translation>
+    </message>
+    <message>
+        <source>A-Format hoch</source>
+        <translation>formato A vertical</translation>
+    </message>
+    <message>
+        <source>A-Format quer</source>
+        <translation>formato A horizontal</translation>
+    </message>
+    <message>
+        <source>Wie der Rahmen (%1)</source>
+        <translation>Como el marco (%1)</translation>
+    </message>
+    <message>
+        <source>Wie das Bild (%1)</source>
+        <translation>Como la imagen (%1)</translation>
+    </message>
+    <message>
+        <source>Wie die Seite (%1)</source>
+        <translation>Como la página (%1)</translation>
+    </message>
+    <message>
+        <source>Quadratisch (1:1)</source>
+        <translation>Cuadrado (1:1)</translation>
+    </message>
+    <message>
+        <source>Querformat (3:2)</source>
+        <translation>Horizontal (3:2)</translation>
+    </message>
+    <message>
+        <source>Hochformat (2:3)</source>
+        <translation>Vertical (2:3)</translation>
+    </message>
+    <message>
+        <source>Breitbild (16:9)</source>
+        <translation>Panorámico (16:9)</translation>
+    </message>
+    <message>
+        <source>KI-Bild (%1): %2</source>
+        <translation>Imagen IA (%1): %2</translation>
+    </message>
+    <message>
+        <source>Bild mit KI erzeugen</source>
+        <translation>Generar imagen con IA</translation>
+    </message>
+    <message>
+        <source>Zuerst ein Dokument anlegen oder öffnen.</source>
+        <translation>Primero cree o abra un documento.</translation>
+    </message>
+    <message>
+        <source>Das Bild liess sich nicht einsetzen (Rahmen oder Bild gesperrt?).</source>
+        <translation>No se pudo insertar la imagen (¿marco o imagen bloqueados?).</translation>
+    </message>
+    <message>
+        <source>KI-Bild eingesetzt: %1 × %2 Pixel, in dieser Grösse etwa %3 dpi.</source>
+        <translation>Imagen IA insertada: %1 × %2 píxeles, unos %3 dpi con este tamaño.</translation>
+    </message>
+    <message>
+        <source>«Bild mit KI erzeugen» gibt es nur im Hauptfenster.</source>
+        <translation>«Generar imagen con IA» solo está disponible en la ventana principal.</translation>
+    </message>
+    <message>
+        <source>KI-Bilder</source>
+        <translation>Imágenes IA</translation>
+    </message>
+    <message>
+        <source>Bild mit KI erzeugen …</source>
+        <translation>Generar imagen con IA …</translation>
+    </message>
+    <message>
+        <source>Beschreiben, was das Bild zeigen soll: die KI malt 2 bis 4 Varianten</source>
+        <translation>Describa lo que debe mostrar la imagen: la IA pinta de 2 a 4 variantes</translation>
+    </message>
+    <message>
+        <source>Sonnenblumenfeld im Abendlicht, im Hintergrund Berge</source>
+        <translation>Campo de girasoles con luz de atardecer, montañas al fondo</translation>
+    </message>
+    <message>
+        <source>Bergsee mit Alpenpanorama im Herbst</source>
+        <translation>Lago de montaña con panorama alpino en otoño</translation>
+    </message>
+    <message>
+        <source>Mit diesem Beispiel beginnen</source>
+        <translation>Empezar con este ejemplo</translation>
+    </message>
+    <message>
+        <source>Bild mit KI erzeugen: «%1»</source>
+        <translation>Generar imagen con IA: «%1»</translation>
+    </message>
+    <message>
+        <source>Kein passendes Element? Die KI malt ein Bild nach Ihrer Beschreibung.</source>
+        <translation>¿Ningún elemento adecuado? La IA pinta una imagen según su descripción.</translation>
+    </message>
+    <message>
+        <source>Beschreiben Sie, was das Bild zeigen soll. Die KI malt Varianten, Sie wählen eine aus.</source>
+        <translation>Describa lo que debe mostrar la imagen. La IA pinta variantes y usted elige una.</translation>
+    </message>
+    <message>
+        <source>Was soll das Bild zeigen?</source>
+        <translation>¿Qué debe mostrar la imagen?</translation>
+    </message>
+    <message>
+        <source>Zum Beispiel: Sonnenblumenfeld im Abendlicht, im Hintergrund Berge</source>
+        <translation>Por ejemplo: campo de girasoles con luz de atardecer, montañas al fondo</translation>
+    </message>
+    <message>
+        <source>Eingabe erzeugt die Bilder, Umschalt+Eingabe beginnt eine neue Zeile</source>
+        <translation>Intro genera las imágenes; Mayús+Intro empieza una línea nueva</translation>
+    </message>
+    <message>
+        <source>Stil</source>
+        <translation>Estilo</translation>
+    </message>
+    <message>
+        <source>Das Bild entsteht in diesem Seitenverhältnis; vorgewählt ist der gewählte Rahmen, das gewählte Bild oder die Seite</source>
+        <translation>La imagen se crea con esta relación de aspecto; se preselecciona la del marco seleccionado, la de la imagen seleccionada o la de la página</translation>
+    </message>
+    <message>
+        <source>Seitenverhältnis:</source>
+        <translation>Relación de aspecto:</translation>
+    </message>
+    <message>
+        <source>%1 Varianten: die KI malt %1 Bilder, abgerechnet wird jedes</source>
+        <translation>%1 variantes: la IA pinta %1 imágenes y se factura cada una</translation>
+    </message>
+    <message>
+        <source>Varianten:</source>
+        <translation>Variantes:</translation>
+    </message>
+    <message>
+        <source>Bildmodell des Anbieters; eigene Namen lassen sich eintippen</source>
+        <translation>Modelo de imagen del proveedor; puede escribir nombres propios</translation>
+    </message>
+    <message>
+        <source>Hoch</source>
+        <translation>Alta</translation>
+    </message>
+    <message>
+        <source>Mittel</source>
+        <translation>Media</translation>
+    </message>
+    <message>
+        <source>Niedrig</source>
+        <translation>Baja</translation>
+    </message>
+    <message>
+        <source>Qualität bei OpenAI: höher ist genauer, dauert länger und kostet mehr</source>
+        <translation>Calidad en OpenAI: más alta es más precisa, tarda más y cuesta más</translation>
+    </message>
+    <message>
+        <source>KI-Zugang:</source>
+        <translation>Acceso IA:</translation>
+    </message>
+    <message>
+        <source>Dafür braucht es einen KI-Zugang mit Bildmodell (OpenAI oder Google Gemini) und API-Schlüssel. Abgerechnet wird beim Anbieter.</source>
+        <translation>Para ello hace falta un acceso de IA con modelo de imagen (OpenAI o Google Gemini) y una clave de API. Lo factura el proveedor.</translation>
+    </message>
+    <message>
+        <source>KI einrichten …</source>
+        <translation>Configurar IA …</translation>
+    </message>
+    <message>
+        <source>Öffnet Extras › Optionen › Global › KI</source>
+        <translation>Abre Herramientas › Opciones › Global › IA</translation>
+    </message>
+    <message>
+        <source>Bilder erzeugen</source>
+        <translation>Generar imágenes</translation>
+    </message>
+    <message>
+        <source>Danach die Auflösung für den Druck erhöhen</source>
+        <translation>Después, aumentar la resolución para imprimir</translation>
+    </message>
+    <message>
+        <source>Öffnet nach dem Einsetzen «Auflösung mit KI erhöhen»: mehr Pixel für 300 dpi, auf diesem Rechner und ohne Kosten</source>
+        <translation>Tras insertarla, abre «Aumentar resolución con IA»: más píxeles para 300 dpi, en este equipo y sin coste</translation>
+    </message>
+    <message>
+        <source>Varianten</source>
+        <translation>Variantes</translation>
+    </message>
+    <message>
+        <source>Tipp: Nennen Sie Motiv, Umgebung, Licht und Stimmung, zum Beispiel «Hund am Strand, Morgenlicht, ruhige Stimmung».</source>
+        <translation>Consejo: indique motivo, entorno, luz y ambiente, por ejemplo «perro en la playa, luz de la mañana, ambiente tranquilo».</translation>
+    </message>
+    <message>
+        <source>Abbrechen</source>
+        <translation>Cancelar</translation>
+    </message>
+    <message>
+        <source>Als neues Bild einfügen</source>
+        <translation>Insertar como imagen nueva</translation>
+    </message>
+    <message>
+        <source>Einfügen</source>
+        <translation>Insertar</translation>
+    </message>
+    <message>
+        <source>Die gewählte Variante kommt als neues Bild mitten auf die Seite</source>
+        <translation>La variante elegida se coloca como imagen nueva en el centro de la página</translation>
+    </message>
+    <message>
+        <source>In den Rahmen setzen</source>
+        <translation>Colocar en el marco</translation>
+    </message>
+    <message>
+        <source>Bild ersetzen</source>
+        <translation>Sustituir imagen</translation>
+    </message>
+    <message>
+        <source>Die gewählte Variante füllt den gewählten Fotorahmen</source>
+        <translation>La variante elegida rellena el marco de foto seleccionado</translation>
+    </message>
+    <message>
+        <source>Die gewählte Variante ersetzt das gewählte Bild; Lage und Grösse bleiben</source>
+        <translation>La variante elegida sustituye a la imagen seleccionada; la posición y el tamaño se mantienen</translation>
+    </message>
+    <message>
+        <source>Die KI malt %1 Varianten</source>
+        <translation>La IA pinta %1 variantes</translation>
+    </message>
+    <message>
+        <source>Neue Varianten von %1 (%2 s). Klicken Sie die gewünschte an.</source>
+        <translation>Variantes nuevas de %1 (%2 s). Haga clic en la que prefiera.</translation>
+    </message>
+    <message>
+        <source>Die KI hat kein Bild geliefert.</source>
+        <translation>La IA no ha devuelto ninguna imagen.</translation>
+    </message>
+    <message>
+        <source>Abgebrochen.</source>
+        <translation>Cancelado.</translation>
+    </message>
+    <message>
+        <source>Die Beschreibung geht an %1 (%2). Die KI malt; das dauert meist eine halbe bis zwei Minuten.</source>
+        <translation>La descripción se envía a %1 (%2). La IA pinta; suele tardar entre medio minuto y dos minutos.</translation>
+    </message>
+    <message>
+        <source>Variante %1 · %2 × %3 Pixel</source>
+        <translation>Variante %1 · %2 × %3 píxeles</translation>
+    </message>
+    <message>
+        <source>Die KI malt …</source>
+        <translation>La IA pinta …</translation>
+    </message>
+    <message>
+        <source>Weitere Varianten erzeugen</source>
+        <translation>Generar más variantes</translation>
+    </message>
+    <message>
+        <source>Zuerst beschreiben, was das Bild zeigen soll</source>
+        <translation>Primero describa lo que debe mostrar la imagen</translation>
+    </message>
+    <message>
+        <source>Schickt die Beschreibung an den gewählten KI-Anbieter</source>
+        <translation>Envía la descripción al proveedor de IA elegido</translation>
+    </message>
+    <message>
+        <source>Ihre Beschreibung wird an &lt;b&gt;%1&lt;/b&gt; geschickt (Modell %2) und dort verarbeitet. Jede Variante ist ein eigenes Bild; abgerechnet wird beim Anbieter nach Verbrauch, hier für %3 Bilder.</source>
+        <translation>Su descripción se envía a &lt;b&gt;%1&lt;/b&gt; (modelo %2) y se procesa allí. Cada variante es una imagen propia; el proveedor factura según el consumo, aquí %3 imágenes.</translation>
+    </message>
+    <message>
+        <source>Vorgabe</source>
+        <translation>Predeterminado</translation>
+    </message>
+    <message>
+        <source>In dieser Grösse hat das Bild etwa %1 dpi; das genügt für den Druck.</source>
+        <translation>Con este tamaño, la imagen tiene unos %1 dpi; es suficiente para imprimir.</translation>
+    </message>
+    <message>
+        <source>In dieser Grösse hat das Bild nur etwa %1 dpi; für den Druck braucht es rund 300 dpi. Das Hochrechnen läuft auf diesem Rechner und kostet nichts.</source>
+        <translation>Con este tamaño, la imagen solo tiene unos %1 dpi; para imprimir hacen falta unos 300 dpi. El aumento de resolución se calcula en este equipo y no cuesta nada.</translation>
+    </message>
+    <message>
+        <source>Die KI malt %1 Varianten …</source>
+        <translation>La IA pinta %1 variantes …</translation>
+    </message>
+    <message>
+        <source>Hier erscheinen die Varianten (%1).</source>
+        <translation>Aquí aparecen las variantes (%1).</translation>
+    </message>
+</context>
+<context>
     <name>vek::AiImageDialog</name>
     <message>
         <source>Abgebrochen.</source>
@@ -5192,6 +5499,14 @@
         <source>Auftrag: %1</source>
         <translation>Tarea: %1</translation>
     </message>
+    <message numerus="yes">
+        <source>OpenAI · Modell %1 · %n Bild(er) %2 × %3 Pixel</source>
+        <translation><numerusform>OpenAI · modelo %1 · %n imagen de %2 × %3 píxeles</numerusform><numerusform>OpenAI · modelo %1 · %n imágenes de %2 × %3 píxeles</numerusform></translation>
+    </message>
+    <message numerus="yes">
+        <source>Anfrage an OpenAI, Modell %1: %n Bild(er) mit %2 × %3 Pixel</source>
+        <translation><numerusform>Solicitud a OpenAI, modelo %1: %n imagen de %2 × %3 píxeles</numerusform><numerusform>Solicitud a OpenAI, modelo %1: %n imágenes de %2 × %3 píxeles</numerusform></translation>
+    </message>
     <message>
         <source>Dieses Modell liefert keine Zwischenbilder; neuer Versuch am Stück.</source>
         <translation>Este modelo no entrega imágenes intermedias; nuevo intento de una vez.</translation>
@@ -5200,9 +5515,21 @@
         <source>OpenAI hat kein Bild geliefert.</source>
         <translation>OpenAI no ha devuelto ninguna imagen.</translation>
     </message>
+    <message numerus="yes">
+        <source>%n Bild(er) erhalten (%1 × %2 Pixel).</source>
+        <translation><numerusform>%n imagen recibida (%1 × %2 píxeles).</numerusform><numerusform>%n imágenes recibidas (%1 × %2 píxeles).</numerusform></translation>
+    </message>
     <message>
         <source>Bild erhalten (%1 × %2 Pixel).</source>
         <translation>Imagen recibida (%1 × %2 píxeles).</translation>
+    </message>
+    <message numerus="yes">
+        <source>Google Gemini · Modell %1 · %n Bild(er)</source>
+        <translation><numerusform>Google Gemini · modelo %1 · %n imagen</numerusform><numerusform>Google Gemini · modelo %1 · %n imágenes</numerusform></translation>
+    </message>
+    <message>
+        <source>Bild %1 von %2 …</source>
+        <translation>Imagen %1 de %2 …</translation>
     </message>
     <message>
         <source>Google Gemini · Modell %1 · Bild %2 × %3 Pixel</source>
@@ -5215,6 +5542,10 @@
     <message>
         <source>Gemini hat kein Bild geliefert: %1</source>
         <translation>Gemini no ha devuelto ninguna imagen: %1</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n Bild(er) erhalten.</source>
+        <translation><numerusform>%n imagen recibida.</numerusform><numerusform>%n imágenes recibidas.</numerusform></translation>
     </message>
 </context>
 <context>
@@ -7403,6 +7734,61 @@ Clic izquierdo: relleno, clic derecho: contorno</translation>
     </message>
 </context>
 <context>
+    <name>vek::CommandSearchPopup</name>
+    <message>
+        <source>Befehlssuche</source>
+        <translation>Búsqueda de comandos</translation>
+    </message>
+    <message>
+        <source>Befehl oder Hilfe suchen, z. B. «Text an Pfad», «Seriendruck», «Anschnitt» …</source>
+        <translation>Buscar un comando o ayuda, p. ej. «texto en trayecto», «combinar correspondencia», «sangrado» …</translation>
+    </message>
+    <message>
+        <source>↑ ↓ auswählen · Eingabe ausführen · Esc schliessen</source>
+        <translation>↑ ↓ seleccionar · Intro ejecutar · Esc cerrar</translation>
+    </message>
+    <message>
+        <source>Hilfe</source>
+        <translation>Ayuda</translation>
+    </message>
+    <message>
+        <source>Hilfe › %1</source>
+        <translation>Ayuda › %1</translation>
+    </message>
+    <message>
+        <source>Geht gerade nicht</source>
+        <translation>No disponible ahora</translation>
+    </message>
+    <message>
+        <source>Zuletzt verwendet</source>
+        <translation>Usados recientemente</translation>
+    </message>
+    <message>
+        <source>Vorschläge</source>
+        <translation>Sugerencias</translation>
+    </message>
+    <message>
+        <source>Befehle</source>
+        <translation>Comandos</translation>
+    </message>
+    <message>
+        <source>Kein Befehl gefunden</source>
+        <translation>No se encontró ningún comando</translation>
+    </message>
+    <message>
+        <source>In der ganzen Hilfe suchen: «%1»</source>
+        <translation>Buscar en toda la ayuda: «%1»</translation>
+    </message>
+    <message>
+        <source>Öffnet die Hilfe mit allen Seiten, die diese Wörter enthalten</source>
+        <translation>Abre la ayuda con todas las páginas que contienen estas palabras</translation>
+    </message>
+    <message>
+        <source>«%1» geht gerade nicht.</source>
+        <translation>«%1» no está disponible ahora.</translation>
+    </message>
+</context>
+<context>
     <name>vek::CornersDocker</name>
     <message>
         <source>Abrunden</source>
@@ -7958,6 +8344,14 @@ Clic izquierdo: quitar relleno · Clic derecho: quitar contorno</translation>
     <message>
         <source>Herunterladen</source>
         <translation>Descargar</translation>
+    </message>
+    <message>
+        <source>Vor dem Druck prüfen …</source>
+        <translation>Comprobar antes de imprimir …</translation>
+    </message>
+    <message>
+        <source>Ränder, Anschnitt, Bilder, Platzhalter und Schrift prüfen, mit «Gehe zu» und «Beheben». «Herunterladen» prüft das auch von selbst.</source>
+        <translation>Comprobar márgenes, sangrado, imágenes, marcadores de posición y texto, con «Ir a» y «Corregir». «Descargar» también lo comprueba automáticamente.</translation>
     </message>
     <message>
         <source>Seiten:</source>
@@ -8784,6 +9178,17 @@ Clic izquierdo: quitar relleno · Clic derecho: quitar contorno</translation>
     <message>
         <source>Zeichenmodelle herunterladen</source>
         <translation>Descargar modelos de dibujo</translation>
+    </message>
+</context>
+<context>
+    <name>vek::EntryDelegate</name>
+    <message>
+        <source>ein</source>
+        <translation>activado</translation>
+    </message>
+    <message>
+        <source>aus</source>
+        <translation>desactivado</translation>
     </message>
 </context>
 <context>
@@ -10900,6 +11305,110 @@ doble clic añade uno, Supr lo elimina</translation>
         <translation>&amp;Seleccionar todo</translation>
     </message>
     <message>
+        <source>Befehlssuche …</source>
+        <translation>Búsqueda de comandos …</translation>
+    </message>
+    <message>
+        <source>Jeden Befehl beider Perspektiven und die Hilfe durchsuchen und gleich ausführen</source>
+        <translation>Buscar en todos los comandos de ambas perspectivas y en la ayuda, y ejecutarlos al instante</translation>
+    </message>
+    <message>
+        <source>Befehlssuche</source>
+        <translation>Búsqueda de comandos</translation>
+    </message>
+    <message>
+        <source>Vor dem Druck prüfen …</source>
+        <translation>Comprobar antes de imprimir …</translation>
+    </message>
+    <message>
+        <source>Ränder, Anschnitt, Bildauflösung, Platzhalter, kleine Schrift und Kontrast prüfen, mit «Gehe zu» und «Beheben»</source>
+        <translation>Comprobar márgenes, sangrado, resolución de imagen, marcadores de posición, texto pequeño y contraste, con «Ir a» y «Corregir»</translation>
+    </message>
+    <message>
+        <source>Preflight Druckerei Druck Kontrolle Fehler Anschnitt dpi Auflösung</source>
+        <translation>preflight imprenta impresión imprimir control comprobación error errores sangrado dpi ppp resolución</translation>
+    </message>
+    <message>
+        <source>Sicherheitsabstand anzeigen</source>
+        <translation>Mostrar margen de seguridad</translation>
+    </message>
+    <message>
+        <source>Gestrichelte Linie innen auf der Seite: Text und Wichtiges gehören innerhalb dieser Linie</source>
+        <translation>Línea discontinua dentro de la página: el texto y lo importante deben quedar dentro de esta línea</translation>
+    </message>
+    <message>
+        <source>Rand Ränder Schnitt Druck Satzspiegel</source>
+        <translation>margen márgenes borde corte impresión imprimir caja tipográfica</translation>
+    </message>
+    <message>
+        <source>Spalten und Ränder …</source>
+        <translation>Columnas y márgenes …</translation>
+    </message>
+    <message>
+        <source>Hilfslinien für einen Rand rundum und gleich breite Spalten</source>
+        <translation>Líneas guía para un margen en todo el contorno y columnas de igual anchura</translation>
+    </message>
+    <message>
+        <source>Hilfslinien Raster Spalte Satzspiegel Layout</source>
+        <translation>líneas guía guías cuadrícula retícula columna columnas caja tipográfica maquetación diseño</translation>
+    </message>
+    <message>
+        <source>Erst ein Dokument anlegen oder öffnen.</source>
+        <translation>Primero cree o abra un documento.</translation>
+    </message>
+    <message>
+        <source>Es gibt nichts rückgängig zu machen.</source>
+        <translation>No hay nada que deshacer.</translation>
+    </message>
+    <message>
+        <source>Es gibt nichts wiederherzustellen.</source>
+        <translation>No hay nada que rehacer.</translation>
+    </message>
+    <message>
+        <source>In der Zwischenablage ist nichts zum Einfügen.</source>
+        <translation>No hay nada en el portapapeles para pegar.</translation>
+    </message>
+    <message>
+        <source>Das Bild ist gesperrt. Zum Bearbeiten erst entsperren.</source>
+        <translation>La imagen está bloqueada. Desbloquéela primero para editarla.</translation>
+    </message>
+    <message>
+        <source>Erst ein Bild auswählen.</source>
+        <translation>Seleccione primero una imagen.</translation>
+    </message>
+    <message>
+        <source>Erst ein Objekt auswählen.</source>
+        <translation>Seleccione primero un objeto.</translation>
+    </message>
+    <message>
+        <source>Die Auswahl ist gesperrt. Zum Bearbeiten erst entsperren.</source>
+        <translation>La selección está bloqueada. Desbloquéela primero para editarla.</translation>
+    </message>
+    <message>
+        <source>Zum Gruppieren mindestens zwei Objekte auswählen.</source>
+        <translation>Para agrupar, seleccione al menos dos objetos.</translation>
+    </message>
+    <message>
+        <source>In der Auswahl ist keine Gruppe.</source>
+        <translation>No hay ningún grupo en la selección.</translation>
+    </message>
+    <message>
+        <source>Zum Kombinieren mindestens zwei Kurven oder Formen auswählen.</source>
+        <translation>Para combinar, seleccione al menos dos curvas o formas.</translation>
+    </message>
+    <message>
+        <source>In der Auswahl ist nichts gesperrt.</source>
+        <translation>No hay nada bloqueado en la selección.</translation>
+    </message>
+    <message>
+        <source>Passt nicht zur jetzigen Auswahl.</source>
+        <translation>No corresponde a la selección actual.</translation>
+    </message>
+    <message>
+        <source>Erst ein passendes Objekt auswählen.</source>
+        <translation>Seleccione primero un objeto adecuado.</translation>
+    </message>
+    <message>
         <source>&amp;Text</source>
         <translation>Te&amp;xto</translation>
     </message>
@@ -11134,6 +11643,14 @@ TANGENTA procesa las imágenes internamente con 16 bits por canal (datos RAW de 
     <message>
         <source>&amp;Inhaltsverzeichnis …</source>
         <translation>Í&amp;ndice …</translation>
+    </message>
+    <message>
+        <source>Bild mit KI e&amp;rzeugen …</source>
+        <translation>&amp;Generar imagen con IA …</translation>
+    </message>
+    <message>
+        <source>Ein Bild nach Ihrer Beschreibung von einer KI malen lassen, im Seitenverhältnis von Rahmen, Bild oder Seite</source>
+        <translation>Hacer que una IA pinte una imagen según su descripción, con la relación de aspecto del marco, la imagen o la página</translation>
     </message>
     <message>
         <source>Auflösung mit KI &amp;erhöhen …</source>
@@ -12711,6 +13228,18 @@ Sus cambios siguen ahí: guarde de nuevo o consérvelos con «Guardar como» en 
     <message>
         <source>Ebene</source>
         <translation>Capa</translation>
+    </message>
+    <message>
+        <source>Farben des Fotos übernehmen</source>
+        <translation>Usar los colores de la foto</translation>
+    </message>
+    <message numerus="yes">
+        <source>Farben des Fotos: %n Objekt(e) umgefärbt.</source>
+        <translation><numerusform>Colores de la foto: %n objeto recoloreado.</numerusform><numerusform>Colores de la foto: %n objetos recoloreados.</numerusform></translation>
+    </message>
+    <message>
+        <source>Die Hauptfarben des Fotos als Farbpalette auf das ganze Dokument</source>
+        <translation>Los colores principales de la foto como paleta de colores para todo el documento</translation>
     </message>
     <message>
         <source>Alle Befehle …</source>
@@ -15049,6 +15578,10 @@ Sus cambios siguen ahí: guarde de nuevo o consérvelos con «Guardar como» en 
     <message>
         <source>Umriss ein/aus</source>
         <translation>Estructura alámbrica sí/no</translation>
+    </message>
+    <message>
+        <source>Herunterladen abgebrochen: Das gewählte Objekt braucht noch Arbeit. Danach erneut «Herunterladen».</source>
+        <translation>Descarga cancelada: el objeto seleccionado aún necesita ajustes. Después, vuelva a hacer clic en «Descargar».</translation>
     </message>
 </context>
 <context>
@@ -21259,6 +21792,105 @@ Cambiar el método abreviado: a la derecha, en &apos;Métodos abreviados de tecl
     </message>
 </context>
 <context>
+    <name>vek::PrintCheckDialog</name>
+    <message>
+        <source>Vor dem Druck prüfen</source>
+        <translation>Comprobar antes de imprimir</translation>
+    </message>
+    <message>
+        <source>Sicherheitsabstand auf der Seite anzeigen (%1 mm vom Schnitt)</source>
+        <translation>Mostrar el margen de seguridad en la página (%1 mm desde el corte)</translation>
+    </message>
+    <message>
+        <source>Eine gestrichelte Linie innen auf der Seite: Text und Wichtiges gehören innerhalb dieser Linie</source>
+        <translation>Una línea discontinua dentro de la página: el texto y lo importante deben quedar dentro de esta línea</translation>
+    </message>
+    <message>
+        <source>Erneut prüfen</source>
+        <translation>Volver a comprobar</translation>
+    </message>
+    <message>
+        <source>Schliessen</source>
+        <translation>Cerrar</translation>
+    </message>
+    <message>
+        <source>PDF für die Druckerei herunterladen …</source>
+        <translation>Descargar PDF para la imprenta …</translation>
+    </message>
+    <message>
+        <source>Vor dem Druck prüfen: PDF für die Druckerei</source>
+        <translation>Comprobar antes de imprimir: PDF para la imprenta</translation>
+    </message>
+    <message>
+        <source>Text und Wichtiges liegen im sicheren Bereich, randabfallende Objekte reichen in den Anschnitt, die Bilder haben genug Auflösung und es sind keine Platzhalter mehr da.</source>
+        <translation>El texto y lo importante están en la zona segura, los objetos a sangre llegan hasta el sangrado, las imágenes tienen resolución suficiente y ya no quedan marcadores de posición.</translation>
+    </message>
+    <message>
+        <source>Alles bereit für die Druckerei.</source>
+        <translation>Todo listo para la imprenta.</translation>
+    </message>
+    <message>
+        <source>Alles bereit für die Druckerei. Ein Hinweis zum Nachlesen:</source>
+        <translation>Todo listo para la imprenta. Una nota para leer:</translation>
+    </message>
+    <message>
+        <source>Alles bereit für die Druckerei. %1 Hinweise zum Nachlesen:</source>
+        <translation>Todo listo para la imprenta. %1 notas para leer:</translation>
+    </message>
+    <message>
+        <source>1 Punkt vor dem Druck ansehen.</source>
+        <translation>1 punto que revisar antes de imprimir.</translation>
+    </message>
+    <message>
+        <source>%1 Punkte vor dem Druck ansehen.</source>
+        <translation>%1 puntos que revisar antes de imprimir.</translation>
+    </message>
+    <message>
+        <source>«Gehe zu» zeigt die Stelle, «Beheben» korrigiert sie mit einem Klick; «Rückgängig» nimmt es zurück.</source>
+        <translation>«Ir a» muestra el lugar, «Corregir» lo corrige con un clic; «Deshacer» lo revierte.</translation>
+    </message>
+    <message>
+        <source>Abbrechen</source>
+        <translation>Cancelar</translation>
+    </message>
+    <message>
+        <source>Trotzdem herunterladen</source>
+        <translation>Descargar de todos modos</translation>
+    </message>
+    <message>
+        <source>Herunterladen</source>
+        <translation>Descargar</translation>
+    </message>
+    <message>
+        <source>Fehler</source>
+        <translation>Error</translation>
+    </message>
+    <message>
+        <source>Warnung</source>
+        <translation>Advertencia</translation>
+    </message>
+    <message>
+        <source>Hinweis</source>
+        <translation>Nota</translation>
+    </message>
+    <message>
+        <source>Seite %1</source>
+        <translation>Página %1</translation>
+    </message>
+    <message>
+        <source>Gehe zu</source>
+        <translation>Ir a</translation>
+    </message>
+    <message>
+        <source>Seite zeigen und das Objekt auswählen</source>
+        <translation>Mostrar la página y seleccionar el objeto</translation>
+    </message>
+    <message>
+        <source>Beheben</source>
+        <translation>Corregir</translation>
+    </message>
+</context>
+<context>
     <name>vek::PrintMergeDialog</name>
     <message>
         <source>Seriendruck</source>
@@ -22699,6 +23331,14 @@ Cambiar el método abreviado: a la derecha, en &apos;Métodos abreviados de tecl
         <translation>Color de la línea</translation>
     </message>
     <message>
+        <source>KI-Bild …</source>
+        <translation>Imagen IA …</translation>
+    </message>
+    <message>
+        <source>Bild mit KI erzeugen: die KI malt ein Bild im Seitenverhältnis dieses Rahmens</source>
+        <translation>Generar imagen con IA: la IA pinta una imagen con la relación de aspecto de este marco</translation>
+    </message>
+    <message>
         <source>Füllung</source>
         <translation>Relleno</translation>
     </message>
@@ -24118,6 +24758,10 @@ Cambiar el método abreviado: a la derecha, en &apos;Métodos abreviados de tecl
         <translation>Colores del documento</translation>
     </message>
     <message>
+        <source>Fotofarben</source>
+        <translation>Colores de fotos</translation>
+    </message>
+    <message>
         <source>Grundfarben</source>
         <translation>Colores básicos</translation>
     </message>
@@ -24130,8 +24774,59 @@ Cambiar el método abreviado: a la derecha, en &apos;Métodos abreviados de tecl
         <translation>Más colores …</translation>
     </message>
     <message>
+        <source>Überall ändern</source>
+        <translation>Cambiar en todas partes</translation>
+    </message>
+    <message>
+        <source>Die gewählte Farbe ersetzt %1 überall im Dokument: alle Seiten, Flächen, Konturen, Verläufe und Text.</source>
+        <translation>El color elegido sustituye a %1 en todo el documento: todas las páginas, superficies, contornos, degradados y texto.</translation>
+    </message>
+    <message>
+        <source>%1 nicht nur hier, sondern überall im Dokument durch die gewählte Farbe ersetzen</source>
+        <translation>Sustituir %1 por el color elegido no solo aquí, sino en todo el documento</translation>
+    </message>
+    <message>
         <source>%1 (Hausfarbe, %2)</source>
         <translation>%1 (color corporativo, %2)</translation>
+    </message>
+</context>
+<context>
+    <name>vek::SimpleColumnsDialog</name>
+    <message>
+        <source>Spalten und Ränder</source>
+        <translation>Columnas y márgenes</translation>
+    </message>
+    <message>
+        <source>Hilfslinien für einen Rand rundum und gleich breite Spalten. Sie erscheinen nur am Bildschirm, nie im Druck, und helfen, Text und Bilder sauber auszurichten.</source>
+        <translation>Líneas guía para un margen en todo el contorno y columnas de igual anchura. Solo aparecen en pantalla, nunca en la impresión, y ayudan a alinear con precisión el texto y las imágenes.</translation>
+    </message>
+    <message>
+        <source>Rand:</source>
+        <translation>Margen:</translation>
+    </message>
+    <message>
+        <source>Spalten:</source>
+        <translation>Columnas:</translation>
+    </message>
+    <message>
+        <source>Abstand zwischen den Spalten:</source>
+        <translation>Separación entre columnas:</translation>
+    </message>
+    <message>
+        <source>Auf allen Seiten</source>
+        <translation>En todas las páginas</translation>
+    </message>
+    <message>
+        <source>Spalten und Ränder entfernen</source>
+        <translation>Quitar columnas y márgenes</translation>
+    </message>
+    <message>
+        <source>Abbrechen</source>
+        <translation>Cancelar</translation>
+    </message>
+    <message>
+        <source>Hilfslinien setzen</source>
+        <translation>Colocar líneas guía</translation>
     </message>
 </context>
 <context>
@@ -24674,6 +25369,14 @@ Cambiar el método abreviado: a la derecha, en &apos;Métodos abreviados de tecl
     <message>
         <source>Öffnet Extras › Optionen › Global › KI</source>
         <translation>Abre Herramientas › Opciones › Global › IA</translation>
+    </message>
+    <message>
+        <source>Bild mit KI erzeugen</source>
+        <translation>Generar imagen con IA</translation>
+    </message>
+    <message>
+        <source>Beschreiben, was das Bild zeigen soll: die KI malt 2 bis 4 Varianten</source>
+        <translation>Describa lo que debe mostrar la imagen: la IA pinta de 2 a 4 variantes</translation>
     </message>
     <message>
         <source>Mit KI zeichnen lassen</source>
@@ -25284,6 +25987,10 @@ Cambiar el método abreviado: a la derecha, en &apos;Métodos abreviados de tecl
     <message>
         <source>Alle Seiten durch die Vorlage ersetzen</source>
         <translation>Sustituir todas las páginas por la plantilla</translation>
+    </message>
+    <message>
+        <source>Schriftkombinationen</source>
+        <translation>Combinaciones de fuentes</translation>
     </message>
     <message>
         <source>Foto oder Grafik von diesem Computer</source>
@@ -30073,6 +30780,1015 @@ Un clic establece el fondo de la página</translation>
         <source>Zufriedenheit</source>
         <translation>Satisfacción</translation>
     </message>
+    <message>
+        <source>Hauptfarbe</source>
+        <translation>Color principal</translation>
+    </message>
+    <message>
+        <source>Zweitfarbe</source>
+        <translation>Color secundario</translation>
+    </message>
+    <message>
+        <source>Akzent</source>
+        <translation>Acento</translation>
+    </message>
+    <message>
+        <source>Haupt</source>
+        <comment>Farbrolle, kurz</comment>
+        <translation>Princ.</translation>
+    </message>
+    <message>
+        <source>Zweit</source>
+        <comment>Farbrolle, kurz</comment>
+        <translation>Secund.</translation>
+    </message>
+    <message>
+        <source>Akzent</source>
+        <comment>Farbrolle, kurz</comment>
+        <translation>Acento</translation>
+    </message>
+    <message>
+        <source>Grund</source>
+        <comment>Farbrolle Hintergrund, kurz</comment>
+        <translation>Fondo</translation>
+    </message>
+    <message>
+        <source>Text</source>
+        <comment>Farbrolle, kurz</comment>
+        <translation>Texto</translation>
+    </message>
+    <message>
+        <source>Bergsee</source>
+        <translation>Lago alpino</translation>
+    </message>
+    <message>
+        <source>Wald</source>
+        <translation>Bosque</translation>
+    </message>
+    <message>
+        <source>Sonnenaufgang</source>
+        <translation>Amanecer</translation>
+    </message>
+    <message>
+        <source>Lavendel</source>
+        <translation>Lavanda</translation>
+    </message>
+    <message>
+        <source>Küste</source>
+        <translation>Costa</translation>
+    </message>
+    <message>
+        <source>Terrakotta</source>
+        <translation>Terracota</translation>
+    </message>
+    <message>
+        <source>Nachtblau</source>
+        <translation>Azul noche</translation>
+    </message>
+    <message>
+        <source>Minze</source>
+        <translation>Menta</translation>
+    </message>
+    <message>
+        <source>Kirschblüte</source>
+        <translation>Flor de cerezo</translation>
+    </message>
+    <message>
+        <source>Schiefer</source>
+        <translation>Pizarra</translation>
+    </message>
+    <message>
+        <source>Honig</source>
+        <translation>Miel</translation>
+    </message>
+    <message>
+        <source>Waldbeere</source>
+        <translation>Frutos del bosque</translation>
+    </message>
+    <message>
+        <source>Gletscher</source>
+        <translation>Glaciar</translation>
+    </message>
+    <message>
+        <source>Senf und Petrol</source>
+        <translation>Mostaza y petróleo</translation>
+    </message>
+    <message>
+        <source>Pfirsich</source>
+        <translation>Melocotón</translation>
+    </message>
+    <message>
+        <source>Olive</source>
+        <translation>Oliva</translation>
+    </message>
+    <message>
+        <source>Koralle</source>
+        <translation>Coral</translation>
+    </message>
+    <message>
+        <source>Mitternacht</source>
+        <translation>Medianoche</translation>
+    </message>
+    <message>
+        <source>Sand</source>
+        <translation>Arena</translation>
+    </message>
+    <message>
+        <source>Pop</source>
+        <translation>Pop</translation>
+    </message>
+    <message>
+        <source>Smaragd</source>
+        <translation>Esmeralda</translation>
+    </message>
+    <message>
+        <source>Graphit</source>
+        <translation>Grafito</translation>
+    </message>
+    <message>
+        <source>Himbeere</source>
+        <translation>Frambuesa</translation>
+    </message>
+    <message>
+        <source>Herbst</source>
+        <translation>Otoño</translation>
+    </message>
+    <message>
+        <source>Eisblau</source>
+        <translation>Azul hielo</translation>
+    </message>
+    <message>
+        <source>Schokolade</source>
+        <translation>Chocolate</translation>
+    </message>
+    <message>
+        <source>Neonnacht</source>
+        <translation>Noche de neón</translation>
+    </message>
+    <message>
+        <source>Salbei</source>
+        <translation>Salvia</translation>
+    </message>
+    <message>
+        <source>Signalrot</source>
+        <translation>Rojo señal</translation>
+    </message>
+    <message>
+        <source>Pastell</source>
+        <translation>Pastel</translation>
+    </message>
+    <message>
+        <source>Schwarz-Weiss</source>
+        <translation>Blanco y negro</translation>
+    </message>
+    <message>
+        <source>Königsblau</source>
+        <translation>Azul real</translation>
+    </message>
+    <message>
+        <source>Hausfarben «%1»</source>
+        <translation>Colores corporativos «%1»</translation>
+    </message>
+    <message>
+        <source>Farben aus Fotos</source>
+        <translation>Colores de las fotos</translation>
+    </message>
+    <message>
+        <source>Klassisch</source>
+        <translation>Clásico</translation>
+    </message>
+    <message>
+        <source>Modern</source>
+        <translation>Moderno</translation>
+    </message>
+    <message>
+        <source>Plakat</source>
+        <translation>Cartel</translation>
+    </message>
+    <message>
+        <source>Kräftig</source>
+        <translation>Contundente</translation>
+    </message>
+    <message>
+        <source>Elegant</source>
+        <translation>Elegante</translation>
+    </message>
+    <message>
+        <source>Freundlich</source>
+        <translation>Amigable</translation>
+    </message>
+    <message>
+        <source>Verspielt</source>
+        <translation>Juguetón</translation>
+    </message>
+    <message>
+        <source>Handschrift</source>
+        <translation>Manuscrito</translation>
+    </message>
+    <message>
+        <source>Zeitung</source>
+        <translation>Periódico</translation>
+    </message>
+    <message>
+        <source>Technik</source>
+        <translation>Técnico</translation>
+    </message>
+    <message>
+        <source>Buch</source>
+        <translation>Libro</translation>
+    </message>
+    <message>
+        <source>Festlich</source>
+        <translation>Festivo</translation>
+    </message>
+    <message>
+        <source>Schule</source>
+        <translation>Escuela</translation>
+    </message>
+    <message>
+        <source>Natur</source>
+        <translation>Naturaleza</translation>
+    </message>
+    <message>
+        <source>Stadt</source>
+        <translation>Urbano</translation>
+    </message>
+    <message>
+        <source>Vintage</source>
+        <translation>Vintage</translation>
+    </message>
+    <message>
+        <source>Zart</source>
+        <translation>Delicado</translation>
+    </message>
+    <message>
+        <source>Business</source>
+        <translation>Empresarial</translation>
+    </message>
+    <message>
+        <source>Fröhlich</source>
+        <translation>Alegre</translation>
+    </message>
+    <message>
+        <source>Schriften «%1»</source>
+        <translation>Fuentes «%1»</translation>
+    </message>
+    <message>
+        <source>Farbpalette «%1»</source>
+        <translation>Paleta de colores «%1»</translation>
+    </message>
+    <message>
+        <source>%1 ändern</source>
+        <translation>Cambiar %1</translation>
+    </message>
+    <message>
+        <source>Schriftpaar «%1»</source>
+        <translation>Par de fuentes «%1»</translation>
+    </message>
+    <message>
+        <source>Farbe überall ändern</source>
+        <translation>Cambiar el color en todas partes</translation>
+    </message>
+    <message>
+        <source>Diese Farbe ist eine Hausfarbe des CI «%1».</source>
+        <translation>Este color es un color corporativo del CI «%1».</translation>
+    </message>
+    <message>
+        <source>Alle Objekte in dieser Farbe sind mit der Hausfarbe verbunden und behalten sie. Ändern Sie die Hausfarbe im CI-Paket, ziehen alle nach.</source>
+        <translation>Todos los objetos con este color están vinculados al color corporativo y lo conservan. Si cambia el color corporativo en el paquete de CI, todos se actualizan.</translation>
+    </message>
+    <message>
+        <source>Diese Farbe ist auch eine Hausfarbe des CI «%1».</source>
+        <translation>Este color también es un color corporativo del CI «%1».</translation>
+    </message>
+    <message numerus="yes">
+        <source>Mit der Hausfarbe verknüpft: %n Objekt(e). Sie bleiben mit dem CI verbunden und behalten ihre Farbe; die übrigen Stellen bekommen die neue Farbe.</source>
+        <translation><numerusform>Vinculado al color corporativo: %n objeto. Sigue unido al CI y conserva su color; los demás lugares reciben el color nuevo.</numerusform><numerusform>Vinculados al color corporativo: %n objetos. Siguen unidos al CI y conservan su color; los demás lugares reciben el color nuevo.</numerusform></translation>
+    </message>
+    <message>
+        <source>Übrige ändern</source>
+        <translation>Cambiar el resto</translation>
+    </message>
+    <message>
+        <source>Fliesstext und Angaben</source>
+        <translation>Texto y detalles</translation>
+    </message>
+    <message>
+        <source>Welche Farbe ersetzen?</source>
+        <translation>¿Qué color sustituir?</translation>
+    </message>
+    <message>
+        <source>Danach die neue Farbe wählen: sie ersetzt diese überall, auf allen Seiten.</source>
+        <translation>Después, elija el color nuevo: sustituirá a este en todas partes, en todas las páginas.</translation>
+    </message>
+    <message>
+        <source>Stil des Dokuments</source>
+        <translation>Estilo del documento</translation>
+    </message>
+    <message>
+        <source>Farben und Schriften für das ganze Dokument: ein Klick, alle Seiten, ein Rückgängig-Schritt.</source>
+        <translation>Colores y fuentes para todo el documento: un clic, todas las páginas, un paso de deshacer.</translation>
+    </message>
+    <message>
+        <source>Farbrollen</source>
+        <translation>Funciones de color</translation>
+    </message>
+    <message>
+        <source>%1 %2 (das CI erlaubt nur seine Hausfarben)</source>
+        <translation>%1 %2 (el CI solo permite sus colores corporativos)</translation>
+    </message>
+    <message>
+        <source>%1 %2: klicken ändert sie im ganzen Dokument, hellere und dunklere Töne gehen mit</source>
+        <translation>%1 %2: un clic lo cambia en todo el documento, junto con sus tonos más claros y más oscuros</translation>
+    </message>
+    <message>
+        <source>Hintergrund: noch keiner; klicken setzt die Hintergrundfarbe der Seiten</source>
+        <translation>Fondo: todavía no hay; un clic establece el color de fondo de las páginas</translation>
+    </message>
+    <message>
+        <source>%1: kommt im Dokument noch nicht vor</source>
+        <translation>%1: aún no aparece en el documento</translation>
+    </message>
+    <message>
+        <source>Farbe überall ändern …</source>
+        <translation>Cambiar el color en todas partes …</translation>
+    </message>
+    <message>
+        <source>Eine Farbe des Dokuments wählen und auf allen Seiten durch eine neue ersetzen: Flächen, Konturen, Verläufe und Text</source>
+        <translation>Elegir un color del documento y sustituirlo por uno nuevo en todas las páginas: superficies, contornos, degradados y texto</translation>
+    </message>
+    <message>
+        <source>Farbpaletten</source>
+        <translation>Paletas de colores</translation>
+    </message>
+    <message>
+        <source>Das CI «%1» erlaubt nur seine Hausfarben.</source>
+        <translation>El CI «%1» solo permite sus colores corporativos.</translation>
+    </message>
+    <message>
+        <source>Farbpalette «%1»: aufs ganze Dokument</source>
+        <translation>Paleta de colores «%1»: en todo el documento</translation>
+    </message>
+    <message numerus="yes">
+        <source>Farbpalette «%1»: %n Objekt(e) umgefärbt.</source>
+        <translation><numerusform>Paleta de colores «%1»: %n objeto recoloreado.</numerusform><numerusform>Paleta de colores «%1»: %n objetos recoloreados.</numerusform></translation>
+    </message>
+    <message>
+        <source>Farbpalette «%1» gewählt: neue Elemente kommen in diesen Farben.</source>
+        <translation>Paleta de colores «%1» elegida: los elementos nuevos llegarán con estos colores.</translation>
+    </message>
+    <message>
+        <source>Weniger anzeigen</source>
+        <translation>Mostrar menos</translation>
+    </message>
+    <message>
+        <source>Alle %1 Paletten anzeigen ›</source>
+        <translation>Mostrar las %1 paletas ›</translation>
+    </message>
+    <message>
+        <source>%1 aus den Fotos: klicken färbt das markierte Objekt</source>
+        <translation>%1 de las fotos: un clic colorea el objeto seleccionado</translation>
+    </message>
+    <message>
+        <source>Textfarbe</source>
+        <translation>Color del texto</translation>
+    </message>
+    <message>
+        <source>Als Farbpalette anwenden</source>
+        <translation>Aplicar como paleta de colores</translation>
+    </message>
+    <message>
+        <source>Die Farben der Fotos als Farbpalette aufs ganze Dokument</source>
+        <translation>Los colores de las fotos como paleta de colores para todo el documento</translation>
+    </message>
+    <message numerus="yes">
+        <source>Farben aus Fotos: %n Objekt(e) umgefärbt.</source>
+        <translation><numerusform>Colores de las fotos: %n objeto recoloreado.</numerusform><numerusform>Colores de las fotos: %n objetos recoloreados.</numerusform></translation>
+    </message>
+    <message>
+        <source>Schriftpaare</source>
+        <translation>Pares de fuentes</translation>
+    </message>
+    <message>
+        <source>Das CI «%1» erlaubt nur seine Schriften.</source>
+        <translation>El CI «%1» solo permite sus fuentes.</translation>
+    </message>
+    <message>
+        <source>Schriftpaar «%1»: Titel in %2, Text in %3</source>
+        <translation>Par de fuentes «%1»: títulos en %2, texto en %3</translation>
+    </message>
+    <message>
+        <source>Schriftpaar «%1»: es fehlt %2 (Extras › Schriften installieren)</source>
+        <translation>Par de fuentes «%1»: falta %2 (Herramientas › Instalar fuentes)</translation>
+    </message>
+    <message numerus="yes">
+        <source>Schriftpaar «%1»: %n Text(e) geändert.</source>
+        <translation><numerusform>Par de fuentes «%1»: %n texto cambiado.</numerusform><numerusform>Par de fuentes «%1»: %n textos cambiados.</numerusform></translation>
+    </message>
+    <message>
+        <source>Schriftpaar «%1» gewählt: neue Texte kommen in diesen Schriften.</source>
+        <translation>Par de fuentes «%1» elegido: los textos nuevos llegarán con estas fuentes.</translation>
+    </message>
+    <message>
+        <source>Alle %1 Schriftpaare anzeigen ›</source>
+        <translation>Mostrar los %1 pares de fuentes ›</translation>
+    </message>
+    <message numerus="yes">
+        <source>%1: %n Objekt(e) umgefärbt.</source>
+        <translation><numerusform>%1: %n objeto recoloreado.</numerusform><numerusform>%1: %n objetos recoloreados.</numerusform></translation>
+    </message>
+    <message>
+        <source>Neue Farbe für %1</source>
+        <translation>Color nuevo para %1</translation>
+    </message>
+    <message numerus="yes">
+        <source>Farbe %1 überall ersetzt: %n Objekt(e).</source>
+        <translation><numerusform>Color %1 sustituido en todas partes: %n objeto.</numerusform><numerusform>Color %1 sustituido en todas partes: %n objetos.</numerusform></translation>
+    </message>
+    <message>
+        <source>Schatten</source>
+        <translation>Sombra</translation>
+    </message>
+    <message>
+        <source>Keiner</source>
+        <comment>Texteffekt</comment>
+        <translation>Ninguno</translation>
+    </message>
+    <message>
+        <source>Ohne Effekt</source>
+        <translation>Sin efecto</translation>
+    </message>
+    <message>
+        <source>Schatten schräg unter dem Text</source>
+        <translation>Sombra inclinada bajo el texto</translation>
+    </message>
+    <message>
+        <source>Anheben</source>
+        <translation>Elevar</translation>
+    </message>
+    <message>
+        <source>Weicher Schatten: der Text schwebt über der Seite</source>
+        <translation>Sombra suave: el texto flota sobre la página</translation>
+    </message>
+    <message>
+        <source>Hohl</source>
+        <translation>Hueco</translation>
+    </message>
+    <message>
+        <source>Nur der Umriss der Buchstaben</source>
+        <translation>Solo el contorno de las letras</translation>
+    </message>
+    <message>
+        <source>Kontur</source>
+        <comment>Texteffekt</comment>
+        <translation>Contorno</translation>
+    </message>
+    <message>
+        <source>Farbiger Rand um die Buchstaben</source>
+        <translation>Borde de color alrededor de las letras</translation>
+    </message>
+    <message>
+        <source>Leuchten</source>
+        <translation>Resplandor</translation>
+    </message>
+    <message>
+        <source>Weicher Schein in der Farbe des Textes</source>
+        <translation>Brillo suave del color del texto</translation>
+    </message>
+    <message>
+        <source>Versetzt</source>
+        <translation>Desplazado</translation>
+    </message>
+    <message>
+        <source>Hohle Buchstaben über einer versetzten Farbfläche</source>
+        <translation>Letras huecas sobre una superficie de color desplazada</translation>
+    </message>
+    <message>
+        <source>Farbfläche hinter dem Text zum Hervorheben</source>
+        <translation>Superficie de color detrás del texto para resaltarlo</translation>
+    </message>
+    <message>
+        <source>Block</source>
+        <translation>Bloque</translation>
+    </message>
+    <message>
+        <source>Massiver Schatten wie aus einem Block geschnitten</source>
+        <translation>Sombra maciza, como tallada en un bloque</translation>
+    </message>
+    <message>
+        <source>Gerade</source>
+        <translation>Recto</translation>
+    </message>
+    <message>
+        <source>Ohne Verformung</source>
+        <translation>Sin deformación</translation>
+    </message>
+    <message>
+        <source>Text im Bogen; Regler nach links: unten herum</source>
+        <translation>Texto en arco; control hacia la izquierda: por debajo</translation>
+    </message>
+    <message>
+        <source>Text in einer Welle</source>
+        <translation>Texto en una ola</translation>
+    </message>
+    <message>
+        <source>Wölbung</source>
+        <translation>Abombado</translation>
+    </message>
+    <message>
+        <source>Text in der Mitte höher</source>
+        <translation>Texto más alto en el centro</translation>
+    </message>
+    <message>
+        <source>Perspektive</source>
+        <translation>Perspectiva</translation>
+    </message>
+    <message>
+        <source>Text läuft nach hinten weg</source>
+        <translation>El texto se aleja hacia el fondo</translation>
+    </message>
+    <message>
+        <source>Texteffekt «%1»</source>
+        <translation>Efecto de texto «%1»</translation>
+    </message>
+    <message>
+        <source>Stil</source>
+        <translation>Estilo</translation>
+    </message>
+    <message>
+        <source>Form</source>
+        <translation>Forma</translation>
+    </message>
+    <message>
+        <source>Stärke</source>
+        <translation>Intensidad</translation>
+    </message>
+    <message>
+        <source>Stärke: %1</source>
+        <translation>Intensidad: %1</translation>
+    </message>
+    <message>
+        <source>Effekte</source>
+        <translation>Efectos</translation>
+    </message>
+    <message>
+        <source>Texteffekte: Schatten, Hohl, Kontur, Leuchten, Hintergrund, Bogen …</source>
+        <translation>Efectos de texto: Sombra, Hueco, Contorno, Resplandor, Fondo, Arco …</translation>
+    </message>
+    <message>
+        <source>Schlagzeile mit Unterzeile</source>
+        <translation>Titular con subtítulo</translation>
+    </message>
+    <message>
+        <source>GROSSE NEUIGKEITEN</source>
+        <translation>GRANDES NOTICIAS</translation>
+    </message>
+    <message>
+        <source>Alles Wichtige auf einen Blick</source>
+        <translation>Lo esencial de un vistazo</translation>
+    </message>
+    <message>
+        <source>Sale dreifach</source>
+        <translation>Rebajas por triplicado</translation>
+    </message>
+    <message>
+        <source>Sommerfest</source>
+        <translation>Fiesta de verano</translation>
+    </message>
+    <message>
+        <source>Sommer</source>
+        <translation>Fiesta</translation>
+    </message>
+    <message>
+        <source>FEST</source>
+        <translation>DE VERANO</translation>
+    </message>
+    <message>
+        <source>Samstag, 12. Juli · ab 14 Uhr</source>
+        <translation>Sábado, 12 de julio · desde las 14:00</translation>
+    </message>
+    <message>
+        <source>Gemeinsam geplant
+ist doppelt gefeiert.</source>
+        <translation>Lo que se planea en equipo
+se celebra el doble.</translation>
+    </message>
+    <message>
+        <source>– Aus dem Vereinsleben</source>
+        <translation>– De la vida de la asociación</translation>
+    </message>
+    <message>
+        <source>nur</source>
+        <translation>solo</translation>
+    </message>
+    <message>
+        <source>CHF 49.–</source>
+        <translation>49 €</translation>
+    </message>
+    <message>
+        <source>statt CHF 69.–</source>
+        <translation>antes 69 €</translation>
+    </message>
+    <message>
+        <source>Rabatt</source>
+        <translation>Descuento</translation>
+    </message>
+    <message>
+        <source>−30 %</source>
+        <translation>−30 %</translation>
+    </message>
+    <message>
+        <source>AUF ALLES</source>
+        <translation>EN TODO</translation>
+    </message>
+    <message>
+        <source>Eröffnung</source>
+        <translation>Inauguración</translation>
+    </message>
+    <message>
+        <source>GROSSE</source>
+        <translation>GRAN</translation>
+    </message>
+    <message>
+        <source>Freitag, 3. April · 17 Uhr</source>
+        <translation>Viernes, 3 de abril · 17:00</translation>
+    </message>
+    <message>
+        <source>Einladung</source>
+        <translation>Invitación</translation>
+    </message>
+    <message>
+        <source>ZUM GEBURTSTAG</source>
+        <translation>DE CUMPLEAÑOS</translation>
+    </message>
+    <message>
+        <source>Save the Date</source>
+        <translation>Reserva la fecha</translation>
+    </message>
+    <message>
+        <source>14 · 06 · 2027</source>
+        <translation>14 · 06 · 2027</translation>
+    </message>
+    <message>
+        <source>HERZLICH</source>
+        <translation>HOLA Y</translation>
+    </message>
+    <message>
+        <source>Konzert</source>
+        <translation>Concierto</translation>
+    </message>
+    <message>
+        <source>LIVE</source>
+        <translation>EN VIVO</translation>
+    </message>
+    <message>
+        <source>KONZERT</source>
+        <translation>CONCIERTO</translation>
+    </message>
+    <message>
+        <source>im Stadtpark · Eintritt frei</source>
+        <translation>en el parque · entrada libre</translation>
+    </message>
+    <message>
+        <source>Neu eingetroffen</source>
+        <translation>Recién llegado</translation>
+    </message>
+    <message>
+        <source>eingetroffen</source>
+        <translation>en tienda</translation>
+    </message>
+    <message>
+        <source>Danke!</source>
+        <translation>¡Gracias!</translation>
+    </message>
+    <message>
+        <source>für Ihre Unterstützung</source>
+        <translation>por su apoyo</translation>
+    </message>
+    <message>
+        <source>Workshop</source>
+        <translation>Taller</translation>
+    </message>
+    <message>
+        <source>WORKSHOP</source>
+        <translation>TALLER</translation>
+    </message>
+    <message>
+        <source>Kreativ mit Farbe</source>
+        <translation>Crear con color</translation>
+    </message>
+    <message>
+        <source>Anmeldung bis 30. Mai</source>
+        <translation>Inscripción hasta el 30 de mayo</translation>
+    </message>
+    <message>
+        <source>Öffnungszeiten</source>
+        <translation>Horario</translation>
+    </message>
+    <message>
+        <source>Mo – Fr  8 – 18 Uhr
+Sa  9 – 16 Uhr</source>
+        <translation>Lun – Vie  8 – 18 h
+Sáb  9 – 16 h</translation>
+    </message>
+    <message>
+        <source>Flohmarkt</source>
+        <translation>Mercado de pulgas</translation>
+    </message>
+    <message>
+        <source>FLOH</source>
+        <translation>MERCADO</translation>
+    </message>
+    <message>
+        <source>MARKT</source>
+        <translation>DE PULGAS</translation>
+    </message>
+    <message>
+        <source>Sonntag ab 9 Uhr</source>
+        <translation>Domingo desde las 9:00</translation>
+    </message>
+    <message>
+        <source>Frohe Weihnachten</source>
+        <translation>Feliz Navidad</translation>
+    </message>
+    <message>
+        <source>Frohe</source>
+        <translation>Feliz</translation>
+    </message>
+    <message>
+        <source>WEIHNACHTEN</source>
+        <translation>NAVIDAD</translation>
+    </message>
+    <message>
+        <source>Gutes neues Jahr</source>
+        <translation>Feliz Año Nuevo</translation>
+    </message>
+    <message>
+        <source>Angebot der Woche</source>
+        <translation>Oferta de la semana</translation>
+    </message>
+    <message>
+        <source>ANGEBOT DER WOCHE</source>
+        <translation>OFERTA DE LA SEMANA</translation>
+    </message>
+    <message>
+        <source>Frische Erdbeeren</source>
+        <translation>Fresas frescas</translation>
+    </message>
+    <message>
+        <source>CHF 4.90</source>
+        <translation>4,90 €</translation>
+    </message>
+    <message>
+        <source>Kapitel</source>
+        <translation>Capítulo</translation>
+    </message>
+    <message>
+        <source>Einleitung</source>
+        <translation>Introducción</translation>
+    </message>
+    <message>
+        <source>Worum es in diesem Teil geht</source>
+        <translation>De qué trata esta parte</translation>
+    </message>
+    <message>
+        <source>Zahl mit Erklärung</source>
+        <translation>Cifra con explicación</translation>
+    </message>
+    <message>
+        <source>250+</source>
+        <translation>250+</translation>
+    </message>
+    <message>
+        <source>zufriedene Kundschaft</source>
+        <translation>clientes satisfechos</translation>
+    </message>
+    <message>
+        <source>Jubiläum</source>
+        <translation>Aniversario</translation>
+    </message>
+    <message>
+        <source>JAHRE</source>
+        <translation>AÑOS</translation>
+    </message>
+    <message>
+        <source>Musikverein</source>
+        <translation>Banda de música</translation>
+    </message>
+    <message>
+        <source>Sommernachtskino</source>
+        <translation>Cine de verano</translation>
+    </message>
+    <message>
+        <source>NACHTS</source>
+        <translation>NOCHES</translation>
+    </message>
+    <message>
+        <source>KINO</source>
+        <translation>DE CINE</translation>
+    </message>
+    <message>
+        <source>Wussten Sie?</source>
+        <translation>¿Sabía que…?</translation>
+    </message>
+    <message>
+        <source>Hier steht eine kurze,
+spannende Tatsache.</source>
+        <translation>Aquí va un dato breve
+y sorprendente.</translation>
+    </message>
+    <message>
+        <source>Tipp</source>
+        <translation>Consejo</translation>
+    </message>
+    <message>
+        <source>Ein kurzer Hinweis für alle,
+die mehr wissen möchten</source>
+        <translation>Una breve nota para quienes
+quieran saber más</translation>
+    </message>
+    <message>
+        <source>Tagesmenü</source>
+        <translation>Menú del día</translation>
+    </message>
+    <message>
+        <source>Kürbissuppe · Risotto · Tiramisu</source>
+        <translation>Crema de calabaza · Risotto · Tiramisú</translation>
+    </message>
+    <message>
+        <source>Kontakt</source>
+        <translation>Contacto</translation>
+    </message>
+    <message>
+        <source>info@beispiel.ch
++41 71 000 00 00</source>
+        <translation>info@ejemplo.es
++34 910 000 000</translation>
+    </message>
+    <message>
+        <source>Stadtlauf</source>
+        <translation>Carrera urbana</translation>
+    </message>
+    <message>
+        <source>LAUF</source>
+        <translation>CARRERA</translation>
+    </message>
+    <message>
+        <source>Stadtlauf · 10 km · 7. Juni</source>
+        <translation>Carrera urbana · 10 km · 7 de junio</translation>
+    </message>
+    <message>
+        <source>Kindernachmittag</source>
+        <translation>Tarde infantil</translation>
+    </message>
+    <message>
+        <source>Kinder</source>
+        <translation>Tarde</translation>
+    </message>
+    <message>
+        <source>nachmittag</source>
+        <translation>infantil</translation>
+    </message>
+    <message>
+        <source>Lesung</source>
+        <translation>Lectura</translation>
+    </message>
+    <message>
+        <source>LESUNG</source>
+        <translation>LECTURA</translation>
+    </message>
+    <message>
+        <source>Ein Abend mit Geschichten</source>
+        <translation>Una velada de historias</translation>
+    </message>
+    <message>
+        <source>mit anschliessendem Apéro</source>
+        <translation>seguida de un aperitivo</translation>
+    </message>
+    <message>
+        <source>Extrablatt</source>
+        <translation>Edición especial</translation>
+    </message>
+    <message>
+        <source>Ausgabe Nr. 12 · gratis</source>
+        <translation>N.º 12 · gratis</translation>
+    </message>
+    <message>
+        <source>10 %</source>
+        <translation>10 %</translation>
+    </message>
+    <message>
+        <source>Code: HERBST10</source>
+        <translation>Código: OTONO10</translation>
+    </message>
+    <message>
+        <source>JULI</source>
+        <translation>JULIO</translation>
+    </message>
+    <message>
+        <source>Motto</source>
+        <translation>Lema</translation>
+    </message>
+    <message>
+        <source>Gemeinsam</source>
+        <translation>Juntos</translation>
+    </message>
+    <message>
+        <source>STARK</source>
+        <translation>MÁS FUERTES</translation>
+    </message>
+    <message>
+        <source>Hochzeit</source>
+        <translation>Boda</translation>
+    </message>
+    <message>
+        <source>Anna &amp; Luca</source>
+        <translation>Anna &amp; Luca</translation>
+    </message>
+    <message>
+        <source>HEIRATEN</source>
+        <translation>NOS CASAMOS</translation>
+    </message>
+    <message>
+        <source>21. August 2027 · im Rosengarten</source>
+        <translation>21 de agosto de 2027 · en la rosaleda</translation>
+    </message>
+    <message>
+        <source>Letzte Chance</source>
+        <translation>Última ocasión</translation>
+    </message>
+    <message>
+        <source>LETZTE</source>
+        <translation>ÚLTIMA</translation>
+    </message>
+    <message>
+        <source>CHANCE</source>
+        <translation>OCASIÓN</translation>
+    </message>
+    <message>
+        <source>nur noch bis Samstag</source>
+        <translation>solo hasta el sábado</translation>
+    </message>
+    <message>
+        <source>Unser Team</source>
+        <translation>Nuestro equipo</translation>
+    </message>
+    <message>
+        <source>Unser</source>
+        <translation>Nuestro</translation>
+    </message>
+    <message>
+        <source>TEAM</source>
+        <translation>EQUIPO</translation>
+    </message>
+    <message>
+        <source>Vereinsabend</source>
+        <translation>Velada de socios</translation>
+    </message>
+    <message>
+        <source>VEREINSABEND</source>
+        <translation>VELADA DE SOCIOS</translation>
+    </message>
+    <message>
+        <source>Gross und klein</source>
+        <translation>Grande y pequeño</translation>
+    </message>
+    <message>
+        <source>Frisch</source>
+        <translation>Fresco</translation>
+    </message>
+    <message>
+        <source>VOM HOF</source>
+        <translation>DE LA GRANJA</translation>
+    </message>
+    <message>
+        <source>Frage</source>
+        <translation>Pregunta</translation>
+    </message>
+    <message>
+        <source>Lust auf</source>
+        <translation>¿Con ganas de</translation>
+    </message>
+    <message>
+        <source>MEHR?</source>
+        <translation>MÁS?</translation>
+    </message>
+    <message>
+        <source>In den Schriften des CI</source>
+        <translation>Con las fuentes del CI</translation>
+    </message>
+    <message>
+        <source>In den Schriften des Dokuments</source>
+        <translation>Con las fuentes del documento</translation>
+    </message>
+    <message>
+        <source>Titel in %1, Text in %2</source>
+        <translation>Títulos en %1, texto en %2</translation>
+    </message>
+    <message>
+        <source>%1 – klicken fügt ein, Doppelklick auf einen Text ändert ihn</source>
+        <translation>%1 – haga clic para insertar; doble clic en un texto para cambiarlo</translation>
+    </message>
 </context>
 <context>
     <name>vek::SimpleStraightenPage</name>
@@ -30114,6 +31830,14 @@ Un clic establece el fondo de la página</translation>
     <message>
         <source>Dasselbe Dokument in einem anderen Format, der Inhalt wird eingepasst</source>
         <translation>El mismo documento en otro formato; el contenido se ajusta</translation>
+    </message>
+    <message>
+        <source>Suchen</source>
+        <translation>Buscar</translation>
+    </message>
+    <message>
+        <source>Befehle und Hilfe suchen (/ oder %1)</source>
+        <translation>Buscar comandos y ayuda (/ o %1)</translation>
     </message>
     <message>
         <source>Herunterladen</source>
@@ -33060,6 +34784,232 @@ Cree las suyas con Archivo › Guardar como plantilla …</translation>
     <message>
         <source>Eigene Grösse · %1</source>
         <translation>Tamaño personalizado · %1</translation>
+    </message>
+</context>
+<context>
+    <name>vek::printcheck</name>
+    <message>
+        <source>Text</source>
+        <translation>Texto</translation>
+    </message>
+    <message>
+        <source>Bild</source>
+        <translation>Imagen</translation>
+    </message>
+    <message>
+        <source>Foto</source>
+        <translation>Foto</translation>
+    </message>
+    <message>
+        <source>Rahmen</source>
+        <translation>Marco</translation>
+    </message>
+    <message>
+        <source>QR-Code</source>
+        <translation>Código QR</translation>
+    </message>
+    <message>
+        <source>Strichcode</source>
+        <translation>Código de barras</translation>
+    </message>
+    <message>
+        <source>Tabelle</source>
+        <translation>Tabla</translation>
+    </message>
+    <message>
+        <source>Diagramm</source>
+        <translation>Gráfico</translation>
+    </message>
+    <message>
+        <source>Gruppe mit Text</source>
+        <translation>Grupo con texto</translation>
+    </message>
+    <message>
+        <source>Gruppe</source>
+        <translation>Grupo</translation>
+    </message>
+    <message>
+        <source>Fläche</source>
+        <translation>Superficie</translation>
+    </message>
+    <message>
+        <source>Text «%1»</source>
+        <translation>Texto «%1»</translation>
+    </message>
+    <message>
+        <source>Nach innen rücken</source>
+        <translation>Desplazar hacia dentro</translation>
+    </message>
+    <message>
+        <source>Bis in den Anschnitt ziehen</source>
+        <translation>Extender hasta el sangrado</translation>
+    </message>
+    <message>
+        <source>Mustertext löschen</source>
+        <translation>Eliminar texto de muestra</translation>
+    </message>
+    <message>
+        <source>Leeren Rahmen entfernen</source>
+        <translation>Quitar marco vacío</translation>
+    </message>
+    <message>
+        <source>Schrift vergrössern</source>
+        <translation>Agrandar texto</translation>
+    </message>
+    <message>
+        <source>Schriftfarbe</source>
+        <translation>Color del texto</translation>
+    </message>
+</context>
+<context>
+    <name>vek::printcheck::Checker</name>
+    <message>
+        <source>Leere Bildzelle in einer Tabelle</source>
+        <translation>Celda de imagen vacía en una tabla</translation>
+    </message>
+    <message>
+        <source>%1 leere Bildzellen in einer Tabelle</source>
+        <translation>%1 celdas de imagen vacías en una tabla</translation>
+    </message>
+    <message>
+        <source>Ziehen Sie ein Foto auf jede Zelle mit dem Bildsymbol; leer bleibt sie im Druck weiss.</source>
+        <translation>Arrastre una foto a cada celda con el icono de imagen; si queda vacía, sale en blanco en la impresión.</translation>
+    </message>
+    <message>
+        <source>%1 wird angeschnitten</source>
+        <translation>%1: se cortará una parte</translation>
+    </message>
+    <message>
+        <source>Ein Teil ragt über den Seitenrand und fällt beim Schneiden weg.</source>
+        <translation>Una parte sobresale del borde de la página y se pierde al cortar.</translation>
+    </message>
+    <message>
+        <source>%1 zu nah am Rand</source>
+        <translation>%1: demasiado cerca del borde</translation>
+    </message>
+    <message>
+        <source>Nur %1 mm vom Schnitt. Die Druckerei schneidet auf etwa 1 mm genau; halten Sie mindestens %2 mm Abstand.</source>
+        <translation>Solo %1 mm desde el corte. La imprenta corta con una precisión de 1 mm aproximadamente; mantenga al menos %2 mm de distancia.</translation>
+    </message>
+    <message>
+        <source>%1 endet knapp vor dem Rand</source>
+        <translation>%1: termina justo antes del borde</translation>
+    </message>
+    <message>
+        <source>Zwischen der Kante und dem Schnitt bleiben %1 mm; nach dem Schneiden sieht man dort einen weissen Streifen. Lassen Sie randabfallende Objekte %2 mm über den Rand in den Anschnitt reichen.</source>
+        <translation>Entre el canto y el corte quedan %1 mm; tras el corte se verá ahí una franja blanca. Haga que los objetos a sangre sobresalgan %2 mm del borde hasta el sangrado.</translation>
+    </message>
+    <message>
+        <source>%1 reicht nicht ganz in den Anschnitt</source>
+        <translation>%1: no llega del todo al sangrado</translation>
+    </message>
+    <message>
+        <source>Es ragt nur %1 mm über den Rand; die Druckerei braucht %2 mm Anschnitt.</source>
+        <translation>Solo sobresale %1 mm del borde; la imprenta necesita %2 mm de sangrado.</translation>
+    </message>
+    <message>
+        <source>%1 ohne Anschnitt</source>
+        <translation>%1 sin sangrado</translation>
+    </message>
+    <message>
+        <source>Die Fläche reicht bis an den Rand, aber nicht darüber. TANGENTA ergänzt den Anschnitt beim Herunterladen gespiegelt; bei einer einfarbigen Fläche sieht man keinen Unterschied.</source>
+        <translation>La superficie llega hasta el borde, pero no lo sobrepasa. TANGENTA completa el sangrado al descargar, reflejado; en una superficie de un solo color no se nota la diferencia.</translation>
+    </message>
+    <message>
+        <source>Es reicht bis an den Rand, aber nicht %1 mm darüber. Beim Herunterladen wird der Anschnitt gespiegelt ergänzt; bei Fotos und Verläufen fällt das oft auf.</source>
+        <translation>Llega hasta el borde, pero no lo sobrepasa %1 mm. Al descargar, el sangrado se completa reflejado; en fotos y degradados suele notarse.</translation>
+    </message>
+    <message>
+        <source>«Beheben» zieht es bis an den Rand des Anschnitts.</source>
+        <translation>«Corregir» lo extiende hasta el borde del sangrado.</translation>
+    </message>
+    <message>
+        <source>Das Objekt ist gesperrt.</source>
+        <translation>El objeto está bloqueado.</translation>
+    </message>
+    <message>
+        <source>Nur %1 mm vom Schnitt. Die Druckerei schneidet auf etwa 1 mm genau; halten Sie mindestens %2 mm Abstand oder lassen Sie es über den Rand in den Anschnitt reichen.</source>
+        <translation>Solo %1 mm desde el corte. La imprenta corta con una precisión de 1 mm aproximadamente; mantenga al menos %2 mm de distancia o haga que sobresalga del borde hasta el sangrado.</translation>
+    </message>
+    <message>
+        <source>Es ist breiter oder höher als der sichere Bereich: verkleinern Sie es.</source>
+        <translation>Es más ancho o más alto que la zona segura: redúzcalo.</translation>
+    </message>
+    <message>
+        <source>«Beheben» rückt es %1 mm nach innen.</source>
+        <translation>«Corregir» lo desplaza %1 mm hacia dentro.</translation>
+    </message>
+    <message>
+        <source>Bild wird unscharf (%1 dpi)</source>
+        <translation>La imagen saldrá borrosa (%1 dpi)</translation>
+    </message>
+    <message>
+        <source>Bild unter 300 dpi (%1 dpi)</source>
+        <translation>Imagen por debajo de 300 dpi (%1 dpi)</translation>
+    </message>
+    <message>
+        <source>Für den Druck braucht ein Foto rund 300 dpi in der gedruckten Grösse; dieses hat %1 × %2 Pixel.</source>
+        <translation>Para imprimir, una foto necesita unos 300 dpi en el tamaño impreso; esta tiene %1 × %2 píxeles.</translation>
+    </message>
+    <message>
+        <source>«Beheben» öffnet «Auflösung mit KI erhöhen».</source>
+        <translation>«Corregir» abre «Aumentar resolución con IA».</translation>
+    </message>
+    <message>
+        <source>Leerer Fotorahmen</source>
+        <translation>Marco de foto vacío</translation>
+    </message>
+    <message>
+        <source>Am Bildschirm steht «Foto hierher ziehen», im Druck bleibt der Rahmen leer. Ziehen Sie ein Foto hinein.</source>
+        <translation>En pantalla aparece «Arrastre una foto aquí»; en la impresión, el marco queda vacío. Arrastre una foto dentro.</translation>
+    </message>
+    <message>
+        <source>«Beheben» entfernt den leeren Rahmen.</source>
+        <translation>«Corregir» quita el marco vacío.</translation>
+    </message>
+    <message>
+        <source>Mustertext: %1</source>
+        <translation>Texto de muestra: %1</translation>
+    </message>
+    <message>
+        <source>Dieser Text stammt aus einem Layout oder einer Vorlage. Doppelklicken Sie ihn und schreiben Sie Ihren eigenen.</source>
+        <translation>Este texto procede de un diseño o de una plantilla. Haga doble clic en él y escriba el suyo.</translation>
+    </message>
+    <message>
+        <source>«Beheben» löscht den Mustertext.</source>
+        <translation>«Corregir» elimina el texto de muestra.</translation>
+    </message>
+    <message>
+        <source>Sehr kleine Schrift (%1 pt): %2</source>
+        <translation>Texto muy pequeño (%1 pt): %2</translation>
+    </message>
+    <message>
+        <source>Gedruckt ist Schrift unter %1 pt kaum lesbar.</source>
+        <translation>Impreso, el texto por debajo de %1 pt apenas se lee.</translation>
+    </message>
+    <message>
+        <source>«Beheben» vergrössert die kleinen Stellen auf %1 pt.</source>
+        <translation>«Corregir» agranda las partes pequeñas a %1 pt.</translation>
+    </message>
+    <message>
+        <source>Schwacher Kontrast (%1 : 1): %2</source>
+        <translation>Contraste bajo (%1 : 1): %2</translation>
+    </message>
+    <message>
+        <source>Die Schrift hebt sich kaum vom Hintergrund ab; gedruckt wirkt das noch blasser. Gut lesbar ist ab etwa %1 : 1.</source>
+        <translation>El texto apenas destaca del fondo; impreso se ve aún más pálido. Se lee bien a partir de %1 : 1 aproximadamente.</translation>
+    </message>
+    <message>
+        <source>«Beheben» setzt die Schrift auf Schwarz.</source>
+        <translation>«Corregir» pone el texto en negro.</translation>
+    </message>
+    <message>
+        <source>«Beheben» setzt die Schrift auf Weiss.</source>
+        <translation>«Corregir» pone el texto en blanco.</translation>
+    </message>
+    <message>
+        <source>Das Dokument folgt dem CI «%1»; diese Farbe bzw. Schrift gehört nicht dazu. Wählen Sie eine Hausfarbe oder eine Schrift aus dem Register «Marke».</source>
+        <translation>El documento sigue el CI «%1»; este color o esta fuente no pertenece a él. Elija un color corporativo o una fuente de la pestaña «Marca».</translation>
     </message>
 </context>
 <context>

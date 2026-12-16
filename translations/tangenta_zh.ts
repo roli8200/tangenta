@@ -1328,6 +1328,30 @@
         <translation>编辑表格</translation>
     </message>
     <message>
+        <source>Zahl (%1)</source>
+        <translation>数字 (%1)</translation>
+    </message>
+    <message>
+        <source>Zahl mit Tausendertrennzeichen (%1)</source>
+        <translation>带千位分隔符的数字 (%1)</translation>
+    </message>
+    <message>
+        <source>Prozent (%1)</source>
+        <translation>百分比 (%1)</translation>
+    </message>
+    <message>
+        <source>Währung CHF (%1)</source>
+        <translation>货币 CHF (%1)</translation>
+    </message>
+    <message>
+        <source>Währung Euro (%1)</source>
+        <translation>货币 欧元 (%1)</translation>
+    </message>
+    <message>
+        <source>Währung Dollar (%1)</source>
+        <translation>货币 美元 (%1)</translation>
+    </message>
+    <message>
         <source>&amp;Fett</source>
         <translation>加粗(&amp;B)</translation>
     </message>
@@ -1366,38 +1390,6 @@
     <message>
         <source>&amp;Zahlenformat</source>
         <translation>数字格式(&amp;N)</translation>
-    </message>
-    <message>
-        <source>Zahl (1234)</source>
-        <translation>数字 (1234)</translation>
-    </message>
-    <message>
-        <source>Zahl (1234.50)</source>
-        <translation>数字 (1234.50)</translation>
-    </message>
-    <message>
-        <source>Zahl mit Tausendertrennzeichen (1’234.50)</source>
-        <translation>带千位分隔符的数字 (1’234.50)</translation>
-    </message>
-    <message>
-        <source>Prozent (15 %)</source>
-        <translation>百分比 (15 %)</translation>
-    </message>
-    <message>
-        <source>Prozent (15.5 %)</source>
-        <translation>百分比 (15.5 %)</translation>
-    </message>
-    <message>
-        <source>Währung CHF (CHF 1’234.50)</source>
-        <translation>货币 CHF (CHF 1’234.50)</translation>
-    </message>
-    <message>
-        <source>Währung Euro (1’234.50 €)</source>
-        <translation>货币 欧元 (1’234.50 €)</translation>
-    </message>
-    <message>
-        <source>Währung Dollar ($1’234.50)</source>
-        <translation>货币 美元 ($1’234.50)</translation>
     </message>
     <message>
         <source>Uhrzeit (8:45)</source>
@@ -4813,6 +4805,321 @@
     </message>
 </context>
 <context>
+    <name>vek::AiGenerateDialog</name>
+    <message>
+        <source>Foto</source>
+        <translation>照片</translation>
+    </message>
+    <message>
+        <source>Illustration</source>
+        <translation>插画</translation>
+    </message>
+    <message>
+        <source>Aquarell</source>
+        <translation>水彩</translation>
+    </message>
+    <message>
+        <source>Flach</source>
+        <translation>扁平</translation>
+    </message>
+    <message>
+        <source>3D</source>
+        <translation>3D</translation>
+    </message>
+    <message>
+        <source>Zeichnung</source>
+        <translation>素描</translation>
+    </message>
+    <message>
+        <source>Ölgemälde</source>
+        <translation>油画</translation>
+    </message>
+    <message>
+        <source>Comic</source>
+        <translation>漫画</translation>
+    </message>
+    <message>
+        <source>A-Format hoch</source>
+        <translation>A 系列纵向</translation>
+    </message>
+    <message>
+        <source>A-Format quer</source>
+        <translation>A 系列横向</translation>
+    </message>
+    <message>
+        <source>Wie der Rahmen (%1)</source>
+        <translation>与框架相同（%1）</translation>
+    </message>
+    <message>
+        <source>Wie das Bild (%1)</source>
+        <translation>与图像相同（%1）</translation>
+    </message>
+    <message>
+        <source>Wie die Seite (%1)</source>
+        <translation>与页面相同（%1）</translation>
+    </message>
+    <message>
+        <source>Quadratisch (1:1)</source>
+        <translation>方形（1:1）</translation>
+    </message>
+    <message>
+        <source>Querformat (3:2)</source>
+        <translation>横向（3:2）</translation>
+    </message>
+    <message>
+        <source>Hochformat (2:3)</source>
+        <translation>纵向（2:3）</translation>
+    </message>
+    <message>
+        <source>Breitbild (16:9)</source>
+        <translation>宽屏（16:9）</translation>
+    </message>
+    <message>
+        <source>KI-Bild (%1): %2</source>
+        <translation>AI 图像（%1）：%2</translation>
+    </message>
+    <message>
+        <source>Bild mit KI erzeugen</source>
+        <translation>用 AI 生成图像</translation>
+    </message>
+    <message>
+        <source>Zuerst ein Dokument anlegen oder öffnen.</source>
+        <translation>请先新建或打开一个文档。</translation>
+    </message>
+    <message>
+        <source>Das Bild liess sich nicht einsetzen (Rahmen oder Bild gesperrt?).</source>
+        <translation>无法插入图像（框架或图像已锁定？）。</translation>
+    </message>
+    <message>
+        <source>KI-Bild eingesetzt: %1 × %2 Pixel, in dieser Grösse etwa %3 dpi.</source>
+        <translation>已插入 AI 图像：%1 × %2 像素，在此尺寸下约 %3 dpi。</translation>
+    </message>
+    <message>
+        <source>«Bild mit KI erzeugen» gibt es nur im Hauptfenster.</source>
+        <translation>「用 AI 生成图像」只能在主窗口中使用。</translation>
+    </message>
+    <message>
+        <source>KI-Bilder</source>
+        <translation>AI 图像</translation>
+    </message>
+    <message>
+        <source>Bild mit KI erzeugen …</source>
+        <translation>用 AI 生成图像…</translation>
+    </message>
+    <message>
+        <source>Beschreiben, was das Bild zeigen soll: die KI malt 2 bis 4 Varianten</source>
+        <translation>描述图像应显示的内容：AI 会绘制 2 到 4 个变体</translation>
+    </message>
+    <message>
+        <source>Sonnenblumenfeld im Abendlicht, im Hintergrund Berge</source>
+        <translation>傍晚阳光下的向日葵田，背景是群山</translation>
+    </message>
+    <message>
+        <source>Bergsee mit Alpenpanorama im Herbst</source>
+        <translation>秋日的高山湖泊与阿尔卑斯山全景</translation>
+    </message>
+    <message>
+        <source>Mit diesem Beispiel beginnen</source>
+        <translation>从此示例开始</translation>
+    </message>
+    <message>
+        <source>Bild mit KI erzeugen: «%1»</source>
+        <translation>用 AI 生成图像：「%1」</translation>
+    </message>
+    <message>
+        <source>Kein passendes Element? Die KI malt ein Bild nach Ihrer Beschreibung.</source>
+        <translation>没有合适的元素？AI 会按您的描述绘制图像。</translation>
+    </message>
+    <message>
+        <source>Beschreiben Sie, was das Bild zeigen soll. Die KI malt Varianten, Sie wählen eine aus.</source>
+        <translation>描述图像应显示的内容。AI 会绘制多个变体，由您从中选择一个。</translation>
+    </message>
+    <message>
+        <source>Was soll das Bild zeigen?</source>
+        <translation>图像应显示什么？</translation>
+    </message>
+    <message>
+        <source>Zum Beispiel: Sonnenblumenfeld im Abendlicht, im Hintergrund Berge</source>
+        <translation>例如：傍晚阳光下的向日葵田，背景是群山</translation>
+    </message>
+    <message>
+        <source>Eingabe erzeugt die Bilder, Umschalt+Eingabe beginnt eine neue Zeile</source>
+        <translation>按 Enter 生成图像，按 Shift+Enter 换行</translation>
+    </message>
+    <message>
+        <source>Stil</source>
+        <translation>样式</translation>
+    </message>
+    <message>
+        <source>Das Bild entsteht in diesem Seitenverhältnis; vorgewählt ist der gewählte Rahmen, das gewählte Bild oder die Seite</source>
+        <translation>图像按此宽高比生成；预选为所选框架、所选图像或页面的宽高比</translation>
+    </message>
+    <message>
+        <source>Seitenverhältnis:</source>
+        <translation>宽高比：</translation>
+    </message>
+    <message>
+        <source>%1 Varianten: die KI malt %1 Bilder, abgerechnet wird jedes</source>
+        <translation>%1 个变体：AI 绘制 %1 张图像，每张单独计费</translation>
+    </message>
+    <message>
+        <source>Varianten:</source>
+        <translation>变体：</translation>
+    </message>
+    <message>
+        <source>Bildmodell des Anbieters; eigene Namen lassen sich eintippen</source>
+        <translation>提供商的图像模型；也可以输入自己的模型名称</translation>
+    </message>
+    <message>
+        <source>Hoch</source>
+        <translation>高</translation>
+    </message>
+    <message>
+        <source>Mittel</source>
+        <translation>中</translation>
+    </message>
+    <message>
+        <source>Niedrig</source>
+        <translation>低</translation>
+    </message>
+    <message>
+        <source>Qualität bei OpenAI: höher ist genauer, dauert länger und kostet mehr</source>
+        <translation>OpenAI 的质量：越高越精确，但耗时更长、费用更高</translation>
+    </message>
+    <message>
+        <source>KI-Zugang:</source>
+        <translation>AI 访问：</translation>
+    </message>
+    <message>
+        <source>Dafür braucht es einen KI-Zugang mit Bildmodell (OpenAI oder Google Gemini) und API-Schlüssel. Abgerechnet wird beim Anbieter.</source>
+        <translation>这需要带图像模型的 AI 访问（OpenAI 或 Google Gemini）和 API 密钥。费用由提供商结算。</translation>
+    </message>
+    <message>
+        <source>KI einrichten …</source>
+        <translation>设置 AI…</translation>
+    </message>
+    <message>
+        <source>Öffnet Extras › Optionen › Global › KI</source>
+        <translation>打开「工具 › 选项 › 全局 › AI」</translation>
+    </message>
+    <message>
+        <source>Bilder erzeugen</source>
+        <translation>生成图像</translation>
+    </message>
+    <message>
+        <source>Danach die Auflösung für den Druck erhöhen</source>
+        <translation>之后提高分辨率以便印刷</translation>
+    </message>
+    <message>
+        <source>Öffnet nach dem Einsetzen «Auflösung mit KI erhöhen»: mehr Pixel für 300 dpi, auf diesem Rechner und ohne Kosten</source>
+        <translation>插入后打开「用 AI 提高分辨率」：为达到 300 dpi 增加像素，在本机运行，不产生费用</translation>
+    </message>
+    <message>
+        <source>Varianten</source>
+        <translation>变体</translation>
+    </message>
+    <message>
+        <source>Tipp: Nennen Sie Motiv, Umgebung, Licht und Stimmung, zum Beispiel «Hund am Strand, Morgenlicht, ruhige Stimmung».</source>
+        <translation>提示：请说明主体、环境、光线和氛围，例如「海滩上的狗，晨光，宁静的氛围」。</translation>
+    </message>
+    <message>
+        <source>Abbrechen</source>
+        <translation>取消</translation>
+    </message>
+    <message>
+        <source>Als neues Bild einfügen</source>
+        <translation>作为新图像插入</translation>
+    </message>
+    <message>
+        <source>Einfügen</source>
+        <translation>插入</translation>
+    </message>
+    <message>
+        <source>Die gewählte Variante kommt als neues Bild mitten auf die Seite</source>
+        <translation>所选变体作为新图像放到页面中央</translation>
+    </message>
+    <message>
+        <source>In den Rahmen setzen</source>
+        <translation>放入框架</translation>
+    </message>
+    <message>
+        <source>Bild ersetzen</source>
+        <translation>替换图像</translation>
+    </message>
+    <message>
+        <source>Die gewählte Variante füllt den gewählten Fotorahmen</source>
+        <translation>所选变体填满所选照片框</translation>
+    </message>
+    <message>
+        <source>Die gewählte Variante ersetzt das gewählte Bild; Lage und Grösse bleiben</source>
+        <translation>所选变体替换所选图像；位置和大小保持不变</translation>
+    </message>
+    <message>
+        <source>Die KI malt %1 Varianten</source>
+        <translation>AI 正在绘制 %1 个变体</translation>
+    </message>
+    <message>
+        <source>Neue Varianten von %1 (%2 s). Klicken Sie die gewünschte an.</source>
+        <translation>来自 %1 的新变体（%2 秒）。请单击所需的变体。</translation>
+    </message>
+    <message>
+        <source>Die KI hat kein Bild geliefert.</source>
+        <translation>AI 没有返回图像。</translation>
+    </message>
+    <message>
+        <source>Abgebrochen.</source>
+        <translation>已取消。</translation>
+    </message>
+    <message>
+        <source>Die Beschreibung geht an %1 (%2). Die KI malt; das dauert meist eine halbe bis zwei Minuten.</source>
+        <translation>描述将发送给 %1（%2）。AI 正在绘制；通常需要半分钟到两分钟。</translation>
+    </message>
+    <message>
+        <source>Variante %1 · %2 × %3 Pixel</source>
+        <translation>变体 %1 · %2 × %3 像素</translation>
+    </message>
+    <message>
+        <source>Die KI malt …</source>
+        <translation>AI 正在绘制…</translation>
+    </message>
+    <message>
+        <source>Weitere Varianten erzeugen</source>
+        <translation>生成更多变体</translation>
+    </message>
+    <message>
+        <source>Zuerst beschreiben, was das Bild zeigen soll</source>
+        <translation>请先描述图像应显示的内容</translation>
+    </message>
+    <message>
+        <source>Schickt die Beschreibung an den gewählten KI-Anbieter</source>
+        <translation>将描述发送给所选的 AI 提供商</translation>
+    </message>
+    <message>
+        <source>Ihre Beschreibung wird an &lt;b&gt;%1&lt;/b&gt; geschickt (Modell %2) und dort verarbeitet. Jede Variante ist ein eigenes Bild; abgerechnet wird beim Anbieter nach Verbrauch, hier für %3 Bilder.</source>
+        <translation>您的描述将发送到 &lt;b&gt;%1&lt;/b&gt;（模型 %2）并在那里处理。每个变体都是一张单独的图像；提供商按用量计费，此处为 %3 张图像。</translation>
+    </message>
+    <message>
+        <source>Vorgabe</source>
+        <translation>默认</translation>
+    </message>
+    <message>
+        <source>In dieser Grösse hat das Bild etwa %1 dpi; das genügt für den Druck.</source>
+        <translation>在此尺寸下，图像约为 %1 dpi；足以用于印刷。</translation>
+    </message>
+    <message>
+        <source>In dieser Grösse hat das Bild nur etwa %1 dpi; für den Druck braucht es rund 300 dpi. Das Hochrechnen läuft auf diesem Rechner und kostet nichts.</source>
+        <translation>在此尺寸下，图像只有约 %1 dpi；印刷需要约 300 dpi。提高分辨率在本机进行，不产生费用。</translation>
+    </message>
+    <message>
+        <source>Die KI malt %1 Varianten …</source>
+        <translation>AI 正在绘制 %1 个变体…</translation>
+    </message>
+    <message>
+        <source>Hier erscheinen die Varianten (%1).</source>
+        <translation>变体将显示在这里（%1）。</translation>
+    </message>
+</context>
+<context>
     <name>vek::AiImageDialog</name>
     <message>
         <source>Abgebrochen.</source>
@@ -5177,6 +5484,14 @@
         <source>Auftrag: %1</source>
         <translation>任务：%1</translation>
     </message>
+    <message numerus="yes">
+        <source>OpenAI · Modell %1 · %n Bild(er) %2 × %3 Pixel</source>
+        <translation><numerusform>OpenAI · 模型 %1 · %n 张图像 %2 × %3 像素</numerusform></translation>
+    </message>
+    <message numerus="yes">
+        <source>Anfrage an OpenAI, Modell %1: %n Bild(er) mit %2 × %3 Pixel</source>
+        <translation><numerusform>向 OpenAI 发送请求，模型 %1：%n 张图像，%2 × %3 像素</numerusform></translation>
+    </message>
     <message>
         <source>Dieses Modell liefert keine Zwischenbilder; neuer Versuch am Stück.</source>
         <translation>此模型不提供中间图像；改为一次性重试。</translation>
@@ -5185,9 +5500,21 @@
         <source>OpenAI hat kein Bild geliefert.</source>
         <translation>OpenAI 未返回图像。</translation>
     </message>
+    <message numerus="yes">
+        <source>%n Bild(er) erhalten (%1 × %2 Pixel).</source>
+        <translation><numerusform>已收到 %n 张图像（%1 × %2 像素）。</numerusform></translation>
+    </message>
     <message>
         <source>Bild erhalten (%1 × %2 Pixel).</source>
         <translation>已收到图像（%1 × %2 像素）。</translation>
+    </message>
+    <message numerus="yes">
+        <source>Google Gemini · Modell %1 · %n Bild(er)</source>
+        <translation><numerusform>Google Gemini · 模型 %1 · %n 张图像</numerusform></translation>
+    </message>
+    <message>
+        <source>Bild %1 von %2 …</source>
+        <translation>第 %1 张，共 %2 张…</translation>
     </message>
     <message>
         <source>Google Gemini · Modell %1 · Bild %2 × %3 Pixel</source>
@@ -5200,6 +5527,10 @@
     <message>
         <source>Gemini hat kein Bild geliefert: %1</source>
         <translation>Gemini 未返回图像：%1</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n Bild(er) erhalten.</source>
+        <translation><numerusform>已收到 %n 张图像。</numerusform></translation>
     </message>
 </context>
 <context>
@@ -7381,6 +7712,61 @@ Linksklick: Füllung, Rechtsklick: Kontur</source>
     </message>
 </context>
 <context>
+    <name>vek::CommandSearchPopup</name>
+    <message>
+        <source>Befehlssuche</source>
+        <translation>命令搜索</translation>
+    </message>
+    <message>
+        <source>Befehl oder Hilfe suchen, z. B. «Text an Pfad», «Seriendruck», «Anschnitt» …</source>
+        <translation>搜索命令或帮助，例如「路径文本」、「套打」、「出血」…</translation>
+    </message>
+    <message>
+        <source>↑ ↓ auswählen · Eingabe ausführen · Esc schliessen</source>
+        <translation>↑ ↓ 选择 · Enter 执行 · Esc 关闭</translation>
+    </message>
+    <message>
+        <source>Hilfe</source>
+        <translation>帮助</translation>
+    </message>
+    <message>
+        <source>Hilfe › %1</source>
+        <translation>帮助 › %1</translation>
+    </message>
+    <message>
+        <source>Geht gerade nicht</source>
+        <translation>当前不可用</translation>
+    </message>
+    <message>
+        <source>Zuletzt verwendet</source>
+        <translation>最近使用</translation>
+    </message>
+    <message>
+        <source>Vorschläge</source>
+        <translation>建议</translation>
+    </message>
+    <message>
+        <source>Befehle</source>
+        <translation>命令</translation>
+    </message>
+    <message>
+        <source>Kein Befehl gefunden</source>
+        <translation>未找到命令</translation>
+    </message>
+    <message>
+        <source>In der ganzen Hilfe suchen: «%1»</source>
+        <translation>在整个帮助中搜索：「%1」</translation>
+    </message>
+    <message>
+        <source>Öffnet die Hilfe mit allen Seiten, die diese Wörter enthalten</source>
+        <translation>打开帮助，显示包含这些词语的所有页面</translation>
+    </message>
+    <message>
+        <source>«%1» geht gerade nicht.</source>
+        <translation>「%1」当前不可用。</translation>
+    </message>
+</context>
+<context>
     <name>vek::CornersDocker</name>
     <message>
         <source>Abrunden</source>
@@ -7936,6 +8322,14 @@ Linksklick: Füllung entfernen · Rechtsklick: Kontur entfernen</source>
     <message>
         <source>Herunterladen</source>
         <translation>下载</translation>
+    </message>
+    <message>
+        <source>Vor dem Druck prüfen …</source>
+        <translation>打印前检查…</translation>
+    </message>
+    <message>
+        <source>Ränder, Anschnitt, Bilder, Platzhalter und Schrift prüfen, mit «Gehe zu» und «Beheben». «Herunterladen» prüft das auch von selbst.</source>
+        <translation>检查边距、出血、图像、占位符和字体，并可「转到」和「修复」。「下载」也会自动进行这些检查。</translation>
     </message>
     <message>
         <source>Seiten:</source>
@@ -8762,6 +9156,17 @@ Linksklick: Füllung entfernen · Rechtsklick: Kontur entfernen</source>
     <message>
         <source>Zeichenmodelle herunterladen</source>
         <translation>下载绘图模型</translation>
+    </message>
+</context>
+<context>
+    <name>vek::EntryDelegate</name>
+    <message>
+        <source>ein</source>
+        <translation>开</translation>
+    </message>
+    <message>
+        <source>aus</source>
+        <translation>关</translation>
     </message>
 </context>
 <context>
@@ -10871,6 +11276,110 @@ Doppelklick fügt einen hinzu, Entf löscht ihn</source>
         <translation>全选(&amp;L)</translation>
     </message>
     <message>
+        <source>Befehlssuche …</source>
+        <translation>命令搜索…</translation>
+    </message>
+    <message>
+        <source>Jeden Befehl beider Perspektiven und die Hilfe durchsuchen und gleich ausführen</source>
+        <translation>搜索两种界面模式中的所有命令和帮助，并立即执行</translation>
+    </message>
+    <message>
+        <source>Befehlssuche</source>
+        <translation>命令搜索</translation>
+    </message>
+    <message>
+        <source>Vor dem Druck prüfen …</source>
+        <translation>打印前检查…</translation>
+    </message>
+    <message>
+        <source>Ränder, Anschnitt, Bildauflösung, Platzhalter, kleine Schrift und Kontrast prüfen, mit «Gehe zu» und «Beheben»</source>
+        <translation>检查边距、出血、图像分辨率、占位符、过小的字号和对比度，并可「转到」和「修复」</translation>
+    </message>
+    <message>
+        <source>Preflight Druckerei Druck Kontrolle Fehler Anschnitt dpi Auflösung</source>
+        <translation>Preflight 印前检查 印刷厂 印刷 检查 错误 出血 dpi 分辨率</translation>
+    </message>
+    <message>
+        <source>Sicherheitsabstand anzeigen</source>
+        <translation>显示安全边距</translation>
+    </message>
+    <message>
+        <source>Gestrichelte Linie innen auf der Seite: Text und Wichtiges gehören innerhalb dieser Linie</source>
+        <translation>页面内侧的虚线：文字和重要内容应位于此线以内</translation>
+    </message>
+    <message>
+        <source>Rand Ränder Schnitt Druck Satzspiegel</source>
+        <translation>边缘 边距 裁切 印刷 版心</translation>
+    </message>
+    <message>
+        <source>Spalten und Ränder …</source>
+        <translation>分栏和边距…</translation>
+    </message>
+    <message>
+        <source>Hilfslinien für einen Rand rundum und gleich breite Spalten</source>
+        <translation>用于四周边距和等宽分栏的辅助线</translation>
+    </message>
+    <message>
+        <source>Hilfslinien Raster Spalte Satzspiegel Layout</source>
+        <translation>辅助线 网格 分栏 栏 版心 布局</translation>
+    </message>
+    <message>
+        <source>Erst ein Dokument anlegen oder öffnen.</source>
+        <translation>请先新建或打开一个文档。</translation>
+    </message>
+    <message>
+        <source>Es gibt nichts rückgängig zu machen.</source>
+        <translation>没有可撤销的操作。</translation>
+    </message>
+    <message>
+        <source>Es gibt nichts wiederherzustellen.</source>
+        <translation>没有可重做的操作。</translation>
+    </message>
+    <message>
+        <source>In der Zwischenablage ist nichts zum Einfügen.</source>
+        <translation>剪贴板中没有可粘贴的内容。</translation>
+    </message>
+    <message>
+        <source>Das Bild ist gesperrt. Zum Bearbeiten erst entsperren.</source>
+        <translation>图像已锁定。请先解锁再编辑。</translation>
+    </message>
+    <message>
+        <source>Erst ein Bild auswählen.</source>
+        <translation>请先选择一张图像。</translation>
+    </message>
+    <message>
+        <source>Erst ein Objekt auswählen.</source>
+        <translation>请先选择一个对象。</translation>
+    </message>
+    <message>
+        <source>Die Auswahl ist gesperrt. Zum Bearbeiten erst entsperren.</source>
+        <translation>所选内容已锁定。请先解锁再编辑。</translation>
+    </message>
+    <message>
+        <source>Zum Gruppieren mindestens zwei Objekte auswählen.</source>
+        <translation>要组合，请至少选择两个对象。</translation>
+    </message>
+    <message>
+        <source>In der Auswahl ist keine Gruppe.</source>
+        <translation>所选内容中没有群组。</translation>
+    </message>
+    <message>
+        <source>Zum Kombinieren mindestens zwei Kurven oder Formen auswählen.</source>
+        <translation>要合并，请至少选择两条曲线或两个形状。</translation>
+    </message>
+    <message>
+        <source>In der Auswahl ist nichts gesperrt.</source>
+        <translation>所选内容中没有锁定的对象。</translation>
+    </message>
+    <message>
+        <source>Passt nicht zur jetzigen Auswahl.</source>
+        <translation>与当前所选内容不匹配。</translation>
+    </message>
+    <message>
+        <source>Erst ein passendes Objekt auswählen.</source>
+        <translation>请先选择一个合适的对象。</translation>
+    </message>
+    <message>
         <source>&amp;Text</source>
         <translation>文本(&amp;X)</translation>
     </message>
@@ -11105,6 +11614,14 @@ TANGENTA 在内部以每通道 16 位处理图像（相机原始数据、16 位 
     <message>
         <source>&amp;Inhaltsverzeichnis …</source>
         <translation>目录(&amp;I) …</translation>
+    </message>
+    <message>
+        <source>Bild mit KI e&amp;rzeugen …</source>
+        <translation>用 AI 生成图像(&amp;I)…</translation>
+    </message>
+    <message>
+        <source>Ein Bild nach Ihrer Beschreibung von einer KI malen lassen, im Seitenverhältnis von Rahmen, Bild oder Seite</source>
+        <translation>让 AI 按您的描述绘制图像，宽高比与框架、图像或页面一致</translation>
     </message>
     <message>
         <source>Auflösung mit KI &amp;erhöhen …</source>
@@ -12680,6 +13197,18 @@ Ihre Änderungen sind noch da: erneut speichern oder mit «Speichern unter» als
     <message>
         <source>Ebene</source>
         <translation>图层</translation>
+    </message>
+    <message>
+        <source>Farben des Fotos übernehmen</source>
+        <translation>采用照片颜色</translation>
+    </message>
+    <message numerus="yes">
+        <source>Farben des Fotos: %n Objekt(e) umgefärbt.</source>
+        <translation><numerusform>照片颜色：已为 %n 个对象重新着色。</numerusform></translation>
+    </message>
+    <message>
+        <source>Die Hauptfarben des Fotos als Farbpalette auf das ganze Dokument</source>
+        <translation>将照片的主要颜色作为配色方案应用到整个文档</translation>
     </message>
     <message>
         <source>Alle Befehle …</source>
@@ -15013,6 +15542,10 @@ Ihre Änderungen sind noch da: erneut speichern oder mit «Speichern unter» als
     <message>
         <source>Umriss ein/aus</source>
         <translation>线框开/关</translation>
+    </message>
+    <message>
+        <source>Herunterladen abgebrochen: Das gewählte Objekt braucht noch Arbeit. Danach erneut «Herunterladen».</source>
+        <translation>已取消下载：所选对象仍需处理。处理后请再次单击「下载」。</translation>
     </message>
 </context>
 <context>
@@ -21219,6 +21752,105 @@ Tastaturbefehl ändern: rechts unter &apos;Tastaturbefehle&apos;</source>
     </message>
 </context>
 <context>
+    <name>vek::PrintCheckDialog</name>
+    <message>
+        <source>Vor dem Druck prüfen</source>
+        <translation>打印前检查</translation>
+    </message>
+    <message>
+        <source>Sicherheitsabstand auf der Seite anzeigen (%1 mm vom Schnitt)</source>
+        <translation>在页面上显示安全边距（距裁切线 %1 mm）</translation>
+    </message>
+    <message>
+        <source>Eine gestrichelte Linie innen auf der Seite: Text und Wichtiges gehören innerhalb dieser Linie</source>
+        <translation>页面内侧的一条虚线：文字和重要内容应位于此线以内</translation>
+    </message>
+    <message>
+        <source>Erneut prüfen</source>
+        <translation>重新检查</translation>
+    </message>
+    <message>
+        <source>Schliessen</source>
+        <translation>关闭</translation>
+    </message>
+    <message>
+        <source>PDF für die Druckerei herunterladen …</source>
+        <translation>下载印刷用 PDF…</translation>
+    </message>
+    <message>
+        <source>Vor dem Druck prüfen: PDF für die Druckerei</source>
+        <translation>打印前检查：印刷用 PDF</translation>
+    </message>
+    <message>
+        <source>Text und Wichtiges liegen im sicheren Bereich, randabfallende Objekte reichen in den Anschnitt, die Bilder haben genug Auflösung und es sind keine Platzhalter mehr da.</source>
+        <translation>文字和重要内容位于安全区域内，出血对象延伸到出血区，图像分辨率足够，也没有剩余的占位符。</translation>
+    </message>
+    <message>
+        <source>Alles bereit für die Druckerei.</source>
+        <translation>一切就绪，可以交付印刷厂。</translation>
+    </message>
+    <message>
+        <source>Alles bereit für die Druckerei. Ein Hinweis zum Nachlesen:</source>
+        <translation>一切就绪，可以交付印刷厂。有一条提示可供参考：</translation>
+    </message>
+    <message>
+        <source>Alles bereit für die Druckerei. %1 Hinweise zum Nachlesen:</source>
+        <translation>一切就绪，可以交付印刷厂。有 %1 条提示可供参考：</translation>
+    </message>
+    <message>
+        <source>1 Punkt vor dem Druck ansehen.</source>
+        <translation>印刷前请查看 1 个问题。</translation>
+    </message>
+    <message>
+        <source>%1 Punkte vor dem Druck ansehen.</source>
+        <translation>印刷前请查看 %1 个问题。</translation>
+    </message>
+    <message>
+        <source>«Gehe zu» zeigt die Stelle, «Beheben» korrigiert sie mit einem Klick; «Rückgängig» nimmt es zurück.</source>
+        <translation>「转到」显示位置，「修复」一键更正；「撤销」可将其恢复。</translation>
+    </message>
+    <message>
+        <source>Abbrechen</source>
+        <translation>取消</translation>
+    </message>
+    <message>
+        <source>Trotzdem herunterladen</source>
+        <translation>仍然下载</translation>
+    </message>
+    <message>
+        <source>Herunterladen</source>
+        <translation>下载</translation>
+    </message>
+    <message>
+        <source>Fehler</source>
+        <translation>错误</translation>
+    </message>
+    <message>
+        <source>Warnung</source>
+        <translation>警告</translation>
+    </message>
+    <message>
+        <source>Hinweis</source>
+        <translation>提示</translation>
+    </message>
+    <message>
+        <source>Seite %1</source>
+        <translation>第 %1 页</translation>
+    </message>
+    <message>
+        <source>Gehe zu</source>
+        <translation>转到</translation>
+    </message>
+    <message>
+        <source>Seite zeigen und das Objekt auswählen</source>
+        <translation>显示页面并选择该对象</translation>
+    </message>
+    <message>
+        <source>Beheben</source>
+        <translation>修复</translation>
+    </message>
+</context>
+<context>
     <name>vek::PrintMergeDialog</name>
     <message>
         <source>Seriendruck</source>
@@ -22659,6 +23291,14 @@ Tastaturbefehl ändern: rechts unter &apos;Tastaturbefehle&apos;</source>
         <translation>线条颜色</translation>
     </message>
     <message>
+        <source>KI-Bild …</source>
+        <translation>AI 图像…</translation>
+    </message>
+    <message>
+        <source>Bild mit KI erzeugen: die KI malt ein Bild im Seitenverhältnis dieses Rahmens</source>
+        <translation>用 AI 生成图像：AI 按此框架的宽高比绘制图像</translation>
+    </message>
+    <message>
         <source>Füllung</source>
         <translation>填充</translation>
     </message>
@@ -24078,6 +24718,10 @@ Tastaturbefehl ändern: rechts unter &apos;Tastaturbefehle&apos;</source>
         <translation>文档颜色</translation>
     </message>
     <message>
+        <source>Fotofarben</source>
+        <translation>照片颜色</translation>
+    </message>
+    <message>
         <source>Grundfarben</source>
         <translation>基本颜色</translation>
     </message>
@@ -24090,8 +24734,59 @@ Tastaturbefehl ändern: rechts unter &apos;Tastaturbefehle&apos;</source>
         <translation>更多颜色…</translation>
     </message>
     <message>
+        <source>Überall ändern</source>
+        <translation>全部更改</translation>
+    </message>
+    <message>
+        <source>Die gewählte Farbe ersetzt %1 überall im Dokument: alle Seiten, Flächen, Konturen, Verläufe und Text.</source>
+        <translation>所选颜色将在整个文档中替换 %1：所有页面、填充区域、轮廓、渐变和文本。</translation>
+    </message>
+    <message>
+        <source>%1 nicht nur hier, sondern überall im Dokument durch die gewählte Farbe ersetzen</source>
+        <translation>不仅在此处，而且在整个文档中用所选颜色替换 %1</translation>
+    </message>
+    <message>
         <source>%1 (Hausfarbe, %2)</source>
         <translation>%1（品牌色，%2）</translation>
+    </message>
+</context>
+<context>
+    <name>vek::SimpleColumnsDialog</name>
+    <message>
+        <source>Spalten und Ränder</source>
+        <translation>分栏和边距</translation>
+    </message>
+    <message>
+        <source>Hilfslinien für einen Rand rundum und gleich breite Spalten. Sie erscheinen nur am Bildschirm, nie im Druck, und helfen, Text und Bilder sauber auszurichten.</source>
+        <translation>用于四周边距和等宽分栏的辅助线。它们只显示在屏幕上，绝不会被打印，可帮助您整齐地对齐文本和图像。</translation>
+    </message>
+    <message>
+        <source>Rand:</source>
+        <translation>边距：</translation>
+    </message>
+    <message>
+        <source>Spalten:</source>
+        <translation>栏数：</translation>
+    </message>
+    <message>
+        <source>Abstand zwischen den Spalten:</source>
+        <translation>栏间距：</translation>
+    </message>
+    <message>
+        <source>Auf allen Seiten</source>
+        <translation>应用到所有页面</translation>
+    </message>
+    <message>
+        <source>Spalten und Ränder entfernen</source>
+        <translation>移除分栏和边距</translation>
+    </message>
+    <message>
+        <source>Abbrechen</source>
+        <translation>取消</translation>
+    </message>
+    <message>
+        <source>Hilfslinien setzen</source>
+        <translation>设置辅助线</translation>
     </message>
 </context>
 <context>
@@ -24634,6 +25329,14 @@ Tastaturbefehl ändern: rechts unter &apos;Tastaturbefehle&apos;</source>
     <message>
         <source>Öffnet Extras › Optionen › Global › KI</source>
         <translation>打开「工具 › 选项 › 全局 › AI」</translation>
+    </message>
+    <message>
+        <source>Bild mit KI erzeugen</source>
+        <translation>用 AI 生成图像</translation>
+    </message>
+    <message>
+        <source>Beschreiben, was das Bild zeigen soll: die KI malt 2 bis 4 Varianten</source>
+        <translation>描述图像应显示的内容：AI 会绘制 2 到 4 个变体</translation>
     </message>
     <message>
         <source>Mit KI zeichnen lassen</source>
@@ -25244,6 +25947,10 @@ Tastaturbefehl ändern: rechts unter &apos;Tastaturbefehle&apos;</source>
     <message>
         <source>Alle Seiten durch die Vorlage ersetzen</source>
         <translation>用模板替换所有页面</translation>
+    </message>
+    <message>
+        <source>Schriftkombinationen</source>
+        <translation>字体组合</translation>
     </message>
     <message>
         <source>Foto oder Grafik von diesem Computer</source>
@@ -30028,6 +30735,1015 @@ Klick setzt den Hintergrund der Seite</source>
         <source>Zufriedenheit</source>
         <translation>满意度</translation>
     </message>
+    <message>
+        <source>Hauptfarbe</source>
+        <translation>主色</translation>
+    </message>
+    <message>
+        <source>Zweitfarbe</source>
+        <translation>辅助色</translation>
+    </message>
+    <message>
+        <source>Akzent</source>
+        <translation>强调色</translation>
+    </message>
+    <message>
+        <source>Haupt</source>
+        <comment>Farbrolle, kurz</comment>
+        <translation>主色</translation>
+    </message>
+    <message>
+        <source>Zweit</source>
+        <comment>Farbrolle, kurz</comment>
+        <translation>辅色</translation>
+    </message>
+    <message>
+        <source>Akzent</source>
+        <comment>Farbrolle, kurz</comment>
+        <translation>强调</translation>
+    </message>
+    <message>
+        <source>Grund</source>
+        <comment>Farbrolle Hintergrund, kurz</comment>
+        <translation>背景</translation>
+    </message>
+    <message>
+        <source>Text</source>
+        <comment>Farbrolle, kurz</comment>
+        <translation>文字</translation>
+    </message>
+    <message>
+        <source>Bergsee</source>
+        <translation>湖光山色</translation>
+    </message>
+    <message>
+        <source>Wald</source>
+        <translation>森林</translation>
+    </message>
+    <message>
+        <source>Sonnenaufgang</source>
+        <translation>日出</translation>
+    </message>
+    <message>
+        <source>Lavendel</source>
+        <translation>薰衣草</translation>
+    </message>
+    <message>
+        <source>Küste</source>
+        <translation>海岸</translation>
+    </message>
+    <message>
+        <source>Terrakotta</source>
+        <translation>赤陶</translation>
+    </message>
+    <message>
+        <source>Nachtblau</source>
+        <translation>夜空蓝</translation>
+    </message>
+    <message>
+        <source>Minze</source>
+        <translation>薄荷</translation>
+    </message>
+    <message>
+        <source>Kirschblüte</source>
+        <translation>樱花</translation>
+    </message>
+    <message>
+        <source>Schiefer</source>
+        <translation>石板灰</translation>
+    </message>
+    <message>
+        <source>Honig</source>
+        <translation>蜂蜜</translation>
+    </message>
+    <message>
+        <source>Waldbeere</source>
+        <translation>野莓</translation>
+    </message>
+    <message>
+        <source>Gletscher</source>
+        <translation>冰川</translation>
+    </message>
+    <message>
+        <source>Senf und Petrol</source>
+        <translation>芥黄配孔雀蓝</translation>
+    </message>
+    <message>
+        <source>Pfirsich</source>
+        <translation>蜜桃</translation>
+    </message>
+    <message>
+        <source>Olive</source>
+        <translation>橄榄</translation>
+    </message>
+    <message>
+        <source>Koralle</source>
+        <translation>珊瑚</translation>
+    </message>
+    <message>
+        <source>Mitternacht</source>
+        <translation>午夜</translation>
+    </message>
+    <message>
+        <source>Sand</source>
+        <translation>沙丘</translation>
+    </message>
+    <message>
+        <source>Pop</source>
+        <translation>波普</translation>
+    </message>
+    <message>
+        <source>Smaragd</source>
+        <translation>祖母绿</translation>
+    </message>
+    <message>
+        <source>Graphit</source>
+        <translation>石墨</translation>
+    </message>
+    <message>
+        <source>Himbeere</source>
+        <translation>覆盆子</translation>
+    </message>
+    <message>
+        <source>Herbst</source>
+        <translation>秋日</translation>
+    </message>
+    <message>
+        <source>Eisblau</source>
+        <translation>冰蓝</translation>
+    </message>
+    <message>
+        <source>Schokolade</source>
+        <translation>巧克力</translation>
+    </message>
+    <message>
+        <source>Neonnacht</source>
+        <translation>霓虹之夜</translation>
+    </message>
+    <message>
+        <source>Salbei</source>
+        <translation>鼠尾草</translation>
+    </message>
+    <message>
+        <source>Signalrot</source>
+        <translation>信号红</translation>
+    </message>
+    <message>
+        <source>Pastell</source>
+        <translation>粉彩</translation>
+    </message>
+    <message>
+        <source>Schwarz-Weiss</source>
+        <translation>黑白</translation>
+    </message>
+    <message>
+        <source>Königsblau</source>
+        <translation>宝蓝</translation>
+    </message>
+    <message>
+        <source>Hausfarben «%1»</source>
+        <translation>品牌色「%1」</translation>
+    </message>
+    <message>
+        <source>Farben aus Fotos</source>
+        <translation>照片配色</translation>
+    </message>
+    <message>
+        <source>Klassisch</source>
+        <translation>经典</translation>
+    </message>
+    <message>
+        <source>Modern</source>
+        <translation>现代</translation>
+    </message>
+    <message>
+        <source>Plakat</source>
+        <translation>海报</translation>
+    </message>
+    <message>
+        <source>Kräftig</source>
+        <translation>醒目</translation>
+    </message>
+    <message>
+        <source>Elegant</source>
+        <translation>优雅</translation>
+    </message>
+    <message>
+        <source>Freundlich</source>
+        <translation>亲和</translation>
+    </message>
+    <message>
+        <source>Verspielt</source>
+        <translation>俏皮</translation>
+    </message>
+    <message>
+        <source>Handschrift</source>
+        <translation>手写</translation>
+    </message>
+    <message>
+        <source>Zeitung</source>
+        <translation>报刊</translation>
+    </message>
+    <message>
+        <source>Technik</source>
+        <translation>科技</translation>
+    </message>
+    <message>
+        <source>Buch</source>
+        <translation>书籍</translation>
+    </message>
+    <message>
+        <source>Festlich</source>
+        <translation>节庆</translation>
+    </message>
+    <message>
+        <source>Schule</source>
+        <translation>校园</translation>
+    </message>
+    <message>
+        <source>Natur</source>
+        <translation>自然</translation>
+    </message>
+    <message>
+        <source>Stadt</source>
+        <translation>都市</translation>
+    </message>
+    <message>
+        <source>Vintage</source>
+        <translation>怀旧</translation>
+    </message>
+    <message>
+        <source>Zart</source>
+        <translation>柔美</translation>
+    </message>
+    <message>
+        <source>Business</source>
+        <translation>商务</translation>
+    </message>
+    <message>
+        <source>Fröhlich</source>
+        <translation>欢快</translation>
+    </message>
+    <message>
+        <source>Schriften «%1»</source>
+        <translation>字体「%1」</translation>
+    </message>
+    <message>
+        <source>Farbpalette «%1»</source>
+        <translation>配色方案「%1」</translation>
+    </message>
+    <message>
+        <source>%1 ändern</source>
+        <translation>更改%1</translation>
+    </message>
+    <message>
+        <source>Schriftpaar «%1»</source>
+        <translation>字体搭配「%1」</translation>
+    </message>
+    <message>
+        <source>Farbe überall ändern</source>
+        <translation>全局更改颜色</translation>
+    </message>
+    <message>
+        <source>Diese Farbe ist eine Hausfarbe des CI «%1».</source>
+        <translation>此颜色是 CI「%1」的品牌色。</translation>
+    </message>
+    <message>
+        <source>Alle Objekte in dieser Farbe sind mit der Hausfarbe verbunden und behalten sie. Ändern Sie die Hausfarbe im CI-Paket, ziehen alle nach.</source>
+        <translation>此颜色的所有对象都与品牌色关联并保留该颜色。在 CI 包中更改品牌色后，所有对象都会随之更新。</translation>
+    </message>
+    <message>
+        <source>Diese Farbe ist auch eine Hausfarbe des CI «%1».</source>
+        <translation>此颜色也是 CI「%1」的品牌色。</translation>
+    </message>
+    <message numerus="yes">
+        <source>Mit der Hausfarbe verknüpft: %n Objekt(e). Sie bleiben mit dem CI verbunden und behalten ihre Farbe; die übrigen Stellen bekommen die neue Farbe.</source>
+        <translation><numerusform>与品牌色关联：%n 个对象。它们与 CI 保持关联并保留原有颜色；其余位置将使用新颜色。</numerusform></translation>
+    </message>
+    <message>
+        <source>Übrige ändern</source>
+        <translation>更改其余位置</translation>
+    </message>
+    <message>
+        <source>Fliesstext und Angaben</source>
+        <translation>正文与说明</translation>
+    </message>
+    <message>
+        <source>Welche Farbe ersetzen?</source>
+        <translation>要替换哪种颜色？</translation>
+    </message>
+    <message>
+        <source>Danach die neue Farbe wählen: sie ersetzt diese überall, auf allen Seiten.</source>
+        <translation>然后选择新颜色：它将在所有页面上替换此颜色。</translation>
+    </message>
+    <message>
+        <source>Stil des Dokuments</source>
+        <translation>文档风格</translation>
+    </message>
+    <message>
+        <source>Farben und Schriften für das ganze Dokument: ein Klick, alle Seiten, ein Rückgängig-Schritt.</source>
+        <translation>整个文档的颜色和字体：单击一次，应用到所有页面，只算一个撤销步骤。</translation>
+    </message>
+    <message>
+        <source>Farbrollen</source>
+        <translation>颜色角色</translation>
+    </message>
+    <message>
+        <source>%1 %2 (das CI erlaubt nur seine Hausfarben)</source>
+        <translation>%1 %2（CI 只允许使用其品牌色）</translation>
+    </message>
+    <message>
+        <source>%1 %2: klicken ändert sie im ganzen Dokument, hellere und dunklere Töne gehen mit</source>
+        <translation>%1 %2：单击可在整个文档中更改，较浅和较深的色调会随之更改</translation>
+    </message>
+    <message>
+        <source>Hintergrund: noch keiner; klicken setzt die Hintergrundfarbe der Seiten</source>
+        <translation>背景：尚未设置；单击可设置页面的背景色</translation>
+    </message>
+    <message>
+        <source>%1: kommt im Dokument noch nicht vor</source>
+        <translation>%1：文档中尚未使用</translation>
+    </message>
+    <message>
+        <source>Farbe überall ändern …</source>
+        <translation>全局更改颜色…</translation>
+    </message>
+    <message>
+        <source>Eine Farbe des Dokuments wählen und auf allen Seiten durch eine neue ersetzen: Flächen, Konturen, Verläufe und Text</source>
+        <translation>选择文档中的一种颜色，并在所有页面上替换为新颜色：填充区域、轮廓、渐变和文本</translation>
+    </message>
+    <message>
+        <source>Farbpaletten</source>
+        <translation>配色方案</translation>
+    </message>
+    <message>
+        <source>Das CI «%1» erlaubt nur seine Hausfarben.</source>
+        <translation>CI「%1」只允许使用其品牌色。</translation>
+    </message>
+    <message>
+        <source>Farbpalette «%1»: aufs ganze Dokument</source>
+        <translation>配色方案「%1」：应用到整个文档</translation>
+    </message>
+    <message numerus="yes">
+        <source>Farbpalette «%1»: %n Objekt(e) umgefärbt.</source>
+        <translation><numerusform>配色方案「%1」：已为 %n 个对象重新着色。</numerusform></translation>
+    </message>
+    <message>
+        <source>Farbpalette «%1» gewählt: neue Elemente kommen in diesen Farben.</source>
+        <translation>已选择配色方案「%1」：新元素将使用这些颜色。</translation>
+    </message>
+    <message>
+        <source>Weniger anzeigen</source>
+        <translation>收起</translation>
+    </message>
+    <message>
+        <source>Alle %1 Paletten anzeigen ›</source>
+        <translation>显示全部 %1 个配色方案 ›</translation>
+    </message>
+    <message>
+        <source>%1 aus den Fotos: klicken färbt das markierte Objekt</source>
+        <translation>%1 取自照片：单击可为所选对象着色</translation>
+    </message>
+    <message>
+        <source>Textfarbe</source>
+        <translation>文字颜色</translation>
+    </message>
+    <message>
+        <source>Als Farbpalette anwenden</source>
+        <translation>作为配色方案应用</translation>
+    </message>
+    <message>
+        <source>Die Farben der Fotos als Farbpalette aufs ganze Dokument</source>
+        <translation>将照片的颜色作为配色方案应用到整个文档</translation>
+    </message>
+    <message numerus="yes">
+        <source>Farben aus Fotos: %n Objekt(e) umgefärbt.</source>
+        <translation><numerusform>照片配色：已为 %n 个对象重新着色。</numerusform></translation>
+    </message>
+    <message>
+        <source>Schriftpaare</source>
+        <translation>字体搭配</translation>
+    </message>
+    <message>
+        <source>Das CI «%1» erlaubt nur seine Schriften.</source>
+        <translation>CI「%1」只允许使用其字体。</translation>
+    </message>
+    <message>
+        <source>Schriftpaar «%1»: Titel in %2, Text in %3</source>
+        <translation>字体搭配「%1」：标题使用 %2，正文使用 %3</translation>
+    </message>
+    <message>
+        <source>Schriftpaar «%1»: es fehlt %2 (Extras › Schriften installieren)</source>
+        <translation>字体搭配「%1」：缺少 %2（工具 › 安装字体）</translation>
+    </message>
+    <message numerus="yes">
+        <source>Schriftpaar «%1»: %n Text(e) geändert.</source>
+        <translation><numerusform>字体搭配「%1」：已更改 %n 个文本。</numerusform></translation>
+    </message>
+    <message>
+        <source>Schriftpaar «%1» gewählt: neue Texte kommen in diesen Schriften.</source>
+        <translation>已选择字体搭配「%1」：新文本将使用这些字体。</translation>
+    </message>
+    <message>
+        <source>Alle %1 Schriftpaare anzeigen ›</source>
+        <translation>显示全部 %1 个字体搭配 ›</translation>
+    </message>
+    <message numerus="yes">
+        <source>%1: %n Objekt(e) umgefärbt.</source>
+        <translation><numerusform>%1：已为 %n 个对象重新着色。</numerusform></translation>
+    </message>
+    <message>
+        <source>Neue Farbe für %1</source>
+        <translation>%1 的新颜色</translation>
+    </message>
+    <message numerus="yes">
+        <source>Farbe %1 überall ersetzt: %n Objekt(e).</source>
+        <translation><numerusform>已在所有位置替换颜色 %1：%n 个对象。</numerusform></translation>
+    </message>
+    <message>
+        <source>Schatten</source>
+        <translation>阴影</translation>
+    </message>
+    <message>
+        <source>Keiner</source>
+        <comment>Texteffekt</comment>
+        <translation>无</translation>
+    </message>
+    <message>
+        <source>Ohne Effekt</source>
+        <translation>无效果</translation>
+    </message>
+    <message>
+        <source>Schatten schräg unter dem Text</source>
+        <translation>文本斜下方的阴影</translation>
+    </message>
+    <message>
+        <source>Anheben</source>
+        <translation>浮起</translation>
+    </message>
+    <message>
+        <source>Weicher Schatten: der Text schwebt über der Seite</source>
+        <translation>柔和阴影：文本悬浮在页面上方</translation>
+    </message>
+    <message>
+        <source>Hohl</source>
+        <translation>空心</translation>
+    </message>
+    <message>
+        <source>Nur der Umriss der Buchstaben</source>
+        <translation>只显示字母的轮廓</translation>
+    </message>
+    <message>
+        <source>Kontur</source>
+        <comment>Texteffekt</comment>
+        <translation>描边</translation>
+    </message>
+    <message>
+        <source>Farbiger Rand um die Buchstaben</source>
+        <translation>字母周围的彩色边</translation>
+    </message>
+    <message>
+        <source>Leuchten</source>
+        <translation>发光</translation>
+    </message>
+    <message>
+        <source>Weicher Schein in der Farbe des Textes</source>
+        <translation>文本颜色的柔和光晕</translation>
+    </message>
+    <message>
+        <source>Versetzt</source>
+        <translation>错位</translation>
+    </message>
+    <message>
+        <source>Hohle Buchstaben über einer versetzten Farbfläche</source>
+        <translation>空心字母叠在错位的色块上</translation>
+    </message>
+    <message>
+        <source>Farbfläche hinter dem Text zum Hervorheben</source>
+        <translation>文本后面的色块，用于突出显示</translation>
+    </message>
+    <message>
+        <source>Block</source>
+        <translation>块状</translation>
+    </message>
+    <message>
+        <source>Massiver Schatten wie aus einem Block geschnitten</source>
+        <translation>像从块体上切下的实心阴影</translation>
+    </message>
+    <message>
+        <source>Gerade</source>
+        <translation>平直</translation>
+    </message>
+    <message>
+        <source>Ohne Verformung</source>
+        <translation>无变形</translation>
+    </message>
+    <message>
+        <source>Text im Bogen; Regler nach links: unten herum</source>
+        <translation>拱形排列的文本；滑块向左：向下弯曲</translation>
+    </message>
+    <message>
+        <source>Text in einer Welle</source>
+        <translation>波浪形文本</translation>
+    </message>
+    <message>
+        <source>Wölbung</source>
+        <translation>凸起</translation>
+    </message>
+    <message>
+        <source>Text in der Mitte höher</source>
+        <translation>文本中间较高</translation>
+    </message>
+    <message>
+        <source>Perspektive</source>
+        <translation>透视</translation>
+    </message>
+    <message>
+        <source>Text läuft nach hinten weg</source>
+        <translation>文本向后方延伸消失</translation>
+    </message>
+    <message>
+        <source>Texteffekt «%1»</source>
+        <translation>文字效果「%1」</translation>
+    </message>
+    <message>
+        <source>Stil</source>
+        <translation>样式</translation>
+    </message>
+    <message>
+        <source>Form</source>
+        <translation>形状</translation>
+    </message>
+    <message>
+        <source>Stärke</source>
+        <translation>强度</translation>
+    </message>
+    <message>
+        <source>Stärke: %1</source>
+        <translation>强度：%1</translation>
+    </message>
+    <message>
+        <source>Effekte</source>
+        <translation>效果</translation>
+    </message>
+    <message>
+        <source>Texteffekte: Schatten, Hohl, Kontur, Leuchten, Hintergrund, Bogen …</source>
+        <translation>文字效果：阴影、空心、描边、发光、背景、拱形…</translation>
+    </message>
+    <message>
+        <source>Schlagzeile mit Unterzeile</source>
+        <translation>标题配副标题</translation>
+    </message>
+    <message>
+        <source>GROSSE NEUIGKEITEN</source>
+        <translation>重大新闻</translation>
+    </message>
+    <message>
+        <source>Alles Wichtige auf einen Blick</source>
+        <translation>要点一览</translation>
+    </message>
+    <message>
+        <source>Sale dreifach</source>
+        <translation>特卖三连</translation>
+    </message>
+    <message>
+        <source>Sommerfest</source>
+        <translation>夏日派对</translation>
+    </message>
+    <message>
+        <source>Sommer</source>
+        <translation>夏日</translation>
+    </message>
+    <message>
+        <source>FEST</source>
+        <translation>派对</translation>
+    </message>
+    <message>
+        <source>Samstag, 12. Juli · ab 14 Uhr</source>
+        <translation>7月12日 星期六 · 14:00 起</translation>
+    </message>
+    <message>
+        <source>Gemeinsam geplant
+ist doppelt gefeiert.</source>
+        <translation>一起筹划，
+双倍欢乐。</translation>
+    </message>
+    <message>
+        <source>– Aus dem Vereinsleben</source>
+        <translation>—— 协会生活</translation>
+    </message>
+    <message>
+        <source>nur</source>
+        <translation>仅</translation>
+    </message>
+    <message>
+        <source>CHF 49.–</source>
+        <translation>¥49</translation>
+    </message>
+    <message>
+        <source>statt CHF 69.–</source>
+        <translation>原价 ¥69</translation>
+    </message>
+    <message>
+        <source>Rabatt</source>
+        <translation>折扣</translation>
+    </message>
+    <message>
+        <source>−30 %</source>
+        <translation>7折</translation>
+    </message>
+    <message>
+        <source>AUF ALLES</source>
+        <translation>全场商品</translation>
+    </message>
+    <message>
+        <source>Eröffnung</source>
+        <translation>开业</translation>
+    </message>
+    <message>
+        <source>GROSSE</source>
+        <translation>盛大</translation>
+    </message>
+    <message>
+        <source>Freitag, 3. April · 17 Uhr</source>
+        <translation>4月3日 星期五 · 17:00</translation>
+    </message>
+    <message>
+        <source>Einladung</source>
+        <translation>邀请函</translation>
+    </message>
+    <message>
+        <source>ZUM GEBURTSTAG</source>
+        <translation>生日派对</translation>
+    </message>
+    <message>
+        <source>Save the Date</source>
+        <translation>Save the Date</translation>
+    </message>
+    <message>
+        <source>14 · 06 · 2027</source>
+        <translation>2027 · 06 · 14</translation>
+    </message>
+    <message>
+        <source>HERZLICH</source>
+        <translation>热烈</translation>
+    </message>
+    <message>
+        <source>Konzert</source>
+        <translation>音乐会</translation>
+    </message>
+    <message>
+        <source>LIVE</source>
+        <translation>现场</translation>
+    </message>
+    <message>
+        <source>KONZERT</source>
+        <translation>音乐会</translation>
+    </message>
+    <message>
+        <source>im Stadtpark · Eintritt frei</source>
+        <translation>城市公园 · 免费入场</translation>
+    </message>
+    <message>
+        <source>Neu eingetroffen</source>
+        <translation>新品到货</translation>
+    </message>
+    <message>
+        <source>eingetroffen</source>
+        <translation>到货</translation>
+    </message>
+    <message>
+        <source>Danke!</source>
+        <translation>谢谢！</translation>
+    </message>
+    <message>
+        <source>für Ihre Unterstützung</source>
+        <translation>您的支持是我们的动力</translation>
+    </message>
+    <message>
+        <source>Workshop</source>
+        <translation>工作坊</translation>
+    </message>
+    <message>
+        <source>WORKSHOP</source>
+        <translation>工作坊</translation>
+    </message>
+    <message>
+        <source>Kreativ mit Farbe</source>
+        <translation>色彩创意</translation>
+    </message>
+    <message>
+        <source>Anmeldung bis 30. Mai</source>
+        <translation>报名截止：5月30日</translation>
+    </message>
+    <message>
+        <source>Öffnungszeiten</source>
+        <translation>营业时间</translation>
+    </message>
+    <message>
+        <source>Mo – Fr  8 – 18 Uhr
+Sa  9 – 16 Uhr</source>
+        <translation>周一至周五  8:00–18:00
+周六  9:00–16:00</translation>
+    </message>
+    <message>
+        <source>Flohmarkt</source>
+        <translation>跳蚤市场</translation>
+    </message>
+    <message>
+        <source>FLOH</source>
+        <translation>跳蚤</translation>
+    </message>
+    <message>
+        <source>MARKT</source>
+        <translation>市场</translation>
+    </message>
+    <message>
+        <source>Sonntag ab 9 Uhr</source>
+        <translation>周日 9:00 起</translation>
+    </message>
+    <message>
+        <source>Frohe Weihnachten</source>
+        <translation>圣诞快乐</translation>
+    </message>
+    <message>
+        <source>Frohe</source>
+        <translation>恭祝</translation>
+    </message>
+    <message>
+        <source>WEIHNACHTEN</source>
+        <translation>圣诞快乐</translation>
+    </message>
+    <message>
+        <source>Gutes neues Jahr</source>
+        <translation>新年快乐</translation>
+    </message>
+    <message>
+        <source>Angebot der Woche</source>
+        <translation>本周特惠</translation>
+    </message>
+    <message>
+        <source>ANGEBOT DER WOCHE</source>
+        <translation>本周特惠</translation>
+    </message>
+    <message>
+        <source>Frische Erdbeeren</source>
+        <translation>新鲜草莓</translation>
+    </message>
+    <message>
+        <source>CHF 4.90</source>
+        <translation>¥4.90</translation>
+    </message>
+    <message>
+        <source>Kapitel</source>
+        <translation>章节</translation>
+    </message>
+    <message>
+        <source>Einleitung</source>
+        <translation>导言</translation>
+    </message>
+    <message>
+        <source>Worum es in diesem Teil geht</source>
+        <translation>本部分的主要内容</translation>
+    </message>
+    <message>
+        <source>Zahl mit Erklärung</source>
+        <translation>数字加说明</translation>
+    </message>
+    <message>
+        <source>250+</source>
+        <translation>250+</translation>
+    </message>
+    <message>
+        <source>zufriedene Kundschaft</source>
+        <translation>满意客户</translation>
+    </message>
+    <message>
+        <source>Jubiläum</source>
+        <translation>周年庆</translation>
+    </message>
+    <message>
+        <source>JAHRE</source>
+        <translation>周年</translation>
+    </message>
+    <message>
+        <source>Musikverein</source>
+        <translation>音乐协会</translation>
+    </message>
+    <message>
+        <source>Sommernachtskino</source>
+        <translation>夏夜露天影院</translation>
+    </message>
+    <message>
+        <source>NACHTS</source>
+        <translation>星空</translation>
+    </message>
+    <message>
+        <source>KINO</source>
+        <translation>影院</translation>
+    </message>
+    <message>
+        <source>Wussten Sie?</source>
+        <translation>您知道吗？</translation>
+    </message>
+    <message>
+        <source>Hier steht eine kurze,
+spannende Tatsache.</source>
+        <translation>这里写一个简短、
+有趣的事实。</translation>
+    </message>
+    <message>
+        <source>Tipp</source>
+        <translation>提示</translation>
+    </message>
+    <message>
+        <source>Ein kurzer Hinweis für alle,
+die mehr wissen möchten</source>
+        <translation>给想了解更多的人
+一条简短的提示</translation>
+    </message>
+    <message>
+        <source>Tagesmenü</source>
+        <translation>今日菜单</translation>
+    </message>
+    <message>
+        <source>Kürbissuppe · Risotto · Tiramisu</source>
+        <translation>南瓜汤 · 意式烩饭 · 提拉米苏</translation>
+    </message>
+    <message>
+        <source>Kontakt</source>
+        <translation>联系方式</translation>
+    </message>
+    <message>
+        <source>info@beispiel.ch
++41 71 000 00 00</source>
+        <translation>info@example.com
+010-0000 0000</translation>
+    </message>
+    <message>
+        <source>Stadtlauf</source>
+        <translation>城市跑</translation>
+    </message>
+    <message>
+        <source>LAUF</source>
+        <translation>奔跑</translation>
+    </message>
+    <message>
+        <source>Stadtlauf · 10 km · 7. Juni</source>
+        <translation>城市跑 · 10 公里 · 6月7日</translation>
+    </message>
+    <message>
+        <source>Kindernachmittag</source>
+        <translation>儿童午后时光</translation>
+    </message>
+    <message>
+        <source>Kinder</source>
+        <translation>儿童</translation>
+    </message>
+    <message>
+        <source>nachmittag</source>
+        <translation>午后时光</translation>
+    </message>
+    <message>
+        <source>Lesung</source>
+        <translation>朗读会</translation>
+    </message>
+    <message>
+        <source>LESUNG</source>
+        <translation>朗读会</translation>
+    </message>
+    <message>
+        <source>Ein Abend mit Geschichten</source>
+        <translation>故事之夜</translation>
+    </message>
+    <message>
+        <source>mit anschliessendem Apéro</source>
+        <translation>会后备有茶点</translation>
+    </message>
+    <message>
+        <source>Extrablatt</source>
+        <translation>号外</translation>
+    </message>
+    <message>
+        <source>Ausgabe Nr. 12 · gratis</source>
+        <translation>第 12 期 · 免费</translation>
+    </message>
+    <message>
+        <source>10 %</source>
+        <translation>9折</translation>
+    </message>
+    <message>
+        <source>Code: HERBST10</source>
+        <translation>优惠码：QIUJI10</translation>
+    </message>
+    <message>
+        <source>JULI</source>
+        <translation>七月</translation>
+    </message>
+    <message>
+        <source>Motto</source>
+        <translation>口号</translation>
+    </message>
+    <message>
+        <source>Gemeinsam</source>
+        <translation>携手</translation>
+    </message>
+    <message>
+        <source>STARK</source>
+        <translation>更强</translation>
+    </message>
+    <message>
+        <source>Hochzeit</source>
+        <translation>婚礼</translation>
+    </message>
+    <message>
+        <source>Anna &amp; Luca</source>
+        <translation>Anna &amp; Luca</translation>
+    </message>
+    <message>
+        <source>HEIRATEN</source>
+        <translation>我们结婚啦</translation>
+    </message>
+    <message>
+        <source>21. August 2027 · im Rosengarten</source>
+        <translation>2027年8月21日 · 玫瑰园</translation>
+    </message>
+    <message>
+        <source>Letzte Chance</source>
+        <translation>最后机会</translation>
+    </message>
+    <message>
+        <source>LETZTE</source>
+        <translation>最后</translation>
+    </message>
+    <message>
+        <source>CHANCE</source>
+        <translation>机会</translation>
+    </message>
+    <message>
+        <source>nur noch bis Samstag</source>
+        <translation>仅限至周六</translation>
+    </message>
+    <message>
+        <source>Unser Team</source>
+        <translation>我们的团队</translation>
+    </message>
+    <message>
+        <source>Unser</source>
+        <translation>我们的</translation>
+    </message>
+    <message>
+        <source>TEAM</source>
+        <translation>团队</translation>
+    </message>
+    <message>
+        <source>Vereinsabend</source>
+        <translation>协会之夜</translation>
+    </message>
+    <message>
+        <source>VEREINSABEND</source>
+        <translation>协会之夜</translation>
+    </message>
+    <message>
+        <source>Gross und klein</source>
+        <translation>大小搭配</translation>
+    </message>
+    <message>
+        <source>Frisch</source>
+        <translation>新鲜</translation>
+    </message>
+    <message>
+        <source>VOM HOF</source>
+        <translation>农场直供</translation>
+    </message>
+    <message>
+        <source>Frage</source>
+        <translation>问句</translation>
+    </message>
+    <message>
+        <source>Lust auf</source>
+        <translation>还想要</translation>
+    </message>
+    <message>
+        <source>MEHR?</source>
+        <translation>更多？</translation>
+    </message>
+    <message>
+        <source>In den Schriften des CI</source>
+        <translation>使用 CI 的字体</translation>
+    </message>
+    <message>
+        <source>In den Schriften des Dokuments</source>
+        <translation>使用文档的字体</translation>
+    </message>
+    <message>
+        <source>Titel in %1, Text in %2</source>
+        <translation>标题使用 %1，正文使用 %2</translation>
+    </message>
+    <message>
+        <source>%1 – klicken fügt ein, Doppelklick auf einen Text ändert ihn</source>
+        <translation>%1 – 单击插入，双击文本可修改</translation>
+    </message>
 </context>
 <context>
     <name>vek::SimpleStraightenPage</name>
@@ -30069,6 +31785,14 @@ Klick setzt den Hintergrund der Seite</source>
     <message>
         <source>Dasselbe Dokument in einem anderen Format, der Inhalt wird eingepasst</source>
         <translation>将同一文档改为其他格式，内容会自动适配</translation>
+    </message>
+    <message>
+        <source>Suchen</source>
+        <translation>搜索</translation>
+    </message>
+    <message>
+        <source>Befehle und Hilfe suchen (/ oder %1)</source>
+        <translation>搜索命令和帮助（/ 或 %1）</translation>
     </message>
     <message>
         <source>Herunterladen</source>
@@ -33006,6 +34730,232 @@ Mit Datei › Als Vorlage speichern … legen Sie eigene an.</source>
     <message>
         <source>Eigene Grösse · %1</source>
         <translation>自定义尺寸 · %1</translation>
+    </message>
+</context>
+<context>
+    <name>vek::printcheck</name>
+    <message>
+        <source>Text</source>
+        <translation>文本</translation>
+    </message>
+    <message>
+        <source>Bild</source>
+        <translation>图像</translation>
+    </message>
+    <message>
+        <source>Foto</source>
+        <translation>照片</translation>
+    </message>
+    <message>
+        <source>Rahmen</source>
+        <translation>框架</translation>
+    </message>
+    <message>
+        <source>QR-Code</source>
+        <translation>二维码</translation>
+    </message>
+    <message>
+        <source>Strichcode</source>
+        <translation>条形码</translation>
+    </message>
+    <message>
+        <source>Tabelle</source>
+        <translation>表格</translation>
+    </message>
+    <message>
+        <source>Diagramm</source>
+        <translation>图表</translation>
+    </message>
+    <message>
+        <source>Gruppe mit Text</source>
+        <translation>含文本的群组</translation>
+    </message>
+    <message>
+        <source>Gruppe</source>
+        <translation>群组</translation>
+    </message>
+    <message>
+        <source>Fläche</source>
+        <translation>色块</translation>
+    </message>
+    <message>
+        <source>Text «%1»</source>
+        <translation>文本「%1」</translation>
+    </message>
+    <message>
+        <source>Nach innen rücken</source>
+        <translation>向内移动</translation>
+    </message>
+    <message>
+        <source>Bis in den Anschnitt ziehen</source>
+        <translation>延伸到出血区</translation>
+    </message>
+    <message>
+        <source>Mustertext löschen</source>
+        <translation>删除示例文本</translation>
+    </message>
+    <message>
+        <source>Leeren Rahmen entfernen</source>
+        <translation>移除空框架</translation>
+    </message>
+    <message>
+        <source>Schrift vergrössern</source>
+        <translation>放大字号</translation>
+    </message>
+    <message>
+        <source>Schriftfarbe</source>
+        <translation>文字颜色</translation>
+    </message>
+</context>
+<context>
+    <name>vek::printcheck::Checker</name>
+    <message>
+        <source>Leere Bildzelle in einer Tabelle</source>
+        <translation>表格中的空图片单元格</translation>
+    </message>
+    <message>
+        <source>%1 leere Bildzellen in einer Tabelle</source>
+        <translation>表格中有 %1 个空图片单元格</translation>
+    </message>
+    <message>
+        <source>Ziehen Sie ein Foto auf jede Zelle mit dem Bildsymbol; leer bleibt sie im Druck weiss.</source>
+        <translation>请将照片拖到每个带图片图标的单元格上；留空的单元格印刷时为白色。</translation>
+    </message>
+    <message>
+        <source>%1 wird angeschnitten</source>
+        <translation>%1 会被裁切</translation>
+    </message>
+    <message>
+        <source>Ein Teil ragt über den Seitenrand und fällt beim Schneiden weg.</source>
+        <translation>有一部分超出页面边缘，裁切时会被切掉。</translation>
+    </message>
+    <message>
+        <source>%1 zu nah am Rand</source>
+        <translation>%1 离边缘太近</translation>
+    </message>
+    <message>
+        <source>Nur %1 mm vom Schnitt. Die Druckerei schneidet auf etwa 1 mm genau; halten Sie mindestens %2 mm Abstand.</source>
+        <translation>距裁切线仅 %1 mm。印刷厂的裁切精度约为 1 mm；请至少保持 %2 mm 的距离。</translation>
+    </message>
+    <message>
+        <source>%1 endet knapp vor dem Rand</source>
+        <translation>%1 未完全到达边缘</translation>
+    </message>
+    <message>
+        <source>Zwischen der Kante und dem Schnitt bleiben %1 mm; nach dem Schneiden sieht man dort einen weissen Streifen. Lassen Sie randabfallende Objekte %2 mm über den Rand in den Anschnitt reichen.</source>
+        <translation>边缘与裁切线之间还有 %1 mm；裁切后那里会出现一条白边。请让出血对象超出边缘 %2 mm，延伸到出血区。</translation>
+    </message>
+    <message>
+        <source>%1 reicht nicht ganz in den Anschnitt</source>
+        <translation>%1 未完全延伸到出血区</translation>
+    </message>
+    <message>
+        <source>Es ragt nur %1 mm über den Rand; die Druckerei braucht %2 mm Anschnitt.</source>
+        <translation>它只超出边缘 %1 mm；印刷厂需要 %2 mm 出血。</translation>
+    </message>
+    <message>
+        <source>%1 ohne Anschnitt</source>
+        <translation>%1 没有出血</translation>
+    </message>
+    <message>
+        <source>Die Fläche reicht bis an den Rand, aber nicht darüber. TANGENTA ergänzt den Anschnitt beim Herunterladen gespiegelt; bei einer einfarbigen Fläche sieht man keinen Unterschied.</source>
+        <translation>该色块延伸到边缘，但没有超出。TANGENTA 在下载时会以镜像方式补全出血；对于单色色块，看不出差别。</translation>
+    </message>
+    <message>
+        <source>Es reicht bis an den Rand, aber nicht %1 mm darüber. Beim Herunterladen wird der Anschnitt gespiegelt ergänzt; bei Fotos und Verläufen fällt das oft auf.</source>
+        <translation>它延伸到边缘，但没有超出 %1 mm。下载时会以镜像方式补全出血；对于照片和渐变，这往往很明显。</translation>
+    </message>
+    <message>
+        <source>«Beheben» zieht es bis an den Rand des Anschnitts.</source>
+        <translation>「修复」会将其延伸到出血区的边缘。</translation>
+    </message>
+    <message>
+        <source>Das Objekt ist gesperrt.</source>
+        <translation>该对象已锁定。</translation>
+    </message>
+    <message>
+        <source>Nur %1 mm vom Schnitt. Die Druckerei schneidet auf etwa 1 mm genau; halten Sie mindestens %2 mm Abstand oder lassen Sie es über den Rand in den Anschnitt reichen.</source>
+        <translation>距裁切线仅 %1 mm。印刷厂的裁切精度约为 1 mm；请至少保持 %2 mm 的距离，或让它超出边缘延伸到出血区。</translation>
+    </message>
+    <message>
+        <source>Es ist breiter oder höher als der sichere Bereich: verkleinern Sie es.</source>
+        <translation>它比安全区域更宽或更高：请将其缩小。</translation>
+    </message>
+    <message>
+        <source>«Beheben» rückt es %1 mm nach innen.</source>
+        <translation>「修复」会将其向内移动 %1 mm。</translation>
+    </message>
+    <message>
+        <source>Bild wird unscharf (%1 dpi)</source>
+        <translation>图像会模糊（%1 dpi）</translation>
+    </message>
+    <message>
+        <source>Bild unter 300 dpi (%1 dpi)</source>
+        <translation>图像低于 300 dpi（%1 dpi）</translation>
+    </message>
+    <message>
+        <source>Für den Druck braucht ein Foto rund 300 dpi in der gedruckten Grösse; dieses hat %1 × %2 Pixel.</source>
+        <translation>印刷时，照片在印刷尺寸下需要约 300 dpi；此照片为 %1 × %2 像素。</translation>
+    </message>
+    <message>
+        <source>«Beheben» öffnet «Auflösung mit KI erhöhen».</source>
+        <translation>「修复」会打开「用 AI 提高分辨率」。</translation>
+    </message>
+    <message>
+        <source>Leerer Fotorahmen</source>
+        <translation>空照片框</translation>
+    </message>
+    <message>
+        <source>Am Bildschirm steht «Foto hierher ziehen», im Druck bleibt der Rahmen leer. Ziehen Sie ein Foto hinein.</source>
+        <translation>屏幕上显示「将照片拖到这里」，印刷时框架为空。请将照片拖入其中。</translation>
+    </message>
+    <message>
+        <source>«Beheben» entfernt den leeren Rahmen.</source>
+        <translation>「修复」会移除空框架。</translation>
+    </message>
+    <message>
+        <source>Mustertext: %1</source>
+        <translation>示例文本：%1</translation>
+    </message>
+    <message>
+        <source>Dieser Text stammt aus einem Layout oder einer Vorlage. Doppelklicken Sie ihn und schreiben Sie Ihren eigenen.</source>
+        <translation>此文本来自版式或模板。请双击它并输入您自己的文本。</translation>
+    </message>
+    <message>
+        <source>«Beheben» löscht den Mustertext.</source>
+        <translation>「修复」会删除示例文本。</translation>
+    </message>
+    <message>
+        <source>Sehr kleine Schrift (%1 pt): %2</source>
+        <translation>字号过小（%1 pt）：%2</translation>
+    </message>
+    <message>
+        <source>Gedruckt ist Schrift unter %1 pt kaum lesbar.</source>
+        <translation>字号低于 %1 pt 的文字印刷后几乎无法阅读。</translation>
+    </message>
+    <message>
+        <source>«Beheben» vergrössert die kleinen Stellen auf %1 pt.</source>
+        <translation>「修复」会将过小的文字放大到 %1 pt。</translation>
+    </message>
+    <message>
+        <source>Schwacher Kontrast (%1 : 1): %2</source>
+        <translation>对比度不足（%1 : 1）：%2</translation>
+    </message>
+    <message>
+        <source>Die Schrift hebt sich kaum vom Hintergrund ab; gedruckt wirkt das noch blasser. Gut lesbar ist ab etwa %1 : 1.</source>
+        <translation>文字与背景几乎没有区别；印刷后会显得更淡。对比度约达到 %1 : 1 以上才易于阅读。</translation>
+    </message>
+    <message>
+        <source>«Beheben» setzt die Schrift auf Schwarz.</source>
+        <translation>「修复」会将文字设为黑色。</translation>
+    </message>
+    <message>
+        <source>«Beheben» setzt die Schrift auf Weiss.</source>
+        <translation>「修复」会将文字设为白色。</translation>
+    </message>
+    <message>
+        <source>Das Dokument folgt dem CI «%1»; diese Farbe bzw. Schrift gehört nicht dazu. Wählen Sie eine Hausfarbe oder eine Schrift aus dem Register «Marke».</source>
+        <translation>文档遵循 CI「%1」；此颜色或字体不属于该 CI。请从「品牌」选项卡中选择品牌色或字体。</translation>
     </message>
 </context>
 <context>

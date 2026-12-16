@@ -139,6 +139,7 @@
 |---|---|
 | `Ctrl+J` | **工具 > 选项…** |
 | `Ctrl+Alt+K` | **工具 > AI 助手** |
+| `Ctrl+F` | **帮助 > [命令搜索…](21-einfach.md#simple-command-search)**：查找任何命令和帮助（在 **Adobe® InDesign®** 界面模式中，`Ctrl+F` 搜索文本） |
 | `Ctrl+F6` | **窗口 > 下一个窗口** |
 | `Ctrl+Shift+F6` | **窗口 > 上一个窗口** |
 
@@ -173,6 +174,8 @@
 | `R` | 矩形 |
 | `C` | 圆形 |
 | `L` | 线条 |
+
+在“简单”中，`/` 打开[命令搜索](21-einfach.md#simple-command-search)，同样仅在您没有正在输入时有效。
 
 更多信息：[字母键 T、R、C 和 L](21-einfach.md#simple-letters)。
 

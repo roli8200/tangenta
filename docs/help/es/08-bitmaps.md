@@ -7,6 +7,7 @@ Este capítulo describe cómo incorporar fotos y otras imágenes de píxeles a T
 - **Archivo > Importar …** (`Ctrl+I`) coloca una o varias imágenes en el documento actual.
 - **Archivo > Abrir …** (`Ctrl+O`) abre una imagen como documento nuevo (tamaño de página A4).
 - **Archivo > Búsqueda de imágenes …** o **Mapas de bits > Búsqueda de imágenes …** busca en internet fotos e iconos gratuitos, consulte [Búsqueda de imágenes](10-bildersuche.md#dlg-image-search).
+- **Mapas de bits > Generar imagen con IA …** hace que una IA pinte una imagen según su descripción, consulte [Generar imagen con IA](#dlg-ai-generate).
 
 TANGENTA lee todos los formatos de imagen que admite Qt (PNG, JPEG, TIFF incluido de 16 bits, WebP, GIF, BMP …), además de PSD y PCX.
 
@@ -243,6 +244,47 @@ En **Número de colores** establece cuántos colores se usan para el calco; **Or
 | **Misma anchura (1/0):** | 1: una anchura de contorno común en una sola curva; 0: cada línea con su propia anchura como curva propia |
 
 La vista previa muestra la imagen atenuada con las líneas encontradas en rojo. El resultado se coloca sobre la imagen; los cruces dividen las líneas en subtrayectos separados.
+
+## Generar imagen con IA {#dlg-ai-generate}
+
+**Mapas de bits > Generar imagen con IA …** hace que un modelo de imagen pinte una imagen según su descripción: una foto, una ilustración, una acuarela. Es útil cuando la [Búsqueda de imágenes](10-bildersuche.md#dlg-image-search) no encuentra ninguna foto libre adecuada. En «Sencillo», el mismo cuadro de diálogo se abre desde la pestaña **Elementos**, la pestaña **IA** y **Imagen IA …** en la barra contextual de un marco de foto vacío, consulte [Generar imagen con IA en «Sencillo»](21-einfach.md#simple-elemente-ai).
+
+1. En **¿Qué debe mostrar la imagen?**, describa el motivo con sus propias palabras, por ejemplo «campo de girasoles con luz de atardecer, montañas al fondo». Puede escribir en español. `Enter` genera las imágenes y `Shift+Enter` empieza una línea nueva.
+2. Elija el **Estilo**: **Foto**, **Ilustración**, **Acuarela**, **Plano** (formas sencillas en colores nítidos, sin degradados), **3D**, **Dibujo**, **Óleo** o **Cómic**.
+3. Compruebe la **Relación de aspecto:** (consulte más abajo) y elija en **Variantes:** cuántas imágenes pinta la IA: 2, 3 o 4.
+4. Haga clic en **Generar imágenes**. El [indicador de progreso](09-ki.md#ai-progress) muestra lo que ocurre; allí puede cancelar la solicitud. La IA suele tardar entre medio minuto y dos minutos.
+5. En **Variantes**, haga clic en la mejor imagen. **Generar más variantes** vuelve a preguntar a la IA; las variantes anteriores se conservan.
+6. Inserte la variante con uno de los botones de abajo. Un doble clic en una variante equivale al botón en negrita.
+
+| Relación de aspecto | Preseleccionada si … |
+|---|---|
+| **Como el marco** | hay un marco de foto seleccionado |
+| **Como la imagen** | hay una imagen seleccionada |
+| **Como la página**, por ejemplo «(A4 vertical)» | no hay nada de eso seleccionado |
+| **Cuadrado (1:1)**, **Horizontal (3:2)**, **Vertical (2:3)**, **Panorámico (16:9)** | para elegir libremente |
+
+OpenAI pinta imágenes de 1024 × 1024, 1536 × 1024 o 1024 × 1536 píxeles; TANGENTA pide el formato más próximo y lo recorta centrado a la relación de aspecto elegida. A Google Gemini se le transmite la relación de aspecto.
+
+| Botón | Efecto |
+|---|---|
+| **Insertar** o **Insertar como imagen nueva** | La variante se coloca como imagen nueva en el centro de la página: con la relación de aspecto de la página, tan grande como la página; si no, como máximo el 60 % de la página. |
+| **Colocar en el marco** (hay un marco de foto seleccionado) | La variante rellena el marco. Un doble clic en el marco selecciona la imagen que contiene, para moverla. |
+| **Sustituir imagen** (hay una imagen seleccionada) | La variante sustituye los píxeles de la imagen. La posición, el tamaño, el marco y los efectos se mantienen; si la relación de aspecto es otra, TANGENTA recorta centrado. |
+
+Insertar es un paso de deshacer. El nombre de la imagen (pestaña **Capas** o Administrador de objetos) indica su origen, por ejemplo «Imagen IA (OpenAI, gpt-image-2): Campo de girasoles con luz de atardecer». Su descripción se convierte en el [texto alternativo](04-objekte.md#dlg-alt-text) de la imagen.
+
+### Para imprimir: aumentar la resolución
+
+Una imagen de la IA tiene como máximo unos 1500 píxeles. En una hoja A4 son unos 125 ppp; para imprimir hacen falta unos 300 ppp. Por eso, en los formatos de papel el cuadro de diálogo indica debajo del botón cuántos ppp tiene la imagen con el tamaño elegido y ofrece **Después, aumentar la resolución para imprimir** (activado; TANGENTA recuerda la elección). Si la casilla está marcada y la imagen queda por debajo de 300 ppp, tras insertarla se abre [Aumentar resolución con IA](#dlg-ai-upscale) con la imagen nueva. El aumento de resolución se calcula en su equipo y no cuesta nada. En los formatos de pantalla en píxeles (Instagram, presentación) no aparece esta opción; ahí basta la imagen de la IA.
+
+### Acceso a IA, datos y costes
+
+- El cuadro de diálogo necesita un [acceso a IA](09-ki.md#dlg-ai-accounts) a **OpenAI** o **Google Gemini** con clave de API, como [Optimizar imagen con IA](#dlg-ai-image). En **Acceso IA:** elija el acceso, el modelo de imagen y, para OpenAI, la calidad (**Alta**, **Media** como valor predeterminado, **Baja**). Si no hay ningún acceso adecuado, el cuadro de diálogo muestra un aviso con **Configurar IA …**.
+- Encima del botón **Generar imágenes** se indica adónde va la descripción: su descripción (con el estilo, completada en inglés) se envía al proveedor elegido y se procesa allí. TANGENTA no envía ninguna imagen de su documento.
+- La facturación se realiza según el uso con el proveedor, no a través de TANGENTA. Cada variante es una imagen propia: 4 variantes cuestan aproximadamente el doble que 2. OpenAI pinta todas las variantes en una sola solicitud; Gemini, una tras otra.
+- La IA no pone texto en la imagen, salvo que la descripción lo pida. Es mejor colocar los títulos y los textos encima como texto de TANGENTA: se mantienen nítidos y editables.
+
+> **Atención:** Revise con atención las imágenes de la IA antes de imprimir, sobre todo las manos, las caras y el texto. Para las imágenes de la IA rigen las condiciones de uso del proveedor.
 
 ## Optimizar imagen con IA {#dlg-ai-image}
 

@@ -139,6 +139,7 @@ Pendant la saisie d'un texte, les touches appartiennent à l'outil Texte. `Ctrl+
 |---|---|
 | `Ctrl+J` | **Outils > Options …** |
 | `Ctrl+Alt+K` | **Outils > Assistant IA** |
+| `Ctrl+F` | **Aide > [Recherche de commandes …](21-einfach.md#simple-command-search)** : trouver n'importe quelle commande et l'aide (dans « Adobe® InDesign® », `Ctrl+F` recherche du texte) |
 | `Ctrl+F6` | **Fenêtre > Fenêtre suivante** |
 | `Ctrl+Shift+F6` | **Fenêtre > Fenêtre précédente** |
 
@@ -173,6 +174,8 @@ Dans la perspective « Simple », une seule lettre insère aussitôt un objet au
 | `R` | Rectangle |
 | `C` | Cercle |
 | `L` | Ligne |
+
+En « Simple », `/` ouvre la [Recherche de commandes](21-einfach.md#simple-command-search), là aussi uniquement si vous n'êtes pas en train d'écrire.
 
 Pour en savoir plus : [Lettres T, R, C et L](21-einfach.md#simple-letters).
 

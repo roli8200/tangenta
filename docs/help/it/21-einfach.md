@@ -181,14 +181,16 @@ I menu in «Semplice» mostrano solo i comandi principali:
 
 | Menu | Comandi |
 |---|---|
-| **File** | Nuovo, Nuovo da modello, Apri, File recenti, Salva, Salva con nome, Salva come modello, **Ridimensiona …**, **Scarica …**, Condividi come PDF, Esporta, Stampa, Esci |
+| **File** | Nuovo, Nuovo da modello, Apri, File recenti, Salva, Salva con nome, Salva come modello, **Ridimensiona …**, **Scarica …**, **Controlla prima della stampa …**, Condividi come PDF, Esporta, Stampa, Esci |
 | **Modifica** | Annulla, Ripeti, Taglia, Copia, Incolla, Duplica, Elimina, Seleziona tutto, **Link …** (`Ctrl+H`), **Testo alternativo …** |
-| **Visualizza** | Zoom avanti, Zoom indietro, Zoom sulla pagina, Vista libro, Lingua |
+| **Visualizza** | Zoom avanti, Zoom indietro, Zoom sulla pagina, Vista libro, **Mostra margine di sicurezza**, Linee guida, **Colonne e margini …**, Lingua |
 | **Disponi** | spostare avanti e indietro, Raggruppa, Annulla raggruppamento |
 | **Finestra** | Prospettiva |
-| **Aiuto** | come in «Avanzato», in più **Mostra di nuovo i suggerimenti** |
+| **Aiuto** | come in «Avanzato» (in cima la **Ricerca comandi …**), in più **Mostra di nuovo i suggerimenti** |
 
 Tutte le scorciatoie da tastiera valgono in entrambe le prospettive, anche quelle dei comandi che mancano nei menu brevi: `Ctrl+Z` annulla, `F6` sceglie lo strumento Rettangolo, `Ctrl+Q` converte in curve. In «Semplice» si aggiungono le [lettere T, R, C e L](#simple-letters).
+
+Ciò che i menu brevi non mostrano si trova con la [Ricerca comandi](#simple-command-search): premere `/` o `Ctrl+F` e digitare che cosa si vuole fare.
 
 ## La pagina iniziale {#simple-start}
 
@@ -232,6 +234,7 @@ La barra superiore esiste solo in «Semplice». Da sinistra a destra:
 | Annulla, Ripeti | come `Ctrl+Z` e `Ctrl+Shift+Z` |
 | Nome e formato | nome del documento e formato della pagina corrente, ad esempio «A3 Verticale · 297 × 420 mm» |
 | **Ridimensiona …** | lo stesso documento in un altro formato, vedere [Ridimensiona](#simple-resize) |
+| **Cerca** | apre la [Ricerca comandi](#simple-command-search): trovare qualsiasi comando e la guida, anche con `/` |
 | **Scarica** | PDF per la tipografia, PDF da inviare, immagine o SVG, vedere [Scarica](#simple-download) |
 
 ## La barra laterale {#simple-sidebar}
@@ -243,10 +246,10 @@ La barra laterale a sinistra contiene tutto ciò che si porta sulla pagina. È f
 | [Modelli](#simple-vorlagen) | composizioni pronte per la pagina, come nuova pagina o come nuovo documento |
 | [Layout](#simple-layouts) | layout di base con aree foto, testi e campiture per la pagina corrente |
 | [Elementi](#simple-elemente) | forme, linee, icone, adesivi, cornici foto, griglie, grafici, sfondi, tabella, codice QR |
-| [Testo](#simple-text) | titolo, sottotitolo, testo e gli stili di paragrafo del documento |
+| [Testo](#simple-text) | titolo, sottotitolo, testo, gli stili di paragrafo del documento e [combinazioni di caratteri](#simple-text-combos) pronte |
 | [Foto](#simple-fotos) | immagini proprie e le immagini che sono già nel documento |
 | [Ricerca immagini](#simple-bildersuche) | foto e icone libere da Internet, con autore e licenza |
-| [Marchio](#simple-marke) | colori del marchio, caratteri, loghi e stili di paragrafo del pacchetto CI |
+| [Marchio](#simple-marke) | colori del marchio, caratteri, loghi e stili di paragrafo del pacchetto CI; [palette di colori e coppie di caratteri](#simple-marke-styles) per tutto il documento |
 | [IA](#simple-ki) | disegnare, migliorare, estendere e scontornare immagini con l'IA, tradurre testi |
 | [Livelli](#simple-ebenen) | gli oggetti della pagina come elenco: selezionare, ordinare, nascondere, bloccare |
 
@@ -328,13 +331,13 @@ Layout con un'area nel colore principale del documento (con un pacchetto CI il s
 
 ## Elementi {#simple-elemente}
 
-La scheda **Elementi** contiene tutto ciò che serve per creare. In alto c'è un campo di ricerca, sotto seguono le sezioni **Forme**, **Linee**, **Tratti e accenti**, **Illustrazioni**, **Icone**, **Badge e adesivi**, **Cornici e griglie**, **Tabelle**, **Grafici**, **Sfondi**, **Mockup** e **Altro**. Ogni sezione mostra gli elementi principali; **Mostra tutto ›** apre l'intera sezione, **‹ Elementi** riporta alla panoramica.
+La scheda **Elementi** contiene tutto ciò che serve per creare. In alto c'è un campo di ricerca, sotto seguono le sezioni **Forme**, **Linee**, **Tratti e accenti**, **Illustrazioni**, **Immagini IA** (vedere [Genera immagine con IA](#simple-elemente-ai)), **Icone**, **Badge e adesivi**, **Cornici e griglie**, **Tabelle**, **Grafici**, **Sfondi**, **Mockup** e **Altro**. Ogni sezione mostra gli elementi principali; **Mostra tutto ›** apre l'intera sezione, **‹ Elementi** riporta alla panoramica.
 
 Se si fa clic su un elemento, questo va al centro della pagina visibile; se lo si trascina, va nel punto in cui lo si rilascia. I colori seguono il documento: se è collegato un pacchetto CI, TANGENTA ne usa il colore principale. Il colore si cambia poi nella [barra contestuale](#simple-context).
 
 **Preferiti e usati di recente:** la stella che compare al passaggio del mouse in alto a destra su una miniatura aggiunge l'elemento ai **Preferiti**, che si trovano in cima alla scheda. Sotto, **Usati di recente** mostra gli elementi inseriti di recente.
 
-**Cercare:** digitare nel campo **Cerca forme, icone, adesivi …**. I risultati sono ordinati per tipo, i migliori per primi. La ricerca considera i nomi nella lingua dell'interfaccia e in inglese, anche senza accenti: «telefono», «phone», «freccia», «cuore» o «saldi». In una sezione aperta il campo **Cerca in «…»** cerca solo lì.
+**Cercare:** digitare nel campo **Cerca forme, icone, adesivi …**. I risultati sono ordinati per tipo, i migliori per primi. La ricerca considera i nomi nella lingua dell'interfaccia e in inglese, anche senza accenti: «telefono», «phone», «freccia», «cuore» o «saldi». In una sezione aperta il campo **Cerca in «…»** cerca solo lì. Se la ricerca non trova nulla, la scheda propone **Genera immagine con IA: «…»**: un clic apre la finestra di dialogo con la parola cercata come descrizione (vedere [Genera immagine con IA](#simple-elemente-ai)).
 
 ### Forme {#simple-elemente-shapes}
 
@@ -387,6 +390,31 @@ Se si seleziona un’illustrazione multicolore, la barra contestuale mostra al p
 > **Nota sulle licenze:** Le illustrazioni si possono usare liberamente, anche per stampati destinati alla vendita. Chi distribuisce un’illustrazione di OpenMoji ne cita la fonte, ad esempio «Illustrazione: OpenMoji, CC BY-SA 4.0». I loghi sono marchi dei rispettivi titolari: usarli solo dove si intende il marchio (ad esempio «Seguici su Instagram») e rispettare le linee guida del marchio. I testi delle licenze si trovano accanto al programma (LICENSE-FluentEmoji.txt, LICENSE-OpenMoji.txt, LICENSE-SimpleIcons.txt).
 
 Le illustrazioni si trovano in un file a sé accanto al programma (graphics/graphics.pack, circa 11 MB). Se manca, la sezione mostra un avviso; in tal caso riparare l'installazione.
+
+### Genera immagine con IA {#simple-elemente-ai}
+
+Se non si trova né una foto né un'illustrazione adatta, un'IA dipinge un'immagine secondo la propria descrizione: una foto, un'illustrazione, un acquerello o una grafica piatta.
+
+Come aprire la finestra di dialogo **Genera immagine con IA**:
+
+| Dove | Che cosa |
+|---|---|
+| Scheda **Elementi**, sezione **Immagini IA** (dopo le illustrazioni) | il pulsante grande **Genera immagine con IA …**; i due esempi sotto aprono la finestra di dialogo con quella frase |
+| Ricerca nella scheda **Elementi** o [Ricerca immagini](#simple-bildersuche) senza risultati | **Genera immagine con IA: «…»** con la parola cercata come descrizione |
+| Scheda [IA](#simple-ki) | **Genera immagine con IA** |
+| [Barra contestuale](#simple-context) di una cornice foto vuota | **Immagine IA …**: l'immagine viene creata subito nelle proporzioni della cornice |
+
+1. Descrivere che cosa deve mostrare l'immagine, ad esempio «Lago di montagna con panorama alpino in autunno». Basta l'italiano.
+2. Fare clic su uno **Stile**: **Foto**, **Illustrazione**, **Acquerello**, **Piatto**, **3D**, **Disegno**, **Pittura a olio** o **Fumetto**.
+3. Le **Proporzioni** sono già scelte in modo adatto: come la cornice foto selezionata, come l'immagine selezionata, altrimenti come la pagina. In **Varianti** si scelgono 2, 3 o 4 immagini.
+4. Fare clic su **Genera immagini** e poi sulla variante migliore.
+5. **Inserisci** la mette al centro della pagina (con le proporzioni della pagina a tutta pagina), **Metti nella cornice** nella cornice foto selezionata, **Sostituisci immagine** al posto dell'immagine selezionata. È un passaggio di annullamento.
+
+Sopra il pulsante è indicato a quale fornitore va la descrizione; la fatturazione avviene lì in base al consumo, ogni variante è un'immagine a sé. Serve un accesso IA a OpenAI o Google Gemini con chiave API; se manca, **Configura IA …** porta alle opzioni.
+
+> **Per la stampa:** Un'immagine dell'IA ha da circa 1000 a 1500 pixel, su un volantino A4 circa 125 dpi. Lasciare spuntata la casella **Poi aumenta la risoluzione per la stampa**: dopo l'inserimento si apre [Aumenta risoluzione con IA](08-bitmaps.md#dlg-ai-upscale) con la nuova immagine, che la porta a 300 dpi sul proprio computer e senza costi.
+
+Origine e descrizione compaiono poi nel nome dell'immagine (scheda **Livelli**), la descrizione anche come testo alternativo. Tutte le impostazioni nel dettaglio: [Genera immagine con IA](08-bitmaps.md#dlg-ai-generate).
 
 ### Icone {#simple-elemente-icons}
 
@@ -565,6 +593,17 @@ Se il documento ha un pacchetto CI, i testi ne usano gli stili di paragrafo (tit
 
 > **Suggerimento:** Il tasto `T` inserisce subito un testo, vedere [Lettere T, R, C e L](#simple-letters).
 
+### Combinazioni di caratteri {#simple-text-combos}
+
+In **Combinazioni di caratteri** ci sono circa 40 composizioni di testo pronte: titolo con sottotitolo, citazione, prezzo, sconto, «Saldi» tre volte, inaugurazione, invito, Save the Date, concerto, mercatino dell'usato, orari di apertura, buono, data, capitolo, anniversario e altre. Ognuna è un gruppo di testi in due o tre caratteri abbinati, a volte con una linea o una fascia colorata.
+
+- **Fare clic** inserisce la composizione al centro della pagina, larga al massimo tre quinti della pagina. **Trascinare** la colloca nel punto in cui si rilascia il pulsante del mouse. Entrambi sono un passaggio di annullamento.
+- **Modificare il testo:** fare doppio clic su un testo del gruppo e digitare il proprio.
+- **Colori:** le composizioni arrivano nei colori del documento (pacchetto CI o [palette di colori](#simple-marke-styles)); si cambiano poi con **Cambia colori** nella barra contestuale.
+- **Caratteri:** di serie ogni composizione usa caratteri liberi forniti con TANGENTA. Se il documento ha un pacchetto CI o una [coppia di caratteri](#simple-marke-fonts), sopra compare l'interruttore **Nei caratteri del CI** o **Nei caratteri del documento**: se è attivato, i titoli arrivano nel carattere dei titoli, gli altri testi nel carattere del testo. Se il CI non consente caratteri estranei, l'interruttore è sempre attivato.
+
+Se sul computer manca uno dei caratteri previsti, TANGENTA ne usa uno simile installato. Con **Strumenti > Installa caratteri …** si installano i caratteri forniti.
+
 ## Foto {#simple-fotos}
 
 La scheda **Foto** è dedicata alle proprie immagini:
@@ -581,6 +620,8 @@ La scheda **Ricerca immagini** contiene l'intera [Ricerca immagini](10-bildersuc
 1. Digitare nel campo di ricerca che cosa deve esserci nella foto, ad esempio «girasole», e fare clic su **Cerca**.
 2. Fare clic su una foto: va al centro della pagina. Oppure trascinarla nel punto desiderato o su una cornice foto.
 3. Se è selezionata una cornice foto, la foto su cui si fa clic va nella cornice. Un doppio clic mostra la foto in grande.
+
+Se la ricerca non trova nulla, sotto la nota compare **Genera immagine con IA: «…»**: l'IA dipinge ciò che si cercava (vedere [Genera immagine con IA](#simple-elemente-ai)).
 
 In **Foto e icone** si sceglie che cosa cercare; **Fonti e licenze** mostra gli archivi, l'interruttore **solo di libero utilizzo** e le chiavi. **Mostra:** nasconde i risultati di singoli archivi, **Carica altro** recupera altri risultati, **Risoluzione:** stabilisce quale versione viene inserita. Autore e licenza compaiono poi nel nome dell'immagine (scheda **Livelli** o Gestione oggetti) e brevemente nella barra di stato. Alcuni archivi richiedono una chiave; come inserirla è spiegato in [Ricerca immagini](10-bildersuche.md#dlg-image-search).
 
@@ -599,12 +640,65 @@ La scheda **Marchio** mostra l'identità visiva della propria azienda o associaz
 
 Se il documento non è collegato ad alcun pacchetto CI, la scheda lo segnala e offre **Collega pacchetto CI …** (vedere [Collegare un documento a un CI](17-ci-projekte.md#dlg-ci-link)). Sotto si trovano i **Colori del documento** su cui fare clic.
 
+### Stile del documento {#simple-marke-styles}
+
+In **Stile del documento** si cambiano colori e caratteri per tutto il documento in una volta: tutte le pagine, un clic, un passaggio di annullamento. Così si porta in pochi secondi un modello nei colori della propria associazione o azienda, anche senza pacchetto CI.
+
+#### Ruoli dei colori {#simple-marke-roles}
+
+TANGENTA assegna i colori del documento a cinque ruoli e li mostra come campi rotondi:
+
+| Ruolo | Sotto il campo | Che cosa comprende |
+|---|---|---|
+| **Colore principale** | Princ. | il colore vivace con la superficie maggiore, ad esempio una fascia colorata o il titolo |
+| **Colore secondario** | Second. | il colore vivace successivo |
+| **Accento** | Accento | il colore più intenso tra i restanti, spesso piccoli dettagli che attirano lo sguardo |
+| **Sfondo** | Sfondo | il colore di sfondo delle pagine o lo [sfondo](#simple-elemente-backgrounds) |
+| **Testo** | Testo | il colore della maggior parte del testo |
+
+Un clic su un campo apre la scelta del colore; il nuovo colore sostituisce il ruolo in tutto il documento. Le tonalità più chiare e più scure dello stesso colore cambiano insieme: una tinta delicata del colore principale diventa una tinta delicata del nuovo. Un campo tratteggiato indica che il ruolo manca ancora nel documento; per lo sfondo, un clic imposta allora il colore di sfondo delle pagine.
+
+#### Palette di colori {#simple-marke-palettes}
+
+Circa 30 palette di cinque colori ciascuna, uno per ogni ruolo. Un clic ricolora il documento: campiture, sfumature, motivi, contorni, testo, ombre a blocchi, tabelle e grafici, inoltre gli stili di paragrafo, la [tavolozza del documento](05-fuellung-kontur.md) e il colore di sfondo delle pagine. Se il documento non ha ancora uno sfondo e lo sfondo della palette non è bianco, le pagine lo ricevono come colore di sfondo, così che ad esempio il testo chiaro di una palette scura resti leggibile. Se invece lo sfondo è scuro o di un colore intenso (ad esempio un manifesto rosso con scritta bianca) e la palette è chiara, chiaro e scuro restano come sono: lo sfondo prende il colore principale della palette (o il suo colore scuro del testo), la scritta il suo sfondo chiaro. **Mostra tutte le … palette ›** le mostra tutte. La palette scelta è contornata.
+
+La palette vale poi come stile del documento e viene salvata con esso: nuove forme, adesivi, layout, testi e combinazioni di caratteri arrivano nei suoi colori.
+
+#### Coppie di caratteri {#simple-marke-fonts}
+
+Circa 20 coppie formate da un carattere per i titoli e uno per il testo, ad esempio **Classico**, **Moderno**, **Manifesto**, **Elegante** o **Scritto a mano**. Un clic imposta tutti i titoli nel carattere dei titoli e il resto del testo nel carattere del testo. Vale come titolo ciò che è nettamente più grande del testo di base (almeno di un quarto), i paragrafi con uno stile di titolo e i testi «Titolo» e «Sottotitolo» della scheda Testo. Gli stili di paragrafo cambiano insieme. I nuovi testi arrivano poi nella coppia di caratteri. Una coppia rappresentata in grigio richiede un carattere che manca sul computer; il suo tooltip lo indica.
+
+#### Che cosa resta {#simple-marke-keep}
+
+Gli oggetti e i livelli bloccati mantengono colori e caratteri (lo sfondo bloccato sul livello «Sfondo» viene ricolorato insieme), così come foto e mockup. I colori collegati a un colore del marchio del CI restano collegati al CI.
+
+Con un pacchetto CI compaiono per primi i **Colori del marchio** come palette e i **Caratteri** del CI come coppia. Se il CI non consente colori o caratteri estranei, ci sono solo questi.
+
+### Colori dalle foto {#simple-photo-colors}
+
+Se il documento contiene foto, la sezione **Colori dalle foto** ne mostra i colori principali (prima le foto della pagina corrente). Un clic su un colore colora l'oggetto selezionato. **Applica come palette di colori** ne fa una palette: i colori più intensi diventano colore principale e secondario, il più chiaro (schiarito) lo sfondo, il più scuro il colore del testo. Gli stessi colori delle foto si trovano nella scelta del colore della barra contestuale, in **Colori foto**. I colori di una singola foto si adottano con il tasto destro del mouse sulla foto: **Usa i colori della foto**.
+
+### Cambia colore ovunque {#simple-color-replace}
+
+Sostituire un colore del documento con un altro su tutte le pagine:
+
+1. Nella scheda **Marchio** fare clic su **Cambia colore ovunque …**.
+2. In **Quale colore sostituire?** scegliere un colore del documento.
+3. Scegliere il nuovo colore.
+
+Viene sostituito esattamente quel colore, ovunque compaia: riempimenti, punti delle sfumature, motivi, contorni, testo, effetti e stili. L'opacità resta. Gli oggetti bloccati e le foto restano come sono. Il tutto è un passaggio di annullamento.
+
+Si fa più in fretta dalla barra contestuale: con un oggetto selezionato aprire la scelta del colore, attivare in basso **Cambia ovunque** e fare clic sul nuovo colore. Allora non solo l'oggetto riceve il nuovo colore, ma ogni punto del documento che aveva il colore precedente.
+
+Se degli oggetti portano il colore come colore del marchio collegato al CI, TANGENTA chiede nella finestra **Cambia colore ovunque**: questi oggetti restano collegati al CI e mantengono il loro colore; **Cambia gli altri** sostituisce il colore in tutti gli altri punti.
+
 ## IA {#simple-ki}
 
 La scheda **IA** riunisce le funzioni IA in grandi pulsanti. Un pulsante è grigio finché non è selezionato nulla di adatto; il suo tooltip ne indica il motivo.
 
 | Pulsante | Effetto | Richiede |
 |---|---|---|
+| **Genera immagine con IA** | una nuova immagine secondo la propria descrizione, da 2 a 4 varianti (vedere [Genera immagine con IA](#simple-elemente-ai)) | accesso IA con modello di immagini |
 | **Disegna con l’IA** | un modello di immagini disegna la foto a matita, a carboncino o ad acquerello | accesso IA con modello di immagini |
 | **Migliora immagine** | ottimizzare colori e luce con l'IA | accesso IA con modello di immagini |
 | **Estendi immagine** | completa l'immagine mancante fino al bordo pagina con abbondanza | accesso IA con modello di immagini |
@@ -640,6 +734,30 @@ In «Semplice» una singola lettera inserisce subito un oggetto al centro della 
 
 Le lettere funzionano solo se non si sta modificando un testo e nessun campo di inserimento ha il cursore. Quando si digita in un testo o in un campo, scrivono normalmente. In «Avanzato» queste lettere non hanno questo effetto.
 
+## Ricerca comandi {#simple-command-search}
+
+La **Ricerca comandi** trova qualsiasi comando di TANGENTA, anche quelli che mancano nei menu brevi di «Semplice», e inoltre i punti adatti della guida. Così si richiamano ad esempio «Adatta testo al tracciato», «Stampa unione» o «Imposizione» senza passare ad «Avanzato».
+
+Come aprirla:
+
+- premere `/` (solo in «Semplice», non mentre si scrive in un testo o in un campo),
+- premere `Ctrl+F` (in ogni prospettiva tranne «Adobe® InDesign®»: lì `Ctrl+F` cerca testo come di consueto),
+- fare clic su **Cerca** nella [barra superiore](#simple-topbar) oppure
+- scegliere **Aiuto > Ricerca comandi …**.
+
+Digitare che cosa si vuole fare, ad esempio «curve», «abbondanza» o «inserisci pagina». I risultati compaiono già durante la digitazione, anche senza accenti («modalita» trova «Modalità») e con parole inglesi («export»).
+
+| Parte dell'elenco | Significato |
+|---|---|
+| **Comandi** | il nome del comando, sotto il suo menu (ad esempio **Bitmap**), a destra la scorciatoia da tastiera; gli interruttori mostrano **attivo** o **disattivo** |
+| comandi grigi | al momento non disponibili; sotto è indicato il motivo, ad esempio «Seleziona prima un’immagine.» |
+| **Guida** | sezioni della guida; un clic apre la guida in quel punto |
+| **Cerca in tutta la guida: «…»** | apre la guida con tutte le pagine che contengono queste parole |
+
+Senza parola di ricerca l'elenco mostra **Usati di recente** e **Proposte** adatte alla selezione, per un'immagine ad esempio **Aumenta risoluzione con IA …**.
+
+Con `↑` e `↓` si sceglie un risultato, `Enter` lo esegue, `Esc` chiude la ricerca; un clic su un risultato ha lo stesso effetto di `Enter`. Il comando agisce esattamente come dal menu, con il proprio passaggio di annullamento. Anche in «Avanzato» c'è la Ricerca comandi (`Ctrl+F`, **Aiuto > Ricerca comandi …**).
+
 ## La barra contestuale {#simple-context}
 
 La barra contestuale in alto mostra solo l'essenziale per ciò che si è selezionato. È la barra delle proprietà di «Avanzato» in forma breve, con pulsanti grandi.
@@ -647,8 +765,8 @@ La barra contestuale in alto mostra solo l'essenziale per ciò che si è selezio
 | Selezione | Pulsanti |
 |---|---|
 | nulla | **Formato pagina** (con **Dimensione personalizzata**), larghezza e altezza, **Verticale** e **Orizzontale**, **Sfondo** (colore delle pagine), **Abbondanza:** |
-| testo | **Carattere**, **Più piccolo**, dimensione font, **Più grande**, **Colore**, **Grassetto**, **Corsivo**, **Allineamento** (a sinistra, centrato, a destra, giustificato), **Sottolineato**, **Barrato**, **Maiuscole e minuscole**, **Elenco**, **Spaziature**, **Trasparenza**, vedere [Formattare il testo](#simple-context-text) |
-| forma, gruppo, cornice foto | **Riempimento**, **Contorno** (spessore e colore, **Nessun contorno**), **Angoli** (per i rettangoli), **Trasparenza**, **Specchia** |
+| testo | **Carattere**, **Più piccolo**, dimensione font, **Più grande**, **Colore**, **Grassetto**, **Corsivo**, **Allineamento** (a sinistra, centrato, a destra, giustificato), **Sottolineato**, **Barrato**, **Maiuscole e minuscole**, **Elenco**, **Spaziature**, **Effetti**, **Trasparenza**, vedere [Formattare il testo](#simple-context-text) e [Effetti di testo](#simple-text-effects) |
+| forma, gruppo, cornice foto | **Riempimento**, **Contorno** (spessore e colore, **Nessun contorno**), **Angoli** (per i rettangoli), **Trasparenza**, **Specchia**; per una cornice foto vuota per primo **Immagine IA …** (vedere [Genera immagine con IA](#simple-elemente-ai)) |
 | illustrazione (multicolore) | **Cambia colori** al posto di **Riempimento**, vedere [Cambiare i colori](#simple-graphics-colors), inoltre **Contorno**, **Trasparenza** e **Specchia** |
 | linea | **Colore**, **Spessore**, **Tipo di tratteggio**, **Estremità della linea** (anche **Inizio** e **Fine** separatamente, vedere [Linee](#simple-elemente-lines)), **Trasparenza**, **Specchia** |
 | immagine | gli strumenti immagine, vedere [Modificare le immagini](#simple-image); inoltre **Bordo**, **Trasparenza** e **Specchia** |
@@ -661,7 +779,7 @@ Se la finestra è stretta, i pulsanti mostrano solo la loro icona (il nome compa
 
 **Altro …** apre le finestre di dialogo complete come in «Avanzato», a seconda della selezione ad esempio **Carattere e paragrafo …**, **Stili …**, **Riempimento …**, **Riempimento sfumato …**, **Penna contorno …**, **Angoli …**, **Trasforma …** e **Proprietà oggetto …**. Se non è selezionato nulla, offre **Imposta pagina …**, **Sfondo …** e **Gestisci pagine …**; per un'immagine tutti i comandi del menu **Bitmap**.
 
-**Scegliere i colori:** un pulsante colore apre una selezione con i **Colori del marchio** del CI, i **Colori del documento** e i **Colori di base**; **Nessuno** rimuove il colore, **Altri colori …** apre la finestra di dialogo completa dei colori. Un colore del marchio resta collegato al CI.
+**Scegliere i colori:** un pulsante colore apre una selezione con i **Colori del marchio** del CI, i **Colori del documento**, i **Colori foto** (colori principali delle foto nel documento, vedere [Colori dalle foto](#simple-photo-colors)) e i **Colori di base**; **Nessuno** rimuove il colore, **Altri colori …** apre la finestra di dialogo completa dei colori. Un colore del marchio resta collegato al CI. Se il colore precedente compare anche altrove nel documento, in basso c'è l'interruttore **Cambia ovunque**: se è attivato, il colore scelto lo sostituisce su tutte le pagine, vedere [Cambia colore ovunque](#simple-color-replace).
 
 **Abbondanza:** fin dove sfondi e immagini possono sporgere oltre il bordo della pagina. Le tipografie richiedono di solito 3 mm. Il valore vale anche per **PDF per la tipografia**.
 
@@ -676,6 +794,33 @@ Se si sta modificando un testo, i pulsanti agiscono sulla parte evidenziata o su
 | **Elenco** | **Nessun elenco**, **Elenco puntato** (•) o **Elenco numerato** (1., 2., 3. …). La numerazione prosegue attraverso i paragrafi numerati consecutivi; ogni paragrafo (`Enter`) è una voce dell'elenco |
 | **Spaziature** | **Spaziatura caratteri** (in millesimi della dimensione del carattere, da −200 a 800; 0 = normale) e **Interlinea** (dal 50 al 300 %; 100 % = normale), ciascuna con un cursore. Mentre si trascina si vede l'effetto; il tutto è un unico passaggio di annullamento |
 | **Trasparenza** | come per le forme, 0 % = coprente |
+
+### Effetti di testo {#simple-text-effects}
+
+**Effetti** nella barra contestuale apre, per un testo selezionato, una selezione con anteprime: ogni riquadro mostra i primi caratteri del proprio testo nel suo carattere e nel suo colore con l'effetto. Un clic applica l'effetto a tutti i testi selezionati; sotto, con il cursore **Intensità**, si imposta quanto forte agisce.
+
+| Gruppo | Effetto | Risultato |
+|---|---|---|
+| **Stile** | **Nessuno** | rimuove l'effetto di stile; un testo vuoto viene di nuovo riempito |
+| | **Ombra** | ombra obliqua sotto il testo; intensità = distanza e morbidezza |
+| | **Sollevamento** | ombra morbida proprio sotto: il testo fluttua sopra la pagina |
+| | **Vuoto** | solo il contorno delle lettere nel colore del testo; intensità = spessore del tratto |
+| | **Contorno** | bordo colorato attorno alle lettere, il riempimento resta; intensità = larghezza del bordo |
+| | **Bagliore** | alone morbido nel colore del testo (con testo nero o grigio nel colore principale del documento) |
+| | **Sfalsato** | lettere vuote sopra un'area colorata sfalsata |
+| | **Sfondo** | area colorata dietro il testo per evidenziarlo; intensità = quanto sporge oltre il testo |
+| | **Blocco** | ombra piena come ritagliata da un blocco |
+| **Forma** | **Diritto** | rimuove la deformazione |
+| | **Arco** | testo ad arco; cursore verso destra = arco verso l'alto, verso sinistra = arco verso il basso |
+| | **Onda** | testo a onda |
+| | **Rigonfiamento** | testo più alto al centro |
+| | **Prospettiva** | il testo si allontana verso il fondo |
+
+- Uno stile e una forma si possono combinare, ad esempio **Ombra** con **Arco**. Il cursore agisce sull'effetto su cui si è fatto clic per ultimo; la didascalia a sinistra lo indica.
+- Ogni clic è un passaggio di annullamento, così come ogni trascinamento del cursore.
+- Contorno, Sfondo, Sfalsato e Blocco usano un colore del documento che si distingue nettamente dalla scritta (di solito il colore secondario).
+- Il testo resta testo: lo si modifica ancora con un doppio clic. Se poi si cambiano molto il testo o la larghezza, fare di nuovo clic sulla forma perché si adatti.
+- Gli effetti sono quelli di «Avanzato»: [Ombra esterna e ombra a blocchi](07-effekte.md), contorno del testo e [Inviluppo](07-effekte.md#docker-envelope). Lì si impostano con precisione colore, direzione e tutto il resto. Nel PDF e in stampa appaiono come sulla pagina.
 
 ### Linee, bordo e specchiatura {#simple-context-lines}
 
@@ -742,6 +887,7 @@ Un clic con il tasto destro del mouse su un oggetto apre in «Semplice» un menu
 | **Allinea alla pagina ›** | **Sinistra**, **Centro**, **Destra**, **Alto**, **Centro**, **Basso**, come in [Posizione](#simple-position) |
 | **Livello ›** | **Porta in primo piano**, **Porta avanti**, **Porta indietro**, **Porta in fondo** |
 | **Link …**, **Testo alternativo …** | un collegamento o una descrizione per i lettori di schermo sull'oggetto |
+| **Usa i colori della foto** | solo per una foto: i suoi colori principali come palette di colori su tutto il documento, vedere [Colori dalle foto](#simple-photo-colors) |
 | **Blocca oggetto** o **Sblocca oggetto** | un oggetto bloccato non si può più spostare né modificare |
 | **Raggruppa** o **Annulla raggruppamento** | riunisce più oggetti selezionati in un gruppo o lo scioglie di nuovo |
 | **Tutti i comandi …** | apre nello stesso punto il menu contestuale completo come in «Avanzato» |
@@ -891,11 +1037,61 @@ Il contenuto viene scalato in modo uniforme e centrato, nulla viene deformato. S
 
 Al termine la barra di stato indica dove si trova il file. Le immagini di più pagine ricevono un numero nel nome, ad esempio `Manifesto-1.png`, `Manifesto-2.png`. I formati carta vengono scritti come immagine a 150 dpi, i formati per lo schermo esattamente nei loro pixel.
 
-Se il documento è collegato a un CI, prima di un PDF TANGENTA verifica le regole del CI come con **Condividi come PDF**. Il CMYK richiede Ghostscript; se manca, il PDF viene creato comunque e la barra di stato indica che cosa manca.
+Prima di un **PDF per la tipografia** TANGENTA controlla le pagine scelte, vedere [Controlla prima della stampa](#simple-print-check); ne fanno parte le regole di un CI collegato. Prima di un **PDF da inviare** verifica solo le regole del CI, come con **Condividi come PDF**. Il CMYK richiede Ghostscript; se manca, il PDF viene creato comunque e la barra di stato indica che cosa manca.
 
 > **Attenzione:** Per la stampa le foto richiedono circa 300 dpi nella dimensione stampata. Come trovare le foto troppo piccole e aumentarne la risoluzione è spiegato in [Aumentare la risoluzione delle immagini per la stampa](18-ablaeufe.md#workflow-upscale).
 
 Per saperne di più: [Preparare per la stampa](12-dateien.md#print-ready), [PDF](12-dateien.md#dlg-pdf), [Esportare](12-dateien.md#dlg-export).
+
+### Controlla prima della stampa {#simple-print-check}
+
+Prima di scrivere un **PDF per la tipografia**, TANGENTA controlla nelle pagine scelte gli errori di stampa più frequenti. Se non trova nulla, scarica subito. Altrimenti mostra l'elenco **Controlla prima della stampa**:
+
+- Ogni punto indica il problema, la pagina e che cosa fare.
+- **Vai a** mostra la pagina e seleziona l'oggetto. Lo scaricamento allora non avviene; correggere l'oggetto e poi fare di nuovo clic su **Scarica**.
+- **Correggi** risolve il problema con un clic, dove è possibile; poi TANGENTA controlla di nuovo. Ogni **Correggi** è un passaggio di annullamento.
+- **Scarica comunque** scrive il PDF così com'è; **Annulla** non scrive nulla.
+
+L'elenco si apre anche senza scaricare: **Controlla prima della stampa …** nel pannello a comparsa **Scarica** sotto **PDF per la tipografia** oppure **File > Controlla prima della stampa …**. Lì **Scarica PDF per la tipografia …** scarica poi senza ulteriori controlli.
+
+| Che cosa viene controllato | Perché | **Correggi** |
+|---|---|---|
+| testo, codice QR, codice a barre, tabella o grafico nel [margine di sicurezza](#simple-guides) (4 mm dal taglio) | la tipografia taglia con una precisione di circa 1 mm; ciò che sta così vicino al bordo sembra storto o viene tagliato | lo sposta nell'area sicura, se ci sta |
+| testo che sporge oltre il bordo della pagina | una parte va persa con il taglio | lo sposta nell'area sicura |
+| piccole forme e immagini vicinissime al bordo | come per il testo | le sposta verso l'interno |
+| campiture, foto e cornici che arrivano al bordo ma non del tutto nell'abbondanza, o che finiscono poco prima | dopo il taglio resta una striscia bianca, oppure l'abbondanza a specchio si nota | le estende fino al bordo dell'abbondanza: campiture allungate, foto, cornici e gruppi ingranditi in modo uniforme |
+| immagini sotto i 300 dpi alla dimensione stampata | in stampa appaiono poco nitide | apre [Aumenta risoluzione con IA](08-bitmaps.md#dlg-ai-upscale) per questa immagine (a richiesta per tutte le immagini) |
+| cornici foto vuote («Trascina qui una foto») e celle immagine vuote delle tabelle | in stampa restano vuote | rimuove la cornice foto vuota |
+| testo di esempio dei layout e della scheda **Testo**, ad esempio «Titolo», «Qui va il tuo testo …» o «Lorem ipsum» | finirebbe così in stampa | elimina il testo di esempio |
+| caratteri sotto i 6 pt | in stampa appena leggibili | ingrandisce i punti piccoli a 6 pt |
+| contrasto debole tra testo e sfondo (sotto 3 : 1) | in stampa il testo appare ancora più pallido | imposta il testo in nero o in bianco, a seconda di ciò che è più leggibile |
+| colori e caratteri che non appartengono al CI collegato | l'identità visiva non è rispettata | – (scegliere un colore del marchio o un carattere nella scheda [Marchio](#simple-marke)) |
+| altri punti della verifica preliminare del PDF: caratteri mancanti, QR-fattura non valida, linee sottili, colori RGB … | vedere [PDF](12-dateien.md#dlg-pdf) | – |
+
+I punti rossi sono errori, quelli arancioni avvisi. I punti con una **i** blu sono note e non bloccano lo scaricamento. Ad esempio, per una campitura in tinta unita che arriva esattamente al bordo, TANGENTA completa l'abbondanza a specchio durante lo scaricamento; non si nota.
+
+> **Suggerimento:** Spuntare in alto nell'elenco la casella **Mostra il margine di sicurezza sulla pagina**. Così si vede già durante la composizione la linea entro cui dovrebbero stare il testo e gli elementi importanti.
+
+## Margine di sicurezza, linee guida e colonne {#simple-guides}
+
+Nel menu **Visualizza** di «Semplice» ci sono tre aiuti per allineare con precisione. Compaiono solo sullo schermo, mai in stampa, nel PDF o nelle immagini.
+
+| Comando | Effetto |
+|---|---|
+| **Mostra margine di sicurezza** | una linea tratteggiata arancione 4 mm all'interno del bordo della pagina. Testo, loghi e tutto ciò che è importante vanno entro questa linea; ciò che va oltre può finire tagliato con il rifilo. Un secondo clic la nasconde |
+| **Linee guida** | mostra e nasconde le linee guida |
+| **Colonne e margini …** | imposta linee guida per un margine tutt'intorno e colonne di uguale larghezza, vedere [Colonne e margini](#simple-columns) |
+
+La linea tratteggiata rossa all'esterno della pagina è l'abbondanza: fin lì devono arrivare, oltre il bordo, le foto e le campiture al vivo. La si imposta nella [barra contestuale](#simple-context) in **Abbondanza:**.
+
+### Colonne e margini {#simple-columns}
+
+1. Scegliere **Visualizza > Colonne e margini …**.
+2. Impostare **Margine:**, **Colonne:** e **Spazio tra le colonne:**. L'anteprima a destra mostra la pagina con le colonne.
+3. Con **Su tutte le pagine** le linee vanno su ogni pagina, altrimenti solo su quella corrente.
+4. Fare clic su **Imposta linee guida**.
+
+Le linee compaiono nel colore delle impostazioni predefinite (verde). Un nuovo **Imposta linee guida** le sostituisce, **Rimuovi colonne e margini** le toglie di nuovo; le linee guida tracciate a mano restano. Entrambi sono un passaggio di annullamento. Più possibilità (griglia, singole linee, colori) offrono le [Linee guida](11-seiten-ebenen.md#guides) in «Avanzato».
 
 ## Suggerimenti alla prima volta {#simple-hinweise}
 

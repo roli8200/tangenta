@@ -139,6 +139,7 @@ Mentre si digita un testo, i tasti appartengono allo strumento Testo. `Ctrl+B`, 
 |---|---|
 | `Ctrl+J` | **Strumenti > Opzioni …** |
 | `Ctrl+Alt+K` | **Strumenti > Assistente IA** |
+| `Ctrl+F` | **Aiuto > [Ricerca comandi …](21-einfach.md#simple-command-search)**: trovare qualsiasi comando e la guida (in «Adobe® InDesign®» `Ctrl+F` cerca testo) |
 | `Ctrl+F6` | **Finestra > Finestra successiva** |
 | `Ctrl+Shift+F6` | **Finestra > Finestra precedente** |
 
@@ -173,6 +174,8 @@ Nella prospettiva «Semplice» una singola lettera inserisce subito un oggetto a
 | `R` | rettangolo |
 | `C` | cerchio |
 | `L` | linea |
+
+`/` apre in «Semplice» la [Ricerca comandi](21-einfach.md#simple-command-search), anche questo solo se non si sta scrivendo.
 
 Per saperne di più: [Lettere T, R, C e L](21-einfach.md#simple-letters).
 

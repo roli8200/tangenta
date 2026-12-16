@@ -21,6 +21,7 @@ a { color: #1f5fae; }
 <li><strong>Archivo &gt; Importar …</strong> (<code>Ctrl+I</code>) coloca una o varias imágenes en el documento actual.</li>
 <li><strong>Archivo &gt; Abrir …</strong> (<code>Ctrl+O</code>) abre una imagen como documento nuevo (tamaño de página A4).</li>
 <li><strong>Archivo &gt; Búsqueda de imágenes …</strong> o <strong>Mapas de bits &gt; Búsqueda de imágenes …</strong> busca en internet fotos e iconos gratuitos, consulte <a href="10-bildersuche.html#dlg-image-search">Búsqueda de imágenes</a>.</li>
+<li><strong>Mapas de bits &gt; Generar imagen con IA …</strong> hace que una IA pinte una imagen según su descripción, consulte <a href="#dlg-ai-generate">Generar imagen con IA</a>.</li>
 </ul>
 <p>TANGENTA lee todos los formatos de imagen que admite Qt (PNG, JPEG, TIFF incluido de 16 bits, WebP, GIF, BMP …), además de PSD y PCX.</p>
 <h3 id="archivos-raw-de-c-mara"><a name="archivos-raw-de-c-mara"></a>Archivos RAW de cámara</h3>
@@ -454,6 +455,78 @@ a { color: #1f5fae; }
 </tbody>
 </table>
 <p>La vista previa muestra la imagen atenuada con las líneas encontradas en rojo. El resultado se coloca sobre la imagen; los cruces dividen las líneas en subtrayectos separados.</p>
+<h2 id="dlg-ai-generate"><a name="dlg-ai-generate"></a>Generar imagen con IA</h2>
+<p><strong>Mapas de bits &gt; Generar imagen con IA …</strong> hace que un modelo de imagen pinte una imagen según su descripción: una foto, una ilustración, una acuarela. Es útil cuando la <a href="10-bildersuche.html#dlg-image-search">Búsqueda de imágenes</a> no encuentra ninguna foto libre adecuada. En «Sencillo», el mismo cuadro de diálogo se abre desde la pestaña <strong>Elementos</strong>, la pestaña <strong>IA</strong> y <strong>Imagen IA …</strong> en la barra contextual de un marco de foto vacío, consulte <a href="21-einfach.html#simple-elemente-ai">Generar imagen con IA en «Sencillo»</a>.</p>
+<ol>
+<li>En <strong>¿Qué debe mostrar la imagen?</strong>, describa el motivo con sus propias palabras, por ejemplo «campo de girasoles con luz de atardecer, montañas al fondo». Puede escribir en español. <code>Enter</code> genera las imágenes y <code>Shift+Enter</code> empieza una línea nueva.</li>
+<li>Elija el <strong>Estilo</strong>: <strong>Foto</strong>, <strong>Ilustración</strong>, <strong>Acuarela</strong>, <strong>Plano</strong> (formas sencillas en colores nítidos, sin degradados), <strong>3D</strong>, <strong>Dibujo</strong>, <strong>Óleo</strong> o <strong>Cómic</strong>.</li>
+<li>Compruebe la <strong>Relación de aspecto:</strong> (consulte más abajo) y elija en <strong>Variantes:</strong> cuántas imágenes pinta la IA: 2, 3 o 4.</li>
+<li>Haga clic en <strong>Generar imágenes</strong>. El <a href="09-ki.html#ai-progress">indicador de progreso</a> muestra lo que ocurre; allí puede cancelar la solicitud. La IA suele tardar entre medio minuto y dos minutos.</li>
+<li>En <strong>Variantes</strong>, haga clic en la mejor imagen. <strong>Generar más variantes</strong> vuelve a preguntar a la IA; las variantes anteriores se conservan.</li>
+<li>Inserte la variante con uno de los botones de abajo. Un doble clic en una variante equivale al botón en negrita.</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Relación de aspecto</th>
+<th>Preseleccionada si …</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Como el marco</strong></td>
+<td>hay un marco de foto seleccionado</td>
+</tr>
+<tr>
+<td><strong>Como la imagen</strong></td>
+<td>hay una imagen seleccionada</td>
+</tr>
+<tr>
+<td><strong>Como la página</strong>, por ejemplo «(A4 vertical)»</td>
+<td>no hay nada de eso seleccionado</td>
+</tr>
+<tr>
+<td><strong>Cuadrado (1:1)</strong>, <strong>Horizontal (3:2)</strong>, <strong>Vertical (2:3)</strong>, <strong>Panorámico (16:9)</strong></td>
+<td>para elegir libremente</td>
+</tr>
+</tbody>
+</table>
+<p>OpenAI pinta imágenes de 1024 × 1024, 1536 × 1024 o 1024 × 1536 píxeles; TANGENTA pide el formato más próximo y lo recorta centrado a la relación de aspecto elegida. A Google Gemini se le transmite la relación de aspecto.</p>
+<table>
+<thead>
+<tr>
+<th>Botón</th>
+<th>Efecto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Insertar</strong> o <strong>Insertar como imagen nueva</strong></td>
+<td>La variante se coloca como imagen nueva en el centro de la página: con la relación de aspecto de la página, tan grande como la página; si no, como máximo el 60 % de la página.</td>
+</tr>
+<tr>
+<td><strong>Colocar en el marco</strong> (hay un marco de foto seleccionado)</td>
+<td>La variante rellena el marco. Un doble clic en el marco selecciona la imagen que contiene, para moverla.</td>
+</tr>
+<tr>
+<td><strong>Sustituir imagen</strong> (hay una imagen seleccionada)</td>
+<td>La variante sustituye los píxeles de la imagen. La posición, el tamaño, el marco y los efectos se mantienen; si la relación de aspecto es otra, TANGENTA recorta centrado.</td>
+</tr>
+</tbody>
+</table>
+<p>Insertar es un paso de deshacer. El nombre de la imagen (pestaña <strong>Capas</strong> o Administrador de objetos) indica su origen, por ejemplo «Imagen IA (OpenAI, gpt-image-2): Campo de girasoles con luz de atardecer». Su descripción se convierte en el <a href="04-objekte.html#dlg-alt-text">texto alternativo</a> de la imagen.</p>
+<h3 id="para-imprimir-aumentar-la-resoluci-n"><a name="para-imprimir-aumentar-la-resoluci-n"></a>Para imprimir: aumentar la resolución</h3>
+<p>Una imagen de la IA tiene como máximo unos 1500 píxeles. En una hoja A4 son unos 125 ppp; para imprimir hacen falta unos 300 ppp. Por eso, en los formatos de papel el cuadro de diálogo indica debajo del botón cuántos ppp tiene la imagen con el tamaño elegido y ofrece <strong>Después, aumentar la resolución para imprimir</strong> (activado; TANGENTA recuerda la elección). Si la casilla está marcada y la imagen queda por debajo de 300 ppp, tras insertarla se abre <a href="#dlg-ai-upscale">Aumentar resolución con IA</a> con la imagen nueva. El aumento de resolución se calcula en su equipo y no cuesta nada. En los formatos de pantalla en píxeles (Instagram, presentación) no aparece esta opción; ahí basta la imagen de la IA.</p>
+<h3 id="acceso-a-ia-datos-y-costes"><a name="acceso-a-ia-datos-y-costes"></a>Acceso a IA, datos y costes</h3>
+<ul>
+<li>El cuadro de diálogo necesita un <a href="09-ki.html#dlg-ai-accounts">acceso a IA</a> a <strong>OpenAI</strong> o <strong>Google Gemini</strong> con clave de API, como <a href="#dlg-ai-image">Optimizar imagen con IA</a>. En <strong>Acceso IA:</strong> elija el acceso, el modelo de imagen y, para OpenAI, la calidad (<strong>Alta</strong>, <strong>Media</strong> como valor predeterminado, <strong>Baja</strong>). Si no hay ningún acceso adecuado, el cuadro de diálogo muestra un aviso con <strong>Configurar IA …</strong>.</li>
+<li>Encima del botón <strong>Generar imágenes</strong> se indica adónde va la descripción: su descripción (con el estilo, completada en inglés) se envía al proveedor elegido y se procesa allí. TANGENTA no envía ninguna imagen de su documento.</li>
+<li>La facturación se realiza según el uso con el proveedor, no a través de TANGENTA. Cada variante es una imagen propia: 4 variantes cuestan aproximadamente el doble que 2. OpenAI pinta todas las variantes en una sola solicitud; Gemini, una tras otra.</li>
+<li>La IA no pone texto en la imagen, salvo que la descripción lo pida. Es mejor colocar los títulos y los textos encima como texto de TANGENTA: se mantienen nítidos y editables.</li>
+</ul>
+<blockquote>
+<p><strong>Atención:</strong> Revise con atención las imágenes de la IA antes de imprimir, sobre todo las manos, las caras y el texto. Para las imágenes de la IA rigen las condiciones de uso del proveedor.</p>
+</blockquote>
 <h2 id="dlg-ai-image"><a name="dlg-ai-image"></a>Optimizar imagen con IA</h2>
 <p><strong>Mapas de bits &gt; Optimizar imagen con IA …</strong> mejora una foto seleccionada con un servicio de IA. En <strong>Método</strong>, elija entre dos enfoques:</p>
 <ul>

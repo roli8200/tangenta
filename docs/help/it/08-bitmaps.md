@@ -7,6 +7,7 @@ Questo capitolo descrive come portare foto e altre immagini a pixel in TANGENTA,
 - **File > Importa …** (`Ctrl+I`) colloca una o più immagini nel documento corrente.
 - **File > Apri …** (`Ctrl+O`) apre un'immagine come nuovo documento (formato pagina A4).
 - **File > Ricerca immagini …** oppure **Bitmap > Ricerca immagini …** cerca in Internet foto e icone gratuite, vedere [Ricerca immagini](10-bildersuche.md#dlg-image-search).
+- **Bitmap > Genera immagine con IA …** fa dipingere a un'IA un'immagine secondo la propria descrizione, vedere [Genera immagine con IA](#dlg-ai-generate).
 
 TANGENTA legge tutti i formati di immagine supportati da Qt (PNG, JPEG, TIFF anche a 16 bit, WebP, GIF, BMP …), oltre a PSD e PCX.
 
@@ -243,6 +244,47 @@ Sotto **Numero di colori** si imposta quanti colori vengono usati per il ricalco
 | **Stessa larghezza (1/0):** | 1: un unico spessore del contorno comune in una curva; 0: ogni linea con il proprio spessore come curva separata |
 
 L'anteprima mostra l'immagine attenuata con le linee trovate in rosso. Il risultato viene collocato sopra l'immagine; gli incroci dividono le linee in sottotracciati separati.
+
+## Genera immagine con IA {#dlg-ai-generate}
+
+**Bitmap > Genera immagine con IA …** fa dipingere a un modello di immagini un'immagine secondo la propria descrizione: una foto, un'illustrazione, un acquerello. È utile quando la [Ricerca immagini](10-bildersuche.md#dlg-image-search) non trova una foto libera adatta. In «Semplice» la stessa finestra di dialogo si apre dalla scheda **Elementi**, dalla scheda **IA** e con **Immagine IA …** nella barra contestuale di una cornice foto vuota, vedere [Genera immagine con IA in «Semplice»](21-einfach.md#simple-elemente-ai).
+
+1. Sotto **Cosa deve mostrare l’immagine?** descrivere il soggetto con parole proprie, ad esempio «Campo di girasoli nella luce della sera, sullo sfondo le montagne». Basta l'italiano. `Enter` genera le immagini, `Shift+Enter` inizia una nuova riga.
+2. Scegliere lo **Stile**: **Foto**, **Illustrazione**, **Acquerello**, **Piatto** (forme semplici in colori netti, senza sfumature), **3D**, **Disegno**, **Pittura a olio** o **Fumetto**.
+3. Controllare le **Proporzioni:** (vedere sotto) e scegliere in **Varianti:** quante immagini dipinge l'IA: 2, 3 o 4.
+4. Fare clic su **Genera immagini**. La [finestra di avanzamento](09-ki.md#ai-progress) mostra che cosa succede; lì si può annullare la richiesta. L'IA impiega di solito da mezzo minuto a due minuti.
+5. In **Varianti** fare clic sull'immagine migliore. **Genera altre varianti** interroga di nuovo l'IA; le varianti precedenti restano.
+6. Inserire la variante con uno dei pulsanti in basso. Un doppio clic su una variante ha lo stesso effetto del pulsante in grassetto.
+
+| Proporzioni | Preselezionate se … |
+|---|---|
+| **Come la cornice** | è selezionata una cornice foto |
+| **Come l’immagine** | è selezionata un'immagine |
+| **Come la pagina**, ad esempio «(A4 Verticale)» | non è selezionato nulla di tutto ciò |
+| **Quadrato (1:1)**, **Orizzontale (3:2)**, **Verticale (2:3)**, **Panoramico (16:9)** | a libera scelta |
+
+OpenAI dipinge immagini di 1024 × 1024, 1536 × 1024 o 1024 × 1536 pixel; TANGENTA ordina il formato più vicino e lo ritaglia al centro sulle proporzioni scelte. A Google Gemini vengono trasmesse le proporzioni.
+
+| Pulsante | Effetto |
+|---|---|
+| **Inserisci** o **Inserisci come nuova immagine** | La variante va al centro della pagina come nuova immagine: con le proporzioni della pagina grande quanto la pagina, altrimenti al massimo il 60 % della pagina. |
+| **Metti nella cornice** (è selezionata una cornice foto) | La variante riempie la cornice. Un doppio clic sulla cornice seleziona l'immagine al suo interno, per spostarla. |
+| **Sostituisci immagine** (è selezionata un'immagine) | La variante sostituisce i pixel dell'immagine. Posizione, dimensione, cornice ed effetti restano; se le proporzioni sono diverse, TANGENTA ritaglia al centro. |
+
+L'inserimento è un passaggio di annullamento. Il nome dell'immagine (scheda **Livelli** o Gestione oggetti) ne indica l'origine, ad esempio «Immagine IA (OpenAI, gpt-image-2): Campo di girasoli nella luce della sera». La descrizione diventa il [testo alternativo](04-objekte.md#dlg-alt-text) dell'immagine.
+
+### Per la stampa: aumentare la risoluzione
+
+Un'immagine dell'IA ha al massimo circa 1500 pixel. Su un foglio A4 sono circa 125 dpi; per la stampa servono circa 300 dpi. Per i formati carta la finestra di dialogo indica quindi sotto il pulsante quanti dpi ha l'immagine alla dimensione scelta e offre **Poi aumenta la risoluzione per la stampa** (attivato; TANGENTA ricorda la scelta). Se la casella è spuntata e l'immagine è sotto i 300 dpi, dopo l'inserimento si apre [Aumenta risoluzione con IA](#dlg-ai-upscale) con la nuova immagine. L'aumento della risoluzione avviene sul proprio computer e non costa nulla. Con i formati per lo schermo in pixel (Instagram, presentazione) l'opzione manca: lì l'immagine dell'IA basta.
+
+### Accesso IA, dati e costi
+
+- La finestra di dialogo richiede un [accesso IA](09-ki.md#dlg-ai-accounts) a **OpenAI** o **Google Gemini** con chiave API, come [Ottimizza immagine con IA](#dlg-ai-image). Sotto **Accesso IA:** si scelgono accesso, modello di immagini e, per OpenAI, la qualità (**Alta**, **Media** come predefinita, **Bassa**). Senza un accesso adatto la finestra di dialogo mostra una nota con **Configura IA …**.
+- Sopra il pulsante **Genera immagini** è indicato dove va la descrizione: la descrizione (con lo stile, integrata in inglese) viene inviata al fornitore scelto ed elaborata lì. TANGENTA non invia alcuna immagine del documento.
+- La fatturazione avviene in base al consumo presso il fornitore, non tramite TANGENTA. Ogni variante è un'immagine a sé: 4 varianti costano circa il doppio di 2. OpenAI dipinge tutte le varianti in un'unica richiesta, Gemini una dopo l'altra.
+- L'IA non inserisce scritte nell'immagine, a meno che la descrizione non lo chieda. Titoli e testi è meglio sovrapporli come testo in TANGENTA: restano nitidi e modificabili.
+
+> **Attenzione:** Controllare con cura le immagini dell'IA prima della stampa, soprattutto mani, volti e scritte. Per le immagini dell'IA valgono le condizioni d'uso del fornitore.
 
 ## Ottimizza immagine con IA {#dlg-ai-image}
 

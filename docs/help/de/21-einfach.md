@@ -412,7 +412,7 @@ So öffnen Sie den Dialog **Bild mit KI erzeugen**:
 
 Über dem Knopf steht, an welchen Anbieter Ihre Beschreibung geht; abgerechnet wird dort nach Verbrauch, jede Variante ist ein eigenes Bild. Dafür braucht es einen KI-Zugang zu OpenAI oder Google Gemini mit API-Schlüssel; fehlt er, führt **KI einrichten …** zu den Optionen.
 
-> **Für den Druck:** Ein Bild der KI hat rund 1000 bis 1500 Pixel, auf einem A4-Flyer etwa 125 dpi. Lassen Sie den Haken **Danach die Auflösung für den Druck erhöhen** gesetzt: Nach dem Einsetzen öffnet sich [Auflösung erhöhen](08-bitmaps.md#dlg-ai-upscale) mit dem neuen Bild, das auf Ihrem Rechner und ohne Kosten auf 300 dpi hochrechnet.
+> **Für den Druck:** Ein Bild der KI hat rund 1000 bis 1500 Pixel, auf einem A4-Flyer etwa 125 dpi. Lassen Sie den Haken **Danach die Auflösung für den Druck erhöhen** gesetzt: Nach dem Einsetzen öffnet sich [Auflösung mit KI erhöhen](08-bitmaps.md#dlg-ai-upscale) mit dem neuen Bild, das auf Ihrem Rechner und ohne Kosten auf 300 dpi hochrechnet.
 
 Herkunft und Beschreibung stehen danach im Namen des Bildes (Register **Ebenen**), die Beschreibung auch als Alternativtext. Alle Einstellungen im Einzelnen: [Bild mit KI erzeugen](08-bitmaps.md#dlg-ai-generate).
 
@@ -595,14 +595,14 @@ Hat das Dokument ein CI-Paket, nehmen die Texte dessen Absatzstile (Titel, Unter
 
 ### Schriftkombinationen {#simple-text-combos}
 
-Unter **Schriftkombinationen** stehen rund 40 fertige Textgestaltungen: Titel mit Unterzeile, Zitat, Preis, Rabatt, «Sale» dreifach, Eröffnung, Einladung, Save the Date, Konzert, Flohmarkt, Öffnungszeiten, Gutschein, Datum, Kapitel, Jubiläum und weitere. Jede ist eine Gruppe aus Texten in zwei oder drei abgestimmten Schriften, manchmal mit einer Linie oder einem Farbband.
+Unter **Schriftkombinationen** stehen rund 40 fertige Textgestaltungen: Schlagzeile mit Unterzeile, Zitat, Preis, Rabatt, «Sale dreifach», Eröffnung, Einladung, Save the Date, Konzert, Flohmarkt, Öffnungszeiten, Gutschein, Datum, Kapitel, Jubiläum und weitere. Jede ist eine Gruppe aus Texten in zwei oder drei abgestimmten Schriften, manchmal mit einer Linie oder einem Farbband.
 
 - **Anklicken** fügt die Gestaltung in die Mitte der Seite ein, höchstens drei Fünftel so breit wie die Seite. **Ziehen** legt sie an die Stelle, an der Sie loslassen. Beides ist ein Rückgängig-Schritt.
 - **Text ändern:** Doppelklicken Sie auf einen Text in der Gruppe und tippen Sie Ihren eigenen.
 - **Farben:** Die Gestaltungen kommen in den Farben des Dokuments (CI-Paket oder [Farbpalette](#simple-marke-styles)); ändern Sie sie danach mit **Farben ändern** in der Kontextleiste.
 - **Schriften:** Ab Werk nimmt jede Gestaltung freie Schriften, die mit TANGENTA kommen. Hat das Dokument ein CI-Paket oder ein [Schriftpaar](#simple-marke-fonts), erscheint darüber der Schalter **In den Schriften des CI** bzw. **In den Schriften des Dokuments**: Eingeschaltet kommen die Titel in der Titelschrift, die übrigen Texte in der Textschrift. Erlaubt das CI keine fremden Schriften, ist der Schalter immer an.
 
-Fehlt eine der vorgesehenen Schriften auf Ihrem Rechner, nimmt TANGENTA eine ähnliche, die installiert ist. Unter **Extras > Schriften installieren** holen Sie die mitgelieferten Schriften nach.
+Fehlt eine der vorgesehenen Schriften auf Ihrem Rechner, nimmt TANGENTA eine ähnliche, die installiert ist. Unter **Extras > Schriften installieren …** holen Sie die mitgelieferten Schriften nach.
 
 ## Fotos {#simple-fotos}
 

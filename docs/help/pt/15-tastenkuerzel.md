@@ -139,6 +139,7 @@ Enquanto você digita texto, as teclas pertencem à ferramenta Texto. `Ctrl+B`, 
 |---|---|
 | `Ctrl+J` | **Ferramentas > Opções …** |
 | `Ctrl+Alt+K` | **Ferramentas > Assistente de IA** |
+| `Ctrl+F` | **Ajuda > [Pesquisa de comandos …](21-einfach.md#simple-command-search)**: encontrar qualquer comando e a ajuda (na perspectiva "Adobe® InDesign®", `Ctrl+F` pesquisa texto) |
 | `Ctrl+F6` | **Janela > Próxima janela** |
 | `Ctrl+Shift+F6` | **Janela > Janela anterior** |
 
@@ -173,6 +174,8 @@ Na perspectiva "Simples", uma única letra insere imediatamente um objeto no cen
 | `R` | Retângulo |
 | `C` | Círculo |
 | `L` | Linha |
+
+Na perspectiva "Simples", `/` abre a [Pesquisa de comandos](21-einfach.md#simple-command-search), também somente quando você não está digitando.
 
 Saiba mais: [Letras T, R, C e L](21-einfach.md#simple-letters).
 

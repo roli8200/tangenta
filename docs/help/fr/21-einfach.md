@@ -181,14 +181,16 @@ En « Simple », les menus n'affichent que les commandes les plus importantes :
 
 | Menu | Commandes |
 |---|---|
-| **Fichier** | Nouveau, Nouveau à partir d'un modèle, Ouvrir, Fichiers récents, Enregistrer, Enregistrer sous, Enregistrer comme modèle, **Redimensionner …**, **Télécharger …**, Partager en PDF, Exporter, Imprimer, Quitter |
+| **Fichier** | Nouveau, Nouveau à partir d'un modèle, Ouvrir, Fichiers récents, Enregistrer, Enregistrer sous, Enregistrer comme modèle, **Redimensionner …**, **Télécharger …**, **Vérifier avant l’impression …**, Partager en PDF, Exporter, Imprimer, Quitter |
 | **Édition** | Annuler, Rétablir, Couper, Copier, Coller, Dupliquer, Supprimer, Tout sélectionner, **Lien …** (`Ctrl+H`), **Texte de remplacement …** |
-| **Affichage** | Zoom avant, Zoom arrière, Zoom sur la page, Vue livre, Langue |
+| **Affichage** | Zoom avant, Zoom arrière, Zoom sur la page, Vue livre, **Afficher la marge de sécurité**, Repères, **Colonnes et marges …**, Langue |
 | **Disposition** | vers l'avant et vers l'arrière, Grouper, Dissocier |
 | **Fenêtre** | Perspective |
-| **Aide** | comme dans « Avancé », plus **Afficher à nouveau les conseils** |
+| **Aide** | comme dans « Avancé » (tout en haut, la **Recherche de commandes …**), plus **Afficher à nouveau les conseils** |
 
 Tous les raccourcis clavier s'appliquent dans les deux perspectives, y compris ceux des commandes absentes des menus courts : `Ctrl+Z` annule, `F6` choisit l'outil Rectangle, `Ctrl+Q` convertit en courbes. En « Simple » s'ajoutent les [lettres T, R, C et L](#simple-letters).
+
+Ce que les menus courts n'affichent pas, vous le trouvez avec la [Recherche de commandes](#simple-command-search) : appuyez sur `/` ou `Ctrl+F` et tapez ce que vous voulez faire.
 
 ## La page d'accueil {#simple-start}
 
@@ -232,6 +234,7 @@ La barre supérieure n'existe qu'en « Simple ». De gauche à droite :
 | Annuler, Rétablir | comme `Ctrl+Z` et `Ctrl+Shift+Z` |
 | Nom et format | nom du document et format de la page actuelle, par exemple « A3 Portrait · 297 × 420 mm » |
 | **Redimensionner …** | le même document dans un autre format, voir [Redimensionner](#simple-resize) |
+| **Rechercher** | ouvre la [Recherche de commandes](#simple-command-search) : trouver n'importe quelle commande et l'aide, aussi avec `/` |
 | **Télécharger** | PDF pour l'imprimerie, PDF à envoyer, image ou SVG, voir [Télécharger](#simple-download) |
 
 ## La barre latérale {#simple-sidebar}
@@ -243,10 +246,10 @@ La barre latérale à gauche contient tout ce que vous placez sur la page. Elle 
 | [Modèles](#simple-vorlagen) | créations prêtes à l'emploi pour la page, comme nouvelle page ou comme nouveau document |
 | [Mises en page](#simple-layouts) | mises en page de base avec emplacements de photo, textes et aplats de couleur pour la page actuelle |
 | [Éléments](#simple-elemente) | formes, lignes, icônes, autocollants, cadres photo, grilles, graphiques, arrière-plans, tableau, code QR |
-| [Texte](#simple-text) | titre, sous-titre, texte courant et les styles de paragraphe du document |
+| [Texte](#simple-text) | titre, sous-titre, texte courant, les styles de paragraphe du document et des [combinaisons de polices](#simple-text-combos) prêtes à l'emploi |
 | [Photos](#simple-fotos) | vos propres images et les images qui se trouvent déjà dans le document |
 | [Recherche d'images](#simple-bildersuche) | photos et icônes libres d'Internet, avec auteur et licence |
-| [Marque](#simple-marke) | couleurs de marque, polices, logos et styles de paragraphe du paquet CI |
+| [Marque](#simple-marke) | couleurs de marque, polices, logos et styles de paragraphe du paquet CI ; [palettes de couleurs et paires de polices](#simple-marke-styles) pour tout le document |
 | [IA](#simple-ki) | dessiner, améliorer, agrandir et détourer des images avec l'IA, traduire des textes |
 | [Calques](#simple-ebenen) | les objets de la page sous forme de liste : sélectionner, ordonner, masquer, verrouiller |
 
@@ -328,13 +331,13 @@ Mises en page avec un aplat dans la couleur principale du document (avec un paqu
 
 ## Éléments {#simple-elemente}
 
-L'onglet **Éléments** contient tout ce dont vous avez besoin pour la mise en forme. En haut se trouve un champ de recherche, puis viennent les sections **Formes**, **Lignes**, **Traits et accents**, **Illustrations**, **Icônes**, **Badges et autocollants**, **Cadres et grilles**, **Tableaux**, **Graphiques**, **Arrière-plans**, **Maquettes** et **Plus**. Chaque section affiche les éléments les plus importants ; **Tout afficher ›** ouvre la section entière, **‹ Éléments** ramène à la vue d'ensemble.
+L'onglet **Éléments** contient tout ce dont vous avez besoin pour la mise en forme. En haut se trouve un champ de recherche, puis viennent les sections **Formes**, **Lignes**, **Traits et accents**, **Illustrations**, **Images IA** (voir [Générer une image avec l’IA](#simple-elemente-ai)), **Icônes**, **Badges et autocollants**, **Cadres et grilles**, **Tableaux**, **Graphiques**, **Arrière-plans**, **Maquettes** et **Plus**. Chaque section affiche les éléments les plus importants ; **Tout afficher ›** ouvre la section entière, **‹ Éléments** ramène à la vue d'ensemble.
 
 Si vous cliquez sur un élément, il se place au milieu de la page visible ; si vous le faites glisser, il se place là où vous le relâchez. Les couleurs suivent le document : si un paquet CI est lié, TANGENTA utilise sa couleur principale. Modifiez ensuite la couleur dans la [barre contextuelle](#simple-context).
 
 **Favoris et utilisés récemment :** l'étoile qui apparaît au survol en haut à droite d'une vignette ajoute l'élément aux **Favoris** ; ils figurent tout en haut de l'onglet. En dessous, **Utilisés récemment** affiche les éléments que vous avez insérés en dernier.
 
-**Rechercher :** saisissez votre terme dans le champ **Rechercher formes, icônes, autocollants …**. Les résultats sont classés par type, les meilleurs d'abord. La recherche porte sur les noms en français et en anglais, aussi sans accents : « téléphone », « phone », « flèche », « cœur » ou « soldes ». Dans une section ouverte, le champ **Rechercher dans « … »** ne cherche que dans cette section.
+**Rechercher :** saisissez votre terme dans le champ **Rechercher formes, icônes, autocollants …**. Les résultats sont classés par type, les meilleurs d'abord. La recherche porte sur les noms en français et en anglais, aussi sans accents : « téléphone », « phone », « flèche », « cœur » ou « soldes ». Dans une section ouverte, le champ **Rechercher dans « … »** ne cherche que dans cette section. Si la recherche ne trouve rien, l'onglet propose **Générer une image avec l’IA : « … »** : un clic ouvre la boîte de dialogue avec le terme recherché comme description (voir [Générer une image avec l’IA](#simple-elemente-ai)).
 
 ### Formes {#simple-elemente-shapes}
 
@@ -387,6 +390,31 @@ Si vous sélectionnez une illustration multicolore, la barre contextuelle affich
 > **Remarque sur les licences :** Vous pouvez utiliser les illustrations librement, y compris pour des imprimés commerciaux. Si vous transmettez une illustration d'OpenMoji, citez la source, par exemple « Illustration : OpenMoji, CC BY-SA 4.0 ». Les logos sont des marques de leurs propriétaires : utilisez-les uniquement là où la marque est visée (par exemple « Suivez-nous sur Instagram ») et respectez les directives de la marque. Les textes des licences se trouvent avec le programme (LICENSE-FluentEmoji.txt, LICENSE-OpenMoji.txt, LICENSE-SimpleIcons.txt).
 
 Les illustrations se trouvent dans un fichier à part à côté du programme (graphics/graphics.pack, environ 11 Mo). S'il manque, la section affiche un avertissement ; réparez alors l'installation.
+
+### Générer une image avec l’IA {#simple-elemente-ai}
+
+Si vous ne trouvez ni photo ni illustration adaptée, une IA peint une image d'après votre description : une photo, une illustration, une aquarelle ou une illustration en flat design.
+
+Voici comment ouvrir la boîte de dialogue **Générer une image avec l’IA** :
+
+| Où | Quoi |
+|---|---|
+| Onglet **Éléments**, section **Images IA** (après les illustrations) | le grand bouton **Générer une image avec l’IA …** ; les deux exemples en dessous ouvrent la boîte de dialogue avec cette phrase |
+| Recherche dans l'onglet **Éléments** ou [Recherche d'images](#simple-bildersuche) sans résultat | **Générer une image avec l’IA : « … »** avec le terme recherché comme description |
+| Onglet [IA](#simple-ki) | **Générer une image avec l’IA** |
+| [Barre contextuelle](#simple-context) d'un cadre photo vide | **Image IA …** : l'image est créée directement aux proportions du cadre |
+
+1. Décrivez ce que l'image doit montrer, par exemple « Lac de montagne avec panorama alpin en automne ». Le français suffit.
+2. Cliquez sur un **Style** : **Photo**, **Illustration**, **Aquarelle**, **Flat design**, **3D**, **Dessin**, **Peinture à l’huile** ou **BD**.
+3. Les **Proportions** sont déjà choisies de façon adaptée : comme le cadre photo sélectionné, comme l'image sélectionnée, sinon comme la page. Sous **Variantes**, choisissez 2, 3 ou 4 images.
+4. Cliquez sur **Générer les images**, puis sur la meilleure variante.
+5. **Insérer** la place au milieu de la page (sur toute la page si elle en a les proportions), **Placer dans le cadre** dans le cadre photo sélectionné, **Remplacer l’image** à la place de l'image sélectionnée. C'est une seule étape d'annulation.
+
+Au-dessus du bouton est indiqué à quel fournisseur votre description est envoyée ; la facturation s'y fait à l'usage, chaque variante est une image distincte. Il faut pour cela un accès IA à OpenAI ou Google Gemini avec clé API ; s'il manque, **Configurer l’IA …** mène aux options.
+
+> **Pour l'impression :** Une image de l'IA a environ 1000 à 1500 pixels, soit environ 125 dpi sur un flyer A4. Laissez cochée la case **Augmenter ensuite la résolution pour l’impression** : après l'insertion, [Augmenter la résolution](08-bitmaps.md#dlg-ai-upscale) s'ouvre avec la nouvelle image et la porte à 300 dpi sur votre ordinateur, sans frais.
+
+La provenance et la description figurent ensuite dans le nom de l'image (onglet **Calques**), la description aussi comme texte de remplacement. Tous les réglages en détail : [Générer une image avec l’IA](08-bitmaps.md#dlg-ai-generate).
 
 ### Icônes {#simple-elemente-icons}
 
@@ -565,6 +593,17 @@ Si le document a un paquet CI, les textes prennent ses styles de paragraphe (tit
 
 > **Astuce :** La touche `T` insère aussitôt un texte, voir [Lettres T, R, C et L](#simple-letters).
 
+### Combinaisons de polices {#simple-text-combos}
+
+Sous **Combinaisons de polices** figurent environ 40 mises en forme de texte prêtes à l'emploi : titre avec sous-titre, citation, prix, remise, « soldes » en triple, inauguration, invitation, Save the Date, concert, marché aux puces, horaires d'ouverture, bon cadeau, date, chapitre, jubilé et d'autres encore. Chacune est un groupe de textes en deux ou trois polices assorties, parfois avec une ligne ou un bandeau de couleur.
+
+- **Cliquer** insère la mise en forme au milieu de la page, au plus aux trois cinquièmes de la largeur de la page. **Faire glisser** la place à l'endroit où vous relâchez le bouton de la souris. Dans les deux cas, c'est une seule étape d'annulation.
+- **Modifier le texte :** double-cliquez sur un texte du groupe et tapez le vôtre.
+- **Couleurs :** les mises en forme arrivent dans les couleurs du document (paquet CI ou [palette de couleurs](#simple-marke-styles)) ; modifiez-les ensuite avec **Modifier les couleurs** dans la barre contextuelle.
+- **Polices :** par défaut, chaque mise en forme utilise des polices libres fournies avec TANGENTA. Si le document a un paquet CI ou une [paire de polices](#simple-marke-fonts), l'option **Dans les polices du CI** ou **Dans les polices du document** apparaît au-dessus : activée, les titres prennent la police de titre, les autres textes la police de texte. Si le CI n'autorise aucune police étrangère, l'option est toujours activée.
+
+Si l'une des polices prévues manque sur votre ordinateur, TANGENTA en prend une semblable qui est installée. Avec **Outils > Installer des polices**, vous installez après coup les polices fournies.
+
 ## Photos {#simple-fotos}
 
 L'onglet **Photos** est destiné à vos propres images :
@@ -581,6 +620,8 @@ L'onglet **Recherche d’images** contient toute la [recherche d'images](10-bild
 1. Saisissez dans le champ de recherche ce que la photo doit montrer, par exemple « tournesol », et cliquez sur **Rechercher**.
 2. Cliquez sur une photo : elle se place au milieu de la page. Ou faites-la glisser à l'endroit voulu ou sur un cadre photo.
 3. Si un cadre photo est sélectionné, la photo cliquée se place dans le cadre. Un double-clic affiche la photo en grand.
+
+Si la recherche ne trouve rien, **Générer une image avec l’IA : « … »** apparaît sous la remarque : l'IA peint ce que vous cherchez (voir [Générer une image avec l’IA](#simple-elemente-ai)).
 
 Sous **Photos et icônes**, choisissez ce qui est recherché ; **Sources et licences** affiche les archives, l'option **libres d'utilisation uniquement** et les clés. **Afficher :** masque les résultats de certaines archives, **Charger plus** récupère d'autres résultats, **Résolution :** détermine la version insérée. L'auteur et la licence figurent ensuite dans le nom de l'image (onglet **Calques** ou gestionnaire d'objets) et brièvement dans la barre d'état. Certaines archives nécessitent une clé ; la façon de la saisir est décrite sous [Recherche d'images](10-bildersuche.md#dlg-image-search).
 
@@ -599,12 +640,65 @@ L'onglet **Marque** affiche l'identité visuelle de votre entreprise ou de votre
 
 Si le document n'est lié à aucun paquet CI, l'onglet l'indique et propose **Lier un paquet CI …** (voir [Lier un document à un CI](17-ci-projekte.md#dlg-ci-link)). En dessous figurent les **Couleurs du document**, à cliquer.
 
+### Style du document {#simple-marke-styles}
+
+Sous **Style du document**, vous modifiez les couleurs et les polices de tout le document en une fois : toutes les pages, un clic, une seule étape d'annulation. Vous adaptez ainsi un modèle en quelques secondes aux couleurs de votre association ou de votre entreprise, même sans paquet CI.
+
+#### Rôles des couleurs {#simple-marke-roles}
+
+TANGENTA attribue les couleurs du document à cinq rôles et les affiche sous forme de champs ronds :
+
+| Rôle | Sous le champ | Ce qui en fait partie |
+|---|---|---|
+| **Couleur principale** | Princ. | la teinte (hors noir, blanc et gris) qui couvre la plus grande surface, par exemple un bandeau de couleur ou le titre |
+| **Couleur secondaire** | Second. | la teinte suivante |
+| **Accent** | Accent | la couleur restante la plus intense, souvent de petits éléments accrocheurs |
+| **Arrière-plan** | Fond | la couleur d'arrière-plan des pages ou l'[arrière-plan](#simple-elemente-backgrounds) |
+| **Texte** | Texte | la couleur de la plupart des textes |
+
+Un clic sur un champ ouvre la sélection de couleurs ; la nouvelle couleur remplace le rôle dans tout le document. Les tons plus clairs et plus foncés de la même couleur suivent : une nuance légère de la couleur principale devient une nuance légère de la nouvelle. Un champ en pointillés signifie que le rôle manque encore dans le document ; pour l'arrière-plan, un clic définit alors la couleur d'arrière-plan des pages.
+
+#### Palettes de couleurs {#simple-marke-palettes}
+
+Environ 30 palettes de cinq couleurs chacune, une pour chaque rôle. Un clic recolore le document : surfaces, dégradés, motifs, contours, texte, ombres bloc, tableaux et graphiques, ainsi que les styles de paragraphe, la [palette du document](05-fuellung-kontur.md) et la couleur d'arrière-plan des pages. Si le document n'a pas encore d'arrière-plan et que le fond de la palette n'est pas blanc, les pages le reçoivent comme couleur d'arrière-plan, afin que, par exemple, le texte clair d'une palette sombre reste lisible. Si en revanche le fond du document est sombre ou d'une couleur intense (par exemple une affiche rouge avec du texte blanc) et que la palette est claire, le clair et le foncé restent tels quels : le fond prend la couleur principale de la palette (ou sa couleur de texte foncée), le texte son fond clair. **Afficher les … palettes ›** les affiche toutes. La palette choisie est entourée.
+
+La palette devient ensuite le style du document et est enregistrée avec lui : les nouvelles formes, les autocollants, les mises en page, les textes et les combinaisons de polices arrivent dans ses couleurs.
+
+#### Paires de polices {#simple-marke-fonts}
+
+Environ 20 paires composées d'une police de titre et d'une police de texte, par exemple **Classique**, **Moderne**, **Affiche**, **Élégant** ou **Manuscrit**. Un clic met tous les titres dans la police de titre et le reste du texte dans la police de texte. Est considéré comme titre ce qui est nettement plus grand que le texte courant (d'au moins un quart), les paragraphes avec un style de titre et les textes « Titre » et « Sous-titre » de l'onglet Texte. Les styles de paragraphe changent aussi. Les nouveaux textes arrivent ensuite dans la paire de polices. Une paire affichée en gris nécessite une police qui manque sur votre ordinateur ; son info-bulle la nomme.
+
+#### Ce qui reste inchangé {#simple-marke-keep}
+
+Les objets et les calques verrouillés conservent leurs couleurs et leurs polices (l'arrière-plan verrouillé sur le calque « Arrière-plan » change toutefois de couleur), de même que les photos et les maquettes. Les couleurs liées à une couleur de marque du CI restent liées au CI.
+
+Avec un paquet CI, les **Couleurs de marque** figurent en premier comme palette et les **Polices** du CI comme paire. Si le CI n'autorise aucune couleur ou police étrangère, seules celles-ci sont proposées.
+
+### Couleurs des photos {#simple-photo-colors}
+
+Si le document contient des photos, la section **Couleurs des photos** affiche leurs couleurs principales (celles des photos de la page actuelle d'abord). Un clic sur une couleur colore l'objet sélectionné. **Appliquer comme palette de couleurs** en fait une palette : les couleurs les plus intenses deviennent la couleur principale et la couleur secondaire, la plus claire (éclaircie) l'arrière-plan, la plus foncée la couleur du texte. Les mêmes couleurs de photos figurent dans la sélection de couleurs de la barre contextuelle sous **Couleurs photo**. Pour reprendre les couleurs d'une seule photo, cliquez sur la photo avec le bouton droit de la souris : **Reprendre les couleurs de la photo**.
+
+### Changer la couleur partout {#simple-color-replace}
+
+Remplacer une couleur du document par une autre sur toutes les pages :
+
+1. Dans l'onglet **Marque**, cliquez sur **Changer la couleur partout …**.
+2. Sous **Quelle couleur remplacer ?**, choisissez une couleur du document.
+3. Choisissez la nouvelle couleur.
+
+C'est exactement cette couleur qui est remplacée, partout où elle apparaît : remplissages, étapes de dégradé, motifs, contours, texte, effets et styles. L'opacité est conservée. Les objets verrouillés et les photos restent tels quels. Le tout constitue une seule étape d'annulation.
+
+C'est plus rapide depuis la barre contextuelle : avec un objet sélectionné, ouvrez la sélection de couleurs, activez en bas **Changer partout** et cliquez sur la nouvelle couleur. Ce n'est alors pas seulement l'objet qui reçoit la nouvelle couleur, mais chaque endroit du document qui avait l'ancienne couleur.
+
+Si des objets portent la couleur en tant que couleur de marque liée du CI, TANGENTA pose la question dans la fenêtre **Changer la couleur partout** : ces objets restent liés au CI et conservent leur couleur ; **Changer les autres** remplace la couleur à tous les autres endroits.
+
 ## IA {#simple-ki}
 
 L'onglet **IA** réunit les fonctions d'IA sous forme de grands boutons. Un bouton reste grisé tant que rien d'approprié n'est sélectionné ; son info-bulle en indique la raison.
 
 | Bouton | Effet | Nécessite |
 |---|---|---|
+| **Générer une image avec l’IA** | une nouvelle image d'après votre description, 2 à 4 variantes (voir [Générer une image avec l’IA](#simple-elemente-ai)) | accès IA avec modèle d'image |
 | **Dessiner avec l’IA** | un modèle d'image dessine la photo au crayon, au fusain ou à l'aquarelle | accès IA avec modèle d'image |
 | **Améliorer l’image** | optimiser les couleurs et la lumière avec l'IA | accès IA avec modèle d'image |
 | **Agrandir l’image** | complète l'image manquante jusqu'au bord de la page avec fond perdu | accès IA avec modèle d'image |
@@ -640,6 +734,30 @@ En « Simple », une seule lettre insère aussitôt un objet au milieu de la pag
 
 Les lettres n'agissent que si vous n'êtes pas en train de modifier un texte et qu'aucun champ de saisie n'a le curseur. Lorsque vous tapez dans un texte ou dans un champ, elles s'écrivent normalement. Dans « Avancé », ces lettres n'ont pas cet effet.
 
+## Recherche de commandes {#simple-command-search}
+
+La **Recherche de commandes** trouve n'importe quelle commande de TANGENTA, y compris celles qui manquent dans les menus courts de « Simple », ainsi que les passages correspondants de l'aide. Vous accédez ainsi par exemple à « Adapter le texte au trajet », « Publipostage » ou « Imposition » sans passer en « Avancé ».
+
+Voici comment l'ouvrir :
+
+- appuyez sur `/` (uniquement en « Simple », pas pendant que vous écrivez dans un texte ou dans un champ),
+- appuyez sur `Ctrl+F` (dans toutes les perspectives sauf « Adobe® InDesign® » : là, `Ctrl+F` recherche du texte comme d'habitude),
+- cliquez sur **Rechercher** dans la [barre supérieure](#simple-topbar) ou
+- choisissez **Aide > Recherche de commandes …**.
+
+Tapez ce que vous voulez faire, par exemple « courbes », « fond perdu » ou « insérer une page ». Les résultats apparaissent dès la saisie, même sans accents (« resolution » trouve « résolution ») et avec des mots anglais (« export »).
+
+| Partie de la liste | Signification |
+|---|---|
+| **Commandes** | le nom de la commande, en dessous son menu (par exemple **Bitmaps**), à droite le raccourci clavier ; les commandes à cocher affichent **activé** ou **désactivé** |
+| commandes grisées | indisponibles pour l'instant ; la raison figure en dessous, par exemple « Sélectionnez d’abord une image. » |
+| **Aide** | sections de l'aide ; un clic ouvre l'aide à cet endroit |
+| **Rechercher dans toute l’aide : « … »** | ouvre l'aide avec toutes les pages qui contiennent ces mots |
+
+Sans terme de recherche, la liste affiche **Utilisés récemment** et des **Suggestions** adaptées à la sélection, pour une image par exemple **Augmenter la résolution avec l’IA …**.
+
+Avec `↑` et `↓`, vous choisissez un résultat, `Enter` l'exécute, `Esc` ferme la recherche ; un clic sur un résultat a le même effet que `Enter`. La commande agit exactement comme depuis le menu, avec sa propre étape d'annulation. En « Avancé », la Recherche de commandes existe aussi (`Ctrl+F`, **Aide > Recherche de commandes …**).
+
 ## La barre contextuelle {#simple-context}
 
 La barre contextuelle en haut n'affiche que l'essentiel pour ce que vous avez sélectionné. C'est la barre de propriétés d'« Avancé » sous une forme courte, avec de grands boutons.
@@ -647,8 +765,8 @@ La barre contextuelle en haut n'affiche que l'essentiel pour ce que vous avez s�
 | Sélection | Boutons |
 |---|---|
 | rien | **Format de page** (avec **Taille personnalisée**), largeur et hauteur, **Portrait** et **Paysage**, **Arrière-plan** (couleur des pages), **Fond perdu :** |
-| texte | **Police**, **Plus petit**, taille de police, **Plus grand**, **Couleur**, **Gras**, **Italique**, **Alignement** (aligné à gauche, centré, aligné à droite, justifié), **Souligné**, **Barré**, **Majuscules et minuscules**, **Liste**, **Espacements**, **Transparence**, voir [Mettre en forme le texte](#simple-context-text) |
-| forme, groupe, cadre photo | **Remplissage**, **Contour** (épaisseur et couleur, **Aucun contour**), **Angles** (pour les rectangles), **Transparence**, **Miroir** |
+| texte | **Police**, **Plus petit**, taille de police, **Plus grand**, **Couleur**, **Gras**, **Italique**, **Alignement** (aligné à gauche, centré, aligné à droite, justifié), **Souligné**, **Barré**, **Majuscules et minuscules**, **Liste**, **Espacements**, **Effets**, **Transparence**, voir [Mettre en forme le texte](#simple-context-text) et [Effets de texte](#simple-text-effects) |
+| forme, groupe, cadre photo | **Remplissage**, **Contour** (épaisseur et couleur, **Aucun contour**), **Angles** (pour les rectangles), **Transparence**, **Miroir** ; pour un cadre photo vide, d'abord **Image IA …** (voir [Générer une image avec l’IA](#simple-elemente-ai)) |
 | illustration (multicolore) | **Modifier les couleurs** au lieu de **Remplissage**, voir [Modifier les couleurs](#simple-graphics-colors), en plus **Contour**, **Transparence** et **Miroir** |
 | ligne | **Couleur**, **Épaisseur**, **Type de tiret**, **Extrémités de ligne** (aussi **Début** et **Fin** séparément, voir [Lignes](#simple-elemente-lines)), **Transparence**, **Miroir** |
 | image | les outils d'image, voir [Modifier des images](#simple-image) ; en plus **Bordure**, **Transparence** et **Miroir** |
@@ -661,7 +779,7 @@ Si la fenêtre est étroite, les boutons n'affichent que leur icône (le nom fig
 
 **Plus …** ouvre les boîtes de dialogue complètes comme dans « Avancé », selon la sélection par exemple **Caractère et paragraphe …**, **Styles …**, **Remplissage …**, **Remplissage dégradé …**, **Plume de contour …**, **Angles …**, **Transformer …** et **Propriétés de l’objet …**. Si rien n'est sélectionné, il propose **Mise en page …**, **Arrière-plan …** et **Gérer les pages …** ; pour une image, toutes les commandes du menu **Bitmaps**.
 
-**Choisir des couleurs :** un bouton de couleur ouvre une sélection avec les **Couleurs de marque** du CI, les **Couleurs du document** et les **Couleurs de base** ; **Aucune** supprime la couleur, **Autres couleurs …** ouvre la boîte de dialogue complète des couleurs. Une couleur de marque reste liée au CI.
+**Choisir des couleurs :** un bouton de couleur ouvre une sélection avec les **Couleurs de marque** du CI, les **Couleurs du document**, les **Couleurs photo** (couleurs principales des photos du document, voir [Couleurs des photos](#simple-photo-colors)) et les **Couleurs de base** ; **Aucune** supprime la couleur, **Autres couleurs …** ouvre la boîte de dialogue complète des couleurs. Une couleur de marque reste liée au CI. Si la couleur actuelle apparaît aussi ailleurs dans le document, l'option **Changer partout** figure en bas : activée, la couleur choisie la remplace sur toutes les pages, voir [Changer la couleur partout](#simple-color-replace).
 
 **Fond perdu :** distance jusqu'à laquelle les arrière-plans et les images peuvent dépasser le bord de la page. Les imprimeries demandent généralement 3 mm. La valeur s'applique aussi à **PDF pour l’imprimerie**.
 
@@ -676,6 +794,33 @@ Si vous êtes en train de modifier un texte, les boutons agissent sur la sélect
 | **Liste** | **Aucune liste**, **Puces** (•) ou **Numérotation** (1., 2., 3. …). Les numéros se suivent sur les paragraphes numérotés consécutifs ; chaque paragraphe (`Enter`) est un élément de la liste |
 | **Espacements** | **Interlettrage** (en millièmes de la taille de police, −200 à 800 ; 0 = normal) et **Interligne** (50 à 300 % ; 100 % = normal), chacun avec un curseur. Pendant que vous faites glisser, vous voyez l'effet ; le tout constitue une seule étape d'annulation |
 | **Transparence** | comme pour les formes, 0 % = opaque |
+
+### Effets de texte {#simple-text-effects}
+
+**Effets** dans la barre contextuelle ouvre, pour un texte sélectionné, une sélection avec des aperçus : chaque vignette montre les premiers caractères de votre texte dans sa police et sa couleur, avec l'effet. Un clic applique l'effet à tous les textes sélectionnés ; en dessous, le curseur **Intensité** règle la force de l'effet.
+
+| Groupe | Effet | Résultat |
+|---|---|---|
+| **Style** | **Aucun** | retire l'effet de style ; un texte creux est de nouveau rempli |
+| | **Ombre** | ombre en biais sous le texte ; intensité = distance et douceur |
+| | **Soulevé** | ombre douce juste en dessous : le texte flotte au-dessus de la page |
+| | **Creux** | seulement le contour des lettres, dans la couleur du texte ; intensité = épaisseur du trait |
+| | **Contour** | bordure colorée autour des lettres, le remplissage reste ; intensité = largeur de la bordure |
+| | **Lueur** | halo doux de la couleur du texte (pour un texte noir ou gris, dans la couleur principale du document) |
+| | **Décalé** | lettres creuses sur un aplat de couleur décalé |
+| | **Arrière-plan** | aplat de couleur derrière le texte pour le mettre en valeur ; intensité = débord autour du texte |
+| | **Bloc** | ombre massive comme taillée dans un bloc |
+| **Forme** | **Droit** | retire la déformation |
+| | **Arche** | texte en arc ; curseur vers la droite = par le haut, vers la gauche = par le bas |
+| | **Vague** | texte en vague |
+| | **Renflement** | texte plus haut au milieu |
+| | **Perspective** | le texte fuit vers l'arrière |
+
+- Un style et une forme peuvent se combiner, par exemple **Ombre** avec **Arche**. Le curseur agit sur l'effet sur lequel vous avez cliqué en dernier ; l'intitulé à sa gauche le nomme.
+- Chaque clic est une étape d'annulation, de même que chaque déplacement du curseur.
+- Contour, Arrière-plan, Décalé et Bloc utilisent une couleur du document qui se distingue nettement du texte (généralement la couleur secondaire).
+- Le texte reste du texte : vous continuez à le modifier par un double-clic. Si vous modifiez ensuite fortement le texte ou la largeur, cliquez à nouveau sur la forme pour qu'elle s'ajuste.
+- Les effets sont ceux d'« Avancé » : [Ombre portée et ombre bloc](07-effekte.md), contour du texte et [Enveloppe](07-effekte.md#docker-envelope). Vous y réglez précisément la couleur, la direction et tout le reste. Dans le PDF et à l'impression, ils ont le même aspect que sur la page.
 
 ### Lignes, bordure et miroir {#simple-context-lines}
 
@@ -742,6 +887,7 @@ En « Simple », un clic droit sur un objet ouvre un menu court :
 | **Aligner sur la page ›** | **Gauche**, **Centre**, **Droite**, **Haut**, **Milieu**, **Bas**, comme sous [Position](#simple-position) |
 | **Calque ›** | **Mettre au premier plan**, **Avancer**, **Reculer**, **Mettre à l’arrière-plan** |
 | **Lien …**, **Texte de remplacement …** | un lien ou une description pour les lecteurs d'écran sur l'objet |
+| **Reprendre les couleurs de la photo** | uniquement pour une photo : ses couleurs principales comme palette de couleurs sur tout le document, voir [Couleurs des photos](#simple-photo-colors) |
 | **Verrouiller l'objet** ou **Déverrouiller l'objet** | un objet verrouillé ne peut plus être déplacé ni modifié |
 | **Grouper** ou **Dissocier** | réunit plusieurs objets sélectionnés en un groupe ou le dissout |
 | **Toutes les commandes …** | ouvre au même endroit le menu contextuel complet comme dans « Avancé » |
@@ -891,11 +1037,61 @@ Le contenu est mis à l'échelle de façon uniforme et centré, rien n'est défo
 
 La barre d'état indique ensuite où se trouve le fichier. Les images de plusieurs pages reçoivent un numéro dans leur nom, par exemple `Affiche-1.png`, `Affiche-2.png`. Les formats papier sont écrits en image à 150 dpi, les formats d'écran exactement avec leurs pixels.
 
-Si le document est lié à un CI, TANGENTA vérifie les règles du CI avant un PDF, comme pour **Partager en PDF**. Le CMJN nécessite Ghostscript ; s'il manque, le PDF est tout de même créé et la barre d'état indique ce qui manque.
+Avant un **PDF pour l’imprimerie**, TANGENTA vérifie les pages choisies, voir [Vérifier avant l’impression](#simple-print-check) ; les règles d'un CI lié en font partie. Avant un **PDF à envoyer**, il vérifie seulement les règles du CI, comme pour **Partager en PDF**. Le CMJN nécessite Ghostscript ; s'il manque, le PDF est tout de même créé et la barre d'état indique ce qui manque.
 
 > **Attention :** Pour l'impression, les photos ont besoin d'environ 300 dpi à la taille imprimée. La façon de trouver et d'agrandir les photos trop petites est décrite dans [Augmenter la résolution des images pour l'impression](18-ablaeufe.md#workflow-upscale).
 
 Pour en savoir plus : [Préparer pour l'impression](12-dateien.md#print-ready), [PDF](12-dateien.md#dlg-pdf), [Exporter](12-dateien.md#dlg-export).
+
+### Vérifier avant l’impression {#simple-print-check}
+
+Avant d'écrire un **PDF pour l’imprimerie**, TANGENTA vérifie les pages choisies à la recherche des erreurs d'impression les plus fréquentes. S'il ne trouve rien, il télécharge directement. Sinon, il affiche la liste **Vérifier avant l’impression** :
+
+- Chaque point indique le problème, la page et ce qu'il faut faire.
+- **Aller à** affiche la page et sélectionne l'objet. Le téléchargement n'a alors pas lieu ; corrigez l'objet, puis cliquez de nouveau sur **Télécharger**.
+- **Corriger** corrige le problème en un clic lorsque c'est possible ; TANGENTA vérifie ensuite de nouveau. Chaque **Corriger** est une étape d'annulation.
+- **Télécharger quand même** écrit le PDF tel quel ; **Annuler** n'écrit rien.
+
+Vous ouvrez aussi la liste sans télécharger : **Vérifier avant l’impression …** dans le volet **Télécharger**, sous **PDF pour l’imprimerie**, ou **Fichier > Vérifier avant l’impression …**. Là, **Télécharger le PDF pour l’imprimerie …** télécharge ensuite sans autre vérification.
+
+| Élément vérifié | Pourquoi | **Corriger** |
+|---|---|---|
+| texte, code QR, code-barres, tableau ou graphique dans la [marge de sécurité](#simple-guides) (4 mm de la coupe) | l'imprimerie coupe à environ 1 mm près ; ce qui est si près du bord paraît de travers ou est rogné | le place dans la zone sûre s'il y tient |
+| texte qui dépasse le bord de la page | une partie disparaît à la coupe | le place dans la zone sûre |
+| petites formes et images tout près du bord | comme pour le texte | les déplace vers l'intérieur |
+| surfaces, photos et cadres qui atteignent le bord, mais pas tout à fait le fond perdu, ou qui s'arrêtent juste avant | après la coupe, il reste une bande blanche, ou le fond perdu complété par effet miroir se remarque | les étend jusqu'au bord du fond perdu : surfaces étirées, photos, cadres et groupes agrandis uniformément |
+| images de moins de 300 dpi à la taille imprimée | elles paraissent floues à l'impression | ouvre [Augmenter la résolution avec l’IA](08-bitmaps.md#dlg-ai-upscale) pour cette image (sur demande pour toutes les images) |
+| cadres photo vides (« Faites glisser une photo ici ») et cellules d'image vides de tableaux | ils restent vides à l'impression | supprime le cadre photo vide |
+| texte d'exemple des mises en page et de l'onglet **Texte**, par exemple « Titre », « Votre texte ici … » ou « Lorem ipsum » | il serait imprimé tel quel | supprime le texte d'exemple |
+| texte de moins de 6 pt | difficilement lisible à l'impression | agrandit les passages trop petits à 6 pt |
+| contraste faible entre le texte et l'arrière-plan (moins de 3 : 1) | à l'impression, le texte paraît encore plus pâle | met le texte en noir ou en blanc, selon ce qui est le plus lisible |
+| couleurs et polices qui n'appartiennent pas au CI lié | l'identité visuelle n'est pas respectée | – (choisir une couleur de marque ou une police dans l'onglet [Marque](#simple-marke)) |
+| autres points du contrôle en amont du PDF : polices manquantes, QR-facture non valable, filets, couleurs RVB … | voir [PDF](12-dateien.md#dlg-pdf) | – |
+
+Les points rouges sont des erreurs, les orange des avertissements. Les points avec un **i** bleu sont des remarques et ne bloquent pas le téléchargement. Par exemple, pour une surface unie qui va exactement jusqu'au bord, TANGENTA complète le fond perdu par effet miroir lors du téléchargement ; cela ne se voit pas.
+
+> **Astuce :** Cochez en haut de la liste la case **Afficher la marge de sécurité sur la page**. Vous voyez alors déjà pendant la mise en forme la ligne à l'intérieur de laquelle le texte et les éléments importants doivent se trouver.
+
+## Marge de sécurité, repères et colonnes {#simple-guides}
+
+Le menu **Affichage** de « Simple » contient trois aides pour un alignement propre. Elles n'apparaissent qu'à l'écran, jamais à l'impression, dans le PDF ou dans les images.
+
+| Commande | Effet |
+|---|---|
+| **Afficher la marge de sécurité** | une ligne pointillée orange à 4 mm à l'intérieur du bord de la page. Le texte, les logos et tout ce qui est important doivent rester à l'intérieur de cette ligne ; ce qui la dépasse peut être rogné à la coupe. Un second clic la masque |
+| **Repères** | affiche et masque les repères |
+| **Colonnes et marges …** | place des repères pour une marge tout autour et des colonnes de même largeur, voir [Colonnes et marges](#simple-columns) |
+
+La ligne pointillée rouge à l'extérieur de la page est le fond perdu : les photos et les surfaces à fond perdu doivent dépasser du bord jusque-là. Vous le réglez dans la [barre contextuelle](#simple-context) sous **Fond perdu :**.
+
+### Colonnes et marges {#simple-columns}
+
+1. Choisissez **Affichage > Colonnes et marges …**.
+2. Réglez **Marge :**, **Colonnes :** et **Espace entre les colonnes :**. L'aperçu à droite montre la page avec les colonnes.
+3. Avec **Sur toutes les pages**, les lignes sont placées sur chaque page, sinon seulement sur la page actuelle.
+4. Cliquez sur **Placer les repères**.
+
+Les lignes apparaissent dans la couleur définie dans les options (vert). Un nouveau **Placer les repères** les remplace, **Supprimer les colonnes et marges** les retire ; les repères que vous avez tirés vous-même restent. Dans les deux cas, c'est une étape d'annulation. Les [repères](11-seiten-ebenen.md#guides) d'« Avancé » offrent davantage de possibilités (grille, lignes individuelles, couleurs).
 
 ## Conseils lors de la première utilisation {#simple-hinweise}
 

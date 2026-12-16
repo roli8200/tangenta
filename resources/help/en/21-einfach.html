@@ -428,7 +428,7 @@ AskPerspective=0
 <tbody>
 <tr>
 <td><strong>File</strong></td>
-<td>New, New from Template, Open, Open Recent, Save, Save As, Save as Template, <strong>Resize …</strong>, <strong>Download …</strong>, Share as PDF, Export, Print, Exit</td>
+<td>New, New from Template, Open, Open Recent, Save, Save As, Save as Template, <strong>Resize …</strong>, <strong>Download …</strong>, <strong>Check Before Printing …</strong>, Share as PDF, Export, Print, Exit</td>
 </tr>
 <tr>
 <td><strong>Edit</strong></td>
@@ -436,7 +436,7 @@ AskPerspective=0
 </tr>
 <tr>
 <td><strong>View</strong></td>
-<td>Zoom In, Zoom Out, Zoom to Page, Book View, Language</td>
+<td>Zoom In, Zoom Out, Zoom to Page, Book View, <strong>Show Safety Margin</strong>, Guidelines, <strong>Columns and Margins …</strong>, Language</td>
 </tr>
 <tr>
 <td><strong>Arrange</strong></td>
@@ -448,11 +448,12 @@ AskPerspective=0
 </tr>
 <tr>
 <td><strong>Help</strong></td>
-<td>as in "Advanced", plus <strong>Show Hints Again</strong></td>
+<td>as in "Advanced" (at the top, <strong>Command Search …</strong>), plus <strong>Show Hints Again</strong></td>
 </tr>
 </tbody>
 </table>
 <p>All shortcuts work in both perspectives, including those of commands that are missing from the short menus: <code>Ctrl+Z</code> undoes, <code>F6</code> selects the Rectangle tool, <code>Ctrl+Q</code> converts to curves. In "Simple" there are also the <a href="#simple-letters">letters T, R, C and L</a>.</p>
+<p>Whatever the short menus do not show, you find with the <a href="#simple-command-search">Command Search</a>: press <code>/</code> or <code>Ctrl+F</code> and type what you want to do.</p>
 <h2 id="simple-start"><a name="simple-start"></a>The start page</h2>
 <p>The start page helps you get started: it asks "What would you like to design?" and shows formats and templates to click. It appears in both perspectives when no document is open (for example after closing the last document or when starting with <strong>Welcome Screen</strong>). In "Simple", the <strong>Home</strong> button in the top bar opens it over the document at any time; a second click takes you back.</p>
 <p><strong>Search:</strong> Type what you want to design into the search field, for example "summer party poster", "voucher" or "business card". The search finds formats and templates by name, category and keyword; accents and umlauts do not matter ("cafe" also finds "café"). The results appear as you type. <code>Enter</code> opens the first result, the Down arrow key jumps into the results.</p>
@@ -539,6 +540,10 @@ AskPerspective=0
 <td>the same document in a different format, see <a href="#simple-resize">Resize</a></td>
 </tr>
 <tr>
+<td><strong>Search</strong></td>
+<td>opens the <a href="#simple-command-search">Command Search</a>: find every command and the help, also with <code>/</code></td>
+</tr>
+<tr>
 <td><strong>Download</strong></td>
 <td>PDF for the print shop, PDF for sending, image or SVG, see <a href="#simple-download">Download</a></td>
 </tr>
@@ -568,7 +573,7 @@ AskPerspective=0
 </tr>
 <tr>
 <td><a href="#simple-text">Text</a></td>
-<td>heading, subtitle, body text and the document's paragraph styles</td>
+<td>heading, subtitle, body text, the document's paragraph styles and ready-made <a href="#simple-text-combos">font combinations</a></td>
 </tr>
 <tr>
 <td><a href="#simple-fotos">Photos</a></td>
@@ -580,7 +585,7 @@ AskPerspective=0
 </tr>
 <tr>
 <td><a href="#simple-marke">Brand</a></td>
-<td>brand colors, fonts, logos and paragraph styles from the CI package</td>
+<td>brand colors, fonts, logos and paragraph styles from the CI package; <a href="#simple-marke-styles">color palettes and font pairs</a> for the whole document</td>
 </tr>
 <tr>
 <td><a href="#simple-ki">AI</a></td>
@@ -678,10 +683,10 @@ AskPerspective=0
 <h3 id="simple-layouts-color"><a name="simple-layouts-color"></a>With Color Block</h3>
 <p>Layouts with an area in the main color of the document (with a CI package, its brand color): color band at the top, photo with a color band at the bottom, half photo and half color, color area on the left, an invitation card on a softly tinted background, a photo on a color area and a quote between two photos. The texts on the color area are light. You change the color as for any object in the <a href="#simple-context">context bar</a>.</p>
 <h2 id="simple-elemente"><a name="simple-elemente"></a>Elements</h2>
-<p>The <strong>Elements</strong> tab contains everything you need for designing. At the top is a search field, followed by the sections <strong>Shapes</strong>, <strong>Lines</strong>, <strong>Strokes and Accents</strong>, <strong>Graphics</strong>, <strong>Icons</strong>, <strong>Badges and Stickers</strong>, <strong>Frames and Grids</strong>, <strong>Tables</strong>, <strong>Charts</strong>, <strong>Backgrounds</strong>, <strong>Mockups</strong> and <strong>More</strong>. Each section shows the most important elements; <strong>Show all ›</strong> opens the whole section, <strong>‹ Elements</strong> takes you back to the overview.</p>
+<p>The <strong>Elements</strong> tab contains everything you need for designing. At the top is a search field, followed by the sections <strong>Shapes</strong>, <strong>Lines</strong>, <strong>Strokes and Accents</strong>, <strong>Graphics</strong>, <strong>AI Images</strong> (see <a href="#simple-elemente-ai">Generate Image with AI</a>), <strong>Icons</strong>, <strong>Badges and Stickers</strong>, <strong>Frames and Grids</strong>, <strong>Tables</strong>, <strong>Charts</strong>, <strong>Backgrounds</strong>, <strong>Mockups</strong> and <strong>More</strong>. Each section shows the most important elements; <strong>Show all ›</strong> opens the whole section, <strong>‹ Elements</strong> takes you back to the overview.</p>
 <p>Click an element and it goes in the middle of the visible page; drag it and it goes where you release it. The colors follow the document: if a CI package is linked, TANGENTA uses its main color. Change the color afterwards in the <a href="#simple-context">context bar</a>.</p>
 <p><strong>Favorites and recently used:</strong> The star that appears at the top right of a tile when you hover over it adds the element to the <strong>Favorites</strong>; they are at the top of the tab. Below them, <strong>Recently Used</strong> shows the elements you inserted most recently.</p>
-<p><strong>Search:</strong> Type into the field <strong>Search shapes, icons, stickers …</strong>. The results are sorted by kind, the best first. The names are searched in English and German, also without umlauts: "phone", "Telefon", "arrow", "heart" or "sale". In an open section, the field <strong>Search in “…”</strong> searches only there.</p>
+<p><strong>Search:</strong> Type into the field <strong>Search shapes, icons, stickers …</strong>. The results are sorted by kind, the best first. The names are searched in English and German, also without umlauts: "phone", "Telefon", "arrow", "heart" or "sale". In an open section, the field <strong>Search in “…”</strong> searches only there. If the search finds nothing, the tab suggests <strong>Generate Image with AI: “…”</strong>: a click opens the dialog with the search term as the description (see <a href="#simple-elemente-ai">Generate Image with AI</a>).</p>
 <h3 id="simple-elemente-shapes"><a name="simple-elemente-shapes"></a>Shapes</h3>
 <p>About 290 shapes in 16 groups: <strong>Basic Shapes</strong>, <strong>Polygons</strong> (pentagon to dodecagon, also rounded), <strong>Stars and Seals</strong> (4 to 24 points, bursts, scalloped and wavy seals, rosettes), <strong>Arrows</strong> (block, angled, curved, circular and U-turn arrows), <strong>Flowchart</strong>, <strong>Speech Bubbles</strong>, <strong>Clouds</strong>, <strong>Hearts</strong>, <strong>Banners and Ribbons</strong>, <strong>Drops</strong>, <strong>Gears</strong>, <strong>Asterisks</strong>, <strong>Flowers and Organic Shapes</strong>, <strong>Abstract Shapes</strong>, <strong>Crosses and Plus Signs</strong> and <strong>Outline Shapes</strong>.</p>
 <p><strong>Show all ›</strong> shows each group in a row; <strong>All … ›</strong> next to the group name opens the whole group, <strong>‹ Shapes</strong> takes you back to all groups. The search finds shapes in English and German, also by the name of the group: "gear", "Zahnrad", "cloud", "seal", "flowchart".</p>
@@ -762,6 +767,47 @@ AskPerspective=0
 <p><strong>Note on the licenses:</strong> You may use the graphics freely, also for printed matter you sell. Anyone who passes on a graphic from OpenMoji names the source, for example "Graphic: OpenMoji, CC BY-SA 4.0". Logos are trademarks of their owners: use them only where the brand is meant (such as "Follow us on Instagram") and observe the brand's guidelines. The license texts are included with the program (LICENSE-FluentEmoji.txt, LICENSE-OpenMoji.txt, LICENSE-SimpleIcons.txt).</p>
 </blockquote>
 <p>The graphics are stored in a separate file next to the program (graphics/graphics.pack, about 11 MB). If it is missing, the section shows a note; then repair the installation.</p>
+<h3 id="simple-elemente-ai"><a name="simple-elemente-ai"></a>Generate Image with AI</h3>
+<p>If there is no suitable photo and no graphic, an AI paints an image from your description: a photo, an illustration, a watercolor or a flat graphic.</p>
+<p>How to open the <strong>Generate Image with AI</strong> dialog:</p>
+<table>
+<thead>
+<tr>
+<th>Where</th>
+<th>What</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Elements</strong> tab, <strong>AI Images</strong> section (after the graphics)</td>
+<td>the large <strong>Generate Image with AI …</strong> button; the two examples below it open the dialog with that sentence</td>
+</tr>
+<tr>
+<td>Search in the <strong>Elements</strong> tab or <a href="#simple-bildersuche">Image Search</a> without results</td>
+<td><strong>Generate Image with AI: “…”</strong> with the search term as the description</td>
+</tr>
+<tr>
+<td><a href="#simple-ki">AI</a> tab</td>
+<td><strong>Generate Image with AI</strong></td>
+</tr>
+<tr>
+<td><a href="#simple-context">Context bar</a> of an empty photo frame</td>
+<td><strong>AI Image …</strong>: the image is created right away in the aspect ratio of the frame</td>
+</tr>
+</tbody>
+</table>
+<ol>
+<li>Describe what the image should show, for example "mountain lake with an Alpine panorama in autumn".</li>
+<li>Click a <strong>Style</strong>: <strong>Photo</strong>, <strong>Illustration</strong>, <strong>Watercolor</strong>, <strong>Flat</strong>, <strong>3D</strong>, <strong>Drawing</strong>, <strong>Oil Painting</strong> or <strong>Comic</strong>.</li>
+<li>The <strong>Aspect ratio</strong> is already chosen to fit: like the selected photo frame, like the selected image, otherwise like the page. Under <strong>Variants</strong>, choose 2, 3 or 4 images.</li>
+<li>Click <strong>Generate Images</strong> and then the best variant.</li>
+<li><strong>Insert</strong> places it in the middle of the page (filling the page in the aspect ratio of the page), <strong>Place in Frame</strong> puts it into the selected photo frame, <strong>Replace Image</strong> puts it in place of the selected image. This is one undo step.</li>
+</ol>
+<p>Above the button, the dialog says which provider your description goes to; billing is by usage there, and each variant is a separate image. This needs AI access to OpenAI or Google Gemini with an API key; if it is missing, <strong>Set Up AI …</strong> leads to the options.</p>
+<blockquote>
+<p><strong>For print:</strong> An image from the AI has about 1000 to 1500 pixels, about 125 dpi on an A4 flyer. Leave <strong>Then increase the resolution for print</strong> checked: after inserting, <a href="08-bitmaps.html#dlg-ai-upscale">Increase Resolution</a> opens with the new image and upscales it to 300 dpi on your computer at no cost.</p>
+</blockquote>
+<p>Origin and description are then in the name of the image (<strong>Layers</strong> tab), the description also as alt text. All settings in detail: <a href="08-bitmaps.html#dlg-ai-generate">Generate Image with AI</a>.</p>
 <h3 id="simple-elemente-icons"><a name="simple-elemente-icons"></a>Icons</h3>
 <p>More than 5000 icons from the free collection <strong>Tabler Icons</strong> (MIT license): phone, mail, location, clock, calendar, person, house, car, heart, arrows and many more. In <strong>Show all ›</strong>, choose <strong>Outline</strong> (lines) or <strong>Filled</strong> at the top and a category under <strong>All categories</strong>.</p>
 <p>An icon is placed on the page as vector curves, in the text color of the document or the CI color. If you enlarge an outline icon, the stroke width grows with it, so the icon keeps its look.</p>
@@ -1079,6 +1125,15 @@ AskPerspective=0
 <blockquote>
 <p><strong>Tip:</strong> The <code>T</code> key inserts a text right away, see <a href="#simple-letters">Letters T, R, C and L</a>.</p>
 </blockquote>
+<h3 id="simple-text-combos"><a name="simple-text-combos"></a>Font Combinations</h3>
+<p>Under <strong>Font Combinations</strong> are about 40 ready-made text designs: title with subheading, quote, price, discount, "Sale" three times, opening, invitation, Save the Date, concert, flea market, opening hours, voucher, date, chapter, anniversary and more. Each one is a group of texts in two or three matching fonts, sometimes with a line or a color band.</p>
+<ul>
+<li><strong>Clicking</strong> inserts the design in the middle of the page, at most three fifths as wide as the page. <strong>Dragging</strong> places it where you release it. Both are one undo step.</li>
+<li><strong>Changing text:</strong> Double-click a text in the group and type your own.</li>
+<li><strong>Colors:</strong> The designs come in the colors of the document (CI package or <a href="#simple-marke-styles">color palette</a>); change them afterwards with <strong>Change Colors</strong> in the context bar.</li>
+<li><strong>Fonts:</strong> By default, each design uses free fonts that come with TANGENTA. If the document has a CI package or a <a href="#simple-marke-fonts">font pair</a>, the <strong>In the CI fonts</strong> or <strong>In the document fonts</strong> switch appears above the designs: when it is on, titles come in the title font and the other texts in the text font. If the CI does not allow other fonts, the switch is always on.</li>
+</ul>
+<p>If one of the intended fonts is missing on your computer, TANGENTA uses a similar one that is installed. Under <strong>Tools &gt; Install fonts …</strong>, you add the fonts included with TANGENTA.</p>
 <h2 id="simple-fotos"><a name="simple-fotos"></a>Photos</h2>
 <p>The <strong>Photos</strong> tab is for your own images:</p>
 <ul>
@@ -1094,6 +1149,7 @@ AskPerspective=0
 <li>Click a photo: it goes in the middle of the page. Or drag it to the desired place or onto a photo frame.</li>
 <li>If a photo frame is selected, the clicked photo goes into the frame. A double-click shows the photo in a large view.</li>
 </ol>
+<p>If the search finds nothing, <strong>Generate Image with AI: “…”</strong> appears below the note: the AI paints what you searched for (see <a href="#simple-elemente-ai">Generate Image with AI</a>).</p>
 <p>Under <strong>Photos and Icons</strong>, choose what to search for; <strong>Sources and Licenses</strong> shows the archives, the <strong>free to use only</strong> switch and the keys. <strong>Show:</strong> hides the results of individual archives, <strong>Load More</strong> fetches more results, <strong>Resolution:</strong> determines which version is inserted. Author and license are then in the name of the image (<strong>Layers</strong> tab or Object Manager) and briefly in the status bar. Some archives need a key; how to enter it is described under <a href="10-bildersuche.html#dlg-image-search">Image Search</a>.</p>
 <blockquote>
 <p><strong>Caution:</strong> Many free licenses require attribution. Put the credit on your finished work as the license requires.</p>
@@ -1127,6 +1183,67 @@ AskPerspective=0
 </tbody>
 </table>
 <p>If the document is not linked to a CI package, the tab says so and offers <strong>Link CI Package …</strong> (see <a href="17-ci-projekte.html#dlg-ci-link">Linking a document to a CI</a>). Below it are the <strong>Document colors</strong> to click.</p>
+<h3 id="simple-marke-styles"><a name="simple-marke-styles"></a>Document Style</h3>
+<p>Under <strong>Document Style</strong>, you change colors and fonts for the whole document at once: all pages, one click, one undo step. This way you bring a template into the colors of your club or company in seconds, even without a CI package.</p>
+<h4 id="simple-marke-roles"><a name="simple-marke-roles"></a>Color Roles</h4>
+<p>TANGENTA assigns the colors of the document to five roles and shows them as round swatches:</p>
+<table>
+<thead>
+<tr>
+<th>Role</th>
+<th>Below the swatch</th>
+<th>What belongs to it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Primary Color</strong></td>
+<td>Main</td>
+<td>the colorful color with the largest area, for example a color band or the title</td>
+</tr>
+<tr>
+<td><strong>Secondary Color</strong></td>
+<td>Second</td>
+<td>the next colorful color</td>
+</tr>
+<tr>
+<td><strong>Accent</strong></td>
+<td>Accent</td>
+<td>the strongest remaining color, often small eye-catchers</td>
+</tr>
+<tr>
+<td><strong>Background</strong></td>
+<td>Back</td>
+<td>the background color of the pages or the <a href="#simple-elemente-backgrounds">background</a></td>
+</tr>
+<tr>
+<td><strong>Text</strong></td>
+<td>Text</td>
+<td>the color of most of the text</td>
+</tr>
+</tbody>
+</table>
+<p>A click on a swatch opens the color selection; the new color replaces the role in the whole document. Lighter and darker shades of the same color change along with it: a soft tint of the main color becomes a soft tint of the new one. A dashed swatch means that the role is still missing in the document; for the background, a click then sets the background color of the pages.</p>
+<h4 id="simple-marke-palettes"><a name="simple-marke-palettes"></a>Color Palettes</h4>
+<p>About 30 palettes of five colors each, one for each role. A click recolors the document: fills, gradients, patterns, outlines, text, block shadows, tables and charts, plus the paragraph styles, the <a href="05-fuellung-kontur.html">document palette</a> and the background color of the pages. If the document does not have a background yet and the background color of the palette is not white, the pages get it as their background color, so that, for example, the light text of a dark palette stays legible. If, on the other hand, the background is dark or strongly colored (such as a red poster with white text) and the palette is light, light and dark stay as they are: the background takes the main color of the palette (or its dark text color), the text takes its light background color. <strong>Show all … palettes ›</strong> shows all of them. The selected palette is outlined.</p>
+<p>The palette then counts as the style of the document and is saved with it: new shapes, stickers, layouts, texts and font combinations come in its colors.</p>
+<h4 id="simple-marke-fonts"><a name="simple-marke-fonts"></a>Font Pairs</h4>
+<p>About 20 pairs of a title font and a text font, for example <strong>Classic</strong>, <strong>Modern</strong>, <strong>Poster</strong>, <strong>Elegant</strong> or <strong>Handwritten</strong>. A click sets all titles in the title font and the remaining text in the text font. Titles are texts that are clearly larger than the body text (at least a quarter), paragraphs with a title style and the texts "Heading" and "Subtitle" from the Text tab. The paragraph styles change along with them. New texts then come in the font pair. A pair shown in gray needs a font that is missing on your computer; its tooltip names it.</p>
+<h4 id="simple-marke-keep"><a name="simple-marke-keep"></a>What stays</h4>
+<p>Locked objects and layers keep their colors and fonts (the locked background on the layer "Background" is recolored along with the rest), and so do photos and mockups. Colors that are linked to a brand color of the CI stay connected to the CI.</p>
+<p>With a CI package, the <strong>Brand colors</strong> come first as a palette and the <strong>Fonts</strong> of the CI as a pair. If the CI does not allow other colors or fonts, only these are offered.</p>
+<h3 id="simple-photo-colors"><a name="simple-photo-colors"></a>Colors from Photos</h3>
+<p>If the document has photos, the <strong>Colors from Photos</strong> section shows their main colors (the photos of the current page first). A click on a color colors the selected object. <strong>Apply as Color Palette</strong> turns them into a palette: the strongest colors become the primary and secondary color, the lightest (lightened) becomes the background, the darkest the text color. The same photo colors are in the color selection of the context bar under <strong>Photo colors</strong>. To use the colors of a single photo, right-click the photo: <strong>Use Photo Colors</strong>.</p>
+<h3 id="simple-color-replace"><a name="simple-color-replace"></a>Change Color Everywhere</h3>
+<p>Replace a color of the document with another one on all pages:</p>
+<ol>
+<li>In the <strong>Brand</strong> tab, click <strong>Change Color Everywhere …</strong>.</li>
+<li>Under <strong>Which color to replace?</strong>, choose a color of the document.</li>
+<li>Choose the new color.</li>
+</ol>
+<p>Exactly this color is replaced, wherever it occurs: fills, gradient stops, patterns, outlines, text, effects and styles. The opacity stays. Locked objects and photos stay as they are. The whole change is one undo step.</p>
+<p>It is quicker from the context bar: with an object selected, open the color selection, turn on <strong>Change Everywhere</strong> at the bottom and click the new color. Then not only the object gets the new color, but every place in the document that had the previous color.</p>
+<p>If objects carry the color as a linked brand color of the CI, TANGENTA asks in the <strong>Change Color Everywhere</strong> window: these objects stay connected to the CI and keep their color; <strong>Change the Rest</strong> replaces the color everywhere else.</p>
 <h2 id="simple-ki"><a name="simple-ki"></a>AI</h2>
 <p>The <strong>AI</strong> tab brings the AI functions together in large buttons. A button is gray as long as nothing suitable is selected; its tooltip gives the reason.</p>
 <table>
@@ -1138,6 +1255,11 @@ AskPerspective=0
 </tr>
 </thead>
 <tbody>
+<tr>
+<td><strong>Generate Image with AI</strong></td>
+<td>a new image from your description, 2 to 4 variants (see <a href="#simple-elemente-ai">Generate Image with AI</a>)</td>
+<td>AI access with an image model</td>
+</tr>
 <tr>
 <td><strong>Draw with AI</strong></td>
 <td>an image model draws the photo as a pencil, charcoal or watercolor picture</td>
@@ -1219,6 +1341,44 @@ AskPerspective=0
 </tbody>
 </table>
 <p>The letters only work when you are not editing text and no input field has the cursor. When you type into a text or a field, they write as usual. In "Advanced", these letters have no such effect.</p>
+<h2 id="simple-command-search"><a name="simple-command-search"></a>Command Search</h2>
+<p>The <strong>Command Search</strong> finds every command of TANGENTA, including those missing from the short menus of "Simple", together with the matching sections of the help. This way you get to "Fit Text to Path", "Print merge" or "Imposition", for example, without switching to "Advanced".</p>
+<p>How to open it:</p>
+<ul>
+<li>press <code>/</code> (only in "Simple", not while you are typing into a text or a field),</li>
+<li>press <code>Ctrl+F</code> (in every perspective except "Adobe® InDesign®": there <code>Ctrl+F</code> searches text as usual),</li>
+<li>click <strong>Search</strong> in the <a href="#simple-topbar">top bar</a> or</li>
+<li>choose <strong>Help &gt; Command Search …</strong>.</li>
+</ul>
+<p>Type what you want to do, for example "curves", "bleed" or "insert page". The results already appear as you type; accents and umlauts do not matter.</p>
+<table>
+<thead>
+<tr>
+<th>Part of the list</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Commands</strong></td>
+<td>the name of the command, below it its menu (for example <strong>Bitmaps</strong>), on the right the shortcut; switches show <strong>on</strong> or <strong>off</strong></td>
+</tr>
+<tr>
+<td>gray commands</td>
+<td>not available right now; below them is the reason, for example "Select an image first."</td>
+</tr>
+<tr>
+<td><strong>Help</strong></td>
+<td>sections of the help; a click opens the help at this spot</td>
+</tr>
+<tr>
+<td><strong>Search the entire help: “…”</strong></td>
+<td>opens the help with all pages that contain these words</td>
+</tr>
+</tbody>
+</table>
+<p>Without a search term, the list shows <strong>Recently Used</strong> and <strong>Suggestions</strong> matching the selection, for an image for example <strong>Increase Resolution with AI …</strong>.</p>
+<p>Use <code>↑</code> and <code>↓</code> to choose a result, <code>Enter</code> runs it, <code>Esc</code> closes the search; a click on a result works like <code>Enter</code>. The command works exactly as it does from the menu, with its own undo step. The Command Search is also available in "Advanced" (<code>Ctrl+F</code>, <strong>Help &gt; Command Search …</strong>).</p>
 <h2 id="simple-context"><a name="simple-context"></a>The context bar</h2>
 <p>The context bar at the top shows only the essentials for what you have selected. It is the property bar of "Advanced" in a short form with large buttons.</p>
 <table>
@@ -1235,11 +1395,11 @@ AskPerspective=0
 </tr>
 <tr>
 <td>Text</td>
-<td><strong>Font</strong>, <strong>Smaller</strong>, font size, <strong>Larger</strong>, <strong>Color</strong>, <strong>Bold</strong>, <strong>Italic</strong>, <strong>Alignment</strong> (left, centered, right, justified), <strong>Underline</strong>, <strong>Strikethrough</strong>, <strong>Capitalization</strong>, <strong>List</strong>, <strong>Spacing</strong>, <strong>Transparency</strong>, see <a href="#simple-context-text">Formatting text</a></td>
+<td><strong>Font</strong>, <strong>Smaller</strong>, font size, <strong>Larger</strong>, <strong>Color</strong>, <strong>Bold</strong>, <strong>Italic</strong>, <strong>Alignment</strong> (left, centered, right, justified), <strong>Underline</strong>, <strong>Strikethrough</strong>, <strong>Capitalization</strong>, <strong>List</strong>, <strong>Spacing</strong>, <strong>Effects</strong>, <strong>Transparency</strong>, see <a href="#simple-context-text">Formatting text</a> and <a href="#simple-text-effects">Text effects</a></td>
 </tr>
 <tr>
 <td>Shape, group, photo frame</td>
-<td><strong>Fill</strong>, <strong>Outline</strong> (width and color, <strong>No Outline</strong>), <strong>Corners</strong> (for rectangles), <strong>Transparency</strong>, <strong>Mirror</strong></td>
+<td><strong>Fill</strong>, <strong>Outline</strong> (width and color, <strong>No Outline</strong>), <strong>Corners</strong> (for rectangles), <strong>Transparency</strong>, <strong>Mirror</strong>; for an empty photo frame, first <strong>AI Image …</strong> (see <a href="#simple-elemente-ai">Generate Image with AI</a>)</td>
 </tr>
 <tr>
 <td>Graphic (multicolored)</td>
@@ -1266,7 +1426,7 @@ AskPerspective=0
 <p>For every selection there are also: <strong>Position</strong> (forward and backward, align to the page, see <a href="#simple-position">Position</a>), <strong>Format Painter</strong> (see <a href="#simple-format-painter">Format Painter</a>), <strong>Duplicate</strong> (<code>Ctrl+D</code>), <strong>Delete</strong> (<code>Del</code>), <strong>Lock</strong> or <strong>Unlock</strong> and <strong>More …</strong>.</p>
 <p>If the window is narrow, the buttons show only their icon (the name is then in the tooltip), and the font field becomes narrower.</p>
 <p><strong>More …</strong> opens the full dialogs as in "Advanced", depending on the selection for example <strong>Character and Paragraph …</strong>, <strong>Styles …</strong>, <strong>Fill …</strong>, <strong>Fountain Fill …</strong>, <strong>Outline Pen …</strong>, <strong>Corners …</strong>, <strong>Transform …</strong> and <strong>Object Properties …</strong>. With nothing selected, it offers <strong>Page Setup …</strong>, <strong>Background …</strong> and <strong>Manage Pages …</strong>; for an image, all commands of the <strong>Bitmaps</strong> menu.</p>
-<p><strong>Choosing colors:</strong> A color button opens a selection with the CI's <strong>Brand colors</strong>, the <strong>Document colors</strong> and the <strong>Basic colors</strong>; <strong>None</strong> removes the color, <strong>More Colors …</strong> opens the full color dialog. A brand color stays linked to the CI.</p>
+<p><strong>Choosing colors:</strong> A color button opens a selection with the CI's <strong>Brand colors</strong>, the <strong>Document colors</strong>, the <strong>Photo colors</strong> (main colors of the photos in the document, see <a href="#simple-photo-colors">Colors from Photos</a>) and the <strong>Basic colors</strong>; <strong>None</strong> removes the color, <strong>More Colors …</strong> opens the full color dialog. A brand color stays linked to the CI. If the previous color also occurs elsewhere in the document, the <strong>Change Everywhere</strong> switch appears at the bottom: when it is on, the chosen color replaces the previous one on all pages, see <a href="#simple-color-replace">Change Color Everywhere</a>.</p>
 <p><strong>Bleed:</strong> How far backgrounds and images may extend beyond the page edge. Print shops usually require 3 mm. The value also applies to <strong>PDF for the print shop</strong>.</p>
 <h3 id="simple-context-text"><a name="simple-context-text"></a>Formatting text</h3>
 <p>While you are editing a text, the buttons apply to the selection or to the paragraph containing the cursor; if the text is only selected, they apply to the entire text.</p>
@@ -1300,6 +1460,96 @@ AskPerspective=0
 </tr>
 </tbody>
 </table>
+<h3 id="simple-text-effects"><a name="simple-text-effects"></a>Text effects</h3>
+<p>For a selected text, <strong>Effects</strong> in the context bar opens a selection with thumbnails: each tile shows the first characters of your text in its font and color with the effect. A click applies the effect to all selected texts; below, the <strong>Intensity</strong> slider sets how strongly it works.</p>
+<table>
+<thead>
+<tr>
+<th>Group</th>
+<th>Effect</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Style</strong></td>
+<td><strong>None</strong></td>
+<td>removes the style effect; hollow text is filled again</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>Shadow</strong></td>
+<td>shadow at an angle below the text; Intensity = distance and softness</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>Lift</strong></td>
+<td>soft shadow directly below: the text floats above the page</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>Hollow</strong></td>
+<td>only the outline of the letters in the text color; Intensity = stroke width</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>Outline</strong></td>
+<td>colored edge around the letters, the fill stays; Intensity = edge width</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>Glow</strong></td>
+<td>soft glow in the color of the text (for black or gray text, in the main color of the document)</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>Splice</strong></td>
+<td>hollow letters over an offset color area</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>Background</strong></td>
+<td>color area behind the text for emphasis; Intensity = how far it extends beyond the text</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>Block</strong></td>
+<td>solid shadow as if cut from a block</td>
+</tr>
+<tr>
+<td><strong>Shape</strong></td>
+<td><strong>Straight</strong></td>
+<td>removes the distortion</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>Arch</strong></td>
+<td>text in an arch; slider to the right = around the top, to the left = around the bottom</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>Wave</strong></td>
+<td>text in a wave</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>Bulge</strong></td>
+<td>text higher in the middle</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>Perspective</strong></td>
+<td>text recedes into the distance</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>A style and a shape can be combined, for example <strong>Shadow</strong> with <strong>Arch</strong>. The slider acts on the effect you clicked last; the label to its left names it.</li>
+<li>Each click is one undo step, and so is each drag of the slider.</li>
+<li>Outline, Background, Splice and Block use a color of the document that clearly stands out from the text (usually the secondary color).</li>
+<li>The text stays text: you keep editing it with a double-click. If you then change the text or its width a lot, click the shape again so that it fits again.</li>
+<li>The effects are those of "Advanced": <a href="07-effekte.html">Drop shadow and block shadow</a>, the outline of the text and <a href="07-effekte.html#docker-envelope">Envelope</a>. There you set color, direction and everything else precisely. In the PDF and in print, they look the same as on the page.</li>
+</ul>
 <h3 id="simple-context-lines"><a name="simple-context-lines"></a>Lines, border and mirroring</h3>
 <table>
 <thead>
@@ -1445,6 +1695,10 @@ AskPerspective=0
 <tr>
 <td><strong>Link …</strong>, <strong>Alt Text …</strong></td>
 <td>a link or a description for screen readers on the object</td>
+</tr>
+<tr>
+<td><strong>Use Photo Colors</strong></td>
+<td>only for a photo: its main colors as a color palette for the whole document, see <a href="#simple-photo-colors">Colors from Photos</a></td>
 </tr>
 <tr>
 <td><strong>Lock Object</strong> or <strong>Unlock Object</strong></td>
@@ -1722,11 +1976,123 @@ AskPerspective=0
 <li>Click <strong>Download</strong> and choose the folder and file name. For the print shop, TANGENTA suggests "Name – print-ready.pdf".</li>
 </ol>
 <p>The status bar then reports where the file is. Images of several pages get a number in the name, for example <code>Poster-1.png</code>, <code>Poster-2.png</code>. Paper formats are written as images at 150 dpi, screen formats with exactly their pixels.</p>
-<p>If the document is linked to a CI, TANGENTA checks the CI rules before writing a PDF, as with <strong>Share as PDF</strong>. CMYK needs Ghostscript; if it is missing, the PDF is still created, and the status bar states what is missing.</p>
+<p>Before a <strong>PDF for the print shop</strong>, TANGENTA checks the selected pages, see <a href="#simple-print-check">Check Before Printing</a>; this includes the rules of a linked CI. Before a <strong>PDF for sending</strong>, it only checks the rules of the CI, as with <strong>Share as PDF</strong>. CMYK needs Ghostscript; if it is missing, the PDF is still created, and the status bar states what is missing.</p>
 <blockquote>
 <p><strong>Caution:</strong> For printing, photos need about 300 dpi at the printed size. How to find photos that are too small and upscale them is shown in <a href="18-ablaeufe.html#workflow-upscale">Upscaling images for print</a>.</p>
 </blockquote>
 <p>More information: <a href="12-dateien.html#print-ready">Prepare for print</a>, <a href="12-dateien.html#dlg-pdf">PDF</a>, <a href="12-dateien.html#dlg-export">Exporting</a>.</p>
+<h3 id="simple-print-check"><a name="simple-print-check"></a>Check Before Printing</h3>
+<p>Before TANGENTA writes a <strong>PDF for the print shop</strong>, it checks the selected pages for the most common printing mistakes. If it finds nothing, it downloads right away. Otherwise it shows the <strong>Check Before Printing</strong> list:</p>
+<ul>
+<li>Each item names the problem, the page and what to do.</li>
+<li><strong>Go to</strong> shows the page and selects the object. The download is then not carried out; correct the object and then click <strong>Download</strong> again.</li>
+<li><strong>Fix</strong> corrects the problem with one click where possible; TANGENTA then checks again. Each <strong>Fix</strong> is one undo step.</li>
+<li><strong>Download Anyway</strong> writes the PDF as it is; <strong>Cancel</strong> writes nothing.</li>
+</ul>
+<p>You can also open the list without downloading: <strong>Check Before Printing …</strong> in the <strong>Download</strong> pop-up under <strong>PDF for the print shop</strong>, or <strong>File &gt; Check Before Printing …</strong>. There, <strong>Download PDF for the print shop …</strong> then downloads without any further check.</p>
+<table>
+<thead>
+<tr>
+<th>What is checked</th>
+<th>Why</th>
+<th><strong>Fix</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>text, QR code, barcode, table or chart within the <a href="#simple-guides">safety margin</a> (4 mm from the trim)</td>
+<td>the print shop trims to within about 1 mm; anything this close to the edge looks crooked or gets cut off</td>
+<td>moves it into the safe area if it fits</td>
+</tr>
+<tr>
+<td>text that extends beyond the page edge</td>
+<td>part of it is lost when trimming</td>
+<td>moves it into the safe area</td>
+</tr>
+<tr>
+<td>small shapes and images close to the edge</td>
+<td>as with text</td>
+<td>moves them inward</td>
+</tr>
+<tr>
+<td>areas, photos and frames that reach the edge but not fully into the bleed, or that end just short of it</td>
+<td>after trimming, a white strip remains, or the mirrored bleed is noticeable</td>
+<td>extends them to the edge of the bleed: areas are stretched, photos, frames and groups are enlarged proportionally</td>
+</tr>
+<tr>
+<td>images below 300 dpi at the printed size</td>
+<td>they look blurry in print</td>
+<td>opens <a href="08-bitmaps.html#dlg-ai-upscale">Increase Resolution with AI</a> for this image (on request for all images)</td>
+</tr>
+<tr>
+<td>empty photo frames ("Drag a photo here") and empty image cells of tables</td>
+<td>they stay empty in print</td>
+<td>removes the empty photo frame</td>
+</tr>
+<tr>
+<td>sample text from the layouts and the <strong>Text</strong> tab, for example "Title", "Your text goes here …" or "Lorem ipsum"</td>
+<td>it would be printed as it is</td>
+<td>deletes the sample text</td>
+</tr>
+<tr>
+<td>text below 6 pt</td>
+<td>hard to read in print</td>
+<td>enlarges the small parts to 6 pt</td>
+</tr>
+<tr>
+<td>low contrast between text and background (below 3:1)</td>
+<td>in print the text looks even paler</td>
+<td>sets the text to black or white, whichever is easier to read</td>
+</tr>
+<tr>
+<td>colors and fonts that do not belong to the linked CI</td>
+<td>the corporate design is not right</td>
+<td>– (choose a brand color or a font in the <a href="#simple-marke">Brand</a> tab)</td>
+</tr>
+<tr>
+<td>further items of the PDF preflight: missing fonts, invalid QR-bill, hairlines, RGB colors …</td>
+<td>see <a href="12-dateien.html#dlg-pdf">PDF</a></td>
+<td>–</td>
+</tr>
+</tbody>
+</table>
+<p>Red items are errors, orange ones are warnings. Items with a blue <strong>i</strong> are notes and do not hold up the download. For example, for a single-color area that reaches exactly to the edge, TANGENTA adds the bleed by mirroring when downloading; you cannot see the difference.</p>
+<blockquote>
+<p><strong>Tip:</strong> At the top of the list, check <strong>Show safety margin on the page</strong>. Then you already see the line inside which text and important content should be while you design.</p>
+</blockquote>
+<h2 id="simple-guides"><a name="simple-guides"></a>Safety margin, guidelines and columns</h2>
+<p>The <strong>View</strong> menu of "Simple" has three aids for neat alignment. They appear only on screen, never in print, in PDFs or in images.</p>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Show Safety Margin</strong></td>
+<td>an orange dashed line 4 mm inside the page edge. Text, logos and everything important belong inside this line; whatever extends beyond it can get cut off when trimming. A second click hides it</td>
+</tr>
+<tr>
+<td><strong>Guidelines</strong></td>
+<td>shows and hides the guidelines</td>
+</tr>
+<tr>
+<td><strong>Columns and Margins …</strong></td>
+<td>sets guidelines for a margin all around and columns of equal width, see <a href="#simple-columns">Columns and Margins</a></td>
+</tr>
+</tbody>
+</table>
+<p>The red dashed line outside the page is the bleed: this is how far full-bleed photos and areas should extend beyond the edge. You set it in the <a href="#simple-context">context bar</a> under <strong>Bleed:</strong>.</p>
+<h3 id="simple-columns"><a name="simple-columns"></a>Columns and Margins</h3>
+<ol>
+<li>Choose <strong>View &gt; Columns and Margins …</strong>.</li>
+<li>Set <strong>Margin:</strong>, <strong>Columns:</strong> and <strong>Gap between columns:</strong>. The preview on the right shows the page with the columns.</li>
+<li>With <strong>On all pages</strong>, the lines go on every page, otherwise only on the current one.</li>
+<li>Click <strong>Set Guidelines</strong>.</li>
+</ol>
+<p>The lines appear in the color from the options (green). Clicking <strong>Set Guidelines</strong> again replaces them, <strong>Remove Columns and Margins</strong> takes them away again; guidelines you have dragged yourself stay. Both are one undo step. More options (grid, individual lines, colors) are offered by the <a href="11-seiten-ebenen.html#guides">guidelines</a> in "Advanced".</p>
 <h2 id="simple-hinweise"><a name="simple-hinweise"></a>Hints the first time</h2>
 <p>The first time you work in "Simple", TANGENTA shows three short hints with an arrow:</p>
 <ol>
