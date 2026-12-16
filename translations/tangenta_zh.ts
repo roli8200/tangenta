@@ -5486,11 +5486,15 @@
     </message>
     <message numerus="yes">
         <source>OpenAI · Modell %1 · %n Bild(er) %2 × %3 Pixel</source>
-        <translation><numerusform>OpenAI · 模型 %1 · %n 张图像 %2 × %3 像素</numerusform></translation>
+        <translation>
+            <numerusform>OpenAI · 模型 %1 · %n 张图像 %2 × %3 像素</numerusform>
+        </translation>
     </message>
     <message numerus="yes">
         <source>Anfrage an OpenAI, Modell %1: %n Bild(er) mit %2 × %3 Pixel</source>
-        <translation><numerusform>向 OpenAI 发送请求，模型 %1：%n 张图像，%2 × %3 像素</numerusform></translation>
+        <translation>
+            <numerusform>向 OpenAI 发送请求，模型 %1：%n 张图像，%2 × %3 像素</numerusform>
+        </translation>
     </message>
     <message>
         <source>Dieses Modell liefert keine Zwischenbilder; neuer Versuch am Stück.</source>
@@ -5502,7 +5506,9 @@
     </message>
     <message numerus="yes">
         <source>%n Bild(er) erhalten (%1 × %2 Pixel).</source>
-        <translation><numerusform>已收到 %n 张图像（%1 × %2 像素）。</numerusform></translation>
+        <translation>
+            <numerusform>已收到 %n 张图像（%1 × %2 像素）。</numerusform>
+        </translation>
     </message>
     <message>
         <source>Bild erhalten (%1 × %2 Pixel).</source>
@@ -5510,7 +5516,9 @@
     </message>
     <message numerus="yes">
         <source>Google Gemini · Modell %1 · %n Bild(er)</source>
-        <translation><numerusform>Google Gemini · 模型 %1 · %n 张图像</numerusform></translation>
+        <translation>
+            <numerusform>Google Gemini · 模型 %1 · %n 张图像</numerusform>
+        </translation>
     </message>
     <message>
         <source>Bild %1 von %2 …</source>
@@ -5530,7 +5538,9 @@
     </message>
     <message numerus="yes">
         <source>%n Bild(er) erhalten.</source>
-        <translation><numerusform>已收到 %n 张图像。</numerusform></translation>
+        <translation>
+            <numerusform>已收到 %n 张图像。</numerusform>
+        </translation>
     </message>
 </context>
 <context>
@@ -13204,7 +13214,9 @@ Ihre Änderungen sind noch da: erneut speichern oder mit «Speichern unter» als
     </message>
     <message numerus="yes">
         <source>Farben des Fotos: %n Objekt(e) umgefärbt.</source>
-        <translation><numerusform>照片颜色：已为 %n 个对象重新着色。</numerusform></translation>
+        <translation>
+            <numerusform>照片颜色：已为 %n 个对象重新着色。</numerusform>
+        </translation>
     </message>
     <message>
         <source>Die Hauptfarben des Fotos als Farbpalette auf das ganze Dokument</source>
@@ -16998,10 +17010,6 @@ Ihre Änderungen sind noch da: erneut speichern oder mit «Speichern unter» als
         <translation>启动时检查新版本</translation>
     </message>
     <message>
-        <source>Fragt nach dem Start bei GitHub die neueste Veröffentlichung ab (nur die öffentliche Release-Liste, ohne Angaben zu Ihnen) und meldet eine neuere Version.</source>
-        <translation>启动后向 GitHub 查询最新发布版本（仅公开的版本列表，不包含您的任何信息），并提示有新版本。</translation>
-    </message>
-    <message>
         <source>«Begrüssungsbildschirm» und «Nichts» starten ohne Dokument mit der Startseite (Neu, Öffnen, zuletzt geöffnete Dateien).</source>
         <translation>“欢迎屏幕”和“无”会在没有文档的情况下启动，并显示起始页（新建、打开、最近的文件）。</translation>
     </message>
@@ -19635,6 +19643,10 @@ Ihre Änderungen sind noch da: erneut speichern oder mit «Speichern unter» als
     <message>
         <source>Neu …</source>
         <translation>新建…</translation>
+    </message>
+    <message>
+        <source>Fragt nach dem Start bei GitHub (api.github.com) die neueste Veröffentlichung ab und meldet eine neuere Version. Gesendet wird nur die Programmversion.</source>
+        <translation>启动后向 GitHub（api.github.com）查询最新发布的版本，有更新的版本时会提示。只发送程序版本号。</translation>
     </message>
     <message>
         <source>Beispiel: &quot;zb=z. B.;mfg=Mit freundlichen Grüssen&quot; (Strichpunkt oder neue Zeile trennt die Einträge). «Automatisch Hyperlink setzen» macht Webadressen (www., https://) und Mailadressen beim Tippen zu Links.</source>
@@ -31018,7 +31030,9 @@ Klick setzt den Hintergrund der Seite</source>
     </message>
     <message numerus="yes">
         <source>Mit der Hausfarbe verknüpft: %n Objekt(e). Sie bleiben mit dem CI verbunden und behalten ihre Farbe; die übrigen Stellen bekommen die neue Farbe.</source>
-        <translation><numerusform>与品牌色关联：%n 个对象。它们与 CI 保持关联并保留原有颜色；其余位置将使用新颜色。</numerusform></translation>
+        <translation>
+            <numerusform>与品牌色关联：%n 个对象。它们与 CI 保持关联并保留原有颜色；其余位置将使用新颜色。</numerusform>
+        </translation>
     </message>
     <message>
         <source>Übrige ändern</source>
@@ -31086,7 +31100,9 @@ Klick setzt den Hintergrund der Seite</source>
     </message>
     <message numerus="yes">
         <source>Farbpalette «%1»: %n Objekt(e) umgefärbt.</source>
-        <translation><numerusform>配色方案「%1」：已为 %n 个对象重新着色。</numerusform></translation>
+        <translation>
+            <numerusform>配色方案「%1」：已为 %n 个对象重新着色。</numerusform>
+        </translation>
     </message>
     <message>
         <source>Farbpalette «%1» gewählt: neue Elemente kommen in diesen Farben.</source>
@@ -31118,7 +31134,9 @@ Klick setzt den Hintergrund der Seite</source>
     </message>
     <message numerus="yes">
         <source>Farben aus Fotos: %n Objekt(e) umgefärbt.</source>
-        <translation><numerusform>照片配色：已为 %n 个对象重新着色。</numerusform></translation>
+        <translation>
+            <numerusform>照片配色：已为 %n 个对象重新着色。</numerusform>
+        </translation>
     </message>
     <message>
         <source>Schriftpaare</source>
@@ -31138,7 +31156,9 @@ Klick setzt den Hintergrund der Seite</source>
     </message>
     <message numerus="yes">
         <source>Schriftpaar «%1»: %n Text(e) geändert.</source>
-        <translation><numerusform>字体搭配「%1」：已更改 %n 个文本。</numerusform></translation>
+        <translation>
+            <numerusform>字体搭配「%1」：已更改 %n 个文本。</numerusform>
+        </translation>
     </message>
     <message>
         <source>Schriftpaar «%1» gewählt: neue Texte kommen in diesen Schriften.</source>
@@ -31150,7 +31170,9 @@ Klick setzt den Hintergrund der Seite</source>
     </message>
     <message numerus="yes">
         <source>%1: %n Objekt(e) umgefärbt.</source>
-        <translation><numerusform>%1：已为 %n 个对象重新着色。</numerusform></translation>
+        <translation>
+            <numerusform>%1：已为 %n 个对象重新着色。</numerusform>
+        </translation>
     </message>
     <message>
         <source>Neue Farbe für %1</source>
@@ -31158,7 +31180,9 @@ Klick setzt den Hintergrund der Seite</source>
     </message>
     <message numerus="yes">
         <source>Farbe %1 überall ersetzt: %n Objekt(e).</source>
-        <translation><numerusform>已在所有位置替换颜色 %1：%n 个对象。</numerusform></translation>
+        <translation>
+            <numerusform>已在所有位置替换颜色 %1：%n 个对象。</numerusform>
+        </translation>
     </message>
     <message>
         <source>Schatten</source>
@@ -33723,6 +33747,18 @@ Mit Datei › Als Vorlage speichern … legen Sie eigene an.</source>
 <context>
     <name>vek::UpdateChecker</name>
     <message>
+        <source>Nach neuen Versionen suchen</source>
+        <translation>检查新版本</translation>
+    </message>
+    <message>
+        <source>Automatisch nach neuen Versionen suchen?</source>
+        <translation>自动检查新版本？</translation>
+    </message>
+    <message>
+        <source>TANGENTA fragt dann nach dem Start bei GitHub (api.github.com), ob es eine neuere Version gibt, und sendet dabei nur die Programmversion. Sie können das später unter Extras &gt; Optionen &gt; Arbeitsbereich &gt; Allgemein ändern.</source>
+        <translation>之后 TANGENTA 会在启动后向 GitHub（api.github.com）查询是否有更新的版本，且只发送程序版本号。以后可在「工具 &gt; 选项 &gt; 工作区 &gt; 常规」中更改。</translation>
+    </message>
+    <message>
         <source>Nach neuer Version suchen</source>
         <translation>检查新版本</translation>
     </message>
@@ -34449,6 +34485,37 @@ Mit Datei › Als Vorlage speichern … legen Sie eigene an.</source>
     </message>
 </context>
 <context>
+    <name>vek::directml</name>
+    <message>
+        <source>Grafikkarte für KI-Modelle</source>
+        <translation>AI 模型使用的显卡</translation>
+    </message>
+    <message>
+        <source>DirectML für die Grafikkarte laden?</source>
+        <translation>为显卡下载 DirectML？</translation>
+    </message>
+    <message>
+        <source>Damit rechnen die KI-Modelle auf der Grafikkarte schneller. TANGENTA lädt dazu DirectML %1 von Microsoft aus dem Paket auf nuget.org (%2, Lizenz von Microsoft, nicht quelloffen), prüft die Prüfsumme und legt es in %3 ab. Ohne DirectML rechnen die Modelle mit WebGPU oder auf dem Prozessor.</source>
+        <translation>这样 AI 模型可在显卡上更快地运行。为此，TANGENTA 会从 nuget.org 上的软件包下载 Microsoft 的 DirectML %1（%2，Microsoft 许可证，非开源），核对校验和，并保存到 %3。没有 DirectML 时，模型使用 WebGPU 或在处理器上运行。</translation>
+    </message>
+    <message>
+        <source>DirectML wird geladen …</source>
+        <translation>正在下载 DirectML…</translation>
+    </message>
+    <message>
+        <source>Abbrechen</source>
+        <translation>取消</translation>
+    </message>
+    <message>
+        <source>DirectML wurde nicht geladen: %1</source>
+        <translation>DirectML 未下载：%1</translation>
+    </message>
+    <message>
+        <source>DirectML ist eingerichtet. Die KI-Modelle rechnen jetzt auf der Grafikkarte, soweit sie dafür reicht.</source>
+        <translation>DirectML 已设置好。AI 模型现在会在显卡能力允许的范围内使用显卡运行。</translation>
+    </message>
+</context>
+<context>
     <name>vek::download</name>
     <message>
         <source>PDF für die Druckerei</source>
@@ -34624,6 +34691,14 @@ Mit Datei › Als Vorlage speichern … legen Sie eigene an.</source>
     <message>
         <source>KI-Modell «%1» rechnet über %2: %3 hat es nicht geschafft (%4).</source>
         <translation>AI 模型「%1」改经由 %2 运行：%3 未能完成（%4）。</translation>
+    </message>
+    <message>
+        <source>DirectML wird ab dem nächsten Start von TANGENTA verwendet.</source>
+        <translation>下次启动 TANGENTA 时将使用 DirectML。</translation>
+    </message>
+    <message>
+        <source>DirectML.dll fehlt oder ist beschädigt.</source>
+        <translation>DirectML.dll 缺失或已损坏。</translation>
     </message>
 </context>
 <context>

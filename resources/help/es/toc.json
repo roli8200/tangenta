@@ -1183,6 +1183,8 @@
   "las-p-ginas-del-instalador": "01-erste-schritte",
   "setup-custom": "01-erste-schritte",
   "setup-maintenance": "01-erste-schritte",
+  "setup-updatecheck": "01-erste-schritte",
+  "setup-directml": "01-erste-schritte",
   "setup-silent": "01-erste-schritte",
   "macos-13-o-posterior": "01-erste-schritte",
   "debian-y-ubuntu": "01-erste-schritte",

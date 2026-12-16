@@ -77,7 +77,7 @@ a { color: #1f5fae; }
 <li><strong>License:</strong> TANGENTA is free software under the GNU General Public License, version 3. You may use the program for any purpose, share it and change it. Check <strong>I have read the license terms</strong> and click <strong>Next</strong>. You do not have to accept anything: the GPL only sets the conditions under which you share and change TANGENTA.</li>
 <li><strong>How would you like to install TANGENTA?</strong> Choose <strong>Typical installation</strong> (recommended) or <strong>Custom installation …</strong>. Below the choice you see how much space the program, AI models, fonts and templates need and how much is free on the drive.</li>
 <li><strong>Custom installation</strong> (only if chosen): the tabs <strong>Models</strong>, <strong>Fonts</strong> and <strong>Templates</strong>, see below.</li>
-<li><strong>Destination folder and options:</strong> <strong>Install to:</strong> (default <code>C:\Program Files\TANGENTA</code>; <strong>Browse …</strong> chooses another folder), <strong>Desktop shortcut</strong>, <strong>Open drawings (.vek) and templates (.vte) with TANGENTA</strong> and <strong>Keep setup files for later changes</strong> (with the size in MB, see below).</li>
+<li><strong>Destination folder and options:</strong> <strong>Install to:</strong> (default <code>C:\Program Files\TANGENTA</code>; <strong>Browse …</strong> chooses another folder), <strong>Desktop shortcut</strong>, <strong>Open drawings (.vek) and templates (.vte) with TANGENTA</strong>, <strong>Keep setup files for later changes</strong> (with the size in MB, see below) and <strong>Check for new versions automatically</strong> (default on, see <a href="#setup-updatecheck">New versions</a>).</li>
 <li><strong>Installation:</strong> A slideshow shows what TANGENTA can do; use the dots below it to browse yourself. Below that you see the file being installed ("Installing: …", "Installing font: …", "Downloading: …") and a bar with the percentage. <strong>Cancel</strong> undoes all changes.</li>
 <li><strong>Finish:</strong> <strong>Start TANGENTA</strong> starts the program with your normal rights, <strong>Watch the video tutorials</strong> opens the tutorials.</li>
 </ol>
@@ -106,6 +106,10 @@ a { color: #1f5fae; }
 <td>Templates</td>
 <td>in the Windows display language: German, French or Italian, and English for any other language; for all users under <code>C:\ProgramData\Tangenta\Vorlagen</code></td>
 </tr>
+<tr>
+<td>DirectML for the graphics card</td>
+<td>only with a graphics card: the setup downloads Microsoft's <code>DirectML.dll</code> (about 9 MB) from nuget.org, see <a href="#setup-directml">DirectML</a></td>
+</tr>
 </tbody>
 </table>
 <h4 id="setup-custom"><a name="setup-custom"></a>Custom installation: Models, Fonts, Templates</h4>
@@ -121,7 +125,7 @@ a { color: #1f5fae; }
 <tbody>
 <tr>
 <td><strong>Models</strong></td>
-<td>every AI model with <strong>Model</strong>, <strong>Used for</strong>, <strong>License</strong> and <strong>Size</strong>. The models run on your computer without sending any data. Style transfer is "always included".</td>
+<td>every AI model with <strong>Model</strong>, <strong>Used for</strong>, <strong>License</strong> and <strong>Size</strong>. The models run on your computer without sending any data. Style transfer is "always included". With a graphics card, <strong>Use the graphics card: download DirectML from Microsoft</strong> appears below it (see <a href="#setup-directml">DirectML</a>).</td>
 <td>all models</td>
 </tr>
 <tr>
@@ -174,6 +178,12 @@ a { color: #1f5fae; }
 <blockquote>
 <p><strong>Tip:</strong> Which fonts Windows provides can also be changed later with <strong>Change</strong>, tab <strong>Fonts</strong>. In the program, <strong>Tools &gt; Install fonts …</strong> takes you there directly with <strong>Open Setup</strong>.</p>
 </blockquote>
+<h4 id="setup-updatecheck"><a name="setup-updatecheck"></a>New versions</h4>
+<p>TANGENTA only looks for new versions by itself if you want it to. The setup asks on the <strong>Destination folder and options</strong> page: <strong>Check for new versions automatically</strong> (default on). When it is on, TANGENTA asks GitHub (<code>api.github.com</code>) after each start whether there is a newer version; only the program version is sent. You can change this later under <strong>Tools &gt; Options &gt; Workspace &gt; General</strong> ("Check for new versions at startup"). With the MSI you choose it with <code>UPDATECHECK=0</code> or <code>1</code>.</p>
+<p>Without this choice (portable version, macOS, Linux or an installation before 0.96), TANGENTA asks once after the first start: "Check for new versions automatically?" with <strong>Yes</strong> and <strong>No</strong>. Until you answer, TANGENTA does not search. <strong>Help &gt; Check for New Version …</strong> always works.</p>
+<h4 id="setup-directml"><a name="setup-directml"></a>DirectML for the graphics card</h4>
+<p>On Windows the AI models compute fastest with <strong>DirectML</strong> from Microsoft. <code>DirectML.dll</code> is under a Microsoft license and is not open source, so it is not included in the package. With a graphics card, the setup downloads it from nuget.org during installation, from the package "Microsoft.AI.DirectML" 1.15.4: only the file itself (about 9 MB), verified by its checksum (SHA-256), and places it next to the program together with Microsoft's license text (<code>DirectML-LICENSE.txt</code>). If this fails, the installation continues anyway.</p>
+<p>Without DirectML, the models compute with <strong>WebGPU</strong> on the graphics card or on the processor. If DirectML is missing (setup "offline", MSI without internet), TANGENTA offers once to download it the first time it computes on the graphics card, and says beforehand what it downloads and from where. The MSI downloads DirectML itself with <code>DIRECTML=1</code> (default); <code>DIRECTML=0</code> leaves it out. When TANGENTA is removed, the downloaded file is removed too.</p>
 <h4 id="setup-silent"><a name="setup-silent"></a>Silent installation for administrators</h4>
 <table>
 <thead>
@@ -226,6 +236,10 @@ a { color: #1f5fae; }
 <tr>
 <td>MSI without AI models</td>
 <td><code>msiexec /i TANGENTA-0.96-x64.msi /qn MODELS=None</code></td>
+</tr>
+<tr>
+<td>MSI without checking for new versions and without DirectML</td>
+<td><code>msiexec /i TANGENTA-0.96-x64.msi /qn UPDATECHECK=0 DIRECTML=0</code></td>
 </tr>
 <tr>
 <td>MSI with French and Italian templates</td>
@@ -297,6 +311,16 @@ a { color: #1f5fae; }
 <td>empty: ask</td>
 </tr>
 <tr>
+<td><code>UPDATECHECK</code></td>
+<td><code>1</code> or <code>0</code>: TANGENTA checks for new versions automatically after startup (only the program version goes to <code>api.github.com</code>) or does not; TANGENTA then no longer asks (see <a href="#setup-updatecheck">New versions</a>)</td>
+<td><code>1</code>, on an update the previous choice</td>
+</tr>
+<tr>
+<td><code>DIRECTML</code></td>
+<td><code>1</code> or <code>0</code>: download <code>DirectML.dll</code> for the graphics card from nuget.org or not (see <a href="#setup-directml">DirectML</a>); only with a graphics card, an error does not abort the installation</td>
+<td><code>1</code></td>
+</tr>
+<tr>
 <td><code>KEEPSETUP</code></td>
 <td>setup only: <code>0</code> keeps no copy of the setup; <strong>Change</strong> then asks for the setup or downloads it</td>
 <td><code>1</code></td>
@@ -308,7 +332,7 @@ a { color: #1f5fae; }
 </tr>
 </tbody>
 </table>
-<p>The chosen values are stored in <code>HKLM\Software\TANGENTA</code> (for example <code>TemplateLanguages</code>, <code>TemplateCategories</code>, <code>DefaultPerspective</code>, <code>AskPerspective</code>). The setup log is in <code>C:\Windows\Logs\TANGENTA</code>.</p>
+<p>The chosen values are stored in <code>HKLM\Software\TANGENTA</code> (for example <code>TemplateLanguages</code>, <code>TemplateCategories</code>, <code>DefaultPerspective</code>, <code>AskPerspective</code>, <code>UpdateCheck</code>). The setup log is in <code>C:\Windows\Logs\TANGENTA</code>.</p>
 <blockquote>
 <p><strong>Caution:</strong> If the installation runs under the system account (Intune, Group Policy), the language of that account applies, usually the language in which Windows was installed. Specify <code>TEMPLATELANG</code> explicitly there. An update from 0.94 (templates still without language folders) replaces the old bundled templates; files added by IT are kept.</p>
 </blockquote>

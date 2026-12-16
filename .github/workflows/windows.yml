@@ -122,6 +122,15 @@ jobs:
           & powershell @a
           if ($LASTEXITCODE -ne 0) { throw 'Bau fehlgeschlagen' }
 
+      - name: Laufzeit-DLLs neben die Testprogramme
+        run: |
+          # Windows sucht DLLs im Programmordner vor System32, PATH kommt erst danach. Der Runner hat in System32 eine
+          # alte onnxruntime.dll (1.17); ohne eigene Kopie im Bauordner laden die Tests diese und brechen ab
+          # («requested API version [22] is not available»). Darum die Fremd-DLLs aus dem fertigen Programmordner
+          # (ONNX Runtime, OpenImageDenoise, oneTBB, Ghostscript …) neben tst_*.exe legen; Qt kommt über PATH.
+          Get-ChildItem 'build\dist\TANGENTA' -Filter *.dll -File | Where-Object { $_.Name -notlike 'Qt6*' } |
+            ForEach-Object { Copy-Item $_.FullName $env:VEK_BUILD -Force; $_.Name }
+
       - name: Tests (tst_core, ohne Bildschirm)
         run: |
           $env:PATH = "$env:VEK_QT_ROOT\Tools\mingw1310_64\bin;$env:VEK_QT_ROOT\$env:QT_VERSION\mingw_64\bin;$env:PATH"

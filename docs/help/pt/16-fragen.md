@@ -38,7 +38,7 @@ Defina outro nível em **Exibir > Tamanho da interface** (70% a 200%) ou escolha
 
 ### Como fico sabendo de novas versões?
 
-**Ajuda > Procurar nova versão …** consulta o GitHub sobre a versão mais recente. Se a opção "Procurar novas versões ao iniciar" em **Ferramentas > Opções > Área de trabalho > Geral** estiver ativada, o TANGENTA verifica isso a cada inicialização. Apenas a lista pública de versões é consultada, sem nenhuma informação sobre você. **Ajuda > Sobre o TANGENTA …** mostra a versão instalada.
+**Ajuda > Procurar nova versão …** consulta o GitHub (`api.github.com`) sobre a versão mais recente. Se a opção "Procurar novas versões ao iniciar" em **Ferramentas > Opções > Área de trabalho > Geral** estiver ativada, o TANGENTA verifica isso a cada inicialização. Só a versão do programa é enviada; como em qualquer acesso, o GitHub vê o seu endereço IP. Se o TANGENTA procura por conta própria, você escolhe no setup; sem essa escolha, o TANGENTA pergunta uma vez após a primeira inicialização (veja [Novas versões](01-erste-schritte.md#setup-updatecheck)). **Ajuda > Sobre o TANGENTA …** mostra a versão instalada.
 
 ### Como altero depois as fontes, os modelos ou os modelos de IA? (Windows)
 

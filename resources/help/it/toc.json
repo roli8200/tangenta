@@ -1183,6 +1183,8 @@
   "le-pagine-del-setup": "01-erste-schritte",
   "setup-custom": "01-erste-schritte",
   "setup-maintenance": "01-erste-schritte",
+  "setup-updatecheck": "01-erste-schritte",
+  "setup-directml": "01-erste-schritte",
   "setup-silent": "01-erste-schritte",
   "macos-13-o-successivo": "01-erste-schritte",
   "debian-e-ubuntu": "01-erste-schritte",

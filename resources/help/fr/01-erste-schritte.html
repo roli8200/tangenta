@@ -77,7 +77,7 @@ a { color: #1f5fae; }
 <li><strong>Licence :</strong> TANGENTA est un logiciel libre sous licence GNU General Public License, version 3. Vous pouvez utiliser le programme à toutes fins, le redistribuer et le modifier. Cochez <strong>J’ai lu les conditions de la licence</strong> et cliquez sur <strong>Suivant</strong>. Vous n'avez rien à accepter : la GPL règle uniquement les conditions auxquelles vous pouvez redistribuer et modifier TANGENTA.</li>
 <li><strong>Comment souhaitez-vous installer TANGENTA ?</strong> Choisissez <strong>Installation standard</strong> (recommandée) ou <strong>Installation personnalisée …</strong>. En dessous figurent l'espace nécessaire au programme, aux modèles d'IA, aux polices et aux modèles, ainsi que l'espace libre sur le lecteur.</li>
 <li><strong>Installation personnalisée</strong> (uniquement si vous l'avez choisie) : les onglets <strong>Modèles d’IA</strong>, <strong>Polices</strong> et <strong>Gabarits</strong>, voir ci-dessous.</li>
-<li><strong>Dossier de destination et options :</strong> <strong>Installer dans :</strong> (par défaut <code>C:\Program Files\TANGENTA</code> ; <strong>Parcourir …</strong> permet de choisir un autre dossier), <strong>Raccourci sur le Bureau</strong>, <strong>Ouvrir les dessins (.vek) et gabarits (.vte) avec TANGENTA</strong> et <strong>Conserver les fichiers d'installation pour des modifications ultérieures</strong> (avec la taille en Mo, voir ci-dessous).</li>
+<li><strong>Dossier de destination et options :</strong> <strong>Installer dans :</strong> (par défaut <code>C:\Program Files\TANGENTA</code> ; <strong>Parcourir …</strong> permet de choisir un autre dossier), <strong>Raccourci sur le Bureau</strong>, <strong>Ouvrir les dessins (.vek) et gabarits (.vte) avec TANGENTA</strong>, <strong>Conserver les fichiers d'installation pour des modifications ultérieures</strong> (avec la taille en Mo, voir ci-dessous) et <strong>Rechercher automatiquement les nouvelles versions</strong> (activé par défaut, voir <a href="#setup-updatecheck">Nouvelles versions</a>).</li>
 <li><strong>Installation :</strong> une série d'images montre ce que TANGENTA sait faire ; les points en dessous permettent de les faire défiler vous-même. Plus bas figurent le fichier en cours d'installation (« Installation : … », « Installation de la police : … », « Téléchargement : … ») et une barre avec le pourcentage. <strong>Annuler</strong> annule toutes les modifications.</li>
 <li><strong>Terminé :</strong> <strong>Démarrer TANGENTA</strong> lance le programme avec vos droits normaux, <strong>Voir les tutoriels vidéo</strong> ouvre les tutoriels.</li>
 </ol>
@@ -106,6 +106,10 @@ a { color: #1f5fae; }
 <td>Modèles</td>
 <td>dans la langue d'affichage de Windows : allemand, français ou italien, et anglais pour toute autre langue ; pour tous les utilisateurs sous <code>C:\ProgramData\Tangenta\Vorlagen</code></td>
 </tr>
+<tr>
+<td>DirectML pour la carte graphique</td>
+<td>uniquement avec une carte graphique : le setup télécharge <code>DirectML.dll</code> de Microsoft (environ 9 Mo) depuis nuget.org, voir <a href="#setup-directml">DirectML</a></td>
+</tr>
 </tbody>
 </table>
 <h4 id="setup-custom"><a name="setup-custom"></a>Installation personnalisée : modèles d'IA, polices, gabarits</h4>
@@ -121,7 +125,7 @@ a { color: #1f5fae; }
 <tbody>
 <tr>
 <td><strong>Modèles d’IA</strong></td>
-<td>chaque modèle d'IA avec <strong>Modèle</strong>, <strong>Usage</strong>, <strong>Licence</strong> et <strong>Taille</strong>. Les modèles s'exécutent sur votre ordinateur sans envoyer de données. Le transfert de style est « toujours inclus ».</td>
+<td>chaque modèle d'IA avec <strong>Modèle</strong>, <strong>Usage</strong>, <strong>Licence</strong> et <strong>Taille</strong>. Les modèles s'exécutent sur votre ordinateur sans envoyer de données. Le transfert de style est « toujours inclus ». Avec une carte graphique, <strong>Utiliser la carte graphique : télécharger DirectML de Microsoft</strong> figure en dessous (voir <a href="#setup-directml">DirectML</a>).</td>
 <td>tous les modèles</td>
 </tr>
 <tr>
@@ -174,6 +178,12 @@ a { color: #1f5fae; }
 <blockquote>
 <p><strong>Astuce :</strong> Vous modifiez aussi plus tard les polices que Windows met à disposition avec <strong>Modifier</strong>, onglet <strong>Polices</strong>. Dans le programme, <strong>Outils &gt; Installer des polices …</strong> y mène directement avec <strong>Ouvrir le programme d’installation</strong>.</p>
 </blockquote>
+<h4 id="setup-updatecheck"><a name="setup-updatecheck"></a>Nouvelles versions</h4>
+<p>TANGENTA ne recherche de lui-même de nouvelles versions que si vous le souhaitez. Le setup le demande sur la page <strong>Dossier de destination et options</strong> : <strong>Rechercher automatiquement les nouvelles versions</strong> (activé par défaut). Si l'option est activée, TANGENTA demande à GitHub (<code>api.github.com</code>) après chaque démarrage s'il existe une version plus récente ; seule la version du programme est envoyée. Vous pouvez modifier ce choix plus tard sous <strong>Outils &gt; Options &gt; Espace de travail &gt; Général</strong> (« Rechercher les nouvelles versions au démarrage »). Avec le MSI, vous le choisissez avec <code>UPDATECHECK=0</code> ou <code>1</code>.</p>
+<p>Sans ce choix (version portable, macOS, Linux ou installation antérieure à 0.96), TANGENTA pose la question une fois après le premier démarrage : « Rechercher automatiquement les nouvelles versions ? » avec <strong>Oui</strong> et <strong>Non</strong>. Tant que vous n'avez pas répondu, TANGENTA ne recherche rien. <strong>Aide &gt; Rechercher une nouvelle version …</strong> fonctionne toujours.</p>
+<h4 id="setup-directml"><a name="setup-directml"></a>DirectML pour la carte graphique</h4>
+<p>Sous Windows, les modèles d'IA calculent le plus vite avec <strong>DirectML</strong> de Microsoft. <code>DirectML.dll</code> est soumis à une licence de Microsoft et n'est pas open source ; c'est pourquoi il n'est pas inclus dans le paquet. Avec une carte graphique, le setup le télécharge pendant l'installation depuis nuget.org, à partir du paquet « Microsoft.AI.DirectML » 1.15.4 : uniquement le fichier lui-même (environ 9 Mo), vérifié à l'aide de sa somme de contrôle (SHA-256), et le place à côté du programme avec le texte de licence de Microsoft (<code>DirectML-LICENSE.txt</code>). En cas d'échec, l'installation se poursuit quand même.</p>
+<p>Sans DirectML, les modèles calculent avec <strong>WebGPU</strong> sur la carte graphique ou sur le processeur. Si DirectML manque (setup « offline », MSI sans Internet), TANGENTA propose une fois de le télécharger lors du premier calcul sur la carte graphique, et indique auparavant ce qu'il télécharge et d'où. Le MSI télécharge lui-même DirectML avec <code>DIRECTML=1</code> (par défaut) ; <code>DIRECTML=0</code> l'omet. Lors de la désinstallation de TANGENTA, le fichier téléchargé est également supprimé.</p>
 <h4 id="setup-silent"><a name="setup-silent"></a>Installation silencieuse pour les administrateurs</h4>
 <table>
 <thead>
@@ -226,6 +236,10 @@ a { color: #1f5fae; }
 <tr>
 <td>MSI sans modèles d'IA</td>
 <td><code>msiexec /i TANGENTA-0.96-x64.msi /qn MODELS=None</code></td>
+</tr>
+<tr>
+<td>MSI sans recherche de nouvelles versions et sans DirectML</td>
+<td><code>msiexec /i TANGENTA-0.96-x64.msi /qn UPDATECHECK=0 DIRECTML=0</code></td>
 </tr>
 <tr>
 <td>MSI avec les modèles français et italiens</td>
@@ -297,6 +311,16 @@ a { color: #1f5fae; }
 <td>vide : demander</td>
 </tr>
 <tr>
+<td><code>UPDATECHECK</code></td>
+<td><code>1</code> ou <code>0</code> : TANGENTA recherche ou non automatiquement les nouvelles versions après le démarrage (seule la version du programme est envoyée à <code>api.github.com</code>) ; TANGENTA ne pose alors plus la question (voir <a href="#setup-updatecheck">Nouvelles versions</a>)</td>
+<td><code>1</code>, lors d'une mise à jour le choix précédent</td>
+</tr>
+<tr>
+<td><code>DIRECTML</code></td>
+<td><code>1</code> ou <code>0</code> : télécharger ou non <code>DirectML.dll</code> pour la carte graphique depuis nuget.org (voir <a href="#setup-directml">DirectML</a>) ; uniquement avec une carte graphique, une erreur n'interrompt pas l'installation</td>
+<td><code>1</code></td>
+</tr>
+<tr>
 <td><code>KEEPSETUP</code></td>
 <td>setup uniquement : <code>0</code> ne conserve aucune copie du setup ; <strong>Modifier</strong> demande alors le setup ou le télécharge</td>
 <td><code>1</code></td>
@@ -308,7 +332,7 @@ a { color: #1f5fae; }
 </tr>
 </tbody>
 </table>
-<p>Les valeurs choisies sont enregistrées dans <code>HKLM\Software\TANGENTA</code> (par exemple <code>TemplateLanguages</code>, <code>TemplateCategories</code>, <code>DefaultPerspective</code>, <code>AskPerspective</code>). Le journal du setup se trouve dans <code>C:\Windows\Logs\TANGENTA</code>.</p>
+<p>Les valeurs choisies sont enregistrées dans <code>HKLM\Software\TANGENTA</code> (par exemple <code>TemplateLanguages</code>, <code>TemplateCategories</code>, <code>DefaultPerspective</code>, <code>AskPerspective</code>, <code>UpdateCheck</code>). Le journal du setup se trouve dans <code>C:\Windows\Logs\TANGENTA</code>.</p>
 <blockquote>
 <p><strong>Attention :</strong> Si l'installation s'exécute sous le compte système (Intune, stratégie de groupe), c'est la langue de ce compte qui s'applique, en général la langue dans laquelle Windows a été installé. Indiquez-y donc <code>TEMPLATELANG</code> explicitement. Une mise à jour depuis la version 0.94 (modèles encore sans dossiers de langue) remplace les anciens modèles fournis ; les fichiers ajoutés par le service informatique sont conservés.</p>
 </blockquote>

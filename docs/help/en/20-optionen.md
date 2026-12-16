@@ -22,7 +22,7 @@ Here you set how TANGENTA starts, how many steps it can undo, and what the inter
 | **Startup** (group) | | |
 | **On TANGENTA startup:** | **Welcome Screen** and **Nothing**: start page without a document (New, Open, recently opened files); **New Document**: an empty document; **New Document from Template**: the template dialog; **Open Document**: the Open dialog; **Open Last Edited Document**: the most recently used file, if it still exists | New Document |
 | **Show 'New Document' dialog box** | **File > New** shows the "Create a New Document" dialog with format and page count, as does startup with "New Document"; when off, an A4 document with one page is created right away | off |
-| **Check for new versions at startup** | after startup, queries GitHub for the latest release (only the public release list, without any information about you) and reports a newer version | on |
+| **Check for new versions at startup** | after startup, queries GitHub (`api.github.com`) for the latest release and reports a newer version; only the program version is sent | the choice made in the setup; without it off until you answer the one-time question after the first start |
 | **Perspective** (group) | | |
 | **Perspective at startup:** | **Simple**, **Advanced** or **Last used**: the perspective in which TANGENTA starts. If a user has never used one, "Last used" applies the computer's default, otherwise "Advanced". | Last used |
 | **Ask for the perspective when creating and opening** | asks with New, Open and templates whether you want to work in "Simple" or "Advanced"; turns the question back on after you have chosen "Don’t ask again" | on (IT can specify it for all users) |

@@ -77,7 +77,7 @@ a { color: #1f5fae; }
 <li><strong>Licença:</strong> o TANGENTA é software livre sob a GNU General Public License, versão 3. Você pode usar o programa para qualquer finalidade, repassá-lo e modificá-lo. Marque <strong>Li os termos da licença</strong> e clique em <strong>Avançar</strong>. Você não precisa aceitar nada: a GPL apenas define em que condições você pode repassar e modificar o TANGENTA.</li>
 <li><strong>Como você deseja instalar o TANGENTA?</strong> Escolha <strong>Instalação típica</strong> (recomendada) ou <strong>Instalação personalizada …</strong>. Abaixo aparece quanto espaço o programa, os modelos de IA, as fontes e os modelos ocupam e quanto espaço está livre na unidade.</li>
 <li><strong>Instalação personalizada</strong> (somente se escolhida): as abas <strong>Modelos de IA</strong>, <strong>Fontes</strong> e <strong>Modelos</strong>, veja abaixo.</li>
-<li><strong>Pasta de destino e opções:</strong> <strong>Instalar em:</strong> (padrão <code>C:\Program Files\TANGENTA</code>; <strong>Procurar …</strong> escolhe outra pasta), <strong>Atalho na área de trabalho</strong>, <strong>Abrir desenhos (.vek) e modelos (.vte) com o TANGENTA</strong> e <strong>Manter os arquivos de instalação para alterações posteriores</strong> (com o tamanho em MB, veja abaixo).</li>
+<li><strong>Pasta de destino e opções:</strong> <strong>Instalar em:</strong> (padrão <code>C:\Program Files\TANGENTA</code>; <strong>Procurar …</strong> escolhe outra pasta), <strong>Atalho na área de trabalho</strong>, <strong>Abrir desenhos (.vek) e modelos (.vte) com o TANGENTA</strong>, <strong>Manter os arquivos de instalação para alterações posteriores</strong> (com o tamanho em MB, veja abaixo) e <strong>Procurar novas versões automaticamente</strong> (ativado por padrão, veja <a href="#setup-updatecheck">Novas versões</a>).</li>
 <li><strong>Instalação:</strong> uma sequência de imagens mostra o que o TANGENTA sabe fazer; com os pontos abaixo dela, você mesmo pode folhear. Abaixo aparecem o arquivo que está sendo instalado ("Instalando: …", "Instalando a fonte: …", "Baixando: …") e uma barra com a porcentagem. <strong>Cancelar</strong> desfaz todas as alterações.</li>
 <li><strong>Conclusão:</strong> <strong>Iniciar o TANGENTA</strong> inicia o programa com os seus direitos normais; <strong>Ver os tutoriais em vídeo</strong> abre os tutoriais.</li>
 </ol>
@@ -106,6 +106,10 @@ a { color: #1f5fae; }
 <td>Modelos</td>
 <td>no idioma de exibição do Windows: alemão, francês ou italiano; com qualquer outro idioma, inglês; para todos os usuários, em <code>C:\ProgramData\Tangenta\Vorlagen</code></td>
 </tr>
+<tr>
+<td>DirectML para a placa gráfica</td>
+<td>só com placa gráfica: o setup baixa o <code>DirectML.dll</code> da Microsoft (cerca de 9 MB) do nuget.org, veja <a href="#setup-directml">DirectML</a></td>
+</tr>
 </tbody>
 </table>
 <h4 id="setup-custom"><a name="setup-custom"></a>Instalação personalizada: Modelos de IA, Fontes, Modelos</h4>
@@ -121,7 +125,7 @@ a { color: #1f5fae; }
 <tbody>
 <tr>
 <td><strong>Modelos de IA</strong></td>
-<td>cada modelo de IA com <strong>Modelo</strong>, <strong>Uso</strong>, <strong>Licença</strong> e <strong>Tamanho</strong>. Os modelos rodam no seu computador, sem enviar dados. A transferência de estilo aparece como "sempre incluído".</td>
+<td>cada modelo de IA com <strong>Modelo</strong>, <strong>Uso</strong>, <strong>Licença</strong> e <strong>Tamanho</strong>. Os modelos rodam no seu computador, sem enviar dados. A transferência de estilo aparece como "sempre incluído". Com placa gráfica, aparece abaixo <strong>Usar a placa de vídeo: baixar o DirectML da Microsoft</strong> (veja <a href="#setup-directml">DirectML</a>).</td>
 <td>todos os modelos</td>
 </tr>
 <tr>
@@ -174,6 +178,12 @@ a { color: #1f5fae; }
 <blockquote>
 <p><strong>Dica:</strong> Quais fontes o Windows disponibiliza também pode ser alterado depois com <strong>Alterar</strong>, aba <strong>Fontes</strong>. <strong>Ferramentas &gt; Instalar fontes …</strong> no programa leva diretamente até lá com <strong>Abrir o instalador</strong>.</p>
 </blockquote>
+<h4 id="setup-updatecheck"><a name="setup-updatecheck"></a>Novas versões</h4>
+<p>O TANGENTA só procura novas versões por conta própria se você quiser. O setup pergunta na página <strong>Pasta de destino e opções</strong>: <strong>Procurar novas versões automaticamente</strong> (ativado por padrão). Quando ativado, o TANGENTA consulta o GitHub (<code>api.github.com</code>) após cada inicialização para saber se há uma versão mais nova; só a versão do programa é enviada. Você pode mudar isso depois em <strong>Ferramentas &gt; Opções &gt; Área de trabalho &gt; Geral</strong> ("Procurar novas versões ao iniciar"). Com o MSI, você escolhe com <code>UPDATECHECK=0</code> ou <code>1</code>.</p>
+<p>Sem essa escolha (versão portátil, macOS, Linux ou uma instalação anterior à 0.96), o TANGENTA pergunta uma vez após a primeira inicialização: "Procurar novas versões automaticamente?" com <strong>Sim</strong> e <strong>Não</strong>. Até você responder, o TANGENTA não procura. <strong>Ajuda &gt; Procurar nova versão …</strong> sempre funciona.</p>
+<h4 id="setup-directml"><a name="setup-directml"></a>DirectML para a placa gráfica</h4>
+<p>No Windows, os modelos de IA calculam mais rápido com o <strong>DirectML</strong> da Microsoft. O <code>DirectML.dll</code> está sob uma licença da Microsoft e não é código aberto; por isso não vem no pacote. Com placa gráfica, o setup o baixa do nuget.org durante a instalação, do pacote "Microsoft.AI.DirectML" 1.15.4: só o próprio arquivo (cerca de 9 MB), verificado pela sua soma de verificação (SHA-256), e o coloca ao lado do programa junto com o texto da licença da Microsoft (<code>DirectML-LICENSE.txt</code>). Se isso falhar, a instalação continua mesmo assim.</p>
+<p>Sem o DirectML, os modelos calculam com <strong>WebGPU</strong> na placa gráfica ou no processador. Se o DirectML estiver faltando (setup "offline", MSI sem internet), o TANGENTA oferece uma vez baixá-lo no primeiro cálculo na placa gráfica e diz antes o que vai baixar e de onde. O MSI baixa o DirectML por conta própria com <code>DIRECTML=1</code> (padrão); <code>DIRECTML=0</code> o deixa de fora. Ao remover o TANGENTA, o arquivo baixado também é removido.</p>
 <h4 id="setup-silent"><a name="setup-silent"></a>Instalação silenciosa para administradores</h4>
 <table>
 <thead>
@@ -226,6 +236,10 @@ a { color: #1f5fae; }
 <tr>
 <td>MSI sem modelos de IA</td>
 <td><code>msiexec /i TANGENTA-0.96-x64.msi /qn MODELS=None</code></td>
+</tr>
+<tr>
+<td>MSI sem busca de novas versões e sem DirectML</td>
+<td><code>msiexec /i TANGENTA-0.96-x64.msi /qn UPDATECHECK=0 DIRECTML=0</code></td>
 </tr>
 <tr>
 <td>MSI com modelos em francês e italiano</td>
@@ -297,6 +311,16 @@ a { color: #1f5fae; }
 <td>vazio: perguntar</td>
 </tr>
 <tr>
+<td><code>UPDATECHECK</code></td>
+<td><code>1</code> ou <code>0</code>: o TANGENTA procura ou não automaticamente novas versões após iniciar (só a versão do programa vai para <code>api.github.com</code>); o TANGENTA então não pergunta mais (veja <a href="#setup-updatecheck">Novas versões</a>)</td>
+<td><code>1</code>; numa atualização, a escolha anterior</td>
+</tr>
+<tr>
+<td><code>DIRECTML</code></td>
+<td><code>1</code> ou <code>0</code>: baixar ou não o <code>DirectML.dll</code> para a placa gráfica do nuget.org (veja <a href="#setup-directml">DirectML</a>); só com placa gráfica, um erro não interrompe a instalação</td>
+<td><code>1</code></td>
+</tr>
+<tr>
 <td><code>KEEPSETUP</code></td>
 <td>somente setup: <code>0</code> não guarda nenhuma cópia do setup; <strong>Alterar</strong> então pede o setup ou o baixa</td>
 <td><code>1</code></td>
@@ -308,7 +332,7 @@ a { color: #1f5fae; }
 </tr>
 </tbody>
 </table>
-<p>Os valores escolhidos ficam em <code>HKLM\Software\TANGENTA</code> (por exemplo <code>TemplateLanguages</code>, <code>TemplateCategories</code>, <code>DefaultPerspective</code>, <code>AskPerspective</code>). O log do setup fica em <code>C:\Windows\Logs\TANGENTA</code>.</p>
+<p>Os valores escolhidos ficam em <code>HKLM\Software\TANGENTA</code> (por exemplo <code>TemplateLanguages</code>, <code>TemplateCategories</code>, <code>DefaultPerspective</code>, <code>AskPerspective</code>, <code>UpdateCheck</code>). O log do setup fica em <code>C:\Windows\Logs\TANGENTA</code>.</p>
 <blockquote>
 <p><strong>Atenção:</strong> Se a instalação for executada com a conta do sistema (Intune, política de grupo), vale o idioma dessa conta, em geral o idioma com que o Windows foi instalado. Nesse caso, informe <code>TEMPLATELANG</code> explicitamente. Uma atualização a partir da versão 0.94 (modelos ainda sem pastas de idioma) substitui os modelos incluídos antigos; os arquivos adicionados pela TI são mantidos.</p>
 </blockquote>

@@ -38,7 +38,7 @@ Impostare un altro livello sotto **Visualizza > Dimensioni interfaccia** (da 70%
 
 ### Come si viene a sapere delle nuove versioni?
 
-**Aiuto > Cerca nuova versione …** chiede a GitHub l'ultima release. Se l'opzione "Cerca nuove versioni all'avvio" sotto **Strumenti > Opzioni > Area di lavoro > Generale** è attivata, TANGENTA lo verifica a ogni avvio. Viene interrogato solo l'elenco pubblico delle release, senza alcuna informazione sull'utente. **Aiuto > Informazioni su TANGENTA …** mostra la versione installata.
+**Aiuto > Cerca nuova versione …** chiede a GitHub (`api.github.com`) l'ultima release. Se l'opzione "Cerca nuove versioni all'avvio" sotto **Strumenti > Opzioni > Area di lavoro > Generale** è attivata, TANGENTA lo verifica a ogni avvio. Viene inviata solo la versione del programma; come per ogni richiesta, GitHub vede l'indirizzo IP. Se TANGENTA debba cercare da sé si sceglie nel setup; senza questa scelta TANGENTA chiede una volta dopo il primo avvio (vedere [Nuove versioni](01-erste-schritte.md#setup-updatecheck)). **Aiuto > Informazioni su TANGENTA …** mostra la versione installata.
 
 ### Come si modificano in seguito font, modelli o modelli IA? (Windows)
 

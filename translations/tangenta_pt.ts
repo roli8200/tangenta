@@ -5501,11 +5501,17 @@
     </message>
     <message numerus="yes">
         <source>OpenAI · Modell %1 · %n Bild(er) %2 × %3 Pixel</source>
-        <translation><numerusform>OpenAI · modelo %1 · %n imagem %2 × %3 pixels</numerusform><numerusform>OpenAI · modelo %1 · %n imagens %2 × %3 pixels</numerusform></translation>
+        <translation>
+            <numerusform>OpenAI · modelo %1 · %n imagem %2 × %3 pixels</numerusform>
+            <numerusform>OpenAI · modelo %1 · %n imagens %2 × %3 pixels</numerusform>
+        </translation>
     </message>
     <message numerus="yes">
         <source>Anfrage an OpenAI, Modell %1: %n Bild(er) mit %2 × %3 Pixel</source>
-        <translation><numerusform>Solicitação à OpenAI, modelo %1: %n imagem de %2 × %3 pixels</numerusform><numerusform>Solicitação à OpenAI, modelo %1: %n imagens de %2 × %3 pixels</numerusform></translation>
+        <translation>
+            <numerusform>Solicitação à OpenAI, modelo %1: %n imagem de %2 × %3 pixels</numerusform>
+            <numerusform>Solicitação à OpenAI, modelo %1: %n imagens de %2 × %3 pixels</numerusform>
+        </translation>
     </message>
     <message>
         <source>Dieses Modell liefert keine Zwischenbilder; neuer Versuch am Stück.</source>
@@ -5517,7 +5523,10 @@
     </message>
     <message numerus="yes">
         <source>%n Bild(er) erhalten (%1 × %2 Pixel).</source>
-        <translation><numerusform>%n imagem recebida (%1 × %2 pixels).</numerusform><numerusform>%n imagens recebidas (%1 × %2 pixels).</numerusform></translation>
+        <translation>
+            <numerusform>%n imagem recebida (%1 × %2 pixels).</numerusform>
+            <numerusform>%n imagens recebidas (%1 × %2 pixels).</numerusform>
+        </translation>
     </message>
     <message>
         <source>Bild erhalten (%1 × %2 Pixel).</source>
@@ -5525,7 +5534,10 @@
     </message>
     <message numerus="yes">
         <source>Google Gemini · Modell %1 · %n Bild(er)</source>
-        <translation><numerusform>Google Gemini · modelo %1 · %n imagem</numerusform><numerusform>Google Gemini · modelo %1 · %n imagens</numerusform></translation>
+        <translation>
+            <numerusform>Google Gemini · modelo %1 · %n imagem</numerusform>
+            <numerusform>Google Gemini · modelo %1 · %n imagens</numerusform>
+        </translation>
     </message>
     <message>
         <source>Bild %1 von %2 …</source>
@@ -5545,7 +5557,10 @@
     </message>
     <message numerus="yes">
         <source>%n Bild(er) erhalten.</source>
-        <translation><numerusform>%n imagem recebida.</numerusform><numerusform>%n imagens recebidas.</numerusform></translation>
+        <translation>
+            <numerusform>%n imagem recebida.</numerusform>
+            <numerusform>%n imagens recebidas.</numerusform>
+        </translation>
     </message>
 </context>
 <context>
@@ -13235,7 +13250,10 @@ Suas alterações continuam aí: salve novamente ou guarde-as com «Salvar como�
     </message>
     <message numerus="yes">
         <source>Farben des Fotos: %n Objekt(e) umgefärbt.</source>
-        <translation><numerusform>Cores da foto: %n objeto recolorido.</numerusform><numerusform>Cores da foto: %n objetos recoloridos.</numerusform></translation>
+        <translation>
+            <numerusform>Cores da foto: %n objeto recolorido.</numerusform>
+            <numerusform>Cores da foto: %n objetos recoloridos.</numerusform>
+        </translation>
     </message>
     <message>
         <source>Die Hauptfarben des Fotos als Farbpalette auf das ganze Dokument</source>
@@ -17034,10 +17052,6 @@ Suas alterações continuam aí: salve novamente ou guarde-as com «Salvar como�
         <translation>Procurar novas versões ao iniciar</translation>
     </message>
     <message>
-        <source>Fragt nach dem Start bei GitHub die neueste Veröffentlichung ab (nur die öffentliche Release-Liste, ohne Angaben zu Ihnen) und meldet eine neuere Version.</source>
-        <translation>Após iniciar, consulta o GitHub sobre a versão mais recente (apenas a lista pública de versões, sem dados sobre você) e avisa se houver uma versão mais nova.</translation>
-    </message>
-    <message>
         <source>«Begrüssungsbildschirm» und «Nichts» starten ohne Dokument mit der Startseite (Neu, Öffnen, zuletzt geöffnete Dateien).</source>
         <translation>«Tela de boas-vindas» e «Nada» iniciam sem documento, com a página inicial (Novo, Abrir, arquivos recentes).</translation>
     </message>
@@ -19671,6 +19685,10 @@ Suas alterações continuam aí: salve novamente ou guarde-as com «Salvar como�
     <message>
         <source>Neu …</source>
         <translation>Novo …</translation>
+    </message>
+    <message>
+        <source>Fragt nach dem Start bei GitHub (api.github.com) die neueste Veröffentlichung ab und meldet eine neuere Version. Gesendet wird nur die Programmversion.</source>
+        <translation>Após a inicialização, consulta o GitHub (api.github.com) sobre a última versão publicada e avisa quando há uma versão mais nova. Só a versão do programa é enviada.</translation>
     </message>
     <message>
         <source>Beispiel: &quot;zb=z. B.;mfg=Mit freundlichen Grüssen&quot; (Strichpunkt oder neue Zeile trennt die Einträge). «Automatisch Hyperlink setzen» macht Webadressen (www., https://) und Mailadressen beim Tippen zu Links.</source>
@@ -31063,7 +31081,10 @@ Um clique define o fundo da página</translation>
     </message>
     <message numerus="yes">
         <source>Mit der Hausfarbe verknüpft: %n Objekt(e). Sie bleiben mit dem CI verbunden und behalten ihre Farbe; die übrigen Stellen bekommen die neue Farbe.</source>
-        <translation><numerusform>Vinculado à cor da marca: %n objeto. Ele continua ligado ao CI e mantém sua cor; os demais lugares recebem a nova cor.</numerusform><numerusform>Vinculados à cor da marca: %n objetos. Eles continuam ligados ao CI e mantêm sua cor; os demais lugares recebem a nova cor.</numerusform></translation>
+        <translation>
+            <numerusform>Vinculado à cor da marca: %n objeto. Ele continua ligado ao CI e mantém sua cor; os demais lugares recebem a nova cor.</numerusform>
+            <numerusform>Vinculados à cor da marca: %n objetos. Eles continuam ligados ao CI e mantêm sua cor; os demais lugares recebem a nova cor.</numerusform>
+        </translation>
     </message>
     <message>
         <source>Übrige ändern</source>
@@ -31131,7 +31152,10 @@ Um clique define o fundo da página</translation>
     </message>
     <message numerus="yes">
         <source>Farbpalette «%1»: %n Objekt(e) umgefärbt.</source>
-        <translation><numerusform>Paleta de cores “%1”: %n objeto recolorido.</numerusform><numerusform>Paleta de cores “%1”: %n objetos recoloridos.</numerusform></translation>
+        <translation>
+            <numerusform>Paleta de cores “%1”: %n objeto recolorido.</numerusform>
+            <numerusform>Paleta de cores “%1”: %n objetos recoloridos.</numerusform>
+        </translation>
     </message>
     <message>
         <source>Farbpalette «%1» gewählt: neue Elemente kommen in diesen Farben.</source>
@@ -31163,7 +31187,10 @@ Um clique define o fundo da página</translation>
     </message>
     <message numerus="yes">
         <source>Farben aus Fotos: %n Objekt(e) umgefärbt.</source>
-        <translation><numerusform>Cores das fotos: %n objeto recolorido.</numerusform><numerusform>Cores das fotos: %n objetos recoloridos.</numerusform></translation>
+        <translation>
+            <numerusform>Cores das fotos: %n objeto recolorido.</numerusform>
+            <numerusform>Cores das fotos: %n objetos recoloridos.</numerusform>
+        </translation>
     </message>
     <message>
         <source>Schriftpaare</source>
@@ -31183,7 +31210,10 @@ Um clique define o fundo da página</translation>
     </message>
     <message numerus="yes">
         <source>Schriftpaar «%1»: %n Text(e) geändert.</source>
-        <translation><numerusform>Par de fontes “%1”: %n texto alterado.</numerusform><numerusform>Par de fontes “%1”: %n textos alterados.</numerusform></translation>
+        <translation>
+            <numerusform>Par de fontes “%1”: %n texto alterado.</numerusform>
+            <numerusform>Par de fontes “%1”: %n textos alterados.</numerusform>
+        </translation>
     </message>
     <message>
         <source>Schriftpaar «%1» gewählt: neue Texte kommen in diesen Schriften.</source>
@@ -31195,7 +31225,10 @@ Um clique define o fundo da página</translation>
     </message>
     <message numerus="yes">
         <source>%1: %n Objekt(e) umgefärbt.</source>
-        <translation><numerusform>%1: %n objeto recolorido.</numerusform><numerusform>%1: %n objetos recoloridos.</numerusform></translation>
+        <translation>
+            <numerusform>%1: %n objeto recolorido.</numerusform>
+            <numerusform>%1: %n objetos recoloridos.</numerusform>
+        </translation>
     </message>
     <message>
         <source>Neue Farbe für %1</source>
@@ -31203,7 +31236,10 @@ Um clique define o fundo da página</translation>
     </message>
     <message numerus="yes">
         <source>Farbe %1 überall ersetzt: %n Objekt(e).</source>
-        <translation><numerusform>Cor %1 substituída em todo lugar: %n objeto.</numerusform><numerusform>Cor %1 substituída em todo lugar: %n objetos.</numerusform></translation>
+        <translation>
+            <numerusform>Cor %1 substituída em todo lugar: %n objeto.</numerusform>
+            <numerusform>Cor %1 substituída em todo lugar: %n objetos.</numerusform>
+        </translation>
     </message>
     <message>
         <source>Schatten</source>
@@ -33770,6 +33806,18 @@ Crie os seus com Arquivo › Salvar como modelo …</translation>
 <context>
     <name>vek::UpdateChecker</name>
     <message>
+        <source>Nach neuen Versionen suchen</source>
+        <translation>Procurar novas versões</translation>
+    </message>
+    <message>
+        <source>Automatisch nach neuen Versionen suchen?</source>
+        <translation>Procurar novas versões automaticamente?</translation>
+    </message>
+    <message>
+        <source>TANGENTA fragt dann nach dem Start bei GitHub (api.github.com), ob es eine neuere Version gibt, und sendet dabei nur die Programmversion. Sie können das später unter Extras &gt; Optionen &gt; Arbeitsbereich &gt; Allgemein ändern.</source>
+        <translation>O TANGENTA vai então consultar o GitHub (api.github.com) após a inicialização para saber se há uma versão mais nova, enviando apenas a versão do programa. Você pode mudar isso depois em Ferramentas &gt; Opções &gt; Área de trabalho &gt; Geral.</translation>
+    </message>
+    <message>
         <source>Nach neuer Version suchen</source>
         <translation>Procurar nova versão</translation>
     </message>
@@ -34502,6 +34550,37 @@ Crie os seus com Arquivo › Salvar como modelo …</translation>
     </message>
 </context>
 <context>
+    <name>vek::directml</name>
+    <message>
+        <source>Grafikkarte für KI-Modelle</source>
+        <translation>Placa gráfica para os modelos de IA</translation>
+    </message>
+    <message>
+        <source>DirectML für die Grafikkarte laden?</source>
+        <translation>Baixar o DirectML para a placa gráfica?</translation>
+    </message>
+    <message>
+        <source>Damit rechnen die KI-Modelle auf der Grafikkarte schneller. TANGENTA lädt dazu DirectML %1 von Microsoft aus dem Paket auf nuget.org (%2, Lizenz von Microsoft, nicht quelloffen), prüft die Prüfsumme und legt es in %3 ab. Ohne DirectML rechnen die Modelle mit WebGPU oder auf dem Prozessor.</source>
+        <translation>Assim os modelos de IA calculam mais rápido na placa gráfica. Para isso, o TANGENTA baixa o DirectML %1 da Microsoft do pacote no nuget.org (%2, licença da Microsoft, não é código aberto), confere a soma de verificação e o salva em %3. Sem o DirectML, os modelos calculam com WebGPU ou no processador.</translation>
+    </message>
+    <message>
+        <source>DirectML wird geladen …</source>
+        <translation>Baixando o DirectML …</translation>
+    </message>
+    <message>
+        <source>Abbrechen</source>
+        <translation>Cancelar</translation>
+    </message>
+    <message>
+        <source>DirectML wurde nicht geladen: %1</source>
+        <translation>O DirectML não foi baixado: %1</translation>
+    </message>
+    <message>
+        <source>DirectML ist eingerichtet. Die KI-Modelle rechnen jetzt auf der Grafikkarte, soweit sie dafür reicht.</source>
+        <translation>O DirectML está configurado. Os modelos de IA agora calculam na placa gráfica, na medida em que ela permitir.</translation>
+    </message>
+</context>
+<context>
     <name>vek::download</name>
     <message>
         <source>PDF für die Druckerei</source>
@@ -34678,6 +34757,14 @@ Crie os seus com Arquivo › Salvar como modelo …</translation>
     <message>
         <source>KI-Modell «%1» rechnet über %2: %3 hat es nicht geschafft (%4).</source>
         <translation>O modelo de IA “%1” calcula via %2: %3 não conseguiu (%4).</translation>
+    </message>
+    <message>
+        <source>DirectML wird ab dem nächsten Start von TANGENTA verwendet.</source>
+        <translation>O DirectML será usado a partir da próxima inicialização do TANGENTA.</translation>
+    </message>
+    <message>
+        <source>DirectML.dll fehlt oder ist beschädigt.</source>
+        <translation>O DirectML.dll está ausente ou danificado.</translation>
     </message>
 </context>
 <context>

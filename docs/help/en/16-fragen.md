@@ -38,7 +38,7 @@ Set a different level under **View > Interface Size** (70% to 200%) or choose "F
 
 ### How do I find out about new versions?
 
-**Help > Check for New Version …** asks GitHub for the latest release. If the option "Check for new versions at startup" under **Tools > Options > Workspace > General** is turned on, TANGENTA checks this every time it starts. Only the public list of releases is queried, without any information about you. **Help > About TANGENTA …** shows your installed version.
+**Help > Check for New Version …** asks GitHub (`api.github.com`) for the latest release. If the option "Check for new versions at startup" under **Tools > Options > Workspace > General** is turned on, TANGENTA checks this every time it starts. Only the program version is sent; as with any request, GitHub sees your IP address. Whether TANGENTA searches by itself is chosen in the setup; without this choice, TANGENTA asks once after the first start (see [New versions](01-erste-schritte.md#setup-updatecheck)). **Help > About TANGENTA …** shows your installed version.
 
 ### How do I change fonts, templates or AI models later? (Windows)
 
