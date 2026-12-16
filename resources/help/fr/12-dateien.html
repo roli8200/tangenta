@@ -155,8 +155,8 @@ a { color: #1f5fae; }
 </tbody>
 </table>
 <p>Si le fichier doit devenir un document à part entière, ouvrez-le avec <strong>Fichier &gt; Ouvrir …</strong> au lieu de l'importer.</p>
-<h3 id="cdr"><a name="cdr"></a>Fichiers CorelDRAW (CDR, CMX)</h3>
-<p>TANGENTA ouvre directement les fichiers CDR et CMX, sans programme supplémentaire. Il importe les courbes, les remplissages (y compris les remplissages dégradés et les remplissages en maille), les contours, la transparence, les contenus PowerClip (sous forme de SuperClip dans TANGENTA), le texte, les calques et toutes les pages.</p>
+<h3 id="cdr"><a name="cdr"></a>Fichiers CDR et CMX</h3>
+<p>TANGENTA ouvre directement les fichiers CDR et CMX, sans programme supplémentaire. Il importe les courbes, les remplissages (y compris les remplissages dégradés et les remplissages en maille), les contours, la transparence, les contenus de cadres (sous forme de SuperClip dans TANGENTA), le texte, les calques et toutes les pages.</p>
 <p>À l'exportation, choisissez comme type de fichier <strong>CDR – dessin vectoriel (version 16, X6)</strong> ou <strong>CDR – dessin vectoriel (version 13, X3)</strong>. Les courbes, les remplissages, les contours, les calques et les pages sont écrits.</p>
 <h2 id="dlg-place-page"><a name="dlg-place-page"></a>Placer une page</h2>
 <p>Avec <strong>Fichier &gt; Placer une page …</strong> (aussi sous <strong>Édition</strong>), vous posez une page de ce document ou d'un autre document TANGENTA sur la page active comme <strong>objet lié</strong>, à la manière d'un fichier placé dans un programme de mise en page. L'objet montre la page avec tous ses objets sous forme vectorielle et la suit automatiquement : si vous modifiez la page source, l'objet change avec elle.</p>
@@ -517,7 +517,7 @@ sudo defaults write /Library/Preferences/ch.tangenta.Tangenta GlobalTemplateFold
 </tr>
 <tr>
 <td><strong>Document</strong></td>
-<td><strong>Auteur :</strong>, <strong>Mots-clés :</strong>, <strong>Sujet :</strong>, <strong>Optimiser pour un affichage web rapide</strong>, <strong>Générer des signets</strong> (un par page avec son nom), <strong>Générer des vignettes</strong>, <strong>Au démarrage, afficher :</strong>, <strong>Codage</strong> ASCII 85 ou binaire</td>
+<td><strong>Auteur :</strong>, <strong>Mots-clés :</strong>, <strong>Sujet :</strong>, <strong>Optimiser pour un affichage web rapide</strong>, <strong>Inclure les hyperliens</strong> (<a href="04-objekte.html#links">liens</a> cliquables ; désactivé en PDF/X), <strong>Générer des signets</strong> (un par page avec son nom), <strong>Générer des vignettes</strong>, <strong>Au démarrage, afficher :</strong>, <strong>Codage</strong> ASCII 85 ou binaire, <strong>Accessibilité</strong> : <strong>Signaler les images sans texte de remplacement</strong> (contrôle en amont)</td>
 </tr>
 <tr>
 <td><strong>Objets</strong></td>
@@ -533,11 +533,11 @@ sudo defaults write /Library/Preferences/ch.tangenta.Tangenta GlobalTemplateFold
 </tr>
 <tr>
 <td><strong>Aucun problème</strong> / <strong>Problème(s)</strong></td>
-<td>Contrôle préalable : liste les problèmes possibles avec une explication. <strong>Ne plus vérifier</strong> le désactive. S'il signale des erreurs, TANGENTA demande confirmation avant d'écrire le fichier.</td>
+<td>Contrôle en amont : liste les problèmes possibles avec une explication. <strong>Ne plus vérifier</strong> le désactive. S'il signale des erreurs, TANGENTA demande confirmation avant d'écrire le fichier. Pour les bitmaps de moins de 150 dpi (CMJN et PDF/X), il indique la résolution la plus basse et propose comme solution <a href="08-bitmaps.html#dlg-ai-upscale">Augmenter la résolution avec l’IA</a>.</td>
 </tr>
 </tbody>
 </table>
-<p>Certains paramètres nécessitent Ghostscript : la sortie CMJN et en niveaux de gris, PDF/X, PDF/A-2b, la protection par mot de passe, l'auteur et les mots-clés, les signets, les vignettes et l'affichage web rapide. Si Ghostscript manque, TANGENTA écrit quand même le PDF et signale ce qui manque. Le contrôle préalable vous en avertit à l'avance.</p>
+<p>Certains paramètres nécessitent Ghostscript : la sortie CMJN et en niveaux de gris, PDF/X, PDF/A-2b, la protection par mot de passe, l'auteur et les mots-clés, les signets, les vignettes et l'affichage web rapide. Si Ghostscript manque, TANGENTA écrit quand même le PDF et signale ce qui manque. Le contrôle en amont vous en avertit à l'avance.</p>
 <h2 id="dlg-print"><a name="dlg-print"></a>Imprimer</h2>
 <blockquote>
 <p><strong>Procédure :</strong> pas à pas dans <a href="18-ablaeufe.html#workflow-print">Imprimer sur votre propre imprimante</a>.</p>
@@ -618,7 +618,7 @@ sudo defaults write /Library/Preferences/ch.tangenta.Tangenta GlobalTemplateFold
 <li>dans le dossier « Documents liés », les documents dont proviennent les <a href="#dlg-place-page">pages placées</a> ; la copie du document pointe vers ces fichiers,</li>
 <li>le rapport « Infos-sortie.txt » avec les formats de page, les polices, les images et leur résolution effective.</li>
 </ul>
-<p>Les polices sans fichier de police et les images de moins de 200 dpi sont signalées à la fin et dans le rapport.</p>
+<p>Les polices sans fichier de police et les images de moins de 200 dpi sont signalées à la fin et dans le rapport. Pour les images trop petites, le message propose comme solution <strong>Bitmaps &gt; Augmenter la résolution avec l’IA …</strong> (voir <a href="08-bitmaps.html#dlg-ai-upscale">Augmenter la résolution avec l’IA</a>).</p>
 <blockquote>
 <p><strong>Attention :</strong> Vérifiez la licence d'une police avant de transmettre des fichiers de police.</p>
 </blockquote>
@@ -696,4 +696,7 @@ sudo defaults write /Library/Preferences/ch.tangenta.Tangenta GlobalTemplateFold
 <li><strong>Enregistrer en PDF …</strong> : le nom proposé est « … – pret-a-imprimer.pdf ».</li>
 </ol>
 <p>Le PDF contient le format fini (TrimBox) et le fond perdu (BleedBox) pour chaque page, afin que l'imprimerie coupe correctement. Le format du papier n'a pas d'importance ici : chaque page devient sa propre feuille PDF.</p>
+<blockquote>
+<p><strong>Astuce :</strong> Dans la perspective « Simple », <strong>Télécharger &gt; PDF pour l’imprimerie</strong> fait la même chose en une seule étape : fond perdu repris de la barre contextuelle (sinon 3 mm), fond perdu manquant complété par réflexion, préréglage Prépresse. Voir <a href="21-einfach.html#simple-download">Télécharger</a>.</p>
+</blockquote>
 </body></html>

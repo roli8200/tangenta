@@ -155,8 +155,8 @@ a { color: #1f5fae; }
 </tbody>
 </table>
 <p>Soll die Datei ein eigenes Dokument werden, öffnen Sie sie mit <strong>Datei &gt; Öffnen …</strong> statt zu importieren.</p>
-<h3 id="cdr"><a name="cdr"></a>CorelDRAW-Dateien (CDR, CMX)</h3>
-<p>TANGENTA öffnet CDR- und CMX-Dateien direkt, ohne Zusatzprogramm. Übernommen werden Kurven, Füllungen (auch Farbverläufe und Maschenfüllungen), Konturen, Transparenz, PowerClip-Inhalte (in TANGENTA als SuperClip), Texte, Ebenen und alle Seiten.</p>
+<h3 id="cdr"><a name="cdr"></a>CDR- und CMX-Dateien</h3>
+<p>TANGENTA öffnet CDR- und CMX-Dateien direkt, ohne Zusatzprogramm. Übernommen werden Kurven, Füllungen (auch Farbverläufe und Maschenfüllungen), Konturen, Transparenz, Rahmeninhalte (in TANGENTA als SuperClip), Texte, Ebenen und alle Seiten.</p>
 <p>Beim Export wählen Sie im Dateityp zwischen <strong>CDR – Vektorzeichnung (Version 16, X6)</strong> und <strong>CDR – Vektorzeichnung (Version 13, X3)</strong>. Geschrieben werden Kurven, Füllungen, Konturen, Ebenen und Seiten.</p>
 <h2 id="dlg-place-page"><a name="dlg-place-page"></a>Seite platzieren</h2>
 <p>Mit <strong>Datei &gt; Seite platzieren …</strong> (auch unter <strong>Bearbeiten</strong>) setzen Sie eine Seite dieses oder eines anderen TANGENTA-Dokuments als <strong>verknüpftes Objekt</strong> auf die aktuelle Seite, ähnlich wie eine platzierte Datei in einem Satzprogramm. Das Objekt zeigt die Seite mit allen Objekten als Vektoren und folgt ihr von selbst: Ändern Sie die Quellseite, ändert sich das Objekt mit.</p>
@@ -517,7 +517,7 @@ sudo defaults write /Library/Preferences/ch.tangenta.Tangenta GlobalTemplateFold
 </tr>
 <tr>
 <td><strong>Dokument</strong></td>
-<td><strong>Autor</strong>, <strong>Stichwörter</strong>, <strong>Betreff</strong>, <strong>Für schnelle Webanzeige optimieren</strong>, <strong>Lesezeichen erstellen</strong> (eines je Seite mit ihrem Namen), <strong>Skizzen erstellen</strong>, <strong>Beim Start anzeigen</strong>, <strong>Kodierung</strong> ASCII 85 oder Binär</td>
+<td><strong>Autor</strong>, <strong>Stichwörter</strong>, <strong>Betreff</strong>, <strong>Für schnelle Webanzeige optimieren</strong>, <strong>Verknüpfungen berücksichtigen</strong> (<a href="04-objekte.html#links">Links</a> anklickbar; bei PDF/X aus), <strong>Lesezeichen erstellen</strong> (eines je Seite mit ihrem Namen), <strong>Skizzen erstellen</strong>, <strong>Beim Start anzeigen</strong>, <strong>Kodierung</strong> ASCII 85 oder Binär, <strong>Barrierefreiheit</strong>: <strong>Bilder ohne Alternativtext melden</strong> (Vorabkontrolle)</td>
 </tr>
 <tr>
 <td><strong>Objekte</strong></td>
@@ -533,7 +533,7 @@ sudo defaults write /Library/Preferences/ch.tangenta.Tangenta GlobalTemplateFold
 </tr>
 <tr>
 <td><strong>Keine Probleme</strong> / <strong>Problem(e)</strong></td>
-<td>Vorabkontrolle: listet mögliche Probleme mit Erklärung. <strong>Nicht mehr überprüfen</strong> schaltet sie ab. Meldet sie Fehler, fragt TANGENTA vor dem Schreiben nach.</td>
+<td>Vorabkontrolle: listet mögliche Probleme mit Erklärung. <strong>Nicht mehr überprüfen</strong> schaltet sie ab. Meldet sie Fehler, fragt TANGENTA vor dem Schreiben nach. Bei Bitmaps mit weniger als 150 dpi (CMYK und PDF/X) nennt sie die niedrigste Auflösung und als Abhilfe <a href="08-bitmaps.html#dlg-ai-upscale">Auflösung mit KI erhöhen</a>.</td>
 </tr>
 </tbody>
 </table>
@@ -618,7 +618,7 @@ sudo defaults write /Library/Preferences/ch.tangenta.Tangenta GlobalTemplateFold
 <li>im Ordner «Verknüpfte Dokumente» die Dokumente, aus denen <a href="#dlg-place-page">platzierte Seiten</a> stammen; die Kopie des Dokuments zeigt auf diese Dateien,</li>
 <li>den Bericht «Ausgabe-Info.txt» mit Seitengrössen, Schriften, Bildern und deren wirksamer Auflösung.</li>
 </ul>
-<p>Schriften ohne auffindbare Datei und Bilder unter 200 dpi meldet TANGENTA am Schluss und im Bericht.</p>
+<p>Schriften ohne auffindbare Datei und Bilder unter 200 dpi meldet TANGENTA am Schluss und im Bericht. Für zu kleine Bilder nennt die Meldung <strong>Bitmaps &gt; Auflösung mit KI erhöhen …</strong> als Abhilfe (siehe <a href="08-bitmaps.html#dlg-ai-upscale">Auflösung mit KI erhöhen</a>).</p>
 <blockquote>
 <p><strong>Achtung:</strong> Prüfen Sie die Lizenz einer Schrift, bevor Sie Schriftdateien weitergeben.</p>
 </blockquote>
@@ -696,4 +696,7 @@ sudo defaults write /Library/Preferences/ch.tangenta.Tangenta GlobalTemplateFold
 <li><strong>Als PDF speichern …</strong> – der Vorschlag heisst «… – druckfertig.pdf».</li>
 </ol>
 <p>Im PDF stehen Endformat (TrimBox) und Anschnitt (BleedBox) je Seite, so dass die Druckerei richtig beschneidet. Das Papierformat spielt hier keine Rolle: Jede Seite wird ein eigenes PDF-Blatt.</p>
+<blockquote>
+<p><strong>Tipp:</strong> In der Perspektive «Einfach» erledigt <strong>Herunterladen &gt; PDF für die Druckerei</strong> dasselbe in einem Schritt: Anschnitt aus der Kontextleiste (sonst 3 mm), fehlender Anschnitt gespiegelt, Voreinstellung Druckvorstufe. Siehe <a href="21-einfach.html#simple-download">Herunterladen</a>.</p>
+</blockquote>
 </body></html>

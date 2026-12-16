@@ -245,6 +245,10 @@
      "title": "Verrouiller"
     },
     {
+     "id": "links",
+     "title": "Liens et texte de remplacement"
+    },
+    {
      "id": "mise-en-forme-souder-d-couper-intersection",
      "title": "Mise en forme : souder, découper, intersection"
     },
@@ -263,6 +267,14 @@
     {
      "id": "snapping",
      "title": "Alignement magnétique"
+    },
+    {
+     "id": "charts",
+     "title": "Graphiques"
+    },
+    {
+     "id": "dlg-chart",
+     "title": "Données du graphique"
     }
    ]
   },
@@ -511,6 +523,10 @@
     {
      "id": "dlg-ai-image",
      "title": "Optimiser l'image avec l'IA"
+    },
+    {
+     "id": "dlg-ai-upscale",
+     "title": "Augmenter la résolution avec l’IA"
     },
     {
      "id": "dlg-ai-expand",
@@ -783,6 +799,14 @@
      "title": "Outils"
     },
     {
+     "id": "uniquement-en-simple",
+     "title": "Uniquement en « Simple »"
+    },
+    {
+     "id": "keys-switchers",
+     "title": "Pour ceux qui changent"
+    },
+    {
      "id": "dans-la-zone-de-dessin",
      "title": "Dans la zone de dessin"
     },
@@ -941,6 +965,18 @@
      "title": "Exporter pour le web et les réseaux sociaux"
     },
     {
+     "id": "workflow-flyer-simple",
+     "title": "Créer un flyer en « Simple »"
+    },
+    {
+     "id": "workflow-upscale",
+     "title": "Augmenter la résolution des images pour l'impression"
+    },
+    {
+     "id": "workflow-chart",
+     "title": "Graphique à partir d'un tableau Excel ou Calc"
+    },
+    {
      "id": "workflow-more",
      "title": "Autres procédures"
     }
@@ -1017,6 +1053,108 @@
      "title": "Global"
     }
    ]
+  },
+  {
+   "file": "21-einfach.html",
+   "title": "Travailler simplement",
+   "sections": [
+    {
+     "id": "simple-perspectives",
+     "title": "Deux façons de travailler : Simple et Avancé"
+    },
+    {
+     "id": "perspective-adobe",
+     "title": "Pour ceux qui changent : Adobe® Illustrator® et Adobe® InDesign®"
+    },
+    {
+     "id": "simple-window",
+     "title": "La fenêtre en « Simple »"
+    },
+    {
+     "id": "simple-start",
+     "title": "La page d'accueil"
+    },
+    {
+     "id": "simple-topbar",
+     "title": "La barre supérieure"
+    },
+    {
+     "id": "simple-sidebar",
+     "title": "La barre latérale"
+    },
+    {
+     "id": "simple-vorlagen",
+     "title": "Modèles"
+    },
+    {
+     "id": "simple-layouts",
+     "title": "Mises en page"
+    },
+    {
+     "id": "simple-elemente",
+     "title": "Éléments"
+    },
+    {
+     "id": "simple-text",
+     "title": "Texte"
+    },
+    {
+     "id": "simple-fotos",
+     "title": "Photos"
+    },
+    {
+     "id": "simple-bildersuche",
+     "title": "Recherche d'images"
+    },
+    {
+     "id": "simple-marke",
+     "title": "Marque"
+    },
+    {
+     "id": "simple-ki",
+     "title": "IA"
+    },
+    {
+     "id": "simple-ebenen",
+     "title": "Calques"
+    },
+    {
+     "id": "simple-letters",
+     "title": "Lettres T, R, C et L"
+    },
+    {
+     "id": "simple-context",
+     "title": "La barre contextuelle"
+    },
+    {
+     "id": "simple-handles",
+     "title": "Poignées : redimensionner et faire pivoter"
+    },
+    {
+     "id": "simple-contextmenu",
+     "title": "Le menu contextuel"
+    },
+    {
+     "id": "simple-image",
+     "title": "Modifier des images"
+    },
+    {
+     "id": "simple-pages",
+     "title": "Pages : la bande des pages"
+    },
+    {
+     "id": "simple-resize",
+     "title": "Redimensionner"
+    },
+    {
+     "id": "simple-download",
+     "title": "Télécharger"
+    },
+    {
+     "id": "simple-hinweise",
+     "title": "Conseils lors de la première utilisation"
+    }
+   ]
   }
  ],
  "anchors": {
@@ -1029,7 +1167,11 @@
   "tutoriels-vid-o": "00-index",
   "premiers-pas": "01-erste-schritte",
   "installation": "01-erste-schritte",
-  "windows-10-et-11": "01-erste-schritte",
+  "setup-windows": "01-erste-schritte",
+  "les-pages-du-setup": "01-erste-schritte",
+  "setup-custom": "01-erste-schritte",
+  "setup-maintenance": "01-erste-schritte",
+  "setup-silent": "01-erste-schritte",
   "macos-13-ou-version-ult-rieure": "01-erste-schritte",
   "debian-et-ubuntu": "01-erste-schritte",
   "fedora-almalinux-rocky-linux-rhel-et-opensuse": "01-erste-schritte",
@@ -1133,6 +1275,10 @@
   "dlg-align": "04-objekte",
   "grouper-et-combiner": "04-objekte",
   "verrouiller": "04-objekte",
+  "links": "04-objekte",
+  "dlg-link": "04-objekte",
+  "dlg-alt-text": "04-objekte",
+  "links-output": "04-objekte",
   "mise-en-forme-souder-d-couper-intersection": "04-objekte",
   "docker-shaping": "04-objekte",
   "convertir-en-courbes": "04-objekte",
@@ -1144,6 +1290,17 @@
   "formes-de-base-sans-conversion": "04-objekte",
   "docker-corners": "04-objekte",
   "snapping": "04-objekte",
+  "equal-spacing": "04-objekte",
+  "charts": "04-objekte",
+  "ins-rer": "04-objekte",
+  "modifier": "04-objekte",
+  "convertir-en-formes-et-textes": "04-objekte",
+  "sortie-et-limites": "04-objekte",
+  "dlg-chart": "04-objekte",
+  "type": "04-objekte",
+  "donn-es": "04-objekte",
+  "apparence": "04-objekte",
+  "couleurs-et-police": "04-objekte",
   "remplissage-et-contour": "05-fuellung-kontur",
   "vue-d-ensemble": "05-fuellung-kontur",
   "palette-du-document": "05-fuellung-kontur",
@@ -1159,6 +1316,7 @@
   "dlg-copy-properties": "05-fuellung-kontur",
   "texte": "06-text",
   "saisir-du-texte": "06-text",
+  "text-autoheight": "06-text",
   "mettre-en-forme-les-caract-res-et-les-paragraphes": "06-text",
   "rechercher-une-police": "06-text",
   "tabulations": "06-text",
@@ -1218,7 +1376,6 @@
   "dlg-qrbill-cell": "07-effekte",
   "publipostage-et-champs-de-date": "07-effekte",
   "r-gles-v-rifi-es-par-tangenta": "07-effekte",
-  "apparence": "07-effekte",
   "qrbill-steps": "07-effekte",
   "dlg-mosaic": "07-effekte",
   "dlg-photo-mosaic": "07-effekte",
@@ -1252,6 +1409,7 @@
   "variantes-intensit-et-r-glage-fin": "08-bitmaps",
   "l-ia-propose-des-valeurs-de-r-glage": "08-bitmaps",
   "co-ts": "08-bitmaps",
+  "dlg-ai-upscale": "08-bitmaps",
   "dlg-ai-expand": "08-bitmaps",
   "dlg-cutout-assistant": "08-bitmaps",
   "dlg-cutout": "08-bitmaps",
@@ -1272,6 +1430,7 @@
   "dlg-ai-account": "09-ki",
   "boutons-de-la-liste": "09-ki",
   "configurer-claude-via-l-abonnement": "09-ki",
+  "ai-gpu": "09-ki",
   "dlg-mcp": "09-ki",
   "recherche-web": "09-ki",
   "recherche-d-images": "10-bildersuche",
@@ -1372,6 +1531,10 @@
   "effets-et-bitmaps": "15-tastenkuerzel",
   "texte-et-tableau": "15-tastenkuerzel",
   "outils-et-fen-tre": "15-tastenkuerzel",
+  "uniquement-en-simple": "15-tastenkuerzel",
+  "keys-switchers": "15-tastenkuerzel",
+  "keys-illustrator": "15-tastenkuerzel",
+  "keys-indesign": "15-tastenkuerzel",
   "dans-la-zone-de-dessin": "15-tastenkuerzel",
   "avec-la-souris-et-le-clavier": "15-tastenkuerzel",
   "dans-les-bo-tes-de-dialogue-et-les-menus-fixes": "15-tastenkuerzel",
@@ -1382,6 +1545,7 @@
   "l-interface-s-affiche-dans-la-mauvaise-langue": "16-fragen",
   "les-ic-nes-et-les-barres-sont-trop-petites-ou-trop-grandes": "16-fragen",
   "comment-tre-inform-des-nouvelles-versions": "16-fragen",
+  "comment-modifier-plus-tard-les-polices-les-mod-les-de-documents-ou-les-mod-les-d-ia-windows": "16-fragen",
   "ia": "16-fragen",
   "le-champ-d-acc-s-ia-est-gris": "16-fragen",
   "l-assistant-ia-signale-que-claude-code-n-est-pas-install-ou-pas-connect": "16-fragen",
@@ -1389,9 +1553,11 @@
   "images": "16-fragen",
   "le-d-tourage-local-signale-onnx-runtime-est-introuvable": "16-fragen",
   "les-fichiers-eps-ou-postscript-ne-s-ouvrent-pas": "16-fragen",
+  "le-d-tourage-ou-l-augmentation-de-la-r-solution-prend-beaucoup-de-temps": "16-fragen",
   "une-capture-d-cran-coll-e-est-plus-petite-que-pr-vu": "16-fragen",
   "utilisation": "16-fragen",
   "une-touche-comme-espace-ou-les-touches-fl-ch-es-ne-fonctionne-pas": "16-fragen",
+  "des-menus-des-outils-et-des-menus-fixes-manquent": "16-fragen",
   "un-menu-fixe-a-disparu": "16-fragen",
   "un-champ-des-options-est-gris": "16-fragen",
   "la-fen-tre-principale-ne-r-agit-pas-pendant-que-les-options-sont-ouvertes": "16-fragen",
@@ -1447,6 +1613,9 @@
   "workflow-trace": "18-ablaeufe",
   "workflow-collect": "18-ablaeufe",
   "workflow-web": "18-ablaeufe",
+  "workflow-flyer-simple": "18-ablaeufe",
+  "workflow-upscale": "18-ablaeufe",
+  "workflow-chart": "18-ablaeufe",
   "workflow-more": "18-ablaeufe",
   "effets-bitmap-en-d-tail": "19-bitmap-effekte",
   "fonctionnement-des-bo-tes-de-dialogue": "19-bitmap-effekte",
@@ -1569,6 +1738,74 @@
   "opt-color": "20-optionen",
   "opt-image-search": "20-optionen",
   "opt-3d": "20-optionen",
-  "opt-web-search": "20-optionen"
+  "opt-web-search": "20-optionen",
+  "travailler-simplement": "21-einfach",
+  "simple-perspectives": "21-einfach",
+  "changer": "21-einfach",
+  "la-question-la-cr-ation-et-l-ouverture": "21-einfach",
+  "perspectives-personnalis-es": "21-einfach",
+  "r-glage-par-d-faut-pour-tous-les-utilisateurs-d-un-ordinateur": "21-einfach",
+  "perspective-adobe": "21-einfach",
+  "perspective-adobe-switch": "21-einfach",
+  "perspective-adobe-keys": "21-einfach",
+  "perspective-illustrator": "21-einfach",
+  "perspective-indesign": "21-einfach",
+  "perspective-adobe-trademarks": "21-einfach",
+  "simple-window": "21-einfach",
+  "simple-menus": "21-einfach",
+  "simple-start": "21-einfach",
+  "simple-topbar": "21-einfach",
+  "simple-sidebar": "21-einfach",
+  "simple-vorlagen": "21-einfach",
+  "simple-vorlagen-details": "21-einfach",
+  "simple-layouts": "21-einfach",
+  "simple-layouts-photos": "21-einfach",
+  "simple-layouts-phototext": "21-einfach",
+  "simple-layouts-text": "21-einfach",
+  "simple-layouts-color": "21-einfach",
+  "simple-elemente": "21-einfach",
+  "simple-elemente-shapes": "21-einfach",
+  "simple-elemente-lines": "21-einfach",
+  "simple-elemente-strokes": "21-einfach",
+  "simple-elemente-graphics": "21-einfach",
+  "simple-graphics-colors": "21-einfach",
+  "simple-elemente-icons": "21-einfach",
+  "simple-elemente-stickers": "21-einfach",
+  "simple-elemente-frames": "21-einfach",
+  "simple-elemente-tables": "21-einfach",
+  "simple-elemente-charts": "21-einfach",
+  "simple-elemente-backgrounds": "21-einfach",
+  "simple-elemente-mockups": "21-einfach",
+  "dlg-mockup": "21-einfach",
+  "simple-elemente-more": "21-einfach",
+  "simple-text": "21-einfach",
+  "simple-textfeld": "21-einfach",
+  "simple-fotos": "21-einfach",
+  "simple-bildersuche": "21-einfach",
+  "simple-marke": "21-einfach",
+  "simple-ki": "21-einfach",
+  "simple-ebenen": "21-einfach",
+  "simple-letters": "21-einfach",
+  "simple-context": "21-einfach",
+  "simple-context-text": "21-einfach",
+  "simple-context-lines": "21-einfach",
+  "simple-position": "21-einfach",
+  "simple-format-painter": "21-einfach",
+  "simple-handles": "21-einfach",
+  "simple-contextmenu": "21-einfach",
+  "simple-image": "21-einfach",
+  "simple-image-improve": "21-einfach",
+  "simple-image-expand": "21-einfach",
+  "d-tourer": "21-einfach",
+  "simple-image-effects": "21-einfach",
+  "recadrer": "21-einfach",
+  "simple-image-straighten": "21-einfach",
+  "simple-image-trace": "21-einfach",
+  "augmenter-la-r-solution": "21-einfach",
+  "simple-image-draw": "21-einfach",
+  "simple-pages": "21-einfach",
+  "simple-resize": "21-einfach",
+  "simple-download": "21-einfach",
+  "simple-hinweise": "21-einfach"
  }
 }

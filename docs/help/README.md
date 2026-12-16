@@ -31,6 +31,7 @@ Ein Kapitel = eine Datei, Name `NN-kurzname.md` (Reihenfolge = Inhaltsverzeichni
 18-ablaeufe.md         Schritt für Schritt: Abläufe von A bis Z (drucken, druckfertiges PDF, Heft, Sprachen …)
 19-bitmap-effekte.md   Bitmap-Effekte im Einzelnen: je Effekt- und Korrekturdialog ein Abschnitt (fx-…)
 20-optionen.md         Optionen im Einzelnen: je Seite des Dialogs Optionen ein Abschnitt (opt-…)
+21-einfach.md          Einfach arbeiten: Perspektiven Einfach/Fortgeschritten, Startseite, Seitenleiste, Kontextleiste, Herunterladen
 ```
 
 ## Format
@@ -85,7 +86,7 @@ Dialoge: `dlg-options`, `dlg-customize-toolbars`, `dlg-shortcuts`, `dlg-ai-image
 `dlg-pattern`, `dlg-outline-pen`, `dlg-spell`, `dlg-qrcode`, `dlg-font-match`, `dlg-ai-accounts`, `dlg-print-merge`, `dlg-tiled-clones`, `dlg-mcp`,
 `dlg-qrbill`, `dlg-place-page`, `dlg-fonts`, `dlg-new-document`, `dlg-find-objects`, `dlg-duplicate`, `dlg-copy-properties`,
 `dlg-replace-text`, `dlg-bevel`, `dlg-mosaic`, `dlg-convert-bitmap`, `dlg-color-corrections`, `dlg-export-glyph`, `ai-progress`, `dlg-options-qrbill`, `qrbill-steps`,
-`dlg-ci-editor`, `dlg-ci-link`, `dlg-ci-check`, `dlg-new-project`
+`dlg-ci-editor`, `dlg-ci-link`, `dlg-ci-check`, `dlg-new-project`, `dlg-ai-upscale`, `dlg-chart`
 
 Jeder Dialog und jedes Andockfenster springt auf einen Abschnitt, der genau ihn beschreibt (alle Felder, Wirkung,
 Vorgaben). Eine Kennung darf nur dann für mehrere Fenster gelten, wenn es derselbe Dialog in zwei Formen ist (Test
@@ -101,9 +102,20 @@ Dialoge (eigene Abschnitte, 08.12.): `dlg-about`, `dlg-remote-login`, `dlg-new-t
 
 Abläufe (18-ablaeufe.md): `workflows`, `workflow-print`, `workflow-print-pdf`, `workflow-imposition`, `workflow-booklet`,
 `workflow-signature`, `workflow-step-repeat`, `workflow-languages`, `workflow-print-merge`, `workflow-template`,
-`workflow-book`, `workflow-cutout`, `workflow-trace`, `workflow-collect`, `workflow-web`, `workflow-more`
+`workflow-book`, `workflow-cutout`, `workflow-trace`, `workflow-collect`, `workflow-web`, `workflow-flyer-simple`,
+`workflow-upscale`, `workflow-chart`, `workflow-more`
+
+Einfach arbeiten (21-einfach.md; das Programm öffnet sie: Perspektiven-Frage, Seitenleiste und ihr «?» je Register und
+Abschnitt von Elemente, Seitenstreifen, Grösse ändern, Herunterladen, einfache Bilddialoge): `simple-perspectives`,
+`simple-window`, `simple-menus`, `simple-start`, `simple-topbar`, `simple-sidebar`, `simple-vorlagen`, `simple-elemente`,
+`simple-elemente-shapes`, `simple-elemente-lines`, `simple-elemente-icons`, `simple-elemente-stickers`,
+`simple-elemente-frames`, `simple-elemente-charts`, `simple-elemente-backgrounds`, `simple-elemente-more`, `simple-text`,
+`simple-fotos`, `simple-marke`, `simple-ki`, `simple-ebenen`, `simple-letters`, `simple-context`, `simple-image`,
+`simple-image-improve`, `simple-image-expand`, `simple-image-effects`, `simple-image-straighten`, `simple-image-trace`,
+`simple-image-draw`, `simple-pages`, `simple-resize`, `simple-download`, `simple-hinweise`
 
 Themen: `baseline-grid`, `pages`, `layers`, `guides`, `snapping`, `cdr`, `formats`, `templates`, `clipboard`, `windows`, `page-numbers`, `barcode`, `trace-centerline`, `collect-output`, `first-start`, `languages`, `languages-compare`, `book-view`,
 `about`, `import`, `bitmap-commands`, `rulers`, `labels`, `remote`, `color-scheme`, `text-variables`, `toc`,
 `template-folders`, `template-folders-linux-mac`, `grid-per-paragraph`,
-`ci-overview`, `ci-cascade`, `ci-rules`, `ci-signing`, `ci-global-folder`, `ci-projects`, `ci-update`, `ci-howto`, `ci-defaults`, `ci-color-links`
+`ci-overview`, `ci-cascade`, `ci-rules`, `ci-signing`, `ci-global-folder`, `ci-projects`, `ci-update`, `ci-howto`, `ci-defaults`, `ci-color-links`,
+`charts`, `equal-spacing`, `superclip`, `ai-gpu`, `setup-windows`, `setup-custom`, `setup-maintenance`, `setup-silent`

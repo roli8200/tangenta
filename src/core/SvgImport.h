@@ -53,5 +53,10 @@ Import read(const QByteArray& data, QString* error = nullptr);
 
 // Pfaddaten (Attribut d) in einen QPainterPath (Benutzereinheiten)
 QPainterPath parsePathData(const QString& d);
+// Nonzero-Fläche (SVG-Vorgabe) für Kurven, die gerade-ungerade füllen: ineinander liegende Teilpfade, deren Kante die
+// Füllung nicht wechselt, fallen weg; sich überschneidende werden vereinigt. Sonst unverändert
+QPainterPath nonzeroAsEvenOdd(const QPainterPath& path);
+// Alle Teilpfade geschlossen (SVG füllt offene Teilpfade, als wären sie geschlossen)
+QPainterPath closedSubpaths(const QPainterPath& path);
 
 } // namespace vek::svg

@@ -45,6 +45,8 @@ QJsonObject PdfSettings::toJson() const
     o[QStringLiteral("thumbnails")] = thumbnails;
     o[QStringLiteral("startView")] = int(startView);
     o[QStringLiteral("ascii85")] = ascii85;
+    o[QStringLiteral("links")] = links;
+    o[QStringLiteral("checkAltText")] = checkAltText;
     o[QStringLiteral("compression")] = int(compression);
     o[QStringLiteral("jpegQuality")] = jpegQuality;
     o[QStringLiteral("downsampleColor")] = downsampleColor;
@@ -97,6 +99,8 @@ PdfSettings PdfSettings::fromJson(const QJsonObject& o)
     s.thumbnails = b("thumbnails", s.thumbnails);
     s.startView = StartView(std::clamp(i("startView", int(s.startView)), 0, 3));
     s.ascii85 = b("ascii85", s.ascii85);
+    s.links = b("links", s.links);
+    s.checkAltText = b("checkAltText", s.checkAltText);
     s.compression = Compression(std::clamp(i("compression", int(s.compression)), 0, 2));
     s.jpegQuality = std::clamp(i("jpegQuality", s.jpegQuality), 0, 100);
     s.downsampleColor = b("downsampleColor", s.downsampleColor);

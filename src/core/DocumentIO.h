@@ -4,6 +4,7 @@
 
 #include <QImage>
 #include <QJsonObject>
+#include <QSizeF>
 #include <QString>
 
 #include <memory>
@@ -32,6 +33,12 @@ QImage thumbnail(const QString& path);
 // manifest.json einer gespeicherten Datei (Vorlagen-Dialog: Titel und Sprache). Liest nur das Inhaltsverzeichnis des
 // Containers und den kleinen Eintrag, nicht das ganze Dokument (Netzlaufwerke); leer bei Fehler
 QJsonObject manifest(const QString& path);
+// Grösse der ersten Seite (mm) einer gespeicherten Datei, ohne Bilder und Objekte aufzubauen («Einfach» › Vorlagen:
+// passende Vorlagen zuerst); ungültig bei Fehler
+QSizeF firstPageSize(const QString& path);
+// Grössen aller Seiten (mm) einer gespeicherten Datei, ebenso ohne Bilder und Objekte («Einfach» › Vorlagen: Seitenzahl,
+// Seitenwahl); leer bei Fehler
+QList<QSizeF> pageSizes(const QString& path);
 std::unique_ptr<Document> load(const QString& path, QString* error = nullptr);
 
 // Ohne Datei, für Tests und Zwischenablage

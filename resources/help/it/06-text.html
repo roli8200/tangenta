@@ -73,6 +73,14 @@ a { color: #1f5fae; }
 <blockquote>
 <p><strong>Suggerimento:</strong> Durante la digitazione tutti i tasti appartengono al testo. Le scorciatoie con lettere come <code>F</code> o <code>T</code> non cambiano quindi strumento.</p>
 </blockquote>
+<h3 id="text-autoheight"><a name="text-autoheight"></a>Caselle di testo ad altezza automatica</h3>
+<p>I testi che si inseriscono in «Semplice» sono <strong>caselle di testo</strong>: cornici di testo paragrafo la cui altezza segue il testo. Il testo va a capo alla larghezza della cornice; se si scrive di più, la cornice diventa più alta, se si cancella del testo, diventa più bassa. Così il testo non trabocca mai e sotto il testo non resta spazio vuoto.</p>
+<ul>
+<li>Le maniglie a sinistra e a destra cambiano la larghezza; la cornice mantiene la sua altezza automatica.</li>
+<li>Se in «Avanzato» si trascina la maniglia superiore o inferiore, la casella di testo diventa una normale cornice di testo paragrafo con questa altezza fissa.</li>
+<li>Se si collega una casella di testo a un'altra cornice, valgono le altezze fisse della catena.</li>
+</ul>
+<p>Le versioni precedenti di TANGENTA leggono una casella di testo come cornice di testo paragrafo con l'altezza che aveva al momento del salvataggio. Per saperne di più sulle caselle di testo in «Semplice»: <a href="21-einfach.html#simple-textfeld">La casella di testo</a>.</p>
 <h2 id="formattare-caratteri-e-paragrafi"><a name="formattare-caratteri-e-paragrafi"></a>Formattare caratteri e paragrafi</h2>
 <p>Con lo strumento Testo e con un testo selezionato, la barra delle proprietà mostra:</p>
 <table>
@@ -129,6 +137,7 @@ a { color: #1f5fae; }
 <li><strong>Testo &gt; Elenchi puntati</strong>: mette un punto elenco davanti al paragrafo.</li>
 <li><strong>Testo &gt; Capolettera</strong>: ingrandisce la prima lettera del paragrafo su tre righe.</li>
 </ul>
+<p>Gli elenchi numerati (1., 2., 3. …), il barrato e le maiuscole e minuscole si impostano in «Semplice» nella barra contestuale, vedere <a href="21-einfach.html#simple-context-text">Formattare il testo</a>. Restano invariati in «Avanzato».</p>
 <p>Durante la digitazione, entrambi i comandi valgono per il paragrafo che contiene il cursore o per tutti i paragrafi selezionati; se un oggetto di testo è soltanto selezionato, valgono per l'intero testo.</p>
 <h3 id="separare-il-testo-artistico-e-convertirlo-in-curve"><a name="separare-il-testo-artistico-e-convertirlo-in-curve"></a>Separare il testo artistico e convertirlo in curve</h3>
 <ul>
@@ -455,7 +464,9 @@ a { color: #1f5fae; }
 </tbody>
 </table>
 <h2 id="dlg-fonts"><a name="dlg-fonts"></a>Installare i font forniti</h2>
-<p>In Windows TANGENTA include 226 famiglie di font libere (licenze OFL, Apache e simili). Il setup le copia nella cartella del programma e alla fine apre questa finestra di dialogo; in seguito la si raggiunge da <strong>Strumenti &gt; Installa caratteri</strong>. I font installati sono disponibili in tutti i programmi, ad esempio anche in Word.</p>
+<p>TANGENTA include 226 famiglie di font libere (licenze OFL, Apache e simili). I font installati sono disponibili in tutti i programmi, ad esempio anche in Word.</p>
+<p><strong>Windows:</strong> i font si scelgono già nel setup, che li installa subito in Windows: tutti con l'installazione tipica, quelli scelti con l'installazione personalizzata (scheda <strong>Font</strong>, vedere <a href="01-erste-schritte.html#setup-custom">Installazione</a>). In seguito si modifica la selezione da <strong>Impostazioni &gt; App &gt; TANGENTA &gt; Modifica</strong>, scheda <strong>Font</strong>. <strong>Strumenti &gt; Installa caratteri …</strong> spiega questa procedura; se il setup ha conservato una copia di sé, <strong>Apri il programma di installazione</strong> lo apre direttamente su <strong>Modifica</strong>.</p>
+<p>La finestra di dialogo <strong>Installa caratteri</strong> compare solo se i font si trovano nella cartella del programma, ad esempio in un'installazione creata da una versione precedente di TANGENTA:</p>
 <table>
 <thead>
 <tr>
@@ -477,8 +488,8 @@ a { color: #1f5fae; }
 <td>tutti gli stili della famiglia selezionata con un testo di prova personalizzato e in una dimensione a scelta; l'anteprima proviene direttamente dal file del font, non viene installato nulla</td>
 </tr>
 <tr>
-<td><strong>Tutti</strong>, <strong>Nessuno</strong>, <strong>Come installato</strong></td>
-<td>seleziona tutte le caselle, le deseleziona tutte o ripristina lo stato attuale</td>
+<td><strong>Tutti</strong>, <strong>Nessuno</strong>, <strong>Consigliati</strong>, <strong>Come installato</strong></td>
+<td>seleziona tutte le caselle, le deseleziona tutte, sceglie circa 30 famiglie popolari di tutte le categorie o ripristina lo stato attuale</td>
 </tr>
 <tr>
 <td><strong>Per tutti gli utenti di questo computer</strong></td>
@@ -491,7 +502,7 @@ a { color: #1f5fae; }
 </tbody>
 </table>
 <p>Una casella selezionata significa: installare o lasciare installato. Se si deseleziona una famiglia installata, <strong>Applica</strong> la rimuove. La colonna <strong>Stato</strong> mostra in anticipo che cosa succederà («verrà installato», «verrà rimosso»), la riga in basso mostra il totale. Le famiglie già presenti sul computer per altra via compaiono nell'elenco come «già presente nel sistema»; TANGENTA non le modifica.</p>
-<p>Anche senza installazione, i modelli e i documenti con i font forniti vengono visualizzati correttamente in TANGENTA: all'apertura TANGENTA carica i font mancanti per uso proprio. È necessario installarli solo se servono anche in altri programmi o se si desidera vederli sempre nell'elenco dei font.</p>
+<p>Se i font si trovano nella cartella del programma, i modelli e i documenti con i font forniti vengono visualizzati correttamente in TANGENTA anche senza installazione: all'apertura TANGENTA carica i font mancanti per uso proprio. Se un font manca del tutto (in Windows: non scelto nel setup), TANGENTA ne mostra uno simile. È necessario installarli solo se servono anche in altri programmi o se si desidera vederli sempre nell'elenco dei font.</p>
 <p>In macOS i font si scelgono nel programma di installazione (<strong>Personalizza</strong>), in Linux con il pacchetto <code>tangenta-fonts</code>.</p>
 <h2 id="dlg-font-match"><a name="dlg-font-match"></a>Sostituzione dei font all'apertura</h2>
 <p>Quando si apre o si importa un file di un altro programma (ad es. CDR o PDF) i cui font non sono installati sul computer, compare la finestra di dialogo <strong>Sostituzione font</strong>. Per ogni font mancante elenca:</p>

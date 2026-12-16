@@ -72,6 +72,8 @@
 #include "PatternDialog.h"
 #include "QrCodeDialog.h"
 #include "QrBillDialog.h"
+#include "ChartDialog.h"
+#include "ChartObject.h"
 #include "BarcodeObject.h"
 #include "ExportDialog.h"
 #include "SvgImport.h"
@@ -84,9 +86,14 @@
 #include "ImpositionDialog.h"
 #include "PdfExport.h"
 #include "PdfSettingsDialog.h"
+#include "PerspectiveDialog.h"
+#include "SimpleHints.h"
+#include "SimpleImageTools.h"
+#include "SimpleSidebar.h"
 #include "PickTool.h"
 #include "PlacePageDialog.h"
 #include "PlacedPageObject.h"
+#include "SimpleMockups.h"
 #include "PropertyBar.h"
 #include "Output.h"
 #include "SpellChecker.h"
@@ -197,19 +204,30 @@ public:
     void setStyle(const std::optional<Style>& style)
     {
         m_style = style;
+        // Für Screenreader (und Tests): dieselben Zeilen, die das Feld zeichnet
+        setAccessibleDescription(m_style ? fillText() + QLatin1Char('\n') + strokeText() : QString());
         update();
     }
     QSize sizeHint() const override { return QSize(300, 2 * fontMetrics().height() + 4); }
 
 protected:
+    static QString describe(const std::optional<Color>& c)
+    {
+        return c ? QStringLiteral("R:%1 G:%2 B:%3 (%4)").arg(c->r).arg(c->g).arg(c->b).arg(c->toHex().toUpper()) : MainWindow::tr("Keine");
+    }
+    QString fillExtra() const { return m_style && m_style->fill.isGradient() ? MainWindow::tr("  Farbverlauf") : QString(); }
+    // Konturbreite in der Sprache der Oberfläche (Deutsch: 0,200 mm), nicht in der Regionaleinstellung des Systems
+    QString strokeExtra() const
+    {
+        return m_style && m_style->stroke ? QStringLiteral("  %1 mm").arg(uiLocale().toString(m_style->strokeWidth, 'f', 3)) : QString();
+    }
+    QString fillText() const { return describe(m_style->fill.representativeColor()) + fillExtra(); }
+    QString strokeText() const { return describe(m_style->stroke) + strokeExtra(); }
+
     void paintEvent(QPaintEvent*) override
     {
         QPainter p(this);
         const int lineH = height() / 2;
-        auto describe = [](const std::optional<Color>& c) {
-            return c ? QStringLiteral("R:%1 G:%2 B:%3 (%4)").arg(c->r).arg(c->g).arg(c->b).arg(c->toHex().toUpper())
-                     : MainWindow::tr("Keine");
-        };
         auto row = [&](int y, const QString& iconName, const std::optional<Color>& c, const QString& extra) {
             p.drawPixmap(0, y + (lineH - 16) / 2, icon(iconName).pixmap(16));
             const QRect swatch(22, y + (lineH - 12) / 2, 12, 12);
@@ -228,11 +246,8 @@ protected:
         };
         if (!m_style)
             return;
-        row(0, QStringLiteral("tool-fill"), m_style->fill.representativeColor(),
-            m_style->fill.isGradient() ? MainWindow::tr("  Farbverlauf") : QString());
-        row(lineH, QStringLiteral("tool-outline"), m_style->stroke,
-            m_style->stroke ? QStringLiteral("  %1 mm").arg(QLocale().toString(m_style->strokeWidth, 'f', 3))
-                            : QString());
+        row(0, QStringLiteral("tool-fill"), m_style->fill.representativeColor(), fillExtra());
+        row(lineH, QStringLiteral("tool-outline"), m_style->stroke, strokeExtra());
     }
 
 private:
@@ -251,9 +266,10 @@ QString templateFilter()
     return MainWindow::tr("TANGENTA-Vorlage (*.%1)").arg(QLatin1String(io::TemplateSuffix));
 }
 
+// Zahlen der Statusleiste in der Sprache der Oberfläche (Deutsch: 210,0 × 297,0 mm), wie in «Einfach»
 QString number(double v, int decimals = 3)
 {
-    return QLocale().toString(v, 'f', decimals);
+    return uiLocale().toString(v, 'f', decimals);
 }
 
 } // namespace
@@ -391,11 +407,20 @@ MainWindow::MainWindow(QWidget* parent)
     m_workspace->addWidget(m_startPanel);
     setCentralWidget(m_workspace);
     // «Neues Dokument …» auf der Startseite fragt immer nach Format, Seiten und Ansicht (auch Buchansicht)
-    connect(m_startPanel, &StartPanel::newRequested, this, [this] { newDocument(true); });
-    connect(m_startPanel, &StartPanel::openRequested, this, [this] { open(); });
-    connect(m_startPanel, &StartPanel::templateRequested, this, [this] { newFromTemplate(); });
-    connect(m_startPanel, &StartPanel::fileRequested, this, [this](const QString& path) { openFile(path); });
+    // Anlegen und Öffnen auf der Startseite (auch Ablegen von Dateien) fragen nach der Perspektive
+    connect(m_startPanel, &StartPanel::newRequested, this, [this] { withPerspectiveQuestion([this] { newDocument(true); }); });
+    connect(m_startPanel, &StartPanel::openRequested, this, [this] { withPerspectiveQuestion([this] { open(); }); });
+    connect(m_startPanel, &StartPanel::templateRequested, this, [this] { withPerspectiveQuestion([this] { newFromTemplate(); }); });
+    connect(m_startPanel, &StartPanel::fileRequested, this,
+            [this](const QString& path) { withPerspectiveQuestion([this, path] { openFile(path); }); });
     connect(m_startPanel, &StartPanel::helpRequested, this, [this] { showHelp(QStringLiteral("first-start")); });
+    // Startseite mit Suche (Perspektiven B3): Format bzw. Vorlage anlegen, mit der Frage nach der Perspektive
+    connect(m_startPanel, &StartPanel::formatRequested, this, [this](const QString& name, const QSizeF& size, bool pixels) {
+        const QJsonObject units{{QStringLiteral("doc/rulers/units"), 5}, {QStringLiteral("doc/rulers/unitsV"), 5}}; // Pixel
+        withPerspectiveQuestion([this, size, pixels, units] { createDocument(size, 1, false, false, pixels ? units : QJsonObject()); }, name);
+    });
+    connect(m_startPanel, &StartPanel::templateOpenRequested, this,
+            [this](const QString& path, const QString& title) { withPerspectiveQuestion([this, path] { openFile(path); }, title); });
     connect(m_startPanel, &StartPanel::videosRequested, this, [] {
         QDesktopServices::openUrl(QUrl(QStringLiteral("https://www.youtube.com/channel/UCaCO4A6aae508OXRuN7OF1g")));
     });
@@ -408,6 +433,8 @@ MainWindow::MainWindow(QWidget* parent)
     }
     connect(m_mdi, &QMdiArea::subWindowActivated, this, &MainWindow::onSubWindowActivated);
     m_customBars = new CustomToolbars(this); // vor den Leisten: die Standardleiste gehört dazu
+    // Perspektiven «Einfach» / «Fortgeschritten» (ROKA 14.12.2026): vor den Menüs, Fenster › Perspektive gehört dazu
+    m_perspectives = new PerspectiveManager(this);
     createMenusAndToolbars();
     createToolbox();
     createDockers();
@@ -415,6 +442,7 @@ MainWindow::MainWindow(QWidget* parent)
     registerUrlProtocol();
     registerThumbnailHandler();
     setupCi();
+    createSimpleSidebar(); // «Einfach»: Seitenleiste (Etappe B1), vor den Vorgaben der Perspektiven
 
     // Farbpalette ganz rechts, ausserhalb der Andockfenster: als feste Leiste im
     // rechten Leistenbereich, der immer rechts vom Andockbereich liegt. Andockfenster bilden davor
@@ -479,11 +507,14 @@ MainWindow::MainWindow(QWidget* parent)
 
     // Statusleiste: Mausposition | Objektinfo | Füllung/Kontur
     m_positionLabel = new QLabel(this);
+    m_positionLabel->setObjectName(QStringLiteral("statusPosition"));
     m_positionLabel->setMinimumWidth(180);
     m_infoLabel = new QLabel(this);
+    m_infoLabel->setObjectName(QStringLiteral("statusInfo"));
     m_infoLabel->setAlignment(Qt::AlignCenter);
     m_infoLabel->setMinimumWidth(40); // darf schmaler werden als ihr Text, wenn unten rechts ein Vorgang läuft
     m_styleIndicator = new StyleIndicator(this);
+    m_styleIndicator->setObjectName(QStringLiteral("statusStyle"));
     statusBar()->addWidget(m_positionLabel);
     statusBar()->addWidget(m_infoLabel, 1);
     // Lange Vorgänge (Speichern, PDF, Drucken, Export, Öffnen): Text und Balken unten rechts (ROKA 27.11.), seit 30.11.
@@ -512,17 +543,14 @@ MainWindow::MainWindow(QWidget* parent)
         m_busyBar->setMaximumWidth(240);
         row->addWidget(m_busyBar, 1);
     }
-    // Platz behalten, auch wenn es unsichtbar ist: sonst ändert das Ein- und Ausblenden die Höhe der Statusleiste und
-    // damit die Zeichenfläche, und eine gerade eingepasste Seite sass danach verschoben (Prüfstand 27.11.)
-    {
-        QSizePolicy policy = m_busyPanel->sizePolicy();
-        policy.setRetainSizeWhenHidden(true);
-        m_busyPanel->setSizePolicy(policy);
-    }
     m_busyLabel->setMinimumWidth(m_busyLabel->fontMetrics().horizontalAdvance(tr("Datei wird gespeichert …") + QStringLiteral("  100 %"))
                                  + 4);
     m_busyPanel->hide();
     statusBar()->addPermanentWidget(m_busyPanel);
+    // Ein- und Ausblenden ändert die Höhe der Statusleiste nicht (sonst sässe eine gerade eingepasste Seite danach
+    // verschoben, Prüfstand 27.11.): feste Mindesthöhe statt reserviertem Platz. Der reservierte Platz kostete in der
+    // Breite gut 400 px, die Objektinfo in der Mitte wurde abgeschnitten (ROKA 15.12.2026)
+    statusBar()->setMinimumHeight(std::max(m_busyPanel->sizeHint().height(), m_styleIndicator->sizeHint().height()) + 4);
     {
         // Ohne Dokument ausgeblendet; die Statusleiste behält ihre Höhe
         QSizePolicy policy = m_styleIndicator->sizePolicy();
@@ -676,8 +704,39 @@ MainWindow::MainWindow(QWidget* parent)
         const QRect avail = screen()->availableGeometry();
         resize(std::min(1400, avail.width() * 9 / 10), std::min(900, avail.height() * 9 / 10));
     }
-    // 4: Andockfenster als Reiter (ältere Stände hatten sie übereinander, höher als der Bildschirm)
-    restoreState(settings.value(QStringLiteral("window/state")).toByteArray(), 4);
+    // Perspektiven: Lage der Leisten und Andockfenster je Perspektive (ohne Dokument die vor der Startseite gemerkte)
+    // Startseite ohne Dokument oder über den Dokumenten («Startseite» in «Einfach»): die Lage davor zählt
+    m_perspectives->setHost({[this] {
+                                 return (m_documentless || m_startOverlay) && !m_stateBeforeDocumentless.isEmpty() ? m_stateBeforeDocumentless
+                                                                                                                  : saveState(4);
+                             },
+                             [this](const QByteArray& state) {
+                                 if (m_documentless || m_startOverlay)
+                                     m_stateBeforeDocumentless = state; // gilt beim Verlassen der Startseite
+                                 else
+                                     restoreState(state, 4);
+                             },
+                             [this] { return m_documentless || m_startOverlay; }});
+    // Beim Schreiben (Textwerkzeug) gehören einzelne Buchstaben dem Text, nicht den Kürzeln einer Perspektive
+    m_perspectives->setTypingGuard([this] { return m_canvas->toolId() == ToolId::Text && m_canvas->textTool().capturesKeyboard(); });
+    connect(m_perspectives, &PerspectiveManager::changed, this, [this] {
+        applyBarOptions();
+        if (m_documentless) {
+            // Startseite: in «Einfach» auch ohne Standardleiste (die Lage der Perspektive gilt erst beim Verlassen)
+            if (m_standardBar && m_perspectives->current() == Perspective::Simple)
+                m_standardBar->hide();
+            hideForDocumentless();
+            lockForDocumentless();
+        }
+    });
+    // «Einfach», Etappe B2: obere Leiste, Seitenstreifen, kurze Stufe der Eigenschaftsleiste (MainWindowSimple.cpp)
+    setupSimpleBars();
+    // Für Umsteiger: «Adobe® Illustrator®» und «Adobe® InDesign®», Anordnung und Kürzel (MainWindowSwitchers.cpp)
+    setupSwitcherPerspectives();
+    // Eingebaute Vorgaben (wie frisch installiert), dann die Perspektive beim Start mit ihrer Lage. 4: Andockfenster als
+    // Reiter (ältere Stände hatten sie übereinander). «Fortgeschritten» übernimmt nach dem Update window/state.
+    m_perspectives->captureDefaults({m_propertyBar});
+    m_perspectives->start(settings.value(QStringLiteral("window/state")).toByteArray());
     m_canvas->setFocus();
 }
 
@@ -742,7 +801,8 @@ QWidget* MainWindow::createCanvasArea()
     grid->addWidget(m_canvas, 2, 1);
     grid->addWidget(m_vScroll, 2, 2);
     grid->addWidget(m_hScroll, 3, 1);
-    grid->addWidget(createPageNavigator(), 4, 0, 1, 3);
+    m_pageNavigator = createPageNavigator();
+    grid->addWidget(m_pageNavigator, 4, 0, 1, 3);
     grid->setRowStretch(2, 1);
     grid->setColumnStretch(1, 1);
     connect(m_languageBar, &LanguageBar::languageRequested, this, [this](const QString& code) { m_editor.setLanguage(code); });
@@ -829,6 +889,7 @@ private:
 QWidget* MainWindow::createPageNavigator()
 {
     auto* bar = new QWidget(this);
+    bar->setObjectName(QStringLiteral("pageNavigator"));
     auto* row = new QHBoxLayout(bar);
     row->setContentsMargins(4, 1, 4, 1);
     row->setSpacing(1);
@@ -912,13 +973,16 @@ void MainWindow::createMenusAndToolbars()
         return a;
     };
 
-    QAction* newDoc = action(QStringLiteral("doc-new"), tr("&Neu"), QKeySequence::New, [this] { newDocument(); });
-    QAction* openDoc = action(QStringLiteral("doc-open"), tr("Ö&ffnen …"), QKeySequence::Open, [this] { open(); });
-    QAction* openUrl = action(QStringLiteral("help-web"), tr("Von &Adresse öffnen …"), QKeySequence(), [this] { openFromAddress(); });
+    // Anlegen und Öffnen fragen nach der Perspektive (withPerspectiveQuestion)
+    QAction* newDoc = action(QStringLiteral("doc-new"), tr("&Neu"), QKeySequence::New, [this] { withPerspectiveQuestion([this] { newDocument(); }); });
+    QAction* openDoc = action(QStringLiteral("doc-open"), tr("Ö&ffnen …"), QKeySequence::Open, [this] { withPerspectiveQuestion([this] { open(); }); });
+    QAction* openUrl = action(QStringLiteral("help-web"), tr("Von &Adresse öffnen …"), QKeySequence(),
+                              [this] { withPerspectiveQuestion([this] { openFromAddress(); }); });
     openUrl->setToolTip(tr("Dokument aus ThurWiki, SharePoint oder einem anderen WebDAV-Speicher bearbeiten und dorthin zurückspeichern"));
     QAction* saveDoc = action(QStringLiteral("doc-save"), tr("&Speichern"), QKeySequence::Save, [this] { save(); });
     QAction* saveDocAs = action(QString(), tr("Speichern &unter …"), QKeySequence::SaveAs, [this] { saveAs(); });
-    QAction* newTemplate = action(QStringLiteral("doc-template"), tr("Neu aus &Vorlage …"), QKeySequence(), [this] { newFromTemplate(); });
+    QAction* newTemplate = action(QStringLiteral("doc-template"), tr("Neu aus &Vorlage …"), QKeySequence(),
+                                  [this] { withPerspectiveQuestion([this] { newFromTemplate(); }); });
     QAction* saveTemplate = action(QStringLiteral("doc-save-template"), tr("Als Vorla&ge speichern …"), QKeySequence(), [this] { saveAsTemplate(); });
     QAction* importDoc = action(QStringLiteral("doc-import"), tr("&Importieren …"), QKeySequence(Qt::CTRL | Qt::Key_I),
                                 [this] { importFiles(); });
@@ -972,6 +1036,23 @@ void MainWindow::createMenusAndToolbars()
     QAction* closeAll = action(QString(), tr("A&lle schliessen"), QKeySequence(), [this] { closeAllDocuments(); });
     // Alt+F4 statt Strg+Q: Strg+Q ist "In Kurven umwandeln"
     QAction* quit = action(QString(), tr("&Beenden"), QKeySequence(Qt::ALT | Qt::Key_F4), [this] { close(); });
+    // Kennungen der Befehle in den Menüs von «Einfach» (perspective::simpleMenus)
+    newDoc->setObjectName(QStringLiteral("fileNew"));
+    newTemplate->setObjectName(QStringLiteral("fileNewFromTemplate"));
+    openDoc->setObjectName(QStringLiteral("fileOpen"));
+    openUrl->setObjectName(QStringLiteral("fileOpenAddress"));
+    saveDoc->setObjectName(QStringLiteral("fileSave"));
+    saveDocAs->setObjectName(QStringLiteral("fileSaveAs"));
+    saveTemplate->setObjectName(QStringLiteral("fileSaveAsTemplate"));
+    importDoc->setObjectName(QStringLiteral("fileImport"));
+    exportDoc->setObjectName(QStringLiteral("fileExport"));
+    pdf->setObjectName(QStringLiteral("fileSharePdf"));
+    printDoc->setObjectName(QStringLiteral("filePrint"));
+    closeDoc->setObjectName(QStringLiteral("fileClose"));
+    quit->setObjectName(QStringLiteral("fileQuit"));
+    // Kennungen für die Kürzel der Perspektiven für Umsteiger (PerspectiveShortcuts.cpp)
+    closeAll->setObjectName(QStringLiteral("fileCloseAll"));
+    collectDoc->setObjectName(QStringLiteral("fileCollect"));
 
     m_undo = action(QStringLiteral("edit-undo"), tr("&Rückgängig"), QKeySequence::Undo,
                     [this] { m_editor.document().undo(); });
@@ -993,6 +1074,14 @@ void MainWindow::createMenusAndToolbars()
     QAction* del = action(QStringLiteral("edit-delete"), tr("&Löschen"), QKeySequence::Delete, [this] { deleteSelectionOrGuide(); });
     QAction* selectAll = action(QString(), tr("Alles &auswählen"), QKeySequence::SelectAll,
                                 [this] { m_editor.selectAll(); });
+    m_undo->setObjectName(QStringLiteral("editUndo"));
+    m_redo->setObjectName(QStringLiteral("editRedo"));
+    cut->setObjectName(QStringLiteral("editCut"));
+    copy->setObjectName(QStringLiteral("editCopy"));
+    m_paste->setObjectName(QStringLiteral("editPaste"));
+    duplicate->setObjectName(QStringLiteral("editDuplicate"));
+    del->setObjectName(QStringLiteral("editDelete"));
+    selectAll->setObjectName(QStringLiteral("editSelectAll"));
     m_selectionActions = {cut, copy, duplicate, duplicateInPlace};
     m_cut = cut;
     m_copy = copy;
@@ -1000,6 +1089,7 @@ void MainWindow::createMenusAndToolbars()
 
     // --- Menüs ---
     QMenu* file = menuBar()->addMenu(tr("&Datei"));
+    file->setObjectName(QStringLiteral("menu-file"));
     file->addActions({newDoc, newTemplate, openDoc});
     // Zuletzt geöffnete Zeichnungen (neueste zuerst); beim Aufklappen frisch, fehlende Dateien grau
     QMenu* recent = file->addMenu(icon(QStringLiteral("doc-open")), tr("&Zuletzt geöffnete"));
@@ -1018,7 +1108,7 @@ void MainWindow::createMenusAndToolbars()
                     forgetRecentFile(path);
                     return;
                 }
-                openFile(path);
+                withPerspectiveQuestion([this, path] { openFile(path); });
             });
             a->setToolTip(QDir::toNativeSeparators(path));
             a->setStatusTip(QDir::toNativeSeparators(path));
@@ -1044,10 +1134,12 @@ void MainWindow::createMenusAndToolbars()
         a->setProperty("withoutDocument", true);
 
     QMenu* edit = menuBar()->addMenu(tr("&Bearbeiten"));
+    edit->setObjectName(QStringLiteral("menu-edit"));
     edit->addActions({m_undo, m_redo});
     // Wiederholen: letzten Befehl auf die aktuelle Auswahl
     QAction* repeat = edit->addAction(icon(QStringLiteral("edit-repeat")), tr("W&iederholen"), QKeySequence(Qt::CTRL | Qt::Key_R),
                                       this, [this] { m_editor.repeatLast(); });
+    repeat->setObjectName(QStringLiteral("editRepeat"));
     connect(edit, &QMenu::aboutToShow, this, [this, repeat] {
         repeat->setEnabled(m_editor.canRepeat());
         repeat->setText(m_editor.canRepeat() ? tr("W&iederholen: %1").arg(m_editor.repeatLabel()) : tr("W&iederholen"));
@@ -1062,12 +1154,13 @@ void MainWindow::createMenusAndToolbars()
         if (ok && !name.trimmed().isEmpty())
             m_editor.createSymbol(name.trimmed());
     });
+    m_selectionActions.last()->setObjectName(QStringLiteral("symbolNew"));
     m_selectionActions << symbolMenu->addAction(tr("In &Objekte zurückwandeln"), this, [this] { m_editor.convertClonesToObjects(); });
     symbolMenu->addSeparator();
     symbolMenu->addAction(tr("Symbol-&Manager"), QKeySequence(Qt::CTRL | Qt::Key_F3), this, [this] {
         m_symbolDock->show();
         m_symbolDock->raise();
-    });
+    })->setObjectName(QStringLiteral("symbolManager"));
     edit->addAction(icon(QStringLiteral("qr-code")), tr("&QR-Code einfügen …"), this, [this] { insertQrCode(); });
     edit->addAction(icon(QStringLiteral("barcode")), tr("&Strichcode einfügen"), this, [this] {
         // EAN-13 mit Beispielnummer; Art, Inhalt und Klarschrift in der Eigenschaftsleiste
@@ -1076,9 +1169,27 @@ void MainWindow::createMenusAndToolbars()
         const QPointF c = QRectF(QPointF(0, 0), m_editor.currentPage().size()).center();
         code->setTransform(QTransform::fromTranslate(c.x() - code->size().width() / 2.0, c.y() - code->size().height() / 2.0));
         m_editor.addObject(std::move(code), tr("Strichcode einfügen"));
-    });
+    })->setObjectName(QStringLiteral("editInsertBarcode")); // auch «Einfach» › Elemente
     edit->addAction(placePageAction); // wie die anderen Einfügen-Befehle; auch unter Datei neben Importieren
     edit->addAction(icon(QStringLiteral("qr-bill")), tr("Schweizer QR-&Rechnung …"), this, [this] { insertQrBill(); });
+    {
+        // Diagramme: «Diagramm …» (Art wählen, Daten eingeben) und je Art direkt mit Beispieldaten (auch «Einfach» › Elemente)
+        QMenu* charts = edit->addMenu(icon(QStringLiteral("chart")), tr("Dia&gramm"));
+        charts->setObjectName(QStringLiteral("menu-edit-chart"));
+        QAction* dialog = charts->addAction(icon(QStringLiteral("chart-data")), tr("&Diagramm …"), this, [this] { insertChartDialog(); });
+        dialog->setObjectName(QStringLiteral("insertChart"));
+        dialog->setToolTip(tr("Diagramm einfügen: Art wählen und Daten eingeben oder einfügen"));
+        charts->addSeparator();
+        for (int k = 0; k < chart::kKindCount; ++k) {
+            const auto kind = chart::Kind(k);
+            QAction* a = charts->addAction(icon(chartui::kindIconName(kind)), chartui::kindCommandText(kind), this, [this, k] { insertChart(k); });
+            a->setObjectName(chartui::kindActionName(kind));
+            a->setToolTip(tr("%1 mit Beispieldaten in die Mitte der Seite einfügen").arg(chartui::kindCommandText(kind)));
+        }
+    }
+    // Mockups: Design auf Fotos (auch «Einfach» › Elemente › Mockups)
+    edit->addAction(icon(QStringLiteral("mockup")), tr("Mock&up …"), this, [this] { simple::mockups::showDialog(this, m_editor); })
+        ->setObjectName(QStringLiteral("insertMockup"));
     edit->addSeparator();
     edit->addAction(duplicate);
     edit->addAction(duplicateInPlace);
@@ -1097,6 +1208,7 @@ void MainWindow::createMenusAndToolbars()
     QAction* multi = edit->addAction(tr("&Vielfach duplizieren …"), QKeySequence(Qt::CTRL | Qt::SHIFT | Qt::Key_D), this,
                                      [this] { multiDuplicate(); });
     m_selectionActions << multi;
+    multi->setObjectName(QStringLiteral("editMultiDuplicate"));
     edit->addSeparator();
     // Auswahl aufheben (Video 70: Esc wirkt nur mit Fokus auf der Zeichenfläche, nicht im Andockfenster)
     m_selectionActions << edit->addAction(icon(QStringLiteral("fx-clear")), tr("Auswahl auf&heben"), this, [this] {
@@ -1104,6 +1216,7 @@ void MainWindow::createMenusAndToolbars()
         m_editor.clearSelection();
         m_canvas->setFocus();
     });
+    m_selectionActions.last()->setObjectName(QStringLiteral("editDeselect"));
     QMenu* selectMenu = edit->addMenu(tr("Alles a&uswählen"));
     selectMenu->addAction(selectAll);
     selectMenu->addAction(tr("&Text"), this, [this] { m_editor.selectAllText(); });
@@ -1123,14 +1236,16 @@ void MainWindow::createMenusAndToolbars()
     });
     QMenu* findMenu = edit->addMenu(tr("&Suchen und ersetzen"));
     findMenu->addAction(tr("Objekte &suchen …"), this, [this] { findObjectsDialog(); });
-    findMenu->addAction(tr("Text &ersetzen …"), this, [this] { replaceTextDialog(); });
+    findMenu->addAction(tr("Text &ersetzen …"), this, [this] { replaceTextDialog(); })->setObjectName(QStringLiteral("editReplaceText"));
     edit->addSeparator();
     edit->addAction(icon(QStringLiteral("object-properties")), tr("&Objekteigenschaften"), QKeySequence(Qt::ALT | Qt::Key_Return), this, [this] {
         m_propertiesDock->show();
         m_propertiesDock->raise();
-    });
+    })->setObjectName(QStringLiteral("editObjectProperties"));
+    createLinkActions(edit); // Link …, Alternativtext … (MainWindowLinks.cpp)
 
     QMenu* view = menuBar()->addMenu(tr("&Ansicht"));
+    view->setObjectName(QStringLiteral("menu-view"));
     // Darstellungsarten (Reihenfolge des Menüs, Wert = doc/general/viewMode)
     {
         auto* modes = new QActionGroup(view);
@@ -1164,19 +1279,23 @@ void MainWindow::createMenusAndToolbars()
             multi->setChecked(m_canvas->multiPageView());
             book->setChecked(m_canvas->bookView());
         });
-        view->addAction(tr("A&lle Seiten einpassen"), this, [this] { m_canvas->fitAllPages(); });
+        view->addAction(tr("A&lle Seiten einpassen"), this, [this] { m_canvas->fitAllPages(); })->setObjectName(QStringLiteral("viewFitAllPages"));
         view->addSeparator();
         view->addAction(icon(QStringLiteral("view-fullscreen")), tr("&Ganzseitenvorschau"), QKeySequence(Qt::Key_F9), this,
                         [this] { showFullPreview(false); });
         m_selectionActions << view->addAction(tr("&Vorschau markierter Objekte"), this, [this] { showFullPreview(true); });
         view->addSeparator();
     }
-    view->addAction(action(QStringLiteral("zoom-in"), tr("Ver&grössern"), QKeySequence::ZoomIn,
-                           [this] { m_canvas->zoomIn(); }));
-    view->addAction(action(QStringLiteral("zoom-out"), tr("Ver&kleinern"), QKeySequence(Qt::Key_F3),
-                           [this] { m_canvas->zoomOut(); }));
-    view->addAction(action(QStringLiteral("zoom-page"), tr("&Seite einpassen"), QKeySequence(Qt::SHIFT | Qt::Key_F4),
-                           [this] { m_canvas->fitPage(); }));
+    QAction* zoomIn = action(QStringLiteral("zoom-in"), tr("Ver&grössern"), QKeySequence::ZoomIn, [this] { m_canvas->zoomIn(); });
+    zoomIn->setObjectName(QStringLiteral("viewZoomIn"));
+    view->addAction(zoomIn);
+    QAction* zoomOut = action(QStringLiteral("zoom-out"), tr("Ver&kleinern"), QKeySequence(Qt::Key_F3), [this] { m_canvas->zoomOut(); });
+    zoomOut->setObjectName(QStringLiteral("viewZoomOut"));
+    view->addAction(zoomOut);
+    QAction* fitPage = action(QStringLiteral("zoom-page"), tr("&Seite einpassen"), QKeySequence(Qt::SHIFT | Qt::Key_F4),
+                              [this] { m_canvas->fitPage(); });
+    fitPage->setObjectName(QStringLiteral("viewFitPage"));
+    view->addAction(fitPage);
     // Auf Auswahl bzw. alle Objekte zoomen, mit etwas Rand wie bei "Seite einpassen"
     auto zoomWithMargin = [this](const QRectF& r) {
         if (r.isNull())
@@ -1186,6 +1305,7 @@ void MainWindow::createMenusAndToolbars()
     };
     m_selectionActions << view->addAction(tr("Auf &Auswahl zoomen"), QKeySequence(Qt::SHIFT | Qt::Key_F2), this,
                                           [this, zoomWithMargin] { zoomWithMargin(m_editor.selectionBounds()); });
+    m_selectionActions.last()->setObjectName(QStringLiteral("viewZoomSelection"));
     view->addAction(tr("Auf a&lle Objekte zoomen"), QKeySequence(Qt::Key_F4), this, [this, zoomWithMargin] {
         QRectF all;
         for (const DrawObject* o : m_editor.pickableObjects())
@@ -1221,6 +1341,13 @@ void MainWindow::createMenusAndToolbars()
     m_snapActions << dyn << alignGuides << baselineGrid << baselineSnap;
     m_snapActions[2]->setShortcut(QKeySequence(Qt::ALT | Qt::Key_Z)); // An Objekten ausrichten
     m_snapActions[4]->setShortcut(QKeySequence(Qt::CTRL | Qt::Key_Y)); // Am Gitter ausrichten
+    m_rulersAction->setObjectName(QStringLiteral("viewRulers"));
+    m_guidesAction->setObjectName(QStringLiteral("viewGuides"));
+    m_snapActions[0]->setObjectName(QStringLiteral("viewGrid"));
+    m_snapActions[1]->setObjectName(QStringLiteral("viewSnapGuides"));
+    m_snapActions[4]->setObjectName(QStringLiteral("viewSnapGrid"));
+    baselineGrid->setObjectName(QStringLiteral("viewBaselineGrid"));
+    alignGuides->setObjectName(QStringLiteral("viewAlignGuides"));
     snapMenu->addSeparator();
     snapMenu->addAction(tr("Einstellungen …"), this, [this] {
         OptionsDialog dialog(m_editor, this, this);
@@ -1288,6 +1415,7 @@ void MainWindow::createMenusAndToolbars()
                                             ? languageTitle
                                             : languageTitle + QStringLiteral(" (Language)"));
     languageMenu->setIcon(icon(QStringLiteral("view-language")));
+    languageMenu->setObjectName(QStringLiteral("menu-ui-language"));
     languageMenu->menuAction()->setProperty("withoutDocument", true);
     auto* languageGroup = new QActionGroup(languageMenu);
     QAction* systemLanguage = languageMenu->addAction(tr("Wie das &System"));
@@ -1313,9 +1441,11 @@ void MainWindow::createMenusAndToolbars()
     }
 
     QMenu* layoutMenu = menuBar()->addMenu(tr("&Layout"));
+    layoutMenu->setObjectName(QStringLiteral("menu-layout"));
     // Öffnet den Dialog "Seiten einfügen" (Text wie bisher, damit er übersetzt bleibt)
     layoutMenu->addAction(icon(QStringLiteral("page-insert")), tr("Seite &einfügen"), this,
-                          [this] { pagecommands::insertPages(this, m_editor, m_editor.currentPageIndex()); });
+                          [this] { pagecommands::insertPages(this, m_editor, m_editor.currentPageIndex()); })
+        ->setObjectName(QStringLiteral("layoutInsertPage"));
     layoutMenu->addAction(icon(QStringLiteral("page-duplicate")), tr("Seite d&uplizieren …"), this,
                           [this] { pagecommands::duplicate(this, m_editor, m_editor.currentPageIndex()); });
     layoutMenu->addAction(tr("Seite &umbenennen …"), this,
@@ -1337,13 +1467,13 @@ void MainWindow::createMenusAndToolbars()
             m_canvas->flipPage(-1);
         else
             m_editor.setCurrentPageIndex(m_editor.currentPageIndex() - 1);
-    });
+    })->setObjectName(QStringLiteral("layoutPreviousPage"));
     layoutMenu->addAction(tr("Nächste Seite"), QKeySequence(Qt::Key_PageDown), this, [this] {
         if (m_canvas->bookView())
             m_canvas->flipPage(1);
         else
             m_editor.setCurrentPageIndex(m_editor.currentPageIndex() + 1);
-    });
+    })->setObjectName(QStringLiteral("layoutNextPage"));
     layoutMenu->addSeparator();
     layoutMenu->addAction(tr("Seitenausrichtung &wechseln"), this,
                           [this] { pagecommands::toggleOrientation(m_editor, m_editor.currentPageIndex()); });
@@ -1374,10 +1504,13 @@ void MainWindow::createMenusAndToolbars()
 
     // Menü "Anordnen"
     QMenu* object = menuBar()->addMenu(tr("An&ordnen"));
+    object->setObjectName(QStringLiteral("menu-arrange"));
     m_group = object->addAction(tr("&Gruppieren"), QKeySequence(Qt::CTRL | Qt::Key_G), this,
                                 [this] { m_editor.groupSelection(); });
+    m_group->setObjectName(QStringLiteral("arrangeGroup"));
     m_ungroup = object->addAction(tr("Gruppierung &aufheben"), QKeySequence(Qt::CTRL | Qt::Key_U), this,
                                   [this] { m_editor.ungroupSelection(); });
+    m_ungroup->setObjectName(QStringLiteral("arrangeUngroup"));
     m_selectionActions << object->addAction(tr("Gruppierung a&ller Objekte aufheben"), this, [this] { m_editor.ungroupAll(); });
     object->addSeparator();
     m_toCurves = object->addAction(icon(QStringLiteral("to-curves")), tr("In &Kurven konvertieren"),
@@ -1395,6 +1528,10 @@ void MainWindow::createMenusAndToolbars()
                                             [this] { m_editor.outlineToObject(); });
     m_selectionActions << object->addAction(icon(QStringLiteral("join-curves")), tr("Kurven &verbinden"), this,
                                             [this] { m_editor.joinCurves(Options::instance().number(QStringLiteral("ws/edit/joinTolerance"))); });
+    m_selectionActions.last()->setObjectName(QStringLiteral("arrangeJoinCurves"));
+    m_toCurves->setObjectName(QStringLiteral("arrangeToCurves"));
+    m_combine->setObjectName(QStringLiteral("arrangeCombine"));
+    m_breakApart->setObjectName(QStringLiteral("arrangeBreakApart"));
     // Ausrichten und verteilen (Anordnen > Ausrichten und verteilen)
     {
         QMenu* alignMenu = object->addMenu(icon(QStringLiteral("align-dialog")), tr("Aus&richten und verteilen"));
@@ -1432,6 +1569,7 @@ void MainWindow::createMenusAndToolbars()
         QAction* dialog = alignMenu->addAction(icon(QStringLiteral("align-dialog")), tr("&Ausrichten und verteilen …"), this,
                                                [this] { showAlignDialog(0); });
         dialog->setShortcut(QKeySequence(Qt::CTRL | Qt::SHIFT | Qt::Key_A));
+        dialog->setObjectName(QStringLiteral("arrangeAlignDialog"));
     }
     // Kommen mit dem Text- und dem Verbindungswerkzeug
     m_wrapText = new QAction(icon(QStringLiteral("wrap-text")), tr("&Mengentext umbrechen – folgt mit dem Textwerkzeug"), this);
@@ -1459,11 +1597,20 @@ void MainWindow::createMenusAndToolbars()
     shaping->addAction(tr("F&ormen …"), this, [this] {
         m_shapingDock->show();
         m_shapingDock->raise();
-    });
+    })->setObjectName(QStringLiteral("arrangeShapingDocker"));
     m_arrangeMenu = object->addMenu(icon(QStringLiteral("arrange-front")), tr("A&nordnung"));
     auto arrange = [this](Editor::Arrange how, const QString& iconName, const QString& text, const QKeySequence& key) {
         QAction* a = m_arrangeMenu->addAction(icon(iconName), text, key, this, [this, how] { m_editor.arrangeSelection(how); });
         m_arrangeActions.insert(int(how), a);
+        // Kennungen für «Einfach»: Ganz nach vorne/hinten = auf der Seite, Nach vorne/hinten = eins
+        static const QHash<int, QString> ids{{int(Editor::Arrange::ToPageFront), QStringLiteral("arrangeToFront")},
+                                             {int(Editor::Arrange::ToPageBack), QStringLiteral("arrangeToBack")},
+                                             {int(Editor::Arrange::ForwardOne), QStringLiteral("arrangeForward")},
+                                             {int(Editor::Arrange::BackOne), QStringLiteral("arrangeBackward")},
+                                             // Umsteiger: In den Vordergrund / Hintergrund (auf der Ebene)
+                                             {int(Editor::Arrange::ToLayerFront), QStringLiteral("arrangeToLayerFront")},
+                                             {int(Editor::Arrange::ToLayerBack), QStringLiteral("arrangeToLayerBack")}};
+        a->setObjectName(ids.value(int(how)));
     };
     using A = Editor::Arrange;
     arrange(A::ToPageFront, QStringLiteral("arrange-page-front"), tr("Nach &vorn auf der Seite"),
@@ -1494,7 +1641,9 @@ void MainWindow::createMenusAndToolbars()
                                [this] { m_editor.setSelectionLocked(true); });
     m_unlock = object->addAction(icon(QStringLiteral("unlock")), tr("Objekt &entsperren"), this,
                                  [this] { m_editor.setSelectionLocked(false); });
-    object->addAction(icon(QStringLiteral("unlock-all")), tr("Alle Objekte &freigeben"), this, [this] { m_editor.unlockAll(); });
+    object->addAction(icon(QStringLiteral("unlock-all")), tr("Alle Objekte &freigeben"), this, [this] { m_editor.unlockAll(); })
+        ->setObjectName(QStringLiteral("arrangeUnlockAll"));
+    m_lock->setObjectName(QStringLiteral("arrangeLock"));
     object->addSeparator();
     m_selectionActions << object->addAction(icon(QStringLiteral("mirror-h")), tr("Waagrecht spiegeln"), this,
                                             [this] { m_editor.mirrorSelection(Qt::Horizontal); });
@@ -1524,6 +1673,9 @@ void MainWindow::createMenusAndToolbars()
         action(QStringLiteral("fill-none"), tr("K&eine Kontur"), QKeySequence(),
                [this] { m_editor.setSelectionStroke(std::nullopt); }),
     };
+    m_fillActions[0]->setObjectName(QStringLiteral("fillUniform"));
+    m_fillActions[1]->setObjectName(QStringLiteral("fillFountain"));
+    m_outlineActions[0]->setObjectName(QStringLiteral("outlinePen"));
     for (const auto& [text, width] : {std::pair{tr("Haarlinie"), 0.076}, std::pair{tr("0,25 mm"), 0.25},
                                       std::pair{tr("0,5 mm"), 0.5}, std::pair{tr("1 mm"), 1.0}, std::pair{tr("2 mm"), 2.0}}) {
         const double w = width;
@@ -1550,6 +1702,8 @@ void MainWindow::createMenusAndToolbars()
             const auto& [iconName, text, key] = pages[i];
             QAction* a = changes->addAction(icon(iconName), text, this, [this, i] { showTransformDocker(i); });
             a->setShortcut(key);
+            if (i == 0)
+                a->setObjectName(QStringLiteral("arrangePosition"));
         }
         QAction* clear = new QAction(icon(QStringLiteral("xf-clear")), tr("Änderungen &zurücknehmen"), object);
         connect(clear, &QAction::triggered, this, [this] { m_editor.clearTransformations(); });
@@ -1576,6 +1730,7 @@ void MainWindow::createMenusAndToolbars()
 
     // Effekte (vorerst für Bitmaps)
     QMenu* effects = menuBar()->addMenu(tr("Effe&kte"));
+    effects->setObjectName(QStringLiteral("menu-effects"));
     // Für jedes Objekt: interaktive Werkzeuge mit Verläufen (linear, radial, konisch)
     effects->addAction(icon(QStringLiteral("tool-blur")), tr("&Blur (Unschärfe) …"), this,
                        [this] { m_canvas->setTool(ToolId::Blur); })
@@ -1717,7 +1872,9 @@ void MainWindow::createMenusAndToolbars()
         m_canvas->pickTool().beginPickTarget([this](NodeId frame) { m_editor.placeInsideFrame(frame); });
         statusBar()->showMessage(tr("Rahmen anklicken, in den die Auswahl kommt"), 8000);
     });
+    m_selectionActions.last()->setObjectName(QStringLiteral("superclipPlaceInside"));
     m_selectionActions << superclip->addAction(tr("Inhalt e&xtrahieren"), this, [this] { m_editor.extractContents(); });
+    m_selectionActions.last()->setObjectName(QStringLiteral("superclipExtract"));
     m_selectionActions << superclip->addAction(icon(QStringLiteral("clip-edit")), tr("SuperClip &bearbeiten"), this,
                                                [this] { m_editor.selectSuperClipContents(); });
     superclip->addAction(icon(QStringLiteral("clip-finish")), tr("Bearbeitung &beenden"), this, [this] { m_editor.endSuperClipEdit(); });
@@ -1769,6 +1926,7 @@ void MainWindow::createMenusAndToolbars()
     m_selectionActions << cloneFx->addAction(tr("Verknüpfung &lösen"), this, [this] { m_editor.unlinkEffects(); });
 
     QMenu* bitmaps = menuBar()->addMenu(tr("&Bitmaps"));
+    bitmaps->setObjectName(QStringLiteral("menu-bitmaps"));
     // Bildersuche auch hier, wo man Bilder bearbeitet (zusätzlich zu Datei)
     bitmaps->addAction(imageSearch);
     bitmaps->addSeparator();
@@ -1797,15 +1955,7 @@ void MainWindow::createMenusAndToolbars()
     m_bitmapActions << bitmaps->addAction(icon(QStringLiteral("bitmap-cutout-lab")), tr("Freistellungs-&Assistent …"), this,
                                           [this] { runCutoutAssistant(); });
     addBitmapEffectAction(bitmaps, QStringLiteral("adjust.lab"))->setIcon(icon(QStringLiteral("bitmap-edit")));
-    m_bitmapActions << bitmaps->addAction(tr("Bild &geraderichten …"), this, [this] {
-        if (const ImageObject* image = m_editor.selectedImage()) {
-            EffectDialog dialog(tr("Bild geraderichten"), image->image(),
-                                {SliderSpec{tr("Drehwinkel (0,1°):"), -450, 450, 0}, SliderSpec{tr("Zuschneiden (1/0):"), 0, 1, 1}},
-                                [](const QImage& i, const QList<int>& v) { return filters::straighten(i, v[0] / 10.0, v[1] == 1); }, this);
-            dialog.setProperty("helpTopic", QStringLiteral("dlg-straighten"));
-            runImageDialog(tr("Bild geraderichten"), dialog);
-        }
-    });
+    m_bitmapActions << bitmaps->addAction(tr("Bild &geraderichten …"), this, [this] { straightenImage(); });
     bitmaps->addSeparator();
     m_bitmapActions << bitmaps->addAction(icon(QStringLiteral("bitmap-trace")), tr("&Blitzvektorisierung"), this,
                                           [this] { traceImage(-1, true); });
@@ -1821,6 +1971,7 @@ void MainWindow::createMenusAndToolbars()
 
     // Text: Mengentextrahmen verketten
     QMenu* textMenu = menuBar()->addMenu(tr("&Text"));
+    textMenu->setObjectName(QStringLiteral("menu-text"));
     // Einfügen beim Schreiben (ROKA 02.12.: nicht unter Layout, dort sucht es niemand): Fussnote, Querverweis, Felder
     QMenu* insertMenu = textMenu->addMenu(icon(QStringLiteral("docker-text")), tr("&Einfügen", "Text: Fussnote, Querverweis, Feld einfügen"));
     insertMenu->setObjectName(QStringLiteral("menu-text-insert"));
@@ -1829,6 +1980,7 @@ void MainWindow::createMenusAndToolbars()
     m_canvas->textTool().setContextMenuExtension([this](QMenu& menu) {
         QMenu* sub = menu.addMenu(icon(QStringLiteral("docker-text")), tr("&Einfügen", "Text: Fussnote, Querverweis, Feld einfügen"));
         fillTextInsertMenu(sub);
+        menu.addAction(icon(QStringLiteral("hyperlink")), tr("&Link …"), this, [this] { editHyperlink(); })->setObjectName(QStringLiteral("textLink"));
     });
     textMenu->addSeparator();
     // Text an Pfad, Aufzählung, Initiale
@@ -1882,13 +2034,16 @@ void MainWindow::createMenusAndToolbars()
         dialog.exec();
     });
     spell->setShortcut(QKeySequence(Qt::CTRL | Qt::Key_F12));
+    spell->setObjectName(QStringLiteral("textSpelling"));
 
     createTableMenu();
 
     // Extras
     QMenu* extras = menuBar()->addMenu(tr("E&xtras"));
+    extras->setObjectName(QStringLiteral("menu-tools"));
     QAction* options = extras->addAction(tr("&Optionen …"), this, &MainWindow::openOptions);
     options->setShortcut(QKeySequence(Qt::CTRL | Qt::Key_J));
+    options->setObjectName(QStringLiteral("toolsOptions"));
     options->setStatusTip(tr("Einstellungen für Arbeitsbereich, Dokument und Programm"));
     options->setProperty("withoutDocument", true);
     QAction* assistant = extras->addAction(tr("&KI-Assistent"), this, [this] {
@@ -1956,6 +2111,7 @@ void MainWindow::createMenusAndToolbars()
     scriptMenu->addAction(tr("Skript-&Editor")); // Platzhalter, damit das Menü aufklappbar ist
 
     QMenu* window = menuBar()->addMenu(tr("&Fenster"));
+    window->setObjectName(QStringLiteral("menu-window"));
     m_windowMenu = window;
     m_dockerMenu = new QMenu(tr("&Andockfenster"), window);
     connect(window, &QMenu::aboutToShow, this, &MainWindow::fillWindowMenu);
@@ -2022,6 +2178,7 @@ void MainWindow::createMenusAndToolbars()
     // «?»-Knopf oben rechts in Dialogen und in den Titelleisten der Andockfenster (ROKA 08.12.)
     m_helpButtons = new HelpButtons([](const QWidget* w) { return windowHelpTopic(w); }, [this](const QString& topic) { showHelp(topic); }, this);
     QMenu* help = menuBar()->addMenu(tr("&Hilfe"));
+    help->setObjectName(QStringLiteral("menu-help"));
     help->menuAction()->setProperty("withoutDocument", true);
     QAction* contents = help->addAction(icon(QStringLiteral("help-contents")), tr("&Hilfe-Inhalt"), this,
                                         [this] { showHelp(helpTopic()); });
@@ -2107,6 +2264,8 @@ void MainWindow::createMenusAndToolbars()
             editQrCode(objects.first()->id());
         else if (id == QLatin1String("qrbillEdit") && objects.size() == 1)
             editQrBill(objects.first()->id());
+        else if (id == ChartObject::EditAction && objects.size() == 1)
+            editChart(objects.first()->id());
         else if (id == QLatin1String("blendPath"))
             blendAlongPath();
         else if (id == QLatin1String("blendDetach") && objects.size() == 1)
@@ -2143,6 +2302,8 @@ void MainWindow::createToolbox()
     m_toolCommands->setProperty("commandGroup", true);
     auto tool = [&](ToolId id, const QString& iconName, const QString& name, const QKeySequence& key = {}) {
         auto* a = new QAction(icon(iconName), name, this);
+        // Kennung "tool:<Symbol ohne tool->", z. B. tool:rectangle (Kürzel der Umsteiger, PerspectiveShortcuts.cpp)
+        a->setObjectName(QStringLiteral("tool:") + (iconName.startsWith(QLatin1String("tool-")) ? iconName.mid(5) : iconName));
         a->setProperty("toolName", name);
         a->setShortcut(key);
         a->setCheckable(true);
@@ -2212,7 +2373,7 @@ void MainWindow::createToolbox()
     flyout({tool(ToolId::ColorPipette, QStringLiteral("tool-pipette"), tr("Farbpipette")),
             tool(ToolId::AttributePipette, QStringLiteral("tool-attr-pipette"), tr("Attributpipette"))});
     tools->addSeparator();
-    flyoutButton(tools, QStringLiteral("tool-outline"), tr("Kontur"), m_outlineActions);
+    flyoutButton(tools, QStringLiteral("tool-outline"), tr("Kontur", "Umrisslinie"), m_outlineActions);
     flyoutButton(tools, QStringLiteral("tool-fill"), tr("Füllung"), m_fillActions);
     flyout({tool(ToolId::InteractiveFill, QStringLiteral("tool-interactive-fill"), tr("Interaktive Füllung"), QKeySequence(Qt::Key_G)),
             tool(ToolId::Mesh, QStringLiteral("tool-mesh"), tr("Maschenfüllung"), QKeySequence(Qt::Key_M)),
@@ -2698,8 +2859,24 @@ void MainWindow::offerRestart(const QString& title, const QString& question)
 
 void MainWindow::showObjectContextMenu(const QPoint& globalPos)
 {
+    if (m_perspectives && m_perspectives->current() == Perspective::Simple) {
+        showSimpleContextMenu(globalPos); // MainWindowSimpleMenu.cpp
+        return;
+    }
+    showAdvancedContextMenu(globalPos);
+}
+
+void MainWindow::showAdvancedContextMenu(const QPoint& globalPos)
+{
     updateActions();
     QMenu menu(this); // erbt das Stylesheet des Fensters
+    if (const QList<const DrawObject*> sel = m_editor.selectedObjects(); sel.size() == 1 && node_cast<ChartObject>(sel.first())) {
+        const NodeId id = sel.first()->id();
+        QAction* data = menu.addAction(icon(QStringLiteral("chart-data")), tr("Diagrammdaten bearbeiten …"), this, [this, id] { editChart(id); });
+        data->setObjectName(QStringLiteral("chartEditData"));
+        data->setEnabled(!m_editor.isLocked(id));
+        menu.addSeparator();
+    }
     menu.addActions({m_group, m_ungroup});
     menu.addSeparator();
     menu.addActions({m_toCurves, m_breakApart, m_wrapText, m_breakConnector});
@@ -2711,6 +2888,8 @@ void MainWindow::showObjectContextMenu(const QPoint& globalPos)
     menu.addActions({m_undo, m_cut, m_copy, m_delete});
     // Wie gewohnt nur der passende der beiden Einträge
     menu.addAction(m_editor.selectionHasUnlocked() ? m_lock : m_unlock);
+    menu.addSeparator();
+    menu.addActions({m_hyperlink, m_altText});
     menu.addSeparator();
     menu.addMenu(m_arrangeMenu);
     menu.exec(globalPos);
@@ -2862,7 +3041,7 @@ void MainWindow::applyShortcuts()
 {
     const QJsonObject custom =
         QJsonDocument::fromJson(Options::instance().text(QStringLiteral("ws/custom/shortcuts")).toUtf8()).object();
-    for (QAction* top : menuBar()->actions()) {
+    for (QAction* top : perspective::commandMenus(this)) { // auch in «Einfach»: alle Befehle
         if (!top->menu())
             continue;
         forEachMenuAction(top->menu(), plainMenuText(top->text()), [&custom](const QString& path, QAction* a) {
@@ -2890,6 +3069,9 @@ void MainWindow::applyShortcuts()
             a->setToolTip(key.isEmpty() ? name : MainWindow::tr("%1 (%2)").arg(name, key));
         });
     }
+    // Kürzel nur einer Perspektive (z. B. T in «Einfach»): gleich belegte Befehle ruhen wieder
+    if (m_perspectives)
+        m_perspectives->refreshShortcuts();
 }
 
 void MainWindow::applyOptions()
@@ -2925,14 +3107,8 @@ void MainWindow::applyOptions()
     m_spellOptionLanguage = kSpellLanguages.value(o.integer(QStringLiteral("ws/text/autocorrect/language")), kSpellLanguages.first());
     syncSpellLanguage();
     // Leisten
-    menuBar()->setVisible(o.flag(QStringLiteral("ws/custom/bar/menu")));
     statusBar()->setVisible(o.flag(QStringLiteral("ws/custom/bar/status")));
-    if (m_standardBar)
-        m_standardBar->setVisible(o.flag(QStringLiteral("ws/custom/bar/standard")));
-    if (m_propertyBar)
-        m_propertyBar->setVisible(o.flag(QStringLiteral("ws/custom/bar/property")));
-    if (m_toolbox)
-        m_toolbox->setVisible(o.flag(QStringLiteral("ws/custom/bar/toolbox")));
+    applyBarOptions();
     const bool rulers = o.flag(QStringLiteral("ws/custom/bar/rulers"));
     m_hRuler->setVisible(rulers);
     m_vRuler->setVisible(rulers);
@@ -2990,6 +3166,59 @@ void MainWindow::applyOptions()
         hideForDocumentless();
         lockForDocumentless();
     }
+}
+
+void MainWindow::withPerspectiveQuestion(const std::function<void()>& fn, const QString& name)
+{
+    // Verschachtelt (Neu aus Vorlage öffnet die Vorlage): nur die äusserste Stelle fragt
+    if (m_perspectiveQuestion) {
+        fn();
+        return;
+    }
+    m_perspectiveQuestion = true;
+    const quint64 before = m_documentsShown;
+    {
+        const auto done = qScopeGuard([this] { m_perspectiveQuestion = false; });
+        fn();
+    }
+    if (m_documentsShown != before)
+        askPerspective(name);
+}
+
+void MainWindow::askPerspective(const QString& name)
+{
+    if (!perspective::askEnabled() || !Options::instance().flag(QStringLiteral("ws/general/askPerspective")))
+        return;
+    // Mehrere Dateien auf einmal (auf die Startseite gezogen): nur einmal fragen
+    if (property("perspectiveAsked").toBool())
+        return;
+    PerspectiveDialog dialog(name.isEmpty() ? documentBaseName() : name, m_perspectives->current(), this);
+    const bool chosen = dialog.exec() == QDialog::Accepted;
+    if (dialog.dontAskAgain())
+        Options::instance().set(QStringLiteral("ws/general/askPerspective"), false);
+    // Eine eigene Perspektive derselben Stufe bleibt
+    if (chosen && dialog.choice() != m_perspectives->current())
+        m_perspectives->setCurrent(dialog.choice());
+    setProperty("perspectiveAsked", true);
+    QTimer::singleShot(0, this, [this] { setProperty("perspectiveAsked", QVariant()); });
+}
+
+void MainWindow::applyBarOptions()
+{
+    const Options& o = Options::instance();
+    const bool simple = m_perspectives && m_perspectives->current() == Perspective::Simple;
+    // In «Einfach» bleibt die Menüleiste (verkürzte Menüs, Umschalter oben rechts)
+    menuBar()->setVisible(simple || o.flag(QStringLiteral("ws/custom/bar/menu")));
+    // Standardleiste, Eigenschaftsleiste und Hilfsmittel nach den Optionen: in «Fortgeschritten» wie bisher; «Einfach»,
+    // die Perspektiven für Umsteiger und eigene Perspektiven behalten ihre gespeicherte Lage
+    if (m_perspectives && (m_perspectives->current() != Perspective::Advanced || !m_perspectives->customName().isEmpty()))
+        return;
+    if (m_standardBar)
+        m_standardBar->setVisible(o.flag(QStringLiteral("ws/custom/bar/standard")));
+    if (m_propertyBar)
+        m_propertyBar->setVisible(o.flag(QStringLiteral("ws/custom/bar/property")));
+    if (m_toolbox)
+        m_toolbox->setVisible(o.flag(QStringLiteral("ws/custom/bar/toolbox")));
 }
 
 void MainWindow::autosave()
@@ -3228,6 +3457,26 @@ void MainWindow::newDocument(bool ask)
     createDocument(QSizeF(width->value(), height->value()), pages->value(), pageView->currentIndex() == 1, pageView->currentIndex() == 2);
 }
 
+void MainWindow::straightenImage(int tenths)
+{
+    if (const ImageObject* image = m_editor.selectedImage()) {
+        EffectDialog dialog(tr("Bild geraderichten"), image->image(),
+                            {SliderSpec{tr("Drehwinkel (0,1°):"), -450, 450, 0}, SliderSpec{tr("Zuschneiden (1/0):"), 0, 1, 1}},
+                            [](const QImage& i, const QList<int>& v) { return filters::straighten(i, v[0] / 10.0, v[1] == 1); }, this);
+        dialog.setProperty("helpTopic", QStringLiteral("dlg-straighten"));
+        if (tenths != 0)
+            dialog.setValues({tenths, 1});
+        runImageDialog(tr("Bild geraderichten"), dialog);
+    }
+}
+
+SimpleImageTools* MainWindow::simpleImageTools()
+{
+    if (!m_simpleImageTools)
+        m_simpleImageTools = new SimpleImageTools(*this);
+    return m_simpleImageTools;
+}
+
 void MainWindow::expandImageWithAi()
 {
     // Bild mit KI erweitern (ROKA 30.11.): bis an den Rahmen, den Seitenrand mit Anschnitt oder ein Seitenverhältnis
@@ -3235,21 +3484,8 @@ void MainWindow::expandImageWithAi()
     if (!image)
         return;
     const NodeId id = image->id();
-    AiExpandDialog::Context context;
-    context.image = image->image();
-    context.size = image->size();
-    context.transform = image->transform();
-    context.page = m_editor.currentPage().size();
     const double bleed = Options::instance().number(QStringLiteral("doc/page/bleed"));
-    context.bleed = bleed > 0 ? bleed : 2.0;
-    // Rahmen: der eigene (mit dem Formwerkzeug grösser gezogen) oder der SuperClip-Rahmen, in dem das Bild steckt
-    QMarginsF frame = expand::toFrame(*image);
-    if (const auto* clip = node_cast<SuperClipObject>(image->parent()); clip && clip->frame() && clip->frame() != image) {
-        const QMarginsF cover = expand::toCover(image->size(), image->transform(), clip->frame()->boundingRect());
-        frame = QMarginsF(std::max(frame.left(), cover.left()), std::max(frame.top(), cover.top()), std::max(frame.right(), cover.right()),
-                          std::max(frame.bottom(), cover.bottom()));
-    }
-    context.frame = frame;
+    const AiExpandDialog::Context context = AiExpandDialog::contextFor(*image, m_editor.currentPage().size(), bleed > 0 ? bleed : 2.0);
     if (context.image.isNull())
         return;
     AiExpandDialog dialog(context, this);
@@ -3296,14 +3532,18 @@ void MainWindow::upscaleImagesWithAi()
     statusBar()->showMessage(tr("%n Bild(er) mit KI hochgerechnet.", nullptr, changed), 8000);
 }
 
-void MainWindow::createDocument(const QSizeF& pageSize, int pages, bool multiPageView, bool bookView)
+void MainWindow::createDocument(const QSizeF& pageSize, int pages, bool multiPageView, bool bookView, const QJsonObject& docOptions)
 {
-    if (multiPageView || bookView) {
+    if (multiPageView || bookView || !docOptions.isEmpty()) {
         // Mehrseiten- bzw. Buchansicht gehört zum Dokument: gleich auf die Masterseite, ohne Rückgängig-Schritt
         auto root = std::make_unique<DocumentRoot>();
         auto master = createPage(pageSize, QCoreApplication::translate("vek::Document", "Master-Ebene 1"), true);
-        master->setOptions(bookView ? QJsonObject{{QStringLiteral("doc/layout/book"), true}, {QStringLiteral("doc/layout/spreads"), true}}
-                                    : QJsonObject{{QStringLiteral("doc/layout/multiPage"), true}});
+        QJsonObject options = bookView        ? QJsonObject{{QStringLiteral("doc/layout/book"), true}, {QStringLiteral("doc/layout/spreads"), true}}
+                              : multiPageView ? QJsonObject{{QStringLiteral("doc/layout/multiPage"), true}}
+                                              : QJsonObject{};
+        for (auto it = docOptions.begin(); it != docOptions.end(); ++it)
+            options.insert(it.key(), it.value());
+        master->setOptions(options);
         attachDetachedChild(*root, std::move(master));
         for (int i = 0; i < std::max(1, pages); ++i)
             attachDetachedChild(*root, createPage(pageSize, QCoreApplication::translate("vek::Document", "Ebene 1")));
@@ -3376,6 +3616,8 @@ QString MainWindow::prepareStartup(const QString& fileFromCommandLine)
 
 void MainWindow::setDocumentless(bool on)
 {
+    if (m_startOverlay)
+        showStartPage(false); // Startseite über den Dokumenten («Einfach»): erst zurück zum Dokument
     if (on == m_documentless)
         return;
     m_documentless = on;
@@ -3395,6 +3637,8 @@ void MainWindow::setDocumentless(bool on)
         if (!m_stateBeforeDocumentless.isEmpty())
             restoreState(m_stateBeforeDocumentless, 4);
         m_stateBeforeDocumentless.clear();
+        if (m_perspectives)
+            m_perspectives->refreshWidgets(); // Bedienelemente nur einer Perspektive
         for (const QPointer<QAction>& a : std::as_const(m_lockedActions))
             if (a)
                 a->setEnabled(true);
@@ -3448,7 +3692,12 @@ void MainWindow::lockForDocumentless()
         }
         return anyFree;
     };
-    for (QAction* top : menuBar()->actions())
+    // Die gezeigten Menüs und alle Befehle (in «Einfach» sind die Menüs von «Fortgeschritten» nicht in der Leiste)
+    QList<QAction*> tops = menuBar()->actions();
+    for (QAction* a : perspective::commandMenus(this))
+        if (!tops.contains(a))
+            tops << a;
+    for (QAction* top : std::as_const(tops))
         if (QMenu* menu = top->menu(); menu && !top->property("withoutDocument").toBool() && !walk(menu))
             lockAction(top);
     // Kürzel direkt am Fenster (Fensterbefehle, Werkzeuge)
@@ -4927,6 +5176,7 @@ void MainWindow::createTableMenu()
 {
     // Tabelle
     QMenu* menu = menuBar()->addMenu(tr("Ta&belle"));
+    menu->setObjectName(QStringLiteral("menu-table"));
     menu->addAction(icon(QStringLiteral("tool-table")), tr("&Neue Tabelle erstellen …"), this, [this] {
         QDialog dialog(this);
         dialog.setObjectName(QStringLiteral("newTableDialog"));
@@ -6068,6 +6318,11 @@ void MainWindow::pasteSpecial()
 void MainWindow::fillWindowMenu()
 {
     m_windowMenu->clear();
+    // Perspektive: Einfach, Fortgeschritten, eigene, Speichern unter, Zurücksetzen, Löschen
+    if (m_perspectives) {
+        m_windowMenu->addMenu(m_perspectives->menu());
+        m_windowMenu->addSeparator();
+    }
     for (QAction* a : std::as_const(m_windowCommands)) {
         if (a)
             m_windowMenu->addAction(a);
@@ -6123,6 +6378,8 @@ const QHash<QString, QString>& MainWindow::dialogHelpTopics()
         {QStringLiteral("vek::OptionsDialog"), QStringLiteral("dlg-options")},
         {QStringLiteral("vek::FontInstallDialog"), QStringLiteral("dlg-fonts")},
         {QStringLiteral("vek::CrossRefDialog"), QStringLiteral("dlg-cross-reference")},
+        {QStringLiteral("vek::LinkDialog"), QStringLiteral("dlg-link")},
+        {QStringLiteral("vek::AltTextDialog"), QStringLiteral("dlg-alt-text")},
         {QStringLiteral("vek::TocDialog"), QStringLiteral("toc")},
         {QStringLiteral("vek::StyleDialog"), QStringLiteral("dlg-style")},
         {QStringLiteral("vek::TemplateDialog"), QStringLiteral("dlg-templates")},
@@ -6142,6 +6399,7 @@ const QHash<QString, QString>& MainWindow::dialogHelpTopics()
         {QStringLiteral("newLanguageDialog"), QStringLiteral("dlg-new-language")},
         {QStringLiteral("importPagesDialog"), QStringLiteral("dlg-import-pages")},
         {QStringLiteral("convertToBitmapDialog"), QStringLiteral("dlg-convert-bitmap")},
+        {QStringLiteral("mockupDialog"), QStringLiteral("dlg-mockup")},
         {QStringLiteral("resampleBitmapDialog"), QStringLiteral("dlg-resample")},
         {QStringLiteral("newTableDialog"), QStringLiteral("dlg-new-table")},
         {QStringLiteral("bevelDialog"), QStringLiteral("dlg-bevel")},
@@ -6178,6 +6436,7 @@ const QHash<QString, QString>& MainWindow::dialogHelpTopics()
         {QStringLiteral("vek::SpellDialog"), QStringLiteral("dlg-spell")},
         {QStringLiteral("vek::QrCodeDialog"), QStringLiteral("dlg-qrcode")},
         {QStringLiteral("vek::QrBillDialog"), QStringLiteral("dlg-qrbill")},
+        {QStringLiteral("vek::ChartDialog"), QStringLiteral("dlg-chart")},
         {QStringLiteral("vek::TableCellPicker"), QStringLiteral("dlg-qrbill-cell")},
         {QStringLiteral("vek::FontMatchDialog"), QStringLiteral("dlg-font-match")},
         {QStringLiteral("vek::ImageAdjustDialog"), QStringLiteral("dlg-image-adjust")},
@@ -6193,6 +6452,11 @@ const QHash<QString, QString>& MainWindow::dialogHelpTopics()
         {QStringLiteral("vek::CiUpdateDialog"), QStringLiteral("dlg-ci-update")},
         {QStringLiteral("vek::CiColorChooser"), QStringLiteral("dlg-ci-colors")},
         {QStringLiteral("vek::NewProjectDialog"), QStringLiteral("dlg-new-project")},
+        // Perspektiven (Kapitel «Einfach arbeiten», 21-einfach.md): Frage beim Anlegen und Öffnen, Grösse ändern
+        {QStringLiteral("vek::PerspectiveDialog"), QStringLiteral("simple-perspectives")},
+        // «Einfach»: Bild und KI; jede Instanz setzt ihren Unterabschnitt (simple-image-…), sonst der Abschnitt dazu
+        {QStringLiteral("vek::SimpleImageDialog"), QStringLiteral("simple-image")},
+        {QStringLiteral("vek::ResizeDocumentDialog"), QStringLiteral("simple-resize")},
     };
     return dialogs;
 }
@@ -6220,6 +6484,9 @@ const QHash<QString, QString>& MainWindow::dockerHelpTopics()
         {QStringLiteral("pages"), QStringLiteral("docker-pages")},
         {QStringLiteral("ai"), QStringLiteral("docker-ai")},
         {QStringLiteral("projectCi"), QStringLiteral("docker-project-ci")},
+        // «Einfach»: Seitenstreifen und Seitenleiste (das «?» des Registers öffnet simple-<Register>, SimpleSidebar::helpTopic)
+        {QStringLiteral("simplePageStrip"), QStringLiteral("simple-pages")},
+        {QStringLiteral("simpleSidebar"), QStringLiteral("simple-sidebar")},
     };
     return dockers;
 }
@@ -6414,6 +6681,9 @@ void MainWindow::onSubWindowActivated(QMdiSubWindow* sub)
 
 void MainWindow::showDocument(std::unique_ptr<Document> doc, const QString& path)
 {
+    ++m_documentsShown; // neu angelegt oder geöffnet (withPerspectiveQuestion)
+    if (m_simpleHints)
+        m_simpleHints->maybeShow(); // «Einfach»: Hinweise beim ersten Mal (kurz danach, nach der Frage nach der Perspektive)
     // Ein neues oder geöffnetes Dokument beendet den Startbereich
     const auto reveal = qScopeGuard([this] { setDocumentless(false); });
     // Ein unberührtes, leeres Dokument wird ersetzt statt ein weiteres Fenster zu öffnen
@@ -6524,6 +6794,8 @@ QMenu* MainWindow::createPopupMenu()
     QMenu* menu = QMainWindow::createPopupMenu();
     if (!menu)
         menu = new QMenu(this);
+    if (m_simpleSidebar) // Seitenleiste von «Einfach»: gehört zur Perspektive, nicht abschaltbar
+        menu->removeAction(m_simpleSidebar->toggleViewAction());
     menu->addSeparator();
     menu->addAction(icon(QStringLiteral("toolbar-new")), tr("Neue Symbolleiste …"), this, [this] {
         OptionsDialog dialog(m_editor, this, this);
@@ -6564,9 +6836,9 @@ void MainWindow::closeEvent(QCloseEvent* e)
     settings.setValue(QStringLiteral("window/geometry"), saveGeometry());
     settings.setValue(QStringLiteral("bake/steps"), m_editor.shapeDefaults().blurSteps);
     settings.setValue(QStringLiteral("bake/bands"), m_editor.shapeDefaults().blurBands);
-    // Ohne Dokument sind Leisten und Andockfenster nur für die Startseite ausgeblendet: ihre eigentliche Lage speichern
-    settings.setValue(QStringLiteral("window/state"), m_documentless && !m_stateBeforeDocumentless.isEmpty() ? m_stateBeforeDocumentless
-                                                                                                           : saveState(4));
+    // Perspektive und Lage je Perspektive (ohne Dokument die eigentliche Lage, nicht die der Startseite); window/state
+    // behält die Lage von «Fortgeschritten» für ältere Versionen
+    m_perspectives->saveSettings();
     // Sperren im Wiki/SharePoint freigeben
     for (const QString& path : m_remote.keys())
         releaseRemote(path);
@@ -6584,6 +6856,72 @@ void MainWindow::insertQrCode()
     const QPointF c = QRectF(QPointF(0, 0), m_editor.currentPage().size()).center();
     code->setTransform(QTransform::fromTranslate(c.x() - code->size().width() / 2.0, c.y() - code->size().height() / 2.0));
     m_editor.addObject(std::move(code), tr("QR-Code einfügen"));
+}
+
+QPointF MainWindow::visiblePageCenter() const
+{
+    const QRectF page(QPointF(0, 0), m_editor.currentPage().size());
+    bool invertible = false;
+    const QTransform toDoc = m_canvas->viewTransform().inverted(&invertible);
+    if (!invertible || !m_canvas->isVisible())
+        return page.center();
+    const QRectF visible = toDoc.mapRect(QRectF(m_canvas->rect())).intersected(page);
+    // Fast nichts von der Seite zu sehen: dann ihre Mitte
+    return visible.width() < page.width() * 0.2 || visible.height() < page.height() * 0.2 ? page.center() : visible.center();
+}
+
+NodeId MainWindow::insertChart(int kind)
+{
+    if (kind < 0 || kind >= chart::kKindCount || m_editor.activeLayer() == InvalidNodeId)
+        return InvalidNodeId;
+    if (m_canvas->toolId() != ToolId::Pick)
+        m_canvas->setTool(ToolId::Pick);
+    std::unique_ptr<ChartObject> c = chartui::newChart(m_editor, chart::Kind(kind));
+    const QPointF at = chartCenter(c->size());
+    return m_editor.insertCentered(std::move(c), at, tr("Diagramm einfügen"));
+}
+
+QPointF MainWindow::chartCenter(const QSizeF& size) const
+{
+    // Mitte des sichtbaren Teils der Seite, aber so, dass das Diagramm ganz auf der Seite liegt (wenn es passt)
+    const QSizeF page = m_editor.currentPage().size();
+    QPointF c = visiblePageCenter();
+    if (page.width() >= size.width())
+        c.setX(std::clamp(c.x(), size.width() / 2.0, page.width() - size.width() / 2.0));
+    if (page.height() >= size.height())
+        c.setY(std::clamp(c.y(), size.height() / 2.0, page.height() - size.height() / 2.0));
+    return c;
+}
+
+void MainWindow::insertChartDialog()
+{
+    if (m_editor.activeLayer() == InvalidNodeId)
+        return;
+    std::unique_ptr<ChartObject> sample = chartui::newChart(m_editor, chart::Kind::Column);
+    ChartDialog dialog(m_editor, *sample, true, this);
+    if (dialog.exec() != QDialog::Accepted)
+        return;
+    // Grösse und Vorgaben der gewählten Art, Daten und Aussehen aus dem Dialog
+    std::unique_ptr<ChartObject> c = chartui::newChart(m_editor, dialog.chart().kind());
+    dialog.applyTo(*c);
+    if (m_canvas->toolId() != ToolId::Pick)
+        m_canvas->setTool(ToolId::Pick);
+    const QPointF at = chartCenter(c->size());
+    m_editor.insertCentered(std::move(c), at, tr("Diagramm einfügen"));
+}
+
+void MainWindow::editChart(NodeId id)
+{
+    const auto* c = node_cast<ChartObject>(m_editor.document().find(id));
+    if (!c || m_editor.isLocked(id))
+        return;
+    ChartDialog dialog(m_editor, *c, false, this);
+    if (dialog.exec() != QDialog::Accepted)
+        return;
+    m_editor.modifyObject(id, [&dialog](DrawObject& o) {
+        if (auto* target = node_cast<ChartObject>(&o))
+            dialog.applyTo(*target);
+    }, tr("Diagrammdaten bearbeiten"));
 }
 
 void MainWindow::blendAlongPath()
@@ -6615,6 +6953,8 @@ void MainWindow::editObject(NodeId id)
         editPlacedPageSource(id);
     else if (node_cast<QrBillObject>(object))
         editQrBill(id);
+    else if (node_cast<ChartObject>(object))
+        editChart(id);
     else if (node_cast<ImageObject>(object)) {
         m_editor.setSelection({id});
         editBitmap();

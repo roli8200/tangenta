@@ -23,6 +23,9 @@ Aquí se establece cómo se inicia TANGENTA, cuántos pasos puede deshacer y qu�
 | **Al iniciar TANGENTA:** | **Pantalla de bienvenida** y **Nada**: página de inicio sin documento (Nuevo, Abrir, archivos abiertos recientemente); **Nuevo documento**: un documento vacío; **Nuevo documento desde plantilla**: el cuadro de diálogo de plantillas; **Abrir documento**: el cuadro de diálogo para abrir; **Abrir el último documento editado**: el último archivo utilizado, si todavía existe | Nuevo documento |
 | **Mostrar el cuadro de diálogo 'Nuevo documento'** | **Archivo > Nuevo** muestra el cuadro de diálogo «Crear un documento nuevo» con formato y número de páginas, y lo mismo al iniciar con «Nuevo documento»; desactivado, se crea de inmediato un documento A4 con una página | desactivado |
 | **Buscar nuevas versiones al iniciar** | tras el inicio consulta a GitHub la última versión publicada (solo la lista pública de versiones, sin datos sobre usted) e informa de una versión más reciente | activado |
+| **Perspectiva** (grupo) | | |
+| **Perspectiva al iniciar:** | **Sencillo**, **Avanzado** o **La última usada**: en qué perspectiva se inicia TANGENTA. Si un usuario todavía no ha usado ninguna, con «La última usada» se aplica el valor predeterminado del equipo y, si no lo hay, «Avanzado». | La última usada |
+| **Preguntar por la perspectiva al crear y abrir** | al crear, abrir y usar plantillas, pregunta si desea trabajar en «Sencillo» o en «Avanzado»; vuelve a activar la pregunta después de haber elegido «No volver a preguntar» | activado (el departamento de TI puede establecerlo para todos los usuarios) |
 | **Niveles de deshacer** (grupo) | | |
 | **Normal:** | cuántos pasos puede retroceder **Edición > Deshacer** (1–99999) | 150 |
 | **Efectos de mapa de bits:** | (aún sin función) | 2 |
@@ -34,7 +37,7 @@ Aquí se establece cómo se inicia TANGENTA, cuántos pasos puede deshacer y qu�
 | **Ejecutar automáticamente los menús emergentes de un solo elemento** | (aún sin función) | desactivado |
 | **Activar sonidos** | (aún sin función) | activado |
 
-Más información: [El primer inicio](01-erste-schritte.md#first-start), [Crear un documento nuevo](01-erste-schritte.md#dlg-new-document), [Esquema de colores: claro u oscuro](13-anpassen.md#color-scheme).
+Más información: [El primer inicio](01-erste-schritte.md#first-start), [Crear un documento nuevo](01-erste-schritte.md#dlg-new-document), [Dos formas de trabajar: Sencillo y Avanzado](21-einfach.md#simple-perspectives), [Esquema de colores: claro u oscuro](13-anpassen.md#color-scheme).
 
 ### Visualización {#opt-ws-display}
 
@@ -126,6 +129,7 @@ Las guías de alineación aparecen al mover en cuanto los bordes o los centros d
 | **Usar los márgenes como guías de alineación** | líneas adicionales a la distancia **Margen:** por fuera de los bordes de los objetos | desactivado |
 | **Margen:** | distancia de estas líneas de margen a los bordes de los objetos (0–100 mm) | 5.0 mm |
 | **Mostrar para:** | **Solo márgenes**: solo las líneas de margen; **Márgenes y objeto**: las líneas de margen y los bordes del objeto | Márgenes y objeto |
+| **Mostrar distancias iguales** | al mover y al cambiar el tamaño, muestra las distancias iguales a los vecinos con su medida y ajusta el objeto a ellas; al mover, también al centro de la página. Se aplica con independencia de **Guías de alineación activadas**, en ambas perspectivas. | activado |
 
 Más información: [Ajuste](04-objekte.md#snapping).
 
@@ -246,7 +250,7 @@ Corrección rápida mejora el texto mientras escribe.
 | **Poner en mayúscula la primera letra de las oraciones** | pone en mayúscula la primera letra después del final de una oración | desactivado |
 | **Corregir dos mayúsculas iniciales consecutivas** | «TAngenta» se convierte en «Tangenta» | activado |
 | **Escribir en mayúscula los nombres de los días** | los días de la semana empiezan con mayúscula | activado |
-| **Crear hipervínculos automáticamente** | (aún sin función) | activado |
+| **Crear hipervínculos automáticamente** | al escribir, convierte en [enlaces](04-objekte.md#links) las direcciones web (`www.…`, `https://…`) y las direcciones de correo electrónico en cuanto les sigue un espacio o el final del párrafo | activado |
 | **Idioma:** | **Alemán (Suiza)**, **Alemán (Alemania)**, **Inglés** o **Francés**; determina también el diccionario de la revisión ortográfica | Alemán (Suiza) |
 | **Cambiar las comillas rectas por comillas tipográficas** | al escribir, sustituye las comillas rectas por los caracteres de los cuatro campos de abajo | activado |
 | **Usar comillas rectas después de números** | deja rectas las comillas que siguen directamente a una cifra (signos de pulgada y de minuto) | activado |

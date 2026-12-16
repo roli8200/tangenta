@@ -1,4 +1,5 @@
 #include "QrBillObject.h"
+#include "BasicLayouts.h"
 #include "CiCascade.h"
 #include "CiPackage.h"
 #include "Ed25519.h"
@@ -21,6 +22,8 @@
 #include "BlendObject.h"
 #include "CurveObject.h"
 #include "BarcodeObject.h"
+#include "Chart.h"
+#include "ChartObject.h"
 #include "Effects.h"
 #include "DocumentIO.h"
 #include "EllipseObject.h"
@@ -39,6 +42,8 @@
 #include "Arrangement.h"
 #include "PolygonObject.h"
 #include "PlacedPageObject.h"
+#include "MockupLibrary.h"
+#include "MockupObject.h"
 #include "RawImage.h"
 #include "RectangleObject.h"
 #include "AutoCorrect.h"
@@ -56,6 +61,7 @@
 #include "SuperClipObject.h"
 #include "TextFlow.h"
 #include "TextObject.h"
+#include "Hyperlink.h"
 #include "StyleSheet.h"
 #include "Transaction.h"
 #include "Languages.h"
@@ -80,6 +86,7 @@
 #include <QtMath>
 #include <QSet>
 #include "PageLayout.h"
+#include "EqualSpacing.h"
 #include "QrCodeObject.h"
 #include "Mosaic.h"
 #include <QFileInfo>
@@ -3363,6 +3370,10 @@ private slots:
     void tableFormulas()
     {
         using namespace tablecalc;
+        // Zahlen folgen der Region: hier fest de-CH, unabhängig vom Rechner
+        const QLocale system;
+        QLocale::setDefault(QLocale(QLocale::German, QLocale::Switzerland));
+        const auto restore = qScopeGuard([&system] { QLocale::setDefault(system); });
         QCOMPARE(columnName(0), QStringLiteral("A"));
         QCOMPARE(columnName(25), QStringLiteral("Z"));
         QCOMPARE(columnName(26), QStringLiteral("AA"));
@@ -3673,6 +3684,9 @@ private slots:
     void tableFunctions()
     {
         using namespace tablecalc;
+        const QLocale system;
+        QLocale::setDefault(QLocale(QLocale::German, QLocale::Switzerland));
+        const auto restore = qScopeGuard([&system] { QLocale::setDefault(system); });
         // A: Tag, B: Stunden
         TableObject t(QSizeF(80, 80), 12, 6);
         const QStringList days{QStringLiteral("Montag"), QStringLiteral("Dienstag"), QStringLiteral("Montag"), QStringLiteral("Freitag"), QStringLiteral("Montag")};
@@ -3937,14 +3951,14 @@ private slots:
         QCOMPARE(formatExcel(number(serial), QStringLiteral("mmmm\\ yyyy")), QLocale().monthName(11, QLocale::LongFormat) + QStringLiteral(" 2026"));
         QCOMPARE(formatExcel(number(2.5), QStringLiteral("0.00")), QStringLiteral("2.50"));
         QCOMPARE(formatExcel(number(1234.5), QStringLiteral("#,##0.00")), QStringLiteral("1’234.50"));
-        // Tausendertrennung nach Oberflächensprache (Video 61: ’ auch bei englischer Oberfläche)
-        setGroupSeparator(QChar(u','));
+        // Tausendertrennung nach der Region des Systems (vorher nach der Oberflächensprache, Video 61)
+        QLocale::setDefault(QLocale(QLocale::English, QLocale::UnitedStates));
         QCOMPARE(formatExcel(number(1234.5), QStringLiteral("#,##0.00")), QStringLiteral("1,234.50"));
         QCOMPARE(*parseNumber(QStringLiteral("1,234.50")), 1234.5);
-        setGroupSeparator(QChar(0x202f));
-        QCOMPARE(formatExcel(number(1234.5), QStringLiteral("#,##0.00")), QString(QStringLiteral("1") + QChar(0x202f) + QStringLiteral("234.50")));
-        QCOMPARE(*parseNumber(QString(QStringLiteral("1") + QChar(0x202f) + QStringLiteral("234.50"))), 1234.5);
-        setGroupSeparator(QChar(0x2019));
+        QLocale::setDefault(QLocale(QLocale::French, QLocale::Switzerland));
+        QCOMPARE(formatExcel(number(1234.5), QStringLiteral("#,##0.00")), QString(QStringLiteral("1") + QChar(0x202f) + QStringLiteral("234,50")));
+        QCOMPARE(*parseNumber(QString(QStringLiteral("1") + QChar(0x202f) + QStringLiteral("234,50"))), 1234.5);
+        QLocale::setDefault(QLocale(QLocale::German, QLocale::Switzerland));
         QCOMPARE(shiftFormula(QStringLiteral("WEEKDAY($A4,2)=6"), 2, 3), QStringLiteral("WEEKDAY($A6,2)=6"));
         QCOMPARE(shiftFormula(QStringLiteral("OR(B4<>\"B4\",C$1)"), 1, 1), QStringLiteral("OR(C5<>\"B4\",D$1)"));
         TableObject f(QSizeF(60, 30), 3, 3);
@@ -3972,6 +3986,9 @@ private slots:
     void tableNumberFormats()
     {
         using namespace tablecalc;
+        const QLocale system;
+        QLocale::setDefault(QLocale(QLocale::German, QLocale::Switzerland));
+        const auto restore = qScopeGuard([&system] { QLocale::setDefault(system); });
         QCOMPARE(*parseDate(QStringLiteral("28.11.2026")), double(QDate(1899, 12, 30).daysTo(QDate(2026, 11, 28))));
         QCOMPARE(*parseDate(QStringLiteral("1.2.26")), double(QDate(1899, 12, 30).daysTo(QDate(2026, 2, 1))));
         QVERIFY(!parseDate(QStringLiteral("31.02.2026")));
@@ -3982,7 +3999,7 @@ private slots:
         QVERIFY(parseDate(QStringLiteral("11/02/2026")).has_value()); // je nach Gebietsschema 2. Nov. oder 11. Feb.
         QVERIFY(!parseDate(QStringLiteral("13/13/2026")));
         QVERIFY(!parseDate(QStringLiteral("12.5")));
-        // Schweizer Schreibweise auf jedem Rechner (Video 54: deutsches System zeigte 67,50)
+        // Region de-CH: Schweizer Schreibweise mit typografischem Apostroph
         const QLocale locale(QLocale::German, QLocale::Switzerland);
         auto grouped = [&locale](double x, int d) {
             QLocale l = locale;
@@ -4008,14 +4025,14 @@ private slots:
         QCOMPARE(t.displayText(2, 0), QStringLiteral("CHF ") + grouped(2469, 2));
         QCOMPARE(t.displayText(2, 0), QStringLiteral("CHF 2’469.00"));
         {
-            // auch wenn das System deutsch (Deutschland) eingestellt ist
-            const QLocale previous;
+            // Region Deutschland: deutsche Schreibweise, die fremde Währung CHF vorne (ROKA 16.12.2026; vorher fest
+            // Schweizer Schreibweise, Video 54)
             QLocale::setDefault(QLocale(QLocale::German, QLocale::Germany));
             t.setCellText(7, 0, QStringLiteral("67.5"));
             t.setCellNumberFormat(7, 0, QStringLiteral("c:2:CHF"));
             const QString shown = t.displayText(7, 0);
-            QLocale::setDefault(previous);
-            QCOMPARE(shown, QStringLiteral("CHF 67.50"));
+            QLocale::setDefault(QLocale(QLocale::German, QLocale::Switzerland));
+            QCOMPARE(shown, QStringLiteral("CHF 67,50"));
             t.setCellText(7, 0, QString());
             t.setCellNumberFormat(7, 0, QString());
         }
@@ -9066,6 +9083,112 @@ private slots:
         QVERIFY(ci::fillVisible(*doc.findAs<DrawObject>(visible)));
     }
 
+    // --- «Einfach»: Seitenleiste (ROKA 14.12.2026, Etappe B1) ---------------------------------------------------------
+
+    // Ausgeblendet («Einfach» › Ebenen, Auge): gespeichert und geladen; ohne Angabe sichtbar (ältere Dateien)
+    void hiddenObjectRoundTrip()
+    {
+        Document doc;
+        NodeId hidden = InvalidNodeId, shown = InvalidNodeId;
+        {
+            Transaction tx(doc, QStringLiteral("Objekte"));
+            auto a = makeRect(0, 0, 10, 10);
+            a->setHidden(true);
+            hidden = tx.insert(firstLayer(doc, 0), -1, std::move(a));
+            shown = tx.insert(firstLayer(doc, 0), -1, makeRect(20, 0, 10, 10));
+            tx.commit();
+        }
+        QVERIFY(serial::toJson(*doc.find(hidden)).value(QStringLiteral("hidden")).toBool());
+        QVERIFY(!serial::toJson(*doc.find(shown)).contains(QStringLiteral("hidden")));
+        const std::unique_ptr<Document> back = io::loadFromBytes(io::saveToBytes(doc));
+        QVERIFY(back);
+        QVERIFY(back->findAs<DrawObject>(hidden)->hidden());
+        QVERIFY(!back->findAs<DrawObject>(shown)->hidden());
+        // Rückgängig über die Transaktion
+        {
+            Transaction tx(doc, QStringLiteral("Einblenden"));
+            tx.modify<DrawObject>(hidden, [](DrawObject& o) { o.setHidden(false); });
+            tx.commit();
+        }
+        QVERIFY(!doc.findAs<DrawObject>(hidden)->hidden());
+        doc.undo();
+        QVERIFY(doc.findAs<DrawObject>(hidden)->hidden());
+    }
+
+    // Seitengrösse einer Vorlage ohne das Dokument zu laden («Einfach» › Vorlagen: passende zuerst)
+    void firstPageSizeWithoutLoading()
+    {
+        QTemporaryDir dir;
+        Document doc(QSizeF(148, 210));
+        const QString path = dir.filePath(QStringLiteral("flyer.vte"));
+        QVERIFY(io::save(doc, path));
+        QCOMPARE(io::firstPageSize(path), QSizeF(148, 210));
+        QVERIFY(!io::firstPageSize(dir.filePath(QStringLiteral("fehlt.vte"))).isValid());
+    }
+
+
+    // --- Perspektiven B3: gleiche Abstände und Seitenmitte beim Ziehen (reine Geometrie)
+    void equalSpacingGeometry()
+    {
+        using namespace vek::spacing;
+        // Reihe A, B mit 20 mm Abstand; C rechts davon, 20,6 mm von B: rastet auf 20 mm ein
+        const QRectF a(20, 100, 20, 20), b(60, 100, 20, 20);
+        const QList<QRectF> others{a, b, QRectF(20, 200, 10, 10)}; // das untere liegt nicht in der Reihe
+        Result r = snapMove(QRectF(100.6, 101, 20, 20), others, QSizeF(), 1.0);
+        QVERIFY(r.snappedX);
+        QVERIFY(!r.centerX);
+        QVERIFY(std::abs(r.correction.x() + 0.6) < 1e-9);
+        QCOMPARE(r.gaps.size(), 2); // C–B und B–A
+        for (const Gap& g : r.gaps) {
+            QVERIFY(std::abs(g.length - 20.0) < 1e-9);
+            QVERIFY(std::abs(g.line.dy()) < 1e-12); // waagrecht
+        }
+        // Ausserhalb der Fangweite: nichts
+        r = snapMove(QRectF(102.5, 101, 20, 20), others, QSizeF(), 1.0);
+        QVERIFY(!r.snappedX && r.gaps.isEmpty());
+        // Zwischen zwei Nachbarn: links und rechts gleich (A bei 20, D bei 100, C 20 breit: je 20 mm)
+        const QList<QRectF> pair{a, QRectF(100, 100, 20, 20)};
+        r = snapMove(QRectF(60.7, 95, 20, 20), pair, QSizeF(), 1.0);
+        QVERIFY(r.snappedX);
+        QVERIFY(std::abs(r.correction.x() + 0.7) < 1e-9);
+        QCOMPARE(r.gaps.size(), 2);
+        // Links an die Reihe anschliessen
+        r = snapMove(QRectF(-20.4, 100, 20, 20), others, QSizeF(), 1.0);
+        QVERIFY(r.snappedX);
+        QVERIFY(std::abs(r.correction.x() - 0.4) < 1e-9);
+        // Senkrecht: Spalte mit 15 mm Abstand
+        const QList<QRectF> column{QRectF(50, 10, 30, 10), QRectF(50, 35, 30, 10)};
+        r = snapMove(QRectF(52, 60.5, 30, 10), column, QSizeF(), 1.0);
+        QVERIFY(r.snappedY && !r.snappedX);
+        QVERIFY(std::abs(r.correction.y() + 0.5) < 1e-9);
+        QCOMPARE(r.gaps.size(), 2);
+        QVERIFY(std::abs(r.gaps.first().line.dx()) < 1e-12); // senkrecht
+        // Gesperrte Richtung: kein Einrasten, aber gleiche Abstände werden gezeigt, wenn sie genau stimmen
+        r = snapMove(QRectF(100, 100, 20, 20), others, QSizeF(), 1.0, false, true);
+        QVERIFY(!r.snappedX);
+        QCOMPARE(r.gaps.size(), 2);
+        // Seitenmitte (A4): Mitte 0,8 mm daneben rastet ein, die Linie wird gezeigt
+        r = snapMove(QRectF(99.2, 20, 10, 10), {}, QSizeF(210, 297), 1.0);
+        QVERIFY(r.snappedX && r.centerX && !r.snappedY);
+        QVERIFY(std::abs(r.correction.x() - 0.8) < 1e-9);
+        QCOMPARE(r.centerLines.size(), 1);
+        QCOMPARE(r.centerLines.first(), QLineF(105, 0, 105, 297));
+        // Beide Mitten
+        r = snapMove(QRectF(99.5, 143.9, 10, 10), {}, QSizeF(210, 297), 1.0);
+        QCOMPARE(r.centerLines.size(), 2);
+        // Berührende Objekte zählen nicht als Abstand
+        r = snapMove(QRectF(80.3, 100, 20, 20), {a, QRectF(40, 100, 20, 20)}, QSizeF(), 1.0);
+        QVERIFY(r.gaps.isEmpty());
+        // Grösse ändern: rechte Kante von B auf gleichen Abstand zu C wie links zu A
+        const QList<QRectF> ends{a, QRectF(110, 100, 20, 20)};
+        r = snapEdges(QRectF(60, 100, 29.6, 20), Qt::RightEdge, ends, 1.0);
+        QVERIFY(r.snappedX);
+        QVERIFY(std::abs(r.correction.x() - 0.4) < 1e-9); // rechte Kante 90: links 20, rechts 20
+        QCOMPARE(r.gaps.size(), 2);
+        // Messen ohne Einrasten
+        QCOMPARE(measure(QRectF(100, 100, 20, 20), others, QSizeF()).gaps.size(), 2);
+        QVERIFY(measure(QRectF(100.5, 100, 20, 20), others, QSizeF()).gaps.isEmpty());
+    }
 
 
 private:
@@ -9918,6 +10041,1490 @@ private slots:
         QCOMPARE(runCommandLine({QStringLiteral("tangenta"), QStringLiteral("--remove-fonts"), QStringLiteral("--user")}), 0);
         refresh();
         QVERIFY(!QFileInfo::exists(root + QStringLiteral("/user-fonts/BodoniModa-Italic-VF.ttf")));
+    }
+
+    // Sticker aus «Einfach» (ROKA 15.12.2026): die Hauptfarbe einer Gruppe bleibt beim Speichern; eine neue Hauptfarbe färbt
+    // nur die Teile in dieser Farbe (Fläche, Kontur, Schriftfarbe), auch in verschachtelten Gruppen; andere Farben bleiben
+    void groupAccentColor()
+    {
+        const Color accent(10, 20, 30), white(255, 255, 255), red(200, 0, 0);
+        auto group = std::make_unique<GroupObject>();
+        group->setAccent(accent);
+        auto shape = std::make_unique<RectangleObject>(QSizeF(10, 10));
+        Style s;
+        s.fill = Fill::solid(accent);
+        s.stroke = accent;
+        shape->setStyle(s);
+        auto other = std::make_unique<RectangleObject>(QSizeF(5, 5));
+        Style o;
+        o.fill = Fill::solid(white);
+        o.stroke = Color(1, 2, 3);
+        other->setStyle(o);
+        auto text = std::make_unique<TextObject>(TextObject::Kind::Artistic);
+        CharFormat f;
+        f.color = accent;
+        text->setPlainText(QStringLiteral("A"), f);
+        Style ts;
+        ts.fill = Fill::solid(white);
+        ts.stroke.reset();
+        text->setStyle(ts);
+        auto inner = std::make_unique<GroupObject>();
+        auto deep = std::make_unique<RectangleObject>(QSizeF(2, 2));
+        deep->setStyle(s);
+        attachDetachedChild(*inner, std::move(deep));
+        attachDetachedChild(*group, std::move(shape));
+        attachDetachedChild(*group, std::move(other));
+        attachDetachedChild(*group, std::move(text));
+        attachDetachedChild(*group, std::move(inner));
+        // Speichern und Laden (Rückgängig arbeitet genauso)
+        const QJsonObject json = serial::toJson(*group, serial::Ids::Drop);
+        QVERIFY(json.contains(QStringLiteral("accent")));
+        QVERIFY(!serial::toJson(GroupObject(), serial::Ids::Drop).contains(QStringLiteral("accent"))); // gewöhnliche Gruppe: wie bisher
+        std::unique_ptr<Node> copy = serial::fromJson(json, serial::Ids::Drop);
+        auto* g = dynamic_cast<GroupObject*>(copy.get());
+        QVERIFY(g && g->accent() == accent);
+        QVERIFY(g->recolorAccent(red));
+        QCOMPARE(g->accent(), std::optional<Color>(red));
+        const auto* a = static_cast<const DrawObject*>(g->child(0));
+        QCOMPARE(a->style().fill, Fill::solid(red));
+        QCOMPARE(a->style().stroke, std::optional<Color>(red));
+        const auto* b = static_cast<const DrawObject*>(g->child(1));
+        QCOMPARE(b->style().fill, Fill::solid(white));
+        QCOMPARE(b->style().stroke, std::optional<Color>(Color(1, 2, 3)));
+        const auto* t = node_cast<TextObject>(g->child(2));
+        QCOMPARE(t->style().fill, Fill::solid(white));
+        QCOMPARE(t->paragraphs().first().runs.first().format.color, std::optional<Color>(red));
+        QCOMPARE(static_cast<const DrawObject*>(g->child(3)->child(0))->style().fill, Fill::solid(red));
+        GroupObject plain;
+        QVERIFY(!plain.recolorAccent(red));
+    }
+
+    // --- Diagramme (ROKA 15.12.2026): reine Rechenschritte ---------------------------------------------------------
+    void chartNiceTicks()
+    {
+        using namespace vek::chart;
+        QCOMPARE(niceNumber(87, false), 100.0);
+        QCOMPARE(niceNumber(12.5, true), 10.0);
+        QCOMPARE(niceNumber(0.27, true), 0.25);
+        Ticks t = niceTicks(0, 87, 5);
+        QCOMPARE(t.min, 0.0);
+        QCOMPARE(t.max, 100.0);
+        QCOMPARE(t.step, 25.0);
+        QCOMPARE(t.values, (QList<double>{0, 25, 50, 75, 100}));
+        QCOMPARE(t.decimals, 0);
+        t = niceTicks(0, 46.3, 5);
+        QCOMPARE(t.step, 10.0);
+        QCOMPARE(t.max, 50.0);
+        // Negative Werte: die Null liegt auf einem Teilstrich
+        t = niceTicks(-12, 30, 5);
+        QCOMPARE(t.min, -20.0);
+        QCOMPARE(t.max, 30.0);
+        QVERIFY(t.values.contains(0.0));
+        // Kleine Zahlen: Nachkommastellen aus der Schrittweite
+        t = niceTicks(0.02, 0.37, 5);
+        QCOMPARE(t.step, 0.1);
+        QCOMPARE(t.decimals, 1);
+        QCOMPARE(t.values.size(), 5);
+        // Gleiche Werte und nichts: trotzdem eine Achse
+        t = niceTicks(5, 5, 5);
+        QCOMPARE(t.min, 0.0);
+        QCOMPARE(t.max, 5.0);
+        t = niceTicks(0, 0, 5);
+        QVERIFY(t.max > t.min);
+        // Ohne Null
+        t = niceTicks(1200, 1450, 5, false);
+        QCOMPARE(t.min, 1200.0);
+        QCOMPARE(t.max, 1450.0);
+        QCOMPARE(t.step, 50.0);
+        // Immer: steigend, deckt den Bereich, ganze Vielfache der Schrittweite
+        for (const auto& [lo, hi] : {std::pair{0.0, 1.0}, std::pair{-3.3, 7.7}, std::pair{13.0, 987654.0}, std::pair{-0.004, 0.0},
+                                     std::pair{99.0, 101.0}}) {
+            for (int target = 2; target <= 10; ++target) {
+                t = niceTicks(lo, hi, target);
+                QVERIFY(t.min <= std::min(lo, 0.0) + 1e-12 && t.max >= std::max(hi, 0.0) - 1e-12);
+                QVERIFY2(t.values.size() >= 2 && t.values.size() <= 2 * target + 2, qPrintable(QString::number(t.values.size())));
+                for (qsizetype i = 1; i < t.values.size(); ++i)
+                    QVERIFY(qAbs(t.values[i] - t.values[i - 1] - t.step) < t.step * 1e-6);
+            }
+        }
+    }
+
+    void chartStacking()
+    {
+        using namespace vek::chart;
+        Data d;
+        d.categories = {QStringLiteral("A"), QStringLiteral("B"), QStringLiteral("C")};
+        d.series << Series{QStringLiteral("x"), {1, -2, 3}} << Series{QStringLiteral("y"), {4, 5, empty()}} << Series{QStringLiteral("z"), {-1, -1, 2}};
+        QCOMPARE(stackTotals(d, true), (QList<double>{5, 5, 5}));
+        QCOMPARE(stackTotals(d, false), (QList<double>{-1, -3, 0}));
+        const auto r = stackRanges(d);
+        QCOMPARE(r[0][0], (std::pair<double, double>{0, 1}));
+        QCOMPARE(r[1][0], (std::pair<double, double>{1, 5}));
+        QCOMPARE(r[2][0], (std::pair<double, double>{0, -1}));
+        QCOMPARE(r[0][1], (std::pair<double, double>{0, -2}));
+        QCOMPARE(r[2][1], (std::pair<double, double>{-2, -3}));
+        QCOMPARE(r[1][2].first, r[1][2].second); // leer: kein Teil
+        QCOMPARE(r[2][2], (std::pair<double, double>{3, 5}));
+        QCOMPARE(valueRange(d, true), (std::pair<double, double>{-3, 5}));
+        QCOMPARE(valueRange(d, false), (std::pair<double, double>{-2, 5}));
+        // Gleich viele Werte wie Kategorien, Grenzen 100 × 12
+        Data big;
+        for (int i = 0; i < 130; ++i)
+            big.categories << QString::number(i);
+        for (int s = 0; s < 15; ++s)
+            big.series << Series{QString::number(s), {1, 2}};
+        big.normalize();
+        QCOMPARE(big.categoryCount(), kMaxCategories);
+        QCOMPARE(big.seriesCount(), kMaxSeries);
+        QCOMPARE(big.series.first().values.size(), qsizetype(kMaxCategories));
+        QVERIFY(isEmpty(big.value(0, 99)));
+    }
+
+    void chartNumberFormat()
+    {
+        using namespace vek::chart;
+        const QLocale de(QStringLiteral("de")), en(QStringLiteral("en"));
+        QCOMPARE(formatNumber(1.5, de), QStringLiteral("1,5"));
+        QCOMPARE(formatNumber(1.5, en), QStringLiteral("1.5"));
+        QCOMPARE(formatNumber(1234, de), QStringLiteral("1234"));
+        QCOMPARE(formatNumber(12500, de), QStringLiteral("12.500"));
+        QCOMPARE(formatNumber(3, de, 2), QStringLiteral("3,00"));
+        QCOMPARE(formatNumber(2.0 / 3.0, de), QStringLiteral("0,67"));
+        QCOMPARE(formatNumber(-0.001, de, 1), QStringLiteral("0,0"));
+        QCOMPARE(formatNumber(25, de, -1, QStringLiteral("%")), QStringLiteral("25 %"));
+        QCOMPARE(formatNumber(25, en, -1, QStringLiteral("%")), QStringLiteral("25%"));
+        QCOMPARE(formatNumber(12, de, -1, QStringLiteral("CHF")), QStringLiteral("CHF 12"));
+        QCOMPARE(formatNumber(12, en, -1, QStringLiteral("$")), QStringLiteral("$12"));
+        QCOMPARE(formatNumber(7.5, de, -1, QStringLiteral("€")), QStringLiteral("7,5 €"));
+        QCOMPARE(formatNumber(empty(), de), QString());
+        QCOMPARE(formatCompact(12000, de), QStringLiteral("12 Tsd."));
+        QCOMPARE(formatCompact(1500000, de), QStringLiteral("1,5 Mio."));
+        QCOMPARE(formatCompact(800, de), QStringLiteral("800"));
+        // Lesen: Komma oder Punkt, Tausendertrenner, Einheiten
+        auto parse = [](const QString& text, const QLocale& l) { return parseNumber(text, l).value_or(-999.0); };
+        QCOMPARE(parse(QStringLiteral("1,5"), de), 1.5);
+        QCOMPARE(parse(QStringLiteral("0.5"), de), 0.5);
+        QCOMPARE(parse(QStringLiteral("1.234"), de), 1234.0);
+        QCOMPARE(parse(QStringLiteral("1.234,5"), de), 1234.5);
+        QCOMPARE(parse(QStringLiteral("1,234.5"), en), 1234.5);
+        QCOMPARE(parse(QStringLiteral("1,250"), en), 1250.0);
+        QCOMPARE(parse(QStringLiteral("1'234.50"), de), 1234.5);
+        QCOMPARE(parse(QStringLiteral("12 %"), de), 12.0);
+        QCOMPARE(parse(QStringLiteral("CHF 1 200"), de), 1200.0);
+        QCOMPARE(parse(QStringLiteral("-3,5"), de), -3.5);
+        QCOMPARE(parse(QStringLiteral("\u22123,5"), de), -3.5);
+        QCOMPARE(parse(QStringLiteral("(4)"), de), -4.0);
+        QCOMPARE(parse(QStringLiteral("1.5E+3"), de), 1500.0);
+        QVERIFY(!parseNumber(QStringLiteral("abc"), de));
+        QVERIFY(!parseNumber(QString(), de));
+        QVERIFY(!parseNumber(QStringLiteral("1-2"), de));
+        QVERIFY(!parseNumber(QStringLiteral("Q1"), de)); // Bezeichnungen mit Ziffern sind keine Zahlen
+        QVERIFY(!parseNumber(QStringLiteral("Jan 2025"), de));
+        QCOMPARE(parse(QStringLiteral("12,5 kg"), de), 12.5);
+        QCOMPARE(parse(QStringLiteral("€ 3"), de), 3.0);
+        QVERIFY(!parseNumber(QStringLiteral("1,2,3.4.5"), de));
+        // Formatiert und wieder gelesen: derselbe Wert
+        for (double v : {0.0, 1.25, -17.5, 12345.0, 98765.4})
+            for (const QLocale& l : {de, en})
+                QCOMPARE(parse(formatNumber(v, l), l), v);
+    }
+
+    void chartPieAngles()
+    {
+        using namespace vek::chart;
+        auto a = pieAngles({1, 1, 2});
+        QCOMPARE(a.size(), 3);
+        QCOMPARE(a[0], (std::pair<double, double>{0, 90}));
+        QCOMPARE(a[1], (std::pair<double, double>{90, 90}));
+        QCOMPARE(a[2], (std::pair<double, double>{180, 180}));
+        a = pieAngles({3, empty(), -1, 1}, 30);
+        QCOMPARE(a[0], (std::pair<double, double>{30, 270}));
+        QCOMPARE(a[1].second, 0.0);
+        QCOMPARE(a[2].second, 0.0);
+        QCOMPARE(a[3], (std::pair<double, double>{300, 90}));
+        QCOMPARE(pieShares({1, 3}), (QList<double>{25, 75}));
+        QCOMPARE(pieAngles({0, 0}).last().second, 0.0); // nichts zu verteilen
+    }
+
+    void chartDataFromRows()
+    {
+        using namespace vek::chart;
+        const QLocale de(QStringLiteral("de"));
+        // Kopfzeile und Kopfspalte (wie aus Excel kopiert)
+        Data d = fromRows({{QString(), QStringLiteral("2025"), QStringLiteral("2026")},
+                           {QStringLiteral("Q1"), QStringLiteral("12,5"), QStringLiteral("14")},
+                           {QStringLiteral("Q2"), QStringLiteral("16"), QString()},
+                           {QString(), QString(), QString()}},
+                          de);
+        QCOMPARE(d.categories, (QStringList{QStringLiteral("Q1"), QStringLiteral("Q2")}));
+        QCOMPARE(d.seriesCount(), 2);
+        QCOMPARE(d.series[0].name, QStringLiteral("2025"));
+        QCOMPARE(d.value(0, 0), 12.5);
+        QVERIFY(isEmpty(d.value(1, 1)));
+        // Nur Zahlen: keine Kopfzeile und keine Kopfspalte
+        d = fromRows({{QStringLiteral("1"), QStringLiteral("2")}, {QStringLiteral("3"), QStringLiteral("4")}}, de);
+        QCOMPARE(d.categories, (QStringList{QStringLiteral("1"), QStringLiteral("2")}));
+        QCOMPARE(d.seriesCount(), 2);
+        QCOMPARE(d.series[1].name, QStringLiteral("Reihe 2"));
+        QCOMPARE(d.value(1, 1), 4.0);
+        // Nur eine Spalte mit Kopf
+        d = fromRows({{QStringLiteral("Besucher")}, {QStringLiteral("10")}, {QStringLiteral("12")}}, de);
+        QCOMPARE(d.seriesCount(), 1);
+        QCOMPARE(d.series[0].name, QStringLiteral("Besucher"));
+        QCOMPARE(d.categoryCount(), 2);
+        // Kopfspalte ohne Kopfzeile; ganz leere Spalte fällt weg
+        d = fromRows({{QStringLiteral("Bern"), QString(), QStringLiteral("3")}, {QStringLiteral("Basel"), QString(), QStringLiteral("5")}}, de);
+        QCOMPARE(d.categories, (QStringList{QStringLiteral("Bern"), QStringLiteral("Basel")}));
+        QCOMPARE(d.seriesCount(), 1);
+        QCOMPARE(d.value(0, 1), 5.0);
+        // Grenzen
+        QList<QStringList> many{{QString(), QStringLiteral("A")}};
+        for (int i = 0; i < 150; ++i)
+            many << QStringList{QStringLiteral("K%1").arg(i), QString::number(i)};
+        QCOMPARE(fromRows(many, de).categoryCount(), kMaxCategories);
+        QVERIFY(fromRows({}, de).series.isEmpty());
+        // Hin und zurück über das Gitter
+        Data sample = sampleData(Kind::Column);
+        sample.series[0].values[1] = 2.75;
+        sample.series[1].values[2] = empty();
+        for (const QLocale& l : {de, QLocale(QStringLiteral("en"))}) {
+            const QList<QStringList> rows = toRows(sample, l);
+            QCOMPARE(rows.size(), qsizetype(sample.categoryCount() + 1));
+            QCOMPARE(fromRows(rows, l), sample);
+        }
+        QCOMPARE(toRows(sample, de)[2][1], QStringLiteral("2,75"));
+    }
+
+    void chartSmoothPath()
+    {
+        // Monoton kubisch: zwischen zwei Punkten bleibt die Kurve zwischen deren Höhen (kein Überschwingen)
+        const QList<QPointF> pts{{0, 0}, {1, 1}, {2, 1}, {3, 5}, {4, 4.8}, {5, 0}};
+        const QPainterPath path = vek::chart::smoothPath(pts);
+        QCOMPARE(path.currentPosition(), pts.last());
+        for (int i = 0; i <= 500; ++i) {
+            const QPointF p = path.pointAtPercent(i / 500.0);
+            for (qsizetype k = 0; k + 1 < pts.size(); ++k)
+                if (p.x() >= pts[k].x() && p.x() <= pts[k + 1].x()) {
+                    const double lo = std::min(pts[k].y(), pts[k + 1].y()), hi = std::max(pts[k].y(), pts[k + 1].y());
+                    QVERIFY2(p.y() >= lo - 1e-6 && p.y() <= hi + 1e-6, qPrintable(QStringLiteral("%1 %2").arg(p.x()).arg(p.y())));
+                }
+        }
+        QCOMPARE(vek::chart::smoothPath({{0, 0}, {1, 2}}).elementCount(), 2);
+    }
+
+    void chartObjectModel()
+    {
+        using namespace vek::chart;
+        // Speichern und Laden samt Daten; ein älterer Stand ohne die späteren Schlüssel lädt mit Vorgaben
+        ChartObject c;
+        c.setKind(Kind::Donut);
+        Data d = sampleData(Kind::Pie);
+        d.series[0].values[2] = empty();
+        c.setData(d);
+        c.setTitle(QStringLiteral("Anteile"));
+        c.setUnit(QStringLiteral("%"));
+        c.setLegend(ChartObject::Legend::Bottom);
+        c.setHoleSize(40);
+        c.setStartAngle(-90);
+        c.setColor(5, Color(1, 2, 3));
+        c.setBackground(Color(250, 250, 240));
+        c.setSize(QSizeF(90, 60));
+        c.setTransform(QTransform::fromTranslate(10, 20));
+        std::unique_ptr<Node> back = serial::fromJson(serial::toJson(c));
+        auto* r = node_cast<ChartObject>(back.get());
+        QVERIFY(r);
+        QCOMPARE(r->kind(), Kind::Donut);
+        QCOMPARE(r->data(), d);
+        QCOMPARE(r->title(), QStringLiteral("Anteile"));
+        QCOMPARE(r->unit(), QStringLiteral("%"));
+        QCOMPARE(r->legend(), ChartObject::Legend::Bottom);
+        QCOMPARE(r->holeSize(), 40.0);
+        QCOMPARE(r->startAngle(), 270.0);
+        QCOMPARE(r->color(5), Color(1, 2, 3));
+        QCOMPARE(r->colors(), c.colors());
+        QCOMPARE(r->background(), c.background());
+        QCOMPARE(r->size(), QSizeF(90, 60));
+        QCOMPARE(r->boundingRect(), QRectF(10, 20, 90, 60));
+        QJsonObject minimal{{QStringLiteral("type"), QStringLiteral("chart")}, {QStringLiteral("chartKind"), QStringLiteral("line")},
+                            {QStringLiteral("categories"), QJsonArray{QStringLiteral("a")}},
+                            {QStringLiteral("series"), QJsonArray{QJsonObject{{QStringLiteral("name"), QStringLiteral("s")},
+                                                                              {QStringLiteral("values"), QJsonArray{7}}}}}};
+        back = serial::fromJson(minimal);
+        r = node_cast<ChartObject>(back.get());
+        QVERIFY(r);
+        QCOMPARE(r->kind(), Kind::Line);
+        QCOMPARE(r->data().value(0, 0), 7.0);
+        QCOMPARE(r->legend(), ChartObject::Legend::Top);
+        QCOMPARE(r->colors(), defaultColors());
+        QVERIFY(r->grid());
+        // Skalieren ändert die Grösse, nicht die Schrift; der Zwischenspeicher folgt
+        const double fontSize = c.fontSize();
+        const QRectF plotBefore = c.drawing().plot;
+        c.applyTransform(xform::scaling(2, 1.5, QPointF(10, 20)));
+        QCOMPARE(c.size(), QSizeF(180, 90));
+        QCOMPARE(c.fontSize(), fontSize);
+        QVERIFY(c.drawing().plot.width() > plotBefore.width() * 1.5);
+        // Treffer auch zwischen den Teilen, Begrenzung = Rahmen
+        QVERIFY(c.hitTest(QPointF(11, 21), 0.1, false));
+        QVERIFY(!c.hitTest(QPointF(5, 5), 0.1, false));
+        // Farbplätze: beim Kreis die Kategorien
+        QCOMPARE(c.colorSlots(), d.categoryCount());
+        c.setKind(Kind::Column);
+        QCOMPARE(c.colorSlots(), 1);
+    }
+
+    // --- Lücken zum Online-Gestaltungsprogramm, Teil A (ROKA 15.12.2026): Textfeld mit automatischer Höhe, Nummerierung,
+    // Durchgestrichen, Gross/Klein ---------------------------------------------------------------------------------------
+
+private:
+    // Eine installierte Schrift (nicht Arial: die Linux-Pakete haben keine)
+    static QString canvaTestFamily()
+    {
+        const QStringList installed = QFontDatabase::families();
+        for (const QString& f : {QStringLiteral("DejaVu Sans"), QStringLiteral("Liberation Sans"), QStringLiteral("Segoe UI"),
+                                 QStringLiteral("Verdana")})
+            if (installed.contains(f))
+                return f;
+        return installed.value(0);
+    }
+
+private slots:
+    // Mengentext mit automatischer Höhe: Höhe folgt dem Text, Breite bleibt; Strecken nur in der Höhe macht ihn fest;
+    // Speichern und Laden (ältere Versionen lesen die gesetzte Höhe); in einer Kette wächst er nicht
+    void textFrameAutoHeight()
+    {
+        const CharFormat f{canvaTestFamily(), 12.0};
+        TextObject t(TextObject::Kind::Paragraph, QSizeF(50, 1));
+        t.setAutoHeight(true);
+        t.setPlainText(QStringLiteral("Kurz"), f);
+        QVERIFY(t.growsWithText());
+        const double one = t.frameSize().height();
+        QVERIFY2(one > 3 && one < 8, qPrintable(QString::number(one))); // eine Zeile 12 pt
+        QCOMPARE(t.frameSize().width(), 50.0);
+        QCOMPARE(t.frameRect(), QRectF(0, 0, 50, one));
+        QVERIFY(!t.overflows());
+        t.setPlainText(QStringLiteral("Ein längerer Text, der in einem schmalen Feld über mehrere Zeilen umbricht und das Feld "
+                                      "dabei höher werden lässt."),
+                       f);
+        const double many = t.frameSize().height();
+        QVERIFY2(many > 3 * one, qPrintable(QStringLiteral("%1 / %2").arg(many).arg(one)));
+        QVERIFY(!t.overflows());
+        QVERIFY(t.localPath().boundingRect().bottom() <= many + 0.01);
+        QCOMPARE(t.boundingRect().height(), many);
+        // Breiter: weniger Zeilen, niedriger; die Schrift bleibt
+        t.applyTransform(xform::scaling(2.0, 1.0, QPointF()));
+        QVERIFY(t.autoHeight());
+        QCOMPARE(t.frameSize().width(), 100.0);
+        QVERIFY(t.frameSize().height() < many);
+        QCOMPARE(t.paragraphs().first().runs.first().format.sizePt, 12.0);
+        // Gleichmässig skalieren behält die automatische Höhe
+        t.applyTransform(xform::scaling(0.5, 0.5, QPointF()));
+        QVERIFY(t.autoHeight());
+        QCOMPARE(t.frameSize().width(), 50.0);
+        // Speichern und Laden: Kennzeichen und die gesetzte Höhe
+        const QJsonObject json = serial::toJson(t);
+        QVERIFY(json.value(QStringLiteral("autoHeight")).toBool());
+        QVERIFY(std::abs(json.value(QStringLiteral("height")).toDouble() - t.frameSize().height()) < 1e-9);
+        auto back = serial::fromJson(json, serial::Ids::Keep);
+        const auto* loaded = node_cast<TextObject>(back.get());
+        QVERIFY(loaded && loaded->autoHeight() && loaded->growsWithText());
+        QCOMPARE(loaded->frameSize(), t.frameSize());
+        // Ältere Dateien (ohne Kennzeichen): fester Rahmen wie bisher
+        QJsonObject old = json;
+        old.remove(QStringLiteral("autoHeight"));
+        auto fixed = serial::fromJson(old, serial::Ids::Keep);
+        QVERIFY(!node_cast<TextObject>(fixed.get())->autoHeight());
+        // Nur in der Höhe gestreckt (Griff unten in «Fortgeschritten»): fester Rahmen in der neuen Höhe
+        const double h = t.frameSize().height();
+        t.applyTransform(xform::scaling(1.0, 2.0, QPointF()));
+        QVERIFY(!t.autoHeight());
+        QVERIFY(std::abs(t.frameSize().height() - 2 * h) < 1e-6);
+        // Grafiktext hat keine automatische Höhe
+        TextObject artistic(TextObject::Kind::Artistic);
+        artistic.setAutoHeight(true);
+        QVERIFY(!artistic.growsWithText());
+        // In einer Kette wächst kein Rahmen
+        Document doc;
+        auto a = std::make_unique<TextObject>(TextObject::Kind::Paragraph, QSizeF(40, 10));
+        a->setAutoHeight(true);
+        a->setPlainText(QStringLiteral("Viel Text für zwei Rahmen, der nicht in den ersten passt und deshalb weiterfliesst, "
+                                       "bis er im zweiten Rahmen ankommt."),
+                        f);
+        auto b = std::make_unique<TextObject>(TextObject::Kind::Paragraph, QSizeF(40, 30));
+        b->applyTransform(xform::translation(QPointF(60, 0)));
+        const NodeId layer = firstLayer(doc, 0);
+        Transaction tx(doc, QStringLiteral("Kette"));
+        const NodeId ia = tx.insert(layer, -1, std::move(a));
+        const NodeId ib = tx.insert(layer, -1, std::move(b));
+        tx.modify<TextObject>(ia, [ib](TextObject& o) { o.setNextFrame(ib); });
+        tx.commit();
+        const auto* head = doc.findAs<TextObject>(ia);
+        QVERIFY(head->autoHeight() && !head->growsWithText());
+        QCOMPARE(head->frameSize(), QSizeF(40, 10));
+        QVERIFY(!doc.findAs<TextObject>(ib)->localPath().isEmpty()); // Text fliesst in den zweiten Rahmen
+    }
+
+    // Nummerierung zählt über aufeinander folgende nummerierte Absätze; Durchgestrichen und Gross/Klein sind
+    // Darstellung (Text bleibt) und überstehen Speichern und Laden sowie die Bearbeitung im QTextDocument
+    void textNumberingStrikeoutAndCase()
+    {
+        const QString family = canvaTestFamily();
+        auto paragraph = [&](const QString& text, bool numbered) {
+            TextParagraph p;
+            p.runs << TextRun{text, CharFormat{family, 12.0}};
+            p.numbered = numbered;
+            return p;
+        };
+        TextObject list(TextObject::Kind::Paragraph, QSizeF(80, 1));
+        list.setAutoHeight(true);
+        list.setParagraphs({paragraph(QStringLiteral("Eins"), true), paragraph(QStringLiteral("Zwei"), true)});
+        TextObject plain(TextObject::Kind::Paragraph, QSizeF(80, 1));
+        plain.setAutoHeight(true);
+        plain.setParagraphs({paragraph(QStringLiteral("Eins"), false), paragraph(QStringLiteral("Zwei"), false)});
+        // Die Nummern stehen links, der Text rückt ein (hängender Einzug)
+        const QRectF numbered = list.localPath().boundingRect();
+        QVERIFY(!list.pieces().isEmpty());
+        QPainterPath extras;
+        for (const TextObject::Piece& piece : list.pieces())
+            extras.addPath(piece.extras);
+        QVERIFY(!extras.isEmpty()); // «1.» und «2.»
+        QVERIFY(extras.boundingRect().right() < plain.localPath().boundingRect().left() + 8.0);
+        QVERIFY(numbered.width() > plain.localPath().boundingRect().width());
+        // Ein gewöhnlicher Absatz dazwischen beginnt die Zählung neu
+        TextObject restart(TextObject::Kind::Paragraph, QSizeF(80, 1));
+        restart.setAutoHeight(true);
+        restart.setParagraphs({paragraph(QStringLiteral("A"), true), paragraph(QStringLiteral("B"), false), paragraph(QStringLiteral("C"), true)});
+        QVERIFY(!restart.localPath().isEmpty());
+        // Speichern und Laden
+        auto back = serial::fromJson(serial::toJson(list), serial::Ids::Keep);
+        QVERIFY(node_cast<TextObject>(back.get())->paragraphs().first().numbered);
+        // Im QTextDocument (Bearbeitung) bleibt das Kennzeichen
+        auto doc = list.toDocument();
+        TextObject again(TextObject::Kind::Paragraph, QSizeF(80, 10));
+        again.setFromDocument(*doc);
+        QVERIFY(again.paragraphs().first().numbered && again.paragraphs().last().numbered);
+
+        // Durchgestrichen: ein Strich auf halber x-Höhe (Zusatzpfad wie die Unterstreichung)
+        CharFormat struck{family, 20.0};
+        struck.strikeout = true;
+        TextObject s(TextObject::Kind::Artistic);
+        s.setPlainText(QStringLiteral("Preis"), struck);
+        QPainterPath bars;
+        for (const TextObject::Piece& piece : s.pieces())
+            bars.addPath(piece.extras);
+        QVERIFY(!bars.isEmpty());
+        const QRectF bar = bars.boundingRect();
+        const QRectF glyphs = s.frameRect();
+        QVERIFY2(bar.center().y() > glyphs.top() + glyphs.height() * 0.3 && bar.center().y() < glyphs.bottom() - glyphs.height() * 0.2,
+                 qPrintable(QStringLiteral("%1 in %2..%3").arg(bar.center().y()).arg(glyphs.top()).arg(glyphs.bottom())));
+        // Gross/Klein: gleiche Glyphen wie der grossgeschriebene Text, der gespeicherte Text bleibt
+        CharFormat upper{family, 20.0};
+        upper.caps = CharFormat::Caps::Upper;
+        TextObject shown(TextObject::Kind::Artistic);
+        shown.setPlainText(QStringLiteral("Sommerfest"), upper);
+        TextObject typed(TextObject::Kind::Artistic);
+        typed.setPlainText(QStringLiteral("SOMMERFEST"), CharFormat{family, 20.0});
+        QCOMPARE(shown.plainText(), QStringLiteral("Sommerfest"));
+        QVERIFY2(std::abs(shown.frameRect().width() - typed.frameRect().width()) < 0.05,
+                 qPrintable(QStringLiteral("%1 / %2").arg(shown.frameRect().width()).arg(typed.frameRect().width())));
+        // Speichern und Laden, Bearbeitung
+        for (const CharFormat::Caps caps : {CharFormat::Caps::Upper, CharFormat::Caps::Lower, CharFormat::Caps::SmallCaps}) {
+            CharFormat c{family, 14.0};
+            c.caps = caps;
+            c.strikeout = true;
+            TextObject o(TextObject::Kind::Artistic);
+            o.setPlainText(QStringLiteral("Text"), c);
+            auto loaded = serial::fromJson(serial::toJson(o), serial::Ids::Keep);
+            const CharFormat r = node_cast<TextObject>(loaded.get())->paragraphs().first().runs.first().format;
+            QCOMPARE(r.caps, caps);
+            QVERIFY(r.strikeout);
+            auto edit = o.toDocument();
+            TextObject round(TextObject::Kind::Artistic);
+            round.setFromDocument(*edit);
+            QCOMPARE(round.paragraphs().first().runs.first().format.caps, caps);
+            QVERIFY(round.paragraphs().first().runs.first().format.strikeout);
+        }
+    }
+
+
+    // --- Mockups (ROKA 15.12.2026): Bibliothek, Zusammensetzen, Objekt --------------------------------------------------
+private:
+    // Foto 200 × 100: dunkler Grund, Platzhalter (50..150 × 20..80) hell beleuchtet, linke Hälfte im Schatten; Maske
+    // deckt den Platzhalter, ausser einem «Finger» unten in der Mitte
+    static std::pair<QImage, QImage> mockupProbe()
+    {
+        QImage photo(200, 100, QImage::Format_RGB32);
+        photo.fill(QColor(40, 40, 40));
+        QImage mask(200, 100, QImage::Format_Grayscale8);
+        mask.fill(0);
+        QPainter p(&photo);
+        p.fillRect(QRect(50, 20, 50, 60), QColor(120, 120, 120)); // Schatten: halbes Licht
+        p.fillRect(QRect(100, 20, 50, 60), QColor(240, 240, 240));
+        p.end();
+        QPainter m(&mask);
+        m.fillRect(QRect(50, 20, 100, 60), Qt::white);
+        m.fillRect(QRect(95, 65, 10, 15), Qt::black); // Finger
+        m.end();
+        return {photo, mask};
+    }
+    static mockup::Surface mockupProbeSurface()
+    {
+        mockup::Surface s;
+        s.quad = QPolygonF({QPointF(50, 20), QPointF(150, 20), QPointF(150, 80), QPointF(50, 80)});
+        s.aspect = 100.0 / 60.0;
+        return s;
+    }
+    static QByteArray encoded(const QImage& image, const char* format)
+    {
+        QByteArray bytes;
+        QBuffer buffer(&bytes);
+        buffer.open(QIODevice::WriteOnly);
+        image.save(&buffer, format, format == QByteArrayLiteral("JPG") ? 95 : -1);
+        return bytes;
+    }
+
+private slots:
+    // Licht des Fotos: Design × Grauwert/240 (Schatten halbiert), Finger bleibt vor dem Design, ausserhalb der Maske
+    // das Foto; Zylinder: Abwicklung aussen gestaucht
+    void mockupComposeLight()
+    {
+        const auto [photo, mask] = mockupProbe();
+        QImage red(100, 60, QImage::Format_RGB32);
+        red.fill(QColor(255, 0, 0));
+        const QImage out = mockup::compose(photo, mask, {mockupProbeSurface()}, {red}, 1.0);
+        QCOMPARE(out.size(), photo.size());
+        const QColor lit = out.pixelColor(130, 40), shadow = out.pixelColor(70, 40), finger = out.pixelColor(100, 72);
+        QVERIFY2(lit.red() > 245 && lit.green() < 8 && lit.blue() < 8, qPrintable(lit.name()));
+        QVERIFY2(std::abs(shadow.red() - 127) <= 3 && shadow.green() < 6, qPrintable(shadow.name()));
+        QCOMPARE(finger, photo.pixelColor(100, 72));          // Finger: Foto bleibt
+        QCOMPARE(out.pixelColor(10, 10), QColor(40, 40, 40)); // ausserhalb
+        // Ohne Design: leeres Papier im Licht (Grauwert des Fotos bleibt)
+        const QImage blank = mockup::compose(photo, mask, {mockupProbeSurface()}, {}, 1.0);
+        QVERIFY(std::abs(blank.pixelColor(130, 40).red() - 255) <= 1 && std::abs(blank.pixelColor(70, 40).red() - 127) <= 2);
+        // Verkleinert (Vorschau): gleiche Farben an der entsprechenden Stelle
+        const QImage half = mockup::compose(photo.scaled(100, 50), mask.scaled(100, 50), {mockupProbeSurface()}, {red}, 0.5);
+        QVERIFY(half.pixelColor(65, 20).red() > 240 && half.pixelColor(65, 20).green() < 12);
+        // Zwei nahe Flächen stören sich nicht: jede nur, wo ihr Design hinkommt
+        mockup::Surface left = mockupProbeSurface(), right = mockupProbeSurface();
+        left.quad = QPolygonF({QPointF(50, 20), QPointF(98, 20), QPointF(98, 80), QPointF(50, 80)});
+        right.quad = QPolygonF({QPointF(102, 20), QPointF(150, 20), QPointF(150, 80), QPointF(102, 80)});
+        QImage blue(50, 60, QImage::Format_RGB32);
+        blue.fill(QColor(0, 0, 255));
+        const QImage two = mockup::compose(photo, mask, {left, right}, {red, blue}, 1.0);
+        QVERIFY(two.pixelColor(60, 30).red() > 100 && two.pixelColor(60, 30).blue() < 10);
+        QVERIFY(two.pixelColor(140, 30).blue() > 200 && two.pixelColor(140, 30).red() < 10);
+        // Zylinder: Mitte bleibt Mitte, Ränder bleiben Ränder, dazwischen aussen gestaucht
+        QCOMPARE(mockup::cylinderU(0.5, 1.0), 0.5);
+        QVERIFY(std::abs(mockup::cylinderU(0.0, 0.75)) < 1e-9 && std::abs(mockup::cylinderU(1.0, 0.75) - 1.0) < 1e-9);
+        QVERIFY(std::abs(mockup::cylinderU(0.25, 1.0) - 1.0 / 3.0) < 1e-9);
+        QVERIFY(mockup::cylinderU(0.25, 0.2) > 0.25 && mockup::cylinderU(0.25, 0.2) < mockup::cylinderU(0.25, 1.0));
+        mockup::Surface cyl = mockupProbeSurface();
+        cyl.kind = mockup::Surface::Kind::Cylinder;
+        cyl.topMid = QPointF(100, 16);
+        cyl.bottomMid = QPointF(100, 84);
+        const QImage round = mockup::compose(photo, mask, {cyl}, {red}, 1.0);
+        QVERIFY(round.pixelColor(130, 40).red() > 200 && round.pixelColor(130, 40).green() < 60);
+        // Rundung: zum Rand hin dunkler als in der Mitte (gleiches Licht im Platzhalter), Glanz auf der helleren Seite
+        QImage even = photo.copy();
+        QPainter ep(&even);
+        ep.fillRect(QRect(50, 20, 100, 60), QColor(200, 200, 200));
+        ep.end();
+        QImage white(100, 60, QImage::Format_RGB32);
+        white.fill(QColor(160, 160, 160));
+        const QImage wrapped = mockup::compose(even, mask, {cyl}, {white}, 1.0);
+        QVERIFY2(qGray(wrapped.pixel(52, 40)) < qGray(wrapped.pixel(100, 40)) - 8, qPrintable(QStringLiteral("%1 %2").arg(qGray(wrapped.pixel(52, 40))).arg(qGray(wrapped.pixel(100, 40)))));
+        // Grösse des Designs: im Seitenverhältnis der Fläche, scharf genug
+        const QSize ds = mockup::designSize(mockupProbeSurface(), 1.0);
+        QVERIFY(ds.width() >= 100 && std::abs(double(ds.width()) / ds.height() - 100.0 / 60.0) < 0.05);
+    }
+
+    // Bibliothek: Datei schreiben und lesen (Inhaltsverzeichnis, Fotos, Flächen); fehlt sie, ist nichts da
+    void mockupLibraryPack()
+    {
+        QTemporaryDir dir;
+        const auto [photo, mask] = mockupProbe();
+        mockup::Surface s = mockupProbeSurface();
+        s.tint = QColor(255, 240, 220);
+        mockup::Surface c = s;
+        c.kind = mockup::Surface::Kind::Cylinder;
+        c.topMid = QPointF(100, 15);
+        c.bottomMid = QPointF(100, 85);
+        c.arc = 0.6;
+        QList<mockup::PackItem> items;
+        items << mockup::PackItem{QStringLiteral("print-probe"), QStringLiteral("print"), photo.size(), {s}, encoded(photo, "JPG"), encoded(mask, "PNG")};
+        items << mockup::PackItem{QStringLiteral("pack-probe"), QStringLiteral("packaging"), photo.size(), {c, s}, encoded(photo, "JPG"), encoded(mask, "PNG")};
+        const QString path = dir.filePath(QStringLiteral("mockups.tgm"));
+        QString error;
+        QVERIFY2(mockup::writePack(path, items, &error), qPrintable(error));
+        const auto reset = qScopeGuard([] { mockup::setPackPath(QString()); });
+        mockup::setPackPath(path);
+        QCOMPARE(mockup::packPath(), path);
+        QVERIFY(mockup::available());
+        QCOMPARE(mockup::entries().size(), 2);
+        const mockup::Entry* e = mockup::find(QStringLiteral("pack-probe"));
+        QVERIFY(e);
+        QCOMPARE(e->section, QStringLiteral("packaging"));
+        QCOMPARE(e->size, QSize(200, 100));
+        QCOMPARE(e->surfaces.size(), 2);
+        QCOMPARE(e->surfaces[0], c);
+        QCOMPARE(e->surfaces[1].tint, QColor(255, 240, 220));
+        QCOMPARE(mockup::photoData(QStringLiteral("print-probe")), items[0].photo);
+        QCOMPARE(mockup::maskData(QStringLiteral("pack-probe")), items[1].mask);
+        QCOMPARE(mockup::photo(QStringLiteral("print-probe")).size(), QSize(200, 100));
+        QCOMPARE(mockup::mask(QStringLiteral("print-probe"), 50).size(), QSize(50, 25)); // verkleinert gelesen
+        QVERIFY(!mockup::find(QStringLiteral("nope")));
+        QVERIFY(mockup::photoData(QStringLiteral("nope")).isEmpty());
+        // Kaputte und fehlende Datei: leer, kein Absturz
+        QFile broken(dir.filePath(QStringLiteral("broken.tgm")));
+        QVERIFY(broken.open(QIODevice::WriteOnly));
+        broken.write("TGMOCKUP\x01\x00\x00\x00\xff\xff\x00\x00garbage");
+        broken.close();
+        mockup::setPackPath(broken.fileName());
+        QVERIFY(!mockup::available());
+        mockup::setPackPath(dir.filePath(QStringLiteral("fehlt.tgm")), false);
+        QVERIFY(!mockup::available());
+        QVERIFY(mockup::packPath().isEmpty());
+        QVERIFY(mockup::photo(QStringLiteral("print-probe")).isNull());
+        // Die mitgelieferte Bibliothek (Quellbaum): jedes Foto mit Maske und mindestens einer Fläche
+        mockup::setPackPath(QString());
+        QVERIFY2(mockup::available(), "resources/mockups/mockups.tgm fehlt");
+        QVERIFY2(mockup::entries().size() >= 85, qPrintable(QString::number(mockup::entries().size())));
+        QSet<QString> sections;
+        for (const mockup::Entry& entry : mockup::entries())
+            sections.insert(entry.section);
+        QCOMPARE(sections.size(), 5); // Print, Geräte, Kleidung und Taschen, Verpackung, Wand und Rahmen
+        for (const mockup::Entry& entry : mockup::entries()) {
+            QVERIFY2(mockup::sections().contains(entry.section), qPrintable(entry.id));
+            QVERIFY2(!entry.surfaces.isEmpty() && entry.surfaces.first().quad.size() == 4, qPrintable(entry.id));
+            for (const mockup::Surface& sf : entry.surfaces)
+                for (const QPointF& pt : sf.quad)
+                    QVERIFY2(pt.x() > -0.2 * entry.size.width() && pt.x() < 1.2 * entry.size.width(), qPrintable(entry.id));
+        }
+        const mockup::Entry& first = mockup::entries().first();
+        const QImage m = mockup::mask(first.id);
+        QCOMPARE(m.size(), first.size);
+    }
+
+    // Objekt: speichert Foto, Maske, Flächen und Quelle (auch im .vek mit den Bildern); Ausschnitt der Quelle
+    void mockupObjectRoundTrip()
+    {
+        const auto [photo, mask] = mockupProbe();
+        Document doc;
+        const QString photoKey = imagepool::add(encoded(photo, "JPG")), maskKey = imagepool::add(encoded(mask, "PNG"));
+        QVERIFY(!photoKey.isEmpty() && !maskKey.isEmpty());
+        auto m = std::make_unique<MockupObject>();
+        m->setLibraryId(QStringLiteral("print-probe"));
+        m->setImages(photoKey, maskKey);
+        m->setPixelSize(QSize(200, 100));
+        m->setSize(QSizeF(120, 60));
+        m->setSurfaces({mockupProbeSurface()});
+        m->setPages({doc.page(0).id()});
+        m->setFit(MockupObject::Fit::Contain);
+        m->setTransform(QTransform::fromTranslate(10, 20));
+        Transaction tx(doc, QStringLiteral("x"));
+        const NodeId id = tx.insert(firstLayer(doc, 0), -1, std::move(m));
+        tx.commit();
+        QString error;
+        std::unique_ptr<Document> loaded = io::loadFromBytes(io::saveToBytes(doc, &error), &error);
+        QVERIFY2(loaded, qPrintable(error));
+        const auto* back = loaded->findAs<MockupObject>(id);
+        QVERIFY(back);
+        QCOMPARE(back->typeName(), QStringLiteral("mockup"));
+        QCOMPARE(back->libraryId(), QStringLiteral("print-probe"));
+        QCOMPARE(back->photoKey(), photoKey);
+        QCOMPARE(back->maskKey(), maskKey);
+        QCOMPARE(back->pixelSize(), QSize(200, 100));
+        QCOMPARE(back->size(), QSizeF(120, 60));
+        QCOMPARE(back->surfaces(), QList<mockup::Surface>{mockupProbeSurface()});
+        QCOMPARE(back->pages(), QList<NodeId>{doc.page(0).id()});
+        QCOMPARE(back->fit(), MockupObject::Fit::Contain);
+        QVERIFY(!back->showsObjects());
+        QCOMPARE(back->boundingRect(), QRectF(10, 20, 120, 60));
+        QVERIFY(back->hitTest(QPointF(70, 50), 0.1, false)); // überall im Foto
+        QVERIFY(imagepool::contains(photoKey) && imagepool::contains(maskKey));
+        // Objekte als Quelle
+        auto o = std::make_unique<MockupObject>();
+        o->setObjects({7, 9});
+        const QJsonObject json = serial::toJson(*o);
+        auto copy = serial::fromJson(json, serial::Ids::Keep);
+        QCOMPARE(node_cast<MockupObject>(copy.get())->objects(), (QList<NodeId>{7, 9}));
+        QCOMPARE(node_cast<MockupObject>(copy.get())->fit(), MockupObject::Fit::Cover);
+        // Ausschnitt: A4 hoch in eine quadratische Fläche
+        const QRectF a4(0, 0, 210, 297);
+        QCOMPARE(MockupObject::sourceArea(a4, 1.0, MockupObject::Fit::Cover), QRectF(0, 43.5, 210, 210));
+        QCOMPARE(MockupObject::sourceArea(a4, 1.0, MockupObject::Fit::Contain), QRectF(-43.5, 0, 297, 297));
+        QCOMPARE(MockupObject::sourceArea(a4, 210.0 / 297.0, MockupObject::Fit::Cover), a4);
+        // Eigenschaft «Einpassen»
+        QVERIFY(o->setPropertyValue(QStringLiteral("fit"), 1));
+        QCOMPARE(o->fit(), MockupObject::Fit::Contain);
+        QCOMPARE(o->propertyValue(QStringLiteral("fit")).toInt(), 1);
+    }
+
+    // --- Grundlayouts («Einfach» › Layouts, ROKA 15.12.2026) -------------------------------------------------------------
+    // Jedes Layout passt auf Hoch-, Quer- und Quadratformat: Felder im Satzspiegel bzw. bis an den Anschnitt (nur Kanten,
+    // die randlos sein sollen), Texte immer im Satzspiegel, Fotos überlappen sich nicht (ausser die verstreuten Polaroids),
+    // ein Text über einem Foto liegt auf einer Farbfläche; benachbarte Felder stehen genau einen Abstand auseinander
+    void basicLayoutsFitEveryPage()
+    {
+        using namespace basiclayout;
+        QCOMPARE(int(all().size()), 40);
+        QHash<int, int> perGroup;
+        QSet<QString> ids;
+        for (const Layout& l : all()) {
+            ++perGroup[int(l.group)];
+            QVERIFY2(!ids.contains(l.id), qPrintable(l.id));
+            ids.insert(l.id);
+            QVERIFY2(!name(l).isEmpty() && l.keywords && *l.keywords, qPrintable(l.id));
+            QCOMPARE(find(l.id), &l);
+            if (l.group == Group::Photos)
+                QVERIFY2(photoCount(l) >= 1 && photoCount(l) <= 6, qPrintable(l.id));
+            if (l.group == Group::PhotoText || l.group == Group::ColorBlock)
+                QVERIFY2(photoCount(l) >= 1 && std::any_of(l.fields.begin(), l.fields.end(), [](const Field& f) { return f.isText(); }), qPrintable(l.id));
+            if (l.group == Group::Text)
+                QVERIFY2(photoCount(l) == 0, qPrintable(l.id));
+            if (l.group == Group::ColorBlock)
+                QVERIFY2(std::any_of(l.fields.begin(), l.fields.end(), [](const Field& f) { return f.kind == Kind::Block; }), qPrintable(l.id));
+        }
+        QCOMPARE(perGroup.value(int(Group::Photos)), 15);
+        QCOMPARE(perGroup.value(int(Group::PhotoText)), 11);
+        QCOMPARE(perGroup.value(int(Group::Text)), 7);
+        QCOMPARE(perGroup.value(int(Group::ColorBlock)), 7);
+        QVERIFY(find(QStringLiteral("photos-3l")) && photoCount(*find(QStringLiteral("photos-3l"))) == 3); // D:\layouts.jpg
+        QCOMPARE(inGroup(Group::Photos).first()->id, QStringLiteral("photos-3l"));
+
+        struct PageCase {
+            QSizeF size;
+            QRectF margins;
+        };
+        const QList<PageCase> pages{
+            {QSizeF(210, 297), QRectF(12.6, 12.6, 184.8, 271.8)},  // A4 hoch
+            {QSizeF(297, 210), QRectF(20, 15, 257, 180)},          // A4 quer, ungleiche Ränder
+            {QSizeF(200, 200), QRectF(12, 12, 176, 176)},          // Quadrat
+            {QSizeF(85, 55), QRectF(3.3, 3.3, 78.4, 48.4)},        // Visitenkarte
+        };
+        const double bleed = 3.0;
+        const double eps = 1e-6;
+        for (const PageCase& pc : pages) {
+            const double gap = std::clamp(std::min(pc.margins.width(), pc.margins.height()) * 0.02, 1.5, 6.0);
+            const QRectF withBleed(-bleed, -bleed, pc.size.width() + 2 * bleed, pc.size.height() + 2 * bleed);
+            for (const Layout& l : all()) {
+                const QString what = QStringLiteral("%1 auf %2×%3").arg(l.id).arg(pc.size.width()).arg(pc.size.height());
+                const QList<Placed> placed = place(l, pc.size, pc.margins, bleed, gap);
+                QCOMPARE(placed.size(), l.fields.size());
+                QList<QRectF> photos, blocks;
+                for (const Placed& p : placed) {
+                    const Field& f = p.field;
+                    QVERIFY2(p.rect.width() > 1.0 && p.rect.height() > 1.0, qPrintable(what));
+                    const QRectF covered = p.outline.boundingRect();
+                    QVERIFY2(withBleed.adjusted(-eps, -eps, eps, eps).contains(covered), qPrintable(what));
+                    // Kanten ohne Anschnitt bleiben im Satzspiegel; Kanten mit Anschnitt liegen genau am Rand des Anschnitts
+                    auto check = [&](Qt::Edge edge, double value, double inner, double outer, bool low) {
+                        if (f.bleed.testFlag(edge))
+                            QVERIFY2(std::abs(value - outer) < eps, qPrintable(what + QStringLiteral(" Anschnitt")));
+                        else
+                            QVERIFY2(low ? value >= inner - eps : value <= inner + eps, qPrintable(what + QStringLiteral(" Satzspiegel")));
+                    };
+                    check(Qt::LeftEdge, covered.left(), pc.margins.left(), -bleed, true);
+                    check(Qt::TopEdge, covered.top(), pc.margins.top(), -bleed, true);
+                    check(Qt::RightEdge, covered.right(), pc.margins.right(), pc.size.width() + bleed, false);
+                    check(Qt::BottomEdge, covered.bottom(), pc.margins.bottom(), pc.size.height() + bleed, false);
+                    if (f.isText()) {
+                        QVERIFY2(f.bleed == Qt::Edges(), qPrintable(what));
+                        QVERIFY2(pc.margins.adjusted(-eps, -eps, eps, eps).contains(p.rect), qPrintable(what + QStringLiteral(" Text")));
+                    }
+                    if (f.kind == Kind::PhotoCircle)
+                        QVERIFY(std::abs(p.rect.width() - p.rect.height()) < eps);
+                    if (f.kind == Kind::Polaroid)
+                        QVERIFY(std::abs(p.rect.height() / p.rect.width() - PolaroidRatio) < 1e-6);
+                    if (f.isPhoto() && f.kind != Kind::Polaroid)
+                        photos << p.rect;
+                    if (f.kind == Kind::Block)
+                        blocks << p.rect;
+                }
+                // Fotos überlappen sich nicht; benachbarte stehen genau einen Abstand (bzw. ohne Abstand an tight-Kanten)
+                for (int a = 0; a < photos.size(); ++a)
+                    for (int b = a + 1; b < photos.size(); ++b) {
+                        const QRectF i = photos[a].intersected(photos[b]);
+                        QVERIFY2(i.width() < eps || i.height() < eps, qPrintable(what + QStringLiteral(" Fotos überlappen")));
+                    }
+                // Text über einem Foto: nur auf einer Farbfläche
+                for (const Placed& p : placed) {
+                    if (!p.field.isText())
+                        continue;
+                    for (const QRectF& ph : std::as_const(photos)) {
+                        const QRectF i = p.rect.intersected(ph);
+                        if (i.width() < eps || i.height() < eps)
+                            continue;
+                        const bool onBlock = std::any_of(blocks.begin(), blocks.end(), [&](const QRectF& b) { return b.adjusted(-eps, -eps, eps, eps).contains(p.rect); });
+                        QVERIFY2(onBlock, qPrintable(what + QStringLiteral(" Text auf Foto")));
+                    }
+                }
+            }
+        }
+        // Abstand: zwei Fotos nebeneinander stehen genau gap auseinander und füllen den Satzspiegel
+        {
+            const QRectF m(10, 10, 190, 277);
+            const QList<Placed> two = place(*find(QStringLiteral("photos-2h")), QSizeF(210, 297), m, 3.0, 4.0);
+            QCOMPARE(two.size(), 2);
+            QVERIFY(std::abs(two[1].rect.left() - two[0].rect.right() - 4.0) < eps);
+            QVERIFY(std::abs(two[0].rect.left() - 10) < eps && std::abs(two[1].rect.right() - 200) < eps);
+            QVERIFY(std::abs(two[0].rect.top() - 10) < eps && std::abs(two[0].rect.bottom() - 287) < eps);
+            // randlos: ein Foto über die Seite samt Anschnitt
+            const QList<Placed> full = place(*find(QStringLiteral("photos-1-full")), QSizeF(210, 297), m, 3.0, 4.0);
+            QCOMPARE(full.first().rect, QRectF(-3, -3, 216, 303));
+            // Farbband ohne Abstand am Foto (tight)
+            const QList<Placed> band = place(*find(QStringLiteral("color-bottom")), QSizeF(210, 297), m, 3.0, 4.0);
+            QVERIFY(std::abs(band[0].rect.bottom() - band[1].rect.top()) < eps);
+            QCOMPARE(band[1].rect.bottom(), 300.0);
+            // Polaroids: gedrehte Karten bleiben im Satzspiegel
+            for (const Placed& p : place(*find(QStringLiteral("photos-polaroids")), QSizeF(210, 297), m, 3.0, 4.0)) {
+                QVERIFY(p.field.angle != 0.0);
+                QVERIFY(m.adjusted(-eps, -eps, eps, eps).contains(p.outline.boundingRect()));
+                QVERIFY(p.outline.boundingRect().width() > p.rect.width()); // wirklich gedreht
+            }
+        }
+    }
+
+    // --- Tabellenstil, Etiketten, Bildzellen; Diagramme 100 % und Halbkreis (ROKA 15.12.2026, Elemente Runde 3) ----------
+
+    // Tabellenstil: Rollen der Zeilen, Farben aus der Akzentfarbe, eigene Zellfarben gehen vor, Linienarten, runde Ecken
+    void tableLookRolesColorsAndLines()
+    {
+        TableObject t(QSizeF(90, 42), 6, 3);
+        QVERIFY(!t.look().active());
+        QCOMPARE(t.rowRole(0), TableObject::RowRole::Body);
+        QVERIFY(!t.lookFill(0, 0));
+        const QHash<int, QPainterPath> plain = t.borderPaths();
+        const Color accent(0x13, 0x8d, 0x90);
+        TableObject::Look look;
+        look.accent = accent;
+        look.titleRows = 1;
+        look.headerRows = 1;
+        look.bands = true;
+        look.totalRows = 1;
+        look.firstColumn = true;
+        look.lines = TableObject::Lines::Rows;
+        t.setLook(look);
+        using R = TableObject::RowRole;
+        QCOMPARE(t.rowRole(0), R::Title);
+        QCOMPARE(t.rowRole(1), R::Header);
+        QCOMPARE(t.rowRole(2), R::Body);
+        QCOMPARE(t.rowRole(3), R::Band);
+        QCOMPARE(t.rowRole(4), R::Body);
+        QCOMPARE(t.rowRole(5), R::Total);
+        // Titel kräftig mit weisser Schrift, Kopf (mit Titel) hell getönt, Streifen und Summe getönt
+        QCOMPARE(t.lookFill(0, 1), std::optional<Color>(accent));
+        QCOMPARE(t.lookTextColor(0, 1), std::optional<Color>(Color(255, 255, 255)));
+        QCOMPARE(t.lookFill(1, 0), std::optional<Color>(TableObject::tint(accent, 0.8)));
+        QVERIFY(!t.lookTextColor(1, 0));
+        QCOMPARE(t.lookFill(3, 2), std::optional<Color>(TableObject::tint(accent, 0.91)));
+        QVERIFY(!t.lookFill(2, 2));
+        QCOMPARE(t.lookFill(5, 0), std::optional<Color>(TableObject::tint(accent, 0.84)));
+        QVERIFY(t.lookBold(1, 2) && t.lookBold(5, 2) && t.lookBold(2, 0) && !t.lookBold(2, 1));
+        // Gezeigte Füllung: der Stil; eine eigene Zellfarbe geht vor
+        t.setCellText(3, 1, QStringLiteral("x"));
+        QCOMPARE(t.shownFill(3, 1), std::optional<Color>(TableObject::tint(accent, 0.91)));
+        t.setCellFill(3, 1, Color(255, 0, 0));
+        QCOMPARE(t.shownFill(3, 1), std::optional<Color>(Color(255, 0, 0)));
+        // Ohne Titel ist der Kopf kräftig (helle Schrift auf dunklem Akzent, dunkle auf hellem)
+        look.titleRows = 0;
+        t.setLook(look);
+        QCOMPARE(t.lookFill(0, 0), std::optional<Color>(accent));
+        QCOMPARE(t.lookTextColor(0, 0), std::optional<Color>(Color(255, 255, 255)));
+        QCOMPARE(TableObject::inkOn(Color(0xf6, 0xd3, 0x65)), Color(0x1f, 0x29, 0x37));
+        // Neue Zeilen folgen dem Stil (Streifen nach Lage, die Summe bleibt die letzte Zeile)
+        t.insertRow(3);
+        QCOMPARE(t.rows(), 7);
+        QCOMPARE(t.rowRole(6), R::Total);
+        QCOMPARE(t.rowRole(2), R::Band);
+        // Linien: nur waagrechte im Innern; keine; Rahmen und waagrecht; nur unter dem Kopf
+        auto segments = [](const QPainterPath& p, bool vertical) {
+            int n = 0;
+            for (int i = 0; i + 1 < p.elementCount(); ++i)
+                if (p.elementAt(i).isMoveTo() && p.elementAt(i + 1).isLineTo()) {
+                    const bool v = std::abs(p.elementAt(i).x - p.elementAt(i + 1).x) < 1e-9;
+                    n += v == vertical ? 1 : 0;
+                }
+            return n;
+        };
+        QCOMPARE(segments(plain.value(0), true), 6 * 4);
+        QHash<int, QPainterPath> paths = t.borderPaths();
+        QCOMPARE(segments(paths.value(0), true), 0);
+        QCOMPARE(segments(paths.value(0), false), 6 * 3); // 6 Grenzen zwischen 7 Zeilen, je 3 Spalten
+        look.lines = TableObject::Lines::None;
+        t.setLook(look);
+        QVERIFY(t.borderPaths().value(0).isEmpty());
+        look.lines = TableObject::Lines::FrameRows;
+        t.setLook(look);
+        paths = t.borderPaths();
+        QCOMPARE(segments(paths.value(0), true), 2 * 7);
+        QCOMPARE(segments(paths.value(0), false), 8 * 3);
+        look.lines = TableObject::Lines::Header;
+        t.setLook(look);
+        paths = t.borderPaths();
+        QCOMPARE(segments(paths.value(0), false), 2 * 3); // unter dem Kopf, über der Summe
+        // Eigene Rahmen einer Zelle bleiben in jeder Linienart
+        t.setCellBorder(3, 1, 2, 4);
+        QVERIFY(!t.borderPaths().value(4).isEmpty());
+        // Runde Ecken: Umriss gerundet, der äussere Rahmen ist ein Stück
+        look.lines = TableObject::Lines::FrameRows;
+        look.radius = 3.0;
+        t.setLook(look);
+        QVERIFY(!t.outline().contains(QPointF(0.2, 0.2)));
+        QVERIFY(t.outline().contains(QPointF(45, 21)));
+    }
+
+    // Etiketten (Status): Marke um den Text, Zelle selbst im Stil; Bildzellen; Speichern und Laden, ältere Dateien
+    void tableChipsPicturesAndSaving()
+    {
+        TableObject t(QSizeF(80, 30), 3, 2);
+        CharFormat f(QStringLiteral("DejaVu Sans"), 10);
+        t.setTextFormat(f);
+        t.setCellText(1, 1, QStringLiteral("Erledigt"));
+        t.setCellFill(1, 1, Color(0xdc, 0xf3, 0xe4));
+        t.setCellChip(1, 1, true);
+        t.setCellFormat(1, 1, false, 1, 1);
+        QVERIFY(!t.shownFill(1, 1)); // ohne Stil: keine Zellfarbe, die Farbe gehört der Marke
+        const QList<std::pair<QPainterPath, Color>> chips = t.chipShapes();
+        QCOMPARE(chips.size(), 1);
+        QCOMPARE(chips.first().second, Color(0xdc, 0xf3, 0xe4));
+        const QRectF pill = chips.first().first.boundingRect();
+        const QRectF cell = t.cellRect(1, 1);
+        QVERIFY2(cell.contains(pill), qPrintable(QStringLiteral("%1 %2").arg(pill.width()).arg(cell.width())));
+        QVERIFY(pill.width() < cell.width() * 0.9 && pill.height() < cell.height());
+        // Der Text steht in der Marke
+        QRectF ink;
+        for (const TextObject::Piece& piece : t.textPieces())
+            ink = ink.united(piece.path.boundingRect());
+        QVERIFY2(pill.contains(ink), qPrintable(QStringLiteral("%1,%2 %3x%4").arg(ink.x()).arg(ink.y()).arg(ink.width()).arg(ink.height())));
+        // Bildzelle: Fläche ohne Innenabstand, Bildschlüssel fürs Speichern
+        t.setCellPicture(2, 0, true);
+        QVERIFY(t.cell(2, 0).picture && t.cell(2, 0).image.isEmpty());
+        QVERIFY(t.cellRect(2, 0).contains(t.pictureRect(2, 0)) && t.pictureRect(2, 0).width() < t.cellRect(2, 0).width());
+        t.setCellImage(2, 0, QStringLiteral("abc123"));
+        QCOMPARE(t.imageKeys(), QStringList{QStringLiteral("abc123")});
+        TableObject::Look look;
+        look.accent = Color(0x4a, 0x42, 0xc8);
+        look.headerRows = 1;
+        look.totalRows = 1;
+        look.lines = TableObject::Lines::Header;
+        look.radius = 2.5;
+        t.setLook(look);
+        // Speichern und Laden
+        const QJsonObject json = serial::toJson(t);
+        QCOMPARE(json.value(QStringLiteral("look")).toObject().value(QStringLiteral("lines")).toString(), QStringLiteral("header"));
+        std::unique_ptr<Node> back = serial::fromJson(json);
+        auto* r = node_cast<TableObject>(back.get());
+        QVERIFY(r);
+        QVERIFY(r->look() == look);
+        QVERIFY(r->cell(1, 1).chip);
+        QVERIFY(r->cell(2, 0).picture);
+        QCOMPARE(r->cell(2, 0).image, QStringLiteral("abc123"));
+        QVERIFY(r->sameContent(t));
+        // Ältere Datei ohne Stil und Etikett: wie bisher
+        QJsonObject old = json;
+        old.remove(QStringLiteral("look"));
+        QJsonArray cells = old.value(QStringLiteral("cells")).toArray();
+        for (int i = 0; i < cells.size(); ++i) {
+            QJsonObject c = cells[i].toObject();
+            c.remove(QStringLiteral("chip"));
+            c.remove(QStringLiteral("picture"));
+            c.remove(QStringLiteral("imageKey"));
+            cells[i] = c;
+        }
+        old[QStringLiteral("cells")] = cells;
+        back = serial::fromJson(old);
+        r = node_cast<TableObject>(back.get());
+        QVERIFY(r && !r->look().active() && !r->cell(1, 1).chip && !r->cell(2, 0).picture);
+        QCOMPARE(r->shownFill(1, 1), std::optional<Color>(Color(0xdc, 0xf3, 0xe4)));
+        // Ohne Stil schreibt die Tabelle keinen Eintrag «look» (Dateien bleiben wie bisher)
+        TableObject fresh(QSizeF(20, 10), 2, 2);
+        QVERIFY(!serial::toJson(fresh).contains(QStringLiteral("look")));
+    }
+
+    // 100 % gestapelt, Teilkreis (Halbring, Tacho): reine Rechnung und Zeichnung, Speichern
+    void chartPercentAndHalfCircle()
+    {
+        chart::Data d;
+        d.categories = {QStringLiteral("a"), QStringLiteral("b"), QStringLiteral("c")};
+        d.series << chart::Series{QStringLiteral("x"), {30, 10, 0}} << chart::Series{QStringLiteral("y"), {70, -30, 0}}
+                 << chart::Series{QStringLiteral("z"), {chart::empty(), 60, 0}};
+        const chart::Data p = chart::percentData(d);
+        QCOMPARE(p.value(0, 0), 30.0);
+        QCOMPARE(p.value(1, 0), 70.0);
+        QVERIFY(chart::isEmpty(p.value(2, 0)));
+        QCOMPARE(p.value(0, 1), 10.0);
+        QCOMPARE(p.value(1, 1), -30.0); // Vorzeichen bleibt, Summe der Beträge 100
+        QCOMPARE(p.value(2, 1), 60.0);
+        QCOMPARE(p.value(0, 2), 0.0);
+        // Bögen: Halbkreis oben (9 bis 3 Uhr über 12), ganzer Ring, Viertel mit Mittelpunkt
+        auto near = [](const QRectF& a, const QRectF& b) {
+            return std::abs(a.left() - b.left()) < 1e-6 && std::abs(a.top() - b.top()) < 1e-6 && std::abs(a.width() - b.width()) < 1e-6
+                   && std::abs(a.height() - b.height()) < 1e-6;
+        };
+        QVERIFY(near(chart::arcBounds(270, 180, 0.0), QRectF(-1, -1, 2, 1)));
+        QVERIFY(near(chart::arcBounds(0, 360, 0.5), QRectF(-1, -1, 2, 2)));
+        QVERIFY(near(chart::arcBounds(0, 90, 0.0), QRectF(0, -1, 1, 1)));
+        const auto angles = chart::pieAngles({1, 1, 2}, 270.0, 180.0);
+        QCOMPARE(angles[0].first, 270.0);
+        QCOMPARE(angles[0].second, 45.0);
+        QCOMPARE(angles[2].first, 360.0);
+        QCOMPARE(angles[2].second, 90.0);
+        // 100 %: alle Säulen gleich hoch
+        ChartObject c;
+        c.setSize(QSizeF(120, 80));
+        c.setFontFamily(QStringLiteral("DejaVu Sans"));
+        c.setStacked(true);
+        c.setPercent(true);
+        const ChartObject::Drawing& draw = c.drawing();
+        const QList<double> totalsUp = chart::stackTotals(c.data(), true);
+        QVERIFY(totalsUp[0] != totalsUp[1]);
+        double top0 = 1e9, top1 = 1e9;
+        for (const QList<QPainterPath>& series : draw.marks)
+            for (int i = 0; i < series.size(); ++i)
+                (i == 0 ? top0 : top1) = std::min(i == 0 ? top0 : top1, series[i].boundingRect().top());
+        QVERIFY2(std::abs(top0 - top1) < 0.05, qPrintable(QStringLiteral("%1 %2").arg(top0).arg(top1)));
+        // Halbring: die Zeichenfläche ist doppelt so breit wie hoch
+        ChartObject half;
+        half.setKind(chart::Kind::Donut);
+        half.setData(chart::sampleData(chart::Kind::Donut));
+        half.setSize(QSizeF(100, 100));
+        half.setLegend(ChartObject::Legend::None);
+        half.setSweep(180.0);
+        half.setStartAngle(270.0);
+        const QRectF plot = half.drawing().plot;
+        QVERIFY2(std::abs(plot.width() - 2.0 * plot.height()) < 0.05, qPrintable(QStringLiteral("%1 x %2").arg(plot.width()).arg(plot.height())));
+        QCOMPARE(half.propertyValue(QStringLiteral("chartHalf")).toBool(), true);
+        // Tacho: Fortschritt als Halbring, die Marke reicht nicht unter die Mitte
+        ChartObject gauge;
+        gauge.setKind(chart::Kind::Progress);
+        gauge.setData(chart::sampleData(chart::Kind::Progress));
+        gauge.setSize(QSizeF(80, 50));
+        gauge.setFontFamily(QStringLiteral("DejaVu Sans"));
+        QVERIFY(gauge.setPropertyValue(QStringLiteral("chartHalf"), true));
+        QCOMPARE(gauge.sweep(), 180.0);
+        QCOMPARE(gauge.drawing().marks.value(0).size(), 1);
+        // Speichern und Laden; ältere Dateien: ganzer Kreis, nicht 100 %
+        std::unique_ptr<Node> back = serial::fromJson(serial::toJson(c));
+        QVERIFY(node_cast<ChartObject>(back.get())->percent());
+        back = serial::fromJson(serial::toJson(gauge));
+        QCOMPARE(node_cast<ChartObject>(back.get())->sweep(), 180.0);
+        QJsonObject old = serial::toJson(gauge);
+        old.remove(QStringLiteral("sweep"));
+        old.remove(QStringLiteral("percent"));
+        back = serial::fromJson(old);
+        QCOMPARE(node_cast<ChartObject>(back.get())->sweep(), 360.0);
+        QVERIFY(!node_cast<ChartObject>(back.get())->percent());
+        QVERIFY(!serial::toJson(ChartObject()).contains(QStringLiteral("sweep")));
+    }
+
+    // --- Links und Alternativtext (Teil D, ROKA 15.12.2026) ---------------------------------------------------------
+
+    // Adressen: Eingaben werden zu gespeicherten Links, andere Schemata nie
+    void hyperlinkAddresses()
+    {
+        using namespace hyperlink;
+        QCOMPARE(normalized(QStringLiteral("www.tangenta.ch")), QStringLiteral("https://www.tangenta.ch"));
+        QCOMPARE(normalized(QStringLiteral("  https://tangenta.ch/de/download.html  ")), QStringLiteral("https://tangenta.ch/de/download.html"));
+        QCOMPARE(normalized(QStringLiteral("http://beispiel.ch:8080/a?b=c")), QStringLiteral("http://beispiel.ch:8080/a?b=c"));
+        QCOMPARE(normalized(QStringLiteral("info@tangenta.ch")), QStringLiteral("mailto:info@tangenta.ch"));
+        QCOMPARE(normalized(QStringLiteral("mailto:a.b@c.ch?subject=Anmeldung")), QStringLiteral("mailto:a.b@c.ch?subject=Anmeldung"));
+        QCOMPARE(normalized(QStringLiteral("+41 71 123 45 67")), QStringLiteral("tel:+41711234567"));
+        QCOMPARE(normalized(QStringLiteral("071 / 123 45-67"), Kind::Phone), QStringLiteral("tel:0711234567"));
+        QCOMPARE(normalized(QStringLiteral("3"), Kind::Page), QStringLiteral("#seite-3"));
+        QCOMPARE(normalized(QStringLiteral("#seite-12")), QStringLiteral("#seite-12"));
+        QCOMPARE(normalized(QStringLiteral("tangenta.ch"), Kind::Web), QStringLiteral("https://tangenta.ch"));
+        QCOMPARE(normalized(QStringLiteral("name@x.ch"), Kind::Mail), QStringLiteral("mailto:name@x.ch"));
+        // ungültig oder gefährlich
+        for (const QString& bad : {QStringLiteral("javascript:alert(1)"), QStringLiteral("javascript:a.b"), QStringLiteral("file:///C:/x.pdf"),
+                                   QStringLiteral("data:text/html,x"), QStringLiteral("hallo welt"), QStringLiteral("ftp://x.ch"), QString(),
+                                   QStringLiteral("12")})
+            QVERIFY2(normalized(bad).isEmpty(), qPrintable(bad));
+        QVERIFY(normalized(QStringLiteral("kein-at.ch"), Kind::Mail).isEmpty());
+        QVERIFY(normalized(QStringLiteral("0"), Kind::Page).isEmpty());
+        // Arten, Anzeige, Seiten
+        QCOMPARE(kind(QStringLiteral("https://x.ch")), Kind::Web);
+        QCOMPARE(kind(QStringLiteral("mailto:a@b.ch")), Kind::Mail);
+        QCOMPARE(kind(QStringLiteral("tel:+41")), Kind::Phone);
+        QCOMPARE(kind(QStringLiteral("#seite-2")), Kind::Page);
+        QCOMPARE(kind(QStringLiteral("javascript:x")), Kind::Invalid);
+        QVERIFY(isValid(QStringLiteral("https://www.tangenta.ch")));
+        QVERIFY(!isValid(QStringLiteral("www.tangenta.ch"))); // gespeichert wird nur die Normalform
+        QCOMPARE(displayText(QStringLiteral("mailto:info@tangenta.ch?subject=x")), QStringLiteral("info@tangenta.ch"));
+        QCOMPARE(displayText(QStringLiteral("tel:+41711234567")), QStringLiteral("+41711234567"));
+        QCOMPARE(displayText(QStringLiteral("#seite-4")), QStringLiteral("Seite 4"));
+        QCOMPARE(pageIndex(QStringLiteral("#seite-4")), std::optional<int>(3));
+        QCOMPARE(pageIndex(QStringLiteral("https://x.ch")), std::nullopt);
+        QCOMPARE(pageUrl(0), QStringLiteral("#seite-1"));
+        // Blitzkorrektur: Adresse am Ende, ohne Satzzeichen und Klammern
+        std::optional<Found> f = trailingAddress(QStringLiteral("Anmeldung unter www.tangenta.ch."));
+        QVERIFY(f);
+        QCOMPARE(f->start, 16);
+        QCOMPARE(f->length, 15);
+        QCOMPARE(f->url, QStringLiteral("https://www.tangenta.ch"));
+        f = trailingAddress(QStringLiteral("Mail (info@tangenta.ch)"));
+        QVERIFY(f);
+        QCOMPARE(f->url, QStringLiteral("mailto:info@tangenta.ch"));
+        QCOMPARE(f->start, 6);
+        f = trailingAddress(QStringLiteral("«https://tangenta.ch/a»"));
+        QVERIFY(f);
+        QCOMPARE(f->url, QStringLiteral("https://tangenta.ch/a"));
+        QVERIFY(!trailingAddress(QStringLiteral("Das ist z.B. ein Satz")));
+        QVERIFY(!trailingAddress(QStringLiteral("tangenta.ch"))); // ohne www. oder Schema kein Link beim Tippen
+        QVERIFY(!trailingAddress(QString()));
+    }
+
+    // Link und Alternativtext an Objekten und Textstellen: Datei, QTextDocument und ältere Dateien ohne die Angaben
+    void hyperlinkAltTextRoundTrip()
+    {
+        RectangleObject r(QSizeF(20, 10));
+        r.setHyperlink(QStringLiteral("https://www.tangenta.ch"));
+        r.setAltText(QStringLiteral("Logo der Firma"));
+        std::unique_ptr<Node> back = serial::fromJson(serial::toJson(r));
+        auto* rb = node_cast<RectangleObject>(back.get());
+        QVERIFY(rb);
+        QCOMPARE(rb->hyperlink(), QStringLiteral("https://www.tangenta.ch"));
+        QCOMPARE(rb->altText(), QStringLiteral("Logo der Firma"));
+        // ohne Angaben: nichts gespeichert, nichts gelesen (Dateien älterer Versionen)
+        RectangleObject plain(QSizeF(5, 5));
+        const QJsonObject json = serial::toJson(plain);
+        QVERIFY(!json.contains(QStringLiteral("hyperlink")) && !json.contains(QStringLiteral("altText")));
+        back = serial::fromJson(json);
+        QVERIFY(node_cast<DrawObject>(back.get())->hyperlink().isEmpty() && node_cast<DrawObject>(back.get())->altText().isEmpty());
+        // Bild
+        QImage pixels(4, 4, QImage::Format_RGB32);
+        pixels.fill(Qt::red);
+        ImageObject img(imagepool::addImage(pixels), QSizeF(10, 10));
+        img.setAltText(QStringLiteral("Rotes Quadrat"));
+        back = serial::fromJson(serial::toJson(img));
+        QCOMPARE(node_cast<ImageObject>(back.get())->altText(), QStringLiteral("Rotes Quadrat"));
+        // Tabelle: ihr «link» (Tabellenquelle) bleibt etwas anderes als der Hyperlink
+        TableObject table;
+        table.setHyperlink(QStringLiteral("mailto:a@b.ch"));
+        back = serial::fromJson(serial::toJson(table));
+        QCOMPARE(node_cast<TableObject>(back.get())->hyperlink(), QStringLiteral("mailto:a@b.ch"));
+        QVERIFY(node_cast<TableObject>(back.get())->link().isEmpty());
+
+        // Textstelle: im Zeichenformat, als Anker im QTextDocument
+        const QString family = QFontDatabase::families().contains(QStringLiteral("DejaVu Sans")) ? QStringLiteral("DejaVu Sans")
+                                                                                                 : QFontDatabase::families().value(0);
+        CharFormat linked(family, 12);
+        linked.hyperlink = QStringLiteral("https://tangenta.ch");
+        const QTextCharFormat qt = TextObject::toQtFormat(linked);
+        QVERIFY(qt.isAnchor());
+        QCOMPARE(qt.anchorHref(), QStringLiteral("https://tangenta.ch"));
+        QCOMPARE(TextObject::fromQtFormat(qt).hyperlink, QStringLiteral("https://tangenta.ch"));
+        QVERIFY(TextObject::fromQtFormat(TextObject::toQtFormat(CharFormat(family, 12))).hyperlink.isEmpty());
+        TextObject t(TextObject::Kind::Paragraph, QSizeF(80, 40));
+        TextParagraph par;
+        par.runs << TextRun{QStringLiteral("Mehr unter "), CharFormat(family, 12)} << TextRun{QStringLiteral("tangenta.ch"), linked}
+                 << TextRun{QStringLiteral(" und mehr"), CharFormat(family, 12)};
+        t.setParagraphs({par});
+        QVERIFY(t.hasTextLinks());
+        back = serial::fromJson(serial::toJson(t));
+        auto* tb = node_cast<TextObject>(back.get());
+        QVERIFY(tb);
+        QCOMPARE(tb->paragraphs().first().runs.size(), 3);
+        QCOMPARE(tb->paragraphs().first().runs[1].format.hyperlink, QStringLiteral("https://tangenta.ch"));
+        QVERIFY(tb->paragraphs().first().runs[0].format.hyperlink.isEmpty());
+        // über die Arbeitskopie des Textwerkzeugs und zurück
+        const std::unique_ptr<QTextDocument> d = t.toDocument();
+        TextObject again(TextObject::Kind::Paragraph, QSizeF(80, 40));
+        again.setFromDocument(*d);
+        QCOMPARE(again.paragraphs().first().runs.size(), 3);
+        QCOMPARE(again.paragraphs().first().runs[1].format.hyperlink, QStringLiteral("https://tangenta.ch"));
+    }
+
+    // Flächen der Links auf der Seite: gedrehte Objekte schräg, Textstellen je Zeile, verkettete Rahmen, ausgeblendete und
+    // nicht druckbare nicht, Masterseite ja; Bilder ohne Alternativtext
+    void hyperlinkAreas()
+    {
+        using namespace hyperlink;
+        QString family = QFontDatabase::families().value(0);
+        for (const QString& f : {QStringLiteral("DejaVu Sans"), QStringLiteral("Liberation Sans"), QStringLiteral("Segoe UI"), QStringLiteral("Verdana")})
+            if (QFontDatabase::families().contains(f)) {
+                family = f;
+                break;
+            }
+        Document doc;
+        NodeId rotated = 0, plain = 0, hidden = 0, text = 0, first = 0, second = 0, onMaster = 0, image = 0, groupedImage = 0, group = 0;
+        {
+            Transaction tx(doc, QStringLiteral("Aufbau"));
+            const NodeId layer = firstLayer(doc, 0);
+            auto r = makeRect(0, 0, 40, 20);
+            r->setTransform(QTransform().translate(100, 100).rotate(30));
+            r->setHyperlink(QStringLiteral("https://www.tangenta.ch"));
+            r->setAltText(QStringLiteral("Knopf"));
+            rotated = tx.insert(layer, -1, std::move(r));
+            auto p = makeRect(10, 200, 30, 15);
+            p->setHyperlink(QStringLiteral("mailto:info@tangenta.ch"));
+            plain = tx.insert(layer, -1, std::move(p));
+            auto h = makeRect(10, 250, 30, 15);
+            h->setHyperlink(QStringLiteral("tel:+41"));
+            h->setHidden(true);
+            hidden = tx.insert(layer, -1, std::move(h));
+            // Mengentext: der Link liegt mitten im Text und bricht über zwei Zeilen
+            auto t = std::make_unique<TextObject>(TextObject::Kind::Paragraph, QSizeF(50, 60));
+            CharFormat normal(family, 12), linked(family, 12);
+            linked.hyperlink = QStringLiteral("https://tangenta.ch/anmeldung");
+            TextParagraph par;
+            par.runs << TextRun{QStringLiteral("Bitte "), normal} << TextRun{QStringLiteral("hier online bis Ende Monat anmelden"), linked}
+                     << TextRun{QStringLiteral(" und kommen."), normal};
+            t->setParagraphs({par});
+            t->setTransform(QTransform::fromTranslate(20, 20));
+            text = tx.insert(layer, -1, std::move(t));
+            // Kette: der Link steht im zweiten Rahmen
+            auto a = std::make_unique<TextObject>(TextObject::Kind::Paragraph, QSizeF(50, 6.5));
+            auto b = std::make_unique<TextObject>(TextObject::Kind::Paragraph, QSizeF(50, 30));
+            TextParagraph chained;
+            chained.runs << TextRun{QStringLiteral("Erste Zeile füllt den Rahmen ganz und gar aus. "), normal}
+                         << TextRun{QStringLiteral("Webseite"), linked};
+            a->setParagraphs({chained});
+            a->setTransform(QTransform::fromTranslate(120, 200));
+            b->setTransform(QTransform::fromTranslate(120, 240));
+            first = tx.insert(layer, -1, std::move(a));
+            second = tx.insert(layer, -1, std::move(b));
+            tx.modify<TextObject>(first, [second](TextObject& o) { o.setNextFrame(second); });
+            auto m = makeRect(5, 5, 10, 10);
+            m->setHyperlink(QStringLiteral("#seite-1"));
+            onMaster = tx.insert(doc.masterPage().child(0)->id(), -1, std::move(m));
+            QImage pixels(4, 4, QImage::Format_RGB32);
+            pixels.fill(Qt::blue);
+            image = tx.insert(layer, -1, std::make_unique<ImageObject>(imagepool::addImage(pixels), QSizeF(10, 10)));
+            auto g = std::make_unique<GroupObject>();
+            g->setAltText(QStringLiteral("Gruppe mit Bild"));
+            group = tx.insert(layer, -1, std::move(g));
+            groupedImage = tx.insert(group, -1, std::make_unique<ImageObject>(imagepool::addImage(pixels), QSizeF(10, 10)));
+            tx.commit();
+        }
+        QList<Area> areas = linkAreas(doc, 0);
+        auto find = [&areas](NodeId id) {
+            QList<Area> out;
+            for (const Area& a : areas)
+                if (a.object == id)
+                    out << a;
+            return out;
+        };
+        // gedrehtes Rechteck: schräges Viereck genau über dem Objekt, mit Alternativtext als Beschreibung
+        QCOMPARE(find(rotated).size(), 1);
+        const Area r = find(rotated).first();
+        const QPolygonF expected = doc.findAs<DrawObject>(rotated)->transform().map(QPolygonF(QRectF(0, 0, 40, 20)));
+        for (int i = 0; i < 4; ++i)
+            QVERIFY2(QLineF(r.quad[i], expected[i]).length() < 1e-6, qPrintable(QString::number(i)));
+        QCOMPARE(r.alt, QStringLiteral("Knopf"));
+        QCOMPARE(find(plain).size(), 1);
+        QVERIFY(QLineF(find(plain).first().quad.boundingRect().topLeft(), QPointF(10, 200)).length() < 1e-6);
+        QVERIFY(find(hidden).isEmpty());
+        QCOMPARE(find(onMaster).size(), 1);
+        QCOMPARE(find(onMaster).first().url, QStringLiteral("#seite-1"));
+        // Textstelle: je Zeile eine Fläche (der Link ist breiter als der Rahmen), alle im Rahmen, untereinander; die erste
+        // beginnt nach «Bitte», die folgenden am Rahmenrand
+        const QList<Area> spans = find(text);
+        QVERIFY2(spans.size() >= 2, qPrintable(QString::number(spans.size())));
+        for (int i = 0; i < spans.size(); ++i) {
+            const QRectF b = spans[i].quad.boundingRect();
+            QCOMPARE(spans[i].url, QStringLiteral("https://tangenta.ch/anmeldung"));
+            QVERIFY2(QRectF(19.9, 19.9, 50.2, 60.2).contains(b), qPrintable(QStringLiteral("%1 %2 %3 %4").arg(b.x()).arg(b.y()).arg(b.width()).arg(b.height())));
+            QVERIFY(b.height() > 3.0 && b.height() < 8.0);
+            if (i > 0) {
+                QVERIFY(b.top() >= spans[i - 1].quad.boundingRect().bottom() - 0.01);
+                QVERIFY(b.left() < 20.5);
+            }
+        }
+        QVERIFY(spans[0].quad.boundingRect().left() > 24.0); // nach «Bitte »
+        // Kette: Fläche im zweiten Rahmen, nicht im ersten
+        QVERIFY(find(first).isEmpty());
+        QCOMPARE(find(second).size(), 1);
+        QVERIFY(QRectF(119.9, 239.9, 50.2, 30.2).contains(find(second).first().quad.boundingRect()));
+        // Nur ausgewählte Objekte
+        areas = linkAreas(doc, 0, {plain});
+        QCOMPARE(areas.size(), 1);
+        QCOMPARE(areas.first().object, plain);
+        // nicht druckbare Ebene: keine Links
+        {
+            Transaction tx(doc, QStringLiteral("Ebene"));
+            tx.modify<Layer>(firstLayer(doc, 0), [](Layer& l) { l.setPrintable(false); });
+            tx.commit();
+        }
+        areas = linkAreas(doc, 0);
+        QCOMPARE(areas.size(), 1); // nur die Masterseite
+        doc.undo();
+        // Alternativtext: Flächen und Bilder ohne Beschreibung (die Gruppe beschreibt ihr Bild)
+        const QList<Area> alts = altTextAreas(doc, 0);
+        QCOMPARE(alts.size(), 2);
+        QCOMPARE(imagesWithoutAltText(doc, 0), QList<NodeId>{image});
+        Q_UNUSED(groupedImage);
+        QCOMPARE(doc.findAs<TextObject>(text)->linkSpans().size(), spans.size());
+        QVERIFY(doc.findAs<TextObject>(second)->linkSpans().isEmpty()); // Folgerahmen: Text steht im ersten
+    }
+
+    // Zahlen in Tabellen folgen der Region des Systems wie die Währung (ROKA 16.12.2026): Anzeige, Eingabe, Einfügen;
+    // de-CH bleibt wie bisher
+    void tableNumbersFollowRegion()
+    {
+        using namespace tablecalc;
+        const QLocale system;
+        const auto restore = qScopeGuard([&system] { QLocale::setDefault(system); });
+        auto number = [](double x) {
+            Value v;
+            v.kind = Value::Kind::Number;
+            v.number = x;
+            return v;
+        };
+        const QString nnb(QChar(0x202f)); // schmales geschütztes Leerzeichen (Qt, Französisch)
+        struct Case {
+            QLocale locale;
+            QString grouped, plain, general, percent, percent0, chf, chfMinus, eur, eurMinus, usd, usdMinus, excel, excelDecimals;
+        };
+        const QList<Case> cases{
+            {QLocale(QLocale::German, QLocale::Switzerland), QStringLiteral("1’234.50"), QStringLiteral("1234.50"), QStringLiteral("1234.5"),
+             QStringLiteral("15.5 %"), QStringLiteral("15 %"), QStringLiteral("CHF 2’000.00"), QStringLiteral("CHF -2’000.00"),
+             QStringLiteral("2’000.00 €"), QStringLiteral("-2’000.00 €"), QStringLiteral("$2’000.00"), QStringLiteral("-$2’000.00"),
+             QStringLiteral("1’234.50"), QStringLiteral("2.50")},
+            {QLocale(QLocale::German, QLocale::Germany), QStringLiteral("1.234,50"), QStringLiteral("1234,50"), QStringLiteral("1234,5"),
+             QStringLiteral("15,5 %"), QStringLiteral("15 %"), QStringLiteral("CHF 2.000,00"), QStringLiteral("CHF -2.000,00"),
+             QStringLiteral("2.000,00 €"), QStringLiteral("-2.000,00 €"), QStringLiteral("$2.000,00"), QStringLiteral("-$2.000,00"),
+             QStringLiteral("1.234,50"), QStringLiteral("2,50")},
+            // Qt (wie Windows) schreibt in fr-CH Dezimalkomma und schmales Leerzeichen, die eigene Währung hinten, % ohne Abstand
+            {QLocale(QLocale::French, QLocale::Switzerland), QStringLiteral("1") + nnb + QStringLiteral("234,50"), QStringLiteral("1234,50"),
+             QStringLiteral("1234,5"), QStringLiteral("15,5%"), QStringLiteral("15%"), QStringLiteral("2") + nnb + QStringLiteral("000,00 CHF"),
+             QStringLiteral("-2") + nnb + QStringLiteral("000,00 CHF"), QStringLiteral("2") + nnb + QStringLiteral("000,00 €"),
+             QStringLiteral("-2") + nnb + QStringLiteral("000,00 €"), QStringLiteral("$2") + nnb + QStringLiteral("000,00"),
+             QStringLiteral("-$2") + nnb + QStringLiteral("000,00"), QStringLiteral("1") + nnb + QStringLiteral("234,50"), QStringLiteral("2,50")},
+            {QLocale(QLocale::English, QLocale::UnitedStates), QStringLiteral("1,234.50"), QStringLiteral("1234.50"), QStringLiteral("1234.5"),
+             QStringLiteral("15.5%"), QStringLiteral("15%"), QStringLiteral("CHF 2,000.00"), QStringLiteral("CHF -2,000.00"),
+             QStringLiteral("2,000.00 €"), QStringLiteral("-2,000.00 €"), QStringLiteral("$2,000.00"), QStringLiteral("-$2,000.00"),
+             QStringLiteral("1,234.50"), QStringLiteral("2.50")},
+            {QLocale(QLocale::Italian, QLocale::Switzerland), QStringLiteral("1’234.50"), QStringLiteral("1234.50"), QStringLiteral("1234.5"),
+             QStringLiteral("15.5%"), QStringLiteral("15%"), QStringLiteral("CHF 2’000.00"), QStringLiteral("CHF -2’000.00"),
+             QStringLiteral("2’000.00 €"), QStringLiteral("-2’000.00 €"), QStringLiteral("$2’000.00"), QStringLiteral("-$2’000.00"),
+             QStringLiteral("1’234.50"), QStringLiteral("2.50")},
+        };
+        for (const Case& c : cases) {
+            QLocale::setDefault(c.locale);
+            const QByteArray where = c.locale.name().toUtf8();
+            // Anzeige: Zahl, Betrag, Prozent, Währung, Excel-Muster
+            QCOMPARE(formatValue(number(1234.5), QStringLiteral("n:2:1")), c.grouped);
+            QCOMPARE(formatValue(number(1234.5), QStringLiteral("n:2:0")), c.plain);
+            QCOMPARE(formatValue(number(1234), QStringLiteral("n:0:0")), QStringLiteral("1234"));
+            QCOMPARE(formatNumber(1234.5), c.general);
+            QCOMPARE(formatValue(number(0.155), QStringLiteral("p:1")), c.percent);
+            QCOMPARE(formatValue(number(0.15), QStringLiteral("p:0")), c.percent0);
+            QCOMPARE(formatValue(number(2000), QStringLiteral("c:2:CHF")), c.chf);
+            QCOMPARE(formatValue(number(-2000), QStringLiteral("c:2:CHF")), c.chfMinus);
+            QCOMPARE(formatValue(number(2000), QStringLiteral("c:2:EUR")), c.eur);
+            QCOMPARE(formatValue(number(-2000), QStringLiteral("c:2:EUR")), c.eurMinus);
+            QCOMPARE(formatValue(number(2000), QStringLiteral("c:2:USD")), c.usd);
+            QCOMPARE(formatValue(number(-2000), QStringLiteral("c:2:USD")), c.usdMinus);
+            QCOMPARE(formatExcel(number(1234.5), QStringLiteral("#,##0.00")), c.excel);
+            QCOMPARE(formatExcel(number(2.5), QStringLiteral("0.00")), c.excelDecimals);
+            QCOMPARE(formatExcel(number(0.15), QStringLiteral("0%")), QStringLiteral("15%")); // Abstand bestimmt das Muster
+            QCOMPARE(formatExcel(number(1234.5), QStringLiteral("#,##0.00\\ [$€-407]")), c.excel + QStringLiteral(" €"));
+            // was angezeigt wird, liest die Eingabe zurück
+            for (const QString& shown : {c.grouped, c.plain, c.general, c.excel})
+                QVERIFY2(parseNumber(shown) && qAbs(*parseNumber(shown) - 1234.5) < 1e-9, (where + " " + shown.toUtf8()).constData());
+            QVERIFY2(qAbs(*parseNumber(c.percent) - 0.155) < 1e-12, where.constData());
+            // Eingabe: «2.5» geht überall, Apostroph und Leerräume trennen nur Tausender
+            QCOMPARE(*parseNumber(QStringLiteral("2.5")), 2.5);
+            QCOMPARE(*parseNumber(QStringLiteral("1’234.50")), 1234.5);
+            QCOMPARE(*parseNumber(QStringLiteral("1'234,50")), 1234.5);
+            QCOMPARE(*parseNumber(QStringLiteral("12,5")), 12.5);
+            QCOMPARE(*parseNumber(QStringLiteral("1.234,5")), 1234.5);
+            QCOMPARE(*parseNumber(QStringLiteral("1,234.5")), 1234.5);
+            QCOMPARE(*parseNumber(QStringLiteral("0.125")), 0.125); // führende Null: nie Tausender
+            QCOMPARE(*parseNumber(QStringLiteral("15%")), 0.15);
+            QVERIFY(!parseNumber(QStringLiteral("28.11.2026")) && parseDate(QStringLiteral("28.11.2026")));
+            QVERIFY(!parseNumber(QStringLiteral("CHF")) && !parseNumber(QStringLiteral("%")));
+            // Zahlen aus Excel/Calc (mit Punkt) liest jede Region so zurück, wie sie in der Datei stehen
+            for (const double x : {1.234, 0.125, 12.5, 1234.5, -999.999, 1199099.0})
+                QVERIFY2(qAbs(*parseNumber(numberText(x)) - x) < 1e-12, (where + " " + numberText(x).toUtf8()).constData());
+        }
+        // mehrdeutig ist nur eine Gruppe mit drei Ziffern: dort gilt die Region
+        QLocale::setDefault(QLocale(QLocale::German, QLocale::Switzerland));
+        QCOMPARE(*parseNumber(QStringLiteral("1.234")), 1.234);
+        QCOMPARE(*parseNumber(QStringLiteral("1,234")), 1.234); // wie bisher
+        QCOMPARE(numberText(1.234), QStringLiteral("1.234"));
+        QLocale::setDefault(QLocale(QLocale::German, QLocale::Germany));
+        QCOMPARE(*parseNumber(QStringLiteral("2,5")), 2.5);
+        QCOMPARE(*parseNumber(QStringLiteral("1.234")), 1234.0);
+        QCOMPARE(*parseNumber(QStringLiteral("1,234")), 1.234);
+        QCOMPARE(*parseNumber(QStringLiteral("1.234.567")), 1234567.0);
+        QCOMPARE(*parseNumber(QStringLiteral("1.234.567,5")), 1234567.5);
+        QCOMPARE(*parseNumber(QStringLiteral("12,5 %")), 0.125);
+        QCOMPARE(numberText(1.234), QStringLiteral("1.2340"));
+        QCOMPARE(numberText(12.5), QStringLiteral("12.5"));
+        QLocale::setDefault(QLocale(QLocale::English, QLocale::UnitedStates));
+        QCOMPARE(*parseNumber(QStringLiteral("1,234")), 1234.0);
+        QCOMPARE(*parseNumber(QStringLiteral("1.234")), 1.234);
+        QCOMPARE(*parseNumber(QStringLiteral("1,234,567")), 1234567.0);
+        QLocale::setDefault(QLocale(QLocale::French, QLocale::Switzerland));
+        QCOMPARE(*parseNumber(QStringLiteral("1") + nnb + QStringLiteral("234,5")), 1234.5);
+        QCOMPARE(*parseNumber(QStringLiteral("1 234,5")), 1234.5);
+        QCOMPARE(*parseNumber(QStringLiteral("2,5")), 2.5);
+
+        // Formeln: Punkt immer Dezimalzeichen, Komma ausserhalb von Argumenten auch, unabhängig von der Region
+        for (const QLocale& l : {QLocale(QLocale::German, QLocale::Germany), QLocale(QLocale::English, QLocale::UnitedStates)}) {
+            QLocale::setDefault(l);
+            TableObject f(QSizeF(40, 20), 2, 2);
+            f.setCellText(0, 0, QStringLiteral("=2.5*2"));
+            f.setCellText(0, 1, QStringLiteral("=2,5*2"));
+            f.setCellText(1, 0, QStringLiteral("=SUMME(1,5)"));    // Komma trennt Argumente
+            f.setCellText(1, 1, QStringLiteral("=SUMME(1,5;2)"));  // mit Semikolon ist das Komma Dezimalzeichen
+            QCOMPARE(f.value(0, 0).number, 5.0);
+            QCOMPARE(f.value(0, 1).number, 5.0);
+            QCOMPARE(f.value(1, 0).number, 6.0);
+            QCOMPARE(f.value(1, 1).number, 3.5);
+        }
+
+        // Tabelle: gespeichert wird der Text, die Anzeige rechnet in der Region des Rechners (wie eine Tabellenkalkulation)
+        QLocale::setDefault(QLocale(QLocale::German, QLocale::Germany));
+        TableObject t(QSizeF(80, 40), 4, 2);
+        t.setCellText(0, 0, QStringLiteral("1234,5"));
+        t.setCellNumberFormat(0, 0, QStringLiteral("n:2:1"));
+        t.setCellText(1, 0, QStringLiteral("=A1*2"));
+        t.setCellNumberFormat(1, 0, QStringLiteral("c:2:EUR"));
+        t.setCellText(2, 0, QStringLiteral("=A1/4"));
+        t.setCellText(3, 0, QStringLiteral("=\"Total \"&A1"));
+        QCOMPARE(t.displayText(0, 0), QStringLiteral("1.234,50"));
+        QCOMPARE(t.displayText(1, 0), QStringLiteral("2.469,00 €"));
+        QCOMPARE(t.displayText(2, 0), QStringLiteral("308,625"));
+        QCOMPARE(t.displayText(3, 0), QStringLiteral("Total 1234,5"));
+        QVERIFY(t.isNumericCell(0, 0));
+        auto back = serial::fromJson(serial::toJson(t), serial::Ids::Keep);
+        const auto* loaded = node_cast<TableObject>(back.get());
+        QVERIFY(loaded);
+        QCOMPARE(loaded->cell(0, 0).text, QStringLiteral("1234,5")); // keine formatierte Anzeige im Dokument
+        QLocale::setDefault(QLocale(QLocale::German, QLocale::Switzerland));
+        QCOMPARE(loaded->displayText(0, 0), QStringLiteral("1’234.50"));
+        QCOMPARE(loaded->displayText(1, 0), QStringLiteral("2’469.00 €"));
+        QLocale::setDefault(QLocale(QLocale::English, QLocale::UnitedStates));
+        QCOMPARE(loaded->displayText(0, 0), QStringLiteral("1,234.50"));
+        QCOMPARE(loaded->displayText(2, 0), QStringLiteral("308.625"));
+
+        // Einfügen aus Excel/Calc (Tabulatoren): dieselben Regeln wie die Eingabe
+        struct Paste {
+            QLocale locale;
+            QString tsv;
+            double sum;
+            QString shown;
+        };
+        const QList<Paste> pastes{
+            {QLocale(QLocale::German, QLocale::Germany), QStringLiteral("Betrag\r\n1.234,50\r\n2,5\r\n10%\r\n"), 1237.1, QStringLiteral("1.237,10")},
+            {QLocale(QLocale::French, QLocale::Switzerland), QStringLiteral("Betrag\r\n1") + nnb + QStringLiteral("234,50\r\n2,5\r\n10 %\r\n"), 1237.1,
+             QStringLiteral("1") + nnb + QStringLiteral("237,10")},
+            {QLocale(QLocale::English, QLocale::UnitedStates), QStringLiteral("Betrag\r\n1,234.50\r\n2.5\r\n10%\r\n"), 1237.1, QStringLiteral("1,237.10")},
+            {QLocale(QLocale::German, QLocale::Switzerland), QStringLiteral("Betrag\r\n1’234.50\r\n2.5\r\n10%\r\n"), 1237.1, QStringLiteral("1’237.10")},
+        };
+        for (const Paste& p : pastes) {
+            QLocale::setDefault(p.locale);
+            TableObject pt(QSizeF(40, 40), 5, 1);
+            pt.pasteValues(sheet::readTsv(p.tsv).rows, 0, 0);
+            pt.setCellText(4, 0, QStringLiteral("=SUMME(A2:A4)"));
+            pt.setCellNumberFormat(4, 0, QStringLiteral("n:2:1"));
+            QVERIFY2(pt.value(1, 0).kind == Value::Kind::Number && pt.isNumericCell(1, 0), qPrintable(p.locale.name()));
+            QVERIFY2(qAbs(pt.value(4, 0).number - p.sum) < 1e-9, qPrintable(p.locale.name() + QStringLiteral(" ") + QString::number(pt.value(4, 0).number)));
+            QCOMPARE(pt.displayText(4, 0), p.shown);
+        }
     }
 
 };

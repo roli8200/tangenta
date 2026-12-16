@@ -536,4 +536,61 @@ QPointF SnapEngine::snapDelta(const QList<QPointF>& sources, const QPointF& delt
     return delta + correction;
 }
 
+// --- Gleiche Abstände und Seitenmitte (Perspektiven B3)
+
+void SnapEngine::prepareSpacing(const Canvas& canvas, const QList<NodeId>& exclude)
+{
+    m_spacing = Options::instance().flag(QStringLiteral("ws/alignguides/equalSpacing"));
+    m_spacingRects.clear();
+    if (!m_spacing)
+        return;
+    const Editor& ed = canvas.editor();
+    m_spacingTolerance = canvas.pixelsToDoc(SpacingThresholdPx);
+    m_spacingPage = ed.currentPage().size();
+    for (const DrawObject* obj : ed.pickableObjects()) {
+        if (exclude.contains(obj->id()))
+            continue;
+        const QRectF b = obj->boundingRect();
+        if (b.width() > 0.0 || b.height() > 0.0) // auch Linien (ohne Höhe bzw. Breite)
+            m_spacingRects << b;
+        if (m_spacingRects.size() >= 3000) // sehr viele Objekte: die ersten genügen
+            break;
+    }
+}
+
+namespace {
+void takeMarks(const spacing::Result& r, SnapResult* result)
+{
+    if (!result)
+        return;
+    result->gaps = r.gaps;
+    result->centerLines = r.centerLines;
+}
+} // namespace
+
+QPointF SnapEngine::snapSpacing(const QRectF& bounds, const QPointF& delta, bool lockX, bool lockY, SnapResult* result) const
+{
+    if (!m_spacing || (bounds.width() <= 0.0 && bounds.height() <= 0.0))
+        return delta;
+    const spacing::Result r = spacing::snapMove(bounds.translated(delta), m_spacingRects, m_spacingPage, m_spacingTolerance, !lockX, !lockY);
+    takeMarks(r, result);
+    return delta + r.correction;
+}
+
+QPointF SnapEngine::snapSpacingEdges(const QRectF& rect, Qt::Edges edges, bool lockX, bool lockY, SnapResult* result) const
+{
+    if (!m_spacing || rect.width() <= 0.0 || rect.height() <= 0.0)
+        return {};
+    const spacing::Result r = spacing::snapEdges(rect, edges, m_spacingRects, m_spacingTolerance, !lockX, !lockY);
+    takeMarks(r, result);
+    return r.correction;
+}
+
+void SnapEngine::markSpacing(const QRectF& rect, bool withCenter, SnapResult* result) const
+{
+    if (!m_spacing || !result)
+        return;
+    takeMarks(spacing::measure(rect.normalized(), m_spacingRects, withCenter ? m_spacingPage : QSizeF()), result);
+}
+
 } // namespace vek

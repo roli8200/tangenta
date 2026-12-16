@@ -503,7 +503,7 @@ Mais configurações:
 | **Direção da luz:** | a direção de onde vem a luz (0 a 360°) |
 | **Elevação da luz:** | a altura da luz (1 a 89°) |
 
-## SuperClip
+## SuperClip {#superclip}
 
 Com o SuperClip, você coloca fotos, padrões ou gráficos dentro de um quadro: em uma forma, em um círculo ou até em um texto. Só fica visível o que está dentro do quadro; o conteúdo continua podendo ser movido e substituído.
 

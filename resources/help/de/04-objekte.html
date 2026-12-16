@@ -367,6 +367,129 @@ a { color: #1f5fae; }
 <li><strong>Anordnen &gt; Objekt entsperren</strong> hebt die Sperre für die Auswahl auf, <strong>Alle Objekte freigeben</strong> für alle Objekte.</li>
 </ul>
 <p>Im Kontextmenü steht jeweils der passende der beiden Einträge.</p>
+<h2 id="links"><a name="links"></a>Links und Alternativtext</h2>
+<p>Ein <strong>Link</strong> macht ein Objekt oder eine Textstelle im PDF anklickbar: eine Webseite, eine Mailadresse, eine Telefonnummer oder eine andere Seite des Dokuments. So führt eine Einladung direkt zur Anmeldung, ein Angebot zum Shop. Ein <strong>Alternativtext</strong> beschreibt ein Bild oder eine Grafik in einem Satz für Menschen, die nicht sehen, was darauf ist; Bildschirmleser lesen ihn vor.</p>
+<table>
+<thead>
+<tr>
+<th>Wo</th>
+<th>Link</th>
+<th>Alternativtext</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Menü</td>
+<td><strong>Bearbeiten &gt; Link …</strong></td>
+<td><strong>Bearbeiten &gt; Alternativtext …</strong></td>
+</tr>
+<tr>
+<td>Kontextmenü (Rechtsklick auf das Objekt)</td>
+<td><strong>Link …</strong></td>
+<td><strong>Alternativtext …</strong></td>
+</tr>
+<tr>
+<td>Beim Schreiben (Rechtsklick in den Text)</td>
+<td><strong>Link …</strong> für die markierte Stelle</td>
+<td>–</td>
+</tr>
+<tr>
+<td>Tastatur</td>
+<td><code>Strg+H</code> («H» wie Hyperlink), in beiden Perspektiven, beim Schreiben für die markierte Stelle</td>
+<td>–</td>
+</tr>
+<tr>
+<td>Andockfenster <a href="05-fuellung-kontur.html#docker-properties">Objekteigenschaften</a></td>
+<td>Feld <strong>Link:</strong></td>
+<td>Feld <strong>Alternativtext:</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Fahren Sie mit der Maus über ein verlinktes Objekt, zeigt die Kurzinfo die Adresse. Verlinkte Textstellen sind beim Schreiben fein blau gepunktet unterstrichen; diese Linie erscheint nur am Bildschirm, nicht im Druck.</p>
+<h3 id="dlg-link"><a name="dlg-link"></a>Link einfügen</h3>
+<ol>
+<li>Wählen Sie das Objekt oder markieren Sie beim Schreiben den Text. Ohne Markierung nimmt TANGENTA den Link unter der Schreibmarke bzw. das Wort an der Schreibmarke.</li>
+<li>Wählen Sie <strong>Link …</strong> (oder <code>Strg+H</code>).</li>
+<li>Wählen Sie die Art und tragen Sie die Adresse ein, dann <strong>OK</strong>.</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Art</th>
+<th>Eingabe</th>
+<th>Gespeichert als</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Webseite</strong></td>
+<td><code>www.beispiel.ch</code> oder eine ganze Adresse</td>
+<td><code>https://www.beispiel.ch</code> (fehlt <code>https://</code>, ergänzt TANGENTA es)</td>
+</tr>
+<tr>
+<td><strong>E-Mail</strong></td>
+<td><code>name@beispiel.ch</code></td>
+<td><code>mailto:name@beispiel.ch</code></td>
+</tr>
+<tr>
+<td><strong>Telefon</strong></td>
+<td><code>+41 71 123 45 67</code> (Leerzeichen, <code>-</code>, <code>/</code> und Klammern erlaubt)</td>
+<td><code>tel:+41711234567</code></td>
+</tr>
+<tr>
+<td><strong>Seite im Dokument</strong></td>
+<td>die Seite aus der Liste</td>
+<td>Sprung auf diese Seite</td>
+</tr>
+</tbody>
+</table>
+<p>Unter dem Feld steht, was gespeichert wird, oder rot, warum die Eingabe nicht gilt; <strong>OK</strong> geht erst mit einer gültigen Adresse. Tippen Sie eine Mailadresse oder Telefonnummer unter <strong>Webseite</strong>, erkennt TANGENTA die richtige Art selbst. Andere Arten von Adressen (etwa <code>javascript:</code> oder <code>file:</code>) nimmt TANGENTA nie an.</p>
+<p>Bei Text ist <strong>Verlinkten Text unterstreichen</strong> vorgewählt, damit man im PDF sieht, wo man klicken kann. Tippen Sie am Ende eines Links weiter, gehört der neue Text nicht mehr dazu.</p>
+<p><strong>Link entfernen</strong> erscheint, wenn schon ein Link besteht; bei Text verschwindet damit auch seine Unterstreichung. Jede Änderung ist ein Schritt für <strong>Rückgängig</strong>.</p>
+<p>Mit der <a href="20-optionen.html#opt-text-quickcorrect">Blitzkorrektur</a> <strong>Automatisch Hyperlink setzen</strong> werden Webadressen (<code>www.…</code>, <code>https://…</code>) und Mailadressen schon beim Tippen zu Links, sobald ein Leerzeichen oder ein Absatzende folgt.</p>
+<h3 id="dlg-alt-text"><a name="dlg-alt-text"></a>Alternativtext</h3>
+<ol>
+<li>Wählen Sie das Bild oder die Grafik.</li>
+<li>Wählen Sie <strong>Alternativtext …</strong>.</li>
+<li>Beschreiben Sie in einem Satz, was zu sehen ist, und klicken Sie <strong>OK</strong>.</li>
+</ol>
+<p>Links im Dialog sehen Sie eine Vorschau der Auswahl. Der Zähler darunter empfiehlt höchstens etwa 150 Zeichen; Zeilenumbrüche werden zu Leerzeichen. Reine Zierde (Linien, Hintergründe) braucht keinen Alternativtext. Ein Alternativtext an einer Gruppe oder einem Bildrahmen gilt auch für das Bild darin.</p>
+<h3 id="links-output"><a name="links-output"></a>Was in der Ausgabe ankommt</h3>
+<table>
+<thead>
+<tr>
+<th>Ausgabe</th>
+<th>Links</th>
+<th>Alternativtext</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Als PDF freigeben</strong>, <strong>PDF zum Verschicken</strong></td>
+<td>anklickbare Flächen über dem Objekt bzw. je Zeile über der Textstelle, auch gedreht und auf jeder Seite; abschaltbar mit <strong>Verknüpfungen berücksichtigen</strong></td>
+<td>als Beschreibung des Links, wenn das Objekt einen Link hat</td>
+</tr>
+<tr>
+<td><strong>Datei &gt; Exportieren …</strong> als PDF</td>
+<td>anklickbar (auch ohne Ghostscript)</td>
+<td>wie oben</td>
+</tr>
+<tr>
+<td><strong>SVG</strong> und <strong>HTML</strong></td>
+<td><code>&lt;a&gt;</code> über dem Objekt; Seitenlinks springen im HTML auf den Abschnitt der Seite</td>
+<td><code>&lt;title&gt;</code> und <code>aria-label</code> mit der Rolle «Bild»</td>
+</tr>
+<tr>
+<td><strong>PDF/X</strong> und <strong>PDF für die Druckerei</strong></td>
+<td>entfallen (der Standard verbietet anklickbare Flächen im Endformat)</td>
+<td>–</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>Grenze:</strong> Ein vollständig getaggtes, barrierefreies PDF (PDF/UA) mit Lesereihenfolge und Alternativtext an jedem Bild erzeugt TANGENTA noch nicht; Qt und Ghostscript schreiben keine Struktur für den Seiteninhalt. Im PDF steht der Alternativtext darum nur bei verlinkten Objekten. Für Webseiten und SVG ist er vollständig.</p>
+</blockquote>
+<p>Die <a href="12-dateien.html#dlg-pdf">Vorabkontrolle</a> meldet auf Wunsch Bilder ohne Alternativtext: Register <strong>Dokument</strong>, <strong>Bilder ohne Alternativtext melden</strong>.</p>
 <h2 id="formen-verschmelzen-zuschneiden-schnittmenge"><a name="formen-verschmelzen-zuschneiden-schnittmenge"></a>Formen: verschmelzen, zuschneiden, Schnittmenge</h2>
 <p>Mit den Formbefehlen verrechnen Sie mehrere Objekte zu neuen Umrissen. Sie stehen unter <strong>Anordnen &gt; Formen</strong>, als Knöpfe in der Eigenschaftsleiste (sobald mindestens zwei Objekte ausgewählt sind) und im Andockfenster <strong>Formen</strong>.</p>
 <table>
@@ -567,4 +690,245 @@ Der Abstand gilt auch über das Menü; mit Bildern wird der Rahmen des SuperClip
 <li>Die Einrast-Arten: <strong>Knoten</strong>, <strong>Schnittpunkt</strong>, <strong>Mittelpunkt</strong>, <strong>Quadrant</strong>, <strong>Tangente</strong>, <strong>Senkrecht</strong>, <strong>Rand</strong>, <strong>Mitte</strong>, <strong>Textbasislinie</strong>.</li>
 </ul>
 <p><strong>Dynamische Hilfslinien</strong> zeigen beim Zeichnen vorübergehende Linien durch Einrast-Punkte (mit Winkel- und Abstands-Bildschirmtipp). <strong>Ausrichtungshilfslinien</strong> zeigen, wenn Kanten oder Mitten des gezogenen Objekts mit anderen Objekten fluchten. Ihre Einstellungen stehen auf den gleichnamigen Seiten der Optionen. Hilfslinien, Gitter und Grundlinienraster beschreibt das Kapitel <a href="11-seiten-ebenen.html#guides">Seiten und Ebenen</a>.</p>
+<h3 id="equal-spacing"><a name="equal-spacing"></a>Gleiche Abstände und Seitenmitte</h3>
+<p>Verschieben Sie ein Objekt neben anderen, rastet es ein, sobald sein Abstand zum Nachbarn gleich gross ist wie der Abstand auf der anderen Seite oder wie der Abstand zwischen den nächsten Nachbarn. Violette Strecken mit dem Mass in mm zeigen die gleichen Abstände, waagrecht in einer Reihe und senkrecht in einer Spalte. Beim Verschieben rastet das Objekt auch auf der waagrechten und der senkrechten Mitte der Seite ein; eine gestrichelte Linie zeigt sie. Beim Ändern der Grösse zeigt und fängt TANGENTA die gleichen Abstände ebenso.</p>
+<p>So verteilen Sie drei oder mehr Objekte gleichmässig, ohne zu messen. Das gilt in beiden Perspektiven. Ausschalten lässt es sich unter <strong>Extras &gt; Optionen &gt; Arbeitsbereich &gt; Ausrichtungshilfslinien</strong> mit <strong>Gleiche Abstände anzeigen</strong> (siehe <a href="20-optionen.html#opt-ws-alignment-guides">Ausrichtungshilfslinien</a>).</p>
+<h2 id="charts"><a name="charts"></a>Diagramme</h2>
+<p>Ein Diagramm zeigt Zahlen als Säulen, Balken, Linie, Fläche, Kreis, Ring oder Fortschrittsanzeige. Es ist ein eigenes Objekt: Die Zahlen bleiben im Dokument gespeichert, und das Diagramm zeichnet sich bei jeder Änderung neu. Es ist Vektorgrafik und bleibt in jeder Grösse scharf; der Text verwendet die Standardschrift des Dokuments.</p>
+<blockquote>
+<p><strong>Ablauf:</strong> Schritt für Schritt unter <a href="18-ablaeufe.html#workflow-chart">Diagramm aus einer Excel- oder Calc-Tabelle</a>.</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>Art</th>
+<th>Wofür</th>
+<th>Besonderes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Säulendiagramm</strong></td>
+<td>Werte vergleichen, zum Beispiel Umsatz je Quartal</td>
+<td>auch gestapelt</td>
+</tr>
+<tr>
+<td><strong>Balkendiagramm</strong></td>
+<td>wie Säulen, aber waagrecht; gut für lange Namen</td>
+<td>auch gestapelt</td>
+</tr>
+<tr>
+<td><strong>Liniendiagramm</strong></td>
+<td>Verlauf über die Zeit</td>
+<td>geglättet, mit Punkten</td>
+</tr>
+<tr>
+<td><strong>Flächendiagramm</strong></td>
+<td>Verlauf mit gefüllter Fläche</td>
+<td>auch gestapelt, geglättet</td>
+</tr>
+<tr>
+<td><strong>Kreisdiagramm</strong></td>
+<td>Anteile an einem Ganzen</td>
+<td>nur die erste Reihe</td>
+</tr>
+<tr>
+<td><strong>Ringdiagramm</strong></td>
+<td>wie Kreis, mit Loch in der Mitte</td>
+<td>nur die erste Reihe</td>
+</tr>
+<tr>
+<td><strong>Fortschrittsanzeige</strong></td>
+<td>ein Wert von einem Maximum, als Ring oder Balken, mit grosser Zahl</td>
+<td>nur der erste Wert</td>
+</tr>
+</tbody>
+</table>
+<h3 id="einf-gen"><a name="einf-gen"></a>Einfügen</h3>
+<ul>
+<li><strong>Bearbeiten &gt; Diagramm &gt; Diagramm …</strong> öffnet den Dialog <a href="#dlg-chart">Diagrammdaten</a>: Art wählen, Zahlen eingeben oder einfügen, <strong>Einfügen</strong>.</li>
+<li><strong>Bearbeiten &gt; Diagramm &gt; Säulendiagramm</strong> (und die übrigen Arten) fügt das Diagramm gleich mit Beispieldaten in die Mitte der sichtbaren Seite ein.</li>
+<li>In «Einfach»: Register <strong>Elemente</strong>, Abschnitt <strong>Diagramme</strong> mit Vorlagen wie «Säulen 100 %», «Halbring» und «Tacho» (siehe <a href="21-einfach.html#simple-elemente-charts">Diagramme in «Einfach»</a>).</li>
+</ul>
+<p>Ein neues Diagramm nimmt die Farben des Dokuments: die Hausfarben, wenn ein CI-Paket verknüpft ist, sonst die eigenen Farben der Dokumentpalette, sonst die Standardfarben. Einfügen ist ein Rückgängig-Schritt.</p>
+<h3 id="ndern"><a name="ndern"></a>Ändern</h3>
+<ul>
+<li><strong>Doppelklick</strong> auf das Diagramm oder <strong>Diagrammdaten bearbeiten …</strong> im Kontextmenü (Rechtsklick) öffnet den Dialog <a href="#dlg-chart">Diagrammdaten</a> mit allen Einstellungen.</li>
+<li>Die <strong>Eigenschaftsleiste</strong> zeigt für ein ausgewähltes Diagramm Lage und Grösse, <strong>Diagrammart</strong>, je nach Art <strong>Gestapelt</strong> (dann auch <strong>100 % (Anteile)</strong>), <strong>Geglättet</strong>, <strong>Punkte zeigen</strong> und <strong>Halbkreis</strong> (Kreis, Ring; beim Fortschritt <strong>Halbkreis (Tacho)</strong>), die <strong>Legende</strong> (keine, oben, rechts, unten), <strong>Werte anzeigen</strong>, <strong>Diagrammdaten bearbeiten …</strong> und die Farben (ein Klick auf das Farbfeld zeigt die Farbe jeder Reihe zum Ändern).</li>
+<li>In «Einfach» zeigt die Kontextleiste <strong>Typ</strong>, <strong>Daten bearbeiten …</strong>, <strong>Farben</strong>, <strong>Legende</strong>, Werte anzeigen und Gestapelt (siehe <a href="21-einfach.html#simple-context">Die Kontextleiste</a>).</li>
+<li>Verschieben, skalieren und drehen Sie das Diagramm wie jedes andere Objekt. Die Schriftgrösse der Beschriftungen stellen Sie im Dialog ein.</li>
+</ul>
+<p>Jede Änderung der Daten oder Einstellungen ist ein Rückgängig-Schritt.</p>
+<h3 id="in-formen-und-texte-umwandeln"><a name="in-formen-und-texte-umwandeln"></a>In Formen und Texte umwandeln</h3>
+<p><strong>Anordnen &gt; In Kurven konvertieren</strong> (<code>Strg+Q</code>) macht aus dem Diagramm eine gewöhnliche Gruppe aus Formen und Texten, in «Einfach» <strong>Mehr … &gt; In Formen und Texte umwandeln</strong>. Danach können Sie jede Säule und jede Beschriftung einzeln gestalten, die Zahlen aber nicht mehr ändern. Das ist ein Rückgängig-Schritt.</p>
+<h3 id="ausgabe-und-grenzen"><a name="ausgabe-und-grenzen"></a>Ausgabe und Grenzen</h3>
+<ul>
+<li>Am Bildschirm, im Druck, im PDF, in Bildern sowie in SVG und EPS erscheint das Diagramm als Vektorgrafik; Beschriftungen bleiben im PDF echter, durchsuchbarer Text.</li>
+<li>Formate ohne eigenes Diagramm (zum Beispiel CDR, AI und DXF) erhalten es als Gruppe aus Kurven und Texten.</li>
+<li>Ein Diagramm hat höchstens 100 Kategorien und 12 Reihen.</li>
+<li>Ältere Versionen von TANGENTA (bis 0.95) kennen keine Diagramme und können Dokumente mit Diagrammen nicht öffnen. Muss jemand das Dokument mit einer älteren Version öffnen, wandeln Sie die Diagramme vorher in Formen und Texte um.</li>
+</ul>
+<h2 id="dlg-chart"><a name="dlg-chart"></a>Diagrammdaten</h2>
+<p>Der Dialog heisst beim Einfügen <strong>Diagramm einfügen</strong>, beim Ändern <strong>Diagrammdaten bearbeiten</strong>. Oben wählen Sie die Art, links stehen die Daten, rechts die Vorschau und darunter die Register <strong>Darstellung</strong> sowie <strong>Farben und Schrift</strong>. Die Vorschau zeigt jede Änderung sofort. <strong>Einfügen</strong> bzw. <strong>OK</strong> übernimmt alles in einem Rückgängig-Schritt, <strong>Abbrechen</strong> verwirft es.</p>
+<h3 id="art"><a name="art"></a>Art</h3>
+<p>Die Knöpfe oben zeigen die sieben Arten mit einem kleinen Bild in den gewählten Farben: <strong>Säulendiagramm</strong>, <strong>Balkendiagramm</strong>, <strong>Liniendiagramm</strong>, <strong>Flächendiagramm</strong>, <strong>Kreisdiagramm</strong>, <strong>Ringdiagramm</strong> und <strong>Fortschrittsanzeige</strong>. Ein Klick wechselt die Art; die Daten bleiben.</p>
+<h3 id="daten"><a name="daten"></a>Daten</h3>
+<p>Die Tabelle ist aufgebaut wie in einer Tabellenkalkulation:</p>
+<ul>
+<li>Die <strong>erste Zeile</strong> enthält die Namen der Reihen, zum Beispiel «2025» und «2026».</li>
+<li>Die <strong>erste Spalte</strong> enthält die Kategorien, zum Beispiel «Q1» bis «Q4» oder die Monate.</li>
+<li>In den übrigen Zellen stehen die Zahlen. Schreiben Sie sie wie gewohnt, auf Deutsch mit Komma (<code>12,5</code>).</li>
+</ul>
+<p>Unter der Tabelle steht, wie viele Kategorien und Reihen es sind. Zellen ohne gültige Zahl sind rot und bleiben im Diagramm leer.</p>
+<table>
+<thead>
+<tr>
+<th>Knopf</th>
+<th>Wirkung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Kategorie (Zeile) hinzufügen</strong></td>
+<td>neue Zeile am Ende</td>
+</tr>
+<tr>
+<td><strong>Markierte Zeilen entfernen</strong></td>
+<td>löscht die markierten Kategorien</td>
+</tr>
+<tr>
+<td><strong>Reihe (Spalte) hinzufügen</strong></td>
+<td>neue Spalte am Ende</td>
+</tr>
+<tr>
+<td><strong>Markierte Reihen entfernen</strong></td>
+<td>löscht die markierten Reihen</td>
+</tr>
+<tr>
+<td><strong>Tabelle aus der Zwischenablage übernehmen (Excel, LibreOffice Calc)</strong></td>
+<td>ersetzt die Daten durch die kopierte Tabelle</td>
+</tr>
+<tr>
+<td><strong>Tabelle importieren (CSV, Excel, Calc) …</strong></td>
+<td>liest eine Datei: <code>.csv</code>, <code>.tsv</code>, <code>.txt</code>, <code>.xlsx</code> oder <code>.ods</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Aus Excel oder Calc einfügen:</strong> Markieren Sie in der Tabellenkalkulation die Zellen samt Überschriften, kopieren Sie sie (<code>Strg+C</code>), klicken Sie in die Tabelle des Dialogs und drücken Sie <code>Strg+V</code>. TANGENTA erkennt selbst, ob die erste Zeile Namen und die erste Spalte Kategorien enthält. Steht beim Import keine Tabelle oder keine Zahl in der Datei, meldet der Dialog das.</p>
+<h3 id="darstellung"><a name="darstellung"></a>Darstellung</h3>
+<table>
+<thead>
+<tr>
+<th>Feld</th>
+<th>Wirkung</th>
+<th>Gilt für</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Titel:</strong></td>
+<td>Überschrift über dem Diagramm; leer = ohne Titel</td>
+<td>alle</td>
+</tr>
+<tr>
+<td><strong>Legende:</strong></td>
+<td><strong>Keine</strong>, <strong>Oben</strong>, <strong>Rechts</strong> oder <strong>Unten</strong></td>
+<td>alle ausser Fortschritt</td>
+</tr>
+<tr>
+<td><strong>Werte anzeigen</strong></td>
+<td>schreibt die Zahl an jede Säule, jeden Punkt oder jedes Stück</td>
+<td>alle ausser Fortschritt</td>
+</tr>
+<tr>
+<td><strong>Gitternetzlinien</strong></td>
+<td>Hilfslinien an den Werten der Achse, hinter den Säulen und Linien</td>
+<td>Säulen, Balken, Linie, Fläche</td>
+</tr>
+<tr>
+<td><strong>Gestapelt</strong></td>
+<td>Reihen übereinander statt nebeneinander</td>
+<td>Säulen, Balken, Fläche</td>
+</tr>
+<tr>
+<td><strong>Geglättet</strong></td>
+<td>runde Kurven statt Ecken</td>
+<td>Linie, Fläche</td>
+</tr>
+<tr>
+<td><strong>Punkte zeigen</strong></td>
+<td>Punkte an den Werten</td>
+<td>Linie</td>
+</tr>
+<tr>
+<td><strong>Einheit:</strong></td>
+<td>Zeichen nach den Zahlen, zum Beispiel %, CHF, € oder kg; leer = keine</td>
+<td>alle</td>
+</tr>
+<tr>
+<td><strong>Nachkommastellen:</strong></td>
+<td><strong>Automatisch</strong> oder 0 bis 4</td>
+<td>alle</td>
+</tr>
+<tr>
+<td><strong>Startwinkel:</strong></td>
+<td>wo das erste Stück beginnt (0 bis 359 Grad)</td>
+<td>Kreis, Ring</td>
+</tr>
+<tr>
+<td><strong>Lochgrösse:</strong></td>
+<td>Grösse des Lochs in Prozent</td>
+<td>Ring, Fortschritt als Ring</td>
+</tr>
+<tr>
+<td><strong>Maximum:</strong></td>
+<td>der Wert, der dem vollen Ring bzw. Balken entspricht (100 = Prozent)</td>
+<td>Fortschritt</td>
+</tr>
+<tr>
+<td><strong>Darstellung:</strong></td>
+<td><strong>Ring</strong> oder <strong>Balken</strong></td>
+<td>Fortschritt</td>
+</tr>
+</tbody>
+</table>
+<h3 id="farben-und-schrift"><a name="farben-und-schrift"></a>Farben und Schrift</h3>
+<table>
+<thead>
+<tr>
+<th>Feld</th>
+<th>Wirkung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Farbreihe:</strong></td>
+<td><strong>Hausfarben (CI «…»)</strong>, wenn ein CI-Paket verknüpft ist, <strong>Dokumentfarben</strong>, <strong>Standard</strong>, <strong>Blautöne</strong>, <strong>Warm</strong>, <strong>Grüntöne</strong>, <strong>Graustufen</strong> oder <strong>Eigene Farben</strong>. Die Reihe «Standard» ist so gewählt, dass benachbarte Farben auch bei Farbfehlsichtigkeit unterscheidbar bleiben.</td>
+</tr>
+<tr>
+<td><strong>Je Reihe:</strong> bzw. <strong>Je Kategorie:</strong></td>
+<td>ein Farbknopf je Reihe, bei Kreis und Ring je Kategorie; eine eigene Farbe stellt die Farbreihe auf <strong>Eigene Farben</strong></td>
+</tr>
+<tr>
+<td><strong>Schrift:</strong></td>
+<td>Farbe der Beschriftungen</td>
+</tr>
+<tr>
+<td><strong>Hintergrund:</strong></td>
+<td><strong>Fläche hinter dem Diagramm</strong> ein- oder ausschalten und ihre Farbe wählen</td>
+</tr>
+<tr>
+<td><strong>Schriftgrösse:</strong></td>
+<td>Grösse der Beschriftungen in Punkt</td>
+</tr>
+<tr>
+<td><strong>Ecken der Säulen:</strong></td>
+<td>abgerundete Ecken in mm (Säulen, Balken)</td>
+</tr>
+<tr>
+<td><strong>Linienstärke:</strong></td>
+<td>Stärke der Linie in mm (Linie, Fläche)</td>
+</tr>
+</tbody>
+</table>
 </body></html>

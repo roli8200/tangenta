@@ -1,10 +1,12 @@
 #include "Canvas.h"
 #include "Theme.h"
+#include "Language.h"
 #include "Languages.h"
 
 #include "Blur.h"
 
 #include "GroupObject.h"
+#include "Hyperlink.h"
 #include "ImageObject.h"
 #include "ImagePool.h"
 #include "CurveObject.h"
@@ -22,6 +24,7 @@
 #include "TableObject.h"
 #include "CloneObject.h"
 #include "PlacedPageObject.h"
+#include "MockupObject.h"
 #include "SuperClipObject.h"
 #include "BlendObject.h"
 #include "Object3D.h"
@@ -44,6 +47,7 @@
 #include "PickTool.h"
 #include "QrCodeObject.h"
 #include "QrBillObject.h"
+#include "ChartObject.h"
 #include "ShapeTool.h"
 #include "RectangleTool.h"
 #include "TextObject.h"
@@ -77,6 +81,8 @@
 #include <QWheelEvent>
 #include <QPainterPathStroker>
 #include <QLinearGradient>
+#include <QLocale>
+#include <QFontMetricsF>
 #include <QtMath>
 
 #include <algorithm>
@@ -1476,6 +1482,8 @@ void Canvas::clearEffectPreview()
 
 void Canvas::paintObject(QPainter& p, const DrawObject& o) const
 {
+    if (o.hidden()) // ausgeblendet («Einfach» › Ebenen): auch nicht in Druck und Export
+        return;
     if (const auto* clone = node_cast<CloneObject>(&o)) {
         if (const auto shown = clone->rendered())
             paintObject(p, *shown);
@@ -3009,6 +3017,10 @@ void Canvas::paintObjectSharp(QPainter& p, const DrawObject& o) const
         paintPlacedPage(p, *placedPage);
         return;
     }
+    if (const auto* mockup = node_cast<MockupObject>(&o)) {
+        paintMockup(p, *mockup);
+        return;
+    }
     if (auto* group = node_cast<GroupObject>(&o)) {
         for (int i = 0; i < group->childCount(); ++i) {
             if (auto* child = node_cast<DrawObject>(group->child(i)))
@@ -3049,6 +3061,11 @@ void Canvas::paintObjectSharp(QPainter& p, const DrawObject& o) const
                 p.fillPath(toScreen.map(piece.path), color);
             }
         }
+        return;
+    }
+    if (const auto* chartObject = node_cast<ChartObject>(&o)) {
+        // Diagramm: Flächen, Linien und Beschriftung (im PDF als echte Schrift)
+        chart::paint(p, *chartObject, o.transform() * viewTransform(), m_output && m_textAsGlyphs && !m_complexFillsAsBitmaps);
         return;
     }
     const QPainterPath screenPath = viewTransform().map(o.path());
@@ -3141,8 +3158,9 @@ void Canvas::paintObjectSharp(QPainter& p, const DrawObject& o) const
     } else if (auto* text = node_cast<TextObject>(&o)) {
         // Text: Bereiche mit eigener Farbe zuerst, der Rest in der Objektfüllung
         const QTransform toScreen = o.transform() * viewTransform();
+        // (Einsteiger: ein Textfeld, das mit dem Text wächst, zeigt keinen Rahmen; es ist immer genau so gross wie sein Text)
         if (!m_output && text->kind() == TextObject::Kind::Paragraph && !text->hasEnvelope()
-            && Options::instance().flag(QStringLiteral("ws/text/frames/showFrames"))) {
+            && Options::instance().flag(QStringLiteral("ws/text/frames/showFrames")) && !(m_beginnerHandles && text->growsWithText())) {
             // Mengentextrahmen gestrichelt (nur am Bildschirm); rot, wenn hier
             // Text abgeschnitten wird
             const QList<NodeId> chain = text->chain();
@@ -3232,8 +3250,51 @@ void Canvas::paintObjectSharp(QPainter& p, const DrawObject& o) const
         strokeStyled(p, screenPath, s, m_zoom, isArea(o), o.path(), viewTransform());
 }
 
+// Gleiche Abstände (Perspektiven B3): violette Strecke mit Endstrichen und dem Mass in mm, Seitenmitte gestrichelt
+void Canvas::paintSpacingMarks(QPainter& p, const SnapResult& snap) const
+{
+    if (snap.gaps.isEmpty() && snap.centerLines.isEmpty())
+        return;
+    const QColor violet(0xb0, 0x30, 0xd0);
+    p.save();
+    p.setRenderHint(QPainter::Antialiasing, true);
+    p.setPen(QPen(violet, 1, Qt::DashLine));
+    for (const QLineF& l : snap.centerLines)
+        p.drawLine(toScreen(l.p1()), toScreen(l.p2()));
+    QFont f = font();
+    f.setPointSizeF(f.pointSizeF() * 0.85);
+    f.setBold(true);
+    p.setFont(f);
+    const QFontMetricsF fm(f);
+    for (const spacing::Gap& g : snap.gaps) {
+        const QPointF a = toScreen(g.line.p1()), b = toScreen(g.line.p2());
+        const bool horizontal = std::abs(a.y() - b.y()) < std::abs(a.x() - b.x()) || g.line.dy() == 0.0;
+        const QPointF tick = horizontal ? QPointF(0, 4) : QPointF(4, 0);
+        p.setPen(QPen(violet, 1.5));
+        p.drawLine(a, b);
+        p.drawLine(a - tick, a + tick);
+        p.drawLine(b - tick, b + tick);
+        // Mass: eine Nachkommastelle, ganze Zahlen ohne
+        const double rounded = std::round(g.length * 10.0) / 10.0;
+        const QString text = uiLocale().toString(rounded, 'f', std::abs(rounded - std::round(rounded)) < 1e-9 ? 0 : 1) + QStringLiteral(" mm");
+        const QSizeF size(fm.horizontalAdvance(text) + 8, fm.height() + 2);
+        const QPointF mid = (a + b) / 2.0;
+        // waagrecht unter der Strecke, senkrecht rechts daneben
+        const QPointF centre = horizontal ? mid + QPointF(0, size.height() / 2.0 + 4) : mid + QPointF(size.width() / 2.0 + 6, 0);
+        const QRectF box(centre - QPointF(size.width() / 2.0, size.height() / 2.0), size);
+        p.setPen(Qt::NoPen);
+        p.setBrush(violet);
+        p.drawRoundedRect(box, 3, 3);
+        p.setPen(Qt::white);
+        p.drawText(box, Qt::AlignCenter, text);
+        p.setBrush(Qt::NoBrush);
+    }
+    p.restore();
+}
+
 void Canvas::paintSnapHint(QPainter& p, const SnapResult& snap) const
 {
+    paintSpacingMarks(p, snap);
     if (!snap.snapped())
         return;
     const QPointF s = toScreen(snap.point);
@@ -3468,12 +3529,24 @@ void Canvas::leaveEvent(QEvent*)
 
 void Canvas::paintTable(QPainter& p, const TableObject& table, const QTransform& toScreen, double zoom)
 {
-    // Tabelle: Zellhintergründe (eigene Farbe oder Objektfüllung), Text, dann das Gitter; nur sichtbare Zellen
+    // Tabelle: Zellhintergründe (eigene Farbe, Tabellenstil oder Objektfüllung), Etiketten, Bilder, Text, dann das Gitter;
+    // nur sichtbare Zellen. Gerundete Ecken des Tabellenstils schneiden die Flächen zu.
     const Style& s = table.style();
     const QRectF bounds = table.localPath().boundingRect();
+    const bool rounded = table.look().active() && table.look().radius > 0.0;
+    p.save();
+    if (rounded)
+        p.setClipPath(toScreen.map(table.outline()), Qt::IntersectClip);
+    // Nachbarzellen gleicher Farbe ohne helle Haarfuge (Kantenglättung): jede Zelle ragt einen Hauch in die nächste
+    const double overlap = 0.75 / std::max(1e-6, std::sqrt(std::abs(toScreen.determinant())));
     table.forEachShownCell([&](int r, int c, const QRectF& rect) {
+        QRectF area = rect;
+        if (area.right() < bounds.right() - 1e-6)
+            area.setRight(area.right() + overlap);
+        if (area.bottom() < bounds.bottom() - 1e-6)
+            area.setBottom(area.bottom() + overlap);
         QPainterPath cell;
-        cell.addRect(rect);
+        cell.addRect(area);
         if (const std::optional<Color> fill = table.shownFill(r, c)) {
             p.fillPath(toScreen.map(cell), fill->toQColor());
         } else if (!s.fill.isNone()) {
@@ -3481,7 +3554,35 @@ void Canvas::paintTable(QPainter& p, const TableObject& table, const QTransform&
             brush.setTransform(brush.transform() * toScreen);
             p.fillPath(toScreen.map(cell), brush);
         }
+        // Bildzelle: das Bild füllt die Zelle bis auf den Innenabstand (Ausschnitt mittig, Seitenverhältnis bleibt)
+        const TableObject::Cell& k = table.cell(r, c);
+        if (k.picture && !k.image.isEmpty()) {
+            const QRectF area = table.pictureRect(r, c);
+            const QPolygonF quad = toScreen.map(QPolygonF(area));
+            const QRectF device = quad.boundingRect();
+            const QSize source = imagepool::size(k.image);
+            if (!area.isEmpty() && source.width() > 0 && source.height() > 0 && device.width() >= 1.0) {
+                const QImage img = imagepool::displayImage(k.image, device.size().toSize().expandedTo(QSize(1, 1)) * 2);
+                if (!img.isNull()) {
+                    const double scale = std::max(area.width() / img.width(), area.height() / img.height());
+                    const QSizeF shown(img.width() * scale, img.height() * scale);
+                    const QRectF target(area.center().x() - shown.width() / 2.0, area.center().y() - shown.height() / 2.0, shown.width(), shown.height());
+                    QPainterPath clip;
+                    const double radius = std::min(area.width(), area.height()) * 0.08;
+                    clip.addRoundedRect(area, radius, radius);
+                    p.save();
+                    p.setClipPath(toScreen.map(clip), Qt::IntersectClip);
+                    p.setTransform(toScreen, true);
+                    p.setRenderHint(QPainter::SmoothPixmapTransform);
+                    p.drawImage(target, img);
+                    p.restore();
+                }
+            }
+        }
     });
+    for (const auto& [pill, color] : table.chipShapes())
+        p.fillPath(toScreen.map(pill), color.toQColor());
+    p.restore();
     const QColor ink = table.textFormat().color ? table.textFormat().color->toQColor() : QColor(Qt::black);
     for (const TextObject::Piece& piece : table.textPieces())
         p.fillPath(toScreen.map(piece.path), piece.color ? piece.color->toQColor() : ink);
@@ -3691,6 +3792,18 @@ bool Canvas::event(QEvent* e)
             QToolTip::showText(help->globalPos(), curl == 1 ? tr("Umblättern (Bild ab)") : tr("Zurückblättern (Bild auf)"), this);
             return true;
         }
+        // Link unter der Maus (ROKA 15.12.2026): die oberste Fläche gewinnt
+        {
+            const QPointF at = toDoc(help->pos());
+            QString url;
+            for (const hyperlink::Area& a : hyperlink::linkAreas(m_editor.document(), m_editor.currentPageIndex()))
+                if (a.quad.containsPoint(at, Qt::OddEvenFill))
+                    url = a.url;
+            if (!url.isEmpty()) {
+                QToolTip::showText(help->globalPos(), tr("Link: %1").arg(hyperlink::displayText(url)), this);
+                return true;
+            }
+        }
     }
     // Tab wechselt sonst den Fokus, statt im Text einen Tabulator zu setzen
     if (e->type() == QEvent::KeyPress && tool()->capturesKeyboard()) {
@@ -3760,7 +3873,8 @@ QList<TextFrameGeometry> Canvas::textChainGeometry(NodeId id) const
             continue;
         const Page* page = doc.pageOf(member);
         const bool visible = page == &m_editor.currentPage() || page == &doc.masterPage();
-        frames << TextFrameGeometry{member, t->transform(), t->frameSize(), visible, t->baselineGridLines(), t->flowOptions().value(0)};
+        frames << TextFrameGeometry{member,    t->transform(), t->frameSize(), visible, t->baselineGridLines(), t->flowOptions().value(0),
+                                    t->growsWithText()};
     }
     return frames;
 }

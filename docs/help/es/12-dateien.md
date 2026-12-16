@@ -49,9 +49,9 @@ Si importa con **Archivo > Importar …** un archivo con varias páginas (PDF, A
 
 Si el archivo debe ser un documento propio, ábralo con **Archivo > Abrir …** en lugar de importarlo.
 
-### Archivos de CorelDRAW (CDR, CMX) {#cdr}
+### Archivos CDR y CMX {#cdr}
 
-TANGENTA abre directamente los archivos CDR y CMX, sin ningún programa adicional. Importa curvas, rellenos (incluidos los rellenos degradados y los rellenos de malla), contornos, transparencia, contenido de PowerClip (como SuperClip en TANGENTA), texto, capas y todas las páginas.
+TANGENTA abre directamente los archivos CDR y CMX, sin ningún programa adicional. Importa curvas, rellenos (incluidos los rellenos degradados y los rellenos de malla), contornos, transparencia, contenido de marcos (como SuperClip en TANGENTA), texto, capas y todas las páginas.
 
 Al exportar, elija como tipo de archivo entre **CDR – dibujo vectorial (versión 16, X6)** y **CDR – dibujo vectorial (versión 13, X3)**. Se escriben las curvas, los rellenos, los contornos, las capas y las páginas.
 
@@ -257,11 +257,11 @@ Los valores preestablecidos integrados son **Preimpresión**, **Web**, **Distrib
 |---|---|
 | **General** | **Rango de exportación** (**Documento actual**, **Selección**, **Página actual**, **Páginas:** p. ej. `1-3, 5`), **Tamaño de página** (**Como se define en TANGENTA** o **Determinado por los objetos seleccionados**), **Valor preest. de PDF:**, **Compatibilidad:** (Acrobat 4.0 a 9.0, PDF/X-1a, PDF/X-3, PDF/A-1b, PDF/A-2b) |
 | **Color** | **Generar colores como:** **Nativo** (como en el documento, RGB), **RGB**, **CMYK** o **Escala de grises**; **Incrustar perfil de color: sRGB IEC61966-2.1**; **Conservar sobreimpresiones del documento** |
-| **Documento** | **Autor:**, **Palabras clave:**, **Asunto:**, **Optimizar para visualización rápida en la web**, **Generar marcadores** (uno por página con su nombre), **Generar miniaturas**, **Al iniciar, mostrar:**, **Codificación** ASCII 85 o binaria |
+| **Documento** | **Autor:**, **Palabras clave:**, **Asunto:**, **Optimizar para visualización rápida en la web**, **Incluir hipervínculos** ([enlaces](04-objekte.md#links) en los que se puede hacer clic; desactivado con PDF/X), **Generar marcadores** (uno por página con su nombre), **Generar miniaturas**, **Al iniciar, mostrar:**, **Codificación** ASCII 85 o binaria, **Accesibilidad**: **Avisar de imágenes sin texto alternativo** (comprobación previa) |
 | **Objetos** | **Compresión de mapas de bits** (ninguna, ZIP, JPEG con calidad JPEG), **Submuestreo de mapas de bits** para color, escala de grises y monocromo, **Comprimir texto y dibujos lineales**, **Exportar todo el texto como curvas**, **Incrustar fuentes en el documento**, **Incrustar fuentes Base 14**, **Subconjuntos de fuentes**, **Representar los rellenos complejos como mapas de bits** (para filmadoras antiguas) |
 | **Preimpresión** | **Límite de sangrado:** en mm, **Marcas de impresora**: **Marcas de corte**, **Marcas de registro**, **Información del archivo**, **Escalas densitométricas**. Con sangrado o marcas, la página del PDF se hace más grande; el formato final (TrimBox) y el sangrado (BleedBox) se guardan en el PDF. |
 | **Seguridad** | **Contraseña para abrir el documento**, **Contraseña de permisos**, **Impresión permitida:**, **Cambios permitidos:**, **Permitir copiar texto, imágenes y otro contenido** |
-| **Sin problemas** / **Problemas** | Comprobación previa: enumera los posibles problemas con una explicación. **No volver a comprobar** la desactiva. Si informa de errores, TANGENTA pregunta antes de escribir el archivo. |
+| **Sin problemas** / **Problemas** | Comprobación previa: enumera los posibles problemas con una explicación. **No volver a comprobar** la desactiva. Si informa de errores, TANGENTA pregunta antes de escribir el archivo. Con mapas de bits de menos de 150 ppp (CMYK y PDF/X), indica la resolución más baja y propone como solución [Aumentar resolución con IA](08-bitmaps.md#dlg-ai-upscale). |
 
 Algunos ajustes requieren Ghostscript: la salida en CMYK y en escala de grises, PDF/X, PDF/A-2b, la protección con contraseña, el autor y las palabras clave, los marcadores, las miniaturas y la visualización rápida en la web. Si falta Ghostscript, TANGENTA escribe igualmente el PDF e indica lo que falta. La comprobación previa le avisa de antemano.
 
@@ -335,7 +335,7 @@ El cuadro de diálogo muestra qué marcadores contiene el documento y cuáles de
 - en la carpeta «Documentos vinculados», los documentos de los que proceden las [páginas colocadas](#dlg-place-page); la copia del documento remite a estos archivos,
 - el informe «Info-salida.txt» con los tamaños de página, las fuentes, las imágenes y su resolución efectiva.
 
-Las fuentes sin archivo de fuente y las imágenes por debajo de 200 ppp se indican al final y en el informe.
+Las fuentes sin archivo de fuente y las imágenes por debajo de 200 ppp se indican al final y en el informe. Para las imágenes demasiado pequeñas, el mensaje propone como solución **Mapas de bits > Aumentar resolución con IA …** (véase [Aumentar resolución con IA](08-bitmaps.md#dlg-ai-upscale)).
 
 > **Atención:** Compruebe la licencia de una fuente antes de pasar a otros sus archivos de fuente.
 
@@ -378,3 +378,5 @@ Las imprentas suelen pedir los datos como PDF en el **formato final más sangrad
 5. **Guardar como PDF …**: el nombre propuesto es «… – listo-para-imprimir.pdf».
 
 El PDF contiene el formato final (TrimBox) y el sangrado (BleedBox) de cada página para que la imprenta corte correctamente. El formato del papel no importa aquí: cada página se convierte en una hoja de PDF propia.
+
+> **Consejo:** En la perspectiva «Sencillo», **Descargar > PDF para la imprenta** hace lo mismo en un solo paso: sangrado de la barra contextual (si no, 3 mm), sangrado que falta reflejado, valor preestablecido Preimpresión. Véase [Descargar](21-einfach.md#simple-download).

@@ -178,6 +178,62 @@ La referencia es el **último objeto seleccionado** (en el orden en que hizo cli
 
 El menú contextual muestra siempre la entrada adecuada de las dos.
 
+## Enlaces y texto alternativo {#links}
+
+Un **enlace** hace que en el PDF se pueda hacer clic en un objeto o en un fragmento de texto: lleva a una página web, a una dirección de correo electrónico, a un número de teléfono o a otra página del documento. Así, una invitación lleva directamente a la inscripción y una oferta, a la tienda. Un **texto alternativo** describe en una frase una imagen o un gráfico para las personas que no ven lo que muestra; los lectores de pantalla lo leen en voz alta.
+
+| Dónde | Enlace | Texto alternativo |
+|---|---|---|
+| Menú | **Edición > Enlace …** | **Edición > Texto alternativo …** |
+| Menú contextual (clic con el botón derecho en el objeto) | **Enlace …** | **Texto alternativo …** |
+| Al escribir (clic con el botón derecho en el texto) | **Enlace …** para el fragmento seleccionado | – |
+| Teclado | `Ctrl+H` («H» de hipervínculo), en ambas perspectivas; al escribir, para el fragmento seleccionado | – |
+| Ventana acoplable [Propiedades de objeto](05-fuellung-kontur.md#docker-properties) | campo **Enlace:** | campo **Texto alternativo:** |
+
+Si pasa el ratón por encima de un objeto con enlace, la información sobre herramientas muestra la dirección. Al escribir, los fragmentos de texto con enlace aparecen subrayados con una fina línea azul de puntos; esta línea solo se ve en pantalla, no en la impresión.
+
+### Insertar enlace {#dlg-link}
+
+1. Seleccione el objeto o, al escribir, marque el texto. Sin selección, TANGENTA toma el enlace que hay bajo el cursor o la palabra en la posición del cursor.
+2. Elija **Enlace …** (o `Ctrl+H`).
+3. Elija el tipo, introduzca la dirección y haga clic en **OK**.
+
+| Tipo | Entrada | Se guarda como |
+|---|---|---|
+| **Sitio web** | `www.ejemplo.com` o una dirección completa | `https://www.ejemplo.com` (si falta `https://`, TANGENTA lo añade) |
+| **Correo electrónico** | `nombre@ejemplo.com` | `mailto:nombre@ejemplo.com` |
+| **Teléfono** | `+41 71 123 45 67` (se permiten espacios, `-`, `/` y paréntesis) | `tel:+41711234567` |
+| **Página del documento** | la página de la lista | salto a esa página |
+
+Debajo del campo se indica lo que se guardará o, en rojo, por qué la entrada no es válida; **OK** solo funciona con una dirección válida. Si escribe una dirección de correo electrónico o un número de teléfono en **Sitio web**, TANGENTA reconoce por sí mismo el tipo correcto. TANGENTA nunca acepta otros tipos de direcciones (como `javascript:` o `file:`).
+
+Con texto, **Subrayar el texto enlazado** está preseleccionado para que en el PDF se vea dónde se puede hacer clic. Si sigue escribiendo al final de un enlace, el texto nuevo ya no forma parte de él.
+
+**Quitar enlace** aparece cuando ya existe un enlace; con texto, desaparece también su subrayado. Cada cambio es un paso de **Deshacer**.
+
+Con la opción de [Corrección rápida](20-optionen.md#opt-text-quickcorrect) **Crear hipervínculos automáticamente**, las direcciones web (`www.…`, `https://…`) y las direcciones de correo electrónico se convierten en enlaces ya al escribir, en cuanto les sigue un espacio o el final del párrafo.
+
+### Texto alternativo {#dlg-alt-text}
+
+1. Seleccione la imagen o el gráfico.
+2. Elija **Texto alternativo …**.
+3. Describa en una frase lo que se ve y haga clic en **OK**.
+
+A la izquierda del cuadro de diálogo ve una vista previa de la selección. El contador de debajo recomienda unos 150 caracteres como máximo; los saltos de línea se convierten en espacios. La decoración pura (líneas, fondos) no necesita texto alternativo. Un texto alternativo en un grupo o en un marco de imagen se aplica también a la imagen que contiene.
+
+### Qué llega a la salida {#links-output}
+
+| Salida | Enlaces | Texto alternativo |
+|---|---|---|
+| **Compartir como PDF**, **PDF para enviar** | zonas en las que se puede hacer clic sobre el objeto o, línea por línea, sobre el fragmento de texto, también giradas y en cada página; se pueden desactivar con **Incluir hipervínculos** | como descripción del enlace, si el objeto tiene un enlace |
+| **Archivo > Exportar …** como PDF | se puede hacer clic en ellos (también sin Ghostscript) | como arriba |
+| **SVG** y **HTML** | `<a>` sobre el objeto; en HTML, los enlaces a páginas saltan a la sección de esa página | `<title>` y `aria-label` con el rol «imagen» |
+| **PDF/X** y **PDF para la imprenta** | se omiten (la norma prohíbe las zonas en las que se puede hacer clic en el formato final) | – |
+
+> **Límite:** TANGENTA todavía no genera un PDF accesible completamente etiquetado (PDF/UA), con orden de lectura y texto alternativo en cada imagen; Qt y Ghostscript no escriben ninguna estructura para el contenido de la página. Por eso, en el PDF el texto alternativo solo figura en los objetos con enlace. Para páginas web y SVG está completo.
+
+La [comprobación previa](12-dateien.md#dlg-pdf) avisa, si lo desea, de las imágenes sin texto alternativo: pestaña **Documento**, **Avisar de imágenes sin texto alternativo**.
+
 ## Dar forma: soldar, recortar, intersectar
 
 Con los comandos de modelado se combinan varios objetos en contornos nuevos. Están disponibles en **Organizar > Dar forma**, como botones en la barra de propiedades (en cuanto hay al menos dos objetos seleccionados) y en la ventana acoplable **Dar forma**.
@@ -316,3 +372,112 @@ El ajuste se activa y desactiva en **Ver > Ajustar a**:
 - Los tipos de ajuste: **Nodo**, **Intersección**, **Punto medio**, **Cuadrante**, **Tangente**, **Perpendicular**, **Borde**, **Centro**, **Línea de base del texto**.
 
 Las **Guías dinámicas** muestran líneas temporales a través de los puntos de ajuste mientras dibuja (con una sugerencia en pantalla de ángulo y distancia). Las **Guías de alineación** muestran cuándo los bordes o los centros del objeto arrastrado se alinean con otros objetos. Sus ajustes están en las páginas de opciones del mismo nombre. El capítulo [Páginas y capas](11-seiten-ebenen.md#guides) describe las líneas guía, la cuadrícula y la cuadrícula de línea base.
+
+### Distancias iguales y centro de la página {#equal-spacing}
+
+Si mueve un objeto junto a otros, se ajusta en cuanto su distancia al vecino es igual que la distancia del otro lado o que la distancia entre los vecinos más próximos. Unos segmentos violetas con la medida en mm muestran las distancias iguales, en horizontal en una fila y en vertical en una columna. Al mover, el objeto también se ajusta al centro horizontal y al centro vertical de la página; una línea discontinua lo indica. Al cambiar el tamaño, TANGENTA también muestra las distancias iguales y se ajusta a ellas.
+
+Así distribuye tres o más objetos de forma uniforme sin medir. Esto funciona en ambas perspectivas. Se desactiva en **Herramientas > Opciones > Espacio de trabajo > Guías de alineación** con **Mostrar distancias iguales** (véase [Guías de alineación](20-optionen.md#opt-ws-alignment-guides)).
+
+## Gráficos {#charts}
+
+Un gráfico muestra números como columnas, barras, líneas, áreas, sectores circulares, anillo o indicador de progreso. Es un objeto propio: los números se guardan en el documento y el gráfico se vuelve a dibujar con cada cambio. Es un gráfico vectorial y se mantiene nítido a cualquier tamaño; el texto usa la fuente predeterminada del documento.
+
+> **Procedimiento:** paso a paso en [Gráfico a partir de una tabla de Excel o Calc](18-ablaeufe.md#workflow-chart).
+
+| Tipo | Para qué | Particularidades |
+|---|---|---|
+| **Gráfico de columnas** | comparar valores, por ejemplo la facturación por trimestre | también apilado |
+| **Gráfico de barras** | como las columnas, pero en horizontal; adecuado para nombres largos | también apilado |
+| **Gráfico de líneas** | evolución a lo largo del tiempo | suavizado, con puntos |
+| **Gráfico de áreas** | evolución con el área rellena | también apilado, suavizado |
+| **Gráfico circular** | partes de un todo | solo la primera serie |
+| **Gráfico de anillos** | como el circular, con un agujero en el centro | solo la primera serie |
+| **Indicador de progreso** | un valor respecto a un máximo, como anillo o barra, con un número grande | solo el primer valor |
+
+### Insertar
+
+- **Edición > Gráfico > Gráfico …** abre el cuadro de diálogo [Datos del gráfico](#dlg-chart): elija el tipo, escriba o pegue los números y haga clic en **Insertar**.
+- **Edición > Gráfico > Gráfico de columnas** (y los demás tipos) inserta el gráfico directamente con datos de ejemplo en el centro de la página visible.
+- En «Sencillo»: pestaña **Elementos**, sección **Gráficos**, con plantillas como «Columnas 100 %», «Medio anillo» e «Indicador» (véase [Gráficos en «Sencillo»](21-einfach.md#simple-elemente-charts)).
+
+Un gráfico nuevo toma los colores del documento: los colores corporativos si hay un paquete de CI vinculado; si no, los colores propios de la paleta del documento y, si tampoco los hay, los colores predeterminados. Insertar es un paso de deshacer.
+
+### Modificar
+
+- Un **doble clic** en el gráfico o **Editar datos del gráfico …** en el menú contextual (clic con el botón derecho) abre el cuadro de diálogo [Datos del gráfico](#dlg-chart) con todos los ajustes.
+- Para un gráfico seleccionado, la **barra de propiedades** muestra la posición y el tamaño, el **Tipo de gráfico**, según el tipo **Apilado** (y entonces también **100 % (proporciones)**), **Suavizado**, **Mostrar puntos** y **Semicírculo** (circular, anillo; en el progreso, **Semicírculo (indicador)**), la **Leyenda** (ninguna, arriba, a la derecha, abajo), **Mostrar valores**, **Editar datos del gráfico …** y los colores (un clic en la muestra de color muestra el color de cada serie para cambiarlo).
+- En «Sencillo», la barra contextual muestra **Tipo**, **Editar datos …**, **Colores**, **Leyenda**, Mostrar valores y Apilado (véase [La barra contextual](21-einfach.md#simple-context)).
+- Mueva, escale y gire el gráfico como cualquier otro objeto. El tamaño de fuente de las etiquetas se ajusta en el cuadro de diálogo.
+
+Cada cambio de los datos o de los ajustes es un paso de deshacer.
+
+### Convertir en formas y textos
+
+**Organizar > Convertir en curvas** (`Ctrl+Q`) convierte el gráfico en un grupo normal de formas y textos; en «Sencillo», **Más … > Convertir en formas y textos**. Después puede diseñar cada columna y cada etiqueta por separado, pero ya no puede cambiar los números. Es un paso de deshacer.
+
+### Salida y límites
+
+- En pantalla, al imprimir, en el PDF, en las imágenes y en SVG y EPS, el gráfico aparece como gráfico vectorial; en el PDF, las etiquetas siguen siendo texto real en el que se puede buscar.
+- Los formatos sin gráficos propios (por ejemplo CDR, AI y DXF) lo reciben como grupo de curvas y textos.
+- Un gráfico tiene como máximo 100 categorías y 12 series.
+- Las versiones anteriores de TANGENTA (hasta la 0.95) no conocen los gráficos y no pueden abrir documentos que los contengan. Si alguien tiene que abrir el documento con una versión anterior, convierta antes los gráficos en formas y textos.
+
+## Datos del gráfico {#dlg-chart}
+
+Al insertar, el cuadro de diálogo se llama **Insertar gráfico**; al modificar, **Editar datos del gráfico**. Arriba se elige el tipo; a la izquierda están los datos; a la derecha, la vista previa y, debajo, las pestañas **Apariencia** y **Colores y fuente**. La vista previa muestra cada cambio al instante. **Insertar** u **Aceptar** lo aplica todo en un paso de deshacer; **Cancelar** lo descarta.
+
+### Tipo
+
+Los botones de arriba muestran los siete tipos con una pequeña imagen en los colores elegidos: **Gráfico de columnas**, **Gráfico de barras**, **Gráfico de líneas**, **Gráfico de áreas**, **Gráfico circular**, **Gráfico de anillos** e **Indicador de progreso**. Un clic cambia el tipo; los datos se mantienen.
+
+### Datos
+
+La tabla está organizada como en una hoja de cálculo:
+
+- La **primera fila** contiene los nombres de las series, por ejemplo «2025» y «2026».
+- La **primera columna** contiene las categorías, por ejemplo de «T1» a «T4» o los meses.
+- En las demás celdas están los números. Escríbalos como de costumbre, en español con coma (`12,5`).
+
+Debajo de la tabla se indica cuántas categorías y series hay. Las celdas sin un número válido aparecen en rojo y quedan vacías en el gráfico.
+
+| Botón | Efecto |
+|---|---|
+| **Añadir categoría (fila)** | fila nueva al final |
+| **Quitar las filas seleccionadas** | elimina las categorías seleccionadas |
+| **Añadir serie (columna)** | columna nueva al final |
+| **Quitar las series seleccionadas** | elimina las series seleccionadas |
+| **Tomar la tabla del portapapeles (Excel, LibreOffice Calc)** | sustituye los datos por la tabla copiada |
+| **Importar tabla (CSV, Excel, Calc) …** | lee un archivo: `.csv`, `.tsv`, `.txt`, `.xlsx` u `.ods` |
+
+**Pegar desde Excel o Calc:** en la hoja de cálculo, seleccione las celdas junto con los encabezados, cópielas (`Ctrl+C`), haga clic en la tabla del cuadro de diálogo y pulse `Ctrl+V`. TANGENTA reconoce por sí mismo si la primera fila contiene nombres y la primera columna categorías. Si al importar el archivo no contiene ninguna tabla o ningún número, el cuadro de diálogo lo indica.
+
+### Apariencia
+
+| Campo | Efecto | Se aplica a |
+|---|---|---|
+| **Título:** | encabezado sobre el gráfico; vacío = sin título | todos |
+| **Leyenda:** | **Ninguna**, **Arriba**, **A la derecha** o **Abajo** | todos excepto el progreso |
+| **Mostrar valores** | escribe el número en cada columna, cada punto o cada sector | todos excepto el progreso |
+| **Líneas de cuadrícula** | líneas auxiliares en los valores del eje, detrás de las columnas y las líneas | columnas, barras, líneas, áreas |
+| **Apilado** | series unas sobre otras en lugar de una junto a otra | columnas, barras, áreas |
+| **Suavizado** | curvas redondeadas en lugar de esquinas | líneas, áreas |
+| **Mostrar puntos** | puntos en los valores | líneas |
+| **Unidad:** | signo tras los números, por ejemplo %, CHF, € o kg; vacío = ninguno | todos |
+| **Decimales:** | **Automático** o de 0 a 4 | todos |
+| **Ángulo inicial:** | dónde empieza el primer sector (de 0 a 359 grados) | circular, anillo |
+| **Tamaño del agujero:** | tamaño del agujero en porcentaje | anillo, progreso como anillo |
+| **Máximo:** | el valor que corresponde al anillo o a la barra completos (100 = porcentaje) | progreso |
+| **Estilo:** | **Anillo** o **Barra** | progreso |
+
+### Colores y fuente
+
+| Campo | Efecto |
+|---|---|
+| **Gama de colores:** | **Colores corporativos (CI «…»)** si hay un paquete de CI vinculado, **Colores del documento**, **Predeterminado**, **Tonos azules**, **Tonos cálidos**, **Tonos verdes**, **Escala de grises** o **Colores personalizados**. La gama «Predeterminado» está elegida de modo que los colores contiguos se distingan también con alteraciones de la visión de los colores. |
+| **Por serie:** o **Por categoría:** | un botón de color por serie; en el circular y el anillo, por categoría; un color propio cambia la gama a **Colores personalizados** |
+| **Texto:** | color de las etiquetas |
+| **Fondo:** | activar o desactivar el **Área detrás del gráfico** y elegir su color |
+| **Tamaño de fuente:** | tamaño de las etiquetas en puntos |
+| **Esquinas de las columnas:** | esquinas redondeadas en mm (columnas, barras) |
+| **Grosor de línea:** | grosor de la línea en mm (líneas, áreas) |

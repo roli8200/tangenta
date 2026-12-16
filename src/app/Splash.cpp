@@ -1,5 +1,9 @@
 #include "Splash.h"
 
+#include "Perspective.h"
+#include "SimpleElements.h"
+#include "SimpleGraphics.h"
+
 #include <QApplication>
 #include <QDialog>
 #include <QDialogButtonBox>
@@ -140,7 +144,7 @@ QPixmap render(qreal dpr, const QString& status)
     p.setPen(kMuted);
     const QRectF foot(48, 380, s.width() - 96, 24);
     p.drawText(foot, Qt::AlignLeft | Qt::AlignVCenter, status);
-    p.drawText(foot, Qt::AlignRight | Qt::AlignVCenter, QObject::tr("© Intersoft Networks · GPLv3"));
+    p.drawText(foot, Qt::AlignRight | Qt::AlignVCenter, QObject::tr("© Roland Käser (InterSoft Networks) · GPLv3"));
     p.setPen(QColor(255, 255, 255, 20));
     p.setBrush(Qt::NoBrush);
     p.drawRect(QRectF(0.5, 0.5, s.width() - 1, s.height() - 1));
@@ -183,11 +187,39 @@ void showAbout(QWidget* parent)
     text->setText(QObject::tr("<p><b>TANGENTA %1</b> – Vektorgrafik, Layout und Bildbearbeitung.<br>"
                               "Qt %2 · %3</p>"
                               "<p>Freie Software unter der GNU General Public License, Version 3.<br>"
-                              "© Intersoft Networks, Frauenfeld</p>"
+                              "© Roland Käser (InterSoft Networks), Frauenfeld</p>"
                               "<p><a href=\"https://tangenta.ch\">tangenta.ch</a> · "
                               "<a href=\"https://github.com/roli8200/tangenta\">Quellcode auf GitHub</a></p>")
                       .arg(QApplication::applicationVersion(), QString::fromLatin1(qVersion()), QSysInfo::prettyProductName()));
     layout->addWidget(text);
+    // Fremde Bestandteile mit eigener Lizenz, die man sieht: die Symbole im Register «Elemente» von «Einfach»
+    auto* credits = new QLabel(&dialog);
+    credits->setObjectName(QStringLiteral("aboutCredits"));
+    credits->setTextFormat(Qt::RichText);
+    credits->setOpenExternalLinks(true);
+    credits->setWordWrap(true);
+    credits->setContentsMargins(20, 0, 20, 0);
+    QString simpleIcons;
+    for (const simple::graphics::Source& source : simple::graphics::sources())
+        if (source.key == QLatin1String("si"))
+            simpleIcons = source.version;
+    credits->setText(QObject::tr("<p>Symbole: <a href=\"https://tabler.io/icons\">Tabler Icons</a> %1, MIT-Lizenz, © Paweł Kuna "
+                                 "(LICENSE-TablerIcons.txt beim Programm)</p>")
+                         .arg(simple::icons::version())
+                     // Grafiken im Register «Elemente» (Datenpaket graphics/graphics.pack); die Zeile zu OpenMoji verlangt deren Lizenz
+                     + QObject::tr("<p>Grafiken: <a href=\"https://github.com/microsoft/fluentui-emoji\">Microsoft Fluent Emoji</a>, MIT-Lizenz, "
+                                   "© Microsoft Corporation · <a href=\"https://openmoji.org\">"
+                                   "OpenMoji</a> – the open-source emoji and icon project. License: CC BY-SA 4.0"
+                                   " · <a href=\"https://simpleicons.org\">Simple Icons</a> %1, CC0; die Logos sind Marken ihrer Inhaber "
+                                   "(LICENSE-FluentEmoji.txt, LICENSE-OpenMoji.txt, LICENSE-SimpleIcons.txt beim Programm)</p>")
+                           .arg(simpleIcons));
+    layout->addWidget(credits);
+    // Perspektiven für Umsteiger: Markenhinweis
+    auto* trademarks = new QLabel(perspective::trademarkNote(), &dialog);
+    trademarks->setObjectName(QStringLiteral("aboutTrademarks"));
+    trademarks->setWordWrap(true);
+    trademarks->setContentsMargins(20, 0, 20, 0);
+    layout->addWidget(trademarks);
     auto* buttons = new QDialogButtonBox(QDialogButtonBox::Close, &dialog);
     buttons->setContentsMargins(20, 0, 20, 0);
     QObject::connect(buttons, &QDialogButtonBox::rejected, &dialog, &QDialog::reject);

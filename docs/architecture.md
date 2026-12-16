@@ -41,7 +41,7 @@ A group has no transformation of its own; transformations apply directly to its 
 A new object type needs: a subclass of `DrawObject`, `typeName()`, `localPath()`,
 `writeProperties()`/`readProperties()` and an entry in `Serialization.cpp`. Examples beyond the
 basic shapes: `table` (`TableObject`), `barcode` (`BarcodeObject`: EAN-13, EAN-8, UPC-A, Code 128,
-ITF, drawn with the object's fill), `qrcode`, `qrbill`, `superclip`, `connector`, `object3d`, `placedpage`.
+ITF, drawn with the object's fill), `qrcode`, `qrbill`, `chart` (`ChartObject`), `superclip`, `connector`, `object3d`, `placedpage`.
 
 `DrawObject::path()` is the base shape mapped by the transformation, bent by envelopes and passed
 through the live path effects; drawing, hit-testing and export use it, the Shape tool edits the
@@ -188,6 +188,34 @@ cached per cell, so typing only re-lays out changed cells.
   result. Tab-separated clipboard text from Excel or Calc becomes a table.
 - A linked table keeps its source path and sheet; `MainWindow` watches links with a
   `QFileSystemWatcher` and re-imports after a short delay.
+
+## Charts
+
+`ChartObject` (type `chart`, `src/core/ChartObject.h`) draws a chart from a small table (categories × series, at most
+100 × 12) in the local rectangle (0,0)–size; scaling changes the size, not the font (like a table). Kinds: column, bar
+(both optionally stacked), line (markers, smooth), area (stacked), pie, donut, progress (one value of a maximum, ring or
+bar, big number). Pure steps in `src/core/Chart.h` (`chart::niceTicks`, `stackRanges`, `formatNumber`/`parseNumber`
+in the chart's number locale, `pieAngles`, `smoothPath` (monotone cubic), `fromRows`/`toRows` for pasted tables,
+`sampleData`, the colour schemes; the first scheme is the CVD-checked default palette).
+
+- **Drawing**: `drawing()` lays out once per change (cached) into shapes (filled paths, stroked lines) and text pieces
+  with glyph runs; `chart::paint` draws them, `Canvas::paintObjectSharp` calls it, so screen, print, PDF (text as real
+  text), PNG, SVG, EPS go through the normal path, and CDR, DXF and AI get curves per object like every other object.
+  Gaps between touching marks are real geometry (no strokes in the surface colour), area fills are opaque tints, so EPS
+  and DXF need no transparency flattening.
+- **File format**: properties of the object (`chartKind`, `categories`, `series` with `values`, null = empty cell, look
+  options, `colors`, `font`, `fontSize`, `locale`, `chartFormat` 1); missing keys take their defaults.
+- **Colours**: `colors` is the list per series (pie, donut: per category); `chartui::colorSchemes` offers the CI colours
+  (`chart::seriesColorsFrom` drops near-white and grey), the document palette and the built-in schemes.
+- **In Kurven umwandeln** (`Editor::convertSelectionToCurves`): one group of curves and artistic texts placed on the
+  chart's glyphs, one undo step.
+- **UI**: `ChartDialog` («Diagrammdaten …», help id `dlg-chart`): kind thumbnails, data grid (Ctrl+V pastes tables from
+  Excel/Calc at the current cell, «Tabelle aus der Zwischenablage übernehmen» replaces all, import of CSV/XLSX/ODS via
+  `sheet::read`), look and colour tabs, live preview. Commands `insertChartColumn` … `insertChartProgress` (sample data in
+  the middle of the visible page, `chartui::newChart`) and `insertChart` (the dialog) in Bearbeiten › Diagramm, also
+  for «Einfach» › Elemente; double-click and the context menu open the data. Property bar: the type descriptors plus
+  «Farben» (`PropertyBarChart.cpp`); compact kind `chart` in «Einfach» (Typ, Farben, Legende, Werte, Gestapelt,
+  «Daten bearbeiten …»).
 
 ## Placed pages
 
@@ -439,6 +467,381 @@ every icon is valid.
   `:/help/<language>/` and the website pages. `HelpWindow` has contents and full-text search; F1
   goes to `MainWindow::helpTopic()` (dialogs by class, dockers by name, else the active tool),
   also inside modal dialogs.
+
+## Perspektiven (Einfach / Fortgeschritten)
+
+A perspective is a saved workplace (as in Eclipse): it changes only what is visible, never the document. Same
+document, objects, undo history, selection and options in every perspective; switching works at any time.
+«Fortgeschritten» (`Perspective::Advanced`) is the classic interface, unchanged; «Einfach» (`Perspective::Simple`) is
+the beginner interface. Code: `src/app/Perspective.{h,cpp}` (`PerspectiveManager`, owned by `MainWindow`,
+`MainWindow::perspectives()`), `src/app/PerspectiveDialog.{h,cpp}` (the question on create/open).
+
+- **Model**: `current()` (level), `customName()` (active custom perspective, empty = built-in), `setCurrent(p)`,
+  `setCustom(name)`, `saveAs(name)` (current layout under a name, level = current), `reset()` (built-in default, or the
+  saved layout of a custom one), `remove(name)`; signal `changed(Perspective)` after every switch or reset.
+  Settings: `ui/perspective` (`Simple`/`Advanced`), `ui/perspectiveCustom`, `perspectives/<key>/state` and
+  `/known` per perspective (`simple`, `advanced`, `custom/<hex id>`; custom ones also `name`, `level`, `definition`),
+  written on close (`saveSettings`); `window/state` keeps the Advanced layout for older versions and is adopted by
+  Advanced after an update until `perspectives/advanced/state` exists. Geometry stays shared.
+- **Window state**: on a switch the old perspective's `saveState(4)` is kept and the new one restored (or its built-in
+  default). `captureDefaults()` records the fresh-install layout before the stored one is restored; the Simple default
+  hides every toolbar and docker except the property bar (and Simple-registered ones). Without a document
+  (start page) the state goes into `m_stateBeforeDocumentless` and applies when the start page closes.
+  `MainWindow::applyBarOptions()` applies the bar options (standard bar, property bar, toolbox) only in the built-in
+  Advanced perspective; Simple keeps the menu bar visible.
+- **Menus**: Simple shows reduced menus built from the same `QAction` objects (central list
+  `perspective::simpleMenus()` in `Perspective.cpp`: menu = objectName of the Advanced menu, commands = objectNames
+  of actions or submenus, `-` separator, `*` = whole Advanced menu). Missing ids are skipped, empty menus not shown;
+  each reduced menu ends with «Alle Befehle: zu «Fortgeschritten» wechseln» (`showAllAction()`). The Advanced menus
+  are taken out of the menu bar but stay attached to an invisible holder widget, so every shortcut keeps working.
+  Code that needs all commands uses `perspective::commandMenus(window)` (shortcuts, custom toolbars, Options ›
+  Commands, AI commands, locking without a document).
+- **Switch**: one dropdown button (look of «Ausrichten an») in the top-right corner of the menu bar showing icon and
+  name of the current perspective (custom: its name, elided in the middle beyond `kSwitchTextWidth`, full name in the
+  tooltip); its menu is `menu()` (Fenster › Perspektive). After every text change `syncSwitch()` sends the menu bar a
+  resize event so QMenuBar re-lays out its corner (it only does that on resize). `switcher()` returns the button. Its
+  corner container also hosts
+  the buttons of a maximized document window (QMdiSubWindow puts them into the menu bar corner; `adoptCorner`).
+  Menu Fenster › Perspektive (`menu()`): the built-ins (the two for switchers below the caption «Für Umsteiger»), custom
+  ones, «Perspektive speichern unter …», «Perspektive zurücksetzen» (reset), «Eigene Perspektive löschen …».
+- **For later stages (B1–B3)**:
+  - `registerWidget(widget, Perspective::Simple)`: shown only in that perspective. Toolbars and dockers (with
+    objectName) keep their saved visibility within their perspective (new ones: visible) and are always hidden in the
+    other one; plain widgets are simply shown/hidden. Register in the `MainWindow` constructor before `start()`.
+  - `registerShortcut(action, Perspective::Simple)`: a perspective-only shortcut (B1's T/R/C/L). The action is added
+    to the main window; its key (`action->shortcut()` at registration) is active only in that perspective, never
+    while typing (an input field has focus, or the text tool is editing: `setTypingGuard`), and actions with the same
+    key (T = align top) are suspended meanwhile and restored afterwards (also after Options › Commands re-applies
+    shortcuts, `refreshShortcuts()`). Do not put these actions into command groups.
+  - Simple menu entries: give the `QAction` an objectName and add it to `perspective::simpleMenus()`.
+  - React to switches with `connect(window.perspectives(), &PerspectiveManager::changed, …)`.
+- **Question on create/open**: `MainWindow::withPerspectiveQuestion(fn, name)` runs `fn` and, if a document was
+  created or opened (`showDocument` counts them), shows `PerspectiveDialog` («Wie möchten Sie an «Name» arbeiten?»,
+  current perspective preselected, «Nicht mehr fragen»). Used by File › New/Open/New from template/Open from address,
+  recent files, the start page (also dropped files), the project docker and files passed on the command line.
+  `openFile`/`createDocument` themselves never ask (MCP, scripts, imports, crash recovery). The question needs
+  `perspective::setAskEnabled(true)` (only `main.cpp`; tests that test it switch it on) and the option
+  `ws/general/askPerspective`. Several files at once ask once.
+- **Options** (Workspace › General › Perspektive): `ws/general/startPerspective` (0 Einfach, 1 Fortgeschritten,
+  2 Zuletzt verwendet = default, 3 Adobe® Illustrator®, 4 Adobe® InDesign®) and `ws/general/askPerspective` (default
+  true).
+- **Perspectives for switchers** (ROKA 15.12.2026): `Perspective::Illustrator` («Adobe® Illustrator®») and
+  `Perspective::InDesign` («Adobe® InDesign®»), keys `Illustrator`/`InDesign` (settings, machine default, MSI property
+  `PERSPECTIVE`), `perspective::forSwitchers(p)`, `perspective::all()` (UI order). They have the full menus of Advanced
+  (only `Simple` builds reduced menus) and differ in arrangement and shortcuts only:
+  - **Arrangement**: `PerspectiveManager::setDefaultLayout(p, arrange)`; `captureDefaults` restores the Advanced
+    default, hides widgets registered for other perspectives, calls `arrange` and stores the result as the built-in
+    default of `p` (`defaultState(p)`), then restores Advanced exactly. `MainWindow::setupSwitcherPerspectives()`
+    (`MainWindowSwitchers.cpp`) arranges: no standard bar, property bar on top, toolbox left, colour palette right, no
+    document palette strip; right docks in two tab groups (Illustrator: Objekteigenschaften, Objekt-Manager, Seiten |
+    Änderungen, Formen, Symbol-Manager; InDesign: Seiten, Objekt-Manager | Stile, Texteigenschaften,
+    Objekteigenschaften); all other docks hidden in the lower group. `applyBarOptions()` applies the bar options only in
+    the built-in Advanced perspective.
+  - **Shortcuts**: one table `perspective::shortcutTable()` in `src/app/PerspectiveShortcuts.cpp` (perspective, keys in
+    PortableText, objectName of the TANGENTA action, command name in the model program). Tool actions are named
+    `tool:<icon name without tool->` (e.g. `tool:rectangle`); menu commands got objectNames (`arrangeToCurves`,
+    `viewRulers`, …); `setupSwitcherPerspectives` adds actions without menu entry for the table (`dock:<objectName>`
+    toggles a docker, `viewActualSize` = zoom 100 %, `viewOutlineToggle` = Umriss on/off). Keys without Ctrl/Alt
+    (`perspective::isTypingKey`: letters, `\`, Shift+PgUp …) become proxy actions registered with `registerShortcut`
+    (typing guard); all others go through `PerspectiveManager::assignShortcut(action, p, keys)`: while `p` is active the
+    action gets these keys in front (menus show them), its other keys stay unless the perspective uses them, and every
+    other action with the same key is suspended (restored on leaving, also after Options › Commands re-applies the
+    shortcuts). Signal `shortcutsRefreshed()` after every redistribution (tool tooltips follow the active key).
+  - **Help tables**: `perspective::helpTable(window, p)` renders the Markdown table of 15-tastenkuerzel.md
+    (`#keys-illustrator`, `#keys-indesign`); test `perspectiveSwitcherHelpTables` compares and, with
+    `VEK_WRITE_HELP_TABLES=1`, rewrites them.
+  - **Switch**: the dropdown lists them below the caption «Für Umsteiger» (a `QWidgetAction` label in `menu()`, the
+    same `chooseAction(p)` entries as Fenster › Perspektive). The question on create/open
+    keeps its two main choices; the link «Sie kommen von Adobe Illustrator oder InDesign? …» reveals two smaller
+    choices (`PerspectiveDialog::showSwitchers()`). Trademark note `perspective::trademarkNote()` in About and help.
+- **Machine default** (schools, clubs; `perspective::machinePolicy()`): `DefaultPerspective` =
+  `Simple|Advanced|Illustrator|InDesign`
+  (used while the user has no last perspective) and `AskPerspective` = `0|1` (default of the ask option) in
+  `HKLM\Software\TANGENTA` (MSI properties `PERSPECTIVE` and `ASKPERSPECTIVE`), `/etc/tangenta/tangenta.ini`
+  section `[Perspective]`, or the `ch.tangenta.Tangenta` plist (top level); `VEK_SYSTEM_CONFIG` replaces the file.
+- **Start page with search (stage B3)**, both perspectives: `StartPanel` shows «Was möchten Sie gestalten?», a search
+  field over the formats (`StartPanel::formats()`: real sizes, px formats at 96 dpi with px rulers via
+  `createDocument(…, docOptions)`) and the templates (`templates::scan()`), category chips and a main-colour filter.
+  Search and colour logic without UI in `src/app/TemplateSearch.{h,cpp}` (usable by B1's Vorlagen register):
+  `foldForSearch` (lower case, no accents, ä/ae → a …), `searchWords`, `categoryKeywords` (keywords per category of
+  every language folder, translated), `searchFields` + `matchScore` (all words must occur; title word start > title >
+  category > keyword), `colorBucket(QImage)` (rot, orange, gelb, grün, blau, violett, dunkel, hell) with a cache
+  `cachedColor`/`storeColor`/`saveColorCache` (`<CacheLocation>/template-colors-1.json`, key path + mtime). Previews
+  are read in a thread pool (`io::thumbnail`), templates without an embedded one are rendered on the GUI thread.
+  Signals `formatRequested(name, sizeMm, pixelUnits)` and `templateOpenRequested(path, title)`; MainWindow wraps both
+  in `withPerspectiveQuestion`. Enter opens the first hit (formats first while a search text is given), arrow down
+  moves into the hits.
+- **Equal spacing (stage B3)**, both perspectives: `src/core/EqualSpacing.{h,cpp}` (`spacing::snapMove`,
+  `snapEdges`, `measure`: pure geometry on bounding rectangles; row = objects overlapping the moved one across the
+  axis, chains of nearest neighbours) and `SnapEngine::prepareSpacing/snapSpacing/snapSpacingEdges/markSpacing`. The
+  pick tool applies it after the classic snapping, only on axes that snapping left free; markers travel in
+  `SnapResult::gaps`/`centerLines` and are painted by `Canvas::paintSpacingMarks` (violet, distance in mm). Also snaps
+  the selection's centre to the page centre lines while moving. Option `ws/alignguides/equalSpacing` (default on,
+  Options › Arbeitsbereich › Ausrichtungshilfslinien «Gleiche Abstände anzeigen»), independent of the alignment guides.
+- **«Einfach» bars (stage B2)** — `MainWindow::setupSimpleBars()` in `MainWindowSimple.cpp`, the only call in the
+  constructor:
+  - `SimpleTopBar` (toolbar `simpleTopBar`, own row above the property bar): «Startseite» (`showStartPage(bool)`: the
+    start page over the open documents, document commands locked like without a document; ends with the button, a new
+    or opened document or the switch to «Fortgeschritten»), undo/redo (the menu actions), document name and
+    `pageformat::describe()` of the current page, «Grösse ändern …», accent button «Herunterladen».
+  - Context bar = `PropertyBar::setCompact(true)` in Simple (`PropertyBarCompact.cpp`): signatures `compact:<kind>` with
+    `compactKind()` = page, text, rectangle, shape, line, image; tools with their own bar keep the full one.
+    `setImageSection(QWidget*)` puts a widget (stage C: B4's `SimpleImageBar`) in place of the placeholder buttons for a
+    selected bitmap (`imageActionRequested("edit"|"cutout"|"expand"|"trace"|"all")`); `setMoreMenu(fn)` fills «Mehr …».
+    Colours: `SimpleColorPopup` (CI colours as colour-style references, document colours, basic colours, «Weitere Farben …»).
+  - `SimplePageStrip` (bottom dock `simplePageStrip`): cached thumbnails (`PageThumbnailList`, own drag = one undo),
+    «+», context menu, «Rasteransicht» (multi-page view), zoom field.
+  - Download (`SimpleDownload.{h,cpp}`): `download::Purpose` PrintPdf (impose `PrintReady`, bleed = document bleed or
+    3 mm, mirrored, preset «Druckvorstufe», `exportImposedPdf`), SendPdf, Png, Jpg, Svg (one file per page,
+    «Name-<n>»); `DownloadPanel` popup; `MainWindow::downloadFor(purpose, pages, path)`; `download::setPathProvider`
+    replaces the file dialog in tests.
+  - «Grösse ändern …»: `ResizeDocumentDialog`, `MainWindow::resizeDocumentTo(size, copy)`, the work in
+    `Editor::scaleDocumentToPageSize` (all pages in every language and the master page, content scaled uniformly and
+    centred, `Editor::fitTransform`; one undo step). Formats: `PageFormats.{h,cpp}` (paper in mm, screen formats in px
+    at 96 dpi so a PNG export gives exactly their pixels).
+- **Sidebar of «Einfach»** (stage B1, `src/app/SimpleSidebar.{h,cpp}`, registers in `SimpleRegisters.{h,cpp}`, editor
+  commands in `EditorSimple.cpp`, wiring in `MainWindowSimple.cpp`): a Simple-only left dock `simpleSidebar` (no float/close,
+  no title bar) with a 72 px rail and a 290 px drawer; clicking the active register collapses the drawer.
+  `MainWindow::simpleSidebar()`; `addRegister(id, title, icon, widget, scroll = true)`, `setRegisterWidget(id, widget)` (the
+  old content is deleted; stage C: `setRegisterWidget("ki", SimpleKiPanel)`), `setCurrent(id)` (empty = collapse),
+  `current()`, `registers()`. Ids: `vorlagen`, `layouts`, `elemente`, `text`, `fotos`, `bildersuche`, `marke`, `ki`, `ebenen`; «?» opens
+  `SimpleSidebar::helpTopic(id)` = `simple-<id>` once that anchor exists in the German help, else the closest section.
+  Inserting: `insertElement(id, at)` (ids from `simple::elementIds()`/`frameIds()` and `table`), `insertText(level, at, style)`
+  (`heading`, `subtitle`, `body`, `letter`; CI paragraph styles via `simple::ciStyleFor`), `insertImage(data, name, at, frame)`;
+  drag data `SimpleSidebar::mimeFormat()` with `shape:<id>`, `frame:<id>`, `text:<level>`, `photo:<row>`; the sidebar
+  filters the canvas's drag/drop and double-click events (only in Simple). Photo frames are ordinary SuperClips (empty or
+  with one bitmap: `isPhotoFrame`); `Editor::fillPhotoFrame` puts a bitmap inside (cover, centred, one undo); an overlay
+  child of the canvas paints «Foto hierher ziehen» on empty frames (screen only). Templates: `Editor::applyTemplatePage` and
+  `insertTemplatePages` (uniform fit, centred, missing styles merged, one undo each), `io::firstPageSize` for «matching
+  first». Letters T/R/C/L are `registerShortcut` actions (`simpleInsertText`, `simpleInsertRectangle`, `simpleInsertEllipse`,
+  `simpleInsertLine`). The register «Bildersuche» (since 15.12.2026; before: «Fotos») embeds `ImageSearchPanel` (`ImageSearchDialog.h`, `Layout::Compact`), the same
+  search widget the dialog uses (`Layout::Dialog`). Objects can be hidden (`DrawObject::hidden`, serialized as `hidden`,
+  skipped by `Canvas::paintObject` and `Editor::pickableObjects`; the Advanced object manager shows a closed eye only for
+  hidden objects). Tests: `simple*` in `tests/tst_tools.cpp` use `simpledrag::setHandler` instead of a real `QDrag`.
+
+### «Einfach»: Bild und KI (stage B4)
+
+`src/app/SimpleImageTools.{h,cpp}`, `SimpleImagePages.{h,cpp}`, `SimpleImageWidgets.{h,cpp}`: the image and AI
+features of «Fortgeschritten» in simple form (decision 5). Everything runs through the existing implementations; no
+algorithm is duplicated.
+
+- `SimpleImageTools` (one per window, `MainWindow::simpleImageTools()`, a friend of `MainWindow`): entry points on the
+  selected bitmap (`Editor::selectedImage`) – `enhance()`, `expand()`, `cutout()` / `cutoutMore()`, `effects(group)`,
+  `straighten()`, `crop()`, `traceImage()`, `drawWithAi()`, `translateText()`, `showAssistant()`, `setupAi()`,
+  `showBitmapMenu(pos)`; `available(Need, &reason)` (Image, AiImage, AiText, Document) gives enabled states and the
+  reason; signal `stateChanged()` (selection, document, options/AI accounts, coalesced).
+- `SimpleImageDialog`: frame of the simple dialogs (content, «Mehr …» = result `More`, «Abbrechen», «Anwenden»); each
+  instance sets the help topic of its function. Pages: `SimpleEffectsPage` (gallery: groups Künstlerische Striche,
+  Fotofilter, Kreativ, 3D; thumbnails from a 128 px copy and the preview from a 520 px copy in the thread pool; one
+  «Stärke» slider), `SimpleStraightenPage` (angle slider, grid), `SimpleTracePage` (SuperTrace presets Logo, Foto
+  detailliert, Strichzeichnung), `SimpleAiPage` (chips, optional wish, one button that starts the request of an
+  invisible engine dialog – `AiImageDialog`, `AiExpandDialog`, `AiArtDialog` – and polls it; «Mehr …» shows that
+  engine dialog with the variants already fetched).
+- Presets: `simpleimage::presets()` – each one an fx effect id plus a `setup(values, strength, longSide)` (pixel
+  values relative to the image's long side) or `mix` (strength = share of the effect over the original). «Anwenden»:
+  `fx::apply` on the full image in `computeInBackground` → `Editor::setImagePixels` (one undo step). «Mehr …» opens
+  the effect's own dialog with the preset's values (`setBitmapEffectValues`).
+- One-click cutout: `SubjectFinder` (local BiRefNet, download prompt if missing) with `AiProgressWindow`, then
+  `CutoutAssistant::cutOutWithMask` (the assistant's edge band, `cutout::solveAlpha`, `compose`) in a thread. Without
+  ONNX Runtime it opens the Freistellungs-Assistent.
+- «Auflösung erhöhen» (`upscale()`, `Need::Upscale`): triggers the QAction `bitmapUpscale` of the main window
+  (Bitmaps › Auflösung mit KI erhöhen …, `UpscaleDialog`), looked up by objectName at click time; without it the entries
+  would be disabled («In dieser Fassung noch nicht verfügbar»).
+- Widgets: `SimpleImageBar(tools)` (context bar section for a bitmap; buttons `simpleImage-<id>`) and
+  `SimpleKiPanel(tools)` (KI register; buttons `simpleKi-<id>`).
+
+### «Einfach»: how the parts fit (stage C1)
+
+- `MainWindow::createSimpleSidebar()` puts `SimpleKiPanel(*simpleImageTools())` into the KI register
+  (`setRegisterWidget("ki", …)`; the register is created without its own scroll area, the panel has one).
+  `setupSimpleBars()` gives the context bar `SimpleImageBar` as image section (its own «Mehr …» hidden: the bar ends with
+  «Mehr …», which offers the Bitmaps menu for an image); the placeholder buttons of B2 are gone.
+- The Vorlagen register searches like the start page (`templates::searchWords`, `searchFields` with
+  `categoryKeywords`, `matchScore`, best hits first) and keeps its «Passend für …» grouping
+  (`TemplatesRegister::shownPaths()` for tests). Format names come from `pageformat::name()` (`PageFormats.h`).
+- Numbers in the new displays use `uiLocale()` (`Language.h`: locale of the UI language, no group separator; German
+  shows a decimal comma even when the system region uses a point): `pageformat::number/sizeText/describe/name`, the
+  start page formats, the equal-spacing markers, «Geraderichten», the resize dialog and the compact page fields.
+- «Präsentation 16:9» is 1920 × 1080 px on the start page as in `pageformat::formats()`.
+- In «Einfach» the page navigator under the canvas (`pageNavigator`) is hidden; the page strip shows the pages.
+- «Startseite» in the top bar hides sidebar, context bar and page strip like the documentless start page
+  (`m_stateBeforeDocumentless`; the perspective host saves the layout from before, also on a switch).
+- Compact context bar: «Mehr …» follows the buttons; `PropertyBar::fitCompact()` drops the labels of buttons from the
+  right while the row is wider than the bar (on rebuild and resize).
+- Hidden objects (`DrawObject::hidden`) are skipped by everything that paints through `Canvas::paintObject` (screen,
+  print, PDF, PNG, SVG, EPS, AI) and explicitly by DXF (no empty layer), CDR (no empty group) and the PDF preflight
+  (`forEachObject`).
+- The Simple KI cards keep their description when only the AI access is missing (the hint above the cards says so);
+  the reason stays in the tooltip.
+- Simple «Datei» menu: Neu, Neu aus Vorlage, Öffnen, Zuletzt geöffnet | Speichern, Speichern unter, Als Vorlage
+  speichern | Grösse ändern … | Herunterladen …, Als PDF freigeben, Exportieren, Drucken | Beenden.
+- Test `simpleOverview` renders the whole window in «Einfach» with a bundled template (1366 × 768, 1920 × 1080,
+  1024 × 768; light and dark with `VEK_SCREENSHOT_DIR`) and checks that the top bar, the context bar and the sidebar
+  rail are not cut off.
+
+### «Einfach»: register «Elemente» and first-start hints (0.96, ROKA 15.12.2026)
+
+- Content without UI in `src/app/SimpleElements.{h,cpp}` (namespace `vek::simple`): `Catalog` (every entry with id,
+  section, group, UI name and extra search words; `section()`, `find()`, `search(query, within)` grouped by section, best
+  first, using `templates::searchWords/searchFields/matchScore` from `TemplateSearch.h`), `makeElement(id, editor)` for
+  every id (shapes `rect` … `perfect-<kind>`, `polygon`, `star`, `spiral`; lines `line*`; brush strokes `brush-*` =
+  `CurveObject` with `ArtisticMedia::Kind::Preset`; frames `frame-*`; grids `grid-*` = group of SuperClips in
+  `marginArea()` with `gridGap()`; backgrounds `bg-*` = rectangle over `backgroundArea()` (page + bleed, at least 3 mm);
+  stickers `sticker-*`; icons `icon-o-<name>` / `icon-f-<name>`; `table`). Colours: `elementColors(editor)` (CI: first
+  chromatic house colour and the second, CI text colour and font; otherwise petrol `defaultPrimary()` and amber).
+  Charts (`chart-*`) only map to the QAction objectNames `insertChartColumn` … `insertChartProgress` (`chartAction`).
+- Icons: `SimpleIcons.cpp` reads `:/elements/tabler-icons.tsv` (Tabler Icons, MIT, generated by `tools/tabler-icons.py`
+  from the official repository; one line per icon with category, tags and SVG path data of the outline and filled
+  version) and `:/elements/icon-keywords.txt` (own keywords for categories and ~400 icons in de en fr it es pt zh; the
+  column of the UI language gives the tooltip name). Both are compiled with `rcc -compress 9`. Inserted icons are a
+  `GroupObject` with `accent` holding `CurveObject`s: outline strokes keep Tabler's look (2/24, round caps and joins,
+  `Style::scaleWithObject`), filled parts are made even-odd safe with `pathops::withoutOverlaps`.
+- Strokes and accents («Striche und Akzente», section `Strokes`, ids `stroke-<type>-<n>`): `SimpleStrokes.cpp`, about 130
+  generated hand-drawn marks in six groups (underlines, brush strokes and swooshes, dividers, arrows, circles and marks,
+  brackets and frames) plus the six older artistic-media brush strokes (`brush-*`). Each mark is drawn in a unit space
+  (width 100) from Catmull-Rom spines with seeded wobble (`Rng`, value noise; the seed comes from the type name, so an id
+  always gives the same mark) and width profiles (tapered, brush with round nose, marker, pencil, calligraphic nib by
+  direction); `Ink::stroke` turns spine + width into short band polygons of one orientation, `QPainterPath::simplified()`
+  unites them and `pathops::fitRegion` fits smooth Béziers. The result (cached per id) is one filled `CurveObject` in one
+  colour (main colour; highlighters in the second colour), so it prints crisply, scales and recolours like any shape.
+  Thumbnails get a thin contour in the fill colour so fine strokes stay readable at tile size.
+- Round 3 (shapes, lines, frames, grids in the quantity of a design tool): `SimpleLibrary.h` (namespace
+  `vek::simple::library`) lists `shapes()`, `lines()`, `frames()`, `grids()` as `Item`s (id, group, name, English name,
+  keywords; entries of stage B1 such as `rect`, `perfect-<k>`, `line-arrow`, `frame-circle`, `grid-4` keep their ids and
+  are only placed in a group) and `overviewIds(section)`. `SimpleShapes.cpp`: about 290 shapes `shape-*` in 16 groups;
+  real objects where TANGENTA has them (`PolygonObject` polygons and stars, `RectangleObject` with round/scallop/chamfer
+  corners per corner, `EllipseObject` pies, `PerfectShapeObject` with a moved glyph for callout tails), otherwise curves
+  built in a 100-unit field with the helpers of `SimpleGeometry.h` (regular polygons, rounded corners, polar and
+  parametric outlines, unions via `pathops`, inner bands, block arrows along a spine) and fitted back to Béziers with
+  `pathops::fitRegion`; every shape fits a square of the given width, main colour, no outline. About 44 lines in four
+  groups (styles, arrows, line ends, curved/angled); `outline::arrowShape` gained the open triangle, square and diamond
+  (13–15, even-odd holes) and `withArrows` ignores indices it does not know (files of newer versions). The «Linienenden»
+  menu of the compact context bar (`buildCompactLineStyle`) gets, below its quick choices, every line end for «Anfang»
+  and «Ende» separately as tiles (`PropertyBar::buildCompactLineEnds`, `PropertyBarLineEnds.cpp`; one undo step via
+  `Editor::setSelectionOutlineShape`); it works for every open curve without fill. `SimpleFrames.cpp`: about 125 photo frames `frame-*` (shapes of the library as
+  frames, film and photo, devices drawn as groups whose screen is the SuperClip, paper with torn edges/tape/curl,
+  flowers, colour splashes and retro ornaments in the main colour with `GroupObject::accent`, letters A–Z and digits
+  0–9 from an own bold geometric face: skeleton strokes united and clipped to the cap height, `glyphOutline`, so they
+  never depend on installed fonts) and about 160 grids: `layoutCells(description, area, gap)` reads `h(…)`/`v(…)` trees
+  with weights, `gCxR` and `cCxR:col,row,w,h;…`; the table `SimpleGrids.inc` is generated by a script that enumerates
+  row/column partitions, big-plus-small layouts, mosaics and pinwheels, removes duplicates and picks per field count.
+  The register shows the sections Formen, Striche und Akzente and Rahmen und Raster group by group (one row each with
+  «Alle … ›», `ElementsRegister::openGroup`), grid groups in tiles of the page format.
+- Graphics («Grafiken», section `Graphics`, ids `gfx-<collection>-<key>`): `SimpleGraphics.cpp` reads the data pack
+  `graphics/graphics.pack` next to the program (Windows), `share/tangenta/graphics` (Linux), `Resources/graphics` (macOS) or
+  the source tree (`VEK_GRAPHICS_SOURCE`, development); `TANGENTA_GRAPHICS_PACK` overrides it (tests). The pack is built by
+  `tools/graphics-pack.py` from the official releases of Microsoft Fluent Emoji (MIT; Color and Flat, default skin tone),
+  OpenMoji (CC BY-SA 4.0) and Simple Icons (CC0; brand licences checked against GPLv3): magic `TGFXPACK`, a qCompress'd
+  UTF-8 index (sources, block offsets, one line per graphic with English name, tags, Unicode group/subgroup, brand colour)
+  and qCompress'd blocks of about 64 KB holding the unmodified SVG files; only the index is read when the register opens,
+  blocks are decompressed on demand (small LRU cache). German names, synonyms, category words, extra theme members and the
+  showcase tiles come from `resources/elements/graphics-keywords.txt` (keyed by the English CLDR names). Themes (`kSets`) map
+  Unicode subgroups to about 25 sets plus occasion sets (Christmas, Easter, carnival, Swiss national day, school). Inserting
+  runs the SVG import (`svg::read`), lets strokes and blur scale with the object and fills logos with the brand colour.
+  The drill-down is `SimpleGraphicsPane` (themes with one row each, one theme as a virtual list with style chips, results).
+  «Farben ändern» (`graphics::mainColors`, `graphics::recolor`): fills, strokes and gradient stops are clustered in CIE Lab
+  (lightness weighted half, so shades of one colour stay together), weighted by area; replacing a main colour moves every
+  member by the Lab offset of the representative, so gradients and shading survive. The compact property bar shows the
+  button instead of «Füllung» for a single multi-coloured group without accent.
+- SVG import (`SvgImport.cpp`) for these graphics: presentation attributes of the root are inherited (`fill="none"`),
+  radial gradients that `gradientTransform` stretches, rotates or skews keep their ellipse (the shape is built in gradient
+  space and gets the mapping as object transform, because `Fill` only knows circles), Figma «layer blur» filters become
+  `Effect::Blur` (shadow filters from `SourceAlpha` are dropped), `clip-path`, alpha masks and black/white luminance masks
+  (Figma «inside»/«outside» strokes, the fill may come from the mask element) become a `SuperClipObject` with a hidden
+  frame (`cutOut` for «outside»), gradient strokes get the mean colour of their stops, filled open sub-paths are closed
+  (`svg::closedSubpaths`; SVG fills them, curves do not), nonzero paths are rewritten for the even-odd curves
+  (`svg::nonzeroAsEvenOdd`: nested sub-paths whose edge does not change the fill are dropped, partly overlapping ones are
+  merged with `pathops::withoutOverlaps`), and packed arc flags («a.5.5 0 00.5.5») are read one character each.
+- Stickers: `SimpleStickers.cpp`, own designs built from ellipses, rectangles, polygons, perfect shapes and artistic text
+  in units of the sticker width; texts via `SimpleSidebar::tr`. `GroupObject::accent()` (serialized as `accent`) marks
+  the main colour: `Editor::setSelectionFill` and `applyStyle("color", …)` on such a group call
+  `GroupObject::recolorAccent`, which recolours only fills, strokes and text runs in that colour (light text stays).
+- Backgrounds: `Editor::setPageBackground(object, label)` puts the object alone on the locked layer «Hintergrund»
+  (`Editor::backgroundLayerName()`, index 0 of the current page, created when missing; replaces, never stacks; one undo
+  step), `removePageBackground`, `pageBackgroundLayer()`, `pageBackground()`.
+- UI: `SimpleElementsRegister.{h,cpp}`. `ElementsRegister` (built on first show) has a search field, an overview with
+  one `TileView` per section and «Alle anzeigen ›», a results page and a section page («‹ Elemente», scoped search,
+  groups; icons as one scrolling list with Umriss/Gefüllt and category). `TileView` is a `QListView` in icon mode with
+  a model of catalog indices (virtual, uniform tiles that fill the width); click → `SimpleSidebar::insertElement(id)`,
+  drag → `shape:<id>`. On a section page the register sets the property `helpTopic` = `simple-elemente-<section key>`;
+  the sidebar's «?» opens it once the German help has that anchor (else `simple-elemente` / the fallback).
+  Thumbnails are requested by the delegate, rendered lazily (icons, charts and «Mehr» directly,
+  objects through a hidden `Canvas` on a small document) and cached per id, size, colours, page size and scheme.
+  `SimpleSidebar::insertElement` handles every id: charts trigger their action (a drop then moves the new chart to the
+  drop point and `Document::mergeUndo` keeps one undo step; without the action the tile is disabled with the hint
+  «Diagramme folgen in dieser Version.»), `more-*` the hooks (`insertQrCode`,
+  `insertQrBill`, `insertBarcode`), `bg-*` the page background, `grid-*` is added in place, the rest is centred.
+- First-start hints: `SimpleHints.{h,cpp}` (`MainWindow::simpleHints()`): three non-modal bubbles (child widget of the
+  main window, arrow to the target) on the sidebar, the context bar and «Herunterladen»; `maybeShow()` after opening a
+  document, leaving the start page and switching to «Einfach»; once per user (`QSettings` `simple/hintsShown`); only
+  when `SimpleHints::setEnabled(true)` (main.cpp, not offscreen) unless `start(true)`; Hilfe › «Hinweise wieder
+  anzeigen» (`helpShowHints`, visible in «Einfach» only) calls `reset()`.
+- Small fixes: the status bar no longer reserves the width of the hidden busy panel (fixed minimum height instead);
+  `simplestyle::radioSheet()` (SimpleWidgets.h) gives radio buttons a visible ring and dot in the dark scheme (download
+  panel, resize dialog); `SimplePageStrip::setCompact` (automatic below a window height of 900 px: 40 px thumbnails with
+  the number inside, grid view and zoom in one row).
+
+### «Einfach»: registers «Layouts» and «Bildersuche» (0.96, ROKA 15.12.2026)
+
+- Geometry without UI in `src/core/BasicLayouts.{h,cpp}` (namespace `vek::basiclayout`, tested in tst_core): 40 basic
+  layouts in four groups (Nur Fotos, Foto und Text, Text, Mit Farbfläche). A `Field` (photo, round photo, polaroid,
+  colour block, title, subtitle, body, quote, caption, list, agenda) is a rectangle in fractions of the margin area;
+  edges in `bleed` reach the bleed instead («randlos»), interior edges move in by half the gap (edges in `tight` touch),
+  `inset` keeps text off the edge of a colour block. `place(layout, page, margins, bleed, gap)` gives page rectangles
+  and outlines (a polaroid is the largest rotated card that fits its field), so every layout fits portrait, landscape
+  and square pages.
+- Objects and UI in `src/app/SimpleLayouts.{h,cpp}`: `layoutLook(editor)` (colours from `elementColors`, fonts and
+  paragraph styles from the CI or the document via `simple::documentStyleFor`), `layoutPage(editor)` (`marginArea`,
+  bleed of `backgroundArea`, `gridGap`), `makeLayout(id, editor)` (empty SuperClip photo frames «Foto n» made with
+  `simple::makePhotoFrame`, paragraph text frames with sample text that shrink until nothing overflows, colour blocks),
+  `layoutThumbnail(...)` (QPainter: page in the page's proportions, gradient photo fields, titles in the title font,
+  text as lines). `LayoutsRegister` (search, overview per group, «Alle anzeigen ›», results) shows `TileView`s; the
+  tile view takes any `TileSource` (`SimpleElementsRegister.h`: id, name, tooltip, thumbnail, drag data), implemented by
+  `ElementsRegister`, `LayoutsRegister` and `PhotosRegister`.
+- Applying: `SimpleSidebar::applyLayout(id)` (click, Enter in the search, drop of `layout:<id>` on the canvas, deferred
+  out of the drop). If `Editor::pageHasEditableObjects()`, a `QMessageBox` `simpleLayoutQuestion` asks «Layout
+  hinzufügen» / «Seite ersetzen» / «Abbrechen» with «Nicht mehr fragen» (`simple::layoutMode()`, QSettings
+  `simple/layoutMode`; «Wieder fragen» at the bottom of the register resets it). `Editor::applyPageLayout(objects,
+  replace, label)` is one undo step; replace removes the objects of the unlocked visible layers (the locked background
+  stays).
+- «Bildersuche»: `ImageSearchRegister` (SimpleRegisters.h) embeds `ImageSearchPanel` (`Layout::Compact`) with its own
+  scrolling list; click inserts (or fills the selected photo frame), drag data `photo:<row>`. «Fotos» (`PhotosRegister`)
+  keeps «Bild einfügen …», the drop area, the images used in the document (`documentImageKeys()`, tiles with drag data
+  `docimage:<key>`, click inserts again or fills the selected frame) and the link «Bilder im Internet suchen ›».
+- Rail: the register buttons sit in a scroll area without scroll bars; `SimpleSidebar::fitRail()` picks the largest
+  density that fits (`railDensity()`: normal 54 px, compact 44 px with smaller icons and text, tight = icons only).
+- `simple::bigButton` is a `BigButton` with height-for-width: the button grows with its wrapped title and description
+  (before, the fixed vertical size policy of `QPushButton` cut the second line off).
+- No templates: `TemplatesEmptyState` (`TemplatesEmptyState.{h,cpp}`) replaces the empty list in the Vorlagen register
+  (`TemplatesRegister::missingState()`) and on the start page (`StartPanel::templatesMissing()`): reason with the folder
+  in use (`templates::globalFolder()`), «Ordner wählen …» (sets `global/templates/global` through `Options`, which also
+  writes HKCU; disabled when the IT locks the folder) and on Windows «Vorlagen mit dem Setup installieren …»
+  (`setupModifyCommand()`: `ModifyPath` of the TANGENTA entry under HKCU/HKLM `...\Uninstall`, the visible bundle
+  before the hidden MSI; otherwise `update::downloadPage`). Tests replace the folder dialog and the launcher
+  (`setFolderChooser`, `setLauncher`).
+
+### «Einfach»: templates page by page, favourites, recently used (0.96, ROKA 15.12.2026; L04, L05, L22)
+
+- Pages of a template: `io::pageSizes(path)` (core, reads only document.json, skips language variants),
+  `templates::pageCount(path)`, `templates::pagePreview(info, page, maxSide)` (page 0 = `preview()`, others rendered from
+  the last loaded template, cached on disk like the first page) and `templates::similar(info, all)` (same category,
+  colour bucket, aspect) in `src/app/TemplatePages.{h,cpp}`.
+- Editor: `insertTemplatePages(source, pages, label)` (chosen pages only) and `replacePagesWithTemplate(source, label)`
+  (all pages of the document, with their language variants, replaced by the template's pages in the current page size;
+  one undo step). `applyTemplatePage(source, page, …)` already took a page.
+- Vorlagen register (`TemplatesRegister`): own tile delegate (image, two-line title, star, «2 von 5» while paging);
+  hovering a tile pages through it (`hoverItem`, `stepHover`, 900 ms); click menu with page submenus
+  (`simpleTemplateThisPage-<n>`, `simpleTemplateNewPage-<n>`), «Alle Seiten durch diese … ersetzen …» (question
+  `simpleTemplateReplaceQuestion`, QSettings `simple/vorlagen/replaceNoAsk`), details and favourite toggle. The detail view
+  (`SimpleTemplateDetail.{h,cpp}`, `TemplatesRegister::showDetail`) replaces the list inside the register: big preview,
+  all pages, commands for the chosen page or all pages, star, «Ähnliche Vorlagen»; help topic `simple-vorlagen-details`.
+- Start page tiles page through on hover and carry the star; the chip «Favoriten» filters (`\x01fav`).
+- Favourites and recently used: `simple::Usage` (`SimpleUsage.{h,cpp}`, QSettings `simple/<area>/favorites|recent`,
+  areas `vorlagen`, `layouts`, `elemente`, at most 12 recent, signal `changed(area)`). `TileSource::tileUsageArea()` turns
+  on the star in `TileView` (painted by the shared delegate, toggled by a click on `TileView::starRect(row)`);
+  `UsageSections` shows «Favoriten» and «Zuletzt verwendet» above the overview of Layouts and Elemente (hook in
+  `ElementsRegister::buildOverview`; recent from `ElementsRegister::activate`, drops of `shape:` on the canvas and
+  `SimpleSidebar::applyLayout`). `TileView::repaintSoon()` repaints while thumbnails are still being rendered.
 
 ## Real 3D (ray tracer)
 

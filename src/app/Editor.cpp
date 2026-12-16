@@ -1,6 +1,7 @@
 #include "Editor.h"
 
 #include "BlurBake.h"
+#include "ChartObject.h"
 #include "ConnectorObject.h"
 #include "ImageObject.h"
 #include "ImagePool.h"
@@ -754,7 +755,7 @@ QList<const DrawObject*> Editor::pickableObjects() const
             if (!layer || !layer->visible() || layer->locked())
                 continue;
             for (int i = 0; i < layer->childCount(); ++i) {
-                if (auto* o = node_cast<DrawObject>(layer->child(i)))
+                if (auto* o = node_cast<DrawObject>(layer->child(i)); o && !o->hidden()) // ausgeblendete: nicht anklickbar
                     result.append(o);
             }
         }
@@ -2382,6 +2383,8 @@ NodeId Editor::replaceObjectWithCurve(NodeId id, const QList<SubPath>& paths, co
     curve->setStyle(o->style());
     curve->copyEffects(*o);
     curve->setName(o->name());
+    curve->setHyperlink(o->hyperlink()); // Link und Alternativtext bleiben beim Umwandeln
+    curve->setAltText(o->altText());
     const NodeId parent = o->parent()->id();
     const int index = o->indexInParent();
     Transaction tx(*m_doc, label);
@@ -3157,6 +3160,11 @@ void Editor::setSelectionFill(const Fill& fill)
     remember(fill.isGradient() ? tr("Farbverlauf") : tr("Füllung"), [this, fill] { setSelectionFill(fill); });
     Transaction tx(*m_doc, fill.isGradient() ? tr("Farbverlauf") : tr("Füllung"));
     for (NodeId id : ids) {
+        // Abzeichen und Sticker («Einfach»): nur die Teile in der Hauptfarbe, Schrift und Verzierungen bleiben
+        if (const auto* group = m_doc->findAs<GroupObject>(id); group && group->accent() && fill.type == Fill::Type::Solid) {
+            tx.modifySubtree<GroupObject>(id, [&fill](GroupObject& g) { g.recolorAccent(fill.color); });
+            continue;
+        }
         tx.modifySubtree<DrawObject>(id, [&fill](DrawObject& o) {
             o.editStyle([&](Style& s) { s.fill = fill; });
             // Ganzer Text gewählt: eigene Zeichenfarben weichen der neuen Füllung, sonst bleibt der Text unverändert
@@ -4019,6 +4027,13 @@ void Editor::applyStyle(const QString& kind, const QString& name, bool fill)
     for (const DrawObject* o : selectedObjects()) {
         if (isLocked(o->id()))
             continue;
+        // Abzeichen und Sticker: die Farbe als Wert auf die Teile in der Hauptfarbe (ein Verweis färbte alles)
+        if (const auto* group = node_cast<GroupObject>(o); group && group->accent() && kind == QLatin1String("color") && fill) {
+            if (const ColorStyle* c = sheet.color(name)) {
+                tx.modifySubtree<GroupObject>(o->id(), [c](GroupObject& g) { g.recolorAccent(c->color); });
+                continue;
+            }
+        }
         tx.modify<DrawObject>(o->id(), [&](DrawObject& d) {
             if (kind == QLatin1String("object")) {
                 d.setObjectStyle(name);
@@ -4179,6 +4194,54 @@ bool Editor::canConvertSelectionToCurves() const
     return false;
 }
 
+namespace {
+
+// Diagramm in Kurven: je Fläche bzw. Linie eine Kurve in ihrer Farbe, je Beschriftung ein Grafiktext an der Stelle der
+// Glyphen (bleibt als Text bearbeitbar)
+void chartToGroup(Transaction& tx, NodeId group, const ChartObject& c)
+{
+    const ChartObject::Drawing& d = c.drawing();
+    const QTransform t = c.transform();
+    for (const ChartObject::Shape& s : d.shapes) {
+        std::unique_ptr<CurveObject> curve = CurveObject::fromPath(s.path);
+        if (!curve || curve->subPaths().isEmpty())
+            continue;
+        curve->setTransform(t);
+        Style style;
+        style.fill = s.fill ? Fill::solid(*s.fill) : Fill::none();
+        style.stroke.reset();
+        if (s.stroke && s.width > 0.0) {
+            style.stroke = s.stroke;
+            style.strokeWidth = s.width;
+            style.cap = s.round ? Style::Cap::Round : Style::Cap::Flat;
+            style.join = s.round ? Style::Join::Round : Style::Join::Miter;
+        }
+        curve->setStyle(style);
+        tx.insert(group, -1, std::move(curve));
+    }
+    const QString family = c.fontFamily().isEmpty() ? CharFormat().family : c.fontFamily();
+    for (qsizetype i = 0; i < d.labels.size() && i < d.texts.size(); ++i) {
+        const ChartObject::Label& l = d.labels[i];
+        auto text = std::make_unique<TextObject>(TextObject::Kind::Artistic);
+        text->setPlainText(l.text, CharFormat(family, l.sizePt, l.bold, false, false, l.color));
+        Style style;
+        style.fill = Fill::solid(l.color);
+        style.stroke.reset();
+        text->setStyle(style);
+        // Genau auf die Glyphen des Diagramms schieben
+        QRectF have;
+        for (const TextObject::Piece& piece : text->pieces())
+            have = have.united(piece.path.boundingRect());
+        const QRectF want = d.texts[i].path.boundingRect();
+        const QPointF shift = have.isValid() && want.isValid() ? want.topLeft() - have.topLeft() : l.origin;
+        text->setTransform(QTransform::fromTranslate(shift.x(), shift.y()) * t);
+        text->setName(l.text);
+        tx.insert(group, -1, std::move(text));
+    }
+}
+
+} // namespace
+
 void Editor::convertSelectionToCurves()
 {
     const QList<NodeId> ids = topLevelSelection();
@@ -4194,6 +4257,8 @@ void Editor::convertSelectionToCurves()
                 curve->copyEffects(*o);
                 curve->setPathEffects({});
                 curve->setName(o->name());
+                curve->setHyperlink(o->hyperlink());
+                curve->setAltText(o->altText());
                 const NodeId parent = o->parent()->id();
                 const int index = o->indexInParent();
                 tx.remove(id);
@@ -4208,6 +4273,22 @@ void Editor::convertSelectionToCurves()
         }
         const NodeId parent = o->parent()->id();
         const int index = o->indexInParent();
+        if (const auto* chartObject = node_cast<ChartObject>(o)) {
+            // Diagramm: eine gewöhnliche Gruppe aus Formen und Texten (Effekte wie Transparenz gehen an die Gruppe)
+            auto group = std::make_unique<GroupObject>();
+            group->copyEffects(*o);
+            group->setName(o->name().isEmpty() ? tr("Diagramm") : o->name());
+            group->setHyperlink(o->hyperlink());
+            group->setAltText(o->altText());
+            // Kopie zuerst: nach tx.remove gibt es das Diagramm nicht mehr
+            const std::unique_ptr<Node> copy = serial::fromJson(serial::toJson(*chartObject));
+            tx.remove(id);
+            const NodeId groupId = tx.insert(parent, index, std::move(group));
+            if (const auto* kept = node_cast<ChartObject>(copy.get()))
+                chartToGroup(tx, groupId, *kept);
+            result.append(groupId);
+            continue;
+        }
         if (o->blurRamp().isActive() && !node_cast<ImageObject>(o)) {
             // Unschärfe wird dauerhaft: Gruppe aus Stufenkonturen (bake::blurToContours)
             QList<bake::Part> parts;
@@ -4299,6 +4380,8 @@ void Editor::convertSelectionToCurves()
         curve->copyEffects(*o);
         curve->setEnvelopes({});
         curve->setName(o->name());
+        curve->setHyperlink(o->hyperlink());
+        curve->setAltText(o->altText());
         tx.remove(id);
         result.append(tx.insert(parent, index, std::move(curve)));
     }

@@ -20,6 +20,9 @@ Some tasks need several commands in the right order: printing a booklet, creatin
 | turn a scanned logo into vectors | [Tracing a logo or sketch](#workflow-trace) |
 | gather all files for a print shop or colleagues | [Collecting files for handover](#workflow-collect) |
 | create images for a website or social media | [Exporting for the web and social media](#workflow-web) |
+| design a flyer quickly, without the many tools | [Designing a flyer in "Simple"](#workflow-flyer-simple) |
+| make photos that are too small sharper for printing | [Upscaling images for print](#workflow-upscale) |
+| show numbers from Excel or Calc as a chart | [Creating a chart from an Excel or Calc table](#workflow-chart) |
 
 ## Printing on your own printer {#workflow-print}
 
@@ -48,7 +51,7 @@ You want to have a poster, a flyer or a calendar printed professionally. Print s
 1. Create the document in the **final format** right away (for example A4 or 85 x 55 mm), with **File > New** or in the property bar with no object selected.
 2. Ask the print shop for the **bleed** (often 2 or 3 mm). Enter it under **Tools > Options … > Document > Page Size** in **Bleed:** and turn on **Show bleed area**: a dashed red line now shows how far images and areas must extend beyond the page edge.
 3. Drag background images and color areas that should reach the edge **up to the dashed line**. Important text and logos, on the other hand, keep a few millimeters away from the page edge.
-4. Check the images: for print they need about 300 dpi at the printed size. An image that you enlarge a lot becomes blurred.
+4. Check the images: for print they need about 300 dpi at the printed size. An image that you enlarge a lot becomes blurred. Upscale images that are too small as described in [Upscaling images for print](#workflow-upscale).
 
 **Writing the PDF**
 
@@ -264,7 +267,7 @@ You want to give a document to a print shop, an agency or another computer, with
 1. Save the document.
 2. Choose **File > Collect for output …** and a target folder. TANGENTA creates the folder "‹Name› – Output" in it.
 3. It contains: a copy of the document (`.vek`), a PDF of all pages, the folders "Fonts" (all font files used), "Images" (the images in their original form), "Linked documents" for placed pages, and the report "Output-Info.txt".
-4. Read the message at the end: it names fonts for which no font file could be found and images with low resolution (below 200 dpi). Replace such images or clarify this with the recipient.
+4. Read the message at the end: it names fonts for which no font file could be found and images with low resolution (below 200 dpi). Replace such images, upscale them as described in [Upscaling images for print](#workflow-upscale) or clarify this with the recipient.
 5. Pack the folder (for example as a ZIP file) and send it.
 
 > **Caution:** Check the license of the fonts before you pass on font files. A PDF without font files is often enough: in the [print-ready PDF](#workflow-print-pdf), the fonts are embedded.
@@ -287,7 +290,68 @@ You want to create a graphic, a post or a banner as an image for a website or so
 
 > **Tip:** **File > Publish to the Web: HTML …** writes several pages as a small website.
 
+> **Tip:** In "Simple" it is quicker: **Resize …** turns a poster into an Instagram post (1080 × 1350 px), for example, and **Download > PNG image** writes each page with exactly these pixels. See [Resize](21-einfach.md#simple-resize) and [Download](21-einfach.md#simple-download).
+
 More information: [Exporting](12-dateien.md#dlg-export).
+
+## Designing a flyer in "Simple" {#workflow-flyer-simple}
+
+You want to design a flyer quickly, for example for a club party, and send it to the print shop as a PDF. All you need is the "Simple" perspective.
+
+1. **Get started:** Click the button with the current perspective at the top right next to the menus and choose **Simple**. If no document is open, you see the start page; otherwise **Home** in the top bar opens it.
+2. **Choose a template or format:** Type "flyer" into the search field of the start page. Click a template you like, or the **Flyer A5** format for an empty page. If TANGENTA asks how you would like to work, click **Simple**.
+3. **Put a template on an empty page (if you started empty):** Open the **Templates** tab on the left, click a template and choose **Apply to This Page**.
+4. **Change the texts:** Double-click a text of the template and type your text. Change font, size, color and alignment at the top in the context bar. Insert another text in the **Text** tab or with the `T` key.
+5. **Insert photos:** Open the **Photos** tab, search for a subject and drag the photo onto a photo frame of the template or to a free spot. Drag your own photos from File Explorer onto the page or get them with **Insert Image …**. A double-click on the frame selects the photo inside it; move or enlarge it until the section is right.
+6. **Decorate (if you like):** In the **Elements** tab you find stickers such as "New" or "Grand Opening", icons and backgrounds. One click inserts; change the color in the context bar.
+7. **Check the bleed:** Click an empty spot next to the page so that nothing is selected. The context bar shows **Bleed:**; enter the print shop's value (usually 3 mm). Backgrounds and photos that go up to the edge must extend beyond the page edge.
+8. **Download:** Click **Download** at the top right, then **PDF for the print shop**. Leave **All** pages selected and click **Download**. Save the file; TANGENTA suggests "Name – print-ready.pdf".
+9. **Save:** Also save the flyer with **File > Save** (`Ctrl+S`) as a `.vek` file. Only then can you change it later.
+
+> **Caution:** Important text and logos need a few millimeters of distance from the page edge; otherwise the print shop may cut into them.
+
+> **Caution:** For printing, photos need about 300 dpi at the printed size. Upscale photos that are too small as described in [Upscaling images for print](#workflow-upscale). Many free photos require attribution: put the credit on the flyer in small print.
+
+More information: [Working in Simple](21-einfach.md), [The start page](21-einfach.md#simple-start), [Download](21-einfach.md#simple-download), [Print-ready PDF for the print shop](#workflow-print-pdf).
+
+## Upscaling images for print {#workflow-upscale}
+
+You want to have a document printed, but some photos have too few pixels for their size on the page. In print they would be blurry. With the AI you upscale all photos that are too small at once, without changing the layout.
+
+1. **Find images that are too small:** Choose **File > Share as PDF …**, under **PDF preset:** choose **Prepress** and click **Settings …**. The last tab (**No Issues** or **Issues**) reports, for example, "2 bitmaps below 150 dpi" and states the lowest resolution. **File > Collect for output …** names the images below 200 dpi in its report. The dialog in the next step gives the exact overview.
+2. **Open the dialog:** Select any photo of the document and open **Bitmaps > Increase Resolution with AI …**. In "Simple", click **Increase Resolution** in the context bar.
+3. **Choose the target:** Leave **For print: 300 dpi**. For large prints that are viewed from close up, choose **For large prints: 400 dpi**.
+4. **All images that are too small:** Under **Images:**, choose **All images below 300 dpi**. The dialog states how many images there are (all pages, master page and languages) and about how large the files will be afterwards.
+5. **Choose the quality:** With a dedicated graphics card, **Best quality (photos)** is preselected, otherwise **Fast**. The line below states the approximate duration. Look at the preview on the left to see what the AI makes of the center of the image (left without, right with AI).
+6. **Start:** Click **Increase Resolution**. If the models are missing, download them first with **Download Models** (once). While TANGENTA computes, a window shows the status; **Cancel** leaves all images as they were.
+7. **Check and save:** Zoom to 100% and check the photos, especially faces and text in the image. If you do not like something, `Ctrl+Z` takes back all images in one step. Save the document and write the PDF for the print shop (see [Print-ready PDF for the print shop](#workflow-print-pdf)); the preflight no longer reports the images.
+
+> **Caution:** If you have the photos in a better resolution (for example the original from the camera instead of a reduced image from an email), use those first. The AI adds details that it invents; a real larger photo is always better.
+
+> **Tip:** On the processor, "Best quality" takes a long time for large photos. Compute with **Fast** first and check the result; it is enough for most print jobs. You set a graphics card under [Graphics card for AI models](09-ki.md#ai-gpu).
+
+More information: [Increase Resolution with AI](08-bitmaps.md#dlg-ai-upscale), [PDF](12-dateien.md#dlg-pdf), [Collect for output](12-dateien.md#collect-output).
+
+## Creating a chart from an Excel or Calc table {#workflow-chart}
+
+You have numbers in Microsoft Excel or LibreOffice Calc, for example the revenue per quarter, and want to turn them into a chart for a report or a poster.
+
+1. **Prepare the table:** Write the names of the series in the first row (for example "2025", "2026") and the categories in the first column (for example "Q1" to "Q4"). The cells contain only numbers, without a unit such as "CHF".
+2. **Copy:** In Excel or Calc, select the whole table including the first row and first column and copy it (`Ctrl+C`).
+3. **Open the dialog:** In TANGENTA, choose **Edit > Chart > Chart …**. In "Simple", insert a type in the **Elements** tab under **Charts** and then click **Edit Data …** in the context bar.
+4. **Choose the type:** Click the type at the top, for example **Column Chart**.
+5. **Paste:** Click into the table of the dialog and press `Ctrl+V` (or the button **Take the table from the clipboard (Excel, LibreOffice Calc)**). The preview shows the chart immediately. Below the table you see how many categories and series were detected. Red cells contain no number.
+6. **Instead of copying: read a file:** **Import Table (CSV, Excel, Calc) …** reads an `.xlsx`, `.ods` or `.csv` file directly.
+7. **Design:** In the **Appearance** tab, enter the **Title:**, choose the **Legend:** and turn on **Show values**; under **Unit:** choose, for example, CHF or %. In the **Colors and Font** tab, choose the **Color scheme:**; if a CI package is linked, the brand colors are offered there.
+8. **Insert:** Click **Insert** (or **OK**). Move and scale the chart like any object.
+
+> **Caution:** The chart takes over the numbers; it does not stay linked to the Excel or Calc file. If the numbers change, double-click the chart and paste the table again.
+
+> **Caution:** Pie and donut charts show only the first series. To compare several years, use columns or bars.
+
+> **Tip:** If the document should also open in an older version of TANGENTA (up to 0.95), or if you want to design individual columns freely, convert the chart into shapes and text at the end with **Arrange > Convert to Curves** (`Ctrl+Q`).
+
+More information: [Charts](04-objekte.md#charts), [Chart data](04-objekte.md#dlg-chart).
 
 ## More workflows {#workflow-more}
 

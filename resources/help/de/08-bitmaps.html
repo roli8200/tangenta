@@ -536,6 +536,55 @@ a { color: #1f5fae; }
 </ol>
 <h3 id="kosten"><a name="kosten"></a>Kosten</h3>
 <p>Abgerechnet wird beim Anbieter nach Verbrauch, nicht von TANGENTA. Für die Bildbearbeitung schickt TANGENTA das Bild mit höchstens 1536 Pixeln, für Reglervorschläge eine verkleinerte Kopie.</p>
+<h2 id="dlg-ai-upscale"><a name="dlg-ai-upscale"></a>Auflösung mit KI erhöhen</h2>
+<blockquote>
+<p><strong>Ablauf:</strong> Schritt für Schritt unter <a href="18-ablaeufe.html#workflow-upscale">Bilder für den Druck hochrechnen</a>.</p>
+</blockquote>
+<p>Ein Foto, das im Druck gross erscheint, braucht viele Pixel: rund 300 dpi in der gedruckten Grösse. Hat es zu wenige, wirkt es unscharf oder pixelig. <strong>Bitmaps &gt; Auflösung mit KI erhöhen …</strong> rechnet das Bild auf mehr Pixel hoch. Eine KI ergänzt dabei feine Einzelheiten, die im Original fehlen; das wirkt schärfer als ein gewöhnliches Vergrössern.</p>
+<ul>
+<li>Die Grösse auf der Seite bleibt genau gleich. Nur die Pixel werden ersetzt; Rahmen, Zuschnitt, Drehung und Effekte bleiben, wie sie sind.</li>
+<li>Alles wird auf Ihrem Rechner gerechnet. Kein Bild verlässt den Rechner, es entstehen keine Kosten.</li>
+<li>Ein JPEG bleibt ein JPEG (hohe Qualität), ein Bild mit Transparenz wird als PNG gespeichert. So bleiben die Dateien vernünftig gross.</li>
+</ul>
+<p>Wählen Sie ein Bild aus und öffnen Sie den Dialog. In «Einfach» geht es auch mit <strong>Auflösung erhöhen</strong> in der Kontextleiste oder im Register <strong>KI</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Feld</th>
+<th>Bedeutung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Bild:</strong></td>
+<td>Pixel des Bildes und seine Grösse auf der Seite in mm</td>
+</tr>
+<tr>
+<td><strong>Auflösung:</strong></td>
+<td>die wirksame Auflösung in dpi bei dieser Grösse</td>
+</tr>
+<tr>
+<td><strong>Ziel:</strong></td>
+<td><strong>Für den Druck: 300 dpi</strong> (Vorgabe), <strong>Für grosse Drucke: 400 dpi</strong>, <strong>Doppelte Grösse (2 ×)</strong> oder <strong>Vierfache Grösse (4 ×)</strong>. Darunter stehen die neuen Pixel, der Faktor, die neue Auflösung und die ungefähre Dateigrösse. Hat das Bild das Ziel schon, meldet der Dialog «hier gibt es nichts zu tun». Mehr als achtfach rechnet TANGENTA nicht hoch.</td>
+</tr>
+<tr>
+<td><strong>Qualität:</strong></td>
+<td><strong>Beste Qualität (Fotos)</strong>: Modell Real-ESRGAN x4plus, für Fotos. <strong>Schnell</strong>: Modell Real-ESRGAN General x4v3, etwa zehnmal schneller, etwas weicher. Darunter steht, wie lange es etwa dauert und ob der Prozessor oder die Grafikkarte rechnet.</td>
+</tr>
+<tr>
+<td><strong>Bilder:</strong></td>
+<td><strong>Nur das ausgewählte Bild</strong> oder <strong>Alle Bilder unter … dpi</strong> im Dokument. Die Schwelle ist 300 dpi; der Dialog nennt, wie viele Bilder darunter liegen. Gezählt werden alle Seiten, die Masterseite und alle Sprachen eines mehrsprachigen Dokuments, je mit ihrer Grösse auf der Seite.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Vorschau:</strong> Links zeigt der Dialog die Mitte des Bildes in der Zielauflösung, Pixel für Pixel: links ohne KI (nur vergrössert), rechts mit KI. So sehen Sie vor dem Rechnen, was die KI bringt.</p>
+<p><strong>Auflösung erhöhen</strong> startet. Ein Fortschrittsfenster zeigt den Stand, bei mehreren Bildern zum Beispiel «Auflösung wird mit KI erhöht: Bild 2 von 5 …». Nach <strong>Abbrechen</strong> bleiben alle Bilder, wie sie waren. Alle hochgerechneten Bilder zusammen sind ein einziger Rückgängig-Schritt. Die Statusleiste meldet danach, wie viele Bilder hochgerechnet sind.</p>
+<p><strong>Welche Qualität?</strong> Rechnet eine eigenständige Grafikkarte (siehe <a href="09-ki.html#ai-gpu">Grafikkarte für KI-Modelle</a>), ist <strong>Beste Qualität (Fotos)</strong> vorgewählt, sonst <strong>Schnell</strong>. Auf dem Prozessor dauert «Beste Qualität» bei einem grossen Foto leicht eine halbe Stunde; «Schnell» reicht für die meisten Drucksachen. Die Zeitangabe stützt sich auf Messungen auf Ihrem Rechner und wird mit jedem Lauf genauer.</p>
+<p><strong>Modelle:</strong> Die typische Installation bringt die beiden Modelle Real-ESRGAN (Lizenz BSD-3-Clause) mit. Fehlen sie, zeigt der Dialog <strong>Modelle herunterladen</strong>: TANGENTA lädt sie einmal aus dem Internet, prüft sie und legt sie im Modellordner ab. Ihre Bilder werden dabei nicht übertragen.</p>
+<blockquote>
+<p><strong>Tipp:</strong> Welche Bilder zu klein sind, verraten auch die Vorabkontrolle von <strong>Als PDF freigeben</strong> (bei CMYK und PDF/X: Bitmaps unter 150 dpi) und der Bericht von <a href="12-dateien.html#collect-output">Für Ausgabe sammeln</a> (Bilder unter 200 dpi). Beide nennen <strong>Bitmaps &gt; Auflösung mit KI erhöhen …</strong> als Abhilfe.</p>
+<p><strong>Achtung:</strong> Die KI erfindet Einzelheiten. Bei Schrift im Bild, Gesichtern und feinen Mustern kann sie danebenliegen. Prüfen Sie das Ergebnis in der Vorschau und bei 100 % Zoom.</p>
+</blockquote>
 <h2 id="dlg-ai-expand"><a name="dlg-ai-expand"></a>Bild mit KI erweitern</h2>
 <p><strong>Bitmaps &gt; Bild mit KI erweitern …</strong> malt einen fehlenden Rand an ein Foto, passend zum Bild: mehr Himmel, mehr Wiese, die Fortsetzung einer Wand. Das braucht man im Layout oft: Ein Hochformat-Foto soll in einen Querformat-Rahmen, oder für den Druck fehlen ein paar Millimeter Anschnitt am Seitenrand.</p>
 <p>Das Original bleibt Pixel für Pixel erhalten. Nur an den erweiterten Kanten geht es in einem schmalen Band weich in den neuen Rand über. Das Bild wird um den neuen Rand grösser und bleibt dabei an seinem Platz.</p>

@@ -536,6 +536,55 @@ a { color: #1f5fae; }
 </ol>
 <h3 id="_12"><a name="_12"></a>费用</h3>
 <p>费用由提供商按使用量计费，而不是由 TANGENTA 计费。对于图像编辑，TANGENTA 发送的图像最大为 1536 像素；对于滑块建议，发送缩小的副本。</p>
+<h2 id="dlg-ai-upscale"><a name="dlg-ai-upscale"></a>用 AI 提高分辨率</h2>
+<blockquote>
+<p><strong>操作流程：</strong> 分步说明请参见<a href="18-ablaeufe.html#workflow-upscale">为印刷提高图像分辨率</a>。</p>
+</blockquote>
+<p>照片在印刷品上显示得越大，需要的像素就越多：按印刷尺寸约需 300 dpi。如果像素太少，照片就会显得模糊或出现像素颗粒。<strong>位图 &gt; 用 AI 提高分辨率…</strong> 将图像放大到更多像素。在此过程中，AI 会补充原图中缺少的细节；这比普通的放大效果更清晰。</p>
+<ul>
+<li>页面上的尺寸完全不变。只替换像素；框架、裁剪、旋转和效果都保持原样。</li>
+<li>所有计算都在您的计算机上进行。不会有任何图像离开计算机，也不会产生费用。</li>
+<li>JPEG 仍保存为 JPEG（高质量），带透明度的图像保存为 PNG。这样文件大小仍然合理。</li>
+</ul>
+<p>选择一张图像并打开对话框。在“简单”模式中，也可以使用上下文栏中或 <strong>AI</strong> 选项卡中的 <strong>提高分辨率</strong>。</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>图像：</strong></td>
+<td>图像的像素以及它在页面上的尺寸（mm）</td>
+</tr>
+<tr>
+<td><strong>分辨率：</strong></td>
+<td>在此尺寸下的有效分辨率（dpi）</td>
+</tr>
+<tr>
+<td><strong>目标：</strong></td>
+<td><strong>用于打印：300 dpi</strong>（默认）、<strong>用于大幅打印：400 dpi</strong>、<strong>两倍尺寸（2 ×）</strong> 或 <strong>四倍尺寸（4 ×）</strong>。下方显示新的像素、倍数、新的分辨率和大致的文件大小。如果图像已达到目标，对话框会提示“无需处理”。TANGENTA 最多放大八倍。</td>
+</tr>
+<tr>
+<td><strong>质量：</strong></td>
+<td><strong>最佳质量（照片）</strong>：模型 Real-ESRGAN x4plus，适合照片。<strong>快速</strong>：模型 Real-ESRGAN General x4v3，约快十倍，效果稍柔和。下方显示大约需要多长时间，以及由处理器还是显卡计算。</td>
+</tr>
+<tr>
+<td><strong>图像：</strong></td>
+<td><strong>仅所选图像</strong> 或 <strong>所有低于 … dpi 的文档图像</strong>。阈值为 300 dpi；对话框会显示有多少张图像低于该值。统计范围包括所有页面、主页面以及多语言文档的所有语言，每张图像均按其在页面上的尺寸计算。</td>
+</tr>
+</tbody>
+</table>
+<p><strong>预览：</strong> 对话框左侧以目标分辨率逐像素显示图像中心：左边未用 AI（仅放大），右边使用 AI。这样您在计算之前就能看到 AI 带来的效果。</p>
+<p><strong>提高分辨率</strong> 开始计算。进度窗口显示进度，处理多张图像时例如显示“正在用 AI 提高分辨率：第 2 张，共 5 张…”。单击 <strong>取消</strong> 后，所有图像保持原样。所有提高了分辨率的图像合起来只算一个撤销步骤。之后状态栏会报告有多少张图像提高了分辨率。</p>
+<p><strong>选择哪种质量？</strong> 如果由独立显卡计算（参见<a href="09-ki.html#ai-gpu">AI 模型使用的显卡</a>），则预选 <strong>最佳质量（照片）</strong>，否则预选 <strong>快速</strong>。在处理器上，用“最佳质量”处理一张大照片很容易需要半个小时；“快速”对于大多数印刷品已经足够。时间估计基于在您计算机上的测量，每运行一次都会更准确。</p>
+<p><strong>模型：</strong> 典型安装自带两个 Real-ESRGAN 模型（许可证 BSD-3-Clause）。如果缺少这些模型，对话框会显示 <strong>下载模型</strong>：TANGENTA 会从互联网下载一次，检查后放入模型文件夹。此过程中不会传输您的图像。</p>
+<blockquote>
+<p><strong>提示：</strong> <strong>共享为 PDF</strong> 的印前检查（CMYK 和 PDF/X 时：低于 150 dpi 的位图）和<a href="12-dateien.html#collect-output">收集输出</a>的报告（低于 200 dpi 的图像）也会指出哪些图像太小。两者都会建议使用 <strong>位图 &gt; 用 AI 提高分辨率…</strong> 作为解决办法。</p>
+<p><strong>注意：</strong> AI 会编造细节。对于图像中的文字、人脸和精细图案，它可能会出错。请在预览中并以 100 % 缩放检查结果。</p>
+</blockquote>
 <h2 id="dlg-ai-expand"><a name="dlg-ai-expand"></a>用 AI 扩展图像</h2>
 <p><strong>位图 &gt; 用 AI 扩展图像 …</strong> 为照片绘制与图像相匹配的缺失边缘：更多天空、更多草地、墙壁的延续。这在排版工作中经常需要：竖幅照片需要填满横幅框，或者打印时页面边缘缺少几毫米出血。</p>
 <p>原图逐像素保留。只有在扩展的边缘处，原图才会在一条窄带内柔和地过渡到新边缘。图像按新边缘增大，并保持原位。</p>

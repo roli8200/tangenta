@@ -314,6 +314,38 @@ Cada clic adicional en **Otra variante** envía una nueva solicitud y crea otra 
 
 La facturación se realiza según el uso con el proveedor, no a través de TANGENTA. Para la edición de imágenes, TANGENTA envía la imagen con un máximo de 1536 píxeles; para las sugerencias de los controles deslizantes, una copia reducida.
 
+## Aumentar resolución con IA {#dlg-ai-upscale}
+
+> **Procedimiento:** paso a paso en [Aumentar la resolución de las imágenes para imprimir](18-ablaeufe.md#workflow-upscale).
+
+Una foto que aparece grande en la impresión necesita muchos píxeles: unos 300 ppp en el tamaño impreso. Si tiene muy pocos, se ve borrosa o pixelada. **Mapas de bits > Aumentar resolución con IA …** recalcula la imagen con más píxeles. Una IA añade detalles finos que faltan en el original; el resultado se ve más nítido que una ampliación normal.
+
+- El tamaño en la página sigue siendo exactamente el mismo. Solo se sustituyen los píxeles; el marco, el recorte, el giro y los efectos se quedan como están.
+- Todo se calcula en su equipo. Ninguna imagen sale del equipo y no hay ningún coste.
+- Un JPEG sigue siendo un JPEG (alta calidad); una imagen con transparencia se guarda como PNG. Así los archivos mantienen un tamaño razonable.
+
+Seleccione una imagen y abra el cuadro de diálogo. En «Sencillo» también puede usar **Aumentar resolución** en la barra contextual o en la pestaña **IA**.
+
+| Campo | Significado |
+|---|---|
+| **Imagen:** | píxeles de la imagen y su tamaño en la página en mm |
+| **Resolución:** | la resolución efectiva en ppp con ese tamaño |
+| **Objetivo:** | **Para imprimir: 300 dpi** (predeterminado), **Para impresiones grandes: 400 dpi**, **Tamaño doble (2 ×)** o **Tamaño cuádruple (4 ×)**. Debajo aparecen los píxeles nuevos, el factor, la resolución nueva y el tamaño aproximado del archivo. Si la imagen ya alcanza el objetivo, el cuadro de diálogo indica «no hay nada que hacer». TANGENTA no amplía más de ocho veces. |
+| **Calidad:** | **Máxima calidad (fotos)**: modelo Real-ESRGAN x4plus, para fotos. **Rápido**: modelo Real-ESRGAN General x4v3, unas diez veces más rápido y algo más suave. Debajo se indica cuánto tardará aproximadamente y si calcula el procesador o la tarjeta gráfica. |
+| **Imágenes:** | **Solo la imagen seleccionada** o **Todas las imágenes por debajo de … dpi** del documento. El umbral es 300 ppp; el cuadro de diálogo indica cuántas imágenes quedan por debajo. Se cuentan todas las páginas, la página maestra y todos los idiomas de un documento multilingüe, cada una con su tamaño en la página. |
+
+**Vista previa:** a la izquierda, el cuadro de diálogo muestra el centro de la imagen en la resolución de destino, píxel a píxel: a la izquierda sin IA (solo ampliado), a la derecha con IA. Así ve antes de calcular lo que aporta la IA.
+
+**Aumentar resolución** lo inicia. Una ventana de progreso muestra el estado; con varias imágenes, por ejemplo «Aumentando la resolución con IA: imagen 2 de 5 …». Con **Cancelar**, todas las imágenes se quedan como estaban. Todas las imágenes recalculadas juntas forman un solo paso de deshacer. Después, la barra de estado indica en cuántas imágenes se ha aumentado la resolución.
+
+**¿Qué calidad?** Si calcula una tarjeta gráfica dedicada (véase [Tarjeta gráfica para los modelos de IA](09-ki.md#ai-gpu)), está preseleccionada **Máxima calidad (fotos)**; si no, **Rápido**. En el procesador, «Máxima calidad» puede tardar fácilmente media hora con una foto grande; «Rápido» basta para la mayoría de los impresos. La estimación de tiempo se basa en mediciones en su equipo y es más precisa con cada ejecución.
+
+**Modelos:** la instalación típica incluye los dos modelos Real-ESRGAN (licencia BSD-3-Clause). Si faltan, el cuadro de diálogo muestra **Descargar modelos**: TANGENTA los descarga una vez de Internet, los comprueba y los guarda en la carpeta de modelos. Sus imágenes no se transmiten.
+
+> **Consejo:** Qué imágenes son demasiado pequeñas también lo indican la comprobación previa de **Compartir como PDF** (con CMYK y PDF/X: mapas de bits por debajo de 150 ppp) y el informe de [Recopilar para salida](12-dateien.md#collect-output) (imágenes por debajo de 200 ppp). Ambos proponen **Mapas de bits > Aumentar resolución con IA …** como solución.
+
+> **Atención:** La IA inventa detalles. En el texto dentro de la imagen, en las caras y en los patrones finos puede equivocarse. Compruebe el resultado en la vista previa y con un zoom del 100 %.
+
 ## Ampliar la imagen con IA {#dlg-ai-expand}
 
 **Mapas de bits > Ampliar la imagen con IA …** pinta en una foto un borde que falta, acorde con la imagen: más cielo, más prado, la continuación de una pared. Esto se necesita a menudo en la maquetación: una foto vertical tiene que llenar un marco horizontal, o faltan unos milímetros de sangrado en el borde de la página para la impresión.

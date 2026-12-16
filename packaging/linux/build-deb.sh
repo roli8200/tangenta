@@ -329,6 +329,11 @@ for m in adain-encoder.onnx adain-decoder.onnx; do
 done
 cp /src/packaging/LICENSE-AdaIN.txt "$STAGE/usr/share/doc/tangenta/AdaIN-MIT.txt"
 cp /src/packaging/LICENSE-RealESRGAN.txt "$STAGE/usr/share/doc/tangenta/RealESRGAN-BSD-3-Clause.txt"
+cp /src/packaging/LICENSE-TablerIcons.txt "$STAGE/usr/share/doc/tangenta/TablerIcons-MIT.txt"
+# Grafiken («Einfach» › Elemente): das Paket graphics.pack kommt mit cmake --install nach share/tangenta/graphics
+cp /src/packaging/LICENSE-FluentEmoji.txt "$STAGE/usr/share/doc/tangenta/FluentEmoji-MIT.txt"
+cp /src/packaging/LICENSE-OpenMoji.txt "$STAGE/usr/share/doc/tangenta/OpenMoji-CC-BY-SA-4.0.txt"
+cp /src/packaging/LICENSE-SimpleIcons.txt "$STAGE/usr/share/doc/tangenta/SimpleIcons-CC0.txt"
 cp /src/third_party/tweetnacl/LICENSE "$STAGE/usr/share/doc/tangenta/TweetNaCl-PublicDomain.txt"
 
 log "Abhängigkeiten ermitteln"

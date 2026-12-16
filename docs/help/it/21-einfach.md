@@ -1,0 +1,910 @@
+# Lavorare in modo semplice
+
+TANGENTA offre due modi di lavorare. In «Semplice» si creano volantini, manifesti, biglietti e post per i social media con pochi clic: modelli, forme, testi e foto si trovano in una barra a sinistra, basta fare clic su di essi o trascinarli sulla pagina. «Avanzato» è l'interfaccia completa con tutti gli strumenti, i menu e le finestre mobili. Questo capitolo spiega «Semplice» passo dopo passo.
+
+> **Procedura:** un volantino dalla pagina iniziale fino al PDF per la tipografia è descritto in [Creare un volantino in «Semplice»](18-ablaeufe.md#workflow-flyer-simple).
+
+## Due modi di lavorare: Semplice e Avanzato {#simple-perspectives}
+
+Una **prospettiva** è un ambiente di lavoro salvato. Stabilisce solo che cosa si vede nella finestra: barre, menu e finestre mobili. Non modifica mai il documento.
+
+| Prospettiva | Per chi | Che cosa si vede |
+|---|---|---|
+| **Semplice** | principianti, scuole, associazioni, creazioni veloci | barra laterale con modelli, elementi, testo e foto, una barra contestuale essenziale, la striscia delle pagine e il pulsante **Scarica**; menu brevi |
+| **Avanzato** | chi lavora con la grafica vettoriale classica | tutti gli strumenti, i menu, le finestre mobili e la tavolozza colori come prima |
+
+Entrambe le prospettive lavorano sullo stesso documento. Selezione, passaggi di annullamento e opzioni restano invariati al cambio. Si può quindi cambiare nel mezzo del lavoro, ad esempio per un singolo comando, e poi tornare indietro.
+
+Per chi cambia programma ci sono inoltre le prospettive **Adobe® Illustrator®** e **Adobe® InDesign®**: tutti i comandi di «Avanzato», disposti e con le scorciatoie da tastiera come nel programma abituale (vedere [Per chi cambia](#perspective-adobe)).
+
+### Cambiare prospettiva
+
+- **In alto a destra accanto ai menu** un pulsante mostra la prospettiva in cui ci si trova, ad esempio **Avanzato**. Un clic apre l'elenco di tutte le prospettive: **Semplice**, **Avanzato**, in **Per chi cambia** le prospettive [Adobe® Illustrator® e Adobe® InDesign®](#perspective-adobe), le proprie prospettive e i comandi per salvare, ripristinare ed eliminare. Un clic su una prospettiva la attiva.
+- **Finestra > Prospettiva** contiene lo stesso elenco.
+- In «Semplice» ogni menu termina con **Tutti i comandi: passa ad «Avanzato»**.
+
+Ogni prospettiva ricorda la propria disposizione di barre e finestre mobili. Ciò che si imposta in «Avanzato» resta lì, anche se nel frattempo si lavora in «Semplice».
+
+### La domanda alla creazione e all'apertura
+
+Quando si crea o si apre un documento, TANGENTA chiede nella finestra **Scegli la prospettiva**: «Come vuoi lavorare a «Nome»?». Questo vale per **File > Nuovo**, **Nuovo da modello …**, **Apri …**, i file aperti di recente, la pagina iniziale e i file trascinati nella finestra.
+
+1. Fare clic su **Semplice** o **Avanzato**. La prospettiva in cui ci si trova è preselezionata; `Enter` la conferma.
+2. Se non si vuole più vedere la domanda, selezionare prima la casella **Non chiedere più**. TANGENTA apre allora sempre nella prospettiva attuale.
+
+Sotto i due pulsanti si trova il collegamento **Venite da Adobe Illustrator o InDesign? …**, che mostra altri due pulsanti: **Adobe® Illustrator®** e **Adobe® InDesign®**. Se una delle due è la prospettiva attuale, i pulsanti sono già visibili.
+
+La domanda non compare quando si importa in un documento aperto, con la stampa unione e con il ripristino dopo un arresto anomalo.
+
+In **Strumenti > Opzioni > Area di lavoro > Generale**, gruppo **Prospettiva**:
+
+| Campo | Effetto | Predefinito |
+|---|---|---|
+| **Prospettiva all’avvio:** | **Semplice**, **Avanzato**, **Ultima usata**, **Adobe® Illustrator®** oppure **Adobe® InDesign®** | Ultima usata |
+| **Chiedi la prospettiva quando si crea o si apre un documento** | riattiva la domanda dopo che si è scelto «Non chiedere più» | attivato |
+
+Chi avvia TANGENTA per la prima volta o proviene da una versione precedente inizia in «Avanzato», a meno che l'impostazione predefinita del computer non indichi altro (vedere sotto).
+
+### Prospettive personalizzate
+
+La disposizione di barre e finestre mobili si può salvare con un nome proprio, ad esempio «Avanzato» con la Gestione oggetti aperta, con il nome «Foto».
+
+| Comando in **Finestra > Prospettiva** | Effetto |
+|---|---|
+| **Salva prospettiva con nome …** | salva la disposizione attuale con un nome; si basa sulla prospettiva attuale (Semplice, Avanzato, Adobe® Illustrator® o Adobe® InDesign®) |
+| nome di una prospettiva personalizzata | passa a quella prospettiva |
+| **Ripristina prospettiva** | riporta barre e finestre mobili della prospettiva attuale alla disposizione di fabbrica |
+| **Elimina prospettiva personalizzata …** | elimina una prospettiva personalizzata |
+
+Le prospettive personalizzate compaiono nell'elenco del pulsante in alto a destra e in **Finestra > Prospettiva**. Se è scelta una prospettiva personalizzata, il pulsante ne mostra il nome (abbreviato se è molto lungo); il suo tooltip indica la prospettiva su cui si basa.
+
+### Impostazione predefinita per tutti gli utenti di un computer
+
+Scuole, associazioni e aziende possono stabilire in quale prospettiva TANGENTA si avvia per i nuovi utenti e se pone la domanda alla creazione e all'apertura.
+
+| Valore | Significato |
+|---|---|
+| `DefaultPerspective` | `Simple` (Semplice), `Advanced` (Avanzato), `Illustrator` (Adobe® Illustrator®) o `InDesign` (Adobe® InDesign®): vale per ogni utente che non ha ancora usato una prospettiva (con «Prospettiva all’avvio: Ultima usata», l'impostazione predefinita) |
+| `AskPerspective` | `1` o `0`: impostazione predefinita per «Chiedi la prospettiva quando si crea o si apre un documento»; ogni utente può cambiarla nelle opzioni |
+
+- **Windows:** durante l'installazione con `PERSPECTIVE=Simple` e `ASKPERSPECTIVE=0`, ad esempio `TANGENTA-0.96-x64-setup.exe /quiet PERSPECTIVE=Simple ASKPERSPECTIVE=0`. Il setup scrive i valori in `HKLM\Software\TANGENTA` (vedere [Installazione](01-erste-schritte.md#setup-silent)).
+- **Linux:** nel file `/etc/tangenta/tangenta.ini`, nella sezione `[Perspective]`; il Flatpak legge lo stesso file del computer.
+- **macOS:** con le stesse chiavi in `/Library/Preferences/ch.tangenta.Tangenta.plist` o in un profilo di configurazione.
+
+```ini
+# /etc/tangenta/tangenta.ini
+[Perspective]
+DefaultPerspective=Simple
+AskPerspective=0
+```
+
+## Per chi cambia: Adobe® Illustrator® e Adobe® InDesign® {#perspective-adobe}
+
+Chi finora ha lavorato con Adobe Illustrator o Adobe InDesign si orienta subito nelle prospettive **Adobe® Illustrator®** e **Adobe® InDesign®**: barre e finestre mobili si trovano dove si trovano nel programma abituale e valgono le scorciatoie da tastiera abituali. Entrambe le prospettive hanno tutti i comandi e i menu di «Avanzato»; cambiano solo la disposizione e le scorciatoie da tastiera.
+
+| Prospettiva | Per chi | Che cosa cambia rispetto ad «Avanzato» |
+|---|---|---|
+| **Adobe® Illustrator®** | chi ha creato illustrazioni, loghi e grafiche con Illustrator | strumenti a sinistra in una colonna, la barra delle proprietà in alto come pannello di controllo, pannelli a destra, scorciatoie da tastiera come in Illustrator |
+| **Adobe® InDesign®** | chi ha impaginato opuscoli, riviste e documenti di più pagine con InDesign | pagine e livelli in alto a destra, stili e proprietà del testo sotto, scorciatoie da tastiera come in InDesign |
+
+### Cambiare prospettiva {#perspective-adobe-switch}
+
+- **In alto a destra accanto ai menu:** il pulsante con la prospettiva attuale apre l'elenco delle prospettive; in **Per chi cambia** si trovano **Adobe® Illustrator®** e **Adobe® InDesign®**. Se una delle due è scelta, il pulsante ne mostra il nome.
+- **Finestra > Prospettiva** contiene lo stesso elenco.
+- Nella domanda alla creazione e all'apertura, il collegamento **Venite da Adobe Illustrator o InDesign? …** mostra le due prospettive come due pulsanti aggiuntivi.
+- In **Strumenti > Opzioni > Area di lavoro > Generale** si può scegliere in **Prospettiva all’avvio:** anche **Adobe® Illustrator®** o **Adobe® InDesign®**.
+
+Documento, selezione e passaggi di annullamento restano invariati al cambio. Ogni prospettiva ricorda la propria disposizione di barre e finestre mobili; **Finestra > Prospettiva > Ripristina prospettiva** ripristina la disposizione di fabbrica. **Salva prospettiva con nome …** crea una prospettiva personalizzata basata su Illustrator o InDesign; ha le stesse scorciatoie da tastiera.
+
+### Scorciatoie da tastiera {#perspective-adobe-keys}
+
+Valgono le scorciatoie da tastiera predefinite per Windows del programma abituale, nella misura in cui TANGENTA ha un comando che fa la stessa cosa. Le tabelle complete si trovano in [Scorciatoie da tastiera per chi cambia](15-tastenkuerzel.md#keys-switchers).
+
+- Se il programma abituale assegna un tasto che TANGENTA usa altrimenti per qualcos'altro, vale il tasto del programma abituale, ma solo in questa prospettiva. Esempio: in «Avanzato» `F6` sceglie il rettangolo, in «Adobe® Illustrator®» apre il colore del riempimento; lì il rettangolo si ottiene con `M`.
+- Tutte le altre scorciatoie da tastiera di TANGENTA restano valide, ad esempio `F10` per lo strumento Forma.
+- I menu e i tooltip degli strumenti mostrano le scorciatoie attualmente valide.
+- Le singole lettere come `V`, `A`, `P`, `T` o `M` non hanno mai effetto mentre si digita del testo o un campo di inserimento ha il cursore.
+- Le scorciatoie seguono la panoramica di Adobe per Windows con tastiera americana. Caratteri come `[`, `]`, `;` o `'` si trovano in altre posizioni sulle tastiere italiane e svizzere; se una scorciatoia non è raggiungibile, scegliere il comando dal menu.
+
+### Adobe® Illustrator® {#perspective-illustrator}
+
+| Area | Posizione | In Illustrator corrisponde a |
+|---|---|---|
+| Barra dei menu | in alto | tutti i menu di «Avanzato» |
+| Barra delle proprietà | sotto i menu, su tutta la larghezza | pannello Controllo |
+| Casella degli strumenti | a sinistra, una colonna | barra degli strumenti |
+| Finestre mobili in alto a destra | **Proprietà oggetto**, **Gestione oggetti**, **Pagine** | Proprietà, Livelli, Tavole da disegno |
+| Finestre mobili in basso a destra | **Trasformazioni**, **Modellatura**, **Gestione simboli** | Trasforma, Elaborazione tracciati, Simboli |
+| Tavolozza colori | all'estrema destra | Campioni |
+| Pagine e barra di stato | in basso | barra di stato |
+
+La barra standard e la tavolozza del documento sono nascoste, come nel programma abituale. La tavolozza del documento si mostra con **Finestra > Tavolozza del documento**, la barra standard con un clic destro su una barra.
+
+Ecco come si chiamano in TANGENTA i comandi abituali:
+
+| In Illustrator | In TANGENTA |
+|---|---|
+| Crea maschera di ritaglio (`Ctrl+7`) | **Effetti > SuperClip > Inserisci nella cornice …**: poi fare clic sulla cornice |
+| Tracciato composto (`Ctrl+8`) | **Disponi > Combina** |
+| Crea profili (`Ctrl+Shift+O`) | **Disponi > Converti in curve** |
+| Ripeti trasformazione (`Ctrl+D`) | **Modifica > Ripeti** |
+| Vista Contorno (`Ctrl+Y`) | **Visualizza > Wireframe** attivato e poi di nuovo disattivato |
+| Tavole da disegno | pagine (finestra mobile **Pagine**) |
+| Allinea (`Shift+F7`) | finestra di dialogo **Disponi > Allinea e distribuisci > Allinea e distribuisci …** |
+| Inserisci (`Ctrl+Shift+P`) | **File > Importa …** |
+| Pacchetto | **File > Raccogli per l’output …** |
+
+### Adobe® InDesign® {#perspective-indesign}
+
+| Area | Posizione | In InDesign corrisponde a |
+|---|---|---|
+| Barra dei menu | in alto | tutti i menu di «Avanzato» |
+| Barra delle proprietà | sotto i menu, su tutta la larghezza | pannello Controllo |
+| Casella degli strumenti | a sinistra, una colonna | barra degli strumenti |
+| Finestre mobili in alto a destra | **Pagine**, **Gestione oggetti** (con la pagina master in cima) | Pagine con pagine mastro, Livelli |
+| Finestre mobili in basso a destra | **Stili**, **Proprietà testo**, **Proprietà oggetto** | Stili di paragrafo e di carattere; Carattere, Paragrafo e Contorna con testo; Traccia e Colore |
+| Righelli e linee guida | sul bordo dell'area di disegno | Righelli e guide (`Ctrl+R`, `Ctrl+;`) |
+| Tavolozza colori | all'estrema destra | Campioni |
+| Pagine e barra di stato | in basso | navigazione delle pagine |
+
+Righelli e linee guida sono attivati di fabbrica; **Visualizza > Righelli** e **Visualizza > Linee guida** valgono allo stesso modo in tutte le prospettive.
+
+| In InDesign | In TANGENTA |
+|---|---|
+| Inserisci (`Ctrl+D`) | **File > Importa …** |
+| Passo e ripeti (`Ctrl+Alt+U`) | **Modifica > Duplicazione multipla …** |
+| Stili di paragrafo e di carattere (`F11`, `Shift+F11`) | finestra mobile **Stili** |
+| Contorna con testo (`Ctrl+Alt+W`) | finestra mobile **Proprietà testo**, gruppo **Avvolgimento testo** |
+| Aggiungi pagina (`Ctrl+Shift+P`) | **Layout > Inserisci pagina** |
+| Pagine mastro | la pagina master, in cima alla finestra mobile **Gestione oggetti**; **Disponi > Sposta nella pagina master** |
+| Pacchetto (`Ctrl+Shift+Alt+P`) | **File > Raccogli per l’output …** |
+
+### Avviso sui marchi {#perspective-adobe-trademarks}
+
+Adobe, Illustrator e InDesign sono marchi di Adobe Inc. TANGENTA non ha alcun legame con Adobe.
+
+## La finestra in «Semplice» {#simple-window}
+
+| Area | Posizione | A cosa serve |
+|---|---|---|
+| Barra dei menu | in alto | menu brevi con i comandi principali, a destra il cambio di prospettiva |
+| [Barra superiore](#simple-topbar) | sotto | Home, Annulla, nome e formato del documento, **Ridimensiona …**, **Scarica** |
+| [Barra contestuale](#simple-context) | sotto | colore, carattere, dimensione e altro per ciò che è selezionato; inoltre il breve [menu contestuale](#simple-contextmenu) con il tasto destro del mouse |
+| [Barra laterale](#simple-sidebar) | a sinistra | modelli, layout, elementi, testo, foto, ricerca immagini, marchio, IA e livelli |
+| Area di disegno | al centro | la pagina |
+| [Striscia delle pagine](#simple-pages) | in basso | tutte le pagine come miniature, nuove pagine, zoom |
+| Barra di stato | in fondo | posizione del mouse, informazioni sulla selezione, messaggi |
+
+### Menu e scorciatoie da tastiera {#simple-menus}
+
+I menu in «Semplice» mostrano solo i comandi principali:
+
+| Menu | Comandi |
+|---|---|
+| **File** | Nuovo, Nuovo da modello, Apri, File recenti, Salva, Salva con nome, Salva come modello, **Ridimensiona …**, **Scarica …**, Condividi come PDF, Esporta, Stampa, Esci |
+| **Modifica** | Annulla, Ripeti, Taglia, Copia, Incolla, Duplica, Elimina, Seleziona tutto, **Link …** (`Ctrl+H`), **Testo alternativo …** |
+| **Visualizza** | Zoom avanti, Zoom indietro, Zoom sulla pagina, Vista libro, Lingua |
+| **Disponi** | spostare avanti e indietro, Raggruppa, Annulla raggruppamento |
+| **Finestra** | Prospettiva |
+| **Aiuto** | come in «Avanzato», in più **Mostra di nuovo i suggerimenti** |
+
+Tutte le scorciatoie da tastiera valgono in entrambe le prospettive, anche quelle dei comandi che mancano nei menu brevi: `Ctrl+Z` annulla, `F6` sceglie lo strumento Rettangolo, `Ctrl+Q` converte in curve. In «Semplice» si aggiungono le [lettere T, R, C e L](#simple-letters).
+
+## La pagina iniziale {#simple-start}
+
+La pagina iniziale aiuta a cominciare: chiede «Che cosa vuoi creare?» e mostra formati e modelli su cui fare clic. Compare in entrambe le prospettive quando non è aperto alcun documento (ad esempio dopo la chiusura dell'ultimo documento o all'avvio con **Schermata di benvenuto**). In «Semplice» il pulsante **Home** nella barra superiore la apre in qualsiasi momento sopra il documento; un secondo clic riporta indietro.
+
+**Cercare:** digitare nel campo di ricerca che cosa si vuole creare, ad esempio «manifesto festa d'estate», «buono» o «biglietto da visita». La ricerca trova formati e modelli per nome, categoria e parola chiave, anche senza accenti («festivita» trova «festività»). I risultati compaiono già durante la digitazione. `Enter` apre il primo risultato, la freccia in giù salta nei risultati.
+
+**Formati:** un clic crea un documento vuoto di queste dimensioni. Con i formati in pixel i righelli mostrano pixel.
+
+| Formato | Dimensioni |
+|---|---|
+| Manifesto A3 | 297 × 420 mm |
+| Volantino A5 | 148 × 210 mm |
+| Biglietto da visita | 85 × 55 mm |
+| Invito A6 | 105 × 148 mm |
+| Calendario A3 orizzontale | 420 × 297 mm |
+| Post Instagram | 1080 × 1350 px |
+| Presentazione 16:9 | 1920 × 1080 px |
+| Dimensione personalizzata … | apre la finestra di dialogo [Crea nuovo documento](01-erste-schritte.md#dlg-new-document) |
+
+**A sinistra** ci sono **Nuovo documento …**, **Nuovo da modello …** e **Apri …**, sotto i file aperti di recente e la guida (**Primi passi**, **Video tutorial**). I file si possono anche semplicemente trascinare sulla pagina iniziale.
+
+**I modelli** si trovano a destra, con il loro numero:
+
+- I pulsanti delle categorie (**Tutti**, Volantini, Biglietti, Calendari … e **Modelli personali**) mostrano solo quella categoria.
+- In **Colore:** si sceglie un colore principale (Rosso, Arancione, Giallo, Verde, Blu, Viola, Scuro, Chiaro). Restano i modelli la cui anteprima ha soprattutto quel colore. Un secondo clic rimuove il filtro.
+- Un clic su un modello lo apre come nuovo documento senza titolo. Il modello stesso resta invariato.
+- I modelli con più pagine ne sfogliano le pagine al passaggio del mouse («2 di 4»).
+- La stella in alto a destra su un modello lo aggiunge ai preferiti; il pulsante **Preferiti** accanto a **Tutti** mostra solo questi (gli stessi preferiti della scheda [Modelli](#simple-vorlagen)).
+- Se non sono installati modelli, qui è indicato dove TANGENTA li ha cercati, con **Scegli cartella …** e **Installa i modelli con il programma di installazione …**.
+
+> **Suggerimento:** Dove si trovano i modelli e come crearne di propri è spiegato in [Modelli](12-dateien.md#templates).
+
+## La barra superiore {#simple-topbar}
+
+La barra superiore esiste solo in «Semplice». Da sinistra a destra:
+
+| Parte | Effetto |
+|---|---|
+| **Home** | mostra la [pagina iniziale](#simple-start) sopra il documento; un secondo clic riporta indietro |
+| Annulla, Ripeti | come `Ctrl+Z` e `Ctrl+Shift+Z` |
+| Nome e formato | nome del documento e formato della pagina corrente, ad esempio «A3 Verticale · 297 × 420 mm» |
+| **Ridimensiona …** | lo stesso documento in un altro formato, vedere [Ridimensiona](#simple-resize) |
+| **Scarica** | PDF per la tipografia, PDF da inviare, immagine o SVG, vedere [Scarica](#simple-download) |
+
+## La barra laterale {#simple-sidebar}
+
+La barra laterale a sinistra contiene tutto ciò che si porta sulla pagina. È formata da una stretta fila con nove schede e dall'area accanto, che mostra la scheda scelta. Se la finestra è bassa, i pulsanti della fila diventano più piccoli e alla fine mostrano solo la loro icona; il nome compare allora nel tooltip.
+
+| Scheda | Contenuto |
+|---|---|
+| [Modelli](#simple-vorlagen) | composizioni pronte per la pagina, come nuova pagina o come nuovo documento |
+| [Layout](#simple-layouts) | layout di base con aree foto, testi e campiture per la pagina corrente |
+| [Elementi](#simple-elemente) | forme, linee, icone, adesivi, cornici foto, griglie, grafici, sfondi, tabella, codice QR |
+| [Testo](#simple-text) | titolo, sottotitolo, testo e gli stili di paragrafo del documento |
+| [Foto](#simple-fotos) | immagini proprie e le immagini che sono già nel documento |
+| [Ricerca immagini](#simple-bildersuche) | foto e icone libere da Internet, con autore e licenza |
+| [Marchio](#simple-marke) | colori del marchio, caratteri, loghi e stili di paragrafo del pacchetto CI |
+| [IA](#simple-ki) | disegnare, migliorare, estendere e scontornare immagini con l'IA, tradurre testi |
+| [Livelli](#simple-ebenen) | gli oggetti della pagina come elenco: selezionare, ordinare, nascondere, bloccare |
+
+Come si lavora con la barra laterale:
+
+- **Fare clic** inserisce un elemento al centro della pagina visibile e lo seleziona.
+- **Trascinare** lo colloca esattamente nel punto in cui si rilascia il pulsante del mouse.
+- Un clic sulla scheda già aperta chiude l'area. La pagina ottiene così più spazio.
+- Il pulsante **?** in alto nell'area apre la guida per quella scheda.
+
+Ogni inserimento è un unico passaggio di annullamento. Colore, carattere e dimensione si cambiano poi in alto nella [barra contestuale](#simple-context).
+
+## Modelli {#simple-vorlagen}
+
+La scheda **Modelli** mostra come miniature i modelli delle cartelle dei modelli.
+
+- **Cerca modelli**: il campo di ricerca trova gli stessi modelli della ricerca nella pagina iniziale.
+- I pulsanti delle categorie restringono l'elenco; **Tutti** mostra di nuovo tutto.
+- In alto, sotto **Adatti a …**, ci sono i modelli nel formato della pagina corrente, sotto, in **Altri modelli**, gli altri.
+- **Preferiti:** passare con il mouse su un modello e fare clic sulla stella in alto a destra. Il modello compare allora in cima, in **Preferiti**; un secondo clic sulla stella lo toglie di nuovo.
+- **Usati di recente** mostra i modelli applicati, inseriti o aperti di recente.
+- Se un modello ha più pagine, ne sfoglia le pagine finché il mouse vi resta sopra; in basso a sinistra compare ad esempio «2 di 4».
+
+Un clic su un modello apre un menu:
+
+| Comando | Effetto |
+|---|---|
+| **Applica a questa pagina** | sostituisce gli oggetti della pagina corrente con una pagina del modello. Se il modello ha più pagine, si sceglie la pagina (ad esempio il retro di un volantino) nel sottomenu. Se il modello ha dimensioni diverse, viene adattato e centrato |
+| **Inserisci come nuova pagina** | inserisce una pagina scelta o **Tutte le … pagine** del modello dopo la pagina corrente, nel formato pagina del documento |
+| **Sostituisci tutte le pagine con queste … …** | solo per i modelli con più pagine: il documento riceve tutte le pagine del modello, le pagine esistenti vengono rimosse. TANGENTA chiede prima conferma (con **Non chiedere più**) |
+| **Apri come nuovo documento** | apre il modello come nuovo documento senza titolo |
+| **Tutte le pagine e modelli simili …** | apre la [vista dettagliata](#simple-vorlagen-details) |
+| **Aggiungi ai preferiti** | come la stella sulla miniatura |
+
+Applicare, inserire e sostituire sono ciascuno un passaggio di annullamento.
+
+**Nessun modello trovato:** se non sono ancora installati modelli, la scheda mostra, invece di un elenco vuoto, in quale cartella TANGENTA li ha cercati. **Scegli cartella …** imposta la cartella dei modelli come **Strumenti > Opzioni > Globale > Modelli** (vedere [Cartelle dei modelli](12-dateien.md#template-folders)); in Windows **Installa i modelli con il programma di installazione …** apre il setup installato con **Modifica**, dove si aggiungono i modelli, altrimenti la pagina di download su tangenta.ch. Lo stesso compare nella [pagina iniziale](#simple-start).
+
+### Pagine e modelli simili {#simple-vorlagen-details}
+
+La vista dettagliata mostra un modello in grande, con tutte le sue pagine:
+
+1. In **Pagine** fare clic sulla pagina che serve. L'anteprima grande la mostra.
+2. Scegliere il comando: **Applica la pagina … a questa pagina**, **Inserisci la pagina … come nuova pagina**, **Inserisci tutte le … pagine**, **Sostituisci tutte le pagine con queste … …** oppure **Apri come nuovo documento**.
+3. La stella in alto a destra aggiunge il modello ai preferiti.
+
+In **Modelli simili** ci sono modelli della stessa categoria, con lo stesso colore principale o nello stesso formato; un clic ne mostra i dettagli. **‹ Modelli** riporta all'elenco.
+
+> **Suggerimento:** Già nell'elenco si vede che cosa contiene un modello con più pagine: se il puntatore del mouse resta sulla miniatura, il modello ne sfoglia le pagine («2 di 8»).
+
+## Layout {#simple-layouts}
+
+La scheda **Layout** imposta la pagina corrente con un layout di base: aree foto, testi e campiture, adatti al formato verticale, orizzontale o quadrato della pagina. Le miniature mostrano ogni layout nel formato della pagina e nei colori e caratteri del documento; le aree grigie con sfumatura rappresentano le foto.
+
+- **Fare clic** imposta la pagina corrente, così come **trascinare** sulla pagina. È un unico passaggio di annullamento.
+- Se sulla pagina c'è già qualcosa, TANGENTA chiede: **Aggiungi layout** mantiene gli oggetti esistenti, **Sostituisci pagina** li rimuove (uno [sfondo](#simple-elemente-backgrounds) bloccato resta), **Annulla** non modifica nulla. Con **Non chiedere più** la risposta vale d'ora in poi; **Chiedi di nuovo** in fondo alla scheda riattiva la domanda.
+- **Inserire le foto:** trascinare una foto da [Foto](#simple-fotos), dalla [Ricerca immagini](#simple-bildersuche) o da Esplora file su un'area con «Trascina qui una foto». Con un doppio clic si sposta la foto all'interno dell'area.
+- **Modificare i testi:** i testi sono testi di esempio nei caratteri del documento (con un pacchetto CI nei suoi stili di paragrafo). Un doppio clic seleziona il testo, poi basta iniziare a scrivere.
+- **Cercare:** il campo in alto trova i layout per nome e tipo, ad esempio «3 foto», «al vivo», «citazione» o «colonne».
+- La stella su una miniatura aggiunge un layout ai **Preferiti**; **Usati di recente** mostra i layout applicati di recente.
+
+Ogni gruppo mostra i layout principali; **Mostra tutto ›** apre l'intero gruppo, **‹ Layout** riporta indietro. «Al vivo» significa che la foto arriva fino al bordo del foglio (nell'abbondanza), così dopo il taglio non resta un bordo bianco.
+
+### Solo foto {#simple-layouts-photos}
+
+Da una a sei aree foto: una foto grande, due affiancate o sovrapposte, una grande a sinistra con due a destra, tre colonne, griglie con quattro e sei aree, cinque foto e tre Polaroid inclinate. Molti esistono anche al vivo. Tra le aree resta ovunque la stessa distanza.
+
+### Foto e testo {#simple-layouts-phototext}
+
+Una foto con titolo e testo: foto in alto e testo sotto, foto a sinistra e testo a destra, foto a tutta pagina con un riquadro del titolo, foto con didascalia, due foto con titolo, tre foto ciascuna con un testo, una foto rotonda con testo e una pagina di rivista con due colonne di testo.
+
+### Testo {#simple-layouts-text}
+
+Pagine solo con testo: titolo e sottotitolo, titolo e testo, titolo con due o tre colonne, una citazione, un elenco e un programma con orari (tabulazione tra l'orario e il punto del programma).
+
+### Con campitura {#simple-layouts-color}
+
+Layout con un'area nel colore principale del documento (con un pacchetto CI il suo colore del marchio): fascia colorata in alto, foto con fascia colorata sotto, metà foto e metà colore, campitura a sinistra, un biglietto d'invito su fondo leggermente colorato, una foto su una campitura e una citazione tra due foto. I testi sulla campitura sono chiari. Il colore si cambia come per qualsiasi oggetto nella [barra contestuale](#simple-context).
+
+## Elementi {#simple-elemente}
+
+La scheda **Elementi** contiene tutto ciò che serve per creare. In alto c'è un campo di ricerca, sotto seguono le sezioni **Forme**, **Linee**, **Tratti e accenti**, **Illustrazioni**, **Icone**, **Badge e adesivi**, **Cornici e griglie**, **Tabelle**, **Grafici**, **Sfondi**, **Mockup** e **Altro**. Ogni sezione mostra gli elementi principali; **Mostra tutto ›** apre l'intera sezione, **‹ Elementi** riporta alla panoramica.
+
+Se si fa clic su un elemento, questo va al centro della pagina visibile; se lo si trascina, va nel punto in cui lo si rilascia. I colori seguono il documento: se è collegato un pacchetto CI, TANGENTA ne usa il colore principale. Il colore si cambia poi nella [barra contestuale](#simple-context).
+
+**Preferiti e usati di recente:** la stella che compare al passaggio del mouse in alto a destra su una miniatura aggiunge l'elemento ai **Preferiti**, che si trovano in cima alla scheda. Sotto, **Usati di recente** mostra gli elementi inseriti di recente.
+
+**Cercare:** digitare nel campo **Cerca forme, icone, adesivi …**. I risultati sono ordinati per tipo, i migliori per primi. La ricerca considera i nomi nella lingua dell'interfaccia e in inglese, anche senza accenti: «telefono», «phone», «freccia», «cuore» o «saldi». In una sezione aperta il campo **Cerca in «…»** cerca solo lì.
+
+### Forme {#simple-elemente-shapes}
+
+Circa 290 forme in 16 gruppi: **Forme di base**, **Poligoni** (da pentagono a dodecagono, anche arrotondati), **Stelle e sigilli** (da 4 a 24 punte, esplosioni, sigilli ad arco e ondulati, rosette), **Frecce** (frecce a blocco, ad angolo, ad arco, circolari e di inversione), **Diagramma di flusso**, **Fumetti**, **Nuvole**, **Cuori**, **Banner e nastri**, **Gocce**, **Ingranaggi**, **Asterischi**, **Fiori e forme organiche**, **Forme astratte**, **Croci e segni più** e **Forme a contorno**.
+
+**Mostra tutto ›** mostra ogni gruppo in una fila; **Tutti (…) ›** accanto al nome del gruppo apre l'intero gruppo, **‹ Forme** riporta a tutti i gruppi. La ricerca trova le forme nella lingua dell'interfaccia e in inglese, anche tramite il nome del gruppo: «ingranaggio», «gear», «nuvola», «sigillo», «diagramma di flusso».
+
+Le forme restano modificabili. Poligoni e stelle mantengono i loro angoli e le loro punte, i rettangoli i loro angoli (**Angoli** nella barra contestuale), fumetti e frecce delle forme perfette la loro maniglia; tutte le altre sono curve. Ogni forma arriva nel colore principale del documento; il colore si cambia nella barra contestuale in **Riempimento**, tutte le altre proprietà in **Altro …**. Le forme perfette si trovano anche nello strumento [Forme perfette](03-werkzeuge.md#tool-shapes).
+
+### Linee {#simple-elemente-lines}
+
+| Gruppo | Elementi |
+|---|---|
+| **Linee** | continua, tratteggiata (corta, lunga), punteggiata, tratto-punto, spessa, linea sottile, doppia linea |
+| **Linee con freccia** | punte piene e aperte, punta sottile, uncino, doppia punta, mezza punta, frecce tratteggiate e punteggiate |
+| **Estremità della linea** | punti, anelli, quadrati e rombi (pieni e aperti), linea di quota, punto e freccia |
+| **Curve e ad angolo** | linea curva e freccia curva, arco, freccia ad angolo e a gradini, linea ondulata e a zigzag, freccia con occhiello |
+
+Se è selezionata una linea, la [barra contestuale](#simple-context) mostra accanto a **Colore** e **Spessore** i pulsanti **Tipo di tratteggio** (continua, tratteggiata, punteggiata) ed **Estremità della linea**. Quest'ultimo offre in alto la scelta rapida (senza freccia, freccia alla fine, all'inizio, a entrambe le estremità) e sotto, separatamente per **Inizio** e **Fine**, tutte le estremità: frecce aperte e piene, cerchio, anello, quadrato, rombo (pieni e aperti), trattino trasversale e punto. Questo vale per ogni linea, anche per una disegnata personalmente.
+
+### Tratti e accenti {#simple-elemente-strokes}
+
+Circa 130 tratti che sembrano tracciati a mano: **Sottolineature**, **Pennellate e svolazzi**, **Separatori e linee decorative**, **Frecce disegnate a mano**, **Cerchi e segni** (cerchiato, spunta, punto esclamativo, scintillio) e **Parentesi e cornici**. In più le pennellate con tratto artistico: Pennellata, Sottolineatura, Svolazzo, Cerchiato, Evidenziatore e Onda a pennello.
+
+Un tratto è un'area piena: si ricolora nella barra contestuale in **Riempimento** e cresce quando lo si ingrandisce.
+
+> **Suggerimento:** «Cerchiato» ed «Evidenziatore» mettono in risalto una parola su un manifesto: trascinare il tratto sopra la parola e portarlo dietro il testo con **Posizione > Porta indietro** (oppure con il tasto destro del mouse: **Livello > Porta indietro**).
+
+### Illustrazioni {#simple-elemente-graphics}
+
+Oltre 9000 illustrazioni colorate da tre raccolte libere: smiley, cuori, persone e gesti, animali, piante, cibo e bevande, veicoli, musica, ufficio e tecnologia, simboli, bandiere e i loghi di marchi noti. **Mostra tutto ›** le mostra ordinate per temi, ciascuno con una fila di esempi e un proprio **Mostra tutto ›**. Si aggiungono temi per le occasioni: **Feste e ricorrenze**, **Natale e inverno**, **Pasqua e primavera**, **Carnevale e festa**, **Svizzera e 1° agosto** e **Scuola e apprendimento**.
+
+In un tema si sceglie in alto lo stile:
+
+| Stile | Aspetto | Raccolta |
+|---|---|---|
+| **In rilievo** | sfumature morbide, luci e ombre | Microsoft Fluent Emoji (licenza MIT) |
+| **Disegnato** | colori netti con contorno nero, come disegnati | OpenMoji (CC BY-SA 4.0) |
+| **Piatto** | colori netti senza contorno | Microsoft Fluent Emoji (licenza MIT) |
+| **Logo** | loghi di social media e marchi nel colore del marchio | Simple Icons (CC0) |
+
+Cercare in inglese o in tedesco ciò che l’illustrazione mostra: «heart», «cat», «pizza», «gift», «Christmas tree», «dog» o «Switzerland» per la bandiera svizzera. I loghi si trovano tramite il nome del marchio, ad esempio «Instagram», «WhatsApp» o «YouTube».
+
+Un’illustrazione arriva sulla pagina come oggetti vettoriali con i propri colori: resta nitida quando la si ingrandisce e si stampa in modo pulito. All'inserimento, contorni e luci morbide vengono scalati insieme all’illustrazione. Un logo è un'unica forma nel colore del marchio; lo si cambia come per qualsiasi forma con **Riempimento**.
+
+#### Cambiare i colori {#simple-graphics-colors}
+
+Se si seleziona un’illustrazione multicolore, la barra contestuale mostra al posto di **Riempimento** il pulsante **Cambia colori** con i colori principali dell’illustrazione. Un clic apre i colori uno per uno; fare clic su uno di essi e scegliere il nuovo colore. Le tonalità più chiare e più scure dello stesso colore (ombreggiature e sfumature) cambiano insieme, gli altri colori restano. Ogni modifica si può annullare con **Annulla**. Questo vale anche per altri gruppi composti da più colori.
+
+> **Nota sulle licenze:** Le illustrazioni si possono usare liberamente, anche per stampati destinati alla vendita. Chi distribuisce un’illustrazione di OpenMoji ne cita la fonte, ad esempio «Illustrazione: OpenMoji, CC BY-SA 4.0». I loghi sono marchi dei rispettivi titolari: usarli solo dove si intende il marchio (ad esempio «Seguici su Instagram») e rispettare le linee guida del marchio. I testi delle licenze si trovano accanto al programma (LICENSE-FluentEmoji.txt, LICENSE-OpenMoji.txt, LICENSE-SimpleIcons.txt).
+
+Le illustrazioni si trovano in un file a sé accanto al programma (graphics/graphics.pack, circa 11 MB). Se manca, la sezione mostra un avviso; in tal caso riparare l'installazione.
+
+### Icone {#simple-elemente-icons}
+
+Oltre 5000 icone della raccolta libera **Tabler Icons** (licenza MIT): telefono, e-mail, luogo, orologio, calendario, persona, casa, auto, cuore, frecce e molte altre. In **Mostra tutto ›** si sceglie in alto **Contorno** (linee) o **Pieno** e in **Tutte le categorie** una categoria.
+
+Un'icona arriva sulla pagina come curve vettoriali, nel colore del testo del documento o nel colore del CI. Se si ingrandisce un'icona a contorno, lo spessore del tratto cresce con essa e l'icona mantiene il suo aspetto.
+
+> **Suggerimento:** Cercare ciò che l'icona mostra, non il suo scopo: «telefono» invece di «contatto», «luogo» o «mappa» per un indirizzo.
+
+### Badge e adesivi {#simple-elemente-stickers}
+
+Circa 40 elementi pronti per attirare l'attenzione su manifesti e volantini: sigilli («Nuovo», «Top», «Qualità», «Bio»), esplosioni («Saldi», «Promo», «Wow!»), etichette e cartellini del prezzo, nastri («Bestseller», «Inaugurazione»), nastri d'angolo, timbri («Limitato») e fumetti con testo.
+
+Un adesivo è un gruppo di forme e testo. Il testo si cambia con un doppio clic, il colore nella barra contestuale. I testi compaiono nella lingua dell'interfaccia.
+
+### Cornici e griglie {#simple-elemente-frames}
+
+Le **cornici foto** sono cornici vuote per una foto, oltre 120 in nove gruppi:
+
+| Gruppo | Cornici |
+|---|---|
+| **Forme di base** | cerchio, quadrato, arrotondata, ovale, arco, esagono, stella, cuore, triangolo, rombo, capsula, goccia, nuvola, fumetto, sigillo, stemma, biglietto … |
+| **Pellicola e foto** | Polaroid, foto istantanea orizzontale e in pila, pellicola, negativo, diapositiva, striscia di fototessere, stampa con bordo bianco, angolini portafoto, francobollo |
+| **Dispositivi** | cellulare (anche orizzontale e con tasto), tablet, portatile, schermo, schermo con cornice inferiore, orologio, finestra del browser, televisore: lo schermo è la cornice |
+| **Carta** | carta strappata, striscia di carta, foto con nastro adesivo, angolo arricciato, orecchia, foglietto appuntato con uno spillo, pila di fogli, bordo sfrangiato |
+| **Fiori**, **Macchie di colore** | fiori, quadrifoglio, quadrilobo; forme organiche con dietro una macchia di colore nel colore principale o secondario |
+| **Rétro** | cornici decorative ovali e ad archi, Art déco, doppia cornice, cartiglio, arco di finestra, corona di punti, etichetta vintage, raggi, bordo ondulato |
+| **Lettere**, **Numeri** | dalla A alla Z e da 0 a 9 in un carattere in grassetto: la foto riempie il carattere |
+
+Ornamenti, macchie di colore e colori dei dispositivi fanno parte della cornice: selezionarla e cambiare il colore nella barra contestuale. Una cornice vuota mostra «Trascina qui una foto».
+
+**Griglie e collage** dividono la pagina da 2 a 25 aree, con circa 160 disposizioni ordinate per numero di aree: griglie regolari, un'area grande con altre piccole accanto, mosaici e girandole, ad esempio «Griglia: 2 × 2» o «Griglia: 5 riquadri, variante 3». La griglia riempie la pagina entro i margini, con un piccolo spazio tra le aree. Ogni area è una cornice foto. Pagine intere con testo e immagini si trovano in [Modelli](#simple-vorlagen).
+
+Come mettere una foto nella cornice:
+
+- Trascinare una foto dalla scheda **Foto**, da Esplora file o dal desktop sulla cornice.
+- Oppure selezionare la cornice e poi fare clic su una foto nella scheda **Foto**.
+
+La foto riempie la cornice ed è centrata. Un doppio clic sulla cornice seleziona la foto al suo interno: ora la si sposta o la si ingrandisce finché non si vede l'inquadratura giusta. Tecnicamente la cornice è un [SuperClip](07-effekte.md#superclip).
+
+### Tabelle {#simple-elemente-tables}
+
+Circa 30 tabelle già impaginate, ordinate per scopo. Ognuna ha un'intestazione colorata, molte inoltre bande, etichette colorate o una riga dei totali. Basta sostituire i testi di esempio con i propri.
+
+| Gruppo | Tabelle |
+|---|---|
+| **Per iniziare** | tabelle vuote in sei stili: Intestazione e linee, Bande, Semplice, Titolo e intestazione, Arrotondato, Con bordo |
+| **Monitoraggio** | Inventario (con immagini), Elenco contatti, Contatti potenziali, Ordini, Elenco soci |
+| **Calcolo** | Budget, Tabella dei costi, Voci della fattura (con IVA), Piano di risparmio, Nota spese |
+| **Attività** | Monitoraggio attività, Lista di controllo, Piano di progetto, Organizzare un evento |
+| **Pianificazione** | Piano settimanale, Programma giornaliero, Orario, Menù settimanale, Turni di lavoro |
+| **Istruzione** | Registro presenze, Elenco voti, Compiti |
+| **Prezzi** | Listino prezzi, Confronta le offerte, Lista delle bevande, Pacchetti |
+
+- **Modificare il testo:** doppio clic in una cella e digitare, come in qualsiasi [tabella](03-werkzeuge.md#tool-table).
+- **I totali si calcolano da soli:** in Budget, Tabella dei costi, Fattura, Piano di risparmio, Nota spese ed Elenco voti ci sono formule come `=SUMME(B3:B7)` o `=MITTELWERT(B3:D3)`. Se si cambia un numero, il totale è subito corretto. Gli importi compaiono come valuta, ad esempio «CHF 2’000.00». Numeri e valuta seguono le impostazioni internazionali di Windows, non la lingua dell'interfaccia: con la regione Germania lo stesso importo appare come «2.000,00 €». La valuta è l'euro o il dollaro USA dove la regione li usa, altrimenti il franco svizzero.
+- **Etichette:** stati come «Fatto», «In corso» o «In sospeso» e le categorie si trovano su un'etichetta colorata. Il testo si digita come di consueto; il colore dell'etichetta è il colore di riempimento della cella.
+- **Celle immagine:** nell'Inventario la colonna **Immagine** mostra aree immagine vuote. Trascinarvi sopra una foto, oppure selezionare la tabella e fare clic su una foto nella scheda **Foto**: la foto riempie la successiva area vuota.
+
+**Cambiare lo stile:** se è selezionata una tabella, la [barra contestuale](#simple-context) mostra **Stile**, **Colore** e **Linee**.
+
+| Pulsante | Effetto |
+|---|---|
+| **Stile** | **Linee**, **Bande**, **Bande e linee**, **Arrotondato**, **Cornice**, **Griglia**, **Solo linea d’intestazione** o **Semplice (senza colore)**; sotto, attivare e disattivare **Riga del titolo**, **Riga di intestazione**, **Righe a bande**, **Riga dei totali**, **Evidenzia la prima colonna** e **Arrotonda angoli**, **Colore d’accento …** |
+| **Colore** | il colore d'accento: titolo e intestazione intensi, bande e riga dei totali in una tinta chiara |
+| **Linee** | colore delle linee tra le righe |
+
+Un altro stile cambia solo l'aspetto; titolo, intestazione e riga dei totali restano. Le nuove righe assumono subito lo stile. Un colore proprio assegnato a una cella ha la precedenza sullo stile. Se è collegato un pacchetto CI, le nuove tabelle arrivano nel colore principale del CI. In «Avanzato» lo stesso menu si trova in **Stile tabella** nella barra delle proprietà.
+
+### Grafici {#simple-elemente-charts}
+
+Una galleria con modelli in cinque gruppi. Ogni modello è un vero grafico con dati di esempio adatti:
+
+| Gruppo | Modelli |
+|---|---|
+| **Colonne e barre** | Colonne, Barre, Colonne raggruppate, Barre raggruppate, Colonne in pila, Barre in pila, Colonne in pila 100%, Barre in pila 100% |
+| **Linee** | Linee, Linea con punti, Più linee, Linee smussate |
+| **Torta e anello** | Torta, Anello, Semianello, Semicerchio |
+| **Aree** | Aree, Aree in pila, Area smussata |
+| **Avanzamento** | Avanzamento, Barra di avanzamento, Tachimetro |
+
+- Un clic inserisce il grafico al centro della pagina visibile; trascinandolo lo si colloca nel punto in cui lo si rilascia.
+- **Aggiungi dati** (in alto in **Mostra tutto ›**) apre [Dati del grafico](04-objekte.md#dlg-chart): scegliere il tipo e digitare i propri numeri o incollarli da Excel e Calc.
+- I numeri di un grafico inserito si cambiano con **Modifica dati …** nella barra contestuale o con un doppio clic sul grafico.
+- I modelli **100%** mostrano le quote di ogni categoria: ogni colonna arriva fino al 100 %. **Semianello**, **Semicerchio** e **Tachimetro** disegnano il cerchio solo a metà, da sinistra passando dall'alto verso destra.
+
+Tutto il resto è spiegato in [Grafici](04-objekte.md#charts) e [Dati del grafico](04-objekte.md#dlg-chart).
+
+### Sfondi {#simple-elemente-backgrounds}
+
+Un clic mette uno sfondo sulla pagina corrente: **Colori** (prima i colori del documento o del CI), **Sfumature** (tra cui «Sfumatura nel colore principale» e «Sfumatura colore principale e secondario») e **Motivi** come punti, strisce, quadretti e onde.
+
+- Lo sfondo copre l'intera pagina, abbondanza compresa.
+- Si trova in fondo sul livello «Sfondo» ed è bloccato. Così non lo si sposta per sbaglio quando si fa clic sulla pagina.
+- Un altro sfondo sostituisce quello precedente.
+- **Rimuovi sfondo** (prima voce) lo toglie di nuovo.
+
+### Mockup {#simple-elemente-mockups}
+
+Un **mockup** mostra il proprio design su una foto: il volantino tra due mani, il biglietto da visita tra le dita, il manifesto incorniciato alla parete, il sito web sul portatile, l'etichetta sulla tazza. Così si vede, e lo vedono anche i clienti, come appare il risultato stampato prima che vada in tipografia.
+
+Le foto sono ordinate per gruppi:
+
+| Gruppo | Foto |
+|---|---|
+| **Stampa** (27) | volantino tra le mani, davanti a una parete chiara, sulla scrivania, nel centro storico, in pila e sulla bacheca; foglio A4; cartoline; biglietti da visita tra le dita, in verticale, in pila e fronte e retro; biglietto d'auguri; invito con busta; libro; rivista; opuscolo; taccuino; menu; carta intestata con busta; calendario da parete; adesivi rotondi e rettangolari; biglietto d'ingresso; foto istantanea |
+| **Dispositivi** (17) | portatile, smartphone (in mano, con pollice, orizzontale, sulla scrivania, due affiancati), tablet, monitor, televisore, smartwatch, portatile e smartphone insieme |
+| **Abbigliamento e borse** (12) | T-shirt (bianca, nera, sulla gruccia, indossata), felpa con cappuccio, felpa, shopper in tela, shopper di carta, grembiule |
+| **Confezioni** (15) | tazza, tazza tra le mani, barattolo di miele, bottiglia di vino, flacone cosmetico, lattina, candela in vasetto, bicchiere da caffè (il design segue la curvatura); busta di caffè, scatola di spedizione, scatola del prodotto (lato frontale e laterale), cartone della pizza, scatola regalo, etichetta sul coperchio, tubetto |
+| **Pareti e cornici** (16) | poster incorniciato, con nastro adesivo, su un muro di mattoni e con listelli di legno; cornice; tela; tre cornici; cartellone; fermata; vetrina; roll-up; cavalletto pubblicitario; targhetta da porta |
+
+**Inserire:** fare clic su una foto. TANGENTA crea dopo la pagina corrente una nuova pagina «Mockup» nelle dimensioni della foto e vi colloca la foto. Nell'area della foto si trova la propria pagina, deformata in prospettiva e con la luce della foto: ombre e luci restano, dita e strisce di nastro adesivo stanno sopra il design. Se la foto ha più aree (ad esempio fronte e retro di due biglietti da visita), la seconda area mostra la pagina successiva.
+
+- Se al momento del clic sono selezionati degli oggetti, il mockup mostra solo questi oggetti, ad esempio un logo.
+- Se si trascina una foto sulla pagina, essa va in quel punto della pagina corrente invece che su una nuova pagina.
+- Se è selezionato un mockup, un clic su un'altra foto cambia solo la foto; ciò che mostra resta.
+
+**Si aggiorna da solo:** se si cambia la propria pagina, il mockup cambia subito con essa. Un mockup viene salvato con il documento e viene incluso alla massima risoluzione quando si scarica come PDF o immagine. Il modo più rapido per ottenere un'immagine del mockup è scaricare la pagina «Mockup» come PNG o JPG.
+
+Nella barra contestuale di un mockup:
+
+| Pulsante | Effetto |
+|---|---|
+| **Mostra: pagina …** | quale pagina si trova nell'area (con più aree la prima, le altre mostrano le pagine successive) |
+| **Riempi** / **Mostra intero** | Riempi copre completamente l'area e taglia ciò che sporge; Mostra intero mostra l'intera pagina con un bordo bianco |
+| **Cambia foto** | un'altra foto, stessa pagina |
+| **Converti in immagine** | il mockup diventa una normale foto e non cambia più con il design |
+
+> **Suggerimento:** Se il formato della pagina corrisponde alla foto (A5 verticale per il volantino, 85 × 55 mm per il biglietto da visita), il design si vede senza bordo e senza abbondanza. Altrimenti scegliere **Mostra intero**.
+
+Le foto sono state generate per TANGENTA con un'IA per immagini; non mostrano persone reali né marchi. Si trovano nel file «mockups.tgm» accanto al programma. Se manca, la sezione mostra un avviso; i mockup già inseriti restano, perché foto e aree sono salvate nel documento.
+
+#### Inserisci mockup (Avanzato) {#dlg-mockup}
+
+In «Avanzato» **Modifica > Mockup …** apre lo stesso catalogo come finestra di dialogo: in alto il gruppo e un campo di ricerca, sotto le foto. In **Il mockup mostra:** si sceglie una pagina o gli oggetti selezionati; con **Su una nuova pagina dopo quella corrente (nelle dimensioni della foto)** si decide se il mockup riceve una pagina propria o va al centro della pagina corrente. Un doppio clic su una foto la inserisce subito.
+
+Nella barra delle proprietà di un mockup ci sono le stesse impostazioni della barra contestuale di «Semplice»: quale pagina mostra ogni area, **Riempi** o **Mostra intero**, **Cambia foto …** e **Converti in immagine**. Come qualsiasi oggetto, un mockup si può spostare, ridimensionare, ruotare e dotare di trasparenza o di un'ombra.
+
+### Altro {#simple-elemente-more}
+
+| Elemento | Effetto |
+|---|---|
+| **Tabella** | 3 × 3 celle al centro della pagina, vedere [Tabella](03-werkzeuge.md#tool-table) |
+| **Codice QR** | indirizzo web, contatto o testo come codice QR, vedere [Codice QR](07-effekte.md#dlg-qrcode) |
+| **QR-fattura** | polizza di versamento svizzera con codice QR, vedere [QR-fattura svizzera](07-effekte.md#dlg-qrbill) |
+| **Codice a barre** | EAN-13 e altri; il contenuto si cambia nella barra contestuale, vedere [Codice a barre](07-effekte.md#barcode) |
+
+## Testo {#simple-text}
+
+| Pulsante | Effetto |
+|---|---|
+| **Aggiungi titolo** | titolo grande |
+| **Aggiungi sottotitolo** | dimensione media |
+| **Aggiungi testo** | testo normale per ulteriori informazioni |
+
+Il nuovo testo va al centro della pagina come **casella di testo** ed è selezionato. Fare doppio clic sul testo per modificarlo. Carattere, dimensione, colore e allineamento si cambiano nella [barra contestuale](#simple-context).
+
+### La casella di testo {#simple-textfeld}
+
+Una casella di testo manda a capo il testo alla sua larghezza, come un paragrafo in una lettera:
+
+- **Digitare:** se una riga diventa troppo lunga, il testo va a capo e la casella diventa più alta. Se si cancella del testo, ridiventa più bassa.
+- **Cambiare la larghezza:** trascinare la maniglia a sinistra o a destra. Il testo va a capo di nuovo; le lettere restano come sono.
+- **Ingrandire o rimpicciolire:** trascinare una maniglia d'angolo. La casella cresce insieme al carattere, senza essere deformata.
+- **Ruotare:** trascinare la [maniglia di rotazione](#simple-handles) rotonda sotto la casella.
+
+Una nuova casella di testo è larga quanto il suo testo di esempio; con la lettera `T` è larga almeno metà della pagina. Se il testo si allunga, allargare la casella con la maniglia laterale.
+
+I testi dei documenti meno recenti e di alcuni modelli non vanno a capo (testo artistico): ogni riga è lunga quanto il suo testo. Se lì si trascina una maniglia laterale, il testo diventa una casella di testo di quella larghezza, con lo stesso carattere e la stessa dimensione. Un doppio clic modifica entrambi i tipi allo stesso modo.
+
+Altri modelli hanno cornici di testo ad altezza fissa. Se se ne modifica il testo in «Semplice», la cornice diventa una casella di testo e cresce con il testo; così nessun testo scompare in fondo alla cornice. Le cornici con più colonne e le cornici collegate mantengono la loro altezza fissa.
+
+> **Suggerimento:** In «Avanzato» una casella di testo è una cornice di testo paragrafo la cui altezza segue il testo, vedere [Caselle di testo ad altezza automatica](06-text.md#text-autoheight).
+
+Se il documento ha un pacchetto CI, i testi ne usano gli stili di paragrafo (titolo, sottotitolo, testo di base). In **Stili di paragrafo del documento** compaiono tutti gli stili di paragrafo come campioni: un clic applica quello stile al testo selezionato; se non è selezionato alcun testo, inserisce un nuovo testo con quello stile.
+
+> **Suggerimento:** Il tasto `T` inserisce subito un testo, vedere [Lettere T, R, C e L](#simple-letters).
+
+## Foto {#simple-fotos}
+
+La scheda **Foto** è dedicata alle proprie immagini:
+
+- **Inserisci immagine …** sceglie un file immagine sul computer.
+- Trascinare le immagini da Esplora file sul campo **Trascina qui le tue immagini o direttamente sulla pagina**, oppure direttamente sulla pagina o su una cornice foto.
+- **Immagini nel documento** mostra le immagini che sono già nel documento (prima quelle della pagina corrente). Un clic inserisce di nuovo un'immagine, trascinandola la si colloca nel punto voluto o in una cornice foto. Se è selezionata una cornice foto, l'immagine va nella cornice.
+- **Cerca immagini su Internet ›** apre la scheda [Ricerca immagini](#simple-bildersuche).
+
+## Ricerca immagini {#simple-bildersuche}
+
+La scheda **Ricerca immagini** contiene l'intera [Ricerca immagini](10-bildersuche.md#dlg-image-search): foto e icone libere da Wikimedia Commons, Openverse e altri archivi, con autore e licenza.
+
+1. Digitare nel campo di ricerca che cosa deve esserci nella foto, ad esempio «girasole», e fare clic su **Cerca**.
+2. Fare clic su una foto: va al centro della pagina. Oppure trascinarla nel punto desiderato o su una cornice foto.
+3. Se è selezionata una cornice foto, la foto su cui si fa clic va nella cornice. Un doppio clic mostra la foto in grande.
+
+In **Foto e icone** si sceglie che cosa cercare; **Fonti e licenze** mostra gli archivi, l'interruttore **solo di libero utilizzo** e le chiavi. **Mostra:** nasconde i risultati di singoli archivi, **Carica altro** recupera altri risultati, **Risoluzione:** stabilisce quale versione viene inserita. Autore e licenza compaiono poi nel nome dell'immagine (scheda **Livelli** o Gestione oggetti) e brevemente nella barra di stato. Alcuni archivi richiedono una chiave; come inserirla è spiegato in [Ricerca immagini](10-bildersuche.md#dlg-image-search).
+
+> **Attenzione:** Molte licenze libere richiedono l'attribuzione dell'autore. Riportare la fonte sul lavoro finito, come richiesto dalla licenza.
+
+## Marchio {#simple-marke}
+
+La scheda **Marchio** mostra l'identità visiva della propria azienda o associazione dal [pacchetto CI](17-ci-projekte.md#ci-overview) a cui è collegato il documento:
+
+| Parte | Effetto |
+|---|---|
+| **Colori del marchio** | Un clic colora l'oggetto selezionato. Il colore resta collegato al CI: se il colore del marchio cambia nel CI, si aggiorna anche nel documento. |
+| **Caratteri** | i caratteri consentiti; un clic li applica al testo selezionato |
+| **Logo** | un clic inserisce il logo |
+| **Stili di paragrafo** | gli stili del CI, come nella scheda Testo |
+
+Se il documento non è collegato ad alcun pacchetto CI, la scheda lo segnala e offre **Collega pacchetto CI …** (vedere [Collegare un documento a un CI](17-ci-projekte.md#dlg-ci-link)). Sotto si trovano i **Colori del documento** su cui fare clic.
+
+## IA {#simple-ki}
+
+La scheda **IA** riunisce le funzioni IA in grandi pulsanti. Un pulsante è grigio finché non è selezionato nulla di adatto; il suo tooltip ne indica il motivo.
+
+| Pulsante | Effetto | Richiede |
+|---|---|---|
+| **Disegna con l’IA** | un modello di immagini disegna la foto a matita, a carboncino o ad acquerello | accesso IA con modello di immagini |
+| **Migliora immagine** | ottimizzare colori e luce con l'IA | accesso IA con modello di immagini |
+| **Estendi immagine** | completa l'immagine mancante fino al bordo pagina con abbondanza | accesso IA con modello di immagini |
+| **Aumenta risoluzione** | più pixel per la stampa, la dimensione sulla pagina resta | solo questo computer |
+| **Scontorna** | rimuove lo sfondo, su questo computer senza caricamento | solo questo computer |
+| **Tratti artistici** | matita, carboncino, acquerello e stili pittorici come Monet o Van Gogh, senza cloud | solo questo computer |
+| **Traduci testo** | traduce le pagine di un documento multilingue (vedere [Documenti multilingue](11-seiten-ebenen.md#languages)) | accesso IA |
+| **Assistente IA** | lavorare con l'IA nel documento: chiedere, modificare, creare (vedere [Assistente IA](09-ki.md#docker-ai)) | accesso IA |
+
+I pulsanti per le immagini aprono le versioni semplici degli strumenti immagine, vedere [Modificare le immagini](#simple-image). Se non è ancora configurato un accesso IA, **Configura IA …** porta a **Strumenti > Opzioni > Globale > IA** (vedere [Accessi IA](09-ki.md#dlg-ai-accounts)). Per le immagini serve un accesso a OpenAI o Google Gemini con chiave API; il fornitore fattura in base al consumo. Scontorna, Aumenta risoluzione e Tratti artistici calcolano sul proprio computer e non costano nulla.
+
+## Livelli {#simple-ebenen}
+
+La scheda **Livelli** elenca gli oggetti della pagina corrente. Ciò che sta in alto è in primo piano.
+
+- Un **clic** su una voce seleziona l'oggetto.
+- **Trascinare** nell'elenco cambia l'ordine: ciò che si trascina verso l'alto finisce davanti agli altri oggetti.
+- L'**occhio** nasconde e mostra di nuovo un oggetto. Gli oggetti nascosti non compaiono né sullo schermo né in stampa né in PDF e immagini.
+- Il **lucchetto** blocca un oggetto: non lo si può più spostare né modificare. Così si protegge ad esempio uno sfondo.
+
+Se sulla pagina non c'è ancora nulla, la scheda lo indica. Più possibilità offre la [Gestione oggetti](11-seiten-ebenen.md#docker-objects) in «Avanzato».
+
+## Lettere T, R, C e L {#simple-letters}
+
+In «Semplice» una singola lettera inserisce subito un oggetto al centro della pagina visibile e lo seleziona:
+
+| Tasto | Inserisce |
+|---|---|
+| `T` | una [casella di testo](#simple-textfeld); si può iniziare subito a digitare |
+| `R` | un rettangolo |
+| `C` | un cerchio |
+| `L` | una linea |
+
+Le lettere funzionano solo se non si sta modificando un testo e nessun campo di inserimento ha il cursore. Quando si digita in un testo o in un campo, scrivono normalmente. In «Avanzato» queste lettere non hanno questo effetto.
+
+## La barra contestuale {#simple-context}
+
+La barra contestuale in alto mostra solo l'essenziale per ciò che si è selezionato. È la barra delle proprietà di «Avanzato» in forma breve, con pulsanti grandi.
+
+| Selezione | Pulsanti |
+|---|---|
+| nulla | **Formato pagina** (con **Dimensione personalizzata**), larghezza e altezza, **Verticale** e **Orizzontale**, **Sfondo** (colore delle pagine), **Abbondanza:** |
+| testo | **Carattere**, **Più piccolo**, dimensione font, **Più grande**, **Colore**, **Grassetto**, **Corsivo**, **Allineamento** (a sinistra, centrato, a destra, giustificato), **Sottolineato**, **Barrato**, **Maiuscole e minuscole**, **Elenco**, **Spaziature**, **Trasparenza**, vedere [Formattare il testo](#simple-context-text) |
+| forma, gruppo, cornice foto | **Riempimento**, **Contorno** (spessore e colore, **Nessun contorno**), **Angoli** (per i rettangoli), **Trasparenza**, **Specchia** |
+| illustrazione (multicolore) | **Cambia colori** al posto di **Riempimento**, vedere [Cambiare i colori](#simple-graphics-colors), inoltre **Contorno**, **Trasparenza** e **Specchia** |
+| linea | **Colore**, **Spessore**, **Tipo di tratteggio**, **Estremità della linea** (anche **Inizio** e **Fine** separatamente, vedere [Linee](#simple-elemente-lines)), **Trasparenza**, **Specchia** |
+| immagine | gli strumenti immagine, vedere [Modificare le immagini](#simple-image); inoltre **Bordo**, **Trasparenza** e **Specchia** |
+| grafico | **Tipo**, **Modifica dati …**, **Colori**, **Legenda**, Mostra valori, In pila, **Trasparenza** |
+| tabella | **Stile**, **Colore**, **Linee**, **Trasparenza**, vedere [Tabelle](#simple-elemente-tables) |
+
+Per ogni selezione si aggiungono: **Posizione** (avanti e indietro, allineare alla pagina, vedere [Posizione](#simple-position)), **Copia formato** (vedere [Copia formato](#simple-format-painter)), **Duplica** (`Ctrl+D`), **Elimina** (`Del`), **Blocca** o **Sblocca** e **Altro …**.
+
+Se la finestra è stretta, i pulsanti mostrano solo la loro icona (il nome compare allora nel tooltip) e il campo del carattere diventa più stretto.
+
+**Altro …** apre le finestre di dialogo complete come in «Avanzato», a seconda della selezione ad esempio **Carattere e paragrafo …**, **Stili …**, **Riempimento …**, **Riempimento sfumato …**, **Penna contorno …**, **Angoli …**, **Trasforma …** e **Proprietà oggetto …**. Se non è selezionato nulla, offre **Imposta pagina …**, **Sfondo …** e **Gestisci pagine …**; per un'immagine tutti i comandi del menu **Bitmap**.
+
+**Scegliere i colori:** un pulsante colore apre una selezione con i **Colori del marchio** del CI, i **Colori del documento** e i **Colori di base**; **Nessuno** rimuove il colore, **Altri colori …** apre la finestra di dialogo completa dei colori. Un colore del marchio resta collegato al CI.
+
+**Abbondanza:** fin dove sfondi e immagini possono sporgere oltre il bordo della pagina. Le tipografie richiedono di solito 3 mm. Il valore vale anche per **PDF per la tipografia**.
+
+### Formattare il testo {#simple-context-text}
+
+Se si sta modificando un testo, i pulsanti agiscono sulla parte evidenziata o sul paragrafo che contiene il cursore; se il testo è soltanto selezionato, sull'intero testo.
+
+| Pulsante | Effetto |
+|---|---|
+| **Sottolineato**, **Barrato** | linea sotto il testo o attraverso il testo; un secondo clic la rimuove |
+| **Maiuscole e minuscole** (aA) | **Come scritto**, **MAIUSCOLE**, **minuscole** o **Maiuscoletto**. Cambia solo la visualizzazione: scegliendo di nuovo **Come scritto**, il testo torna come lo si è digitato |
+| **Elenco** | **Nessun elenco**, **Elenco puntato** (•) o **Elenco numerato** (1., 2., 3. …). La numerazione prosegue attraverso i paragrafi numerati consecutivi; ogni paragrafo (`Enter`) è una voce dell'elenco |
+| **Spaziature** | **Spaziatura caratteri** (in millesimi della dimensione del carattere, da −200 a 800; 0 = normale) e **Interlinea** (dal 50 al 300 %; 100 % = normale), ciascuna con un cursore. Mentre si trascina si vede l'effetto; il tutto è un unico passaggio di annullamento |
+| **Trasparenza** | come per le forme, 0 % = coprente |
+
+### Linee, bordo e specchiatura {#simple-context-lines}
+
+| Pulsante | Effetto |
+|---|---|
+| **Tipo di tratteggio** (per le linee) | continua, tratteggiata, punteggiata e altri stili di linea |
+| **Estremità della linea** (per le linee) | **Senza freccia**, **Freccia alla fine**, **Freccia all’inizio**, **Frecce a entrambe le estremità** |
+| **Bordo** (per le immagini) | una cornice attorno all'immagine: **Nessun bordo**, uno spessore (un'immagine senza bordo ne riceve così uno grigio scuro) e **Colore bordo …** |
+| **Specchia** | **Specchia orizzontalmente** (scambia sinistra e destra) o **Specchia verticalmente** (scambia alto e basso) |
+
+### Posizione {#simple-position}
+
+**Posizione** apre un pannello a comparsa con due parti. Resta aperto finché non si fa clic altrove; così si provano più posizioni una dopo l'altra.
+
+| Parte | Pulsanti |
+|---|---|
+| **Livello** | **Porta in primo piano**, **Porta avanti**, **Porta indietro**, **Porta in fondo**. Uno sfondo bloccato resta sempre in fondo |
+| **Allinea alla pagina** | **Sinistra**, **Centro orizzontale**, **Destra**, **Alto**, **Centro verticale**, **Basso**: sposta la selezione sul bordo della pagina o al centro della pagina |
+
+Se sono selezionati più oggetti, **Allinea alla pagina** li sposta come un tutt'uno; la loro posizione reciproca resta. Ogni clic è un passaggio di annullamento. Per allineare gli oggetti tra loro o posizionarli esattamente in millimetri, passare per questo passaggio ad «Avanzato» (**Disponi > Allinea e distribuisci**) oppure usare **Altro … > Trasforma …**.
+
+### Copia formato {#simple-format-painter}
+
+**Copia formato** (il rullo) dà a un oggetto l'aspetto di un altro:
+
+1. Selezionare l'oggetto che ha già l'aspetto desiderato.
+2. Fare clic su **Copia formato** nella barra contestuale (o nel [menu contestuale](#simple-contextmenu)). Il puntatore del mouse diventa un rullo.
+3. Fare clic sull'oggetto che deve ricevere questo formato. `Esc` annulla.
+
+| Da → a | Che cosa viene trasferito |
+|---|---|
+| testo → testo | carattere, dimensione, colore, grassetto, corsivo e gli altri formati carattere, il formato paragrafo (allineamento, spaziature), contorno e trasparenza; il testo stesso resta |
+| forma → forma | riempimento, contorno (colore, spessore, tipo di tratteggio, estremità della linea) e trasparenza |
+| testo → forma, forma → testo | il colore (il colore del testo diventa riempimento e viceversa), contorno e trasparenza |
+| da o verso un'immagine | bordo e trasparenza |
+
+Il trasferimento è un passaggio di annullamento; dopo, l'oggetto di destinazione è selezionato.
+
+## Maniglie: ridimensionare e ruotare {#simple-handles}
+
+Un oggetto selezionato mostra maniglie rotonde agli angoli, barrette sui lati e sotto la **maniglia di rotazione**, un pulsante rotondo con una freccia.
+
+| Maniglia | Effetto |
+|---|---|
+| angolo | ridimensiona in modo uniforme, nulla viene deformato; un testo cresce insieme al carattere |
+| lato | cambia solo la larghezza o l'altezza di una forma o di un'immagine. Un testo ha solo le maniglie a sinistra e a destra: cambiano la larghezza della [casella di testo](#simple-textfeld), le lettere restano. Una cornice di testo ad altezza fissa ha in più le maniglie in alto e in basso per la sua altezza; un testo ruotato ha solo gli angoli |
+| maniglia di rotazione | ruota attorno al centro della selezione. A 0°, 45°, 90° … scatta; con `Shift` o `Ctrl` ruota a passi dell'[angolo di vincolo](20-optionen.md#opt-ws-edit) (predefinito 15°). L'angolo compare accanto al puntatore del mouse, contato in senso orario (un quarto di giro verso destra mostra 90°) |
+
+- Se sono selezionati più oggetti o se un gruppo contiene del testo, ci sono solo gli angoli e la maniglia di rotazione; così nessun carattere viene deformato.
+- `Shift` durante il trascinamento di una maniglia ridimensiona a partire dal centro.
+- Se la maniglia di rotazione dovesse trovarsi sotto, fuori dalla finestra, compare sopra l'oggetto.
+
+In «Avanzato» valgono le maniglie abituali: un secondo clic sulla selezione mostra le maniglie per ruotare e inclinare.
+
+## Il menu contestuale {#simple-contextmenu}
+
+Un clic con il tasto destro del mouse su un oggetto apre in «Semplice» un menu breve:
+
+| Voce | Effetto |
+|---|---|
+| **Modifica dati del grafico …** | solo per un grafico, in cima: apre la finestra di dialogo [Dati del grafico](04-objekte.md#dlg-chart) |
+| **Copia**, **Incolla**, **Duplica**, **Elimina** | come `Ctrl+C`, `Ctrl+V`, `Ctrl+D` e `Del` |
+| **Copia formato** | vedere [Copia formato](#simple-format-painter) |
+| **Allinea alla pagina ›** | **Sinistra**, **Centro**, **Destra**, **Alto**, **Centro**, **Basso**, come in [Posizione](#simple-position) |
+| **Livello ›** | **Porta in primo piano**, **Porta avanti**, **Porta indietro**, **Porta in fondo** |
+| **Link …**, **Testo alternativo …** | un collegamento o una descrizione per i lettori di schermo sull'oggetto |
+| **Blocca oggetto** o **Sblocca oggetto** | un oggetto bloccato non si può più spostare né modificare |
+| **Raggruppa** o **Annulla raggruppamento** | riunisce più oggetti selezionati in un gruppo o lo scioglie di nuovo |
+| **Tutti i comandi …** | apre nello stesso punto il menu contestuale completo come in «Avanzato» |
+
+Un clic destro su un punto vuoto offre **Incolla**, **Seleziona tutto** e **Tutti i comandi …**.
+
+## Modificare le immagini {#simple-image}
+
+Se si seleziona un'immagine, la barra contestuale mostra gli strumenti immagine. Offrono le funzioni per le immagini di «Avanzato» in forma semplice: un clic o pochi suggerimenti con anteprima, al massimo un cursore **Intensità**, poi **Applica**. **Altro …** apre di volta in volta la finestra di dialogo completa con tutte le impostazioni. Ogni **Applica** è un passaggio di annullamento.
+
+| Pulsante | Effetto |
+|---|---|
+| **Migliora** | ottimizzare l'immagine con l'IA: colori, luce e nitidezza |
+| **Estendi** | estendere l'immagine con l'IA, ad esempio fino al bordo pagina con abbondanza |
+| **Scontorna** | rimuovere lo sfondo con un clic; la freccia accanto apre l'**Assistente di scontorno …** |
+| **Effetti** | tratti artistici, filtri foto, creativi e 3D con anteprime |
+| **Ritaglia** | tracciare una cornice attorno all'immagine e ritagliare |
+| **Raddrizza** | raddrizzare un orizzonte storto con un cursore |
+| **Ricalca** | convertire in vettori (SuperTrace) |
+| **Aumenta risoluzione** | più pixel con l'IA per la stampa, la dimensione sulla pagina resta |
+
+Se un pulsante è grigio, il suo tooltip ne indica il motivo, ad esempio «L’immagine è bloccata. Sbloccala prima di modificarla.».
+
+### Migliora {#simple-image-improve}
+
+La finestra di dialogo **Migliora immagine** offre i suggerimenti **Naturale**, **Vivace**, **Caldo**, **Freddo** e **Luminoso**.
+
+- **Migliora con IA** invia l'immagine al fornitore IA configurato. L'IA impiega di solito da mezzo minuto a due minuti. Ogni richiesta dà una variante; **Applica** la adotta, **Altra variante** chiede di nuovo.
+- **Regola automaticamente senza IA** bilancia toni e colori direttamente in TANGENTA, senza IA e senza costi.
+
+Se manca un accesso IA con modello di immagini, **Configura IA …** porta alle opzioni. Per saperne di più: [Ottimizza immagine con IA](08-bitmaps.md#dlg-ai-image).
+
+### Estendi {#simple-image-expand}
+
+La finestra di dialogo **Estendi immagine** fa dipingere all'IA l'immagine mancante ai bordi. Suggerimenti:
+
+| Suggerimento | Effetto |
+|---|---|
+| **Fino al bordo pagina con abbondanza** | l'immagine arriva poi oltre il bordo della pagina |
+| **Proporzioni …** | completa l'immagine con altre proporzioni |
+| **Riempi la cornice** | riempie completamente la cornice foto |
+| **Libero (mm per lato) …** | misure proprie per ogni lato |
+
+L'anteprima mostra la nuova dimensione in pixel e il bordo a scacchi che l'IA dipinge. **Estendi con IA** avvia l'operazione. Per saperne di più: [Estendi l’immagine con l’IA](08-bitmaps.md#dlg-ai-expand).
+
+### Scontorna
+
+**Scontorna** rimuove lo sfondo con un clic. Il modello IA calcola su questo computer, nessuna immagine viene caricata. Una finestra mostra i passaggi **Carica modello**, **L’IA cerca il soggetto** e **Calcola bordi**. Per le immagini difficili (capelli, vetro, colori simili) la freccia accanto al pulsante apre l'[Assistente di scontorno](08-bitmaps.md#dlg-cutout-assistant).
+
+### Effetti {#simple-image-effects}
+
+La finestra di dialogo **Effetti** mostra a sinistra anteprime della propria foto, ordinate per gruppi:
+
+| Gruppo | Effetti |
+|---|---|
+| **Tratti artistici** | Matita, Carboncino, Acquerello, Pittura a olio e gli stili pittorici Monet, Renoir, Van Gogh, Seurat e Cézanne |
+| **Filtri foto** | Automatico, Più caldo, Più freddo, Più chiaro, Più vivace, Bianco e nero, Bicromia, Sfocatura, Più nitido |
+| **Creativo** | Vignettatura, Cornice, Mosaico, Cristalli, Blocco di vetro, Mezzatinta, Poster, Solarizzazione, Vetro fumé |
+| **3D** | Rilievo, Sfera, Gonfia, Pizzica, Ruota, Prospettiva, Cilindro, Arricciatura pagina |
+
+1. Fare clic su un'anteprima. A destra compare l'anteprima grande.
+2. Con **Intensità:** impostare quanto forte deve agire l'effetto.
+3. **Confronta prima e dopo** mostra l'originale per il confronto.
+4. Fare clic su **Applica**.
+
+**Altro …** apre la finestra di dialogo completa di questo effetto, vedere [Effetti bitmap](08-bitmaps.md#dlg-bitmap-effects).
+
+### Ritaglia
+
+**Ritaglia** sovrappone all'immagine una cornice con maniglie. Trascinare le maniglie finché nella cornice resta solo l'inquadratura desiderata, poi fare doppio clic nella cornice o premere `Enter`.
+
+### Raddrizza {#simple-image-straighten}
+
+Trascinare il cursore **Ruota:** finché l'orizzonte o i bordi sono paralleli alle linee guida. Il bordo viene poi ritagliato in modo che non restino angoli vuoti. **0°** riporta il cursore a zero. Per saperne di più: [Raddrizza immagine](08-bitmaps.md#dlg-straighten).
+
+### Ricalca {#simple-image-trace}
+
+Il ricalco trasforma l'immagine in aree vettoriali che si possono ingrandire e ricolorare senza perdita di qualità. Scegliere un suggerimento:
+
+| Suggerimento | Per |
+|---|---|
+| **Logo** | poche campiture di colore nette con bordi lisci |
+| **Foto dettagliata** | molti colori e dettagli fini |
+| **Disegno al tratto** | linee scure su fondo chiaro, ad esempio uno schizzo |
+
+Per saperne di più: [SuperTrace](08-bitmaps.md#dlg-trace).
+
+### Aumenta risoluzione
+
+**Aumenta risoluzione** apre la finestra di dialogo [Aumenta risoluzione con IA](08-bitmaps.md#dlg-ai-upscale). Ricalcola per la stampa le foto troppo piccole, a richiesta tutte le immagini del documento in una volta.
+
+### Disegna con l’IA {#simple-image-draw}
+
+Scegliere uno stile (**Matita**, **Carboncino**, **China**, **Acquerello**, **Impressionismo**) e, se si desidera, scrivere che cosa si vuole, ad esempio «tratto morbido» o «più colore». **Disegna** invia l'immagine al modello di immagini. Per saperne di più: [Disegna con l’IA](08-bitmaps.md#dlg-ai-art).
+
+## Pagine: la striscia delle pagine {#simple-pages}
+
+La striscia delle pagine in basso mostra tutte le pagine come miniature. La pagina corrente è evidenziata.
+
+| Parte | Effetto |
+|---|---|
+| clic su una miniatura | passa a quella pagina |
+| trascinare una miniatura | riordina le pagine (un passaggio di annullamento) |
+| clic destro | **Duplica** o **Elimina** la pagina |
+| **+** | inserisce dopo la pagina corrente una pagina delle stesse dimensioni |
+| **Vista griglia** | mostra tutte le pagine affiancate (Vista multipagina); lì si possono anche modificare |
+| zoom | **Zoom sulla pagina** o un livello fisso dal 25 % al 400 % |
+
+In una finestra bassa (ad esempio su un piccolo notebook) la striscia diventa più sottile: le miniature si rimpiccioliscono e portano il proprio numero. Così resta più spazio per la pagina.
+
+## Ridimensiona {#simple-resize}
+
+**Ridimensiona …** nella barra superiore o nel menu **File** trasforma il documento nello stesso documento in un altro formato, ad esempio un manifesto A4 in un post Instagram.
+
+1. Scegliere un formato dall'elenco:
+    - **Carta**: da A0 ad A6, Lettera, Legale, Biglietto da visita
+    - **Schermo e social media**: Post Instagram, Instagram quadrato, Storia Instagram, Post Facebook, Miniatura YouTube, Presentazione 16:9 (in pixel)
+    - **Dimensione personalizzata …**: larghezza e altezza in mm o px
+2. Per i formati carta scegliere l'**Orientamento:** **Verticale** o **Orizzontale**. Sotto l'elenco è indicata la nuova dimensione della pagina.
+3. Decidere se creare una copia o modificare questo documento (vedere sotto).
+4. Fare clic su **Crea copia** o su **Ridimensiona**.
+
+| Impostazione | Effetto |
+|---|---|
+| **Modifica questo documento** disattivato (predefinito) | TANGENTA crea una copia nel nuovo formato, ad esempio «Manifesto (A4 Verticale)». Il documento resta com'è. |
+| **Modifica questo documento** attivato | cambia il formato di questo documento; un passaggio di annullamento |
+
+Il contenuto viene scalato in modo uniforme e centrato, nulla viene deformato. Se le proporzioni non corrispondono, resta spazio ai bordi. Per una foto, **Estendi** (Estendi l'immagine con l'IA) la completa fino al bordo. Se il formato pagina è bloccato dal CI, TANGENTA lo segnala e non modifica nulla.
+
+> **Suggerimento:** TANGENTA converte i formati in pixel in mm a 96 dpi. Scaricando come immagine, l'immagine viene creata esattamente con questi pixel.
+
+## Scarica {#simple-download}
+
+**Scarica** nella barra superiore (oppure **File > Scarica …**) non chiede il formato del file, ma lo scopo:
+
+| Scopo | Risultato |
+|---|---|
+| **PDF per la tipografia** | formato finito con abbondanza (valore dalla barra contestuale, altrimenti 3 mm), abbondanza mancante riflessa, preimpostazione Prestampa (CMYK); ogni pagina un foglio a sé con formato finito (TrimBox) e abbondanza (BleedBox) |
+| **PDF da inviare** | PDF leggero, font incorporati, testo ricercabile, [link](04-objekte.md#links) cliccabili |
+| **Immagine PNG** | per schermo e web, un'immagine per pagina |
+| **Immagine JPG** | per foto ed e-mail, file leggeri, un'immagine per pagina |
+| **SVG** | grafica vettoriale per il web, un file per pagina |
+
+1. Fare clic su **Scarica** e scegliere lo scopo.
+2. Sotto **Pagine:** scegliere **Tutte** o **Solo** e inserire le pagine, ad esempio `1-3, 5`.
+3. Fare clic su **Scarica** e scegliere cartella e nome del file. Per la tipografia TANGENTA propone «Nome – pronto-per-la-stampa.pdf».
+
+Al termine la barra di stato indica dove si trova il file. Le immagini di più pagine ricevono un numero nel nome, ad esempio `Manifesto-1.png`, `Manifesto-2.png`. I formati carta vengono scritti come immagine a 150 dpi, i formati per lo schermo esattamente nei loro pixel.
+
+Se il documento è collegato a un CI, prima di un PDF TANGENTA verifica le regole del CI come con **Condividi come PDF**. Il CMYK richiede Ghostscript; se manca, il PDF viene creato comunque e la barra di stato indica che cosa manca.
+
+> **Attenzione:** Per la stampa le foto richiedono circa 300 dpi nella dimensione stampata. Come trovare le foto troppo piccole e aumentarne la risoluzione è spiegato in [Aumentare la risoluzione delle immagini per la stampa](18-ablaeufe.md#workflow-upscale).
+
+Per saperne di più: [Preparare per la stampa](12-dateien.md#print-ready), [PDF](12-dateien.md#dlg-pdf), [Esportare](12-dateien.md#dlg-export).
+
+## Suggerimenti alla prima volta {#simple-hinweise}
+
+Quando si lavora per la prima volta in «Semplice», TANGENTA mostra tre brevi suggerimenti con una freccia:
+
+1. **Tutto da inserire** indica la barra laterale.
+2. **Modifica** indica la barra contestuale.
+3. **Finito?** indica **Scarica**.
+
+**Avanti** passa al suggerimento successivo, **Fine** chiude l'ultimo, **Salta** li chiude tutti. I suggerimenti compaiono solo quando è aperto un documento, mai sopra la pagina iniziale e mai insieme alla domanda sulla prospettiva. Non bloccano nulla: si può continuare a lavorare accanto.
+
+TANGENTA mostra i suggerimenti una sola volta. **Aiuto > Mostra di nuovo i suggerimenti** (solo in «Semplice») li mostra di nuovo.

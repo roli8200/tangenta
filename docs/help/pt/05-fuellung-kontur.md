@@ -207,6 +207,8 @@ No topo aparece o que está selecionado (um objeto com o seu tipo, ou o número 
 | **Modo de mesclagem:** | como o objeto é combinado com o que está abaixo dele; veja [Efeitos](07-effekte.md) |
 | **Desfoque:** | desfoque gaussiano em mm |
 | **Bloqueado** | bloqueia o objeto contra seleção e alterações |
+| **Link:** | endereço web, endereço de e-mail, número de telefone ou `#seite-N`; endereços inválidos ficam com contorno vermelho e não alteram nada. **…** abre a caixa de diálogo [Link](04-objekte.md#dlg-link) |
+| **Texto alternativo:** | breve descrição para leitores de tela; **…** abre a caixa de diálogo [Texto alternativo](04-objekte.md#dlg-alt-text) |
 
 ## Capturar cores com o conta-gotas
 

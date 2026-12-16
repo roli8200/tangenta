@@ -63,6 +63,11 @@ modules:
     post-install:
       - install -Dm644 $FLATPAK_BUILDER_BUILDDIR/packaging/linux/tangenta-mime.xml /app/share/mime/packages/ch.tangenta.Tangenta.xml
       - install -Dm644 $FLATPAK_BUILDER_BUILDDIR/third_party/tweetnacl/LICENSE /app/share/licenses/ch.tangenta.Tangenta/TweetNaCl-PublicDomain.txt
+      - install -Dm644 $FLATPAK_BUILDER_BUILDDIR/packaging/LICENSE-TablerIcons.txt /app/share/licenses/ch.tangenta.Tangenta/TablerIcons-MIT.txt
+      # Grafiken («Einfach» › Elemente): graphics.pack installiert cmake nach /app/share/tangenta/graphics
+      - install -Dm644 $FLATPAK_BUILDER_BUILDDIR/packaging/LICENSE-FluentEmoji.txt /app/share/licenses/ch.tangenta.Tangenta/FluentEmoji-MIT.txt
+      - install -Dm644 $FLATPAK_BUILDER_BUILDDIR/packaging/LICENSE-OpenMoji.txt /app/share/licenses/ch.tangenta.Tangenta/OpenMoji-CC-BY-SA-4.0.txt
+      - install -Dm644 $FLATPAK_BUILDER_BUILDDIR/packaging/LICENSE-SimpleIcons.txt /app/share/licenses/ch.tangenta.Tangenta/SimpleIcons-CC0.txt
       - install -Dm644 $FLATPAK_BUILDER_BUILDDIR/packaging/flatpak/ch.tangenta.Tangenta.metainfo.xml /app/share/metainfo/ch.tangenta.Tangenta.metainfo.xml
       # Mitgelieferte Vorlagen: globaler Vorlagenordner im Flatpak (templates::defaultGlobalFolder), alle vier
       # Sprachen nach vorlagen/<sprache>/<Kategorie>; TANGENTA zeigt die der Oberflächensprache (ROKA 07.12.2026)

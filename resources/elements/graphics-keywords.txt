@@ -1,0 +1,1153 @@
+# «Einfach» › Elemente › Grafiken (ROKA 15.12.2026): deutsche Namen und Suchwörter zu den englischen Namen der Sammlungen
+# (CLDR-Namen, wie Fluent Emoji und OpenMoji sie führen), deutsche Wörter je Unicode-Untergruppe, zusätzliche Mitglieder
+# der Themen und die ersten Kacheln (Schaufenster). Gross/klein spielt beim englischen Namen keine Rolle.
+#   <englischer Name>|<Deutscher Name>, <weitere Suchwörter>
+#   @<Untergruppe>|<deutsche Wörter für alle Grafiken dieser Untergruppe>
+#   =<Thema>|<englische Namen bzw. Slugs der Marken, mit «;» getrennt>
+#   !<Thema>|<Sammlung:Name; …>   Sammlung: fc Fluent plastisch, ff Fluent flach, om OpenMoji, si Simple Icons
+
+# --- Untergruppen ---------------------------------------------------------------------------------------------------
+@face-smiling|Smiley, Gesicht, lachen, fröhlich, glücklich, Emoji
+@face-affection|Smiley, Gesicht, Liebe, verliebt, Kuss, Emoji
+@face-tongue|Smiley, Gesicht, Zunge, frech, Emoji
+@face-hand|Smiley, Gesicht, Hand, Emoji
+@face-neutral-skeptical|Smiley, Gesicht, neutral, skeptisch, Emoji
+@face-sleepy|Smiley, Gesicht, müde, schlafen, Emoji
+@face-unwell|Smiley, Gesicht, krank, unwohl, Emoji
+@face-hat|Smiley, Gesicht, Hut, Emoji
+@face-glasses|Smiley, Gesicht, Brille, Emoji
+@face-concerned|Smiley, Gesicht, besorgt, traurig, Emoji
+@face-negative|Smiley, Gesicht, wütend, böse, Emoji
+@face-costume|Figur, Kostüm, Monster, Emoji
+@cat-face|Katze, Katzengesicht, Smiley, Tier
+@monkey-face|Affe, Affengesicht, Tier
+@heart|Herz, Liebe, Valentinstag
+@emotion|Gefühl, Sprechblase, Comic
+@hand-fingers-open|Hand, Geste, Finger
+@hand-fingers-partial|Hand, Geste, Finger
+@hand-single-finger|Hand, Finger, zeigen, Geste
+@hand-fingers-closed|Hand, Faust, Geste
+@hands|Hände, Geste
+@hand-prop|Hand
+@body-parts|Körper, Körperteil
+@person|Person, Mensch, Leute
+@person-gesture|Person, Mensch, Geste
+@person-role|Person, Beruf, Mensch, Arbeit
+@person-fantasy|Fantasie, Märchen, Figur
+@person-activity|Person, Mensch, Tätigkeit
+@person-sport|Sport, Person, Sportler
+@person-resting|Person, Ruhe, Entspannung
+@family|Familie, Paar, Menschen
+@person-symbol|Person, Menschen, Silhouette
+@animal-mammal|Tier, Säugetier
+@animal-bird|Tier, Vogel
+@animal-amphibian|Tier, Amphibie
+@animal-reptile|Tier, Reptil
+@animal-marine|Tier, Meer, Meerestier, Wasser
+@animal-bug|Tier, Insekt, Käfer, Krabbeltier
+@plant-flower|Blume, Blüte, Pflanze, Natur
+@plant-other|Pflanze, Baum, Blatt, Natur
+@food-fruit|Essen, Frucht, Obst
+@food-vegetable|Essen, Gemüse
+@food-prepared|Essen, Gericht, Mahlzeit, Speise
+@food-asian|Essen, asiatisch
+@food-sweet|Essen, Süsses, Dessert, Süssigkeit
+@drink|Getränk, trinken
+@dishware|Geschirr, Besteck, Küche
+@place-map|Karte, Welt, Erde
+@place-geographic|Landschaft, Natur, Ort
+@place-building|Gebäude, Haus, Ort
+@place-religious|Gebäude, Religion, Kirche
+@place-other|Ort, Stadt
+@transport-ground|Fahrzeug, Verkehr, Strasse
+@transport-water|Schiff, Boot, Wasser, Verkehr
+@transport-air|Flugzeug, Luftfahrt, Verkehr
+@transport-sign|Schild, Zeichen, Verkehr
+@hotel|Hotel, Reisen
+@time|Zeit, Uhr
+@sky-weather|Wetter, Himmel
+@event|Fest, Feier, Anlass
+@award-medal|Preis, Auszeichnung, Medaille, Sieg
+@sport|Sport, Ball, Spiel
+@game|Spiel, Spielzeug
+@arts-crafts|Kunst, Basteln, Handarbeit
+@clothing|Kleidung, Mode, Accessoire
+@sound|Ton, Lautsprecher, Klang
+@music|Musik
+@musical-instrument|Musik, Instrument
+@phone|Telefon, Handy
+@computer|Computer, Technik
+@light-video|Licht, Film, Video, Kamera
+@book-paper|Buch, Papier, Lesen
+@money|Geld, Bezahlen, Finanzen
+@mail|Post, Brief, Mail
+@writing|Schreiben, Stift
+@office|Büro, Arbeit, Geschäft
+@lock|Schloss, Sicherheit
+@tool|Werkzeug
+@science|Wissenschaft, Labor, Forschung
+@medical|Medizin, Gesundheit, Arzt
+@household|Haushalt, Wohnung, Zuhause
+@other-object|Gegenstand
+@transport-sign|Schild, Zeichen
+@warning|Warnung, Verbot, Schild
+@arrow|Pfeil, Richtung
+@religion|Religion, Glaube, Symbol
+@zodiac|Sternzeichen, Horoskop, Tierkreis
+@av-symbol|Taste, Knopf, Medien, Symbol
+@gender|Geschlecht, Symbol
+@math|Mathematik, Rechnen, Zeichen
+@punctuation|Satzzeichen, Zeichen
+@currency|Währung, Geld
+@other-symbol|Symbol, Zeichen
+@keycap|Taste, Ziffer, Zahl
+@alphanum|Buchstabe, Zeichen, Knopf
+@geometric|Form, geometrisch, Kreis, Quadrat
+@flag|Flagge, Fahne
+@country-flag|Flagge, Fahne, Land, Länderflagge, Nationalflagge
+@subdivision-flag|Flagge, Fahne, Region
+@brand|Logo, Marke
+@healthcare|Gesundheit, Medizin, Pflege, Arzt, Spital
+@emergency|Notfall, Sicherheit, Rettung, Evakuation
+@climate-environment|Klima, Umwelt, Energie
+@gardening|Garten, Gärtnern
+@technology|Technik, Elektronik, Computer
+@ui-element|Oberfläche, Bedienelement, App, Web
+@interaction|Bedienung, Touch, Wischen
+@queer-symbols|Regenbogen, Pride, Flagge
+@regional-indicator|Buchstabe
+@symbol-other|Symbol, Zeichen
+
+# --- Smileys --------------------------------------------------------------------------------------------------------
+grinning face|Grinsendes Gesicht, Smiley, lachen, grinsen, fröhlich
+grinning face with big eyes|Grinsendes Gesicht mit grossen Augen, lachen, fröhlich
+grinning face with smiling eyes|Grinsendes Gesicht mit lachenden Augen, lachen, fröhlich
+beaming face with smiling eyes|Strahlendes Gesicht, lachen, strahlen, freuen
+grinning squinting face|Lachendes Gesicht mit zugekniffenen Augen, lachen
+grinning face with sweat|Grinsen mit Schweisstropfen, erleichtert
+rolling on the floor laughing|Vor Lachen am Boden rollen, lachen, lustig
+face with tears of joy|Freudentränen, lachen, weinen vor Lachen, lustig
+slightly smiling face|Lächelndes Gesicht, lächeln, freundlich
+upside-down face|Umgedrehtes Gesicht, Ironie
+melting face|Schmelzendes Gesicht, heiss, peinlich
+winking face|Zwinkerndes Gesicht, zwinkern
+smiling face with smiling eyes|Lächeln mit lachenden Augen, lächeln, glücklich, erröten
+smiling face with halo|Lächeln mit Heiligenschein, Engel, brav, unschuldig
+smiling face with hearts|Lächeln mit Herzen, verliebt, Liebe
+smiling face with heart-eyes|Herzaugen, verliebt, Liebe
+star-struck|Sternenaugen, begeistert, Star
+face blowing a kiss|Kusshand, Kuss, Liebe
+kissing face|Küssendes Gesicht, Kuss
+smiling face|Lächelndes Gesicht, lächeln
+smiling face with tear|Lächeln mit Träne, gerührt
+face savoring food|Lecker, Essen geniessen, schmecken
+face with tongue|Zunge raus, frech
+winking face with tongue|Zwinkern mit Zunge, frech, Spass
+zany face|Verrücktes Gesicht, verrückt, albern
+squinting face with tongue|Zunge mit zugekniffenen Augen, albern
+money-mouth face|Geldgesicht, Geld, reich
+hugging face|Umarmung, umarmen, Freude
+face with hand over mouth|Hand vor dem Mund, kichern, hoppla
+shushing face|Psst, still, leise, Geheimnis
+thinking face|Nachdenkliches Gesicht, denken, überlegen, Frage
+saluting face|Salutierendes Gesicht, Gruss
+zipper-mouth face|Reissverschlussmund, schweigen, Geheimnis
+face with raised eyebrow|Hochgezogene Augenbraue, skeptisch, Zweifel
+neutral face|Neutrales Gesicht, neutral
+expressionless face|Ausdrucksloses Gesicht
+face without mouth|Gesicht ohne Mund, sprachlos
+smirking face|Grinsen, schmunzeln, selbstgefällig
+unamused face|Genervtes Gesicht, genervt, gelangweilt
+face with rolling eyes|Augenrollen, genervt
+grimacing face|Grimasse, peinlich, ertappt
+lying face|Lügengesicht, Pinocchio, lügen
+relieved face|Erleichtertes Gesicht, erleichtert, zufrieden
+pensive face|Nachdenklich, traurig, bedrückt
+sleepy face|Schläfriges Gesicht, müde
+drooling face|Sabberndes Gesicht, sabbern, lecker
+sleeping face|Schlafendes Gesicht, schlafen, müde, Zzz
+face with medical mask|Gesicht mit Maske, Mundschutz, krank, Corona
+face with thermometer|Gesicht mit Thermometer, Fieber, krank
+face with head-bandage|Gesicht mit Kopfverband, verletzt
+nauseated face|Übelkeit, schlecht, krank
+face vomiting|Erbrechen, schlecht, krank
+sneezing face|Niesen, Schnupfen, Erkältung
+hot face|Heisses Gesicht, Hitze, schwitzen, Sommer
+cold face|Frierendes Gesicht, kalt, frieren, Winter
+woozy face|Benommenes Gesicht, beschwipst, schwindlig
+exploding head|Explodierender Kopf, schockiert, unglaublich
+cowboy hat face|Gesicht mit Cowboyhut, Cowboy
+partying face|Partygesicht, Party, feiern, Geburtstag, Fest
+disguised face|Verkleidetes Gesicht, Verkleidung, Fasnacht, Brille
+smiling face with sunglasses|Cool mit Sonnenbrille, cool, Sommer
+nerd face|Streber, Brille, Nerd
+face with monocle|Gesicht mit Monokel, prüfen
+confused face|Verwirrtes Gesicht, verwirrt
+worried face|Besorgtes Gesicht, Sorge
+frowning face|Missmutiges Gesicht, traurig
+face with open mouth|Gesicht mit offenem Mund, erstaunt
+astonished face|Erstauntes Gesicht, erstaunt, überrascht
+flushed face|Errötetes Gesicht, peinlich, rot
+pleading face|Bittendes Gesicht, bitte, Hundeblick
+face holding back tears|Tränen zurückhalten, gerührt
+fearful face|Ängstliches Gesicht, Angst
+anxious face with sweat|Angstschweiss, nervös
+sad but relieved face|Traurig aber erleichtert
+crying face|Weinendes Gesicht, traurig, weinen, Träne
+loudly crying face|Heulendes Gesicht, heulen, weinen, sehr traurig
+face screaming in fear|Schreiendes Gesicht, Schrecken, Angst, Schock
+confounded face|Verzweifeltes Gesicht
+disappointed face|Enttäuschtes Gesicht, enttäuscht
+weary face|Erschöpftes Gesicht, erschöpft
+tired face|Müdes Gesicht, müde
+yawning face|Gähnendes Gesicht, gähnen, müde
+face with steam from nose|Schnaubendes Gesicht, wütend, triumphierend
+pouting face|Schmollendes Gesicht, wütend, rot
+angry face|Verärgertes Gesicht, wütend, ärgerlich
+face with symbols on mouth|Fluchendes Gesicht, fluchen, wütend
+smiling face with horns|Teufelchen, Teufel, frech
+skull|Totenkopf, Schädel, Halloween
+skull and crossbones|Totenkopf mit Knochen, Pirat, Gift, Gefahr
+pile of poo|Kackhaufen, lustig
+clown face|Clown, Zirkus, Fasnacht
+ghost|Gespenst, Geist, Halloween
+alien|Ausserirdischer, Alien, Weltall
+alien monster|Weltraummonster, Spiel
+robot|Roboter, Technik
+grinning cat|Grinsende Katze, Katze
+smiling cat with heart-eyes|Verliebte Katze, Katze, Liebe
+see-no-evil monkey|Nichts sehen, Affe, oops
+hear-no-evil monkey|Nichts hören, Affe
+speak-no-evil monkey|Nichts sagen, Affe
+
+# --- Herzen und Gefühle ---------------------------------------------------------------------------------------------
+red heart|Rotes Herz, Herz, Liebe
+pink heart|Rosa Herz, rosa
+orange heart|Oranges Herz
+yellow heart|Gelbes Herz
+green heart|Grünes Herz
+blue heart|Blaues Herz
+light blue heart|Hellblaues Herz
+purple heart|Violettes Herz, lila
+brown heart|Braunes Herz
+black heart|Schwarzes Herz
+white heart|Weisses Herz
+sparkling heart|Funkelndes Herz, glitzern
+two hearts|Zwei Herzen, Liebe
+love letter|Liebesbrief, Brief, Liebe, Valentinstag
+heart with arrow|Herz mit Pfeil, Amor, verliebt
+heart with ribbon|Herz mit Schleife, Geschenk
+growing heart|Wachsendes Herz
+beating heart|Schlagendes Herz
+revolving hearts|Kreisende Herzen
+heart decoration|Herzschmuck
+heart exclamation|Herz-Ausrufezeichen
+broken heart|Gebrochenes Herz, Liebeskummer, traurig
+heart on fire|Herz in Flammen, Leidenschaft
+mending heart|Verbundenes Herz, Heilung
+kiss mark|Kussmund, Lippenstift, Kuss
+hundred points|Hundert Punkte, 100, perfekt
+anger symbol|Ärger-Zeichen, wütend
+collision|Zusammenstoss, Knall, Bumm, Explosion
+dizzy|Schwindlig, Sterne
+sweat droplets|Schweisstropfen, Wasser, Spritzer
+dashing away|Weg, schnell, Staubwolke
+speech balloon|Sprechblase, reden, Kommentar
+thought balloon|Gedankenblase, denken
+zzz|Schlafen, Zzz
+
+# --- Hände und Menschen ---------------------------------------------------------------------------------------------
+waving hand|Winkende Hand, winken, Hallo, Tschüss
+raised hand|Erhobene Hand, Hand hoch, Stopp
+hand with fingers splayed|Hand mit gespreizten Fingern
+vulcan salute|Vulkanier-Gruss
+OK hand|OK-Hand, okay, gut
+pinched fingers|Zusammengelegte Finger, italienisch
+victory hand|Victory-Zeichen, Sieg, Peace
+crossed fingers|Gekreuzte Finger, Daumen drücken, Glück
+love-you gesture|Ich liebe dich, Geste
+sign of the horns|Teufelshörner, Rock
+call me hand|Ruf mich an, Telefon
+backhand index pointing left|Zeigefinger links, zeigen
+backhand index pointing right|Zeigefinger rechts, zeigen
+backhand index pointing up|Zeigefinger nach oben
+backhand index pointing down|Zeigefinger nach unten
+index pointing up|Zeigefinger hoch, Hinweis
+thumbs up|Daumen hoch, gut, super, gefällt mir, Like
+thumbs down|Daumen runter, schlecht, Dislike
+raised fist|Erhobene Faust, Faust
+oncoming fist|Faust, Faustgruss
+clapping hands|Klatschende Hände, Applaus, Bravo, klatschen
+raising hands|Erhobene Hände, Hurra, feiern
+heart hands|Herzhände, Herz, Liebe
+open hands|Offene Hände
+palms up together|Handflächen nach oben, bitte
+handshake|Handschlag, Hände schütteln, Abmachung, Partnerschaft, Vertrag
+folded hands|Gefaltete Hände, Danke, bitte, beten
+writing hand|Schreibende Hand, schreiben
+selfie|Selfie, Foto
+nail polish|Nagellack, Maniküre
+flexed biceps|Bizeps, stark, Kraft, Muskel
+leg|Bein
+foot|Fuss
+ear|Ohr, hören
+nose|Nase, riechen
+brain|Gehirn, Hirn, denken, klug
+anatomical heart|Anatomisches Herz, Organ
+lungs|Lunge, atmen
+tooth|Zahn, Zahnarzt
+bone|Knochen
+eyes|Augen, schauen
+eye|Auge, sehen
+mouth|Mund, Lippen
+baby|Baby, Säugling, Geburt
+child|Kind
+boy|Junge, Bub, Kind
+girl|Mädchen, Kind
+person|Person, Mensch
+man|Mann
+woman|Frau
+older person|Ältere Person, Senior
+old man|Älterer Mann, Grossvater, Senior
+old woman|Ältere Frau, Grossmutter, Seniorin
+person raising hand|Person mit erhobener Hand, melden
+person shrugging|Schulterzucken, keine Ahnung
+person facepalming|Hand vor die Stirn, Facepalm
+person bowing|Verbeugung, Entschuldigung
+health worker|Gesundheitsfachperson, Arzt, Ärztin, Pflege
+student|Student, Studentin, Schüler
+teacher|Lehrperson, Lehrer, Lehrerin, Schule
+judge|Richter, Gericht
+farmer|Bauer, Bäuerin, Landwirt
+cook|Koch, Köchin, kochen, Küche
+mechanic|Mechaniker, Werkstatt
+factory worker|Fabrikarbeiter
+office worker|Büroangestellte, Büro
+scientist|Wissenschaftler, Labor
+technologist|Informatiker, Programmierer, Computer
+singer|Sänger, Sängerin
+artist|Künstler, Künstlerin, Malen
+pilot|Pilot, Pilotin, Flugzeug
+astronaut|Astronaut, Weltall
+firefighter|Feuerwehrmann, Feuerwehrfrau, Feuerwehr
+police officer|Polizist, Polizistin, Polizei
+detective|Detektiv, Ermittler
+guard|Wache, Wachmann
+construction worker|Bauarbeiter, Baustelle
+prince|Prinz, König
+princess|Prinzessin, Königin
+person in tuxedo|Person im Smoking, elegant
+person with veil|Person mit Schleier, Braut, Hochzeit
+woman with veil|Braut, Hochzeit
+man in tuxedo|Bräutigam, Smoking, Hochzeit
+pregnant woman|Schwangere Frau, schwanger
+breast-feeding|Stillen, Baby
+baby angel|Engelchen, Engel, Putte
+Santa Claus|Weihnachtsmann, Samichlaus, Nikolaus, Weihnachten
+Mrs. Claus|Weihnachtsfrau, Weihnachten
+superhero|Superheld, Superheldin
+mage|Zauberer, Magier
+fairy|Fee, Elfe
+vampire|Vampir, Halloween
+mermaid|Meerjungfrau, Nixe
+elf|Elf, Elfe
+genie|Flaschengeist
+zombie|Zombie, Halloween
+person walking|Gehende Person, gehen, spazieren
+person running|Rennende Person, rennen, joggen
+woman dancing|Tanzende Frau, tanzen
+man dancing|Tanzender Mann, tanzen
+people with bunny ears|Personen mit Hasenohren, Party
+person climbing|Kletternde Person, klettern
+person in lotus position|Lotussitz, Yoga, Meditation
+person taking bath|Badende Person, Bad
+person in bed|Person im Bett, schlafen
+skier|Skifahrer, Ski, Winter
+snowboarder|Snowboarder, Snowboard
+person golfing|Golfspieler, Golf
+person surfing|Surfer, surfen
+person rowing boat|Ruderer, rudern
+person swimming|Schwimmer, schwimmen
+person bouncing ball|Basketballspieler, Ball
+person lifting weights|Gewichtheber, Fitness, Training
+person biking|Radfahrer, Velo, Fahrrad
+person mountain biking|Mountainbiker, Bike
+person cartwheeling|Rad schlagen, Turnen
+person juggling|Jongleur, jonglieren
+horse racing|Pferderennen, Reiten
+person fencing|Fechter, Fechten
+people holding hands|Händchen haltende Menschen, Freunde
+couple with heart|Liebespaar, Paar, Liebe, Hochzeit
+kiss|Kuss, Paar
+family|Familie, Eltern, Kinder
+speaking head|Sprechender Kopf, reden
+bust in silhouette|Silhouette, Person, Profil, Benutzer
+busts in silhouette|Silhouetten, Gruppe, Team
+people hugging|Umarmung, umarmen
+footprints|Fussspuren, Fussabdruck
+
+# --- Tiere ------------------------------------------------------------------------------------------------------------
+monkey face|Affengesicht, Affe
+monkey|Affe
+gorilla|Gorilla
+dog face|Hundegesicht, Hund
+dog|Hund
+poodle|Pudel, Hund
+wolf|Wolf
+fox|Fuchs
+raccoon|Waschbär
+cat face|Katzengesicht, Katze, Büsi
+cat|Katze, Büsi
+black cat|Schwarze Katze, Katze
+lion|Löwe
+tiger face|Tigergesicht, Tiger
+tiger|Tiger
+leopard|Leopard
+horse face|Pferdegesicht, Pferd
+horse|Pferd
+unicorn|Einhorn, Fabelwesen
+zebra|Zebra
+deer|Hirsch, Reh
+cow face|Kuhgesicht, Kuh
+cow|Kuh, Bauernhof
+ox|Ochse, Stier
+pig face|Schweinegesicht, Schwein, Glück
+pig|Schwein, Bauernhof
+boar|Wildschwein
+ram|Widder, Schaf
+ewe|Schaf
+goat|Ziege, Geiss
+camel|Kamel
+llama|Lama
+giraffe|Giraffe
+elephant|Elefant
+rhinoceros|Nashorn
+hippopotamus|Nilpferd
+mouse face|Mausgesicht, Maus
+mouse|Maus
+rat|Ratte
+hamster|Hamster
+rabbit face|Hasengesicht, Hase, Kaninchen, Ostern
+rabbit|Hase, Kaninchen, Ostern
+chipmunk|Streifenhörnchen, Eichhörnchen
+beaver|Biber
+hedgehog|Igel
+bat|Fledermaus, Halloween
+bear|Bär
+polar bear|Eisbär
+koala|Koala
+panda|Panda
+sloth|Faultier
+otter|Otter
+kangaroo|Känguru
+badger|Dachs
+paw prints|Pfotenabdrücke, Pfote, Spuren
+turkey|Truthahn
+chicken|Huhn, Henne
+rooster|Hahn
+hatching chick|Schlüpfendes Küken, Küken, Ostern
+baby chick|Küken, Ostern
+front-facing baby chick|Küken von vorne, Ostern
+bird|Vogel
+penguin|Pinguin
+dove|Taube, Friedenstaube, Frieden
+eagle|Adler
+duck|Ente
+swan|Schwan
+owl|Eule
+flamingo|Flamingo
+peacock|Pfau
+parrot|Papagei
+goose|Gans
+frog|Frosch
+crocodile|Krokodil
+turtle|Schildkröte
+lizard|Eidechse
+snake|Schlange
+dragon face|Drachenkopf, Drache
+dragon|Drache
+sauropod|Dinosaurier, Sauropode
+T-Rex|T-Rex, Dinosaurier
+spouting whale|Wal mit Fontäne, Wal
+whale|Wal
+dolphin|Delfin
+seal|Robbe, Seehund
+fish|Fisch
+tropical fish|Tropischer Fisch, Fisch
+blowfish|Kugelfisch
+shark|Hai
+octopus|Krake, Tintenfisch, Oktopus
+spiral shell|Schneckenhaus, Muschel
+jellyfish|Qualle
+crab|Krabbe
+lobster|Hummer
+shrimp|Garnele, Crevette
+snail|Schnecke
+butterfly|Schmetterling
+bug|Raupe, Käfer
+ant|Ameise
+honeybee|Biene, Honigbiene
+beetle|Käfer
+lady beetle|Marienkäfer, Glück
+spider|Spinne
+spider web|Spinnennetz, Halloween
+worm|Wurm
+goldfish|Goldfisch
+
+# --- Natur und Wetter -------------------------------------------------------------------------------------------------
+bouquet|Blumenstrauss, Strauss, Blumen, Geschenk
+cherry blossom|Kirschblüte, Frühling
+white flower|Weisse Blume
+rose|Rose, Liebe
+wilted flower|Welke Blume
+hibiscus|Hibiskus
+sunflower|Sonnenblume, Sommer
+blossom|Blüte
+tulip|Tulpe, Frühling
+hyacinth|Hyazinthe
+poppy|Mohnblume, Mohn
+seedling|Keimling, Sprössling, Wachstum
+potted plant|Topfpflanze, Zimmerpflanze
+evergreen tree|Nadelbaum, Tanne, Tannenbaum, Wald
+deciduous tree|Laubbaum, Baum
+palm tree|Palme, Ferien, Strand
+cactus|Kaktus
+herb|Kraut, Kräuter
+shamrock|Kleeblatt
+four leaf clover|Vierblättriges Kleeblatt, Glück, Glücksklee
+maple leaf|Ahornblatt, Herbst
+fallen leaf|Herbstlaub, Blätter, Herbst
+leaf fluttering in wind|Blatt im Wind
+mushroom|Pilz, Fliegenpilz
+nest with eggs|Nest mit Eiern, Ostern
+sun|Sonne, sonnig, Sommer
+sun with face|Sonne mit Gesicht
+cloud|Wolke
+sun behind cloud|Sonne hinter Wolke, bewölkt
+sun behind small cloud|Sonne mit kleiner Wolke
+sun behind large cloud|Sonne hinter grosser Wolke
+sun behind rain cloud|Sonne und Regen
+cloud with rain|Regenwolke, Regen
+cloud with snow|Schneewolke, Schnee
+cloud with lightning|Gewitterwolke, Blitz, Gewitter
+cloud with lightning and rain|Gewitter mit Regen
+tornado|Wirbelsturm, Tornado
+fog|Nebel
+rainbow|Regenbogen
+umbrella with rain drops|Regenschirm im Regen, Regen
+umbrella|Regenschirm, Schirm
+high voltage|Blitz, Hochspannung, Strom, Energie
+snowflake|Schneeflocke, Schnee, Winter
+snowman|Schneemann, Winter
+snowman without snow|Schneemann, Winter
+comet|Komet
+fire|Feuer, Flamme, heiss
+droplet|Tropfen, Wasser
+water wave|Welle, Meer, Wasser
+crescent moon|Mondsichel, Mond, Nacht
+full moon|Vollmond, Mond
+star|Stern
+glowing star|Leuchtender Stern, Stern
+shooting star|Sternschnuppe, Wunsch
+sparkles|Funkeln, Glitzer, Sterne, neu
+ringed planet|Planet, Saturn, Weltall
+thermometer|Thermometer, Temperatur
+globe showing Europe-Africa|Globus Europa und Afrika, Erde, Welt
+globe showing Americas|Globus Amerika, Erde, Welt
+globe with meridians|Globus mit Meridianen, Welt, Internet
+world map|Weltkarte, Karte
+compass|Kompass, Richtung
+snow-capped mountain|Schneebedeckter Berg, Berg, Alpen
+mountain|Berg, Alpen, Gebirge
+volcano|Vulkan
+camping|Camping, Zelt
+beach with umbrella|Strand mit Sonnenschirm, Strand, Ferien, Sommer
+desert island|Einsame Insel, Insel, Ferien
+national park|Nationalpark, Natur
+
+# --- Essen und Trinken ------------------------------------------------------------------------------------------------
+grapes|Trauben, Weintrauben
+melon|Melone
+watermelon|Wassermelone, Sommer
+tangerine|Mandarine, Orange
+lemon|Zitrone
+banana|Banane
+pineapple|Ananas
+mango|Mango
+red apple|Roter Apfel, Apfel
+green apple|Grüner Apfel, Apfel
+pear|Birne
+peach|Pfirsich
+cherries|Kirschen
+strawberry|Erdbeere
+blueberries|Heidelbeeren, Blaubeeren
+kiwi fruit|Kiwi
+tomato|Tomate
+olive|Olive
+coconut|Kokosnuss
+avocado|Avocado
+eggplant|Aubergine
+potato|Kartoffel, Härdöpfel
+carrot|Karotte, Rüebli, Möhre
+ear of corn|Maiskolben, Mais
+hot pepper|Peperoncino, Chili, scharf
+bell pepper|Peperoni, Paprika
+cucumber|Gurke
+leafy green|Salat, Blattgemüse
+broccoli|Brokkoli
+garlic|Knoblauch
+onion|Zwiebel
+peanuts|Erdnüsse
+chestnut|Kastanie, Marroni, Herbst
+bread|Brot
+croissant|Gipfeli, Croissant, Frühstück
+baguette bread|Baguette, Brot
+pretzel|Brezel, Bretzel
+bagel|Bagel
+pancakes|Pfannkuchen, Omeletten
+waffle|Waffel
+cheese wedge|Käse, Käsestück
+meat on bone|Fleisch am Knochen
+poultry leg|Pouletschenkel, Hähnchen
+cut of meat|Fleischstück, Steak
+bacon|Speck
+hamburger|Hamburger, Burger
+french fries|Pommes frites, Pommes
+pizza|Pizza
+hot dog|Hotdog, Wurst
+sandwich|Sandwich
+taco|Taco
+burrito|Burrito
+egg|Ei
+cooking|Spiegelei, Pfanne, kochen
+pot of food|Kochtopf, Eintopf, Suppe
+fondue|Fondue, Käsefondue, Schweiz
+green salad|Grüner Salat, Salat
+popcorn|Popcorn, Kino
+butter|Butter
+salt|Salz
+spaghetti|Spaghetti, Pasta, Teigwaren
+sushi|Sushi
+dumpling|Teigtasche
+soft ice cream|Softeis, Glace
+ice cream|Eiscreme, Glace, Eis
+doughnut|Donut
+cookie|Keks, Guetzli, Cookie
+birthday cake|Geburtstagstorte, Torte, Geburtstag, Kuchen
+shortcake|Tortenstück, Kuchen
+cupcake|Cupcake, Muffin
+pie|Kuchen, Wähe
+chocolate bar|Schokolade, Schoggi, Tafel
+candy|Bonbon, Süssigkeit
+lollipop|Lutscher, Lolli
+custard|Pudding, Flan
+honey pot|Honigtopf, Honig
+cake|Kuchen
+baby bottle|Babyflasche, Schoppen
+glass of milk|Glas Milch, Milch
+hot beverage|Heissgetränk, Kaffee, Tee, Tasse
+teapot|Teekanne, Tee
+bottle with popping cork|Sektflasche, Champagner, feiern, Neujahr
+wine glass|Weinglas, Wein
+cocktail glass|Cocktailglas, Cocktail
+tropical drink|Tropischer Drink, Cocktail
+beer mug|Bierkrug, Bier
+clinking beer mugs|Anstossende Bierkrüge, Prost, Bier
+clinking glasses|Anstossende Gläser, Prost, Sekt, feiern
+tumbler glass|Whiskyglas
+cup with straw|Becher mit Trinkhalm
+bubble tea|Bubble Tea
+fork and knife|Messer und Gabel, Besteck, Restaurant, essen
+fork and knife with plate|Teller mit Besteck, Restaurant, essen
+spoon|Löffel
+kitchen knife|Küchenmesser, Messer
+roasted coffee bean|Kaffeebohne, Kaffee
+latte macchiato|Latte macchiato, Kaffee
+
+# --- Feste und Anlässe ------------------------------------------------------------------------------------------------
+jack-o-lantern|Kürbislaterne, Kürbis, Halloween
+Christmas tree|Weihnachtsbaum, Christbaum, Tannenbaum, Weihnachten
+fireworks|Feuerwerk, Silvester, Neujahr, 1. August
+sparkler|Wunderkerze, Feuerwerk, Silvester
+firecracker|Knallkörper, Böller
+balloon|Luftballon, Ballon, Geburtstag, Party
+party popper|Partyknaller, Konfetti, feiern, Party, Glückwunsch
+confetti ball|Konfettiball, Konfetti, Fasnacht, feiern
+ribbon|Schleife, Geschenkband
+wrapped gift|Geschenk, Päckli, Geburtstag, Weihnachten
+admission tickets|Eintrittskarten, Tickets
+ticket|Ticket, Eintrittskarte, Billett
+trophy|Pokal, Sieger, Gewinner, Preis
+sports medal|Medaille, Sportmedaille
+1st place medal|Goldmedaille, erster Platz, Sieger
+2nd place medal|Silbermedaille, zweiter Platz
+3rd place medal|Bronzemedaille, dritter Platz
+military medal|Orden
+performing arts|Theatermasken, Theater, Masken, Fasnacht
+framed picture|Gerahmtes Bild, Bild, Kunst
+artist palette|Farbpalette, Malen, Kunst
+thread|Faden, Nähen
+yarn|Wolle, Stricken
+red paper lantern|Lampion, Laterne, 1. August
+candle|Kerze, Advent
+bell|Glocke, Kuhglocke, Weihnachten
+crown|Krone, König
+ring|Ring, Hochzeit, Verlobung
+gem stone|Edelstein, Diamant
+wedding|Hochzeit, Kirche, heiraten
+
+# --- Sport und Spiel ----------------------------------------------------------------------------------------------------
+soccer ball|Fussball, Ball, Tschutten
+baseball|Baseball
+basketball|Basketball
+volleyball|Volleyball
+american football|American Football
+rugby football|Rugby
+tennis|Tennis, Tennisball
+bowling|Bowling, Kegeln
+ice hockey|Eishockey, Hockey
+field hockey|Landhockey, Unihockey
+ping pong|Tischtennis, Pingpong
+badminton|Badminton, Federball
+boxing glove|Boxhandschuh, Boxen
+martial arts uniform|Kampfsport, Karate, Judo
+goal net|Tor, Tornetz
+flag in hole|Golffahne, Golf
+ice skate|Schlittschuh, Eislaufen
+fishing pole|Angel, Fischen
+skis|Ski, Skifahren, Winter
+sled|Schlitten, schlitteln, Winter
+curling stone|Curling
+bullseye|Volltreffer, Zielscheibe, Ziel
+kite|Drachen, Herbst
+video game|Videospiel, Gamepad, Gamen
+joystick|Joystick
+game die|Spielwürfel, Würfel
+puzzle piece|Puzzleteil, Puzzle
+teddy bear|Teddybär, Plüschtier
+chess pawn|Schachfigur, Schach
+spade suit|Pik, Karten
+heart suit|Herz, Karten
+diamond suit|Karo, Karten
+club suit|Kreuz, Karten
+
+# --- Musik --------------------------------------------------------------------------------------------------------------
+musical note|Musiknote, Note, Musik
+musical notes|Noten, Musik
+musical score|Notenblatt, Partitur
+microphone|Mikrofon, Karaoke, singen
+studio microphone|Studiomikrofon, Podcast
+headphone|Kopfhörer, Musik
+radio|Radio
+saxophone|Saxofon
+trumpet|Trompete, Fasnacht, Guggenmusik
+accordion|Akkordeon, Handorgel, Schwyzerörgeli
+guitar|Gitarre
+musical keyboard|Klaviatur, Keyboard, Klavier
+violin|Geige, Violine
+drum|Trommel, Fasnacht
+flute|Flöte
+loudspeaker|Lautsprecher, Durchsage
+megaphone|Megafon, Ankündigung, Werbung
+speaker high volume|Lautsprecher laut, Ton
+
+# --- Büro, Schule, Technik ----------------------------------------------------------------------------------------------
+briefcase|Aktentasche, Büro, Arbeit
+file folder|Ordner, Mappe
+open file folder|Offener Ordner
+calendar|Kalender, Datum, Termin
+tear-off calendar|Abreisskalender, Datum
+spiral notepad|Notizblock, Notizen
+spiral calendar|Spiralkalender, Kalender
+chart increasing|Steigende Kurve, Wachstum, Statistik, Diagramm
+chart decreasing|Fallende Kurve, Statistik, Diagramm
+bar chart|Balkendiagramm, Statistik, Diagramm
+clipboard|Klemmbrett, Checkliste
+pushpin|Reissnagel, Pinnnadel, Notiz
+round pushpin|Stecknadel, Ort, Standort, Karte
+paperclip|Büroklammer, Anhang
+straight ruler|Lineal, messen
+triangular ruler|Geodreieck, Dreieck, Lineal
+scissors|Schere, Basteln
+wastebasket|Papierkorb, löschen
+closed book|Geschlossenes Buch, Buch
+open book|Offenes Buch, Buch, lesen
+books|Bücher, lesen, Bibliothek, Schule
+notebook|Notizbuch, Heft
+page facing up|Dokument, Seite, Blatt
+newspaper|Zeitung, Nachrichten
+bookmark|Lesezeichen
+label|Etikett, Preisschild
+pencil|Bleistift, Schule, schreiben
+black nib|Füllfederspitze
+fountain pen|Füllfeder, Füller, schreiben
+pen|Kugelschreiber, Stift
+paintbrush|Pinsel, Malen
+crayon|Wachsmalstift, Farbstift, Malen
+memo|Notiz, Memo, schreiben
+envelope|Briefumschlag, Brief, Couvert, Post, Mail
+e-mail|E-Mail, Mail
+incoming envelope|Eingehender Brief, Mail
+package|Paket, Päckli, Lieferung, Versand
+postbox|Briefkasten, Post
+coin|Münze, Geld, Franken
+money bag|Geldsack, Geld
+dollar banknote|Dollarschein, Geld
+euro banknote|Euroschein, Geld, Euro
+money with wings|Geld mit Flügeln, ausgeben
+credit card|Kreditkarte, Karte, bezahlen
+receipt|Quittung, Beleg
+mobile phone|Handy, Mobiltelefon, Smartphone, Natel
+telephone|Telefon
+telephone receiver|Telefonhörer, Telefon, anrufen, Kontakt
+battery|Batterie, Akku
+electric plug|Stecker, Strom
+laptop|Laptop, Notebook, Computer
+desktop computer|Computer, Bildschirm, PC
+printer|Drucker, drucken
+keyboard|Tastatur
+computer mouse|Computermaus, Maus
+floppy disk|Diskette, speichern
+abacus|Abakus, Rechenschieber, rechnen, Schule
+movie camera|Filmkamera, Film, Kino
+clapper board|Filmklappe, Film
+television|Fernseher, TV
+camera|Fotoapparat, Kamera, Foto
+camera with flash|Kamera mit Blitz, Foto
+video camera|Videokamera, Video
+magnifying glass tilted left|Lupe, suchen
+magnifying glass tilted right|Lupe, suchen
+light bulb|Glühbirne, Idee, Tipp, Licht
+flashlight|Taschenlampe
+locked|Schloss, gesperrt, geschlossen
+unlocked|Offenes Schloss, offen
+key|Schlüssel
+old key|Alter Schlüssel
+hammer|Hammer, Werkzeug
+hammer and wrench|Hammer und Schraubenschlüssel, Werkzeug, Reparatur
+wrench|Schraubenschlüssel
+screwdriver|Schraubenzieher
+nut and bolt|Schraube und Mutter
+gear|Zahnrad, Einstellungen
+balance scale|Waage, Gerechtigkeit, Recht
+link|Link, Kette, Verbindung
+toolbox|Werkzeugkasten
+magnet|Magnet
+ladder|Leiter
+shovel|Schaufel
+test tube|Reagenzglas, Labor, Chemie
+microscope|Mikroskop, Labor, Wissenschaft
+telescope|Teleskop, Fernrohr, Sterne
+satellite antenna|Satellitenschüssel
+dna|DNA, Erbgut, Biologie
+syringe|Spritze, Impfung
+pill|Tablette, Medikament
+adhesive bandage|Pflaster, Verletzung
+stethoscope|Stethoskop, Arzt
+drop of blood|Blutstropfen, Blut, Blutspende
+first aid|Erste Hilfe, Samariter
+first aid kit|Erste-Hilfe-Koffer, Notfall
+
+# --- Haushalt und Kleidung ----------------------------------------------------------------------------------------------
+glasses|Brille
+sunglasses|Sonnenbrille, Sommer
+necktie|Krawatte
+t-shirt|T-Shirt, Leibchen
+jeans|Jeans, Hose
+scarf|Schal, Winter
+gloves|Handschuhe, Winter
+coat|Mantel, Jacke
+socks|Socken
+dress|Kleid
+bikini|Bikini, Strand
+handbag|Handtasche
+shopping bags|Einkaufstaschen, Shopping, einkaufen
+backpack|Rucksack, Schulsack, Schule
+running shoe|Turnschuh, Sportschuh
+hiking boot|Wanderschuh, wandern
+high-heeled shoe|Stöckelschuh
+top hat|Zylinder, Hut
+graduation cap|Doktorhut, Abschluss, Diplom, Schule
+billed cap|Mütze, Kappe, Dächlikappe
+lipstick|Lippenstift
+door|Tür
+bed|Bett
+couch and lamp|Sofa und Lampe, Wohnzimmer
+chair|Stuhl
+toilet|Toilette, WC
+shower|Dusche
+bathtub|Badewanne
+broom|Besen, putzen
+basket|Korb
+soap|Seife
+toothbrush|Zahnbürste
+sponge|Schwamm, putzen
+fire extinguisher|Feuerlöscher
+shopping cart|Einkaufswagen, einkaufen, Shop
+watch|Armbanduhr, Uhr
+alarm clock|Wecker, Uhr, Zeit
+hourglass done|Sanduhr, Zeit, warten
+stopwatch|Stoppuhr, Zeit
+mantelpiece clock|Kaminuhr, Uhr
+
+# --- Orte und Fahrzeuge -------------------------------------------------------------------------------------------------
+house|Haus, Zuhause, Wohnen
+house with garden|Haus mit Garten, Einfamilienhaus
+houses|Häuser, Siedlung
+office building|Bürogebäude, Firma
+hospital|Spital, Krankenhaus
+bank|Bank
+hotel|Hotel
+school|Schulhaus, Schule
+department store|Kaufhaus, Warenhaus
+factory|Fabrik
+castle|Schloss, Burg
+church|Kirche
+stadium|Stadion
+classical building|Klassisches Gebäude, Museum
+building construction|Baustelle, Kran
+tent|Zelt, Camping
+cityscape|Skyline, Stadt
+sunrise over mountains|Sonnenaufgang über Bergen
+sunset|Sonnenuntergang
+ferris wheel|Riesenrad, Chilbi, Jahrmarkt
+roller coaster|Achterbahn, Chilbi
+carousel horse|Karussellpferd, Karussell, Chilbi
+circus tent|Zirkuszelt, Zirkus
+fountain|Brunnen
+locomotive|Lokomotive, Dampflok, Zug
+train|Zug, Eisenbahn
+high-speed train|Schnellzug
+bus|Bus, Postauto
+tram|Tram, Strassenbahn
+mountain railway|Bergbahn, Zahnradbahn
+ambulance|Krankenwagen, Ambulanz, Notfall
+fire engine|Feuerwehrauto, Feuerwehr
+police car|Polizeiauto, Polizei
+taxi|Taxi
+automobile|Auto, Wagen
+sport utility vehicle|Geländewagen, SUV
+delivery truck|Lieferwagen, Lieferung
+articulated lorry|Lastwagen, Camion
+tractor|Traktor, Bauernhof
+racing car|Rennwagen
+motorcycle|Motorrad
+motor scooter|Roller, Töff
+bicycle|Velo, Fahrrad, Rad
+kick scooter|Trottinett, Roller
+skateboard|Skateboard
+roller skate|Rollschuh
+fuel pump|Zapfsäule, Tankstelle, Benzin
+vertical traffic light|Ampel, Lichtsignal
+construction|Baustelle, Absperrung
+anchor|Anker
+sailboat|Segelboot, segeln
+canoe|Kanu, paddeln
+passenger ship|Kreuzfahrtschiff, Schiff
+ship|Schiff
+airplane|Flugzeug, Fliegen, Ferien, Reise
+airplane departure|Abflug, Flugzeug
+helicopter|Helikopter
+aerial tramway|Luftseilbahn, Seilbahn, Gondel, Berg
+mountain cableway|Gondelbahn, Seilbahn, Berg
+rocket|Rakete, Start, Weltall
+flying saucer|Ufo
+luggage|Koffer, Gepäck, Reise
+
+# --- Symbole -----------------------------------------------------------------------------------------------------------
+up arrow|Pfeil nach oben, Pfeil
+right arrow|Pfeil nach rechts, Pfeil, weiter
+down arrow|Pfeil nach unten, Pfeil
+left arrow|Pfeil nach links, Pfeil, zurück
+counterclockwise arrows button|Neu laden, Pfeile im Kreis
+check mark button|Häkchen, erledigt, ok, richtig
+check mark|Häkchen, erledigt, richtig
+check box with check|Kontrollkästchen, Checkbox, erledigt
+cross mark|Kreuz, falsch, nein
+cross mark button|Kreuz, falsch, abbrechen
+warning|Warnung, Achtung, Vorsicht
+no entry|Kein Zutritt, Einfahrt verboten
+prohibited|Verboten, Verbot
+no smoking|Rauchen verboten, Rauchverbot
+recycling symbol|Recycling, wiederverwerten, Umwelt
+medical symbol|Äskulapstab, Medizin
+red exclamation mark|Ausrufezeichen, wichtig
+red question mark|Fragezeichen, Frage
+plus|Plus, hinzufügen
+minus|Minus
+multiply|Mal, multiplizieren
+divide|Geteilt, dividieren
+heavy equals sign|Gleichheitszeichen
+infinity|Unendlich
+heavy dollar sign|Dollarzeichen
+information|Information, Info
+NEW button|Neu, NEW
+FREE button|Gratis, FREE
+OK button|OK
+SOS button|SOS, Notruf
+copyright|Copyright
+registered|Eingetragene Marke
+trade mark|Markenzeichen
+peace symbol|Friedenszeichen, Frieden, Peace
+yin yang|Yin und Yang
+latin cross|Kreuz, Christentum
+star of David|Davidstern, Judentum
+star and crescent|Halbmond und Stern, Islam
+female sign|Frauenzeichen, weiblich
+male sign|Männerzeichen, männlich
+red circle|Roter Kreis, Punkt
+green circle|Grüner Kreis
+blue circle|Blauer Kreis
+yellow circle|Gelber Kreis
+play button|Play, abspielen, Start
+pause button|Pause
+stop button|Stopp
+wheelchair symbol|Rollstuhl, barrierefrei
+restroom|Toiletten, WC
+men’s room|Herren-WC
+women’s room|Damen-WC
+baby symbol|Baby, Wickelraum
+water closet|WC, Toilette
+wireless|WLAN, WiFi, Funk
+eight-pointed star|Achtzackiger Stern, Stern
+sparkle|Funkeln, Glanz
+Aries|Widder, Sternzeichen
+Taurus|Stier, Sternzeichen
+Gemini|Zwillinge, Sternzeichen
+Cancer|Krebs, Sternzeichen
+Leo|Löwe, Sternzeichen
+Virgo|Jungfrau, Sternzeichen
+Libra|Waage, Sternzeichen
+Scorpio|Skorpion, Sternzeichen
+Sagittarius|Schütze, Sternzeichen
+Capricorn|Steinbock, Sternzeichen
+Aquarius|Wassermann, Sternzeichen
+Pisces|Fische, Sternzeichen
+
+# --- Flaggen -----------------------------------------------------------------------------------------------------------
+flag: Switzerland|Flagge Schweiz, Schweizer Fahne, Schweizerkreuz, CH
+flag: Liechtenstein|Flagge Liechtenstein, LI
+flag: Germany|Flagge Deutschland, deutsche Fahne, DE
+flag: Austria|Flagge Österreich, AT
+flag: France|Flagge Frankreich, FR
+flag: Italy|Flagge Italien, IT
+flag: Spain|Flagge Spanien, ES
+flag: Portugal|Flagge Portugal, PT
+flag: United Kingdom|Flagge Grossbritannien, Vereinigtes Königreich, England, GB
+flag: England|Flagge England
+flag: Scotland|Flagge Schottland
+flag: Wales|Flagge Wales
+flag: Ireland|Flagge Irland, IE
+flag: Netherlands|Flagge Niederlande, Holland, NL
+flag: Belgium|Flagge Belgien, BE
+flag: Luxembourg|Flagge Luxemburg, LU
+flag: Denmark|Flagge Dänemark, DK
+flag: Sweden|Flagge Schweden, SE
+flag: Norway|Flagge Norwegen, NO
+flag: Finland|Flagge Finnland, FI
+flag: Iceland|Flagge Island, IS
+flag: Poland|Flagge Polen, PL
+flag: Czechia|Flagge Tschechien, CZ
+flag: Slovakia|Flagge Slowakei, SK
+flag: Hungary|Flagge Ungarn, HU
+flag: Slovenia|Flagge Slowenien, SI
+flag: Croatia|Flagge Kroatien, HR
+flag: Bosnia & Herzegovina|Flagge Bosnien und Herzegowina, BA
+flag: Serbia|Flagge Serbien, RS
+flag: Montenegro|Flagge Montenegro, ME
+flag: Kosovo|Flagge Kosovo, XK
+flag: Albania|Flagge Albanien, AL
+flag: North Macedonia|Flagge Nordmazedonien, MK
+flag: Greece|Flagge Griechenland, GR
+flag: Bulgaria|Flagge Bulgarien, BG
+flag: Romania|Flagge Rumänien, RO
+flag: Moldova|Flagge Moldau, MD
+flag: Ukraine|Flagge Ukraine, UA
+flag: Belarus|Flagge Belarus, Weissrussland, BY
+flag: Russia|Flagge Russland, RU
+flag: Lithuania|Flagge Litauen, LT
+flag: Latvia|Flagge Lettland, LV
+flag: Estonia|Flagge Estland, EE
+flag: Malta|Flagge Malta, MT
+flag: Cyprus|Flagge Zypern, CY
+flag: Türkiye|Flagge Türkei, TR
+flag: Monaco|Flagge Monaco, MC
+flag: San Marino|Flagge San Marino, SM
+flag: Vatican City|Flagge Vatikanstadt, VA
+flag: Andorra|Flagge Andorra, AD
+flag: European Union|Flagge Europäische Union, EU, Europa
+flag: United Nations|Flagge Vereinte Nationen, UNO
+flag: United States|Flagge USA, Vereinigte Staaten, Amerika, US
+flag: Canada|Flagge Kanada, CA
+flag: Mexico|Flagge Mexiko, MX
+flag: Brazil|Flagge Brasilien, BR
+flag: Argentina|Flagge Argentinien, AR
+flag: Chile|Flagge Chile, CL
+flag: Colombia|Flagge Kolumbien, CO
+flag: Peru|Flagge Peru, PE
+flag: China|Flagge China, CN
+flag: Japan|Flagge Japan, JP
+flag: South Korea|Flagge Südkorea, Korea, KR
+flag: India|Flagge Indien, IN
+flag: Thailand|Flagge Thailand, TH
+flag: Vietnam|Flagge Vietnam, VN
+flag: Philippines|Flagge Philippinen, PH
+flag: Indonesia|Flagge Indonesien, ID
+flag: Sri Lanka|Flagge Sri Lanka, LK
+flag: Australia|Flagge Australien, AU
+flag: New Zealand|Flagge Neuseeland, NZ
+flag: South Africa|Flagge Südafrika, ZA
+flag: Egypt|Flagge Ägypten, EG
+flag: Morocco|Flagge Marokko, MA
+flag: Tunisia|Flagge Tunesien, TN
+flag: Kenya|Flagge Kenia, KE
+flag: Nigeria|Flagge Nigeria, NG
+flag: Eritrea|Flagge Eritrea, ER
+flag: Ethiopia|Flagge Äthiopien, ET
+flag: Israel|Flagge Israel, IL
+flag: Syria|Flagge Syrien, SY
+flag: Afghanistan|Flagge Afghanistan, AF
+flag: Iran|Flagge Iran, IR
+flag: Iraq|Flagge Irak, IQ
+flag: Saudi Arabia|Flagge Saudi-Arabien, SA
+flag: United Arab Emirates|Flagge Vereinigte Arabische Emirate, VAE
+chequered flag|Zielflagge, Ziel, Rennen
+triangular flag|Wimpel, Fähnchen
+crossed flags|Gekreuzte Flaggen
+white flag|Weisse Flagge
+rainbow flag|Regenbogenflagge, Pride
+pirate flag|Piratenflagge, Pirat
+
+# --- Themen: zusätzliche Mitglieder (zu den Untergruppen) -------------------------------------------------------------
+=celebration|birthday cake; balloon; party popper; confetti ball; wrapped gift; partying face; bottle with popping cork; clinking glasses; fireworks; sparkler; sparkles; ribbon; cupcake; shortcake; candle; red heart; bouquet; trophy; glowing star; star-struck; ring; wedding; couple with heart; clapping hands; raising hands; musical notes; dancing; woman dancing; man dancing; mirror ball; admission tickets; hundred points; crown
+=christmas|Christmas tree; Santa Claus; Mrs. Claus; mx claus; Mx Claus; snowflake; snowman; snowman without snow; wrapped gift; ribbon; candle; bell; glowing star; star; evergreen tree; cookie; deer; mitten; gloves; scarf; skis; sled; ice skate; cold face; cloud with snow; hot beverage; baby angel; church; fireworks; sparkler; bottle with popping cork; clinking glasses; chocolate bar; red paper lantern; chestnut
+=easter|rabbit; rabbit face; hatching chick; baby chick; front-facing baby chick; chicken; egg; nest with eggs; tulip; cherry blossom; blossom; hyacinth; bouquet; seedling; four leaf clover; butterfly; honeybee; lady beetle; sun; sunflower; chocolate bar; basket; lamb; ewe; latin cross; daisy; white flower; herb; carrot
+=carnival|performing arts; clown face; confetti ball; party popper; trumpet; drum; long drum; saxophone; trombone; disguised face; partying face; top hat; mask; jack-o-lantern; ghost; balloon; musical notes; crown; mage; fairy; superhero; pirate flag; sparkles; zany face; face with tongue; star-struck; wizard
+=swiss|flag: Switzerland; flag: Liechtenstein; fireworks; sparkler; red paper lantern; fire; snow-capped mountain; mountain; sunrise over mountains; cow; cow face; cheese wedge; fondue; chocolate bar; bell; accordion; aerial tramway; mountain cableway; mountain railway; locomotive; train; skis; skier; snowboarder; sled; watch; mantelpiece clock; castle; house with garden; national park; evergreen tree; goat; ewe; edelweiss; croissant; bread; pretzel; potato
+=school|backpack; books; closed book; open book; notebook; pencil; crayon; pen; fountain pen; memo; straight ruler; triangular ruler; scissors; paperclip; school; graduation cap; teacher; student; woman teacher; man teacher; abacus; globe showing Europe-Africa; globe with meridians; microscope; test tube; dna; telescope; artist palette; paintbrush; red apple; alarm clock; bell; bus; bicycle; light bulb; brain; check mark button; hundred points; 1st place medal; calendar; laptop; desktop computer; musical score; soccer ball
+!overview|fc:grinning face; si:instagram; fc:red heart; om:party popper; ff:rocket; fc:sunflower; om:flag: Switzerland; fc:dog face
+!logos|si:instagram; si:facebook; si:whatsapp; si:youtube
+!smileys|fc:grinning face; om:smiling face with heart-eyes; fc:face with tears of joy; ff:smiling face with sunglasses
+!hearts|fc:red heart; om:sparkling heart; ff:two hearts; fc:heart hands
+!people|fc:thumbs up; om:waving hand; fc:clapping hands; ff:handshake
+!animals|fc:dog face; om:cat face; ff:fox; fc:unicorn
+!nature|fc:sunflower; om:cherry blossom; ff:deciduous tree; fc:four leaf clover
+!weather|fc:sun behind small cloud; om:rainbow; ff:snowflake; fc:high voltage
+!food|fc:pizza; om:strawberry; ff:croissant; fc:avocado
+!drinks|fc:hot beverage; om:clinking glasses; ff:tropical drink; fc:beer mug
+!celebration|fc:party popper; om:birthday cake; ff:balloon; fc:wrapped gift
+!christmas|fc:Christmas tree; om:Santa Claus; ff:snowman; fc:snowflake
+!easter|fc:rabbit face; om:hatching chick; ff:tulip; fc:egg
+!carnival|fc:performing arts; om:clown face; ff:confetti ball; fc:trumpet
+!swiss|om:flag: Switzerland; fc:snow-capped mountain; ff:cheese wedge; fc:fireworks
+!school|fc:backpack; om:books; ff:pencil; fc:graduation cap
+!sport|fc:soccer ball; om:trophy; ff:person biking; fc:tennis
+!travel|fc:beach with umbrella; om:globe showing Europe-Africa; ff:camping; fc:castle
+!vehicles|fc:automobile; om:bicycle; ff:airplane; fc:locomotive
+!music|fc:musical notes; om:guitar; ff:headphone; fc:artist palette
+!office|fc:laptop; om:calendar; ff:envelope; fc:chart increasing
+!tech|fc:light bulb; om:gear; ff:camera; fc:hammer and wrench
+!home|fc:house; om:t-shirt; ff:couch and lamp; fc:alarm clock
+!health|fc:adhesive bandage; om:first aid kit; ff:stethoscope; fc:pill
+!symbols|fc:check mark button; om:warning; ff:recycling symbol; fc:sparkles
+!flags|om:flag: Switzerland; om:flag: European Union; om:flag: Germany; om:chequered flag

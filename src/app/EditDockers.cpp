@@ -4,8 +4,13 @@
 #include "EffectTool.h"
 #include "Editor.h"
 #include "ExpressionSpinBox.h"
+#include "Hyperlink.h"
 #include "Icons.h"
 #include "Outline.h"
+#include "Theme.h"
+
+#include <QAction>
+#include <functional>
 
 #include <QCheckBox>
 #include <QComboBox>
@@ -84,6 +89,51 @@ ObjectPropertiesDocker::ObjectPropertiesDocker(Editor& editor, QWidget* parent) 
     form->addRow(tr("Unschärfe:"), m_blur);
     m_locked = new QCheckBox(tr("Gesperrt"), this);
     form->addRow(m_locked);
+    // Link und Alternativtext: Feld und «…» für den Dialog (Befehle des Hauptfensters, über ihren objectName)
+    auto withDialog = [this](QLineEdit* field, const QString& command, const QString& tip) {
+        auto* row = new QHBoxLayout;
+        row->setSpacing(4);
+        row->addWidget(field, 1);
+        auto* more = new QToolButton(this);
+        more->setText(QStringLiteral("…"));
+        more->setToolTip(tip);
+        more->setObjectName(command + QStringLiteral("Button"));
+        connect(more, &QToolButton::clicked, this, [this, command] {
+            if (QAction* a = window()->findChild<QAction*>(command))
+                a->trigger();
+        });
+        row->addWidget(more);
+        return row;
+    };
+    m_link = new QLineEdit(this);
+    m_link->setObjectName(QStringLiteral("propertiesLink"));
+    m_link->setPlaceholderText(tr("keiner"));
+    m_link->setToolTip(tr("Webadresse, Mailadresse oder Telefonnummer; im PDF anklickbar"));
+    m_link->setClearButtonEnabled(true);
+    form->addRow(tr("Link:"), withDialog(m_link, QStringLiteral("objectLink"), tr("Link bearbeiten …")));
+    m_altText = new QLineEdit(this);
+    m_altText->setObjectName(QStringLiteral("propertiesAltText"));
+    m_altText->setPlaceholderText(tr("keiner"));
+    m_altText->setToolTip(tr("Kurze Beschreibung für Bildschirmleser"));
+    form->addRow(tr("Alternativtext:"), withDialog(m_altText, QStringLiteral("objectAltText"), tr("Alternativtext bearbeiten …")));
+    connect(m_link, &QLineEdit::editingFinished, this, [this] {
+        if (m_updating || m_editor.selection().isEmpty())
+            return;
+        const QString text = m_link->text().trimmed();
+        const QString url = hyperlink::normalized(text);
+        if (!text.isEmpty() && url.isEmpty()) {
+            // ungültig: Feld rot umrandet lassen, nichts ändern
+            m_link->setStyleSheet(QStringLiteral("QLineEdit { border: 1px solid %1; }").arg(theme::hex(theme::Ui::Error)));
+            m_link->setToolTip(tr("Keine gültige Adresse"));
+            return;
+        }
+        m_link->setStyleSheet(QString());
+        m_editor.setObjectsHyperlink(m_editor.selection(), url);
+    });
+    connect(m_altText, &QLineEdit::editingFinished, this, [this] {
+        if (!m_updating && !m_editor.selection().isEmpty())
+            m_editor.setObjectsAltText(m_editor.selection(), m_altText->text());
+    });
 
     connect(m_name, &QLineEdit::editingFinished, this, [this] {
         if (!m_updating && m_editor.selection().size() == 1)
@@ -136,8 +186,10 @@ void ObjectPropertiesDocker::refresh()
     m_updating = true;
     const QList<const DrawObject*> objects = m_editor.selectedObjects();
     const bool any = !objects.isEmpty();
-    for (QWidget* w : std::initializer_list<QWidget*>{m_name, m_fill, m_stroke, m_width, m_dash, m_transparency, m_blendMode, m_blur, m_locked})
+    for (QWidget* w : std::initializer_list<QWidget*>{m_name, m_fill, m_stroke, m_width, m_dash, m_transparency, m_blendMode, m_blur, m_locked,
+                                                      m_link, m_altText})
         w->setEnabled(any);
+    m_link->setStyleSheet(QString());
     if (!any) {
         m_kind->setText(tr("Keine Auswahl"));
         m_updating = false;
@@ -161,6 +213,21 @@ void ObjectPropertiesDocker::refresh()
     setBlendModeComboValue(m_blendMode, o->blendMode());
     m_blur->setValue(o->blur());
     m_locked->setChecked(o->locked());
+    // Bei mehreren Objekten nur, was alle gemeinsam haben
+    auto common = [&objects](const std::function<QString(const DrawObject&)>& get) {
+        const QString first = get(*objects.first());
+        for (const DrawObject* d : objects)
+            if (get(*d) != first)
+                return QString();
+        return first;
+    };
+    const QString link = common([](const DrawObject& d) { return d.hyperlink(); });
+    const hyperlink::Kind kind = hyperlink::kind(link);
+    m_link->setText(kind == hyperlink::Kind::Mail || kind == hyperlink::Kind::Phone ? hyperlink::displayText(link) : link);
+    m_link->setCursorPosition(0); // Anfang der Adresse zeigen
+    m_link->setToolTip(link.isEmpty() ? tr("Webadresse, Mailadresse oder Telefonnummer; im PDF anklickbar") : link);
+    m_altText->setText(common([](const DrawObject& d) { return d.altText(); }));
+    m_altText->setCursorPosition(0);
     m_updating = false;
 }
 

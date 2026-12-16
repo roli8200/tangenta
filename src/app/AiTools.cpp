@@ -1,4 +1,5 @@
 #include "AiTools.h"
+#include "Perspective.h"
 
 #include "Canvas.h"
 #include "Editor.h"
@@ -270,7 +271,8 @@ QHash<QString, QAction*> AiTools::commandActions() const
             out.insert(full, a);
         }
     };
-    for (QAction* top : m_window->menuBar()->actions()) {
+    // Alle Befehle, auch während «Einfach» die verkürzten Menüs zeigt
+    for (QAction* top : perspective::commandMenus(m_window)) {
         if (!top->menu())
             continue;
         const QString name = plainMenuText(top->text());

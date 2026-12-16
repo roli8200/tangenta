@@ -13,12 +13,14 @@
 #include "QrCodeObject.h"
 #include "QrBillObject.h"
 #include "BarcodeObject.h"
+#include "ChartObject.h"
 #include "TableObject.h"
 #include "CloneObject.h"
 #include "SuperClipObject.h"
 #include "BlendObject.h"
 #include "ConnectorObject.h"
 #include "Object3D.h"
+#include "MockupObject.h"
 #include "PlacedPageObject.h"
 
 #include <QCoreApplication>
@@ -58,6 +60,7 @@ QHash<QString, Factory>& registry()
         t.insert(QStringLiteral("qrbill"), [] { return std::make_unique<QrBillObject>(); });
         t.insert(QStringLiteral("barcode"), [] { return std::make_unique<BarcodeObject>(); });
         t.insert(QStringLiteral("table"), [] { return std::make_unique<TableObject>(); });
+        t.insert(QStringLiteral("chart"), [] { return std::make_unique<ChartObject>(); });
         t.insert(QStringLiteral("clone"), [] { return std::make_unique<CloneObject>(); });
         t.insert(QStringLiteral("superclip"), [] { return std::make_unique<SuperClipObject>(); });
         // Dateien aus Version 0.85 und älter
@@ -67,6 +70,7 @@ QHash<QString, Factory>& registry()
         t.insert(QStringLiteral("image"), [] { return std::make_unique<ImageObject>(); });
         t.insert(QStringLiteral("object3d"), [] { return std::make_unique<Object3D>(); });
         t.insert(QStringLiteral("placedpage"), [] { return std::make_unique<PlacedPageObject>(); });
+        t.insert(QStringLiteral("mockup"), [] { return std::make_unique<MockupObject>(); });
         return t;
     }();
     return types;

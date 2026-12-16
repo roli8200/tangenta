@@ -58,6 +58,15 @@ Copy-Item (Join-Path $source 'resources\dictionaries\*') $dictTarget -Force
 $matTarget = Join-Path $target 'materials3d'
 if (Test-Path $matTarget) { Remove-Item -Recurse -Force $matTarget }
 Copy-Item (Join-Path $source 'resources\materials3d') $matTarget -Recurse -Force
+# Grafiken für «Einfach» › Elemente (Fluent Emoji, OpenMoji, Simple Icons; tools\graphics-pack.py): ein Datenpaket
+# graphics\graphics.pack, das TANGENTA erst beim Öffnen des Registers liest; fehlt es, bleibt «Grafiken» leer mit Hinweis
+$gfxTarget = Join-Path $target 'graphics'
+New-Item -ItemType Directory -Force $gfxTarget | Out-Null
+Copy-Item (Join-Path $source 'resources\graphics\graphics.pack') $gfxTarget -Force
+# Mockup-Fotos (eigene, mit der Bild-KI erzeugt, tools\mockups): eine Datei, rund 17 MB, 87 Fotos, geladen nur bei Bedarf
+$mockTarget = Join-Path $target 'mockups'
+New-Item -ItemType Directory -Force $mockTarget | Out-Null
+Copy-Item (Join-Path $source 'resources\mockups\mockups.tgm') $mockTarget -Force
 # Ghostscript (EPS/PS-Import) als Bibliothek im Programmordner, läuft im TANGENTA-Prozess.
 # Quelle: offizielles Windows-Paket, einmalig nach %USERPROFILE%\ghostscript entpackt (7-Zip).
 $gsVersion = '10.08.0'
@@ -78,6 +87,8 @@ New-Item -ItemType Directory -Force $licTarget | Out-Null
 Copy-Item (Join-Path $gsDir 'doc\COPYING') (Join-Path $licTarget 'Ghostscript-AGPL-3.0.txt') -Force
 # Ed25519-Signatur der CI-Pakete: TweetNaCl (gemeinfrei), fest im Programm
 Copy-Item (Join-Path $source 'third_party\tweetnacl\LICENSE') (Join-Path $licTarget 'TweetNaCl-PublicDomain.txt') -Force
+# Symbole in «Einfach» › Elemente: Tabler Icons (MIT), fest im Programm
+Copy-Item (Join-Path $source 'packaging\LICENSE-TablerIcons.txt') (Join-Path $licTarget 'TablerIcons-MIT.txt') -Force
 # gsdll64.dll ist mit MSVC gebaut: dessen Laufzeit app-lokal beilegen (von Microsoft erlaubt)
 foreach ($dll in 'msvcp140.dll', 'vcruntime140.dll', 'vcruntime140_1.dll') {
     Copy-Item (Join-Path $env:WINDIR "System32\$dll") $target -Force

@@ -32,10 +32,14 @@
     },
     {
      "id": "_5",
+     "title": "绘制第一个形状"
+    },
+    {
+     "id": "_6",
      "title": "保存"
     },
     {
-     "id": "_7",
+     "id": "_8",
      "title": "打开"
     },
     {
@@ -43,11 +47,11 @@
      "title": "在 ThurWiki 中或在 SharePoint 服务器上编辑"
     },
     {
-     "id": "_8",
+     "id": "_9",
      "title": "撤销"
     },
     {
-     "id": "_9",
+     "id": "_10",
      "title": "关闭文档和退出"
     }
    ]
@@ -56,10 +60,6 @@
    "file": "02-oberflaeche.html",
    "title": "用户界面",
    "sections": [
-    {
-     "id": "_10",
-     "title": "状态栏"
-    },
     {
      "id": "_11",
      "title": "缩放和视图"
@@ -177,12 +177,24 @@
      "title": "对齐与分布"
     },
     {
+     "id": "links",
+     "title": "链接和替代文字"
+    },
+    {
      "id": "docker-corners",
      "title": "角泊坞窗"
     },
     {
      "id": "snapping",
      "title": "贴齐"
+    },
+    {
+     "id": "charts",
+     "title": "图表"
+    },
+    {
+     "id": "dlg-chart",
+     "title": "图表数据"
     }
    ]
   },
@@ -331,6 +343,10 @@
     {
      "id": "dlg-ai-image",
      "title": "用 AI 优化图像"
+    },
+    {
+     "id": "dlg-ai-upscale",
+     "title": "用 AI 提高分辨率"
     },
     {
      "id": "dlg-ai-expand",
@@ -513,7 +529,12 @@
   {
    "file": "15-tastenkuerzel.html",
    "title": "快捷键",
-   "sections": []
+   "sections": [
+    {
+     "id": "keys-switchers",
+     "title": "转换用户"
+    }
+   ]
   },
   {
    "file": "16-fragen.html",
@@ -640,6 +661,18 @@
      "title": "导出用于网页和社交媒体"
     },
     {
+     "id": "workflow-flyer-simple",
+     "title": "在“简单”模式中设计传单"
+    },
+    {
+     "id": "workflow-upscale",
+     "title": "为印刷提高图像分辨率"
+    },
+    {
+     "id": "workflow-chart",
+     "title": "根据 Excel 或 Calc 表格制作图表"
+    },
+    {
      "id": "workflow-more",
      "title": "更多操作流程"
     }
@@ -699,6 +732,108 @@
    "file": "20-optionen.html",
    "title": "选项详解",
    "sections": []
+  },
+  {
+   "file": "21-einfach.html",
+   "title": "简单模式",
+   "sections": [
+    {
+     "id": "simple-perspectives",
+     "title": "两种工作方式：简单和高级"
+    },
+    {
+     "id": "perspective-adobe",
+     "title": "面向转换用户：Adobe® Illustrator® 和 Adobe® InDesign®"
+    },
+    {
+     "id": "simple-window",
+     "title": "“简单”中的窗口"
+    },
+    {
+     "id": "simple-start",
+     "title": "首页"
+    },
+    {
+     "id": "simple-topbar",
+     "title": "顶部栏"
+    },
+    {
+     "id": "simple-sidebar",
+     "title": "侧边栏"
+    },
+    {
+     "id": "simple-vorlagen",
+     "title": "模板"
+    },
+    {
+     "id": "simple-layouts",
+     "title": "版式"
+    },
+    {
+     "id": "simple-elemente",
+     "title": "元素"
+    },
+    {
+     "id": "simple-text",
+     "title": "文本"
+    },
+    {
+     "id": "simple-fotos",
+     "title": "照片"
+    },
+    {
+     "id": "simple-bildersuche",
+     "title": "图片搜索"
+    },
+    {
+     "id": "simple-marke",
+     "title": "品牌"
+    },
+    {
+     "id": "simple-ki",
+     "title": "AI"
+    },
+    {
+     "id": "simple-ebenen",
+     "title": "图层"
+    },
+    {
+     "id": "simple-letters",
+     "title": "字母键 T、R、C 和 L"
+    },
+    {
+     "id": "simple-context",
+     "title": "上下文栏"
+    },
+    {
+     "id": "simple-handles",
+     "title": "控制手柄：调整大小和旋转"
+    },
+    {
+     "id": "simple-contextmenu",
+     "title": "上下文菜单"
+    },
+    {
+     "id": "simple-image",
+     "title": "编辑图像"
+    },
+    {
+     "id": "simple-pages",
+     "title": "页面：页面条"
+    },
+    {
+     "id": "simple-resize",
+     "title": "调整尺寸"
+    },
+    {
+     "id": "simple-download",
+     "title": "下载"
+    },
+    {
+     "id": "simple-hinweise",
+     "title": "首次使用时的提示"
+    }
+   ]
   }
  ],
  "anchors": {
@@ -709,7 +844,10 @@
   "_2": "00-index",
   "_3": "00-index",
   "_4": "00-index",
-  "windows-10-11": "01-erste-schritte",
+  "setup-windows": "01-erste-schritte",
+  "setup-custom": "01-erste-schritte",
+  "setup-maintenance": "01-erste-schritte",
+  "setup-silent": "01-erste-schritte",
   "macos-13": "01-erste-schritte",
   "debian-ubuntu": "01-erste-schritte",
   "fedora-almalinux-rocky-linux-rhel-opensuse": "01-erste-schritte",
@@ -719,11 +857,11 @@
   "_5": "01-erste-schritte",
   "_6": "01-erste-schritte",
   "_7": "01-erste-schritte",
+  "_8": "01-erste-schritte",
   "remote": "01-erste-schritte",
   "dlg-remote-login": "01-erste-schritte",
-  "_8": "01-erste-schritte",
   "_9": "01-erste-schritte",
-  "_10": "02-oberflaeche",
+  "_10": "01-erste-schritte",
   "_11": "02-oberflaeche",
   "_12": "02-oberflaeche",
   "_13": "02-oberflaeche",
@@ -775,15 +913,29 @@
   "docker-transform": "04-objekte",
   "docker-align": "04-objekte",
   "dlg-align": "04-objekte",
+  "links": "04-objekte",
+  "dlg-link": "04-objekte",
+  "dlg-alt-text": "04-objekte",
+  "links-output": "04-objekte",
   "docker-shaping": "04-objekte",
   "docker-corners": "04-objekte",
   "snapping": "04-objekte",
+  "equal-spacing": "04-objekte",
+  "charts": "04-objekte",
+  "_24": "04-objekte",
+  "_25": "04-objekte",
+  "dlg-chart": "04-objekte",
+  "_26": "04-objekte",
+  "_27": "04-objekte",
+  "_28": "04-objekte",
+  "_29": "04-objekte",
   "dlg-color": "05-fuellung-kontur",
   "dlg-gradient": "05-fuellung-kontur",
   "dlg-pattern": "05-fuellung-kontur",
   "dlg-outline-pen": "05-fuellung-kontur",
   "docker-properties": "05-fuellung-kontur",
   "dlg-copy-properties": "05-fuellung-kontur",
+  "text-autoheight": "06-text",
   "dlg-replace-text": "06-text",
   "docker-text": "06-text",
   "docker-styles": "06-text",
@@ -831,6 +983,7 @@
   "ai_1": "08-bitmaps",
   "ai_2": "08-bitmaps",
   "ai_3": "08-bitmaps",
+  "dlg-ai-upscale": "08-bitmaps",
   "dlg-ai-expand": "08-bitmaps",
   "dlg-cutout-assistant": "08-bitmaps",
   "dlg-cutout": "08-bitmaps",
@@ -840,6 +993,7 @@
   "dlg-ai-accounts": "09-ki",
   "dlg-ai-account": "09-ki",
   "claude": "09-ki",
+  "ai-gpu": "09-ki",
   "dlg-mcp": "09-ki",
   "dlg-image-search": "10-bildersuche",
   "dlg-image-viewer": "10-bildersuche",
@@ -891,8 +1045,12 @@
   "javascript": "14-skripte",
   "docker-script": "14-skripte",
   "tg": "14-skripte",
+  "keys-switchers": "15-tastenkuerzel",
+  "keys-illustrator": "15-tastenkuerzel",
+  "keys-indesign": "15-tastenkuerzel",
   "windows-windows": "16-fragen",
   "macos-tangenta": "16-fragen",
+  "ai-windows": "16-fragen",
   "ai-claude-code": "16-fragen",
   "onnx-runtime": "16-fragen",
   "eps-postscript": "16-fragen",
@@ -941,6 +1099,9 @@
   "workflow-trace": "18-ablaeufe",
   "workflow-collect": "18-ablaeufe",
   "workflow-web": "18-ablaeufe",
+  "workflow-flyer-simple": "18-ablaeufe",
+  "workflow-upscale": "18-ablaeufe",
+  "workflow-chart": "18-ablaeufe",
   "workflow-more": "18-ablaeufe",
   "fx-group-mode": "19-bitmap-effekte",
   "fx-mode-bw": "19-bitmap-effekte",
@@ -1060,6 +1221,66 @@
   "opt-color": "20-optionen",
   "opt-image-search": "20-optionen",
   "opt-3d": "20-optionen",
-  "opt-web-search": "20-optionen"
+  "opt-web-search": "20-optionen",
+  "simple-perspectives": "21-einfach",
+  "perspective-adobe": "21-einfach",
+  "perspective-adobe-switch": "21-einfach",
+  "perspective-adobe-keys": "21-einfach",
+  "perspective-illustrator": "21-einfach",
+  "perspective-indesign": "21-einfach",
+  "perspective-adobe-trademarks": "21-einfach",
+  "simple-window": "21-einfach",
+  "simple-menus": "21-einfach",
+  "simple-start": "21-einfach",
+  "simple-topbar": "21-einfach",
+  "simple-sidebar": "21-einfach",
+  "simple-vorlagen": "21-einfach",
+  "simple-vorlagen-details": "21-einfach",
+  "simple-layouts": "21-einfach",
+  "simple-layouts-photos": "21-einfach",
+  "simple-layouts-phototext": "21-einfach",
+  "simple-layouts-text": "21-einfach",
+  "simple-layouts-color": "21-einfach",
+  "simple-elemente": "21-einfach",
+  "simple-elemente-shapes": "21-einfach",
+  "simple-elemente-lines": "21-einfach",
+  "simple-elemente-strokes": "21-einfach",
+  "simple-elemente-graphics": "21-einfach",
+  "simple-graphics-colors": "21-einfach",
+  "simple-elemente-icons": "21-einfach",
+  "simple-elemente-stickers": "21-einfach",
+  "simple-elemente-frames": "21-einfach",
+  "simple-elemente-tables": "21-einfach",
+  "simple-elemente-charts": "21-einfach",
+  "simple-elemente-backgrounds": "21-einfach",
+  "simple-elemente-mockups": "21-einfach",
+  "dlg-mockup": "21-einfach",
+  "simple-elemente-more": "21-einfach",
+  "simple-text": "21-einfach",
+  "simple-textfeld": "21-einfach",
+  "simple-fotos": "21-einfach",
+  "simple-bildersuche": "21-einfach",
+  "simple-marke": "21-einfach",
+  "simple-ki": "21-einfach",
+  "simple-ebenen": "21-einfach",
+  "simple-letters": "21-einfach",
+  "simple-context": "21-einfach",
+  "simple-context-text": "21-einfach",
+  "simple-context-lines": "21-einfach",
+  "simple-position": "21-einfach",
+  "simple-format-painter": "21-einfach",
+  "simple-handles": "21-einfach",
+  "simple-contextmenu": "21-einfach",
+  "simple-image": "21-einfach",
+  "simple-image-improve": "21-einfach",
+  "simple-image-expand": "21-einfach",
+  "simple-image-effects": "21-einfach",
+  "simple-image-straighten": "21-einfach",
+  "simple-image-trace": "21-einfach",
+  "simple-image-draw": "21-einfach",
+  "simple-pages": "21-einfach",
+  "simple-resize": "21-einfach",
+  "simple-download": "21-einfach",
+  "simple-hinweise": "21-einfach"
  }
 }

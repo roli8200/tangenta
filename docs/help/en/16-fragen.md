@@ -40,6 +40,10 @@ Set a different level under **View > Interface Size** (70% to 200%) or choose "F
 
 **Help > Check for New Version …** asks GitHub for the latest release. If the option "Check for new versions at startup" under **Tools > Options > Workspace > General** is turned on, TANGENTA checks this every time it starts. Only the public list of releases is queried, without any information about you. **Help > About TANGENTA …** shows your installed version.
 
+### How do I change fonts, templates or AI models later? (Windows)
+
+Open **Settings > Apps > TANGENTA > Modify** and choose **Change** in the setup. The **Models**, **Fonts** and **Templates** tabs show what is installed; check or clear the boxes and click **Apply**. If the setup has not kept a copy of itself, it asks for the setup of the installed version or downloads it. See [Changing, repairing or removing later](01-erste-schritte.md#setup-maintenance).
+
 ## AI
 
 ### The AI access field is grayed out
@@ -95,6 +99,10 @@ The first time you use local cutout, TANGENTA also downloads the cutout model on
 
 For EPS, PS, and older AI files, TANGENTA uses the Ghostscript program. It is included in the Windows packages. On Linux and macOS, install Ghostscript yourself, for example with `sudo apt install ghostscript` or via Homebrew. If TANGENTA reports "Ghostscript could not be started.", it is missing or not in the search path.
 
+### Cutting out or increasing the resolution takes a very long time
+
+These AI models compute on your computer. On a graphics card they are many times faster than on the processor. Check the field **Graphics card for AI models:** under **Tools > Options > Global > AI**; **Automatic** uses the dedicated card with the most memory (see [Graphics card for AI models](09-ki.md#ai-gpu)). If the status bar reports that a model continues on the processor, the card's memory is not enough for this model. For **Increase Resolution with AI** without a graphics card, choose **Fast**: it is about ten times faster than **Best quality (photos)**.
+
 ### A pasted screenshot is smaller than expected
 
 TANGENTA scales large images from the clipboard down to the page size when pasting. Scale the image to the size you want afterward. See [Clipboard](02-oberflaeche.md#clipboard).
@@ -106,6 +114,10 @@ TANGENTA scales large images from the clipboard down to the page size when pasti
 These keys only work when the drawing area has focus. If the cursor is in a field of the property bar or a docker, the key belongs to that field. Click once on the drawing area and try again.
 
 While you are typing text, the keys also belong to the Text tool. Switch to the Pick tool first.
+
+### Menus, tools and dockers are missing
+
+You are probably working in the "Simple" perspective. It shows only short menus, the sidebar and the context bar. Click the **Simple** button at the top right next to the menus and choose **Advanced**, or click **All commands: switch to “Advanced”** in a menu. Your document stays as it is. By the way, the shortcuts work in both perspectives. See [Working in Simple](21-einfach.md#simple-perspectives).
 
 ### A docker has disappeared
 

@@ -12,6 +12,7 @@
 #include <functional>
 #include <memory>
 #include <optional>
+#include <tuple>
 
 class QMenu;
 
@@ -51,6 +52,13 @@ public:
     void insertVariable(const QString& spec);
     // zusätzliche Einträge im Kontextmenü beim Schreiben (das Hauptfenster hängt «Einfügen» an)
     void setContextMenuExtension(std::function<void(QMenu&)> extension) { m_contextExtension = std::move(extension); }
+    // Strg+H beim Schreiben: Link für die markierte Textstelle (das Hauptfenster öffnet den Dialog)
+    void setLinkRequest(std::function<void()> request) { m_linkRequest = std::move(request); }
+    // Für «Link …» beim Schreiben: ohne Markierung den Link unter der Schreibmarke bzw. das Wort (bis zu Leerzeichen)
+    // markieren; false = nichts zu markieren
+    bool selectForLink();
+    // Verlinkte Stellen der Arbeitskopie [von, bis) mit Adresse
+    QList<std::tuple<int, int, QString>> linkRanges() const;
     // Querverweis auf einen verankerten Absatz in der gewählten Form (siehe CrossRefDialog::Form, als int)
     void insertCrossReference(const QString& anchor, int form);
     bool capturesKeyboard() const override { return editing() || linking(); }
@@ -130,7 +138,13 @@ private:
     QTextCursor m_cursor;
     NodeId m_target = 0;
     std::function<void(QMenu&)> m_contextExtension;
+    std::function<void()> m_linkRequest;
+    // Blitzkorrektur «Automatisch Hyperlink setzen»: Webadresse oder Mail vor der Schreibmarke verlinken
+    void autoLinkBeforeCursor();
     NodeId m_selectAfter = 0;          // beim Beenden auswählen (angeklickter Rahmen)
+    // «Einfach» (ROKA 15.12.2026): ein fester Mengentextrahmen (allein, eine Spalte, z. B. aus einer Vorlage) wächst beim
+    // Tippen wie ein Textfeld und wird beim Beenden zu einem, wenn sich der Text geändert hat; so verschwindet kein Text
+    bool m_makeGrowing = false;
     // Rahmen der Kette (bzw. der eine Rahmen); bei Grafiktext verschiebt flow() die Lage, damit Mitte bzw. rechte
     // Kante beim Tippen stehen bleiben
     mutable QList<TextFrameGeometry> m_frames;

@@ -20,6 +20,9 @@ Manche Aufgaben brauchen mehrere Befehle in der richtigen Reihenfolge: ein Heft 
 | aus einem gescannten Logo Vektoren machen | [Logo oder Skizze vektorisieren](#workflow-trace) |
 | alle Dateien für Druckerei oder Kollegen zusammenstellen | [Dateien für die Weitergabe sammeln](#workflow-collect) |
 | Bilder für eine Webseite oder soziale Medien erzeugen | [Export fürs Web und für soziale Medien](#workflow-web) |
+| schnell einen Flyer gestalten, ohne die vielen Werkzeuge | [Einen Flyer in «Einfach» gestalten](#workflow-flyer-simple) |
+| zu kleine Fotos für den Druck schärfer machen | [Bilder für den Druck hochrechnen](#workflow-upscale) |
+| Zahlen aus Excel oder Calc als Diagramm zeigen | [Diagramm aus einer Excel- oder Calc-Tabelle](#workflow-chart) |
 
 ## Auf dem eigenen Drucker drucken {#workflow-print}
 
@@ -48,7 +51,7 @@ Sie wollen ein Plakat, einen Flyer oder einen Kalender professionell drucken las
 1. Legen Sie das Dokument gleich im **Endformat** an (zum Beispiel A4 oder 85 x 55 mm), mit **Datei > Neu** oder in der Eigenschaftsleiste bei nichts ausgewähltem Objekt.
 2. Fragen Sie die Druckerei nach dem **Anschnitt** (oft 2 oder 3 mm). Tragen Sie ihn unter **Extras > Optionen … > Dokument > Seitengrösse** bei **Randanschnitt:** ein und schalten Sie **Randanschnittbereich anzeigen** ein: Eine gestrichelte rote Linie zeigt nun, wie weit Bilder und Flächen über den Seitenrand reichen müssen.
 3. Ziehen Sie Hintergrundbilder und Farbflächen, die bis an den Rand gehen sollen, **bis an die gestrichelte Linie**. Wichtige Texte und Logos halten dagegen einige Millimeter Abstand zum Seitenrand.
-4. Prüfen Sie Bilder: Im Druck brauchen sie rund 300 dpi in der gedruckten Grösse. Ein Bild, das Sie stark vergrössern, wird unscharf.
+4. Prüfen Sie Bilder: Im Druck brauchen sie rund 300 dpi in der gedruckten Grösse. Ein Bild, das Sie stark vergrössern, wird unscharf. Zu kleine Bilder rechnen Sie mit [Bilder für den Druck hochrechnen](#workflow-upscale) hoch.
 
 **PDF schreiben**
 
@@ -264,7 +267,7 @@ Sie wollen ein Dokument an eine Druckerei, eine Agentur oder einen anderen Rechn
 1. Speichern Sie das Dokument.
 2. Wählen Sie **Datei > Für Ausgabe sammeln …** und einen Zielordner. TANGENTA legt darin den Ordner «‹Name› – Ausgabe» an.
 3. Darin liegen: eine Kopie des Dokuments (`.vek`), ein PDF aller Seiten, die Ordner «Schriften» (alle benutzten Schriftdateien), «Bilder» (die Bilder in ihrer ursprünglichen Form), bei platzierten Seiten «Verknüpfte Dokumente» und der Bericht «Ausgabe-Info.txt».
-4. Lesen Sie die Meldung am Schluss: Sie nennt Schriften ohne auffindbare Datei und Bilder mit geringer Auflösung (unter 200 dpi). Ersetzen Sie solche Bilder oder klären Sie es mit dem Empfänger.
+4. Lesen Sie die Meldung am Schluss: Sie nennt Schriften ohne auffindbare Datei und Bilder mit geringer Auflösung (unter 200 dpi). Ersetzen Sie solche Bilder, rechnen Sie sie mit [Bilder für den Druck hochrechnen](#workflow-upscale) hoch oder klären Sie es mit dem Empfänger.
 5. Packen Sie den Ordner (zum Beispiel als ZIP) und schicken Sie ihn.
 
 > **Achtung:** Prüfen Sie die Lizenz der Schriften, bevor Sie Schriftdateien weitergeben. Ein PDF ohne Schriftdateien genügt oft: Im [druckfertigen PDF](#workflow-print-pdf) sind die Schriften eingebettet.
@@ -287,7 +290,68 @@ Sie wollen eine Grafik, einen Beitrag oder ein Banner als Bild für eine Webseit
 
 > **Tipp:** Mehrere Seiten als kleine Webseite schreibt **Datei > Im Web veröffentlichen: HTML …**.
 
+> **Tipp:** In «Einfach» geht es kürzer: **Grösse ändern …** macht aus einem Plakat zum Beispiel einen Instagram-Beitrag (1080 × 1350 px), **Herunterladen > Bild PNG** schreibt jede Seite genau in diesen Pixeln. Siehe [Grösse ändern](21-einfach.md#simple-resize) und [Herunterladen](21-einfach.md#simple-download).
+
 Mehr dazu: [Exportieren](12-dateien.md#dlg-export).
+
+## Einen Flyer in «Einfach» gestalten {#workflow-flyer-simple}
+
+Sie wollen schnell einen Flyer gestalten, zum Beispiel für ein Vereinsfest, und ihn als PDF in die Druckerei geben. Dafür brauchen Sie nur die Perspektive «Einfach».
+
+1. **Anfangen:** Klicken Sie oben rechts neben den Menüs auf den Knopf mit der aktuellen Perspektive und wählen Sie **Einfach**. Ist kein Dokument offen, sehen Sie die Startseite; sonst öffnet **Startseite** in der oberen Leiste sie.
+2. **Vorlage oder Format wählen:** Tippen Sie ins Suchfeld der Startseite «Flyer». Klicken Sie eine Vorlage an, die Ihnen gefällt, oder das Format **Flyer A5** für eine leere Seite. Fragt TANGENTA, wie Sie arbeiten möchten, klicken Sie **Einfach**.
+3. **Vorlage auf eine leere Seite holen (falls Sie leer begonnen haben):** Öffnen Sie links das Register **Vorlagen**, klicken Sie eine Vorlage an und wählen Sie **Auf diese Seite anwenden**.
+4. **Texte ändern:** Doppelklicken Sie auf einen Text der Vorlage und tippen Sie Ihren Text. Schrift, Grösse, Farbe und Ausrichtung ändern Sie oben in der Kontextleiste. Einen weiteren Text fügen Sie im Register **Text** ein oder mit der Taste `T`.
+5. **Fotos einsetzen:** Öffnen Sie das Register **Fotos**, suchen Sie ein Motiv und ziehen Sie das Foto auf einen Fotorahmen der Vorlage oder an eine freie Stelle. Eigene Fotos ziehen Sie aus dem Datei-Explorer auf die Seite oder holen sie mit **Bild einfügen …**. Ein Doppelklick auf den Rahmen wählt das Foto darin aus; verschieben oder vergrössern Sie es, bis der Ausschnitt stimmt.
+6. **Schmücken (wenn Sie möchten):** Im Register **Elemente** finden Sie Sticker wie «Neu» oder «Eröffnung», Symbole und Hintergründe. Ein Klick fügt ein, die Farbe ändern Sie in der Kontextleiste.
+7. **Anschnitt prüfen:** Klicken Sie auf eine leere Stelle neben der Seite, damit nichts ausgewählt ist. Die Kontextleiste zeigt **Anschnitt:**; tragen Sie den Wert der Druckerei ein (meist 3 mm). Hintergründe und Fotos, die bis an den Rand gehen, müssen über den Seitenrand hinaus reichen.
+8. **Herunterladen:** Klicken Sie oben rechts **Herunterladen**, dann **PDF für die Druckerei**. Lassen Sie **Alle** Seiten gewählt und klicken Sie **Herunterladen**. Speichern Sie die Datei; TANGENTA schlägt «Name – druckfertig.pdf» vor.
+9. **Speichern:** Speichern Sie den Flyer zusätzlich mit **Datei > Speichern** (`Strg+S`) als `.vek`-Datei. Nur so können Sie ihn später ändern.
+
+> **Achtung:** Wichtige Texte und Logos brauchen einige Millimeter Abstand zum Seitenrand, sonst schneidet die Druckerei sie womöglich an.
+
+> **Achtung:** Für den Druck brauchen Fotos rund 300 dpi in der gedruckten Grösse. Zu kleine Fotos rechnen Sie mit [Bilder für den Druck hochrechnen](#workflow-upscale) hoch. Viele freie Fotos verlangen eine Namensnennung: Schreiben Sie den Nachweis klein auf den Flyer.
+
+Mehr dazu: [Einfach arbeiten](21-einfach.md), [Die Startseite](21-einfach.md#simple-start), [Herunterladen](21-einfach.md#simple-download), [Druckfertiges PDF für die Druckerei](#workflow-print-pdf).
+
+## Bilder für den Druck hochrechnen {#workflow-upscale}
+
+Sie wollen ein Dokument drucken lassen, aber einige Fotos haben zu wenig Pixel für ihre Grösse auf der Seite. Im Druck würden sie unscharf. Mit der KI rechnen Sie alle zu kleinen Fotos auf einmal hoch, ohne dass sich das Layout ändert.
+
+1. **Zu kleine Bilder finden:** Wählen Sie **Datei > Als PDF freigeben …**, unter **PDF-Voreinst.:** **Druckvorstufe** und klicken Sie **Einstellungen …**. Das letzte Register (**Keine Probleme** bzw. **Problem(e)**) meldet zum Beispiel «2 Bitmaps mit weniger als 150 dpi» und nennt die niedrigste Auflösung. **Datei > Für Ausgabe sammeln …** nennt im Bericht die Bilder unter 200 dpi. Den genauen Überblick gibt der Dialog im nächsten Schritt.
+2. **Dialog öffnen:** Wählen Sie irgendein Foto des Dokuments aus und öffnen Sie **Bitmaps > Auflösung mit KI erhöhen …**. In «Einfach» klicken Sie in der Kontextleiste **Auflösung erhöhen**.
+3. **Ziel wählen:** Lassen Sie **Für den Druck: 300 dpi** stehen. Für grosse Drucke, die man aus der Nähe betrachtet, wählen Sie **Für grosse Drucke: 400 dpi**.
+4. **Alle zu kleinen Bilder:** Wählen Sie unter **Bilder:** **Alle Bilder unter 300 dpi**. Der Dialog nennt, wie viele Bilder es sind (alle Seiten, Masterseite und Sprachen) und wie gross die Dateien danach etwa werden.
+5. **Qualität wählen:** Mit einer eigenständigen Grafikkarte ist **Beste Qualität (Fotos)** vorgewählt, sonst **Schnell**. Die Zeile darunter nennt die ungefähre Dauer. Sehen Sie sich in der Vorschau links an, was die KI aus der Bildmitte macht (links ohne, rechts mit KI).
+6. **Starten:** Klicken Sie **Auflösung erhöhen**. Fehlen die Modelle, laden Sie sie vorher mit **Modelle herunterladen** (einmalig). Während TANGENTA rechnet, zeigt ein Fenster den Stand; **Abbrechen** lässt alle Bilder, wie sie waren.
+7. **Prüfen und speichern:** Zoomen Sie auf 100 % und prüfen Sie die Fotos, besonders Gesichter und Schrift im Bild. Gefällt Ihnen etwas nicht, nimmt `Strg+Z` alle Bilder in einem Schritt zurück. Speichern Sie das Dokument und schreiben Sie das PDF für die Druckerei (siehe [Druckfertiges PDF für die Druckerei](#workflow-print-pdf)); die Vorabkontrolle meldet die Bilder nun nicht mehr.
+
+> **Achtung:** Haben Sie die Fotos in besserer Auflösung (zum Beispiel das Original aus der Kamera statt eines verkleinerten Bildes aus einer Mail), setzen Sie zuerst diese ein. Die KI ergänzt Einzelheiten, die sie erfindet; ein echtes grösseres Foto ist immer besser.
+
+> **Tipp:** Auf dem Prozessor dauert «Beste Qualität» bei grossen Fotos lange. Rechnen Sie zuerst mit **Schnell** und prüfen Sie das Ergebnis; für die meisten Drucksachen genügt es. Eine Grafikkarte stellen Sie unter [Grafikkarte für KI-Modelle](09-ki.md#ai-gpu) ein.
+
+Mehr dazu: [Auflösung mit KI erhöhen](08-bitmaps.md#dlg-ai-upscale), [PDF](12-dateien.md#dlg-pdf), [Für Ausgabe sammeln](12-dateien.md#collect-output).
+
+## Diagramm aus einer Excel- oder Calc-Tabelle {#workflow-chart}
+
+Sie haben Zahlen in Microsoft Excel oder LibreOffice Calc, zum Beispiel den Umsatz je Quartal, und wollen daraus ein Diagramm für einen Bericht oder ein Plakat machen.
+
+1. **Tabelle vorbereiten:** Schreiben Sie in die erste Zeile die Namen der Reihen (zum Beispiel «2025», «2026») und in die erste Spalte die Kategorien (zum Beispiel «Q1» bis «Q4»). In den Zellen stehen nur Zahlen, ohne Einheit wie «CHF».
+2. **Kopieren:** Markieren Sie in Excel oder Calc die ganze Tabelle samt erster Zeile und erster Spalte und kopieren Sie sie (`Strg+C`).
+3. **Dialog öffnen:** Wählen Sie in TANGENTA **Bearbeiten > Diagramm > Diagramm …**. In «Einfach» fügen Sie im Register **Elemente** unter **Diagramme** eine Art ein und klicken dann in der Kontextleiste **Daten bearbeiten …**.
+4. **Art wählen:** Klicken Sie oben die Art an, zum Beispiel **Säulendiagramm**.
+5. **Einfügen:** Klicken Sie in die Tabelle des Dialogs und drücken Sie `Strg+V` (oder den Knopf **Tabelle aus der Zwischenablage übernehmen (Excel, LibreOffice Calc)**). Die Vorschau zeigt sofort das Diagramm. Unter der Tabelle steht, wie viele Kategorien und Reihen erkannt wurden. Rote Zellen enthalten keine Zahl.
+6. **Statt kopieren: Datei lesen:** **Tabelle importieren (CSV, Excel, Calc) …** liest eine `.xlsx`-, `.ods`- oder `.csv`-Datei direkt.
+7. **Gestalten:** Im Register **Darstellung** tragen Sie den **Titel:** ein, wählen die **Legende:** und schalten **Werte anzeigen** ein; unter **Einheit:** wählen Sie zum Beispiel CHF oder %. Im Register **Farben und Schrift** wählen Sie die **Farbreihe:**; ist ein CI-Paket verknüpft, stehen dort die Hausfarben.
+8. **Einfügen:** Klicken Sie **Einfügen** (bzw. **OK**). Verschieben und skalieren Sie das Diagramm wie jedes Objekt.
+
+> **Achtung:** Das Diagramm übernimmt die Zahlen; mit der Excel- oder Calc-Datei bleibt es nicht verbunden. Ändern sich die Zahlen, doppelklicken Sie auf das Diagramm und fügen Sie die Tabelle neu ein.
+
+> **Achtung:** Kreis- und Ringdiagramm zeigen nur die erste Reihe. Für den Vergleich mehrerer Jahre nehmen Sie Säulen oder Balken.
+
+> **Tipp:** Soll das Dokument auch mit einer älteren Version von TANGENTA (bis 0.95) aufgehen oder wollen Sie einzelne Säulen frei gestalten, wandeln Sie das Diagramm am Schluss mit **Anordnen > In Kurven konvertieren** (`Strg+Q`) in Formen und Texte um.
+
+Mehr dazu: [Diagramme](04-objekte.md#charts), [Diagrammdaten](04-objekte.md#dlg-chart).
 
 ## Weitere Abläufe {#workflow-more}
 

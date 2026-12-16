@@ -314,6 +314,38 @@ Each further click on **Another Variant** sends a new request and creates anothe
 
 Billing is by usage with the provider, not by TANGENTA. For image editing, TANGENTA sends the image at a maximum of 1536 pixels; for slider suggestions, a reduced copy.
 
+## Increase Resolution with AI {#dlg-ai-upscale}
+
+> **Workflow:** Step by step under [Upscaling images for print](18-ablaeufe.md#workflow-upscale).
+
+A photo that appears large in print needs many pixels: about 300 dpi at the printed size. If it has too few, it looks blurry or pixelated. **Bitmaps > Increase Resolution with AI …** upscales the image to more pixels. An AI adds fine details that are missing in the original; this looks sharper than ordinary enlarging.
+
+- The size on the page stays exactly the same. Only the pixels are replaced; frame, cropping, rotation and effects stay as they are.
+- Everything is computed on your computer. No image leaves the computer, and there are no costs.
+- A JPEG stays a JPEG (high quality), an image with transparency is saved as PNG. This keeps the files reasonably small.
+
+Select an image and open the dialog. In "Simple", you can also use **Increase Resolution** in the context bar or in the **AI** tab.
+
+| Field | Meaning |
+|---|---|
+| **Image:** | the image's pixels and its size on the page in mm |
+| **Resolution:** | the effective resolution in dpi at this size |
+| **Target:** | **For print: 300 dpi** (default), **For large prints: 400 dpi**, **Double size (2 ×)** or **Quadruple size (4 ×)**. Below it you see the new pixels, the factor, the new resolution and the approximate file size. If the image already meets the target, the dialog reports "nothing to do here". TANGENTA does not upscale by more than a factor of eight. |
+| **Quality:** | **Best quality (photos)**: model Real-ESRGAN x4plus, for photos. **Fast**: model Real-ESRGAN General x4v3, about ten times faster, slightly softer. Below it you see about how long it takes and whether the processor or the graphics card computes. |
+| **Images:** | **Only the selected image** or **All images below … dpi** in the document. The threshold is 300 dpi; the dialog states how many images are below it. All pages, the master page and all languages of a multilingual document are counted, each with its size on the page. |
+
+**Preview:** On the left, the dialog shows the center of the image at the target resolution, pixel for pixel: on the left without AI (only enlarged), on the right with AI. This way you see what the AI brings before computing.
+
+**Increase Resolution** starts. A progress window shows the status, with several images for example "Increasing resolution with AI: image 2 of 5 …". After **Cancel**, all images stay as they were. All upscaled images together are a single undo step. The status bar then reports how many images have been upscaled.
+
+**Which quality?** If a dedicated graphics card computes (see [Graphics card for AI models](09-ki.md#ai-gpu)), **Best quality (photos)** is preselected, otherwise **Fast**. On the processor, "Best quality" can easily take half an hour for a large photo; "Fast" is enough for most print jobs. The time estimate is based on measurements on your computer and becomes more accurate with every run.
+
+**Models:** The typical installation includes the two Real-ESRGAN models (BSD-3-Clause license). If they are missing, the dialog shows **Download Models**: TANGENTA downloads them once from the internet, verifies them and places them in the model folder. Your images are not transferred.
+
+> **Tip:** Which images are too small is also revealed by the preflight of **Share as PDF** (with CMYK and PDF/X: bitmaps below 150 dpi) and the report of [Collect for output](12-dateien.md#collect-output) (images below 200 dpi). Both name **Bitmaps > Increase Resolution with AI …** as the remedy.
+
+> **Caution:** The AI invents details. With text in the image, faces and fine patterns, it can get things wrong. Check the result in the preview and at 100% zoom.
+
 ## Expand Image with AI {#dlg-ai-expand}
 
 **Bitmaps > Expand Image with AI …** paints a missing border onto a photo, matching the image: more sky, more meadow, the continuation of a wall. This is often needed in layout work: a portrait photo has to fill a landscape frame, or a few millimetres of bleed are missing at the page edge for printing.

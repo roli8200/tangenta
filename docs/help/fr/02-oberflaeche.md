@@ -2,6 +2,8 @@
 
 Ce chapitre montre où se trouve chaque élément dans la fenêtre principale : menus, barres, boîte à outils, palette de couleurs, menus fixes, barre d'état et règles. Il traite aussi du zoom et des modes d'affichage, des fenêtres de document multiples et de l'échange via le presse-papiers.
 
+Ce chapitre décrit la perspective « Avancé » avec tous les outils. La perspective « Simple » affiche à la place une barre latérale avec modèles, éléments, texte et photos, une barre contextuelle épurée et la bande des pages ; elle a son propre chapitre : [Travailler simplement](21-einfach.md). Vous changez à tout moment avec le bouton en haut à droite, à côté des menus, qui affiche la perspective actuelle, ou sous **Fenêtre > Perspective** ; le document reste tel quel.
+
 ## La fenêtre principale en un coup d'œil
 
 ![fenêtre principale avec les zones légendées (barre de menus, barre d'outils standard, barre de propriétés, boîte à outils, zone de dessin avec règles, onglets de page, menus fixes, palette de couleurs, barre d'état)](img/main-window.png)
@@ -26,16 +28,16 @@ Pour choisir les barres visibles, utilisez **Outils > Options > Espace de travai
 | Menu | Contenu |
 |---|---|
 | Fichier | Nouveau, Ouvrir, Fermer, Enregistrer, Importer, Recherche d'images, Exporter, Partager en PDF, Imprimer, Aperçu avant impression, Imposition, Quitter |
-| Édition | Annuler, Répéter, presse-papiers, Symbole, Insérer un code QR, un code-barres et une QR-facture suisse, Dupliquer, Cloner, Duplication multiple, Tout sélectionner, Rechercher et remplacer, Propriétés de l'objet |
+| Édition | Annuler, Répéter, presse-papiers, Symbole, Insérer un code QR, un code-barres, une QR-facture suisse et un graphique, Dupliquer, Cloner, Duplication multiple, Tout sélectionner, Rechercher et remplacer, Propriétés de l'objet |
 | Affichage | modes d'affichage, Affichage multipage, Aperçu plein écran, Zoom, Règles, Repères, Grille, Aligner sur, Taille de l'interface, Langue |
 | Mise en page | insérer, dupliquer, renommer, supprimer, déplacer et parcourir des pages, changer l'orientation |
 | Disposition | Transformations, Aligner et distribuer, Ordre, Grouper, Convertir en courbes, Fusionner, Mise en forme, Verrouiller, Miroir, Remplissage, Contour |
 | Effets | Flou, Transparence, Ajuster, Correction, Mélange, Contour, Enveloppe, Extrusion, Lentille, Perspective, SuperClip et plus encore |
-| Bitmaps | Recherche d'images, Optimiser l'image avec l'IA, Assistant de détourage (également avec IA), vectorisation, effets bitmap |
+| Bitmaps | Recherche d'images, Optimiser l'image avec l'IA, Augmenter la résolution avec l'IA, Agrandir l'image avec l'IA, Assistant de détourage (également avec IA), vectorisation, effets bitmap |
 | Texte | Adapter le texte au trajet, Puces, Lettrine, Cadres de texte courant, Vérification orthographique |
 | Tableau | insérer, sélectionner, supprimer et distribuer des tableaux, fusionner les cellules |
 | Outils | Options, Assistant IA, Scripts |
-| Fenêtre | organiser et changer de fenêtre de document, Menus fixes |
+| Fenêtre | organiser et changer de fenêtre de document, Menus fixes, Perspective |
 | Aide | Sommaire de l’aide, TANGENTA sur le Web, Rechercher une nouvelle version, À propos de TANGENTA |
 
 La plupart des commandes de menu affichent une icône et, le cas échéant, le raccourci clavier. Lorsque vous cliquez avec le bouton droit sur des objets, TANGENTA affiche un menu contextuel : Grouper, Convertir en courbes, Séparer, Annuler, Couper, Copier, Supprimer, Verrouiller l'objet et Ordre.

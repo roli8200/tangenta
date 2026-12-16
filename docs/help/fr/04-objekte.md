@@ -178,6 +178,62 @@ La référence est l'**objet sélectionné en dernier** (dans l'ordre où vous a
 
 Le menu contextuel affiche toujours celui des deux éléments qui convient.
 
+## Liens et texte de remplacement {#links}
+
+Un **lien** rend un objet ou un passage de texte cliquable dans le PDF : une page web, une adresse e-mail, un numéro de téléphone ou une autre page du document. Une invitation mène ainsi directement à l'inscription, une offre à la boutique en ligne. Un **texte de remplacement** décrit en une phrase une image ou une illustration pour les personnes qui ne voient pas ce qu'elle montre ; les lecteurs d'écran le lisent à voix haute.
+
+| Où | Lien | Texte de remplacement |
+|---|---|---|
+| Menu | **Édition > Lien …** | **Édition > Texte de remplacement …** |
+| Menu contextuel (clic droit sur l'objet) | **Lien …** | **Texte de remplacement …** |
+| Pendant la saisie (clic droit dans le texte) | **Lien …** pour le passage sélectionné | – |
+| Clavier | `Ctrl+H` (« H » comme hyperlien), dans les deux perspectives, pendant la saisie pour le passage sélectionné | – |
+| Menu fixe [Propriétés de l'objet](05-fuellung-kontur.md#docker-properties) | champ **Lien :** | champ **Texte de remplacement :** |
+
+Si vous survolez un objet lié avec la souris, l'info-bulle affiche l'adresse. Pendant la saisie, les passages liés sont soulignés d'un fin pointillé bleu ; ce trait n'apparaît qu'à l'écran, pas à l'impression.
+
+### Insérer un lien {#dlg-link}
+
+1. Sélectionnez l'objet ou, pendant la saisie, sélectionnez le texte. Sans sélection, TANGENTA prend le lien sous le curseur ou le mot au curseur.
+2. Choisissez **Lien …** (ou `Ctrl+H`).
+3. Choisissez le type et saisissez l'adresse, puis cliquez sur **OK**.
+
+| Type | Saisie | Enregistré sous |
+|---|---|---|
+| **Site web** | `www.exemple.ch` ou une adresse complète | `https://www.exemple.ch` (si `https://` manque, TANGENTA l'ajoute) |
+| **E-mail** | `nom@exemple.ch` | `mailto:nom@exemple.ch` |
+| **Téléphone** | `+41 71 123 45 67` (espaces, `-`, `/` et parenthèses autorisés) | `tel:+41711234567` |
+| **Page du document** | la page choisie dans la liste | saut vers cette page |
+
+Sous le champ figure ce qui sera enregistré ou, en rouge, la raison pour laquelle la saisie n'est pas valable ; **OK** n'est possible qu'avec une adresse valide. Si vous tapez une adresse e-mail ou un numéro de téléphone sous **Site web**, TANGENTA reconnaît lui-même le bon type. TANGENTA n'accepte jamais d'autres types d'adresses (par exemple `javascript:` ou `file:`).
+
+Pour du texte, **Souligner le texte lié** est présélectionné, afin que l'on voie dans le PDF où cliquer. Si vous continuez à taper à la fin d'un lien, le nouveau texte n'en fait plus partie.
+
+**Supprimer le lien** apparaît lorsqu'un lien existe déjà ; pour du texte, son soulignement disparaît aussi. Chaque modification est une étape pour **Annuler**.
+
+Avec l'option **Créer automatiquement les liens hypertexte** de la [Correction rapide](20-optionen.md#opt-text-quickcorrect), les adresses web (`www.…`, `https://…`) et les adresses e-mail deviennent des liens dès la saisie, dès qu'elles sont suivies d'une espace ou d'une fin de paragraphe.
+
+### Texte de remplacement {#dlg-alt-text}
+
+1. Sélectionnez l'image ou l'illustration.
+2. Choisissez **Texte de remplacement …**.
+3. Décrivez en une phrase ce que l'on voit, puis cliquez sur **OK**.
+
+À gauche de la boîte de dialogue, vous voyez un aperçu de la sélection. Le compteur en dessous recommande environ 150 caractères au plus ; les sauts de ligne deviennent des espaces. La simple décoration (lignes, arrière-plans) n'a pas besoin de texte de remplacement. Un texte de remplacement placé sur un groupe ou un cadre photo s'applique aussi à l'image qu'il contient.
+
+### Ce qui se retrouve dans la sortie {#links-output}
+
+| Sortie | Liens | Texte de remplacement |
+|---|---|---|
+| **Partager en PDF**, **PDF à envoyer** | zones cliquables au-dessus de l'objet ou, ligne par ligne, au-dessus du passage de texte, même pivotées et sur chaque page ; désactivables avec **Inclure les hyperliens** | comme description du lien, si l'objet a un lien |
+| **Fichier > Exporter …** en PDF | cliquables (même sans Ghostscript) | comme ci-dessus |
+| **SVG** et **HTML** | `<a>` au-dessus de l'objet ; dans le HTML, les liens vers une page sautent à la section de cette page | `<title>` et `aria-label` avec le rôle « image » |
+| **PDF/X** et **PDF pour l’imprimerie** | supprimés (la norme interdit les zones cliquables dans le format fini) | – |
+
+> **Limite :** TANGENTA ne crée pas encore de PDF entièrement balisé et accessible (PDF/UA) avec ordre de lecture et texte de remplacement sur chaque image ; Qt et Ghostscript n'écrivent aucune structure pour le contenu des pages. Dans le PDF, le texte de remplacement ne figure donc que pour les objets liés. Pour les pages web et le SVG, il est complet.
+
+Le [contrôle en amont](12-dateien.md#dlg-pdf) signale sur demande les images sans texte de remplacement : onglet **Document**, **Signaler les images sans texte de remplacement**.
+
 ## Mise en forme : souder, découper, intersection
 
 Avec les commandes de mise en forme, vous combinez plusieurs objets en de nouveaux contours. Elles sont disponibles sous **Disposition > Mise en forme**, sous forme de boutons dans la barre de propriétés (dès qu'au moins deux objets sont sélectionnés) et dans le menu fixe **Mise en forme**.
@@ -316,3 +372,112 @@ Activez et désactivez l'alignement sous **Affichage > Aligner sur** :
 - les types d'alignement : **Nœud**, **Intersection**, **Point médian**, **Quadrant**, **Tangente**, **Perpendiculaire**, **Bord**, **Centre**, **Ligne de base du texte**.
 
 Les **Repères dynamiques** affichent des lignes temporaires passant par les points d'alignement pendant que vous dessinez (avec une info-bulle indiquant l'angle et la distance). Les **Repères d'alignement** indiquent quand les bords ou les centres de l'objet déplacé s'alignent avec d'autres objets. Leurs réglages se trouvent sur les pages d'options du même nom. Le chapitre [Pages et calques](11-seiten-ebenen.md#guides) décrit les repères, la grille et la grille de ligne de base.
+
+### Espacements égaux et centre de la page {#equal-spacing}
+
+Si vous déplacez un objet à côté d'autres objets, il s'aligne dès que son espacement par rapport à son voisin est égal à l'espacement de l'autre côté ou à celui entre les voisins suivants. Des segments violets avec la cote en mm indiquent les espacements égaux, horizontalement dans une rangée et verticalement dans une colonne. Lors du déplacement, l'objet s'aligne aussi sur le centre horizontal et vertical de la page ; une ligne en tirets l'indique. Lors du redimensionnement, TANGENTA affiche et capte de la même façon les espacements égaux.
+
+Vous répartissez ainsi régulièrement trois objets ou plus sans mesurer. Cela vaut dans les deux perspectives. Vous pouvez désactiver cette fonction sous **Outils > Options > Espace de travail > Repères d'alignement** avec **Afficher les espacements égaux** (voir [Repères d'alignement](20-optionen.md#opt-ws-alignment-guides)).
+
+## Graphiques {#charts}
+
+Un graphique représente des nombres sous forme de colonnes, de barres, de courbe, d'aires, de secteurs, d'anneau ou d'indicateur de progression. C'est un objet à part entière : les nombres restent enregistrés dans le document et le graphique se redessine à chaque modification. C'est du dessin vectoriel, net à toutes les tailles ; le texte utilise la police standard du document.
+
+> **Procédure :** pas à pas dans [Graphique à partir d'un tableau Excel ou Calc](18-ablaeufe.md#workflow-chart).
+
+| Type | Usage | Particularités |
+|---|---|---|
+| **Histogramme** | comparer des valeurs, par exemple le chiffre d'affaires par trimestre | aussi empilé |
+| **Graphique à barres** | comme les colonnes, mais horizontal ; adapté aux noms longs | aussi empilé |
+| **Graphique en courbes** | évolution dans le temps | lissé, avec points |
+| **Graphique en aires** | évolution avec surface remplie | aussi empilé, lissé |
+| **Graphique en secteurs** | parts d'un tout | uniquement la première série |
+| **Graphique en anneau** | comme les secteurs, avec un trou au centre | uniquement la première série |
+| **Indicateur de progression** | une valeur par rapport à un maximum, en anneau ou en barre, avec un grand nombre | uniquement la première valeur |
+
+### Insérer
+
+- **Édition > Graphique > Graphique …** ouvre la boîte de dialogue [Données du graphique](#dlg-chart) : choisir le type, saisir ou coller les nombres, **Insérer**.
+- **Édition > Graphique > Histogramme** (et les autres types) insère directement le graphique avec des données d'exemple au milieu de la page visible.
+- En « Simple » : onglet **Éléments**, section **Graphiques** avec des modèles comme « Colonnes 100 % », « Demi-anneau » et « Jauge » (voir [Graphiques en « Simple »](21-einfach.md#simple-elemente-charts)).
+
+Un nouveau graphique reprend les couleurs du document : les couleurs de marque si un paquet CI est lié, sinon les couleurs propres de la palette du document, sinon les couleurs par défaut. L'insertion est une étape d'annulation.
+
+### Modifier
+
+- Un **double-clic** sur le graphique ou **Modifier les données du graphique …** dans le menu contextuel (clic droit) ouvre la boîte de dialogue [Données du graphique](#dlg-chart) avec tous les réglages.
+- Pour un graphique sélectionné, la **barre de propriétés** affiche la position et la taille, le **Type de graphique**, selon le type **Empilé** (alors aussi **100 % (parts)**), **Lissé**, **Afficher les points** et **Demi-cercle** (secteurs, anneau ; pour la progression **Demi-cercle (jauge)**), la **Légende** (aucune, en haut, à droite, en bas), **Afficher les valeurs**, **Modifier les données du graphique …** et les couleurs (un clic sur le champ de couleur affiche la couleur de chaque série pour la modifier).
+- En « Simple », la barre contextuelle affiche **Type**, **Modifier les données …**, **Couleurs**, **Légende**, afficher les valeurs et empilé (voir [La barre contextuelle](21-einfach.md#simple-context)).
+- Déplacez, mettez à l'échelle et faites pivoter le graphique comme n'importe quel autre objet. La taille de police des libellés se règle dans la boîte de dialogue.
+
+Chaque modification des données ou des réglages est une étape d'annulation.
+
+### Convertir en formes et textes
+
+**Disposition > Convertir en courbes** (`Ctrl+Q`) transforme le graphique en un groupe ordinaire de formes et de textes, en « Simple » **Plus … > Convertir en formes et textes**. Vous pouvez ensuite mettre en forme chaque colonne et chaque libellé individuellement, mais vous ne pouvez plus modifier les nombres. C'est une étape d'annulation.
+
+### Sortie et limites
+
+- À l'écran, à l'impression, dans les PDF, dans les images ainsi qu'en SVG et EPS, le graphique apparaît sous forme de dessin vectoriel ; dans le PDF, les libellés restent du vrai texte, consultable.
+- Les formats sans graphique propre (par exemple CDR, AI et DXF) le reçoivent sous forme de groupe de courbes et de textes.
+- Un graphique comporte au plus 100 catégories et 12 séries.
+- Les versions plus anciennes de TANGENTA (jusqu'à 0.95) ne connaissent pas les graphiques et ne peuvent pas ouvrir les documents qui en contiennent. Si quelqu'un doit ouvrir le document avec une version plus ancienne, convertissez d'abord les graphiques en formes et textes.
+
+## Données du graphique {#dlg-chart}
+
+La boîte de dialogue s'appelle **Insérer un graphique** lors de l'insertion et **Modifier les données du graphique** lors de la modification. En haut, vous choisissez le type ; à gauche se trouvent les données, à droite l'aperçu et en dessous les onglets **Apparence** et **Couleurs et police**. L'aperçu affiche immédiatement chaque modification. **Insérer** ou **OK** applique le tout en une seule étape d'annulation, **Annuler** l'abandonne.
+
+### Type
+
+Les boutons du haut montrent les sept types avec une petite image dans les couleurs choisies : **Histogramme**, **Graphique à barres**, **Graphique en courbes**, **Graphique en aires**, **Graphique en secteurs**, **Graphique en anneau** et **Indicateur de progression**. Un clic change le type ; les données sont conservées.
+
+### Données
+
+Le tableau est structuré comme dans un tableur :
+
+- La **première ligne** contient les noms des séries, par exemple « 2025 » et « 2026 ».
+- La **première colonne** contient les catégories, par exemple « T1 » à « T4 » ou les mois.
+- Les autres cellules contiennent les nombres. Écrivez-les comme d'habitude, en français avec une virgule (`12,5`).
+
+Sous le tableau figure le nombre de catégories et de séries. Les cellules sans nombre valide sont rouges et restent vides dans le graphique.
+
+| Bouton | Effet |
+|---|---|
+| **Ajouter une catégorie (ligne)** | nouvelle ligne à la fin |
+| **Supprimer les lignes sélectionnées** | supprime les catégories sélectionnées |
+| **Ajouter une série (colonne)** | nouvelle colonne à la fin |
+| **Supprimer les séries sélectionnées** | supprime les séries sélectionnées |
+| **Reprendre le tableau du presse-papiers (Excel, LibreOffice Calc)** | remplace les données par le tableau copié |
+| **Importer un tableau (CSV, Excel, Calc) …** | lit un fichier : `.csv`, `.tsv`, `.txt`, `.xlsx` ou `.ods` |
+
+**Coller depuis Excel ou Calc :** dans le tableur, sélectionnez les cellules avec les en-têtes, copiez-les (`Ctrl+C`), cliquez dans le tableau de la boîte de dialogue et appuyez sur `Ctrl+V`. TANGENTA reconnaît lui-même si la première ligne contient des noms et la première colonne des catégories. Si le fichier importé ne contient aucun tableau ou aucun nombre, la boîte de dialogue le signale.
+
+### Apparence
+
+| Champ | Effet | S'applique à |
+|---|---|---|
+| **Titre :** | titre au-dessus du graphique ; vide = sans titre | tous |
+| **Légende :** | **Aucune**, **En haut**, **À droite** ou **En bas** | tous sauf progression |
+| **Afficher les valeurs** | écrit le nombre sur chaque colonne, chaque point ou chaque secteur | tous sauf progression |
+| **Quadrillage** | lignes repères aux valeurs de l'axe, derrière les colonnes et les courbes | colonnes, barres, courbes, aires |
+| **Empilé** | séries superposées au lieu de côte à côte | colonnes, barres, aires |
+| **Lissé** | courbes arrondies au lieu d'angles | courbes, aires |
+| **Afficher les points** | points sur les valeurs | courbes |
+| **Unité :** | caractères après les nombres, par exemple %, CHF, € ou kg ; vide = aucune | tous |
+| **Décimales :** | **Automatique** ou 0 à 4 | tous |
+| **Angle de départ :** | où commence le premier secteur (0 à 359 degrés) | secteurs, anneau |
+| **Taille du trou :** | taille du trou en pour cent | anneau, progression en anneau |
+| **Maximum :** | la valeur qui correspond à l'anneau ou à la barre complète (100 = pour cent) | progression |
+| **Style :** | **Anneau** ou **Barre** | progression |
+
+### Couleurs et police
+
+| Champ | Effet |
+|---|---|
+| **Palette :** | **Couleurs de marque (CI « … »)** si un paquet CI est lié, **Couleurs du document**, **Par défaut**, **Tons bleus**, **Tons chauds**, **Tons verts**, **Niveaux de gris** ou **Couleurs personnalisées**. La palette « Par défaut » est choisie de sorte que les couleurs voisines restent distinctes même en cas de daltonisme. |
+| **Par série :** ou **Par catégorie :** | un bouton de couleur par série, pour les secteurs et l'anneau par catégorie ; une couleur personnalisée fait passer la palette à **Couleurs personnalisées** |
+| **Texte :** | couleur des libellés |
+| **Arrière-plan :** | activer ou désactiver la **Surface derrière le graphique** et choisir sa couleur |
+| **Taille de police :** | taille des libellés en points |
+| **Coins des colonnes :** | coins arrondis en mm (colonnes, barres) |
+| **Épaisseur du trait :** | épaisseur de la ligne en mm (courbes, aires) |

@@ -374,18 +374,25 @@ void TableTool::fillFormatMenu(QMenu* menu, int parts, bool flat)
     };
 
     if (parts & FormatNumber) {
-        // Zahlenformat wie in Excel (ganze Spalte: Spaltenkopf anklicken)
+        // Zahlenformat wie in Excel (ganze Spalte: Spaltenkopf anklicken). Die Beispiele in der Schreibweise der Region,
+        // so wie die Zelle sie zeigen wird (de-CH 1’234.50, de-DE 1.234,50)
         QMenu* number = sub(QObject::tr("&Zahlenformat"));
+        auto sample = [](double x, const QString& code) {
+            tablecalc::Value v;
+            v.kind = tablecalc::Value::Kind::Number;
+            v.number = x;
+            return tablecalc::formatValue(v, code);
+        };
         const std::pair<QString, QString> formats[] = {
             {QObject::tr("Standard"), QString()},
-            {QObject::tr("Zahl (1234)"), QStringLiteral("n:0:0")},
-            {QObject::tr("Zahl (1234.50)"), QStringLiteral("n:2:0")},
-            {QObject::tr("Zahl mit Tausendertrennzeichen (1’234.50)"), QStringLiteral("n:2:1")},
-            {QObject::tr("Prozent (15 %)"), QStringLiteral("p:0")},
-            {QObject::tr("Prozent (15.5 %)"), QStringLiteral("p:1")},
-            {QObject::tr("Währung CHF (CHF 1’234.50)"), QStringLiteral("c:2:CHF")},
-            {QObject::tr("Währung Euro (1’234.50 €)"), QStringLiteral("c:2:EUR")},
-            {QObject::tr("Währung Dollar ($1’234.50)"), QStringLiteral("c:2:USD")},
+            {QObject::tr("Zahl (%1)").arg(sample(1234, QStringLiteral("n:0:0"))), QStringLiteral("n:0:0")},
+            {QObject::tr("Zahl (%1)").arg(sample(1234.5, QStringLiteral("n:2:0"))), QStringLiteral("n:2:0")},
+            {QObject::tr("Zahl mit Tausendertrennzeichen (%1)").arg(sample(1234.5, QStringLiteral("n:2:1"))), QStringLiteral("n:2:1")},
+            {QObject::tr("Prozent (%1)").arg(sample(0.15, QStringLiteral("p:0"))), QStringLiteral("p:0")},
+            {QObject::tr("Prozent (%1)").arg(sample(0.155, QStringLiteral("p:1"))), QStringLiteral("p:1")},
+            {QObject::tr("Währung CHF (%1)").arg(sample(1234.5, QStringLiteral("c:2:CHF"))), QStringLiteral("c:2:CHF")},
+            {QObject::tr("Währung Euro (%1)").arg(sample(1234.5, QStringLiteral("c:2:EUR"))), QStringLiteral("c:2:EUR")},
+            {QObject::tr("Währung Dollar (%1)").arg(sample(1234.5, QStringLiteral("c:2:USD"))), QStringLiteral("c:2:USD")},
             {QObject::tr("Uhrzeit (8:45)"), QStringLiteral("t:hm")},
             {QObject::tr("Uhrzeit mit Sekunden (8:45:30)"), QStringLiteral("t:hms")},
             {QObject::tr("Datum (28.11.2026)"), QStringLiteral("d:dmy")},

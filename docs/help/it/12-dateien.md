@@ -49,9 +49,9 @@ Se con **File > Importa …** si importa un file con più pagine (PDF, AI, CDR �
 
 Se il file deve diventare un documento a sé, aprirlo con **File > Apri …** invece di importarlo.
 
-### File CorelDRAW (CDR, CMX) {#cdr}
+### File CDR e CMX {#cdr}
 
-TANGENTA apre direttamente i file CDR e CMX, senza alcun programma aggiuntivo. Importa curve, riempimenti (compresi riempimenti sfumati e riempimenti a maglia), contorni, trasparenza, contenuti PowerClip (come SuperClip in TANGENTA), testo, livelli e tutte le pagine.
+TANGENTA apre direttamente i file CDR e CMX, senza alcun programma aggiuntivo. Importa curve, riempimenti (compresi riempimenti sfumati e riempimenti a maglia), contorni, trasparenza, contenuti delle cornici (come SuperClip in TANGENTA), testo, livelli e tutte le pagine.
 
 Durante l'esportazione, scegliere come tipo di file tra **CDR – disegno vettoriale (versione 16, X6)** e **CDR – disegno vettoriale (versione 13, X3)**. Vengono scritti curve, riempimenti, contorni, livelli e pagine.
 
@@ -257,11 +257,11 @@ I predefiniti integrati sono **Prestampa**, **Web**, **Distribuzione documenti**
 |---|---|
 | **Generale** | **Intervallo di esportazione** (**Documento corrente**, **Selezione**, **Pagina corrente**, **Pagine:** ad es. `1-3, 5`), **Dimensioni pagina** (**Come definito in TANGENTA** oppure **Determinata dagli oggetti selezionati**), **Predef. PDF:**, **Compatibilità:** (da Acrobat 4.0 a 9.0, PDF/X-1a, PDF/X-3, PDF/A-1b, PDF/A-2b) |
 | **Colore** | **Esporta colori come:** **Nativo** (come nel documento, RGB), **RGB**, **CMYK** oppure **Scala di grigi**; **Incorpora profilo colore: sRGB IEC61966-2.1**; **Mantieni sovrastampa del documento** |
-| **Documento** | **Autore:**, **Parole chiave:**, **Oggetto:**, **Ottimizza per visualizzazione web veloce**, **Genera segnalibri** (uno per pagina con il suo nome), **Genera miniature**, **All'avvio, mostra:**, **Codifica** ASCII 85 o Binario |
+| **Documento** | **Autore:**, **Parole chiave:**, **Oggetto:**, **Ottimizza per visualizzazione web veloce**, **Includi collegamenti ipertestuali** ([link](04-objekte.md#links) cliccabili; disattivato con PDF/X), **Genera segnalibri** (uno per pagina con il suo nome), **Genera miniature**, **All'avvio, mostra:**, **Codifica** ASCII 85 o Binario, **Accessibilità**: **Segnala immagini senza testo alternativo** (verifica preliminare) |
 | **Oggetti** | **Compressione bitmap** (Nessuna, ZIP, JPEG con qualità JPEG), **Sottocampionamento bitmap** per colore, scala di grigi e monocromatico, **Comprimi testo e grafica al tratto**, **Esporta tutto il testo come curve**, **Incorpora font nel documento**, **Incorpora font Base 14**, **Sottoinsiemi di font**, **Rendi i riempimenti complessi come bitmap** (per fotounità più vecchie) |
 | **Prestampa** | **Limite abbondanza:** in mm, **Segni di stampa**: **Segni di taglio**, **Crocini di registro**, **Informazioni file**, **Scale densitometriche**. Con abbondanza o segni, la pagina PDF diventa più grande; il formato finito (TrimBox) e l'abbondanza (BleedBox) vengono memorizzati nel PDF. |
 | **Sicurezza** | **Password per aprire il documento**, **Password delle autorizzazioni**, **Stampa consentita:**, **Modifiche consentite:**, **Consenti la copia di testo, immagini e altri contenuti** |
-| **Nessun problema** / **Problemi** | Verifica preliminare: elenca i possibili problemi con una spiegazione. **Non controllare più** la disattiva. Se segnala errori, TANGENTA chiede conferma prima di scrivere il file. |
+| **Nessun problema** / **Problemi** | Verifica preliminare: elenca i possibili problemi con una spiegazione. **Non controllare più** la disattiva. Se segnala errori, TANGENTA chiede conferma prima di scrivere il file. Per le bitmap con meno di 150 dpi (CMYK e PDF/X) indica la risoluzione più bassa e, come rimedio, [Aumenta risoluzione con IA](08-bitmaps.md#dlg-ai-upscale). |
 
 Alcune impostazioni richiedono Ghostscript: output CMYK e in scala di grigi, PDF/X, PDF/A-2b, protezione con password, autore e parole chiave, segnalibri, miniature e visualizzazione web veloce. Se Ghostscript manca, TANGENTA scrive comunque il PDF e segnala ciò che manca. La verifica preliminare avvisa in anticipo.
 
@@ -335,7 +335,7 @@ La finestra di dialogo mostra quali segnaposto contiene il documento e quali di 
 - nella cartella "Documenti collegati", i documenti da cui provengono le [pagine collocate](#dlg-place-page); la copia del documento rimanda a questi file,
 - il rapporto "Info-output.txt" con dimensioni delle pagine, font, immagini e la loro risoluzione effettiva.
 
-I font senza file di font e le immagini sotto i 200 dpi vengono segnalati alla fine e nel rapporto.
+I font senza file di font e le immagini sotto i 200 dpi vengono segnalati alla fine e nel rapporto. Per le immagini troppo piccole il messaggio indica come rimedio **Bitmap > Aumenta risoluzione con IA …** (vedere [Aumenta risoluzione con IA](08-bitmaps.md#dlg-ai-upscale)).
 
 > **Attenzione:** Prima di passare ad altri i file dei font, verificare la licenza del font.
 
@@ -378,3 +378,5 @@ Le tipografie vogliono di solito i dati come PDF nel **formato finito più abbon
 5. **Salva come PDF …**: il nome suggerito è "… – pronto-per-la-stampa.pdf".
 
 Il PDF contiene per ogni pagina il formato finito (TrimBox) e l'abbondanza (BleedBox), in modo che la tipografia rifili correttamente. Il formato della carta qui non ha importanza: ogni pagina diventa un foglio PDF a sé.
+
+> **Suggerimento:** Nella prospettiva «Semplice», **Scarica > PDF per la tipografia** fa la stessa cosa in un solo passaggio: abbondanza dalla barra contestuale (altrimenti 3 mm), abbondanza mancante riflessa, preimpostazione Prestampa. Vedere [Scarica](21-einfach.md#simple-download).

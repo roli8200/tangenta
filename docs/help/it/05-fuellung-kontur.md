@@ -207,6 +207,8 @@ In alto è indicato che cosa è selezionato (un oggetto con il suo tipo, oppure 
 | **Modalità di fusione:** | come l'oggetto viene combinato con ciò che si trova sotto di esso; vedere [Effetti](07-effekte.md) |
 | **Sfocatura:** | sfocatura gaussiana in mm |
 | **Bloccato** | blocca l'oggetto contro la selezione e le modifiche |
+| **Link:** | indirizzo web, indirizzo e-mail, numero di telefono o `#seite-N`; gli indirizzi non validi restano bordati di rosso e non modificano nulla. **…** apre la finestra di dialogo [Inserisci link](04-objekte.md#dlg-link) |
+| **Testo alternativo:** | breve descrizione per i lettori di schermo; **…** apre la finestra di dialogo [Testo alternativo](04-objekte.md#dlg-alt-text) |
 
 ## Prelevare i colori con il contagocce
 

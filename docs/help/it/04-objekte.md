@@ -178,6 +178,62 @@ Il riferimento è l'**ultimo oggetto selezionato** (nell'ordine in cui si è fat
 
 Il menu contestuale mostra sempre quella delle due voci che corrisponde.
 
+## Link e testo alternativo {#links}
+
+Un **link** rende cliccabile nel PDF un oggetto o un punto del testo: una pagina web, un indirizzo e-mail, un numero di telefono o un'altra pagina del documento. Così un invito porta direttamente all'iscrizione, un'offerta al negozio online. Un **testo alternativo** descrive in una frase un'immagine o una grafica per le persone che non vedono che cosa vi è raffigurato; i lettori di schermo lo leggono ad alta voce.
+
+| Dove | Link | Testo alternativo |
+|---|---|---|
+| Menu | **Modifica > Link …** | **Modifica > Testo alternativo …** |
+| Menu contestuale (clic destro sull'oggetto) | **Link …** | **Testo alternativo …** |
+| Durante la scrittura (clic destro nel testo) | **Link …** per il punto selezionato | – |
+| Tastiera | `Ctrl+H` («H» come hyperlink), in entrambe le prospettive, durante la scrittura per il punto selezionato | – |
+| Finestra mobile [Proprietà oggetto](05-fuellung-kontur.md#docker-properties) | campo **Link:** | campo **Testo alternativo:** |
+
+Se si passa con il mouse su un oggetto con un link, il tooltip mostra l'indirizzo. Durante la scrittura i punti del testo con un link sono sottolineati da una sottile linea punteggiata blu; questa linea compare solo sullo schermo, non in stampa.
+
+### Inserisci link {#dlg-link}
+
+1. Selezionare l'oggetto oppure, durante la scrittura, evidenziare il testo. Senza evidenziazione TANGENTA prende il link sotto il cursore o la parola in corrispondenza del cursore.
+2. Scegliere **Link …** (oppure `Ctrl+H`).
+3. Scegliere il tipo e inserire l'indirizzo, poi **OK**.
+
+| Tipo | Inserimento | Salvato come |
+|---|---|---|
+| **Sito web** | `www.esempio.ch` o un indirizzo completo | `https://www.esempio.ch` (se manca `https://`, TANGENTA lo aggiunge) |
+| **E-mail** | `nome@esempio.ch` | `mailto:nome@esempio.ch` |
+| **Telefono** | `+41 71 123 45 67` (sono ammessi spazi, `-`, `/` e parentesi) | `tel:+41711234567` |
+| **Pagina del documento** | la pagina dall'elenco | salto a questa pagina |
+
+Sotto il campo è indicato che cosa viene salvato oppure, in rosso, perché l'inserimento non è valido; **OK** funziona solo con un indirizzo valido. Se si digita un indirizzo e-mail o un numero di telefono in **Sito web**, TANGENTA riconosce da solo il tipo giusto. Altri tipi di indirizzo (ad esempio `javascript:` o `file:`) TANGENTA non li accetta mai.
+
+Per il testo, **Sottolinea il testo collegato** è preselezionato, così nel PDF si vede dove si può fare clic. Se si continua a digitare alla fine di un link, il nuovo testo non ne fa più parte.
+
+**Rimuovi link** compare quando esiste già un link; per il testo scompare così anche la sua sottolineatura. Ogni modifica si può annullare con **Annulla**.
+
+Con la [correzione rapida](20-optionen.md#opt-text-quickcorrect) **Crea automaticamente i collegamenti ipertestuali**, gli indirizzi web (`www.…`, `https://…`) e gli indirizzi e-mail diventano link già durante la digitazione, non appena segue uno spazio o la fine del paragrafo.
+
+### Testo alternativo {#dlg-alt-text}
+
+1. Selezionare l'immagine o la grafica.
+2. Scegliere **Testo alternativo …**.
+3. Descrivere in una frase che cosa si vede e fare clic su **OK**.
+
+A sinistra nella finestra di dialogo si vede un'anteprima della selezione. Il contatore sottostante consiglia al massimo circa 150 caratteri; le interruzioni di riga diventano spazi. Gli elementi puramente decorativi (linee, sfondi) non hanno bisogno di un testo alternativo. Un testo alternativo assegnato a un gruppo o a una cornice foto vale anche per l'immagine al suo interno.
+
+### Che cosa arriva nell'output {#links-output}
+
+| Output | Link | Testo alternativo |
+|---|---|---|
+| **Condividi come PDF**, **PDF da inviare** | aree cliccabili sopra l'oggetto o, riga per riga, sopra il punto del testo, anche ruotate e su ogni pagina; disattivabili con **Includi collegamenti ipertestuali** | come descrizione del link, se l'oggetto ha un link |
+| **File > Esporta …** come PDF | cliccabili (anche senza Ghostscript) | come sopra |
+| **SVG** e **HTML** | `<a>` sopra l'oggetto; nell'HTML i link a una pagina saltano alla sezione di quella pagina | `<title>` e `aria-label` con il ruolo «immagine» |
+| **PDF/X** e **PDF per la tipografia** | omessi (lo standard vieta aree cliccabili nel formato finito) | – |
+
+> **Limite:** TANGENTA non crea ancora un PDF completamente taggato e accessibile (PDF/UA) con ordine di lettura e testo alternativo su ogni immagine; Qt e Ghostscript non scrivono alcuna struttura per il contenuto della pagina. Nel PDF il testo alternativo compare quindi solo per gli oggetti con un link. Per le pagine web e SVG è completo.
+
+La [verifica preliminare](12-dateien.md#dlg-pdf) segnala a richiesta le immagini senza testo alternativo: scheda **Documento**, **Segnala immagini senza testo alternativo**.
+
 ## Modellatura: saldatura, ritaglio, intersezione
 
 Con i comandi di modellatura si combinano più oggetti in nuovi contorni. Sono disponibili in **Disponi > Modellatura**, come pulsanti nella barra delle proprietà (non appena sono selezionati almeno due oggetti) e nella finestra mobile **Modellatura**.
@@ -316,3 +372,112 @@ L'aggancio si attiva e disattiva in **Visualizza > Aggancia a**:
 - I tipi di aggancio: **Nodo**, **Intersezione**, **Punto medio**, **Quadrante**, **Tangente**, **Perpendicolare**, **Bordo**, **Centro**, **Linea di base del testo**.
 
 Le **Linee guida dinamiche** mostrano durante il disegno linee temporanee passanti per i punti di aggancio (con un suggerimento a schermo per angolo e distanza). Le **Linee guida di allineamento** mostrano quando i bordi o i centri dell'oggetto trascinato sono allineati con altri oggetti. Le loro impostazioni si trovano nelle pagine delle opzioni con lo stesso nome. Il capitolo [Pagine e livelli](11-seiten-ebenen.md#guides) descrive linee guida, griglia e griglia delle linee di base.
+
+### Distanze uguali e centro della pagina {#equal-spacing}
+
+Quando si sposta un oggetto accanto ad altri, questo si aggancia non appena la sua distanza dall'oggetto vicino è uguale alla distanza sull'altro lato o alla distanza tra i vicini successivi. Segmenti viola con la misura in mm mostrano le distanze uguali, in orizzontale in una riga e in verticale in una colonna. Durante lo spostamento l'oggetto si aggancia anche al centro orizzontale e verticale della pagina, indicato da una linea tratteggiata. Anche quando si cambiano le dimensioni, TANGENTA mostra le distanze uguali e vi aggancia l'oggetto.
+
+Così si distribuiscono tre o più oggetti in modo uniforme senza misurare, in entrambe le prospettive. Si disattiva in **Strumenti > Opzioni > Area di lavoro > Linee guida di allineamento** con **Mostra distanze uguali** (vedere [Linee guida di allineamento](20-optionen.md#opt-ws-alignment-guides)).
+
+## Grafici {#charts}
+
+Un grafico mostra dei numeri come colonne, barre, linea, area, torta, anello o indicatore di avanzamento. È un oggetto a sé: i numeri restano salvati nel documento e il grafico si ridisegna a ogni modifica. È grafica vettoriale e resta nitido a qualsiasi dimensione; il testo usa il carattere predefinito del documento.
+
+> **Procedura:** passo dopo passo in [Grafico da una tabella Excel o Calc](18-ablaeufe.md#workflow-chart).
+
+| Tipo | A cosa serve | Particolarità |
+|---|---|---|
+| **Grafico a colonne** | confrontare valori, ad esempio il fatturato per trimestre | anche in pila |
+| **Grafico a barre** | come le colonne, ma in orizzontale; adatto a nomi lunghi | anche in pila |
+| **Grafico a linee** | andamento nel tempo | smussato, con punti |
+| **Grafico ad area** | andamento con area riempita | anche in pila, smussato |
+| **Grafico a torta** | parti di un intero | solo la prima serie |
+| **Grafico ad anello** | come la torta, con un foro al centro | solo la prima serie |
+| **Indicatore di avanzamento** | un valore rispetto a un massimo, come anello o barra, con un numero grande | solo il primo valore |
+
+### Inserire
+
+- **Modifica > Grafico > Grafico …** apre la finestra di dialogo [Dati del grafico](#dlg-chart): scegliere il tipo, digitare o incollare i numeri, **Inserisci**.
+- **Modifica > Grafico > Grafico a colonne** (e gli altri tipi) inserisce subito il grafico con dati di esempio al centro della pagina visibile.
+- In «Semplice»: scheda **Elementi**, sezione **Grafici** con modelli come «Colonne in pila 100%», «Semianello» e «Tachimetro» (vedere [Grafici in «Semplice»](21-einfach.md#simple-elemente-charts)).
+
+Un nuovo grafico prende i colori del documento: i colori del marchio se è collegato un pacchetto CI, altrimenti i colori propri della tavolozza del documento, altrimenti i colori predefiniti. L'inserimento è un unico passaggio di annullamento.
+
+### Modificare
+
+- Un **doppio clic** sul grafico oppure **Modifica dati del grafico …** nel menu contestuale (clic destro) apre la finestra di dialogo [Dati del grafico](#dlg-chart) con tutte le impostazioni.
+- Per un grafico selezionato, la **barra delle proprietà** mostra posizione e dimensioni, **Tipo di grafico**, a seconda del tipo **In pila** (e allora anche **100% (quote)**), **Smussato**, **Mostra punti** e **Semicerchio** (torta, anello; per l'avanzamento **Semicerchio (tachimetro)**), la **Legenda** (nessuna, in alto, a destra, in basso), **Mostra valori**, **Modifica dati del grafico …** e i colori (un clic sul campo colore mostra il colore di ogni serie per modificarlo).
+- In «Semplice» la barra contestuale mostra **Tipo**, **Modifica dati …**, **Colori**, **Legenda**, Mostra valori e In pila (vedere [La barra contestuale](21-einfach.md#simple-context)).
+- Spostare, ridimensionare e ruotare il grafico come qualsiasi altro oggetto. La dimensione del testo delle etichette si imposta nella finestra di dialogo.
+
+Ogni modifica dei dati o delle impostazioni è un passaggio di annullamento.
+
+### Convertire in forme e testi
+
+**Disponi > Converti in curve** (`Ctrl+Q`) trasforma il grafico in un normale gruppo di forme e testi; in «Semplice» si usa **Altro … > Converti in forme e testi**. Dopo si può modificare ogni colonna e ogni etichetta singolarmente, ma non più i numeri. È un passaggio di annullamento.
+
+### Output e limiti
+
+- Sullo schermo, in stampa, nel PDF, nelle immagini e in SVG ed EPS il grafico appare come grafica vettoriale; nel PDF le etichette restano testo vero e ricercabile.
+- I formati senza un proprio oggetto grafico (ad esempio CDR, AI e DXF) lo ricevono come gruppo di curve e testi.
+- Un grafico ha al massimo 100 categorie e 12 serie.
+- Le versioni precedenti di TANGENTA (fino alla 0.95) non conoscono i grafici e non possono aprire documenti che ne contengono. Se qualcuno deve aprire il documento con una versione precedente, convertire prima i grafici in forme e testi.
+
+## Dati del grafico {#dlg-chart}
+
+All'inserimento la finestra di dialogo si chiama **Inserisci grafico**, alla modifica **Modifica dati del grafico**. In alto si sceglie il tipo, a sinistra ci sono i dati, a destra l'anteprima e sotto le schede **Aspetto** e **Colori e carattere**. L'anteprima mostra subito ogni modifica. **Inserisci** o **OK** applica tutto in un unico passaggio di annullamento, **Annulla** lo scarta.
+
+### Tipo
+
+I pulsanti in alto mostrano i sette tipi con una piccola immagine nei colori scelti: **Grafico a colonne**, **Grafico a barre**, **Grafico a linee**, **Grafico ad area**, **Grafico a torta**, **Grafico ad anello** e **Indicatore di avanzamento**. Un clic cambia il tipo; i dati restano.
+
+### Dati
+
+La tabella è strutturata come in un foglio di calcolo:
+
+- La **prima riga** contiene i nomi delle serie, ad esempio «2025» e «2026».
+- La **prima colonna** contiene le categorie, ad esempio da «Q1» a «Q4» oppure i mesi.
+- Nelle altre celle si trovano i numeri. Scriverli come d'abitudine, in italiano con la virgola (`12,5`).
+
+Sotto la tabella è indicato quante categorie e serie ci sono. Le celle senza un numero valido sono rosse e nel grafico restano vuote.
+
+| Pulsante | Effetto |
+|---|---|
+| **Aggiungi categoria (riga)** | nuova riga alla fine |
+| **Rimuovi le righe selezionate** | elimina le categorie selezionate |
+| **Aggiungi serie (colonna)** | nuova colonna alla fine |
+| **Rimuovi le serie selezionate** | elimina le serie selezionate |
+| **Prendi la tabella dagli appunti (Excel, LibreOffice Calc)** | sostituisce i dati con la tabella copiata |
+| **Importa tabella (CSV, Excel, Calc) …** | legge un file: `.csv`, `.tsv`, `.txt`, `.xlsx` oppure `.ods` |
+
+**Incollare da Excel o Calc:** nel foglio di calcolo selezionare le celle insieme alle intestazioni, copiarle (`Ctrl+C`), fare clic nella tabella della finestra di dialogo e premere `Ctrl+V`. TANGENTA riconosce da sé se la prima riga contiene nomi e la prima colonna categorie. Se durante l'importazione il file non contiene una tabella o un numero, la finestra di dialogo lo segnala.
+
+### Aspetto
+
+| Campo | Effetto | Vale per |
+|---|---|---|
+| **Titolo:** | intestazione sopra il grafico; vuoto = senza titolo | tutti |
+| **Legenda:** | **Nessuna**, **In alto**, **A destra** oppure **In basso** | tutti tranne l'avanzamento |
+| **Mostra valori** | scrive il numero su ogni colonna, punto o spicchio | tutti tranne l'avanzamento |
+| **Griglia** | linee di riferimento ai valori dell'asse, dietro colonne e linee | colonne, barre, linee, aree |
+| **In pila** | serie una sopra l'altra invece che affiancate | colonne, barre, aree |
+| **Smussato** | curve arrotondate invece di angoli | linee, aree |
+| **Mostra punti** | punti in corrispondenza dei valori | linee |
+| **Unità:** | simbolo dopo i numeri, ad esempio %, CHF, € o kg; vuoto = nessuno | tutti |
+| **Decimali:** | **Automatico** oppure da 0 a 4 | tutti |
+| **Angolo iniziale:** | dove inizia il primo spicchio (da 0 a 359 gradi) | torta, anello |
+| **Dimensione del foro:** | dimensione del foro in percentuale | anello, avanzamento ad anello |
+| **Massimo:** | il valore che corrisponde all'anello o alla barra pieni (100 = percentuale) | avanzamento |
+| **Stile:** | **Anello** oppure **Barra** | avanzamento |
+
+### Colori e carattere
+
+| Campo | Effetto |
+|---|---|
+| **Serie di colori:** | **Colori del marchio (CI «…»)** se è collegato un pacchetto CI, **Colori del documento**, **Predefinito**, **Toni del blu**, **Toni caldi**, **Toni del verde**, **Scala di grigi** oppure **Colori personalizzati**. La serie «Predefinito» è scelta in modo che i colori vicini restino distinguibili anche in caso di daltonismo. |
+| **Per serie:** o **Per categoria:** | un pulsante colore per ogni serie, per torta e anello per ogni categoria; un colore proprio imposta la serie di colori su **Colori personalizzati** |
+| **Testo:** | colore delle etichette |
+| **Sfondo:** | attivare o disattivare **Area dietro il grafico** e sceglierne il colore |
+| **Dimensione font:** | dimensione delle etichette in punti |
+| **Angoli delle colonne:** | angoli arrotondati in mm (colonne, barre) |
+| **Spessore della linea:** | spessore della linea in mm (linee, aree) |

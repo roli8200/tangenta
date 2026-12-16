@@ -23,6 +23,9 @@ Here you set how TANGENTA starts, how many steps it can undo, and what the inter
 | **On TANGENTA startup:** | **Welcome Screen** and **Nothing**: start page without a document (New, Open, recently opened files); **New Document**: an empty document; **New Document from Template**: the template dialog; **Open Document**: the Open dialog; **Open Last Edited Document**: the most recently used file, if it still exists | New Document |
 | **Show 'New Document' dialog box** | **File > New** shows the "Create a New Document" dialog with format and page count, as does startup with "New Document"; when off, an A4 document with one page is created right away | off |
 | **Check for new versions at startup** | after startup, queries GitHub for the latest release (only the public release list, without any information about you) and reports a newer version | on |
+| **Perspective** (group) | | |
+| **Perspective at startup:** | **Simple**, **Advanced** or **Last used**: the perspective in which TANGENTA starts. If a user has never used one, "Last used" applies the computer's default, otherwise "Advanced". | Last used |
+| **Ask for the perspective when creating and opening** | asks with New, Open and templates whether you want to work in "Simple" or "Advanced"; turns the question back on after you have chosen "Don’t ask again" | on (IT can specify it for all users) |
 | **Undo levels** (group) | | |
 | **Regular:** | how many steps **Edit > Undo** can go back (1–99999) | 150 |
 | **Bitmap effects:** | (no function yet) | 2 |
@@ -34,7 +37,7 @@ Here you set how TANGENTA starts, how many steps it can undo, and what the inter
 | **Auto-execute single-item pop-up menus** | (no function yet) | off |
 | **Enable sounds** | (no function yet) | on |
 
-More information: [The first start](01-erste-schritte.md#first-start), [Creating a new document](01-erste-schritte.md#dlg-new-document), [Color scheme: light or dark](13-anpassen.md#color-scheme).
+More information: [The first start](01-erste-schritte.md#first-start), [Creating a new document](01-erste-schritte.md#dlg-new-document), [Two ways of working: Simple and Advanced](21-einfach.md#simple-perspectives), [Color scheme: light or dark](13-anpassen.md#color-scheme).
 
 ### Display {#opt-ws-display}
 
@@ -126,6 +129,7 @@ Alignment guides appear while you move an object as soon as edges or centers of 
 | **Use margins as alignment guides** | additional lines at the distance **Margin:** outside the object edges | off |
 | **Margin:** | distance of these margin lines from the object edges (0–100 mm) | 5.0 mm |
 | **Show for:** | **Margins only**: only the margin lines; **Margins and object**: margin lines and object edges | Margins and object |
+| **Show equal spacing** | when moving and resizing, show equal distances to the neighbors with their measurement and snap to them; when moving, also to the page center. Applies regardless of the **Alignment guides on** switch, in both perspectives. | on |
 
 More information: [Snapping](04-objekte.md#snapping).
 
@@ -246,7 +250,7 @@ QuickCorrect improves text as you type.
 | **Capitalize first letter of sentences** | capitalizes the first letter after the end of a sentence | off |
 | **Correct two initial, consecutive capitals** | "TAngenta" becomes "Tangenta" | on |
 | **Capitalize names of days** | days of the week start with a capital letter | on |
-| **Hyperlink automatically** | (no function yet) | on |
+| **Hyperlink automatically** | turns web addresses (`www.…`, `https://…`) and email addresses into [links](04-objekte.md#links) as you type, as soon as a space or the end of a paragraph follows | on |
 | **Language:** | **German (Switzerland)**, **German (Germany)**, **English**, or **French**; also determines the spell check dictionary | German (Switzerland) |
 | **Change straight quotes to typographic quotes** | as you type, replaces straight quotes with the characters from the four fields below | on |
 | **Use straight quotes after numbers** | keeps quotes straight directly after digits (inch and minute marks) | on |

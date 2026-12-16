@@ -1,5 +1,6 @@
 #pragma once
 
+#include "EqualSpacing.h"
 #include "Node.h"
 #include "Page.h"
 
@@ -23,6 +24,10 @@ struct SnapResult {
     // Zu zeichnende Hilfslinien (dynamische bzw. Ausrichtungshilfslinien), Seitenkoordinaten
     QList<QLineF> lines{};
     QColor lineColor{};
+    // Gleiche Abstände (violett, mit Mass) und Seitenmitte beim Verschieben und Ändern der Grösse (B3); auch ohne
+    // Einrasten gezeichnet, wenn die Abstände gerade gleich sind
+    QList<spacing::Gap> gaps{};
+    QList<QLineF> centerLines{};
     bool snapped() const { return !hint.isEmpty(); }
 };
 
@@ -42,6 +47,21 @@ public:
     std::optional<double> snapBaselineY(const QList<QPointF>& baselines, const QPointF& delta, SnapResult* result) const;
 
     static constexpr double ThresholdPx = 8.0;
+
+    // --- Gleiche Abstände und Seitenmitte (Perspektiven B3, ROKA 14.12.2026), beide Perspektiven; Optionen ›
+    // Arbeitsbereich › Ausrichtungshilfslinien «Gleiche Abstände anzeigen» (ws/alignguides/equalSpacing)
+    static constexpr double SpacingThresholdPx = 6.0;
+    // Begrenzungen der übrigen Objekte sammeln (nur das Auswahlwerkzeug, nicht bei jedem snap() der Zeichenwerkzeuge)
+    void prepareSpacing(const Canvas& canvas, const QList<NodeId>& exclude);
+    bool spacingEnabled() const { return m_spacing; }
+    // Verschieben: delta der Auswahl (Begrenzung bounds vor dem Ziehen) je Richtung auf gleiche Abstände bzw. die
+    // Seitenmitte korrigieren, sofern das übrige Einrasten die Richtung nicht schon festgelegt hat (lockX/lockY);
+    // Markierungen nach result. Liefert das korrigierte delta.
+    QPointF snapSpacing(const QRectF& bounds, const QPointF& delta, bool lockX, bool lockY, SnapResult* result) const;
+    // Grösse ändern: rect = neue Begrenzung, edges = bewegte Kanten; Korrektur der bewegten Kanten (x bzw. y)
+    QPointF snapSpacingEdges(const QRectF& rect, Qt::Edges edges, bool lockX, bool lockY, SnapResult* result) const;
+    // Nur anzeigen: gleiche Abstände (und mit withCenter die Seitenmitte) an der Lage rect
+    void markSpacing(const QRectF& rect, bool withCenter, SnapResult* result) const;
 
     // Hilfslinie beim Ziehen (ROKA 28.11.): je nach «Ausrichten an» an Objekten (Ecken, Mitten, Knoten), an der
     // Seite (Ränder, Mitte) und an parallelen Hilfslinien einrasten. Liefert die Verschiebung entlang der
@@ -97,6 +117,11 @@ private:
     bool m_distanceTip = true;
     QColor m_alignColor;
     double m_pixel = 0.0; // Pixelgitter in mm, 0 = aus
+    // Gleiche Abstände (B3)
+    bool m_spacing = false;
+    QList<QRectF> m_spacingRects;
+    QSizeF m_spacingPage;
+    double m_spacingTolerance = 0.0;
 };
 
 } // namespace vek

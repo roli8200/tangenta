@@ -536,6 +536,55 @@ a { color: #1f5fae; }
 </ol>
 <h3 id="costi"><a name="costi"></a>Costi</h3>
 <p>La fatturazione avviene in base all'uso presso il fornitore, non tramite TANGENTA. Per l'elaborazione delle immagini TANGENTA invia l'immagine con al massimo 1536 pixel; per i suggerimenti dei cursori, una copia ridotta.</p>
+<h2 id="dlg-ai-upscale"><a name="dlg-ai-upscale"></a>Aumenta risoluzione con IA</h2>
+<blockquote>
+<p><strong>Procedura:</strong> passo dopo passo in <a href="18-ablaeufe.html#workflow-upscale">Aumentare la risoluzione delle immagini per la stampa</a>.</p>
+</blockquote>
+<p>Una foto che in stampa appare grande ha bisogno di molti pixel: circa 300 dpi alla dimensione stampata. Se ne ha troppo pochi, appare sfocata o sgranata. <strong>Bitmap &gt; Aumenta risoluzione con IA …</strong> ricalcola l'immagine con più pixel. Un'IA aggiunge dettagli fini che mancano nell'originale; il risultato è più nitido di un normale ingrandimento.</p>
+<ul>
+<li>La dimensione sulla pagina resta esattamente la stessa. Vengono sostituiti solo i pixel; cornice, ritaglio, rotazione ed effetti restano come sono.</li>
+<li>Tutto viene calcolato sul proprio computer. Nessuna immagine lascia il computer e non ci sono costi.</li>
+<li>Un JPEG resta un JPEG (alta qualità), un'immagine con trasparenza viene salvata come PNG. Così i file mantengono dimensioni ragionevoli.</li>
+</ul>
+<p>Selezionare un'immagine e aprire la finestra di dialogo. In «Semplice» si può usare anche <strong>Aumenta risoluzione</strong> nella barra contestuale o nella scheda <strong>IA</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Significato</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Immagine:</strong></td>
+<td>pixel dell'immagine e sua dimensione sulla pagina in mm</td>
+</tr>
+<tr>
+<td><strong>Risoluzione:</strong></td>
+<td>la risoluzione effettiva in dpi a questa dimensione</td>
+</tr>
+<tr>
+<td><strong>Obiettivo:</strong></td>
+<td><strong>Per la stampa: 300 dpi</strong> (predefinito), <strong>Per stampe grandi: 400 dpi</strong>, <strong>Dimensione doppia (2 ×)</strong> oppure <strong>Dimensione quadrupla (4 ×)</strong>. Sotto sono indicati i nuovi pixel, il fattore, la nuova risoluzione e la dimensione approssimativa del file. Se l'immagine raggiunge già l'obiettivo, la finestra di dialogo segnala «non c’è nulla da fare». TANGENTA non ingrandisce più di otto volte.</td>
+</tr>
+<tr>
+<td><strong>Qualità:</strong></td>
+<td><strong>Qualità migliore (foto)</strong>: modello Real-ESRGAN x4plus, per le foto. <strong>Veloce</strong>: modello Real-ESRGAN General x4v3, circa dieci volte più veloce, un po' più morbido. Sotto è indicato quanto tempo serve all'incirca e se calcola il processore o la scheda grafica.</td>
+</tr>
+<tr>
+<td><strong>Immagini:</strong></td>
+<td><strong>Solo l’immagine selezionata</strong> oppure <strong>Tutte le immagini sotto … dpi</strong> nel documento. La soglia è 300 dpi; la finestra di dialogo indica quante immagini sono al di sotto. Vengono contate tutte le pagine, la pagina master e tutte le lingue di un documento multilingue, ciascuna con la sua dimensione sulla pagina.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Anteprima:</strong> a sinistra la finestra di dialogo mostra il centro dell'immagine alla risoluzione di destinazione, pixel per pixel: a sinistra senza IA (solo ingrandito), a destra con IA. Così si vede prima del calcolo che cosa apporta l'IA.</p>
+<p><strong>Aumenta risoluzione</strong> avvia il calcolo. Una finestra di avanzamento mostra lo stato, con più immagini ad esempio «Aumento della risoluzione con IA: immagine 2 di 5 …». Dopo <strong>Annulla</strong> tutte le immagini restano come erano. Tutte le immagini elaborate formano insieme un unico passaggio di annullamento. Al termine la barra di stato indica quante immagini sono state elaborate.</p>
+<p><strong>Quale qualità?</strong> Se calcola una scheda grafica dedicata (vedere <a href="09-ki.html#ai-gpu">Scheda grafica per i modelli IA</a>), è preselezionata <strong>Qualità migliore (foto)</strong>, altrimenti <strong>Veloce</strong>. Sul processore «Qualità migliore» può richiedere facilmente mezz'ora per una foto grande; «Veloce» basta per la maggior parte degli stampati. L'indicazione del tempo si basa su misurazioni fatte sul proprio computer e diventa più precisa a ogni esecuzione.</p>
+<p><strong>Modelli:</strong> l'installazione tipica include i due modelli Real-ESRGAN (licenza BSD-3-Clause). Se mancano, la finestra di dialogo mostra <strong>Scarica i modelli</strong>: TANGENTA li scarica una volta da Internet, li verifica e li salva nella cartella dei modelli. Le immagini non vengono trasmesse.</p>
+<blockquote>
+<p><strong>Suggerimento:</strong> Quali immagini sono troppo piccole lo rivelano anche la verifica preliminare di <strong>Condividi come PDF</strong> (con CMYK e PDF/X: bitmap sotto i 150 dpi) e il rapporto di <a href="12-dateien.html#collect-output">Raccogli per l'output</a> (immagini sotto i 200 dpi). Entrambi indicano <strong>Bitmap &gt; Aumenta risoluzione con IA …</strong> come rimedio.</p>
+<p><strong>Attenzione:</strong> L'IA inventa i dettagli. Con scritte nell'immagine, volti e motivi fini può sbagliare. Controllare il risultato nell'anteprima e con lo zoom al 100 %.</p>
+</blockquote>
 <h2 id="dlg-ai-expand"><a name="dlg-ai-expand"></a>Estendi l’immagine con l’IA</h2>
 <p><strong>Bitmap &gt; Estendi l’immagine con l’IA …</strong> dipinge su una foto un bordo mancante, in armonia con l'immagine: più cielo, più prato, la continuazione di un muro. Nell'impaginazione serve spesso: una foto verticale deve riempire una cornice orizzontale, oppure al bordo della pagina mancano per la stampa alcuni millimetri di abbondanza.</p>
 <p>L'originale viene mantenuto pixel per pixel. Solo ai bordi estesi si fonde morbidamente con il nuovo bordo in una stretta fascia. L'immagine cresce del nuovo bordo e resta al suo posto.</p>

@@ -1102,6 +1102,11 @@ void AiImageDialog::setApplyMode(Apply apply)
     m_apply->setCurrentIndex(apply == Apply::Replace ? 1 : 0);
 }
 
+void AiImageDialog::setGoal(aiopt::Goal goal)
+{
+    m_goal->setCurrentIndex(std::clamp(int(goal), 0, m_goal->count() - 1));
+}
+
 aiopt::EditSettings AiImageDialog::editSettings() const
 {
     aiopt::EditSettings s;

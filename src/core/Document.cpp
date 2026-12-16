@@ -520,7 +520,8 @@ void Document::updateTextFlow()
             && !t->hasEnvelope() && m.type() <= QTransform::TxScale && m.m11() > 0.0 && m.m22() > 0.0) {
             const Page* page = pageOf(t->id());
             const double height = (page ? page->size() : master->size()).height();
-            const double frameHeight = t->frameSize().height();
+            // Mitwachsender Rahmen: Rasterlinien bis zum Seitenende (die Höhe ergibt sich erst aus dem Satz)
+            const double frameHeight = t->growsWithText() ? height : t->frameSize().height();
             for (const double y : grid.lines(height)) {
                 const double ly = (y - m.dy()) / m.m22();
                 if (ly >= 0.0 && ly <= frameHeight + 1.0)
@@ -548,7 +549,7 @@ void Document::updateTextFlow()
         if (t->kind() == TextObject::Kind::Paragraph && !obstacles.empty() && t->transform().isInvertible()) {
             const Page* page = pageOf(t->id());
             const QTransform inverse = t->transform().inverted();
-            const QRectF frame(QPointF(0, 0), t->frameSize());
+            const QRectF frame(QPointF(0, 0), t->growsWithText() ? QSizeF(t->frameWidth(), 100000.0) : t->frameSize());
             for (const Obstacle& o : obstacles) {
                 if (o.id == t->id() || (o.page != page && o.page != master))
                     continue;

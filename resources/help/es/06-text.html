@@ -73,6 +73,14 @@ a { color: #1f5fae; }
 <blockquote>
 <p><strong>Consejo:</strong> Mientras escribe, todas las teclas pertenecen al texto. Los atajos de una letra como <code>F</code> o <code>T</code> no cambian entonces de herramienta.</p>
 </blockquote>
+<h3 id="text-autoheight"><a name="text-autoheight"></a>Cuadros de texto con altura automática</h3>
+<p>Los textos que inserta en «Sencillo» son <strong>cuadros de texto</strong>: marcos de texto de párrafo cuya altura sigue al texto. El texto salta de línea en la anchura del marco; si escribe más, el marco se hace más alto, y si borra texto, más bajo. Así el texto nunca se desborda y no queda espacio vacío debajo del texto.</p>
+<ul>
+<li>Los tiradores de la izquierda y de la derecha cambian la anchura; el marco conserva su altura automática.</li>
+<li>Si en «Avanzado» arrastra el tirador superior o el inferior, el cuadro de texto se convierte en un marco de texto de párrafo normal con esa altura fija.</li>
+<li>Si enlaza un cuadro de texto con otro marco, se aplican las alturas fijas de la cadena.</li>
+</ul>
+<p>Las versiones anteriores de TANGENTA leen un cuadro de texto como un marco de texto de párrafo con la altura que tenía al guardarlo. Más información sobre el trabajo con cuadros de texto en «Sencillo»: <a href="21-einfach.html#simple-textfeld">El cuadro de texto</a>.</p>
 <h2 id="dar-formato-a-caracteres-y-p-rrafos"><a name="dar-formato-a-caracteres-y-p-rrafos"></a>Dar formato a caracteres y párrafos</h2>
 <p>Con la herramienta Texto y con un texto seleccionado, la barra de propiedades muestra:</p>
 <table>
@@ -129,6 +137,7 @@ a { color: #1f5fae; }
 <li><strong>Texto &gt; Viñetas</strong>: coloca una viñeta delante del párrafo.</li>
 <li><strong>Texto &gt; Letra capitular</strong>: amplía la primera letra del párrafo a lo largo de tres líneas.</li>
 </ul>
+<p>Las listas numeradas (1., 2., 3. …), el tachado y las mayúsculas y minúsculas se establecen en «Sencillo» en la barra contextual; véase <a href="21-einfach.html#simple-context-text">Dar formato al texto</a>. Se conservan en «Avanzado».</p>
 <p>Mientras escribe, ambos comandos se aplican al párrafo que contiene el cursor o a todos los párrafos seleccionados; si un objeto de texto solo está seleccionado, se aplican a todo el texto.</p>
 <h3 id="separar-texto-art-stico-y-convertirlo-en-curvas"><a name="separar-texto-art-stico-y-convertirlo-en-curvas"></a>Separar texto artístico y convertirlo en curvas</h3>
 <ul>
@@ -455,7 +464,9 @@ a { color: #1f5fae; }
 </tbody>
 </table>
 <h2 id="dlg-fonts"><a name="dlg-fonts"></a>Instalar las fuentes incluidas</h2>
-<p>En Windows, TANGENTA incluye 226 familias de fuentes libres (licencias OFL, Apache y similares). El setup las coloca en la carpeta del programa y al final abre este diálogo; más adelante puede acceder a él en <strong>Herramientas &gt; Instalar fuentes</strong>. Las fuentes instaladas están disponibles en todos los programas, por ejemplo también en Word.</p>
+<p>TANGENTA incluye 226 familias de fuentes libres (licencias OFL, Apache y similares). Las fuentes instaladas están disponibles en todos los programas, por ejemplo también en Word.</p>
+<p><strong>Windows:</strong> las fuentes se eligen ya en el instalador, que las instala directamente en Windows: en la instalación típica, todas; en la personalizada, las elegidas (pestaña <strong>Fuentes</strong>; véase <a href="01-erste-schritte.html#setup-custom">Instalación</a>). Más adelante, la selección se cambia en <strong>Configuración &gt; Aplicaciones &gt; TANGENTA &gt; Modificar</strong>, pestaña <strong>Fuentes</strong>. <strong>Herramientas &gt; Instalar fuentes …</strong> explica este camino; si el instalador guardó una copia de sí mismo, <strong>Abrir el programa de instalación</strong> lo abre directamente en <strong>Cambiar</strong>.</p>
+<p>El diálogo <strong>Instalar fuentes</strong> solo aparece si las fuentes están en la carpeta del programa, por ejemplo en una instalación creada por una versión anterior de TANGENTA:</p>
 <table>
 <thead>
 <tr>
@@ -477,8 +488,8 @@ a { color: #1f5fae; }
 <td>todos los estilos de la familia seleccionada con un texto de prueba propio y en un tamaño a elegir; la vista previa procede directamente del archivo de fuente, no se instala nada para ello</td>
 </tr>
 <tr>
-<td><strong>Todas</strong>, <strong>Ninguna</strong>, <strong>Como instalado</strong></td>
-<td>marca todas las casillas, las desmarca todas o restablece el estado actual</td>
+<td><strong>Todas</strong>, <strong>Ninguna</strong>, <strong>Recomendadas</strong>, <strong>Como instalado</strong></td>
+<td>marca todas las casillas, las desmarca todas, elige unas 30 familias populares de todas las categorías o restablece el estado actual</td>
 </tr>
 <tr>
 <td><strong>Para todos los usuarios de este equipo</strong></td>
@@ -491,7 +502,7 @@ a { color: #1f5fae; }
 </tbody>
 </table>
 <p>Una casilla marcada significa: instalar o mantener instalada. Si desmarca una familia instalada, <strong>Aplicar</strong> la vuelve a quitar. La columna <strong>Estado</strong> muestra de antemano lo que ocurrirá («se instalará», «se quitará»), y la línea inferior, el total. Las familias que ya existen en el equipo por otra vía aparecen en la lista como «ya está en el sistema»; TANGENTA no las modifica.</p>
-<p>Incluso sin instalarlas, las plantillas y los documentos con fuentes incluidas se ven correctamente en TANGENTA: al abrirlos, TANGENTA carga las fuentes que faltan para su propio uso. Solo necesita instalarlas si también las necesita en otros programas o si quiere verlas siempre en la lista de fuentes.</p>
+<p>Si las fuentes están en la carpeta del programa, las plantillas y los documentos con fuentes incluidas se ven correctamente en TANGENTA incluso sin instalarlas: al abrirlos, TANGENTA carga las fuentes que faltan para su propio uso. Si una fuente falta por completo (en Windows: no se eligió en el instalador), TANGENTA muestra una parecida. Solo necesita instalarlas si también las necesita en otros programas o si quiere verlas siempre en la lista de fuentes.</p>
 <p>En macOS, las fuentes se eligen en el instalador (<strong>Personalizar</strong>); en Linux, con el paquete <code>tangenta-fonts</code>.</p>
 <h2 id="dlg-font-match"><a name="dlg-font-match"></a>Sustitución de fuentes al abrir</h2>
 <p>Cuando abre o importa un archivo de otro programa (p. ej., CDR o PDF) cuyas fuentes no están instaladas en su equipo, aparece el diálogo <strong>Sustitución de fuentes</strong>. Para cada fuente que falta, muestra:</p>

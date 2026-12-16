@@ -314,6 +314,38 @@ Chaque nouveau clic sur **Autre variante** envoie une nouvelle requête et crée
 
 La facturation se fait à l'usage auprès du fournisseur, pas par TANGENTA. Pour la retouche d'image, TANGENTA envoie l'image avec au plus 1536 pixels ; pour les propositions de réglage, une copie réduite.
 
+## Augmenter la résolution avec l’IA {#dlg-ai-upscale}
+
+> **Procédure :** pas à pas dans [Augmenter la résolution des images pour l'impression](18-ablaeufe.md#workflow-upscale).
+
+Une photo qui apparaît en grand à l'impression a besoin de beaucoup de pixels : environ 300 dpi à la taille imprimée. Si elle en a trop peu, elle paraît floue ou pixelisée. **Bitmaps > Augmenter la résolution avec l’IA …** recalcule l'image avec davantage de pixels. Une IA y ajoute des détails fins qui manquent dans l'original ; le résultat paraît plus net qu'un simple agrandissement.
+
+- La taille sur la page reste exactement la même. Seuls les pixels sont remplacés ; le cadre, le recadrage, la rotation et les effets restent inchangés.
+- Tout est calculé sur votre ordinateur. Aucune image ne quitte l'ordinateur et cela ne coûte rien.
+- Un JPEG reste un JPEG (haute qualité), une image avec transparence est enregistrée en PNG. Les fichiers gardent ainsi une taille raisonnable.
+
+Sélectionnez une image et ouvrez la boîte de dialogue. En « Simple », vous pouvez aussi utiliser **Augmenter la résolution** dans la barre contextuelle ou dans l'onglet **IA**.
+
+| Champ | Signification |
+|---|---|
+| **Image :** | pixels de l'image et sa taille sur la page en mm |
+| **Résolution :** | la résolution effective en dpi à cette taille |
+| **Cible :** | **Pour l’impression : 300 dpi** (par défaut), **Pour les grands formats : 400 dpi**, **Taille double (2 ×)** ou **Taille quadruple (4 ×)**. En dessous figurent les nouveaux pixels, le facteur, la nouvelle résolution et la taille approximative du fichier. Si l'image atteint déjà la cible, la boîte de dialogue indique « rien à faire ». TANGENTA n'agrandit pas plus de huit fois. |
+| **Qualité :** | **Meilleure qualité (photos)** : modèle Real-ESRGAN x4plus, pour les photos. **Rapide** : modèle Real-ESRGAN General x4v3, environ dix fois plus rapide, un peu plus doux. En dessous figurent la durée approximative et l'indication si c'est le processeur ou la carte graphique qui calcule. |
+| **Images :** | **Uniquement l’image sélectionnée** ou **Toutes les images sous … dpi** dans le document. Le seuil est de 300 dpi ; la boîte de dialogue indique combien d'images sont en dessous. Sont comptées toutes les pages, la page maître et toutes les langues d'un document multilingue, chacune avec sa taille sur la page. |
+
+**Aperçu :** à gauche, la boîte de dialogue montre le centre de l'image à la résolution cible, pixel par pixel : à gauche sans IA (simplement agrandi), à droite avec IA. Vous voyez ainsi avant le calcul ce qu'apporte l'IA.
+
+**Augmenter la résolution** lance le calcul. Une fenêtre de progression indique l'avancement, par exemple pour plusieurs images « Augmentation de la résolution avec l’IA : image 2 sur 5 … ». Après **Annuler**, toutes les images restent telles qu'elles étaient. Toutes les images recalculées forment ensemble une seule étape d'annulation. La barre d'état indique ensuite combien d'images ont été traitées.
+
+**Quelle qualité ?** Si une carte graphique dédiée calcule (voir [Carte graphique pour les modèles d'IA](09-ki.md#ai-gpu)), **Meilleure qualité (photos)** est présélectionné, sinon **Rapide**. Sur le processeur, « Meilleure qualité » peut facilement durer une demi-heure pour une grande photo ; « Rapide » suffit pour la plupart des imprimés. L'indication de durée se fonde sur des mesures effectuées sur votre ordinateur et devient plus précise à chaque exécution.
+
+**Modèles :** l'installation standard fournit les deux modèles Real-ESRGAN (licence BSD-3-Clause). S'ils manquent, la boîte de dialogue affiche **Télécharger les modèles** : TANGENTA les télécharge une seule fois depuis Internet, les vérifie et les place dans le dossier des modèles. Vos images ne sont pas transmises.
+
+> **Astuce :** Le contrôle en amont de **Partager en PDF** (en CMJN et PDF/X : bitmaps de moins de 150 dpi) et le rapport de [Rassembler pour la sortie](12-dateien.md#collect-output) (images de moins de 200 dpi) révèlent aussi les images trop petites. Tous deux proposent **Bitmaps > Augmenter la résolution avec l’IA …** comme solution.
+
+> **Attention :** L'IA invente des détails. Pour du texte dans l'image, des visages et des motifs fins, elle peut se tromper. Vérifiez le résultat dans l'aperçu et avec un zoom de 100 %.
+
 ## Agrandir l'image avec l'IA {#dlg-ai-expand}
 
 **Bitmaps > Agrandir l’image avec l’IA …** peint une bordure manquante autour d'une photo, en accord avec l'image : plus de ciel, plus de prairie, le prolongement d'un mur. C'est souvent nécessaire en mise en page : une photo au format portrait doit remplir un cadre au format paysage, ou il manque quelques millimètres de fond perdu au bord de la page pour l'impression.

@@ -412,8 +412,154 @@
         <translation>Cruz</translation>
     </message>
     <message>
+        <source>Balken</source>
+        <translation>Barras</translation>
+    </message>
+    <message>
         <source>Ring</source>
         <translation>Anel</translation>
+    </message>
+    <message>
+        <source>Fortschritt</source>
+        <translation>Progresso</translation>
+    </message>
+    <message>
+        <source>Mrd.</source>
+        <comment>Milliarden, Achsenbeschriftung</comment>
+        <translation>bi</translation>
+    </message>
+    <message>
+        <source>Säulen</source>
+        <comment>Diagramm</comment>
+        <translation>Colunas</translation>
+    </message>
+    <message>
+        <source>Balken</source>
+        <comment>Diagramm</comment>
+        <translation>Barras</translation>
+    </message>
+    <message>
+        <source>Linie</source>
+        <comment>Diagramm</comment>
+        <translation>Linhas</translation>
+    </message>
+    <message>
+        <source>Fläche</source>
+        <comment>Diagramm</comment>
+        <translation>Áreas</translation>
+    </message>
+    <message>
+        <source>Kreis</source>
+        <comment>Diagramm</comment>
+        <translation>Pizza</translation>
+    </message>
+    <message>
+        <source>Ring</source>
+        <comment>Diagramm</comment>
+        <translation>Rosca</translation>
+    </message>
+    <message>
+        <source>Fortschritt</source>
+        <comment>Diagramm</comment>
+        <translation>Progresso</translation>
+    </message>
+    <message>
+        <source>Mio.</source>
+        <comment>Millionen, Achsenbeschriftung</comment>
+        <translation>mi</translation>
+    </message>
+    <message>
+        <source>Tsd.</source>
+        <comment>Tausend, Achsenbeschriftung</comment>
+        <translation>mil</translation>
+    </message>
+    <message>
+        <source>Reihe %1</source>
+        <translation>Série %1</translation>
+    </message>
+    <message>
+        <source>Online</source>
+        <translation>Online</translation>
+    </message>
+    <message>
+        <source>Laden</source>
+        <translation>Loja</translation>
+    </message>
+    <message>
+        <source>Andere</source>
+        <translation>Outros</translation>
+    </message>
+    <message>
+        <source>Anteil</source>
+        <translation>Participação</translation>
+    </message>
+    <message>
+        <source>Ziel erreicht</source>
+        <translation>Meta alcançada</translation>
+    </message>
+    <message>
+        <source>Jan</source>
+        <translation>jan</translation>
+    </message>
+    <message>
+        <source>Feb</source>
+        <translation>fev</translation>
+    </message>
+    <message>
+        <source>Mär</source>
+        <translation>mar</translation>
+    </message>
+    <message>
+        <source>Apr</source>
+        <translation>abr</translation>
+    </message>
+    <message>
+        <source>Mai</source>
+        <translation>mai</translation>
+    </message>
+    <message>
+        <source>Jun</source>
+        <translation>jun</translation>
+    </message>
+    <message>
+        <source>2025</source>
+        <translation>2025</translation>
+    </message>
+    <message>
+        <source>2026</source>
+        <translation>2026</translation>
+    </message>
+    <message>
+        <source>Q1</source>
+        <translation>T1</translation>
+    </message>
+    <message>
+        <source>Q2</source>
+        <translation>T2</translation>
+    </message>
+    <message>
+        <source>Q3</source>
+        <translation>T3</translation>
+    </message>
+    <message>
+        <source>Q4</source>
+        <translation>T4</translation>
+    </message>
+    <message>
+        <source>Blautöne</source>
+        <translation>Tons de azul</translation>
+    </message>
+    <message>
+        <source>Warm</source>
+        <translation>Tons quentes</translation>
+    </message>
+    <message>
+        <source>Grüntöne</source>
+        <translation>Tons de verde</translation>
+    </message>
+    <message>
+        <source>Graustufen</source>
+        <translation>Tons de cinza</translation>
     </message>
     <message>
         <source>Zylinder</source>
@@ -1046,6 +1192,10 @@
         <source>Die niedrigste wirksame Auflösung ist %1 dpi; im Druck wirken solche Bilder unscharf.</source>
         <translation>A menor resolução efetiva é de %1 dpi; na impressão, essas imagens ficam desfocadas.</translation>
     </message>
+    <message>
+        <source>Abhilfe: Bild wählen und «Bitmaps › Auflösung mit KI erhöhen …» (auch für alle Bilder des Dokuments).</source>
+        <translation>Solução: selecione a imagem e use “Bitmaps › Aumentar resolução com IA …” (também para todas as imagens do documento).</translation>
+    </message>
     <message numerus="yes">
         <source>%n Haarlinie(n)</source>
         <translation>
@@ -1108,6 +1258,28 @@
     <message>
         <source>Die Quellseite fehlt oder die Seite zeigt sich selbst; das Objekt bleibt leer.</source>
         <translation>A página de origem está ausente ou a página mostra a si mesma; o objeto fica vazio.</translation>
+    </message>
+    <message>
+        <source>Links entfallen bei PDF/X</source>
+        <translation>Os links são omitidos no PDF/X</translation>
+    </message>
+    <message numerus="yes">
+        <source>PDF/X erlaubt keine anklickbaren Flächen im Endformat; %n Link(s) werden weggelassen.</source>
+        <translation>
+            <numerusform>O PDF/X não permite áreas clicáveis no formato final; %n link é omitido.</numerusform>
+            <numerusform>O PDF/X não permite áreas clicáveis no formato final; %n links são omitidos.</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n Bild(er) ohne Alternativtext</source>
+        <translation>
+            <numerusform>%n imagem sem texto alternativo</numerusform>
+            <numerusform>%n imagens sem texto alternativo</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Bildschirmleser können diese Bilder nicht beschreiben. Abhilfe: Bild wählen und «Bearbeiten › Alternativtext …» (auch im Kontextmenü).</source>
+        <translation>Os leitores de tela não conseguem descrever estas imagens. Solução: selecione a imagem e escolha “Editar › Texto alternativo …” (também no menu de contexto).</translation>
     </message>
     <message>
         <source>Schrift fehlt: %1</source>
@@ -1654,6 +1826,10 @@
         <translation>Esticar</translation>
     </message>
     <message>
+        <source>Textbreite</source>
+        <translation>Largura do texto</translation>
+    </message>
+    <message>
         <source>Drehen</source>
         <translation>Girar</translation>
     </message>
@@ -1980,6 +2156,10 @@
     <message>
         <source>QR-Rechnung</source>
         <translation>Fatura QR</translation>
+    </message>
+    <message>
+        <source>Diagramm</source>
+        <translation>Gráfico</translation>
     </message>
     <message>
         <source>SuperClip</source>
@@ -2622,16 +2802,24 @@
         <translation>Livre e gratuito para Windows, Linux e macOS</translation>
     </message>
     <message>
-        <source>© Intersoft Networks · GPLv3</source>
-        <translation>© Intersoft Networks · GPLv3</translation>
+        <source>© Roland Käser (InterSoft Networks) · GPLv3</source>
+        <translation>© Roland Käser (InterSoft Networks) · GPLv3</translation>
+    </message>
+    <message>
+        <source>&lt;p&gt;&lt;b&gt;TANGENTA %1&lt;/b&gt; – Vektorgrafik, Layout und Bildbearbeitung.&lt;br&gt;Qt %2 · %3&lt;/p&gt;&lt;p&gt;Freie Software unter der GNU General Public License, Version 3.&lt;br&gt;© Roland Käser (InterSoft Networks), Frauenfeld&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://tangenta.ch&quot;&gt;tangenta.ch&lt;/a&gt; · &lt;a href=&quot;https://github.com/roli8200/tangenta&quot;&gt;Quellcode auf GitHub&lt;/a&gt;&lt;/p&gt;</source>
+        <translation>&lt;p&gt;&lt;b&gt;TANGENTA %1&lt;/b&gt; – gráficos vetoriais, layout e edição de imagens.&lt;br&gt;Qt %2 · %3&lt;/p&gt;&lt;p&gt;Software livre sob a GNU General Public License, versão 3.&lt;br&gt;© Roland Käser (InterSoft Networks), Frauenfeld&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://tangenta.ch&quot;&gt;tangenta.ch&lt;/a&gt; · &lt;a href=&quot;https://github.com/roli8200/tangenta&quot;&gt;Código-fonte no GitHub&lt;/a&gt;&lt;/p&gt;</translation>
+    </message>
+    <message>
+        <source>&lt;p&gt;Grafiken: &lt;a href=&quot;https://github.com/microsoft/fluentui-emoji&quot;&gt;Microsoft Fluent Emoji&lt;/a&gt;, MIT-Lizenz, © Microsoft Corporation · &lt;a href=&quot;https://openmoji.org&quot;&gt;OpenMoji&lt;/a&gt; – the open-source emoji and icon project. License: CC BY-SA 4.0 · &lt;a href=&quot;https://simpleicons.org&quot;&gt;Simple Icons&lt;/a&gt; %1, CC0; die Logos sind Marken ihrer Inhaber (LICENSE-FluentEmoji.txt, LICENSE-OpenMoji.txt, LICENSE-SimpleIcons.txt beim Programm)&lt;/p&gt;</source>
+        <translation>&lt;p&gt;Ilustrações: &lt;a href=&quot;https://github.com/microsoft/fluentui-emoji&quot;&gt;Microsoft Fluent Emoji&lt;/a&gt;, licença MIT, © Microsoft Corporation · &lt;a href=&quot;https://openmoji.org&quot;&gt;OpenMoji&lt;/a&gt; – the open-source emoji and icon project. License: CC BY-SA 4.0 · &lt;a href=&quot;https://simpleicons.org&quot;&gt;Simple Icons&lt;/a&gt; %1, CC0; os logotipos são marcas de seus titulares (LICENSE-FluentEmoji.txt, LICENSE-OpenMoji.txt, LICENSE-SimpleIcons.txt junto ao programa)&lt;/p&gt;</translation>
     </message>
     <message>
         <source>Über TANGENTA</source>
         <translation>Sobre o TANGENTA</translation>
     </message>
     <message>
-        <source>&lt;p&gt;&lt;b&gt;TANGENTA %1&lt;/b&gt; – Vektorgrafik, Layout und Bildbearbeitung.&lt;br&gt;Qt %2 · %3&lt;/p&gt;&lt;p&gt;Freie Software unter der GNU General Public License, Version 3.&lt;br&gt;© Intersoft Networks, Frauenfeld&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://tangenta.ch&quot;&gt;tangenta.ch&lt;/a&gt; · &lt;a href=&quot;https://github.com/roli8200/tangenta&quot;&gt;Quellcode auf GitHub&lt;/a&gt;&lt;/p&gt;</source>
-        <translation>&lt;p&gt;&lt;b&gt;TANGENTA %1&lt;/b&gt; – gráficos vetoriais, layout e edição de imagens.&lt;br&gt;Qt %2 · %3&lt;/p&gt;&lt;p&gt;Software livre sob a GNU General Public License, versão 3.&lt;br&gt;© Intersoft Networks, Frauenfeld&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://tangenta.ch&quot;&gt;tangenta.ch&lt;/a&gt; · &lt;a href=&quot;https://github.com/roli8200/tangenta&quot;&gt;Código-fonte no GitHub&lt;/a&gt;&lt;/p&gt;</translation>
+        <source>&lt;p&gt;Symbole: &lt;a href=&quot;https://tabler.io/icons&quot;&gt;Tabler Icons&lt;/a&gt; %1, MIT-Lizenz, © Paweł Kuna (LICENSE-TablerIcons.txt beim Programm)&lt;/p&gt;</source>
+        <translation>&lt;p&gt;Ícones: &lt;a href=&quot;https://tabler.io/icons&quot;&gt;Tabler Icons&lt;/a&gt; %1, licença MIT, © Paweł Kuna (LICENSE-TablerIcons.txt incluído com o programa)&lt;/p&gt;</translation>
     </message>
     <message>
         <source>%1 lässt sich nicht lesen.</source>
@@ -2708,6 +2896,10 @@
     <message>
         <source>Achtung, geringe Auflösung für den Druck:</source>
         <translation>Atenção, resolução baixa para impressão:</translation>
+    </message>
+    <message>
+        <source>Abhilfe in TANGENTA: «Bitmaps › Auflösung mit KI erhöhen …» rechnet die Bilder hoch.</source>
+        <translation>Solução no TANGENTA: “Bitmaps › Aumentar resolução com IA …” aumenta a resolução das imagens.</translation>
     </message>
     <message>
         <source>Platzierte Seiten aus anderen Dokumenten (Ordner «%1»):</source>
@@ -3473,6 +3665,186 @@
         <source>Schlüssel %1</source>
         <translation>Chave %1</translation>
     </message>
+    <message>
+        <source>Diagrammdaten bearbeiten …</source>
+        <translation>Editar dados do gráfico …</translation>
+    </message>
+    <message>
+        <source>Diagrammart</source>
+        <translation>Tipo de gráfico</translation>
+    </message>
+    <message>
+        <source>Gestapelt</source>
+        <translation>Empilhado</translation>
+    </message>
+    <message>
+        <source>100 % (Anteile)</source>
+        <translation>100% (participações)</translation>
+    </message>
+    <message>
+        <source>Geglättet</source>
+        <translation>Suavizado</translation>
+    </message>
+    <message>
+        <source>Punkte zeigen</source>
+        <translation>Mostrar pontos</translation>
+    </message>
+    <message>
+        <source>Legende</source>
+        <translation>Legenda</translation>
+    </message>
+    <message>
+        <source>Keine Legende</source>
+        <translation>Sem legenda</translation>
+    </message>
+    <message>
+        <source>Legende oben</source>
+        <translation>Legenda em cima</translation>
+    </message>
+    <message>
+        <source>Legende rechts</source>
+        <translation>Legenda à direita</translation>
+    </message>
+    <message>
+        <source>Legende unten</source>
+        <translation>Legenda embaixo</translation>
+    </message>
+    <message>
+        <source>Werte anzeigen</source>
+        <translation>Mostrar valores</translation>
+    </message>
+    <message>
+        <source>Gitternetzlinien</source>
+        <translation>Linhas de grade</translation>
+    </message>
+    <message>
+        <source>Startwinkel</source>
+        <translation>Ângulo inicial</translation>
+    </message>
+    <message>
+        <source>Halbkreis (Tacho)</source>
+        <translation>Semicírculo (medidor)</translation>
+    </message>
+    <message>
+        <source>Halbkreis</source>
+        <translation>Semicírculo</translation>
+    </message>
+    <message>
+        <source>Darstellung</source>
+        <translation>Aparência</translation>
+    </message>
+    <message>
+        <source>Lochgrösse in Prozent</source>
+        <translation>Tamanho do furo em porcentagem</translation>
+    </message>
+    <message>
+        <source>Schriftgrösse in Punkt</source>
+        <translation>Tamanho da fonte em pontos</translation>
+    </message>
+    <message>
+        <source>Säulendiagramm</source>
+        <translation>Gráfico de colunas</translation>
+    </message>
+    <message>
+        <source>Balkendiagramm</source>
+        <translation>Gráfico de barras</translation>
+    </message>
+    <message>
+        <source>Liniendiagramm</source>
+        <translation>Gráfico de linhas</translation>
+    </message>
+    <message>
+        <source>Flächendiagramm</source>
+        <translation>Gráfico de área</translation>
+    </message>
+    <message>
+        <source>Kreisdiagramm</source>
+        <translation>Gráfico de pizza</translation>
+    </message>
+    <message>
+        <source>Ringdiagramm</source>
+        <translation>Gráfico de rosca</translation>
+    </message>
+    <message>
+        <source>Fortschrittsanzeige</source>
+        <translation>Indicador de progresso</translation>
+    </message>
+    <message>
+        <source>Hausfarben (CI «%1»)</source>
+        <translation>Cores da marca (CI “%1”)</translation>
+    </message>
+    <message>
+        <source>Dokumentfarben</source>
+        <translation>Cores do documento</translation>
+    </message>
+    <message>
+        <source>Umsatz nach Quartal</source>
+        <translation>Faturamento por trimestre</translation>
+    </message>
+    <message>
+        <source>Besucher pro Monat</source>
+        <translation>Visitantes por mês</translation>
+    </message>
+    <message>
+        <source>Verkauf nach Kanal</source>
+        <translation>Vendas por canal</translation>
+    </message>
+    <message>
+        <source>Links</source>
+        <translation>Esquerda</translation>
+    </message>
+    <message>
+        <source>Zentriert</source>
+        <translation>Centro</translation>
+    </message>
+    <message>
+        <source>Rechts</source>
+        <translation>Direita</translation>
+    </message>
+    <message>
+        <source>Oben</source>
+        <translation>Topo</translation>
+    </message>
+    <message>
+        <source>Mitte</source>
+        <translation>Meio</translation>
+    </message>
+    <message>
+        <source>Unten</source>
+        <translation>Base</translation>
+    </message>
+    <message>
+        <source>Ganz nach vorne</source>
+        <translation>Trazer para a frente</translation>
+    </message>
+    <message>
+        <source>Nach vorne</source>
+        <translation>Avançar</translation>
+    </message>
+    <message>
+        <source>Nach hinten</source>
+        <translation>Recuar</translation>
+    </message>
+    <message>
+        <source>Ganz nach hinten</source>
+        <translation>Enviar para trás</translation>
+    </message>
+    <message>
+        <source>Wählen Sie zuerst genau ein Objekt aus, dessen Format Sie übertragen möchten.</source>
+        <translation>Primeiro selecione exatamente um objeto cuja formatação você deseja copiar.</translation>
+    </message>
+    <message>
+        <source>Format übertragen.</source>
+        <translation>Formatação copiada.</translation>
+    </message>
+    <message>
+        <source>Dieses Objekt hat das Format schon oder ist gesperrt.</source>
+        <translation>Este objeto já tem a formatação ou está bloqueado.</translation>
+    </message>
+    <message>
+        <source>Klicken Sie auf das Objekt, das dieses Format bekommen soll (Esc bricht ab).</source>
+        <translation>Clique no objeto que deve receber esta formatação (Esc cancela).</translation>
+    </message>
 </context>
 <context>
     <name>media</name>
@@ -3550,6 +3922,18 @@
     <message>
         <source>Punkt</source>
         <translation>Ponto</translation>
+    </message>
+    <message>
+        <source>Dreieck offen</source>
+        <translation>Triângulo aberto</translation>
+    </message>
+    <message>
+        <source>Quadrat offen</source>
+        <translation>Quadrado aberto</translation>
+    </message>
+    <message>
+        <source>Raute offen</source>
+        <translation>Losango aberto</translation>
     </message>
 </context>
 <context>
@@ -5491,6 +5875,37 @@ O valor da última expressão é devolvido (para dados usar JSON.stringify(...))
     </message>
 </context>
 <context>
+    <name>vek::AltTextDialog</name>
+    <message>
+        <source>Alternativtext</source>
+        <translation>Texto alternativo</translation>
+    </message>
+    <message>
+        <source>Beschreiben Sie in einem Satz, was das Bild zeigt. Bildschirmleser lesen ihn vor; in SVG und HTML steht er beim Bild, im PDF als Beschreibung eines Links.</source>
+        <translation>Descreva em uma frase o que a imagem mostra. Os leitores de tela a leem em voz alta; em SVG e HTML ela fica junto à imagem, no PDF como descrição de um link.</translation>
+    </message>
+    <message>
+        <source>z. B. «Drei Kinder lachen auf einer Wiese vor dem Schulhaus»</source>
+        <translation>p. ex. “Três crianças rindo em um gramado em frente à escola”</translation>
+    </message>
+    <message>
+        <source>Reine Zierde (Linien, Hintergründe) braucht keinen Alternativtext.</source>
+        <translation>Elementos puramente decorativos (linhas, fundos) não precisam de texto alternativo.</translation>
+    </message>
+    <message>
+        <source>Abbrechen</source>
+        <translation>Cancelar</translation>
+    </message>
+    <message>
+        <source>%1 von etwa %2 Zeichen</source>
+        <translation>%1 de cerca de %2 caracteres</translation>
+    </message>
+    <message>
+        <source>kürzer ist besser</source>
+        <translation>quanto mais curto, melhor</translation>
+    </message>
+</context>
+<context>
     <name>vek::BitmapEffectsDocker</name>
     <message>
         <source>Häkchen (Auge): Effekt ein/aus; Doppelklick: Einstellungen</source>
@@ -5738,6 +6153,10 @@ O valor da última expressão é devolvido (para dados usar JSON.stringify(...))
         <translation>Voltar (Page Up)</translation>
     </message>
     <message>
+        <source>Link: %1</source>
+        <translation>Link: %1</translation>
+    </message>
+    <message>
         <source>Buchansicht</source>
         <translation>Visualização de livro</translation>
     </message>
@@ -5795,6 +6214,272 @@ O valor da última expressão é devolvido (para dados usar JSON.stringify(...))
     <message>
         <source>Zurücksetzen</source>
         <translation>Redefinir</translation>
+    </message>
+</context>
+<context>
+    <name>vek::ChartDialog</name>
+    <message>
+        <source>Diagramm einfügen</source>
+        <translation>Inserir gráfico</translation>
+    </message>
+    <message>
+        <source>Diagrammdaten bearbeiten</source>
+        <translation>Editar dados do gráfico</translation>
+    </message>
+    <message>
+        <source>Vorschau</source>
+        <translation>Visualização</translation>
+    </message>
+    <message>
+        <source>Darstellung</source>
+        <translation>Aparência</translation>
+    </message>
+    <message>
+        <source>Farben und Schrift</source>
+        <translation>Cores e fonte</translation>
+    </message>
+    <message>
+        <source>Einfügen</source>
+        <translation>Inserir</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
+    <message>
+        <source>Abbrechen</source>
+        <translation>Cancelar</translation>
+    </message>
+    <message>
+        <source>Daten</source>
+        <translation>Dados</translation>
+    </message>
+    <message>
+        <source>Kategorie (Zeile) hinzufügen</source>
+        <translation>Adicionar categoria (linha)</translation>
+    </message>
+    <message>
+        <source>Markierte Zeilen entfernen</source>
+        <translation>Remover as linhas selecionadas</translation>
+    </message>
+    <message>
+        <source>Reihe (Spalte) hinzufügen</source>
+        <translation>Adicionar série (coluna)</translation>
+    </message>
+    <message>
+        <source>Markierte Reihen entfernen</source>
+        <translation>Remover as séries selecionadas</translation>
+    </message>
+    <message>
+        <source>Tabelle aus der Zwischenablage übernehmen (Excel, LibreOffice Calc)</source>
+        <translation>Usar a tabela da área de transferência (Excel, LibreOffice Calc)</translation>
+    </message>
+    <message>
+        <source>Tabelle importieren (CSV, Excel, Calc) …</source>
+        <translation>Importar tabela (CSV, Excel, Calc) …</translation>
+    </message>
+    <message>
+        <source>Tabelle importieren</source>
+        <translation>Importar tabela</translation>
+    </message>
+    <message>
+        <source>Tabellen (*.csv *.tsv *.txt *.xlsx *.ods);;Alle Dateien (*)</source>
+        <translation>Tabelas (*.csv *.tsv *.txt *.xlsx *.ods);;Todos os arquivos (*)</translation>
+    </message>
+    <message>
+        <source>ohne Titel</source>
+        <translation>sem título</translation>
+    </message>
+    <message>
+        <source>Titel:</source>
+        <translation>Título:</translation>
+    </message>
+    <message>
+        <source>Keine</source>
+        <translation>Nenhuma</translation>
+    </message>
+    <message>
+        <source>Oben</source>
+        <translation>Em cima</translation>
+    </message>
+    <message>
+        <source>Rechts</source>
+        <translation>À direita</translation>
+    </message>
+    <message>
+        <source>Unten</source>
+        <translation>Embaixo</translation>
+    </message>
+    <message>
+        <source>Legende:</source>
+        <translation>Legenda:</translation>
+    </message>
+    <message>
+        <source>Werte anzeigen</source>
+        <translation>Mostrar valores</translation>
+    </message>
+    <message>
+        <source>Gitternetzlinien</source>
+        <translation>Linhas de grade</translation>
+    </message>
+    <message>
+        <source>Gestapelt</source>
+        <translation>Empilhado</translation>
+    </message>
+    <message>
+        <source>Geglättet</source>
+        <translation>Suavizado</translation>
+    </message>
+    <message>
+        <source>Punkte zeigen</source>
+        <translation>Mostrar pontos</translation>
+    </message>
+    <message>
+        <source>Anzeigen:</source>
+        <translation>Mostrar:</translation>
+    </message>
+    <message>
+        <source>keine</source>
+        <translation>nenhuma</translation>
+    </message>
+    <message>
+        <source>Einheit der Werte, z. B. %, CHF oder kg</source>
+        <translation>Unidade dos valores, p. ex. %, CHF ou kg</translation>
+    </message>
+    <message>
+        <source>Nachkommastellen:</source>
+        <translation>Casas decimais:</translation>
+    </message>
+    <message>
+        <source>Automatisch</source>
+        <translation>Automático</translation>
+    </message>
+    <message>
+        <source>Einheit:</source>
+        <translation>Unidade:</translation>
+    </message>
+    <message>
+        <source>Startwinkel:</source>
+        <translation>Ângulo inicial:</translation>
+    </message>
+    <message>
+        <source>Lochgrösse:</source>
+        <translation>Tamanho do furo:</translation>
+    </message>
+    <message>
+        <source>Der Wert in der Tabelle ist so viel von diesem Maximum (100 = Prozent)</source>
+        <translation>O valor da tabela é medido em relação a este máximo (100 = porcentagem)</translation>
+    </message>
+    <message>
+        <source>Maximum:</source>
+        <translation>Máximo:</translation>
+    </message>
+    <message>
+        <source>Ring</source>
+        <translation>Anel</translation>
+    </message>
+    <message>
+        <source>Balken</source>
+        <translation>Barra</translation>
+    </message>
+    <message>
+        <source>Darstellung:</source>
+        <translation>Estilo:</translation>
+    </message>
+    <message>
+        <source>Eigene Farben</source>
+        <translation>Cores personalizadas</translation>
+    </message>
+    <message>
+        <source>Farbreihe:</source>
+        <translation>Paleta:</translation>
+    </message>
+    <message>
+        <source>Je Reihe:</source>
+        <translation>Por série:</translation>
+    </message>
+    <message>
+        <source>Schriftfarbe</source>
+        <translation>Cor do texto</translation>
+    </message>
+    <message>
+        <source>Schrift:</source>
+        <translation>Texto:</translation>
+    </message>
+    <message>
+        <source>Fläche hinter dem Diagramm</source>
+        <translation>Área atrás do gráfico</translation>
+    </message>
+    <message>
+        <source>Hintergrund des Diagramms</source>
+        <translation>Fundo do gráfico</translation>
+    </message>
+    <message>
+        <source>Hintergrund:</source>
+        <translation>Fundo:</translation>
+    </message>
+    <message>
+        <source>Schriftgrösse:</source>
+        <translation>Tamanho da fonte:</translation>
+    </message>
+    <message>
+        <source>Ecken der Säulen:</source>
+        <translation>Cantos das colunas:</translation>
+    </message>
+    <message>
+        <source>Linienstärke:</source>
+        <translation>Espessura da linha:</translation>
+    </message>
+    <message>
+        <source>Erste Zeile: Namen der Reihen; erste Spalte: Kategorien</source>
+        <translation>Primeira linha: nomes das séries; primeira coluna: categorias</translation>
+    </message>
+    <message>
+        <source>Kategorie</source>
+        <translation>Categoria</translation>
+    </message>
+    <message>
+        <source>Reihe %1</source>
+        <translation>Série %1</translation>
+    </message>
+    <message>
+        <source>Name</source>
+        <translation>Nome</translation>
+    </message>
+    <message>
+        <source>%1 Kategorien, %2 Reihen</source>
+        <translation>%1 categorias, %2 séries</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n Zelle(n) ohne Zahl (rot) bleiben leer</source>
+        <translation>
+            <numerusform>%n célula sem número (em vermelho) fica vazia</numerusform>
+            <numerusform>%n células sem número (em vermelho) ficam vazias</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Tabellen aus Excel oder LibreOffice Calc mit Strg+V einfügen</source>
+        <translation>Cole tabelas do Excel ou do LibreOffice Calc com Ctrl+V</translation>
+    </message>
+    <message>
+        <source>Neu %1</source>
+        <translation>Novo %1</translation>
+    </message>
+    <message>
+        <source>In «%1» steht keine Tabelle.</source>
+        <translation>“%1” não contém nenhuma tabela.</translation>
+    </message>
+    <message>
+        <source>In «%1» stehen keine Zahlen.</source>
+        <translation>“%1” não contém números.</translation>
+    </message>
+    <message>
+        <source>Farbe von «%1»</source>
+        <translation>Cor de “%1”</translation>
+    </message>
+    <message>
+        <source>Je Kategorie:</source>
+        <translation>Por categoria:</translation>
     </message>
 </context>
 <context>
@@ -7269,6 +7954,37 @@ Clique esquerdo: remover preenchimento · Clique direito: remover contorno</tran
     </message>
 </context>
 <context>
+    <name>vek::DownloadPanel</name>
+    <message>
+        <source>Herunterladen</source>
+        <translation>Baixar</translation>
+    </message>
+    <message>
+        <source>Seiten:</source>
+        <translation>Páginas:</translation>
+    </message>
+    <message>
+        <source>Alle (%1)</source>
+        <translation>Todas (%1)</translation>
+    </message>
+    <message>
+        <source>Nur</source>
+        <translation>Somente</translation>
+    </message>
+    <message>
+        <source>z. B. 1-3, 5</source>
+        <translation>p. ex. 1-3, 5</translation>
+    </message>
+    <message>
+        <source>Seitennummern, z. B. 1-3, 5</source>
+        <translation>Números de página, p. ex. 1-3, 5</translation>
+    </message>
+    <message>
+        <source>Bitte Seiten angeben, z. B. 1-3</source>
+        <translation>Informe as páginas, p. ex. 1-3</translation>
+    </message>
+</context>
+<context>
     <name>vek::Editor</name>
     <message>
         <source>Ausrichten</source>
@@ -7735,6 +8451,10 @@ Clique esquerdo: remover preenchimento · Clique direito: remover contorno</tran
         <translation>Converter em curvas</translation>
     </message>
     <message>
+        <source>Diagramm</source>
+        <translation>Gráfico</translation>
+    </message>
+    <message>
         <source>Kontur</source>
         <translation>Contorno</translation>
     </message>
@@ -8013,6 +8733,42 @@ Clique esquerdo: remover preenchimento · Clique direito: remover contorno</tran
     <message>
         <source>CI-Verknüpfung lösen</source>
         <translation>Desvincular CI</translation>
+    </message>
+    <message>
+        <source>Grösse ändern</source>
+        <translation>Redimensionar</translation>
+    </message>
+    <message>
+        <source>Ausblenden</source>
+        <translation>Ocultar</translation>
+    </message>
+    <message>
+        <source>Einblenden</source>
+        <translation>Mostrar</translation>
+    </message>
+    <message>
+        <source>Hintergrund</source>
+        <translation>Fundo</translation>
+    </message>
+    <message>
+        <source>An Seite ausrichten</source>
+        <translation>Alinhar à página</translation>
+    </message>
+    <message>
+        <source>Format übertragen</source>
+        <translation>Pincel de Formatação</translation>
+    </message>
+    <message>
+        <source>Link entfernen</source>
+        <translation>Remover link</translation>
+    </message>
+    <message>
+        <source>Link</source>
+        <translation>Link</translation>
+    </message>
+    <message>
+        <source>Alternativtext</source>
+        <translation>Texto alternativo</translation>
     </message>
 </context>
 <context>
@@ -8321,6 +9077,14 @@ Clique esquerdo: remover preenchimento · Clique direito: remover contorno</tran
         <translation>Nenhuma</translation>
     </message>
     <message>
+        <source>Empfohlen</source>
+        <translation>Recomendadas</translation>
+    </message>
+    <message>
+        <source>Rund 30 beliebte Familien aus allen Kategorien</source>
+        <translation>Cerca de 30 famílias populares de todas as categorias</translation>
+    </message>
+    <message>
         <source>Wie installiert</source>
         <translation>Como instalado</translation>
     </message>
@@ -8367,6 +9131,18 @@ Clique esquerdo: remover preenchimento · Clique direito: remover contorno</tran
     <message>
         <source>%1 · %2 · %3</source>
         <translation>%1 · %2 · %3</translation>
+    </message>
+    <message>
+        <source>Die mitgelieferten Schriften installiert und entfernt das Setup von TANGENTA.
+
+Öffnen Sie Einstellungen › Apps › TANGENTA › Ändern und wählen Sie im Register «Fonts», welche Schriften Windows für alle Programme bereitstellt.</source>
+        <translation>As fontes incluídas são instaladas e removidas pelo instalador do TANGENTA.
+
+Abra Configurações › Aplicativos › TANGENTA › Modificar e escolha na aba “Fontes” quais fontes o Windows disponibiliza para todos os programas.</translation>
+    </message>
+    <message>
+        <source>Setup öffnen</source>
+        <translation>Abrir o instalador</translation>
     </message>
     <message>
         <source>wird installiert</source>
@@ -8936,6 +9712,10 @@ clique duplo adiciona uma, Del a exclui</translation>
         <translation>Descreva o motivo, p. ex. “rack de servidor” ou “monitor”</translation>
     </message>
     <message>
+        <source>Motiv, z.B. „See bei Nacht“</source>
+        <translation>Motivo, p. ex. “lago à noite”</translation>
+    </message>
+    <message>
         <source>Fotos und Symbole</source>
         <translation>Fotos e ícones</translation>
     </message>
@@ -8950,6 +9730,10 @@ clique duplo adiciona uma, Del a exclui</translation>
     <message>
         <source>Suchen</source>
         <translation>Pesquisar</translation>
+    </message>
+    <message>
+        <source>Quellen und Lizenzen</source>
+        <translation>Fontes e licenças</translation>
     </message>
     <message>
         <source>Kein Schlüssel hinterlegt: Optionen &gt; Global &gt; Bildersuche.</source>
@@ -9307,10 +10091,6 @@ clique duplo adiciona uma, Del a exclui</translation>
         <translation> – imposicao.pdf</translation>
     </message>
     <message>
-        <source>PDF (*.pdf)</source>
-        <translation>PDF (*.pdf)</translation>
-    </message>
-    <message>
         <source>Als PDF speichern</source>
         <translation>Salvar como PDF</translation>
     </message>
@@ -9634,6 +10414,101 @@ clique duplo adiciona uma, Del a exclui</translation>
     </message>
 </context>
 <context>
+    <name>vek::LinkDialog</name>
+    <message>
+        <source>Webseite</source>
+        <translation>Site</translation>
+    </message>
+    <message>
+        <source>E-Mail</source>
+        <translation>E-mail</translation>
+    </message>
+    <message>
+        <source>Telefon</source>
+        <translation>Telefone</translation>
+    </message>
+    <message>
+        <source>Seite im Dokument</source>
+        <translation>Página do documento</translation>
+    </message>
+    <message>
+        <source>Link</source>
+        <translation>Link</translation>
+    </message>
+    <message>
+        <source>Link einfügen</source>
+        <translation>Inserir link</translation>
+    </message>
+    <message>
+        <source>Link ändern</source>
+        <translation>Alterar link</translation>
+    </message>
+    <message>
+        <source>Das Dokument hat nur eine Seite.</source>
+        <translation>O documento tem só uma página.</translation>
+    </message>
+    <message>
+        <source>Seite %1</source>
+        <translation>Página %1</translation>
+    </message>
+    <message>
+        <source>Seite %1 – %2</source>
+        <translation>Página %1 – %2</translation>
+    </message>
+    <message>
+        <source>Adresse:</source>
+        <translation>Endereço:</translation>
+    </message>
+    <message>
+        <source>Verlinkten Text unterstreichen</source>
+        <translation>Sublinhar o texto com link</translation>
+    </message>
+    <message>
+        <source>So sieht man im PDF, wo man klicken kann.</source>
+        <translation>Assim se vê no PDF onde é possível clicar.</translation>
+    </message>
+    <message>
+        <source>Abbrechen</source>
+        <translation>Cancelar</translation>
+    </message>
+    <message>
+        <source>Link entfernen</source>
+        <translation>Remover link</translation>
+    </message>
+    <message>
+        <source>name@beispiel.ch</source>
+        <translation>nome@exemplo.com</translation>
+    </message>
+    <message>
+        <source>+41 71 123 45 67</source>
+        <translation>+41 71 123 45 67</translation>
+    </message>
+    <message>
+        <source>www.beispiel.ch</source>
+        <translation>www.exemplo.com</translation>
+    </message>
+    <message>
+        <source>Geben Sie eine Adresse ein; «https://» ergänzt TANGENTA selbst.</source>
+        <translation>Digite um endereço; o TANGENTA acrescenta “https://” sozinho.</translation>
+    </message>
+    <message>
+        <source>Keine gültige Mailadresse.</source>
+        <translation>Endereço de e-mail inválido.</translation>
+    </message>
+    <message>
+        <source>Keine gültige Telefonnummer (Ziffern, Leerzeichen, + - / ( )).</source>
+        <translation>Número de telefone inválido (dígitos, espaços, + - / ( )).</translation>
+    </message>
+    <message>
+        <source>Keine gültige Webadresse.</source>
+        <translation>Endereço web inválido.</translation>
+    </message>
+    <message>
+        <source>Wird gespeichert als: %1</source>
+        <translation>Será salvo como: %1</translation>
+    </message>
+</context>
+<context>
     <name>vek::MainWindow</name>
     <message>
         <source>Keine</source>
@@ -9853,6 +10728,10 @@ clique duplo adiciona uma, Del a exclui</translation>
         <translation>Resolução baixa: %1</translation>
     </message>
     <message>
+        <source>Abhilfe: «Bitmaps › Auflösung mit KI erhöhen …» rechnet sie hoch.</source>
+        <translation>Solução: “Bitmaps › Aumentar resolução com IA …” aumenta a resolução delas.</translation>
+    </message>
+    <message>
         <source>Seriend&amp;ruck …</source>
         <translation>&amp;Impressão em série …</translation>
     </message>
@@ -9971,6 +10850,26 @@ clique duplo adiciona uma, Del a exclui</translation>
     <message>
         <source>Schweizer QR-&amp;Rechnung …</source>
         <translation>&amp;Fatura QR suíça …</translation>
+    </message>
+    <message>
+        <source>Dia&amp;gramm</source>
+        <translation>&amp;Gráfico</translation>
+    </message>
+    <message>
+        <source>&amp;Diagramm …</source>
+        <translation>&amp;Gráfico …</translation>
+    </message>
+    <message>
+        <source>Diagramm einfügen: Art wählen und Daten eingeben oder einfügen</source>
+        <translation>Inserir gráfico: escolher o tipo e digitar ou colar os dados</translation>
+    </message>
+    <message>
+        <source>%1 mit Beispieldaten in die Mitte der Seite einfügen</source>
+        <translation>%1: inserir com dados de exemplo no centro da página</translation>
+    </message>
+    <message>
+        <source>Mock&amp;up …</source>
+        <translation>Mock&amp;up …</translation>
     </message>
     <message>
         <source>&amp;Klonen</source>
@@ -10237,6 +11136,14 @@ O TANGENTA processa imagens internamente com 16 bits por canal (dados brutos de 
         <translation>Í&amp;ndice …</translation>
     </message>
     <message>
+        <source>Auflösung mit KI &amp;erhöhen …</source>
+        <translation>Aumentar &amp;resolução com IA …</translation>
+    </message>
+    <message>
+        <source>Fotos mit zu wenig Auflösung für den Druck mit KI hochrechnen; die Grösse auf der Seite bleibt</source>
+        <translation>Aumentar com IA a resolução de fotos insuficiente para impressão; o tamanho na página não muda</translation>
+    </message>
+    <message>
         <source>Schriften &amp;installieren …</source>
         <translation>&amp;Instalar fontes …</translation>
     </message>
@@ -10251,6 +11158,11 @@ O TANGENTA processa imagens internamente com 16 bits por canal (dados brutos de 
     <message>
         <source>Aktualisiert; bei einer platzierten Seite fehlt die Quelle.</source>
         <translation>Atualizado; falta a origem de uma página colocada.</translation>
+    </message>
+    <message>
+        <source>Kontur</source>
+        <comment>Umrisslinie</comment>
+        <translation>Contorno</translation>
     </message>
     <message>
         <source>Anpassungen</source>
@@ -10299,6 +11211,29 @@ Suas alterações continuam aí: salve novamente ou guarde-as com «Salvar como�
     <message>
         <source>Zurückgespeichert: %1</source>
         <translation>Salvo de volta: %1</translation>
+    </message>
+    <message>
+        <source>Auflösung mit KI erhöhen</source>
+        <translation>Aumentar resolução com IA</translation>
+    </message>
+    <message>
+        <source>Auflösung wird mit KI erhöht …</source>
+        <translation>Aumentando a resolução com IA …</translation>
+    </message>
+    <message>
+        <source>Abgebrochen; die Bilder bleiben, wie sie waren.</source>
+        <translation>Cancelado; as imagens ficam como estavam.</translation>
+    </message>
+    <message>
+        <source>Das Hochrechnen ging nicht: %1</source>
+        <translation>Não foi possível aumentar a resolução: %1</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n Bild(er) mit KI hochgerechnet.</source>
+        <translation>
+            <numerusform>Resolução aumentada com IA em %n imagem.</numerusform>
+            <numerusform>Resolução aumentada com IA em %n imagens.</numerusform>
+        </translation>
     </message>
     <message>
         <source>Von Adresse öffnen</source>
@@ -11694,8 +12629,180 @@ Suas alterações continuam aí: salve novamente ou guarde-as com «Salvar como�
         <translation>Caixa de ferramentas</translation>
     </message>
     <message>
+        <source>Herunterladen …</source>
+        <translation>Baixar …</translation>
+    </message>
+    <message>
+        <source>PDF für die Druckerei, PDF zum Verschicken, Bild oder SVG</source>
+        <translation>PDF para a gráfica, PDF para enviar, imagem ou SVG</translation>
+    </message>
+    <message>
+        <source>Grösse ändern …</source>
+        <translation>Redimensionar …</translation>
+    </message>
+    <message>
+        <source>Dasselbe Dokument in einem anderen Format, der Inhalt wird eingepasst</source>
+        <translation>O mesmo documento em outro formato; o conteúdo é ajustado</translation>
+    </message>
+    <message>
+        <source>Alles zum Einfügen</source>
+        <translation>Tudo para inserir</translation>
+    </message>
+    <message>
+        <source>Hier finden Sie Vorlagen, Elemente, Text und Fotos: anklicken oder auf die Seite ziehen.</source>
+        <translation>Aqui você encontra modelos, elementos, texto e fotos: clique ou arraste-os para a página.</translation>
+    </message>
+    <message>
+        <source>Ändern</source>
+        <translation>Editar</translation>
+    </message>
+    <message>
+        <source>Wählen Sie etwas auf der Seite aus – hier oben ändern Sie dann Farbe, Schrift und Grösse.</source>
+        <translation>Selecione algo na página – aqui em cima você muda a cor, a fonte e o tamanho.</translation>
+    </message>
+    <message>
+        <source>Fertig?</source>
+        <translation>Pronto?</translation>
+    </message>
+    <message>
+        <source>Hier speichern Sie als PDF für die Druckerei oder als Bild für Web und Social Media.</source>
+        <translation>Aqui você salva como PDF para a gráfica ou como imagem para a web e as redes sociais.</translation>
+    </message>
+    <message>
+        <source>Hinweise wieder anzeigen</source>
+        <translation>Mostrar dicas novamente</translation>
+    </message>
+    <message>
+        <source>Die drei Hinweise zu Seitenleiste, Kontextleiste und «Herunterladen» noch einmal zeigen</source>
+        <translation>Mostrar mais uma vez as três dicas sobre a barra lateral, a barra contextual e “Baixar”</translation>
+    </message>
+    <message>
+        <source>Seite einrichten …</source>
+        <translation>Configurar página …</translation>
+    </message>
+    <message>
+        <source>/Seitengrösse</source>
+        <translation>/Tamanho da página</translation>
+    </message>
+    <message>
+        <source>Hintergrund …</source>
+        <translation>Fundo …</translation>
+    </message>
+    <message>
+        <source>/Hintergrund</source>
+        <translation>/Fundo</translation>
+    </message>
+    <message>
+        <source>Seiten verwalten …</source>
+        <translation>Gerenciar páginas …</translation>
+    </message>
+    <message>
+        <source>Diagrammdaten bearbeiten …</source>
+        <translation>Editar dados do gráfico …</translation>
+    </message>
+    <message>
+        <source>Format übertragen</source>
+        <translation>Pincel de Formatação</translation>
+    </message>
+    <message>
+        <source>An Seite ausrichten</source>
+        <translation>Alinhar à página</translation>
+    </message>
+    <message>
+        <source>Ebene</source>
+        <translation>Camada</translation>
+    </message>
+    <message>
+        <source>Alle Befehle …</source>
+        <translation>Todos os comandos …</translation>
+    </message>
+    <message>
+        <source>Das volle Kontextmenü wie in «Fortgeschritten»</source>
+        <translation>O menu de contexto completo como em “Avançado”</translation>
+    </message>
+    <message>
+        <source>In Formen und Texte umwandeln</source>
+        <translation>Converter em formas e textos</translation>
+    </message>
+    <message>
+        <source>Transformieren …</source>
+        <translation>Transformar …</translation>
+    </message>
+    <message>
+        <source>Objekteigenschaften …</source>
+        <translation>Propriedades do objeto …</translation>
+    </message>
+    <message>
+        <source>Zeichen und Absatz …</source>
+        <translation>Caractere e parágrafo …</translation>
+    </message>
+    <message>
+        <source>Stile …</source>
+        <translation>Estilos …</translation>
+    </message>
+    <message>
+        <source>Füllung …</source>
+        <translation>Preenchimento …</translation>
+    </message>
+    <message>
+        <source>Farbverlauf …</source>
+        <translation>Preenchimento gradiente …</translation>
+    </message>
+    <message>
+        <source>Konturstift …</source>
+        <translation>Caneta de contorno …</translation>
+    </message>
+    <message>
+        <source>Ecken …</source>
+        <translation>Cantos …</translation>
+    </message>
+    <message>
+        <source>%1 – druckfertig.pdf</source>
+        <translation>%1 – pronto-para-impressao.pdf</translation>
+    </message>
+    <message>
+        <source>Wird heruntergeladen: %1 …</source>
+        <translation>Baixando: %1 …</translation>
+    </message>
+    <message>
+        <source>Heruntergeladen: %1</source>
+        <translation>Baixado: %1</translation>
+    </message>
+    <message>
+        <source>%1 Dateien heruntergeladen nach %2</source>
+        <translation>%1 arquivos baixados em %2</translation>
+    </message>
+    <message>
+        <source> (ohne Ghostscript fehlt: %1)</source>
+        <translation> (sem o Ghostscript falta: %1)</translation>
+    </message>
+    <message>
+        <source>Grösse ändern</source>
+        <translation>Redimensionar</translation>
+    </message>
+    <message>
+        <source>Die Kopie liess sich nicht anlegen.
+
+%1</source>
+        <translation>Não foi possível criar a cópia.
+
+%1</translation>
+    </message>
+    <message>
         <source>%1 (%2)</source>
         <translation>%1 (%2)</translation>
+    </message>
+    <message>
+        <source>Das Seitenformat ist durch das CI gesperrt.</source>
+        <translation>O formato da página está bloqueado pelo CI.</translation>
+    </message>
+    <message>
+        <source>Kopie im Format %1 angelegt; der Inhalt ist eingepasst und mittig.</source>
+        <translation>Cópia criada no formato %1; o conteúdo está ajustado e centralizado.</translation>
+    </message>
+    <message>
+        <source>Format %1: der Inhalt ist eingepasst und mittig.</source>
+        <translation>Formato %1: o conteúdo está ajustado e centralizado.</translation>
     </message>
     <message>
         <source>Auswahl</source>
@@ -12902,6 +14009,14 @@ Suas alterações continuam aí: salve novamente ou guarde-as com «Salvar como�
         <translation>Inserir código QR</translation>
     </message>
     <message>
+        <source>Diagramm einfügen</source>
+        <translation>Inserir gráfico</translation>
+    </message>
+    <message>
+        <source>Diagrammdaten bearbeiten</source>
+        <translation>Editar dados do gráfico</translation>
+    </message>
+    <message>
         <source>QR-Rechnung einfügen</source>
         <translation>Inserir fatura QR</translation>
     </message>
@@ -13887,6 +15002,54 @@ Suas alterações continuam aí: salve novamente ou guarde-as com «Salvar como�
         <source>Export abgebrochen: Das gewählte Objekt verstösst gegen das CI. Nach dem Korrigieren erneut exportieren.</source>
         <translation>Exportação cancelada: o objeto escolhido viola o CI. Exporte novamente depois de corrigi-lo.</translation>
     </message>
+    <message>
+        <source>&amp;Link …</source>
+        <translation>&amp;Link …</translation>
+    </message>
+    <message>
+        <source>Webadresse, Mail, Telefonnummer oder Seite an die Auswahl bzw. den markierten Text hängen; im PDF anklickbar</source>
+        <translation>Associar um endereço web, e-mail, número de telefone ou página à seleção ou ao texto marcado; clicável no PDF</translation>
+    </message>
+    <message>
+        <source>&amp;Alternativtext …</source>
+        <translation>Texto &amp;alternativo …</translation>
+    </message>
+    <message>
+        <source>Kurze Beschreibung eines Bildes oder einer Grafik für Bildschirmleser (PDF, SVG, HTML)</source>
+        <translation>Breve descrição de uma imagem ou gráfico para leitores de tela (PDF, SVG, HTML)</translation>
+    </message>
+    <message>
+        <source>Markieren Sie zuerst den Text, der zum Link werden soll.</source>
+        <translation>Primeiro marque o texto que deve virar o link.</translation>
+    </message>
+    <message>
+        <source>Für den markierten Text «%1»</source>
+        <translation>Para o texto marcado “%1”</translation>
+    </message>
+    <message>
+        <source>Wählen Sie zuerst ein Objekt aus oder markieren Sie beim Schreiben Text.</source>
+        <translation>Primeiro selecione um objeto ou marque texto ao digitar.</translation>
+    </message>
+    <message>
+        <source>Für «%1»</source>
+        <translation>Para “%1”</translation>
+    </message>
+    <message>
+        <source>Für %1 markierte Objekte</source>
+        <translation>Para %1 objetos selecionados</translation>
+    </message>
+    <message>
+        <source>Wählen Sie zuerst ein Bild oder eine Grafik aus.</source>
+        <translation>Primeiro selecione uma imagem ou um gráfico.</translation>
+    </message>
+    <message>
+        <source>Zoom 100 %</source>
+        <translation>Zoom 100%</translation>
+    </message>
+    <message>
+        <source>Umriss ein/aus</source>
+        <translation>Aramado liga/desliga</translation>
+    </message>
 </context>
 <context>
     <name>vek::MaterialBrowser</name>
@@ -14137,6 +15300,21 @@ Suas alterações continuam aí: salve novamente ou guarde-as com «Salvar como�
     <message>
         <source>Eigene Sprühliste</source>
         <translation>Lista de pulverização personalizada</translation>
+    </message>
+</context>
+<context>
+    <name>vek::MockupObject</name>
+    <message>
+        <source>Design in der Fläche</source>
+        <translation>Ajuste do design</translation>
+    </message>
+    <message>
+        <source>Füllen</source>
+        <translation>Preencher</translation>
+    </message>
+    <message>
+        <source>Ganz zeigen</source>
+        <translation>Mostrar inteiro</translation>
     </message>
 </context>
 <context>
@@ -15137,6 +16315,38 @@ Suas alterações continuam aí: salve novamente ou guarde-as com «Salvar como�
         <translation>Bloqueado</translation>
     </message>
     <message>
+        <source>keiner</source>
+        <translation>nenhum</translation>
+    </message>
+    <message>
+        <source>Webadresse, Mailadresse oder Telefonnummer; im PDF anklickbar</source>
+        <translation>Endereço web, endereço de e-mail ou número de telefone; clicável no PDF</translation>
+    </message>
+    <message>
+        <source>Link:</source>
+        <translation>Link:</translation>
+    </message>
+    <message>
+        <source>Link bearbeiten …</source>
+        <translation>Editar link …</translation>
+    </message>
+    <message>
+        <source>Kurze Beschreibung für Bildschirmleser</source>
+        <translation>Breve descrição para leitores de tela</translation>
+    </message>
+    <message>
+        <source>Alternativtext:</source>
+        <translation>Texto alternativo:</translation>
+    </message>
+    <message>
+        <source>Alternativtext bearbeiten …</source>
+        <translation>Editar texto alternativo …</translation>
+    </message>
+    <message>
+        <source>Keine gültige Adresse</source>
+        <translation>Endereço inválido</translation>
+    </message>
+    <message>
         <source>Füllung</source>
         <translation>Preenchimento</translation>
     </message>
@@ -15297,6 +16507,38 @@ Suas alterações continuam aí: salve novamente ou guarde-as com «Salvar como�
     <message>
         <source>«Begrüssungsbildschirm» und «Nichts» starten ohne Dokument mit der Startseite (Neu, Öffnen, zuletzt geöffnete Dateien).</source>
         <translation>«Tela de boas-vindas» e «Nada» iniciam sem documento, com a página inicial (Novo, Abrir, arquivos recentes).</translation>
+    </message>
+    <message>
+        <source>Perspektive</source>
+        <translation>Perspectiva</translation>
+    </message>
+    <message>
+        <source>Perspektive beim Start:</source>
+        <translation>Perspectiva ao iniciar:</translation>
+    </message>
+    <message>
+        <source>Einfach</source>
+        <translation>Simples</translation>
+    </message>
+    <message>
+        <source>Fortgeschritten</source>
+        <translation>Avançado</translation>
+    </message>
+    <message>
+        <source>Zuletzt verwendet</source>
+        <translation>Última usada</translation>
+    </message>
+    <message>
+        <source>Beim Anlegen und Öffnen nach der Perspektive fragen</source>
+        <translation>Perguntar pela perspectiva ao criar e abrir</translation>
+    </message>
+    <message>
+        <source>«Einfach» zeigt Vorlagen, Formen, Text und Fotos mit wenigen Klicks, «Fortgeschritten» alle Werkzeuge, Menüs und Andockfenster. Wechseln: oben rechts neben den Menüs oder unter Fenster › Perspektive.</source>
+        <translation>“Simples” mostra modelos, formas, texto e fotos com poucos cliques, “Avançado” todas as ferramentas, menus e janelas de encaixe. Para alternar: no canto superior direito, ao lado dos menus, ou em Janela › Perspectiva.</translation>
+    </message>
+    <message>
+        <source>Für Umsteiger: «%1» und «%2» haben alle Befehle von «Fortgeschritten», ordnen Leisten und Andockfenster wie im Vorbild an und übernehmen dessen Tastenkürzel.</source>
+        <translation>Para quem está mudando: “%1” e “%2” têm todos os comandos de “Avançado”, organizam barras e janelas encaixáveis como no original e adotam seus atalhos de teclado.</translation>
     </message>
     <message>
         <source>Anzahl der Rückgängig-Schritte</source>
@@ -15685,6 +16927,14 @@ Suas alterações continuam aí: salve novamente ou guarde-as com «Salvar como�
     <message>
         <source>Ränder und Objekt</source>
         <translation>Margens e objeto</translation>
+    </message>
+    <message>
+        <source>Gleiche Abstände anzeigen</source>
+        <translation>Mostrar espaçamentos iguais</translation>
+    </message>
+    <message>
+        <source>Beim Verschieben und beim Ändern der Grösse gleiche Abstände zu den Nachbarn mit ihrem Mass zeigen und daran einrasten; beim Verschieben auch an der Seitenmitte.</source>
+        <translation>Ao mover e ao redimensionar, mostrar espaçamentos iguais em relação aos objetos vizinhos com a sua medida e encaixar neles; ao mover, também no centro da página.</translation>
     </message>
     <message>
         <source>/Warnungen</source>
@@ -16137,10 +17387,6 @@ Suas alterações continuam aí: salve novamente ou guarde-as com «Salvar como�
     <message>
         <source>Ersatztext:</source>
         <translation>Texto de substituição:</translation>
-    </message>
-    <message>
-        <source>Beispiel: &quot;zb=z. B.;mfg=Mit freundlichen Grüssen&quot; (Strichpunkt oder neue Zeile trennt die Einträge). Hyperlinks folgen, sobald Objekte Verknüpfungen tragen können.</source>
-        <translation>Exemplo: &quot;pex=p. ex.;att=Atenciosamente&quot; (ponto e vírgula ou nova linha separa as entradas). Os hiperlinks virão assim que os objetos puderem conter vínculos.</translation>
     </message>
     <message>
         <source>Arbeitsbereich/Hilfsmittelpalette</source>
@@ -17626,6 +18872,22 @@ Suas alterações continuam aí: salve novamente ou guarde-as com «Salvar como�
         <translation>O TANGENTA pode importar todos os formatos de imagem do Qt (PNG, JPEG, TIFF de 16 bits, WebP, GIF, BMP, …) e dados brutos de câmera (NEF, CR2, CR3, ARW, DNG, RAF, ORF, …).</translation>
     </message>
     <message>
+        <source>Grafikkarte für KI-Modelle:</source>
+        <translation>Placa gráfica para os modelos de IA:</translation>
+    </message>
+    <message>
+        <source>Aus (nur Prozessor)</source>
+        <translation>Desativada (somente processador)</translation>
+    </message>
+    <message>
+        <source>Gilt für die KI-Modelle, die auf diesem Rechner rechnen: Bild freistellen, Zeichnen und Stiltransfer der künstlerischen Striche, Auflösung mit KI erhöhen. Auf der Grafikkarte rechnen sie um ein Vielfaches schneller. Automatisch nimmt die Grafikkarte mit dem meisten Speicher. Modelle, für die ihr Speicher nicht reicht oder an denen sie scheitert, rechnen auf dem Prozessor; TANGENTA merkt sich das und meldet es einmal in der Statusleiste. Eine neue Wahl hier versucht es wieder.</source>
+        <translation>Vale para os modelos de IA que calculam neste computador: recorte de imagens, desenho e transferência de estilo dos traços artísticos, aumento de resolução com IA. Na placa gráfica eles calculam muitas vezes mais rápido. Automático escolhe a placa gráfica com mais memória. Os modelos para os quais a memória dela não basta ou nos quais ela falha calculam no processador; o TANGENTA guarda isso e informa uma vez na barra de status. Uma nova escolha aqui tenta novamente.</translation>
+    </message>
+    <message>
+        <source>Keine geeignete Grafikkarte gefunden: die Modelle rechnen auf dem Prozessor.</source>
+        <translation>Nenhuma placa gráfica adequada encontrada: os modelos calculam no processador.</translation>
+    </message>
+    <message>
         <source>/QR-Rechnung</source>
         <translation>/Fatura QR</translation>
     </message>
@@ -17876,6 +19138,10 @@ Suas alterações continuam aí: salve novamente ou guarde-as com «Salvar como�
     <message>
         <source>Neu …</source>
         <translation>Novo …</translation>
+    </message>
+    <message>
+        <source>Beispiel: &quot;zb=z. B.;mfg=Mit freundlichen Grüssen&quot; (Strichpunkt oder neue Zeile trennt die Einträge). «Automatisch Hyperlink setzen» macht Webadressen (www., https://) und Mailadressen beim Tippen zu Links.</source>
+        <translation>Exemplo: &quot;pex=por exemplo;att=Atenciosamente&quot; (ponto e vírgula ou nova linha separa as entradas). “Criar hiperlinks automaticamente” transforma endereços web (www., https://) e de e-mail em links durante a digitação.</translation>
     </message>
     <message>
         <source>Symbolleiste &apos;%1&apos;</source>
@@ -19300,8 +20566,8 @@ Para alterar a tecla de atalho: à direita, em &apos;Teclas de atalho&apos;</tra
         <translation>Incluir hiperlinks</translation>
     </message>
     <message>
-        <source>TANGENTA-Dokumente enthalten noch keine Verknüpfungen (Hyperlinks).</source>
-        <translation>Os documentos do TANGENTA ainda não contêm vínculos (hiperlinks).</translation>
+        <source>Links an Objekten und Textstellen (Webadresse, Mail, Telefon, Seite) werden im PDF anklickbar. Bei PDF/X entfallen sie.</source>
+        <translation>Os links em objetos e trechos de texto (endereço web, e-mail, telefone, página) ficam clicáveis no PDF. No PDF/X eles são omitidos.</translation>
     </message>
     <message>
         <source>Lesezeichen erstellen</source>
@@ -19342,6 +20608,18 @@ Para alterar a tecla de atalho: à direita, em &apos;Teclas de atalho&apos;</tra
     <message>
         <source>Binär</source>
         <translation>Binária</translation>
+    </message>
+    <message>
+        <source>Barrierefreiheit</source>
+        <translation>Acessibilidade</translation>
+    </message>
+    <message>
+        <source>Bilder ohne Alternativtext melden</source>
+        <translation>Avisar sobre imagens sem texto alternativo</translation>
+    </message>
+    <message>
+        <source>Die Vorabkontrolle nennt Bilder, denen eine Beschreibung für Bildschirmleser fehlt (Bearbeiten › Alternativtext …).</source>
+        <translation>A verificação prévia lista as imagens sem descrição para leitores de tela (Editar › Texto alternativo …).</translation>
     </message>
     <message>
         <source>Bitmap-Komprimierung</source>
@@ -19553,6 +20831,148 @@ Para alterar a tecla de atalho: à direita, em &apos;Teclas de atalho&apos;</tra
     <message>
         <source>Die Vorabkontrolle meldet Fehler. Trotzdem fortfahren?</source>
         <translation>A verificação prévia informa erros. Continuar mesmo assim?</translation>
+    </message>
+</context>
+<context>
+    <name>vek::PerspectiveDialog</name>
+    <message>
+        <source>Perspektive wählen</source>
+        <translation>Escolher perspectiva</translation>
+    </message>
+    <message>
+        <source>Wie möchten Sie an «%1» arbeiten?</source>
+        <translation>Como você quer trabalhar em “%1”?</translation>
+    </message>
+    <message>
+        <source>Sie kommen von Adobe Illustrator oder InDesign? …</source>
+        <translation>Você vem do Adobe Illustrator ou do InDesign? …</translation>
+    </message>
+    <message>
+        <source>Perspektiven mit Aussehen und Tastenkürzeln wie in %1 bzw. %2</source>
+        <translation>Perspectivas com a aparência e os atalhos de teclado do %1 ou do %2</translation>
+    </message>
+    <message>
+        <source>Für Umsteiger</source>
+        <translation>Para quem está mudando</translation>
+    </message>
+    <message>
+        <source>Sie können jederzeit wechseln: oben rechts neben den Menüs oder unter Fenster › Perspektive. Das Dokument bleibt dabei, wie es ist.</source>
+        <translation>Você pode alternar a qualquer momento: no canto superior direito, ao lado dos menus, ou em Janela › Perspectiva. O documento continua como está.</translation>
+    </message>
+    <message>
+        <source>Nicht mehr fragen</source>
+        <translation>Não perguntar novamente</translation>
+    </message>
+    <message>
+        <source>Wieder einschalten unter Extras › Optionen › Arbeitsbereich › Allgemein</source>
+        <translation>Reativar em Ferramentas › Opções › Área de trabalho › Geral</translation>
+    </message>
+</context>
+<context>
+    <name>vek::PerspectiveManager</name>
+    <message>
+        <source>Einfach</source>
+        <translation>Simples</translation>
+    </message>
+    <message>
+        <source>Adobe® Illustrator®</source>
+        <translation>Adobe® Illustrator®</translation>
+    </message>
+    <message>
+        <source>Adobe® InDesign®</source>
+        <translation>Adobe® InDesign®</translation>
+    </message>
+    <message>
+        <source>Fortgeschritten</source>
+        <translation>Avançado</translation>
+    </message>
+    <message>
+        <source>Vorlagen, Formen, Text und Fotos mit wenigen Klicks, Herunterladen nach Zweck</source>
+        <translation>Modelos, formas, texto e fotos com poucos cliques, download conforme o uso</translation>
+    </message>
+    <message>
+        <source>Aussehen und Tastenkürzel wie in Adobe® Illustrator®, damit Illustrator-Benutzer sofort mit TANGENTA loslegen können.</source>
+        <translation>Aparência e atalhos de teclado como no Adobe® Illustrator®, para que quem usa o Illustrator comece logo com o TANGENTA.</translation>
+    </message>
+    <message>
+        <source>Aussehen und Tastenkürzel wie in Adobe® InDesign®, damit InDesign-Benutzer sofort mit TANGENTA loslegen können.</source>
+        <translation>Aparência e atalhos de teclado como no Adobe® InDesign®, para que quem usa o InDesign comece logo com o TANGENTA.</translation>
+    </message>
+    <message>
+        <source>Alle Werkzeuge, Menüs und Andockfenster wie bisher</source>
+        <translation>Todas as ferramentas, menus e janelas de encaixe como antes</translation>
+    </message>
+    <message>
+        <source>Adobe, Illustrator und InDesign sind Marken von Adobe Inc. TANGENTA steht in keiner Verbindung zu Adobe.</source>
+        <translation>Adobe, Illustrator e InDesign são marcas da Adobe Inc. O TANGENTA não tem nenhuma relação com a Adobe.</translation>
+    </message>
+    <message>
+        <source>&amp;Perspektive</source>
+        <translation>&amp;Perspectiva</translation>
+    </message>
+    <message>
+        <source>Alle Befehle: zu «Fortgeschritten» wechseln</source>
+        <translation>Todos os comandos: mudar para “Avançado”</translation>
+    </message>
+    <message>
+        <source>Perspektive</source>
+        <translation>Perspectiva</translation>
+    </message>
+    <message>
+        <source>Perspektive «%1»: %2</source>
+        <translation>Perspectiva “%1”: %2</translation>
+    </message>
+    <message>
+        <source>Eigene Perspektive «%1» auf Grundlage von «%2»</source>
+        <translation>Perspectiva personalizada “%1” baseada em “%2”</translation>
+    </message>
+    <message>
+        <source>Für Umsteiger</source>
+        <translation>Para quem está mudando</translation>
+    </message>
+    <message>
+        <source>Perspektive &amp;speichern unter …</source>
+        <translation>&amp;Salvar perspectiva como …</translation>
+    </message>
+    <message>
+        <source>Perspektive speichern unter</source>
+        <translation>Salvar perspectiva como</translation>
+    </message>
+    <message>
+        <source>Name der Perspektive:</source>
+        <translation>Nome da perspectiva:</translation>
+    </message>
+    <message>
+        <source>«%1» ist eine eingebaute Perspektive. Bitte einen anderen Namen wählen.</source>
+        <translation>“%1” é uma perspectiva integrada. Escolha outro nome.</translation>
+    </message>
+    <message>
+        <source>Die Perspektive «%1» gibt es schon. Ersetzen?</source>
+        <translation>A perspectiva “%1” já existe. Substituir?</translation>
+    </message>
+    <message>
+        <source>Perspektive &amp;zurücksetzen</source>
+        <translation>&amp;Redefinir perspectiva</translation>
+    </message>
+    <message>
+        <source>Leisten und Andockfenster wie in der Vorgabe dieser Perspektive</source>
+        <translation>Barras e janelas de encaixe como no padrão desta perspectiva</translation>
+    </message>
+    <message>
+        <source>Eigene Perspektive &amp;löschen …</source>
+        <translation>&amp;Excluir perspectiva personalizada …</translation>
+    </message>
+    <message>
+        <source>Eigene Perspektive löschen</source>
+        <translation>Excluir perspectiva personalizada</translation>
+    </message>
+    <message>
+        <source>Eigene Perspektive:</source>
+        <translation>Perspectiva personalizada:</translation>
+    </message>
+    <message>
+        <source>Eigene Perspektive auf Grundlage von «%1»</source>
+        <translation>Perspectiva personalizada baseada em “%1”</translation>
     </message>
 </context>
 <context>
@@ -20887,12 +22307,124 @@ Para alterar a tecla de atalho: à direita, em &apos;Teclas de atalho&apos;</tra
         <translation>Ângulo de rotação (sentido anti-horário)</translation>
     </message>
     <message>
+        <source>Durchgestrichen</source>
+        <translation>Tachado</translation>
+    </message>
+    <message>
+        <source>Gross- und Kleinschreibung</source>
+        <translation>Maiúsculas e minúsculas</translation>
+    </message>
+    <message>
+        <source>Wie geschrieben</source>
+        <translation>Como digitado</translation>
+    </message>
+    <message>
+        <source>GROSSBUCHSTABEN</source>
+        <translation>MAIÚSCULAS</translation>
+    </message>
+    <message>
+        <source>kleinbuchstaben</source>
+        <translation>minúsculas</translation>
+    </message>
+    <message>
+        <source>Kapitälchen</source>
+        <translation>Versalete</translation>
+    </message>
+    <message>
+        <source>Liste</source>
+        <translation>Lista</translation>
+    </message>
+    <message>
+        <source>Keine Liste</source>
+        <translation>Sem lista</translation>
+    </message>
+    <message>
+        <source>Aufzählung</source>
+        <translation>Marcadores</translation>
+    </message>
+    <message>
+        <source>Nummerierung</source>
+        <translation>Numeração</translation>
+    </message>
+    <message>
+        <source>Abstände</source>
+        <translation>Espaçamentos</translation>
+    </message>
+    <message>
+        <source>Zeichenabstand</source>
+        <translation>Espaçamento de caracteres</translation>
+    </message>
+    <message>
+        <source>Zeilenabstand</source>
+        <translation>Espaçamento entre linhas</translation>
+    </message>
+    <message>
+        <source>Zeichenabstand in Tausendstel der Schriftgrösse, Zeilenabstand in Prozent</source>
+        <translation>Espaçamento de caracteres em milésimos do tamanho da fonte, espaçamento entre linhas em porcentagem</translation>
+    </message>
+    <message>
+        <source>Strichart</source>
+        <translation>Tipo de traço</translation>
+    </message>
+    <message>
+        <source>Durchgehend</source>
+        <translation>Sólida</translation>
+    </message>
+    <message>
+        <source>Linienstil %1</source>
+        <translation>Estilo de linha %1</translation>
+    </message>
+    <message>
+        <source>Ohne Pfeil</source>
+        <translation>Sem seta</translation>
+    </message>
+    <message>
+        <source>Pfeil am Ende</source>
+        <translation>Seta no fim</translation>
+    </message>
+    <message>
+        <source>Pfeil am Anfang</source>
+        <translation>Seta no início</translation>
+    </message>
+    <message>
+        <source>Pfeile an beiden Enden</source>
+        <translation>Setas nas duas pontas</translation>
+    </message>
+    <message>
+        <source>Spiegeln</source>
+        <translation>Espelhar</translation>
+    </message>
+    <message>
+        <source>Waagrecht oder senkrecht spiegeln</source>
+        <translation>Espelhar horizontal ou verticalmente</translation>
+    </message>
+    <message>
         <source>Waagrecht spiegeln</source>
         <translation>Espelhar horizontalmente</translation>
     </message>
     <message>
         <source>Senkrecht spiegeln</source>
         <translation>Espelhar verticalmente</translation>
+    </message>
+    <message>
+        <source>Position</source>
+        <translation>Posição</translation>
+    </message>
+    <message>
+        <source>Ebene und an der Seite ausrichten</source>
+        <translation>Ordem das camadas e alinhar à página</translation>
+    </message>
+    <message>
+        <source>Ebene</source>
+        <translation>Camada</translation>
+    </message>
+    <message>
+        <source>An Seite ausrichten</source>
+        <translation>Alinhar à página</translation>
+    </message>
+    <message>
+        <source>Format übertragen: danach auf das Objekt klicken, das dieses Format bekommen soll</source>
+        <translation>Pincel de Formatação: depois clique no objeto que deve receber esta formatação</translation>
     </message>
     <message>
         <source>Bitmap bearbeiten …</source>
@@ -21075,16 +22607,76 @@ Para alterar a tecla de atalho: à direita, em &apos;Teclas de atalho&apos;</tra
         <translation>Faixas de um gradiente de desfoque ao converter em curvas</translation>
     </message>
     <message>
+        <source>Textfarbe</source>
+        <translation>Cor do texto</translation>
+    </message>
+    <message>
+        <source>Seitenformat</source>
+        <translation>Formato da página</translation>
+    </message>
+    <message>
+        <source>Eigene Grösse</source>
+        <translation>Tamanho personalizado</translation>
+    </message>
+    <message>
+        <source>Hintergrund</source>
+        <translation>Fundo</translation>
+    </message>
+    <message>
+        <source>Hintergrundfarbe der Seiten</source>
+        <translation>Cor de fundo das páginas</translation>
+    </message>
+    <message>
+        <source>Hintergrundfarbe</source>
+        <translation>Cor de fundo</translation>
+    </message>
+    <message>
+        <source>Anschnitt:</source>
+        <translation>Sangria:</translation>
+    </message>
+    <message>
+        <source>Anschnitt: so weit dürfen Hintergründe und Bilder über den Seitenrand ragen (Druckerei meist 3 mm)</source>
+        <translation>Sangria: quanto fundos e imagens podem ultrapassar a borda da página (gráfica: geralmente 3 mm)</translation>
+    </message>
+    <message>
+        <source>Anschnitt</source>
+        <translation>Sangria</translation>
+    </message>
+    <message>
+        <source>Mehr …</source>
+        <translation>Mais …</translation>
+    </message>
+    <message>
+        <source>Alle Einstellungen der Seite</source>
+        <translation>Todas as configurações da página</translation>
+    </message>
+    <message>
+        <source>Schrift</source>
+        <translation>Fonte</translation>
+    </message>
+    <message>
         <source>Schriftart</source>
         <translation>Fonte</translation>
+    </message>
+    <message>
+        <source>Kleiner</source>
+        <translation>Menor</translation>
     </message>
     <message>
         <source>Schriftgrösse in Punkt</source>
         <translation>Tamanho da fonte em pontos</translation>
     </message>
     <message>
+        <source>Grösser</source>
+        <translation>Maior</translation>
+    </message>
+    <message>
         <source>Schriftgrösse</source>
         <translation>Tamanho da fonte</translation>
+    </message>
+    <message>
+        <source>Farbe</source>
+        <translation>Cor</translation>
     </message>
     <message>
         <source>Fett (Strg+B)</source>
@@ -21093,6 +22685,100 @@ Para alterar a tecla de atalho: à direita, em &apos;Teclas de atalho&apos;</tra
     <message>
         <source>Kursiv (Strg+I)</source>
         <translation>Itálico (Ctrl+I)</translation>
+    </message>
+    <message>
+        <source>Ausrichtung</source>
+        <translation>Alinhamento</translation>
+    </message>
+    <message>
+        <source>Ausrichtung: %1</source>
+        <translation>Alinhamento: %1</translation>
+    </message>
+    <message>
+        <source>Farbe der Linie</source>
+        <translation>Cor da linha</translation>
+    </message>
+    <message>
+        <source>Füllung</source>
+        <translation>Preenchimento</translation>
+    </message>
+    <message>
+        <source>Rand</source>
+        <translation>Borda</translation>
+    </message>
+    <message>
+        <source>Stärke</source>
+        <comment>Linienstärke</comment>
+        <translation>Espessura</translation>
+    </message>
+    <message>
+        <source>Kontur</source>
+        <comment>Umrisslinie</comment>
+        <translation>Contorno</translation>
+    </message>
+    <message>
+        <source>Stärke der Linie</source>
+        <translation>Espessura da linha</translation>
+    </message>
+    <message>
+        <source>Kontur: Stärke und Farbe</source>
+        <translation>Contorno: espessura e cor</translation>
+    </message>
+    <message>
+        <source>Rand: Stärke und Farbe</source>
+        <translation>Borda: espessura e cor</translation>
+    </message>
+    <message>
+        <source>Keine Kontur</source>
+        <translation>Sem contorno</translation>
+    </message>
+    <message>
+        <source>Kein Rand</source>
+        <translation>Sem borda</translation>
+    </message>
+    <message>
+        <source>%1 pt</source>
+        <translation>%1 pt</translation>
+    </message>
+    <message>
+        <source>Konturfarbe …</source>
+        <translation>Cor do contorno …</translation>
+    </message>
+    <message>
+        <source>Randfarbe …</source>
+        <translation>Cor da borda …</translation>
+    </message>
+    <message>
+        <source>Randfarbe</source>
+        <translation>Cor da borda</translation>
+    </message>
+    <message>
+        <source>Ecken</source>
+        <translation>Cantos</translation>
+    </message>
+    <message>
+        <source>Ecken abrunden</source>
+        <translation>Arredondar cantos</translation>
+    </message>
+    <message>
+        <source>Duplizieren (Strg+D)</source>
+        <translation>Duplicar (Ctrl+D)</translation>
+    </message>
+    <message>
+        <source>Löschen (Entf)</source>
+        <translation>Excluir (Del)</translation>
+    </message>
+    <message>
+        <source>Sperren</source>
+        <translation>Bloquear</translation>
+    </message>
+    <message>
+        <source>Entsperren</source>
+        <translation>Desbloquear</translation>
+    </message>
+    <message>
+        <source>Die vollen Dialoge wie in «Fortgeschritten»</source>
+        <translation>As caixas de diálogo completas como no “Avançado”</translation>
     </message>
     <message>
         <source>Unterstrichen (Strg+U)</source>
@@ -21249,6 +22935,246 @@ Para alterar a tecla de atalho: à direita, em &apos;Teclas de atalho&apos;</tra
     <message>
         <source>Pfeilspitze am Ende</source>
         <translation>Ponta de seta no fim</translation>
+    </message>
+    <message>
+        <source>Diagrammfarben</source>
+        <translation>Cores do gráfico</translation>
+    </message>
+    <message>
+        <source>Reihe %1</source>
+        <translation>Série %1</translation>
+    </message>
+    <message>
+        <source>Farbe von «%1» …</source>
+        <translation>Cor de “%1” …</translation>
+    </message>
+    <message>
+        <source>Diagrammfarbe</source>
+        <translation>Cor do gráfico</translation>
+    </message>
+    <message>
+        <source>Farbe von «%1»</source>
+        <translation>Cor de “%1”</translation>
+    </message>
+    <message>
+        <source>Farben</source>
+        <translation>Cores</translation>
+    </message>
+    <message>
+        <source>Farben des Diagramms</source>
+        <translation>Cores do gráfico</translation>
+    </message>
+    <message>
+        <source>Typ</source>
+        <translation>Tipo</translation>
+    </message>
+    <message>
+        <source>Art des Diagramms</source>
+        <translation>Tipo de gráfico</translation>
+    </message>
+    <message>
+        <source>Diagrammart</source>
+        <translation>Tipo de gráfico</translation>
+    </message>
+    <message>
+        <source>Daten bearbeiten …</source>
+        <translation>Editar dados …</translation>
+    </message>
+    <message>
+        <source>Diagrammdaten bearbeiten …</source>
+        <translation>Editar dados do gráfico …</translation>
+    </message>
+    <message>
+        <source>Legende</source>
+        <translation>Legenda</translation>
+    </message>
+    <message>
+        <source>Legende des Diagramms</source>
+        <translation>Legenda do gráfico</translation>
+    </message>
+    <message>
+        <source>Keine Legende</source>
+        <translation>Sem legenda</translation>
+    </message>
+    <message>
+        <source>Oben</source>
+        <translation>Em cima</translation>
+    </message>
+    <message>
+        <source>Rechts</source>
+        <translation>À direita</translation>
+    </message>
+    <message>
+        <source>Unten</source>
+        <translation>Embaixo</translation>
+    </message>
+    <message>
+        <source>Werte anzeigen</source>
+        <translation>Mostrar valores</translation>
+    </message>
+    <message>
+        <source>Gestapelt</source>
+        <translation>Empilhado</translation>
+    </message>
+    <message>
+        <source>Art des Diagramms: %1</source>
+        <translation>Tipo de gráfico: %1</translation>
+    </message>
+    <message>
+        <source>Linienenden</source>
+        <translation>Pontas da linha</translation>
+    </message>
+    <message>
+        <source>Anfang</source>
+        <translation>Início</translation>
+    </message>
+    <message>
+        <source>Ende</source>
+        <translation>Fim</translation>
+    </message>
+    <message>
+        <source>Seite %1</source>
+        <translation>Página %1</translation>
+    </message>
+    <message>
+        <source>Seite %1: %2</source>
+        <translation>Página %1: %2</translation>
+    </message>
+    <message>
+        <source>Zeigt</source>
+        <translation>Mostra</translation>
+    </message>
+    <message>
+        <source>Was das Mockup zeigt</source>
+        <translation>O que o mockup mostra</translation>
+    </message>
+    <message>
+        <source>Die beim Einfügen gewählten Objekte</source>
+        <translation>Os objetos selecionados ao inserir</translation>
+    </message>
+    <message>
+        <source>Zeigt: Objekte</source>
+        <translation>Mostra: objetos</translation>
+    </message>
+    <message>
+        <source>Zeigt: Seite %1</source>
+        <translation>Mostra: página %1</translation>
+    </message>
+    <message>
+        <source>Zeigt: –</source>
+        <translation>Mostra: –</translation>
+    </message>
+    <message>
+        <source>Füllen</source>
+        <translation>Preencher</translation>
+    </message>
+    <message>
+        <source>Wie das Design in der Fläche liegt</source>
+        <translation>Como o design fica na área</translation>
+    </message>
+    <message>
+        <source>Ganz zeigen</source>
+        <translation>Mostrar inteiro</translation>
+    </message>
+    <message>
+        <source>Einpassen</source>
+        <translation>Ajustar</translation>
+    </message>
+    <message>
+        <source>Zeigt:</source>
+        <translation>Mostra:</translation>
+    </message>
+    <message>
+        <source>Fläche %1 des Mockups zeigt</source>
+        <translation>A área %1 do mockup mostra</translation>
+    </message>
+    <message>
+        <source>Das Mockup zeigt</source>
+        <translation>O mockup mostra</translation>
+    </message>
+    <message>
+        <source>Gewählte Objekte</source>
+        <translation>Objetos selecionados</translation>
+    </message>
+    <message>
+        <source>Foto wechseln</source>
+        <translation>Trocar foto</translation>
+    </message>
+    <message>
+        <source>Anderes Foto für dieses Mockup</source>
+        <translation>Outra foto para este mockup</translation>
+    </message>
+    <message>
+        <source>Foto wechseln …</source>
+        <translation>Trocar foto …</translation>
+    </message>
+    <message>
+        <source>In Bild umwandeln</source>
+        <translation>Converter em imagem</translation>
+    </message>
+    <message>
+        <source>Das Mockup wird ein Foto und ändert sich nicht mehr mit dem Design</source>
+        <translation>O mockup vira uma foto e não muda mais com o design</translation>
+    </message>
+    <message>
+        <source>In Bild umwandeln (ändert sich nicht mehr mit dem Design)</source>
+        <translation>Converter em imagem (não muda mais com o design)</translation>
+    </message>
+    <message>
+        <source>Tabellenstil</source>
+        <translation>Estilo de tabela</translation>
+    </message>
+    <message>
+        <source>Titelzeile</source>
+        <translation>Linha de título</translation>
+    </message>
+    <message>
+        <source>Kopfzeile</source>
+        <translation>Linha de cabeçalho</translation>
+    </message>
+    <message>
+        <source>Streifen</source>
+        <translation>Linhas em faixas</translation>
+    </message>
+    <message>
+        <source>Summenzeile</source>
+        <translation>Linha de total</translation>
+    </message>
+    <message>
+        <source>Erste Spalte hervorheben</source>
+        <translation>Destacar a primeira coluna</translation>
+    </message>
+    <message>
+        <source>Akzentfarbe …</source>
+        <translation>Cor de destaque …</translation>
+    </message>
+    <message>
+        <source>Tabellenfarbe</source>
+        <translation>Cor da tabela</translation>
+    </message>
+    <message>
+        <source>Farbe der Tabelle</source>
+        <translation>Cor da tabela</translation>
+    </message>
+    <message>
+        <source>Stil</source>
+        <translation>Estilo</translation>
+    </message>
+    <message>
+        <source>Tabellenstil: Kopf, Streifen, Linien und Farbe</source>
+        <translation>Estilo de tabela: cabeçalho, faixas, linhas e cor</translation>
+    </message>
+    <message>
+        <source>Farbe der Tabelle (Kopf, Titel und Streifen)</source>
+        <translation>Cor da tabela (cabeçalho, título e faixas)</translation>
+    </message>
+    <message>
+        <source>Linien</source>
+        <translation>Linhas</translation>
+    </message>
+    <message>
+        <source>Farbe der Linien</source>
+        <translation>Cor das linhas</translation>
     </message>
 </context>
 <context>
@@ -21824,6 +23750,73 @@ Para alterar a tecla de atalho: à direita, em &apos;Teclas de atalho&apos;</tra
     </message>
 </context>
 <context>
+    <name>vek::ResizeDocumentDialog</name>
+    <message>
+        <source>Grösse ändern</source>
+        <translation>Redimensionar</translation>
+    </message>
+    <message>
+        <source>Neues Format für «%1»</source>
+        <translation>Novo formato para “%1”</translation>
+    </message>
+    <message>
+        <source>Jetzt: %1</source>
+        <translation>Atual: %1</translation>
+    </message>
+    <message>
+        <source>Papier</source>
+        <translation>Papel</translation>
+    </message>
+    <message>
+        <source>Bildschirm und soziale Medien</source>
+        <translation>Tela e redes sociais</translation>
+    </message>
+    <message>
+        <source>Eigene Grösse …</source>
+        <translation>Tamanho personalizado …</translation>
+    </message>
+    <message>
+        <source>Ausrichtung:</source>
+        <translation>Orientação:</translation>
+    </message>
+    <message>
+        <source>Hochformat</source>
+        <translation>Retrato</translation>
+    </message>
+    <message>
+        <source>Querformat</source>
+        <translation>Paisagem</translation>
+    </message>
+    <message>
+        <source>Eigene Grösse:</source>
+        <translation>Tamanho personalizado:</translation>
+    </message>
+    <message>
+        <source>mm</source>
+        <translation>mm</translation>
+    </message>
+    <message>
+        <source>px</source>
+        <translation>px</translation>
+    </message>
+    <message>
+        <source>Dieses Dokument ändern (sonst entsteht eine Kopie im neuen Format)</source>
+        <translation>Alterar este documento (caso contrário, é criada uma cópia no novo formato)</translation>
+    </message>
+    <message>
+        <source>Der Inhalt wird gleichmässig skaliert und mittig gesetzt. Passt das Seitenverhältnis nicht, bleibt am Rand Platz: «Bild mit KI erweitern» (Bitmaps) ergänzt fehlendes Bild an den Rändern.</source>
+        <translation>O conteúdo é dimensionado proporcionalmente e centralizado. Se a proporção não corresponder, sobra espaço na borda: “Expandir a imagem com IA” (Bitmaps) completa a imagem que falta nas bordas.</translation>
+    </message>
+    <message>
+        <source>Neu: %1</source>
+        <translation>Novo: %1</translation>
+    </message>
+    <message>
+        <source>Kopie anlegen</source>
+        <translation>Criar cópia</translation>
+    </message>
+</context>
+<context>
     <name>vek::Ruler</name>
     <message>
         <source>Ziehen für eine waagrechte Hilfslinie</source>
@@ -22072,6 +24065,6081 @@ Para alterar a tecla de atalho: à direita, em &apos;Teclas de atalho&apos;</tra
     </message>
 </context>
 <context>
+    <name>vek::SimpleAiPage</name>
+    <message>
+        <source>Schickt das Bild an den eingerichteten KI-Anbieter; abgerechnet wird dort nach Verbrauch.</source>
+        <translation>Envia a imagem ao provedor de IA configurado; a cobrança é feita lá conforme o uso.</translation>
+    </message>
+    <message>
+        <source>Die KI braucht meist eine halbe bis zwei Minuten. Jede Anfrage gibt eine Variante; «Anwenden» übernimmt die gezeigte.</source>
+        <translation>A IA costuma levar de meio minuto a dois minutos. Cada solicitação gera uma variante; “Aplicar” adota a que está sendo mostrada.</translation>
+    </message>
+    <message>
+        <source>Dafür braucht es einen KI-Zugang mit Bildmodell (OpenAI oder Google Gemini) und API-Schlüssel. Abgerechnet wird beim Anbieter.</source>
+        <translation>Para isso é preciso um acesso de IA com modelo de imagem (OpenAI ou Google Gemini) e uma chave de API. A cobrança é feita pelo provedor.</translation>
+    </message>
+    <message>
+        <source>KI einrichten …</source>
+        <translation>Configurar IA …</translation>
+    </message>
+    <message>
+        <source>Öffnet Extras › Optionen › Global › KI</source>
+        <translation>Abre Ferramentas › Opções › Global › IA</translation>
+    </message>
+    <message>
+        <source>Die KI arbeitet …</source>
+        <translation>A IA está trabalhando …</translation>
+    </message>
+    <message>
+        <source>Die Anfrage läuft; den Fortschritt zeigt das eigene Fenster, dort lässt sie sich auch abbrechen.</source>
+        <translation>A solicitação está em andamento; a janela própria mostra o progresso, e lá também é possível cancelá-la.</translation>
+    </message>
+    <message>
+        <source>Variante %1 ist da. «Anwenden» übernimmt sie, «Weitere Variante» fragt die KI noch einmal.</source>
+        <translation>A variante %1 está pronta. “Aplicar” a adota, “Outra variante” pergunta à IA novamente.</translation>
+    </message>
+    <message>
+        <source>Weitere Variante</source>
+        <translation>Outra variante</translation>
+    </message>
+    <message>
+        <source>Keine neue Variante: abgebrochen oder fehlgeschlagen (Einzelheiten im Fortschrittsfenster).</source>
+        <translation>Nenhuma variante nova: cancelada ou com falha (detalhes na janela de progresso).</translation>
+    </message>
+</context>
+<context>
+    <name>vek::SimpleColorPopup</name>
+    <message>
+        <source>Hausfarben</source>
+        <translation>Cores da marca</translation>
+    </message>
+    <message>
+        <source>Dokumentfarben</source>
+        <translation>Cores do documento</translation>
+    </message>
+    <message>
+        <source>Grundfarben</source>
+        <translation>Cores básicas</translation>
+    </message>
+    <message>
+        <source>Keine</source>
+        <translation>Nenhuma</translation>
+    </message>
+    <message>
+        <source>Weitere Farben …</source>
+        <translation>Mais cores …</translation>
+    </message>
+    <message>
+        <source>%1 (Hausfarbe, %2)</source>
+        <translation>%1 (cor da marca, %2)</translation>
+    </message>
+</context>
+<context>
+    <name>vek::SimpleEffectsPage</name>
+    <message>
+        <source>Wählen Sie links einen Effekt.</source>
+        <translation>Escolha um efeito à esquerda.</translation>
+    </message>
+    <message>
+        <source>Vorher und nachher vergleichen</source>
+        <translation>Comparar antes e depois</translation>
+    </message>
+    <message>
+        <source>Stärke:</source>
+        <translation>Intensidade:</translation>
+    </message>
+    <message>
+        <source>Mit den Zeichenmodellen zeichnen Bleistift und Kohle noch mehr wie von Hand. «Mehr …» bietet sie zum einmaligen Herunterladen an.</source>
+        <translation>Com os modelos de desenho, Lápis e Carvão desenham ainda mais como à mão. “Mais …” oferece baixá-los uma única vez.</translation>
+    </message>
+    <message>
+        <source>Wie stark der Effekt über dem Foto liegt</source>
+        <translation>Quanto o efeito se sobrepõe à foto</translation>
+    </message>
+    <message>
+        <source>Wie stark der Effekt wirkt</source>
+        <translation>Intensidade do efeito</translation>
+    </message>
+</context>
+<context>
+    <name>vek::SimpleHints</name>
+    <message>
+        <source>Überspringen</source>
+        <translation>Pular</translation>
+    </message>
+    <message>
+        <source>%1 von %2</source>
+        <translation>%1 de %2</translation>
+    </message>
+    <message>
+        <source>Weiter</source>
+        <translation>Avançar</translation>
+    </message>
+    <message>
+        <source>Fertig</source>
+        <translation>Concluído</translation>
+    </message>
+</context>
+<context>
+    <name>vek::SimpleImageBar</name>
+    <message>
+        <source>Verbessern</source>
+        <translation>Melhorar</translation>
+    </message>
+    <message>
+        <source>Bild mit KI optimieren: Farben, Licht und Schärfe</source>
+        <translation>Otimizar imagem com IA: cores, luz e nitidez</translation>
+    </message>
+    <message>
+        <source>Erweitern</source>
+        <translation>Expandir</translation>
+    </message>
+    <message>
+        <source>Bild mit KI erweitern, z.B. bis zum Seitenrand mit Anschnitt</source>
+        <translation>Expandir a imagem com IA, p. ex. até a borda da página com sangria</translation>
+    </message>
+    <message>
+        <source>Freistellen</source>
+        <translation>Remover fundo</translation>
+    </message>
+    <message>
+        <source>Hintergrund mit einem Klick entfernen; das KI-Modell rechnet auf diesem Rechner, kein Bild wird hochgeladen</source>
+        <translation>Remover o fundo com um clique; o modelo de IA calcula neste computador, nenhuma imagem é enviada</translation>
+    </message>
+    <message>
+        <source>Freistellungs-Assistent …</source>
+        <translation>Assistente de recorte …</translation>
+    </message>
+    <message>
+        <source>Effekte</source>
+        <translation>Efeitos</translation>
+    </message>
+    <message>
+        <source>Künstlerische Striche, Fotofilter, Kreativ und 3D mit Vorschaubildern</source>
+        <translation>Traços artísticos, filtros de foto, criativos e 3D com miniaturas</translation>
+    </message>
+    <message>
+        <source>Zuschneiden</source>
+        <translation>Cortar</translation>
+    </message>
+    <message>
+        <source>Rahmen ums Bild ziehen und zuschneiden</source>
+        <translation>Desenhar uma moldura em volta da imagem e cortar</translation>
+    </message>
+    <message>
+        <source>Geraderichten</source>
+        <translation>Endireitar</translation>
+    </message>
+    <message>
+        <source>Schiefen Horizont mit einem Regler geraderichten</source>
+        <translation>Endireitar um horizonte torto com um controle deslizante</translation>
+    </message>
+    <message>
+        <source>Nachzeichnen</source>
+        <translation>Traçar</translation>
+    </message>
+    <message>
+        <source>In Vektoren umwandeln (SuperTrace): Logo, Foto detailliert oder Strichzeichnung</source>
+        <translation>Converter em vetores (SuperTrace): logotipo, foto detalhada ou desenho de linhas</translation>
+    </message>
+    <message>
+        <source>Auflösung erhöhen</source>
+        <translation>Aumentar resolução</translation>
+    </message>
+    <message>
+        <source>Für den Druck schärfer: mehr Pixel mit KI, Grösse auf der Seite bleibt</source>
+        <translation>Mais nítido para impressão: mais pixels com IA, o tamanho na página não muda</translation>
+    </message>
+    <message>
+        <source>Mehr …</source>
+        <translation>Mais …</translation>
+    </message>
+    <message>
+        <source>Alle Bildbefehle aus «Fortgeschritten» (Menü Bitmaps)</source>
+        <translation>Todos os comandos de imagem do “Avançado” (menu Bitmaps)</translation>
+    </message>
+    <message>
+        <source>Noch kein KI-Zugang mit Bildmodell: der Dialog zeigt, wie er eingerichtet wird.</source>
+        <translation>Ainda não há acesso de IA com modelo de imagem: a caixa de diálogo mostra como configurá-lo.</translation>
+    </message>
+    <message>
+        <source>Das KI-Modell ist auf diesem Rechner nicht verfügbar: öffnet den Freistellungs-Assistenten.</source>
+        <translation>O modelo de IA não está disponível neste computador: abre o assistente de recorte.</translation>
+    </message>
+</context>
+<context>
+    <name>vek::SimpleImageDialog</name>
+    <message>
+        <source>Mehr …</source>
+        <translation>Mais …</translation>
+    </message>
+    <message>
+        <source>Öffnet den vollständigen Dialog aus «Fortgeschritten» mit allen Einstellungen</source>
+        <translation>Abre a caixa de diálogo completa do “Avançado” com todas as configurações</translation>
+    </message>
+    <message>
+        <source>Abbrechen</source>
+        <translation>Cancelar</translation>
+    </message>
+    <message>
+        <source>Anwenden</source>
+        <translation>Aplicar</translation>
+    </message>
+</context>
+<context>
+    <name>vek::SimpleImageTools</name>
+    <message>
+        <source>Bleistift</source>
+        <translation>Lápis</translation>
+    </message>
+    <message>
+        <source>Kohle</source>
+        <translation>Carvão</translation>
+    </message>
+    <message>
+        <source>Aquarell</source>
+        <translation>Aquarela</translation>
+    </message>
+    <message>
+        <source>Ölfarbe</source>
+        <translation>Pintura a óleo</translation>
+    </message>
+    <message>
+        <source>Monet</source>
+        <translation>Monet</translation>
+    </message>
+    <message>
+        <source>Renoir</source>
+        <translation>Renoir</translation>
+    </message>
+    <message>
+        <source>Van Gogh</source>
+        <translation>Van Gogh</translation>
+    </message>
+    <message>
+        <source>Seurat</source>
+        <translation>Seurat</translation>
+    </message>
+    <message>
+        <source>Cézanne</source>
+        <translation>Cézanne</translation>
+    </message>
+    <message>
+        <source>Automatisch</source>
+        <translation>Automático</translation>
+    </message>
+    <message>
+        <source>Wärmer</source>
+        <translation>Mais quente</translation>
+    </message>
+    <message>
+        <source>Kühler</source>
+        <translation>Mais frio</translation>
+    </message>
+    <message>
+        <source>Heller</source>
+        <translation>Mais claro</translation>
+    </message>
+    <message>
+        <source>Kräftiger</source>
+        <translation>Mais vivo</translation>
+    </message>
+    <message>
+        <source>Schwarzweiss</source>
+        <translation>Preto e branco</translation>
+    </message>
+    <message>
+        <source>Duoton</source>
+        <translation>Duotônico</translation>
+    </message>
+    <message>
+        <source>Unschärfe</source>
+        <translation>Desfoque</translation>
+    </message>
+    <message>
+        <source>Schärfer</source>
+        <translation>Mais nítido</translation>
+    </message>
+    <message>
+        <source>Vignette</source>
+        <translation>Vinheta</translation>
+    </message>
+    <message>
+        <source>Rahmen</source>
+        <translation>Moldura</translation>
+    </message>
+    <message>
+        <source>Mosaik</source>
+        <translation>Mosaico</translation>
+    </message>
+    <message>
+        <source>Kristalle</source>
+        <translation>Cristais</translation>
+    </message>
+    <message>
+        <source>Glasblock</source>
+        <translation>Bloco de vidro</translation>
+    </message>
+    <message>
+        <source>Farbraster</source>
+        <translation>Meio-tom</translation>
+    </message>
+    <message>
+        <source>Plakat</source>
+        <translation>Pôster</translation>
+    </message>
+    <message>
+        <source>Solarisation</source>
+        <translation>Solarizar</translation>
+    </message>
+    <message>
+        <source>Rauchglas</source>
+        <translation>Vidro fumê</translation>
+    </message>
+    <message>
+        <source>Relief</source>
+        <translation>Relevo</translation>
+    </message>
+    <message>
+        <source>Kugel</source>
+        <translation>Esfera</translation>
+    </message>
+    <message>
+        <source>Ausbuchten</source>
+        <translation>Inflar</translation>
+    </message>
+    <message>
+        <source>Einbuchten</source>
+        <translation>Comprimir</translation>
+    </message>
+    <message>
+        <source>Drehen</source>
+        <translation>Girar</translation>
+    </message>
+    <message>
+        <source>Perspektive</source>
+        <translation>Perspectiva</translation>
+    </message>
+    <message>
+        <source>Zylinder</source>
+        <translation>Cilindro</translation>
+    </message>
+    <message>
+        <source>Seite aufrollen</source>
+        <translation>Curvatura de página</translation>
+    </message>
+    <message>
+        <source>Künstlerische Striche</source>
+        <translation>Traços artísticos</translation>
+    </message>
+    <message>
+        <source>Fotofilter</source>
+        <translation>Filtros de foto</translation>
+    </message>
+    <message>
+        <source>Kreativ</source>
+        <translation>Criativo</translation>
+    </message>
+    <message>
+        <source>3D</source>
+        <translation>3D</translation>
+    </message>
+    <message>
+        <source>Logo</source>
+        <translation>Logotipo</translation>
+    </message>
+    <message>
+        <source>Wenige klare Farbflächen mit glatten Kanten</source>
+        <translation>Poucas áreas de cor nítidas com bordas suaves</translation>
+    </message>
+    <message>
+        <source>Foto detailliert</source>
+        <translation>Foto detalhada</translation>
+    </message>
+    <message>
+        <source>Viele Farben und feine Einzelheiten</source>
+        <translation>Muitas cores e detalhes finos</translation>
+    </message>
+    <message>
+        <source>Strichzeichnung</source>
+        <translation>Desenho de linhas</translation>
+    </message>
+    <message>
+        <source>Dunkle Linien auf hellem Grund, z.B. eine Skizze</source>
+        <translation>Linhas escuras sobre fundo claro, p. ex. um esboço</translation>
+    </message>
+    <message>
+        <source>Zuerst ein Dokument anlegen oder öffnen.</source>
+        <translation>Primeiro crie ou abra um documento.</translation>
+    </message>
+    <message>
+        <source>Zuerst ein Bild (Foto) auf der Seite auswählen.</source>
+        <translation>Primeiro selecione uma imagem (foto) na página.</translation>
+    </message>
+    <message>
+        <source>Das Bild ist gesperrt. Zum Bearbeiten erst entsperren.</source>
+        <translation>A imagem está bloqueada. Desbloqueie-a primeiro para editá-la.</translation>
+    </message>
+    <message>
+        <source>Noch kein KI-Zugang mit Bildmodell (OpenAI oder Google Gemini). Einrichten unter Extras › Optionen › Global › KI.</source>
+        <translation>Ainda não há acesso de IA com modelo de imagem (OpenAI ou Google Gemini). Configure em Ferramentas › Opções › Global › IA.</translation>
+    </message>
+    <message>
+        <source>Noch kein KI-Zugang. Einrichten unter Extras › Optionen › Global › KI.</source>
+        <translation>Ainda não há acesso de IA. Configure em Ferramentas › Opções › Global › IA.</translation>
+    </message>
+    <message>
+        <source>Die Übersetzung läuft gerade.</source>
+        <translation>Uma tradução já está em andamento.</translation>
+    </message>
+    <message>
+        <source>In dieser Fassung noch nicht verfügbar</source>
+        <translation>Ainda não disponível nesta versão</translation>
+    </message>
+    <message>
+        <source>Effekt wird berechnet: %1 …</source>
+        <translation>Calculando efeito: %1 …</translation>
+    </message>
+    <message>
+        <source>Effekte</source>
+        <translation>Efeitos</translation>
+    </message>
+    <message>
+        <source>Bild geraderichten</source>
+        <translation>Endireitar imagem</translation>
+    </message>
+    <message>
+        <source>Zuschneiden: Rahmen an den Griffen anpassen, dann Doppelklick in den Rahmen oder Eingabe. Esc bricht ab.</source>
+        <translation>Cortar: ajuste a moldura pelas alças e depois clique duas vezes dentro da moldura ou pressione Enter. Esc cancela.</translation>
+    </message>
+    <message>
+        <source>Nachzeichnen</source>
+        <translation>Traçar</translation>
+    </message>
+    <message>
+        <source>Bild wird nachgezeichnet …</source>
+        <translation>Traçando a imagem …</translation>
+    </message>
+    <message>
+        <source>Freistellen mit KI geht auf diesem Rechner nicht (%1). Im Freistellungs-Assistenten markieren Sie das Motiv von Hand.</source>
+        <translation>O recorte com IA não é possível neste computador (%1). No assistente de recorte você marca o motivo à mão.</translation>
+    </message>
+    <message>
+        <source>Freistellen</source>
+        <translation>Remover fundo</translation>
+    </message>
+    <message>
+        <source>Modell laden</source>
+        <translation>Carregar modelo</translation>
+    </message>
+    <message>
+        <source>KI sucht das Motiv</source>
+        <translation>A IA procura o motivo</translation>
+    </message>
+    <message>
+        <source>Kanten berechnen</source>
+        <translation>Calcular bordas</translation>
+    </message>
+    <message>
+        <source>Weg: KI auf diesem Rechner (kein Bild verlässt ihn)</source>
+        <translation>Via: IA neste computador (nenhuma imagem sai dele)</translation>
+    </message>
+    <message>
+        <source>Die KI hat das Motiv gefunden.</source>
+        <translation>A IA encontrou o motivo.</translation>
+    </message>
+    <message>
+        <source>TANGENTA berechnet die Kanten …</source>
+        <translation>O TANGENTA está calculando as bordas …</translation>
+    </message>
+    <message>
+        <source>Abgebrochen.</source>
+        <translation>Cancelado.</translation>
+    </message>
+    <message>
+        <source>Die Kanten liessen sich nicht berechnen.</source>
+        <translation>Não foi possível calcular as bordas.</translation>
+    </message>
+    <message>
+        <source>Fertig.</source>
+        <translation>Concluído.</translation>
+    </message>
+    <message>
+        <source>Bild verbessern</source>
+        <translation>Melhorar imagem</translation>
+    </message>
+    <message>
+        <source>Natürlich</source>
+        <translation>Natural</translation>
+    </message>
+    <message>
+        <source>Kräftig</source>
+        <translation>Vivo</translation>
+    </message>
+    <message>
+        <source>Warm</source>
+        <translation>Quente</translation>
+    </message>
+    <message>
+        <source>Kühl</source>
+        <translation>Frio</translation>
+    </message>
+    <message>
+        <source>Hell</source>
+        <translation>Luminoso</translation>
+    </message>
+    <message>
+        <source>Mit KI verbessern</source>
+        <translation>Melhorar com IA</translation>
+    </message>
+    <message>
+        <source>Ohne KI automatisch anpassen</source>
+        <translation>Ajustar automaticamente sem IA</translation>
+    </message>
+    <message>
+        <source>Tonwerte und Farben gleich hier in TANGENTA ausgleichen, ohne KI und ohne Kosten</source>
+        <translation>Equilibrar tons e cores aqui mesmo no TANGENTA, sem IA e sem custos</translation>
+    </message>
+    <message>
+        <source>Bild mit KI optimieren</source>
+        <translation>Otimizar imagem com IA</translation>
+    </message>
+    <message>
+        <source>Bis zum Seitenrand mit Anschnitt</source>
+        <translation>Até a borda da página com sangria</translation>
+    </message>
+    <message>
+        <source>Seitenverhältnis %1</source>
+        <translation>Proporção %1</translation>
+    </message>
+    <message>
+        <source>Rahmen füllen</source>
+        <translation>Preencher a moldura</translation>
+    </message>
+    <message>
+        <source>Frei (mm je Seite) …</source>
+        <translation>Livre (mm por lado) …</translation>
+    </message>
+    <message>
+        <source>Hier gibt es nichts zu erweitern: Das Bild reicht schon so weit oder liegt nicht am Seitenrand.</source>
+        <translation>Não há nada a expandir aqui: a imagem já chega até lá ou não está na borda da página.</translation>
+    </message>
+    <message>
+        <source>Neu %1 × %2 Pixel (bisher %3 × %4); die KI malt den karierten Rand dazu.</source>
+        <translation>Novo: %1 × %2 pixels (antes %3 × %4); a IA pinta a borda quadriculada.</translation>
+    </message>
+    <message>
+        <source>Bild erweitern</source>
+        <translation>Expandir imagem</translation>
+    </message>
+    <message>
+        <source>Mit KI erweitern</source>
+        <translation>Expandir com IA</translation>
+    </message>
+    <message>
+        <source>Bild mit KI erweitern</source>
+        <translation>Expandir a imagem com IA</translation>
+    </message>
+    <message>
+        <source>Mit KI zeichnen lassen</source>
+        <translation>Desenhar com IA</translation>
+    </message>
+    <message>
+        <source>Tusche</source>
+        <translation>Nanquim</translation>
+    </message>
+    <message>
+        <source>Impressionismus</source>
+        <translation>Impressionismo</translation>
+    </message>
+    <message>
+        <source>Wunsch (freiwillig), z.B. «weicher Strich» oder «mehr Farbe»</source>
+        <translation>Desejo (opcional), p. ex. “traço suave” ou “mais cor”</translation>
+    </message>
+    <message>
+        <source>Zeichnen lassen</source>
+        <translation>Desenhar</translation>
+    </message>
+    <message>
+        <source>Alle Seiten sind in dieser Sprache schon übersetzt.</source>
+        <translation>Todas as páginas já estão traduzidas neste idioma.</translation>
+    </message>
+</context>
+<context>
+    <name>vek::SimpleKiPanel</name>
+    <message>
+        <source>KI einrichten …</source>
+        <translation>Configurar IA …</translation>
+    </message>
+    <message>
+        <source>Öffnet Extras › Optionen › Global › KI</source>
+        <translation>Abre Ferramentas › Opções › Global › IA</translation>
+    </message>
+    <message>
+        <source>Mit KI zeichnen lassen</source>
+        <translation>Desenhar com IA</translation>
+    </message>
+    <message>
+        <source>Ein Bildmodell zeichnet das Foto als Bleistift-, Kohle- oder Aquarellbild</source>
+        <translation>Um modelo de imagem desenha a foto a lápis, a carvão ou em aquarela</translation>
+    </message>
+    <message>
+        <source>Bild verbessern</source>
+        <translation>Melhorar imagem</translation>
+    </message>
+    <message>
+        <source>Farben und Licht mit KI optimieren</source>
+        <translation>Otimizar cores e luz com IA</translation>
+    </message>
+    <message>
+        <source>Bild erweitern</source>
+        <translation>Expandir imagem</translation>
+    </message>
+    <message>
+        <source>Fehlendes Bild bis an den Seitenrand mit Anschnitt ergänzen</source>
+        <translation>Completar a imagem que falta até a borda da página com sangria</translation>
+    </message>
+    <message>
+        <source>Auflösung erhöhen</source>
+        <translation>Aumentar resolução</translation>
+    </message>
+    <message>
+        <source>Für den Druck schärfer: mehr Pixel mit KI, Grösse auf der Seite bleibt</source>
+        <translation>Mais nítido para impressão: mais pixels com IA, o tamanho na página não muda</translation>
+    </message>
+    <message>
+        <source>Freistellen</source>
+        <translation>Remover fundo</translation>
+    </message>
+    <message>
+        <source>Hintergrund entfernen, auf diesem Rechner ohne Upload</source>
+        <translation>Remover o fundo, neste computador sem upload</translation>
+    </message>
+    <message>
+        <source>Künstlerische Striche</source>
+        <translation>Traços artísticos</translation>
+    </message>
+    <message>
+        <source>Bleistift, Kohle, Aquarell und Malstile wie Monet oder Van Gogh, ohne Cloud</source>
+        <translation>Lápis, carvão, aquarela e estilos de pintura como Monet ou Van Gogh, sem nuvem</translation>
+    </message>
+    <message>
+        <source>Text übersetzen</source>
+        <translation>Traduzir texto</translation>
+    </message>
+    <message>
+        <source>Mehrsprachiges Dokument: Seiten mit der KI übersetzen, je Sprache ein PDF</source>
+        <translation>Documento multilíngue: traduzir páginas com IA, um PDF por idioma</translation>
+    </message>
+    <message>
+        <source>KI-Assistent</source>
+        <translation>Assistente de IA</translation>
+    </message>
+    <message>
+        <source>Mit der KI im Dokument arbeiten: fragen, ändern, gestalten</source>
+        <translation>Trabalhar com a IA no documento: perguntar, alterar, criar</translation>
+    </message>
+    <message>
+        <source>Für die Bildfunktionen braucht es einen Zugang zu OpenAI oder Google Gemini mit API-Schlüssel.</source>
+        <translation>As funções de imagem precisam de acesso ao OpenAI ou ao Google Gemini com chave de API.</translation>
+    </message>
+    <message>
+        <source>Noch kein KI-Zugang eingerichtet. Freistellen und Künstlerische Striche gehen auch ohne; für die übrigen braucht es einen Zugang mit API-Schlüssel (abgerechnet wird beim Anbieter).</source>
+        <translation>Nenhum acesso de IA configurado ainda. Remover fundo e Traços artísticos funcionam também sem ele; para os demais é preciso um acesso com chave de API (cobrado pelo provedor).</translation>
+    </message>
+</context>
+<context>
+    <name>vek::SimplePageStrip</name>
+    <message>
+        <source>Seite hinzufügen (gleiche Grösse, nach der aktuellen)</source>
+        <translation>Adicionar página (mesmo tamanho, após a atual)</translation>
+    </message>
+    <message>
+        <source>Seite hinzufügen</source>
+        <translation>Adicionar página</translation>
+    </message>
+    <message>
+        <source>Rasteransicht</source>
+        <translation>Exibição em grade</translation>
+    </message>
+    <message>
+        <source>Alle Seiten nebeneinander zeigen und bearbeiten (Mehrseitenansicht)</source>
+        <translation>Mostrar e editar todas as páginas lado a lado (exibição de várias páginas)</translation>
+    </message>
+    <message>
+        <source>Zoomstufe</source>
+        <translation>Nível de zoom</translation>
+    </message>
+    <message>
+        <source>Seite einpassen</source>
+        <translation>Ajustar à página</translation>
+    </message>
+    <message>
+        <source>Seiten</source>
+        <translation>Páginas</translation>
+    </message>
+    <message>
+        <source>Duplizieren</source>
+        <translation>Duplicar</translation>
+    </message>
+    <message>
+        <source>Löschen</source>
+        <translation>Excluir</translation>
+    </message>
+</context>
+<context>
+    <name>vek::SimpleSidebar</name>
+    <message>
+        <source>Foto hierher ziehen</source>
+        <translation>Arraste uma foto para cá</translation>
+    </message>
+    <message>
+        <source>Seitenleiste</source>
+        <translation>Barra lateral</translation>
+    </message>
+    <message>
+        <source>Hilfe zu diesem Register</source>
+        <translation>Ajuda para esta aba</translation>
+    </message>
+    <message>
+        <source>Text einfügen</source>
+        <translation>Inserir texto</translation>
+    </message>
+    <message>
+        <source>Rechteck einfügen</source>
+        <translation>Inserir retângulo</translation>
+    </message>
+    <message>
+        <source>Kreis einfügen</source>
+        <translation>Inserir círculo</translation>
+    </message>
+    <message>
+        <source>Linie einfügen</source>
+        <translation>Inserir linha</translation>
+    </message>
+    <message>
+        <source>Vorlagen</source>
+        <translation>Modelos</translation>
+    </message>
+    <message>
+        <source>Layouts</source>
+        <translation>Layouts</translation>
+    </message>
+    <message>
+        <source>Elemente</source>
+        <translation>Elementos</translation>
+    </message>
+    <message>
+        <source>Foto in die Tabelle</source>
+        <translation>Foto na tabela</translation>
+    </message>
+    <message>
+        <source>Layout anwenden</source>
+        <translation>Aplicar layout</translation>
+    </message>
+    <message>
+        <source>Auf dieser Seite liegt schon etwas.</source>
+        <translation>Esta página já tem conteúdo.</translation>
+    </message>
+    <message>
+        <source>Soll das Layout «%1» dazukommen, oder soll es die Seite ersetzen?</source>
+        <translation>O layout “%1” deve ser adicionado ou deve substituir a página?</translation>
+    </message>
+    <message>
+        <source>Layout hinzufügen</source>
+        <translation>Adicionar layout</translation>
+    </message>
+    <message>
+        <source>Das Layout kommt über die Objekte der Seite; nichts geht verloren</source>
+        <translation>O layout fica sobre os objetos da página; nada se perde</translation>
+    </message>
+    <message>
+        <source>Seite ersetzen</source>
+        <translation>Substituir página</translation>
+    </message>
+    <message>
+        <source>Die Objekte der Seite fallen weg (Rückgängig holt sie zurück); der gesperrte Hintergrund bleibt</source>
+        <translation>Os objetos da página são removidos (Desfazer os traz de volta); o fundo bloqueado permanece</translation>
+    </message>
+    <message>
+        <source>Abbrechen</source>
+        <translation>Cancelar</translation>
+    </message>
+    <message>
+        <source>Nicht mehr fragen</source>
+        <translation>Não perguntar novamente</translation>
+    </message>
+    <message>
+        <source>Wieder fragen lässt sich unten im Register «Layouts»</source>
+        <translation>Para voltar a perguntar: na parte de baixo da aba “Layouts”</translation>
+    </message>
+    <message>
+        <source>Layout «%1»</source>
+        <translation>Layout “%1”</translation>
+    </message>
+    <message>
+        <source>Layout «%1»: Fotos auf die grauen Felder ziehen, Texte mit einem Doppelklick ändern.</source>
+        <translation>Layout “%1”: arraste fotos para as áreas cinza e altere os textos com um clique duplo.</translation>
+    </message>
+    <message>
+        <source>Layout «%1»: Texte mit einem Doppelklick ändern.</source>
+        <translation>Layout “%1”: altere os textos com um clique duplo.</translation>
+    </message>
+    <message>
+        <source>Gross links, zwei rechts</source>
+        <translation>Grande à esquerda, duas à direita</translation>
+    </message>
+    <message>
+        <source>Zwei nebeneinander</source>
+        <translation>Duas lado a lado</translation>
+    </message>
+    <message>
+        <source>Vier im Raster</source>
+        <translation>Quatro em grade</translation>
+    </message>
+    <message>
+        <source>Ein Foto</source>
+        <translation>Uma foto</translation>
+    </message>
+    <message>
+        <source>Ein Foto randlos</source>
+        <translation>Uma foto sangrada</translation>
+    </message>
+    <message>
+        <source>Zwei übereinander</source>
+        <translation>Duas empilhadas</translation>
+    </message>
+    <message>
+        <source>Zwei randlos</source>
+        <translation>Duas sangradas</translation>
+    </message>
+    <message>
+        <source>Gross links, zwei rechts, randlos</source>
+        <translation>Grande à esquerda, duas à direita, sangradas</translation>
+    </message>
+    <message>
+        <source>Gross oben, zwei unten</source>
+        <translation>Grande em cima, duas embaixo</translation>
+    </message>
+    <message>
+        <source>Drei Spalten</source>
+        <translation>Três colunas</translation>
+    </message>
+    <message>
+        <source>Gross links, drei rechts</source>
+        <translation>Grande à esquerda, três à direita</translation>
+    </message>
+    <message>
+        <source>Vier randlos</source>
+        <translation>Quatro sangradas</translation>
+    </message>
+    <message>
+        <source>Fünf Fotos</source>
+        <translation>Cinco fotos</translation>
+    </message>
+    <message>
+        <source>Sechs Fotos</source>
+        <translation>Seis fotos</translation>
+    </message>
+    <message>
+        <source>Drei Polaroids</source>
+        <translation>Três Polaroids</translation>
+    </message>
+    <message>
+        <source>Foto oben, Text unten</source>
+        <translation>Foto em cima, texto embaixo</translation>
+    </message>
+    <message>
+        <source>Foto links, Text rechts</source>
+        <translation>Foto à esquerda, texto à direita</translation>
+    </message>
+    <message>
+        <source>Ganzseitiges Foto mit Titelfeld</source>
+        <translation>Foto de página inteira com caixa de título</translation>
+    </message>
+    <message>
+        <source>Foto randlos oben, Text unten</source>
+        <translation>Foto sangrada em cima, texto embaixo</translation>
+    </message>
+    <message>
+        <source>Foto randlos links, Text rechts</source>
+        <translation>Foto sangrada à esquerda, texto à direita</translation>
+    </message>
+    <message>
+        <source>Foto mit Bildunterschrift</source>
+        <translation>Foto com legenda</translation>
+    </message>
+    <message>
+        <source>Zwei Fotos und Titel</source>
+        <translation>Duas fotos e título</translation>
+    </message>
+    <message>
+        <source>Titel, Foto und Text</source>
+        <translation>Título, foto e texto</translation>
+    </message>
+    <message>
+        <source>Drei Fotos mit Text</source>
+        <translation>Três fotos com texto</translation>
+    </message>
+    <message>
+        <source>Rundes Foto mit Text</source>
+        <translation>Foto redonda com texto</translation>
+    </message>
+    <message>
+        <source>Magazinseite</source>
+        <translation>Página de revista</translation>
+    </message>
+    <message>
+        <source>Titel und Untertitel</source>
+        <translation>Título e subtítulo</translation>
+    </message>
+    <message>
+        <source>Titel und Text</source>
+        <translation>Título e texto</translation>
+    </message>
+    <message>
+        <source>Titel und zwei Spalten</source>
+        <translation>Título e duas colunas</translation>
+    </message>
+    <message>
+        <source>Titel und drei Spalten</source>
+        <translation>Título e três colunas</translation>
+    </message>
+    <message>
+        <source>Zitat</source>
+        <translation>Citação</translation>
+    </message>
+    <message>
+        <source>Liste</source>
+        <translation>Lista</translation>
+    </message>
+    <message>
+        <source>Programm</source>
+        <translation>Programação</translation>
+    </message>
+    <message>
+        <source>Farbband oben</source>
+        <translation>Faixa de cor em cima</translation>
+    </message>
+    <message>
+        <source>Foto und Farbband unten</source>
+        <translation>Foto e faixa de cor embaixo</translation>
+    </message>
+    <message>
+        <source>Halb Foto, halb Farbe</source>
+        <translation>Metade foto, metade cor</translation>
+    </message>
+    <message>
+        <source>Farbfläche links</source>
+        <translation>Bloco de cor à esquerda</translation>
+    </message>
+    <message>
+        <source>Einladungskarte</source>
+        <translation>Cartão de convite</translation>
+    </message>
+    <message>
+        <source>Foto auf Farbfläche</source>
+        <translation>Foto sobre bloco de cor</translation>
+    </message>
+    <message>
+        <source>Zitat zwischen Fotos</source>
+        <translation>Citação entre fotos</translation>
+    </message>
+    <message>
+        <source>Nur Fotos</source>
+        <translation>Somente fotos</translation>
+    </message>
+    <message>
+        <source>Foto und Text</source>
+        <translation>Foto e texto</translation>
+    </message>
+    <message>
+        <source>Text</source>
+        <translation>Texto</translation>
+    </message>
+    <message>
+        <source>Mit Farbfläche</source>
+        <translation>Com bloco de cor</translation>
+    </message>
+    <message>
+        <source>Fotos</source>
+        <translation>Fotos</translation>
+    </message>
+    <message>
+        <source>Bildersuche</source>
+        <translation>Pesquisa de imagens</translation>
+    </message>
+    <message>
+        <source>Marke</source>
+        <translation>Marca</translation>
+    </message>
+    <message>
+        <source>KI</source>
+        <translation>IA</translation>
+    </message>
+    <message>
+        <source>Ebenen</source>
+        <translation>Camadas</translation>
+    </message>
+    <message>
+        <source>Hilfe zu «%1»</source>
+        <translation>Ajuda sobre “%1”</translation>
+    </message>
+    <message>
+        <source>Verschieben</source>
+        <translation>Mover</translation>
+    </message>
+    <message>
+        <source>%1 einfügen</source>
+        <translation>Inserir %1</translation>
+    </message>
+    <message>
+        <source>Hintergrund entfernen</source>
+        <translation>Remover fundo</translation>
+    </message>
+    <message>
+        <source>Diese Seite hat keinen Hintergrund.</source>
+        <translation>Esta página não tem fundo.</translation>
+    </message>
+    <message>
+        <source>Hintergrund</source>
+        <translation>Fundo</translation>
+    </message>
+    <message>
+        <source>Hintergrund gesetzt; er liegt gesperrt auf der Ebene «Hintergrund». Ein anderer ersetzt ihn.</source>
+        <translation>Fundo definido; ele fica bloqueado na camada “Fundo”. Outro o substitui.</translation>
+    </message>
+    <message>
+        <source>Foto in den Rahmen</source>
+        <translation>Foto na moldura</translation>
+    </message>
+    <message>
+        <source>Überschrift</source>
+        <translation>Título</translation>
+    </message>
+    <message>
+        <source>Untertitel</source>
+        <translation>Subtítulo</translation>
+    </message>
+    <message>
+        <source>Fliesstext für weitere Angaben</source>
+        <translation>Texto para mais informações</translation>
+    </message>
+    <message>
+        <source>Vorlagen durchsuchen</source>
+        <translation>Pesquisar modelos</translation>
+    </message>
+    <message>
+        <source>Weitere Vorlagen</source>
+        <translation>Mais modelos</translation>
+    </message>
+    <message>
+        <source>Alle</source>
+        <translation>Todos</translation>
+    </message>
+    <message>
+        <source>Passend für %1</source>
+        <translation>Adequados para %1</translation>
+    </message>
+    <message>
+        <source>Keine Vorlage gefunden. Versuchen Sie ein anderes Wort oder «Alle».</source>
+        <translation>Nenhum modelo encontrado. Tente outra palavra ou “Todos”.</translation>
+    </message>
+    <message>
+        <source>Auf diese Seite anwenden</source>
+        <translation>Aplicar a esta página</translation>
+    </message>
+    <message>
+        <source>Ersetzt die Objekte dieser Seite durch die Vorlage, eingepasst und mittig</source>
+        <translation>Substitui os objetos desta página pelo modelo, ajustado e centralizado</translation>
+    </message>
+    <message>
+        <source>Als neue Seite einfügen</source>
+        <translation>Inserir como nova página</translation>
+    </message>
+    <message>
+        <source>Als neues Dokument öffnen</source>
+        <translation>Abrir como novo documento</translation>
+    </message>
+    <message>
+        <source>Die Vorlage lässt sich nicht lesen: %1</source>
+        <translation>Não é possível ler o modelo: %1</translation>
+    </message>
+    <message>
+        <source>Vorlage auf diese Seite</source>
+        <translation>Modelo nesta página</translation>
+    </message>
+    <message>
+        <source>Vorlage als neue Seite</source>
+        <translation>Modelo como nova página</translation>
+    </message>
+    <message>
+        <source>Vorlage als neue Seiten</source>
+        <translation>Modelo como novas páginas</translation>
+    </message>
+    <message>
+        <source>Überschrift hinzufügen</source>
+        <translation>Adicionar título</translation>
+    </message>
+    <message>
+        <source>Untertitel hinzufügen</source>
+        <translation>Adicionar subtítulo</translation>
+    </message>
+    <message>
+        <source>Fliesstext hinzufügen</source>
+        <translation>Adicionar texto</translation>
+    </message>
+    <message>
+        <source>Neuer Text kommt mitten auf die Seite; Doppelklick ändert ihn. Taste T fügt sofort Text ein.</source>
+        <translation>O novo texto vai para o centro da página; clique duas vezes para editá-lo. A tecla T insere texto na hora.</translation>
+    </message>
+    <message>
+        <source>Absatzstile des Dokuments</source>
+        <translation>Estilos de parágrafo do documento</translation>
+    </message>
+    <message>
+        <source>Dieses Dokument hat noch keine Absatzstile. Mit einem CI-Paket (Register «Marke») kommen sie dazu.</source>
+        <translation>Este documento ainda não tem estilos de parágrafo. Um pacote de CI (aba “Marca”) os adiciona.</translation>
+    </message>
+    <message>
+        <source>Eigene Bilder hierher ziehen oder direkt auf die Seite</source>
+        <translation>Arraste suas imagens para cá ou diretamente para a página</translation>
+    </message>
+    <message>
+        <source>Bild einfügen …</source>
+        <translation>Inserir imagem …</translation>
+    </message>
+    <message>
+        <source>%1 von %2</source>
+        <translation>%1 de %2</translation>
+    </message>
+    <message>
+        <source>Aus den Favoriten entfernen</source>
+        <translation>Remover dos favoritos</translation>
+    </message>
+    <message>
+        <source>Zu den Favoriten</source>
+        <translation>Adicionar aos favoritos</translation>
+    </message>
+    <message>
+        <source>Favoriten</source>
+        <translation>Favoritos</translation>
+    </message>
+    <message>
+        <source>Zuletzt verwendet</source>
+        <translation>Usados recentemente</translation>
+    </message>
+    <message>
+        <source>Klick zeigt, was mit der Vorlage geht; beim Überfahren blättert sie ihre Seiten durch. Der Stern merkt sie als Favorit.</source>
+        <translation>Um clique mostra o que dá para fazer com o modelo; ao passar o mouse, ele folheia as páginas. A estrela o marca como favorito.</translation>
+    </message>
+    <message>
+        <source>Seite %1</source>
+        <translation>Página %1</translation>
+    </message>
+    <message>
+        <source>Alle %1 Seiten</source>
+        <translation>Todas as %1 páginas</translation>
+    </message>
+    <message>
+        <source>Alle Seiten durch diese %1 ersetzen …</source>
+        <translation>Substituir todas as páginas por estas %1 …</translation>
+    </message>
+    <message>
+        <source>Das Dokument bekommt alle Seiten der Vorlage; die bisherigen Seiten fallen weg</source>
+        <translation>O documento recebe todas as páginas do modelo; as páginas atuais são removidas</translation>
+    </message>
+    <message>
+        <source>Die Seite der Vorlage nach dieser Seite, in der Seitengrösse des Dokuments</source>
+        <translation>A página do modelo após esta página, no tamanho de página do documento</translation>
+    </message>
+    <message>
+        <source>Alle Seiten und ähnliche Vorlagen …</source>
+        <translation>Todas as páginas e modelos semelhantes …</translation>
+    </message>
+    <message>
+        <source>Ansehen und ähnliche Vorlagen …</source>
+        <translation>Ver e modelos semelhantes …</translation>
+    </message>
+    <message>
+        <source>Vorlagenseite %1 auf diese Seite</source>
+        <translation>Página %1 do modelo nesta página</translation>
+    </message>
+    <message>
+        <source>Vorlagenseite %1 als neue Seite</source>
+        <translation>Página %1 do modelo como nova página</translation>
+    </message>
+    <message>
+        <source>Alle Seiten ersetzen</source>
+        <translation>Substituir todas as páginas</translation>
+    </message>
+    <message>
+        <source>Alle Seiten durch die Vorlage ersetzen?</source>
+        <translation>Substituir todas as páginas pelo modelo?</translation>
+    </message>
+    <message>
+        <source>Das Dokument bekommt die %1 Seiten von «%2»; die bisherigen %3 Seiten fallen weg. Rückgängig holt sie zurück.</source>
+        <translation>O documento recebe as %1 páginas de “%2”; as %3 páginas atuais são removidas. Desfazer as traz de volta.</translation>
+    </message>
+    <message>
+        <source>Alle Seiten durch die Vorlage ersetzen</source>
+        <translation>Substituir todas as páginas pelo modelo</translation>
+    </message>
+    <message>
+        <source>Foto oder Grafik von diesem Computer</source>
+        <translation>Foto ou gráfico deste computador</translation>
+    </message>
+    <message>
+        <source>Bilder im Internet suchen ›</source>
+        <translation>Pesquisar imagens na internet ›</translation>
+    </message>
+    <message>
+        <source>Freie Fotos und Symbole aus Bildarchiven, mit Lizenz und Nachweis (Register «Bildersuche»)</source>
+        <translation>Fotos e ícones livres de bancos de imagens, com licença e crédito (aba “Pesquisa de imagens”)</translation>
+    </message>
+    <message>
+        <source>Bilder im Dokument</source>
+        <translation>Imagens no documento</translation>
+    </message>
+    <message>
+        <source>Noch keine Bilder in diesem Dokument. Eingefügte Bilder erscheinen hier und lassen sich wieder verwenden.</source>
+        <translation>Ainda não há imagens neste documento. As imagens inseridas aparecem aqui e podem ser reutilizadas.</translation>
+    </message>
+    <message>
+        <source>Klick fügt ein, Ziehen legt es an die Stelle; ein markierter Fotorahmen bekommt das Bild.</source>
+        <translation>Um clique insere, arrastar posiciona; uma moldura de foto selecionada recebe a imagem.</translation>
+    </message>
+    <message>
+        <source>Bild %1</source>
+        <translation>Imagem %1</translation>
+    </message>
+    <message>
+        <source>Klick fügt es noch einmal ein</source>
+        <translation>Clique para inseri-la novamente</translation>
+    </message>
+    <message>
+        <source>Klick fügt ein, Ziehen legt es an die Stelle; ein markierter Fotorahmen bekommt das Foto. Doppelklick zeigt es gross.</source>
+        <translation>Um clique insere, arrastar posiciona; uma moldura de foto selecionada recebe a foto. Um clique duplo a mostra em tamanho grande.</translation>
+    </message>
+    <message>
+        <source>Dieses Dokument ist mit keinem CI-Paket verknüpft. Ein CI-Paket bringt Hausfarben, Schriften, Logos und Absatzstile mit.</source>
+        <translation>Este documento não está vinculado a nenhum pacote de CI. Um pacote de CI traz cores da marca, fontes, logotipos e estilos de parágrafo.</translation>
+    </message>
+    <message>
+        <source>CI-Paket verknüpfen …</source>
+        <translation>Vincular pacote de CI …</translation>
+    </message>
+    <message>
+        <source>Farben, Schriften und Logos der Firma oder des Vereins</source>
+        <translation>Cores, fontes e logotipos da empresa ou da associação</translation>
+    </message>
+    <message>
+        <source>Farben des Dokuments</source>
+        <translation>Cores do documento</translation>
+    </message>
+    <message>
+        <source>Noch keine Farben im Dokument.</source>
+        <translation>Ainda não há cores no documento.</translation>
+    </message>
+    <message>
+        <source>CI-Paket «%1»</source>
+        <translation>Pacote de CI “%1”</translation>
+    </message>
+    <message>
+        <source>Hausfarben</source>
+        <translation>Cores da marca</translation>
+    </message>
+    <message>
+        <source>Ein Klick färbt das markierte Objekt; ändert sich das CI, zieht die Farbe nach.</source>
+        <translation>Um clique colore o objeto selecionado; se o CI mudar, a cor acompanha.</translation>
+    </message>
+    <message>
+        <source>Schriften</source>
+        <translation>Fontes</translation>
+    </message>
+    <message>
+        <source>Schrift der markierten Texte</source>
+        <translation>Fonte dos textos selecionados</translation>
+    </message>
+    <message>
+        <source>Zuerst einen Text markieren.</source>
+        <translation>Primeiro selecione um texto.</translation>
+    </message>
+    <message>
+        <source>Schrift</source>
+        <translation>Fonte</translation>
+    </message>
+    <message>
+        <source>Logos</source>
+        <translation>Logotipos</translation>
+    </message>
+    <message>
+        <source>%1 – klicken fügt das Logo ein</source>
+        <translation>%1 – clique para inserir o logotipo</translation>
+    </message>
+    <message>
+        <source>Logo einfügen</source>
+        <translation>Inserir logotipo</translation>
+    </message>
+    <message>
+        <source>Absatzstile</source>
+        <translation>Estilos de parágrafo</translation>
+    </message>
+    <message>
+        <source>Zuerst ein Objekt markieren.</source>
+        <translation>Primeiro selecione um objeto.</translation>
+    </message>
+    <message>
+        <source>Oben liegt vorne. Ziehen ändert die Reihenfolge.</source>
+        <translation>O de cima fica na frente. Arraste para mudar a ordem.</translation>
+    </message>
+    <message>
+        <source>Ausgeblendet</source>
+        <translation>Oculto</translation>
+    </message>
+    <message>
+        <source>Auf dieser Seite liegt noch nichts. Fügen Sie links Elemente, Text oder Fotos ein.</source>
+        <translation>Ainda não há nada nesta página. Insira elementos, texto ou fotos pela esquerda.</translation>
+    </message>
+    <message>
+        <source>Rechteck</source>
+        <translation>Retângulo</translation>
+    </message>
+    <message>
+        <source>Abgerundetes Rechteck</source>
+        <translation>Retângulo arredondado</translation>
+    </message>
+    <message>
+        <source>Kreis</source>
+        <translation>Círculo</translation>
+    </message>
+    <message>
+        <source>Dreieck</source>
+        <translation>Triângulo</translation>
+    </message>
+    <message>
+        <source>Stern</source>
+        <translation>Estrela</translation>
+    </message>
+    <message>
+        <source>Herz</source>
+        <translation>Coração</translation>
+    </message>
+    <message>
+        <source>Pfeil</source>
+        <translation>Seta</translation>
+    </message>
+    <message>
+        <source>Linie</source>
+        <translation>Linha</translation>
+    </message>
+    <message>
+        <source>Sprechblase</source>
+        <translation>Balão de fala</translation>
+    </message>
+    <message>
+        <source>Vieleck</source>
+        <translation>Polígono</translation>
+    </message>
+    <message>
+        <source>Spirale</source>
+        <translation>Espiral</translation>
+    </message>
+    <message>
+        <source>Gestrichelte Linie</source>
+        <translation>Linha tracejada</translation>
+    </message>
+    <message>
+        <source>Gepunktete Linie</source>
+        <translation>Linha pontilhada</translation>
+    </message>
+    <message>
+        <source>Linie mit Pfeil</source>
+        <translation>Linha com seta</translation>
+    </message>
+    <message>
+        <source>Linie mit zwei Pfeilen</source>
+        <translation>Linha com duas setas</translation>
+    </message>
+    <message>
+        <source>Geschwungene Linie</source>
+        <translation>Linha curva</translation>
+    </message>
+    <message>
+        <source>Pinselstrich</source>
+        <translation>Pincelada</translation>
+    </message>
+    <message>
+        <source>Unterstreichung</source>
+        <translation>Sublinhado</translation>
+    </message>
+    <message>
+        <source>Schwung</source>
+        <translation>Floreio</translation>
+    </message>
+    <message>
+        <source>Eingekreist</source>
+        <translation>Circulado</translation>
+    </message>
+    <message>
+        <source>Textmarker</source>
+        <translation>Marca-texto</translation>
+    </message>
+    <message>
+        <source>Pinselwelle</source>
+        <translation>Onda de pincel</translation>
+    </message>
+    <message>
+        <source>Fotorahmen Kreis</source>
+        <translation>Moldura de foto redonda</translation>
+    </message>
+    <message>
+        <source>Fotorahmen Bogen</source>
+        <translation>Moldura de foto em arco</translation>
+    </message>
+    <message>
+        <source>Fotorahmen abgerundet</source>
+        <translation>Moldura de foto arredondada</translation>
+    </message>
+    <message>
+        <source>Polaroid</source>
+        <translation>Polaroid</translation>
+    </message>
+    <message>
+        <source>Fotorahmen Herz</source>
+        <translation>Moldura de foto de coração</translation>
+    </message>
+    <message>
+        <source>Fotorahmen Stern</source>
+        <translation>Moldura de foto de estrela</translation>
+    </message>
+    <message>
+        <source>Fotorahmen Sechseck</source>
+        <translation>Moldura de foto hexagonal</translation>
+    </message>
+    <message>
+        <source>Fotorahmen Oval</source>
+        <translation>Moldura de foto oval</translation>
+    </message>
+    <message>
+        <source>Fotorahmen Klecks</source>
+        <translation>Moldura de foto mancha</translation>
+    </message>
+    <message>
+        <source>Fotorahmen Quadrat</source>
+        <translation>Moldura de foto quadrada</translation>
+    </message>
+    <message>
+        <source>Fotorahmen Kreis mit Rand</source>
+        <translation>Moldura de foto redonda com borda</translation>
+    </message>
+    <message>
+        <source>Filmstreifen</source>
+        <translation>Tira de filme</translation>
+    </message>
+    <message>
+        <source>Polaroid schräg</source>
+        <translation>Polaroid inclinada</translation>
+    </message>
+    <message>
+        <source>Raster: 2 nebeneinander</source>
+        <translation>Grade: 2 lado a lado</translation>
+    </message>
+    <message>
+        <source>Raster: 2 übereinander</source>
+        <translation>Grade: 2 empilhadas</translation>
+    </message>
+    <message>
+        <source>Raster: 3 Spalten</source>
+        <translation>Grade: 3 colunas</translation>
+    </message>
+    <message>
+        <source>Raster: 3 Zeilen</source>
+        <translation>Grade: 3 linhas</translation>
+    </message>
+    <message>
+        <source>Raster: 1 gross, 2 rechts</source>
+        <translation>Grade: 1 grande, 2 à direita</translation>
+    </message>
+    <message>
+        <source>Raster: 1 gross, 2 unten</source>
+        <translation>Grade: 1 grande, 2 embaixo</translation>
+    </message>
+    <message>
+        <source>Raster: 2 × 2</source>
+        <translation>Grade: 2 × 2</translation>
+    </message>
+    <message>
+        <source>Raster: 1 gross, 3 rechts</source>
+        <translation>Grade: 1 grande, 3 à direita</translation>
+    </message>
+    <message>
+        <source>Raster: 1 gross, 3 unten</source>
+        <translation>Grade: 1 grande, 3 embaixo</translation>
+    </message>
+    <message>
+        <source>Raster: 2 × 3</source>
+        <translation>Grade: 2 × 3</translation>
+    </message>
+    <message>
+        <source>Raster: 3 × 2</source>
+        <translation>Grade: 3 × 2</translation>
+    </message>
+    <message>
+        <source>Tabelle</source>
+        <translation>Tabela</translation>
+    </message>
+    <message>
+        <source>QR-Code</source>
+        <translation>Código QR</translation>
+    </message>
+    <message>
+        <source>QR-Rechnung</source>
+        <translation>Fatura QR</translation>
+    </message>
+    <message>
+        <source>Strichcode</source>
+        <translation>Código de barras</translation>
+    </message>
+    <message>
+        <source>Säulen</source>
+        <comment>Diagramm</comment>
+        <translation>Colunas</translation>
+    </message>
+    <message>
+        <source>Balken</source>
+        <comment>Diagramm</comment>
+        <translation>Barras</translation>
+    </message>
+    <message>
+        <source>Linie</source>
+        <comment>Diagramm</comment>
+        <translation>Linhas</translation>
+    </message>
+    <message>
+        <source>Fläche</source>
+        <comment>Diagramm</comment>
+        <translation>Áreas</translation>
+    </message>
+    <message>
+        <source>Kreis</source>
+        <comment>Diagramm</comment>
+        <translation>Pizza</translation>
+    </message>
+    <message>
+        <source>Ring</source>
+        <comment>Diagramm</comment>
+        <translation>Rosca</translation>
+    </message>
+    <message>
+        <source>Fortschritt</source>
+        <comment>Diagramm</comment>
+        <translation>Progresso</translation>
+    </message>
+    <message>
+        <source>Verlauf Sand</source>
+        <translation>Gradiente areia</translation>
+    </message>
+    <message>
+        <source>Verlauf Himmel</source>
+        <translation>Gradiente céu</translation>
+    </message>
+    <message>
+        <source>Verlauf Pastell</source>
+        <translation>Gradiente pastel</translation>
+    </message>
+    <message>
+        <source>Verlauf Pfirsich</source>
+        <translation>Gradiente pêssego</translation>
+    </message>
+    <message>
+        <source>Verlauf Minze</source>
+        <translation>Gradiente menta</translation>
+    </message>
+    <message>
+        <source>Verlauf Sonne</source>
+        <translation>Gradiente sol</translation>
+    </message>
+    <message>
+        <source>Verlauf Violett</source>
+        <translation>Gradiente violeta</translation>
+    </message>
+    <message>
+        <source>Verlauf Nacht</source>
+        <translation>Gradiente noite</translation>
+    </message>
+    <message>
+        <source>Verlauf Frühling</source>
+        <translation>Gradiente primavera</translation>
+    </message>
+    <message>
+        <source>Verlauf Sommer</source>
+        <translation>Gradiente verão</translation>
+    </message>
+    <message>
+        <source>Verlauf Tiefsee</source>
+        <translation>Gradiente mar profundo</translation>
+    </message>
+    <message>
+        <source>Verlauf Lavendel</source>
+        <translation>Gradiente lavanda</translation>
+    </message>
+    <message>
+        <source>Lichtkreis</source>
+        <translation>Halo de luz</translation>
+    </message>
+    <message>
+        <source>Lichtkreis Blau</source>
+        <translation>Halo de luz azul</translation>
+    </message>
+    <message>
+        <source>Rahmen</source>
+        <translation>Moldura</translation>
+    </message>
+    <message>
+        <source>Fotorahmen</source>
+        <translation>Moldura de foto</translation>
+    </message>
+    <message>
+        <source>Rand</source>
+        <translation>Borda</translation>
+    </message>
+    <message>
+        <source>Foto %1</source>
+        <translation>Foto %1</translation>
+    </message>
+    <message numerus="yes">
+        <source>Raster mit %n Fotos</source>
+        <translation>
+            <numerusform>Grade com %n foto</numerusform>
+            <numerusform>Grade com %n fotos</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Formen</source>
+        <translation>Formas</translation>
+    </message>
+    <message>
+        <source>Linien</source>
+        <translation>Linhas</translation>
+    </message>
+    <message>
+        <source>Striche und Akzente</source>
+        <translation>Traços e destaques</translation>
+    </message>
+    <message>
+        <source>Grafiken</source>
+        <translation>Ilustrações</translation>
+    </message>
+    <message>
+        <source>Symbole</source>
+        <translation>Ícones</translation>
+    </message>
+    <message>
+        <source>Abzeichen und Sticker</source>
+        <translation>Selos e adesivos</translation>
+    </message>
+    <message>
+        <source>Rahmen und Raster</source>
+        <translation>Molduras e grades</translation>
+    </message>
+    <message>
+        <source>Tabellen</source>
+        <translation>Tabelas</translation>
+    </message>
+    <message>
+        <source>Diagramme</source>
+        <translation>Gráficos</translation>
+    </message>
+    <message>
+        <source>Hintergründe</source>
+        <translation>Fundos</translation>
+    </message>
+    <message>
+        <source>Mockups</source>
+        <translation>Mockups</translation>
+    </message>
+    <message>
+        <source>Mehr</source>
+        <translation>Mais</translation>
+    </message>
+    <message>
+        <source>Farbverläufe</source>
+        <translation>Gradientes</translation>
+    </message>
+    <message>
+        <source>Verlauf in der Hauptfarbe</source>
+        <translation>Gradiente na cor principal</translation>
+    </message>
+    <message>
+        <source>Verlauf Haupt- und Zweitfarbe</source>
+        <translation>Gradiente cor principal e secundária</translation>
+    </message>
+    <message>
+        <source>Muster</source>
+        <translation>Padrões</translation>
+    </message>
+    <message>
+        <source>Farben</source>
+        <translation>Cores</translation>
+    </message>
+    <message>
+        <source>Farbe %1</source>
+        <translation>Cor %1</translation>
+    </message>
+    <message>
+        <source>Siegel «Neu»</source>
+        <translation>Selo “Novo”</translation>
+    </message>
+    <message>
+        <source>NEU</source>
+        <translation>NOVO</translation>
+    </message>
+    <message>
+        <source>Explosion «Sale»</source>
+        <translation>Explosão “Sale”</translation>
+    </message>
+    <message>
+        <source>SALE</source>
+        <translation>SALE</translation>
+    </message>
+    <message>
+        <source>Rabatt −20 %</source>
+        <translation>Desconto −20%</translation>
+    </message>
+    <message>
+        <source>−20 %</source>
+        <translation>−20%</translation>
+    </message>
+    <message>
+        <source>RABATT</source>
+        <translation>DESCONTO</translation>
+    </message>
+    <message>
+        <source>Explosion «Aktion»</source>
+        <translation>Explosão “Oferta”</translation>
+    </message>
+    <message>
+        <source>AKTION</source>
+        <translation>OFERTA</translation>
+    </message>
+    <message>
+        <source>Etikett «Gratis»</source>
+        <translation>Etiqueta “Grátis”</translation>
+    </message>
+    <message>
+        <source>GRATIS</source>
+        <translation>GRÁTIS</translation>
+    </message>
+    <message>
+        <source>Band «Bestseller»</source>
+        <translation>Faixa “Mais vendido”</translation>
+    </message>
+    <message>
+        <source>BESTSELLER</source>
+        <translation>MAIS VENDIDO</translation>
+    </message>
+    <message>
+        <source>Hinweis «Tipp»</source>
+        <translation>Nota “Dica”</translation>
+    </message>
+    <message>
+        <source>TIPP</source>
+        <translation>DICA</translation>
+    </message>
+    <message>
+        <source>Stempel «Limitiert»</source>
+        <translation>Carimbo “Limitado”</translation>
+    </message>
+    <message>
+        <source>LIMITIERT</source>
+        <translation>LIMITADO</translation>
+    </message>
+    <message>
+        <source>Herz «Danke»</source>
+        <translation>Coração “Obrigado”</translation>
+    </message>
+    <message>
+        <source>Danke</source>
+        <translation>Obrigado</translation>
+    </message>
+    <message>
+        <source>Band «Eröffnung»</source>
+        <translation>Faixa “Inauguração”</translation>
+    </message>
+    <message>
+        <source>ERÖFFNUNG</source>
+        <translation>INAUGURAÇÃO</translation>
+    </message>
+    <message>
+        <source>Preisschild</source>
+        <translation>Etiqueta de preço</translation>
+    </message>
+    <message>
+        <source>9.90</source>
+        <translation>9,90</translation>
+    </message>
+    <message>
+        <source>Siegel «Top»</source>
+        <translation>Selo “Top”</translation>
+    </message>
+    <message>
+        <source>TOP</source>
+        <translation>TOP</translation>
+    </message>
+    <message>
+        <source>Eckband «Sale»</source>
+        <translation>Faixa de canto “Sale”</translation>
+    </message>
+    <message>
+        <source>Ecke «Neu»</source>
+        <translation>Canto “Novo”</translation>
+    </message>
+    <message>
+        <source>Sprechblase «Hallo!»</source>
+        <translation>Balão “Olá!”</translation>
+    </message>
+    <message>
+        <source>Hallo!</source>
+        <translation>Olá!</translation>
+    </message>
+    <message>
+        <source>Gedankenblase</source>
+        <translation>Balão de pensamento</translation>
+    </message>
+    <message>
+        <source>Hmm …</source>
+        <translation>Hmm …</translation>
+    </message>
+    <message>
+        <source>Explosion «Wow!»</source>
+        <translation>Explosão “Uau!”</translation>
+    </message>
+    <message>
+        <source>WOW!</source>
+        <translation>UAU!</translation>
+    </message>
+    <message>
+        <source>Sprechblase «Fragen?»</source>
+        <translation>Balão “Dúvidas?”</translation>
+    </message>
+    <message>
+        <source>Fragen?</source>
+        <translation>Dúvidas?</translation>
+    </message>
+    <message>
+        <source>Wellenband «Willkommen»</source>
+        <translation>Faixa ondulada “Bem-vindos”</translation>
+    </message>
+    <message>
+        <source>Willkommen</source>
+        <translation>Bem-vindos</translation>
+    </message>
+    <message>
+        <source>Siegel «Alles Gute!»</source>
+        <translation>Selo “Feliz aniversário!”</translation>
+    </message>
+    <message>
+        <source>Alles
+Gute!</source>
+        <translation>Feliz
+aniversário!</translation>
+    </message>
+    <message>
+        <source>Etikett «Herzlichen Glückwunsch»</source>
+        <translation>Etiqueta “Muitos parabéns!”</translation>
+    </message>
+    <message>
+        <source>Herzlichen
+Glückwunsch</source>
+        <translation>Muitos
+parabéns!</translation>
+    </message>
+    <message>
+        <source>Schild «Nur heute»</source>
+        <translation>Placa “Só hoje”</translation>
+    </message>
+    <message>
+        <source>NUR HEUTE</source>
+        <translation>SÓ HOJE</translation>
+    </message>
+    <message>
+        <source>Rahmen «Letzte Chance»</source>
+        <translation>Moldura “Última chance”</translation>
+    </message>
+    <message>
+        <source>LETZTE CHANCE</source>
+        <translation>ÚLTIMA CHANCE</translation>
+    </message>
+    <message>
+        <source>Siegel «Qualität»</source>
+        <translation>Selo “Qualidade”</translation>
+    </message>
+    <message>
+        <source>QUALITÄT</source>
+        <translation>QUALIDADE</translation>
+    </message>
+    <message>
+        <source>Siegel «Bio»</source>
+        <translation>Selo “Orgânico”</translation>
+    </message>
+    <message>
+        <source>BIO</source>
+        <translation>ORGÂNICO</translation>
+    </message>
+    <message>
+        <source>Siegel «Vegan»</source>
+        <translation>Selo “Vegano”</translation>
+    </message>
+    <message>
+        <source>VEGAN</source>
+        <translation>VEGANO</translation>
+    </message>
+    <message>
+        <source>Stempel «Handgemacht»</source>
+        <translation>Carimbo “Feito à mão”</translation>
+    </message>
+    <message>
+        <source>HANDGEMACHT</source>
+        <translation>FEITO À MÃO</translation>
+    </message>
+    <message>
+        <source>Explosion −50 %</source>
+        <translation>Explosão −50%</translation>
+    </message>
+    <message>
+        <source>−50 %</source>
+        <translation>−50%</translation>
+    </message>
+    <message>
+        <source>Etikett «Neuheit»</source>
+        <translation>Etiqueta “Novidade”</translation>
+    </message>
+    <message>
+        <source>NEUHEIT</source>
+        <translation>NOVIDADE</translation>
+    </message>
+    <message>
+        <source>Stempel «Ausverkauft»</source>
+        <translation>Carimbo “Esgotado”</translation>
+    </message>
+    <message>
+        <source>AUSVERKAUFT</source>
+        <translation>ESGOTADO</translation>
+    </message>
+    <message>
+        <source>Pfeil «Gratis Versand»</source>
+        <translation>Seta “Frete grátis”</translation>
+    </message>
+    <message>
+        <source>GRATIS VERSAND</source>
+        <translation>FRETE GRÁTIS</translation>
+    </message>
+    <message>
+        <source>Kreis «Info»</source>
+        <translation>Círculo “Info”</translation>
+    </message>
+    <message>
+        <source>Info</source>
+        <translation>Info</translation>
+    </message>
+    <message>
+        <source>Warnung «Achtung»</source>
+        <translation>Aviso “Atenção”</translation>
+    </message>
+    <message>
+        <source>ACHTUNG</source>
+        <translation>ATENÇÃO</translation>
+    </message>
+    <message>
+        <source>Gutschein</source>
+        <translation>Vale</translation>
+    </message>
+    <message>
+        <source>GUTSCHEIN</source>
+        <translation>VALE</translation>
+    </message>
+    <message>
+        <source>Schild «Reserviert»</source>
+        <translation>Placa “Reservado”</translation>
+    </message>
+    <message>
+        <source>RESERVIERT</source>
+        <translation>RESERVADO</translation>
+    </message>
+    <message>
+        <source>Sprechblase «Gefällt mir»</source>
+        <translation>Balão “Curtir”</translation>
+    </message>
+    <message>
+        <source>Gefällt mir</source>
+        <translation>Curtir</translation>
+    </message>
+    <message>
+        <source>Etikett «Folgen Sie uns»</source>
+        <translation>Etiqueta “Siga-nos”</translation>
+    </message>
+    <message>
+        <source>Folgen Sie uns</source>
+        <translation>Siga-nos</translation>
+    </message>
+    <message>
+        <source>Siegel «Save the Date»</source>
+        <translation>Selo “Save the Date”</translation>
+    </message>
+    <message>
+        <source>Save
+the Date</source>
+        <translation>Save
+the Date</translation>
+    </message>
+    <message>
+        <source>Explosion «Party!»</source>
+        <translation>Explosão “Festa!”</translation>
+    </message>
+    <message>
+        <source>PARTY!</source>
+        <translation>FESTA!</translation>
+    </message>
+    <message>
+        <source>Siegel «Frohe Weihnachten»</source>
+        <translation>Selo “Feliz Natal”</translation>
+    </message>
+    <message>
+        <source>Frohe
+Weihnachten</source>
+        <translation>Feliz
+Natal</translation>
+    </message>
+    <message>
+        <source>Sonne «Sommer»</source>
+        <translation>Sol “Verão”</translation>
+    </message>
+    <message>
+        <source>SOMMER</source>
+        <translation>VERÃO</translation>
+    </message>
+    <message>
+        <source>Formen, Symbole, Sticker … suchen</source>
+        <translation>Pesquisar formas, ícones, adesivos …</translation>
+    </message>
+    <message>
+        <source>Alle Stile</source>
+        <translation>Todos os estilos</translation>
+    </message>
+    <message>
+        <source>Plastisch mit Verläufen und Licht (Microsoft Fluent Emoji)</source>
+        <translation>Em relevo com gradientes e luz (Microsoft Fluent Emoji)</translation>
+    </message>
+    <message>
+        <source>Gezeichnet mit Kontur (OpenMoji)</source>
+        <translation>Desenhado com contorno (OpenMoji)</translation>
+    </message>
+    <message>
+        <source>Flach in klaren Farben (Microsoft Fluent Emoji)</source>
+        <translation>Plano em cores nítidas (Microsoft Fluent Emoji)</translation>
+    </message>
+    <message>
+        <source>Die Grafiken sind nicht installiert: Die Datei «graphics/graphics.pack» fehlt neben dem Programm. Installieren Sie TANGENTA neu oder reparieren Sie die Installation.</source>
+        <translation>As ilustrações não estão instaladas: o arquivo “graphics/graphics.pack” não está junto ao programa. Reinstale o TANGENTA ou repare a instalação.</translation>
+    </message>
+    <message numerus="yes">
+        <source>Alle %n Grafiken zu «%1»</source>
+        <translation>
+            <numerusform>%n ilustração de “%1”</numerusform>
+            <numerusform>Todas as %n ilustrações de “%1”</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Grafiken: Microsoft Fluent Emoji (MIT) · OpenMoji – the open-source emoji and icon project. License: CC BY-SA 4.0 · Simple Icons (CC0). Logos sind Marken ihrer Inhaber.</source>
+        <translation>Ilustrações: Microsoft Fluent Emoji (MIT) · OpenMoji – the open-source emoji and icon project. License: CC BY-SA 4.0 · Simple Icons (CC0). Os logotipos são marcas de seus titulares.</translation>
+    </message>
+    <message>
+        <source>Keine Grafik gefunden. Versuchen Sie ein anderes Wort, zum Beispiel «Herz», «Katze» oder «Pizza».</source>
+        <translation>Nenhuma ilustração encontrada. Tente outra palavra em inglês, por exemplo “heart”, “cat” ou “pizza”.</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n Grafiken</source>
+        <translation>
+            <numerusform>%n ilustração</numerusform>
+            <numerusform>%n ilustrações</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>‹ Elemente</source>
+        <translation>‹ Elementos</translation>
+    </message>
+    <message>
+        <source>‹ Grafiken</source>
+        <translation>‹ Ilustrações</translation>
+    </message>
+    <message>
+        <source>Zurück zur Übersicht der Elemente</source>
+        <translation>Voltar à visão geral dos elementos</translation>
+    </message>
+    <message>
+        <source>Zurück zu allen Themen der Grafiken</source>
+        <translation>Voltar a todos os temas das ilustrações</translation>
+    </message>
+    <message>
+        <source>Umriss</source>
+        <translation>Contorno</translation>
+    </message>
+    <message>
+        <source>Gefüllt</source>
+        <translation>Preenchido</translation>
+    </message>
+    <message>
+        <source>Alle Kategorien</source>
+        <translation>Todas as categorias</translation>
+    </message>
+    <message>
+        <source>Alle anzeigen ›</source>
+        <translation>Ver tudo ›</translation>
+    </message>
+    <message>
+        <source>Alle %1 zeigen</source>
+        <translation>Ver tudo: %1</translation>
+    </message>
+    <message>
+        <source>3 × 3 Zellen in der Mitte der Seite</source>
+        <translation>3 × 3 células no centro da página</translation>
+    </message>
+    <message>
+        <source>Webadresse, Kontakt oder Text als QR-Code</source>
+        <translation>Endereço web, contato ou texto como código QR</translation>
+    </message>
+    <message>
+        <source>Schweizer Einzahlungsschein mit QR-Code</source>
+        <translation>Boleto de pagamento suíço com código QR</translation>
+    </message>
+    <message>
+        <source>EAN-13 und andere; Inhalt in der Kontextleiste</source>
+        <translation>EAN-13 e outros; conteúdo na barra contextual</translation>
+    </message>
+    <message>
+        <source>Die Grafiken sind nicht installiert (Datei «graphics/graphics.pack» fehlt).</source>
+        <translation>As ilustrações não estão instaladas (falta o arquivo “graphics/graphics.pack”).</translation>
+    </message>
+    <message>
+        <source>Klick fügt mitten auf der Seite ein, Ziehen legt es an die Stelle. Ein Foto auf einen Rahmen ziehen füllt ihn; die Farbe ändern Sie oben in der Kontextleiste.</source>
+        <translation>Um clique insere no centro da página, arrastar coloca no lugar. Arrastar uma foto sobre uma moldura a preenche; a cor se altera em cima, na barra contextual.</translation>
+    </message>
+    <message>
+        <source>Alle %1 ›</source>
+        <translation>Todos (%1) ›</translation>
+    </message>
+    <message>
+        <source>Nichts gefunden. Versuchen Sie ein anderes Wort, zum Beispiel «Pfeil», «Herz» oder «Sale».</source>
+        <translation>Nada encontrado. Tente outra palavra, por exemplo “seta”, “coração” ou “sale”.</translation>
+    </message>
+    <message>
+        <source>In «%1» suchen</source>
+        <translation>Pesquisar em “%1”</translation>
+    </message>
+    <message>
+        <source>Zurück zu allen Gruppen</source>
+        <translation>Voltar a todos os grupos</translation>
+    </message>
+    <message>
+        <source>%1
+Klick legt Ihre Seite ins Foto (auf eine neue Seite); ist ein Mockup gewählt, wechselt nur das Foto.</source>
+        <translation>%1
+Um clique coloca sua página na foto (em uma nova página); se houver um mockup selecionado, só a foto muda.</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n Treffer</source>
+        <translation>
+            <numerusform>%n resultado</numerusform>
+            <numerusform>%n resultados</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Diagramme folgen in dieser Version.</source>
+        <translation>Os gráficos chegarão nesta versão.</translation>
+    </message>
+    <message>
+        <source>Daten hinzufügen</source>
+        <translation>Adicionar dados</translation>
+    </message>
+    <message>
+        <source>Eigene Zahlen eintippen oder einfügen</source>
+        <translation>Digite ou cole seus próprios números</translation>
+    </message>
+    <message>
+        <source>%1
+Foto darauf ziehen füllt den Rahmen</source>
+        <translation>%1
+Arraste uma foto sobre ela para preencher a moldura</translation>
+    </message>
+    <message>
+        <source>%1
+Klick setzt den Hintergrund der Seite</source>
+        <translation>%1
+Um clique define o fundo da página</translation>
+    </message>
+    <message>
+        <source>Pinsel-Unterstrich</source>
+        <translation>Sublinhado de pincel</translation>
+    </message>
+    <message>
+        <source>Doppelte Unterstreichung</source>
+        <translation>Sublinhado duplo</translation>
+    </message>
+    <message>
+        <source>Wellige Unterstreichung</source>
+        <translation>Sublinhado ondulado</translation>
+    </message>
+    <message>
+        <source>Zickzack-Unterstreichung</source>
+        <translation>Sublinhado em zigue-zague</translation>
+    </message>
+    <message>
+        <source>Gekritzelte Unterstreichung</source>
+        <translation>Sublinhado rabiscado</translation>
+    </message>
+    <message>
+        <source>Marker-Unterstreichung</source>
+        <translation>Sublinhado de marcador</translation>
+    </message>
+    <message>
+        <source>Bleistift-Unterstreichung</source>
+        <translation>Sublinhado a lápis</translation>
+    </message>
+    <message>
+        <source>Kreide-Strich</source>
+        <translation>Traço de giz</translation>
+    </message>
+    <message>
+        <source>Unterstreichung mit Schlaufe</source>
+        <translation>Sublinhado com laço</translation>
+    </message>
+    <message>
+        <source>Schwungvolle Unterstreichung</source>
+        <translation>Sublinhado com floreio</translation>
+    </message>
+    <message>
+        <source>Bogen-Swoosh</source>
+        <translation>Floreio em arco</translation>
+    </message>
+    <message>
+        <source>S-Swoosh</source>
+        <translation>Floreio em S</translation>
+    </message>
+    <message>
+        <source>Kreis-Swoosh</source>
+        <translation>Floreio circular</translation>
+    </message>
+    <message>
+        <source>Doppel-Swoosh</source>
+        <translation>Floreio duplo</translation>
+    </message>
+    <message>
+        <source>Trockener Pinselstrich</source>
+        <translation>Pincelada seca</translation>
+    </message>
+    <message>
+        <source>Pinseltupfer</source>
+        <translation>Toque de pincel</translation>
+    </message>
+    <message>
+        <source>Punktlinie</source>
+        <translation>Linha de pontos</translation>
+    </message>
+    <message>
+        <source>Strichellinie</source>
+        <translation>Linha de traços</translation>
+    </message>
+    <message>
+        <source>Strich-Punkt-Linie</source>
+        <translation>Linha traço-ponto</translation>
+    </message>
+    <message>
+        <source>Trenner mit Raute</source>
+        <translation>Divisor com losango</translation>
+    </message>
+    <message>
+        <source>Trenner mit Kreis</source>
+        <translation>Divisor com círculo</translation>
+    </message>
+    <message>
+        <source>Trenner mit Stern</source>
+        <translation>Divisor com estrela</translation>
+    </message>
+    <message>
+        <source>Drei Punkte</source>
+        <translation>Três pontos</translation>
+    </message>
+    <message>
+        <source>Zierlinie mit Schnörkel</source>
+        <translation>Linha decorativa com arabesco</translation>
+    </message>
+    <message>
+        <source>Wellenlinie</source>
+        <translation>Linha ondulada</translation>
+    </message>
+    <message>
+        <source>Rankenlinie</source>
+        <translation>Linha de ramos</translation>
+    </message>
+    <message>
+        <source>Trenner mit Herz</source>
+        <translation>Divisor com coração</translation>
+    </message>
+    <message>
+        <source>Doppellinie</source>
+        <translation>Linha dupla</translation>
+    </message>
+    <message>
+        <source>Gezeichneter Pfeil</source>
+        <translation>Seta desenhada</translation>
+    </message>
+    <message>
+        <source>Gebogener Pfeil</source>
+        <translation>Seta curva</translation>
+    </message>
+    <message>
+        <source>Pfeil mit Schlaufe</source>
+        <translation>Seta com laço</translation>
+    </message>
+    <message>
+        <source>Abgewinkelter Pfeil</source>
+        <translation>Seta dobrada</translation>
+    </message>
+    <message>
+        <source>Zickzack-Pfeil</source>
+        <translation>Seta em zigue-zague</translation>
+    </message>
+    <message>
+        <source>Gezeichneter Doppelpfeil</source>
+        <translation>Seta dupla desenhada</translation>
+    </message>
+    <message>
+        <source>S-Pfeil</source>
+        <translation>Seta em S</translation>
+    </message>
+    <message>
+        <source>Pfeil mit voller Spitze</source>
+        <translation>Seta de ponta cheia</translation>
+    </message>
+    <message>
+        <source>Spiralpfeil</source>
+        <translation>Seta em espiral</translation>
+    </message>
+    <message>
+        <source>Hüpfender Pfeil</source>
+        <translation>Seta saltitante</translation>
+    </message>
+    <message>
+        <source>Gekritzelter Kreis</source>
+        <translation>Círculo rabiscado</translation>
+    </message>
+    <message>
+        <source>Ellipse um ein Wort</source>
+        <translation>Elipse em volta de uma palavra</translation>
+    </message>
+    <message>
+        <source>Gezeichneter Kasten</source>
+        <translation>Caixa desenhada</translation>
+    </message>
+    <message>
+        <source>Leuchtmarker-Fläche</source>
+        <translation>Bloco de marca-texto</translation>
+    </message>
+    <message>
+        <source>Haken</source>
+        <translation>Marca de seleção</translation>
+    </message>
+    <message>
+        <source>Kreuz</source>
+        <translation>Cruz</translation>
+    </message>
+    <message>
+        <source>Strahlen</source>
+        <translation>Raios</translation>
+    </message>
+    <message>
+        <source>Funkeln</source>
+        <translation>Brilho</translation>
+    </message>
+    <message>
+        <source>Betonungsstriche</source>
+        <translation>Traços de ênfase</translation>
+    </message>
+    <message>
+        <source>Bewegungslinien</source>
+        <translation>Linhas de movimento</translation>
+    </message>
+    <message>
+        <source>Anführungszeichen</source>
+        <translation>Aspas</translation>
+    </message>
+    <message>
+        <source>Sternchen</source>
+        <translation>Asterisco</translation>
+    </message>
+    <message>
+        <source>Gezeichnetes Herz</source>
+        <translation>Coração desenhado</translation>
+    </message>
+    <message>
+        <source>Ausrufezeichen</source>
+        <translation>Ponto de exclamação</translation>
+    </message>
+    <message>
+        <source>Geschweifte Klammern</source>
+        <translation>Chaves</translation>
+    </message>
+    <message>
+        <source>Eckige Klammern</source>
+        <translation>Colchetes</translation>
+    </message>
+    <message>
+        <source>Runde Klammern</source>
+        <translation>Parênteses</translation>
+    </message>
+    <message>
+        <source>Gezeichneter Rahmen</source>
+        <translation>Moldura desenhada</translation>
+    </message>
+    <message>
+        <source>Abgerundeter Rahmen</source>
+        <translation>Moldura arredondada</translation>
+    </message>
+    <message>
+        <source>Eckmarken</source>
+        <translation>Marcas de canto</translation>
+    </message>
+    <message>
+        <source>Wolkenrahmen</source>
+        <translation>Moldura de nuvem</translation>
+    </message>
+    <message>
+        <source>Unterstreichungen</source>
+        <translation>Sublinhados</translation>
+    </message>
+    <message>
+        <source>Pinselstriche und Swooshes</source>
+        <translation>Pinceladas e floreios</translation>
+    </message>
+    <message>
+        <source>Trennlinien und Zierlinien</source>
+        <translation>Divisores e linhas decorativas</translation>
+    </message>
+    <message>
+        <source>Handgezeichnete Pfeile</source>
+        <translation>Setas desenhadas à mão</translation>
+    </message>
+    <message>
+        <source>Kreise und Markierungen</source>
+        <translation>Círculos e marcações</translation>
+    </message>
+    <message>
+        <source>Klammern und Rahmen</source>
+        <translation>Chaves e molduras</translation>
+    </message>
+    <message>
+        <source>Einfache Formen</source>
+        <translation>Formas básicas</translation>
+    </message>
+    <message>
+        <source>Polygone</source>
+        <translation>Polígonos</translation>
+    </message>
+    <message>
+        <source>Sterne und Siegel</source>
+        <translation>Estrelas e selos</translation>
+    </message>
+    <message>
+        <source>Pfeile</source>
+        <translation>Setas</translation>
+    </message>
+    <message>
+        <source>Flussdiagramm</source>
+        <translation>Fluxograma</translation>
+    </message>
+    <message>
+        <source>Sprechblasen</source>
+        <translation>Balões de fala</translation>
+    </message>
+    <message>
+        <source>Wolken</source>
+        <translation>Nuvens</translation>
+    </message>
+    <message>
+        <source>Herzen</source>
+        <translation>Corações</translation>
+    </message>
+    <message>
+        <source>Banner und Bänder</source>
+        <translation>Faixas e fitas</translation>
+    </message>
+    <message>
+        <source>Streifen</source>
+        <comment>Form</comment>
+        <translation>Barra</translation>
+    </message>
+    <message>
+        <source>Tropfen</source>
+        <translation>Gota</translation>
+    </message>
+    <message>
+        <source>Zahnräder</source>
+        <translation>Engrenagens</translation>
+    </message>
+    <message>
+        <source>Tropfen</source>
+        <comment>Gruppe von Formen</comment>
+        <translation>Gotas</translation>
+    </message>
+    <message>
+        <source>Sternkreuze</source>
+        <translation>Asteriscos</translation>
+    </message>
+    <message>
+        <source>Blumen und organische Formen</source>
+        <translation>Flores e formas orgânicas</translation>
+    </message>
+    <message>
+        <source>Abstrakte Formen</source>
+        <translation>Formas abstratas</translation>
+    </message>
+    <message>
+        <source>Kreuze und Plus</source>
+        <translation>Cruzes e sinais de mais</translation>
+    </message>
+    <message>
+        <source>Rahmenformen</source>
+        <translation>Formas de contorno</translation>
+    </message>
+    <message>
+        <source>Quadrat</source>
+        <translation>Quadrado</translation>
+    </message>
+    <message>
+        <source>Abgerundetes Quadrat</source>
+        <translation>Quadrado arredondado</translation>
+    </message>
+    <message>
+        <source>Kapsel</source>
+        <translation>Cápsula</translation>
+    </message>
+    <message>
+        <source>Ellipse</source>
+        <translation>Elipse</translation>
+    </message>
+    <message>
+        <source>Dreieck nach unten</source>
+        <translation>Triângulo para baixo</translation>
+    </message>
+    <message>
+        <source>Dreieck nach rechts</source>
+        <translation>Triângulo para a direita</translation>
+    </message>
+    <message>
+        <source>Trapez umgekehrt</source>
+        <translation>Trapézio invertido</translation>
+    </message>
+    <message>
+        <source>Halbkreis</source>
+        <translation>Semicírculo</translation>
+    </message>
+    <message>
+        <source>Viertelkreis</source>
+        <translation>Quarto de círculo</translation>
+    </message>
+    <message>
+        <source>Kreis mit Ausschnitt</source>
+        <translation>Círculo com recorte</translation>
+    </message>
+    <message>
+        <source>Bogen</source>
+        <translation>Arco</translation>
+    </message>
+    <message>
+        <source>Reiter</source>
+        <translation>Aba</translation>
+    </message>
+    <message>
+        <source>Blattecken</source>
+        <translation>Cantos de folha</translation>
+    </message>
+    <message>
+        <source>Rechteck mit Fasen</source>
+        <translation>Retângulo chanfrado</translation>
+    </message>
+    <message>
+        <source>Ticket</source>
+        <translation>Ingresso</translation>
+    </message>
+    <message>
+        <source>Rechteck mit schräger Ecke</source>
+        <translation>Retângulo com canto cortado</translation>
+    </message>
+    <message>
+        <source>Mondsichel</source>
+        <translation>Lua crescente</translation>
+    </message>
+    <message>
+        <source>Linse</source>
+        <translation>Lente</translation>
+    </message>
+    <message>
+        <source>Streifen</source>
+        <translation>Faixas</translation>
+    </message>
+    <message>
+        <source>Rechteck hoch</source>
+        <translation>Retângulo vertical</translation>
+    </message>
+    <message>
+        <source>Raute</source>
+        <translation>Losango</translation>
+    </message>
+    <message>
+        <source>Fünfeck</source>
+        <translation>Pentágono</translation>
+    </message>
+    <message>
+        <source>Sechseck</source>
+        <translation>Hexágono</translation>
+    </message>
+    <message>
+        <source>Siebeneck</source>
+        <translation>Heptágono</translation>
+    </message>
+    <message>
+        <source>Achteck</source>
+        <translation>Octógono</translation>
+    </message>
+    <message>
+        <source>Neuneck</source>
+        <translation>Eneágono</translation>
+    </message>
+    <message>
+        <source>Zehneck</source>
+        <translation>Decágono</translation>
+    </message>
+    <message>
+        <source>Elfeck</source>
+        <translation>Hendecágono</translation>
+    </message>
+    <message>
+        <source>Zwölfeck</source>
+        <translation>Dodecágono</translation>
+    </message>
+    <message>
+        <source>Sechseck hochkant</source>
+        <translation>Hexágono vertical</translation>
+    </message>
+    <message>
+        <source>Achteck auf der Spitze</source>
+        <translation>Octógono sobre a ponta</translation>
+    </message>
+    <message>
+        <source>%1 abgerundet</source>
+        <translation>%1 arredondado</translation>
+    </message>
+    <message>
+        <source>Stern mit %1 Zacken</source>
+        <translation>Estrela de %1 pontas</translation>
+    </message>
+    <message>
+        <source>%1, breit</source>
+        <translation>%1, larga</translation>
+    </message>
+    <message>
+        <source>%1, schlank</source>
+        <translation>%1, fina</translation>
+    </message>
+    <message>
+        <source>Funkeln schlank</source>
+        <translation>Brilho fino</translation>
+    </message>
+    <message>
+        <source>Stern mit %1 Zacken, abgerundet</source>
+        <translation>Estrela arredondada de %1 pontas</translation>
+    </message>
+    <message>
+        <source>Explosion gezackt</source>
+        <translation>Explosão serrilhada</translation>
+    </message>
+    <message>
+        <source>Explosion unregelmässig</source>
+        <translation>Explosão irregular</translation>
+    </message>
+    <message>
+        <source>Knall</source>
+        <translation>Estouro</translation>
+    </message>
+    <message>
+        <source>Strahlenkranz</source>
+        <translation>Explosão solar</translation>
+    </message>
+    <message>
+        <source>Preisstern</source>
+        <translation>Estrela de preço</translation>
+    </message>
+    <message>
+        <source>Siegel mit %1 Bögen</source>
+        <translation>Selo com %1 recortes</translation>
+    </message>
+    <message>
+        <source>Wellensiegel mit %1 Wellen</source>
+        <translation>Selo ondulado com %1 ondas</translation>
+    </message>
+    <message>
+        <source>Rosette</source>
+        <translation>Roseta</translation>
+    </message>
+    <message>
+        <source>Rosette mit Band</source>
+        <translation>Roseta com fita</translation>
+    </message>
+    <message>
+        <source>Pfeil schmal</source>
+        <translation>Seta estreita</translation>
+    </message>
+    <message>
+        <source>Pfeil breit</source>
+        <translation>Seta larga</translation>
+    </message>
+    <message>
+        <source>Pfeil mit Kerbe</source>
+        <translation>Seta entalhada</translation>
+    </message>
+    <message>
+        <source>Wegweiser</source>
+        <translation>Seta pentágono</translation>
+    </message>
+    <message>
+        <source>Wegweiser links</source>
+        <translation>Seta pentágono à esquerda</translation>
+    </message>
+    <message>
+        <source>Winkel nach rechts</source>
+        <translation>Divisa para a direita</translation>
+    </message>
+    <message>
+        <source>Winkel nach links</source>
+        <translation>Divisa para a esquerda</translation>
+    </message>
+    <message>
+        <source>Winkel nach oben</source>
+        <translation>Divisa para cima</translation>
+    </message>
+    <message>
+        <source>Winkel nach unten</source>
+        <translation>Divisa para baixo</translation>
+    </message>
+    <message>
+        <source>Doppelwinkel</source>
+        <translation>Divisa dupla</translation>
+    </message>
+    <message>
+        <source>Pfeil abgerundet</source>
+        <translation>Seta arredondada</translation>
+    </message>
+    <message>
+        <source>Bogenpfeil nach oben</source>
+        <translation>Seta curva para cima</translation>
+    </message>
+    <message>
+        <source>Bogenpfeil nach unten</source>
+        <translation>Seta curva para baixo</translation>
+    </message>
+    <message>
+        <source>Wendepfeil</source>
+        <translation>Seta em U</translation>
+    </message>
+    <message>
+        <source>Kreispfeil</source>
+        <translation>Seta circular</translation>
+    </message>
+    <message>
+        <source>Kreislauf</source>
+        <translation>Ciclo</translation>
+    </message>
+    <message>
+        <source>Winkelpfeil</source>
+        <translation>Seta angular</translation>
+    </message>
+    <message>
+        <source>Pfeil schräg</source>
+        <translation>Seta diagonal</translation>
+    </message>
+    <message>
+        <source>Zickzackpfeil</source>
+        <translation>Seta em zigue-zague</translation>
+    </message>
+    <message>
+        <source>Doppelpfeil schmal</source>
+        <translation>Seta dupla estreita</translation>
+    </message>
+    <message>
+        <source>Pfeil geteilt</source>
+        <translation>Seta dividida</translation>
+    </message>
+    <message>
+        <source>Karte</source>
+        <translation>Cartão perfurado</translation>
+    </message>
+    <message>
+        <source>Lochstreifen</source>
+        <translation>Fita perfurada</translation>
+    </message>
+    <message>
+        <source>Verzögerung</source>
+        <translation>Atraso</translation>
+    </message>
+    <message>
+        <source>Anzeige</source>
+        <translation>Exibição</translation>
+    </message>
+    <message>
+        <source>Manuelle Verarbeitung</source>
+        <translation>Operação manual</translation>
+    </message>
+    <message>
+        <source>Gespeicherte Daten</source>
+        <translation>Dados armazenados</translation>
+    </message>
+    <message>
+        <source>Zusammenführung</source>
+        <translation>Mesclar</translation>
+    </message>
+    <message>
+        <source>Mehrere Dokumente</source>
+        <translation>Vários documentos</translation>
+    </message>
+    <message>
+        <source>Schleifenbegrenzung</source>
+        <translation>Limite de loop</translation>
+    </message>
+    <message>
+        <source>Direktzugriffsspeicher</source>
+        <translation>Armazenamento de acesso direto</translation>
+    </message>
+    <message>
+        <source>Summierstelle</source>
+        <translation>Junção de soma</translation>
+    </message>
+    <message>
+        <source>Oder</source>
+        <translation>Ou</translation>
+    </message>
+    <message>
+        <source>Sortieren</source>
+        <translation>Classificar</translation>
+    </message>
+    <message>
+        <source>Sammeln</source>
+        <translation>Agrupar</translation>
+    </message>
+    <message>
+        <source>Interner Speicher</source>
+        <translation>Armazenamento interno</translation>
+    </message>
+    <message>
+        <source>Sprechblase eckig, Spitze rechts</source>
+        <translation>Balão retangular, ponta à direita</translation>
+    </message>
+    <message>
+        <source>Sprechblase abgerundet, Spitze rechts</source>
+        <translation>Balão arredondado, ponta à direita</translation>
+    </message>
+    <message>
+        <source>Sprechblase oval, Spitze rechts</source>
+        <translation>Balão oval, ponta à direita</translation>
+    </message>
+    <message>
+        <source>Sprechblase abgerundet, Spitze links</source>
+        <translation>Balão arredondado, ponta à esquerda</translation>
+    </message>
+    <message>
+        <source>Sprechblase abgerundet, Spitze oben</source>
+        <translation>Balão arredondado, ponta em cima</translation>
+    </message>
+    <message>
+        <source>Sprechblase rund</source>
+        <translation>Balão redondo</translation>
+    </message>
+    <message>
+        <source>Chatblase links</source>
+        <translation>Balão de chat à esquerda</translation>
+    </message>
+    <message>
+        <source>Chatblase rechts</source>
+        <translation>Balão de chat à direita</translation>
+    </message>
+    <message>
+        <source>Ausruf</source>
+        <translation>Balão de grito</translation>
+    </message>
+    <message>
+        <source>Zwei Sprechblasen</source>
+        <translation>Dois balões de fala</translation>
+    </message>
+    <message>
+        <source>Sprechblase eckig, Spitze mittig</source>
+        <translation>Balão retangular, ponta no centro</translation>
+    </message>
+    <message>
+        <source>Sprechblase flach</source>
+        <translation>Balão achatado</translation>
+    </message>
+    <message>
+        <source>Wolke %1</source>
+        <translation>Nuvem %1</translation>
+    </message>
+    <message>
+        <source>Wolke rund</source>
+        <translation>Nuvem redonda</translation>
+    </message>
+    <message>
+        <source>Regenwolke</source>
+        <translation>Nuvem de chuva</translation>
+    </message>
+    <message>
+        <source>Herz klassisch</source>
+        <translation>Coração clássico</translation>
+    </message>
+    <message>
+        <source>Herz breit</source>
+        <translation>Coração largo</translation>
+    </message>
+    <message>
+        <source>Herz schmal</source>
+        <translation>Coração estreito</translation>
+    </message>
+    <message>
+        <source>Herz rund</source>
+        <translation>Coração redondo</translation>
+    </message>
+    <message>
+        <source>Herz spitz</source>
+        <translation>Coração pontudo</translation>
+    </message>
+    <message>
+        <source>Herz schräg</source>
+        <translation>Coração inclinado</translation>
+    </message>
+    <message>
+        <source>Zwei Herzen</source>
+        <translation>Dois corações</translation>
+    </message>
+    <message>
+        <source>Gebrochenes Herz</source>
+        <translation>Coração partido</translation>
+    </message>
+    <message>
+        <source>Herz mit Herz</source>
+        <translation>Coração com coração</translation>
+    </message>
+    <message>
+        <source>Herz geschwungen</source>
+        <translation>Coração ondulado</translation>
+    </message>
+    <message>
+        <source>Pixelherz</source>
+        <translation>Coração pixelado</translation>
+    </message>
+    <message>
+        <source>Drei Herzen</source>
+        <translation>Três corações</translation>
+    </message>
+    <message>
+        <source>Band mit Falten</source>
+        <translation>Fita dobrada</translation>
+    </message>
+    <message>
+        <source>Spruchband</source>
+        <translation>Faixa</translation>
+    </message>
+    <message>
+        <source>Bogenband</source>
+        <translation>Faixa curva</translation>
+    </message>
+    <message>
+        <source>Wimpel</source>
+        <translation>Flâmula</translation>
+    </message>
+    <message>
+        <source>Fahne mit Schwalbenschwanz</source>
+        <translation>Bandeira rabo de andorinha</translation>
+    </message>
+    <message>
+        <source>Lesezeichen</source>
+        <translation>Marcador de página</translation>
+    </message>
+    <message>
+        <source>Lesezeichen rund</source>
+        <translation>Marcador de página arredondado</translation>
+    </message>
+    <message>
+        <source>Wappen</source>
+        <translation>Brasão</translation>
+    </message>
+    <message>
+        <source>Wappen geschwungen</source>
+        <translation>Brasão curvo</translation>
+    </message>
+    <message>
+        <source>Anhänger</source>
+        <translation>Tag</translation>
+    </message>
+    <message>
+        <source>Etikett</source>
+        <translation>Etiqueta</translation>
+    </message>
+    <message>
+        <source>Fahne</source>
+        <translation>Bandeira</translation>
+    </message>
+    <message>
+        <source>Hinweisschild</source>
+        <translation>Placa indicativa</translation>
+    </message>
+    <message>
+        <source>Eckband</source>
+        <translation>Faixa de canto</translation>
+    </message>
+    <message>
+        <source>Plakette mit Band</source>
+        <translation>Medalha com fita</translation>
+    </message>
+    <message>
+        <source>Tropfen rund</source>
+        <translation>Gota redonda</translation>
+    </message>
+    <message>
+        <source>Tropfen schlank</source>
+        <translation>Gota fina</translation>
+    </message>
+    <message>
+        <source>Tropfen schräg</source>
+        <translation>Gota inclinada</translation>
+    </message>
+    <message>
+        <source>Tropfen umgekehrt</source>
+        <translation>Gota invertida</translation>
+    </message>
+    <message>
+        <source>Blatt</source>
+        <translation>Folha</translation>
+    </message>
+    <message>
+        <source>Ortsmarke</source>
+        <translation>Marcador de local</translation>
+    </message>
+    <message>
+        <source>Zwei Tropfen</source>
+        <translation>Duas gotas</translation>
+    </message>
+    <message>
+        <source>Zahnrad mit %1 Zähnen</source>
+        <translation>Engrenagem de %1 dentes</translation>
+    </message>
+    <message>
+        <source>Zahnrad ohne Loch, %1 Zähne</source>
+        <translation>Engrenagem maciça, %1 dentes</translation>
+    </message>
+    <message>
+        <source>Zahnrad weich, %1 Zähne</source>
+        <translation>Engrenagem suave, %1 dentes</translation>
+    </message>
+    <message>
+        <source>Zahnrad mit %1 Speichen</source>
+        <translation>Engrenagem de %1 raios</translation>
+    </message>
+    <message>
+        <source>Sternkreuz mit %1 Armen</source>
+        <translation>Asterisco de %1 braços</translation>
+    </message>
+    <message>
+        <source>Sternkreuz fein, %1 Arme</source>
+        <translation>Asterisco fino, %1 braços</translation>
+    </message>
+    <message>
+        <source>Sternkreuz eckig, %1 Arme</source>
+        <translation>Asterisco quadrado, %1 braços</translation>
+    </message>
+    <message>
+        <source>Sternkreuz spitz, %1 Arme</source>
+        <translation>Asterisco pontudo, %1 braços</translation>
+    </message>
+    <message>
+        <source>Blume mit %1 Blättern</source>
+        <translation>Flor de %1 pétalas</translation>
+    </message>
+    <message>
+        <source>Blume mit Loch, %1 Blätter</source>
+        <translation>Flor vazada, %1 pétalas</translation>
+    </message>
+    <message>
+        <source>Margerite mit %1 Blättern</source>
+        <translation>Margarida de %1 pétalas</translation>
+    </message>
+    <message>
+        <source>Kleeblatt</source>
+        <translation>Trevo de quatro folhas</translation>
+    </message>
+    <message>
+        <source>Vierpass</source>
+        <translation>Quadrifólio</translation>
+    </message>
+    <message>
+        <source>Blatt mit Stiel</source>
+        <translation>Folha com caule</translation>
+    </message>
+    <message>
+        <source>Zweig</source>
+        <translation>Raminho</translation>
+    </message>
+    <message>
+        <source>Sonne</source>
+        <translation>Sol</translation>
+    </message>
+    <message>
+        <source>Blüte</source>
+        <translation>Flor</translation>
+    </message>
+    <message>
+        <source>Blütenstern</source>
+        <translation>Estrela floral</translation>
+    </message>
+    <message>
+        <source>Klecks %1</source>
+        <translation>Mancha %1</translation>
+    </message>
+    <message>
+        <source>Zwei Halbkreise</source>
+        <translation>Dois semicírculos</translation>
+    </message>
+    <message>
+        <source>Halbkreise versetzt</source>
+        <translation>Semicírculos deslocados</translation>
+    </message>
+    <message>
+        <source>Viertelkreise</source>
+        <translation>Quartos de círculo</translation>
+    </message>
+    <message>
+        <source>Welle</source>
+        <translation>Onda</translation>
+    </message>
+    <message>
+        <source>Drei Wellen</source>
+        <translation>Três ondas</translation>
+    </message>
+    <message>
+        <source>Regenbogen</source>
+        <translation>Arco-íris</translation>
+    </message>
+    <message>
+        <source>Kapsel schräg</source>
+        <translation>Cápsula diagonal</translation>
+    </message>
+    <message>
+        <source>Tropfen und Kreis</source>
+        <translation>Gota e círculo</translation>
+    </message>
+    <message>
+        <source>Quadrat und Kreis</source>
+        <translation>Quadrado e círculo</translation>
+    </message>
+    <message>
+        <source>Treppe</source>
+        <translation>Escada</translation>
+    </message>
+    <message>
+        <source>S-Form</source>
+        <translation>Forma de S</translation>
+    </message>
+    <message>
+        <source>Fächer</source>
+        <translation>Leque</translation>
+    </message>
+    <message>
+        <source>Zickzackband</source>
+        <translation>Faixa em zigue-zague</translation>
+    </message>
+    <message>
+        <source>Drei Kreise</source>
+        <translation>Três círculos</translation>
+    </message>
+    <message>
+        <source>Punkteraster</source>
+        <translation>Grade de pontos</translation>
+    </message>
+    <message>
+        <source>Plus</source>
+        <translation>Plus</translation>
+    </message>
+    <message>
+        <source>Plus schmal</source>
+        <translation>Mais fino</translation>
+    </message>
+    <message>
+        <source>Plus abgerundet</source>
+        <translation>Mais arredondado</translation>
+    </message>
+    <message>
+        <source>Kreuz schräg</source>
+        <translation>Cruz em X</translation>
+    </message>
+    <message>
+        <source>Kreuz schräg, abgerundet</source>
+        <translation>Cruz em X arredondada</translation>
+    </message>
+    <message>
+        <source>Schweizerkreuz</source>
+        <translation>Cruz suíça</translation>
+    </message>
+    <message>
+        <source>Tatzenkreuz</source>
+        <translation>Cruz pátea</translation>
+    </message>
+    <message>
+        <source>Lateinisches Kreuz</source>
+        <translation>Cruz latina</translation>
+    </message>
+    <message>
+        <source>Plus als Umriss</source>
+        <translation>Mais em contorno</translation>
+    </message>
+    <message>
+        <source>Quadrat als Umriss</source>
+        <translation>Quadrado em contorno</translation>
+    </message>
+    <message>
+        <source>Abgerundetes Quadrat als Umriss</source>
+        <translation>Quadrado arredondado em contorno</translation>
+    </message>
+    <message>
+        <source>Kreis als Umriss</source>
+        <translation>Círculo em contorno</translation>
+    </message>
+    <message>
+        <source>Dreieck als Umriss</source>
+        <translation>Triângulo em contorno</translation>
+    </message>
+    <message>
+        <source>Sechseck als Umriss</source>
+        <translation>Hexágono em contorno</translation>
+    </message>
+    <message>
+        <source>Stern als Umriss</source>
+        <translation>Estrela em contorno</translation>
+    </message>
+    <message>
+        <source>Herz als Umriss</source>
+        <translation>Coração em contorno</translation>
+    </message>
+    <message>
+        <source>Doppelrahmen</source>
+        <translation>Moldura dupla</translation>
+    </message>
+    <message>
+        <source>Eckenrahmen</source>
+        <translation>Moldura de cantos</translation>
+    </message>
+    <message>
+        <source>Raute als Umriss</source>
+        <translation>Losango em contorno</translation>
+    </message>
+    <message>
+        <source>Oval als Umriss</source>
+        <translation>Oval em contorno</translation>
+    </message>
+    <message>
+        <source>Bogen als Umriss</source>
+        <translation>Arco em contorno</translation>
+    </message>
+    <message>
+        <source>Linien mit Pfeil</source>
+        <translation>Linhas com seta</translation>
+    </message>
+    <message>
+        <source>Linienenden</source>
+        <translation>Pontas da linha</translation>
+    </message>
+    <message>
+        <source>Geschwungen und gewinkelt</source>
+        <translation>Curvas e angulares</translation>
+    </message>
+    <message>
+        <source>Kurz gestrichelt</source>
+        <translation>Traços curtos</translation>
+    </message>
+    <message>
+        <source>Lang gestrichelt</source>
+        <translation>Traços longos</translation>
+    </message>
+    <message>
+        <source>Strichpunkt</source>
+        <translation>Traço ponto</translation>
+    </message>
+    <message>
+        <source>Strich-Punkt-Punkt</source>
+        <translation>Traço ponto ponto</translation>
+    </message>
+    <message>
+        <source>Fein gepunktet</source>
+        <translation>Pontilhado fino</translation>
+    </message>
+    <message>
+        <source>Dicke Linie</source>
+        <translation>Linha grossa</translation>
+    </message>
+    <message>
+        <source>Haarlinie</source>
+        <translation>Linha fina</translation>
+    </message>
+    <message>
+        <source>Doppellinie gestrichelt</source>
+        <translation>Linha dupla tracejada</translation>
+    </message>
+    <message>
+        <source>Linie mit offenem Pfeil</source>
+        <translation>Linha com seta aberta</translation>
+    </message>
+    <message>
+        <source>Linie mit zwei offenen Pfeilen</source>
+        <translation>Linha com duas setas abertas</translation>
+    </message>
+    <message>
+        <source>Linie mit schlanker Spitze</source>
+        <translation>Linha com ponta fina</translation>
+    </message>
+    <message>
+        <source>Linie mit Widerhaken</source>
+        <translation>Linha com farpa</translation>
+    </message>
+    <message>
+        <source>Linie mit Doppelspitze</source>
+        <translation>Linha com ponta dupla</translation>
+    </message>
+    <message>
+        <source>Linie mit halber Spitze</source>
+        <translation>Linha com meia ponta</translation>
+    </message>
+    <message>
+        <source>Linie mit offenem Dreieck</source>
+        <translation>Linha com triângulo aberto</translation>
+    </message>
+    <message>
+        <source>Gestrichelter Pfeil</source>
+        <translation>Seta tracejada</translation>
+    </message>
+    <message>
+        <source>Gepunkteter Pfeil</source>
+        <translation>Seta pontilhada</translation>
+    </message>
+    <message>
+        <source>Dicker Pfeil</source>
+        <translation>Seta grossa</translation>
+    </message>
+    <message>
+        <source>Linie mit Punkten</source>
+        <translation>Linha com pontos</translation>
+    </message>
+    <message>
+        <source>Linie mit Ringen</source>
+        <translation>Linha com anéis</translation>
+    </message>
+    <message>
+        <source>Linie mit Quadraten</source>
+        <translation>Linha com quadrados</translation>
+    </message>
+    <message>
+        <source>Linie mit offenen Quadraten</source>
+        <translation>Linha com quadrados vazados</translation>
+    </message>
+    <message>
+        <source>Linie mit Rauten</source>
+        <translation>Linha com losangos</translation>
+    </message>
+    <message>
+        <source>Linie mit offenen Rauten</source>
+        <translation>Linha com losangos vazados</translation>
+    </message>
+    <message>
+        <source>Masslinie</source>
+        <translation>Linha de cota</translation>
+    </message>
+    <message>
+        <source>Linie mit kleinen Punkten</source>
+        <translation>Linha com pontos pequenos</translation>
+    </message>
+    <message>
+        <source>Punkt und Pfeil</source>
+        <translation>Ponto e seta</translation>
+    </message>
+    <message>
+        <source>Ring und Pfeil</source>
+        <translation>Anel e seta</translation>
+    </message>
+    <message>
+        <source>Quadrat und Pfeil</source>
+        <translation>Quadrado e seta</translation>
+    </message>
+    <message>
+        <source>Strich und Pfeil</source>
+        <translation>Barra e seta</translation>
+    </message>
+    <message>
+        <source>Geschwungener Pfeil</source>
+        <translation>Seta curva</translation>
+    </message>
+    <message>
+        <source>Bogenlinie</source>
+        <translation>Linha em arco</translation>
+    </message>
+    <message>
+        <source>Bogenpfeil</source>
+        <translation>Seta em arco</translation>
+    </message>
+    <message>
+        <source>Bogen mit zwei Pfeilen</source>
+        <translation>Arco com duas setas</translation>
+    </message>
+    <message>
+        <source>Stufenpfeil</source>
+        <translation>Seta em degraus</translation>
+    </message>
+    <message>
+        <source>Zickzacklinie</source>
+        <translation>Linha em zigue-zague</translation>
+    </message>
+    <message>
+        <source>Schleifenpfeil</source>
+        <translation>Seta em laço</translation>
+    </message>
+    <message>
+        <source>Fotorahmen Dreieck</source>
+        <translation>Moldura de foto triangular</translation>
+    </message>
+    <message>
+        <source>Fotorahmen Raute</source>
+        <translation>Moldura de foto de losango</translation>
+    </message>
+    <message>
+        <source>Fotorahmen Fünfeck</source>
+        <translation>Moldura de foto pentagonal</translation>
+    </message>
+    <message>
+        <source>Fotorahmen Achteck</source>
+        <translation>Moldura de foto octogonal</translation>
+    </message>
+    <message>
+        <source>Fotorahmen Kapsel</source>
+        <translation>Moldura de foto de cápsula</translation>
+    </message>
+    <message>
+        <source>Fotorahmen Halbkreis</source>
+        <translation>Moldura de foto de semicírculo</translation>
+    </message>
+    <message>
+        <source>Fotorahmen Viertelkreis</source>
+        <translation>Moldura de foto de quarto de círculo</translation>
+    </message>
+    <message>
+        <source>Fotorahmen Tropfen</source>
+        <translation>Moldura de foto de gota</translation>
+    </message>
+    <message>
+        <source>Fotorahmen Wolke</source>
+        <translation>Moldura de foto de nuvem</translation>
+    </message>
+    <message>
+        <source>Fotorahmen Sprechblase</source>
+        <translation>Moldura de foto de balão</translation>
+    </message>
+    <message>
+        <source>Fotorahmen Explosion</source>
+        <translation>Moldura de foto de explosão</translation>
+    </message>
+    <message>
+        <source>Fotorahmen Siegel</source>
+        <translation>Moldura de foto de selo</translation>
+    </message>
+    <message>
+        <source>Fotorahmen Funkeln</source>
+        <translation>Moldura de foto de brilho</translation>
+    </message>
+    <message>
+        <source>Fotorahmen Pfeil</source>
+        <translation>Moldura de foto de seta</translation>
+    </message>
+    <message>
+        <source>Fotorahmen Wappen</source>
+        <translation>Moldura de foto de brasão</translation>
+    </message>
+    <message>
+        <source>Fotorahmen Ticket</source>
+        <translation>Moldura de foto de ingresso</translation>
+    </message>
+    <message>
+        <source>Fotorahmen mit Fasen</source>
+        <translation>Moldura de foto chanfrada</translation>
+    </message>
+    <message>
+        <source>Fotorahmen Plus</source>
+        <translation>Moldura de foto de mais</translation>
+    </message>
+    <message>
+        <source>Fotorahmen Blatt</source>
+        <translation>Moldura de foto de folha</translation>
+    </message>
+    <message>
+        <source>Papier</source>
+        <translation>Papel</translation>
+    </message>
+    <message>
+        <source>Film und Foto</source>
+        <translation>Filme e foto</translation>
+    </message>
+    <message>
+        <source>Loch</source>
+        <translation>Furo</translation>
+    </message>
+    <message>
+        <source>Filmstreifen hoch</source>
+        <translation>Tira de filme vertical</translation>
+    </message>
+    <message>
+        <source>Negativ</source>
+        <translation>Negativo</translation>
+    </message>
+    <message>
+        <source>Dia</source>
+        <translation>Slide</translation>
+    </message>
+    <message>
+        <source>Fotostreifen</source>
+        <translation>Tira de cabine de fotos</translation>
+    </message>
+    <message>
+        <source>Abzug mit weissem Rand</source>
+        <translation>Foto impressa com borda branca</translation>
+    </message>
+    <message>
+        <source>Foto mit Fotoecken</source>
+        <translation>Foto com cantoneiras</translation>
+    </message>
+    <message>
+        <source>Fotoecke</source>
+        <translation>Cantoneira</translation>
+    </message>
+    <message>
+        <source>Briefmarke</source>
+        <translation>Selo postal</translation>
+    </message>
+    <message>
+        <source>Sofortbild quer</source>
+        <translation>Foto instantânea horizontal</translation>
+    </message>
+    <message>
+        <source>Sofortbilder gestapelt</source>
+        <translation>Fotos instantâneas empilhadas</translation>
+    </message>
+    <message>
+        <source>Sofortbild</source>
+        <translation>Foto instantânea</translation>
+    </message>
+    <message>
+        <source>Bild</source>
+        <translation>Imagem</translation>
+    </message>
+    <message>
+        <source>Geräte</source>
+        <translation>Dispositivos</translation>
+    </message>
+    <message>
+        <source>Handy mit Taste</source>
+        <translation>Celular com botão</translation>
+    </message>
+    <message>
+        <source>Handy</source>
+        <translation>Celular</translation>
+    </message>
+    <message>
+        <source>Taste</source>
+        <translation>Botão</translation>
+    </message>
+    <message>
+        <source>Gehäuse</source>
+        <translation>Carcaça</translation>
+    </message>
+    <message>
+        <source>Bildschirm</source>
+        <translation>Tela</translation>
+    </message>
+    <message>
+        <source>Lautsprecher</source>
+        <translation>Alto-falante</translation>
+    </message>
+    <message>
+        <source>Kamera</source>
+        <translation>Câmera</translation>
+    </message>
+    <message>
+        <source>Handy quer</source>
+        <translation>Celular na horizontal</translation>
+    </message>
+    <message>
+        <source>Tablet</source>
+        <translation>Tablet</translation>
+    </message>
+    <message>
+        <source>Tablet quer</source>
+        <translation>Tablet na horizontal</translation>
+    </message>
+    <message>
+        <source>Laptop</source>
+        <translation>Notebook</translation>
+    </message>
+    <message>
+        <source>Deckel</source>
+        <translation>Tampa</translation>
+    </message>
+    <message>
+        <source>Unterteil</source>
+        <translation>Base</translation>
+    </message>
+    <message>
+        <source>Griffmulde</source>
+        <translation>Entalhe</translation>
+    </message>
+    <message>
+        <source>Fuss</source>
+        <translation>Pé</translation>
+    </message>
+    <message>
+        <source>Bildschirm mit Kinn</source>
+        <translation>Monitor tudo em um</translation>
+    </message>
+    <message>
+        <source>Uhr rund</source>
+        <translation>Relógio redondo</translation>
+    </message>
+    <message>
+        <source>Uhr</source>
+        <translation>Relógio</translation>
+    </message>
+    <message>
+        <source>Armband</source>
+        <translation>Pulseira</translation>
+    </message>
+    <message>
+        <source>Krone</source>
+        <translation>Coroa</translation>
+    </message>
+    <message>
+        <source>Zifferblatt</source>
+        <translation>Mostrador</translation>
+    </message>
+    <message>
+        <source>Browserfenster</source>
+        <translation>Janela do navegador</translation>
+    </message>
+    <message>
+        <source>Fenster</source>
+        <translation>Janela</translation>
+    </message>
+    <message>
+        <source>Knopf</source>
+        <translation>Botão</translation>
+    </message>
+    <message>
+        <source>Adresszeile</source>
+        <translation>Barra de endereços</translation>
+    </message>
+    <message>
+        <source>Seite</source>
+        <translation>Página</translation>
+    </message>
+    <message>
+        <source>Fernseher</source>
+        <translation>TV</translation>
+    </message>
+    <message>
+        <source>Papier gerissen</source>
+        <translation>Papel rasgado</translation>
+    </message>
+    <message>
+        <source>Foto mit gerissenen Kanten</source>
+        <translation>Foto com bordas rasgadas</translation>
+    </message>
+    <message>
+        <source>Papierstreifen</source>
+        <translation>Tira de papel</translation>
+    </message>
+    <message>
+        <source>Foto mit Klebeband</source>
+        <translation>Foto com fita adesiva</translation>
+    </message>
+    <message>
+        <source>Abzug</source>
+        <translation>Foto impressa</translation>
+    </message>
+    <message>
+        <source>Klebeband</source>
+        <translation>Fita adesiva</translation>
+    </message>
+    <message>
+        <source>Foto mit Klebestreifen oben</source>
+        <translation>Foto com fita em cima</translation>
+    </message>
+    <message>
+        <source>Foto mit gewellter Ecke</source>
+        <translation>Foto com canto curvado</translation>
+    </message>
+    <message>
+        <source>Ecke</source>
+        <translation>Canto</translation>
+    </message>
+    <message>
+        <source>Foto mit Eselsohr</source>
+        <translation>Foto com orelha</translation>
+    </message>
+    <message>
+        <source>Notizzettel mit Nadel</source>
+        <translation>Bilhete com alfinete</translation>
+    </message>
+    <message>
+        <source>Zettel</source>
+        <translation>Bilhete</translation>
+    </message>
+    <message>
+        <source>Nadel</source>
+        <translation>Alfinete</translation>
+    </message>
+    <message>
+        <source>Papierstapel</source>
+        <translation>Pilha de papel</translation>
+    </message>
+    <message>
+        <source>Foto mit Büttenrand</source>
+        <translation>Foto com borda rústica</translation>
+    </message>
+    <message>
+        <source>Blumen</source>
+        <translation>Flores</translation>
+    </message>
+    <message>
+        <source>Fotorahmen Blume mit 5 Blättern</source>
+        <translation>Moldura de foto de flor de 5 pétalas</translation>
+    </message>
+    <message>
+        <source>Fotorahmen Blume mit 6 Blättern</source>
+        <translation>Moldura de foto de flor de 6 pétalas</translation>
+    </message>
+    <message>
+        <source>Fotorahmen Blume mit 8 Blättern</source>
+        <translation>Moldura de foto de flor de 8 pétalas</translation>
+    </message>
+    <message>
+        <source>Fotorahmen Blüte</source>
+        <translation>Moldura de foto de flor</translation>
+    </message>
+    <message>
+        <source>Fotorahmen Bogenkreis</source>
+        <translation>Moldura de foto de círculo recortado</translation>
+    </message>
+    <message>
+        <source>Fotorahmen Kleeblatt</source>
+        <translation>Moldura de foto de trevo</translation>
+    </message>
+    <message>
+        <source>Fotorahmen Vierpass</source>
+        <translation>Moldura de foto de quadrifólio</translation>
+    </message>
+    <message>
+        <source>Fotorahmen Blütenstern</source>
+        <translation>Moldura de foto de estrela floral</translation>
+    </message>
+    <message>
+        <source>Farbkleckse</source>
+        <translation>Manchas de tinta</translation>
+    </message>
+    <message>
+        <source>Farbklecks %1</source>
+        <translation>Mancha de tinta %1</translation>
+    </message>
+    <message>
+        <source>Farbklecks</source>
+        <translation>Mancha de tinta</translation>
+    </message>
+    <message>
+        <source>Klecks</source>
+        <translation>Mancha</translation>
+    </message>
+    <message>
+        <source>Punkt</source>
+        <translation>Ponto</translation>
+    </message>
+    <message>
+        <source>Retro</source>
+        <translation>Retrô</translation>
+    </message>
+    <message>
+        <source>Ovaler Zierrahmen</source>
+        <translation>Moldura oval ornamentada</translation>
+    </message>
+    <message>
+        <source>Perlen</source>
+        <translation>Pérolas</translation>
+    </message>
+    <message>
+        <source>Zierrahmen mit Bögen</source>
+        <translation>Moldura ornamentada recortada</translation>
+    </message>
+    <message>
+        <source>Art-déco-Rahmen</source>
+        <translation>Moldura art déco</translation>
+    </message>
+    <message>
+        <source>Doppelrahmen mit Ecken</source>
+        <translation>Moldura dupla com cantos</translation>
+    </message>
+    <message>
+        <source>Kartusche</source>
+        <translation>Cártula</translation>
+    </message>
+    <message>
+        <source>Fensterbogen</source>
+        <translation>Janela em arco</translation>
+    </message>
+    <message>
+        <source>Kreis mit Punktekranz</source>
+        <translation>Círculo com coroa de pontos</translation>
+    </message>
+    <message>
+        <source>Punkte</source>
+        <translation>Pontos</translation>
+    </message>
+    <message>
+        <source>Vintage-Etikett</source>
+        <translation>Etiqueta vintage</translation>
+    </message>
+    <message>
+        <source>Kreis mit Strahlen</source>
+        <translation>Círculo com raios</translation>
+    </message>
+    <message>
+        <source>Kreis mit Wellenrand</source>
+        <translation>Círculo com borda ondulada</translation>
+    </message>
+    <message>
+        <source>Buchstaben</source>
+        <translation>Letras</translation>
+    </message>
+    <message>
+        <source>Zahlen</source>
+        <translation>Números</translation>
+    </message>
+    <message>
+        <source>Buchstabe %1</source>
+        <translation>Letra %1</translation>
+    </message>
+    <message>
+        <source>Ziffer %1</source>
+        <translation>Dígito %1</translation>
+    </message>
+    <message>
+        <source>Raster: 2 und 3 Felder</source>
+        <translation>Grade: 2 e 3 células</translation>
+    </message>
+    <message>
+        <source>Raster: %1 Felder</source>
+        <translation>Grade: %1 células</translation>
+    </message>
+    <message>
+        <source>Raster: 7 und 8 Felder</source>
+        <translation>Grade: 7 e 8 células</translation>
+    </message>
+    <message>
+        <source>Raster: 9 und mehr Felder</source>
+        <translation>Grade: 9 ou mais células</translation>
+    </message>
+    <message>
+        <source>Raster: %1 Felder, Variante %2</source>
+        <translation>Grade: %1 células, variante %2</translation>
+    </message>
+    <message>
+        <source>Logos und Social Media</source>
+        <translation>Logotipos e redes sociais</translation>
+    </message>
+    <message>
+        <source>Smileys</source>
+        <translation>Carinhas</translation>
+    </message>
+    <message>
+        <source>Herzen und Gefühle</source>
+        <translation>Corações e emoções</translation>
+    </message>
+    <message>
+        <source>Menschen und Gesten</source>
+        <translation>Pessoas e gestos</translation>
+    </message>
+    <message>
+        <source>Tiere</source>
+        <translation>Animais</translation>
+    </message>
+    <message>
+        <source>Natur und Pflanzen</source>
+        <translation>Natureza e plantas</translation>
+    </message>
+    <message>
+        <source>Wetter und Himmel</source>
+        <translation>Clima e céu</translation>
+    </message>
+    <message>
+        <source>Essen</source>
+        <translation>Comida</translation>
+    </message>
+    <message>
+        <source>Getränke und Geschirr</source>
+        <translation>Bebidas e louça</translation>
+    </message>
+    <message>
+        <source>Feste und Feiern</source>
+        <translation>Festas e comemorações</translation>
+    </message>
+    <message>
+        <source>Weihnachten und Winter</source>
+        <translation>Natal e inverno</translation>
+    </message>
+    <message>
+        <source>Ostern und Frühling</source>
+        <translation>Páscoa e primavera</translation>
+    </message>
+    <message>
+        <source>Fasnacht und Party</source>
+        <translation>Carnaval e festa</translation>
+    </message>
+    <message>
+        <source>Schweiz und 1. August</source>
+        <translation>Suíça e 1º de agosto</translation>
+    </message>
+    <message>
+        <source>Schule und Lernen</source>
+        <translation>Escola e aprendizado</translation>
+    </message>
+    <message>
+        <source>Sport und Spiel</source>
+        <translation>Esportes e jogos</translation>
+    </message>
+    <message>
+        <source>Reisen und Orte</source>
+        <translation>Viagens e lugares</translation>
+    </message>
+    <message>
+        <source>Fahrzeuge und Verkehr</source>
+        <translation>Veículos e trânsito</translation>
+    </message>
+    <message>
+        <source>Musik und Kunst</source>
+        <translation>Música e arte</translation>
+    </message>
+    <message>
+        <source>Büro und Geld</source>
+        <translation>Escritório e dinheiro</translation>
+    </message>
+    <message>
+        <source>Technik und Werkzeug</source>
+        <translation>Tecnologia e ferramentas</translation>
+    </message>
+    <message>
+        <source>Haushalt und Kleidung</source>
+        <translation>Casa e roupas</translation>
+    </message>
+    <message>
+        <source>Gesundheit und Notfall</source>
+        <translation>Saúde e emergência</translation>
+    </message>
+    <message>
+        <source>Symbole und Zeichen</source>
+        <translation>Símbolos e sinais</translation>
+    </message>
+    <message>
+        <source>Flaggen</source>
+        <translation>Bandeiras</translation>
+    </message>
+    <message>
+        <source>Farben der Grafik</source>
+        <translation>Cores da ilustração</translation>
+    </message>
+    <message>
+        <source>Eine Farbe anklicken und ersetzen.</source>
+        <translation>Clique em uma cor e substitua-a.</translation>
+    </message>
+    <message>
+        <source>%1 ersetzen</source>
+        <translation>Substituir %1</translation>
+    </message>
+    <message>
+        <source>Neue Farbe</source>
+        <translation>Cor nova</translation>
+    </message>
+    <message>
+        <source>Farben ändern</source>
+        <translation>Alterar cores</translation>
+    </message>
+    <message>
+        <source>Plastisch</source>
+        <translation>Em relevo</translation>
+    </message>
+    <message>
+        <source>Flach</source>
+        <translation>Plano</translation>
+    </message>
+    <message>
+        <source>Gezeichnet</source>
+        <translation>Desenhado</translation>
+    </message>
+    <message>
+        <source>Die Farben der Grafik einzeln ersetzen</source>
+        <translation>Substituir uma a uma as cores da ilustração</translation>
+    </message>
+    <message>
+        <source>Flyer in zwei Händen</source>
+        <translation>Panfleto nas duas mãos</translation>
+    </message>
+    <message>
+        <source>Flyer vor heller Wand</source>
+        <translation>Panfleto diante de parede clara</translation>
+    </message>
+    <message>
+        <source>Visitenkarte zwischen den Fingern</source>
+        <translation>Cartão de visita entre os dedos</translation>
+    </message>
+    <message>
+        <source>Flyer auf dem Schreibtisch</source>
+        <translation>Panfleto na mesa</translation>
+    </message>
+    <message>
+        <source>A4-Blatt auf Marmor</source>
+        <translation>Folha A4 sobre mármore</translation>
+    </message>
+    <message>
+        <source>Flyer-Stapel</source>
+        <translation>Pilha de panfletos</translation>
+    </message>
+    <message>
+        <source>Flyer in der Altstadt</source>
+        <translation>Panfleto no centro histórico</translation>
+    </message>
+    <message>
+        <source>Postkarte im Café</source>
+        <translation>Cartão-postal no café</translation>
+    </message>
+    <message>
+        <source>Postkarte auf Leinen</source>
+        <translation>Cartão-postal sobre linho</translation>
+    </message>
+    <message>
+        <source>Visitenkarten vorne und hinten</source>
+        <translation>Cartões de visita frente e verso</translation>
+    </message>
+    <message>
+        <source>Visitenkarten-Stapel</source>
+        <translation>Pilha de cartões de visita</translation>
+    </message>
+    <message>
+        <source>Visitenkarte hochkant</source>
+        <translation>Cartão de visita vertical</translation>
+    </message>
+    <message>
+        <source>Grusskarte auf dem Tisch</source>
+        <translation>Cartão comemorativo na mesa</translation>
+    </message>
+    <message>
+        <source>Einladung mit Umschlag</source>
+        <translation>Convite com envelope</translation>
+    </message>
+    <message>
+        <source>Buch auf dem Tisch</source>
+        <translation>Livro na mesa</translation>
+    </message>
+    <message>
+        <source>Buch im Regal</source>
+        <translation>Livro na estante</translation>
+    </message>
+    <message>
+        <source>Magazin in Händen</source>
+        <translation>Revista nas mãos</translation>
+    </message>
+    <message>
+        <source>Broschüre auf dem Schreibtisch</source>
+        <translation>Brochura na mesa</translation>
+    </message>
+    <message>
+        <source>Notizbuch</source>
+        <translation>Caderno</translation>
+    </message>
+    <message>
+        <source>Speisekarte im Restaurant</source>
+        <translation>Cardápio no restaurante</translation>
+    </message>
+    <message>
+        <source>Briefpapier und Umschlag</source>
+        <translation>Papel timbrado e envelope</translation>
+    </message>
+    <message>
+        <source>Wandkalender</source>
+        <translation>Calendário de parede</translation>
+    </message>
+    <message>
+        <source>Flyer an der Pinnwand</source>
+        <translation>Panfleto no mural</translation>
+    </message>
+    <message>
+        <source>Runder Aufkleber auf dem Laptop</source>
+        <translation>Adesivo redondo no notebook</translation>
+    </message>
+    <message>
+        <source>Aufkleber mit gelöster Ecke</source>
+        <translation>Adesivo com canto descolando</translation>
+    </message>
+    <message>
+        <source>Eintrittskarte</source>
+        <translation>Ingresso</translation>
+    </message>
+    <message>
+        <source>Laptop im Homeoffice</source>
+        <translation>Notebook no home office</translation>
+    </message>
+    <message>
+        <source>Laptop im Café</source>
+        <translation>Notebook no café</translation>
+    </message>
+    <message>
+        <source>Laptop von vorne</source>
+        <translation>Notebook de frente</translation>
+    </message>
+    <message>
+        <source>Smartphone in der Stadt</source>
+        <translation>Smartphone na cidade</translation>
+    </message>
+    <message>
+        <source>Smartphone auf dem Sofa</source>
+        <translation>Smartphone no sofá</translation>
+    </message>
+    <message>
+        <source>Smartphone auf dem Schreibtisch</source>
+        <translation>Smartphone na mesa</translation>
+    </message>
+    <message>
+        <source>Smartphone mit Daumen</source>
+        <translation>Smartphone com polegar</translation>
+    </message>
+    <message>
+        <source>Smartphone quer</source>
+        <translation>Smartphone na horizontal</translation>
+    </message>
+    <message>
+        <source>Tablet in Händen</source>
+        <translation>Tablet nas mãos</translation>
+    </message>
+    <message>
+        <source>Tablet auf dem Schreibtisch</source>
+        <translation>Tablet na mesa</translation>
+    </message>
+    <message>
+        <source>Tablet in der Küche</source>
+        <translation>Tablet na cozinha</translation>
+    </message>
+    <message>
+        <source>Monitor am Arbeitsplatz</source>
+        <translation>Monitor na estação de trabalho</translation>
+    </message>
+    <message>
+        <source>Monitor von vorne</source>
+        <translation>Monitor de frente</translation>
+    </message>
+    <message>
+        <source>Fernseher im Wohnzimmer</source>
+        <translation>TV na sala de estar</translation>
+    </message>
+    <message>
+        <source>Smartwatch</source>
+        <translation>Smartwatch</translation>
+    </message>
+    <message>
+        <source>Zwei Smartphones</source>
+        <translation>Dois smartphones</translation>
+    </message>
+    <message>
+        <source>Laptop und Smartphone</source>
+        <translation>Notebook e smartphone</translation>
+    </message>
+    <message>
+        <source>T-Shirt weiss, flach gelegt</source>
+        <translation>Camiseta branca, estendida</translation>
+    </message>
+    <message>
+        <source>T-Shirt am Bügel</source>
+        <translation>Camiseta no cabide</translation>
+    </message>
+    <message>
+        <source>T-Shirt schwarz</source>
+        <translation>Camiseta preta</translation>
+    </message>
+    <message>
+        <source>Kapuzenpullover</source>
+        <translation>Moletom com capuz</translation>
+    </message>
+    <message>
+        <source>T-Shirt getragen</source>
+        <translation>Camiseta vestida</translation>
+    </message>
+    <message>
+        <source>Stofftasche am Haken</source>
+        <translation>Ecobag no gancho</translation>
+    </message>
+    <message>
+        <source>Stofftasche über der Schulter</source>
+        <translation>Ecobag no ombro</translation>
+    </message>
+    <message>
+        <source>Stofftasche flach gelegt</source>
+        <translation>Ecobag estendida</translation>
+    </message>
+    <message>
+        <source>Papiertragetasche</source>
+        <translation>Sacola de papel</translation>
+    </message>
+    <message>
+        <source>Einkaufstasche in der Hand</source>
+        <translation>Sacola de compras na mão</translation>
+    </message>
+    <message>
+        <source>Schürze</source>
+        <translation>Avental</translation>
+    </message>
+    <message>
+        <source>Sweatshirt flach gelegt</source>
+        <translation>Moletom estendido</translation>
+    </message>
+    <message>
+        <source>Tasse auf dem Tisch</source>
+        <translation>Caneca na mesa</translation>
+    </message>
+    <message>
+        <source>Tasse in Händen</source>
+        <translation>Caneca nas mãos</translation>
+    </message>
+    <message>
+        <source>Honigglas</source>
+        <translation>Pote de mel</translation>
+    </message>
+    <message>
+        <source>Weinflasche</source>
+        <translation>Garrafa de vinho</translation>
+    </message>
+    <message>
+        <source>Kosmetikflasche</source>
+        <translation>Frasco de cosmético</translation>
+    </message>
+    <message>
+        <source>Getränkedose</source>
+        <translation>Lata de bebida</translation>
+    </message>
+    <message>
+        <source>Kaffeebeutel</source>
+        <translation>Pacote de café</translation>
+    </message>
+    <message>
+        <source>Versandkarton</source>
+        <translation>Caixa de envio</translation>
+    </message>
+    <message>
+        <source>Produktschachtel</source>
+        <translation>Caixa de produto</translation>
+    </message>
+    <message>
+        <source>Pizzaschachtel</source>
+        <translation>Caixa de pizza</translation>
+    </message>
+    <message>
+        <source>Kerzenglas</source>
+        <translation>Vela em pote</translation>
+    </message>
+    <message>
+        <source>Geschenkschachtel</source>
+        <translation>Caixa de presente</translation>
+    </message>
+    <message>
+        <source>Etikett auf dem Deckel</source>
+        <translation>Etiqueta na tampa</translation>
+    </message>
+    <message>
+        <source>Kaffeebecher zum Mitnehmen</source>
+        <translation>Copo de café para viagem</translation>
+    </message>
+    <message>
+        <source>Kosmetiktube</source>
+        <translation>Bisnaga de cosmético</translation>
+    </message>
+    <message>
+        <source>Plakat im Rahmen</source>
+        <translation>Pôster emoldurado</translation>
+    </message>
+    <message>
+        <source>Plakat mit Klebeband</source>
+        <translation>Pôster com fita adesiva</translation>
+    </message>
+    <message>
+        <source>Plakat an der Backsteinmauer</source>
+        <translation>Pôster em parede de tijolos</translation>
+    </message>
+    <message>
+        <source>Bild über dem Sofa</source>
+        <translation>Quadro acima do sofá</translation>
+    </message>
+    <message>
+        <source>Bilderrahmen auf dem Schreibtisch</source>
+        <translation>Porta-retrato na mesa</translation>
+    </message>
+    <message>
+        <source>Angelehnter Rahmen</source>
+        <translation>Moldura encostada</translation>
+    </message>
+    <message>
+        <source>Leinwand</source>
+        <translation>Tela</translation>
+    </message>
+    <message>
+        <source>Drei Rahmen</source>
+        <translation>Três molduras</translation>
+    </message>
+    <message>
+        <source>Plakatwand</source>
+        <translation>Outdoor</translation>
+    </message>
+    <message>
+        <source>Leuchtplakat an der Haltestelle</source>
+        <translation>Cartaz iluminado no ponto de ônibus</translation>
+    </message>
+    <message>
+        <source>Plakat im Schaufenster</source>
+        <translation>Pôster na vitrine</translation>
+    </message>
+    <message>
+        <source>Roll-up-Banner</source>
+        <translation>Banner roll-up</translation>
+    </message>
+    <message>
+        <source>Kundenstopper</source>
+        <translation>Cavalete de calçada</translation>
+    </message>
+    <message>
+        <source>Türschild</source>
+        <translation>Placa de porta</translation>
+    </message>
+    <message>
+        <source>Quadratischer Rahmen</source>
+        <translation>Moldura quadrada</translation>
+    </message>
+    <message>
+        <source>Plakat mit Holzleisten</source>
+        <translation>Pôster com ripas de madeira</translation>
+    </message>
+    <message>
+        <source>Print</source>
+        <translation>Impressos</translation>
+    </message>
+    <message>
+        <source>Kleidung und Taschen</source>
+        <translation>Roupas e bolsas</translation>
+    </message>
+    <message>
+        <source>Verpackung</source>
+        <translation>Embalagens</translation>
+    </message>
+    <message>
+        <source>Wand und Rahmen</source>
+        <translation>Paredes e molduras</translation>
+    </message>
+    <message>
+        <source>Mockup: %1</source>
+        <translation>Mockup: %1</translation>
+    </message>
+    <message>
+        <source>Die Mockup-Fotos fehlen (Datei mockups.tgm). Installieren Sie TANGENTA neu, um sie zu erhalten.</source>
+        <translation>As fotos de mockup estão faltando (arquivo mockups.tgm). Reinstale o TANGENTA para obtê-las.</translation>
+    </message>
+    <message>
+        <source>Mockup einfügen</source>
+        <translation>Inserir mockup</translation>
+    </message>
+    <message>
+        <source>Mockup</source>
+        <translation>Mockup</translation>
+    </message>
+    <message>
+        <source>Mockup auf einer neuen Seite: es zeigt Seite %1 und ändert sich mit ihr.</source>
+        <translation>Mockup em uma nova página: mostra a página %1 e muda com ela.</translation>
+    </message>
+    <message>
+        <source>Mockup auf einer neuen Seite: es zeigt die gewählten Objekte und ändert sich mit ihnen.</source>
+        <translation>Mockup em uma nova página: mostra os objetos selecionados e muda com eles.</translation>
+    </message>
+    <message>
+        <source>Mockup eingefügt; es ändert sich mit dem Design.</source>
+        <translation>Mockup inserido; ele muda com o design.</translation>
+    </message>
+    <message>
+        <source>Foto des Mockups gewechselt.</source>
+        <translation>Foto do mockup trocada.</translation>
+    </message>
+    <message>
+        <source>Foto des Mockups wechseln</source>
+        <translation>Trocar foto do mockup</translation>
+    </message>
+    <message>
+        <source>In Bild umwandeln</source>
+        <translation>Converter em imagem</translation>
+    </message>
+    <message>
+        <source>Mockup zeigt Seite</source>
+        <translation>Mockup mostra a página</translation>
+    </message>
+    <message>
+        <source>Alle Mockups</source>
+        <translation>Todos os mockups</translation>
+    </message>
+    <message>
+        <source>Mockups suchen</source>
+        <translation>Pesquisar mockups</translation>
+    </message>
+    <message>
+        <source>Das Mockup zeigt:</source>
+        <translation>O mockup mostra:</translation>
+    </message>
+    <message numerus="yes">
+        <source>Die gewählten Objekte (%n)</source>
+        <translation>
+            <numerusform>O objeto selecionado (%n)</numerusform>
+            <numerusform>Os objetos selecionados (%n)</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Seite %1: %2</source>
+        <translation>Página %1: %2</translation>
+    </message>
+    <message>
+        <source>Auf eine neue Seite nach der aktuellen (in der Grösse des Fotos)</source>
+        <translation>Em uma nova página após a atual (no tamanho da foto)</translation>
+    </message>
+    <message>
+        <source>Wechseln</source>
+        <translation>Trocar</translation>
+    </message>
+    <message>
+        <source>Einfügen</source>
+        <translation>Inserir</translation>
+    </message>
+    <message>
+        <source>Hier steht Ihr Text. Ein Doppelklick wählt ihn aus, dann einfach lostippen.</source>
+        <translation>Seu texto aqui. Um clique duplo o seleciona, depois é só digitar.</translation>
+    </message>
+    <message>
+        <source>Schrift, Grösse und Farbe ändern Sie oben in der Kontextleiste.</source>
+        <translation>Fonte, tamanho e cor você altera na barra de contexto, em cima.</translation>
+    </message>
+    <message>
+        <source>Fotos ziehen Sie aus den Registern «Fotos» und «Bildersuche» auf die grauen Felder.</source>
+        <translation>Arraste fotos das abas “Fotos” e “Pesquisa de imagens” para as áreas cinza.</translation>
+    </message>
+    <message>
+        <source>Titel</source>
+        <translation>Título</translation>
+    </message>
+    <message>
+        <source>Datum und Ort</source>
+        <translation>Data e local</translation>
+    </message>
+    <message>
+        <source>1 Foto</source>
+        <translation>1 foto</translation>
+    </message>
+    <message>
+        <source>%1 Fotos</source>
+        <translation>%1 fotos</translation>
+    </message>
+    <message>
+        <source>„Ein guter Satz bleibt im Kopf. Hier steht Ihr Zitat.“</source>
+        <translation>“Uma boa frase fica na cabeça. Sua citação aqui.”</translation>
+    </message>
+    <message>
+        <source>Quelle</source>
+        <translation>Fonte</translation>
+    </message>
+    <message>
+        <source>– Vorname Name</source>
+        <translation>– Nome Sobrenome</translation>
+    </message>
+    <message>
+        <source>Bildunterschrift</source>
+        <translation>Legenda</translation>
+    </message>
+    <message>
+        <source>Bildunterschrift: was, wo und wann</source>
+        <translation>Legenda: o quê, onde e quando</translation>
+    </message>
+    <message>
+        <source>Erster Punkt</source>
+        <translation>Primeiro ponto</translation>
+    </message>
+    <message>
+        <source>Zweiter Punkt</source>
+        <translation>Segundo ponto</translation>
+    </message>
+    <message>
+        <source>Dritter Punkt</source>
+        <translation>Terceiro ponto</translation>
+    </message>
+    <message>
+        <source>Vierter Punkt</source>
+        <translation>Quarto ponto</translation>
+    </message>
+    <message>
+        <source>09.00	Begrüssung</source>
+        <translation>09h00	Boas-vindas</translation>
+    </message>
+    <message>
+        <source>10.30	Vortrag</source>
+        <translation>10h30	Palestra</translation>
+    </message>
+    <message>
+        <source>12.00	Mittagessen</source>
+        <translation>12h00	Almoço</translation>
+    </message>
+    <message>
+        <source>14.00	Workshop</source>
+        <translation>14h00	Oficina</translation>
+    </message>
+    <message>
+        <source>17.00	Apéro</source>
+        <translation>17h00	Coquetel</translation>
+    </message>
+    <message>
+        <source>Farbfläche</source>
+        <translation>Bloco de cor</translation>
+    </message>
+    <message>
+        <source>Fotos Bilder Collage Raster</source>
+        <translation>fotos imagens colagem grade</translation>
+    </message>
+    <message>
+        <source>Foto Bild Text Titel Artikel</source>
+        <translation>foto imagem texto título artigo</translation>
+    </message>
+    <message>
+        <source>Titel Schrift Spalten</source>
+        <translation>título fonte colunas</translation>
+    </message>
+    <message>
+        <source>Farbe Fläche Band Hintergrund</source>
+        <translation>cor bloco faixa fundo</translation>
+    </message>
+    <message>
+        <source>randlos Anschnitt</source>
+        <translation>sangrado sangria</translation>
+    </message>
+    <message>
+        <source>Layouts durchsuchen, z.B. «3 Fotos»</source>
+        <translation>Pesquisar layouts, p. ex. “3 fotos”</translation>
+    </message>
+    <message>
+        <source>Alle %1 Layouts «%2» zeigen</source>
+        <translation>Mostrar todos os %1 layouts “%2”</translation>
+    </message>
+    <message>
+        <source>Ein Klick richtet die aktuelle Seite ein, Ziehen auf die Seite ebenso. Danach Fotos auf die grauen Felder ziehen und die Texte mit einem Doppelklick ändern.</source>
+        <translation>Um clique monta a página atual, assim como arrastar para a página. Depois arraste fotos para as áreas cinza e altere os textos com um clique duplo.</translation>
+    </message>
+    <message>
+        <source>‹ Layouts</source>
+        <translation>‹ Layouts</translation>
+    </message>
+    <message>
+        <source>Zurück zur Übersicht der Layouts</source>
+        <translation>Voltar à visão geral dos layouts</translation>
+    </message>
+    <message>
+        <source>Layouts kommen zum Inhalt dazu.</source>
+        <translation>Os layouts são adicionados ao conteúdo.</translation>
+    </message>
+    <message>
+        <source>Layouts ersetzen den Inhalt der Seite.</source>
+        <translation>Os layouts substituem o conteúdo da página.</translation>
+    </message>
+    <message>
+        <source>Wieder fragen</source>
+        <translation>Perguntar novamente</translation>
+    </message>
+    <message>
+        <source>Kein Layout gefunden. Versuchen Sie zum Beispiel «Foto», «Titel», «Spalten» oder «randlos».</source>
+        <translation>Nenhum layout encontrado. Tente, por exemplo, “foto”, “título”, “colunas” ou “sangrado”.</translation>
+    </message>
+    <message>
+        <source>Kein Layout in «%1» passt zu «%2».</source>
+        <translation>Nenhum layout em “%1” corresponde a “%2”.</translation>
+    </message>
+    <message>
+        <source>, randlos</source>
+        <translation>, sangrado</translation>
+    </message>
+    <message>
+        <source>Klick richtet die Seite damit ein</source>
+        <translation>Clique para montar a página com ele</translation>
+    </message>
+    <message>
+        <source>‹ Vorlagen</source>
+        <translation>‹ Modelos</translation>
+    </message>
+    <message>
+        <source>Zurück zur Liste der Vorlagen</source>
+        <translation>Voltar à lista de modelos</translation>
+    </message>
+    <message>
+        <source>Seiten</source>
+        <translation>Páginas</translation>
+    </message>
+    <message>
+        <source>Ähnliche Vorlagen</source>
+        <translation>Modelos semelhantes</translation>
+    </message>
+    <message>
+        <source>Seite %1 von %2</source>
+        <translation>Página %1 de %2</translation>
+    </message>
+    <message>
+        <source>1 Seite</source>
+        <translation>1 página</translation>
+    </message>
+    <message>
+        <source>%1 Seiten</source>
+        <translation>%1 páginas</translation>
+    </message>
+    <message>
+        <source>Seite %1 auf diese Seite anwenden</source>
+        <translation>Aplicar a página %1 a esta página</translation>
+    </message>
+    <message>
+        <source>Seite %1 als neue Seite einfügen</source>
+        <translation>Inserir a página %1 como nova página</translation>
+    </message>
+    <message>
+        <source>Alle %1 Seiten einfügen</source>
+        <translation>Inserir todas as %1 páginas</translation>
+    </message>
+    <message>
+        <source>Ersetzt die Objekte der aktuellen Seite durch diese Seite der Vorlage</source>
+        <translation>Substitui os objetos da página atual por esta página do modelo</translation>
+    </message>
+    <message>
+        <source>Diese Seite der Vorlage nach der aktuellen Seite</source>
+        <translation>Esta página do modelo após a página atual</translation>
+    </message>
+    <message>
+        <source>Start</source>
+        <translation>Para começar</translation>
+    </message>
+    <message>
+        <source>Nachverfolgen</source>
+        <translation>Acompanhamento</translation>
+    </message>
+    <message>
+        <source>Berechnung</source>
+        <translation>Cálculo</translation>
+    </message>
+    <message>
+        <source>Aufgaben</source>
+        <translation>Tarefas</translation>
+    </message>
+    <message>
+        <source>Planen</source>
+        <translation>Planejamento</translation>
+    </message>
+    <message>
+        <source>Bildung</source>
+        <translation>Educação</translation>
+    </message>
+    <message>
+        <source>Preise</source>
+        <translation>Preços</translation>
+    </message>
+    <message>
+        <source>Spalte %1</source>
+        <translation>Coluna %1</translation>
+    </message>
+    <message>
+        <source>Kopfzeile und Linien</source>
+        <translation>Cabeçalho e linhas</translation>
+    </message>
+    <message>
+        <source>Schlicht</source>
+        <translation>Simples</translation>
+    </message>
+    <message>
+        <source>Titel und Kopfzeile</source>
+        <translation>Título e cabeçalho</translation>
+    </message>
+    <message>
+        <source>Abgerundet</source>
+        <translation>Arredondado</translation>
+    </message>
+    <message>
+        <source>Mit Rahmen</source>
+        <translation>Com borda</translation>
+    </message>
+    <message>
+        <source>Bestandsliste</source>
+        <translation>Inventário</translation>
+    </message>
+    <message>
+        <source>Artikel</source>
+        <translation>Item</translation>
+    </message>
+    <message>
+        <source>Kategorie</source>
+        <translation>Categoria</translation>
+    </message>
+    <message>
+        <source>Bestand</source>
+        <translation>Estoque</translation>
+    </message>
+    <message>
+        <source>Kabellose Maus</source>
+        <translation>Mouse sem fio</translation>
+    </message>
+    <message>
+        <source>Elektronik</source>
+        <translation>Eletrônicos</translation>
+    </message>
+    <message>
+        <source>Notizbuch A5</source>
+        <translation>Caderno A5</translation>
+    </message>
+    <message>
+        <source>Büro</source>
+        <translation>Escritório</translation>
+    </message>
+    <message>
+        <source>Kugelschreiber</source>
+        <translation>Caneta esferográfica</translation>
+    </message>
+    <message>
+        <source>Kopfhörer</source>
+        <translation>Fones de ouvido</translation>
+    </message>
+    <message>
+        <source>Kontaktliste</source>
+        <translation>Lista de contatos</translation>
+    </message>
+    <message>
+        <source>Name</source>
+        <translation>Nome</translation>
+    </message>
+    <message>
+        <source>Firma</source>
+        <translation>Empresa</translation>
+    </message>
+    <message>
+        <source>Telefon</source>
+        <translation>Telefone</translation>
+    </message>
+    <message>
+        <source>E-Mail</source>
+        <translation>E-mail</translation>
+    </message>
+    <message>
+        <source>Anna Meier</source>
+        <translation>Anna Meier</translation>
+    </message>
+    <message>
+        <source>Bäckerei Meier</source>
+        <translation>Padaria Meier</translation>
+    </message>
+    <message>
+        <source>Luca Rossi</source>
+        <translation>Luca Rossi</translation>
+    </message>
+    <message>
+        <source>Rossi Bau AG</source>
+        <translation>Construtora Rossi S.A.</translation>
+    </message>
+    <message>
+        <source>Sarah Keller</source>
+        <translation>Sarah Keller</translation>
+    </message>
+    <message>
+        <source>Atelier Keller</source>
+        <translation>Ateliê Keller</translation>
+    </message>
+    <message>
+        <source>Marco Brunner</source>
+        <translation>Marco Brunner</translation>
+    </message>
+    <message>
+        <source>Brunner Garten</source>
+        <translation>Jardins Brunner</translation>
+    </message>
+    <message>
+        <source>Interessenten</source>
+        <translation>Leads</translation>
+    </message>
+    <message>
+        <source>Status</source>
+        <translation>Status</translation>
+    </message>
+    <message>
+        <source>Nächster Schritt</source>
+        <translation>Próximo passo</translation>
+    </message>
+    <message>
+        <source>Ingrid Schwab</source>
+        <translation>Ingrid Schwab</translation>
+    </message>
+    <message>
+        <source>Kreativwerk</source>
+        <translation>Oficina Criativa</translation>
+    </message>
+    <message>
+        <source>Neu</source>
+        <translation>Novo</translation>
+    </message>
+    <message>
+        <source>Anrufen</source>
+        <translation>Ligar</translation>
+    </message>
+    <message>
+        <source>Samuel Lee</source>
+        <translation>Samuel Lee</translation>
+    </message>
+    <message>
+        <source>Impact GmbH</source>
+        <translation>Impact Ltda.</translation>
+    </message>
+    <message>
+        <source>Angebot</source>
+        <translation>Proposta</translation>
+    </message>
+    <message>
+        <source>Offerte senden</source>
+        <translation>Enviar orçamento</translation>
+    </message>
+    <message>
+        <source>Ernst Kröger</source>
+        <translation>Ernst Kröger</translation>
+    </message>
+    <message>
+        <source>Vivid Studio</source>
+        <translation>Vivid Studio</translation>
+    </message>
+    <message>
+        <source>Gewonnen</source>
+        <translation>Ganho</translation>
+    </message>
+    <message>
+        <source>Rechnung stellen</source>
+        <translation>Emitir fatura</translation>
+    </message>
+    <message>
+        <source>Nora Frei</source>
+        <translation>Nora Frei</translation>
+    </message>
+    <message>
+        <source>Frei &amp; Partner</source>
+        <translation>Frei &amp; Associados</translation>
+    </message>
+    <message>
+        <source>Kontaktiert</source>
+        <translation>Contatado</translation>
+    </message>
+    <message>
+        <source>Termin vereinbaren</source>
+        <translation>Marcar reunião</translation>
+    </message>
+    <message>
+        <source>Bestellungen</source>
+        <translation>Pedidos</translation>
+    </message>
+    <message>
+        <source>Nr.</source>
+        <translation>Nº</translation>
+    </message>
+    <message>
+        <source>Datum</source>
+        <translation>Data</translation>
+    </message>
+    <message>
+        <source>Kunde</source>
+        <translation>Cliente</translation>
+    </message>
+    <message>
+        <source>Betrag</source>
+        <translation>Valor</translation>
+    </message>
+    <message>
+        <source>Muster AG</source>
+        <translation>Exemplo S.A.</translation>
+    </message>
+    <message>
+        <source>Bezahlt</source>
+        <translation>Pago</translation>
+    </message>
+    <message>
+        <source>Beispiel GmbH</source>
+        <translation>Modelo Ltda.</translation>
+    </message>
+    <message>
+        <source>Offen</source>
+        <translation>Em aberto</translation>
+    </message>
+    <message>
+        <source>Café Sonne</source>
+        <translation>Café Sol</translation>
+    </message>
+    <message>
+        <source>Überfällig</source>
+        <translation>Vencido</translation>
+    </message>
+    <message>
+        <source>Velo Huber</source>
+        <translation>Bicicletas Huber</translation>
+    </message>
+    <message>
+        <source>Mitgliederliste</source>
+        <translation>Lista de membros</translation>
+    </message>
+    <message>
+        <source>Funktion</source>
+        <translation>Cargo</translation>
+    </message>
+    <message>
+        <source>Seit</source>
+        <translation>Desde</translation>
+    </message>
+    <message>
+        <source>Beitrag</source>
+        <translation>Mensalidade</translation>
+    </message>
+    <message>
+        <source>Ruth Gerber</source>
+        <translation>Ruth Gerber</translation>
+    </message>
+    <message>
+        <source>Präsidentin</source>
+        <translation>Presidente</translation>
+    </message>
+    <message>
+        <source>Peter Wyss</source>
+        <translation>Peter Wyss</translation>
+    </message>
+    <message>
+        <source>Kassier</source>
+        <translation>Tesoureiro</translation>
+    </message>
+    <message>
+        <source>Lea Baumann</source>
+        <translation>Lea Baumann</translation>
+    </message>
+    <message>
+        <source>Aktuarin</source>
+        <translation>Secretária</translation>
+    </message>
+    <message>
+        <source>Jonas Frei</source>
+        <translation>Jonas Frei</translation>
+    </message>
+    <message>
+        <source>Mitglied</source>
+        <translation>Membro</translation>
+    </message>
+    <message>
+        <source>Budget</source>
+        <translation>Orçamento</translation>
+    </message>
+    <message>
+        <source>Posten</source>
+        <translation>Item</translation>
+    </message>
+    <message>
+        <source>Lohn</source>
+        <translation>Salário</translation>
+    </message>
+    <message>
+        <source>Miete</source>
+        <translation>Aluguel</translation>
+    </message>
+    <message>
+        <source>Krankenkasse</source>
+        <translation>Plano de saúde</translation>
+    </message>
+    <message>
+        <source>Lebensmittel</source>
+        <translation>Mercado</translation>
+    </message>
+    <message>
+        <source>Freizeit</source>
+        <translation>Lazer</translation>
+    </message>
+    <message>
+        <source>Übrig</source>
+        <translation>Sobra</translation>
+    </message>
+    <message>
+        <source>Kostentabelle</source>
+        <translation>Tabela de custos</translation>
+    </message>
+    <message>
+        <source>Beschreibung</source>
+        <translation>Descrição</translation>
+    </message>
+    <message>
+        <source>Reise</source>
+        <translation>Viagem</translation>
+    </message>
+    <message>
+        <source>Zugbillett Bern</source>
+        <translation>Passagem de trem para Berna</translation>
+    </message>
+    <message>
+        <source>Material</source>
+        <translation>Material</translation>
+    </message>
+    <message>
+        <source>Druckerpapier</source>
+        <translation>Papel para impressora</translation>
+    </message>
+    <message>
+        <source>Verpflegung</source>
+        <translation>Refeições</translation>
+    </message>
+    <message>
+        <source>Mittagessen Team</source>
+        <translation>Almoço da equipe</translation>
+    </message>
+    <message>
+        <source>Total</source>
+        <translation>Total</translation>
+    </message>
+    <message>
+        <source>Rechnungspositionen</source>
+        <translation>Itens da fatura</translation>
+    </message>
+    <message>
+        <source>Pos.</source>
+        <translation>Item</translation>
+    </message>
+    <message>
+        <source>Menge</source>
+        <translation>Qtd.</translation>
+    </message>
+    <message>
+        <source>Preis</source>
+        <translation>Preço</translation>
+    </message>
+    <message>
+        <source>Beratung (Stunden)</source>
+        <translation>Consultoria (horas)</translation>
+    </message>
+    <message>
+        <source>Gestaltung Flyer</source>
+        <translation>Design do panfleto</translation>
+    </message>
+    <message>
+        <source>Druck A5 (Stück)</source>
+        <translation>Impressão A5 (unidades)</translation>
+    </message>
+    <message>
+        <source>MWST 8,1 %</source>
+        <translation>IVA 8,1%</translation>
+    </message>
+    <message>
+        <source>Sparplan</source>
+        <translation>Plano de poupança</translation>
+    </message>
+    <message>
+        <source>Monat</source>
+        <translation>Mês</translation>
+    </message>
+    <message>
+        <source>Einzahlung</source>
+        <translation>Depósito</translation>
+    </message>
+    <message>
+        <source>Stand</source>
+        <translation>Saldo</translation>
+    </message>
+    <message>
+        <source>Januar</source>
+        <translation>Janeiro</translation>
+    </message>
+    <message>
+        <source>Februar</source>
+        <translation>Fevereiro</translation>
+    </message>
+    <message>
+        <source>März</source>
+        <translation>Março</translation>
+    </message>
+    <message>
+        <source>April</source>
+        <translation>Abril</translation>
+    </message>
+    <message>
+        <source>Spesenabrechnung</source>
+        <translation>Relatório de despesas</translation>
+    </message>
+    <message>
+        <source>Zweck</source>
+        <translation>Finalidade</translation>
+    </message>
+    <message>
+        <source>km</source>
+        <translation>km</translation>
+    </message>
+    <message>
+        <source>Kundenbesuch Wil</source>
+        <translation>Visita a cliente Wil</translation>
+    </message>
+    <message>
+        <source>Messe Zürich</source>
+        <translation>Feira Zurique</translation>
+    </message>
+    <message>
+        <source>Lieferung Frauenfeld</source>
+        <translation>Entrega Frauenfeld</translation>
+    </message>
+    <message>
+        <source>Aufgaben-Tracker</source>
+        <translation>Controle de tarefas</translation>
+    </message>
+    <message>
+        <source>Aufgabe</source>
+        <translation>Tarefa</translation>
+    </message>
+    <message>
+        <source>Zuständig</source>
+        <translation>Responsável</translation>
+    </message>
+    <message>
+        <source>Fällig am</source>
+        <translation>Prazo</translation>
+    </message>
+    <message>
+        <source>Begrüssungsmail senden</source>
+        <translation>Enviar e-mail de boas-vindas</translation>
+    </message>
+    <message>
+        <source>Anna</source>
+        <translation>Anna</translation>
+    </message>
+    <message>
+        <source>Erledigt</source>
+        <translation>Concluído</translation>
+    </message>
+    <message>
+        <source>Einrichtung abschliessen</source>
+        <translation>Concluir a configuração</translation>
+    </message>
+    <message>
+        <source>Luca</source>
+        <translation>Luca</translation>
+    </message>
+    <message>
+        <source>In Arbeit</source>
+        <translation>Em andamento</translation>
+    </message>
+    <message>
+        <source>Anleitung schreiben</source>
+        <translation>Escrever o guia</translation>
+    </message>
+    <message>
+        <source>Sarah</source>
+        <translation>Sarah</translation>
+    </message>
+    <message>
+        <source>Checkliste</source>
+        <translation>Lista de verificação</translation>
+    </message>
+    <message>
+        <source>Punkt</source>
+        <comment>Spalte der Checkliste</comment>
+        <translation>Item</translation>
+    </message>
+    <message>
+        <source>Catering</source>
+        <translation>Bufê</translation>
+    </message>
+    <message>
+        <source>Musik und Technik</source>
+        <translation>Música e som</translation>
+    </message>
+    <message>
+        <source>Tische und Stühle</source>
+        <translation>Mesas e cadeiras</translation>
+    </message>
+    <message>
+        <source>Nicht begonnen</source>
+        <translation>Não iniciado</translation>
+    </message>
+    <message>
+        <source>Einladungen</source>
+        <translation>Convites</translation>
+    </message>
+    <message>
+        <source>Projektplan</source>
+        <translation>Plano do projeto</translation>
+    </message>
+    <message>
+        <source>Phase</source>
+        <translation>Fase</translation>
+    </message>
+    <message>
+        <source>Ende</source>
+        <translation>Fim</translation>
+    </message>
+    <message>
+        <source>Verantwortlich</source>
+        <translation>Responsável</translation>
+    </message>
+    <message>
+        <source>Konzept</source>
+        <translation>Conceito</translation>
+    </message>
+    <message>
+        <source>Gestaltung</source>
+        <translation>Design</translation>
+    </message>
+    <message>
+        <source>Umsetzung</source>
+        <translation>Execução</translation>
+    </message>
+    <message>
+        <source>Geplant</source>
+        <translation>Planejado</translation>
+    </message>
+    <message>
+        <source>Abnahme</source>
+        <translation>Aprovação</translation>
+    </message>
+    <message>
+        <source>Marco</source>
+        <translation>Marco</translation>
+    </message>
+    <message>
+        <source>Anlass planen</source>
+        <translation>Planejar um evento</translation>
+    </message>
+    <message>
+        <source>Was</source>
+        <translation>O quê</translation>
+    </message>
+    <message>
+        <source>Wer</source>
+        <translation>Quem</translation>
+    </message>
+    <message>
+        <source>Bis wann</source>
+        <translation>Até quando</translation>
+    </message>
+    <message>
+        <source>Saal reservieren</source>
+        <translation>Reservar o salão</translation>
+    </message>
+    <message>
+        <source>Ruth</source>
+        <translation>Ruth</translation>
+    </message>
+    <message>
+        <source>Ja</source>
+        <translation>Sim</translation>
+    </message>
+    <message>
+        <source>Flyer drucken</source>
+        <translation>Imprimir os panfletos</translation>
+    </message>
+    <message>
+        <source>Peter</source>
+        <translation>Peter</translation>
+    </message>
+    <message>
+        <source>Nein</source>
+        <translation>Não</translation>
+    </message>
+    <message>
+        <source>Helfer einteilen</source>
+        <translation>Escalar ajudantes</translation>
+    </message>
+    <message>
+        <source>Lea</source>
+        <translation>Lea</translation>
+    </message>
+    <message>
+        <source>Wochenplan</source>
+        <translation>Plano semanal</translation>
+    </message>
+    <message>
+        <source>Zeit</source>
+        <translation>Hora</translation>
+    </message>
+    <message>
+        <source>Montag</source>
+        <translation>Segunda</translation>
+    </message>
+    <message>
+        <source>Dienstag</source>
+        <translation>Terça</translation>
+    </message>
+    <message>
+        <source>Mittwoch</source>
+        <translation>Quarta</translation>
+    </message>
+    <message>
+        <source>Donnerstag</source>
+        <translation>Quinta</translation>
+    </message>
+    <message>
+        <source>Freitag</source>
+        <translation>Sexta</translation>
+    </message>
+    <message>
+        <source>Planung</source>
+        <translation>Planejamento</translation>
+    </message>
+    <message>
+        <source>Team</source>
+        <translation>Equipe</translation>
+    </message>
+    <message>
+        <source>Sport</source>
+        <translation>Esporte</translation>
+    </message>
+    <message>
+        <source>Tagesplan</source>
+        <translation>Agenda do dia</translation>
+    </message>
+    <message>
+        <source>Aktivität</source>
+        <translation>Atividade</translation>
+    </message>
+    <message>
+        <source>Notiz</source>
+        <translation>Observação</translation>
+    </message>
+    <message>
+        <source>Morgenroutine</source>
+        <translation>Rotina matinal</translation>
+    </message>
+    <message>
+        <source>Frühstück</source>
+        <translation>Café da manhã</translation>
+    </message>
+    <message>
+        <source>mit der Familie</source>
+        <translation>com a família</translation>
+    </message>
+    <message>
+        <source>Team-Besprechung</source>
+        <translation>Reunião de equipe</translation>
+    </message>
+    <message>
+        <source>Raum 2</source>
+        <translation>Sala 2</translation>
+    </message>
+    <message>
+        <source>Mittagessen</source>
+        <translation>Almoço</translation>
+    </message>
+    <message>
+        <source>Kundentermin</source>
+        <translation>Reunião com cliente</translation>
+    </message>
+    <message>
+        <source>Unterlagen mitnehmen</source>
+        <translation>Levar os documentos</translation>
+    </message>
+    <message>
+        <source>Stundenplan</source>
+        <translation>Horário</translation>
+    </message>
+    <message>
+        <source>Mo</source>
+        <translation>Seg</translation>
+    </message>
+    <message>
+        <source>Di</source>
+        <translation>Ter</translation>
+    </message>
+    <message>
+        <source>Mi</source>
+        <translation>Qua</translation>
+    </message>
+    <message>
+        <source>Do</source>
+        <translation>Qui</translation>
+    </message>
+    <message>
+        <source>Fr</source>
+        <translation>Sex</translation>
+    </message>
+    <message>
+        <source>Mathe</source>
+        <translation>Matemática</translation>
+    </message>
+    <message>
+        <source>Deutsch</source>
+        <translation>Alemão</translation>
+    </message>
+    <message>
+        <source>Englisch</source>
+        <translation>Inglês</translation>
+    </message>
+    <message>
+        <source>NMG</source>
+        <translation>Ciências</translation>
+    </message>
+    <message>
+        <source>Musik</source>
+        <translation>Música</translation>
+    </message>
+    <message>
+        <source>Gestalten</source>
+        <translation>Artes</translation>
+    </message>
+    <message>
+        <source>Menüplan</source>
+        <translation>Cardápio semanal</translation>
+    </message>
+    <message>
+        <source>Tag</source>
+        <translation>Dia</translation>
+    </message>
+    <message>
+        <source>Abendessen</source>
+        <translation>Jantar</translation>
+    </message>
+    <message>
+        <source>Gemüsesuppe</source>
+        <translation>Sopa de legumes</translation>
+    </message>
+    <message>
+        <source>Älplermagronen</source>
+        <translation>Macarrão alpino</translation>
+    </message>
+    <message>
+        <source>Risotto</source>
+        <translation>Risoto</translation>
+    </message>
+    <message>
+        <source>Salat mit Brot</source>
+        <translation>Salada com pão</translation>
+    </message>
+    <message>
+        <source>Fischstäbchen</source>
+        <translation>Iscas de peixe</translation>
+    </message>
+    <message>
+        <source>Rösti mit Spiegelei</source>
+        <translation>Rösti com ovo frito</translation>
+    </message>
+    <message>
+        <source>Pasta</source>
+        <translation>Macarrão</translation>
+    </message>
+    <message>
+        <source>Gemüsecurry</source>
+        <translation>Curry de legumes</translation>
+    </message>
+    <message>
+        <source>Wähe</source>
+        <translation>Torta salgada</translation>
+    </message>
+    <message>
+        <source>Pizza</source>
+        <translation>Pizza</translation>
+    </message>
+    <message>
+        <source>Dienstplan</source>
+        <translation>Escala de turnos</translation>
+    </message>
+    <message>
+        <source>Früh</source>
+        <translation>Manhã</translation>
+    </message>
+    <message>
+        <source>Spät</source>
+        <translation>Tarde</translation>
+    </message>
+    <message>
+        <source>Frei</source>
+        <translation>Folga</translation>
+    </message>
+    <message>
+        <source>Anwesenheitsliste</source>
+        <translation>Lista de presença</translation>
+    </message>
+    <message>
+        <source>Da</source>
+        <translation>Presente</translation>
+    </message>
+    <message>
+        <source>Fehlt</source>
+        <translation>Ausente</translation>
+    </message>
+    <message>
+        <source>Entsch.</source>
+        <translation>Justif.</translation>
+    </message>
+    <message>
+        <source>Milena Frank</source>
+        <translation>Milena Frank</translation>
+    </message>
+    <message>
+        <source>Tim Reinert</source>
+        <translation>Tim Reinert</translation>
+    </message>
+    <message>
+        <source>Aylin Demir</source>
+        <translation>Aylin Demir</translation>
+    </message>
+    <message>
+        <source>Noah Steiner</source>
+        <translation>Noah Steiner</translation>
+    </message>
+    <message>
+        <source>Notenliste</source>
+        <translation>Lista de notas</translation>
+    </message>
+    <message>
+        <source>Prüfung 1</source>
+        <translation>Prova 1</translation>
+    </message>
+    <message>
+        <source>Prüfung 2</source>
+        <translation>Prova 2</translation>
+    </message>
+    <message>
+        <source>Prüfung 3</source>
+        <translation>Prova 3</translation>
+    </message>
+    <message>
+        <source>Schnitt</source>
+        <translation>Média</translation>
+    </message>
+    <message>
+        <source>Hausaufgaben</source>
+        <translation>Lição de casa</translation>
+    </message>
+    <message>
+        <source>Fach</source>
+        <translation>Matéria</translation>
+    </message>
+    <message>
+        <source>Bis</source>
+        <translation>Até</translation>
+    </message>
+    <message>
+        <source>Seite 42, Nr. 1–5</source>
+        <translation>Página 42, nº 1–5</translation>
+    </message>
+    <message>
+        <source>Buchbericht</source>
+        <translation>Resenha de livro</translation>
+    </message>
+    <message>
+        <source>Plakat Wald</source>
+        <translation>Cartaz sobre a floresta</translation>
+    </message>
+    <message>
+        <source>Preisliste</source>
+        <translation>Lista de preços</translation>
+    </message>
+    <message>
+        <source>Leistung</source>
+        <translation>Serviço</translation>
+    </message>
+    <message>
+        <source>Dauer</source>
+        <translation>Duração</translation>
+    </message>
+    <message>
+        <source>Haarschnitt Damen</source>
+        <translation>Corte feminino</translation>
+    </message>
+    <message>
+        <source>45 Min.</source>
+        <translation>45 min</translation>
+    </message>
+    <message>
+        <source>Haarschnitt Herren</source>
+        <translation>Corte masculino</translation>
+    </message>
+    <message>
+        <source>30 Min.</source>
+        <translation>30 min</translation>
+    </message>
+    <message>
+        <source>Färben</source>
+        <translation>Coloração</translation>
+    </message>
+    <message>
+        <source>90 Min.</source>
+        <translation>90 min</translation>
+    </message>
+    <message>
+        <source>Föhnen</source>
+        <translation>Escova</translation>
+    </message>
+    <message>
+        <source>20 Min.</source>
+        <translation>20 min</translation>
+    </message>
+    <message>
+        <source>Angebote vergleichen</source>
+        <translation>Comparar planos</translation>
+    </message>
+    <message>
+        <source>Merkmal</source>
+        <translation>Recurso</translation>
+    </message>
+    <message>
+        <source>Basis</source>
+        <translation>Básico</translation>
+    </message>
+    <message>
+        <source>Pro</source>
+        <translation>Pro</translation>
+    </message>
+    <message>
+        <source>Plus</source>
+        <comment>Name eines Angebots</comment>
+        <translation>Plus</translation>
+    </message>
+    <message>
+        <source>Speicher</source>
+        <translation>Armazenamento</translation>
+    </message>
+    <message>
+        <source>10 GB</source>
+        <translation>10 GB</translation>
+    </message>
+    <message>
+        <source>100 GB</source>
+        <translation>100 GB</translation>
+    </message>
+    <message>
+        <source>1 TB</source>
+        <translation>1 TB</translation>
+    </message>
+    <message>
+        <source>Benutzer</source>
+        <translation>Usuários</translation>
+    </message>
+    <message>
+        <source>unbegrenzt</source>
+        <translation>ilimitados</translation>
+    </message>
+    <message>
+        <source>Sicherung</source>
+        <translation>Backup</translation>
+    </message>
+    <message>
+        <source>Support</source>
+        <translation>Suporte</translation>
+    </message>
+    <message>
+        <source>Preis pro Monat</source>
+        <translation>Preço por mês</translation>
+    </message>
+    <message>
+        <source>Getränkekarte</source>
+        <translation>Cardápio de bebidas</translation>
+    </message>
+    <message>
+        <source>Getränk</source>
+        <translation>Bebida</translation>
+    </message>
+    <message>
+        <source>3 dl</source>
+        <translation>300 ml</translation>
+    </message>
+    <message>
+        <source>5 dl</source>
+        <translation>500 ml</translation>
+    </message>
+    <message>
+        <source>Mineralwasser</source>
+        <translation>Água mineral</translation>
+    </message>
+    <message>
+        <source>Apfelsaft</source>
+        <translation>Suco de maçã</translation>
+    </message>
+    <message>
+        <source>Eistee</source>
+        <translation>Chá gelado</translation>
+    </message>
+    <message>
+        <source>Bier vom Fass</source>
+        <translation>Chope</translation>
+    </message>
+    <message>
+        <source>Pakete</source>
+        <translation>Pacotes</translation>
+    </message>
+    <message>
+        <source>Paket</source>
+        <translation>Pacote</translation>
+    </message>
+    <message>
+        <source>Leistungen</source>
+        <translation>Serviços</translation>
+    </message>
+    <message>
+        <source>Logo und Visitenkarte</source>
+        <translation>Logotipo e cartão de visita</translation>
+    </message>
+    <message>
+        <source>Wachstum</source>
+        <translation>Crescimento</translation>
+    </message>
+    <message>
+        <source>Logo, Flyer und Webseite</source>
+        <translation>Logotipo, panfleto e site</translation>
+    </message>
+    <message>
+        <source>Komplett</source>
+        <translation>Completo</translation>
+    </message>
+    <message>
+        <source>Alles mit Betreuung</source>
+        <translation>Tudo com acompanhamento</translation>
+    </message>
+    <message>
+        <source>Streifen und Linien</source>
+        <translation>Faixas e linhas</translation>
+    </message>
+    <message>
+        <source>Gitter</source>
+        <translation>Grade</translation>
+    </message>
+    <message>
+        <source>Nur Kopflinie</source>
+        <translation>Só linha do cabeçalho</translation>
+    </message>
+    <message>
+        <source>Schlicht (ohne Farbe)</source>
+        <translation>Simples (sem cor)</translation>
+    </message>
+    <message>
+        <source>Q1</source>
+        <translation>T1</translation>
+    </message>
+    <message>
+        <source>Q2</source>
+        <translation>T2</translation>
+    </message>
+    <message>
+        <source>Q3</source>
+        <translation>T3</translation>
+    </message>
+    <message>
+        <source>Q4</source>
+        <translation>T4</translation>
+    </message>
+    <message>
+        <source>Jan</source>
+        <translation>jan</translation>
+    </message>
+    <message>
+        <source>Feb</source>
+        <translation>fev</translation>
+    </message>
+    <message>
+        <source>Mär</source>
+        <translation>mar</translation>
+    </message>
+    <message>
+        <source>Apr</source>
+        <translation>abr</translation>
+    </message>
+    <message>
+        <source>Mai</source>
+        <translation>mai</translation>
+    </message>
+    <message>
+        <source>Jun</source>
+        <translation>jun</translation>
+    </message>
+    <message>
+        <source>Zürich</source>
+        <translation>Zurique</translation>
+    </message>
+    <message>
+        <source>Bern</source>
+        <translation>Berna</translation>
+    </message>
+    <message>
+        <source>Basel</source>
+        <translation>Basileia</translation>
+    </message>
+    <message>
+        <source>Luzern</source>
+        <translation>Lucerna</translation>
+    </message>
+    <message>
+        <source>St. Gallen</source>
+        <translation>São Galo</translation>
+    </message>
+    <message>
+        <source>Säulen und Balken</source>
+        <translation>Colunas e barras</translation>
+    </message>
+    <message>
+        <source>Kreis und Ring</source>
+        <translation>Pizza e rosca</translation>
+    </message>
+    <message>
+        <source>Flächen</source>
+        <translation>Áreas</translation>
+    </message>
+    <message>
+        <source>Fortschritt</source>
+        <translation>Progresso</translation>
+    </message>
+    <message>
+        <source>Säulen gruppiert</source>
+        <translation>Colunas agrupadas</translation>
+    </message>
+    <message>
+        <source>Balken gruppiert</source>
+        <translation>Barras agrupadas</translation>
+    </message>
+    <message>
+        <source>Säulen gestapelt</source>
+        <translation>Colunas empilhadas</translation>
+    </message>
+    <message>
+        <source>Balken gestapelt</source>
+        <translation>Barras empilhadas</translation>
+    </message>
+    <message>
+        <source>Säulen 100 %</source>
+        <translation>Colunas 100%</translation>
+    </message>
+    <message>
+        <source>Balken 100 %</source>
+        <translation>Barras 100%</translation>
+    </message>
+    <message>
+        <source>Mehrere Linien</source>
+        <translation>Várias linhas</translation>
+    </message>
+    <message>
+        <source>Geglättete Linien</source>
+        <translation>Linhas suavizadas</translation>
+    </message>
+    <message>
+        <source>Halbring</source>
+        <translation>Meia rosca</translation>
+    </message>
+    <message>
+        <source>Flächen gestapelt</source>
+        <translation>Áreas empilhadas</translation>
+    </message>
+    <message>
+        <source>Fläche geglättet</source>
+        <translation>Área suavizada</translation>
+    </message>
+    <message>
+        <source>Fortschrittsbalken</source>
+        <translation>Barra de progresso</translation>
+    </message>
+    <message>
+        <source>Tacho</source>
+        <translation>Medidor</translation>
+    </message>
+    <message>
+        <source>Umsatz</source>
+        <translation>Faturamento</translation>
+    </message>
+    <message>
+        <source>Kunden</source>
+        <translation>Clientes</translation>
+    </message>
+    <message>
+        <source>Kunden nach Ort</source>
+        <translation>Clientes por cidade</translation>
+    </message>
+    <message>
+        <source>Produkt A</source>
+        <translation>Produto A</translation>
+    </message>
+    <message>
+        <source>Produkt B</source>
+        <translation>Produto B</translation>
+    </message>
+    <message>
+        <source>Produkt C</source>
+        <translation>Produto C</translation>
+    </message>
+    <message>
+        <source>2024</source>
+        <translation>2024</translation>
+    </message>
+    <message>
+        <source>2025</source>
+        <translation>2025</translation>
+    </message>
+    <message>
+        <source>2026</source>
+        <translation>2026</translation>
+    </message>
+    <message>
+        <source>Verkauf nach Produkt</source>
+        <translation>Vendas por produto</translation>
+    </message>
+    <message>
+        <source>Online</source>
+        <translation>Online</translation>
+    </message>
+    <message>
+        <source>Laden</source>
+        <translation>Loja</translation>
+    </message>
+    <message>
+        <source>Frage 1</source>
+        <translation>Pergunta 1</translation>
+    </message>
+    <message>
+        <source>Frage 2</source>
+        <translation>Pergunta 2</translation>
+    </message>
+    <message>
+        <source>Frage 3</source>
+        <translation>Pergunta 3</translation>
+    </message>
+    <message>
+        <source>Eher ja</source>
+        <translation>Mais sim que não</translation>
+    </message>
+    <message>
+        <source>Umfrage</source>
+        <translation>Pesquisa</translation>
+    </message>
+    <message>
+        <source>Anteile nach Kanal</source>
+        <translation>Participação por canal</translation>
+    </message>
+    <message>
+        <source>Besucher</source>
+        <translation>Visitantes</translation>
+    </message>
+    <message>
+        <source>Web</source>
+        <translation>Web</translation>
+    </message>
+    <message>
+        <source>App</source>
+        <translation>App</translation>
+    </message>
+    <message>
+        <source>Leer</source>
+        <translation>Em branco</translation>
+    </message>
+    <message>
+        <source>Stimmen</source>
+        <translation>Votos</translation>
+    </message>
+    <message>
+        <source>Abstimmung</source>
+        <translation>Votação</translation>
+    </message>
+    <message>
+        <source>Spendenziel</source>
+        <translation>Meta de doações</translation>
+    </message>
+    <message>
+        <source>Zufriedenheit</source>
+        <translation>Satisfação</translation>
+    </message>
+</context>
+<context>
+    <name>vek::SimpleStraightenPage</name>
+    <message>
+        <source>Ziehen Sie den Regler, bis Horizont oder Kanten parallel zu den Hilfslinien liegen. Der Rand wird danach so zugeschnitten, dass keine leeren Ecken bleiben.</source>
+        <translation>Arraste o controle deslizante até o horizonte ou as bordas ficarem paralelos às linhas-guia. A borda é então cortada para que não fiquem cantos vazios.</translation>
+    </message>
+    <message>
+        <source>Drehen:</source>
+        <translation>Girar:</translation>
+    </message>
+    <message>
+        <source>0°</source>
+        <translation>0°</translation>
+    </message>
+    <message>
+        <source>Zurück auf 0°</source>
+        <translation>Voltar a 0°</translation>
+    </message>
+</context>
+<context>
+    <name>vek::SimpleTopBar</name>
+    <message>
+        <source>Obere Leiste (Einfach)</source>
+        <translation>Barra superior (Simples)</translation>
+    </message>
+    <message>
+        <source>Startseite</source>
+        <translation>Início</translation>
+    </message>
+    <message>
+        <source>Startseite: neues Dokument, Vorlage oder zuletzt geöffnete Datei</source>
+        <translation>Início: novo documento, modelo ou arquivo aberto recentemente</translation>
+    </message>
+    <message>
+        <source>Grösse ändern …</source>
+        <translation>Redimensionar …</translation>
+    </message>
+    <message>
+        <source>Dasselbe Dokument in einem anderen Format, der Inhalt wird eingepasst</source>
+        <translation>O mesmo documento em outro formato; o conteúdo é ajustado</translation>
+    </message>
+    <message>
+        <source>Herunterladen</source>
+        <translation>Baixar</translation>
+    </message>
+    <message>
+        <source>PDF für die Druckerei, PDF zum Verschicken, Bild oder SVG</source>
+        <translation>PDF para a gráfica, PDF para enviar, imagem ou SVG</translation>
+    </message>
+    <message>
+        <source>Format der aktuellen Seite: %1</source>
+        <translation>Formato da página atual: %1</translation>
+    </message>
+</context>
+<context>
+    <name>vek::SimpleTracePage</name>
+    <message>
+        <source>Nachzeichnen macht aus dem Bild Vektorflächen, die sich ohne Qualitätsverlust vergrössern und einfärben lassen. Das Bild bleibt darunter liegen.</source>
+        <translation>O traçado transforma a imagem em áreas vetoriais que podem ser ampliadas e recoloridas sem perda de qualidade. A imagem fica embaixo.</translation>
+    </message>
+    <message>
+        <source>Vorschau wird berechnet …</source>
+        <translation>Calculando a visualização …</translation>
+    </message>
+</context>
+<context>
     <name>vek::SpellDialog</name>
     <message>
         <source>Rechtschreibprüfung</source>
@@ -22121,8 +30189,112 @@ Para alterar a tecla de atalho: à direita, em &apos;Teclas de atalho&apos;</tra
         <translation>Solte para abrir</translation>
     </message>
     <message>
+        <source>Neues Dokument in einer eigenen Grösse</source>
+        <translation>Novo documento com tamanho personalizado</translation>
+    </message>
+    <message>
+        <source>Neues Dokument: %1, %2</source>
+        <translation>Novo documento: %1, %2</translation>
+    </message>
+    <message>
+        <source>%1 von %2</source>
+        <translation>%1 de %2</translation>
+    </message>
+    <message>
+        <source>Vorlagen mit der Hauptfarbe %1</source>
+        <translation>Modelos com a cor principal %1</translation>
+    </message>
+    <message>
+        <source>%1 × %2 mm</source>
+        <translation>%1 × %2 mm</translation>
+    </message>
+    <message>
+        <source>Plakat A3</source>
+        <translation>Cartaz A3</translation>
+    </message>
+    <message>
+        <source>Poster Aushang Anschlag Hochformat</source>
+        <translation>cartaz pôster aviso retrato</translation>
+    </message>
+    <message>
+        <source>Flyer A5</source>
+        <translation>Panfleto A5</translation>
+    </message>
+    <message>
+        <source>Flugblatt Handzettel Prospekt</source>
+        <translation>folheto panfleto prospecto</translation>
+    </message>
+    <message>
+        <source>Visitenkarte</source>
+        <translation>Cartão de visita</translation>
+    </message>
+    <message>
+        <source>Geschäftskarte Kontakt Karte</source>
+        <translation>cartão comercial contato cartão</translation>
+    </message>
+    <message>
+        <source>Einladung A6</source>
+        <translation>Convite A6</translation>
+    </message>
+    <message>
+        <source>Karte Fest Party Feier</source>
+        <translation>cartão festa comemoração</translation>
+    </message>
+    <message>
+        <source>Kalender A3 quer</source>
+        <translation>Calendário A3 paisagem</translation>
+    </message>
+    <message>
+        <source>Jahreskalender Wandkalender Querformat</source>
+        <translation>calendário anual calendário de parede paisagem</translation>
+    </message>
+    <message>
+        <source>Instagram-Beitrag</source>
+        <translation>Post do Instagram</translation>
+    </message>
+    <message>
+        <source>%1 × %2 px</source>
+        <translation>%1 × %2 px</translation>
+    </message>
+    <message>
+        <source>Social Media Post Facebook Beitrag</source>
+        <translation>redes sociais post publicação facebook</translation>
+    </message>
+    <message>
+        <source>Präsentation 16:9</source>
+        <translation>Apresentação 16:9</translation>
+    </message>
+    <message>
+        <source>Folien Vortrag Bildschirm Breitbild</source>
+        <translation>slides palestra tela widescreen</translation>
+    </message>
+    <message>
+        <source>Eigene Grösse …</source>
+        <translation>Tamanho personalizado …</translation>
+    </message>
+    <message>
+        <source>Breite × Höhe</source>
+        <translation>Largura × altura</translation>
+    </message>
+    <message>
+        <source>Format Breite Höhe leer neu</source>
+        <translation>formato largura altura vazio novo</translation>
+    </message>
+    <message>
         <source>Version %1</source>
         <translation>Versão %1</translation>
+    </message>
+    <message>
+        <source>Was möchten Sie gestalten?</source>
+        <translation>O que você quer criar?</translation>
+    </message>
+    <message>
+        <source>Zum Beispiel: Plakat Sommerfest, Gutschein, Visitenkarte</source>
+        <translation>Por exemplo: cartaz festa de verão, vale, cartão de visita</translation>
+    </message>
+    <message>
+        <source>Formate und Vorlagen nach Name, Kategorie und Stichwort suchen. Enter öffnet den ersten Treffer, Pfeil nach unten springt in die Treffer.</source>
+        <translation>Pesquisar formatos e modelos por nome, categoria e palavra-chave. Enter abre o primeiro resultado, a seta para baixo vai para os resultados.</translation>
     </message>
     <message>
         <source>Start</source>
@@ -22149,12 +30321,44 @@ Para alterar a tecla de atalho: à direita, em &apos;Teclas de atalho&apos;</tra
         <translation>Vídeos tutoriais</translation>
     </message>
     <message>
+        <source>Alle</source>
+        <translation>Todos</translation>
+    </message>
+    <message>
+        <source>Favoriten</source>
+        <translation>Favoritos</translation>
+    </message>
+    <message>
+        <source>Eigene Vorlagen</source>
+        <translation>Meus modelos</translation>
+    </message>
+    <message>
+        <source>1 Vorlage</source>
+        <translation>1 modelo</translation>
+    </message>
+    <message>
+        <source>%1 Vorlagen</source>
+        <translation>%1 modelos</translation>
+    </message>
+    <message>
+        <source>Keine Vorlage passt zur Suche. Anderen Begriff, eine andere Kategorie oder Farbe wählen.</source>
+        <translation>Nenhum modelo corresponde à pesquisa. Escolha outro termo, outra categoria ou outra cor.</translation>
+    </message>
+    <message>
         <source>Noch keine Dateien geöffnet.</source>
         <translation>Nenhum arquivo aberto ainda.</translation>
     </message>
     <message>
         <source>Dateien lassen sich auch einfach hierher ziehen.</source>
         <translation>Também é possível arrastar arquivos para cá.</translation>
+    </message>
+    <message>
+        <source>Vorlagen</source>
+        <translation>Modelos</translation>
+    </message>
+    <message>
+        <source>Farbe:</source>
+        <translation>Cor:</translation>
     </message>
     <message>
         <source>nicht mehr vorhanden</source>
@@ -22984,6 +31188,144 @@ Crie os seus com Arquivo › Salvar como modelo …</translation>
     </message>
 </context>
 <context>
+    <name>vek::TemplateSearch</name>
+    <message>
+        <source>Rot</source>
+        <translation>Vermelho</translation>
+    </message>
+    <message>
+        <source>Orange</source>
+        <translation>Laranja</translation>
+    </message>
+    <message>
+        <source>Gelb</source>
+        <translation>Amarelo</translation>
+    </message>
+    <message>
+        <source>Grün</source>
+        <translation>Verde</translation>
+    </message>
+    <message>
+        <source>Blau</source>
+        <translation>Azul</translation>
+    </message>
+    <message>
+        <source>Violett</source>
+        <translation>Violeta</translation>
+    </message>
+    <message>
+        <source>Dunkel</source>
+        <translation>Escuro</translation>
+    </message>
+    <message>
+        <source>Hell</source>
+        <translation>Claro</translation>
+    </message>
+    <message>
+        <source>Plakat Poster Aushang Anschlag Werbung</source>
+        <translation>cartaz pôster aviso publicidade</translation>
+    </message>
+    <message>
+        <source>Flyer Flugblatt Handzettel Prospekt Werbung</source>
+        <translation>panfleto flyer folheto prospecto publicidade</translation>
+    </message>
+    <message>
+        <source>Broschüre Heft Prospekt Katalog Faltblatt Magazin</source>
+        <translation>brochura livreto prospecto catálogo folheto revista</translation>
+    </message>
+    <message>
+        <source>Büro Brief Briefpapier Geschäft Firma Formular Rechnung</source>
+        <translation>escritório carta papel timbrado negócio empresa formulário fatura</translation>
+    </message>
+    <message>
+        <source>Einladung Fest Party Feier Anlass</source>
+        <translation>convite festa comemoração celebração ocasião</translation>
+    </message>
+    <message>
+        <source>Etikette Etikett Aufkleber Sticker Schild</source>
+        <translation>etiqueta rótulo adesivo sticker placa</translation>
+    </message>
+    <message>
+        <source>Gutschein Urkunde Diplom Zertifikat Geschenk Auszeichnung</source>
+        <translation>vale certificado diploma presente prêmio</translation>
+    </message>
+    <message>
+        <source>Haushalt Liste Plan Checkliste Familie</source>
+        <translation>casa lista plano checklist família</translation>
+    </message>
+    <message>
+        <source>Kalender Jahr Monat Planer Termine</source>
+        <translation>calendário ano mês agenda compromissos</translation>
+    </message>
+    <message>
+        <source>Karte Grusskarte Postkarte Klappkarte Glückwunschkarte</source>
+        <translation>cartão cartão de felicitações cartão-postal cartão dobrável</translation>
+    </message>
+    <message>
+        <source>Schule Arbeitsblatt Unterricht Klasse Kinder Kindergarten</source>
+        <translation>escola folha de exercícios aula turma crianças jardim de infância</translation>
+    </message>
+    <message>
+        <source>Social Media Instagram Facebook Beitrag Post Story</source>
+        <translation>redes sociais instagram facebook publicação post story</translation>
+    </message>
+    <message>
+        <source>Speisekarte Menü Restaurant Essen Getränke</source>
+        <translation>cardápio menu restaurante comida bebidas</translation>
+    </message>
+    <message>
+        <source>Verein Club Mitglieder Sport Musik</source>
+        <translation>associação clube sócios esporte música</translation>
+    </message>
+    <message>
+        <source>Visitenkarte Geschäftskarte Kontakt Karte</source>
+        <translation>cartão de visita cartão comercial contato</translation>
+    </message>
+</context>
+<context>
+    <name>vek::TemplatesEmptyState</name>
+    <message>
+        <source>Keine Vorlagen gefunden</source>
+        <translation>Nenhum modelo encontrado</translation>
+    </message>
+    <message>
+        <source>Ordner wählen …</source>
+        <translation>Escolher pasta …</translation>
+    </message>
+    <message>
+        <source>Ein Ordner mit Vorlagen, zum Beispiel auf einem Netzlaufwerk</source>
+        <translation>Uma pasta com modelos, por exemplo em uma unidade de rede</translation>
+    </message>
+    <message>
+        <source>Vorlagen mit dem Setup installieren …</source>
+        <translation>Instalar modelos com o instalador …</translation>
+    </message>
+    <message>
+        <source>Die Vorlagen installiert das Setup von TANGENTA. Gesucht wurde im Ordner %1.</source>
+        <translation>Os modelos são instalados pelo instalador do TANGENTA. A pasta pesquisada foi %1.</translation>
+    </message>
+    <message>
+        <source>Den Vorlagenordner gibt die IT vor (Gruppenrichtlinie).</source>
+        <translation>A pasta de modelos é definida pela TI (política de grupo).</translation>
+    </message>
+    <message>
+        <source>Ordner mit Vorlagen wählen, zum Beispiel ein Netzlaufwerk (wie Extras › Optionen › Global › Vorlagen)</source>
+        <translation>Escolher uma pasta com modelos, por exemplo uma unidade de rede (como Ferramentas › Opções › Global › Modelos)</translation>
+    </message>
+    <message>
+        <source>Öffnet das installierte Setup («Ändern»): dort die Vorlagen wählen</source>
+        <translation>Abre o instalador instalado (“Alterar”): escolha os modelos ali</translation>
+    </message>
+    <message>
+        <source>Lädt das Setup von tangenta.ch: es bringt die Vorlagen mit</source>
+        <translation>Baixa o instalador de tangenta.ch: ele traz os modelos</translation>
+    </message>
+    <message>
+        <source>Ordner mit Vorlagen wählen</source>
+        <translation>Escolher uma pasta com modelos</translation>
+    </message>
+</context>
+<context>
     <name>vek::TextPropertiesDocker</name>
     <message>
         <source>Zeichen</source>
@@ -23741,6 +32083,192 @@ Crie os seus com Arquivo › Salvar como modelo …</translation>
     </message>
 </context>
 <context>
+    <name>vek::UpscaleDialog</name>
+    <message>
+        <source>unter einer Sekunde</source>
+        <translation>menos de um segundo</translation>
+    </message>
+    <message numerus="yes">
+        <source>etwa %n Sekunde(n)</source>
+        <translation>
+            <numerusform>cerca de %n segundo</numerusform>
+            <numerusform>cerca de %n segundos</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>etwa %n Minute(n)</source>
+        <translation>
+            <numerusform>cerca de %n minuto</numerusform>
+            <numerusform>cerca de %n minutos</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>etwa %1 Stunden</source>
+        <translation>cerca de %1 horas</translation>
+    </message>
+    <message>
+        <source>Auflösung mit KI erhöhen</source>
+        <translation>Aumentar resolução com IA</translation>
+    </message>
+    <message>
+        <source>Vorschau</source>
+        <translation>Visualização</translation>
+    </message>
+    <message>
+        <source>Vorschau wird berechnet …</source>
+        <translation>Calculando a visualização …</translation>
+    </message>
+    <message>
+        <source>Vorschau: Bildmitte in Zielauflösung, links ohne KI, rechts mit KI</source>
+        <translation>Visualização: centro da imagem na resolução de destino, à esquerda sem IA, à direita com IA</translation>
+    </message>
+    <message>
+        <source>Bild:</source>
+        <translation>Imagem:</translation>
+    </message>
+    <message>
+        <source>Auflösung:</source>
+        <translation>Resolução:</translation>
+    </message>
+    <message>
+        <source>Für den Druck: 300 dpi</source>
+        <translation>Para impressão: 300 dpi</translation>
+    </message>
+    <message>
+        <source>Für grosse Drucke: 400 dpi</source>
+        <translation>Para impressões grandes: 400 dpi</translation>
+    </message>
+    <message>
+        <source>Doppelte Grösse (2 ×)</source>
+        <translation>Tamanho duplo (2 ×)</translation>
+    </message>
+    <message>
+        <source>Vierfache Grösse (4 ×)</source>
+        <translation>Tamanho quádruplo (4 ×)</translation>
+    </message>
+    <message>
+        <source>Ziel:</source>
+        <translation>Objetivo:</translation>
+    </message>
+    <message>
+        <source>Beste Qualität (Fotos)</source>
+        <translation>Melhor qualidade (fotos)</translation>
+    </message>
+    <message>
+        <source>Schnell</source>
+        <translation>Rápido</translation>
+    </message>
+    <message>
+        <source>Beste Qualität: Real-ESRGAN x4plus, für Fotos. Schnell: Real-ESRGAN General x4v3, etwa zehnmal schneller, etwas weicher.</source>
+        <translation>Melhor qualidade: Real-ESRGAN x4plus, para fotos. Rápido: Real-ESRGAN General x4v3, cerca de dez vezes mais rápido, um pouco mais suave.</translation>
+    </message>
+    <message>
+        <source>Qualität:</source>
+        <translation>Qualidade:</translation>
+    </message>
+    <message>
+        <source>Nur das ausgewählte Bild</source>
+        <translation>Somente a imagem selecionada</translation>
+    </message>
+    <message>
+        <source>Alle Bilder unter</source>
+        <translation>Todas as imagens abaixo de</translation>
+    </message>
+    <message>
+        <source> dpi</source>
+        <translation> dpi</translation>
+    </message>
+    <message>
+        <source>Schwelle in dpi</source>
+        <translation>Limite em dpi</translation>
+    </message>
+    <message>
+        <source>Bilder:</source>
+        <translation>Imagens:</translation>
+    </message>
+    <message>
+        <source>Die Grösse auf der Seite bleibt, wie sie ist; nur die Pixel werden ersetzt. Die KI ergänzt feine Einzelheiten, die im Original fehlen. Alles wird auf diesem Rechner gerechnet.</source>
+        <translation>O tamanho na página continua o mesmo; apenas os pixels são substituídos. A IA acrescenta detalhes finos que faltam no original. Tudo é calculado neste computador.</translation>
+    </message>
+    <message>
+        <source>Modelle herunterladen</source>
+        <translation>Baixar modelos</translation>
+    </message>
+    <message>
+        <source>Auflösung erhöhen</source>
+        <translation>Aumentar resolução</translation>
+    </message>
+    <message>
+        <source>Abbrechen</source>
+        <translation>Cancelar</translation>
+    </message>
+    <message numerus="yes">
+        <source>im Dokument (%n Bild(er), alle Seiten, Masterseite und Sprachen)</source>
+        <translation>
+            <numerusform>no documento (%n imagem, todas as páginas, página mestre e idiomas)</numerusform>
+            <numerusform>no documento (%n imagens, todas as páginas, página mestre e idiomas)</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Zum Hochrechnen braucht TANGENTA einmalig die Modelle «Real-ESRGAN» (Lizenz BSD-3-Clause, zusammen %1 MB). Sie werden von %2 geladen, geprüft und unter %3 gespeichert. Ihre Bilder verlassen den Rechner nicht.</source>
+        <translation>Para aumentar a resolução, o TANGENTA precisa uma única vez dos modelos “Real-ESRGAN” (licença BSD-3-Clause, %1 MB no total). Eles são baixados de %2, verificados e salvos em %3. Suas imagens não saem do computador.</translation>
+    </message>
+    <message>
+        <source>%1 × %2 Pixel, auf der Seite %3 × %4 mm</source>
+        <translation>%1 × %2 pixels, %3 × %4 mm na página</translation>
+    </message>
+    <message>
+        <source>&lt;b&gt;%1 dpi&lt;/b&gt; wirksam bei dieser Grösse</source>
+        <translation>&lt;b&gt;%1 dpi&lt;/b&gt; efetivos neste tamanho</translation>
+    </message>
+    <message>
+        <source>Hat schon %1 dpi: hier gibt es nichts zu tun.</source>
+        <translation>Já tem %1 dpi: não há nada a fazer.</translation>
+    </message>
+    <message>
+        <source>Ergebnis: %1 × %2 Pixel (%3 ×), %4 dpi, Datei etwa %5 MB</source>
+        <translation>Resultado: %1 × %2 pixels (%3 ×), %4 dpi, arquivo de cerca de %5 MB</translation>
+    </message>
+    <message>
+        <source>(höchstens %1-fach)</source>
+        <translation>(no máximo %1 ×)</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n Bild(er) werden hochgerechnet, Dateien zusammen etwa %1 MB.</source>
+        <translation>
+            <numerusform>%n imagem será processada, arquivos com cerca de %1 MB no total.</numerusform>
+            <numerusform>%n imagens serão processadas, arquivos com cerca de %1 MB no total.</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n Bild(er) haben das Ziel schon erreicht.</source>
+        <translation>
+            <numerusform>%n imagem já atinge o objetivo.</numerusform>
+            <numerusform>%n imagens já atingem o objetivo.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Dauer: %1 auf dem Prozessor dieses Rechners</source>
+        <translation>Duração: %1 no processador deste computador</translation>
+    </message>
+    <message>
+        <source>Dauer: %1 auf der Grafikkarte %2</source>
+        <translation>Duração: %1 na placa gráfica %2</translation>
+    </message>
+    <message>
+        <source>Auflösung wird mit KI erhöht: Bild %1 von %2 …</source>
+        <translation>Aumentando a resolução com IA: imagem %1 de %2 …</translation>
+    </message>
+    <message>
+        <source>Auflösung wird mit KI erhöht …</source>
+        <translation>Aumentando a resolução com IA …</translation>
+    </message>
+    <message>
+        <source>Noch %1</source>
+        <translation>Faltam %1</translation>
+    </message>
+</context>
+<context>
     <name>vek::ViewportPicker</name>
     <message>
         <source>Mit der Maus den Bereich markieren, der auf der Seite sichtbar sein soll (Anfang und Ende, Zeilen und Spalten). Blau hinterlegt: feste Kopfzeilen und -spalten, die beim Blättern stehen bleiben.</source>
@@ -23916,6 +32444,25 @@ Crie os seus com Arquivo › Salvar como modelo …</translation>
     <message>
         <source>Zugang funktioniert. %1 antwortet mit Modell %2: „%3“</source>
         <translation>O acesso funciona. %1 responde com o modelo %2: “%3”</translation>
+    </message>
+</context>
+<context>
+    <name>vek::aidevice</name>
+    <message>
+        <source>Prozessor</source>
+        <translation>Processador</translation>
+    </message>
+    <message>
+        <source>%1 (im Prozessor)</source>
+        <translation>%1 (integrada ao processador)</translation>
+    </message>
+    <message>
+        <source>%1 (%2 GB)</source>
+        <translation>%1 (%2 GB)</translation>
+    </message>
+    <message>
+        <source>%1 (%2 MB)</source>
+        <translation>%1 (%2 MB)</translation>
     </message>
 </context>
 <context>
@@ -24231,6 +32778,69 @@ Crie os seus com Arquivo › Salvar como modelo …</translation>
     </message>
 </context>
 <context>
+    <name>vek::download</name>
+    <message>
+        <source>PDF für die Druckerei</source>
+        <translation>PDF para a gráfica</translation>
+    </message>
+    <message>
+        <source>PDF zum Verschicken</source>
+        <translation>PDF para enviar</translation>
+    </message>
+    <message>
+        <source>Bild PNG</source>
+        <translation>Imagem PNG</translation>
+    </message>
+    <message>
+        <source>Bild JPG</source>
+        <translation>Imagem JPG</translation>
+    </message>
+    <message>
+        <source>SVG</source>
+        <translation>SVG</translation>
+    </message>
+    <message>
+        <source>Endformat mit %1 mm Anschnitt, fehlender Anschnitt gespiegelt, Voreinstellung Druckvorstufe (CMYK)</source>
+        <translation>Formato final com %1 mm de sangria, sangria faltante espelhada, predefinição Pré-impressão (CMYK)</translation>
+    </message>
+    <message>
+        <source>Klein, Schriften eingebettet, Text durchsuchbar</source>
+        <translation>Pequeno, fontes incorporadas, texto pesquisável</translation>
+    </message>
+    <message>
+        <source>Für Bildschirm und Web, je Seite ein Bild</source>
+        <translation>Para tela e web, uma imagem por página</translation>
+    </message>
+    <message>
+        <source>Für Fotos und Mail, klein, je Seite ein Bild</source>
+        <translation>Para fotos e e-mail, pequeno, uma imagem por página</translation>
+    </message>
+    <message>
+        <source>Vektorgrafik fürs Web, je Seite eine Datei</source>
+        <translation>Gráfico vetorial para a web, um arquivo por página</translation>
+    </message>
+    <message>
+        <source>PDF (*.pdf)</source>
+        <translation>PDF (*.pdf)</translation>
+    </message>
+    <message>
+        <source>PNG-Bild (*.png)</source>
+        <translation>Imagem PNG (*.png)</translation>
+    </message>
+    <message>
+        <source>JPG-Bild (*.jpg *.jpeg)</source>
+        <translation>Imagem JPG (*.jpg *.jpeg)</translation>
+    </message>
+    <message>
+        <source>SVG (*.svg)</source>
+        <translation>SVG (*.svg)</translation>
+    </message>
+    <message>
+        <source>Keine Seiten gewählt.</source>
+        <translation>Nenhuma página selecionada.</translation>
+    </message>
+</context>
+<context>
     <name>vek::fx</name>
     <message>
         <source>Gerissenes Papier</source>
@@ -24329,6 +32939,22 @@ Crie os seus com Arquivo › Salvar como modelo …</translation>
         <source>ONNX Runtime wurde nicht gefunden. Sie gehört neben das Programm (onnxruntime.dll bzw. libonnxruntime) oder wird als Paket installiert.</source>
         <translation>O ONNX Runtime não foi encontrado. Ele deve ficar ao lado do programa (onnxruntime.dll ou libonnxruntime) ou ser instalado como pacote.</translation>
     </message>
+    <message>
+        <source>zu wenig Grafikspeicher</source>
+        <translation>memória gráfica insuficiente</translation>
+    </message>
+    <message>
+        <source>Fehler der Grafikkarte</source>
+        <translation>erro da placa gráfica</translation>
+    </message>
+    <message>
+        <source>KI-Modell «%1» rechnet auf dem Prozessor: %2 hat es nicht geschafft (%3).</source>
+        <translation>O modelo de IA “%1” calcula no processador: %2 não conseguiu (%3).</translation>
+    </message>
+    <message>
+        <source>KI-Modell «%1» rechnet über %2: %3 hat es nicht geschafft (%4).</source>
+        <translation>O modelo de IA “%1” calcula via %2: %3 não conseguiu (%4).</translation>
+    </message>
 </context>
 <context>
     <name>vek::outline</name>
@@ -24359,6 +32985,81 @@ Crie os seus com Arquivo › Salvar como modelo …</translation>
     <message>
         <source>Pinselstrich</source>
         <translation>Pincelada</translation>
+    </message>
+</context>
+<context>
+    <name>vek::pageformat</name>
+    <message>
+        <source>Letter</source>
+        <translation>Carta</translation>
+    </message>
+    <message>
+        <source>Legal</source>
+        <translation>Ofício</translation>
+    </message>
+    <message>
+        <source>Visitenkarte</source>
+        <translation>Cartão de visita</translation>
+    </message>
+    <message>
+        <source>Instagram-Beitrag</source>
+        <translation>Post do Instagram</translation>
+    </message>
+    <message>
+        <source>Instagram quadratisch</source>
+        <translation>Instagram quadrado</translation>
+    </message>
+    <message>
+        <source>Instagram-Story</source>
+        <translation>Story do Instagram</translation>
+    </message>
+    <message>
+        <source>Facebook-Beitrag</source>
+        <translation>Post do Facebook</translation>
+    </message>
+    <message>
+        <source>YouTube-Vorschaubild</source>
+        <translation>Miniatura do YouTube</translation>
+    </message>
+    <message>
+        <source>Präsentation 16:9</source>
+        <translation>Apresentação 16:9</translation>
+    </message>
+    <message>
+        <source>Quadratisch</source>
+        <translation>Quadrado</translation>
+    </message>
+    <message>
+        <source>Querformat</source>
+        <translation>Paisagem</translation>
+    </message>
+    <message>
+        <source>Hochformat</source>
+        <translation>Retrato</translation>
+    </message>
+    <message>
+        <source>%1 × %2 px</source>
+        <translation>%1 × %2 px</translation>
+    </message>
+    <message>
+        <source>%1 × %2 mm</source>
+        <translation>%1 × %2 mm</translation>
+    </message>
+    <message>
+        <source>%1 %2</source>
+        <translation>%1 %2</translation>
+    </message>
+    <message>
+        <source>%1 · %2</source>
+        <translation>%1 · %2</translation>
+    </message>
+    <message>
+        <source>%1 %2 · %3</source>
+        <translation>%1 %2 · %3</translation>
+    </message>
+    <message>
+        <source>Eigene Grösse · %1</source>
+        <translation>Tamanho personalizado · %1</translation>
     </message>
 </context>
 <context>
@@ -24465,6 +33166,45 @@ Crie os seus com Arquivo › Salvar como modelo …</translation>
     <message>
         <source>PTX fehlt</source>
         <translation>PTX ausente</translation>
+    </message>
+</context>
+<context>
+    <name>vek::upscale</name>
+    <message>
+        <source>Das Modell %1 fehlt.</source>
+        <translation>O modelo %1 está faltando.</translation>
+    </message>
+    <message>
+        <source>Kein Bild</source>
+        <translation>Nenhuma imagem</translation>
+    </message>
+    <message>
+        <source>Mehr als vierfach geht in einem Durchgang nicht</source>
+        <translation>Mais de quatro vezes não é possível em uma única passagem</translation>
+    </message>
+    <message>
+        <source>Abgebrochen.</source>
+        <translation>Cancelado.</translation>
+    </message>
+    <message>
+        <source>Das Modell hat nicht gerechnet</source>
+        <translation>O modelo não calculou</translation>
+    </message>
+    <message>
+        <source>Unerwartete Ausgabe des Modells</source>
+        <translation>Saída inesperada do modelo</translation>
+    </message>
+    <message>
+        <source>Höchstens %1-fach</source>
+        <translation>No máximo %1 ×</translation>
+    </message>
+    <message>
+        <source>Das Bild fehlt im Bildspeicher.</source>
+        <translation>A imagem não está no armazenamento de imagens.</translation>
+    </message>
+    <message>
+        <source>Das Bild liess sich nicht speichern.</source>
+        <translation>Não foi possível salvar a imagem.</translation>
     </message>
 </context>
 </TS>

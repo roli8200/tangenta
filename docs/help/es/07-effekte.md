@@ -503,7 +503,7 @@ Más ajustes:
 | **Dirección de la luz:** | dirección de la que procede la luz (de 0 a 360°) |
 | **Elevación de la luz:** | altura de la luz (de 1 a 89°) |
 
-## SuperClip
+## SuperClip {#superclip}
 
 Con SuperClip, coloca fotos, patrones o gráficos dentro de un marco: en una forma, en un círculo o incluso en un texto. Solo es visible lo que queda dentro del marco; el contenido sigue pudiéndose mover y sustituir.
 

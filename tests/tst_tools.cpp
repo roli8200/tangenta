@@ -36,6 +36,8 @@
 #include <QThread>
 #include <QThreadPool>
 #include "CdrImport.h"
+#include "ChartDialog.h"
+#include "ChartObject.h"
 #include "ColorDialog.h"
 #include "ColorPalette.h"
 #include "DocumentPalette.h"
@@ -68,6 +70,7 @@
 #include "Theme.h"
 #include "Splash.h"
 #include "StartPanel.h"
+#include "TemplateSearch.h"
 #include "LanguageBar.h"
 #include "LanguagePicker.h"
 #include "Languages.h"
@@ -75,6 +78,21 @@
 #include "Busy.h"
 #include "HelpButton.h"
 #include "HelpWindow.h"
+#include "PerspectiveDialog.h"
+#include "PerspectiveShortcuts.h"
+#include "SimpleImagePages.h"
+#include "SimpleImageTools.h"
+#include "SimpleImageWidgets.h"
+// «Einfach», Etappe B2
+#include "PageFormats.h"
+#include "ResizeDocumentDialog.h"
+#include "SimpleColorPopup.h"
+#include "SimpleDownload.h"
+#include "SimplePageStrip.h"
+#include "SimpleTopBar.h"
+#include <QStackedWidget>
+#include <QToolButton>
+#include <QInputDialog>
 #include <QProcess>
 #include <QProcessEnvironment>
 #include <QTreeWidget>
@@ -157,6 +175,11 @@
 #include "ImpositionDialog.h"
 #include "PdfExport.h"
 #include "PdfSettingsDialog.h"
+#include "PdfSettings.h"
+#include "LinkDialog.h"
+#include "Hyperlink.h"
+#include <QXmlStreamReader>
+#include <QHelpEvent>
 #include <QListView>
 #include "Ai.h"
 #include "AiChat.h"
@@ -172,6 +195,28 @@
 #include "ImageSearch.h"
 #include "WebSearch.h"
 #include "ImageSearchDialog.h"
+#include "PerfectShape.h"
+#include <QStyleOptionButton>
+#include "SimpleElements.h"
+#include "SimpleElementsRegister.h"
+#include "SimpleGraphics.h"
+#include "SimpleGraphicsPane.h"
+#include "MockupLibrary.h"
+#include "MockupObject.h"
+#include "SimpleMockups.h"
+#include "SimpleLayouts.h"
+#include "TemplatesEmptyState.h"
+#include "TemplatePages.h"
+#include "SimpleTemplateDetail.h"
+#include "SimpleUsage.h"
+#include "BasicLayouts.h"
+#include "SimpleChartGallery.h"
+#include "SimpleTables.h"
+#include "SimpleHints.h"
+#include "SimpleLibrary.h"
+#include "SimpleRegisters.h"
+#include "SimpleSidebar.h"
+#include "SimpleWidgets.h"
 #include "ImageSearchSamples.h"
 #include <QTabWidget>
 #include <QSettings>
@@ -223,6 +268,7 @@
 #include <QDoubleSpinBox>
 #include <QFontComboBox>
 #include <QElapsedTimer>
+#include <QMap>
 #include <QJsonObject>
 #include <QSpinBox>
 #include <QItemSelectionModel>
@@ -4013,6 +4059,11 @@ private slots:
         QMenuBar* menu = window.menuBar();
         QWidget* left = menu->cornerWidget(Qt::TopLeftCorner);
         QWidget* right = menu->cornerWidget(Qt::TopRightCorner);
+        // Ecke oben rechts (Perspektiven, 14.12.2026): Umschalter, daneben die Fensterknöpfe des maximierten Dokuments
+        if (right && right->objectName() == QLatin1String("perspectiveCorner"))
+            for (QWidget* w : right->findChildren<QWidget*>(Qt::FindDirectChildrenOnly))
+                if (w->objectName() != QLatin1String("perspectiveSwitch"))
+                    right = w;
         QVERIFY(left && left->isVisible());
         QVERIFY(right && right->isVisible());
         QCOMPARE(left->width(), TangentaStyle::MenuBarIconWidth);
@@ -11717,13 +11768,11 @@ private slots:
                 MainWindow window;
                 QStringList german;
                 const QRegularExpression umlaut(QStringLiteral("[äöüÄÖÜ]"));
-                // Neue Einträge, die erst die zentrale Übersetzungsrunde nach dem Zusammenführen übersetzt (danach hier streichen)
-                const QStringList pending{QStringLiteral("Auflösung mit KI &erhöhen …")};
                 std::function<void(QMenu*)> walk = [&](QMenu* menu) {
                     for (QAction* a : menu->actions()) {
                         if (a->menu())
                             walk(a->menu());
-                        if (a->text().contains(umlaut) && !pending.contains(a->text()))
+                        if (a->text().contains(umlaut))
                             german << a->text();
                     }
                 };
@@ -22050,9 +22099,6 @@ private slots:
     {
         QSet<QString> anchors = germanHelpAnchors();
         QVERIFY(anchors.size() > 100);
-        // Abschnitte, die erst mit der zentralen Hilferunde nach dem Zusammenführen geschrieben werden (danach hier streichen)
-        for (const char* pending : {"dlg-ai-upscale"})
-            anchors.insert(QLatin1String(pending));
         QStringList missing;
         for (const QHash<QString, QString>* table : {&MainWindow::dialogHelpTopics(), &MainWindow::dockerHelpTopics()})
             for (auto it = table->begin(); it != table->end(); ++it)
@@ -24614,6 +24660,3638 @@ private slots:
     }
 
 
+    // --- Perspektiven «Einfach» / «Fortgeschritten» (ROKA 14.12.2026, Etappe A) -------------------------------------
+
+private:
+    // Einstellungen der Perspektiven (Registry VektoreditorTest) vorher und nachher leeren: kein anderer Test soll in
+    // «Einfach» starten; die Frage gibt es nur, wenn ein Test sie einschaltet
+    struct PerspectiveScope {
+        // Lage des Hauptfensters anderer Tests: vorher merken, danach zurück (die Tests hier beginnen mit der Vorgabe)
+        QVariant windowState;
+        PerspectiveScope()
+        {
+            QCoreApplication::setOrganizationName(QStringLiteral("VektoreditorTest"));
+            windowState = QSettings().value(QStringLiteral("window/state"));
+            QSettings().remove(QStringLiteral("window/state"));
+            Options::instance().set(QStringLiteral("ws/general/newDocDialog"), false);
+            clear();
+        }
+        ~PerspectiveScope()
+        {
+            clear();
+            perspective::setAskEnabled(false);
+            qunsetenv("VEK_SYSTEM_CONFIG");
+            if (windowState.isValid())
+                QSettings().setValue(QStringLiteral("window/state"), windowState);
+            else
+                QSettings().remove(QStringLiteral("window/state"));
+        }
+        static void clear()
+        {
+            QSettings s;
+            for (const char* key : {"ui/perspective", "ui/perspectiveCustom", "perspectives", "options/ws/general/startPerspective",
+                                    "options/ws/general/askPerspective"})
+                s.remove(QString::fromLatin1(key));
+        }
+    };
+    // Wechsel über den Umschalter oben rechts (Dropdown; sein Menü ist Fenster › Perspektive)
+    static bool switchVia(MainWindow& window, Perspective p)
+    {
+        QToolButton* switcher = window.perspectives()->switcher();
+        QAction* choose = window.perspectives()->chooseAction(p);
+        if (!switcher || !switcher->menu() || !choose)
+            return false;
+        emit switcher->menu()->aboutToShow();
+        if (!switcher->menu()->actions().contains(choose))
+            return false;
+        choose->trigger();
+        return QTest::qWaitFor([&window, p] { return window.perspectives()->current() == p; });
+    }
+    static QStringList menuBarNames(MainWindow& window)
+    {
+        QStringList names;
+        for (QAction* a : window.menuBar()->actions())
+            names << (a->menu() ? a->menu()->objectName() : a->text());
+        return names;
+    }
+    static bool shown(MainWindow& window, const QString& name)
+    {
+        QWidget* w = window.findChild<QWidget*>(name);
+        return w && w->isVisible();
+    }
+    // Reiter der Andockfenster (QMainWindow legt sie als Kinder des Fensters an)
+    static bool dockTabsVisible(MainWindow& window)
+    {
+        for (QTabBar* tabs : window.findChildren<QTabBar*>(Qt::FindDirectChildrenOnly))
+            if (tabs->isVisible() && tabs->count() > 0)
+                return true;
+        return false;
+    }
+    static void perspectiveShot(QWidget& w, const QString& name)
+    {
+        if (const QString dir = qEnvironmentVariable("VEK_SCREENSHOT_DIR"); !dir.isEmpty())
+            w.grab().save(dir + QStringLiteral("/perspektive-") + name + QStringLiteral(".png"));
+    }
+
+private slots:
+    // Umschalten mitten in der Arbeit: Dokument, Auswahl und Rückgängig bleiben; F6, Strg+Z und ein Kürzel, das nur in
+    // den Menüs von «Fortgeschritten» steht (Strg+Q In Kurven), wirken auch in «Einfach»
+    void perspectiveSwitchKeepsDocument()
+    {
+        PerspectiveScope scope;
+        MainWindow window;
+        window.resize(1280, 860);
+        window.show();
+        window.activateWindow();
+        QVERIFY(QTest::qWaitForWindowActive(&window));
+        PerspectiveManager* perspectives = window.perspectives();
+        QVERIFY(perspectives);
+        QCOMPARE(perspectives->current(), Perspective::Advanced); // ohne Einstellung: wie bisher
+        Canvas* canvas = window.canvas();
+        Editor& ed = canvas->editor();
+        const QStringList advancedBar = menuBarNames(window);
+        QVERIFY(advancedBar.contains(QStringLiteral("menu-effects")));
+        const NodeId first = ed.addObject(std::make_unique<RectangleObject>(QSizeF(40, 30)), QStringLiteral("Rechteck"));
+        ed.setSelection({first});
+        const Document* doc = &ed.document();
+        const int undo = ed.document().undoCount();
+        QVERIFY(undo > 0);
+        // Umschalter oben rechts in der Menüleiste: Dropdown mit Symbol und Name der aktuellen Perspektive
+        QToolButton* switcher = perspectives->switcher();
+        QVERIFY(switcher && switcher->menu() == perspectives->menu());
+        QCOMPARE(switcher->text(), QStringLiteral("Fortgeschritten"));
+        // Ecke oben rechts: Umschalter, daneben die Knöpfe des maximierten Dokumentfensters (nicht an seiner Stelle)
+        QTRY_VERIFY(switcher->isVisible());
+        QWidget* corner = window.menuBar()->cornerWidget(Qt::TopRightCorner);
+        QVERIFY(corner && corner->isAncestorOf(switcher));
+        auto mdiButtons = [corner] {
+            for (QWidget* w : corner->findChildren<QWidget*>(Qt::FindDirectChildrenOnly))
+                if (QString::fromLatin1(w->metaObject()->className()).contains(QLatin1String("Controller")) && w->isVisible())
+                    return true;
+            return false;
+        };
+        auto* mdi = window.findChild<QMdiArea*>();
+        QVERIFY(mdi && mdi->activeSubWindow() && mdi->activeSubWindow()->isMaximized());
+        QTRY_VERIFY(mdiButtons());
+        QVERIFY(corner->isVisible());
+        mdi->activeSubWindow()->showNormal();
+        QTRY_VERIFY(!mdiButtons());
+        QVERIFY(corner->isVisible() && switcher->isVisible());
+        mdi->activeSubWindow()->showMaximized();
+        QTRY_VERIFY(mdiButtons());
+        QVERIFY(switcher->isVisible());
+        QVERIFY(perspectives->chooseAction(Perspective::Advanced)->isChecked());
+        QSignalSpy changed(perspectives, &PerspectiveManager::changed);
+        QVERIFY(switchVia(window, Perspective::Simple));
+        QCOMPARE(changed.size(), 1);
+        QCOMPARE(switcher->text(), QStringLiteral("Einfach"));
+        QVERIFY(perspectives->chooseAction(Perspective::Simple)->isChecked());
+        QVERIFY(switcher->isVisible()); // in jeder Perspektive sichtbar
+        QVERIFY(&ed.document() == doc);
+        QCOMPARE(ed.selection(), QList<NodeId>{first});
+        QCOMPARE(ed.document().undoCount(), undo);
+        QTRY_VERIFY(!dockTabsVisible(window)); // auch keine leeren Reiter der Andockfenster
+        QTest::qWait(30);
+        perspectiveShot(window, QStringLiteral("einfach-hell"));
+        // F6 (Rechteck) und Aufziehen in «Einfach»
+        canvas->setFocus();
+        QTest::keyClick(canvas, Qt::Key_F6);
+        QCOMPARE(canvas->toolId(), ToolId::Rectangle);
+        const int before = int(ed.pickableObjects().size());
+        QTest::mouseMove(canvas, QPoint(300, 260));
+        QTest::mousePress(canvas, Qt::LeftButton, {}, QPoint(300, 260));
+        QTest::mouseMove(canvas, QPoint(400, 330));
+        QTest::mouseRelease(canvas, Qt::LeftButton, {}, QPoint(400, 330));
+        QCOMPARE(int(ed.pickableObjects().size()), before + 1);
+        // Strg+Z
+        QTest::keyClick(canvas, Qt::Key_Z, Qt::ControlModifier);
+        QCOMPARE(int(ed.pickableObjects().size()), before);
+        // Strg+Q steht nur im Menü Anordnen von «Fortgeschritten»
+        canvas->setTool(ToolId::Pick);
+        ed.setSelection({first});
+        QTest::keyClick(canvas, Qt::Key_Q, Qt::ControlModifier);
+        QCOMPARE(ed.selectedObjects().size(), 1);
+        QVERIFY(node_cast<CurveObject>(ed.selectedObjects().first()));
+        const QList<NodeId> selection = ed.selection();
+        const int undoSimple = ed.document().undoCount();
+        // zurück: alles wie zuvor, Menüleiste wieder vollständig
+        QVERIFY(switchVia(window, Perspective::Advanced));
+        QCOMPARE(menuBarNames(window), advancedBar);
+        QVERIFY(&ed.document() == doc);
+        QCOMPARE(ed.selection(), selection);
+        QCOMPARE(ed.document().undoCount(), undoSimple);
+        ed.document().undo();
+        QVERIFY(node_cast<RectangleObject>(ed.document().find(first)));
+        ed.document().setClean();
+    }
+
+    // «Einfach» zeigt nur die verkürzten Menüs aus der zentralen Liste, jedes mit «Alle Befehle: zu «Fortgeschritten»
+    // wechseln» am Ende; Hilfe vollständig; leere Menüs gibt es nicht
+    void perspectiveSimpleMenus()
+    {
+        PerspectiveScope scope;
+        MainWindow window;
+        window.resize(1280, 860);
+        window.show();
+        QVERIFY(QTest::qWaitForWindowExposed(&window));
+        PerspectiveManager* perspectives = window.perspectives();
+        const QStringList advancedBar = menuBarNames(window);
+        // Fenster › Perspektive in «Fortgeschritten»
+        QMenu* windowMenu = window.findChild<QMenu*>(QStringLiteral("menu-window"));
+        QVERIFY(windowMenu);
+        emit windowMenu->aboutToShow();
+        QCOMPARE(windowMenu->actions().value(0), perspectives->menu()->menuAction());
+        emit perspectives->menu()->aboutToShow();
+        QStringList entries;
+        for (QAction* a : perspectives->menu()->actions())
+            if (!a->isSeparator())
+                entries << a->objectName();
+        QCOMPARE(entries, (QStringList{QStringLiteral("perspectiveChooseSimple"), QStringLiteral("perspectiveChooseAdvanced"),
+                                       QStringLiteral("perspectiveSwitchersCaption"), QStringLiteral("perspectiveChooseIllustrator"),
+                                       QStringLiteral("perspectiveChooseInDesign"), QStringLiteral("perspectiveSaveAs"),
+                                       QStringLiteral("perspectiveReset"), QStringLiteral("perspectiveDelete")}));
+        QAction* chooseSimple = window.findChild<QAction*>(QStringLiteral("perspectiveChooseSimple"));
+        QVERIFY(chooseSimple && chooseSimple->isCheckable() && !chooseSimple->isChecked());
+        QVERIFY(!window.findChild<QAction*>(QStringLiteral("perspectiveDelete"))->isEnabled()); // keine eigenen
+        chooseSimple->trigger();
+        QTRY_COMPARE(perspectives->current(), Perspective::Simple);
+
+        QCOMPARE(menuBarNames(window), (QStringList{QStringLiteral("simple-menu-file"), QStringLiteral("simple-menu-edit"),
+                                                    QStringLiteral("simple-menu-view"), QStringLiteral("simple-menu-arrange"),
+                                                    QStringLiteral("simple-menu-window"), QStringLiteral("menu-help")}));
+        // Titel wie in «Fortgeschritten»
+        QCOMPARE(window.menuBar()->actions().first()->text(), window.findChild<QMenu*>(QStringLiteral("menu-file"))->title());
+        // Inhalt je Menü = die zentrale Liste (Kennungen), danach Trennlinie und «Alle Befehle …»
+        QAction* showAll = perspectives->showAllAction();
+        QCOMPARE(showAll->text(), QStringLiteral("Alle Befehle: zu «Fortgeschritten» wechseln"));
+        QStringList missingIcons;
+        for (const perspective::SimpleMenu& spec : perspective::simpleMenus()) {
+            if (spec.commands == QStringList{QStringLiteral("*")})
+                continue;
+            QMenu* menu = window.menuBar()->findChild<QMenu*>(QStringLiteral("simple-") + spec.menu);
+            QVERIFY2(menu, qPrintable(spec.menu));
+            emit menu->aboutToShow();
+            QStringList ids;
+            const QList<QAction*> actions = menu->actions();
+            for (QAction* a : actions) {
+                if (a->isSeparator() || a == showAll)
+                    continue;
+                ids << (a->menu() ? a->menu()->objectName() : a->objectName());
+                if (a->icon().isNull() && !(a->menu() && !a->menu()->icon().isNull()))
+                    missingIcons << a->text();
+            }
+            QStringList expected = spec.commands;
+            expected.removeAll(QStringLiteral("-"));
+            QCOMPARE(ids, expected);
+            QCOMPARE(actions.last(), showAll);
+            QVERIFY(actions.value(actions.size() - 2)->isSeparator());
+        }
+        QVERIFY2(missingIcons.isEmpty(), qPrintable(missingIcons.join(QStringLiteral(", "))));
+        // Keine Effekte, Bitmaps, Text, Tabelle, Layout oder Extras in der Leiste
+        for (const QString& name : {QStringLiteral("menu-effects"), QStringLiteral("menu-bitmaps"), QStringLiteral("menu-text"),
+                                    QStringLiteral("menu-table"), QStringLiteral("menu-layout"), QStringLiteral("menu-tools")})
+            QVERIFY(!menuBarNames(window).contains(name));
+        // Alle Befehle bleiben erreichbar (Optionen › Befehle, eigene Leisten, KI)
+        QCOMPARE(perspective::commandMenus(&window).size(), advancedBar.size());
+        // Das Menü Datei in «Einfach»
+        if (!qEnvironmentVariable("VEK_SCREENSHOT_DIR").isEmpty()) {
+            QMenu* file = window.menuBar()->findChild<QMenu*>(QStringLiteral("simple-menu-file"));
+            file->popup(window.mapToGlobal(QPoint(0, window.menuBar()->height())));
+            QCoreApplication::processEvents();
+            perspectiveShot(*file, QStringLiteral("menue-datei"));
+            file->hide();
+        }
+        // «Alle Befehle: zu «Fortgeschritten» wechseln»
+        showAll->trigger();
+        QTRY_COMPARE(perspectives->current(), Perspective::Advanced);
+        QCOMPARE(menuBarNames(window), advancedBar);
+    }
+
+    // Lage der Leisten und Andockfenster je Perspektive; «Zurücksetzen» stellt die Vorgabe her
+    void perspectiveWindowStatePerPerspective()
+    {
+        PerspectiveScope scope;
+        MainWindow window;
+        window.resize(1280, 860);
+        window.show();
+        QVERIFY(QTest::qWaitForWindowExposed(&window));
+        PerspectiveManager* perspectives = window.perspectives();
+        QVERIFY(shown(window, QStringLiteral("toolbox")) && shown(window, QStringLiteral("standard")));
+        QVERIFY(shown(window, QStringLiteral("palette")) && shown(window, QStringLiteral("objectManager")));
+        QVERIFY(!shown(window, QStringLiteral("pages")));
+        // Fortgeschritten: Andockfenster Seiten dazu
+        window.findChild<QDockWidget*>(QStringLiteral("pages"))->show();
+        QTRY_VERIFY(shown(window, QStringLiteral("pages")));
+        // Einfach (Vorgabe): ohne Standardleiste, Hilfsmittel, Farbpaletten und Andockfenster; Eigenschafts- und Statusleiste
+        perspectives->setCurrent(Perspective::Simple);
+        for (const QString& name : {QStringLiteral("toolbox"), QStringLiteral("standard"), QStringLiteral("palette"),
+                                    QStringLiteral("documentPaletteBar"), QStringLiteral("objectManager"), QStringLiteral("pages")})
+            QVERIFY2(!shown(window, name), qPrintable(name));
+        QVERIFY(shown(window, QStringLiteral("propertyBar")));
+        QVERIFY(window.statusBar()->isVisible());
+        QVERIFY(window.menuBar()->isVisible());
+        // Optionen anwenden (jede Dokumentänderung) blendet in «Einfach» keine Leiste ein
+        window.canvas()->editor().addObject(std::make_unique<RectangleObject>(QSizeF(10, 10)), QStringLiteral("R"));
+        QVERIFY(!shown(window, QStringLiteral("toolbox")) && !shown(window, QStringLiteral("standard")));
+        // Einfach: Andockfenster Stile dazu
+        window.findChild<QDockWidget*>(QStringLiteral("styles"))->show();
+        QTRY_VERIFY(shown(window, QStringLiteral("styles")));
+        perspectives->setCurrent(Perspective::Advanced);
+        QVERIFY(shown(window, QStringLiteral("pages")) && shown(window, QStringLiteral("toolbox")));
+        QVERIFY(!shown(window, QStringLiteral("styles")));
+        perspectives->setCurrent(Perspective::Simple);
+        QVERIFY(shown(window, QStringLiteral("styles")) && !shown(window, QStringLiteral("pages")));
+        // Zurücksetzen: Vorgabe von «Einfach»
+        perspectives->reset();
+        QVERIFY(!shown(window, QStringLiteral("styles")));
+        QVERIFY(shown(window, QStringLiteral("propertyBar")));
+        // Fortgeschritten behält seine Lage, Zurücksetzen dort: wie frisch installiert
+        perspectives->setCurrent(Perspective::Advanced);
+        QVERIFY(shown(window, QStringLiteral("pages")));
+        perspectives->reset();
+        QVERIFY(!shown(window, QStringLiteral("pages")));
+        QVERIFY(shown(window, QStringLiteral("objectManager")) && shown(window, QStringLiteral("toolbox")));
+        // Die Andockfenster haben nach dem Zurücksetzen eine brauchbare Breite (Vorgabe vor dem ersten Zeigen gemerkt)
+        QVERIFY2(window.findChild<QDockWidget*>(QStringLiteral("objectManager"))->width() >= 150,
+                 qPrintable(QString::number(window.findChild<QDockWidget*>(QStringLiteral("objectManager"))->width())));
+        // Beim Beenden gespeichert, beim nächsten Start wieder da (zuletzt verwendet)
+        perspectives->setCurrent(Perspective::Simple);
+        window.findChild<QDockWidget*>(QStringLiteral("styles"))->show();
+        QTRY_VERIFY(shown(window, QStringLiteral("styles")));
+        perspectives->saveSettings();
+        QCOMPARE(QSettings().value(QStringLiteral("ui/perspective")).toString(), QStringLiteral("Simple"));
+        QVERIFY(!QSettings().value(QStringLiteral("perspectives/simple/state")).toByteArray().isEmpty());
+        QCOMPARE(QSettings().value(QStringLiteral("window/state")).toByteArray(), perspectives->storedState(Perspective::Advanced));
+        window.canvas()->editor().document().setClean();
+        MainWindow again;
+        again.resize(1280, 860);
+        again.show();
+        QVERIFY(QTest::qWaitForWindowExposed(&again));
+        QCOMPARE(again.perspectives()->current(), Perspective::Simple);
+        QVERIFY(shown(again, QStringLiteral("styles")) && !shown(again, QStringLiteral("toolbox")));
+        // Option «Perspektive beim Start: Fortgeschritten»
+        Options::instance().set(QStringLiteral("ws/general/startPerspective"), 1);
+        MainWindow third;
+        QCOMPARE(third.perspectives()->current(), Perspective::Advanced);
+    }
+
+    // Update von 0.95: «Fortgeschritten» übernimmt window/state, sieht also genau aus wie vorher; ohne Dokument
+    // (Startseite) wechselt die Perspektive die Lage, die beim Verlassen der Startseite gilt
+    void perspectiveLegacyStateAndStartPage()
+    {
+        PerspectiveScope scope;
+        QByteArray legacy;
+        {
+            MainWindow old;
+            old.resize(1280, 860);
+            old.show();
+            QVERIFY(QTest::qWaitForWindowExposed(&old));
+            old.findChild<QDockWidget*>(QStringLiteral("pages"))->show();
+            old.findChild<QDockWidget*>(QStringLiteral("objectManager"))->hide();
+            QTRY_VERIFY(shown(old, QStringLiteral("pages")));
+            legacy = old.saveState(4);
+        }
+        QSettings().setValue(QStringLiteral("window/state"), legacy);
+        MainWindow window;
+        window.resize(1280, 860);
+        window.show();
+        QVERIFY(QTest::qWaitForWindowExposed(&window));
+        QCOMPARE(window.perspectives()->current(), Perspective::Advanced);
+        QVERIFY(shown(window, QStringLiteral("pages")) && !shown(window, QStringLiteral("objectManager")));
+        // Startseite: Leisten aus; Wechsel nach «Einfach» und zurück ändert daran nichts, die Lage gilt beim Verlassen
+        window.setDocumentless(true);
+        QVERIFY(!shown(window, QStringLiteral("pages")) && !shown(window, QStringLiteral("toolbox")));
+        QVERIFY(window.perspectives()->switcher()->isVisible()); // umschalten geht auch hier
+        QVERIFY(window.findChild<QAction*>(QStringLiteral("perspectiveChooseSimple"))->isEnabled());
+        QVERIFY(switchVia(window, Perspective::Simple));
+        QVERIFY(!shown(window, QStringLiteral("pages")) && !shown(window, QStringLiteral("propertyBar")));
+        QVERIFY(!shown(window, QStringLiteral("standard"))); // Startseite in «Einfach»: auch ohne Standardleiste
+        QVERIFY(window.findChild<QAction*>(QStringLiteral("fileNew"))->isEnabled());
+        QVERIFY(!window.findChild<QAction*>(QStringLiteral("editUndo"))->isEnabled());
+        QVERIFY(window.findChild<QAction*>(QStringLiteral("perspectiveShowAll"))->isEnabled());
+        window.createDocument(QSizeF(210, 297), 1); // beendet die Startseite
+        QVERIFY(!window.isDocumentless());
+        QVERIFY(shown(window, QStringLiteral("propertyBar")) && !shown(window, QStringLiteral("pages")));
+        QVERIFY(!shown(window, QStringLiteral("toolbox")));
+        QVERIFY(window.findChild<QAction*>(QStringLiteral("editSelectAll"))->isEnabled());
+        window.perspectives()->setCurrent(Perspective::Advanced);
+        QVERIFY(shown(window, QStringLiteral("pages")) && !shown(window, QStringLiteral("objectManager")));
+        for (int i = 0; i < window.canvas()->editor().documentCount(); ++i)
+            window.canvas()->editor().documentAt(i).setClean();
+    }
+
+    // Eigene Perspektiven: Speichern unter, wählen, löschen (auch über die Dialoge des Menüs)
+    void perspectiveCustomSaveDelete()
+    {
+        PerspectiveScope scope;
+        MainWindow window;
+        window.resize(1280, 860);
+        window.show();
+        QVERIFY(QTest::qWaitForWindowExposed(&window));
+        PerspectiveManager* perspectives = window.perspectives();
+        QToolButton* switcher = perspectives->switcher();
+        QVERIFY(switcher);
+        window.findChild<QDockWidget*>(QStringLiteral("styles"))->show();
+        QTRY_VERIFY(shown(window, QStringLiteral("styles")));
+        // Speichern unter … über das Menü (Namen eingeben)
+        emit perspectives->menu()->aboutToShow();
+        QTimer::singleShot(150, &window, [] {
+            if (auto* input = qobject_cast<QInputDialog*>(QApplication::activeModalWidget())) {
+                input->setTextValue(QStringLiteral("Satz"));
+                input->accept();
+            }
+        });
+        window.findChild<QAction*>(QStringLiteral("perspectiveSaveAs"))->trigger();
+        QCOMPARE(perspectives->customNames(), QStringList{QStringLiteral("Satz")});
+        QCOMPARE(perspectives->customName(), QStringLiteral("Satz"));
+        QCOMPARE(perspectives->current(), Perspective::Advanced);
+        QCOMPARE(perspectives->currentTitle(), QStringLiteral("Satz"));
+        // Umschalter: Name der eigenen, Kurzinfo mit der Grundlage
+        QCOMPARE(switcher->text(), QStringLiteral("Satz"));
+        QVERIFY(switcher->toolTip().contains(QStringLiteral("«Satz»")) && switcher->toolTip().contains(QStringLiteral("«Fortgeschritten»")));
+        {
+            QSettings s;
+            s.beginGroup(QStringLiteral("perspectives/custom"));
+            QCOMPARE(s.childGroups().size(), 1);
+            QCOMPARE(s.value(s.childGroups().first() + QStringLiteral("/name")).toString(), QStringLiteral("Satz"));
+            QCOMPARE(s.value(s.childGroups().first() + QStringLiteral("/level")).toString(), QStringLiteral("Advanced"));
+        }
+        // Im Menü als Auswahl mit Häkchen
+        emit perspectives->menu()->aboutToShow();
+        QAction* entry = nullptr;
+        for (QAction* a : perspectives->menu()->actions())
+            if (a->text() == QStringLiteral("Satz"))
+                entry = a;
+        QVERIFY(entry && entry->isChecked());
+        QVERIFY(!window.findChild<QAction*>(QStringLiteral("perspectiveChooseAdvanced"))->isChecked());
+        // Eingebaute wählen, dann wieder die eigene: ihre Lage kommt zurück
+        perspectives->setCurrent(Perspective::Simple);
+        QVERIFY(!shown(window, QStringLiteral("styles")));
+        perspectives->setCurrent(Perspective::Advanced);
+        window.findChild<QDockWidget*>(QStringLiteral("styles"))->hide();
+        QVERIFY(perspectives->setCustom(QStringLiteral("satz"))); // Gross/klein egal
+        QCOMPARE(perspectives->customName(), QStringLiteral("Satz"));
+        QVERIFY(shown(window, QStringLiteral("styles")));
+        // Zurücksetzen einer eigenen: ihre gespeicherte Lage
+        window.findChild<QDockWidget*>(QStringLiteral("styles"))->hide();
+        perspectives->reset();
+        QVERIFY(shown(window, QStringLiteral("styles")));
+        // Eingebaute Namen sind vergeben
+        QTimer::singleShot(150, &window, [] {
+            if (auto* input = qobject_cast<QInputDialog*>(QApplication::activeModalWidget())) {
+                input->setTextValue(QStringLiteral("Einfach"));
+                input->accept();
+                QTimer::singleShot(150, [] {
+                    if (auto* box = qobject_cast<QMessageBox*>(QApplication::activeModalWidget()))
+                        box->accept();
+                });
+            }
+        });
+        emit perspectives->menu()->aboutToShow();
+        window.findChild<QAction*>(QStringLiteral("perspectiveSaveAs"))->trigger();
+        QCOMPARE(perspectives->customNames(), QStringList{QStringLiteral("Satz")});
+        // Eine eigene auf Grundlage von «Einfach»: verkürzte Menüs
+        perspectives->setCurrent(Perspective::Simple);
+        perspectives->saveAs(QStringLiteral("Schule"));
+        QVERIFY(perspectives->customLevel(QStringLiteral("Schule")) == Perspective::Simple);
+        perspectives->setCurrent(Perspective::Advanced);
+        QVERIFY(perspectives->setCustom(QStringLiteral("Schule")));
+        QCOMPARE(perspectives->current(), Perspective::Simple);
+        QVERIFY(menuBarNames(window).contains(QStringLiteral("simple-menu-file")));
+        // Löschen … über das Menü (Auswahl)
+        emit perspectives->menu()->aboutToShow();
+        QVERIFY(window.findChild<QAction*>(QStringLiteral("perspectiveDelete"))->isEnabled());
+        QTimer::singleShot(150, &window, [] {
+            if (auto* input = qobject_cast<QInputDialog*>(QApplication::activeModalWidget())) {
+                input->setTextValue(QStringLiteral("Schule"));
+                input->accept();
+            }
+        });
+        window.findChild<QAction*>(QStringLiteral("perspectiveDelete"))->trigger();
+        QCOMPARE(perspectives->customNames(), QStringList{QStringLiteral("Satz")});
+        QCOMPARE(perspectives->customName(), QString()); // die gelöschte war aktiv: eingebaute ihrer Stufe
+        QCOMPARE(perspectives->current(), Perspective::Simple);
+        QVERIFY(perspectives->remove(QStringLiteral("Satz")));
+        QVERIFY(perspectives->customNames().isEmpty());
+        QCOMPARE(switcher->text(), QStringLiteral("Einfach")); // die gelöschte war aktiv: eingebaute ihrer Stufe
+        QSettings s;
+        s.beginGroup(QStringLiteral("perspectives/custom"));
+        QVERIFY(s.childGroups().isEmpty());
+    }
+
+    // Kürzel nur einer Perspektive (Grundlage für T/R/C/L in «Einfach»): gilt nur dort, nie beim Schreiben, und gleich
+    // belegte Befehle (T = Oben ausrichten) ruhen so lange; Bedienelemente nur einer Perspektive
+    void perspectiveOwnShortcutsAndWidgets()
+    {
+        PerspectiveScope scope;
+        MainWindow window;
+        window.resize(1280, 860);
+        window.show();
+        window.activateWindow();
+        QVERIFY(QTest::qWaitForWindowActive(&window));
+        PerspectiveManager* perspectives = window.perspectives();
+        Canvas* canvas = window.canvas();
+        QAction* alignTop = nullptr;
+        for (QAction* a : window.findChildren<QAction*>())
+            if (a->shortcut() == QKeySequence(Qt::Key_T))
+                alignTop = a;
+        QVERIFY(alignTop);
+        const NodeId rect = canvas->editor().addObject(std::make_unique<RectangleObject>(QSizeF(30, 20)), QStringLiteral("R"));
+        canvas->editor().setSelection({rect});
+        QVERIFY(alignTop->isEnabled());
+        auto* insertText = new QAction(QStringLiteral("Text einfügen"), &window);
+        insertText->setShortcut(QKeySequence(Qt::Key_T));
+        int inserted = 0;
+        connect(insertText, &QAction::triggered, &window, [&inserted] { ++inserted; });
+        perspectives->registerShortcut(insertText, Perspective::Simple);
+        QVERIFY(insertText->shortcut().isEmpty()); // in «Fortgeschritten» ohne Kürzel
+        QCOMPARE(alignTop->shortcut(), QKeySequence(Qt::Key_T));
+        int aligned = 0;
+        connect(alignTop, &QAction::triggered, &window, [&aligned] { ++aligned; });
+        canvas->setFocus();
+        QTest::keyClick(canvas, Qt::Key_T);
+        QCOMPARE(inserted, 0);
+        QCOMPARE(aligned, 1);
+        // Bedienelemente nur einer Perspektive: Leiste und gewöhnliches Widget
+        auto* bar = new QToolBar(QStringLiteral("Nur Einfach"), &window);
+        bar->setObjectName(QStringLiteral("testSimpleBar"));
+        window.addToolBar(Qt::TopToolBarArea, bar);
+        bar->show();
+        auto* label = new QLabel(QStringLiteral("Nur Einfach"), window.statusBar());
+        window.statusBar()->addWidget(label);
+        label->show();
+        perspectives->registerWidget(bar, Perspective::Simple);
+        perspectives->registerWidget(label, Perspective::Simple);
+        QVERIFY(!bar->isVisible() && !label->isVisible());
+        // zuletzt angemeldet, nach den eigenen Bedienelementen von «Einfach» (Etappe B: Seitenleiste, obere Leiste, Seitenstreifen)
+        const QList<QWidget*> simpleOnes = perspectives->registeredWidgets(Perspective::Simple);
+        QVERIFY(simpleOnes.size() >= 2 && simpleOnes.mid(simpleOnes.size() - 2) == (QList<QWidget*>{bar, label}));
+        perspectives->setCurrent(Perspective::Simple);
+        QVERIFY(bar->isVisible() && label->isVisible());
+        canvas->setFocus();
+        QTest::keyClick(canvas, Qt::Key_T);
+        QCOMPARE(inserted, 1);
+        QCOMPARE(aligned, 1); // Oben ausrichten ruht
+        QVERIFY(!alignTop->shortcuts().contains(QKeySequence(Qt::Key_T)));
+        // Optionen anwenden setzt die Kürzel neu: die Perspektive behält den Vorrang
+        Options::instance().set(QStringLiteral("ws/edit/angleStep"), 20.0);
+        Options::instance().set(QStringLiteral("ws/edit/angleStep"), 15.0);
+        canvas->setFocus();
+        QTest::keyClick(canvas, Qt::Key_T);
+        QCOMPARE(inserted, 2);
+        QCOMPARE(aligned, 1);
+        // Eingabefeld mit Fokus: der Buchstabe gehört dem Feld
+        auto* field = new QLineEdit(window.statusBar());
+        window.statusBar()->addWidget(field);
+        field->show();
+        field->setFocus();
+        QTRY_VERIFY(field->hasFocus());
+        QTest::keyClick(field, Qt::Key_T);
+        QCOMPARE(inserted, 2);
+        QCOMPARE(field->text(), QStringLiteral("t"));
+        // Die selbst gesetzte Leiste bleibt beim Wechsel innerhalb von «Einfach» aus, wenn man sie schliesst
+        bar->hide();
+        perspectives->setCurrent(Perspective::Advanced);
+        QVERIFY(!bar->isVisible() && !label->isVisible());
+        QCOMPARE(alignTop->shortcut(), QKeySequence(Qt::Key_T));
+        QVERIFY(insertText->shortcut().isEmpty());
+        canvas->setFocus();
+        QTest::keyClick(canvas, Qt::Key_T);
+        QCOMPARE(inserted, 2);
+        QCOMPARE(aligned, 2);
+        perspectives->setCurrent(Perspective::Simple);
+        QVERIFY(!bar->isVisible()); // gespeicherte Sichtbarkeit
+        QVERIFY(label->isVisible());
+        perspectives->reset();
+        QVERIFY(bar->isVisible()); // Vorgabe: sichtbar
+        window.canvas()->editor().document().setClean();
+    }
+
+    // Frage beim Anlegen und Öffnen: erscheint nur mit dem Schalter, wählt vor, «Nicht mehr fragen» und die Option
+    void perspectiveAskDialog()
+    {
+        PerspectiveScope scope;
+        QTemporaryDir dir;
+        MainWindow window;
+        window.resize(1280, 860);
+        window.show();
+        window.activateWindow();
+        QVERIFY(QTest::qWaitForWindowActive(&window));
+        PerspectiveManager* perspectives = window.perspectives();
+        QAction* fileNew = window.findChild<QAction*>(QStringLiteral("fileNew"));
+        QVERIFY(fileNew);
+        Editor& ed = window.canvas()->editor();
+        // Wie oft erschien die Frage, und was tat der Test darin
+        int asked = 0;
+        QString question;
+        bool preselected = false;
+        QString helpTopic;
+        QStringList covered;
+        std::function<void(PerspectiveDialog&)> answer;
+        auto watch = [&] {
+            QTimer::singleShot(120, &window, [&] {
+                auto* dialog = qobject_cast<PerspectiveDialog*>(QApplication::activeModalWidget());
+                if (!dialog)
+                    return;
+                ++asked;
+                question = dialog->findChild<QLabel*>(QStringLiteral("perspectiveQuestion"))->text();
+                QPushButton* current = dialog->button(perspectives->current());
+                preselected = dialog->focusWidget() == current && current->isDefault();
+                helpTopic = MainWindow::windowHelpTopic(dialog);
+                covered = coveredByHelpButton(*dialog);
+                answer(*dialog);
+            });
+        };
+        // Ohne Schalter (alle übrigen Tests, Werkzeuge): nie
+        QVERIFY(!perspective::askEnabled());
+        answer = [](PerspectiveDialog& d) { d.reject(); };
+        watch();
+        fileNew->trigger();
+        QTest::qWait(250);
+        QCOMPARE(asked, 0);
+        // Mit Schalter: Datei › Neu fragt, «Fortgeschritten» vorgewählt; Klick auf «Einfach»
+        perspective::setAskEnabled(true);
+        answer = [](PerspectiveDialog& d) {
+            perspectiveShot(d, QStringLiteral("frage-hell"));
+            QTest::mouseClick(d.button(Perspective::Simple), Qt::LeftButton);
+        };
+        watch();
+        fileNew->trigger();
+        QCOMPARE(asked, 1);
+        QCOMPARE(question, QStringLiteral("Wie möchten Sie an «Unbenannt» arbeiten?"));
+        QVERIFY(preselected);
+        QCOMPARE(helpTopic, QStringLiteral("simple-perspectives"));
+        QVERIFY2(covered.isEmpty(), qPrintable(covered.join(QStringLiteral(", "))));
+        QCOMPARE(perspectives->current(), Perspective::Simple);
+        QTest::qWait(20); // mehrere Dateien auf einmal fragen nur einmal: erst danach wieder
+        // Öffnen (Startseite, Ablegen): fragt mit dem Dateinamen, «Einfach» vorgewählt; «Nicht mehr fragen» und Esc
+        const QString path = dir.filePath(QStringLiteral("Sommernacht.vek"));
+        QVERIFY(io::save(ed.document(), path));
+        answer = [](PerspectiveDialog& d) {
+            d.dontAskBox()->setChecked(true);
+            QTest::keyClick(&d, Qt::Key_Escape);
+        };
+        watch();
+        auto* start = window.findChild<StartPanel*>();
+        QVERIFY(start);
+        emit start->fileRequested(path);
+        QCOMPARE(asked, 2);
+        QCOMPARE(question, QStringLiteral("Wie möchten Sie an «Sommernacht» arbeiten?"));
+        QVERIFY(preselected);
+        QCOMPARE(perspectives->current(), Perspective::Simple); // Esc behält die Perspektive
+        QCOMPARE(ed.filePath(), path);
+        QVERIFY(!Options::instance().flag(QStringLiteral("ws/general/askPerspective")));
+        QTest::qWait(20);
+        // Nicht mehr fragen
+        answer = [](PerspectiveDialog& d) { d.reject(); };
+        watch();
+        fileNew->trigger();
+        QTest::qWait(250);
+        QCOMPARE(asked, 2);
+        // Die Option schaltet die Frage wieder ein; Klick auf «Fortgeschritten»
+        Options::instance().set(QStringLiteral("ws/general/askPerspective"), true);
+        answer = [](PerspectiveDialog& d) { QTest::mouseClick(d.button(Perspective::Advanced), Qt::LeftButton); };
+        watch();
+        window.withPerspectiveQuestion([&window] { window.createDocument(QSizeF(148, 210), 2); }, QStringLiteral("Flyer A5"));
+        QCOMPARE(asked, 3);
+        QCOMPARE(question, QStringLiteral("Wie möchten Sie an «Flyer A5» arbeiten?"));
+        QCOMPARE(perspectives->current(), Perspective::Advanced);
+        QTest::qWait(20);
+        // Schon offene Datei nach vorne holen, Import in das Dokument und openFile ohne Benutzer: keine Frage
+        watch();
+        emit start->fileRequested(path);
+        window.openFile(path);
+        QTest::qWait(250);
+        QCOMPARE(asked, 3);
+        // Optionen › Arbeitsbereich › Allgemein: Perspektive beim Start und die Frage
+        {
+            OptionsDialog options(ed, &window, &window);
+            QVERIFY(options.selectPage(QStringLiteral("Arbeitsbereich/Allgemein")));
+            auto* startCombo = options.findChild<QComboBox*>(QStringLiteral("startPerspective"));
+            auto* ask = options.findChild<QCheckBox*>(QStringLiteral("askPerspective"));
+            QVERIFY(startCombo && ask);
+            QCOMPARE(startCombo->count(), 5); // dazu Adobe® Illustrator® und Adobe® InDesign® (Umsteiger)
+            QCOMPARE(startCombo->currentIndex(), 2); // Zuletzt verwendet
+            QCOMPARE(startCombo->itemText(0), QStringLiteral("Einfach"));
+            QVERIFY(ask->isChecked());
+            QCOMPARE(MainWindow::windowHelpTopic(&options), QStringLiteral("opt-ws-general"));
+            perspectiveShot(options, QStringLiteral("optionen"));
+        }
+        // Dunkel
+        if (!qEnvironmentVariable("VEK_SCREENSHOT_DIR").isEmpty()) {
+            const QString schemeKey = QString::fromLatin1(theme::SettingKey);
+            const auto light = qScopeGuard([schemeKey] {
+                Options::instance().set(schemeKey, 1);
+                theme::apply(theme::Scheme::Light);
+            });
+            Options::instance().set(schemeKey, 2);
+            theme::apply(theme::Scheme::Dark);
+            PerspectiveDialog dark(QStringLiteral("Sommernacht"), Perspective::Simple, &window);
+            dark.show();
+            QVERIFY(QTest::qWaitForWindowExposed(&dark));
+            QTest::qWait(60);
+            perspectiveShot(dark, QStringLiteral("frage-dunkel"));
+            dark.hide();
+            perspectives->setCurrent(Perspective::Simple);
+            QTest::qWait(60);
+            perspectiveShot(window, QStringLiteral("einfach-dunkel"));
+            perspectives->setCurrent(Perspective::Advanced);
+            QTest::qWait(60);
+            perspectiveShot(window, QStringLiteral("fortgeschritten-dunkel"));
+        }
+        QTest::qWait(60);
+        perspectiveShot(window, QStringLiteral("fortgeschritten-hell"));
+        for (int i = 0; i < ed.documentCount(); ++i)
+            ed.documentAt(i).setClean();
+    }
+
+    // Vorgabe des Rechners (Schulen, Vereine): DefaultPerspective und AskPerspective aus der Systemdatei (hier eine
+    // vorübergehende ini statt HKLM)
+    void perspectiveMachineDefault()
+    {
+        PerspectiveScope scope;
+        QTemporaryDir dir;
+        const QString ini = dir.filePath(QStringLiteral("tangenta.ini"));
+        perspective::MachinePolicy policy;
+        QVERIFY(!perspective::readSystemConfig(ini, &policy)); // keine Datei
+        {
+            QSettings s(ini, QSettings::IniFormat);
+            s.setValue(QStringLiteral("Perspective/DefaultPerspective"), QStringLiteral("Simple"));
+            s.setValue(QStringLiteral("Perspective/AskPerspective"), 0);
+        }
+        QVERIFY(perspective::readSystemConfig(ini, &policy));
+        QVERIFY(policy.perspective == Perspective::Simple);
+        QVERIFY(policy.ask == false);
+        qputenv("VEK_SYSTEM_CONFIG", QFile::encodeName(ini));
+        QVERIFY(perspective::machinePolicy().perspective == Perspective::Simple);
+        // Vorgabe der Option; die eigene Wahl des Benutzers hat Vorrang
+        QVERIFY(!Options::instance().flag(QStringLiteral("ws/general/askPerspective")));
+        Options::instance().set(QStringLiteral("ws/general/askPerspective"), true);
+        QVERIFY(Options::instance().flag(QStringLiteral("ws/general/askPerspective")));
+        QSettings().remove(QStringLiteral("options/ws/general/askPerspective"));
+        {
+            // Noch nie gewählt: Vorgabe des Rechners
+            MainWindow window;
+            QCOMPARE(window.perspectives()->current(), Perspective::Simple);
+            QVERIFY(window.menuBar()->findChild<QMenu*>(QStringLiteral("simple-menu-file")));
+        }
+        {
+            // Zuletzt verwendet geht vor
+            QSettings().setValue(QStringLiteral("ui/perspective"), QStringLiteral("Advanced"));
+            MainWindow window;
+            QCOMPARE(window.perspectives()->current(), Perspective::Advanced);
+        }
+        {
+            // Perspektive beim Start: Einfach
+            Options::instance().set(QStringLiteral("ws/general/startPerspective"), 0);
+            MainWindow window;
+            QCOMPARE(window.perspectives()->current(), Perspective::Simple);
+        }
+        // Oberste Ebene (plist-Art), andere Schreibweise; unbekannte Werte gelten nicht
+        const QString flat = dir.filePath(QStringLiteral("flat.ini"));
+        {
+            QSettings s(flat, QSettings::IniFormat);
+            s.setValue(QStringLiteral("DefaultPerspective"), QStringLiteral("advanced"));
+            s.setValue(QStringLiteral("AskPerspective"), QStringLiteral("1"));
+        }
+        QVERIFY(perspective::readSystemConfig(flat, &policy));
+        QVERIFY(policy.perspective == Perspective::Advanced);
+        QVERIFY(policy.ask == true);
+        const QString odd = dir.filePath(QStringLiteral("odd.ini"));
+        {
+            QSettings s(odd, QSettings::IniFormat);
+            s.setValue(QStringLiteral("Perspective/DefaultPerspective"), QStringLiteral("Profi"));
+        }
+        QVERIFY(!perspective::readSystemConfig(odd, &policy));
+    }
+
+    // --- «Einfach»: Bild und KI (Stufe B4, SimpleImageTools.h) --------------------------------------------------------
+private:
+    // Ruft act alle 30 ms auf, bis es true liefert (blockiert nicht: modale Dialoge laufen in ihrer eigenen Schleife).
+    // Nach timeout Millisekunden wird der oberste modale Dialog geschlossen und *failed gesetzt, damit nichts hängt.
+    static void pollUntil(QObject* context, std::function<bool()> act, bool* failed = nullptr, int timeout = 90000)
+    {
+        auto* timer = new QTimer(context);
+        auto clock = std::make_shared<QElapsedTimer>();
+        clock->start();
+        auto busy = std::make_shared<bool>(false);
+        QObject::connect(timer, &QTimer::timeout, timer, [timer, act = std::move(act), clock, timeout, failed, busy] {
+            if (*busy)
+                return;
+            *busy = true;
+            const bool done = act();
+            *busy = false;
+            if (done) {
+                timer->stop();
+                timer->deleteLater();
+            } else if (clock->elapsed() > timeout) {
+                timer->stop();
+                timer->deleteLater();
+                if (failed)
+                    *failed = true;
+                if (auto* modal = qobject_cast<QDialog*>(QApplication::activeModalWidget()))
+                    modal->reject();
+            }
+        });
+        timer->start(30);
+    }
+    template <class T>
+    static T* visibleWindow()
+    {
+        for (QWidget* w : QApplication::topLevelWidgets())
+            if (auto* t = qobject_cast<T*>(w); t && t->isVisible())
+                return t;
+        return nullptr;
+    }
+    // Foto zum Testen: Himmel mit Verlauf, Wiese, rote Scheibe, ein paar Kanten; ausgewählt
+    static NodeId addSimplePhoto(Editor& ed, const QSize& pixels = QSize(360, 240), const QPointF& at = QPointF(40, 60))
+    {
+        QImage photo(pixels, QImage::Format_RGB32);
+        QPainter p(&photo);
+        QLinearGradient sky(0, 0, 0, pixels.height() * 0.6);
+        sky.setColorAt(0, QColor(70, 120, 200));
+        sky.setColorAt(1, QColor(190, 215, 240));
+        p.fillRect(QRect(0, 0, pixels.width(), int(pixels.height() * 0.6)), sky);
+        p.fillRect(QRect(0, int(pixels.height() * 0.6), pixels.width(), pixels.height()), QColor(60, 130, 50));
+        p.setPen(Qt::NoPen);
+        p.setBrush(QColor(210, 40, 30));
+        p.drawEllipse(QPointF(pixels.width() * 0.5, pixels.height() * 0.5), pixels.height() * 0.22, pixels.height() * 0.22);
+        p.setPen(QPen(QColor(30, 30, 30), 3));
+        for (int i = 0; i < 5; ++i)
+            p.drawLine(QPointF(20 + i * 18, pixels.height() - 20), QPointF(30 + i * 18, pixels.height() - 70));
+        p.end();
+        auto image = std::make_unique<ImageObject>(imagepool::addImage(photo), QSizeF(120, 80));
+        image->setTransform(QTransform::fromTranslate(at.x(), at.y()));
+        const NodeId id = ed.addObject(std::move(image), QStringLiteral("Foto"));
+        ed.setSelection({id});
+        return id;
+    }
+    static QImage pixelsOf(Editor& ed, NodeId id)
+    {
+        const auto* image = ed.document().findAs<ImageObject>(id);
+        return image ? image->image().convertToFormat(QImage::Format_ARGB32) : QImage();
+    }
+    static void simpleShot(QWidget* w, const QString& name)
+    {
+        if (const QString dir = qEnvironmentVariable("VEK_SCREENSHOT_DIR"); !dir.isEmpty() && w)
+            w->grab().save(dir + QStringLiteral("/einfach-bild-") + name + (theme::isDark() ? QStringLiteral("-dunkel") : QString())
+                           + QStringLiteral(".png"));
+    }
+    // Klick mitten auf die Kachel mit dieser Kennung
+    static bool clickTile(QListWidget* tiles, const QString& key)
+    {
+        for (int i = 0; i < tiles->count(); ++i)
+            if (QListWidgetItem* item = tiles->item(i); item->data(Qt::UserRole).toString() == key) {
+                tiles->scrollToItem(item);
+                QTest::mouseClick(tiles->viewport(), Qt::LeftButton, {}, tiles->visualItemRect(item).center());
+                return true;
+            }
+        return false;
+    }
+    // OpenAI images/edits zum Schein (127.0.0.1, nie ein bezahlter Dienst): antwortet mit einem Bild in color
+    static void fakeImageServer(QTcpServer& fake, QList<QByteArray>& requests, const QSize& size, const QColor& color)
+    {
+        auto png = [size](const QColor& c) {
+            QImage img(size, QImage::Format_RGB32);
+            img.fill(c);
+            QByteArray bytes;
+            QBuffer buffer(&bytes);
+            buffer.open(QIODevice::WriteOnly);
+            img.save(&buffer, "PNG");
+            return bytes.toBase64();
+        };
+        QObject::connect(&fake, &QTcpServer::newConnection, &fake, [&fake, &requests, png, color] {
+            QTcpSocket* socket = fake.nextPendingConnection();
+            auto buffer = std::make_shared<QByteArray>();
+            QObject::connect(socket, &QTcpSocket::readyRead, socket, [&requests, socket, buffer, png, color] {
+                *buffer += socket->readAll();
+                const qsizetype head = buffer->indexOf("\r\n\r\n");
+                if (head < 0)
+                    return;
+                const QByteArray headers = buffer->left(head).toLower();
+                const qsizetype at = headers.indexOf("content-length:");
+                const int length = headers.mid(at + 15, headers.indexOf('\r', at) - at - 15).trimmed().toInt();
+                if (buffer->size() < head + 4 + length)
+                    return;
+                const QByteArray body = buffer->mid(head + 4, length);
+                buffer->clear();
+                requests << body;
+                if (!body.contains("name=\"stream\"")) {
+                    const QByteArray json = "{\"data\":[{\"b64_json\":\"" + png(color) + "\"}],\"usage\":{\"input_tokens\":900,\"output_tokens\":4000}}";
+                    socket->write("HTTP/1.1 200 OK\r\nContent-Type: application/json\r\nContent-Length: " + QByteArray::number(json.size())
+                                  + "\r\nConnection: close\r\n\r\n" + json);
+                    socket->disconnectFromHost();
+                    return;
+                }
+                socket->write("HTTP/1.1 200 OK\r\nContent-Type: text/event-stream\r\nConnection: close\r\n\r\n");
+                socket->write("event: image_edit.completed\ndata: {\"type\":\"image_edit.completed\",\"b64_json\":\"" + png(color)
+                              + "\",\"usage\":{\"input_tokens\":1200,\"output_tokens\":4300,\"total_tokens\":5500}}\n\n");
+                socket->disconnectFromHost();
+            });
+        });
+    }
+
+private slots:
+    // Galerie «Effekte»: Vorschaubilder je Vorgabe (alle Gruppen), «Stärke» ändert das Ergebnis, «Anwenden» ist ein
+    // Rückgängig-Schritt und ändert die Pixel; dabei rechnen die vorhandenen fx-Effekte
+    void simpleImageEffectGallery()
+    {
+        QCoreApplication::setOrganizationName(QStringLiteral("VektoreditorTest"));
+        QSettings().remove(QStringLiteral("simpleImage"));
+        MainWindow window;
+        window.resize(1200, 800);
+        window.show();
+        QVERIFY(QTest::qWaitForWindowExposed(&window));
+        Editor& ed = window.canvas()->editor();
+        const NodeId id = addSimplePhoto(ed);
+        const QImage before = pixelsOf(ed, id);
+        SimpleImageTools* tools = window.simpleImageTools();
+        QVERIFY(tools && tools == window.simpleImageTools());
+        const int undo = ed.document().undoCount();
+
+        bool failed = false;
+        QStringList problems;
+        QHash<QString, QImage> thumbs;
+        QHash<QString, int> groupSizes;
+        int tilesShown = 0;
+        QImage weak, strong, mixWeak, mixStrong;
+        int step = 0;
+        pollUntil(&window, [&] {
+            auto* dialog = visibleWindow<SimpleImageDialog>();
+            if (!dialog)
+                return false;
+            auto* page = dialog->findChild<SimpleEffectsPage*>();
+            if (!page)
+                return false;
+            switch (step) {
+            case 0: // Vorschaubilder fertig
+                if (page->pendingThumbnails() > 0)
+                    return false;
+                for (const simpleimage::Preset& p : simpleimage::presets()) {
+                    thumbs.insert(p.key, page->thumbnail(p.key));
+                    ++groupSizes[simpleimage::groupName(p.group)];
+                }
+                tilesShown = page->tiles()->count();
+                if (dialog->applyButton()->isEnabled())
+                    problems << QStringLiteral("Anwenden ohne Vorgabe"); // ohne Vorgabe nichts anzuwenden
+                simpleShot(dialog, QStringLiteral("effekte"));
+                // Fotofilter › Unschärfe mit echten Klicks
+                QTest::mouseClick(page->groupTabs(), Qt::LeftButton, {}, page->groupTabs()->tabRect(1).center());
+                if (page->group() != simpleimage::Group::Photo || !clickTile(page->tiles(), QStringLiteral("blur"))
+                    || page->currentPreset() != simpleimage::findPreset(QStringLiteral("blur")))
+                    problems << QStringLiteral("Kachel Unschärfe");
+                page->strengthSlider()->setValue(5);
+                step = 1;
+                return false;
+            case 1:
+                if (page->previewPending())
+                    return false;
+                weak = page->previewImage();
+                page->strengthSlider()->setValue(95);
+                step = 2;
+                return false;
+            case 2:
+                if (page->previewPending())
+                    return false;
+                strong = page->previewImage();
+                // gemischte Vorgabe: Bleistift über dem Foto
+                page->selectPreset(QStringLiteral("pencil"));
+                page->strengthSlider()->setValue(20);
+                step = 3;
+                return false;
+            case 3:
+                if (page->previewPending())
+                    return false;
+                mixWeak = page->previewImage();
+                page->strengthSlider()->setValue(100);
+                step = 4;
+                return false;
+            case 4:
+                if (page->previewPending())
+                    return false;
+                mixStrong = page->previewImage();
+                simpleShot(dialog, QStringLiteral("effekte-bleistift"));
+                if (!qEnvironmentVariableIsEmpty("VEK_SCREENSHOT_DIR")) {
+                    theme::apply(theme::Scheme::Dark);
+                    QApplication::processEvents();
+                    simpleShot(dialog, QStringLiteral("effekte-bleistift"));
+                    theme::apply(theme::Scheme::Light);
+                    QApplication::processEvents();
+                }
+                page->selectPreset(QStringLiteral("blur"));
+                page->strengthSlider()->setValue(60);
+                if (!dialog->applyButton()->isEnabled())
+                    problems << QStringLiteral("Anwenden gesperrt");
+                QTest::mouseClick(dialog->applyButton(), Qt::LeftButton);
+                return true;
+            }
+            return false;
+        }, &failed);
+        tools->effects(simpleimage::Group::Art);
+        QVERIFY(!failed);
+        QVERIFY2(problems.isEmpty(), qPrintable(problems.join(QStringLiteral(", "))));
+        // Vorschaubilder: je Vorgabe eins, so gross wie die verkleinerte Kopie und (fast immer) anders als diese
+        QCOMPARE(thumbs.size(), int(simpleimage::presets().size()));
+        QCOMPARE(tilesShown, int(simpleimage::presets(simpleimage::Group::Art).size()));
+        for (simpleimage::Group g : simpleimage::groups())
+            QVERIFY2(groupSizes.value(simpleimage::groupName(g)) >= 4, qPrintable(simpleimage::groupName(g)));
+        const QImage small = simpleimage::scaledCopy(before, 128).convertToFormat(QImage::Format_ARGB32);
+        int changed = 0;
+        for (auto it = thumbs.cbegin(); it != thumbs.cend(); ++it) {
+            QVERIFY2(!it->isNull() && it->size() == small.size(), qPrintable(it.key()));
+            changed += it->convertToFormat(QImage::Format_ARGB32) != small ? 1 : 0;
+        }
+        QVERIFY2(changed >= thumbs.size() - 2, qPrintable(QString::number(changed)));
+        // Stärke ändert das Ergebnis (Werte des Effekts bzw. Mischung)
+        QVERIFY(!weak.isNull() && !strong.isNull() && weak != strong);
+        QVERIFY(!mixWeak.isNull() && !mixStrong.isNull() && mixWeak != mixStrong);
+        const simpleimage::Preset& blur = *simpleimage::findPreset(QStringLiteral("blur"));
+        QVERIFY(simpleimage::effectFor(blur, 95, QSize(1200, 800)).values[0] > simpleimage::effectFor(blur, 5, QSize(1200, 800)).values[0]);
+        // Anwenden: ein Rückgängig-Schritt, die Pixel sind anders; Rückgängig stellt sie wieder her
+        QTRY_COMPARE_WITH_TIMEOUT(ed.document().undoCount(), undo + 1, 30000);
+        QCOMPARE(ed.document().undoText(), QStringLiteral("Unschärfe"));
+        QVERIFY(pixelsOf(ed, id) != before);
+        QCOMPARE(pixelsOf(ed, id), simpleimage::apply(before, blur, 60, before.size()).convertToFormat(QImage::Format_ARGB32));
+        ed.document().undo();
+        QCOMPARE(pixelsOf(ed, id), before);
+        QCOMPARE(QSettings().value(QStringLiteral("simpleImage/effectGroup")).toInt(), int(simpleimage::Group::Photo));
+    }
+
+    // «Mehr …» öffnet jeweils den vollen Dialog aus «Fortgeschritten» (mit den Werten der einfachen Seite)
+    void simpleImageMoreOpensFullDialog()
+    {
+        QCoreApplication::setOrganizationName(QStringLiteral("VektoreditorTest"));
+        ai::saveAccounts({});
+        MainWindow window;
+        window.resize(1200, 800);
+        window.show();
+        QVERIFY(QTest::qWaitForWindowExposed(&window));
+        Editor& ed = window.canvas()->editor();
+        const NodeId id = addSimplePhoto(ed);
+        SimpleImageTools* tools = window.simpleImageTools();
+        const int undo = ed.document().undoCount();
+        // Klick auf «Mehr …», sobald der einfache Dialog offen ist (vorher prepare); dann den vollen Dialog (Klasse
+        // className) finden, prüfen und schliessen
+        auto run = [&](const std::function<void()>& open, const std::function<void(SimpleImageDialog*)>& prepare, const char* className,
+                       const std::function<bool(QDialog*)>& check) {
+            QObject guard; // beendet das Nachsehen, wenn open() zurückkehrt
+            bool failed = false, clicked = false, seen = false, ok = false;
+            pollUntil(&guard, [&] {
+                if (!clicked) {
+                    auto* dialog = visibleWindow<SimpleImageDialog>();
+                    if (!dialog)
+                        return false;
+                    if (prepare)
+                        prepare(dialog);
+                    QTest::mouseClick(dialog->moreButton(), Qt::LeftButton);
+                    clicked = true;
+                    return false;
+                }
+                QDialog* full = nullptr;
+                for (QWidget* w : QApplication::topLevelWidgets())
+                    if (w->isVisible() && w->inherits(className) && !qobject_cast<SimpleImageDialog*>(w))
+                        full = qobject_cast<QDialog*>(w);
+                if (!full)
+                    return false;
+                seen = true;
+                ok = check(full);
+                full->reject();
+                return true;
+            }, &failed, 30000);
+            open();
+            return !failed && clicked && seen && ok;
+        };
+        // Effekte: Fotofilter › Unschärfe mit Stärke 80 -> Dialog «Gausssche Unschärfe» mit diesem Radius
+        const int radius = simpleimage::effectFor(*simpleimage::findPreset(QStringLiteral("blur")), 80, pixelsOf(ed, id).size()).values[0];
+        QVERIFY(run([&] { tools->effects(simpleimage::Group::Photo); },
+                    [](SimpleImageDialog* d) {
+                        auto* page = d->findChild<SimpleEffectsPage*>();
+                        page->selectPreset(QStringLiteral("blur"));
+                        page->setStrength(80);
+                    },
+                    "vek::EffectDialog", [radius](QDialog* w) { return static_cast<EffectDialog*>(w)->values().value(0) == radius; }));
+        // Geraderichten: der Winkel geht mit
+        QVERIFY(run([&] { tools->straighten(); }, [](SimpleImageDialog* d) { d->findChild<SimpleStraightenPage*>()->setAngle(25); },
+                    "vek::EffectDialog", [](QDialog* w) {
+                        return w->windowTitle() == QStringLiteral("Bild geraderichten") && static_cast<EffectDialog*>(w)->values().value(0) == 25;
+                    }));
+        // Nachzeichnen: SuperTrace mit der gewählten Vorgabe
+        QVERIFY(run([&] { tools->traceImage(); },
+                    [](SimpleImageDialog* d) { d->findChild<SimpleTracePage*>()->selectPreset(QStringLiteral("lineart")); }, "vek::TraceDialog",
+                    [](QDialog* w) { return static_cast<TraceDialog*>(w)->preset() == trace::Preset::LineArt; }));
+        // KI: die vollen Dialoge, auch ohne Zugang
+        QVERIFY(run([&] { tools->enhance(); }, {}, "vek::AiImageDialog", [](QDialog*) { return true; }));
+        QVERIFY(run([&] { tools->expand(); }, {}, "vek::AiExpandDialog", [](QDialog*) { return true; }));
+        QVERIFY(run([&] { tools->drawWithAi(); }, {}, "vek::AiArtDialog", [](QDialog*) { return true; }));
+        // nichts angewendet
+        QCOMPARE(ed.document().undoCount(), undo);
+    }
+
+    // Geraderichten (nur ein Regler) und Nachzeichnen (drei Vorgaben mit Vorschau): Anwenden = ein Rückgängig-Schritt;
+    // Zuschneiden startet das Beschneidungswerkzeug mit dem Rahmen ums Bild
+    void simpleImageStraightenTraceCrop()
+    {
+        QCoreApplication::setOrganizationName(QStringLiteral("VektoreditorTest"));
+        MainWindow window;
+        window.resize(1200, 800);
+        window.show();
+        QVERIFY(QTest::qWaitForWindowExposed(&window));
+        Editor& ed = window.canvas()->editor();
+        const NodeId id = addSimplePhoto(ed);
+        const QImage before = pixelsOf(ed, id);
+        SimpleImageTools* tools = window.simpleImageTools();
+        int undo = ed.document().undoCount();
+
+        bool failed = false;
+        QStringList problems;
+        pollUntil(&window, [&] {
+            auto* dialog = visibleWindow<SimpleImageDialog>();
+            if (!dialog)
+                return false;
+            auto* page = dialog->findChild<SimpleStraightenPage*>();
+            const QImage flat = page->previewImage();
+            // Regler mit der Tastatur: drei Seiten = 3°
+            page->slider()->setFocus();
+            for (int i = 0; i < 3; ++i)
+                QTest::keyClick(page->slider(), Qt::Key_PageUp);
+            if (page->angle() != 30)
+                problems << QStringLiteral("Winkel %1").arg(page->angle());
+            if (page->previewImage() == flat)
+                problems << QStringLiteral("Vorschau");
+            simpleShot(dialog, QStringLiteral("geraderichten"));
+            QTest::mouseClick(dialog->applyButton(), Qt::LeftButton);
+            return true;
+        }, &failed);
+        tools->straighten();
+        QVERIFY(!failed);
+        QVERIFY2(problems.isEmpty(), qPrintable(problems.join(QStringLiteral(", "))));
+        QTRY_COMPARE_WITH_TIMEOUT(ed.document().undoCount(), undo + 1, 20000);
+        QCOMPARE(ed.document().undoText(), QStringLiteral("Bild geraderichten"));
+        QCOMPARE(pixelsOf(ed, id), filters::straighten(before, 3.0, true).convertToFormat(QImage::Format_ARGB32));
+        ed.document().undo();
+        ed.setSelection({id});
+
+        // Nachzeichnen: alle drei Vorschaubilder, «Foto detailliert» per Klick, Anwenden
+        undo = ed.document().undoCount();
+        const int objects = int(ed.document().allObjects().size());
+        QHash<QString, QImage> thumbs;
+        pollUntil(&window, [&] {
+            auto* dialog = visibleWindow<SimpleImageDialog>();
+            if (!dialog)
+                return false;
+            auto* page = dialog->findChild<SimpleTracePage*>();
+            if (!page || page->pendingThumbnails() > 0)
+                return false;
+            for (const simpleimage::TracePreset& t : simpleimage::tracePresets())
+                thumbs.insert(t.key, page->thumbnail(t.key));
+            if (!clickTile(page->tiles(), QStringLiteral("photo")) || page->currentPreset().preset != trace::Preset::HighQuality)
+                problems << QStringLiteral("Kachel Foto");
+            simpleShot(dialog, QStringLiteral("nachzeichnen"));
+            QTest::mouseClick(dialog->applyButton(), Qt::LeftButton);
+            return true;
+        }, &failed);
+        tools->traceImage();
+        QVERIFY(!failed);
+        QVERIFY2(problems.isEmpty(), qPrintable(problems.join(QStringLiteral(", "))));
+        QCOMPARE(thumbs.size(), 3);
+        for (const QImage& t : std::as_const(thumbs))
+            QVERIFY(!t.isNull() && t != simpleimage::scaledCopy(before, 320));
+        QTRY_COMPARE_WITH_TIMEOUT(ed.document().undoCount(), undo + 1, 30000);
+        QVERIFY(int(ed.document().allObjects().size()) > objects);
+        QVERIFY(ed.document().findAs<ImageObject>(id)); // das Bild bleibt darunter
+        ed.document().undo();
+        QCOMPARE(int(ed.document().allObjects().size()), objects);
+
+        // Zuschneiden: Werkzeug von «Fortgeschritten», Rahmen ums Bild
+        ed.setSelection({id});
+        tools->crop();
+        QCOMPARE(window.canvas()->toolId(), ToolId::Crop);
+        QVERIFY(window.canvas()->cropTool().frame().has_value());
+        QCOMPARE(*window.canvas()->cropTool().frame(), ed.document().findAs<ImageObject>(id)->boundingRect());
+    }
+
+    // Kontextleiste und Register KI: ausgegraut mit Grund (kein Bild, gesperrt, kein KI-Zugang), bereit mit Bild und
+    // Zugang; Klick auf «Künstlerische Striche» öffnet die Galerie in dieser Gruppe, «Mehr …» das Menü Bitmaps
+    void simpleImageBarAndKiPanel()
+    {
+        QCoreApplication::setOrganizationName(QStringLiteral("VektoreditorTest"));
+        ai::saveAccounts({});
+        auto cleanup = qScopeGuard([] { ai::saveAccounts({}); });
+        MainWindow window;
+        window.resize(1200, 800);
+        window.show();
+        QVERIFY(QTest::qWaitForWindowExposed(&window));
+        Editor& ed = window.canvas()->editor();
+        ai::saveAccounts({}); // das Hauptfenster legt sonst den Zugang über Claude Code an, wenn es ihn gibt
+        SimpleImageTools* tools = window.simpleImageTools();
+        // vorerst in einem eigenen Fenster (Stufe C bettet sie in Kontextleiste und Seitenleiste ein)
+        QWidget host;
+        auto* layout = new QVBoxLayout(&host);
+        auto* bar = new SimpleImageBar(*tools, &host);
+        auto* panel = new SimpleKiPanel(*tools, &host);
+        panel->setFixedWidth(290);
+        layout->addWidget(bar);
+        layout->addWidget(panel, 1, Qt::AlignLeft);
+        host.resize(900, 700);
+        host.show();
+        QVERIFY(QTest::qWaitForWindowExposed(&host));
+        QCOMPARE(bar->ids(), QStringList({QStringLiteral("enhance"), QStringLiteral("expand"), QStringLiteral("cutout"), QStringLiteral("effects"),
+                                          QStringLiteral("crop"), QStringLiteral("straighten"), QStringLiteral("trace"), QStringLiteral("upscale"),
+                                          QStringLiteral("more")}));
+        QCOMPARE(panel->ids(), QStringList({QStringLiteral("draw"), QStringLiteral("enhance"), QStringLiteral("expand"), QStringLiteral("upscale"),
+                                            QStringLiteral("cutout"), QStringLiteral("art"), QStringLiteral("translate"), QStringLiteral("assistant")}));
+        auto barEnabled = [bar](bool on) {
+            for (const QString& id : bar->ids())
+                if (id != QLatin1String("more") && id != QLatin1String("upscale") && bar->button(id)->isEnabled() != on)
+                    return false;
+            return true;
+        };
+        // Nichts ausgewählt
+        ed.setSelection({});
+        QTRY_VERIFY(barEnabled(false));
+        QVERIFY(bar->button(QStringLiteral("more"))->isEnabled());
+        QVERIFY2(bar->button(QStringLiteral("cutout"))->toolTip().contains(QStringLiteral("Zuerst ein Bild")),
+                 qPrintable(bar->button(QStringLiteral("cutout"))->toolTip()));
+        for (const char* id : {"draw", "enhance", "expand", "translate"}) {
+            QVERIFY(!panel->button(QString::fromLatin1(id))->isEnabled());
+            QVERIFY2(panel->reason(QString::fromLatin1(id)).contains(QStringLiteral("Optionen › Global › KI")), id);
+        }
+        for (const char* id : {"cutout", "art"}) {
+            QVERIFY(!panel->button(QString::fromLatin1(id))->isEnabled());
+            QVERIFY(panel->reason(QString::fromLatin1(id)).contains(QStringLiteral("Zuerst ein Bild")));
+        }
+        QVERIFY(panel->button(QStringLiteral("assistant"))->isEnabled());
+        QVERIFY(panel->accessHint()->isVisible());
+        // Ein Rechteck ist kein Bild
+        const NodeId rect = ed.addObject(std::make_unique<RectangleObject>(QSizeF(40, 30)), QStringLiteral("Rechteck"));
+        ed.setSelection({rect});
+        QTRY_VERIFY(barEnabled(false));
+        // Ein Foto: Leiste bereit, im Register die Funktionen ohne KI-Zugang
+        addSimplePhoto(ed);
+        QTRY_VERIFY(barEnabled(true));
+        QTRY_VERIFY(panel->button(QStringLiteral("cutout"))->isEnabled());
+        QVERIFY(panel->button(QStringLiteral("art"))->isEnabled());
+        QVERIFY(!panel->button(QStringLiteral("draw"))->isEnabled());
+        QVERIFY(bar->button(QStringLiteral("enhance"))->toolTip().contains(QStringLiteral("KI-Zugang")));
+        // Freistellen: Pfeil daneben mit dem Freistellungs-Assistenten
+        QVERIFY(bar->button(QStringLiteral("cutout"))->menu());
+        QVERIFY(bar->button(QStringLiteral("cutout"))->menu()->findChild<QAction*>(QStringLiteral("simpleImage-cutoutMore")));
+        simpleShot(&host, QStringLiteral("leiste-register-ohne-zugang"));
+        // Gesperrt: ausgegraut mit Grund
+        ed.setSelectionLocked(true);
+        QTRY_VERIFY(barEnabled(false));
+        QVERIFY(bar->button(QStringLiteral("effects"))->toolTip().contains(QStringLiteral("gesperrt")));
+        QVERIFY(panel->reason(QStringLiteral("cutout")).contains(QStringLiteral("gesperrt")));
+        ed.setSelectionLocked(false);
+        QTRY_VERIFY(barEnabled(true));
+        // Mit KI-Zugang (nur gespeichert, keine Anfrage): alles bereit, kein Hinweis mehr
+        ai::saveAccounts({ai::Account{QStringLiteral("o"), QStringLiteral("openai"), QStringLiteral("OpenAI"), QStringLiteral("http://127.0.0.1:9/v1"),
+                                      QStringLiteral("sk-test"), QString()}});
+        QTRY_VERIFY(panel->button(QStringLiteral("draw"))->isEnabled());
+        for (const QString& b : panel->ids())
+            if (b != QLatin1String("upscale"))
+                QVERIFY2(panel->button(b)->isEnabled() && panel->reason(b).isEmpty(), qPrintable(b));
+        QVERIFY(!panel->accessHint()->isVisible());
+        // Auflösung erhöhen: der Befehl «bitmapUpscale» (Bitmaps › Auflösung mit KI erhöhen …, aus main) ist da; mit einem
+        // Foto bereit, ein Klick in Leiste und Register öffnet seinen Dialog
+        QVERIFY(window.findChild<QAction*>(QStringLiteral("bitmapUpscale")));
+        QTRY_VERIFY(bar->button(QStringLiteral("upscale"))->isEnabled() && panel->button(QStringLiteral("upscale"))->isEnabled());
+        QVERIFY(panel->reason(QStringLiteral("upscale")).isEmpty());
+        for (QAbstractButton* b : {static_cast<QAbstractButton*>(bar->button(QStringLiteral("upscale"))),
+                                   static_cast<QAbstractButton*>(panel->button(QStringLiteral("upscale")))}) {
+            bool failedUp = false, opened = false;
+            pollUntil(&window, [&] {
+                auto* dialog = visibleWindow<UpscaleDialog>();
+                if (!dialog)
+                    return false;
+                opened = true;
+                dialog->reject();
+                return true;
+            }, &failedUp, 20000);
+            QTest::mouseClick(b, Qt::LeftButton);
+            QVERIFY(!failedUp && opened);
+        }
+        simpleShot(&host, QStringLiteral("leiste-register"));
+        if (!qEnvironmentVariableIsEmpty("VEK_SCREENSHOT_DIR")) {
+            theme::apply(theme::Scheme::Dark);
+            auto light = qScopeGuard([] { theme::apply(theme::Scheme::Light); });
+            QTest::qWait(50);
+            simpleShot(&host, QStringLiteral("leiste-register"));
+        }
+        // Klick auf «Künstlerische Striche»: Galerie in dieser Gruppe
+        bool failed = false;
+        int group = -1;
+        pollUntil(&window, [&] {
+            auto* dialog = visibleWindow<SimpleImageDialog>();
+            if (!dialog)
+                return false;
+            group = int(dialog->findChild<SimpleEffectsPage*>()->group());
+            dialog->reject();
+            return true;
+        }, &failed, 20000);
+        QTest::mouseClick(panel->button(QStringLiteral("art")), Qt::LeftButton);
+        QVERIFY(!failed);
+        QCOMPARE(group, int(simpleimage::Group::Art));
+        // «Mehr …» der Leiste: das Menü Bitmaps von «Fortgeschritten»
+        QTest::mouseClick(bar->button(QStringLiteral("more")), Qt::LeftButton);
+        auto* bitmaps = window.findChild<QMenu*>(QStringLiteral("menu-bitmaps"));
+        QVERIFY(bitmaps);
+        QTRY_VERIFY(bitmaps->isVisible());
+        bitmaps->close();
+    }
+
+    // KI-Funktionen über die vorhandenen Anfragen, mit einem Schein-Anbieter auf 127.0.0.1 (nie ein bezahlter Dienst):
+    // «Verbessern» (Ziel als Chip) und «Mit KI zeichnen lassen» (Stil und Wunsch); Anwenden = ein Rückgängig-Schritt
+    void simpleImageAiFakeProvider()
+    {
+        QCoreApplication::setOrganizationName(QStringLiteral("VektoreditorTest"));
+        MainWindow window;
+        window.resize(1200, 800);
+        window.show();
+        QVERIFY(QTest::qWaitForWindowExposed(&window));
+        Editor& ed = window.canvas()->editor();
+        const NodeId id = addSimplePhoto(ed);
+        const QImage before = pixelsOf(ed, id);
+        SimpleImageTools* tools = window.simpleImageTools();
+        QTcpServer fake;
+        QVERIFY(fake.listen(QHostAddress::LocalHost, 0));
+        QList<QByteArray> requests;
+        fakeImageServer(fake, requests, aiopt::cloudSize(before.size()), QColor(230, 140, 60));
+        ai::saveAccounts({ai::Account{QStringLiteral("o"), QStringLiteral("openai"), QStringLiteral("OpenAI"),
+                                      QStringLiteral("http://127.0.0.1:%1/v1").arg(fake.serverPort()), QStringLiteral("sk-test"), QString()}});
+        auto cleanup = qScopeGuard([] { ai::saveAccounts({}); });
+
+        // Verbessern: Ziel «Warm», Anfrage, Vorschau, Anwenden
+        int undo = ed.document().undoCount();
+        bool failed = false;
+        QStringList problems;
+        int step = 0;
+        pollUntil(&window, [&] {
+            auto* dialog = visibleWindow<SimpleImageDialog>();
+            if (!dialog)
+                return false;
+            auto* page = dialog->findChild<SimpleAiPage*>();
+            if (step == 0) {
+                if (page->accessHint()->isVisible() || dialog->applyButton()->isEnabled())
+                    problems << QStringLiteral("Zustand vor der Anfrage");
+                QTest::mouseClick(page->choiceButtons().value(2), Qt::LeftButton);
+                QTest::mouseClick(page->actionButton(), Qt::LeftButton);
+                step = 1;
+                return false;
+            }
+            if (!page->hasResult())
+                return false;
+            simpleShot(dialog, QStringLiteral("verbessern"));
+            if (!dialog->applyButton()->isEnabled())
+                problems << QStringLiteral("Anwenden gesperrt");
+            QTest::mouseClick(dialog->applyButton(), Qt::LeftButton);
+            return true;
+        }, &failed, 30000);
+        tools->enhance();
+        QVERIFY(!failed);
+        QVERIFY2(problems.isEmpty(), qPrintable(problems.join(QStringLiteral(", "))));
+        QCOMPARE(requests.size(), 1);
+        QVERIFY(requests.first().toLower().contains("warm"));
+        QCOMPARE(ed.document().undoCount(), undo + 1);
+        QCOMPARE(ed.document().undoText(), QStringLiteral("Bild mit KI optimieren"));
+        // orangefarbenes KI-Bild, aufs Original übertragen: rötlicher
+        QVERIFY(qRed(pixelsOf(ed, id).pixel(20, 20)) > qRed(before.pixel(20, 20)));
+        ed.document().undo();
+        ed.setSelection({id});
+
+        // Mit KI zeichnen lassen: Stil «Kohle», Wunsch, Anfrage, Anwenden
+        undo = ed.document().undoCount();
+        step = 0;
+        pollUntil(&window, [&] {
+            auto* dialog = visibleWindow<SimpleImageDialog>();
+            if (!dialog)
+                return false;
+            auto* page = dialog->findChild<SimpleAiPage*>();
+            if (step == 0) {
+                QTest::mouseClick(page->choiceButtons().value(1), Qt::LeftButton);
+                page->setWish(QStringLiteral("sehr weicher Strich"));
+                QTest::mouseClick(page->actionButton(), Qt::LeftButton);
+                step = 1;
+                return false;
+            }
+            if (!page->hasResult())
+                return false;
+            simpleShot(dialog, QStringLiteral("ki-zeichnen"));
+            QTest::mouseClick(dialog->applyButton(), Qt::LeftButton);
+            return true;
+        }, &failed, 30000);
+        tools->drawWithAi();
+        QVERIFY(!failed);
+        QCOMPARE(requests.size(), 2);
+        QVERIFY(requests.last().contains("sehr weicher Strich"));
+        QVERIFY(requests.last().toLower().contains("charcoal"));
+        QCOMPARE(ed.document().undoCount(), undo + 1);
+        QCOMPARE(ed.document().undoText(), QStringLiteral("Mit KI zeichnen lassen"));
+        QCOMPARE(QColor(pixelsOf(ed, id).pixel(180, 120)).rgb(), QColor(230, 140, 60).rgb());
+    }
+
+    // Erweitern ohne KI-Zugang: Hinweis mit «KI einrichten …», Knopf gesperrt; die Vorgaben stellen den vollen Dialog
+    // (Seitenrand mit Anschnitt, Seitenverhältnis) und die Vorschau zeigt die neue Fläche
+    void simpleImageExpandPresets()
+    {
+        QCoreApplication::setOrganizationName(QStringLiteral("VektoreditorTest"));
+        ai::saveAccounts({});
+        MainWindow window;
+        window.resize(1200, 800);
+        window.show();
+        QVERIFY(QTest::qWaitForWindowExposed(&window));
+        Editor& ed = window.canvas()->editor();
+        addSimplePhoto(ed, QSize(360, 240), QPointF(1, 1)); // oben links nahe am Seitenrand: dort reicht es bis in den Anschnitt
+        SimpleImageTools* tools = window.simpleImageTools();
+        bool failed = false;
+        QSize edge, square, photo;
+        QString chips;
+        bool hint = false, action = true;
+        pollUntil(&window, [&] {
+            auto* dialog = visibleWindow<SimpleImageDialog>();
+            if (!dialog)
+                return false;
+            auto* page = dialog->findChild<SimpleAiPage*>();
+            hint = page->accessHint()->isVisible();
+            action = page->actionButton()->isEnabled();
+            for (QPushButton* b : page->choiceButtons())
+                chips += b->text() + QLatin1Char('|');
+            edge = page->previewImage().size();
+            simpleShot(dialog, QStringLiteral("erweitern"));
+            QTest::mouseClick(page->choiceButtons().value(1), Qt::LeftButton); // 1:1
+            square = page->previewImage().size();
+            dialog->reject();
+            return true;
+        }, &failed);
+        tools->expand();
+        QVERIFY(!failed);
+        QVERIFY(hint && !action);
+        QVERIFY2(chips.startsWith(QStringLiteral("Bis zum Seitenrand mit Anschnitt|Seitenverhältnis 1:1|")), qPrintable(chips));
+        // Seitenrand: links und oben kommt der Rand bis in den Anschnitt dazu; 1:1 quadratisch
+        photo = simpleimage::scaledCopy(pixelsOf(ed, ed.selectedImage()->id()), 400).size();
+        QVERIFY2(edge.width() > photo.width() && edge.height() > photo.height(),
+                 qPrintable(QStringLiteral("%1x%2").arg(edge.width()).arg(edge.height())));
+        QVERIFY2(std::abs(square.width() - square.height()) <= 2, qPrintable(QStringLiteral("%1x%2").arg(square.width()).arg(square.height())));
+    }
+
+    // «Freistellen» mit einem Klick: das vorhandene lokale Modell (BiRefNet) und die Kantenberechnung des Assistenten,
+    // ein Rückgängig-Schritt; ohne ONNX Runtime öffnet es den Freistellungs-Assistenten. Mit Modell nur, wenn
+    // VEK_ONNXRUNTIME und VEK_MATTING_MODEL_DIR (oder der Modellordner) es liefern
+    void simpleImageCutout()
+    {
+        QCoreApplication::setOrganizationName(QStringLiteral("VektoreditorTest"));
+        MainWindow window;
+        window.resize(1200, 800);
+        window.show();
+        QVERIFY(QTest::qWaitForWindowExposed(&window));
+        Editor& ed = window.canvas()->editor();
+        SimpleImageTools* tools = window.simpleImageTools();
+        QImage photo(400, 300, QImage::Format_RGB32);
+        photo.fill(qRgb(150, 150, 150));
+        {
+            QPainter p(&photo);
+            p.setBrush(QColor(220, 30, 30));
+            p.setPen(Qt::NoPen);
+            p.drawEllipse(QPointF(200, 150), 90, 90);
+        }
+        const NodeId id = ed.addObject(std::make_unique<ImageObject>(imagepool::addImage(photo), QSizeF(100, 75)), QStringLiteral("Foto"));
+        ed.setSelection({id});
+        SimpleImageBar bar(*tools);
+        bar.show();
+        QVERIFY(QTest::qWaitForWindowExposed(&bar));
+        QTRY_VERIFY(bar.button(QStringLiteral("cutout"))->isEnabled());
+        if (!matting::runtimeAvailable()) {
+            // ohne Modell: von Hand im Freistellungs-Assistenten
+            bool failed = false, seen = false;
+            pollUntil(&window, [&] {
+                auto* assistant = visibleWindow<CutoutAssistant>();
+                if (!assistant)
+                    return false;
+                seen = true;
+                assistant->reject();
+                return true;
+            }, &failed, 20000);
+            QTest::mouseClick(bar.button(QStringLiteral("cutout")), Qt::LeftButton);
+            QVERIFY(!failed && seen);
+            QSKIP("ONNX Runtime fehlt (VEK_ONNXRUNTIME): nur der Weg in den Assistenten geprüft");
+        }
+        if (!matting::modelPresent(matting::defaultModel()))
+            QSKIP("Freistellmodell fehlt (VEK_MATTING_MODEL_DIR)");
+        const int undo = ed.document().undoCount();
+        QTest::mouseClick(bar.button(QStringLiteral("cutout")), Qt::LeftButton);
+        QTRY_COMPARE_WITH_TIMEOUT(ed.document().undoCount(), undo + 1, 180000);
+        QCOMPARE(ed.document().undoText(), QStringLiteral("Freistellen"));
+        const QImage cut = pixelsOf(ed, id);
+        QCOMPARE(cut.size(), photo.size());
+        QCOMPARE(qAlpha(cut.pixel(3, 3)), 0); // Ecke = Hintergrund
+        QCOMPARE(qAlpha(cut.pixel(200, 150)), 255);
+        // dasselbe wie der Assistent mit der Maske des Modells
+        const QImage mask = matting::subjectMask(photo, matting::defaultModel());
+        QCOMPARE(cut, CutoutAssistant::cutOutWithMask(photo, mask).convertToFormat(QImage::Format_ARGB32));
+    }
+
+    // Hilfe: der Rahmen der einfachen Dialoge steht in der Tabelle, jede Instanz springt zum Abschnitt ihrer Funktion
+    void simpleImageHelpTopics()
+    {
+        QCoreApplication::setOrganizationName(QStringLiteral("VektoreditorTest"));
+        QVERIFY(MainWindow::dialogHelpTopics().contains(QStringLiteral("vek::SimpleImageDialog")));
+        MainWindow window;
+        window.show();
+        QVERIFY(QTest::qWaitForWindowExposed(&window));
+        Editor& ed = window.canvas()->editor();
+        addSimplePhoto(ed);
+        SimpleImageTools* tools = window.simpleImageTools();
+        const QList<std::pair<std::function<void()>, QString>> cases{
+            {[tools] { tools->effects(); }, QStringLiteral("simple-image-effects")},
+            {[tools] { tools->straighten(); }, QStringLiteral("simple-image-straighten")},
+            {[tools] { tools->traceImage(); }, QStringLiteral("simple-image-trace")},
+            {[tools] { tools->enhance(); }, QStringLiteral("simple-image-improve")},
+            {[tools] { tools->expand(); }, QStringLiteral("simple-image-expand")},
+            {[tools] { tools->drawWithAi(); }, QStringLiteral("simple-image-draw")}};
+        for (const auto& [open, topic] : cases) {
+            QString seen;
+            bool failed = false;
+            pollUntil(&window, [&] {
+                auto* dialog = visibleWindow<SimpleImageDialog>();
+                if (!dialog)
+                    return false;
+                seen = MainWindow::windowHelpTopic(dialog->applyButton());
+                dialog->reject();
+                return true;
+            }, &failed, 20000);
+            open();
+            QVERIFY(!failed);
+            QCOMPARE(seen, topic);
+            QVERIFY2(germanHelpAnchors().contains(topic), qPrintable(topic)); // eigener Abschnitt in 21-einfach.md
+        }
+    }
+
+    // --- Perspektiven B3: Startseite mit Suche, gleiche Abstände beim Ziehen ----------------------------------------
+
+    // Gleiche Abstände und Seitenmitte beim Verschieben mit echter Maus (beide Perspektiven; Option an/aus)
+    void equalSpacingWhileDragging()
+    {
+        QCoreApplication::setOrganizationName(QStringLiteral("VektoreditorTest"));
+        Options& opt = Options::instance();
+        opt.resetWorkspace();
+        opt.attach(m_editor.get());
+        auto restore = qScopeGuard([&opt] { opt.resetWorkspace(); });
+        QVERIFY(opt.flag(QStringLiteral("ws/alignguides/equalSpacing"))); // Vorgabe: an
+        m_editor->snapSettings().page = false; // wie im Programm (ws/snap/page aus): nur die neue Seitenmitte
+        auto rect = [this](const QRectF& r) {
+            auto o = std::make_unique<RectangleObject>(r.size());
+            o->setTransform(QTransform::fromTranslate(r.left(), r.top()));
+            Style st;
+            st.fill = Fill::solid(Color(90, 120, 200));
+            o->setStyle(st);
+            return m_editor->addObject(std::move(o), QStringLiteral("R"));
+        };
+        auto boundsOf = [this](NodeId id) { return m_editor->document().findAs<DrawObject>(id)->boundingRect(); };
+        rect(QRectF(20, 60, 20, 20));
+        const NodeId b = rect(QRectF(60, 60, 20, 20));
+        const NodeId c = rect(QRectF(130, 60, 20, 20));
+        m_editor->clearSelection();
+        m_canvas->setTool(ToolId::Pick);
+        PickTool& pick = m_canvas->pickTool();
+        // C nach links ziehen, linke Kante auf etwa 100,6 mm (Abstand zu B 20,6 statt 20 mm): rastet auf 20 mm ein
+        QPoint from = screen(QPointF(140, 70));
+        QPoint to = screen(QPointF(110.6, 70));
+        press(from);
+        for (int i = 1; i <= 4; ++i)
+            move(from + (to - from) * i / 4);
+        QCOMPARE(pick.snapResult().gaps.size(), 2); // C–B und B–A
+        for (const spacing::Gap& g : pick.snapResult().gaps)
+            QVERIFY2(std::abs(g.length - 20.0) < 1e-6, qPrintable(QString::number(g.length)));
+        screenshot(QStringLiteral("b3-gleiche-abstaende"));
+        release(to);
+        QVERIFY2(std::abs(boundsOf(c).left() - 100.0) < 1e-6, qPrintable(describe(boundsOf(c))));
+        QVERIFY(std::abs(boundsOf(c).top() - 60.0) < 1e-6);
+        QVERIFY(pick.snapResult().gaps.isEmpty()); // nach dem Loslassen weg
+        m_editor->document().undo();
+        QCOMPARE(boundsOf(c).left(), 130.0);
+
+        // Option aus: keine Markierungen, kein Einrasten
+        opt.set(QStringLiteral("ws/alignguides/equalSpacing"), false);
+        press(from);
+        for (int i = 1; i <= 4; ++i)
+            move(from + (to - from) * i / 4);
+        QVERIFY(pick.snapResult().gaps.isEmpty());
+        QVERIFY(pick.snapResult().centerLines.isEmpty());
+        release(to);
+        QVERIFY2(std::abs(boundsOf(c).left() - 100.0) > 0.1, qPrintable(describe(boundsOf(c))));
+        m_editor->document().undo();
+        opt.set(QStringLiteral("ws/alignguides/equalSpacing"), true);
+
+        // Seitenmitte: ein Objekt abseits der Reihe, Mitte 0,7 mm neben der senkrechten Seitenmitte (105 mm)
+        const NodeId d = rect(QRectF(150, 200, 30, 10));
+        m_editor->clearSelection();
+        from = screen(QPointF(165, 205));
+        to = screen(QPointF(105.7, 205));
+        press(from);
+        for (int i = 1; i <= 4; ++i)
+            move(from + (to - from) * i / 4);
+        QCOMPARE(pick.snapResult().centerLines.size(), 1);
+        QCOMPARE(pick.snapResult().centerLines.first(), QLineF(105, 0, 105, 297));
+        screenshot(QStringLiteral("b3-seitenmitte"));
+        release(to);
+        QVERIFY2(std::abs(boundsOf(d).center().x() - 105.0) < 1e-6, qPrintable(describe(boundsOf(d))));
+
+        // Grösse ändern: C auf 110 (A 20–40, B 60–80, C 110–130); rechte Kante von B mit dem Griff bis etwa 89,6 ziehen
+        // (rechts 20,4 statt wie links 20 mm): rastet bei 90 ein
+        m_editor->setSelection({c});
+        m_editor->transformSelection(QTransform::fromTranslate(-20, 0), QStringLiteral("Verschieben"));
+        QCOMPARE(boundsOf(c).left(), 110.0);
+        m_editor->setSelection({b});
+        m_canvas->repaint();
+        from = rightHandle();
+        to = from + QPoint(qRound(m_canvas->toScreen(QPointF(89.6, 0)).x() - m_canvas->toScreen(QPointF(80, 0)).x()), 0);
+        press(from);
+        for (int i = 1; i <= 4; ++i)
+            move(from + (to - from) * i / 4);
+        QCOMPARE(pick.snapResult().gaps.size(), 2);
+        release(to);
+        QVERIFY2(std::abs(boundsOf(b).right() - 90.0) < 1e-6, qPrintable(describe(boundsOf(b))));
+        QCOMPARE(boundsOf(b).left(), 60.0);
+    }
+
+    // Startseite: Suche über Formate und Vorlagen, Kategorien, Hauptfarbe, Enter öffnet den ersten Treffer
+    void startPageSearch()
+    {
+        QCoreApplication::setOrganizationName(QStringLiteral("VektoreditorTest"));
+        QTemporaryDir global, local;
+        Options& o = Options::instance();
+        o.set(QStringLiteral("global/templates/global"), global.path());
+        o.set(QStringLiteral("global/templates/local"), local.path());
+        auto cleanup = qScopeGuard([&o] {
+            o.set(QStringLiteral("global/templates/global"), QString());
+            o.set(QStringLiteral("global/templates/local"), QString());
+        });
+        // Vorlagen mit eingebettetem Vorschaubild: rot, blau, dunkel; eine eigene ohne Farbe (hell)
+        auto makeTemplate = [](const QString& path, const QColor& fill) {
+            Editor ed;
+            Canvas canvas(ed);
+            if (fill.isValid()) {
+                auto r = std::make_unique<RectangleObject>(QSizeF(190, 270));
+                r->setTransform(QTransform::fromTranslate(10, 13));
+                Style st;
+                st.fill = Fill::solid(Color(fill.red(), fill.green(), fill.blue()));
+                st.stroke.reset();
+                r->setStyle(st);
+                ed.addObject(std::move(r), QStringLiteral("R"));
+            }
+            QDir().mkpath(QFileInfo(path).absolutePath());
+            return io::save(ed.document(), path, nullptr, templates::renderThumbnail(canvas, 0, 200));
+        };
+        const QString red = global.filePath(QStringLiteral("Plakate/Plakat-Sommerfest-Seepark.vte"));
+        const QString blue = global.filePath(QStringLiteral("Flyer/Flyer-Velowerkstatt.vte"));
+        const QString dark = global.filePath(QStringLiteral("Flyer/Flyer-Nachtmarkt.vte"));
+        const QString light = local.filePath(QStringLiteral("Meine-Notizen.vte"));
+        QVERIFY(makeTemplate(red, QColor(215, 40, 35)));
+        QVERIFY(makeTemplate(blue, QColor(40, 100, 210)));
+        QVERIFY(makeTemplate(dark, QColor(25, 25, 30)));
+        QVERIFY(makeTemplate(light, QColor()));
+        // Hauptfarbe direkt aus dem Vorschaubild
+        QCOMPARE(templates::colorBucket(io::thumbnail(red)), templates::ColorBucket::Red);
+        QCOMPARE(templates::colorBucket(io::thumbnail(light)), templates::ColorBucket::Light);
+        // Suchtext vereinheitlicht: Umlaute, ae/ue, Bindestriche
+        QCOMPARE(templates::foldForSearch(QStringLiteral("Broschüre")), templates::foldForSearch(QStringLiteral("Broschuere")));
+        QCOMPARE(templates::searchWords(QStringLiteral("Instagram-Beitrag, Grösse")),
+                 QStringList({QStringLiteral("instagram"), QStringLiteral("beitrag"), QStringLiteral("grosse")}));
+        QVERIFY(templates::categoryKeywords(QStringLiteral("Affiches")).contains(QStringLiteral("Plakat")));
+
+        MainWindow window;
+        window.resize(1500, 950);
+        window.show();
+        QVERIFY(QTest::qWaitForWindowExposed(&window));
+        Editor& ed = window.canvas()->editor();
+        auto* start = window.findChild<StartPanel*>();
+        QVERIFY(start);
+        window.setDocumentless(true);
+        QVERIFY(start->isVisible());
+        QTRY_COMPARE_WITH_TIMEOUT(start->visibleTemplates().size(), 4, 5000);
+        QTRY_VERIFY_WITH_TIMEOUT(!start->previewsPending(), 10000);
+        QCOMPARE(start->templateColor(red), templates::ColorBucket::Red);
+        QCOMPARE(start->templateColor(blue), templates::ColorBucket::Blue);
+        QCOMPARE(start->templateColor(dark), templates::ColorBucket::Dark);
+        QCOMPARE(start->templateColor(light), templates::ColorBucket::Light);
+        QCOMPARE(templates::cachedColor(blue), templates::ColorBucket::Blue); // zwischengespeichert
+        QCOMPARE(start->visibleFormats().size(), 8);
+        QCOMPARE(start->categories(),
+                 QStringList({QStringLiteral("Allgemein"), QStringLiteral("Flyer"), QStringLiteral("Plakate"), QStringLiteral("Eigene Vorlagen")}));
+        shot(window, QStringLiteral("b3-startseite"));
+        if (auto* tiles = start->findChild<QWidget*>(QStringLiteral("startTemplates")))
+            shot(*tiles->parentWidget(), QStringLiteral("b3-startseite-vorlagen"));
+        theme::apply(theme::Scheme::Dark);
+        QCoreApplication::processEvents();
+        shot(window, QStringLiteral("b3-startseite-dunkel"));
+        theme::apply(theme::Scheme::Light);
+
+        // Tippen: Treffer folgen sofort; Formate und Vorlagen
+        QLineEdit* search = start->searchField();
+        QVERIFY(search && search->isVisible());
+        QTest::keyClicks(search, QStringLiteral("plakat"));
+        QCOMPARE(start->visibleFormats(), QStringList({QStringLiteral("plakat-a3")}));
+        QCOMPARE(start->visibleTemplates(), QStringList({red}));
+        QTest::keyClicks(search, QStringLiteral(" sommerfest"));
+        QVERIFY(start->visibleFormats().isEmpty());
+        QCOMPARE(start->visibleTemplates(), QStringList({red}));
+        search->clear();
+        // Stichwort der Kategorie (Sprache der Oberfläche): «Handzettel» findet die Flyer
+        QTest::keyClicks(search, QStringLiteral("handzettel"));
+        QCOMPARE(start->visibleTemplates().size(), 2);
+        QVERIFY(start->visibleFormats().contains(QStringLiteral("flyer-a5")));
+        search->clear();
+        QTest::keyClicks(search, QStringLiteral("gibt es nicht"));
+        QVERIFY(start->visibleTemplates().isEmpty() && start->visibleFormats().isEmpty());
+        QVERIFY(!start->openFirstHit());
+        search->clear();
+        QCOMPARE(start->visibleTemplates().size(), 4);
+
+        // Kategorie-Chip und Farbfilter mit der Maus
+        QAbstractButton* flyerChip = nullptr;
+        QAbstractButton* allChip = nullptr;
+        for (QAbstractButton* chip : start->findChildren<QAbstractButton*>(QStringLiteral("startCategory"))) {
+            if (chip->text() == QStringLiteral("Flyer"))
+                flyerChip = chip;
+            if (chip->text() == QStringLiteral("Alle"))
+                allChip = chip;
+        }
+        QVERIFY(flyerChip && allChip && allChip->isChecked());
+        QTest::mouseClick(flyerChip, Qt::LeftButton);
+        const QStringList flyers = start->visibleTemplates();
+        QCOMPARE(QSet<QString>(flyers.begin(), flyers.end()), QSet<QString>({blue, dark}));
+        auto* blueSwatch = start->findChild<QAbstractButton*>(QStringLiteral("startColor%1").arg(int(templates::ColorBucket::Blue)));
+        QVERIFY(blueSwatch);
+        QTest::mouseClick(blueSwatch, Qt::LeftButton);
+        QCOMPARE(start->visibleTemplates(), QStringList({blue}));
+        QTest::mouseClick(blueSwatch, Qt::LeftButton); // nochmals: alle Farben
+        QCOMPARE(start->visibleTemplates().size(), 2);
+        QTest::mouseClick(allChip, Qt::LeftButton);
+        start->setColorFilter(templates::ColorBucket::Light);
+        QCOMPARE(start->visibleTemplates(), QStringList({light}));
+        start->setColorFilter(templates::ColorBucket::Unknown);
+        QCOMPARE(start->visibleTemplates().size(), 4);
+
+        // Pfeil nach unten springt in die Treffer, Enter auf der Kachel öffnet sie
+        QTest::keyClicks(search, QStringLiteral("velo"));
+        QCOMPARE(start->visibleTemplates(), QStringList({blue}));
+        search->setFocus();
+        QTest::keyClick(search, Qt::Key_Down);
+        QVERIFY(window.focusWidget());
+        QCOMPARE(window.focusWidget()->property("path").toString(), blue);
+
+        // Enter im Suchfeld öffnet den ersten Treffer: Vorlage als neues, unbenanntes Dokument
+        search->clear();
+        QTest::keyClicks(search, QStringLiteral("Plakat Sommerfest"));
+        QTest::keyClick(search, Qt::Key_Return);
+        QVERIFY(!window.isDocumentless());
+        QVERIFY(ed.filePath().isEmpty());
+        QCOMPARE(ed.document().page(0).childCount() > 0, true);
+        QCOMPARE(int(ed.pickableObjects().size()), 1);
+        ed.document().setClean();
+
+        // Format per Enter: Visitenkarte 85 × 55 mm
+        window.setDocumentless(true);
+        QVERIFY(search->text().isEmpty()); // jedes Mal frisch
+        QTest::keyClicks(search, QStringLiteral("Visitenkarte"));
+        QCOMPARE(start->visibleFormats(), QStringList({QStringLiteral("visitenkarte")}));
+        QTest::keyClick(search, Qt::Key_Enter);
+        QVERIFY(!window.isDocumentless());
+        QCOMPARE(ed.document().page(0).size(), QSizeF(85, 55));
+        ed.document().setClean();
+
+        // Instagram-Beitrag per Klick: 1080 × 1350 px bei 96 dpi, Lineale in Pixeln
+        window.setDocumentless(true);
+        auto* instagram = start->findChild<QAbstractButton*>(QStringLiteral("startFormat-instagram"));
+        QVERIFY(instagram && instagram->isVisible());
+        QTest::mouseClick(instagram, Qt::LeftButton);
+        QVERIFY(!window.isDocumentless());
+        QVERIFY(std::abs(ed.document().page(0).size().width() - 285.75) < 1e-9);
+        QVERIFY(std::abs(ed.document().page(0).size().height() - 357.1875) < 1e-9);
+        QCOMPARE(Options::instance().integer(QStringLiteral("doc/rulers/units")), 5);
+        QVERIFY(!ed.document().canUndo());
+        ed.document().setClean();
+
+        // «Eigene Grösse …» öffnet den Dialog «Neues Dokument erstellen»
+        window.setDocumentless(true);
+        bool asked = false;
+        QTimer::singleShot(0, &window, [&asked] {
+            for (QWidget* w : QApplication::topLevelWidgets())
+                if (auto* dialog = qobject_cast<QDialog*>(w); dialog && dialog->objectName() == QStringLiteral("newDocumentDialog")) {
+                    asked = true;
+                    dialog->reject();
+                }
+        });
+        QTest::mouseClick(start->findChild<QAbstractButton*>(QStringLiteral("startFormat-custom")), Qt::LeftButton);
+        QVERIFY(asked);
+        QVERIFY(window.isDocumentless());
+        for (int i = 0; i < ed.documentCount(); ++i)
+            ed.document().setClean();
+    }
+
+    // --- Perspektive «Einfach», Etappe B2 (ROKA 14.12.2026): obere Leiste, Kontextleiste, Seitenstreifen, Herunterladen,
+    // Grösse ändern ---------------------------------------------------------------------------------------------------
+
+private:
+    static void simpleShot(QWidget& w, const QString& name)
+    {
+        if (const QString dir = qEnvironmentVariable("VEK_SCREENSHOT_DIR"); !dir.isEmpty())
+            w.grab().save(dir + QStringLiteral("/einfach-b2-") + name + QStringLiteral(".png"));
+    }
+    // Hell und dunkel
+    static void simpleShots(QWidget& w, const QString& name)
+    {
+        if (qEnvironmentVariable("VEK_SCREENSHOT_DIR").isEmpty())
+            return;
+        QTest::qWait(30);
+        simpleShot(w, name + QStringLiteral("-hell"));
+        theme::apply(theme::Scheme::Dark);
+        QTest::qWait(30);
+        simpleShot(w, name + QStringLiteral("-dunkel"));
+        theme::apply(theme::Scheme::Light);
+        QTest::qWait(10);
+    }
+    // Eine installierte Schrift (nicht Arial: die Linux-Pakete haben keine)
+    static QString simpleTestFamily()
+    {
+        const QStringList installed = QFontDatabase::families();
+        for (const QString& f : {QStringLiteral("DejaVu Sans"), QStringLiteral("Liberation Sans"), QStringLiteral("Segoe UI"),
+                                 QStringLiteral("Verdana")})
+            if (installed.contains(f))
+                return f;
+        return installed.value(0);
+    }
+    static bool simpleOpen(MainWindow& window)
+    {
+        window.resize(1280, 860);
+        window.show();
+        if (!QTest::qWaitForWindowExposed(&window))
+            return false;
+        window.perspectives()->setCurrent(Perspective::Simple);
+        return QTest::qWaitFor([&window] { return window.simpleTopBar()->isVisible(); });
+    }
+    static void simpleCleanUp(MainWindow& window)
+    {
+        Editor& ed = window.canvas()->editor();
+        for (int i = 0; i < ed.documentCount(); ++i)
+            ed.documentAt(i).setClean();
+    }
+    static QWidget* simpleVisible(QWidget* in, const QString& name)
+    {
+        for (QWidget* w : in->findChildren<QWidget*>(name))
+            if (w->isVisible())
+                return w;
+        return nullptr;
+    }
+    // Text eines PDF samt entpackten Flate-Strömen (die Seitenrahmen stehen ab PDF 1.5 in Objektströmen)
+    static QString simplePdfText(const QString& path)
+    {
+        QFile f(path);
+        if (!f.open(QIODevice::ReadOnly))
+            return {};
+        const QByteArray data = f.readAll();
+        QByteArray out = data;
+        qsizetype pos = 0;
+        while ((pos = data.indexOf("stream", pos)) >= 0) {
+            if (pos >= 3 && data.mid(pos - 3, 3) == "end") {
+                pos += 6;
+                continue;
+            }
+            const QByteArray head = data.mid(std::max<qsizetype>(0, pos - 400), std::min<qsizetype>(pos, 400));
+            qsizetype start = pos + 6;
+            if (data.mid(start, 2) == "\r\n")
+                start += 2;
+            else if (start < data.size() && (data.at(start) == '\n' || data.at(start) == '\r'))
+                start += 1;
+            const qsizetype end = data.indexOf("endstream", start);
+            if (end < 0)
+                break;
+            const qsizetype dict = head.lastIndexOf("<<");
+            const QByteArray dictText = dict >= 0 ? head.mid(dict) : head;
+            if (dictText.contains("FlateDecode") && !dictText.contains("DCTDecode") && !dictText.contains("/Subtype/Image")
+                && !dictText.contains("/Subtype /Image")) {
+                QByteArray framed;
+                framed.append(char(0x00)).append(char(0x10)).append(char(0x00)).append(char(0x00)); // Grössenhinweis 1 MB
+                framed.append(data.mid(start, end - start));
+                out += '\n' + qUncompress(framed);
+            }
+            pos = end + 9;
+        }
+        return QString::fromLatin1(out);
+    }
+    // Letzter Seitenrahmen einer Art in mm
+    static QRectF simplePdfBox(const QString& text, const QString& box)
+    {
+        const QRegularExpression re(QStringLiteral("/%1\\s*\\[\\s*([-\\d.]+)\\s+([-\\d.]+)\\s+([-\\d.]+)\\s+([-\\d.]+)\\s*\\]").arg(box));
+        QRegularExpressionMatch found;
+        for (auto it = re.globalMatch(text); it.hasNext();)
+            found = it.next();
+        if (!found.hasMatch())
+            return {};
+        constexpr double mm = 25.4 / 72.0;
+        return QRectF(QPointF(found.captured(1).toDouble() * mm, found.captured(2).toDouble() * mm),
+                      QPointF(found.captured(3).toDouble() * mm, found.captured(4).toDouble() * mm));
+    }
+
+private slots:
+    // Formate für Anzeige und «Grösse ändern …»; Einpassen gleichmässig und mittig
+    void simplePageFormats()
+    {
+        QCOMPARE(pageformat::describe(QSizeF(297, 420)), QStringLiteral("A3 Hochformat · 297 × 420 mm"));
+        QCOMPARE(pageformat::describe(QSizeF(297, 210)), QStringLiteral("A4 Querformat · 297 × 210 mm"));
+        QCOMPARE(pageformat::describe(QSizeF(100, 50)), QStringLiteral("Eigene Grösse · 100 × 50 mm"));
+        QCOMPARE(pageformat::sizeText(QSizeF(841, 1189), false), QStringLiteral("841 × 1189 mm")); // ohne Tausendertrennung
+        const double px = 25.4 / 96.0;
+        const QSizeF insta(1080 * px, 1350 * px);
+        QCOMPARE(pageformat::match(insta).value_or(pageformat::Format{}).id, QStringLiteral("instagram-post"));
+        QCOMPARE(pageformat::describe(insta), QStringLiteral("Instagram-Beitrag · 1080 × 1350 px"));
+        QCOMPARE(pageformat::exportDpi(insta, 150.0), 96.0);
+        QCOMPARE(pageformat::exportDpi(QSizeF(210, 297), 150.0), 150.0);
+        // Querformat eines Bildschirmformats ist kein Bildschirmformat
+        QVERIFY(!pageformat::match(insta.transposed()));
+        const QTransform m = Editor::fitTransform(QSizeF(100, 50), QSizeF(200, 200));
+        QCOMPARE(m.map(QPointF(0, 0)), QPointF(0, 50));
+        QCOMPARE(m.map(QPointF(100, 50)), QPointF(200, 150));
+    }
+
+    // Obere Leiste und Seitenstreifen gibt es nur in «Einfach»; dort wird die Eigenschaftsleiste zur kurzen Stufe. Name und
+    // Format folgen dem Dokument, Rückgängig und Wiederholen wirken
+    void simpleBarsOnlyInSimple()
+    {
+        PerspectiveScope scope;
+        MainWindow window;
+        window.resize(1280, 860);
+        window.show();
+        QVERIFY(QTest::qWaitForWindowExposed(&window));
+        SimpleTopBar* top = window.simpleTopBar();
+        QVERIFY(top && window.simplePageStrip());
+        QCOMPARE(top->objectName(), QStringLiteral("simpleTopBar"));
+        auto* stripDock = window.findChild<QDockWidget*>(QStringLiteral("simplePageStrip"));
+        QVERIFY(stripDock && stripDock->widget() == window.simplePageStrip());
+        PropertyBar* bar = window.propertyBar();
+        // «Fortgeschritten»: nichts davon, die volle Eigenschaftsleiste
+        QVERIFY(!top->isVisible() && !stripDock->isVisible());
+        QVERIFY(!bar->isCompact());
+        QTRY_VERIFY(simpleVisible(bar, QStringLiteral("documentUnits")));
+        // «Einfach»
+        window.perspectives()->setCurrent(Perspective::Simple);
+        QTRY_VERIFY(top->isVisible() && stripDock->isVisible());
+        QVERIFY(bar->isCompact() && bar->isVisible());
+        QVERIFY(!simpleVisible(bar, QStringLiteral("documentUnits")));
+        QTRY_VERIFY(simpleVisible(bar, QStringLiteral("compactPageFormat")));
+        // unter der Menüleiste, über der Kontextleiste; der Streifen unten; fest
+        QVERIFY(top->geometry().bottom() <= bar->geometry().top());
+        QVERIFY(stripDock->geometry().top() >= bar->geometry().bottom());
+        QVERIFY(!top->isMovable());
+        QVERIFY(!(stripDock->features() & (QDockWidget::DockWidgetClosable | QDockWidget::DockWidgetFloatable)));
+        // Name und Format, laufend nachgeführt
+        Editor& ed = window.canvas()->editor();
+        ed.setPageSize(QSizeF(297, 420), true);
+        QCOMPARE(top->formatLabel()->text(), QStringLiteral("A3 Hochformat · 297 × 420 mm"));
+        ed.setPageSize(QSizeF(420, 297), true);
+        QCOMPARE(top->formatLabel()->text(), QStringLiteral("A3 Querformat · 420 × 297 mm"));
+        QCOMPARE(top->nameLabel()->text(), window.documentBaseName());
+        // schmales Fenster: Name und Format werden gekürzt, «Herunterladen» bleibt ganz sichtbar
+        window.resize(700, 700);
+        QTRY_VERIFY(top->width() <= 700);
+        QTRY_VERIFY(top->downloadButton()->isVisible()
+                    && top->downloadButton()->mapTo(top, QPoint(top->downloadButton()->width(), 0)).x() <= top->width());
+        window.resize(1280, 860);
+        // Rückgängig und Wiederholen über die Leiste
+        const NodeId id = ed.addObject(std::make_unique<RectangleObject>(QSizeF(40, 30)), QStringLiteral("R"));
+        QTest::mouseClick(top->undoButton(), Qt::LeftButton);
+        QVERIFY(!ed.document().find(id));
+        QTest::mouseClick(top->redoButton(), Qt::LeftButton);
+        QVERIFY(ed.document().find(id));
+        // Datei-Menü von «Einfach»: Herunterladen und Grösse ändern
+        QMenu* file = window.menuBar()->findChild<QMenu*>(QStringLiteral("simple-menu-file"));
+        QVERIFY(file);
+        QStringList ids;
+        for (QAction* a : file->actions())
+            ids << a->objectName();
+        QVERIFY(ids.contains(QStringLiteral("fileDownload")) && ids.contains(QStringLiteral("fileResizeDocument")));
+        ed.setSelection({id});
+        simpleShots(window, QStringLiteral("fenster"));
+        // zurück: wie vorher
+        window.perspectives()->setCurrent(Perspective::Advanced);
+        QTRY_VERIFY(!top->isVisible() && !stripDock->isVisible());
+        QVERIFY(!bar->isCompact());
+        ed.clearSelection();
+        QTRY_VERIFY(simpleVisible(bar, QStringLiteral("documentUnits")));
+        simpleCleanUp(window);
+    }
+
+    // Kontextleiste: je Auswahl nur das Nötigste, mit echten Klicks; Farben über den Aufklapper; «Mehr …»; Bildabschnitt
+    // für Etappe C (setImageSection); «Fortgeschritten» bleibt die volle Leiste
+    void simpleContextBarPerSelection()
+    {
+        PerspectiveScope scope;
+        MainWindow window;
+        QVERIFY(simpleOpen(window));
+        Editor& ed = window.canvas()->editor();
+        PropertyBar* bar = window.propertyBar();
+        auto shown = [bar](const char* name) { return simpleVisible(bar, QLatin1String(name)) != nullptr; };
+        auto button = [bar](const char* name) { return qobject_cast<QToolButton*>(simpleVisible(bar, QLatin1String(name))); };
+        auto pickColor = [&window](const QString& hex) {
+            SimpleColorPopup* popup = nullptr;
+            auto open = [&] {
+                for (SimpleColorPopup* p : window.findChildren<SimpleColorPopup*>())
+                    if (p->isVisible())
+                        popup = p;
+                return popup != nullptr;
+            };
+            if (!QTest::qWaitFor(open)) {
+                qWarning() << "kein Farbaufklapper" << window.findChildren<SimpleColorPopup*>().size();
+                return false;
+            }
+            for (QToolButton* b : popup->findChildren<QToolButton*>())
+                if (b->property("color").toString() == hex) {
+                    QTest::mouseClick(b, Qt::LeftButton);
+                    return true;
+                }
+            return false;
+        };
+        auto slide = [](QToolButton* b, int value) {
+            QMenu* menu = b ? b->menu() : nullptr;
+            if (!menu)
+                return false;
+            emit menu->aboutToShow();
+            auto* slider = menu->findChild<QSlider*>(QStringLiteral("compactSlider"));
+            if (!slider)
+                return false;
+            slider->setValue(value);
+            return true;
+        };
+        // Ohne Auswahl: die Seite
+        ed.setPageSize(QSizeF(210, 297), true);
+        ed.clearSelection();
+        QTRY_VERIFY(shown("compactPageFormat"));
+        QCOMPARE(bar->compactKind(), QStringLiteral("page"));
+        for (const char* name : {"compactPageWidth", "compactPageHeight", "compactPortrait", "compactLandscape", "compactBackground",
+                                 "compactBleed", "compactMore"})
+            QVERIFY2(shown(name), name);
+        QVERIFY(!shown("compactResize")); // «Grösse ändern …» nur in der oberen Leiste
+        QCOMPARE(qobject_cast<QComboBox*>(simpleVisible(bar, QStringLiteral("compactPageFormat")))->currentText(), QStringLiteral("A4"));
+        int undo = ed.document().undoCount();
+        QTest::mouseClick(button("compactLandscape"), Qt::LeftButton);
+        QCOMPARE(ed.currentPage().size(), QSizeF(297, 210));
+        QCOMPARE(ed.document().undoCount(), undo + 1);
+        auto* bleed = qobject_cast<QDoubleSpinBox*>(simpleVisible(bar, QStringLiteral("compactBleed")));
+        QVERIFY(bleed);
+        bleed->setValue(3.0);
+        QCOMPARE(Options::instance().number(QStringLiteral("doc/page/bleed")), 3.0);
+        QVERIFY(Options::instance().flag(QStringLiteral("doc/page/showBleed")));
+        QTest::mouseClick(button("compactBackground"), Qt::LeftButton);
+        QVERIFY(pickColor(QStringLiteral("#d63a26")));
+        QCOMPARE(Options::instance().integer(QStringLiteral("doc/background/type")), 1);
+        QCOMPARE(Options::instance().text(QStringLiteral("doc/background/color")), QStringLiteral("#d63a26"));
+        ed.document().undo(); // Hintergrund
+        ed.document().undo(); // Anschnitt
+        ed.setPageSize(QSizeF(210, 297), true);
+
+        // Text: Schrift, Grösse − / +, Farbe, Fett, Kursiv, Ausrichtung
+        auto text = std::make_unique<TextObject>(TextObject::Kind::Artistic);
+        text->setPlainText(QStringLiteral("Sommernacht"), CharFormat(simpleTestFamily(), 24));
+        text->applyTransform(xform::translation(QPointF(40, 60)));
+        const NodeId t = ed.addObject(std::move(text), QStringLiteral("T"));
+        ed.setSelection({t});
+        QTRY_VERIFY(shown("compactFont"));
+        QCOMPARE(bar->compactKind(), QStringLiteral("text"));
+        for (const char* name : {"compactSmaller", "compactSize", "compactBigger", "compactTextColor", "compactBold", "compactItalic",
+                                 "compactAlign", "compactPosition", "compactDuplicate", "compactDelete", "compactLock", "compactMore"})
+            QVERIFY2(shown(name), name);
+        QVERIFY(!shown("compactFillColor") && !shown("compactPageFormat"));
+        auto format = [&ed, t] { return ed.document().findAs<TextObject>(t)->paragraphs().first().runs.first().format; };
+        undo = ed.document().undoCount();
+        QTest::mouseClick(button("compactBigger"), Qt::LeftButton);
+        QCOMPARE(format().sizePt, 28.0);
+        QCOMPARE(ed.document().undoCount(), undo + 1);
+        QTest::mouseClick(button("compactSmaller"), Qt::LeftButton);
+        QTest::mouseClick(button("compactSmaller"), Qt::LeftButton);
+        QCOMPARE(format().sizePt, 20.0);
+        QTest::mouseClick(button("compactBold"), Qt::LeftButton);
+        QVERIFY(format().bold);
+        QVERIFY(button("compactBold")->isChecked());
+        QTest::mouseClick(button("compactTextColor"), Qt::LeftButton);
+        QVERIFY(pickColor(QStringLiteral("#2f7fd8")));
+        QCOMPARE(format().color.value_or(Color()), Color(47, 127, 216));
+        simpleShots(*bar, QStringLiteral("kontext-text"));
+
+        // Rechteck: Füllung, Kontur, Ecken, Transparenz
+        auto rect = std::make_unique<RectangleObject>(QSizeF(40, 30));
+        rect->setTransform(QTransform::fromTranslate(80, 120));
+        const NodeId r = ed.addObject(std::move(rect), QStringLiteral("R"));
+        ed.setSelection({r});
+        QTRY_VERIFY(shown("compactCorners"));
+        QCOMPARE(bar->compactKind(), QStringLiteral("rectangle"));
+        QVERIFY(shown("compactFillColor") && shown("compactOutline") && shown("compactTransparency"));
+        QVERIFY(!shown("compactFont"));
+        QTest::mouseClick(button("compactFillColor"), Qt::LeftButton);
+        QVERIFY(pickColor(QStringLiteral("#2f8a4c")));
+        QCOMPARE(ed.document().findAs<RectangleObject>(r)->style().fill.color, Color(47, 138, 76));
+        undo = ed.document().undoCount();
+        QVERIFY(slide(button("compactCorners"), 50)); // halbe kürzere Seite 15 mm, davon die Hälfte
+        const auto* rr = ed.document().findAs<RectangleObject>(r);
+        QCOMPARE(ed.document().undoCount(), undo + 1);
+        QVERIFY(std::abs(rr->propertyValue(QStringLiteral("radiusTopLeft")).toDouble() - 7.5) < 1e-6);
+        QVERIFY(std::abs(rr->propertyValue(QStringLiteral("radiusBottomRight")).toDouble() - 7.5) < 1e-6);
+        QVERIFY(slide(button("compactTransparency"), 40));
+        QCOMPARE(ed.document().findAs<RectangleObject>(r)->effect(Effect::Transparency).maximum(), 40.0);
+        QCOMPARE(ed.document().undoCount(), undo + 2);
+        simpleShots(*bar, QStringLiteral("kontext-rechteck"));
+        // Immer: Duplizieren, Sperren, Löschen
+        const int count = int(ed.pickableObjects().size());
+        QTest::mouseClick(button("compactDuplicate"), Qt::LeftButton);
+        QCOMPARE(int(ed.pickableObjects().size()), count + 1);
+        QTest::mouseClick(button("compactLock"), Qt::LeftButton);
+        QVERIFY(ed.selectionHasLocked());
+        QTest::mouseClick(button("compactLock"), Qt::LeftButton);
+        QVERIFY(!ed.selectionHasLocked());
+        QTest::mouseClick(button("compactDelete"), Qt::LeftButton);
+        QCOMPARE(int(ed.pickableObjects().size()), count);
+        // «Mehr …»: die vollen Dialoge
+        ed.setSelection({r});
+        QTRY_VERIFY(shown("compactMore"));
+        QMenu* more = button("compactMore")->menu();
+        emit more->aboutToShow();
+        QStringList entries;
+        for (QAction* a : more->actions())
+            if (!a->isSeparator())
+                entries << a->text();
+        QVERIFY2(entries.contains(QStringLiteral("Konturstift …")) && entries.contains(QStringLiteral("Transformieren …")),
+                 qPrintable(entries.join(QStringLiteral(", "))));
+
+        // Linie: Farbe und Stärke statt Füllung
+        auto line = std::make_unique<CurveObject>(QList<SubPath>{SubPath{{CurveNode{QPointF(20, 200)}, CurveNode{QPointF(120, 200)}}, false}});
+        const NodeId l = ed.addObject(std::move(line), QStringLiteral("L"));
+        ed.setSelection({l});
+        QTRY_VERIFY(shown("compactStrokeColor"));
+        QCOMPARE(bar->compactKind(), QStringLiteral("line"));
+        QVERIFY(!shown("compactFillColor") && shown("compactOutline"));
+
+        // Bitmap: die einfachen Bildwerkzeuge (SimpleImageBar, Etappe B4); «Mehr …» nur einmal, am Ende der Leiste
+        QImage pixels(60, 40, QImage::Format_ARGB32);
+        pixels.fill(QColor(200, 120, 40));
+        const NodeId img = ed.addObject(std::make_unique<ImageObject>(imagepool::addImage(pixels), QSizeF(60, 40)), QStringLiteral("B"));
+        ed.setSelection({img});
+        QTRY_VERIFY(shown("simpleImage-cutout"));
+        QCOMPARE(bar->compactKind(), QStringLiteral("image"));
+        QVERIFY(qobject_cast<SimpleImageBar*>(bar->imageSection()));
+        QVERIFY(shown("simpleImage-effects") && shown("simpleImage-expand") && shown("simpleImage-crop") && shown("compactTransparency"));
+        QVERIFY(!shown("simpleImage-more") && shown("compactMore"));
+        QTRY_VERIFY(button("simpleImage-effects")->isEnabled());
+        QVERIFY(button("simpleImage-upscale")->isEnabled()); // Bitmaps › Auflösung mit KI erhöhen (bitmapUpscale)
+        QVERIFY(!shown("compactFillColor"));
+        emit button("compactMore")->menu()->aboutToShow();
+        bool bitmaps = false;
+        for (QAction* a : button("compactMore")->menu()->actions())
+            bitmaps = bitmaps || (a->menu() && a->menu()->objectName() == QLatin1String("menu-bitmaps"));
+        QVERIFY(bitmaps);
+        auto* section = new QLabel(QStringLiteral("Bildleiste aus Etappe C"));
+        section->setObjectName(QStringLiteral("testImageSection"));
+        bar->setImageSection(section);
+        QCOMPARE(bar->imageSection(), section);
+        QTRY_VERIFY(section->isVisible());
+        QVERIFY(!shown("simpleImage-crop"));
+        QVERIFY(shown("compactDelete")); // die übrigen Knöpfe bleiben
+        ed.clearSelection();
+        QTRY_VERIFY(!section->isVisible());
+        ed.setSelection({img});
+        QTRY_VERIFY(section->isVisible());
+        QTest::mouseClick(button("compactDelete"), Qt::LeftButton);
+        QVERIFY(!ed.document().find(img));
+        ed.document().undo();
+
+        // «Fortgeschritten»: die volle Leiste wie bisher
+        window.perspectives()->setCurrent(Perspective::Advanced);
+        QVERIFY(!bar->isCompact());
+        ed.setSelection({r});
+        QTRY_VERIFY(!shown("compactFillColor"));
+        QVERIFY(!shown("compactCorners") && !shown("compactMore"));
+        int fields = 0;
+        for (QDoubleSpinBox* s : bar->findChildren<QDoubleSpinBox*>())
+            fields += s->isVisible() ? 1 : 0;
+        QVERIFY2(fields >= 8, qPrintable(QString::number(fields))); // Lage, Grösse, Skalierung, Drehung, Eckenradien
+        simpleCleanUp(window);
+    }
+
+    // Farbaufklapper: Hausfarben des CI kommen als Verweis (Farbstil), damit eine CI-Änderung das Objekt erreicht
+    void simpleColorPopupCiReference()
+    {
+        PerspectiveScope scope;
+        MainWindow window;
+        QVERIFY(simpleOpen(window));
+        Editor& ed = window.canvas()->editor();
+        ed.applyCi(ci::merge({ciCustomerPackage(false)}), {}, QStringLiteral("CI"));
+        const QList<std::pair<QString, Color>> named = ed.ciLink().namedColors();
+        QVERIFY(!named.isEmpty());
+        const NodeId r = ed.addObject(std::make_unique<RectangleObject>(QSizeF(40, 30)), QStringLiteral("R"));
+        ed.setSelection({r});
+        PropertyBar* bar = window.propertyBar();
+        QTRY_VERIFY(simpleVisible(bar, QStringLiteral("compactFillColor")));
+        QTest::mouseClick(qobject_cast<QToolButton*>(simpleVisible(bar, QStringLiteral("compactFillColor"))), Qt::LeftButton);
+        SimpleColorPopup* popup = nullptr;
+        QTRY_VERIFY((popup = window.findChild<SimpleColorPopup*>()) && popup->isVisible());
+        QCOMPARE(popup->ciColors().size(), named.size());
+        QToolButton* house = nullptr;
+        for (QToolButton* b : popup->findChildren<QToolButton*>(QStringLiteral("ciColor")))
+            if (b->property("ciName").toString() == named.first().first)
+                house = b;
+        QVERIFY(house);
+        QVERIFY(house->toolTip().contains(QStringLiteral("Hausfarbe")));
+        simpleShots(*popup, QStringLiteral("farben"));
+        QTest::mouseClick(house, Qt::LeftButton);
+        const auto* rect = ed.document().findAs<RectangleObject>(r);
+        QCOMPARE(rect->fillColorStyle(), named.first().first);
+        QCOMPARE(rect->style().fill.color, named.first().second);
+        simpleCleanUp(window);
+    }
+
+    // Seitenstreifen: Miniaturen (zwischengespeichert), aktuelle Seite markiert, Klick wechselt, «+» fügt eine Seite gleicher
+    // Grösse ein (ein Rückgängig-Schritt), Ziehen ordnet um (ein Rückgängig-Schritt), Duplizieren und Löschen,
+    // Rasteransicht und Zoomfeld
+    void simplePageStripAddReorder()
+    {
+        PerspectiveScope scope;
+        MainWindow window;
+        QVERIFY(simpleOpen(window));
+        Editor& ed = window.canvas()->editor();
+        Document& doc = ed.document();
+        ed.setPageSize(QSizeF(148, 210), true);
+        SimplePageStrip* strip = window.simplePageStrip();
+        PageThumbnailList* list = strip->list();
+        QTRY_VERIFY(strip->isVisible());
+        QCOMPARE(list->count(), 1);
+        auto rect = std::make_unique<RectangleObject>(QSizeF(148, 100));
+        Style red;
+        red.fill = Fill::solid(Color(255, 0, 0));
+        rect->setStyle(red);
+        ed.addObject(std::move(rect), QStringLiteral("R"));
+        strip->updateThumbnails();
+        QCOMPARE(strip->thumbnailCount(), 1);
+        const QImage thumb = list->item(0)->icon().pixmap(64).toImage();
+        bool hasRed = false;
+        for (int y = 0; y < thumb.height() && !hasRed; ++y)
+            for (int x = 0; x < thumb.width() && !hasRed; ++x)
+                hasRed = qRed(thumb.pixel(x, y)) > 200 && qGreen(thumb.pixel(x, y)) < 60 && qAlpha(thumb.pixel(x, y)) > 200;
+        QVERIFY(hasRed);
+        const int rendered = strip->renderedCount();
+        strip->updateThumbnails();
+        QCOMPARE(strip->renderedCount(), rendered); // unverändert: aus dem Zwischenspeicher
+
+        int undo = doc.undoCount();
+        QTest::mouseClick(strip->addPageButton(), Qt::LeftButton);
+        QCOMPARE(doc.pageCount(), 2);
+        QCOMPARE(ed.currentPageIndex(), 1);
+        QCOMPARE(doc.page(1).size(), QSizeF(148, 210));
+        QCOMPARE(doc.undoCount(), undo + 1);
+        QTest::mouseClick(strip->addPageButton(), Qt::LeftButton);
+        QCOMPARE(doc.pageCount(), 3);
+        QCOMPARE(list->count(), 3);
+        QCOMPARE(list->currentItem(), list->item(2)); // aktuelle Seite markiert
+        // Nummer unter der Miniatur (kompakter Streifen bei niedrigem Fenster: in der Miniatur, für Bildschirmleser als Text)
+        QCOMPARE(strip->isCompact() ? list->item(2)->data(Qt::AccessibleTextRole).toString() : list->item(2)->text(), QStringLiteral("3"));
+        strip->updateThumbnails();
+        QCOMPARE(strip->thumbnailCount(), 3);
+        QCOMPARE(strip->renderedCount(), rendered + 2); // nur die neuen Seiten
+
+        // Klick wechselt die Seite
+        QTest::mouseClick(list->viewport(), Qt::LeftButton, {}, list->visualItemRect(list->item(0)).center());
+        QCOMPARE(ed.currentPageIndex(), 0);
+        // Seite 1 hinter Seite 3 ziehen
+        const NodeId first = doc.page(0).id();
+        undo = doc.undoCount();
+        const QRect a = list->visualItemRect(list->item(0));
+        const QRect b = list->visualItemRect(list->item(2));
+        const QPoint start = a.center();
+        const QPoint end(b.right() - 3, b.center().y());
+        QTest::mousePress(list->viewport(), Qt::LeftButton, {}, start);
+        for (int i = 1; i <= 8; ++i)
+            QTest::mouseMove(list->viewport(), start + (end - start) * i / 8);
+        QTest::mouseRelease(list->viewport(), Qt::LeftButton, {}, end);
+        QCOMPARE(doc.page(2).id(), first);
+        QCOMPARE(doc.undoCount(), undo + 1);
+        doc.undo();
+        QCOMPARE(doc.page(0).id(), first);
+
+        // Kontextmenü: Duplizieren, Löschen
+        auto menuCommand = [](const QString& name) {
+            QTimer::singleShot(0, [name] {
+                if (auto* menu = qobject_cast<QMenu*>(QApplication::activePopupWidget())) {
+                    for (QAction* a : menu->actions())
+                        if (a->objectName() == name)
+                            a->trigger();
+                    menu->close();
+                }
+            });
+        };
+        menuCommand(QStringLiteral("simplePageDuplicate"));
+        strip->showPageMenu(1, list->viewport()->mapToGlobal(list->visualItemRect(list->item(1)).center()));
+        QCOMPARE(doc.pageCount(), 4);
+        QCOMPARE(ed.currentPageIndex(), 2);
+        menuCommand(QStringLiteral("simplePageDelete"));
+        strip->showPageMenu(2, list->viewport()->mapToGlobal(list->visualItemRect(list->item(2)).center()));
+        QCOMPARE(doc.pageCount(), 3);
+
+        // Rasteransicht = Mehrseitenansicht
+        QTest::mouseClick(strip->gridButton(), Qt::LeftButton);
+        QVERIFY(window.canvas()->multiPageView());
+        QTest::mouseClick(strip->gridButton(), Qt::LeftButton);
+        QVERIFY(!window.canvas()->multiPageView());
+        // Zoomfeld
+        strip->zoomBox()->lineEdit()->setText(QStringLiteral("150 %"));
+        emit strip->zoomBox()->lineEdit()->editingFinished();
+        QVERIFY2(std::abs(window.canvas()->zoomPercent() - 150.0) < 1.0, qPrintable(QString::number(window.canvas()->zoomPercent())));
+        QTRY_COMPARE(strip->zoomBox()->currentText(), QStringLiteral("150 %"));
+        window.canvas()->fitPage();
+        strip->updateThumbnails();
+        simpleShots(*window.findChild<QDockWidget*>(QStringLiteral("simplePageStrip")), QStringLiteral("seitenstreifen"));
+        simpleCleanUp(window);
+    }
+
+    // Herunterladen nach Zweck: Aufklapper über den Akzentknopf (echte Klicks), PDF für die Druckerei mit Endformat und
+    // Anschnitt (TrimBox/BleedBox), Bilder je Seite mit Nummer, Bildschirmformate in ihren Pixeln, PDF zum Verschicken, SVG
+    void simpleDownloadPurposes()
+    {
+        PerspectiveScope scope;
+        QTemporaryDir dir;
+        QString asked;
+        download::setPathProvider([&dir, &asked](QWidget*, download::Purpose purpose, const QString& suggestion) {
+            asked = suggestion;
+            return dir.filePath(QStringLiteral("karte.") + download::suffix(purpose));
+        });
+        const auto reset = qScopeGuard([] {
+            download::setPathProvider({});
+            QSettings().remove(QStringLiteral("simple/downloadPurpose"));
+        });
+        MainWindow window;
+        QVERIFY(simpleOpen(window));
+        Editor& ed = window.canvas()->editor();
+        ed.setPageSize(QSizeF(148, 210), true);
+        auto rect = std::make_unique<RectangleObject>(QSizeF(148, 60));
+        Style red;
+        red.fill = Fill::solid(Color(255, 0, 0));
+        red.stroke.reset();
+        rect->setStyle(red);
+        ed.addObject(std::move(rect), QStringLiteral("R")); // bis an den Rand: der Anschnitt wird gespiegelt
+        ed.insertPage(1);
+        ed.setCurrentPageIndex(0);
+        QCOMPARE(ed.document().pageCount(), 2);
+
+        QTest::mouseClick(window.simpleTopBar()->downloadButton(), Qt::LeftButton);
+        DownloadPanel* panel = nullptr;
+        QTRY_VERIFY((panel = window.findChild<DownloadPanel*>()) && panel->isVisible());
+        QCOMPARE(panel->purposeButton(download::Purpose::PrintPdf)->text(), QStringLiteral("PDF für die Druckerei"));
+        QCOMPARE(panel->purposeButton(download::Purpose::SendPdf)->text(), QStringLiteral("PDF zum Verschicken"));
+        QCOMPARE(MainWindow::windowHelpTopic(panel), QStringLiteral("simple-download"));
+        simpleShots(*panel, QStringLiteral("herunterladen"));
+        QTest::mouseClick(panel->purposeButton(download::Purpose::PrintPdf), Qt::LeftButton);
+        QVERIFY(panel->allPagesButton()->isChecked());
+        QCOMPARE(panel->pages(), (QList<int>{0, 1}));
+        // ungültige Seiten: Knopf aus
+        QTest::mouseClick(panel->somePagesButton(), Qt::LeftButton);
+        panel->pagesField()->clear();
+        QTest::keyClicks(panel->pagesField(), QStringLiteral("x"));
+        QVERIFY(!panel->downloadButton()->isEnabled());
+        QTest::mouseClick(panel->allPagesButton(), Qt::LeftButton);
+        QVERIFY(panel->downloadButton()->isEnabled());
+        QTest::mouseClick(panel->downloadButton(), Qt::LeftButton);
+        const QString print = dir.filePath(QStringLiteral("karte.pdf"));
+        QTRY_VERIFY(QFileInfo::exists(print));
+        QVERIFY2(asked.endsWith(QStringLiteral("druckfertig.pdf")), qPrintable(asked));
+        QVERIFY(window.statusBar()->currentMessage().contains(QDir::toNativeSeparators(print)));
+        const QString text = simplePdfText(print);
+        const QRectF trim = simplePdfBox(text, QStringLiteral("TrimBox")), bleedBox = simplePdfBox(text, QStringLiteral("BleedBox")),
+                     media = simplePdfBox(text, QStringLiteral("MediaBox"));
+        QVERIFY2(std::abs(trim.width() - 148) < 0.05 && std::abs(trim.height() - 210) < 0.05, qPrintable(QStringLiteral("TrimBox %1 x %2").arg(trim.width()).arg(trim.height())));
+        QVERIFY2(std::abs(bleedBox.width() - 154) < 0.05 && std::abs(bleedBox.height() - 216) < 0.05,
+                 qPrintable(QStringLiteral("BleedBox %1 x %2").arg(bleedBox.width()).arg(bleedBox.height())));
+        QVERIFY(std::abs(bleedBox.left() - (trim.left() - 3.0)) < 0.05);
+        QVERIFY(media.width() >= bleedBox.width() - 0.05 && media.height() >= bleedBox.height() - 0.05);
+        {
+            QFile f(print);
+            QVERIFY(f.open(QIODevice::ReadOnly));
+            QString error;
+            QCOMPARE(int(pdf::read(f.readAll(), &error).size()), 2);
+        }
+        QCOMPARE(QSettings().value(QStringLiteral("simple/downloadPurpose")).toInt(), int(download::Purpose::PrintPdf));
+
+        // Bild PNG: je Seite eine Datei mit Nummer, 150 dpi
+        QString error;
+        QStringList written = window.downloadFor(int(download::Purpose::Png), {0, 1}, dir.filePath(QStringLiteral("bild.png")), &error);
+        QVERIFY2(error.isEmpty(), qPrintable(error));
+        QCOMPARE(written, (QStringList{dir.filePath(QStringLiteral("bild-1.png")), dir.filePath(QStringLiteral("bild-2.png"))}));
+        const QImage png(written.first());
+        QVERIFY2(std::abs(png.width() - 874) <= 1 && std::abs(png.height() - 1240) <= 1, qPrintable(QStringLiteral("%1 x %2").arg(png.width()).arg(png.height())));
+        QVERIFY(qRed(png.pixel(5, 5)) > 200 && qGreen(png.pixel(5, 5)) < 60);
+        QVERIFY(QFileInfo::exists(written.last()));
+        // Eine Seite: ohne Nummer
+        written = window.downloadFor(int(download::Purpose::Jpg), {1}, dir.filePath(QStringLiteral("seite.jpg")), &error);
+        QCOMPARE(written, QStringList{dir.filePath(QStringLiteral("seite.jpg"))});
+        QVERIFY(!QImage(written.first()).isNull());
+        // PDF zum Verschicken und SVG
+        written = window.downloadFor(int(download::Purpose::SendPdf), {0, 1}, dir.filePath(QStringLiteral("versand.pdf")), &error);
+        QCOMPARE(written.size(), 1);
+        {
+            QFile f(written.first());
+            QVERIFY(f.open(QIODevice::ReadOnly));
+            QCOMPARE(int(pdf::read(f.readAll(), &error).size()), 2);
+        }
+        written = window.downloadFor(int(download::Purpose::Svg), {0, 1}, dir.filePath(QStringLiteral("vektor.svg")), &error);
+        QCOMPARE(written.size(), 2);
+        for (const QString& file : written) {
+            QFile f(file);
+            QVERIFY(f.open(QIODevice::ReadOnly));
+            QVERIFY(f.readAll().contains("<svg"));
+        }
+        // Bildschirmformat: genau seine Pixel
+        const double px = 25.4 / 96.0;
+        ed.setPageSize(QSizeF(1080 * px, 1350 * px), true);
+        written = window.downloadFor(int(download::Purpose::Png), {0}, dir.filePath(QStringLiteral("beitrag.png")), &error);
+        QCOMPARE(QImage(written.value(0)).size(), QSize(1080, 1350));
+        simpleCleanUp(window);
+    }
+
+    // «Grösse ändern …»: Vorgabe eine Kopie im neuen Format, der Inhalt gleichmässig eingepasst und mittig; «Dieses Dokument
+    // ändern» als ein Rückgängig-Schritt; der Dialog mit Formaten, Ausrichtung, eigener Grösse und Hilfe
+    void simpleResizeDocument()
+    {
+        PerspectiveScope scope;
+        MainWindow window;
+        QVERIFY(simpleOpen(window));
+        Editor& ed = window.canvas()->editor();
+        ed.setPageSize(QSizeF(210, 297), true);
+        Style blue;
+        blue.fill = Fill::solid(Color(30, 90, 200));
+        blue.stroke.reset();
+        auto center = std::make_unique<RectangleObject>(QSizeF(100, 50));
+        center->setStyle(blue);
+        center->setTransform(QTransform::fromTranslate(55, 123.5));
+        const NodeId c = ed.addObject(std::move(center), QStringLiteral("Mitte"));
+        auto corner = std::make_unique<RectangleObject>(QSizeF(20, 20));
+        corner->setStyle(blue);
+        const NodeId k = ed.addObject(std::move(corner), QStringLiteral("Ecke"));
+        auto boundsOf = [&ed](NodeId id) {
+            ed.setSelection({id});
+            return ed.selectionBounds();
+        };
+        const QRectF centerBefore = boundsOf(c), cornerBefore = boundsOf(k);
+        const Document* original = &ed.document();
+        const int documents = ed.documentCount();
+        const double px = 25.4 / 96.0;
+        const QSizeF square(1080 * px, 1080 * px);
+        QVERIFY(window.resizeDocumentTo(square, true, QStringLiteral("Instagram quadratisch")));
+        QCOMPARE(ed.documentCount(), documents + 1);
+        QVERIFY(&ed.document() != original);
+        QCOMPARE(original->page(0).size(), QSizeF(210, 297)); // das Original bleibt
+        QCOMPARE(ed.document().page(0).size(), square);
+        QCOMPARE(window.documentBaseName(), QStringLiteral("Unbenannt (Instagram quadratisch)"));
+        QVERIFY(window.simpleTopBar()->formatLabel()->text().startsWith(QStringLiteral("Instagram quadratisch")));
+        const QTransform m = Editor::fitTransform(QSizeF(210, 297), square);
+        auto near = [](const QRectF& a, const QRectF& b) {
+            return std::abs(a.left() - b.left()) < 0.01 && std::abs(a.top() - b.top()) < 0.01 && std::abs(a.width() - b.width()) < 0.01
+                   && std::abs(a.height() - b.height()) < 0.01;
+        };
+        QVERIFY(ed.document().find(c) && ed.document().find(k)); // Kennungen bleiben in der Kopie
+        QVERIFY2(near(boundsOf(c), m.mapRect(centerBefore)), "Mitte eingepasst");
+        QVERIFY2(near(boundsOf(k), m.mapRect(cornerBefore)), "Ecke eingepasst");
+        // gleichmässig und mittig: Mitte bleibt Mitte
+        QVERIFY(std::abs(boundsOf(c).center().x() - square.width() / 2) < 0.01 && std::abs(boundsOf(c).center().y() - square.height() / 2) < 0.01);
+        // Dieses Dokument ändern: ein Rückgängig-Schritt
+        const int undo = ed.document().undoCount();
+        QVERIFY(window.resizeDocumentTo(QSizeF(297, 210), false));
+        QCOMPARE(ed.document().page(0).size(), QSizeF(297, 210));
+        QCOMPARE(ed.document().undoCount(), undo + 1);
+        ed.document().undo();
+        QCOMPARE(ed.document().page(0).size(), square);
+        QVERIFY(near(boundsOf(c), m.mapRect(centerBefore)));
+
+        // Dialog
+        ResizeDocumentDialog dialog(QStringLiteral("Plakat"), QSizeF(297, 420), &window);
+        QCOMPARE(MainWindow::windowHelpTopic(&dialog), QStringLiteral("simple-resize"));
+        QCOMPARE(dialog.selectedFormat(), QStringLiteral("a4"));
+        QVERIFY(dialog.selectFormat(QStringLiteral("instagram-post")));
+        QVERIFY(std::abs(dialog.chosenSize().width() - 1080 * px) < 1e-6 && std::abs(dialog.chosenSize().height() - 1350 * px) < 1e-6);
+        QVERIFY(!dialog.findChild<QRadioButton*>(QStringLiteral("resizeLandscape"))->isEnabled());
+        QVERIFY(dialog.selectFormat(QStringLiteral("a4")));
+        dialog.setLandscape(true);
+        QCOMPARE(dialog.chosenSize(), QSizeF(297, 210));
+        QCOMPARE(dialog.formatName(), QStringLiteral("A4 Querformat"));
+        dialog.setCustomSize(QSizeF(100, 50));
+        QCOMPARE(dialog.chosenSize(), QSizeF(100, 50));
+        auto* ok = dialog.findChild<QDialogButtonBox*>()->button(QDialogButtonBox::Ok);
+        QCOMPARE(ok->text(), QStringLiteral("Kopie anlegen"));
+        dialog.setChangeThisDocument(true);
+        QCOMPARE(ok->text(), QStringLiteral("Grösse ändern"));
+        dialog.selectFormat(QStringLiteral("a3"));
+        dialog.show();
+        QVERIFY(QTest::qWaitForWindowExposed(&dialog));
+        simpleShots(dialog, QStringLiteral("groesse-aendern"));
+        dialog.hide();
+
+        // Über den Knopf der oberen Leiste: Dialog, A5, dieses Dokument
+        QTimer::singleShot(0, [] {
+            if (auto* d = qobject_cast<ResizeDocumentDialog*>(QApplication::activeModalWidget())) {
+                d->selectFormat(QStringLiteral("a5"));
+                d->setLandscape(false);
+                d->setChangeThisDocument(true);
+                d->accept();
+            }
+        });
+        const int windows = ed.documentCount();
+        QTest::mouseClick(window.simpleTopBar()->resizeButton(), Qt::LeftButton);
+        QCOMPARE(ed.document().page(0).size(), QSizeF(148, 210));
+        QCOMPARE(ed.documentCount(), windows);
+        simpleCleanUp(window);
+    }
+
+    // «Startseite» in der oberen Leiste: die Startseite über den offenen Dokumenten, Befehle ruhen; zurück per Knopf,
+    // durch ein neues Dokument oder den Wechsel zu «Fortgeschritten»
+    void simpleStartPageOverlay()
+    {
+        PerspectiveScope scope;
+        MainWindow window;
+        QVERIFY(simpleOpen(window));
+        SimpleTopBar* top = window.simpleTopBar();
+        auto* workspace = qobject_cast<QStackedWidget*>(window.centralWidget());
+        auto* start = window.findChild<StartPanel*>();
+        auto* mdi = window.findChild<QMdiArea*>();
+        QVERIFY(workspace && start && mdi);
+        Editor& ed = window.canvas()->editor();
+        const NodeId id = ed.addObject(std::make_unique<RectangleObject>(QSizeF(40, 30)), QStringLiteral("R"));
+        QAction* undo = window.findChild<QAction*>(QStringLiteral("editUndo"));
+        QVERIFY(undo && undo->isEnabled());
+        const int documents = ed.documentCount();
+        QTest::mouseClick(top->startButton(), Qt::LeftButton);
+        QVERIFY(window.isStartPageShown());
+        QCOMPARE(workspace->currentWidget(), start);
+        QVERIFY(top->startButton()->isChecked());
+        QVERIFY(!undo->isEnabled()); // Befehle für das Dokument ruhen
+        QVERIFY(top->isEnabled() && top->startButton()->isEnabled() && !top->downloadButton()->isEnabled());
+        QCOMPARE(ed.documentCount(), documents);
+        QVERIFY(ed.document().find(id));
+        simpleShots(window, QStringLiteral("startseite"));
+        QTest::mouseClick(top->startButton(), Qt::LeftButton);
+        QVERIFY(!window.isStartPageShown());
+        QCOMPARE(workspace->currentWidget(), mdi);
+        QVERIFY(undo->isEnabled() && top->downloadButton()->isEnabled());
+        // Ein neues Dokument beendet die Startseite
+        QTest::mouseClick(top->startButton(), Qt::LeftButton);
+        QVERIFY(window.isStartPageShown());
+        window.createDocument(QSizeF(100, 100), 1);
+        QVERIFY(!window.isStartPageShown());
+        QCOMPARE(workspace->currentWidget(), mdi);
+        QCOMPARE(ed.documentCount(), documents + 1);
+        QVERIFY(!top->startButton()->isChecked());
+        // Wechsel zu «Fortgeschritten» ebenso
+        QTest::mouseClick(top->startButton(), Qt::LeftButton);
+        QVERIFY(window.isStartPageShown());
+        window.perspectives()->setCurrent(Perspective::Advanced);
+        QVERIFY(!window.isStartPageShown());
+        QCOMPARE(workspace->currentWidget(), mdi);
+        QVERIFY(window.findChild<QAction*>(QStringLiteral("editSelectAll"))->isEnabled()); // neues Dokument: ohne Rückgängig
+        simpleCleanUp(window);
+    }
+
+    // --- «Einfach»: Seitenleiste (ROKA 14.12.2026, Etappe B1) ---------------------------------------------------------
+
+private:
+    // Hauptfenster in «Einfach» (gezeigt, aktiv); liefert die Seitenleiste
+    static SimpleSidebar* openSimple(MainWindow& window)
+    {
+        window.resize(1400, 900);
+        window.show();
+        window.activateWindow();
+        if (!QTest::qWaitForWindowActive(&window))
+            return nullptr;
+        window.perspectives()->setCurrent(Perspective::Simple);
+        QCoreApplication::processEvents();
+        return window.simpleSidebar();
+    }
+    // Ablegen wie beim echten Ziehen: Eintreten, Bewegen, Loslassen; true = angenommen
+    static bool dropOn(QWidget* target, const QPoint& pos, const QMimeData* mime)
+    {
+        QDragEnterEvent enter(pos, Qt::CopyAction, mime, Qt::LeftButton, {});
+        QApplication::sendEvent(target, &enter);
+        QDragMoveEvent moving(pos, Qt::CopyAction, mime, Qt::LeftButton, {});
+        QApplication::sendEvent(target, &moving);
+        QDropEvent drop(QPointF(pos), Qt::CopyAction, mime, Qt::LeftButton, {});
+        QApplication::sendEvent(target, &drop);
+        return drop.isAccepted();
+    }
+    static QString writePng(const QString& path, const QSize& size, const QColor& color)
+    {
+        QImage img(size, QImage::Format_RGB32);
+        img.fill(color);
+        img.save(path, "PNG");
+        return path;
+    }
+    // Ziehen aus der Leiste: die Ziehdaten abfangen statt QDrag (Offscreen kennt kein echtes Ziehen)
+    struct DragCatcher {
+        std::unique_ptr<QMimeData> mime;
+        DragCatcher()
+        {
+            simpledrag::setHandler([this](QMimeData* m) { mime.reset(m); });
+        }
+        ~DragCatcher() { simpledrag::setHandler({}); }
+    };
+    // Mit der Maus ziehen: drücken, zweimal bewegen (Ziehbeginn), loslassen
+    static void dragFrom(QWidget* w, const QPoint& from)
+    {
+        QTest::mousePress(w, Qt::LeftButton, {}, from);
+        QTest::mouseMove(w, from + QPoint(8, 2));
+        QTest::mouseMove(w, from + QPoint(40, 6));
+        QTest::mouseRelease(w, Qt::LeftButton, {}, from + QPoint(40, 6));
+    }
+    static void sidebarShot(QWidget& w, const QString& name)
+    {
+        if (const QString dir = qEnvironmentVariable("VEK_SCREENSHOT_DIR"); !dir.isEmpty()) {
+            QTest::qWait(120); // Leisten und neu aufgebaute Register fertig anordnen
+            w.grab().save(dir + QStringLiteral("/einfach-") + name + QStringLiteral(".png"));
+        }
+    }
+    static void cleanDocuments(MainWindow& window)
+    {
+        Editor& ed = window.canvas()->editor();
+        for (int i = 0; i < ed.documentCount(); ++i)
+            ed.documentAt(i).setClean();
+    }
+
+private slots:
+    // Seitenleiste nur in «Einfach»: links angedockt, nicht abdockbar; neun Register in fester Reihenfolge, Klick zeigt,
+    // Klick auf das aktive klappt zu; «?» je Register; Inhalt ersetzbar (Etappe C: KI)
+    void simpleSidebarRegisters()
+    {
+        PerspectiveScope scope;
+        MainWindow window;
+        window.resize(1400, 900);
+        window.show();
+        QVERIFY(QTest::qWaitForWindowExposed(&window));
+        SimpleSidebar* bar = window.simpleSidebar();
+        QVERIFY(bar);
+        QCOMPARE(bar->objectName(), QStringLiteral("simpleSidebar"));
+        QCOMPARE(bar->features(), QDockWidget::NoDockWidgetFeatures);
+        QVERIFY(!bar->isVisible()); // «Fortgeschritten» wie bisher
+        QVERIFY(window.perspectives()->registeredWidgets(Perspective::Simple).contains(bar));
+        window.perspectives()->setCurrent(Perspective::Simple);
+        QTRY_VERIFY(bar->isVisible());
+        QCOMPARE(window.dockWidgetArea(bar), Qt::LeftDockWidgetArea);
+        QCOMPARE(bar->registers(), (QStringList{QStringLiteral("vorlagen"), QStringLiteral("layouts"), QStringLiteral("elemente"),
+                                                QStringLiteral("text"), QStringLiteral("fotos"), QStringLiteral("bildersuche"), QStringLiteral("marke"),
+                                                QStringLiteral("ki"), QStringLiteral("ebenen")}));
+        QStringList titles;
+        for (const QString& id : bar->registers()) {
+            QToolButton* b = bar->registerButton(id);
+            QVERIFY2(b && b->isVisible() && !b->icon().isNull(), qPrintable(id));
+            titles << b->text();
+        }
+        QCOMPARE(titles, (QStringList{QStringLiteral("Vorlagen"), QStringLiteral("Layouts"), QStringLiteral("Elemente"), QStringLiteral("Text"),
+                                      QStringLiteral("Fotos"), QStringLiteral("Bildersuche"), QStringLiteral("Marke"), QStringLiteral("KI"),
+                                      QStringLiteral("Ebenen")}));
+        QCOMPARE(bar->current(), QStringLiteral("vorlagen"));
+        auto* drawer = bar->findChild<QWidget*>(QStringLiteral("simpleDrawer"));
+        QVERIFY(drawer && drawer->isVisible());
+        QVERIFY2(bar->width() >= 72 + 280, qPrintable(QString::number(bar->width())));
+        // Klick zeigt das Register, ein zweiter Klick klappt die Schublade zu, ein dritter wieder auf
+        QTest::mouseClick(bar->registerButton(QStringLiteral("elemente")), Qt::LeftButton);
+        QCOMPARE(bar->current(), QStringLiteral("elemente"));
+        QVERIFY(bar->registerButton(QStringLiteral("elemente"))->isChecked());
+        QVERIFY(!bar->registerButton(QStringLiteral("vorlagen"))->isChecked());
+        QVERIFY(bar->registerWidget(QStringLiteral("elemente"))->isVisible());
+        QTest::mouseClick(bar->registerButton(QStringLiteral("elemente")), Qt::LeftButton);
+        QVERIFY(!bar->isExpanded() && bar->current().isEmpty());
+        QVERIFY(!drawer->isVisible());
+        QTRY_VERIFY2(bar->width() < 120, qPrintable(QString::number(bar->width())));
+        QTest::mouseClick(bar->registerButton(QStringLiteral("elemente")), Qt::LeftButton);
+        QVERIFY(bar->isExpanded() && drawer->isVisible());
+        QTRY_VERIFY(bar->width() >= 72 + 280);
+        // «?»: Hilfe zum Register (simple-<Register>, bis Etappe C der nächste vorhandene Abschnitt)
+        QStringList missing;
+        for (const QString& id : bar->registers()) {
+            const QString topic = SimpleSidebar::helpTopic(id);
+            if (!germanHelpAnchors().contains(topic))
+                missing << id + QStringLiteral(" -> ") + topic;
+        }
+        QVERIFY2(missing.isEmpty(), qPrintable(missing.join(QStringLiteral(", "))));
+        QCOMPARE(SimpleSidebar::helpTopic(QStringLiteral("fotos")),
+                 germanHelpAnchors().contains(QStringLiteral("simple-fotos")) ? QStringLiteral("simple-fotos") : QStringLiteral("bilder-importieren"));
+        QCOMPARE(SimpleSidebar::helpTopic(QStringLiteral("bildersuche")),
+                 germanHelpAnchors().contains(QStringLiteral("simple-bildersuche")) ? QStringLiteral("simple-bildersuche") : QStringLiteral("dlg-image-search"));
+        auto* help = bar->findChild<QToolButton*>(QStringLiteral("simpleRegisterHelp"));
+        QVERIFY(help && help->isVisible());
+        QTest::mouseClick(help, Qt::LeftButton);
+        HelpWindow* helpWindow = nullptr;
+        QTRY_VERIFY((helpWindow = window.findChild<HelpWindow*>()) != nullptr);
+        QVERIFY(helpWindow->pageFor(SimpleSidebar::helpTopic(QStringLiteral("elemente"))).startsWith(helpWindow->currentPage()));
+        helpWindow->close();
+        // Inhalt ersetzen (Etappe C setzt so das KI-Register ein)
+        QPointer<QWidget> old = bar->registerWidget(QStringLiteral("ki"));
+        auto* replacement = new QLabel(QStringLiteral("Ersatz"));
+        bar->setRegisterWidget(QStringLiteral("ki"), replacement);
+        QCOMPARE(bar->registerWidget(QStringLiteral("ki")), replacement);
+        QTRY_VERIFY(!old);
+        bar->setCurrent(QStringLiteral("ki"));
+        QVERIFY(replacement->isVisible());
+        // Leistenmenü (Rechtsklick auf Leisten): die Seitenleiste lässt sich nicht abschalten
+        QVERIFY(!bar->toggleViewAction()->isEnabled());
+        // «Fortgeschritten»: unsichtbar, die Buchstaben ohne Kürzel
+        window.perspectives()->setCurrent(Perspective::Advanced);
+        QVERIFY(!bar->isVisible());
+        for (QAction* a : bar->letterActions())
+            QVERIFY2(a->shortcut().isEmpty(), qPrintable(a->objectName()));
+        window.perspectives()->setCurrent(Perspective::Simple);
+        QVERIFY(bar->isVisible());
+        QCOMPARE(bar->letterActions().first()->shortcut(), QKeySequence(Qt::Key_T));
+        // Bildschirmfotos aller Register (hell und dunkel) zur eigenen Kontrolle
+        if (!qEnvironmentVariable("VEK_SCREENSHOT_DIR").isEmpty()) {
+            Editor& ed = window.canvas()->editor();
+            bar->insertElement(QStringLiteral("frame-arch"), QPointF(60, 90));
+            bar->insertText(QStringLiteral("heading"), QPointF(105, 40));
+            bar->insertElement(QStringLiteral("star"), QPointF(150, 200));
+            ed.clearSelection();
+            bar->setRegisterWidget(QStringLiteral("ki"), new SimpleKiPanel(*window.simpleImageTools()));
+            const QString schemeKey = QString::fromLatin1(theme::SettingKey);
+            const auto light = qScopeGuard([schemeKey] {
+                Options::instance().set(schemeKey, 1);
+                theme::apply(theme::Scheme::Light);
+            });
+            for (const char* scheme : {"hell", "dunkel"}) {
+                const bool dark = QLatin1String(scheme) == QLatin1String("dunkel");
+                Options::instance().set(schemeKey, dark ? 2 : 1);
+                theme::apply(dark ? theme::Scheme::Dark : theme::Scheme::Light);
+                for (const QString& id : bar->registers()) {
+                    bar->setCurrent(id);
+                    QTest::qWait(60);
+                    sidebarShot(window, QStringLiteral("leiste-%1-%2").arg(id, QLatin1String(scheme)));
+                }
+            }
+        }
+        cleanDocuments(window);
+    }
+
+    // Elemente: Klick fügt mitten auf der Seite ein (etwa ein Drittel der Seitenbreite, Vorgabestil, gewählt); Ziehen einer
+    // Kachel legt das Element an die Ablagestelle (echte Mausereignisse auf der Kachel, Ablegen auf der Zeichenfläche)
+    void simpleInsertElementsByClickAndDrag()
+    {
+        PerspectiveScope scope;
+        MainWindow window;
+        SimpleSidebar* bar = openSimple(window);
+        QVERIFY(bar);
+        Editor& ed = window.canvas()->editor();
+        Canvas* canvas = window.canvas();
+        bar->setCurrent(QStringLiteral("elemente"));
+        const QSizeF page = ed.currentPage().size();
+        const QPointF middle(page.width() / 2, page.height() / 2);
+        // Kacheln der Übersicht (Register «Elemente» seit 15.12.2026: virtuelle Listen je Abschnitt)
+        auto* elements = qobject_cast<simple::ElementsRegister*>(bar->registerWidget(QStringLiteral("elemente")));
+        QVERIFY(elements);
+        elements->ensureBuilt();
+        QTest::qWait(20);
+        struct Tile {
+            simple::TileView* view = nullptr;
+            int row = -1;
+            QWidget* widget() const { return view->viewport(); }
+            QPoint center() const { return view->tileRect(row).center(); }
+        };
+        auto tileOf = [elements](const QString& id) {
+            for (int s = 0; s < simple::SectionCount; ++s)
+                if (simple::TileView* v = elements->overviewView(simple::Section(s)))
+                    if (const int row = v->rowOf(id); row >= 0)
+                        return Tile{v, row};
+            return Tile{};
+        };
+        for (const QString& id : simple::elementIds() + QStringList{QStringLiteral("frame-circle")})
+            QVERIFY2(tileOf(id).view, qPrintable(id)); // die Formen von B1 und ein Rahmen stehen in der Übersicht
+        // Klick: jede Form in der Mitte, gewählt, ein Rückgängig-Schritt
+        const QHash<QString, std::function<bool(const DrawObject*)>> kinds{
+            {QStringLiteral("rect"), [](const DrawObject* o) { return node_cast<RectangleObject>(o) && static_cast<const RectangleObject*>(o)->cornerRadius(RectangleObject::TopLeft) == 0; }},
+            {QStringLiteral("roundrect"), [](const DrawObject* o) { return node_cast<RectangleObject>(o) && static_cast<const RectangleObject*>(o)->cornerRadius(RectangleObject::TopLeft) > 0; }},
+            {QStringLiteral("circle"), [](const DrawObject* o) { return node_cast<EllipseObject>(o) != nullptr; }},
+            {QStringLiteral("triangle"), [](const DrawObject* o) { return node_cast<PolygonObject>(o) && static_cast<const PolygonObject*>(o)->points() == 3; }},
+            {QStringLiteral("star"), [](const DrawObject* o) { return node_cast<PolygonObject>(o) && static_cast<const PolygonObject*>(o)->kind() == PolygonObject::Kind::Star; }},
+            {QStringLiteral("heart"), [](const DrawObject* o) { return node_cast<PerfectShapeObject>(o) != nullptr; }},
+            {QStringLiteral("arrow"), [](const DrawObject* o) { return node_cast<PerfectShapeObject>(o) != nullptr; }},
+            {QStringLiteral("line"), [](const DrawObject* o) { return node_cast<CurveObject>(o) && o->style().stroke.has_value(); }},
+            {QStringLiteral("callout"), [](const DrawObject* o) { return node_cast<PerfectShapeObject>(o) != nullptr; }},
+        };
+        // Farben nach dem Dokument: ohne CI ein Petrol als Hauptfarbe (Linie: Kontur)
+        const Color primary = simple::elementColors(ed).primary;
+        for (auto it = kinds.begin(); it != kinds.end(); ++it) {
+            const Tile tile = tileOf(it.key());
+            QVERIFY2(tile.view, qPrintable(it.key()));
+            const int undo = ed.document().undoCount();
+            QTest::mouseClick(tile.widget(), Qt::LeftButton, {}, tile.center());
+            QCOMPARE(ed.document().undoCount(), undo + 1);
+            QCOMPARE(ed.selectedObjects().size(), 1);
+            const DrawObject* o = ed.selectedObjects().first();
+            QVERIFY2(it.value()(o), qPrintable(it.key()));
+            const QRectF b = o->boundingRect();
+            QVERIFY2(QLineF(b.center(), middle).length() < 0.01, qPrintable(it.key()));
+            // etwa ein Drittel der Seitenbreite (ein Stern reicht nicht ganz an seinen Rahmen)
+            QVERIFY2(std::abs(b.width() - page.width() / 3) < page.width() / 3 * 0.06, qPrintable(QStringLiteral("%1 %2").arg(it.key()).arg(b.width())));
+            if (it.key() == QLatin1String("line"))
+                QVERIFY(o->style().stroke == primary && o->style().fill.isNone());
+            else
+                QVERIFY2(o->style().fill == Fill::solid(primary), qPrintable(it.key()));
+        }
+        // Tabelle: 3 × 3 in der Mitte
+        QPushButton* table = bar->findChild<QPushButton*>(QStringLiteral("simpleInsertTable"));
+        QVERIFY(table);
+        QTest::mouseClick(table, Qt::LeftButton);
+        const auto* t = node_cast<TableObject>(ed.selectedObjects().value(0));
+        QVERIFY(t && t->rows() == 3 && t->columns() == 3);
+        QVERIFY(QLineF(t->boundingRect().center(), middle).length() < 0.01);
+        // Ziehen: die Kachel liefert «shape:circle», abgelegt an einer Stelle der Seite
+        const int before = int(ed.pickableObjects().size());
+        {
+            DragCatcher drag;
+            dragFrom(tileOf(QStringLiteral("circle")).widget(), tileOf(QStringLiteral("circle")).center());
+            QVERIFY(drag.mime);
+            QCOMPARE(QString::fromUtf8(drag.mime->data(SimpleSidebar::mimeFormat())), QStringLiteral("shape:circle"));
+            QCOMPARE(int(ed.pickableObjects().size()), before); // kein Klick nach dem Ziehen
+            const QPoint at = canvas->toScreen(QPointF(50, 60)).toPoint();
+            QVERIFY(dropOn(canvas, at, drag.mime.get()));
+        }
+        QCOMPARE(int(ed.pickableObjects().size()), before + 1);
+        const DrawObject* dropped = ed.selectedObjects().value(0);
+        QVERIFY(node_cast<EllipseObject>(dropped));
+        QVERIFY2(QLineF(dropped->boundingRect().center(), canvas->toDoc(canvas->toScreen(QPointF(50, 60)).toPoint())).length() < 0.01,
+                 qPrintable(QStringLiteral("%1 %2").arg(dropped->boundingRect().center().x()).arg(dropped->boundingRect().center().y())));
+        // Ein Rahmen per Ziehen: leerer SuperClip mit Platzhalter
+        {
+            DragCatcher drag;
+            dragFrom(tileOf(QStringLiteral("frame-circle")).widget(), tileOf(QStringLiteral("frame-circle")).center());
+            QVERIFY(drag.mime);
+            QVERIFY(dropOn(canvas, canvas->toScreen(QPointF(150, 220)).toPoint(), drag.mime.get()));
+        }
+        const auto* clip = node_cast<SuperClipObject>(ed.selectedObjects().value(0));
+        QVERIFY(clip && clip->contents().isEmpty());
+        QVERIFY(bar->placeholderFrames().contains(clip->id()));
+        // In «Fortgeschritten» nimmt die Zeichenfläche keine Elemente aus der Leiste an
+        window.perspectives()->setCurrent(Perspective::Advanced);
+        QVERIFY(bar->placeholderFrames().isEmpty()); // Platzhalter nur in «Einfach»
+        QMimeData shape;
+        shape.setData(SimpleSidebar::mimeFormat(), "shape:rect");
+        const int advancedBefore = int(ed.pickableObjects().size());
+        QVERIFY(!dropOn(canvas, canvas->toScreen(QPointF(50, 60)).toPoint(), &shape));
+        QCOMPARE(int(ed.pickableObjects().size()), advancedBefore);
+        window.perspectives()->setCurrent(Perspective::Simple);
+        cleanDocuments(window);
+    }
+
+    // Fotorahmen: Bild aus dem Dateimanager, aus «Fotos» (Klick bei gewähltem Rahmen, Ziehen) kommt als SuperClip-Inhalt hinein,
+    // deckend und mittig; ein zweites ersetzt das erste; Doppelklick bearbeitet den Inhalt (SuperClip bearbeiten)
+    void simplePhotoFrameAndPhotos()
+    {
+        PerspectiveScope scope;
+        QTemporaryDir dir;
+        const QString wide = writePng(dir.filePath(QStringLiteral("weit.png")), QSize(80, 20), QColor(200, 60, 40));
+        const QString tall = writePng(dir.filePath(QStringLiteral("hoch.png")), QSize(20, 60), QColor(40, 90, 200));
+        MainWindow window;
+        SimpleSidebar* bar = openSimple(window);
+        QVERIFY(bar);
+        Editor& ed = window.canvas()->editor();
+        Canvas* canvas = window.canvas();
+        const NodeId frame = bar->insertElement(QStringLiteral("frame-rounded"));
+        const auto* clip = ed.document().findAs<SuperClipObject>(frame);
+        QVERIFY(clip && clip->frame() && clip->contents().isEmpty());
+        QVERIFY(bar->placeholderFrames().contains(frame));
+        const QRectF f = clip->frame()->boundingRect();
+        ed.clearSelection();
+        // Datei aus dem Dateimanager auf den Rahmen
+        QMimeData files;
+        files.setUrls({QUrl::fromLocalFile(wide)});
+        int undo = ed.document().undoCount();
+        QVERIFY(dropOn(canvas, canvas->toScreen(f.center()).toPoint(), &files));
+        QCOMPARE(ed.document().undoCount(), undo + 1);
+        clip = ed.document().findAs<SuperClipObject>(frame);
+        QCOMPARE(clip->contents().size(), 1);
+        const auto* image = node_cast<ImageObject>(clip->contents().first());
+        QVERIFY(image);
+        const QRectF ib = image->boundingRect();
+        QVERIFY2(ib.contains(f.adjusted(0.01, 0.01, -0.01, -0.01)), "deckend");
+        QVERIFY(QLineF(ib.center(), f.center()).length() < 0.01);
+        QVERIFY(std::abs(ib.height() - f.height()) < 0.01); // breites Bild: die Höhe füllt
+        QVERIFY(bar->placeholderFrames().isEmpty());
+        // Ein zweites Bild ersetzt das erste
+        files.setUrls({QUrl::fromLocalFile(tall)});
+        QVERIFY(dropOn(canvas, canvas->toScreen(f.center()).toPoint(), &files));
+        clip = ed.document().findAs<SuperClipObject>(frame);
+        QCOMPARE(clip->contents().size(), 1);
+        QVERIFY(std::abs(clip->contents().first()->boundingRect().width() - f.width()) < 0.01); // hohes Bild: die Breite füllt
+        // Doppelklick: Foto im Rahmen verschieben (SuperClip bearbeiten)
+        canvas->setTool(ToolId::Pick);
+        QTest::mouseDClick(canvas, Qt::LeftButton, {}, canvas->toScreen(f.center()).toPoint());
+        QCOMPARE(ed.editedSuperClip(), frame);
+        QCOMPARE(ed.selection(), QList<NodeId>{clip->contents().first()->id()});
+        ed.endSuperClipEdit();
+        // Neben den Rahmen abgelegt: gewöhnliches Bild an der Stelle
+        const int images = int(ed.pickableObjects().size());
+        files.setUrls({QUrl::fromLocalFile(wide)});
+        QVERIFY(dropOn(canvas, canvas->toScreen(QPointF(30, 30)).toPoint(), &files));
+        QCOMPARE(int(ed.pickableObjects().size()), images + 1);
+
+        // Bildersuche: das eigene Register der Leiste (ein Treffer als Datei, ohne Netz)
+        bar->setCurrent(QStringLiteral("bildersuche"));
+        auto* photos = qobject_cast<simple::ImageSearchRegister*>(bar->registerWidget(QStringLiteral("bildersuche")));
+        QVERIFY(photos);
+        ImageSearchPanel* search = photos->search();
+        QCOMPARE(search->layoutKind(), ImageSearchPanel::Layout::Compact);
+        imagesearch::Hit hit;
+        hit.source = QStringLiteral("commons");
+        hit.id = QStringLiteral("1");
+        hit.title = QStringLiteral("Seeufer.png");
+        hit.image = hit.preview = QUrl::fromLocalFile(wide);
+        hit.width = 80;
+        hit.height = 20;
+        hit.author = QStringLiteral("Test");
+        hit.license = QStringLiteral("CC0");
+        hit.freeToUse = true;
+        search->showResults({hit}, {});
+        QCOMPARE(search->visibleCount(), 1);
+        QListWidget* list = search->list();
+        QTRY_VERIFY(list->isVisible());
+        const QPoint tile = list->visualItemRect(list->item(0)).center();
+        // Rahmen gewählt: Klick auf die Kachel legt das Foto in den Rahmen
+        ed.setSelection({frame});
+        undo = ed.document().undoCount();
+        QTest::mouseClick(list->viewport(), Qt::LeftButton, {}, tile);
+        QTRY_COMPARE(ed.document().undoCount(), undo + 1);
+        clip = ed.document().findAs<SuperClipObject>(frame);
+        QCOMPARE(clip->contents().size(), 1);
+        QVERIFY(std::abs(clip->contents().first()->boundingRect().height() - f.height()) < 0.01);
+        QVERIFY(clip->contents().first()->name().contains(QStringLiteral("CC0"))); // Nachweis im Namen
+        // Nichts gewählt: als Bild mitten auf der Seite
+        ed.clearSelection();
+        undo = ed.document().undoCount();
+        QTest::mouseClick(list->viewport(), Qt::LeftButton, {}, tile);
+        QTRY_COMPARE(ed.document().undoCount(), undo + 1);
+        const auto* inserted = node_cast<ImageObject>(ed.selectedObjects().value(0));
+        QVERIFY(inserted);
+        const QSizeF page = ed.currentPage().size();
+        QVERIFY(QLineF(inserted->boundingRect().center(), QPointF(page.width() / 2, page.height() / 2)).length() < 0.01);
+        // Ziehen aus der Trefferliste: an die Ablagestelle
+        {
+            DragCatcher drag;
+            dragFrom(list->viewport(), tile);
+            QVERIFY(drag.mime);
+            QCOMPARE(QString::fromUtf8(drag.mime->data(SimpleSidebar::mimeFormat())), QStringLiteral("photo:0"));
+            undo = ed.document().undoCount();
+            QVERIFY(dropOn(canvas, canvas->toScreen(QPointF(160, 40)).toPoint(), drag.mime.get()));
+        }
+        QTRY_COMPARE(ed.document().undoCount(), undo + 1);
+        QVERIFY(QLineF(ed.selectedObjects().value(0)->boundingRect().center(), canvas->toDoc(canvas->toScreen(QPointF(160, 40)).toPoint())).length() < 0.01);
+        sidebarShot(window, QStringLiteral("bildersuche"));
+        // «Fortgeschritten»: ein Bild auf den Rahmen wird wie bisher ein eigenes Bild (Rahmen bleibt, wie er ist)
+        window.perspectives()->setCurrent(Perspective::Advanced);
+        const QByteArray before = serial::toJson(*ed.document().find(frame)).value(QStringLiteral("children")).toArray().last().toObject()
+                                      .value(QStringLiteral("image")).toString().toUtf8();
+        const int count = int(ed.pickableObjects().size());
+        files.setUrls({QUrl::fromLocalFile(tall)});
+        QVERIFY(dropOn(canvas, canvas->toScreen(f.center()).toPoint(), &files));
+        QCOMPARE(int(ed.pickableObjects().size()), count + 1);
+        QCOMPARE(serial::toJson(*ed.document().find(frame)).value(QStringLiteral("children")).toArray().last().toObject()
+                     .value(QStringLiteral("image")).toString().toUtf8(),
+                 before);
+        cleanDocuments(window);
+    }
+
+    // Vorlagen: Suche, Kategorien, passende zuerst; Klick zeigt das Menü; «Auf diese Seite anwenden» und «Als neue Seite
+    // einfügen» (eingepasst und mittig, je ein Rückgängig-Schritt); «Als neues Dokument öffnen»
+    void simpleTemplatesApplyAndInsert()
+    {
+        PerspectiveScope scope;
+        QTemporaryDir global, local;
+        const QString globalBefore = Options::instance().text(QStringLiteral("global/templates/global"));
+        const QString localBefore = Options::instance().text(QStringLiteral("global/templates/local"));
+        const auto restore = qScopeGuard([globalBefore, localBefore] {
+            Options::instance().set(QStringLiteral("global/templates/global"), globalBefore);
+            Options::instance().set(QStringLiteral("global/templates/local"), localBefore);
+        });
+        Options::instance().set(QStringLiteral("global/templates/global"), global.path());
+        Options::instance().set(QStringLiteral("global/templates/local"), local.path());
+        QDir(global.path()).mkpath(QStringLiteral("Plakate"));
+        QDir(global.path()).mkpath(QStringLiteral("Social-Media"));
+        const QString poster = QDir(global.path()).filePath(QStringLiteral("Plakate/Plakat-Sommer.vte"));
+        const QString square = QDir(global.path()).filePath(QStringLiteral("Social-Media/Quadrat.vte"));
+        {
+            // A5 hoch: Rechteck 120 × 170 bei (14, 20)
+            Document doc(QSizeF(148, 210));
+            Transaction tx(doc, QStringLiteral("Vorlage"));
+            auto r = std::make_unique<RectangleObject>(QSizeF(120, 170));
+            r->setTransform(QTransform::fromTranslate(14, 20));
+            tx.insert(doc.page(0).child(0)->id(), -1, std::move(r));
+            tx.commit();
+            QVERIFY(io::save(doc, poster));
+        }
+        {
+            // 100 × 100, zwei Seiten: Ellipse 50 × 50 mittig, auf Seite 2 ein Rechteck
+            Document doc(QSizeF(100, 100));
+            Transaction tx(doc, QStringLiteral("Vorlage"));
+            auto e = std::make_unique<EllipseObject>(QSizeF(50, 50));
+            e->setTransform(QTransform::fromTranslate(25, 25));
+            tx.insert(doc.page(0).child(0)->id(), -1, std::move(e));
+            const NodeId second = tx.insert(doc.root().id(), 2, createPage(QSizeF(100, 100), QStringLiteral("Ebene 1")));
+            auto r = std::make_unique<RectangleObject>(QSizeF(20, 20));
+            tx.insert(doc.find(second)->child(0)->id(), -1, std::move(r));
+            tx.commit();
+            QVERIFY(io::save(doc, square));
+        }
+        MainWindow window;
+        SimpleSidebar* bar = openSimple(window);
+        QVERIFY(bar);
+        Editor& ed = window.canvas()->editor();
+        QCOMPARE(ed.currentPage().size(), QSizeF(210, 297));
+        auto* reg = qobject_cast<simple::TemplatesRegister*>(bar->registerWidget(QStringLiteral("vorlagen")));
+        QVERIFY(reg);
+        bar->setCurrent(QStringLiteral("vorlagen"));
+        reg->reload();
+        QCOMPARE(reg->categories(), (QStringList{QStringLiteral("Alle"), QStringLiteral("Plakate"), QStringLiteral("Social Media")}));
+        // A5 passt zu A4 (gleiches Seitenverhältnis), das Quadrat nicht
+        QCOMPARE(reg->matchingList()->count(), 1);
+        QCOMPARE(reg->matchingList()->item(0)->text(), QStringLiteral("Plakat Sommer"));
+        QCOMPARE(reg->otherList()->count(), 1);
+        QCOMPARE(reg->otherList()->item(0)->text(), QStringLiteral("Quadrat"));
+        // Suche und Kategorie
+        QTest::keyClicks(reg->searchField(), QStringLiteral("quad"));
+        QCOMPARE(reg->matchingList()->count() + reg->otherList()->count(), 1);
+        QCOMPARE(reg->otherList()->item(0)->text(), QStringLiteral("Quadrat"));
+        reg->searchField()->clear();
+        reg->setCategory(QStringLiteral("Plakate"));
+        QCOMPARE(reg->matchingList()->count() + reg->otherList()->count(), 1);
+        reg->setCategory(QStringLiteral("Alle"));
+        QTest::qWait(50);
+        sidebarShot(window, QStringLiteral("vorlagen"));
+
+        // Auf diese Seite anwenden: Klick auf die Kachel, Eintrag im Menü
+        const NodeId old = ed.addObject(std::make_unique<RectangleObject>(QSizeF(10, 10)), QStringLiteral("alt"));
+        int undo = ed.document().undoCount();
+        QListWidget* matching = reg->matchingList();
+        QTRY_VERIFY(matching->isVisible());
+        QTest::mouseClick(matching->viewport(), Qt::LeftButton, {}, matching->visualItemRect(matching->item(0)).center());
+        QMenu* menu = nullptr;
+        QTRY_VERIFY((menu = qobject_cast<QMenu*>(QApplication::activePopupWidget())) != nullptr);
+        QCOMPARE(menu->objectName(), QStringLiteral("simpleTemplateMenu"));
+        QStringList entries;
+        for (QAction* a : menu->actions())
+            entries << a->text();
+        QCOMPARE(entries, (QStringList{QStringLiteral("Auf diese Seite anwenden"), QStringLiteral("Als neue Seite einfügen"),
+                                       QStringLiteral("Als neues Dokument öffnen"), QString(), QStringLiteral("Ansehen und ähnliche Vorlagen …"),
+                                       QStringLiteral("Zu den Favoriten")}));
+        menu->findChild<QAction*>(QStringLiteral("simpleTemplateThisPage"))->trigger();
+        menu->close();
+        QCOMPARE(ed.document().undoCount(), undo + 1);
+        QVERIFY(!ed.document().find(old));
+        const Layer* layer = node_cast<Layer>(ed.currentPage().child(0));
+        QCOMPARE(layer->childCount(), 1);
+        const auto* applied = node_cast<RectangleObject>(layer->child(0));
+        QVERIFY(applied);
+        const double s = std::min(210.0 / 148.0, 297.0 / 210.0);
+        QVERIFY(std::abs(applied->boundingRect().width() - 120 * s) < 0.01);
+        QVERIFY(std::abs(applied->boundingRect().height() - 170 * s) < 0.01);
+        QVERIFY(QLineF(applied->boundingRect().center(), QPointF(105, 148.5)).length() < 0.01);
+        ed.document().undo();
+        QVERIFY(ed.document().find(old));
+
+        // Als neue Seite einfügen: beide Seiten nach der aktuellen, in deren Grösse, Inhalt eingepasst und mittig
+        undo = ed.document().undoCount();
+        QVERIFY(reg->use(square, simple::TemplatesRegister::Use::NewPages));
+        QCOMPARE(ed.document().undoCount(), undo + 1);
+        QCOMPARE(ed.document().pageCount(), 3);
+        QCOMPARE(ed.currentPageIndex(), 1);
+        QCOMPARE(ed.document().page(1).size(), QSizeF(210, 297));
+        QCOMPARE(ed.document().page(2).size(), QSizeF(210, 297));
+        const auto* ellipse = node_cast<EllipseObject>(ed.document().page(1).child(0)->child(0));
+        QVERIFY(ellipse);
+        QVERIFY(std::abs(ellipse->boundingRect().width() - 50 * 2.1) < 0.01);
+        QVERIFY(QLineF(ellipse->boundingRect().center(), QPointF(105, 148.5)).length() < 0.01);
+        QVERIFY(node_cast<RectangleObject>(ed.document().page(2).child(0)->child(0)));
+        QVERIFY(ed.document().find(old)); // die bisherige Seite bleibt
+        ed.document().undo();
+        QCOMPARE(ed.document().pageCount(), 1);
+
+        // Als neues Dokument öffnen
+        const int documents = ed.documentCount();
+        QVERIFY(reg->use(poster, simple::TemplatesRegister::Use::NewDocument));
+        QCOMPARE(ed.documentCount(), documents + 1);
+        QCOMPARE(ed.document().page(0).size(), QSizeF(148, 210));
+        cleanDocuments(window);
+    }
+
+    // Text: Überschrift, Untertitel, Fliesstext mitten auf der Seite; im CI-Dokument mit dessen Absatzstilen. Marke: CI-Farben
+    // als Verweis (das CI zieht nach), Logos, Absatzstile; ohne CI Hinweis, Verknüpfen und die Farben des Dokuments
+    void simpleTextAndBrand()
+    {
+        PerspectiveScope scope;
+        MainWindow window;
+        SimpleSidebar* bar = openSimple(window);
+        QVERIFY(bar);
+        Editor& ed = window.canvas()->editor();
+        bar->setCurrent(QStringLiteral("text"));
+        QPushButton* heading = bar->findChild<QPushButton*>(QStringLiteral("simpleTextHeading"));
+        QVERIFY(heading && heading->isVisible());
+        QTest::mouseClick(heading, Qt::LeftButton);
+        const auto* text = node_cast<TextObject>(ed.selectedObjects().value(0));
+        QVERIFY(text && text->kind() == TextObject::Kind::Paragraph && text->growsWithText()); // Textfeld (ROKA 15.12.2026)
+        QCOMPARE(text->plainText(), QStringLiteral("Überschrift"));
+        QVERIFY(text->paragraphs().first().runs.first().format.bold);
+        const QSizeF page = ed.currentPage().size();
+        QVERIFY(QLineF(text->boundingRect().center(), QPointF(page.width() / 2, page.height() / 2)).length() < 0.01);
+        const double headingSize = text->paragraphs().first().runs.first().format.sizePt;
+        QTest::mouseClick(bar->findChild<QPushButton*>(QStringLiteral("simpleTextBody")), Qt::LeftButton);
+        text = node_cast<TextObject>(ed.selectedObjects().value(0));
+        QVERIFY(text && text->paragraphs().first().runs.first().format.sizePt < headingSize);
+
+        // Marke ohne CI: Hinweis, «CI-Paket verknüpfen …», Farben des Dokuments
+        bar->setCurrent(QStringLiteral("marke"));
+        QVERIFY(bar->findChild<QPushButton*>(QStringLiteral("simpleLinkCi")));
+        sidebarShot(window, QStringLiteral("marke-ohne-ci"));
+        // Mit CI
+        ci::Package customer = ciCustomerPackage(false);
+        ed.applyCi(ci::merge({customer}), {}, QStringLiteral("CI"));
+        QTRY_VERIFY(!bar->findChildren<QToolButton*>(QStringLiteral("simpleBrandColor")).isEmpty());
+        QToolButton* blue = nullptr;
+        for (QToolButton* b : bar->findChildren<QToolButton*>(QStringLiteral("simpleBrandColor")))
+            if (b->property("colorName").toString() == QLatin1String("Hausblau"))
+                blue = b;
+        QVERIFY(blue);
+        const NodeId rect = bar->insertElement(QStringLiteral("rect"));
+        QTRY_VERIFY(blue->isVisible());
+        QTest::mouseClick(blue, Qt::LeftButton);
+        const auto* r = ed.document().findAs<DrawObject>(rect);
+        QCOMPARE(r->fillColorStyle(), QStringLiteral("Hausblau"));
+        QCOMPARE(r->style().fill.representativeColor()->toHex().toLower(), QStringLiteral("#1f5fae"));
+        // CI ändert die Hausfarbe: das Rechteck zieht nach
+        for (ci::Element& e : customer.elements)
+            if (e.kind == ci::Kind::Color && e.name == QLatin1String("Hausblau"))
+                e = ci::Element::makeColor(QStringLiteral("Hausblau"), Color(0x10, 0x40, 0x90));
+        ++customer.version;
+        ed.applyCi(ci::merge({customer}), {}, QStringLiteral("CI"));
+        QCOMPARE(ed.document().findAs<DrawObject>(rect)->style().fill.representativeColor()->toHex().toLower(), QStringLiteral("#104090"));
+        // Logo: Klick fügt es ein
+        QToolButton* logo = bar->findChild<QToolButton*>(QStringLiteral("simpleBrandLogo"));
+        QVERIFY(logo);
+        const int count = int(ed.pickableObjects().size());
+        QTest::mouseClick(logo, Qt::LeftButton);
+        QCOMPARE(int(ed.pickableObjects().size()), count + 1);
+        // Absatzstile des CI als Muster; Text mit CI-Stil (Titel, Grundtext)
+        QVERIFY(!bar->findChildren<QPushButton*>(QStringLiteral("simpleStyleSample")).isEmpty());
+        sidebarShot(window, QStringLiteral("marke-ci"));
+        bar->setCurrent(QStringLiteral("text"));
+        QTest::mouseClick(bar->findChild<QPushButton*>(QStringLiteral("simpleTextHeading")), Qt::LeftButton);
+        text = node_cast<TextObject>(ed.selectedObjects().value(0));
+        QCOMPARE(text->paragraphs().first().style, QStringLiteral("Titel"));
+        QCOMPARE(text->paragraphs().first().runs.first().format.family, QStringLiteral("Testschrift Sans"));
+        QTest::mouseClick(bar->findChild<QPushButton*>(QStringLiteral("simpleTextBody")), Qt::LeftButton);
+        text = node_cast<TextObject>(ed.selectedObjects().value(0));
+        QCOMPARE(text->paragraphs().first().style, QStringLiteral("Grundtext"));
+        // Muster mit gewähltem Text: Stil zuweisen
+        QPushButton* titleSample = nullptr;
+        for (QPushButton* b : bar->registerWidget(QStringLiteral("text"))->findChildren<QPushButton*>(QStringLiteral("simpleStyleSample")))
+            if (b->property("styleName").toString() == QLatin1String("Titel"))
+                titleSample = b;
+        QVERIFY(titleSample);
+        QTRY_VERIFY(titleSample->isVisible());
+        QTest::mouseClick(titleSample, Qt::LeftButton);
+        QCOMPARE(node_cast<TextObject>(ed.selectedObjects().value(0))->paragraphs().first().style, QStringLiteral("Titel"));
+        sidebarShot(window, QStringLiteral("text-ci"));
+        // KI (SimpleKiPanel aus Etappe B4): Bild-Befehle nur mit einem gewählten Foto, mit Grund im Tooltip
+        bar->setCurrent(QStringLiteral("ki"));
+        QVERIFY(qobject_cast<SimpleKiPanel*>(bar->registerWidget(QStringLiteral("ki"))));
+        QPushButton* cutout = bar->findChild<QPushButton*>(QStringLiteral("simpleKi-cutout"));
+        QVERIFY(cutout);
+        QTRY_VERIFY(!cutout->isEnabled());
+        QVERIFY(cutout->toolTip().contains(QStringLiteral("Foto")));
+        QTRY_VERIFY(bar->findChild<QPushButton*>(QStringLiteral("simpleKi-assistant"))->isEnabled());
+        QImage photo(30, 20, QImage::Format_RGB32);
+        photo.fill(Qt::darkGreen);
+        ed.importImage(photo);
+        QTRY_VERIFY(cutout->isEnabled());
+        cleanDocuments(window);
+    }
+
+    // Buchstaben in «Einfach»: T Text (gleich schreiben), R Rechteck, C Kreis, L Linie, mitten auf der Seite und gewählt; nie
+    // beim Schreiben oder in einem Eingabefeld; in «Fortgeschritten» ohne Wirkung. Ebenen: Liste der Seite (oben = vorne), Klick
+    // wählt, Auge und Schloss, Ziehen ordnet (ein Rückgängig-Schritt)
+    void simpleLettersAndLayers()
+    {
+        PerspectiveScope scope;
+        MainWindow window;
+        SimpleSidebar* bar = openSimple(window);
+        QVERIFY(bar);
+        Editor& ed = window.canvas()->editor();
+        Canvas* canvas = window.canvas();
+        const QSizeF page = ed.currentPage().size();
+        const QPointF middle(page.width() / 2, page.height() / 2);
+        canvas->setFocus();
+        QTest::keyClick(canvas, Qt::Key_R);
+        QVERIFY(node_cast<RectangleObject>(ed.selectedObjects().value(0)));
+        const NodeId rect = ed.selection().first();
+        QTest::keyClick(canvas, Qt::Key_C);
+        QVERIFY(node_cast<EllipseObject>(ed.selectedObjects().value(0)));
+        const NodeId circle = ed.selection().first();
+        QTest::keyClick(canvas, Qt::Key_L);
+        QVERIFY(node_cast<CurveObject>(ed.selectedObjects().value(0)));
+        const NodeId line = ed.selection().first();
+        for (NodeId id : {rect, circle, line})
+            QVERIFY(QLineF(ed.document().findAs<DrawObject>(id)->boundingRect().center(), middle).length() < 0.01);
+        // T: Text in der Mitte, gleich zum Schreiben; die Buchstaben gehören dann dem Text
+        QTest::keyClick(canvas, Qt::Key_T);
+        QCOMPARE(canvas->toolId(), ToolId::Text);
+        QVERIFY(canvas->textTool().editing());
+        const NodeId text = ed.selection().value(0);
+        QTest::keyClicks(canvas, QStringLiteral("Rot"));
+        const int objects = int(ed.pickableObjects().size());
+        QCOMPARE(int(ed.pickableObjects().size()), objects); // R und T ergaben keine neuen Objekte
+        QTest::keyClick(canvas, Qt::Key_Escape);
+        QCOMPARE(ed.document().findAs<TextObject>(text)->plainText(), QStringLiteral("Rot"));
+        // Eingabefeld mit Fokus (Suche der Layouts; die Vorlagensuche fehlt, solange keine Vorlagen installiert sind): der
+        // Buchstabe gehört dem Feld
+        bar->setCurrent(QStringLiteral("layouts"));
+        auto* field = bar->findChild<QLineEdit*>(QStringLiteral("simpleLayoutSearch"));
+        QVERIFY(field);
+        field->setFocus();
+        QTRY_VERIFY(field->hasFocus());
+        const int before = int(ed.pickableObjects().size());
+        QTest::keyClick(field, Qt::Key_C);
+        QCOMPARE(field->text(), QStringLiteral("c"));
+        QCOMPARE(int(ed.pickableObjects().size()), before);
+        field->clear();
+        // «Fortgeschritten»: keine Buchstaben
+        window.perspectives()->setCurrent(Perspective::Advanced);
+        ed.clearSelection();
+        canvas->setTool(ToolId::Pick);
+        canvas->setFocus();
+        for (Qt::Key key : {Qt::Key_R, Qt::Key_C, Qt::Key_L})
+            QTest::keyClick(canvas, key);
+        QCOMPARE(int(ed.pickableObjects().size()), before);
+        window.perspectives()->setCurrent(Perspective::Simple);
+
+        // Ebenen: oben = vorne
+        bar->setCurrent(QStringLiteral("ebenen"));
+        auto* layers = qobject_cast<simple::LayersRegister*>(bar->registerWidget(QStringLiteral("ebenen")));
+        QVERIFY(layers);
+        QListWidget* list = layers->list();
+        QTRY_VERIFY(list->isVisible());
+        QCOMPARE(list->count(), 4);
+        QCOMPARE(layers->objectAt(0), text);
+        QCOMPARE(layers->objectAt(1), line);
+        QCOMPARE(layers->objectAt(3), rect);
+        // Klick wählt
+        QTest::mouseClick(list->viewport(), Qt::LeftButton, {}, list->visualItemRect(list->item(3)).topLeft() + QPoint(30, 8));
+        QCOMPARE(ed.selection(), QList<NodeId>{rect});
+        // Auge: Linie ausblenden (nicht anklickbar, nicht gezeichnet), ein Rückgängig-Schritt
+        int undo = ed.document().undoCount();
+        QTest::mouseClick(list->viewport(), Qt::LeftButton, {}, layers->eyeRect(1).center());
+        QCOMPARE(ed.document().undoCount(), undo + 1);
+        QVERIFY(ed.document().findAs<DrawObject>(line)->hidden());
+        QVERIFY(!ed.pickableObjects().contains(ed.document().findAs<DrawObject>(line)));
+        // Schloss: Kreis sperren
+        QTest::mouseClick(list->viewport(), Qt::LeftButton, {}, layers->lockRect(2).center());
+        QVERIFY(ed.document().findAs<DrawObject>(circle)->locked());
+        // Ziehen: Rechteck (unten) ganz nach vorne, ein Rückgängig-Schritt
+        undo = ed.document().undoCount();
+        {
+            DragCatcher drag;
+            dragFrom(list->viewport(), list->visualItemRect(list->item(3)).topLeft() + QPoint(30, 8));
+            QVERIFY(drag.mime);
+            const QRect top = list->visualItemRect(list->item(0));
+            QVERIFY(dropOn(list->viewport(), top.topLeft() + QPoint(30, 3), drag.mime.get()));
+        }
+        QCOMPARE(ed.document().undoCount(), undo + 1);
+        const Node* layerNode = ed.document().find(rect)->parent();
+        QCOMPARE(layerNode->child(layerNode->childCount() - 1)->id(), rect);
+        QCOMPARE(layers->objectAt(0), rect);
+        sidebarShot(window, QStringLiteral("ebenen"));
+        ed.document().undo();
+        QCOMPARE(layers->objectAt(3), rect);
+        cleanDocuments(window);
+    }
+
+    // Die Suche der Bildersuche ist ein Bedienelement: der Dialog (Datei › Bildersuche) und das Register «Fotos» benutzen es
+    void imageSearchPanelShared()
+    {
+        QCoreApplication::setOrganizationName(QStringLiteral("VektoreditorTest"));
+        QTemporaryDir dir;
+        const QString png = writePng(dir.filePath(QStringLiteral("bild.png")), QSize(32, 24), QColor(10, 120, 60));
+        ImageSearchDialog dialog;
+        QVERIFY(dialog.panel() && dialog.panel()->layoutKind() == ImageSearchPanel::Layout::Dialog);
+        QCOMPARE(dialog.findChildren<ImageSearchPanel*>().size(), 1);
+        ImageSearchPanel compact(ImageSearchPanel::Layout::Compact);
+        QCOMPARE(compact.checkedSources(), dialog.checkedSources());
+        imagesearch::Hit hit;
+        hit.source = QStringLiteral("commons");
+        hit.id = QStringLiteral("7");
+        hit.title = QStringLiteral("Wiese.png");
+        hit.image = hit.preview = QUrl::fromLocalFile(png);
+        hit.license = QStringLiteral("CC0");
+        hit.freeToUse = true;
+        dialog.showResults({hit}, {});
+        compact.showResults({hit}, {});
+        QCOMPARE(dialog.visibleCount(), 1);
+        QCOMPARE(compact.visibleCount(), 1);
+        // Einfügen im Dialog lädt herunter und schliesst ihn mit den Daten
+        QPushButton* insert = nullptr;
+        for (QPushButton* b : dialog.findChildren<QPushButton*>())
+            if (b->text() == QStringLiteral("Einfügen"))
+                insert = b;
+        QVERIFY(insert && !insert->isEnabled());
+        dialog.findChild<QListWidget*>()->setCurrentRow(0);
+        QVERIFY(insert->isEnabled());
+        dialog.show();
+        QVERIFY(QTest::qWaitForWindowExposed(&dialog));
+        QTest::mouseClick(insert, Qt::LeftButton);
+        QTRY_COMPARE(dialog.result(), int(QDialog::Accepted));
+        QVERIFY(!QImage::fromData(dialog.data()).isNull());
+        QCOMPARE(dialog.hit().title, QStringLiteral("Wiese.png"));
+        // Kompakt: Klick meldet die Kachel
+        compact.resize(290, 600);
+        compact.show();
+        QVERIFY(QTest::qWaitForWindowExposed(&compact));
+        QSignalSpy clicked(&compact, &ImageSearchPanel::hitClicked);
+        QTest::mouseClick(compact.list()->viewport(), Qt::LeftButton, {}, compact.list()->visualItemRect(compact.list()->item(0)).center());
+        QCOMPARE(clicked.size(), 1);
+        QCOMPARE(clicked.first().first().toInt(), 0);
+    }
+
+    // Ausgeblendete Objekte («Einfach» › Ebenen, Auge) fehlen in jeder Ausgabe: SVG, EPS, AI, DXF und CDR (Bildschirm, Druck,
+    // PDF und PNG gehen über die Zeichenfläche). Ein rotes Rechteck sichtbar, ein grünes ausgeblendet (allein auf seiner
+    // Ebene: keine leere DXF-Ebene)
+    void simpleHiddenObjectsNotExported()
+    {
+        m_editor->setDocument(std::make_unique<Document>(), QString());
+        auto box = [this](const QColor& color, double x) {
+            auto rect = std::make_unique<RectangleObject>(QSizeF(40, 30));
+            rect->setTransform(QTransform::fromTranslate(x, 40));
+            Style s;
+            s.fill = Fill::solid(Color(color.red(), color.green(), color.blue()));
+            s.stroke.reset();
+            rect->setStyle(s);
+            return m_editor->addObject(std::move(rect), QStringLiteral("R"));
+        };
+        box(QColor(255, 0, 0), 20);
+        m_editor->setActiveLayer(m_editor->addLayer(QStringLiteral("Versteckt")));
+        const NodeId green = box(QColor(0, 255, 0), 100);
+        m_editor->setObjectHidden(green, true);
+        QVERIFY(m_editor->document().findAs<DrawObject>(green)->hidden());
+        output::ExportOptions o;
+        // SVG und EPS
+        const QByteArray svg = output::areaSvg(*m_canvas, o).toLower();
+        QVERIFY(svg.contains("#ff0000") && !svg.contains("#00ff00"));
+        const QByteArray eps = output::areaEps(*m_canvas, o);
+        QVERIFY(eps.contains("1 0 0 rg") && !eps.contains("0 1 0 rg"));
+        // Farben der zurückgelesenen Objekte
+        auto colors = [](const Node& root) {
+            QSet<QString> found;
+            std::function<void(const Node&)> walk = [&](const Node& n) {
+                for (int i = 0; i < n.childCount(); ++i)
+                    if (const auto* d = node_cast<DrawObject>(n.child(i))) {
+                        if (d->style().fill.type == Fill::Type::Solid)
+                            found << d->style().fill.color.toQColor().name();
+                        walk(*d);
+                    }
+            };
+            walk(root);
+            return found;
+        };
+        // AI (PDF-kompatibel)
+        QTemporaryDir dir;
+        const QString ai = dir.filePath(QStringLiteral("versteckt.ai"));
+        QString error;
+        QVERIFY2(output::exportAi(*m_canvas, ai, o, &error), qPrintable(error));
+        QFile f(ai);
+        QVERIFY(f.open(QIODevice::ReadOnly));
+        const std::vector<svg::Import> pdfPages = pdf::read(f.readAll(), &error);
+        QVERIFY2(pdfPages.size() == 1 && pdfPages.front().group, qPrintable(error));
+        QSet<QString> pdfColors = colors(*pdfPages.front().group);
+        QVERIFY2(pdfColors.contains(QStringLiteral("#ff0000")) && !pdfColors.contains(QStringLiteral("#00ff00")),
+                 qPrintable(QStringList(pdfColors.begin(), pdfColors.end()).join(QStringLiteral(","))));
+        // DXF: nur die Ebene mit dem sichtbaren Rechteck
+        const svg::Import dxfBack = dxf::read(output::areaDxf(*m_canvas, o), &error);
+        QVERIFY2(dxfBack.group, qPrintable(error));
+        QCOMPARE(dxfBack.group->childCount(), 1);
+        const QSet<QString> dxfColors = colors(*dxfBack.group);
+        QVERIFY(!dxfColors.contains(QStringLiteral("#00ff00")));
+        // CDR: nur das rote Rechteck
+        const QByteArray cdrData = output::areaCdr(*m_canvas, o, &error, false);
+        QVERIFY2(!cdrData.isEmpty(), qPrintable(error));
+        std::vector<svg::Import> cdrPages = cdr::read(cdrData, &error);
+        QVERIFY2(cdrPages.size() == 1 && cdrPages.front().group, qPrintable(error));
+        const QSet<QString> cdrColors = colors(*cdrPages.front().group);
+        QVERIFY2(cdrColors.contains(QStringLiteral("#ff0000")) && !cdrColors.contains(QStringLiteral("#00ff00")),
+                 qPrintable(QStringList(cdrColors.begin(), cdrColors.end()).join(QStringLiteral(","))));
+        // Wieder eingeblendet: auch wieder in der Ausgabe
+        m_editor->setObjectHidden(green, false);
+        QVERIFY(output::areaSvg(*m_canvas, o).toLower().contains("#00ff00"));
+    }
+
+    // Zahlen in den neuen Anzeigen in der Sprache der Oberfläche (Deutsch mit Komma, auch wenn die Regionaleinstellung des
+    // Systems einen Punkt hat): obere Leiste, Seitenleiste, Startseite; «Präsentation 16:9» überall dasselbe Format
+    void simpleNumbersInUiLanguage()
+    {
+        QCoreApplication::setOrganizationName(QStringLiteral("VektoreditorTest"));
+        const QString before = languageSetting();
+        const auto restore = qScopeGuard([before] { setLanguageSetting(before); });
+        setLanguageSetting(QStringLiteral("de"));
+        QCOMPARE(uiLocale().decimalPoint(), QStringLiteral(","));
+        QCOMPARE(pageformat::sizeText(QSizeF(215.9, 279.4), false), QStringLiteral("215,9 × 279,4 mm"));
+        QCOMPARE(pageformat::describe(QSizeF(215.9, 279.4)), QStringLiteral("Letter Hochformat · 215,9 × 279,4 mm"));
+        QCOMPARE(pageformat::describe(QSizeF(120.5, 80)), QStringLiteral("Eigene Grösse · 120,5 × 80 mm"));
+        QCOMPARE(pageformat::name(QSizeF(297, 210)), QStringLiteral("A4 Querformat"));
+        QCOMPARE(pageformat::name(QSizeF(100.5, 50)), QStringLiteral("100,5 × 50 mm"));
+        const QRegularExpression point(QStringLiteral("\\d\\.\\d"));
+        for (const StartPanel::Format& f : StartPanel::formats()) {
+            QVERIFY2(!f.detail.contains(point), qPrintable(f.detail));
+            if (f.size.isEmpty())
+                continue;
+            // jedes Format der Startseite kennt die obere Leiste mit demselben Namen
+            const std::optional<pageformat::Format> known = pageformat::match(f.size);
+            QVERIFY2(known, qPrintable(f.id));
+            QVERIFY2(f.name.contains(known->name), qPrintable(f.name + QStringLiteral(" / ") + known->name));
+            QCOMPARE(known->screen(), f.pixels);
+        }
+        // Auflösung mit KI erhöhen: Dauer und Masse ebenso
+        QCOMPARE(durationText(9000), QStringLiteral("etwa 2,5 Stunden"));
+        setLanguageSetting(QStringLiteral("en"));
+        QCOMPARE(pageformat::sizeText(QSizeF(215.9, 279.4), false), QStringLiteral("215.9 × 279.4 mm"));
+    }
+
+    // Register «Vorlagen» und Startseite suchen gleich (TemplateSearch): ä/ae, Akzente, Stichwörter der Kategorie, alle Wörter;
+    // die Seitenleiste ordnet die Treffer nach «Passend für …» und den übrigen
+    void simpleTemplateSearchLikeStartPage()
+    {
+        PerspectiveScope scope;
+        QTemporaryDir global, local;
+        Options& o = Options::instance();
+        const QString globalBefore = o.text(QStringLiteral("global/templates/global"));
+        const QString localBefore = o.text(QStringLiteral("global/templates/local"));
+        const auto restore = qScopeGuard([&o, globalBefore, localBefore] {
+            o.set(QStringLiteral("global/templates/global"), globalBefore);
+            o.set(QStringLiteral("global/templates/local"), localBefore);
+        });
+        o.set(QStringLiteral("global/templates/global"), global.path());
+        o.set(QStringLiteral("global/templates/local"), local.path());
+        auto make = [](const QString& path, const QSizeF& size) {
+            QDir().mkpath(QFileInfo(path).absolutePath());
+            Document doc(size);
+            return io::save(doc, path);
+        };
+        const QStringList files{global.filePath(QStringLiteral("Broschüren/Broschüre-Sommerfest.vte")),
+                                global.filePath(QStringLiteral("Flyer/Flyer-Velowerkstatt.vte")),
+                                global.filePath(QStringLiteral("Flyer/Flyer-Café-Crème.vte")),
+                                global.filePath(QStringLiteral("Plakate/Plakat-Sommerfest-Seepark.vte"))};
+        for (const QString& f : files)
+            QVERIFY(make(f, f.contains(QStringLiteral("Plakat")) ? QSizeF(297, 420) : QSizeF(210, 297)));
+        MainWindow window;
+        SimpleSidebar* bar = openSimple(window);
+        QVERIFY(bar);
+        bar->setCurrent(QStringLiteral("vorlagen"));
+        auto* reg = qobject_cast<simple::TemplatesRegister*>(bar->registerWidget(QStringLiteral("vorlagen")));
+        QVERIFY(reg);
+        QTRY_COMPARE(reg->shownPaths().size(), files.size());
+        auto* start = window.findChild<StartPanel*>();
+        QVERIFY(start);
+        start->reloadTemplates();
+        QTRY_COMPARE_WITH_TIMEOUT(start->visibleTemplates().size(), files.size(), 5000);
+        const auto set = [](const QStringList& l) { return QSet<QString>(l.begin(), l.end()); };
+        for (const QString& query : {QStringLiteral("broschuere"), QStringLiteral("Brochure"), QStringLiteral("cafe creme"),
+                                     QStringLiteral("handzettel"), QStringLiteral("sommerfest"), QStringLiteral("sommerfest plakat"),
+                                     QStringLiteral("gibt es nicht")}) {
+            start->searchField()->setText(query);
+            reg->searchField()->setText(query);
+            QCOMPARE(set(reg->shownPaths()), set(start->visibleTemplates()));
+        }
+        // Treffer im Titel vor Treffern nur in der Kategorie
+        start->searchField()->setText(QStringLiteral("sommerfest"));
+        QCOMPARE(set(start->visibleTemplates()).size(), 2);
+        reg->searchField()->setText(QStringLiteral("flyer"));
+        QCOMPARE(reg->shownPaths().size(), 2);
+        start->searchField()->clear();
+        reg->searchField()->clear();
+        for (int i = 0; i < window.canvas()->editor().documentCount(); ++i)
+            window.canvas()->editor().documentAt(i).setClean();
+    }
+
+    // --- «Einfach», Etappe C: Gesamtbild ------------------------------------------------------------------------------
+
+private:
+    // Oberstes Objekt der aktuellen Seite (auch in Gruppen), das test erfüllt
+    static NodeId simpleFindObject(Editor& ed, const std::function<bool(const DrawObject&)>& test)
+    {
+        NodeId found = InvalidNodeId;
+        std::function<void(const Node&)> walk = [&](const Node& n) {
+            for (int i = n.childCount() - 1; i >= 0 && found == InvalidNodeId; --i)
+                if (const auto* d = node_cast<DrawObject>(n.child(i))) {
+                    if (!d->locked() && test(*d))
+                        found = d->id();
+                    else
+                        walk(*d);
+                } else if (n.child(i)) {
+                    walk(*n.child(i));
+                }
+        };
+        walk(ed.currentPage());
+        return found;
+    }
+    // Sichtbare Knöpfe von bar, die über den Rand hinausragen (abgeschnitten)
+    static QStringList simpleClipped(QWidget* bar)
+    {
+        QStringList out;
+        const QRect inside = bar->rect();
+        for (QAbstractButton* b : bar->findChildren<QAbstractButton*>()) {
+            if (!b->isVisibleTo(bar) || b->objectName() == QLatin1String("qt_toolbar_ext_button"))
+                continue;
+            const QRect r(b->mapTo(bar, QPoint(0, 0)), b->size());
+            if (!inside.contains(r))
+                out << (b->objectName().isEmpty() ? b->text() : b->objectName());
+        }
+        return out;
+    }
+    // Fenster samt offenem Aufklapper (eigenes Fenster, oben links bei at im Fenster) als ein Bild. at selbst rechnen: der
+    // Bildschirm von «offscreen» ist kleiner als das Fenster, der Aufklapper stünde sonst am Bildschirmrand
+    static void simpleOverviewShot(MainWindow& window, const QString& name, QWidget* popup = nullptr, QPoint at = {})
+    {
+        const QString dir = qEnvironmentVariable("VEK_SCREENSHOT_DIR");
+        if (dir.isEmpty())
+            return;
+        QTest::qWait(80);
+        QPixmap shot = window.grab();
+        if (popup && popup->isVisible()) {
+            QPainter p(&shot);
+            p.drawPixmap(at, popup->grab());
+        }
+        shot.save(dir + QStringLiteral("/einfach-c-") + name + QStringLiteral(".png"));
+    }
+
+private slots:
+    // Das ganze Hauptfenster in «Einfach» mit einer mitgelieferten Vorlage (zwei Seiten, Fotos, Texte, Rechtecke) in drei
+    // Fenstergrössen: Seitenleiste je Register, Auswahl Text / Rechteck / Foto / nichts, «Herunterladen», Seitenstreifen und
+    // Startseite. Prüft, dass nichts Wesentliches abgeschnitten ist; mit VEK_SCREENSHOT_DIR hell und dunkel als Bilder.
+    void simpleOverview()
+    {
+        PerspectiveScope scope;
+        // die mitgelieferten deutschen Vorlagen (Register «Vorlagen» und Startseite wie bei einer Installation)
+        Options& o = Options::instance();
+        const QString globalBefore = o.text(QStringLiteral("global/templates/global"));
+        const QString localBefore = o.text(QStringLiteral("global/templates/local"));
+        const auto templatesBack = qScopeGuard([&o, globalBefore, localBefore] {
+            o.set(QStringLiteral("global/templates/global"), globalBefore);
+            o.set(QStringLiteral("global/templates/local"), localBefore);
+        });
+        QTemporaryDir noOwn;
+        o.set(QStringLiteral("global/templates/global"), QStringLiteral(VEK_SOURCE_DIR "/packaging/templates/de"));
+        o.set(QStringLiteral("global/templates/local"), noOwn.path());
+        MainWindow window;
+        window.resize(1366, 768);
+        window.show();
+        window.activateWindow();
+        QVERIFY(QTest::qWaitForWindowActive(&window));
+        window.perspectives()->setCurrent(Perspective::Simple);
+        QVERIFY(window.openFile(QStringLiteral(VEK_SOURCE_DIR "/packaging/templates/de/Plakate/Aushang-Vermisst-Gefunden.vte")));
+        Editor& ed = window.canvas()->editor();
+        QVERIFY(ed.document().pageCount() >= 2);
+        SimpleSidebar* bar = window.simpleSidebar();
+        SimpleTopBar* top = window.simpleTopBar();
+        PropertyBar* context = window.propertyBar();
+        QVERIFY(bar && top && context);
+        QTRY_VERIFY(bar->isVisible() && top->isVisible() && window.simplePageStrip()->isVisible());
+        const NodeId text = simpleFindObject(ed, [](const DrawObject& o) { return node_cast<TextObject>(&o) != nullptr; });
+        const NodeId rect = simpleFindObject(ed, [](const DrawObject& o) { return node_cast<RectangleObject>(&o) != nullptr; });
+        const NodeId photo = simpleFindObject(ed, [](const DrawObject& o) { return node_cast<ImageObject>(&o) != nullptr; });
+        QVERIFY(text != InvalidNodeId && rect != InvalidNodeId && photo != InvalidNodeId);
+        // Seiten zeigt in «Einfach» nur der Seitenstreifen (die Seitennavigation unter der Zeichenfläche wäre doppelt)
+        auto* navigator = window.findChild<QWidget*>(QStringLiteral("pageNavigator"));
+        QVERIFY(navigator && !navigator->isVisible());
+        window.perspectives()->setCurrent(Perspective::Advanced);
+        QVERIFY(navigator->isVisible());
+        window.perspectives()->setCurrent(Perspective::Simple);
+        QTRY_VERIFY(!navigator->isVisible() && bar->isVisible());
+
+        const QString schemeKey = QString::fromLatin1(theme::SettingKey);
+        const auto light = qScopeGuard([schemeKey] {
+            Options::instance().set(schemeKey, 1);
+            theme::apply(theme::Scheme::Light);
+        });
+        const bool shots = !qEnvironmentVariable("VEK_SCREENSHOT_DIR").isEmpty();
+        struct Size {
+            int w, h;
+            bool full; // alle Zustände (sonst nur die wichtigsten, hell)
+        };
+        for (const Size& size : {Size{1366, 768, true}, Size{1920, 1080, true}, Size{1024, 768, false}}) {
+            window.resize(size.w, size.h);
+            QTest::qWait(60);
+            for (const char* scheme : {"hell", "dunkel"}) {
+                const bool dark = QLatin1String(scheme) == QLatin1String("dunkel");
+                if (dark && (!size.full || !shots))
+                    continue;
+                Options::instance().set(schemeKey, dark ? 2 : 1);
+                theme::apply(dark ? theme::Scheme::Dark : theme::Scheme::Light);
+                const QString prefix = QStringLiteral("%1x%2-%3-").arg(size.w).arg(size.h).arg(QLatin1String(scheme));
+                auto state = [&](const QString& reg, NodeId select, const QString& name) {
+                    bar->setCurrent(reg);
+                    if (select == InvalidNodeId)
+                        ed.clearSelection();
+                    else
+                        ed.setSelection({select});
+                    QTest::qWait(60);
+                    QCoreApplication::processEvents();
+                    // Wesentliches sichtbar und nicht abgeschnitten
+                    QVERIFY2(top->downloadButton()->isVisible(), qPrintable(prefix + name));
+                    QVERIFY2(window.rect().contains(QRect(top->downloadButton()->mapTo(&window, QPoint(0, 0)), top->downloadButton()->size())),
+                             qPrintable(prefix + name));
+                    const QStringList clippedTop = simpleClipped(top);
+                    QVERIFY2(clippedTop.isEmpty(), qPrintable(prefix + name + QStringLiteral(": ") + clippedTop.join(QStringLiteral(", "))));
+                    const QStringList clippedContext = simpleClipped(context);
+                    QVERIFY2(clippedContext.isEmpty(), qPrintable(prefix + name + QStringLiteral(": ") + clippedContext.join(QStringLiteral(", "))));
+                    for (const QString& id : bar->registers())
+                        QVERIFY2(window.rect().contains(QRect(bar->registerButton(id)->mapTo(&window, QPoint(0, 0)), bar->registerButton(id)->size())),
+                                 qPrintable(prefix + name + QStringLiteral(": ") + id));
+                    // Reicht der Platz nicht, verlieren die Knöpfe ihren Namen von rechts her; der erste behält ihn
+                    if (select == photo) {
+                        auto* first = context->findChild<QToolButton*>(QStringLiteral("simpleImage-enhance"));
+                        QVERIFY(first && first->isVisible());
+                        QVERIFY2(first->toolButtonStyle() == Qt::ToolButtonTextBesideIcon, qPrintable(prefix + name));
+                    }
+                    simpleOverviewShot(window, prefix + name);
+                };
+                state(QStringLiteral("vorlagen"), InvalidNodeId, QStringLiteral("nichts"));
+                state(QStringLiteral("text"), text, QStringLiteral("text"));
+                state(QStringLiteral("elemente"), rect, QStringLiteral("rechteck"));
+                state(QStringLiteral("fotos"), photo, QStringLiteral("foto"));
+                if (size.full) {
+                    state(QStringLiteral("ki"), photo, QStringLiteral("ki-foto"));
+                    state(QStringLiteral("marke"), InvalidNodeId, QStringLiteral("marke"));
+                    state(QStringLiteral("ebenen"), text, QStringLiteral("ebenen"));
+                    bar->setCurrent(QString()); // Schublade zu
+                    QTest::qWait(60);
+                    simpleOverviewShot(window, prefix + QStringLiteral("zugeklappt"));
+                }
+                // Herunterladen: Aufklapper unter dem Knopf
+                ed.clearSelection();
+                QTest::mouseClick(top->downloadButton(), Qt::LeftButton);
+                DownloadPanel* panel = nullptr;
+                QTRY_VERIFY((panel = window.findChild<DownloadPanel*>()) != nullptr && panel->isVisible());
+                QToolButton* download = top->downloadButton();
+                simpleOverviewShot(window, prefix + QStringLiteral("herunterladen"), panel,
+                                   download->mapTo(&window, QPoint(download->width() - panel->width(), download->height() + 4)));
+                panel->close();
+                QTRY_VERIFY(!window.findChild<DownloadPanel*>() || !window.findChild<DownloadPanel*>()->isVisible());
+                // Startseite über dem Dokument
+                QTest::mouseClick(top->startButton(), Qt::LeftButton);
+                QVERIFY(window.isStartPageShown());
+                // nur die obere Leiste bleibt (zurück zum Dokument); Seitenleiste, Kontextleiste und Seitenstreifen ruhen
+                QTRY_VERIFY(!bar->isVisible() && !context->isVisible() && !window.simplePageStrip()->isVisible());
+                QVERIFY(top->isVisible() && top->startButton()->isEnabled());
+                QTest::qWait(150);
+                simpleOverviewShot(window, prefix + QStringLiteral("startseite"));
+                QTest::mouseClick(top->startButton(), Qt::LeftButton);
+                QVERIFY(!window.isStartPageShown());
+                QTRY_VERIFY(bar->isVisible() && context->isVisible() && window.simplePageStrip()->isVisible());
+            }
+        }
+        for (int i = 0; i < ed.documentCount(); ++i)
+            ed.documentAt(i).setClean();
+    }
 
     // --- Auflösung mit KI erhöhen (ROKA 14.12.2026) ---------------------------------------------------------------------------
 private:
@@ -24710,7 +28388,7 @@ private slots:
         auto* result = dialog.findChild<QLabel*>(QStringLiteral("upscaleResult"));
         auto* time = dialog.findChild<QLabel*>(QStringLiteral("upscaleTime"));
         QVERIFY(info && dpiLabel && result && time);
-        const QString mm = QStringLiteral("%1 × %2 mm").arg(QLocale().toString(30.3, 'f', 1), QLocale().toString(45.6, 'f', 1));
+        const QString mm = QStringLiteral("%1 × %2 mm").arg(uiLocale().toString(30.3, 'f', 1), uiLocale().toString(45.6, 'f', 1));
         QVERIFY2(info->text().contains(QStringLiteral("200 × 300 Pixel")) && info->text().contains(mm), qPrintable(info->text()));
         QVERIFY2(dpiLabel->text().contains(QStringLiteral("%1 dpi").arg(qRound(dpi))), qPrintable(dpiLabel->text()));
         // Vorgabe: 300 dpi für den Druck; mit Grafikkarte beste Qualität, ohne schnell (upscaleDialogDeviceDefault)
@@ -25112,6 +28790,7744 @@ private slots:
         // Windows-Setup ab 0.95: kein Schriftenordner im Programm, der Menüeintrag verweist aufs Setup
         qputenv("TANGENTA_FONTS_DIR", tmp.filePath(QStringLiteral("leer")).toUtf8());
         QVERIFY(!vek::FontInstallDialog::available());
+    }
+
+    // --- «Einfach» › Elemente, Hinweise beim ersten Start, Feinschliff (ROKA 15.12.2026) -----------------------------------
+private:
+    // Register «Elemente» in «Einfach» (gezeigt, aufgebaut)
+    static simple::ElementsRegister* openElements(MainWindow& window)
+    {
+        SimpleSidebar* bar = openSimple(window);
+        if (!bar)
+            return nullptr;
+        bar->setCurrent(QStringLiteral("elemente"));
+        auto* reg = qobject_cast<simple::ElementsRegister*>(bar->registerWidget(QStringLiteral("elemente")));
+        if (reg)
+            reg->ensureBuilt();
+        QTest::qWait(30);
+        return reg;
+    }
+    // Kachel id in einer Liste anklicken (echtes Mausereignis); false = nicht gefunden
+    static bool clickTile(simple::TileView* view, const QString& id)
+    {
+        if (!view)
+            return false;
+        const int row = view->rowOf(id);
+        if (row < 0)
+            return false;
+        view->scrollTo(view->model()->index(row, 0));
+        QTest::mouseClick(view->viewport(), Qt::LeftButton, {}, view->tileRect(row).center());
+        return true;
+    }
+    // Kachel id in «Alle anzeigen» des Abschnitts suchen
+    static simple::TileView* sectionViewWith(simple::ElementsRegister* reg, simple::Section section, const QString& id)
+    {
+        reg->openSection(section);
+        QTest::qWait(20);
+        for (simple::TileView* v : reg->sectionViews())
+            if (v->rowOf(id) >= 0)
+                return v;
+        // Grosse Abschnitte zeigen je Gruppe nur eine Reihe: die Gruppe des Eintrags öffnen
+        if (const simple::Element* e = reg->catalog().find(id); e && !e->group.isEmpty()) {
+            reg->openGroup(e->group);
+            QTest::qWait(20);
+            for (simple::TileView* v : reg->sectionViews())
+                if (v->rowOf(id) >= 0)
+                    return v;
+        }
+        return nullptr;
+    }
+    static QStringList resultIds(simple::ElementsRegister* reg, simple::Section section)
+    {
+        QStringList ids;
+        const int i = int(reg->resultSections().indexOf(section));
+        if (i < 0)
+            return ids;
+        simple::TileView* v = reg->resultViews().value(i);
+        for (int row = 0; row < v->items().size(); ++row)
+            ids << v->idAt(row);
+        return ids;
+    }
+    static void elementsShot(QWidget& w, const QString& name)
+    {
+        if (const QString dir = qEnvironmentVariable("VEK_SCREENSHOT_DIR"); !dir.isEmpty()) {
+            QTest::qWait(60);
+            w.grab().save(dir + QStringLiteral("/elemente-") + name + QStringLiteral(".png"));
+        }
+    }
+    // Hauptfenster in einer Grösse, hell und dunkel; fn bekommt das Kürzel «1366x768-hell»
+    static void elementsSchemes(MainWindow& window, const std::function<void(const QString&)>& fn)
+    {
+        const QString schemeKey = QString::fromLatin1(theme::SettingKey);
+        const auto light = qScopeGuard([schemeKey] {
+            Options::instance().set(schemeKey, 1);
+            theme::apply(theme::Scheme::Light);
+        });
+        for (const QSize& size : {QSize(1366, 768), QSize(1920, 1080)}) {
+            window.resize(size);
+            QTest::qWait(60);
+            for (const char* scheme : {"hell", "dunkel"}) {
+                const bool dark = QLatin1String(scheme) == QLatin1String("dunkel");
+                Options::instance().set(schemeKey, dark ? 2 : 1);
+                theme::apply(dark ? theme::Scheme::Dark : theme::Scheme::Light);
+                QTest::qWait(40);
+                fn(QStringLiteral("%1x%2-%3").arg(size.width()).arg(size.height()).arg(QLatin1String(scheme)));
+            }
+        }
+    }
+
+private slots:
+    // Suche über das ganze Register: deutsche und englische Wörter, ä/ae und Akzente gleich, nach Abschnitten gruppiert,
+    // beste Treffer zuerst; die Suche in «Alle anzeigen» bleibt im Abschnitt
+    void simpleElementsSearch()
+    {
+        PerspectiveScope scope;
+        MainWindow window;
+        simple::ElementsRegister* reg = openElements(window);
+        QVERIFY(reg);
+        const simple::Catalog& cat = reg->catalog();
+        // Inhalt: alle perfekten Formen samt Vieleck, Stern und Spirale; Linien und Pinselstriche; Tabler-Symbole (Umriss und
+        // gefüllt); rund 40 Sticker; Rahmen und Raster; Diagramme; Hintergründe; Mehr
+        QVERIFY(cat.section(simple::Section::Shapes).size() >= 45);
+        QVERIFY(cat.find(QStringLiteral("polygon")) && cat.find(QStringLiteral("star")) && cat.find(QStringLiteral("spiral")));
+        QVERIFY(cat.section(simple::Section::Lines).size() >= 15); // Runde 3: Stricharten, Pfeile, Linienenden
+        QVERIFY(cat.section(simple::Section::Strokes).size() >= 120 + 6); // gezeichnete Striche und die Pinselstriche von früher
+        QVERIFY2(simple::icons::all().size() > 5000, qPrintable(QString::number(simple::icons::all().size())));
+        QCOMPARE(simple::icons::version(), QStringLiteral("3.59.0"));
+        QVERIFY(cat.find(QStringLiteral("icon-o-phone")) && cat.find(QStringLiteral("icon-f-heart")));
+        QVERIFY(cat.section(simple::Section::Stickers).size() >= 40);
+        QVERIFY(cat.section(simple::Section::Frames).size() >= 120 + 140); // Runde 3: Fotorahmen und Raster
+        QVERIFY(cat.section(simple::Section::Charts).size() >= 20); // Galerie (Runde 3)
+        QVERIFY(cat.section(simple::Section::Backgrounds).size() >= 1 + 12 + 16 + 12);
+        QCOMPARE(cat.section(simple::Section::More).size(), 4);
+
+        auto firstIds = [reg](simple::Section section, int n) { return resultIds(reg, section).mid(0, n); };
+        // «Telefon» (Stichwortdatei) und «phone» (Tabler) finden das Telefon zuerst
+        reg->setSearchText(QStringLiteral("Telefon"));
+        QCOMPARE(reg->currentPage(), QStringLiteral("results"));
+        QVERIFY(reg->resultSections().contains(simple::Section::Icons));
+        QVERIFY2(firstIds(simple::Section::Icons, 3).contains(QStringLiteral("icon-o-phone")), qPrintable(firstIds(simple::Section::Icons, 6).join(QLatin1Char(' '))));
+        reg->setSearchText(QStringLiteral("phone"));
+        QVERIFY(firstIds(simple::Section::Icons, 4).contains(QStringLiteral("icon-o-phone")));
+        reg->setSearchText(QStringLiteral("téléphone")); // französisch, mit Akzenten
+        QVERIFY(resultIds(reg, simple::Section::Icons).contains(QStringLiteral("icon-o-phone")));
+        // «Pfeil»: Formen, Linien und Symbole
+        reg->setSearchText(QStringLiteral("Pfeil"));
+        for (simple::Section s : {simple::Section::Shapes, simple::Section::Lines, simple::Section::Icons})
+            QVERIFY2(reg->resultSections().contains(s), qPrintable(simple::sectionName(s)));
+        QVERIFY(resultIds(reg, simple::Section::Shapes).contains(QStringLiteral("arrow")));
+        QVERIFY(resultIds(reg, simple::Section::Lines).contains(QStringLiteral("line-arrow")));
+        QVERIFY(resultIds(reg, simple::Section::Icons).contains(QStringLiteral("icon-o-arrow-right")));
+        // «Herz» und «heart»: Form, Rahmen, Symbol, Sticker
+        for (const QString& word : {QStringLiteral("Herz"), QStringLiteral("heart")}) {
+            reg->setSearchText(word);
+            QVERIFY2(resultIds(reg, simple::Section::Shapes).contains(QStringLiteral("heart")), qPrintable(word));
+            QVERIFY2(resultIds(reg, simple::Section::Frames).contains(QStringLiteral("frame-heart")), qPrintable(word));
+            QVERIFY2(resultIds(reg, simple::Section::Icons).contains(QStringLiteral("icon-o-heart")), qPrintable(word));
+            QVERIFY2(resultIds(reg, simple::Section::Stickers).contains(QStringLiteral("sticker-thanks")), qPrintable(word));
+        }
+        // «Sale»: Sticker zuerst
+        reg->setSearchText(QStringLiteral("Sale"));
+        QVERIFY(!reg->resultSections().isEmpty());
+        QCOMPARE(reg->resultSections().first(), simple::Section::Stickers);
+        QVERIFY(firstIds(simple::Section::Stickers, 3).contains(QStringLiteral("sticker-sale")));
+        // ä/ae: «Glueckwunsch» findet «Herzlichen Glückwunsch»
+        reg->setSearchText(QStringLiteral("glueckwunsch"));
+        QVERIFY(resultIds(reg, simple::Section::Stickers).contains(QStringLiteral("sticker-congrats")));
+        // Nichts gefunden: Hinweis
+        reg->setSearchText(QStringLiteral("xqzzyv"));
+        QVERIFY(reg->resultSections().isEmpty());
+        QTRY_VERIFY(simpleVisible(reg, QStringLiteral("simpleElementsNothing")));
+        // Mit der Tastatur: Eingabe ins Suchfeld, Ergebnis nach kurzer Pause
+        reg->setSearchText(QString());
+        QCOMPARE(reg->currentPage(), QStringLiteral("overview"));
+        QTest::keyClicks(reg->searchField(), QStringLiteral("Kalender"));
+        QTRY_COMPARE(reg->currentPage(), QStringLiteral("results"));
+        QVERIFY(resultIds(reg, simple::Section::Icons).contains(QStringLiteral("icon-o-calendar")));
+        // «Alle anzeigen» eines Abschnitts mit Suche im Abschnitt
+        reg->openSection(simple::Section::Icons, QStringLiteral("Herz"));
+        QCOMPARE(reg->currentPage(), QStringLiteral("section:icons"));
+        QCOMPARE(reg->sectionViews().size(), 1);
+        QVERIFY(reg->sectionViews().first()->rowOf(QStringLiteral("icon-o-heart")) >= 0);
+        QVERIFY(reg->sectionViews().first()->rowOf(QStringLiteral("frame-heart")) < 0);
+        QTest::mouseClick(reg->backButton(), Qt::LeftButton);
+        QCOMPARE(reg->currentPage(), QStringLiteral("results"));
+        reg->setSearchText(QString());
+        QCOMPARE(reg->currentPage(), QStringLiteral("overview"));
+        // «Alle anzeigen ›» in der Übersicht: Formen nach Gruppen, je eine Reihe (Runde 3: 16 Gruppen wie im Vorbild)
+        QTest::mouseClick(reg->showAllButton(simple::Section::Shapes), Qt::LeftButton);
+        QCOMPARE(reg->currentPage(), QStringLiteral("section:shapes"));
+        QCOMPARE(reg->sectionViews().size(), 16);
+        for (simple::TileView* v : reg->sectionViews())
+            QVERIFY(v->items().size() <= 4);
+        cleanDocuments(window);
+    }
+
+    // Jeder Abschnitt fügt das richtige Objekt an der richtigen Stelle ein, mit einem Rückgängig-Schritt; Pinselstriche
+    // sind Kurven mit künstlerischem Strich, Symbole Kurven, deren Kontur mitwächst; Sticker färben über die Hauptfarbe
+    void simpleElementsInsert()
+    {
+        PerspectiveScope scope;
+        MainWindow window;
+        simple::ElementsRegister* reg = openElements(window);
+        QVERIFY(reg);
+        Editor& ed = window.canvas()->editor();
+        Canvas* canvas = window.canvas();
+        SimpleSidebar* bar = window.simpleSidebar();
+        const QSizeF page = ed.currentPage().size();
+        const QPointF middle(page.width() / 2, page.height() / 2);
+        const Color primary = simple::elementColors(ed).primary;
+        auto insertVia = [&](simple::Section section, const QString& id) -> const DrawObject* {
+            simple::TileView* view = sectionViewWith(reg, section, id);
+            if (!view)
+                return nullptr;
+            const int undo = ed.document().undoCount();
+            if (!clickTile(view, id) || ed.document().undoCount() != undo + 1 || ed.selectedObjects().size() != 1)
+                return nullptr;
+            return ed.selectedObjects().first();
+        };
+        auto centered = [&middle](const DrawObject* o) { return QLineF(o->boundingRect().center(), middle).length() < 0.05; };
+
+        // Formen: perfekte Form, Vieleck wie im Werkzeug, Spirale
+        const QString hexagon = QStringLiteral("perfect-%1").arg([] {
+            for (int k = 0; k < perfect::count(); ++k)
+                if (perfect::info(k).name == QObject::tr("Sechseck"))
+                    return k;
+            return -1;
+        }());
+        const DrawObject* o = insertVia(simple::Section::Shapes, hexagon);
+        QVERIFY(o && node_cast<PerfectShapeObject>(o) && centered(o));
+        QCOMPARE(o->style().fill, Fill::solid(primary));
+        o = insertVia(simple::Section::Shapes, QStringLiteral("polygon"));
+        QVERIFY(o && node_cast<PolygonObject>(o) && static_cast<const PolygonObject*>(o)->points() == ed.shapeDefaults().polygonPoints);
+        o = insertVia(simple::Section::Shapes, QStringLiteral("spiral"));
+        QVERIFY(o && node_cast<CurveObject>(o) && o->style().stroke == primary && centered(o));
+
+        // Linien: gestrichelt, mit Pfeil; Pinselstrich = Kurve mit künstlerischem Strich (Fläche in der Farbe)
+        o = insertVia(simple::Section::Lines, QStringLiteral("line-dashed"));
+        QVERIFY(o && node_cast<CurveObject>(o) && o->style().dash == 1 && centered(o));
+        o = insertVia(simple::Section::Lines, QStringLiteral("line-arrows"));
+        QVERIFY(o && o->style().startArrow > 0 && o->style().endArrow > 0);
+        for (const QString& id : {QStringLiteral("brush-stroke"), QStringLiteral("brush-underline"), QStringLiteral("brush-swoosh"),
+                                  QStringLiteral("brush-circle"), QStringLiteral("brush-marker"), QStringLiteral("brush-wave")}) {
+            o = insertVia(simple::Section::Strokes, id);
+            const auto* curve = node_cast<CurveObject>(o);
+            QVERIFY2(curve && curve->media().isActive() && curve->media().kind == ArtisticMedia::Kind::Preset, qPrintable(id));
+            QVERIFY2(o->style().fill.type == Fill::Type::Solid && !o->style().stroke, qPrintable(id));
+            QVERIFY2(centered(o), qPrintable(id));
+        }
+        QCOMPARE(ed.selectedObjects().first()->style().fill, Fill::solid(primary)); // umfärbbar wie jede Kurve
+        ed.setSelectionFill(Fill::solid(Color(200, 30, 60)));
+        QCOMPARE(ed.selectedObjects().first()->style().fill, Fill::solid(Color(200, 30, 60)));
+
+        // Symbole: Kurven, deren Kontur mit dem Objekt wächst; Farbe = Textfarbe des Dokuments
+        o = insertVia(simple::Section::Icons, QStringLiteral("icon-o-phone"));
+        QVERIFY(o && centered(o));
+        const auto* icon = node_cast<GroupObject>(o);
+        QVERIFY(icon && icon->accent() && icon->childCount() >= 1);
+        const auto* line = node_cast<CurveObject>(icon->child(0));
+        QVERIFY(line && line->style().scaleWithObject && line->style().stroke == simple::elementColors(ed).text && line->style().fill.isNone());
+        const double before = line->style().strokeWidth;
+        const NodeId iconId = icon->id();
+        ed.scaleSelection(2.0, 2.0);
+        line = node_cast<CurveObject>(ed.document().find(iconId)->child(0));
+        QVERIFY2(std::abs(line->style().strokeWidth - 2 * before) < 1e-6, qPrintable(QStringLiteral("%1 %2").arg(before).arg(line->style().strokeWidth)));
+        // Neue Farbe aus der Kontextleiste: Linien färben sich um, offene Linien bleiben ohne Füllung
+        ed.setSelectionFill(Fill::solid(Color(10, 120, 200)));
+        line = node_cast<CurveObject>(ed.document().find(iconId)->child(0));
+        QVERIFY(line->style().stroke == Color(10, 120, 200) && line->style().fill.isNone());
+        o = insertVia(simple::Section::Icons, QStringLiteral("icon-o-heart"));
+        QVERIFY(o);
+        // gefüllt: eine Fläche ohne Kontur
+        reg->openSection(simple::Section::Icons);
+        QTest::mouseClick(reg->findChild<QToolButton*>(QStringLiteral("simpleIconsFilled")), Qt::LeftButton);
+        QVERIFY(reg->sectionViews().first()->rowOf(QStringLiteral("icon-f-heart")) >= 0);
+        QVERIFY(clickTile(reg->sectionViews().first(), QStringLiteral("icon-f-heart")));
+        const auto* filledHeart = node_cast<GroupObject>(ed.selectedObjects().value(0));
+        QVERIFY(filledHeart && node_cast<CurveObject>(filledHeart->child(0)) && !static_cast<const DrawObject*>(filledHeart->child(0))->style().stroke);
+
+        // Sticker: Gruppe aus Formen und Text, Hauptfarbe = Hauptfarbe des Dokuments; neue Füllfarbe färbt nur die Teile
+        // in der Hauptfarbe, die weisse Schrift bleibt
+        o = insertVia(simple::Section::Stickers, QStringLiteral("sticker-sale"));
+        const auto* sticker = node_cast<GroupObject>(o);
+        QVERIFY(sticker && sticker->accent() == primary && centered(o));
+        const TextObject* text = nullptr;
+        for (int i = 0; i < sticker->childCount(); ++i)
+            if (const auto* t = node_cast<TextObject>(sticker->child(i)))
+                text = t;
+        QVERIFY(text && text->plainText() == SimpleSidebar::tr("SALE"));
+        const NodeId stickerId = sticker->id();
+        int undo = ed.document().undoCount();
+        ed.setSelectionFill(Fill::solid(Color(120, 40, 160)));
+        QCOMPARE(ed.document().undoCount(), undo + 1);
+        sticker = ed.document().findAs<GroupObject>(stickerId);
+        QCOMPARE(sticker->accent(), std::optional<Color>(Color(120, 40, 160)));
+        for (int i = 0; i < sticker->childCount(); ++i) {
+            const auto* part = static_cast<const DrawObject*>(sticker->child(i));
+            if (node_cast<TextObject>(part))
+                QCOMPARE(part->style().fill, Fill::solid(simple::elementColors(ed).light));
+            else
+                QCOMPARE(part->style().fill, Fill::solid(Color(120, 40, 160)));
+        }
+
+        // Rahmen: SuperClip in Herzform; Filmstreifen mit drei Fotorahmen
+        o = insertVia(simple::Section::Frames, QStringLiteral("frame-heart"));
+        QVERIFY(o && node_cast<SuperClipObject>(o) && bar->isPhotoFrame(*node_cast<SuperClipObject>(o)) && centered(o));
+        o = insertVia(simple::Section::Frames, QStringLiteral("frame-film"));
+        int clips = 0;
+        for (int i = 0; o && i < o->childCount(); ++i)
+            clips += node_cast<SuperClipObject>(o->child(i)) ? 1 : 0;
+        QCOMPARE(clips, 3);
+
+        // Raster: n Felder = n Fotorahmen im Satzspiegel mit kleinem Abstand; ein abgelegtes Foto füllt ein Feld
+        const QRectF margins = simple::marginArea(ed);
+        for (const auto& [id, n] : {std::pair{QStringLiteral("grid-2h"), 2}, std::pair{QStringLiteral("grid-3l"), 3}, std::pair{QStringLiteral("grid-4"), 4},
+                                    std::pair{QStringLiteral("grid-6"), 6}}) {
+            o = insertVia(simple::Section::Frames, id);
+            QVERIFY2(o && node_cast<GroupObject>(o), qPrintable(id));
+            QCOMPARE(o->childCount(), n);
+            for (int i = 0; i < o->childCount(); ++i) {
+                const auto* field = node_cast<SuperClipObject>(o->child(i));
+                QVERIFY2(field && SimpleSidebar::isPhotoFrame(*field), qPrintable(id));
+                QVERIFY(margins.adjusted(-0.01, -0.01, 0.01, 0.01).contains(field->frame()->boundingRect()));
+            }
+            QVERIFY(std::abs(o->boundingRect().width() - margins.width()) < 0.01 && std::abs(o->boundingRect().height() - margins.height()) < 0.01);
+        }
+        const auto* grid = node_cast<GroupObject>(ed.selectedObjects().first());
+        const auto* field = node_cast<SuperClipObject>(grid->child(2));
+        const NodeId fieldId = field->id();
+        QTemporaryDir dir;
+        const QString png = writePng(dir.filePath(QStringLiteral("foto.png")), QSize(60, 40), QColor(220, 120, 40));
+        QMimeData files;
+        files.setUrls({QUrl::fromLocalFile(png)});
+        ed.clearSelection();
+        undo = ed.document().undoCount();
+        QVERIFY(dropOn(canvas, canvas->toScreen(field->frame()->boundingRect().center()).toPoint(), &files));
+        QCOMPARE(ed.document().undoCount(), undo + 1);
+        QCOMPARE(ed.document().findAs<SuperClipObject>(fieldId)->contents().size(), 1);
+
+        // Diagramme: Klick löst den Befehl des Hauptfensters aus (Bearbeiten › Diagramm, mit Beispieldaten in der Mitte), Ziehen
+        // legt das Diagramm an die Ablagestelle; je ein Rückgängig-Schritt
+        simple::TileView* chartsAll = sectionViewWith(reg, simple::Section::Charts, QStringLiteral("chart-pie"));
+        QVERIFY(chartsAll);
+        for (const QString& id : simple::chartIds()) {
+            QVERIFY2(window.findChild<QAction*>(simple::chartAction(id)), qPrintable(id));
+            QVERIFY2(reg->isEnabled(reg->catalog().indexOf(id)), qPrintable(id)); // Galerie in Gruppen (Runde 3)
+        }
+        QAction* pieAction = window.findChild<QAction*>(QStringLiteral("insertChartPie"));
+        int triggered = 0;
+        auto counter = connect(pieAction, &QAction::triggered, &window, [&triggered] { ++triggered; });
+        undo = ed.document().undoCount();
+        QVERIFY(clickTile(chartsAll, QStringLiteral("chart-pie")));
+        QCOMPARE(triggered, 1);
+        QCOMPARE(ed.document().undoCount(), undo + 1);
+        QVERIFY(node_cast<ChartObject>(ed.selectedObjects().value(0)));
+        disconnect(counter);
+        {
+            DragCatcher drag;
+            simple::TileView* barsAll = sectionViewWith(reg, simple::Section::Charts, QStringLiteral("chart-bar")); // Gruppen (Runde 3)
+            QVERIFY(barsAll);
+            const int row = barsAll->rowOf(QStringLiteral("chart-bar"));
+            dragFrom(barsAll->viewport(), barsAll->tileRect(row).center());
+            QVERIFY(drag.mime);
+            const QPoint at = canvas->toScreen(QPointF(70, 220)).toPoint();
+            undo = ed.document().undoCount();
+            QVERIFY(dropOn(canvas, at, drag.mime.get()));
+            QCOMPARE(ed.document().undoCount(), undo + 1);
+            const auto* bars = node_cast<ChartObject>(ed.selectedObjects().value(0));
+            QVERIFY(bars);
+            QVERIFY(QLineF(bars->boundingRect().center(), canvas->toDoc(at)).length() < 0.05);
+        }
+        chartsAll = sectionViewWith(reg, simple::Section::Charts, QStringLiteral("chart-pie")); // neu aufgebaut
+        // Ohne den Befehl (ältere Fassung) ist die Kachel gesperrt, mit Hinweis; ein Befehl gleichen Namens macht sie bedienbar
+        pieAction->setObjectName(QStringLiteral("weg"));
+        reg->refreshStates();
+        const QModelIndex pie = chartsAll->model()->index(chartsAll->rowOf(QStringLiteral("chart-pie")), 0);
+        QVERIFY(!(pie.flags() & Qt::ItemIsEnabled));
+        QCOMPARE(pie.data(Qt::ToolTipRole).toString(), SimpleSidebar::tr("Diagramme folgen in dieser Version."));
+        undo = ed.document().undoCount();
+        QVERIFY(clickTile(chartsAll, QStringLiteral("chart-pie")));
+        QCOMPARE(ed.document().undoCount(), undo);
+        auto* fake = new QAction(QStringLiteral("Kreisdiagramm"), &window);
+        fake->setObjectName(QStringLiteral("insertChartPie"));
+        int fakeTriggered = 0;
+        connect(fake, &QAction::triggered, &window, [&fakeTriggered] { ++fakeTriggered; });
+        reg->refreshStates();
+        QVERIFY(chartsAll->model()->index(chartsAll->rowOf(QStringLiteral("chart-pie")), 0).flags() & Qt::ItemIsEnabled);
+        QVERIFY(clickTile(chartsAll, QStringLiteral("chart-pie")));
+        QCOMPARE(fakeTriggered, 1);
+        delete fake;
+        pieAction->setObjectName(QStringLiteral("insertChartPie"));
+        reg->refreshStates();
+
+        // Ziehen eines Symbols auf die Seite: an die Ablagestelle
+        reg->openSection(simple::Section::Icons);
+        simple::TileView* icons = reg->sectionViews().first();
+        {
+            DragCatcher drag;
+            const int row = icons->rowOf(QStringLiteral("icon-o-phone"));
+            QVERIFY(row >= 0);
+            icons->scrollTo(icons->model()->index(row, 0));
+            dragFrom(icons->viewport(), icons->tileRect(row).center());
+            QVERIFY(drag.mime);
+            QCOMPARE(QString::fromUtf8(drag.mime->data(SimpleSidebar::mimeFormat())), QStringLiteral("shape:icon-o-phone"));
+            const QPoint at = canvas->toScreen(QPointF(40, 50)).toPoint();
+            QVERIFY(dropOn(canvas, at, drag.mime.get()));
+            QVERIFY(QLineF(ed.selectedObjects().value(0)->boundingRect().center(), canvas->toDoc(at)).length() < 0.05);
+        }
+        cleanDocuments(window);
+    }
+
+    // Striche und Akzente: rund 130 eigene, berechnete Zeichen in sechs Gruppen; jedes ein gefülltes Kurvenobjekt in einer
+    // Farbe (geschlossene Umrisse, druckt gestochen), immer gleich gerechnet; Suche mit deutschen und englischen Wörtern;
+    // Klick fügt ein (ein Rückgängig-Schritt), die Kontextleiste färbt um
+    void simpleStrokesLibrary()
+    {
+        const QStringList ids = simple::strokeIds();
+        QVERIFY2(ids.size() >= 120 && ids.size() <= 150, qPrintable(QString::number(ids.size())));
+        QCOMPARE(QSet<QString>(ids.begin(), ids.end()).size(), ids.size());
+        QMap<QString, int> perGroup;
+        for (const QString& id : ids)
+            ++perGroup[simple::strokeGroup(id)];
+        QCOMPARE(perGroup.size(), 6);
+        for (auto it = perGroup.cbegin(); it != perGroup.cend(); ++it)
+            QVERIFY2(it.value() >= 10, qPrintable(it.key()));
+        simple::ElementColors colors;
+        colors.primary = Color(20, 120, 140);
+        colors.second = Color(250, 190, 60);
+        QElapsedTimer clock;
+        clock.start();
+        int markers = 0;
+        for (const QString& id : ids) {
+            std::unique_ptr<DrawObject> o = simple::makeStroke(id, 60.0, colors);
+            const auto* curve = node_cast<CurveObject>(o.get());
+            QVERIFY2(curve && !curve->media().isActive() && !curve->subPaths().isEmpty(), qPrintable(id));
+            QVERIFY2(!o->style().stroke && o->style().fill.type == Fill::Type::Solid, qPrintable(id));
+            markers += o->style().fill.color == colors.second ? 1 : 0;
+            QVERIFY2(o->style().fill.color == colors.primary || o->style().fill.color == colors.second, qPrintable(id));
+            int nodes = 0;
+            for (const SubPath& s : curve->subPaths()) {
+                QVERIFY2(s.closed, qPrintable(id)); // Flächen, keine offenen Linien
+                nodes += int(s.nodes.size());
+            }
+            QVERIFY2(nodes < 6000, qPrintable(QStringLiteral("%1: %2 Knoten").arg(id).arg(nodes)));
+            const QRectF b = o->boundingRect();
+            QVERIFY2(b.width() > 10 && b.width() < 61 && b.height() > 0.5, qPrintable(QStringLiteral("%1 %2 x %3").arg(id).arg(b.width()).arg(b.height())));
+            // Immer derselbe Strich
+            std::unique_ptr<DrawObject> again = simple::makeStroke(id, 60.0, colors);
+            QCOMPARE(node_cast<CurveObject>(again.get())->subPaths(), curve->subPaths());
+            QVERIFY2(!simple::strokeName(id).isEmpty() && !simple::strokeKeywords(id).isEmpty(), qPrintable(id));
+        }
+        QVERIFY(markers >= 4); // Leuchtmarker in der Zweitfarbe
+        qInfo("%d Striche gerechnet in %lld ms", int(ids.size()), clock.elapsed());
+
+        PerspectiveScope scope;
+        MainWindow window;
+        simple::ElementsRegister* reg = openElements(window);
+        QVERIFY(reg);
+        Editor& ed = window.canvas()->editor();
+        const Color primary = simple::elementColors(ed).primary;
+        // Suche: deutsch und englisch
+        for (const QString& word : {QStringLiteral("Unterstreichen"), QStringLiteral("underline"), QStringLiteral("Pfeil"), QStringLiteral("Kringel"),
+                                    QStringLiteral("Markierung"), QStringLiteral("highlight"), QStringLiteral("Trenner"), QStringLiteral("divider"),
+                                    QStringLiteral("swoosh"), QStringLiteral("Klammer")}) {
+            reg->setSearchText(word);
+            QVERIFY2(reg->resultSections().contains(simple::Section::Strokes), qPrintable(word));
+        }
+        reg->setSearchText(QStringLiteral("underline"));
+        QCOMPARE(reg->resultSections().first(), simple::Section::Strokes);
+        QVERIFY(resultIds(reg, simple::Section::Strokes).size() >= 6);
+        reg->setSearchText(QString());
+        // «Alle anzeigen»: sechs Gruppen
+        reg->openSection(simple::Section::Strokes);
+        QCOMPARE(reg->sectionViews().size(), 6);
+        // Klick fügt ein: mitten auf der Seite, gewählt, ein Rückgängig-Schritt, in der Hauptfarbe
+        const QSizeF page = ed.currentPage().size();
+        for (const QString& id : {QStringLiteral("stroke-u-brush-2"), QStringLiteral("stroke-a-loop-1"), QStringLiteral("stroke-m-scribble-2"),
+                                  QStringLiteral("stroke-d-flourish-1")}) {
+            simple::TileView* view = sectionViewWith(reg, simple::Section::Strokes, id);
+            QVERIFY2(view, qPrintable(id));
+            const int undo = ed.document().undoCount();
+            QVERIFY(clickTile(view, id));
+            QCOMPARE(ed.document().undoCount(), undo + 1);
+            const DrawObject* o = ed.selectedObjects().value(0);
+            QVERIFY2(o && node_cast<CurveObject>(o), qPrintable(id));
+            QVERIFY(QLineF(o->boundingRect().center(), QPointF(page.width() / 2, page.height() / 2)).length() < 0.05);
+            QCOMPARE(o->style().fill, Fill::solid(primary));
+        }
+        // Umfärben wie jede Fläche (Kontextleiste: Füllung)
+        ed.setSelectionFill(Fill::solid(Color(190, 30, 80)));
+        QCOMPARE(ed.selectedObjects().first()->style().fill, Fill::solid(Color(190, 30, 80)));
+        // Skalieren: die Fläche wächst mit (keine Kontur, die schmal bliebe)
+        const double w = ed.selectedObjects().first()->boundingRect().width();
+        ed.scaleSelection(2.0, 2.0);
+        QVERIFY(std::abs(ed.selectedObjects().first()->boundingRect().width() - 2 * w) < 0.05);
+
+        // Bildschirmfotos: Übersicht, «Alle anzeigen», Seiten voller Striche
+        const QString shots = qEnvironmentVariable("VEK_SCREENSHOT_DIR");
+        if (shots.isEmpty()) {
+            cleanDocuments(window);
+            return;
+        }
+        // Je Gruppe eine Seite: drei Spalten, Zeilen nach der Höhe
+        const QStringList groups = simple::strokeGroups();
+        for (int g = 0; g < groups.size(); ++g) {
+            window.createDocument(QSizeF(210, 297), 1);
+            const double colW = 60, gapX = 8, left = 15;
+            double y = 15, rowH = 0;
+            int col = 0;
+            for (const QString& id : ids) {
+                if (simple::strokeGroup(id) != groups[g])
+                    continue;
+                std::unique_ptr<DrawObject> o = simple::makeElement(id, ed, colW, simple::elementColors(ed));
+                const QRectF b = o->boundingRect();
+                const double scale = std::min(1.0, 40.0 / std::max(1.0, b.height()));
+                if (scale < 1.0)
+                    o->applyTransform(QTransform::fromTranslate(-b.center().x(), -b.center().y()) * QTransform::fromScale(scale, scale));
+                const QRectF nb = o->boundingRect();
+                rowH = std::max(rowH, nb.height());
+                const QPointF centre(left + col * (colW + gapX) + colW / 2, y + nb.height() / 2);
+                ed.insertCentered(std::move(o), centre, QStringLiteral("Strich"));
+                if (++col == 3) {
+                    col = 0;
+                    y += rowH + 9;
+                    rowH = 0;
+                }
+            }
+            ed.clearSelection();
+            const QImage img = QImage::fromData(templates::renderThumbnail(*window.canvas(), 0, 1400), "PNG");
+            img.save(shots + QStringLiteral("/striche-gruppe-%1.png").arg(g + 1));
+            if (g == 0 || g == 4) {
+                window.canvas()->fitPage();
+                reg->openSection(simple::Section::Strokes);
+                elementsSchemes(window, [&](const QString& prefix) {
+                    reg->flushThumbnails();
+                    elementsShot(window, QStringLiteral("striche-seite%1-%2").arg(g + 1).arg(prefix));
+                });
+            }
+        }
+        elementsSchemes(window, [&](const QString& prefix) {
+            reg->showOverview();
+            reg->flushThumbnails();
+            elementsShot(window, QStringLiteral("striche-uebersicht-") + prefix);
+            reg->openSection(simple::Section::Strokes);
+            reg->flushThumbnails();
+            elementsShot(window, QStringLiteral("striche-alle-") + prefix);
+        });
+        cleanDocuments(window);
+    }
+
+    // Hintergründe: auf die ganze Seite samt Anschnitt, ganz unten auf der gesperrten Ebene «Hintergrund»; ein anderer
+    // ersetzt ihn (nie gestapelt), je ein Rückgängig-Schritt; «Hintergrund entfernen»
+    void simpleElementsBackground()
+    {
+        PerspectiveScope scope;
+        MainWindow window;
+        simple::ElementsRegister* reg = openElements(window);
+        QVERIFY(reg);
+        Editor& ed = window.canvas()->editor();
+        SimpleSidebar* bar = window.simpleSidebar();
+        bar->insertElement(QStringLiteral("rect")); // etwas auf der Seite
+        const QSizeF page = ed.currentPage().size();
+        const double bleed = std::max(3.0, Options::instance().number(QStringLiteral("doc/page/bleed")));
+        simple::TileView* all = sectionViewWith(reg, simple::Section::Backgrounds, QStringLiteral("bg-grad-3"));
+        QVERIFY(all);
+        int undo = ed.document().undoCount();
+        QVERIFY(clickTile(all, QStringLiteral("bg-grad-3")));
+        QCOMPARE(ed.document().undoCount(), undo + 1);
+        const Layer* layer = ed.pageBackgroundLayer();
+        QVERIFY(layer && layer->name() == Editor::backgroundLayerName() && layer->locked() && layer->indexInParent() == 0);
+        QCOMPARE(layer->childCount(), 1);
+        const DrawObject* bg = ed.pageBackground();
+        QVERIFY(bg && bg->style().fill.isGradient());
+        QVERIFY(bg->boundingRect().contains(QRectF(-bleed + 0.01, -bleed + 0.01, page.width() + 2 * bleed - 0.02, page.height() + 2 * bleed - 0.02)));
+        // nicht wählbar (gesperrt), neue Objekte kommen darüber
+        QVERIFY(!ed.pickableObjects().contains(bg));
+        bar->insertElement(QStringLiteral("circle"));
+        QVERIFY(ed.document().pageOf(ed.selection().first()) == &ed.currentPage());
+        QVERIFY(ed.document().find(ed.selection().first())->parent() != layer);
+        // Ein anderer ersetzt ihn: Muster, dann eine Farbe
+        all = sectionViewWith(reg, simple::Section::Backgrounds, QStringLiteral("bg-pattern-0"));
+        undo = ed.document().undoCount();
+        QVERIFY(clickTile(all, QStringLiteral("bg-pattern-0")));
+        QCOMPARE(ed.document().undoCount(), undo + 1);
+        QCOMPARE(ed.pageBackgroundLayer()->childCount(), 1);
+        QVERIFY(ed.pageBackground()->style().fill.isPattern());
+        int layers = 0;
+        for (int i = 0; i < ed.currentPage().childCount(); ++i)
+            layers += node_cast<Layer>(ed.currentPage().child(i)) && static_cast<const Layer*>(ed.currentPage().child(i))->name() == Editor::backgroundLayerName();
+        QCOMPARE(layers, 1);
+        QString solid;
+        for (int row = 0; row < all->items().size() && solid.isEmpty(); ++row)
+            if (all->idAt(row).startsWith(QLatin1String("bg-solid-")))
+                solid = all->idAt(row);
+        if (solid.isEmpty())
+            for (simple::TileView* v : reg->sectionViews())
+                for (int row = 0; row < v->items().size() && solid.isEmpty(); ++row)
+                    if (v->idAt(row).startsWith(QLatin1String("bg-solid-")))
+                        solid = v->idAt(row), all = v;
+        QVERIFY(!solid.isEmpty());
+        QVERIFY(clickTile(all, solid));
+        QCOMPARE(ed.pageBackground()->style().fill.type, Fill::Type::Solid);
+        // Rückgängig: wieder das Muster
+        ed.document().undo();
+        QVERIFY(ed.pageBackground() && ed.pageBackground()->style().fill.isPattern());
+        // Hintergrund entfernen (die Ebene fällt mit weg), ein Rückgängig-Schritt
+        reg->showOverview();
+        undo = ed.document().undoCount();
+        QVERIFY(clickTile(reg->overviewView(simple::Section::Backgrounds), QStringLiteral("bg-none")));
+        QCOMPARE(ed.document().undoCount(), undo + 1);
+        QVERIFY(!ed.pageBackgroundLayer());
+        // Dokumentfarben zuerst: eine eigene Farbe der Dokumentpalette steht vorn bei den Farben
+        ed.setPaletteColors({Color(0x12, 0x34, 0x56)}, QStringLiteral("Palette"));
+        QTest::qWait(400);
+        all = sectionViewWith(reg, simple::Section::Backgrounds, QStringLiteral("bg-solid-123456"));
+        QVERIFY(all);
+        QCOMPARE(all->idAt(0), QStringLiteral("bg-solid-123456"));
+        cleanDocuments(window);
+    }
+
+    // Sticker: rund 40 eigene Entwürfe, alle Texte aus tr() (Etappe C2 übersetzt sie); jeder lässt sich bauen
+    void simpleStickerTexts()
+    {
+        const QStringList ids = simple::stickerIds();
+        QVERIFY(ids.size() >= 40);
+        QCOMPARE(QSet<QString>(ids.begin(), ids.end()).size(), ids.size());
+        // Übersetzer, der jedem Text des Kontexts vek::SimpleSidebar ein Zeichen voranstellt
+        class Marker : public QTranslator {
+        public:
+            QString translate(const char* context, const char* source, const char*, int) const override
+            {
+                return QLatin1String(context) == QLatin1String("vek::SimpleSidebar") ? QStringLiteral("¤") + QString::fromUtf8(source) : QString();
+            }
+            bool isEmpty() const override { return false; }
+        } marker;
+        QCoreApplication::installTranslator(&marker);
+        const auto remove = qScopeGuard([&marker] { QCoreApplication::removeTranslator(&marker); });
+        simple::ElementColors colors;
+        colors.primary = Color(200, 40, 40);
+        colors.light = Color(255, 255, 255);
+        colors.font = simpleTestFamily();
+        for (const QString& id : ids) {
+            const QStringList texts = simple::stickerTexts(id);
+            QVERIFY2(!texts.isEmpty(), qPrintable(id));
+            for (const QString& text : texts)
+                QVERIFY2(text.startsWith(QStringLiteral("¤")), qPrintable(id + QStringLiteral(": ") + text));
+            QVERIFY2(simple::stickerName(id).startsWith(QStringLiteral("¤")), qPrintable(id));
+            std::unique_ptr<GroupObject> sticker = simple::makeSticker(id, 60.0, colors);
+            QVERIFY2(sticker && sticker->accent() == colors.primary && sticker->childCount() >= 2, qPrintable(id));
+            // Breite etwa wie verlangt (gedrehte Sticker etwas mehr), Text bearbeitbar
+            const QRectF b = sticker->boundingRect();
+            QVERIFY2(b.width() > 40 && b.width() < 80, qPrintable(QStringLiteral("%1 %2").arg(id).arg(b.width())));
+            bool editable = false;
+            for (int i = 0; i < sticker->childCount(); ++i)
+                editable = editable || node_cast<TextObject>(sticker->child(i));
+            QVERIFY2(editable, qPrintable(id));
+        }
+    }
+
+    // Vorschaubilder: entstehen erst beim Zeigen, bleiben im Zwischenspeicher und zeigen etwas; Bildschirmfotos des
+    // Registers (oben, jede Seite «Alle anzeigen», Suche, Sticker, Hintergründe auf der Seite, Collage mit Fotos)
+    void simpleElementsLook()
+    {
+        PerspectiveScope scope;
+        MainWindow window;
+        simple::ElementsRegister* reg = openElements(window);
+        QVERIFY(reg);
+        Editor& ed = window.canvas()->editor();
+        SimpleSidebar* bar = window.simpleSidebar();
+        // Schnell geöffnet: die Übersicht steht sofort, die Bildchen folgen (anfordern, rechnen, dann prüfen)
+        auto request = [reg](simple::TileView* v, int row) {
+            const QRect r = v->tileRect(row);
+            const int pad = std::max(3, int(std::round(std::min(r.width(), r.height()) * 0.1)));
+            return reg->thumbnail(v->items()[row], r.size() - QSize(2 * pad, 2 * pad), v->devicePixelRatioF());
+        };
+        for (int s = 0; s < simple::SectionCount; ++s)
+            if (simple::TileView* v = reg->overviewView(simple::Section(s)))
+                for (int row = 0; row < v->items().size(); ++row)
+                    request(v, row);
+        reg->flushThumbnails();
+        for (int s = 0; s < simple::SectionCount; ++s) {
+            simple::TileView* v = reg->overviewView(simple::Section(s));
+            if (!v)
+                continue;
+            for (int row = 0; row < v->items().size(); ++row) {
+                const QPixmap pm = request(v, row);
+                QVERIFY2(!pm.isNull(), qPrintable(v->idAt(row)));
+                // Nicht leer: mindestens ein deckender Punkt
+                const QImage img = pm.toImage();
+                bool ink = false;
+                for (int y = 0; y < img.height() && !ink; y += 2)
+                    for (int x = 0; x < img.width() && !ink; x += 2)
+                        ink = qAlpha(img.pixel(x, y)) > 128;
+                QVERIFY2(ink, qPrintable(v->idAt(row)));
+            }
+        }
+        QCOMPARE(reg->pendingThumbnails(), 0);
+        // Grosse Sammlung virtuell: die Liste der Symbole hat tausende Einträge, aber keine Knöpfe
+        reg->openSection(simple::Section::Icons);
+        QVERIFY(reg->sectionViews().first()->items().size() > 4000);
+        QVERIFY(reg->findChildren<QAbstractButton*>().size() < 60);
+        reg->showOverview();
+
+        // Bildschirmfotos (nur mit VEK_SCREENSHOT_DIR)
+        if (qEnvironmentVariable("VEK_SCREENSHOT_DIR").isEmpty())
+            return;
+        QTemporaryDir dir;
+        const QString photoA = dir.filePath(QStringLiteral("a.png")), photoB = dir.filePath(QStringLiteral("b.png"));
+        {
+            // zwei «Fotos» mit Verlauf, damit die Collage nach etwas aussieht
+            for (const auto& [path, c1, c2] : {std::tuple{photoA, QColor(0x3d, 0x8b, 0xc9), QColor(0xf2, 0xc1, 0x4e)},
+                                               std::tuple{photoB, QColor(0x2e, 0x7d, 0x4f), QColor(0xe8, 0x8a, 0x6b)}}) {
+                QImage img(400, 300, QImage::Format_RGB32);
+                QPainter p(&img);
+                QLinearGradient g(0, 0, 400, 300);
+                g.setColorAt(0, c1);
+                g.setColorAt(1, c2);
+                p.fillRect(img.rect(), g);
+                p.setBrush(QColor(255, 255, 255, 140));
+                p.setPen(Qt::NoPen);
+                p.drawEllipse(QPointF(300, 80), 40, 40);
+                p.end();
+                img.save(path);
+            }
+        }
+        elementsSchemes(window, [&](const QString& prefix) {
+            reg->setSearchText(QString());
+            reg->showOverview();
+            reg->flushThumbnails();
+            elementsShot(window, prefix + QStringLiteral("-uebersicht"));
+            for (int s = 0; s < simple::SectionCount - 1; ++s) {
+                reg->openSection(simple::Section(s));
+                QTest::qWait(30);
+                reg->flushThumbnails();
+                elementsShot(window, prefix + QStringLiteral("-alle-") + simple::sectionKey(simple::Section(s)));
+            }
+            reg->setSearchText(QStringLiteral("Herz"));
+            reg->flushThumbnails();
+            elementsShot(window, prefix + QStringLiteral("-suche-herz"));
+            reg->setSearchText(QStringLiteral("Sale"));
+            reg->flushThumbnails();
+            elementsShot(window, prefix + QStringLiteral("-suche-sale"));
+            reg->setSearchText(QString());
+        });
+        // Sticker auf einer Seite (alle, in den Farben des Dokuments) und Hintergründe, Collage mit Fotos
+        window.resize(1366, 768);
+        window.createDocument(QSizeF(210, 297), 1);
+        const QStringList ids = simple::stickerIds();
+        const double cols = 6.0;
+        for (int i = 0; i < ids.size(); ++i) {
+            const double x = 210.0 / cols * (i % 6 + 0.5), y = 297.0 / 8.0 * (i / 6 + 0.5);
+            std::unique_ptr<DrawObject> s = simple::makeElement(ids[i], ed, 30.0, simple::elementColors(ed));
+            ed.insertCentered(std::move(s), QPointF(x, y), QStringLiteral("Sticker"));
+        }
+        ed.clearSelection();
+        window.canvas()->fitPage();
+        elementsShot(window, QStringLiteral("sticker-seite"));
+        if (const QString shots = qEnvironmentVariable("VEK_SCREENSHOT_DIR"); !shots.isEmpty()) {
+            // Die Seite allein, gross
+            const QImage pageImage = QImage::fromData(templates::renderThumbnail(*window.canvas(), 0, 1400), "PNG");
+            pageImage.save(shots + QStringLiteral("/elemente-sticker-gross.png"));
+        }
+        for (const QString& bgId : {QStringLiteral("bg-grad-6"), QStringLiteral("bg-pattern-0"), QStringLiteral("bg-grad-doc0")}) {
+            window.createDocument(QSizeF(210, 297), 1);
+            bar->insertElement(bgId);
+            bar->insertText(QStringLiteral("heading"));
+            bar->insertElement(QStringLiteral("sticker-new"), QPointF(150, 220));
+            ed.clearSelection();
+            window.canvas()->fitPage();
+            bar->setCurrent(QStringLiteral("elemente"));
+            reg->openSection(simple::Section::Backgrounds);
+            reg->flushThumbnails();
+            elementsShot(window, QStringLiteral("hintergrund-") + bgId);
+        }
+        window.createDocument(QSizeF(210, 297), 1);
+        bar->insertElement(QStringLiteral("grid-3l"));
+        const auto* grid = node_cast<GroupObject>(ed.selectedObjects().value(0));
+        QVERIFY(grid);
+        QList<NodeId> fields;
+        for (int i = 0; i < grid->childCount(); ++i)
+            fields << grid->child(i)->id();
+        for (int i = 0; i < fields.size(); ++i) {
+            QFile f(i % 2 ? photoB : photoA);
+            QVERIFY(f.open(QIODevice::ReadOnly));
+            ed.fillPhotoFrame(fields[i], f.readAll(), QStringLiteral("Foto"), QStringLiteral("Foto"));
+        }
+        bar->insertElement(QStringLiteral("frame-polaroid-tilt"), QPointF(150, 250));
+        ed.clearSelection();
+        window.canvas()->fitPage();
+        reg->openSection(simple::Section::Frames);
+        reg->flushThumbnails();
+        elementsShot(window, QStringLiteral("collage"));
+        cleanDocuments(window);
+    }
+
+    // Hinweise beim ersten Arbeiten in «Einfach»: nur eingeschaltet (nie in Tests ohne ausdrücklichen Wunsch), nur in
+    // «Einfach» mit Dokument, einmal je Benutzer; Weiter / Fertig / Überspringen; «Hinweise wieder anzeigen» im Menü Hilfe
+    void simpleFirstStartHints()
+    {
+        PerspectiveScope scope;
+        const QVariant shownBefore = QSettings().value(SimpleHints::settingsKey());
+        const auto restore = qScopeGuard([shownBefore] {
+            SimpleHints::setEnabled(false);
+            if (shownBefore.isValid())
+                QSettings().setValue(SimpleHints::settingsKey(), shownBefore);
+            else
+                QSettings().remove(SimpleHints::settingsKey());
+        });
+        QSettings().remove(SimpleHints::settingsKey());
+        MainWindow window;
+        window.show();
+        window.activateWindow();
+        QVERIFY(QTest::qWaitForWindowActive(&window));
+        window.resize(1366, 768); // nach dem Zeigen (offscreen: sonst auf die Bildschirmgrösse begrenzt)
+        SimpleHints* hints = window.simpleHints();
+        QVERIFY(hints);
+        QCOMPARE(hints->stepCount(), 3);
+        // Tests sehen sie nie von selbst (ausgeschaltet; ohne Bildschirm ohnehin nicht)
+        QVERIFY(!SimpleHints::enabled());
+        window.perspectives()->setCurrent(Perspective::Simple);
+        QTest::qWait(900);
+        QVERIFY(!hints->isShowing());
+        QVERIFY(!hints->start(false));
+        // Nur in «Einfach»
+        window.perspectives()->setCurrent(Perspective::Advanced);
+        SimpleHints::setEnabled(true);
+        QVERIFY(!hints->start(false));
+        QAction* again = window.findChild<QAction*>(QStringLiteral("helpShowHints"));
+        QVERIFY(again && !again->isVisible()); // nur im Menü Hilfe von «Einfach»
+        window.perspectives()->setCurrent(Perspective::Simple);
+        QTRY_VERIFY(window.simpleSidebar()->isVisible());
+        QVERIFY(again->isVisible());
+        // nicht über der Startseite
+        window.showStartPage(true);
+        QVERIFY(!hints->start(false));
+        window.showStartPage(false);
+        QVERIFY(hints->start(false));
+        QVERIFY(hints->isShowing());
+        QCOMPARE(hints->step(), 0);
+        QCOMPARE(hints->currentTarget(), static_cast<QWidget*>(window.simpleSidebar()));
+        auto* counter = hints->bubble()->findChild<QLabel*>(QStringLiteral("simpleHintCounter"));
+        QVERIFY(counter && counter->text() == SimpleHints::tr("%1 von %2").arg(1).arg(3));
+        // Die Blase zeigt auf ihr Ziel (Pfeil am Ziel) und liegt im Fenster
+        auto near = [&window, hints] {
+            QWidget* target = hints->currentTarget();
+            const QRect t(target->mapTo(&window, QPoint(0, 0)), target->size());
+            const QRect b = hints->bubble()->geometry();
+            return window.rect().contains(b) && t.adjusted(-24, -24, 24, 24).intersects(b);
+        };
+        QVERIFY(near());
+        // nicht modal: die Leiste bleibt bedienbar
+        QVERIFY(!QApplication::activeModalWidget());
+        window.simpleSidebar()->setCurrent(QStringLiteral("text"));
+        QCOMPARE(window.simpleSidebar()->current(), QStringLiteral("text"));
+        auto hintShot = [&window](const QString& name) {
+            if (const QString dir = qEnvironmentVariable("VEK_SCREENSHOT_DIR"); !dir.isEmpty()) {
+                QTest::qWait(60);
+                window.grab().save(dir + QStringLiteral("/hinweis-") + name + QStringLiteral(".png"));
+            }
+        };
+        const QString schemeKey = QString::fromLatin1(theme::SettingKey);
+        const auto light = qScopeGuard([schemeKey] {
+            Options::instance().set(schemeKey, 1);
+            theme::apply(theme::Scheme::Light);
+        });
+        hintShot(QStringLiteral("1-hell"));
+        theme::apply(theme::Scheme::Dark);
+        hintShot(QStringLiteral("1-dunkel"));
+        theme::apply(theme::Scheme::Light);
+        QTest::mouseClick(hints->nextButton(), Qt::LeftButton);
+        QCOMPARE(hints->step(), 1);
+        QCOMPARE(hints->currentTarget(), static_cast<QWidget*>(window.propertyBar()));
+        QVERIFY(near());
+        hintShot(QStringLiteral("2-hell"));
+        theme::apply(theme::Scheme::Dark);
+        hintShot(QStringLiteral("2-dunkel"));
+        theme::apply(theme::Scheme::Light);
+        QTest::mouseClick(hints->nextButton(), Qt::LeftButton);
+        QCOMPARE(hints->step(), 2);
+        QCOMPARE(hints->currentTarget(), static_cast<QWidget*>(window.simpleTopBar()->downloadButton()));
+        QCOMPARE(hints->nextButton()->text(), SimpleHints::tr("Fertig"));
+        QVERIFY(!hints->skipButton()->isVisible());
+        QVERIFY(near());
+        hintShot(QStringLiteral("3-hell"));
+        theme::apply(theme::Scheme::Dark);
+        hintShot(QStringLiteral("3-dunkel"));
+        theme::apply(theme::Scheme::Light);
+        window.resize(1920, 1080);
+        QTest::qWait(60);
+        QVERIFY(near());
+        hintShot(QStringLiteral("3-1920"));
+        window.resize(1366, 768);
+        QTest::mouseClick(hints->nextButton(), Qt::LeftButton);
+        QVERIFY(!hints->isShowing());
+        QVERIFY(hints->alreadyShown());
+        // Einmal je Benutzer
+        QVERIFY(!hints->start(false));
+        hints->maybeShow();
+        QTest::qWait(900);
+        QVERIFY(!hints->isShowing());
+        // «Hinweise wieder anzeigen»: wieder von vorn; «Überspringen» beendet sie ebenso
+        again->trigger();
+        QVERIFY(hints->isShowing());
+        QCOMPARE(hints->step(), 0);
+        QVERIFY(!hints->alreadyShown());
+        QTest::mouseClick(hints->skipButton(), Qt::LeftButton);
+        QVERIFY(!hints->isShowing() && hints->alreadyShown());
+        // Wechsel zu «Fortgeschritten» blendet eine offene Blase aus
+        again->trigger();
+        QVERIFY(hints->isShowing());
+        window.perspectives()->setCurrent(Perspective::Advanced);
+        QVERIFY(!hints->isShowing());
+        cleanDocuments(window);
+    }
+
+    // Lizenz der Symbole: Lizenztext neben den anderen, in jedem Paket und im Fenster «Über TANGENTA»
+    void simpleIconLicencePackaged()
+    {
+        auto read = [](const QString& rel) {
+            QFile f(QStringLiteral(VEK_SOURCE_DIR "/") + rel);
+            return f.open(QIODevice::ReadOnly) ? QString::fromUtf8(f.readAll()) : QString();
+        };
+        const QString licence = read(QStringLiteral("packaging/LICENSE-TablerIcons.txt"));
+        QVERIFY(licence.contains(QStringLiteral("MIT License")) && licence.contains(QStringLiteral("Paweł Kuna")));
+        QVERIFY(read(QStringLiteral("tools/package-windows.ps1")).contains(QStringLiteral("LICENSE-TablerIcons.txt")));
+        for (const char* script : {"packaging/linux/build-deb.sh", "packaging/linux/build-rpm.sh", "packaging/macos/package-macos.sh",
+                                   "packaging/flatpak/ch.tangenta.Tangenta.yml"})
+            QVERIFY2(read(QString::fromLatin1(script)).contains(QStringLiteral("LICENSE-TablerIcons.txt")), script);
+        // Datei der Symbole: Version und Herkunft im Kopf
+        QFile data(QStringLiteral(":/elements/tabler-icons.tsv"));
+        QVERIFY(data.open(QIODevice::ReadOnly));
+        QVERIFY(data.readLine().contains("Tabler Icons 3.59.0 (MIT"));
+        // «Über TANGENTA» nennt die Symbole und ihre Lizenz (ohne den Dialog auszuführen: der Text steht im Quelltext)
+        QVERIFY(read(QStringLiteral("src/app/Splash.cpp")).contains(QStringLiteral("Tabler Icons")));
+        QVERIFY(!simple::icons::version().isEmpty());
+    }
+
+    // Statusleiste: die Objektinfo in der Mitte hat ihren Platz (ein ausgeblendeter Vorgang unten rechts hielt gut 400 px
+    // frei), in beiden Perspektiven
+    void simpleStatusBarInfoNotCut()
+    {
+        PerspectiveScope scope;
+        MainWindow window;
+        window.resize(1366, 768);
+        window.show();
+        QVERIFY(QTest::qWaitForWindowExposed(&window));
+        Editor& ed = window.canvas()->editor();
+        auto* rect = new RectangleObject(QSizeF(40, 30));
+        const NodeId id = ed.addObject(std::unique_ptr<DrawObject>(rect), QStringLiteral("Rechteck"));
+        ed.renameObject(id, QStringLiteral("Ein Rechteck mit einem recht langen Namen für die Statusleiste"));
+        ed.setSelection({id});
+        window.statusBar()->clearMessage();
+        for (const Perspective p : {Perspective::Advanced, Perspective::Simple}) {
+            window.perspectives()->setCurrent(p);
+            for (const QSize& size : {QSize(1366, 768), QSize(1024, 768)}) {
+                window.resize(size);
+                QTest::qWait(60);
+                ed.setSelection({});
+                ed.setSelection({id});
+                QCoreApplication::processEvents();
+                QLabel* info = nullptr;
+                for (QLabel* l : window.statusBar()->findChildren<QLabel*>())
+                    if (l->isVisible() && l->text().contains(QStringLiteral("Rechteck mit einem")))
+                        info = l;
+                QVERIFY2(info, qPrintable(QStringLiteral("%1x%2").arg(size.width()).arg(size.height())));
+                const int needed = info->fontMetrics().horizontalAdvance(info->text());
+                QVERIFY2(info->contentsRect().width() >= needed,
+                         qPrintable(QStringLiteral("%1x%2: %3 < %4").arg(size.width()).arg(size.height()).arg(info->contentsRect().width()).arg(needed)));
+            }
+        }
+        // Die Höhe der Statusleiste bleibt, wenn unten rechts ein Vorgang erscheint
+        const int height = window.statusBar()->height();
+        auto* busy = window.statusBar()->findChild<QWidget*>(QStringLiteral("busyPanel"));
+        QVERIFY(busy);
+        busy->show();
+        QTest::qWait(30);
+        QCOMPARE(window.statusBar()->height(), height);
+        busy->hide();
+        ed.document().setClean();
+    }
+
+    // Optionsfelder im dunklen Schema: Ring und Punkt mit genug Kontrast (Herunterladen, Grösse ändern)
+    void simpleRadioButtonsDark()
+    {
+        const QString schemeKey = QString::fromLatin1(theme::SettingKey);
+        const auto light = qScopeGuard([schemeKey] {
+            Options::instance().set(schemeKey, 1);
+            theme::apply(theme::Scheme::Light);
+        });
+        theme::apply(theme::Scheme::Light);
+        QVERIFY(simplestyle::radioSheet().isEmpty()); // hell: Systemaussehen
+        theme::apply(theme::Scheme::Dark);
+        QVERIFY(simplestyle::radioSheet().contains(QStringLiteral("QRadioButton::indicator")));
+        QVERIFY(theme::contrast(theme::color(theme::Ui::MutedText), theme::color(theme::Ui::Menu)) >= 3.0);
+        QVERIFY(theme::contrast(theme::color(theme::Ui::Blue), theme::color(theme::Ui::Menu)) >= 3.0); // Punkt des gewählten Felds
+        QWidget host;
+        host.resize(800, 600);
+        host.show();
+        QVERIFY(QTest::qWaitForWindowExposed(&host));
+        auto* panel = new DownloadPanel(3, 0, &host);
+        panel->show();
+        QTest::qWait(30);
+        QVERIFY(panel->styleSheet().contains(QStringLiteral("QRadioButton::indicator")));
+        // Der Ring eines nicht gewählten Felds hebt sich deutlich vom Grund ab
+        QRadioButton* off = nullptr;
+        for (QRadioButton* r : panel->findChildren<QRadioButton*>())
+            if (!r->isChecked() && r->isVisible())
+                off = r;
+        QVERIFY(off);
+        const QImage img = off->grab().toImage();
+        QStyleOptionButton opt;
+        opt.initFrom(off);
+        const QRect indicator = off->style()->subElementRect(QStyle::SE_RadioButtonIndicator, &opt, off);
+        double best = 1.0;
+        const QColor ground = theme::color(theme::Ui::Menu);
+        for (int y = indicator.top(); y <= indicator.bottom(); ++y)
+            for (int x = indicator.left(); x <= indicator.right(); ++x)
+                if (img.rect().contains(QPoint(x, y) * img.devicePixelRatio()))
+                    best = std::max(best, theme::contrast(img.pixelColor(QPoint(x, y) * img.devicePixelRatio()), ground));
+        QVERIFY2(best >= 3.0, qPrintable(QString::number(best)));
+        if (const QString dir = qEnvironmentVariable("VEK_SCREENSHOT_DIR"); !dir.isEmpty())
+            panel->grab().save(dir + QStringLiteral("/radio-dunkel.png"));
+        panel->close();
+        ResizeDocumentDialog dialog(QStringLiteral("Test"), QSizeF(210, 297));
+        QVERIFY(dialog.styleSheet().contains(QStringLiteral("QRadioButton::indicator")));
+    }
+
+    // Seitenstreifen: bei 768 px Fensterhöhe kompakt (die Seite bleibt gross), bei 1080 px wie bisher
+    void simplePageStripCompact()
+    {
+        PerspectiveScope scope;
+        MainWindow window;
+        SimpleSidebar* bar = openSimple(window);
+        QVERIFY(bar);
+        Editor& ed = window.canvas()->editor();
+        ed.insertPages(1, 2);
+        SimplePageStrip* strip = window.simplePageStrip();
+        QDockWidget* dock = window.findChild<QDockWidget*>(QStringLiteral("simplePageStrip"));
+        QVERIFY(strip && dock);
+        window.resize(1366, 768);
+        QTRY_VERIFY(strip->isCompact());
+        QTRY_VERIFY2(dock->height() <= 76, qPrintable(QString::number(dock->height())));
+        strip->updateThumbnails();
+        QCOMPARE(strip->thumbnailCount(), ed.document().pageCount());
+        QVERIFY(strip->gridButton()->isVisible() && strip->zoomBox()->isVisible() && strip->addPageButton()->isVisible());
+        if (const QString dir = qEnvironmentVariable("VEK_SCREENSHOT_DIR"); !dir.isEmpty()) {
+            QTest::qWait(60);
+            window.grab().save(dir + QStringLiteral("/seitenstreifen-1366x768.png"));
+        }
+        window.resize(1920, 1080);
+        QTRY_VERIFY(!strip->isCompact());
+        QTRY_VERIFY(dock->height() > 90);
+        if (const QString dir = qEnvironmentVariable("VEK_SCREENSHOT_DIR"); !dir.isEmpty()) {
+            QTest::qWait(60);
+            window.grab().save(dir + QStringLiteral("/seitenstreifen-1920x1080.png"));
+        }
+        cleanDocuments(window);
+    }
+
+    // --- Diagramme (ROKA 15.12.2026) --------------------------------------------------------------------------------
+private:
+    static std::unique_ptr<ChartObject> chartSample(chart::Kind kind, const QSizeF& size = QSizeF(120, 80))
+    {
+        auto c = std::make_unique<ChartObject>();
+        c->setKind(kind);
+        c->setData(chart::sampleData(kind));
+        c->setSize(size);
+        c->setFontFamily(simpleTestFamily());
+        c->setFontSize(9.0);
+        return c;
+    }
+    // Diagramm allein auf Weiss (scale Bildpunkte je mm)
+    static QImage chartImage(const ChartObject& c, double scale)
+    {
+        QImage image(QSize(int(std::ceil(c.size().width() * scale)), int(std::ceil(c.size().height() * scale))), QImage::Format_ARGB32);
+        image.fill(Qt::white);
+        QPainter p(&image);
+        p.setRenderHint(QPainter::Antialiasing);
+        chart::paint(p, c, QTransform::fromScale(scale, scale), false);
+        return image;
+    }
+    static bool chartNear(QRgb a, const Color& b, int tolerance = 24)
+    {
+        return std::abs(qRed(a) - b.r) <= tolerance && std::abs(qGreen(a) - b.g) <= tolerance && std::abs(qBlue(a) - b.b) <= tolerance;
+    }
+    static int chartCount(const QImage& image, const Color& c, int tolerance = 10)
+    {
+        int n = 0;
+        for (int y = 0; y < image.height(); ++y)
+            for (int x = 0; x < image.width(); ++x)
+                n += chartNear(image.pixel(x, y), c, tolerance) ? 1 : 0;
+        return n;
+    }
+    static void chartShot(QWidget* w, const QString& name)
+    {
+        if (const QString dir = qEnvironmentVariable("VEK_SCREENSHOT_DIR"); !dir.isEmpty() && w)
+            w->grab().save(dir + QStringLiteral("/diagramm-") + name + (theme::isDark() ? QStringLiteral("-dunkel") : QString()) + QStringLiteral(".png"));
+    }
+    // Sobald der (modale) Diagrammdialog offen ist: fn damit aufrufen (fn schliesst ihn). Liefert, ob er kam.
+    static std::shared_ptr<bool> onChartDialog(std::function<void(ChartDialog&)> fn)
+    {
+        auto seen = std::make_shared<bool>(false);
+        auto* timer = new QTimer;
+        timer->setInterval(20);
+        auto tries = std::make_shared<int>(0);
+        QObject::connect(timer, &QTimer::timeout, timer, [timer, fn, seen, tries] {
+            auto* d = qobject_cast<ChartDialog*>(QApplication::activeModalWidget());
+            if (!d) {
+                if (++*tries > 300)
+                    timer->deleteLater();
+                return;
+            }
+            timer->stop();
+            timer->deleteLater();
+            *seen = true;
+            fn(*d);
+        });
+        timer->start();
+        return seen;
+    }
+    // Leiste aufklappen ohne exec: Menü füllen und die Aktion mit diesem Namen auslösen
+    static bool chartMenuPick(QToolButton* b, const QString& actionName)
+    {
+        QMenu* menu = b ? b->menu() : nullptr;
+        if (!menu)
+            return false;
+        emit menu->aboutToShow();
+        for (QAction* a : menu->actions())
+            if (a->objectName() == actionName) {
+                a->trigger();
+                return true;
+            }
+        return false;
+    }
+
+private slots:
+    // Jede Art zeichnet, was sie soll: Säulen und Balken in Höhe bzw. Länge der Werte, Kreisstücke im Verhältnis der Anteile
+    void chartKindsRender()
+    {
+        using chart::Kind;
+        // Säulen: Höhen wie die Werte, jede Säule in der Farbe ihrer Reihe, Beschriftung der Kategorien
+        for (const Kind kind : {Kind::Column, Kind::Bar}) {
+            auto c = chartSample(kind);
+            const QImage image = chartImage(*c, 5.0);
+            const ChartObject::Drawing& d = c->drawing();
+            QCOMPARE(d.marks.size(), 2);
+            const chart::Data& data = c->data();
+            for (int s = 0; s < 2; ++s) {
+                QCOMPARE(d.marks[s].size(), data.categoryCount());
+                for (int k = 0; k < data.categoryCount(); ++k) {
+                    const QRectF r = d.marks[s][k].boundingRect();
+                    QVERIFY2(chartNear(image.pixel((r.center() * 5.0).toPoint()), c->color(s)), qPrintable(QString::number(k)));
+                    const double length = kind == Kind::Column ? r.height() : r.width();
+                    const QRectF first = d.marks[0][0].boundingRect();
+                    const double ref = kind == Kind::Column ? first.height() : first.width();
+                    QVERIFY(qAbs(length / ref - data.value(s, k) / data.value(0, 0)) < 0.01);
+                }
+            }
+            QStringList texts;
+            for (const ChartObject::Label& l : d.labels)
+                texts << l.text;
+            for (const QString& cat : data.categories)
+                QVERIFY2(texts.contains(cat), qPrintable(cat));
+            QVERIFY(texts.contains(QStringLiteral("2025")) && texts.contains(QStringLiteral("2026"))); // Legende
+            QVERIFY(d.plot.isValid() && QRectF(QPointF(0, 0), c->size()).contains(d.plot));
+            QCOMPARE(d.texts.size(), d.labels.size());
+        }
+        // Gestapelt: die zweite Reihe beginnt dort, wo die erste aufhört (mit der kleinen Lücke dazwischen)
+        {
+            auto c = chartSample(Kind::Column);
+            c->setStacked(true);
+            const ChartObject::Drawing& d = c->drawing();
+            for (int k = 0; k < c->data().categoryCount(); ++k) {
+                const QRectF lower = d.marks[0][k].boundingRect(), upper = d.marks[1][k].boundingRect();
+                QVERIFY(upper.bottom() < lower.top() + 0.01 && lower.top() - upper.bottom() < 0.6);
+                QCOMPARE(qRound(upper.center().x() * 100), qRound(lower.center().x() * 100));
+            }
+        }
+        // Linie und Fläche: Punkte und Flächen in den Reihenfarben
+        for (const Kind kind : {Kind::Line, Kind::Area}) {
+            auto c = chartSample(kind);
+            const QImage image = chartImage(*c, 5.0);
+            for (int s = 0; s < 2; ++s) {
+                QVERIFY(!c->drawing().marks[s].isEmpty());
+                QVERIFY2(chartCount(image, c->color(s), 12) > 80, qPrintable(chart::kindId(kind)));
+            }
+            if (kind == Kind::Line) {
+                const QPointF dot = c->drawing().marks[1].last().boundingRect().center();
+                QVERIFY(chartNear(image.pixel((dot * 5.0).toPoint()), c->color(1)));
+            }
+        }
+        // Kreis und Ring: Flächen im Verhältnis der Werte (ohne Beschriftung gezählt)
+        for (const Kind kind : {Kind::Pie, Kind::Donut}) {
+            auto c = chartSample(kind, QSizeF(100, 70));
+            c->setLegend(ChartObject::Legend::None);
+            c->setValueLabels(false);
+            const QImage image = chartImage(*c, 6.0);
+            const QList<double> shares = chart::pieShares(c->data().series.first().values);
+            QList<int> counts;
+            int total = 0;
+            for (int i = 0; i < shares.size(); ++i) {
+                counts << chartCount(image, c->color(i), 6);
+                total += counts.last();
+            }
+            QVERIFY(total > 5000);
+            for (int i = 0; i < shares.size(); ++i)
+                QVERIFY2(qAbs(100.0 * counts[i] / total - shares[i]) < 2.0,
+                         qPrintable(QStringLiteral("%1: %2 statt %3").arg(i).arg(100.0 * counts[i] / total).arg(shares[i])));
+            // Mit Beschriftung: Prozent im Format der Sprache
+            c->setValueLabels(true);
+            QStringList texts;
+            for (const ChartObject::Label& l : c->drawing().labels)
+                texts << l.text;
+            QVERIFY2(texts.contains(QStringLiteral("42 %")), qPrintable(texts.join(QLatin1Char('|'))));
+        }
+        // Fortschritt: Bogen über 72 % des Rings, grosse Zahl in der Mitte; als Balken 72 % der Breite
+        {
+            auto c = chartSample(Kind::Progress, QSizeF(60, 60));
+            c->setHoleSize(80);
+            const QImage image = chartImage(*c, 6.0);
+            const int arc = chartCount(image, c->color(0), 8);
+            const int track = chartCount(image, chart::mix(c->color(0), Color(255, 255, 255), 0.84), 8);
+            QVERIFY2(qAbs(double(arc) / (arc + track) - 0.745) < 0.04, qPrintable(QString::number(double(arc) / (arc + track))));
+            QCOMPARE(c->drawing().labels.first().text, QStringLiteral("72 %"));
+            c->setProgressStyle(ChartObject::ProgressStyle::Bar);
+            const QRectF bar = c->drawing().plot, done = c->drawing().marks[0].first().boundingRect();
+            QVERIFY(qAbs(done.width() / bar.width() - 0.72) < 0.005);
+        }
+        // Zahlen: deutsch mit Komma, Einheit; Englisch mit Punkt
+        {
+            auto c = chartSample(Kind::Column);
+            chart::Data d = c->data();
+            d.series[0].values[0] = 2.5;
+            c->setData(d);
+            c->setValueLabels(true);
+            c->setUnit(QStringLiteral("CHF"));
+            QStringList texts;
+            for (const ChartObject::Label& l : c->drawing().labels)
+                texts << l.text;
+            QVERIFY2(texts.contains(QStringLiteral("CHF 2,5")), qPrintable(texts.join(QLatin1Char('|'))));
+            c->setNumberLocaleName(QStringLiteral("en"));
+            texts.clear();
+            for (const ChartObject::Label& l : c->drawing().labels)
+                texts << l.text;
+            QVERIFY(texts.contains(QStringLiteral("CHF 2.5")));
+        }
+        // Klein und mit vielen Kategorien: nichts ragt über den Rahmen, Beschriftungen überlappen nicht
+        for (const QSizeF size : {QSizeF(45, 30), QSizeF(160, 60)}) {
+            auto c = chartSample(Kind::Column, size);
+            chart::Data d;
+            for (int i = 0; i < 24; ++i)
+                d.categories << QStringLiteral("Kategorie %1").arg(i + 1);
+            d.series << chart::Series{QStringLiteral("A"), {}};
+            for (int i = 0; i < 24; ++i)
+                d.series[0].values << (i * 37 % 11) + 1.0;
+            c->setData(d);
+            const QRectF frame(QPointF(-0.5, -0.5), size + QSizeF(1, 1));
+            QVERIFY(frame.contains(c->drawing().all.boundingRect()));
+            QList<QRectF> boxes;
+            for (const TextPiece& t : c->drawing().texts)
+                boxes << t.path.boundingRect();
+            for (int i = 0; i < boxes.size(); ++i)
+                for (int j = i + 1; j < boxes.size(); ++j)
+                    QVERIFY2(!boxes[i].adjusted(0.05, 0.05, -0.05, -0.05).intersects(boxes[j].adjusted(0.05, 0.05, -0.05, -0.05)),
+                             qPrintable(QStringLiteral("%1 / %2").arg(c->drawing().labels[i].text, c->drawing().labels[j].text)));
+        }
+    }
+
+    // Durch die Zeichenfläche: PNG, PDF (Schrift bleibt Schrift), SVG, EPS, CDR, DXF und AI
+    void chartExports()
+    {
+        auto c = chartSample(chart::Kind::Column);
+        c->setTitle(QStringLiteral("Umsatz"));
+        c->setTransform(QTransform::fromTranslate(30, 40));
+        const Color first = c->color(0), second = c->color(1);
+        const NodeId id = m_editor->addObject(std::move(c), QStringLiteral("Diagramm"));
+        QVERIFY(id != InvalidNodeId);
+        output::ExportOptions o;
+        o.dpi = 150;
+        o.only = {id};
+        const QImage png = output::renderImage(*m_canvas, o);
+        QCOMPARE(png.width(), int(std::lround(120 * 150 / 25.4)));
+        QVERIFY(chartCount(png, first) > 500 && chartCount(png, second) > 500);
+        QTemporaryDir dir;
+        QString error;
+        // PDF: Glyphen mit eingebetteter Schrift, als Kurven ohne
+        const QString pdf = dir.filePath(QStringLiteral("diagramm.pdf"));
+        QVERIFY2(pdfexport::exportPdf(*m_canvas, pdf, PdfSettings{}, &error), qPrintable(error));
+        QVERIFY(pdfText(pdf).contains("/FontFile"));
+        PdfSettings curves;
+        curves.textAsCurves = true;
+        const QString pdf2 = dir.filePath(QStringLiteral("kurven.pdf"));
+        QVERIFY2(pdfexport::exportPdf(*m_canvas, pdf2, curves, &error), qPrintable(error));
+        QVERIFY(!pdfText(pdf2).contains("/FontFile"));
+        // SVG: Pfade in den Reihenfarben
+        const QByteArray svg = output::areaSvg(*m_canvas, o).toLower();
+        QVERIFY(svg.contains(first.toHex().toLatin1()) && svg.contains(second.toHex().toLatin1()));
+        QVERIFY(svg.count("<path") > 20);
+        QVERIFY(!svg.contains("<image"));
+        // EPS: Flächen in den Reihenfarben, nichts gerastert
+        const QByteArray eps = output::areaEps(*m_canvas, o);
+        auto rg = [](const Color& c) {
+            auto n = [](double v) {
+                QString s = QString::number(v, 'f', 3);
+                while (s.contains(QLatin1Char('.')) && (s.endsWith(QLatin1Char('0')) || s.endsWith(QLatin1Char('.'))))
+                    s.chop(1);
+                return s;
+            };
+            return QStringLiteral("%1 %2 %3 rg").arg(n(c.r / 255.0), n(c.g / 255.0), n(c.b / 255.0)).toLatin1();
+        };
+        QVERIFY2(eps.contains(rg(first)) && eps.contains(rg(second)), rg(first).constData());
+        QVERIFY(!eps.contains("colorimage") && !eps.contains(" image\n"));
+        // CDR: eine Gruppe aus Kurven in den Farben; wieder eingelesen dieselben Farben
+        const QByteArray cdrData = output::areaCdr(*m_canvas, o, &error);
+        QVERIFY2(!cdrData.isEmpty(), qPrintable(error));
+        std::vector<svg::Import> pages = cdr::read(cdrData, &error);
+        QVERIFY2(pages.size() == 1 && pages.front().group, qPrintable(error));
+        QSet<QString> fills;
+        int curvesFound = 0;
+        std::function<void(const Node&)> walk = [&](const Node& n) {
+            if (const auto* d = dynamic_cast<const DrawObject*>(&n); d && !node_cast<GroupObject>(d)) {
+                ++curvesFound;
+                if (d->style().fill.type == Fill::Type::Solid)
+                    fills << d->style().fill.color.toHex();
+            }
+            for (int i = 0; i < n.childCount(); ++i)
+                walk(*n.child(i));
+        };
+        walk(*pages.front().group);
+        QVERIFY(curvesFound > 20);
+        QVERIFY2(fills.contains(first.toHex()) && fills.contains(second.toHex()), qPrintable(QStringList(fills.begin(), fills.end()).join(',')));
+        // DXF und AI: geschrieben, DXF wieder lesbar
+        const QByteArray dxfData = output::areaDxf(*m_canvas, o);
+        QVERIFY(!dxfData.isEmpty());
+        const svg::Import dxfBack = dxf::read(dxfData, &error);
+        QVERIFY2(dxfBack.group && dxfBack.group->childCount() > 0, qPrintable(error));
+        const QString ai = dir.filePath(QStringLiteral("diagramm.ai"));
+        QVERIFY2(output::exportAi(*m_canvas, ai, o, &error), qPrintable(error));
+        QVERIFY(QFileInfo(ai).size() > 1000);
+        if (const QString shots = qEnvironmentVariable("VEK_SCREENSHOT_DIR"); !shots.isEmpty()) {
+            png.save(shots + QStringLiteral("/diagramm-export.png"));
+            QFile::remove(shots + QStringLiteral("/diagramm.pdf"));
+            QFile::copy(pdf, shots + QStringLiteral("/diagramm.pdf"));
+        }
+    }
+
+    // Speichern und Laden samt Daten; Datenänderung als ein Rückgängig-Schritt; In Kurven umwandeln
+    void chartSaveUndoCurves()
+    {
+        auto c = chartSample(chart::Kind::Line);
+        c->setTitle(QStringLiteral("Besucher"));
+        c->setValueLabels(true);
+        c->setSmooth(true);
+        c->setColor(1, Color(200, 30, 90));
+        c->setTransform(QTransform::fromTranslate(20, 30));
+        const NodeId id = m_editor->addObject(std::move(c), QStringLiteral("Diagramm"));
+        const auto* chart = m_editor->document().findAs<ChartObject>(id);
+        QVERIFY(chart);
+        const chart::Data original = chart->data();
+        QString error;
+        std::unique_ptr<Document> loaded = io::loadFromBytes(io::saveToBytes(m_editor->document(), &error), &error);
+        QVERIFY2(loaded, qPrintable(error));
+        const auto* back = loaded->findAs<ChartObject>(id);
+        QVERIFY(back);
+        QCOMPARE(back->data(), original);
+        QCOMPARE(back->kind(), chart::Kind::Line);
+        QCOMPARE(back->title(), QStringLiteral("Besucher"));
+        QVERIFY(back->smooth() && back->valueLabels());
+        QCOMPARE(back->color(1), Color(200, 30, 90));
+        QCOMPARE(back->boundingRect(), chart->boundingRect());
+
+        // Daten ändern: ein Schritt, rückgängig und wiederholbar
+        chart::Data changed = original;
+        changed.categories << QStringLiteral("Jul");
+        changed.series[0].values << 21;
+        changed.series[1].values << chart::empty();
+        int undo = m_editor->document().undoCount();
+        m_editor->modifyObject(id, [&changed](DrawObject& o) { node_cast<ChartObject>(&o)->setData(changed); }, QStringLiteral("Diagrammdaten bearbeiten"));
+        QCOMPARE(m_editor->document().undoCount(), undo + 1);
+        QCOMPARE(m_editor->document().findAs<ChartObject>(id)->data(), changed);
+        m_editor->document().undo();
+        QCOMPARE(m_editor->document().findAs<ChartObject>(id)->data(), original);
+        m_editor->document().redo();
+        QCOMPARE(m_editor->document().findAs<ChartObject>(id)->data(), changed);
+
+        // In Kurven umwandeln: eine Gruppe aus Kurven und Grafiktexten an derselben Stelle, ein Schritt
+        output::ExportOptions o;
+        o.dpi = 100;
+        const QImage before = output::renderImage(*m_canvas, o);
+        const ChartObject::Drawing drawing = m_editor->document().findAs<ChartObject>(id)->drawing();
+        m_editor->setSelection({id});
+        QVERIFY(m_editor->canConvertSelectionToCurves());
+        undo = m_editor->document().undoCount();
+        m_editor->convertSelectionToCurves();
+        QCOMPARE(m_editor->document().undoCount(), undo + 1);
+        QVERIFY(!m_editor->document().findAs<ChartObject>(id));
+        QCOMPARE(m_editor->selection().size(), 1);
+        const auto* group = m_editor->document().findAs<GroupObject>(m_editor->selection().first());
+        QVERIFY(group);
+        int curves = 0, texts = 0;
+        for (int i = 0; i < group->childCount(); ++i) {
+            if (node_cast<CurveObject>(group->child(i)))
+                ++curves;
+            if (const auto* t = node_cast<TextObject>(group->child(i))) {
+                const QString want = drawing.labels[texts].text;
+                QCOMPARE(t->plainText(), want);
+                // an der Stelle der Glyphen des Diagramms
+                QRectF have;
+                for (const TextObject::Piece& piece : t->pieces())
+                    have = have.united(t->transform().map(piece.path).boundingRect());
+                const QRectF expected = QTransform::fromTranslate(20, 30).map(drawing.texts[texts].path).boundingRect();
+                QVERIFY2(QLineF(have.topLeft(), expected.topLeft()).length() < 0.05, qPrintable(want));
+                ++texts;
+            }
+        }
+        QCOMPARE(texts, drawing.labels.size());
+        QVERIFY(curves >= drawing.shapes.size() - 2);
+        const QImage after = output::renderImage(*m_canvas, o);
+        QCOMPARE(after.size(), before.size());
+        qint64 diff = 0;
+        for (int y = 0; y < before.height(); ++y)
+            for (int x = 0; x < before.width(); ++x) {
+                const QRgb a = before.pixel(x, y), b = after.pixel(x, y);
+                diff += std::abs(qRed(a) - qRed(b)) + std::abs(qGreen(a) - qGreen(b)) + std::abs(qBlue(a) - qBlue(b));
+            }
+        const double mean = double(diff) / (3.0 * before.width() * before.height());
+        QVERIFY2(mean < 1.0, qPrintable(QString::number(mean)));
+        m_editor->document().undo();
+        QVERIFY(m_editor->document().findAs<ChartObject>(id));
+    }
+
+    // Datendialog: Einfügen aus der Zwischenablage (ganze Tabelle und ab einer Zelle), CSV-Import, Zeilen und Reihen,
+    // Art wechseln, Vorschau
+    void chartDialogData()
+    {
+        auto sample = chartSample(chart::Kind::Column);
+        ChartDialog dialog(*m_editor, *sample, false);
+        dialog.show();
+        QVERIFY(QTest::qWaitForWindowExposed(&dialog));
+        // passt auf 1366 × 768 (Taskleiste abgezogen), wie tst_release für jeden Dialog verlangt
+        QVERIFY2(dialog.width() <= 1366 && dialog.height() <= 728, qPrintable(QStringLiteral("%1 x %2").arg(dialog.width()).arg(dialog.height())));
+        ChartGrid* grid = dialog.grid();
+        QCOMPARE(grid->rowCount(), 5);
+        QCOMPARE(grid->columnCount(), 3);
+        // Tabelle aus Excel/Calc (Tabulatoren), ersetzt alles
+        QApplication::clipboard()->setText(QStringLiteral("\tMiete\tStrom\nJanuar\t1200\t85,5\nFebruar\t1200\t92\n"));
+        QAction* paste = dialog.findChild<QAction*>(QStringLiteral("chartPaste"));
+        QVERIFY(paste);
+        paste->trigger();
+        chart::Data d = dialog.chart().data();
+        QCOMPARE(d.categories, (QStringList{QStringLiteral("Januar"), QStringLiteral("Februar")}));
+        QCOMPARE(d.seriesCount(), 2);
+        QCOMPARE(d.series[1].name, QStringLiteral("Strom"));
+        QCOMPARE(d.value(1, 0), 85.5);
+        // Strg+V ab einer Zelle: überschreibt dort und wächst mit
+        QApplication::clipboard()->setText(QStringLiteral("7\t8\t9\n10\t11\t12"));
+        grid->setCurrentCell(1, 1);
+        grid->setFocus();
+        QTest::keyClick(grid, Qt::Key_V, Qt::ControlModifier);
+        d = dialog.chart().data();
+        QCOMPARE(d.seriesCount(), 3);
+        QCOMPARE(d.value(0, 0), 7.0);
+        QCOMPARE(d.value(2, 1), 12.0);
+        // Eine Zelle ohne Zahl bleibt leer und wird gemeldet
+        grid->item(2, 2)->setText(QStringLiteral("viel"));
+        d = dialog.chart().data();
+        QVERIFY(chart::isEmpty(d.value(1, 1)));
+        QVERIFY(dialog.findChild<QLabel*>(QStringLiteral("chartGridInfo"))->text().contains(QStringLiteral("rot")));
+        // Zeile und Reihe hinzufügen und entfernen
+        dialog.findChild<QAction*>(QStringLiteral("chartAddRow"))->trigger();
+        QCOMPARE(dialog.chart().data().categoryCount(), 3);
+        grid->setCurrentCell(3, 0);
+        grid->clearSelection();
+        dialog.findChild<QAction*>(QStringLiteral("chartRemoveRows"))->trigger();
+        QCOMPARE(dialog.chart().data().categoryCount(), 2);
+        dialog.findChild<QAction*>(QStringLiteral("chartAddSeries"))->trigger();
+        QCOMPARE(dialog.chart().data().seriesCount(), 4);
+        grid->setCurrentCell(0, 3);
+        grid->clearSelection();
+        dialog.findChild<QAction*>(QStringLiteral("chartRemoveSeries"))->trigger();
+        QCOMPARE(dialog.chart().data().seriesCount(), 3);
+        // CSV mit Semikolon
+        QTemporaryDir dir;
+        const QString csv = dir.filePath(QStringLiteral("umsatz.csv"));
+        {
+            QFile f(csv);
+            QVERIFY(f.open(QIODevice::WriteOnly));
+            f.write("Monat;Umsatz;Kosten\nJan;10;4\nFeb;12,5;5\nMar;9;6\n");
+        }
+        QString error;
+        QVERIFY2(dialog.importFile(csv, &error), qPrintable(error));
+        d = dialog.chart().data();
+        QCOMPARE(d.categoryCount(), 3);
+        QCOMPARE(d.series[0].name, QStringLiteral("Umsatz"));
+        QCOMPARE(d.value(0, 1), 12.5);
+        QVERIFY(!dialog.importFile(dir.filePath(QStringLiteral("fehlt.csv")), &error));
+        // Art per Vorschaubild: Kreis zeigt die Anteile, Legende rechts
+        auto* pie = dialog.findChild<QToolButton*>(QStringLiteral("chartKind-pie"));
+        QVERIFY(pie && !pie->icon().isNull());
+        QTest::mouseClick(pie, Qt::LeftButton);
+        QCOMPARE(dialog.chart().kind(), chart::Kind::Pie);
+        QVERIFY(dialog.chart().valueLabels());
+        QCOMPARE(dialog.chart().legend(), ChartObject::Legend::Right);
+        QVERIFY(!dialog.findChild<QCheckBox*>(QStringLiteral("chartStacked"))->isVisible());
+        QVERIFY(dialog.findChild<QDoubleSpinBox*>(QStringLiteral("chartStartAngle"))->isVisible());
+        // Titel, Einheit, Farbe einer Kategorie
+        QTest::keyClicks(dialog.findChild<QLineEdit*>(QStringLiteral("chartTitle")), QStringLiteral("Kosten"));
+        QCOMPARE(dialog.chart().title(), QStringLiteral("Kosten"));
+        dialog.findChild<QComboBox*>(QStringLiteral("chartUnit"))->setCurrentText(QStringLiteral("CHF"));
+        QCOMPARE(dialog.chart().unit(), QStringLiteral("CHF"));
+        QVERIFY(dialog.findChild<ColorButton*>(QStringLiteral("chartColor2")));
+        // Übernehmen: Daten und Aussehen, Grösse des Ziels bleibt
+        ChartObject target;
+        target.setSize(QSizeF(50, 40));
+        dialog.applyTo(target);
+        QCOMPARE(target.data(), dialog.chart().data());
+        QCOMPARE(target.kind(), chart::Kind::Pie);
+        QCOMPARE(target.title(), QStringLiteral("Kosten"));
+        QCOMPARE(target.size(), QSizeF(50, 40));
+        if (qEnvironmentVariableIsSet("VEK_SCREENSHOT_DIR")) {
+            dialog.importFile(csv);
+            dialog.setKind(chart::Kind::Column);
+            dialog.resize(1040, 660);
+            theme::apply(theme::Scheme::Light);
+            QTest::qWait(50);
+            chartShot(&dialog, QStringLiteral("dialog"));
+            theme::apply(theme::Scheme::Dark);
+            QTest::qWait(50);
+            chartShot(&dialog, QStringLiteral("dialog"));
+            theme::apply(theme::Scheme::Light);
+            dialog.findChild<QTabWidget*>(QStringLiteral("chartTabs"))->setCurrentIndex(1);
+            dialog.setKind(chart::Kind::Donut);
+            QTest::qWait(50);
+            chartShot(&dialog, QStringLiteral("dialog-farben"));
+        }
+    }
+
+    // Die Befehle für «Einfach» › Elemente (objectName) und «Fortgeschritten» › Bearbeiten › Diagramm: einfügen in der
+    // Mitte der sichtbaren Seite, ausgewählt, ein Schritt; «Diagramm …» mit dem Dialog; Doppelklick und Kontextmenü
+    void chartInsertActions()
+    {
+        PerspectiveScope scope;
+        MainWindow window;
+        window.resize(1280, 860);
+        window.show();
+        QVERIFY(QTest::qWaitForWindowExposed(&window));
+        Editor& ed = window.canvas()->editor();
+        ed.setPageSize(QSizeF(210, 297), true);
+        const QList<std::pair<QString, chart::Kind>> names{
+            {QStringLiteral("insertChartColumn"), chart::Kind::Column}, {QStringLiteral("insertChartBar"), chart::Kind::Bar},
+            {QStringLiteral("insertChartLine"), chart::Kind::Line},     {QStringLiteral("insertChartArea"), chart::Kind::Area},
+            {QStringLiteral("insertChartPie"), chart::Kind::Pie},       {QStringLiteral("insertChartDonut"), chart::Kind::Donut},
+            {QStringLiteral("insertChartProgress"), chart::Kind::Progress}};
+        const QPointF center = window.visiblePageCenter();
+        QVERIFY(QRectF(QPointF(0, 0), QSizeF(210, 297)).contains(center));
+        for (const auto& [name, kind] : names) {
+            QAction* a = window.findChild<QAction*>(name);
+            QVERIFY2(a, qPrintable(name));
+            QVERIFY(!a->icon().isNull() && !a->text().isEmpty());
+            const int undo = ed.document().undoCount();
+            a->trigger();
+            QCOMPARE(ed.document().undoCount(), undo + 1);
+            QCOMPARE(ed.selection().size(), 1);
+            const auto* c = ed.document().findAs<ChartObject>(ed.selection().first());
+            QVERIFY2(c && c->kind() == kind, qPrintable(name));
+            // in der Mitte des sichtbaren Teils, ganz auf der Seite
+            QVERIFY(QRectF(QPointF(0, 0), QSizeF(210, 297)).contains(c->boundingRect()));
+            const QRectF r = c->boundingRect();
+            const QPointF expect(std::clamp(center.x(), r.width() / 2, 210 - r.width() / 2), std::clamp(center.y(), r.height() / 2, 297 - r.height() / 2));
+            QVERIFY(QLineF(r.center(), expect).length() < 0.5);
+            QVERIFY(c->data().hasValues());
+            ed.deleteSelection();
+        }
+        // «Diagramm …»: Art im Dialog wählen, einfügen
+        QAction* dialogAction = window.findChild<QAction*>(QStringLiteral("insertChart"));
+        QVERIFY(dialogAction);
+        int undo = ed.document().undoCount();
+        auto seen = onChartDialog([](ChartDialog& d) {
+            d.setKind(chart::Kind::Area);
+            d.accept();
+        });
+        dialogAction->trigger();
+        QVERIFY(*seen);
+        QCOMPARE(ed.document().undoCount(), undo + 1);
+        const NodeId id = ed.selection().value(0);
+        QCOMPARE(ed.document().findAs<ChartObject>(id)->kind(), chart::Kind::Area);
+        // Abbrechen: nichts geschieht
+        undo = ed.document().undoCount();
+        seen = onChartDialog([](ChartDialog& d) { d.reject(); });
+        dialogAction->trigger();
+        QVERIFY(*seen);
+        QCOMPARE(ed.document().undoCount(), undo);
+        // Doppelklick öffnet die Daten; OK ist ein Schritt
+        ed.setSelection({id});
+        const QPointF inside = ed.document().findAs<ChartObject>(id)->boundingRect().center();
+        seen = onChartDialog([](ChartDialog& d) {
+            QApplication::clipboard()->setText(QStringLiteral("\tA\nx\t1\ny\t2"));
+            d.pasteFromClipboard(true);
+            d.accept();
+        });
+        QTest::mouseDClick(window.canvas(), Qt::LeftButton, {}, window.canvas()->toScreen(inside).toPoint());
+        QTRY_VERIFY(*seen);
+        QCOMPARE(ed.document().undoCount(), undo + 1);
+        QCOMPARE(ed.document().findAs<ChartObject>(id)->data().categoryCount(), 2);
+        ed.document().undo();
+        QCOMPARE(ed.document().findAs<ChartObject>(id)->data().categoryCount(), 6);
+        // Kontextmenü: «Diagrammdaten bearbeiten …» zuoberst
+        bool found = false;
+        QTimer::singleShot(100, [&found] {
+            for (QWidget* w : QApplication::topLevelWidgets())
+                if (auto* menu = qobject_cast<QMenu*>(w); menu && menu->isVisible()) {
+                    found = !menu->actions().isEmpty() && menu->actions().first()->objectName() == QLatin1String("chartEditData");
+                    menu->close();
+                }
+        });
+        ed.setSelection({id});
+        emit window.canvas()->contextMenuRequested(window.mapToGlobal(QPoint(400, 400)));
+        QVERIFY(found);
+        // In «Einfach» öffnet der Doppelklick ebenso
+        window.perspectives()->setCurrent(Perspective::Simple);
+        QTRY_VERIFY(window.simpleTopBar()->isVisible());
+        seen = onChartDialog([](ChartDialog& d) { d.reject(); });
+        QTest::mouseDClick(window.canvas(), Qt::LeftButton, {}, window.canvas()->toScreen(ed.document().findAs<ChartObject>(id)->boundingRect().center()).toPoint());
+        QTRY_VERIFY(*seen);
+        simpleCleanUp(window);
+    }
+
+    // Eigenschaftsleiste: «Fortgeschritten» mit Art, Legende, Werten und Farben; «Einfach» mit der kurzen Leiste
+    void chartPropertyBars()
+    {
+        PerspectiveScope scope;
+        MainWindow window;
+        window.resize(1366, 860);
+        window.show();
+        QVERIFY(QTest::qWaitForWindowExposed(&window));
+        window.resize(1366, 860);
+        theme::apply(theme::Scheme::Light);
+        Editor& ed = window.canvas()->editor();
+        ed.setPageSize(QSizeF(297, 210), true);
+        window.canvas()->fitPage();
+        window.findChild<QAction*>(QStringLiteral("insertChartColumn"))->trigger();
+        const NodeId id = ed.selection().first();
+        auto chartNow = [&ed, id] { return ed.document().findAs<ChartObject>(id); };
+        PropertyBar* bar = window.propertyBar();
+        // Fortgeschritten: Feld «Diagrammart», Schalter, Farben
+        QTRY_VERIFY(simpleVisible(bar, QStringLiteral("chartColors")));
+        QComboBox* kinds = nullptr;
+        for (QComboBox* box : bar->findChildren<QComboBox*>())
+            if (box->isVisible() && box->toolTip() == QStringLiteral("Diagrammart"))
+                kinds = box;
+        QVERIFY(kinds);
+        QCOMPARE(kinds->currentIndex(), int(chart::Kind::Column));
+        int undo = ed.document().undoCount();
+        kinds->setCurrentIndex(int(chart::Kind::Bar));
+        emit kinds->activated(int(chart::Kind::Bar));
+        QCOMPARE(chartNow()->kind(), chart::Kind::Bar);
+        QCOMPARE(ed.document().undoCount(), undo + 1);
+        QVERIFY(chartMenuPick(qobject_cast<QToolButton*>(simpleVisible(bar, QStringLiteral("chartColors"))), QStringLiteral("chartScheme-blue")));
+        QCOMPARE(chartNow()->colorScheme(), QStringLiteral("blue"));
+        QCOMPARE(chartNow()->color(0), chart::schemes()[1].colors.first());
+        QCOMPARE(ed.document().undoCount(), undo + 2);
+        chartShot(bar, QStringLiteral("eigenschaftsleiste"));
+        chartShot(&window, QStringLiteral("fortgeschritten"));
+        theme::apply(theme::Scheme::Dark);
+        QTest::qWait(30);
+        chartShot(bar, QStringLiteral("eigenschaftsleiste"));
+        chartShot(&window, QStringLiteral("fortgeschritten"));
+        theme::apply(theme::Scheme::Light);
+
+        // Einfach: Typ, Farben, Legende, Werte, Gestapelt, Daten bearbeiten
+        window.perspectives()->setCurrent(Perspective::Simple);
+        QTRY_VERIFY(window.simpleTopBar()->isVisible());
+        ed.setSelection({id});
+        QTRY_COMPARE(bar->compactKind(), QStringLiteral("chart"));
+        auto button = [bar](const char* name) { return qobject_cast<QToolButton*>(simpleVisible(bar, QLatin1String(name))); };
+        QTRY_VERIFY(button("compactChartKind"));
+        for (const char* name : {"compactChartKind", "compactChartColors", "compactChartLegend", "compactChartLabels", "compactChartStacked",
+                                 "compactChartData", "compactDuplicate", "compactDelete", "compactMore"})
+            QVERIFY2(button(name), name);
+        undo = ed.document().undoCount();
+        QVERIFY(chartMenuPick(button("compactChartKind"), QStringLiteral("compactChartKind-column")));
+        QCOMPARE(chartNow()->kind(), chart::Kind::Column);
+        QTest::mouseClick(button("compactChartStacked"), Qt::LeftButton);
+        QVERIFY(chartNow()->stacked());
+        QMenu* legends = button("compactChartLegend")->menu();
+        emit legends->aboutToShow();
+        legends->actions().at(3)->trigger(); // unten
+        QCOMPARE(chartNow()->legend(), ChartObject::Legend::Bottom);
+        QCOMPARE(ed.document().undoCount(), undo + 3);
+        QVERIFY(chartMenuPick(button("compactChartColors"), QStringLiteral("chartScheme-warm")));
+        QCOMPARE(chartNow()->colorScheme(), QStringLiteral("warm"));
+        // Fortschritt: ohne Legende und Werte
+        QVERIFY(chartMenuPick(button("compactChartKind"), QStringLiteral("compactChartKind-progress")));
+        QTRY_VERIFY(!button("compactChartLegend") && !button("compactChartStacked"));
+        QVERIFY(chartMenuPick(button("compactChartKind"), QStringLiteral("compactChartKind-column")));
+        QTRY_VERIFY(button("compactChartLegend"));
+        // «Daten bearbeiten …» öffnet den Dialog
+        auto seen = onChartDialog([](ChartDialog& d) { d.reject(); });
+        QTest::mouseClick(button("compactChartData"), Qt::LeftButton);
+        QTRY_VERIFY(*seen);
+        chartShot(bar, QStringLiteral("kontextleiste"));
+        chartShot(&window, QStringLiteral("einfach"));
+        theme::apply(theme::Scheme::Dark);
+        QTest::qWait(30);
+        chartShot(bar, QStringLiteral("kontextleiste"));
+        chartShot(&window, QStringLiteral("einfach"));
+        theme::apply(theme::Scheme::Light);
+        simpleCleanUp(window);
+    }
+
+    // Neue Diagramme nehmen die Farben des Dokuments; Übersicht aller Arten (Bildschirmfotos)
+    void chartDefaultsAndGallery()
+    {
+        m_editor->setPageSize(QSizeF(297, 210), true);
+        // Ohne CI und Dokumentfarben: die geprüfte Standardreihe; mit eigenen Farben des Dokuments: diese
+        std::unique_ptr<ChartObject> c = chartui::newChart(*m_editor, chart::Kind::Column);
+        QCOMPARE(c->colors(), chart::defaultColors());
+        QVERIFY(c->size().width() > 150 && c->size().height() <= 210 * 0.7 + 0.01);
+        QVERIFY(!c->title().isEmpty());
+        const QList<Color> own{Color(0x0b, 0x3c, 0x5d), Color(0x32, 0x8c, 0xc1), Color(0xd9, 0xb3, 0x10), Color(255, 255, 255)};
+        m_editor->setPaletteColors(own, QStringLiteral("Palette"));
+        c = chartui::newChart(*m_editor, chart::Kind::Pie);
+        QCOMPARE(c->colorScheme(), QStringLiteral("document"));
+        QCOMPARE(c->color(0), own[0]);
+        QVERIFY(!c->colors().contains(Color(255, 255, 255))); // Weiss taugt nicht als Reihenfarbe
+        m_editor->setPaletteColors({}, QStringLiteral("Palette"));
+        // Übersicht: alle Arten auf einer Seite (A4 quer), dazu klein
+        const QString shots = qEnvironmentVariable("VEK_SCREENSHOT_DIR");
+        if (shots.isEmpty())
+            return;
+        m_editor->setPageSize(QSizeF(297, 210), true);
+        const QList<chart::Kind> kinds{chart::Kind::Column, chart::Kind::Bar,   chart::Kind::Line,    chart::Kind::Area,
+                                       chart::Kind::Pie,    chart::Kind::Donut, chart::Kind::Progress};
+        for (int i = 0; i < kinds.size(); ++i) {
+            std::unique_ptr<ChartObject> k = chartui::newChart(*m_editor, kinds[i]);
+            k->setFontFamily(simpleTestFamily());
+            k->setSize(QSizeF(88, 60));
+            k->setFontSize(7.5);
+            if (kinds[i] == chart::Kind::Progress)
+                k->setSize(QSizeF(60, 60));
+            k->setTransform(QTransform::fromTranslate(8 + (i % 3) * 96, 8 + (i / 3) * 66));
+            m_editor->addObject(std::move(k), QStringLiteral("K"));
+            // einzeln gross
+            std::unique_ptr<ChartObject> big = chartui::newChart(*m_editor, kinds[i]);
+            big->setFontFamily(simpleTestFamily());
+            chartImage(*big, 6.0).save(shots + QStringLiteral("/diagramm-art-%1.png").arg(chart::kindId(kinds[i])));
+            // klein
+            std::unique_ptr<ChartObject> small = chartui::newChart(*m_editor, kinds[i]);
+            small->setFontFamily(simpleTestFamily());
+            small->setSize(kinds[i] == chart::Kind::Progress ? QSizeF(30, 30) : QSizeF(55, 36));
+            small->setFontSize(ChartObject::fontSizeFor(small->size().width()));
+            chartImage(*small, 8.0).save(shots + QStringLiteral("/diagramm-klein-%1.png").arg(chart::kindId(kinds[i])));
+        }
+        // Varianten: gestapelt mit Werten, Balken mit Werten, Linie geglättet, Ring mit Hintergrund
+        auto variant = [&](chart::Kind kind, const std::function<void(ChartObject&)>& fn, const QString& name) {
+            std::unique_ptr<ChartObject> v = chartui::newChart(*m_editor, kind);
+            v->setFontFamily(simpleTestFamily());
+            fn(*v);
+            chartImage(*v, 6.0).save(shots + QStringLiteral("/diagramm-variante-%1.png").arg(name));
+        };
+        variant(chart::Kind::Column, [](ChartObject& v) { v.setStacked(true); v.setValueLabels(true); }, QStringLiteral("saeulen-gestapelt"));
+        variant(chart::Kind::Bar, [](ChartObject& v) { v.setValueLabels(true); v.setUnit(QStringLiteral("CHF")); }, QStringLiteral("balken-werte"));
+        variant(chart::Kind::Area, [](ChartObject& v) { v.setStacked(true); }, QStringLiteral("flaeche-gestapelt"));
+        variant(chart::Kind::Line, [](ChartObject& v) { v.setValueLabels(true); v.setLegend(ChartObject::Legend::Bottom); }, QStringLiteral("linie-werte"));
+        variant(chart::Kind::Donut, [](ChartObject& v) { v.setBackground(Color(0x1d, 0x26, 0x33)); v.setTextColor(Color(0xee, 0xf1, 0xf5)); },
+                QStringLiteral("ring-dunkel"));
+        variant(chart::Kind::Progress, [](ChartObject& v) { v.setProgressStyle(ChartObject::ProgressStyle::Bar); v.setSize(QSizeF(120, 30)); },
+                QStringLiteral("fortschritt-balken"));
+        output::ExportOptions o;
+        o.dpi = 110;
+        output::renderImage(*m_canvas, o).save(shots + QStringLiteral("/diagramm-uebersicht.png"));
+        // Symbole der Befehle
+        QImage sheet(8 * 40, 2 * 40, QImage::Format_ARGB32);
+        sheet.fill(Qt::white);
+        {
+            QPainter p(&sheet);
+            int i = 0;
+            for (const char* name : {"chart", "chart-column", "chart-bar", "chart-line", "chart-area", "chart-pie", "chart-donut", "chart-progress",
+                                     "chart-data", "chart-stacked", "chart-labels", "chart-grid", "chart-smooth", "chart-markers", "chart-colors",
+                                     "chart-legend"}) {
+                p.drawPixmap((i % 8) * 40 + 4, (i / 8) * 40 + 4, icon(QLatin1String(name)).pixmap(32));
+                ++i;
+            }
+        }
+        sheet.save(shots + QStringLiteral("/diagramm-symbole.png"));
+    }
+
+    // --- «Einfach»: Layouts und Bildersuche (ROKA 15.12.2026) ------------------------------------------------------------
+private:
+    // Ein «Foto» ohne Netz: Himmel, Sonne und Hügel in den Farben der Variante (für Bildschirmfotos und das Ablegen)
+    static QString layoutTestPhoto(const QString& path, const QSize& size, int variant)
+    {
+        static const QRgb skies[][2] = {{0x7fb6e0, 0xf3d9a4}, {0x31507a, 0xe58c5a}, {0x9fd0c9, 0xf6f1d8}, {0x5d7fb8, 0xc7e3f2}, {0xe7a46b, 0xf7e2b0}};
+        static const QRgb hills[] = {0x4f7d3c, 0x2b3a55, 0x3f8d7a, 0x5a6f3a, 0x8a5a3c};
+        const int v = variant % 5;
+        QImage img(size, QImage::Format_RGB32);
+        QPainter p(&img);
+        p.setRenderHint(QPainter::Antialiasing);
+        QLinearGradient sky(0, 0, 0, size.height());
+        sky.setColorAt(0, QColor::fromRgb(skies[v][0]));
+        sky.setColorAt(1, QColor::fromRgb(skies[v][1]));
+        p.fillRect(img.rect(), sky);
+        p.setPen(Qt::NoPen);
+        p.setBrush(QColor(255, 244, 214));
+        p.drawEllipse(QPointF(size.width() * (0.25 + 0.12 * v), size.height() * 0.3), size.height() * 0.09, size.height() * 0.09);
+        QPainterPath hill;
+        hill.moveTo(0, size.height());
+        hill.lineTo(0, size.height() * 0.68);
+        hill.cubicTo(size.width() * 0.3, size.height() * (0.5 + 0.03 * v), size.width() * 0.55, size.height() * 0.82, size.width(), size.height() * 0.6);
+        hill.lineTo(size.width(), size.height());
+        p.setBrush(QColor::fromRgb(hills[v]));
+        p.drawPath(hill);
+        p.setBrush(QColor::fromRgb(hills[v]).darker(130));
+        QPainterPath front;
+        front.moveTo(0, size.height());
+        front.lineTo(0, size.height() * 0.85);
+        front.cubicTo(size.width() * 0.4, size.height() * 0.75, size.width() * 0.7, size.height() * 0.95, size.width(), size.height() * 0.8);
+        front.lineTo(size.width(), size.height());
+        p.drawPath(front);
+        p.end();
+        img.save(path, "PNG");
+        return path;
+    }
+    // Wacht auf die Frage «Layout anwenden»; *watch = sie kam. Endet mit dem Gültigkeitsbereich (kein Rest-Zeitgeber, der
+    // eine spätere Frage beantwortet)
+    struct LayoutQuestionWatch {
+        std::shared_ptr<bool> seen = std::make_shared<bool>(false);
+        QPointer<QTimer> timer;
+        bool shown() const { return *seen; }
+        ~LayoutQuestionWatch()
+        {
+            if (timer) {
+                timer->stop();
+                timer->deleteLater();
+            }
+        }
+    };
+    // Sobald die Frage «Layout anwenden» offen ist: «Nicht mehr fragen» setzen (dontAsk) und den Knopf button drücken
+    static std::unique_ptr<LayoutQuestionWatch> onLayoutQuestion(const QString& button, bool dontAsk, const QString& shot = QString())
+    {
+        auto watch = std::make_unique<LayoutQuestionWatch>();
+        auto seen = watch->seen;
+        auto* timer = new QTimer;
+        watch->timer = timer;
+        timer->setInterval(15);
+        auto tries = std::make_shared<int>(0);
+        QObject::connect(timer, &QTimer::timeout, timer, [timer, button, dontAsk, seen, tries, shot] {
+            auto* box = qobject_cast<QMessageBox*>(QApplication::activeModalWidget());
+            if (!box || box->objectName() != QLatin1String("simpleLayoutQuestion")) {
+                if (++*tries > 200)
+                    timer->deleteLater();
+                return;
+            }
+            timer->stop();
+            timer->deleteLater();
+            *seen = true;
+            if (const QString dir = qEnvironmentVariable("VEK_SCREENSHOT_DIR"); !dir.isEmpty() && !shot.isEmpty())
+                box->grab().save(dir + QStringLiteral("/layouts-frage-") + shot + QStringLiteral(".png"));
+            if (dontAsk && box->checkBox())
+                box->checkBox()->setChecked(true);
+            if (auto* b = box->findChild<QPushButton*>(button))
+                b->click();
+            else
+                box->reject();
+        });
+        timer->start();
+        return watch;
+    }
+    // Objekte der aktuellen Seite (oberste Ebene, ohne die gesperrte Ebene «Hintergrund»)
+    static QList<const DrawObject*> layoutPageObjects(const Editor& ed)
+    {
+        QList<const DrawObject*> out;
+        const Page& page = ed.currentPage();
+        for (int l = 0; l < page.childCount(); ++l)
+            if (const auto* layer = node_cast<Layer>(page.child(l)); layer && !layer->locked())
+                for (int i = 0; i < layer->childCount(); ++i)
+                    if (const auto* o = node_cast<DrawObject>(layer->child(i)))
+                        out << o;
+        return out;
+    }
+    // Fotorahmen (SuperClips, auch in Gruppen) unter den Objekten
+    static QList<const SuperClipObject*> layoutFrames(const QList<const DrawObject*>& objects)
+    {
+        QList<const SuperClipObject*> out;
+        std::function<void(const Node&)> walk = [&](const Node& n) {
+            if (const auto* clip = node_cast<SuperClipObject>(&n)) {
+                out << clip;
+                return;
+            }
+            for (int i = 0; i < n.childCount(); ++i)
+                walk(*n.child(i));
+        };
+        for (const DrawObject* o : objects)
+            walk(*o);
+        return out;
+    }
+    static int layoutIndex(const QString& id)
+    {
+        for (int i = 0; i < basiclayout::all().size(); ++i)
+            if (basiclayout::all()[i].id == id)
+                return i;
+        return -1;
+    }
+    static void layoutShot(QWidget& w, const QString& name)
+    {
+        if (const QString dir = qEnvironmentVariable("VEK_SCREENSHOT_DIR"); !dir.isEmpty()) {
+            QTest::qWait(90);
+            QCoreApplication::processEvents();
+            w.grab().save(dir + QStringLiteral("/layouts-") + name + QStringLiteral(".png"));
+        }
+    }
+
+private slots:
+    // Register «Layouts»: nach «Vorlagen», vier Gruppen mit «Alle anzeigen ›», Suche wie bei den Elementen (ä/ae, Zahl der
+    // Fotos, «randlos»), Vorschaubilder in den Proportionen der Seite (Hoch- und Querformat)
+    void simpleLayoutsRegister()
+    {
+        PerspectiveScope scope;
+        simple::setLayoutMode(simple::LayoutMode::Ask);
+        MainWindow window;
+        SimpleSidebar* bar = openSimple(window);
+        QVERIFY(bar);
+        window.createDocument(QSizeF(210, 297), 1);
+        Editor& ed = window.canvas()->editor();
+        QCOMPARE(bar->registers().indexOf(QStringLiteral("layouts")), bar->registers().indexOf(QStringLiteral("vorlagen")) + 1);
+        QCOMPARE(bar->registers().indexOf(QStringLiteral("bildersuche")), bar->registers().indexOf(QStringLiteral("fotos")) + 1);
+        QToolButton* button = bar->registerButton(QStringLiteral("layouts"));
+        QVERIFY(button && button->text() == QStringLiteral("Layouts") && !button->icon().isNull());
+        QTest::mouseClick(button, Qt::LeftButton);
+        QCOMPARE(bar->current(), QStringLiteral("layouts"));
+        auto* reg = qobject_cast<simple::LayoutsRegister*>(bar->registerWidget(QStringLiteral("layouts")));
+        QVERIFY(reg && reg->isVisible());
+        QTRY_VERIFY(reg->overviewView(basiclayout::Group::Photos)->isVisible());
+        // Übersicht: je Gruppe eine Zeile Kacheln, die nützlichsten zuerst (D:\layouts.jpg: gross links, zwei rechts)
+        for (int g = 0; g < basiclayout::GroupCount; ++g) {
+            simple::TileView* view = reg->overviewView(basiclayout::Group(g));
+            QVERIFY(view && view->isVisible() && view->items().size() == basiclayout::inGroup(basiclayout::Group(g)).size());
+            QVERIFY(reg->showAllButton(basiclayout::Group(g))->isVisible());
+            QCOMPARE(view->columns(), 3);
+            QVERIFY2(view->height() <= view->tileSize().height() + 10, qPrintable(QString::number(view->height()))); // eine Zeile
+        }
+        simple::TileView* photos = reg->overviewView(basiclayout::Group::Photos);
+        QCOMPARE(photos->idAt(0), QStringLiteral("photos-3l"));
+        // Kacheln im Seitenverhältnis A4 hoch
+        QVERIFY2(std::abs(double(photos->tileSize().height()) / photos->tileSize().width() - 297.0 / 210.0) < 0.05,
+                 qPrintable(QStringLiteral("%1x%2").arg(photos->tileSize().width()).arg(photos->tileSize().height())));
+        // Vorschaubild: weisse Seite, links das hohe Fotofeld als Verlauf, rechts zwei Felder
+        {
+            const QImage img = reg->tileThumbnail(layoutIndex(QStringLiteral("photos-3l")), QSize(200, 283), 1.0).toImage();
+            QVERIFY(!img.isNull());
+            if (const QString dir = qEnvironmentVariable("VEK_SCREENSHOT_DIR"); !dir.isEmpty())
+                img.save(dir + QStringLiteral("/layouts-vorschau-photos-3l.png"));
+            const QColor left = img.pixelColor(60, 140), gapColor = img.pixelColor(100, 140), corner = img.pixelColor(4, 4);
+            QVERIFY2(left.saturation() > 40, qPrintable(left.name()));            // Verlauf
+            QVERIFY2(gapColor.lightness() > 240, qPrintable(gapColor.name()));     // Abstand: Papier
+            QVERIFY2(corner.lightness() > 240, qPrintable(corner.name()));         // Rand: Papier
+            QVERIFY2(img.pixelColor(150, 80).lightness() < 220 && img.pixelColor(150, 200).lightness() < 220, // Felder, nicht Papier
+                     qPrintable(img.pixelColor(150, 80).name() + QLatin1Char(' ') + img.pixelColor(150, 200).name()));
+        }
+        // Tooltip mit Name und Zahl der Fotos; Ziehdaten «layout:<Kennung>»
+        QVERIFY(reg->tileToolTip(layoutIndex(QStringLiteral("photos-3l"))).contains(QStringLiteral("3 Fotos")));
+        QCOMPARE(reg->tileDragData(layoutIndex(QStringLiteral("pt-top"))), QStringLiteral("layout:pt-top"));
+        // «Alle anzeigen ›»: die ganze Gruppe, zurück mit «‹ Layouts»
+        QTest::mouseClick(reg->showAllButton(basiclayout::Group::Photos), Qt::LeftButton);
+        QCOMPARE(reg->currentPage(), QStringLiteral("group:photos"));
+        QCOMPARE(int(reg->groupView()->items().size()), 15);
+        QCOMPARE(reg->property("helpTopic").toString(), QStringLiteral("simple-layouts-photos"));
+        QTest::mouseClick(reg->backButton(), Qt::LeftButton);
+        QCOMPARE(reg->currentPage(), QStringLiteral("overview"));
+        // Suche: Zahl der Fotos, «randlos», Zitat, Umlaute wie ae (Farbfläche / Farbflaeche)
+        auto found = [reg] {
+            QStringList ids;
+            for (simple::TileView* v : reg->resultViews())
+                for (int i = 0; i < v->items().size(); ++i)
+                    ids << v->idAt(i);
+            return ids;
+        };
+        reg->setSearchText(QStringLiteral("3 Fotos"));
+        QCOMPARE(reg->currentPage(), QStringLiteral("results"));
+        QVERIFY2(found().contains(QStringLiteral("photos-3l")) && found().contains(QStringLiteral("photos-3c")), qPrintable(found().join(QLatin1Char(','))));
+        QVERIFY(found().contains(QStringLiteral("pt-three")) && !found().contains(QStringLiteral("photos-4")));
+        QVERIFY(reg->resultGroups().contains(basiclayout::Group::Photos));
+        reg->setSearchText(QStringLiteral("randlos"));
+        QVERIFY(found().contains(QStringLiteral("photos-1-full")) && found().contains(QStringLiteral("pt-left-full")));
+        QVERIFY(!found().contains(QStringLiteral("photos-1")));
+        reg->setSearchText(QStringLiteral("Zitat"));
+        QVERIFY(found().contains(QStringLiteral("text-quote")) && found().contains(QStringLiteral("color-quote")));
+        reg->setSearchText(QStringLiteral("Farbflaeche"));
+        QVERIFY2(found().contains(QStringLiteral("color-left")), qPrintable(found().join(QLatin1Char(','))));
+        reg->setSearchText(QStringLiteral("collage"));
+        QVERIFY(found().contains(QStringLiteral("photos-4")));
+        reg->setSearchText(QStringLiteral("xyzzy"));
+        QVERIFY(reg->resultViews().isEmpty() && reg->findChild<QLabel*>(QStringLiteral("simpleLayoutsNothing")));
+        reg->setSearchText(QString());
+        QCOMPARE(reg->currentPage(), QStringLiteral("overview"));
+        // Querformat: Vorschaubilder quer, zwei je Zeile
+        window.createDocument(QSizeF(297, 210), 1);
+        QTRY_VERIFY(photos->tileSize().width() > photos->tileSize().height());
+        QCOMPARE(photos->columns(), 2);
+        QVERIFY(std::abs(double(photos->tileSize().height()) / photos->tileSize().width() - 210.0 / 297.0) < 0.05);
+        const QImage wide = reg->tileThumbnail(layoutIndex(QStringLiteral("photos-3l")), QSize(280, 198), 1.0).toImage();
+        QVERIFY(wide.pixelColor(80, 100).saturation() > 40 && wide.pixelColor(140, 100).lightness() > 240);
+        // Bildschirmfotos: Übersicht, jede Gruppe und eine Suche, hell und dunkel, 1366 × 768 und 1920 × 1080
+        if (!qEnvironmentVariable("VEK_SCREENSHOT_DIR").isEmpty()) {
+            window.createDocument(QSizeF(210, 297), 1);
+            QTest::qWait(300);
+            const QString schemeKey = QString::fromLatin1(theme::SettingKey);
+            const auto light = qScopeGuard([schemeKey] {
+                Options::instance().set(schemeKey, 1);
+                theme::apply(theme::Scheme::Light);
+            });
+            for (const QSize size : {QSize(1366, 768), QSize(1920, 1080)})
+                for (const char* scheme : {"hell", "dunkel"}) {
+                    const bool dark = QLatin1String(scheme) == QLatin1String("dunkel");
+                    Options::instance().set(schemeKey, dark ? 2 : 1);
+                    theme::apply(dark ? theme::Scheme::Dark : theme::Scheme::Light);
+                    window.resize(size);
+                    QTest::qWait(120);
+                    const QString prefix = QStringLiteral("%1x%2-%3-").arg(size.width()).arg(size.height()).arg(QLatin1String(scheme));
+                    reg->setSearchText(QString());
+                    reg->showOverview();
+                    layoutShot(window, prefix + QStringLiteral("uebersicht"));
+                    for (int g = 0; g < basiclayout::GroupCount; ++g) {
+                        reg->openGroup(basiclayout::Group(g));
+                        layoutShot(window, prefix + QStringLiteral("gruppe-") + basiclayout::groupKey(basiclayout::Group(g)));
+                    }
+                    reg->setSearchText(QStringLiteral("2 Fotos"));
+                    layoutShot(window, prefix + QStringLiteral("suche"));
+                    reg->setSearchText(QString());
+                }
+        }
+        for (int i = 0; i < ed.documentCount(); ++i)
+            ed.documentAt(i).setClean();
+    }
+
+    // Jedes Layout auf Hoch-, Quer- und Quadratformat: ein Rückgängig-Schritt, so viele Fotorahmen wie Fotofelder (mit
+    // Platzhalter), Texte als Mengentext im Satzspiegel ohne Überlauf, alles auf der Seite samt Anschnitt
+    void simpleLayoutsApplyOnEveryFormat()
+    {
+        PerspectiveScope scope;
+        simple::setLayoutMode(simple::LayoutMode::Replace); // ohne Frage: jedes Layout ersetzt das vorige
+        const auto ask = qScopeGuard([] { simple::setLayoutMode(simple::LayoutMode::Ask); });
+        MainWindow window;
+        SimpleSidebar* bar = openSimple(window);
+        QVERIFY(bar);
+        Editor& ed = window.canvas()->editor();
+        for (const QSizeF format : {QSizeF(210, 297), QSizeF(297, 210), QSizeF(200, 200)}) {
+            window.createDocument(format, 1);
+            const simple::LayoutPage page = simple::layoutPage(ed);
+            const simple::LayoutLook look = simple::layoutLook(ed);
+            QCOMPARE(page.size, format);
+            const QRectF all = QRectF(QPointF(0, 0), format).adjusted(-page.bleed, -page.bleed, page.bleed, page.bleed).adjusted(-0.01, -0.01, 0.01, 0.01);
+            const QRectF margins = page.margins.adjusted(-0.01, -0.01, 0.01, 0.01);
+            for (const basiclayout::Layout& l : basiclayout::all()) {
+                const QString what = QStringLiteral("%1 %2×%3").arg(l.id).arg(format.width()).arg(format.height());
+                const int undo = ed.document().undoCount();
+                QVERIFY2(bar->applyLayout(l.id), qPrintable(what));
+                QCOMPARE(ed.document().undoCount(), undo + 1);
+                QVERIFY(ed.selection().isEmpty());
+                const QList<const DrawObject*> objects = layoutPageObjects(ed);
+                const QList<const SuperClipObject*> frames = layoutFrames(objects);
+                QCOMPARE(int(frames.size()), basiclayout::photoCount(l));
+                for (const SuperClipObject* f : frames) {
+                    QVERIFY2(f->contents().isEmpty() && f->name().startsWith(QStringLiteral("Foto ")), qPrintable(what));
+                    QVERIFY2(bar->placeholderFrames().contains(f->id()), qPrintable(what));
+                }
+                int texts = 0;
+                for (const DrawObject* o : objects) {
+                    QVERIFY2(all.contains(o->boundingRect()), qPrintable(what + QStringLiteral(" ") + o->name()));
+                    if (const auto* t = node_cast<TextObject>(o)) {
+                        ++texts;
+                        QVERIFY2(t->kind() == TextObject::Kind::Paragraph && !t->plainText().isEmpty(), qPrintable(what));
+                        QVERIFY2(margins.contains(t->transform().mapRect(t->frameRect())), qPrintable(what + QStringLiteral(" ") + t->name()));
+                        QVERIFY2(!t->overflows(), qPrintable(what + QStringLiteral(" Überlauf ") + t->name()));
+                    }
+                    if (o->name() == QStringLiteral("Farbfläche") && o->style().fill.representativeColor())
+                        QVERIFY(QList<Color>({look.colors.primary, look.colors.second, look.pale}).contains(*o->style().fill.representativeColor()));
+                }
+                QCOMPARE(texts, int(std::count_if(l.fields.begin(), l.fields.end(), [](const basiclayout::Field& f) { return f.isText(); })));
+                // Titel in der Titelschrift des Dokuments, fett
+                for (const DrawObject* o : objects)
+                    if (const auto* t = node_cast<TextObject>(o); t && t->name() == QStringLiteral("Titel")) {
+                        const CharFormat& cf = t->paragraphs().first().runs.first().format;
+                        QCOMPARE(cf.family, look.titleFamily);
+                        QVERIFY(cf.bold);
+                    }
+            }
+        }
+        // Rückgängig: der Zustand vor dem letzten Layout
+        const int before = int(layoutPageObjects(ed).size());
+        QVERIFY(before > 0);
+        ed.document().undo();
+        QVERIFY(int(layoutPageObjects(ed).size()) != before || layoutPageObjects(ed).isEmpty());
+        for (int i = 0; i < ed.documentCount(); ++i)
+            ed.documentAt(i).setClean();
+    }
+
+    // Liegt schon etwas auf der Seite: «Layout hinzufügen» behält es, «Seite ersetzen» entfernt es (der gesperrte Hintergrund
+    // bleibt), Abbrechen ändert nichts; «Nicht mehr fragen» merkt die Antwort, «Wieder fragen» im Register setzt sie zurück
+    void simpleLayoutsAskAddOrReplace()
+    {
+        PerspectiveScope scope;
+        simple::setLayoutMode(simple::LayoutMode::Ask);
+        const auto ask = qScopeGuard([] { simple::setLayoutMode(simple::LayoutMode::Ask); });
+        MainWindow window;
+        SimpleSidebar* bar = openSimple(window);
+        QVERIFY(bar);
+        window.createDocument(QSizeF(210, 297), 1);
+        Editor& ed = window.canvas()->editor();
+        bar->setCurrent(QStringLiteral("layouts"));
+        auto* reg = qobject_cast<simple::LayoutsRegister*>(bar->registerWidget(QStringLiteral("layouts")));
+        QVERIFY(reg);
+        // Leere Seite: keine Frage
+        {
+            auto seen = onLayoutQuestion(QStringLiteral("simpleLayoutAdd"), false);
+            simple::TileView* view = reg->overviewView(basiclayout::Group::Photos);
+            QTRY_VERIFY(view->isVisible());
+            const int undo = ed.document().undoCount();
+            QTest::mouseClick(view->viewport(), Qt::LeftButton, {}, view->tileRect(view->rowOf(QStringLiteral("photos-2h"))).center());
+            QCOMPARE(ed.document().undoCount(), undo + 1);
+            QVERIFY(!seen->shown());
+            QCOMPARE(int(layoutFrames(layoutPageObjects(ed)).size()), 2);
+        }
+        // Ein eigenes Objekt und ein Hintergrund
+        bar->insertElement(QStringLiteral("star"), QPointF(40, 40));
+        bar->insertElement(QStringLiteral("bg-grad-1"));
+        const NodeId star = simpleFindObject(ed, [](const DrawObject& o) { return node_cast<PolygonObject>(&o) != nullptr; });
+        QVERIFY(star != InvalidNodeId && ed.pageBackground());
+        const int start = int(layoutPageObjects(ed).size());
+        // Abbrechen: nichts geschieht
+        {
+            auto seen = onLayoutQuestion(QStringLiteral("simpleLayoutCancel"), false, QStringLiteral("hell"));
+            const int undo = ed.document().undoCount();
+            QVERIFY(!bar->applyLayout(QStringLiteral("pt-top")));
+            QVERIFY(seen->shown());
+            QCOMPARE(ed.document().undoCount(), undo);
+            QCOMPARE(int(layoutPageObjects(ed).size()), start);
+        }
+        // Hinzufügen: alles bleibt, das Layout kommt dazu (ein Rückgängig-Schritt)
+        {
+            auto seen = onLayoutQuestion(QStringLiteral("simpleLayoutAdd"), false);
+            const int undo = ed.document().undoCount();
+            QVERIFY(bar->applyLayout(QStringLiteral("pt-top")));
+            QVERIFY(seen->shown());
+            QCOMPARE(ed.document().undoCount(), undo + 1);
+            QVERIFY(ed.document().find(star));
+            QCOMPARE(int(layoutPageObjects(ed).size()), start + 3);
+            ed.document().undo();
+            QCOMPARE(int(layoutPageObjects(ed).size()), start);
+        }
+        QCOMPARE(simple::layoutMode(), simple::LayoutMode::Ask);
+        // Ersetzen mit «Nicht mehr fragen»: die Seite hat nur noch das Layout, der Hintergrund bleibt
+        {
+            auto seen = onLayoutQuestion(QStringLiteral("simpleLayoutReplace"), true);
+            const int undo = ed.document().undoCount();
+            QVERIFY(bar->applyLayout(QStringLiteral("photos-3l")));
+            QVERIFY(seen->shown());
+            QCOMPARE(ed.document().undoCount(), undo + 1);
+            QVERIFY(!ed.document().find(star));
+            QCOMPARE(int(layoutPageObjects(ed).size()), 3);
+            QVERIFY(ed.pageBackground());
+        }
+        QCOMPARE(simple::layoutMode(), simple::LayoutMode::Replace);
+        // Gemerkt: keine Frage mehr, ersetzt gleich
+        {
+            auto seen = onLayoutQuestion(QStringLiteral("simpleLayoutAdd"), false);
+            QVERIFY(bar->applyLayout(QStringLiteral("photos-4")));
+            QCoreApplication::processEvents();
+            QVERIFY(!seen->shown());
+            QCOMPARE(int(layoutFrames(layoutPageObjects(ed)).size()), 4);
+            QCOMPARE(int(layoutPageObjects(ed).size()), 4);
+        }
+        // «Wieder fragen» unten im Register
+        reg->showOverview();
+        QTRY_VERIFY(reg->modeLabel()->isVisible());
+        QVERIFY(reg->modeLabel()->text().contains(QStringLiteral("Wieder fragen")));
+        emit reg->modeLabel()->linkActivated(QStringLiteral("ask"));
+        QCOMPARE(simple::layoutMode(), simple::LayoutMode::Ask);
+        QVERIFY(!reg->modeLabel()->isVisible());
+        // Bildschirmfoto der Frage im dunklen Schema
+        if (!qEnvironmentVariable("VEK_SCREENSHOT_DIR").isEmpty()) {
+            const QString schemeKey = QString::fromLatin1(theme::SettingKey);
+            const auto light = qScopeGuard([schemeKey] {
+                Options::instance().set(schemeKey, 1);
+                theme::apply(theme::Scheme::Light);
+            });
+            Options::instance().set(schemeKey, 2);
+            theme::apply(theme::Scheme::Dark);
+            auto seen = onLayoutQuestion(QStringLiteral("simpleLayoutCancel"), false, QStringLiteral("dunkel"));
+            bar->applyLayout(QStringLiteral("pt-top"));
+            QVERIFY(seen->shown());
+        }
+        for (int i = 0; i < ed.documentCount(); ++i)
+            ed.documentAt(i).setClean();
+    }
+
+    // Fotos in die Felder: Datei auf ein Feld abgelegt füllt genau dieses; ein Layout aus dem Register auf die Seite gezogen
+    // richtet sie ein. Bildschirmfotos: drei Layouts auf A4 hoch und eines quer, mit Fotos
+    void simpleLayoutsPhotosIntoFields()
+    {
+        PerspectiveScope scope;
+        simple::setLayoutMode(simple::LayoutMode::Replace);
+        const auto ask = qScopeGuard([] { simple::setLayoutMode(simple::LayoutMode::Ask); });
+        QTemporaryDir dir;
+        QStringList pictures;
+        for (int i = 0; i < 5; ++i)
+            pictures << layoutTestPhoto(dir.filePath(QStringLiteral("foto-%1.png").arg(i)), i % 2 ? QSize(480, 640) : QSize(640, 420), i);
+        MainWindow window;
+        SimpleSidebar* bar = openSimple(window);
+        QVERIFY(bar);
+        window.createDocument(QSizeF(210, 297), 1);
+        Editor& ed = window.canvas()->editor();
+        Canvas* canvas = window.canvas();
+        canvas->fitPage();
+        bar->setCurrent(QStringLiteral("layouts"));
+        auto* reg = qobject_cast<simple::LayoutsRegister*>(bar->registerWidget(QStringLiteral("layouts")));
+        QVERIFY(reg);
+        // Ziehen aus dem Register auf die Seite
+        simple::TileView* view = reg->overviewView(basiclayout::Group::Photos);
+        QTRY_VERIFY(view->isVisible());
+        {
+            DragCatcher drag;
+            const QPoint tile = view->tileRect(view->rowOf(QStringLiteral("photos-3l"))).center();
+            dragFrom(view->viewport(), tile);
+            QVERIFY(drag.mime);
+            QCOMPARE(QString::fromUtf8(drag.mime->data(SimpleSidebar::mimeFormat())), QStringLiteral("layout:photos-3l"));
+            QVERIFY(dropOn(canvas, canvas->toScreen(QPointF(100, 140)).toPoint(), drag.mime.get()));
+        }
+        QTRY_COMPARE(int(layoutFrames(layoutPageObjects(ed)).size()), 3);
+        // Ein Foto auf das zweite Feld: genau dieses füllt sich (deckend), ein Rückgängig-Schritt
+        auto fill = [&](const QString& file, const SuperClipObject* frame) {
+            QMimeData files;
+            files.setUrls({QUrl::fromLocalFile(file)});
+            const int undo = ed.document().undoCount();
+            const QPointF at = frame->frame()->boundingRect().center();
+            const bool ok = dropOn(canvas, canvas->toScreen(at).toPoint(), &files);
+            return ok && ed.document().undoCount() == undo + 1;
+        };
+        {
+            const QList<const SuperClipObject*> frames = layoutFrames(layoutPageObjects(ed));
+            const NodeId second = frames[1]->id();
+            QVERIFY(fill(pictures[0], frames[1]));
+            const auto* clip = ed.document().findAs<SuperClipObject>(second);
+            QCOMPARE(int(clip->contents().size()), 1);
+            QVERIFY(clip->contents().first()->boundingRect().contains(clip->frame()->boundingRect().adjusted(0.01, 0.01, -0.01, -0.01)));
+            QVERIFY(ed.document().findAs<SuperClipObject>(frames[0]->id())->contents().isEmpty());
+            QVERIFY(!bar->placeholderFrames().contains(second) && bar->placeholderFrames().size() == 2);
+        }
+        if (qEnvironmentVariable("VEK_SCREENSHOT_DIR").isEmpty()) {
+            for (int i = 0; i < ed.documentCount(); ++i)
+                ed.documentAt(i).setClean();
+            return;
+        }
+        // Bildschirmfotos: Layout anwenden, Felder mit Fotos füllen (eines leer lassen: Platzhalter), hell und dunkel
+        const QString schemeKey = QString::fromLatin1(theme::SettingKey);
+        const auto light = qScopeGuard([schemeKey] {
+            Options::instance().set(schemeKey, 1);
+            theme::apply(theme::Scheme::Light);
+        });
+        struct Shot {
+            const char* id;
+            QSizeF page;
+            bool leaveOne;
+        };
+        for (const QSize size : {QSize(1366, 768), QSize(1920, 1080)})
+            for (const char* scheme : {"hell", "dunkel"}) {
+                const bool dark = QLatin1String(scheme) == QLatin1String("dunkel");
+                Options::instance().set(schemeKey, dark ? 2 : 1);
+                theme::apply(dark ? theme::Scheme::Dark : theme::Scheme::Light);
+                window.resize(size);
+                QTest::qWait(100);
+                for (const Shot& s : {Shot{"photos-3l", QSizeF(210, 297), true}, Shot{"pt-top", QSizeF(210, 297), false},
+                                      Shot{"color-bottom", QSizeF(210, 297), false}, Shot{"pt-left-full", QSizeF(297, 210), false}}) {
+                    window.createDocument(s.page, 1);
+                    canvas->fitPage();
+                    QVERIFY(bar->applyLayout(QString::fromLatin1(s.id)));
+                    const QList<const SuperClipObject*> frames = layoutFrames(layoutPageObjects(ed));
+                    QList<NodeId> ids;
+                    for (const SuperClipObject* f : frames)
+                        ids << f->id();
+                    for (int i = 0; i < ids.size() - (s.leaveOne ? 1 : 0); ++i)
+                        QVERIFY(fill(pictures[(i + 1) % pictures.size()], ed.document().findAs<SuperClipObject>(ids[i])));
+                    ed.clearSelection();
+                    bar->setCurrent(QStringLiteral("layouts"));
+                    reg->showOverview();
+                    layoutShot(window, QStringLiteral("%1x%2-%3-angewendet-%4").arg(size.width()).arg(size.height()).arg(QLatin1String(scheme), QLatin1String(s.id)));
+                }
+            }
+        for (int i = 0; i < ed.documentCount(); ++i)
+            ed.documentAt(i).setClean();
+    }
+
+    // Register «Bildersuche» (eigener Knopf links): dieselbe Bildersuche wie Bitmaps › Bildersuche; Klick fügt ein, ein
+    // markierter Fotorahmen bekommt das Bild, Ziehen legt es an die Stelle. «Fotos»: eigene Bilder, Bilder des Dokuments
+    // zum Wiederverwenden und «Bilder im Internet suchen ›»
+    void simpleImageSearchAndPhotosRegisters()
+    {
+        PerspectiveScope scope;
+        QTemporaryDir dir;
+        MainWindow window;
+        SimpleSidebar* bar = openSimple(window);
+        QVERIFY(bar);
+        window.createDocument(QSizeF(210, 297), 1);
+        Editor& ed = window.canvas()->editor();
+        Canvas* canvas = window.canvas();
+        // Fotos: Link zur Bildersuche
+        bar->setCurrent(QStringLiteral("fotos"));
+        auto* photos = qobject_cast<simple::PhotosRegister*>(bar->registerWidget(QStringLiteral("fotos")));
+        QVERIFY(photos && photos->isVisible());
+        QVERIFY(!photos->findChild<ImageSearchPanel*>()); // die Suche hat ihr eigenes Register
+        QVERIFY(photos->findChild<QPushButton*>(QStringLiteral("simpleImportImage")));
+        QVERIFY(photos->documentImageKeys().isEmpty() && !photos->documentImages()->isVisible());
+        QTest::mouseClick(photos->searchLink(), Qt::LeftButton);
+        QCOMPARE(bar->current(), QStringLiteral("bildersuche"));
+        auto* searchReg = qobject_cast<simple::ImageSearchRegister*>(bar->registerWidget(QStringLiteral("bildersuche")));
+        QVERIFY(searchReg && searchReg->isVisible());
+        ImageSearchPanel* search = searchReg->search();
+        QCOMPARE(search->layoutKind(), ImageSearchPanel::Layout::Compact);
+        QVERIFY(search->isVisible() && search->list()->isVisible());
+        QCOMPARE(bar->registerButton(QStringLiteral("bildersuche"))->text(), QStringLiteral("Bildersuche"));
+        // Treffer ohne Netz: Dateien als Vorschau und Bild, verschiedene Archive und Lizenzen
+        struct Fixture {
+            const char* source;
+            const char* title;
+            const char* author;
+            const char* license;
+        };
+        const QList<Fixture> fixtures{{"commons", "Bergsee am Morgen.jpg", "A. Muster", "CC BY 4.0"},
+                                      {"openverse", "Sonnenuntergang", "B. Beispiel", "CC0"},
+                                      {"pixabay", "Hügel im Herbst", "C. Probe", "Pixabay-Lizenz"},
+                                      {"commons", "Küste.jpg", "D. Test", "CC BY-SA 4.0"},
+                                      {"pexels", "Wiese", "E. Bild", "Pexels-Lizenz"},
+                                      {"openverse", "Abendhimmel", "F. Foto", "CC BY 2.0"}};
+        QList<imagesearch::Hit> hits;
+        for (int i = 0; i < fixtures.size(); ++i) {
+            const QString file = layoutTestPhoto(dir.filePath(QStringLiteral("treffer-%1.png").arg(i)), QSize(320, 220), i);
+            imagesearch::Hit hit;
+            hit.source = QString::fromLatin1(fixtures[i].source);
+            hit.id = QString::number(i + 1);
+            hit.title = QString::fromUtf8(fixtures[i].title);
+            hit.image = hit.preview = QUrl::fromLocalFile(file);
+            hit.width = 320;
+            hit.height = 220;
+            hit.author = QString::fromUtf8(fixtures[i].author);
+            hit.license = QString::fromUtf8(fixtures[i].license);
+            hit.condition = QStringLiteral("Namensnennung");
+            hit.freeToUse = true;
+            hits << hit;
+        }
+        search->setTerm(QStringLiteral("Landschaft"));
+        search->showResults(hits, {});
+        QCOMPARE(search->visibleCount(), 6);
+        QListWidget* list = search->list();
+        const QPoint tile = list->visualItemRect(list->item(0)).center();
+        // Nichts gewählt: Bild mitten auf der Seite
+        int undo = ed.document().undoCount();
+        QTest::mouseClick(list->viewport(), Qt::LeftButton, {}, tile);
+        QTRY_COMPARE(ed.document().undoCount(), undo + 1);
+        const auto* image = node_cast<ImageObject>(ed.selectedObjects().value(0));
+        QVERIFY(image);
+        QVERIFY(image->name().contains(QStringLiteral("CC BY 4.0")));
+        const QString key = image->key();
+        // Gewählter Fotorahmen bekommt den Treffer
+        const NodeId frame = bar->insertElement(QStringLiteral("frame-rounded"), QPointF(105, 220));
+        ed.setSelection({frame});
+        undo = ed.document().undoCount();
+        QTest::mouseClick(list->viewport(), Qt::LeftButton, {}, list->visualItemRect(list->item(1)).center());
+        QTRY_COMPARE(ed.document().undoCount(), undo + 1);
+        QCOMPARE(int(ed.document().findAs<SuperClipObject>(frame)->contents().size()), 1);
+        // Ziehen an eine Stelle der Seite
+        {
+            DragCatcher drag;
+            dragFrom(list->viewport(), list->visualItemRect(list->item(2)).center());
+            QVERIFY(drag.mime);
+            QCOMPARE(QString::fromUtf8(drag.mime->data(SimpleSidebar::mimeFormat())), QStringLiteral("photo:2"));
+            undo = ed.document().undoCount();
+            QVERIFY(dropOn(canvas, canvas->toScreen(QPointF(50, 50)).toPoint(), drag.mime.get()));
+        }
+        QTRY_COMPARE(ed.document().undoCount(), undo + 1);
+        QVERIFY(QLineF(ed.selectedObjects().value(0)->boundingRect().center(), canvas->toDoc(canvas->toScreen(QPointF(50, 50)).toPoint())).length() < 0.01);
+        layoutShot(window, QStringLiteral("bildersuche-register"));
+        // Fotos: die Bilder des Dokuments (auch das im Rahmen), Klick fügt sie wieder ein bzw. füllt einen gewählten Rahmen
+        bar->setCurrent(QStringLiteral("fotos"));
+        QTRY_COMPARE(int(photos->documentImageKeys().size()), 3);
+        QVERIFY(photos->documentImageKeys().contains(key));
+        simple::TileView* docs = photos->documentImages();
+        QTRY_VERIFY(docs->isVisible());
+        const NodeId second = bar->insertElement(QStringLiteral("frame-circle"), QPointF(150, 100));
+        ed.setSelection({second});
+        undo = ed.document().undoCount();
+        const int row = docs->rowOf(key);
+        QVERIFY(row >= 0);
+        QTest::mouseClick(docs->viewport(), Qt::LeftButton, {}, docs->tileRect(row).center());
+        QCOMPARE(ed.document().undoCount(), undo + 1);
+        const auto* filled = ed.document().findAs<SuperClipObject>(second);
+        QCOMPARE(int(filled->contents().size()), 1);
+        QCOMPARE(node_cast<ImageObject>(filled->contents().first())->key(), key);
+        // Ziehen auf die Seite: ein Bild an der Stelle
+        ed.clearSelection();
+        {
+            DragCatcher drag;
+            dragFrom(docs->viewport(), docs->tileRect(row).center());
+            QVERIFY(drag.mime);
+            QCOMPARE(QString::fromUtf8(drag.mime->data(SimpleSidebar::mimeFormat())), QStringLiteral("docimage:") + key);
+            undo = ed.document().undoCount();
+            QVERIFY(dropOn(canvas, canvas->toScreen(QPointF(60, 250)).toPoint(), drag.mime.get()));
+        }
+        QCOMPARE(ed.document().undoCount(), undo + 1);
+        const auto* again = node_cast<ImageObject>(ed.selectedObjects().value(0));
+        QVERIFY(again && again->key() == key);
+        ed.clearSelection();
+        // Bildschirmfotos beider Register, hell und dunkel, 1366 × 768 und 1920 × 1080
+        if (!qEnvironmentVariable("VEK_SCREENSHOT_DIR").isEmpty()) {
+            const QString schemeKey = QString::fromLatin1(theme::SettingKey);
+            const auto light = qScopeGuard([schemeKey] {
+                Options::instance().set(schemeKey, 1);
+                theme::apply(theme::Scheme::Light);
+            });
+            for (const QSize size : {QSize(1366, 768), QSize(1920, 1080)})
+                for (const char* scheme : {"hell", "dunkel"}) {
+                    const bool dark = QLatin1String(scheme) == QLatin1String("dunkel");
+                    Options::instance().set(schemeKey, dark ? 2 : 1);
+                    theme::apply(dark ? theme::Scheme::Dark : theme::Scheme::Light);
+                    window.resize(size);
+                    QTest::qWait(120);
+                    const QString prefix = QStringLiteral("%1x%2-%3-").arg(size.width()).arg(size.height()).arg(QLatin1String(scheme));
+                    bar->setCurrent(QStringLiteral("bildersuche"));
+                    list->setCurrentRow(1);
+                    layoutShot(window, prefix + QStringLiteral("bildersuche"));
+                    bar->setCurrent(QStringLiteral("fotos"));
+                    layoutShot(window, prefix + QStringLiteral("fotos"));
+                }
+        }
+        for (int i = 0; i < ed.documentCount(); ++i)
+            ed.documentAt(i).setClean();
+    }
+
+    // Neun Register passen in die Leiste bei 1024 × 768 und 1366 × 768 (obere Leiste, Kontextleiste, kompakter
+    // Seitenstreifen): nichts ist abgeschnitten, die Knöpfe werden bei Bedarf kompakter; bei 1920 × 1080 in voller Grösse
+    void simpleSidebarRailFits()
+    {
+        PerspectiveScope scope;
+        MainWindow window;
+        SimpleSidebar* bar = openSimple(window);
+        QVERIFY(bar);
+        window.createDocument(QSizeF(210, 297), 1);
+        auto* rail = bar->findChild<QWidget*>(QStringLiteral("simpleRail"));
+        auto* railScroll = bar->findChild<QScrollArea*>(QStringLiteral("simpleRailScroll"));
+        QVERIFY(rail && railScroll);
+        QStringList densities;
+        for (const QSize size : {QSize(1920, 1080), QSize(1366, 768), QSize(1024, 768)}) {
+            window.resize(size);
+            QTest::qWait(150);
+            QCoreApplication::processEvents();
+            QTRY_VERIFY(window.simplePageStrip()->isVisible());
+            const QString what = QStringLiteral("%1x%2 %3").arg(size.width()).arg(size.height()).arg(bar->railDensity());
+            const QRect viewport(railScroll->viewport()->mapTo(&window, QPoint(0, 0)), railScroll->viewport()->size());
+            QVERIFY2(railScroll->verticalScrollBar()->value() == 0, qPrintable(what));
+            for (const QString& id : bar->registers()) {
+                QToolButton* b = bar->registerButton(id);
+                const QRect r(b->mapTo(&window, QPoint(0, 0)), b->size());
+                QVERIFY2(b->isVisible() && window.rect().contains(r) && viewport.contains(r), qPrintable(what + QStringLiteral(": ") + id));
+                // Name ganz lesbar (ausser in der dichtesten Stufe: nur Symbole mit Tooltip)
+                if (bar->railDensity() != QLatin1String("tight"))
+                    QVERIFY2(b->fontMetrics().horizontalAdvance(b->text()) <= b->width() - 2, qPrintable(what + QStringLiteral(": ") + id));
+                QVERIFY(!b->toolTip().isEmpty());
+            }
+            densities << bar->railDensity();
+            layoutShot(window, QStringLiteral("leiste-%1x%2").arg(size.width()).arg(size.height()));
+        }
+        QCOMPARE(densities.first(), QStringLiteral("normal"));
+        QVERIFY2(!densities.contains(QStringLiteral("tight")), qPrintable(densities.join(QLatin1Char(','))));
+        for (int i = 0; i < window.canvas()->editor().documentCount(); ++i)
+            window.canvas()->editor().documentAt(i).setClean();
+    }
+
+    // Grosse Knöpfe der Register (Titel, Beschreibung, Symbol; ROKA 15.12.2026: «Der Text ist nicht sauber eingelayoutet.»):
+    // der Knopf wächst mit der umbrochenen Beschreibung, nichts ist unten abgeschnitten, auch in der schmalsten Schublade und
+    // mit 125 % bzw. 150 % (QT_SCALE_FACTOR beim Aufruf); der Hinweis unter «Mehr» ist ganz zu sehen
+    void simpleBigButtonsFitText()
+    {
+        PerspectiveScope scope;
+        MainWindow window;
+        SimpleSidebar* bar = openSimple(window);
+        QVERIFY(bar);
+        const qreal scale = window.devicePixelRatioF();
+        // Bildschirm 1366 × 768 mit dieser Skalierung
+        window.resize(QSize(int(1366 / scale), int(768 / scale)));
+        QTest::qWait(150);
+        const QString tag = QStringLiteral("%1").arg(int(std::lround(scale * 100)));
+        QStringList problems;
+        // Label vollständig im Knopf und nicht gestaucht (Höhe reicht für den umbrochenen Text)
+        auto checkLabel = [&problems](QLabel* l, QWidget* box, const QString& what) {
+            if (!l->isVisibleTo(box) || l->text().isEmpty())
+                return;
+            const QRect r(l->mapTo(box, QPoint(0, 0)), l->size());
+            const int needed = l->wordWrap() ? l->heightForWidth(l->width()) : l->sizeHint().height();
+            if (!box->rect().adjusted(0, 0, 0, -2).contains(r) || l->height() < needed)
+                problems << QStringLiteral("%1 «%2»: %3×%4 in %5×%6, braucht %7").arg(what, l->text().left(30)).arg(l->width()).arg(l->height())
+                                .arg(box->width()).arg(box->height()).arg(needed);
+        };
+        const int drawerNarrow = 220, drawerNormal = 290;
+        for (const int drawer : {drawerNarrow, drawerNormal}) {
+            window.resizeDocks({bar}, {72 + drawer}, Qt::Horizontal);
+            QTest::qWait(120);
+            for (const QString& reg : {QStringLiteral("elemente"), QStringLiteral("fotos"), QStringLiteral("marke")}) {
+                bar->setCurrent(reg);
+                QTest::qWait(80);
+                QWidget* content = bar->registerWidget(reg);
+                QWidget* last = nullptr;
+                const QList<QLabel*> titles = content->findChildren<QLabel*>(QStringLiteral("simpleBigButtonTitle"));
+                QVERIFY2(!titles.isEmpty(), qPrintable(reg));
+                for (QLabel* title : titles) {
+                    auto* button = qobject_cast<QPushButton*>(title->parentWidget());
+                    QVERIFY(button);
+                    if (!button->isVisibleTo(content))
+                        continue;
+                    last = button;
+                    const QString what = QStringLiteral("%1/%2/%3").arg(reg).arg(drawer).arg(button->objectName());
+                    for (QLabel* l : button->findChildren<QLabel*>())
+                        checkLabel(l, button, what);
+                }
+                // Hinweis unter dem letzten Abschnitt (Elemente: unter «Mehr»)
+                if (reg == QLatin1String("elemente")) {
+                    for (QLabel* l : content->findChildren<QLabel*>())
+                        if (l->isVisibleTo(content) && l->text().startsWith(QStringLiteral("Klick fügt mitten auf der Seite ein")))
+                            checkLabel(l, l->parentWidget(), QStringLiteral("Hinweis %1").arg(drawer));
+                }
+                // Bis zum letzten grossen Knopf rollen und die Schublade aufnehmen
+                for (QWidget* w = last ? last->parentWidget() : nullptr; w; w = w->parentWidget())
+                    if (auto* area = qobject_cast<QScrollArea*>(w)) {
+                        area->ensureWidgetVisible(last, 0, 60);
+                        break;
+                    }
+                if (const QString dir = qEnvironmentVariable("VEK_SCREENSHOT_DIR"); !dir.isEmpty()) {
+                    QTest::qWait(80);
+                    bar->grab().save(dir + QStringLiteral("/grosse-knoepfe-%1-%2-%3.png").arg(reg).arg(drawer).arg(tag));
+                }
+            }
+        }
+        QVERIFY2(problems.isEmpty(), qPrintable(problems.join(QStringLiteral("\n"))));
+        for (int i = 0; i < window.canvas()->editor().documentCount(); ++i)
+            window.canvas()->editor().documentAt(i).setClean();
+    }
+
+    // Keine Vorlagen gefunden (ROKA 15.12.2026): Register «Vorlagen» und Startseite zeigen statt einer leeren Liste ein
+    // Symbol, «Keine Vorlagen gefunden», den Ordner, «Ordner wählen …» (setzt den globalen Ordner wie die Optionen) und unter
+    // Windows «Vorlagen mit dem Setup installieren …» («Ändern» des Setups, sonst tangenta.ch). Ohne echte Dialoge und Programme
+    void simpleTemplatesEmptyState()
+    {
+        PerspectiveScope scope;
+        Options& o = Options::instance();
+        const QString globalKey = QStringLiteral("global/templates/global"), localKey = QStringLiteral("global/templates/local");
+        const QString globalBefore = o.text(globalKey), localBefore = o.text(localKey);
+#ifdef Q_OS_WIN
+        // Options::apply legt die Wahl auch unter HKCU\Software\TANGENTA ab: danach wie vorher
+        const QVariant hkcuBefore = QSettings(QStringLiteral("HKEY_CURRENT_USER\\Software\\TANGENTA"), QSettings::NativeFormat)
+                                        .value(QStringLiteral("GlobalTemplateFolder"));
+#endif
+        const auto restore = qScopeGuard([&] {
+            o.set(globalKey, globalBefore);
+            o.set(localKey, localBefore);
+#ifdef Q_OS_WIN
+            QSettings hkcu(QStringLiteral("HKEY_CURRENT_USER\\Software\\TANGENTA"), QSettings::NativeFormat);
+            if (hkcuBefore.isValid())
+                hkcu.setValue(QStringLiteral("GlobalTemplateFolder"), hkcuBefore);
+            else
+                hkcu.remove(QStringLiteral("GlobalTemplateFolder"));
+#endif
+            TemplatesEmptyState::setFolderChooser({});
+            TemplatesEmptyState::setLauncher({}, {});
+        });
+        QTemporaryDir empty, own, filled;
+        o.set(globalKey, empty.path());
+        o.set(localKey, own.path());
+        QDir(filled.path()).mkpath(QStringLiteral("Plakate"));
+        {
+            Document doc(QSizeF(210, 297));
+            QVERIFY(io::save(doc, QDir(filled.path()).filePath(QStringLiteral("Plakate/Sommerfest.vte"))));
+        }
+        QString chooserStart, launched;
+        QUrl opened;
+        TemplatesEmptyState::setFolderChooser([&](QWidget*, const QString& start) {
+            chooserStart = start;
+            return filled.path();
+        });
+        TemplatesEmptyState::setLauncher(
+            [&](const QString& program, const QStringList&) {
+                launched = program;
+                return true;
+            },
+            [&](const QUrl& url) { opened = url; });
+        MainWindow window;
+        SimpleSidebar* bar = openSimple(window);
+        QVERIFY(bar);
+        window.resize(1366, 768);
+        bar->setCurrent(QStringLiteral("vorlagen"));
+        auto* reg = qobject_cast<simple::TemplatesRegister*>(bar->registerWidget(QStringLiteral("vorlagen")));
+        QVERIFY(reg);
+        reg->reload();
+        TemplatesEmptyState* state = reg->missingState();
+        QTRY_VERIFY(state->isVisible());
+        QVERIFY(!reg->searchField()->isVisible() && reg->shownPaths().isEmpty());
+        auto* title = state->findChild<QLabel*>(QStringLiteral("templatesEmptyTitle"));
+        QVERIFY(title && title->isVisible() && title->text() == QStringLiteral("Keine Vorlagen gefunden"));
+        QVERIFY(state->findChild<QLabel*>(QStringLiteral("templatesEmptyIcon"))->pixmap().width() > 0);
+        QVERIFY2(QString(state->reasonLabel()->text()).remove(QChar(0x200B)).contains(QDir::toNativeSeparators(QDir::cleanPath(empty.path()))),
+                 qPrintable(state->reasonLabel()->text())); // mit Umbruchstellen im Pfad
+        QVERIFY(state->chooseButton()->isVisible() && state->chooseButton()->isEnabled());
+        // Nichts abgeschnitten: Knöpfe und Texte ganz in der sichtbaren Schublade (auch ein langer Ordnerpfad bricht um)
+        auto* drawer = bar->findChild<QWidget*>(QStringLiteral("simpleDrawer"));
+        QVERIFY(drawer);
+        QList<QWidget*> parts{state->chooseButton(), state->reasonLabel(), title};
+#ifdef Q_OS_WIN
+        parts << state->setupButton();
+#endif
+        for (QWidget* w : std::as_const(parts))
+            QVERIFY2(drawer->rect().contains(QRect(w->mapTo(drawer, QPoint(0, 0)), w->size())),
+                     qPrintable(w->objectName() + QStringLiteral(" %1 %2").arg(w->mapTo(drawer, QPoint(0, 0)).x()).arg(w->width())));
+        QVERIFY(state->reasonLabel()->height() >= state->reasonLabel()->heightForWidth(state->reasonLabel()->width()));
+        for (QLabel* l : state->findChildren<QLabel*>())
+            if (l->wordWrap() && l->isVisible())
+                QVERIFY2(l->height() >= l->heightForWidth(l->width()), qPrintable(l->text()));
+#ifdef Q_OS_WIN
+        // Setup: «Ändern» des installierten Setups, sonst die Download-Seite
+        QPushButton* setup = state->setupButton();
+        QVERIFY(setup && setup->isVisible());
+        QTest::mouseClick(setup, Qt::LeftButton);
+        if (TemplatesEmptyState::setupModifyCommand().isEmpty()) {
+            QCOMPARE(opened.host(), QStringLiteral("tangenta.ch"));
+            QVERIFY(launched.isEmpty());
+        } else {
+            QVERIFY(!launched.isEmpty() && opened.isEmpty());
+        }
+#endif
+        // Startseite: derselbe leere Zustand unter «Vorlagen»
+        SimpleTopBar* top = window.simpleTopBar();
+        QTest::mouseClick(top->startButton(), Qt::LeftButton);
+        QVERIFY(window.isStartPageShown());
+        auto* start = window.findChild<StartPanel*>();
+        QVERIFY(start);
+        QTRY_VERIFY(start->templatesMissing()->isVisible());
+        QVERIFY(start->visibleTemplates().isEmpty());
+        QTest::qWait(50);
+        for (QLabel* l : start->templatesMissing()->findChildren<QLabel*>())
+            if (l->wordWrap() && l->isVisible())
+                QVERIFY2(l->height() >= l->heightForWidth(l->width()), qPrintable(l->text()));
+        if (!qEnvironmentVariable("VEK_SCREENSHOT_DIR").isEmpty()) {
+            const QString schemeKey = QString::fromLatin1(theme::SettingKey);
+            const auto light = qScopeGuard([schemeKey] {
+                Options::instance().set(schemeKey, 1);
+                theme::apply(theme::Scheme::Light);
+            });
+            for (const char* scheme : {"hell", "dunkel"}) {
+                const bool dark = QLatin1String(scheme) == QLatin1String("dunkel");
+                Options::instance().set(schemeKey, dark ? 2 : 1);
+                theme::apply(dark ? theme::Scheme::Dark : theme::Scheme::Light);
+                layoutShot(window, QStringLiteral("vorlagen-leer-startseite-%1").arg(QLatin1String(scheme)));
+                QTest::mouseClick(top->startButton(), Qt::LeftButton);
+                QTRY_VERIFY(bar->isVisible());
+                layoutShot(window, QStringLiteral("vorlagen-leer-register-%1").arg(QLatin1String(scheme)));
+                QTest::mouseClick(top->startButton(), Qt::LeftButton);
+                QTRY_VERIFY(window.isStartPageShown());
+            }
+        }
+        QTest::mouseClick(top->startButton(), Qt::LeftButton);
+        QVERIFY(!window.isStartPageShown());
+        // «Ordner wählen …»: setzt den globalen Ordner wie die Optionen, die Vorlage erscheint
+        QTRY_VERIFY(state->isVisible());
+        QTest::mouseClick(state->chooseButton(), Qt::LeftButton);
+        QCOMPARE(QDir::cleanPath(chooserStart), QDir::cleanPath(empty.path()));
+        QCOMPARE(QDir::cleanPath(o.text(globalKey)), QDir::cleanPath(filled.path()));
+        QCOMPARE(QDir::cleanPath(templates::globalFolder()), QDir::cleanPath(filled.path()));
+        QTRY_VERIFY(!state->isVisible());
+        QCOMPARE(int(reg->shownPaths().size()), 1);
+        QVERIFY(reg->searchField()->isVisible());
+        QTest::mouseClick(top->startButton(), Qt::LeftButton);
+        QTRY_COMPARE(int(start->visibleTemplates().size()), 1);
+        QVERIFY(!start->templatesMissing()->isVisible());
+        QTest::mouseClick(top->startButton(), Qt::LeftButton);
+        for (int i = 0; i < window.canvas()->editor().documentCount(); ++i)
+            window.canvas()->editor().documentAt(i).setClean();
+    }
+
+    // --- Hilfe 0.96 (Etappe C2): Zahlen der Statusleiste in der Sprache der Oberfläche ---------------------------------
+
+    // Seitengrösse, Konturbreite und Mausposition: Deutsch mit Komma, auch wenn die Regionaleinstellung des Systems einen
+    // Punkt hat (de-CH), in beiden Perspektiven; Englisch mit Punkt
+    void statusBarNumbersInUiLanguage()
+    {
+        PerspectiveScope scope;
+        const QString before = languageSetting();
+        const auto restore = qScopeGuard([before] { setLanguageSetting(before); });
+        setLanguageSetting(QStringLiteral("de"));
+        MainWindow window;
+        window.resize(1280, 860);
+        window.show();
+        QVERIFY(QTest::qWaitForWindowExposed(&window));
+        auto* info = window.findChild<QLabel*>(QStringLiteral("statusInfo"));
+        auto* position = window.findChild<QLabel*>(QStringLiteral("statusPosition"));
+        auto* style = window.findChild<QWidget*>(QStringLiteral("statusStyle"));
+        QVERIFY(info && position && style);
+        Editor& ed = window.canvas()->editor();
+        ed.setPageSize(QSizeF(210, 297), true);
+        auto rect = std::make_unique<RectangleObject>(QSizeF(40, 30));
+        Style st;
+        st.fill = Fill::solid(Color(200, 40, 40));
+        st.stroke = Color(0, 0, 0);
+        st.strokeWidth = 0.2;
+        rect->setStyle(st);
+        rect->setTransform(QTransform::fromTranslate(20, 20));
+        const NodeId id = ed.addObject(std::move(rect), QStringLiteral("R"));
+        const auto restoreClean = qScopeGuard([&ed] { ed.document().setClean(); });
+        const QRegularExpression point(QStringLiteral("\\d\\.\\d"));
+        for (const Perspective p : {Perspective::Advanced, Perspective::Simple}) {
+            window.perspectives()->setCurrent(p);
+            QCoreApplication::processEvents();
+            const QString which = perspective::key(p) + QStringLiteral(": ");
+            // nichts ausgewählt: «Seite 1 — 210,0 × 297,0 mm»
+            ed.setSelection({});
+            QTRY_VERIFY2(info->text().contains(QStringLiteral("210,0 × 297,0 mm")), qPrintable(which + info->text()));
+            // Kontur der Auswahl: «0,200 mm»
+            ed.setSelection({id});
+            QTRY_VERIFY2(style->accessibleDescription().contains(QStringLiteral("0,200 mm")), qPrintable(which + style->accessibleDescription()));
+            QVERIFY2(!style->accessibleDescription().contains(point), qPrintable(which + style->accessibleDescription()));
+            // Mausposition
+            emit window.canvas()->cursorMoved(QPointF(12.5, 7.25));
+            QVERIFY2(position->text().contains(QLatin1Char(',')) && !position->text().contains(point), qPrintable(which + position->text()));
+        }
+        QVERIFY(Options::instance().positionText(QPointF(12.5, 7.25)).contains(QStringLiteral("12,500")));
+        // Englisch: Punkt
+        setLanguageSetting(QStringLiteral("en"));
+        ed.setSelection({});
+        ed.setSelection({id});
+        QTRY_VERIFY2(style->accessibleDescription().contains(QStringLiteral("0.200 mm")), qPrintable(style->accessibleDescription()));
+        QVERIFY(Options::instance().positionText(QPointF(12.5, 7.25)).contains(QStringLiteral("12.500")));
+    }
+
+private:
+    // --- Elemente Runde 3 (ROKA 15.12.2026): Formen, Linien, Fotorahmen und Raster ------------------------------------
+    // Alle Einträge als Kontaktbogen auf A4-Seiten (nur mit VEK_SCREENSHOT_DIR); cell = Kantenlänge je Eintrag in mm
+    static void librarySheets(MainWindow& window, const QStringList& ids, const QString& name, int cols, double cell)
+    {
+        const QString shots = qEnvironmentVariable("VEK_SCREENSHOT_DIR");
+        if (shots.isEmpty())
+            return;
+        Editor& ed = window.canvas()->editor();
+        const double pitchX = 180.0 / cols, pitchY = cell + 7.0;
+        const int rows = int(267.0 / pitchY), perPage = rows * cols;
+        for (int page = 0; page * perPage < ids.size(); ++page) {
+            window.createDocument(QSizeF(210, 297), 1);
+            for (int i = 0; i < perPage && page * perPage + i < ids.size(); ++i) {
+                const QString id = ids[page * perPage + i];
+                std::unique_ptr<DrawObject> o = simple::makeElement(id, ed, cell, simple::elementColors(ed));
+                if (!o)
+                    continue;
+                const QRectF b = o->boundingRect();
+                const double scale = std::min(cell / std::max(0.1, b.width()), cell / std::max(0.1, b.height()));
+                if (scale < 1.0)
+                    o->applyTransform(QTransform::fromTranslate(-b.center().x(), -b.center().y()) * QTransform::fromScale(scale, scale));
+                const QPointF centre(15 + (i % cols) * pitchX + pitchX / 2, 15 + (i / cols) * pitchY + cell / 2);
+                ed.insertCentered(std::move(o), centre, id);
+            }
+            ed.clearSelection();
+            const QImage img = QImage::fromData(templates::renderThumbnail(*window.canvas(), 0, 1400), "PNG");
+            img.save(shots + QStringLiteral("/%1-%2.png").arg(name).arg(page + 1));
+        }
+    }
+    static void collectClips(const Node& n, QList<const SuperClipObject*>& out)
+    {
+        if (const auto* clip = node_cast<SuperClipObject>(&n)) {
+            out << clip;
+            return;
+        }
+        for (int i = 0; i < n.childCount(); ++i)
+            collectClips(*n.child(i), out);
+    }
+    static QToolButton* visibleGroupButton(simple::ElementsRegister* reg, const QString& group)
+    {
+        for (QToolButton* b : reg->findChildren<QToolButton*>(QStringLiteral("simpleGroupAll")))
+            if (!b->isHidden() && b->property("group").toString() == group)
+                return b;
+        return nullptr;
+    }
+    static int visibleGroupButtons(simple::ElementsRegister* reg)
+    {
+        int n = 0;
+        for (QToolButton* b : reg->findChildren<QToolButton*>(QStringLiteral("simpleGroupAll")))
+            n += b->isHidden() ? 0 : 1;
+        return n;
+    }
+    static QByteArray photoBytes(const QColor& a, const QColor& b)
+    {
+        QImage img(400, 300, QImage::Format_RGB32);
+        QPainter p(&img);
+        QLinearGradient g(0, 0, 400, 300);
+        g.setColorAt(0, a);
+        g.setColorAt(1, b);
+        p.fillRect(img.rect(), g);
+        p.setPen(Qt::NoPen);
+        p.setBrush(QColor(255, 255, 255, 120));
+        p.drawEllipse(QPointF(280, 90), 50, 50);
+        p.end();
+        QByteArray bytes;
+        QBuffer buffer(&bytes);
+        buffer.open(QIODevice::WriteOnly);
+        img.save(&buffer, "PNG");
+        return bytes;
+    }
+
+private slots:
+    // Formen in der Menge eines Gestaltungsprogramms: mindestens 250 in den 16 Gruppen des Vorbilds, echte Objekte
+    // (Polygon, Stern, Rechteck mit Ecken, Ellipse, perfekte Form) oder glatte Kurven in der Hauptfarbe, immer gleich;
+    // Suche deutsch und englisch; «Alle anzeigen» zeigt je Gruppe eine Reihe, «Alle … ›» die ganze Gruppe
+    void simpleShapeLibrary()
+    {
+        using simple::library::Item;
+        const QList<Item>& items = simple::library::shapes();
+        QVERIFY2(items.size() >= 250, qPrintable(QString::number(items.size())));
+        QSet<QString> ids;
+        QMap<QString, int> perGroup;
+        QStringList fresh;
+        for (const Item& it : items) {
+            QVERIFY2(!ids.contains(it.id), qPrintable(it.id));
+            ids.insert(it.id);
+            ++perGroup[it.group];
+            if (!it.name.isEmpty())
+                fresh << it.id;
+        }
+        QCOMPARE(perGroup.size(), 16);
+        QCOMPARE(simple::library::shapeGroups().size(), 16);
+        for (auto it = perGroup.cbegin(); it != perGroup.cend(); ++it)
+            QVERIFY2(it.value() >= 6, qPrintable(it.key()));
+        simple::ElementColors colors;
+        colors.primary = Color(20, 120, 140);
+        colors.second = Color(250, 190, 60);
+        QElapsedTimer clock;
+        clock.start();
+        int real = 0, curves = 0;
+        for (const Item& it : items) {
+            if (it.name.isEmpty())
+                continue; // Etappe B1: eigener Test
+            QVERIFY2(!it.english.isEmpty(), qPrintable(it.id));
+            std::unique_ptr<DrawObject> o = simple::library::makeShape(it.id, 60.0, colors);
+            QVERIFY2(o, qPrintable(it.id));
+            QCOMPARE(o->style().fill, Fill::solid(colors.primary));
+            QVERIFY2(!o->style().stroke, qPrintable(it.id));
+            QCOMPARE(o->name(), it.name);
+            const QRectF b = o->boundingRect();
+            QVERIFY2(b.width() > 5 && b.height() > 3 && b.width() < 125 && b.height() < 125,
+                     qPrintable(QStringLiteral("%1 %2 x %3").arg(it.id).arg(b.width()).arg(b.height())));
+            if (const auto* c = node_cast<CurveObject>(o.get())) {
+                ++curves;
+                QVERIFY2(std::abs(std::max(b.width(), b.height()) - 60.0) < 0.8, qPrintable(QStringLiteral("%1 %2 x %3").arg(it.id).arg(b.width()).arg(b.height())));
+                int nodes = 0;
+                for (const SubPath& sp : c->subPaths()) {
+                    QVERIFY2(sp.closed, qPrintable(it.id));
+                    nodes += int(sp.nodes.size());
+                }
+                QVERIFY2(nodes < 1500, qPrintable(QStringLiteral("%1: %2 Knoten").arg(it.id).arg(nodes)));
+                std::unique_ptr<DrawObject> again = simple::library::makeShape(it.id, 60.0, colors);
+                QCOMPARE(node_cast<CurveObject>(again.get())->subPaths(), c->subPaths());
+            } else {
+                ++real;
+            }
+        }
+        QVERIFY2(real >= 30, qPrintable(QString::number(real)));
+        qInfo("%d Formen (%d Kurven, %d Objekte mit eigenen Eigenschaften) in %lld ms", int(fresh.size()), curves, real, clock.elapsed());
+        // Echte Objekte: Stern mit 12 Zacken, Zwölfeck, Ticket mit Bögen, Sprechblase mit Griff
+        QVERIFY(node_cast<PolygonObject>(simple::library::makeShape(QStringLiteral("shape-star-12"), 60, colors).get()));
+        QCOMPARE(node_cast<PolygonObject>(simple::library::makeShape(QStringLiteral("shape-poly-12"), 60, colors).get())->points(), 12);
+        QVERIFY(node_cast<RectangleObject>(simple::library::makeShape(QStringLiteral("shape-ticket"), 60, colors).get()));
+        QVERIFY(node_cast<PerfectShapeObject>(simple::library::makeShape(QStringLiteral("shape-callout-round-left"), 60, colors).get()));
+        // Zahnrad mit Loch: zwei Teilpfade (gerade-ungerade)
+        QCOMPARE(node_cast<CurveObject>(simple::library::makeShape(QStringLiteral("shape-gear-8"), 60, colors).get())->subPaths().size(), 2);
+
+        PerspectiveScope scope;
+        MainWindow window;
+        simple::ElementsRegister* reg = openElements(window);
+        QVERIFY(reg);
+        Editor& ed = window.canvas()->editor();
+        const simple::Catalog& cat = reg->catalog();
+        QVERIFY(cat.section(simple::Section::Shapes).size() >= 250);
+        // Übersicht: die acht nützlichsten wie bisher
+        QCOMPARE(reg->overviewView(simple::Section::Shapes)->items().size(), 8);
+        QCOMPARE(reg->overviewView(simple::Section::Shapes)->idAt(0), QStringLiteral("rect"));
+        QCOMPARE(reg->overviewView(simple::Section::Shapes)->idAt(5), QStringLiteral("heart"));
+        // Suche deutsch und englisch, auch nach der Gruppe
+        const QList<std::pair<const char*, const char*>> words{
+            {"Zahnrad", "shape-gear-8"},       {"gear", "shape-gear-8"},           {"Wolke", "shape-cloud-1"},        {"cloud", "shape-cloud-1"},
+            {"Sprechblase", "shape-bubble-round"}, {"speech bubble", "shape-bubble-round"}, {"Tropfen", "shape-drop"}, {"drop", "shape-drop"},
+            {"Blume", "shape-flower-5"},       {"flower", "shape-flower-5"},       {"Siegel", "shape-seal-16"},       {"Zwölfeck", "shape-poly-12"},
+            {"hexagon", "shape-poly-6"},       {"Schweizerkreuz", "shape-swiss-cross"}, {"asterisk", "shape-asterisk-6"}, {"Flussdiagramm", "shape-flow-card"},
+            {"Banner", "shape-banner-notched"}, {"Herz", "shape-heart-round"},     {"Wimpel", "shape-pennant"},       {"chevron", "shape-chevron-right"},
+            {"Rahmenformen", "shape-outline-star"}, {"Explosion", "shape-burst-2"}, {"Kleeblatt", "shape-clover"},     {"wave", "shape-wave"}};
+        for (const auto& [word, id] : words) {
+            reg->setSearchText(QString::fromUtf8(word));
+            QVERIFY2(reg->resultSections().contains(simple::Section::Shapes), word);
+            reg->openSection(simple::Section::Shapes, QString::fromUtf8(word));
+            QVERIFY2(reg->sectionViews().value(0) && reg->sectionViews().first()->rowOf(QString::fromLatin1(id)) >= 0, qPrintable(QString::fromUtf8(word) + QLatin1Char(' ') + QLatin1String(id)));
+        }
+        reg->setSearchText(QString());
+        // «Alle anzeigen»: 16 Gruppen, je eine Reihe und «Alle … ›»
+        reg->openSection(simple::Section::Shapes);
+        QCOMPARE(reg->sectionViews().size(), 16);
+        QTRY_COMPARE(visibleGroupButtons(reg), 16);
+        const QString starsGroup = SimpleSidebar::tr("Sterne und Siegel");
+        QToolButton* stars = visibleGroupButton(reg, starsGroup);
+        QVERIFY(stars);
+        QTest::mouseClick(stars, Qt::LeftButton);
+        QTest::qWait(30); // Kacheln der neuen Liste einpassen (fit danach noch einmal)
+        QCOMPARE(reg->currentGroup(), starsGroup);
+        QCOMPARE(reg->sectionViews().size(), 1);
+        QCOMPARE(int(reg->sectionViews().first()->items().size()), perGroup.value(starsGroup));
+        QCOMPARE(reg->backButton()->text(), QStringLiteral("‹ ") + simple::sectionName(simple::Section::Shapes));
+        // Einfügen: mitten auf der Seite, ein Rückgängig-Schritt, in der Hauptfarbe
+        const QSizeF page = ed.currentPage().size();
+        const QPointF middle(page.width() / 2, page.height() / 2);
+        const Color primary = simple::elementColors(ed).primary;
+        for (const QString& id : {QStringLiteral("shape-star-12"), QStringLiteral("shape-seal-16"), QStringLiteral("shape-rosette")}) {
+            const int undo = ed.document().undoCount();
+            QVERIFY2(clickTile(reg->sectionViews().first(), id), qPrintable(id));
+            QCOMPARE(ed.document().undoCount(), undo + 1);
+            const DrawObject* o = ed.selectedObjects().value(0);
+            QVERIFY2(o, qPrintable(id));
+            QVERIFY(QLineF(o->boundingRect().center(), middle).length() < 0.05);
+            QCOMPARE(o->style().fill, Fill::solid(primary));
+        }
+        // Umfärben wie jede Fläche
+        ed.setSelectionFill(Fill::solid(Color(190, 30, 80)));
+        QCOMPARE(ed.selectedObjects().first()->style().fill, Fill::solid(Color(190, 30, 80)));
+        // Zurück: erst alle Gruppen, dann die Übersicht
+        QTest::mouseClick(reg->backButton(), Qt::LeftButton);
+        QVERIFY(reg->currentGroup().isEmpty());
+        QCOMPARE(reg->sectionViews().size(), 16);
+        QTest::mouseClick(reg->backButton(), Qt::LeftButton);
+        QCOMPARE(reg->currentPage(), QStringLiteral("overview"));
+        // Eine Form aus einer anderen Gruppe (öffnet die Gruppe)
+        simple::TileView* gears = sectionViewWith(reg, simple::Section::Shapes, QStringLiteral("shape-gear-spokes-6"));
+        QVERIFY(gears && clickTile(gears, QStringLiteral("shape-gear-spokes-6")));
+        QVERIFY(node_cast<CurveObject>(ed.selectedObjects().value(0)));
+
+        const QString shots = qEnvironmentVariable("VEK_SCREENSHOT_DIR");
+        if (shots.isEmpty()) {
+            cleanDocuments(window);
+            return;
+        }
+        QStringList all;
+        for (const Item& it : items)
+            all << it.id;
+        librarySheets(window, all, QStringLiteral("formen-bogen"), 6, 24);
+        window.canvas()->fitPage();
+        elementsSchemes(window, [&](const QString& prefix) {
+            reg->openSection(simple::Section::Shapes);
+            reg->flushThumbnails();
+            elementsShot(window, QStringLiteral("formen-gruppen-") + prefix);
+            reg->openGroup(starsGroup);
+            reg->flushThumbnails();
+            elementsShot(window, QStringLiteral("formen-sterne-") + prefix);
+            reg->openGroup(SimpleSidebar::tr("Pfeile"));
+            reg->flushThumbnails();
+            elementsShot(window, QStringLiteral("formen-pfeile-") + prefix);
+        });
+        cleanDocuments(window);
+    }
+
+    // Linien: mindestens 15 Arten mit Linienenden (Pfeile offen und gefüllt, Kreis, Ring, Quadrat, Raute, Querstrich);
+    // die Kontextleiste bietet Anfang, Strichart und Ende für jede ausgewählte Linie; unbekannte Spitzen einer neueren
+    // Datei zeichnen nichts
+    void simpleLineLibrary()
+    {
+        QCOMPARE(outline::arrowCount(), 16);
+        for (int i : {13, 14, 15}) {
+            const QPainterPath head = outline::arrowShape(i);
+            QVERIFY(!head.isEmpty());
+            QVERIFY2(!head.contains(head.boundingRect().center()), qPrintable(outline::arrowName(i))); // innen frei
+        }
+        QVERIFY(outline::arrowShape(7).contains(outline::arrowShape(7).boundingRect().center()));
+        {
+            Style st;
+            st.strokeWidth = 1.0;
+            st.startArrow = 42;
+            st.endArrow = 99;
+            QPainterPath l;
+            l.moveTo(0, 0);
+            l.lineTo(50, 0);
+            const outline::Stroke s = outline::withArrows(l, st);
+            QVERIFY(s.heads.isEmpty());
+            QCOMPARE(s.line.elementAt(1).x, 50.0);
+        }
+        using simple::library::Item;
+        const QList<Item>& items = simple::library::lines();
+        QVERIFY2(items.size() >= 15, qPrintable(QString::number(items.size())));
+
+        PerspectiveScope scope;
+        MainWindow window;
+        simple::ElementsRegister* reg = openElements(window);
+        QVERIFY(reg);
+        Editor& ed = window.canvas()->editor();
+        const Color primary = simple::elementColors(ed).primary;
+        QCOMPARE(reg->catalog().section(simple::Section::Lines).size(), items.size());
+        QSet<int> markers, dashes;
+        QSet<QString> groups;
+        for (const Item& it : items) {
+            groups.insert(it.group);
+            std::unique_ptr<DrawObject> o = simple::makeElement(it.id, ed, 60.0, simple::elementColors(ed));
+            const auto* c = node_cast<CurveObject>(o.get());
+            QVERIFY2(c, qPrintable(it.id));
+            for (const SubPath& sp : c->subPaths())
+                QVERIFY2(!sp.closed, qPrintable(it.id));
+            QCOMPARE(o->style().fill.type, Fill::Type::None);
+            QVERIFY2(o->style().stroke && *o->style().stroke == primary, qPrintable(it.id));
+            markers << o->style().startArrow << o->style().endArrow;
+            dashes << o->style().dash;
+        }
+        QCOMPARE(groups.size(), 4);
+        for (int m = 1; m < outline::arrowCount(); ++m)
+            QVERIFY2(markers.contains(m), qPrintable(outline::arrowName(m)));
+        QVERIFY(dashes.size() >= 7);
+        // Suche
+        for (const auto& [word, id] : {std::pair{"Masslinie", "line-bars"}, std::pair{"dimension", "line-bars"}, std::pair{"gestrichelt", "line-dash-long"},
+                                       std::pair{"dashed", "line-dashed"}, std::pair{"Wellenlinie", "line-wave"}, std::pair{"wavy", "line-wave"},
+                                       std::pair{"Raute", "line-diamonds-open"}, std::pair{"Pfeil", "line-arrow-open"}}) {
+            reg->openSection(simple::Section::Lines, QString::fromUtf8(word));
+            QVERIFY2(reg->sectionViews().value(0) && reg->sectionViews().first()->rowOf(QString::fromLatin1(id)) >= 0, word);
+        }
+        // «Alle anzeigen»: vier Gruppen, alles sichtbar (keine Reihen)
+        reg->openSection(simple::Section::Lines);
+        QCOMPARE(reg->sectionViews().size(), 4);
+        QTest::qWait(30);
+        QCOMPARE(visibleGroupButtons(reg), 0);
+        // Einfügen und in der Kontextleiste Strichart, Anfang und Ende wählen: «Linienenden» hat unter der schnellen Wahl
+        // Anfang und Ende einzeln mit allen Linienenden
+        simple::TileView* view = sectionViewWith(reg, simple::Section::Lines, QStringLiteral("line-dots"));
+        int undo = ed.document().undoCount();
+        QVERIFY(clickTile(view, QStringLiteral("line-dots")));
+        QCOMPARE(ed.document().undoCount(), undo + 1);
+        QToolButton* ends = nullptr;
+        QTRY_VERIFY((ends = window.findChild<QToolButton*>(QStringLiteral("compactLineEnds"))) && ends->isVisible());
+        QToolButton* dash = window.findChild<QToolButton*>(QStringLiteral("compactDash"));
+        QVERIFY(dash && dash->menu() && ends->menu());
+        auto tile = [](QToolButton* host, const QString& name) { return host->menu()->findChild<QToolButton*>(name); };
+        QTRY_VERIFY(tile(ends, QStringLiteral("compactLineStart-5")) && tile(ends, QStringLiteral("compactLineStart-5"))->isChecked());
+        auto pick = [&tile](QToolButton* host, const QString& name) {
+            QToolButton* b = tile(host, name);
+            if (!b)
+                return false;
+            b->click();
+            return true;
+        };
+        undo = ed.document().undoCount();
+        QVERIFY(pick(ends, QStringLiteral("compactLineStart-14")));
+        QCOMPARE(ed.selectedObjects().first()->style().startArrow, 14);
+        QCOMPARE(ed.document().undoCount(), undo + 1);
+        QVERIFY(pick(ends, QStringLiteral("compactLineEnd-13")));
+        QCOMPARE(ed.selectedObjects().first()->style().endArrow, 13);
+        QVERIFY(pick(dash, QStringLiteral("compactDash6")));
+        QCOMPARE(ed.selectedObjects().first()->style().dash, 6);
+        QTRY_VERIFY(tile(ends, QStringLiteral("compactLineEnd-13"))->isChecked());
+        int startTiles = 0;
+        for (QToolButton* b : ends->menu()->findChildren<QToolButton*>())
+            startTiles += b->objectName().startsWith(QLatin1String("compactLineStart-")) ? 1 : 0;
+        QCOMPARE(startTiles, outline::arrowCount());
+        // Die schnelle Wahl bleibt vorne im Menü
+        QVERIFY(ends->menu()->actions().size() >= 6);
+        ends->menu()->actions().at(3)->trigger(); // Pfeile an beiden Enden
+        QCOMPARE(ed.selectedObjects().first()->style().startArrow, 2);
+        // Jede Linie, auch eine von Hand: Kurve ohne Füllung
+        QPainterPath hand;
+        hand.moveTo(20, 40);
+        hand.cubicTo(50, 20, 80, 60, 110, 40);
+        auto curve = CurveObject::fromPath(hand);
+        Style st;
+        st.fill = Fill::none();
+        st.stroke = Color(0, 0, 0);
+        st.strokeWidth = 0.5;
+        curve->setStyle(st);
+        const NodeId handId = ed.addObject(std::move(curve), QStringLiteral("Linie"));
+        ed.setSelection({handId});
+        QTRY_VERIFY((ends = window.findChild<QToolButton*>(QStringLiteral("compactLineEnds"))) && ends->isVisible());
+        QVERIFY(pick(ends, QStringLiteral("compactLineEnd-15")));
+        QCOMPARE(ed.selectedObjects().first()->style().endArrow, 15);
+
+        const QString shots = qEnvironmentVariable("VEK_SCREENSHOT_DIR");
+        if (shots.isEmpty()) {
+            cleanDocuments(window);
+            return;
+        }
+        QStringList all;
+        for (const Item& it : items)
+            all << it.id;
+        librarySheets(window, all, QStringLiteral("linien-bogen"), 4, 16);
+        window.canvas()->fitPage();
+        elementsSchemes(window, [&](const QString& prefix) {
+            reg->openSection(simple::Section::Lines);
+            reg->flushThumbnails();
+            elementsShot(window, QStringLiteral("linien-alle-") + prefix);
+        });
+        // Kontextleiste mit Linie und die Auswahl der Linienenden
+        window.simpleSidebar()->setCurrent(QStringLiteral("elemente"));
+        reg->openSection(simple::Section::Lines);
+        clickTile(sectionViewWith(reg, simple::Section::Lines, QStringLiteral("line-ring-arrow")), QStringLiteral("line-ring-arrow"));
+        QTRY_VERIFY((ends = window.findChild<QToolButton*>(QStringLiteral("compactLineEnds"))) && ends->isVisible());
+        elementsShot(window, QStringLiteral("linien-kontextleiste"));
+        for (QToolButton* host : {window.findChild<QToolButton*>(QStringLiteral("compactLineEnds")), window.findChild<QToolButton*>(QStringLiteral("compactDash"))}) {
+            QMenu* menu = host->menu();
+            menu->popup(host->mapToGlobal(QPoint(0, host->height())));
+            QTest::qWait(80);
+            menu->grab().save(shots + QStringLiteral("/elemente-linien-") + host->objectName() + QStringLiteral(".png"));
+            menu->hide();
+        }
+        cleanDocuments(window);
+    }
+
+    // Fotorahmen: mindestens 120 in neun Gruppen (Einfache Formen, Film und Foto, Geräte, Papier, Blumen, Farbkleckse,
+    // Retro, Buchstaben A–Z, Ziffern 0–9); jeder enthält leere SuperClips, die ein Foto füllt; Ornamente und Kleckse in
+    // der Hauptfarbe, umfärbbar über die Gruppe
+    void simpleFrameLibrary()
+    {
+        using simple::library::Item;
+        const QList<Item>& frames = simple::library::frames();
+        QVERIFY2(frames.size() >= 120, qPrintable(QString::number(frames.size())));
+        QSet<QString> ids;
+        QMap<QString, int> perGroup;
+        for (const Item& it : frames) {
+            QVERIFY2(!ids.contains(it.id), qPrintable(it.id));
+            ids.insert(it.id);
+            ++perGroup[it.group];
+        }
+        QCOMPARE(perGroup.size(), 9);
+        for (char c = 'A'; c <= 'Z'; ++c)
+            QVERIFY(ids.contains(QStringLiteral("frame-letter-") + QLatin1Char(c)));
+        for (char c = '0'; c <= '9'; ++c)
+            QVERIFY(ids.contains(QStringLiteral("frame-digit-") + QLatin1Char(c)));
+        QVERIFY(perGroup.value(SimpleSidebar::tr("Geräte")) >= 10);
+        QVERIFY(perGroup.value(SimpleSidebar::tr("Papier")) >= 8);
+        QVERIFY(perGroup.value(SimpleSidebar::tr("Retro")) >= 8);
+        // Eigene fette Schrift: Versalhöhe genau, Löcher in A, B, O, 8
+        for (const QChar c : QStringLiteral("ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789")) {
+            const QPainterPath p = simple::library::glyphOutline(c, 50.0);
+            QVERIFY2(!p.isEmpty(), qPrintable(QString(c)));
+            QVERIFY2(std::abs(p.boundingRect().height() - 50.0) < 0.6, qPrintable(QStringLiteral("%1: %2").arg(c).arg(p.boundingRect().height())));
+            QVERIFY2(p.boundingRect().width() > 10.0, qPrintable(QString(c)));
+        }
+        QVERIFY(simple::library::glyphOutline(QLatin1Char('#'), 50).isEmpty());
+        for (const auto& [c, n] : {std::pair{'A', 2}, std::pair{'B', 3}, std::pair{'O', 2}, std::pair{'8', 3}, std::pair{'L', 1}, std::pair{'X', 1}})
+            QVERIFY2(simple::library::glyphOutline(QLatin1Char(c), 50).toSubpathPolygons().size() == n,
+                     qPrintable(QStringLiteral("%1: %2").arg(QLatin1Char(c)).arg(simple::library::glyphOutline(QLatin1Char(c), 50).toSubpathPolygons().size())));
+        simple::ElementColors colors;
+        colors.primary = Color(20, 120, 140);
+        colors.second = Color(250, 190, 60);
+        colors.dark = Color(30, 40, 50);
+        QElapsedTimer clock;
+        clock.start();
+        for (const Item& it : frames) {
+            if (it.name.isEmpty())
+                continue; // Etappe B1
+            std::unique_ptr<DrawObject> o = simple::library::makeFrame(it.id, 60.0, colors);
+            QVERIFY2(o, qPrintable(it.id));
+            QList<const SuperClipObject*> clips;
+            collectClips(*o, clips);
+            QVERIFY2(!clips.isEmpty(), qPrintable(it.id));
+            for (const SuperClipObject* clip : std::as_const(clips))
+                QVERIFY2(clip->frame() && clip->contents().isEmpty() && SimpleSidebar::isPhotoFrame(*clip), qPrintable(it.id));
+            const QRectF b = o->boundingRect();
+            QVERIFY2(b.width() > 10 && b.width() < 80 && b.height() > 10 && b.height() < 80,
+                     qPrintable(QStringLiteral("%1 %2 x %3").arg(it.id).arg(b.width()).arg(b.height())));
+        }
+        qInfo("%d Rahmen gerechnet in %lld ms", int(frames.size()), clock.elapsed());
+        // Retro: Ornament in der Hauptfarbe, über die Gruppe umfärbbar
+        {
+            std::unique_ptr<DrawObject> retro = simple::library::makeFrame(QStringLiteral("frame-retro-oval"), 60, colors);
+            auto* group = node_cast<GroupObject>(retro.get());
+            QVERIFY(group && group->accent() == colors.primary);
+            QVERIFY(group->recolorAccent(Color(180, 30, 60)));
+            QCOMPARE(static_cast<const DrawObject*>(group->child(0))->style().fill, Fill::solid(Color(180, 30, 60)));
+        }
+
+        PerspectiveScope scope;
+        MainWindow window;
+        simple::ElementsRegister* reg = openElements(window);
+        QVERIFY(reg);
+        Editor& ed = window.canvas()->editor();
+        const simple::Catalog& cat = reg->catalog();
+        QVERIFY(cat.section(simple::Section::Frames).size() >= 120 + 140);
+        // Suche
+        for (const auto& [word, id] : {std::pair{"Handy", "frame-device-phone"}, std::pair{"phone", "frame-device-phone"}, std::pair{"Laptop", "frame-device-laptop"},
+                                       std::pair{"Klebeband", "frame-paper-taped"}, std::pair{"tape", "frame-paper-taped"}, std::pair{"Briefmarke", "frame-stamp"},
+                                       std::pair{"stamp", "frame-stamp"}, std::pair{"Buchstabe", "frame-letter-K"}, std::pair{"letter", "frame-letter-K"},
+                                       std::pair{"Ziffer", "frame-digit-7"}, std::pair{"Polaroid", "frame-polaroid"}, std::pair{"Farbklecks", "frame-splash-3"},
+                                       std::pair{"Retro", "frame-retro-deco"}, std::pair{"Uhr", "frame-device-watch"}}) {
+            reg->openSection(simple::Section::Frames, QString::fromUtf8(word));
+            QVERIFY2(reg->sectionViews().value(0) && reg->sectionViews().first()->rowOf(QString::fromLatin1(id)) >= 0, word);
+        }
+        // «Alle anzeigen»: neun Rahmengruppen und sechs Rastergruppen, je eine Reihe
+        reg->openSection(simple::Section::Frames);
+        QCOMPARE(reg->sectionViews().size(), 15);
+        const QString devices = SimpleSidebar::tr("Geräte");
+        QToolButton* devicesAll = nullptr;
+        QTRY_VERIFY((devicesAll = visibleGroupButton(reg, devices)));
+        QTest::mouseClick(devicesAll, Qt::LeftButton);
+        QTest::qWait(30); // Kacheln der neuen Liste einpassen (fit danach noch einmal)
+        QCOMPARE(reg->currentGroup(), devices);
+        // Handy einfügen und ein Foto in den Bildschirm legen
+        int undo = ed.document().undoCount();
+        QVERIFY(clickTile(reg->sectionViews().first(), QStringLiteral("frame-device-phone")));
+        QCOMPARE(ed.document().undoCount(), undo + 1);
+        const DrawObject* phone = ed.selectedObjects().value(0);
+        QVERIFY(phone && node_cast<GroupObject>(phone));
+        const NodeId phoneId = phone->id();
+        QList<const SuperClipObject*> clips;
+        collectClips(*phone, clips);
+        QCOMPARE(clips.size(), 1);
+        undo = ed.document().undoCount();
+        ed.fillPhotoFrame(clips.first()->id(), photoBytes(QColor(0x3d, 0x8b, 0xc9), QColor(0xf2, 0xc1, 0x4e)), QStringLiteral("Foto"), QStringLiteral("Foto"));
+        QCOMPARE(ed.document().undoCount(), undo + 1);
+        clips.clear();
+        collectClips(*ed.document().find(phoneId), clips);
+        QCOMPARE(clips.first()->contents().size(), 1);
+        // Buchstabe als Rahmen
+        simple::TileView* letters = sectionViewWith(reg, simple::Section::Frames, QStringLiteral("frame-letter-T"));
+        QVERIFY(letters && clickTile(letters, QStringLiteral("frame-letter-T")));
+        const auto* letter = node_cast<SuperClipObject>(ed.selectedObjects().value(0));
+        QVERIFY(letter && node_cast<CurveObject>(letter->frame()));
+        QCOMPARE(letter->name(), SimpleSidebar::tr("Buchstabe %1").arg(QLatin1Char('T')));
+
+        const QString shots = qEnvironmentVariable("VEK_SCREENSHOT_DIR");
+        if (shots.isEmpty()) {
+            cleanDocuments(window);
+            return;
+        }
+        QStringList all;
+        for (const Item& it : frames)
+            all << it.id;
+        librarySheets(window, all, QStringLiteral("rahmen-bogen"), 6, 24);
+        // Rahmen mit Fotos auf einer Seite
+        window.createDocument(QSizeF(297, 210), 1);
+        SimpleSidebar* sidebar = window.simpleSidebar();
+        const QList<std::tuple<const char*, QPointF, double>> showcase{
+            {"frame-device-laptop", {62, 50}, 100}, {"frame-device-phone", {150, 55}, 70},     {"frame-device-watch", {205, 45}, 45},
+            {"frame-paper-taped", {255, 50}, 60},    {"frame-retro-oval", {35, 150}, 50},      {"frame-splash-2", {90, 150}, 55},
+            {"frame-letter-A", {140, 150}, 40},      {"frame-digit-7", {180, 150}, 40},        {"frame-paper-torn", {240, 150}, 70}};
+        int k = 0;
+        for (const auto& [id, at, width] : showcase) {
+            std::unique_ptr<DrawObject> o = simple::makeElement(QString::fromLatin1(id), ed, width, simple::elementColors(ed));
+            QVERIFY2(o, id);
+            const NodeId placed = ed.insertCentered(std::move(o), at, QString::fromLatin1(id));
+            QList<const SuperClipObject*> found;
+            collectClips(*ed.document().find(placed), found);
+            for (const SuperClipObject* clip : std::as_const(found))
+                ed.fillPhotoFrame(clip->id(), ++k % 2 ? photoBytes(QColor(0x3d, 0x8b, 0xc9), QColor(0xf2, 0xc1, 0x4e)) : photoBytes(QColor(0x2e, 0x7d, 0x4f), QColor(0xe8, 0x8a, 0x6b)),
+                                  QStringLiteral("Foto"), QStringLiteral("Foto"));
+        }
+        Q_UNUSED(sidebar);
+        ed.clearSelection();
+        QImage::fromData(templates::renderThumbnail(*window.canvas(), 0, 1600), "PNG").save(shots + QStringLiteral("/rahmen-mit-fotos.png"));
+        window.canvas()->fitPage();
+        elementsSchemes(window, [&](const QString& prefix) {
+            reg->openSection(simple::Section::Frames);
+            reg->flushThumbnails();
+            elementsShot(window, QStringLiteral("rahmen-gruppen-") + prefix);
+            for (const QString& g : {devices, SimpleSidebar::tr("Papier"), SimpleSidebar::tr("Retro"), SimpleSidebar::tr("Buchstaben")}) {
+                reg->openGroup(g);
+                reg->flushThumbnails();
+                elementsShot(window, QStringLiteral("rahmen-") + g.toLower().replace(QStringLiteral("ä"), QStringLiteral("ae")) + QLatin1Char('-') + prefix);
+            }
+        });
+        cleanDocuments(window);
+    }
+
+    // Raster und Collagen: rund 150 aus einer kurzen Beschreibung (Zeilen und Spalten mit Gewichten, gleichmässige
+    // Raster, Windräder); jedes Feld ein Fotorahmen im Satzspiegel, mit Abstand, ohne Überlappung, keine doppelten
+    void simpleGridLibrary()
+    {
+        using simple::library::Item;
+        const QList<Item>& grids = simple::library::grids();
+        QVERIFY2(grids.size() >= 140 && grids.size() <= 175, qPrintable(QString::number(grids.size())));
+        for (const QString& old : {QStringLiteral("grid-2h"), QStringLiteral("grid-3l"), QStringLiteral("grid-4"), QStringLiteral("grid-6w")})
+            QVERIFY(simple::gridIds().contains(old));
+        QCOMPARE(simple::gridIds().size(), grids.size());
+        // Beschreibung
+        const QRectF unit(0, 0, 90, 60);
+        QList<QRectF> cells = simple::library::layoutCells(QStringLiteral("h(2x v(x x))"), unit, 0);
+        QCOMPARE(cells.size(), 3);
+        QCOMPARE(cells[0].width(), 60.0);
+        QCOMPARE(cells[1], QRectF(60, 0, 30, 30));
+        QCOMPARE(simple::library::layoutCells(QStringLiteral("g3x2"), unit, 2).size(), 6);
+        QCOMPARE(simple::library::layoutCells(QStringLiteral("c3r3:0,0,2,1;2,0,1,2;1,2,2,1;0,1,1,2;1,1,1,1"), unit, 2).size(), 5);
+        QVERIFY(simple::library::layoutCells(QStringLiteral("h(x"), unit, 2).isEmpty());
+        QVERIFY(simple::library::layoutCells(QStringLiteral("q"), unit, 2).isEmpty());
+        // Alle: im Bereich, mit Abstand, ohne Überlappung, Gruppe nach Feldzahl, keine zwei gleichen
+        const QRectF area(10, 10, 190, 277);
+        const double gap = 4;
+        QSet<QString> layouts;
+        QSet<QString> groups;
+        for (const Item& it : grids) {
+            groups.insert(it.group);
+            cells = simple::gridCells(it.id, area, gap);
+            QVERIFY2(cells.size() >= 2, qPrintable(it.id));
+            double sum = 0;
+            QStringList key;
+            for (int i = 0; i < cells.size(); ++i) {
+                const QRectF& a = cells[i];
+                QVERIFY2(area.adjusted(-0.01, -0.01, 0.01, 0.01).contains(a) && a.width() > 5 && a.height() > 5, qPrintable(it.id));
+                sum += a.width() * a.height();
+                key << QStringLiteral("%1,%2,%3,%4").arg(qRound(a.x())).arg(qRound(a.y())).arg(qRound(a.width())).arg(qRound(a.height()));
+                for (int j = i + 1; j < cells.size(); ++j)
+                    QVERIFY2(!a.adjusted(-gap / 2 + 0.02, -gap / 2 + 0.02, gap / 2 - 0.02, gap / 2 - 0.02)
+                                  .intersects(cells[j].adjusted(-gap / 2 + 0.02, -gap / 2 + 0.02, gap / 2 - 0.02, gap / 2 - 0.02)),
+                             qPrintable(it.id));
+            }
+            QVERIFY2(sum > area.width() * area.height() * 0.6, qPrintable(it.id));
+            key.sort();
+            QVERIFY2(!layouts.contains(key.join(QLatin1Char(' '))), qPrintable(it.id));
+            layouts.insert(key.join(QLatin1Char(' ')));
+            if (cells.size() >= 4 && cells.size() <= 6)
+                QCOMPARE(it.group, SimpleSidebar::tr("Raster: %1 Felder").arg(cells.size()));
+        }
+        QCOMPARE(groups.size(), 6);
+
+        PerspectiveScope scope;
+        MainWindow window;
+        simple::ElementsRegister* reg = openElements(window);
+        QVERIFY(reg);
+        Editor& ed = window.canvas()->editor();
+        for (const auto& [word, id] : {std::pair{"Collage", "grid-c5-3"}, std::pair{"Raster", "grid-c7-1"}, std::pair{"grid", "grid-c12-2"}}) {
+            reg->openSection(simple::Section::Frames, QString::fromUtf8(word));
+            QVERIFY2(reg->sectionViews().value(0) && reg->sectionViews().first()->rowOf(QString::fromLatin1(id)) >= 0, word);
+        }
+        // Einfügen: fünf Fotorahmen im Satzspiegel, ein Rückgängig-Schritt
+        simple::TileView* view = sectionViewWith(reg, simple::Section::Frames, QStringLiteral("grid-c5-3"));
+        QVERIFY(view);
+        const int undo = ed.document().undoCount();
+        QVERIFY(clickTile(view, QStringLiteral("grid-c5-3")));
+        QCOMPARE(ed.document().undoCount(), undo + 1);
+        const auto* grid = node_cast<GroupObject>(ed.selectedObjects().value(0));
+        QVERIFY(grid);
+        QCOMPARE(grid->childCount(), 5);
+        const QRectF margins = simple::marginArea(ed);
+        for (int i = 0; i < grid->childCount(); ++i) {
+            const auto* field = node_cast<SuperClipObject>(grid->child(i));
+            QVERIFY(field && SimpleSidebar::isPhotoFrame(*field));
+            QVERIFY(margins.adjusted(-0.01, -0.01, 0.01, 0.01).contains(field->frame()->boundingRect()));
+        }
+
+        const QString shots = qEnvironmentVariable("VEK_SCREENSHOT_DIR");
+        if (shots.isEmpty()) {
+            cleanDocuments(window);
+            return;
+        }
+        QStringList all;
+        for (const Item& it : grids)
+            all << it.id;
+        librarySheets(window, all, QStringLiteral("raster-bogen"), 8, 26);
+        window.canvas()->fitPage();
+        elementsSchemes(window, [&](const QString& prefix) {
+            reg->openGroup(QString());
+            reg->openSection(simple::Section::Frames);
+            reg->openGroup(SimpleSidebar::tr("Raster: %1 Felder").arg(5));
+            reg->flushThumbnails();
+            elementsShot(window, QStringLiteral("raster-5-") + prefix);
+        });
+        cleanDocuments(window);
+    }
+
+    // --- Lücken zum Online-Gestaltungsprogramm, Teil A (ROKA 15.12.2026): Textfeld, Griffe für Einsteiger, Kontextleiste,
+    // Kontextmenü von «Einfach» -----------------------------------------------------------------------------------------
+private:
+    // Griffe der Auswahl am Bildschirm (7 px ausserhalb des Begrenzungsrechtecks)
+    static QRectF canvaHandleBox(Canvas* canvas)
+    {
+        return canvas->viewTransform().mapRect(canvas->editor().selectionBounds()).adjusted(-7, -7, 7, 7);
+    }
+    // Ziehen mit echten Mausereignissen in Schritten; during läuft vor dem Loslassen (Bildschirmfotos)
+    static void canvaDrag(Canvas* canvas, const QPointF& from, const QPointF& to, Qt::KeyboardModifiers m = {},
+                          const std::function<void()>& during = {})
+    {
+        QTest::mousePress(canvas, Qt::LeftButton, m, from.toPoint(), 1000);
+        for (int i = 1; i <= 6; ++i) {
+            const QPoint p = (from + (to - from) * (i / 6.0)).toPoint();
+            QMouseEvent e(QEvent::MouseMove, QPointF(p), QPointF(canvas->mapToGlobal(p)), Qt::NoButton, Qt::LeftButton, m);
+            QApplication::sendEvent(canvas, &e);
+        }
+        if (during)
+            during();
+        QTest::mouseRelease(canvas, Qt::LeftButton, m, to.toPoint(), 10);
+    }
+    // Mauszeiger über einer Stelle (Bewegung direkt an die Zeichenfläche: QTest::mouseMove trifft nach einem Ziehen
+    // mitunter ein anderes Fenster an derselben Bildschirmstelle)
+    static Qt::CursorShape canvaCursorAt(Canvas* canvas, const QPointF& at)
+    {
+        QMouseEvent e(QEvent::MouseMove, at, QPointF(canvas->mapToGlobal(at.toPoint())), Qt::NoButton, Qt::NoButton, Qt::NoModifier);
+        QApplication::sendEvent(canvas, &e);
+        return canvas->cursor().shape();
+    }
+    // Hauptfenster in 1366 × 768 und 1920 × 1080, hell und dunkel (VEK_SCREENSHOT_DIR)
+    static void canvaWindowShots(MainWindow& window, const QString& name, const std::function<void()>& prepare = {})
+    {
+        const QString dir = qEnvironmentVariable("VEK_SCREENSHOT_DIR");
+        if (dir.isEmpty())
+            return;
+        const QString schemeKey = QString::fromLatin1(theme::SettingKey);
+        const QSize before = window.size();
+        for (const QSize size : {QSize(1366, 768), QSize(1920, 1080)}) {
+            window.resize(size);
+            QTest::qWait(80);
+            for (const bool dark : {false, true}) {
+                Options::instance().set(schemeKey, dark ? 2 : 1);
+                theme::apply(dark ? theme::Scheme::Dark : theme::Scheme::Light);
+                if (prepare)
+                    prepare();
+                QTest::qWait(80);
+                window.grab().save(dir + QStringLiteral("/canva-a-%1-%2x%3-%4.png").arg(name).arg(size.width()).arg(size.height())
+                                             .arg(dark ? QStringLiteral("dunkel") : QStringLiteral("hell")));
+            }
+        }
+        Options::instance().set(schemeKey, 1);
+        theme::apply(theme::Scheme::Light);
+        window.resize(before);
+        QTest::qWait(60);
+    }
+    // Aufklapper (Menü) unter einem Knopf, hell und dunkel
+    static void canvaPopupShots(QMenu* menu, QWidget* anchor, const QString& name)
+    {
+        const QString dir = qEnvironmentVariable("VEK_SCREENSHOT_DIR");
+        if (dir.isEmpty() || !menu)
+            return;
+        const QString schemeKey = QString::fromLatin1(theme::SettingKey);
+        for (const bool dark : {false, true}) {
+            Options::instance().set(schemeKey, dark ? 2 : 1);
+            theme::apply(dark ? theme::Scheme::Dark : theme::Scheme::Light);
+            QTest::qWait(40);
+            menu->popup(anchor ? anchor->mapToGlobal(QPoint(0, anchor->height())) : QPoint(100, 100));
+            QTest::qWait(80);
+            menu->grab().save(dir + QStringLiteral("/canva-a-%1-%2.png").arg(name, dark ? QStringLiteral("dunkel") : QStringLiteral("hell")));
+            menu->hide();
+        }
+        Options::instance().set(schemeKey, 1);
+        theme::apply(theme::Scheme::Light);
+        QTest::qWait(20);
+    }
+    static QStringList canvaMenuTexts(const QMenu& menu)
+    {
+        QStringList out;
+        for (QAction* a : menu.actions())
+            if (!a->isSeparator() && a->isVisible())
+                out << QString(a->text()).remove(QLatin1Char('&'));
+        return out;
+    }
+
+private slots:
+    // Textfeld: «Einfach» fügt Mengentext mit automatischer Höhe ein; Tippen bricht um und macht es höher; Seitengriff =
+    // Breite (Schrift bleibt), Ecke = samt Schrift, oben/unten fehlen; Drehgriff dreht (rastet bei 90° ein); Grafiktext
+    // wird am Seitengriff zum Textfeld; «Fortgeschritten» wie bisher
+    void canvaTextFrameAndBeginnerHandles()
+    {
+        PerspectiveScope scope;
+        MainWindow window;
+        SimpleSidebar* bar = openSimple(window);
+        QVERIFY(bar);
+        Canvas* canvas = window.canvas();
+        Editor& ed = canvas->editor();
+        ed.setPageSize(QSizeF(210, 297), true);
+        canvas->fitPage();
+        QVERIFY(canvas->beginnerHandles());
+        // Text-Register, Buchstabe T und Absatzstile: alle als Textfeld
+        const NodeId body = bar->insertText(QStringLiteral("body"));
+        auto text = [&ed](NodeId id) { return ed.document().findAs<TextObject>(id); };
+        QVERIFY(text(body) && text(body)->kind() == TextObject::Kind::Paragraph && text(body)->growsWithText());
+        const double width0 = text(body)->frameSize().width();
+        const double height0 = text(body)->frameSize().height();
+        const double size0 = text(body)->paragraphs().first().runs.first().format.sizePt;
+        QVERIFY2(width0 > 10 && width0 <= 210 * 0.9 + 1e-6, qPrintable(QString::number(width0)));
+        QVERIFY(!text(body)->overflows());
+        const NodeId heading = bar->insertText(QStringLiteral("heading"), QPointF(105, 40));
+        QVERIFY(text(heading)->growsWithText());
+        QVERIFY(text(heading)->localPath().boundingRect().height() < text(heading)->paragraphs().first().runs.first().format.sizePt * 0.6); // eine Zeile
+        ed.document().undo();
+        // Doppelklick bearbeitet; Tippen über die Breite bricht um, das Feld wird höher
+        canvas->setTool(ToolId::Pick);
+        ed.setSelection({body});
+        const QPoint middle = canvas->toScreen(text(body)->boundingRect().center()).toPoint();
+        QTest::mouseDClick(canvas, Qt::LeftButton, {}, middle, 1000);
+        QTRY_VERIFY(canvas->textTool().editing());
+        QTest::keyClick(canvas, Qt::Key_End, Qt::ControlModifier);
+        QTest::keyClicks(canvas, QStringLiteral(" und noch viel mehr Text, der auf keine Zeile mehr passt"));
+        QTest::keyClick(canvas, Qt::Key_Escape);
+        QTRY_VERIFY(!canvas->textTool().editing());
+        QCOMPARE(text(body)->frameSize().width(), width0);
+        QVERIFY2(text(body)->frameSize().height() > height0 * 1.8, qPrintable(QStringLiteral("%1 / %2").arg(text(body)->frameSize().height()).arg(height0)));
+        QVERIFY(!text(body)->overflows());
+        QVERIFY(text(body)->plainText().endsWith(QStringLiteral("mehr passt")));
+
+        // Griffe: links/rechts und Ecken, oben/unten fehlen; Drehgriff unter dem Feld
+        canvas->setTool(ToolId::Pick);
+        ed.setSelection({body});
+        QTest::qWait(20);
+        QRectF box = canvaHandleBox(canvas);
+        QCOMPARE(canvaCursorAt(canvas, QPointF(box.right(), box.center().y())), Qt::SizeHorCursor);
+        QVERIFY(canvaCursorAt(canvas, QPointF(box.center().x(), box.top())) != Qt::SizeVerCursor);
+        QVERIFY(canvaCursorAt(canvas, QPointF(box.center().x(), box.bottom())) != Qt::SizeVerCursor);
+        QCOMPARE(canvaCursorAt(canvas, box.bottomRight()), Qt::SizeFDiagCursor);
+        QVERIFY(canvaCursorAt(canvas, QPointF(box.center().x(), box.bottom() + 26)) != Qt::ArrowCursor); // Drehgriff
+        canvaWindowShots(window, QStringLiteral("textfeld"));
+        // Seitengriff: schmaler, höher, Schrift bleibt; ein Rückgängig-Schritt
+        int undo = ed.document().undoCount();
+        const double height1 = text(body)->frameSize().height();
+        canvaDrag(canvas, QPointF(box.right(), box.center().y()), QPointF(box.right() - box.width() * 0.3, box.center().y()));
+        QCOMPARE(ed.document().undoCount(), undo + 1);
+        QVERIFY2(text(body)->frameSize().width() < width0 * 0.8, qPrintable(QString::number(text(body)->frameSize().width())));
+        QVERIFY(text(body)->frameSize().height() > height1);
+        QVERIFY(text(body)->growsWithText());
+        QCOMPARE(text(body)->paragraphs().first().runs.first().format.sizePt, size0);
+        QVERIFY(text(body)->transform().isAffine() && std::abs(text(body)->transform().m11() - 1.0) < 1e-9);
+        // Ecke: samt Schrift, gleichmässig
+        box = canvaHandleBox(canvas);
+        const double widthBefore = text(body)->frameSize().width();
+        undo = ed.document().undoCount();
+        canvaDrag(canvas, box.bottomRight(), box.bottomRight() + (box.bottomRight() - box.topLeft()) * 0.25);
+        QCOMPARE(ed.document().undoCount(), undo + 1);
+        const double s = text(body)->frameSize().width() / widthBefore;
+        QVERIFY2(s > 1.1, qPrintable(QString::number(s)));
+        QVERIFY2(std::abs(text(body)->paragraphs().first().runs.first().format.sizePt / size0 - s) < 0.01,
+                 qPrintable(QStringLiteral("%1 / %2").arg(text(body)->paragraphs().first().runs.first().format.sizePt / size0).arg(s)));
+        QVERIFY(text(body)->growsWithText());
+        // Drehgriff: um die Mitte, rastet bei 90° ein; Winkel neben dem Mauszeiger
+        box = canvaHandleBox(canvas);
+        const QPointF centre = canvas->toScreen(ed.selectionBounds().center());
+        const QPointF knob(box.center().x(), box.bottom() + 26);
+        const double r = knob.y() - centre.y();
+        undo = ed.document().undoCount();
+        // von unten nach links = 90° im Uhrzeigersinn, 2° daneben losgelassen
+        const double off = qDegreesToRadians(2.0);
+        canvaDrag(canvas, knob, centre + QPointF(-r * std::cos(off), r * std::sin(off)), {},
+                  [&] { canvaWindowShots(window, QStringLiteral("drehgriff")); });
+        QCOMPARE(ed.document().undoCount(), undo + 1);
+        QVERIFY2(std::abs(text(body)->rotationAngle() - 90.0) < 1e-6, qPrintable(QString::number(text(body)->rotationAngle())));
+        // Gedreht: nur Ecken (die Breite liesse sich nicht mehr waagrecht ziehen)
+        box = canvaHandleBox(canvas);
+        QVERIFY(canvaCursorAt(canvas, QPointF(box.right(), box.center().y())) != Qt::SizeHorCursor);
+        ed.document().undo();
+        // Zweiter Klick schaltet nicht in den Dreh-/Neigemodus: die Seitengriffe bleiben Griffe zum Ändern der Breite
+        ed.setSelection({body});
+        const QPoint inside = canvas->toScreen(text(body)->boundingRect().center()).toPoint();
+        const QTransform placed = text(body)->transform();
+        QTest::mouseClick(canvas, Qt::LeftButton, {}, inside, 1000);
+        QTest::qWait(50);
+        box = canvaHandleBox(canvas);
+        QCOMPARE(canvaCursorAt(canvas, QPointF(box.right(), box.center().y())), Qt::SizeHorCursor);
+        QCOMPARE(text(body)->transform(), placed);
+
+        // Grafiktext (ältere Dokumente, Vorlagen; hier 1,5-fach skaliert): am Seitengriff wird er zum Textfeld
+        auto art = std::make_unique<TextObject>(TextObject::Kind::Artistic);
+        art->setPlainText(QStringLiteral("Sommerfest am See"), CharFormat(simpleTestFamily(), 30));
+        art->setStyle(ed.newTextStyle());
+        art->applyTransform(xform::scaling(1.5, 1.5, QPointF()));
+        art->applyTransform(xform::translation(QPointF(30, 200)));
+        const NodeId a = ed.addObject(std::move(art), QStringLiteral("Grafiktext"));
+        ed.setSelection({a});
+        QTest::qWait(20);
+        const QRectF artBefore = ed.selectionBounds();
+        box = canvaHandleBox(canvas);
+        QVERIFY(canvaCursorAt(canvas, QPointF(box.center().x(), box.bottom())) != Qt::SizeVerCursor);
+        undo = ed.document().undoCount();
+        canvaDrag(canvas, QPointF(box.right(), box.center().y()), QPointF(box.right() - box.width() * 0.4, box.center().y()));
+        QCOMPARE(ed.document().undoCount(), undo + 1);
+        QVERIFY(text(a) && text(a)->kind() == TextObject::Kind::Paragraph && text(a)->growsWithText());
+        QCOMPARE(text(a)->paragraphs().first().runs.first().format.sizePt, 45.0);
+        QVERIFY(std::abs(text(a)->transform().m11() - 1.0) < 1e-9);
+        const QRectF artAfter = ed.document().findAs<DrawObject>(a)->boundingRect();
+        QVERIFY2(std::abs(artAfter.left() - artBefore.left()) < 0.01 && std::abs(artAfter.top() - artBefore.top()) < 0.01,
+                 qPrintable(QStringLiteral("%1 %2 / %3 %4").arg(artAfter.left()).arg(artAfter.top()).arg(artBefore.left()).arg(artBefore.top())));
+        QVERIFY2(std::abs(artAfter.width() - artBefore.width() * 0.6) < artBefore.width() * 0.05,
+                 qPrintable(QStringLiteral("%1 / %2").arg(artAfter.width()).arg(artBefore.width())));
+        QVERIFY(artAfter.height() > artBefore.height() * 1.5); // bricht um
+        QCOMPARE(text(a)->plainText(), QStringLiteral("Sommerfest am See"));
+        ed.document().undo();
+        QCOMPARE(text(a)->kind(), TextObject::Kind::Artistic);
+
+        // Mehrere Objekte mit Text: nur Ecken; eine Form allein: alle Griffe
+        auto rect = std::make_unique<RectangleObject>(QSizeF(30, 20));
+        rect->setTransform(QTransform::fromTranslate(120, 230));
+        const NodeId rc = ed.addObject(std::move(rect), QStringLiteral("R"));
+        ed.setSelection({rc});
+        QTest::qWait(20);
+        box = canvaHandleBox(canvas);
+        QCOMPARE(canvaCursorAt(canvas, QPointF(box.center().x(), box.top())), Qt::SizeVerCursor);
+        ed.setSelection({rc, a});
+        QTest::qWait(20);
+        box = canvaHandleBox(canvas);
+        QVERIFY(canvaCursorAt(canvas, QPointF(box.right(), box.center().y())) != Qt::SizeHorCursor);
+        QCOMPARE(canvaCursorAt(canvas, box.topLeft()), Qt::SizeFDiagCursor);
+
+        // «Fortgeschritten»: die gewohnten Griffe, Grafiktext wird gestreckt, Textfeld unten gezogen wird fest
+        window.perspectives()->setCurrent(Perspective::Advanced);
+        QVERIFY(!canvas->beginnerHandles());
+        canvas->setTool(ToolId::Pick);
+        ed.setSelection({a});
+        QTest::qWait(20);
+        box = canvaHandleBox(canvas);
+        canvaDrag(canvas, QPointF(box.right(), box.center().y()), QPointF(box.right() - box.width() * 0.4, box.center().y()));
+        QCOMPARE(text(a)->kind(), TextObject::Kind::Artistic);
+        QVERIFY(text(a)->transform().m11() < 1.5 * 0.7);
+        ed.setSelection({body});
+        QTest::qWait(20);
+        box = canvaHandleBox(canvas);
+        const double h = text(body)->frameSize().height();
+        canvaDrag(canvas, QPointF(box.center().x(), box.bottom()), QPointF(box.center().x(), box.bottom() + 60));
+        QVERIFY(!text(body)->autoHeight());
+        QVERIFY(text(body)->frameSize().height() > h + 5);
+        cleanDocuments(window);
+    }
+
+    // Kontextleiste für Text: Unterstrichen, Durchgestrichen, Gross/Klein, Liste, Abstände (Regler, ein Rückgängig-Schritt),
+    // Transparenz; beim Schreiben für die Markierung
+    void canvaContextBarText()
+    {
+        PerspectiveScope scope;
+        MainWindow window;
+        SimpleSidebar* sidebar = openSimple(window);
+        QVERIFY(sidebar);
+        Canvas* canvas = window.canvas();
+        Editor& ed = canvas->editor();
+        PropertyBar* bar = window.propertyBar();
+        auto shown = [bar](const char* name) { return simpleVisible(bar, QLatin1String(name)) != nullptr; };
+        auto button = [bar](const char* name) { return qobject_cast<QToolButton*>(simpleVisible(bar, QLatin1String(name))); };
+        auto action = [](QToolButton* b, int data) -> QAction* {
+            if (!b || !b->menu())
+                return nullptr;
+            emit b->menu()->aboutToShow();
+            for (QAction* a : b->menu()->actions())
+                if (a->data().toInt() == data && a->data().isValid())
+                    return a;
+            return nullptr;
+        };
+        const NodeId t = sidebar->insertText(QStringLiteral("body"));
+        auto text = [&ed, t] { return ed.document().findAs<TextObject>(t); };
+        auto format = [&text] { return text()->paragraphs().first().runs.first().format; };
+        ed.setSelection({t});
+        QTRY_VERIFY(shown("compactUnderline"));
+        for (const char* name : {"compactStrikeout", "compactCase", "compactList", "compactSpacing", "compactTransparency", "compactPosition",
+                                 "compactFormatPainter", "compactDuplicate", "compactMore"})
+            QVERIFY2(shown(name), name);
+        for (const char* name : {"compactForward", "compactBackward"}) // unter «Position»
+            QVERIFY2(!shown(name), name);
+        for (const char* name : {"compactPosition"})
+            QVERIFY2(shown(name), name);
+        QVERIFY(!shown("compactFlip")); // Text spiegeln: nicht für Einsteiger
+        int undo = ed.document().undoCount();
+        QTest::mouseClick(button("compactUnderline"), Qt::LeftButton);
+        QVERIFY(format().underline);
+        QTest::mouseClick(button("compactStrikeout"), Qt::LeftButton);
+        QVERIFY(format().strikeout);
+        QTRY_VERIFY(button("compactStrikeout")->isChecked());
+        QCOMPARE(ed.document().undoCount(), undo + 2);
+        // Gross/Klein: nur Darstellung
+        const QString typed = text()->plainText();
+        QAction* upper = action(button("compactCase"), int(CharFormat::Caps::Upper));
+        QVERIFY(upper);
+        upper->trigger();
+        QCOMPARE(format().caps, CharFormat::Caps::Upper);
+        QCOMPARE(text()->plainText(), typed);
+        QTRY_VERIFY(button("compactCase")->isChecked());
+        // Liste: Nummerierung, dann Aufzählung, dann keine
+        action(button("compactList"), 2)->trigger();
+        QVERIFY(text()->paragraphs().first().numbered && !text()->paragraphs().first().bullet);
+        action(button("compactList"), 1)->trigger();
+        QVERIFY(!text()->paragraphs().first().numbered && text()->paragraphs().first().bullet);
+        action(button("compactList"), 0)->trigger();
+        QVERIFY(!text()->paragraphs().first().numbered && !text()->paragraphs().first().bullet);
+        // Abstände: Klick in die Schiene = ein Schritt; Ziehen = ein Schritt für alle Zwischenwerte
+        QMenu* spacing = button("compactSpacing")->menu();
+        QVERIFY(spacing);
+        emit spacing->aboutToShow();
+        auto* letters = spacing->findChild<QSlider*>(QStringLiteral("compactLetterSpacing"));
+        auto* lines = spacing->findChild<QSlider*>(QStringLiteral("compactLineSpacing"));
+        QVERIFY(letters && lines);
+        QCOMPARE(letters->value(), 0);
+        QCOMPARE(lines->value(), 100);
+        undo = ed.document().undoCount();
+        letters->setValue(120);
+        QCOMPARE(format().tracking, 120.0);
+        QCOMPARE(ed.document().undoCount(), undo + 1);
+        lines->setSliderDown(true);
+        for (int v : {110, 130, 150})
+            lines->setValue(v);
+        lines->setSliderDown(false);
+        QCOMPARE(text()->paragraphs().first().lineSpacing, 150.0);
+        QCOMPARE(ed.document().undoCount(), undo + 2);
+        // Transparenz auch für Text
+        QMenu* fade = button("compactTransparency")->menu();
+        emit fade->aboutToShow();
+        fade->findChild<QSlider*>(QStringLiteral("compactSlider"))->setValue(35);
+        QCOMPARE(text()->effect(Effect::Transparency).maximum(), 35.0);
+        // Bildschirmfotos: Leiste und Aufklapper
+        canvaWindowShots(window, QStringLiteral("leiste-text"));
+        canvaPopupShots(spacing, button("compactSpacing"), QStringLiteral("abstaende"));
+        canvaPopupShots(button("compactCase")->menu(), button("compactCase"), QStringLiteral("grossklein"));
+        canvaPopupShots(button("compactList")->menu(), button("compactList"), QStringLiteral("liste"));
+        // Beim Schreiben: auf die Markierung
+        ed.setSelection({t});
+        canvas->setTool(ToolId::Text);
+        canvas->textTool().beginEditing(t);
+        QTRY_VERIFY(canvas->textTool().editing());
+        QTest::keyClick(canvas, Qt::Key_Home, Qt::ControlModifier);
+        QTest::keyClick(canvas, Qt::Key_Right, Qt::ShiftModifier);
+        QTRY_VERIFY(shown("compactStrikeout"));
+        QVERIFY(button("compactStrikeout")->isChecked());
+        QTest::mouseClick(button("compactStrikeout"), Qt::LeftButton);
+        canvas->textTool().finishEditing();
+        QVERIFY(text()->paragraphs().first().runs.size() >= 2);
+        QVERIFY(!text()->paragraphs().first().runs.first().format.strikeout); // das erste Zeichen
+        QVERIFY(text()->paragraphs().first().runs.last().format.strikeout);   // der Rest
+        cleanDocuments(window);
+    }
+
+    // «Position»: Ebene und An Seite ausrichten (eine Auswahl als Ganzes); «Format übertragen» per Klick aufs Ziel (Esc bricht
+    // ab, Text -> Form gibt die Farbe weiter); Linien: Strichart, Linienenden; Bild: Rand, Spiegeln; Gruppe: Transparenz
+    void canvaContextBarPositionAndFormat()
+    {
+        PerspectiveScope scope;
+        MainWindow window;
+        SimpleSidebar* sidebar = openSimple(window);
+        QVERIFY(sidebar);
+        Canvas* canvas = window.canvas();
+        Editor& ed = canvas->editor();
+        ed.setPageSize(QSizeF(210, 297), true);
+        canvas->fitPage();
+        PropertyBar* bar = window.propertyBar();
+        auto shown = [bar](const char* name) { return simpleVisible(bar, QLatin1String(name)) != nullptr; };
+        auto button = [bar](const char* name) { return qobject_cast<QToolButton*>(simpleVisible(bar, QLatin1String(name))); };
+        auto rect = [&ed](const QRectF& r, const Color& c) {
+            auto o = std::make_unique<RectangleObject>(r.size());
+            o->setTransform(QTransform::fromTranslate(r.left(), r.top()));
+            Style st;
+            st.fill = Fill::solid(c);
+            o->setStyle(st);
+            return ed.addObject(std::move(o), QStringLiteral("R"));
+        };
+        auto bounds = [&ed](NodeId id) { return ed.document().findAs<DrawObject>(id)->boundingRect(); };
+        const NodeId red = rect(QRectF(20, 20, 40, 30), Color(220, 40, 40));
+        const NodeId blue = rect(QRectF(100, 150, 30, 20), Color(40, 80, 220));
+        ed.setSelection({red});
+        ed.setSelectionEffect(Effect::Transparency, [](Ramp& r) { r = Ramp::uniform(40); }, QStringLiteral("T"));
+        // Position: An Seite ausrichten
+        ed.setSelection({blue});
+        QTRY_VERIFY(shown("compactPosition"));
+        QMenu* position = button("compactPosition")->menu();
+        QVERIFY(position);
+        emit position->aboutToShow();
+        auto click = [position](const char* id) {
+            auto* b = position->findChild<QToolButton*>(QLatin1String(id));
+            QVERIFY2(b, id);
+            QVERIFY2(b->isEnabled(), id);
+            b->click();
+        };
+        int undo = ed.document().undoCount();
+        click("simpleAlignRight");
+        QVERIFY(std::abs(bounds(blue).right() - 210.0) < 1e-6);
+        click("simpleAlignBottom");
+        QVERIFY(std::abs(bounds(blue).bottom() - 297.0) < 1e-6);
+        click("simpleAlignCenter");
+        QVERIFY(std::abs(bounds(blue).center().x() - 105.0) < 1e-6);
+        click("simpleAlignMiddle");
+        QVERIFY(std::abs(bounds(blue).center().y() - 148.5) < 1e-6);
+        QCOMPARE(ed.document().undoCount(), undo + 4);
+        // Mehrere: als Ganzes, die Lage zueinander bleibt
+        ed.setSelection({red, blue});
+        const QPointF gap = bounds(blue).topLeft() - bounds(red).topLeft();
+        emit position->aboutToShow();
+        click("simpleAlignLeft");
+        QVERIFY(std::abs(std::min(bounds(red).left(), bounds(blue).left())) < 1e-6);
+        QVERIFY(QLineF(bounds(blue).topLeft() - bounds(red).topLeft(), gap).length() < 1e-6);
+        click("simpleAlignTop");
+        QVERIFY(std::abs(std::min(bounds(red).top(), bounds(blue).top())) < 1e-6);
+        // Ebene: Rot (unten) ganz nach vorne
+        ed.setSelection({red});
+        emit position->aboutToShow();
+        auto order = [&ed](NodeId id) {
+            const QList<const DrawObject*> all = ed.pickableObjects();
+            for (int i = 0; i < all.size(); ++i)
+                if (all[i]->id() == id)
+                    return i;
+            return -1;
+        };
+        QVERIFY(order(red) < order(blue));
+        click("simpleToFront");
+        QVERIFY(order(red) > order(blue));
+        emit position->aboutToShow();
+        QVERIFY(!position->findChild<QToolButton*>(QStringLiteral("simpleToFront"))->isEnabled());
+        click("simpleToBack");
+        QVERIFY(order(red) < order(blue));
+        canvaPopupShots(position, button("compactPosition"), QStringLiteral("position"));
+
+        // Format übertragen: Rot -> Blau mit einem Klick aufs Ziel
+        ed.setSelection({red});
+        QTRY_VERIFY(button("compactFormatPainter") && button("compactFormatPainter")->isEnabled());
+        undo = ed.document().undoCount();
+        QTest::mouseClick(button("compactFormatPainter"), Qt::LeftButton);
+        QVERIFY(canvas->pickTool().pickingTarget());
+        QTest::mouseClick(canvas, Qt::LeftButton, {}, canvas->toScreen(bounds(blue).center()).toPoint());
+        QVERIFY(!canvas->pickTool().pickingTarget());
+        QCOMPARE(ed.document().findAs<DrawObject>(blue)->style().fill.color, Color(220, 40, 40));
+        QCOMPARE(ed.document().findAs<DrawObject>(blue)->effect(Effect::Transparency).maximum(), 40.0);
+        QCOMPARE(ed.document().undoCount(), undo + 1);
+        QCOMPARE(ed.selection(), QList<NodeId>{blue});
+        ed.document().undo();
+        QCOMPARE(ed.document().findAs<DrawObject>(blue)->style().fill.color, Color(40, 80, 220));
+        // Esc bricht ab
+        ed.setSelection({red});
+        QTest::mouseClick(button("compactFormatPainter"), Qt::LeftButton);
+        QVERIFY(canvas->pickTool().pickingTarget());
+        canvas->setFocus();
+        QTest::keyClick(canvas, Qt::Key_Escape);
+        QVERIFY(!canvas->pickTool().pickingTarget());
+        QTest::mouseClick(canvas, Qt::LeftButton, {}, canvas->toScreen(bounds(blue).center()).toPoint());
+        QCOMPARE(ed.document().findAs<DrawObject>(blue)->style().fill.color, Color(40, 80, 220));
+        // Text -> Form: die Textfarbe wird Füllung
+        const NodeId t = sidebar->insertText(QStringLiteral("subtitle"), QPointF(105, 260));
+        ed.setSelection({t});
+        ed.applyTextFormat([](CharFormat& f) { f.color = Color(30, 160, 70); }, QStringLiteral("Farbe"));
+        QVERIFY(ed.transferFormat(t, blue));
+        QCOMPARE(ed.document().findAs<DrawObject>(blue)->style().fill.color, Color(30, 160, 70));
+        // Form -> Text: die Füllung wird Textfarbe
+        QVERIFY(ed.transferFormat(red, t));
+        QCOMPARE(ed.document().findAs<TextObject>(t)->paragraphs().first().runs.first().format.color.value_or(Color()), Color(220, 40, 40));
+
+        // Linie: Strichart und Linienenden
+        auto line = std::make_unique<CurveObject>(QList<SubPath>{SubPath{{CurveNode{QPointF(20, 120)}, CurveNode{QPointF(120, 120)}}, false}});
+        const NodeId l = ed.addObject(std::move(line), QStringLiteral("L"));
+        ed.setSelection({l});
+        QTRY_VERIFY(shown("compactDash"));
+        QVERIFY(shown("compactLineEnds") && shown("compactFlip") && shown("compactTransparency"));
+        QMenu* dash = button("compactDash")->menu();
+        emit dash->aboutToShow();
+        auto* dashed = dash->findChild<QToolButton*>(QStringLiteral("compactDash1"));
+        QVERIFY(dashed);
+        dashed->click();
+        QCOMPARE(ed.document().findAs<DrawObject>(l)->style().dash, 1);
+        QMenu* ends = button("compactLineEnds")->menu();
+        emit ends->aboutToShow();
+        ends->actions().at(3)->trigger(); // beide Enden
+        QVERIFY(ed.document().findAs<DrawObject>(l)->style().startArrow != 0 && ed.document().findAs<DrawObject>(l)->style().endArrow != 0);
+        ends->actions().at(1)->trigger(); // nur am Ende
+        QCOMPARE(ed.document().findAs<DrawObject>(l)->style().startArrow, 0);
+        QVERIFY(ed.document().findAs<DrawObject>(l)->style().endArrow != 0);
+        canvaWindowShots(window, QStringLiteral("leiste-linie"));
+        canvaPopupShots(dash, button("compactDash"), QStringLiteral("strichart"));
+        canvaPopupShots(ends, button("compactLineEnds"), QStringLiteral("linienenden"));
+
+        // Bild: Rand (weiss, wenn noch keiner), Spiegeln, Transparenz
+        QImage pixels(60, 40, QImage::Format_ARGB32);
+        pixels.fill(QColor(200, 120, 40));
+        const NodeId img = ed.addObject(std::make_unique<ImageObject>(imagepool::addImage(pixels), QSizeF(60, 40)), QStringLiteral("B"));
+        ed.setSelection({img});
+        QTRY_VERIFY(shown("compactOutline"));
+        QCOMPARE(button("compactOutline")->text(), QStringLiteral("Rand"));
+        QVERIFY(shown("compactFlip") && shown("compactTransparency"));
+        QMenu* border = button("compactOutline")->menu();
+        emit border->aboutToShow();
+        for (QAction* a : border->actions())
+            if (a->data().isValid() && std::abs(a->data().toDouble() - 4.0 * 25.4 / 72.0) < 1e-6)
+                a->trigger();
+        QVERIFY(ed.document().findAs<DrawObject>(img)->style().stroke.has_value());
+        QVERIFY(std::abs(ed.document().findAs<DrawObject>(img)->style().strokeWidth - 4.0 * 25.4 / 72.0) < 1e-6);
+        QMenu* flip = button("compactFlip")->menu();
+        emit flip->aboutToShow();
+        auto* flipH = flip->findChild<QAction*>(QStringLiteral("compactFlipH"));
+        QVERIFY(flipH);
+        flipH->trigger();
+        QVERIFY(ed.document().findAs<DrawObject>(img)->transform().m11() < 0);
+        canvaWindowShots(window, QStringLiteral("leiste-bild"));
+
+        // Gruppe: Transparenz und Spiegeln wie bei Formen
+        ed.setSelection({red, blue});
+        ed.groupSelection();
+        QTRY_VERIFY(shown("compactTransparency"));
+        QVERIFY(shown("compactFlip"));
+        QMenu* fade = button("compactTransparency")->menu();
+        emit fade->aboutToShow();
+        fade->findChild<QSlider*>(QStringLiteral("compactSlider"))->setValue(25);
+        QCOMPARE(ed.selectedObjects().first()->effect(Effect::Transparency).maximum(), 25.0);
+        cleanDocuments(window);
+    }
+
+    // Kontextmenü von «Einfach»: nur die Einträge für Einsteiger, ohne Auswahl Einfügen; «Alle Befehle …» öffnet das volle
+    // Menü; Rechtsklick ins Leere zeigt es auch ohne Auswahl; «Fortgeschritten» behält das volle Menü
+    void canvaSimpleContextMenu()
+    {
+        PerspectiveScope scope;
+        MainWindow window;
+        SimpleSidebar* sidebar = openSimple(window);
+        QVERIFY(sidebar);
+        Canvas* canvas = window.canvas();
+        Editor& ed = canvas->editor();
+        ed.setPageSize(QSizeF(210, 297), true);
+        canvas->fitPage();
+        auto r = std::make_unique<RectangleObject>(QSizeF(40, 30));
+        r->setTransform(QTransform::fromTranslate(60, 80));
+        const NodeId rect = ed.addObject(std::move(r), QStringLiteral("R"));
+        ed.setSelection({rect});
+        {
+            QMenu menu;
+            QAction* all = window.fillSimpleContextMenu(menu, QPoint());
+            const QStringList entries = canvaMenuTexts(menu);
+            QStringList expected{QStringLiteral("Kopieren"), QStringLiteral("Einfügen"), QStringLiteral("Duplizieren"), QStringLiteral("Löschen"),
+                                 QStringLiteral("Format übertragen"), QStringLiteral("An Seite ausrichten"), QStringLiteral("Ebene")};
+            // Link und Alternativtext (Teil D), wenn es die Befehle gibt
+            for (const char* id : {"objectLink", "objectAltText"})
+                if (auto* a = window.findChild<QAction*>(QLatin1String(id)))
+                    expected << QString(a->text()).remove(QLatin1Char('&'));
+            expected << QStringLiteral("Objekt sperren") << QStringLiteral("Gruppieren") << QStringLiteral("Alle Befehle …");
+            QCOMPARE(entries, expected);
+            QVERIFY(all && all->text() == QStringLiteral("Alle Befehle …"));
+            auto* align = menu.findChild<QMenu*>(QStringLiteral("simpleMenuAlign"));
+            auto* layer = menu.findChild<QMenu*>(QStringLiteral("simpleMenuLayer"));
+            QVERIFY(align && layer);
+            QCOMPARE(align->actions().size(), 6);
+            QCOMPARE(layer->actions().size(), 4);
+            for (QAction* a : align->actions())
+                if (a->objectName() == QLatin1String("simpleAlignRight"))
+                    a->trigger();
+            QVERIFY(std::abs(ed.document().findAs<DrawObject>(rect)->boundingRect().right() - 210.0) < 1e-6);
+            canvaPopupShots(&menu, nullptr, QStringLiteral("kontextmenue"));
+        }
+        // Gesperrt: «Entsperren»; Gruppe: «Gruppierung aufheben»
+        ed.setSelectionLocked(true);
+        {
+            QMenu menu;
+            window.fillSimpleContextMenu(menu, QPoint());
+            QVERIFY(canvaMenuTexts(menu).contains(QStringLiteral("Objekt entsperren")));
+        }
+        ed.setSelectionLocked(false);
+        // Ohne Auswahl
+        ed.clearSelection();
+        {
+            QMenu menu;
+            window.fillSimpleContextMenu(menu, QPoint());
+            QCOMPARE(canvaMenuTexts(menu), (QStringList{QStringLiteral("Einfügen"), QStringLiteral("Alles auswählen"), QStringLiteral("Alle Befehle …")}));
+        }
+        // Echter Rechtsklick ins Leere: das kurze Menü; «Alle Befehle …» öffnet danach das volle Menü
+        canvas->setTool(ToolId::Pick);
+        QStringList seen;
+        QTimer::singleShot(150, &window, [&seen] {
+            auto* menu = qobject_cast<QMenu*>(QApplication::activePopupWidget());
+            if (!menu)
+                return;
+            seen << menu->objectName();
+            for (QAction* a : menu->actions())
+                if (a->objectName() == QLatin1String("simpleMenuAllCommands")) {
+                    QTimer::singleShot(150, [&seen] {
+                        if (auto* full = qobject_cast<QMenu*>(QApplication::activePopupWidget())) {
+                            seen << QStringLiteral("voll:") + canvaMenuTexts(*full).join(QLatin1Char('|'));
+                            full->close();
+                        }
+                    });
+                    menu->setActiveAction(a);
+                    QTest::keyClick(menu, Qt::Key_Return);
+                    return;
+                }
+            menu->close();
+        });
+        const QPoint empty = canvas->toScreen(QPointF(180, 250)).toPoint();
+        QTest::mouseClick(canvas, Qt::RightButton, {}, empty);
+        QTRY_COMPARE(seen.size(), 2);
+        QCOMPARE(seen.first(), QStringLiteral("simpleContextMenu"));
+        QVERIFY2(seen.last().startsWith(QStringLiteral("voll:")) && seen.last().contains(QStringLiteral("Rückgängig")), qPrintable(seen.last()));
+        // «Fortgeschritten»: ohne Auswahl kein Menü, mit Auswahl das volle
+        window.perspectives()->setCurrent(Perspective::Advanced);
+        ed.setSelection({rect});
+        QString advanced;
+        QTimer::singleShot(150, &window, [&advanced] {
+            if (auto* menu = qobject_cast<QMenu*>(QApplication::activePopupWidget())) {
+                advanced = canvaMenuTexts(*menu).join(QLatin1Char('|'));
+                menu->close();
+            }
+        });
+        const QPoint onRect = canvas->toScreen(ed.document().findAs<DrawObject>(rect)->boundingRect().center()).toPoint();
+        QTest::mouseClick(canvas, Qt::RightButton, {}, onRect);
+        QTRY_VERIFY(!advanced.isEmpty());
+        QVERIFY2(!advanced.contains(QStringLiteral("Alle Befehle")) && advanced.contains(QStringLiteral("Gruppieren")), qPrintable(advanced));
+        cleanDocuments(window);
+    }
+
+    // Vorlagen: ein fester Mengentextrahmen wächst in «Einfach» beim Bearbeiten wie ein Textfeld (kein Text verschwindet);
+    // in «Fortgeschritten» und mit Spalten bleibt er fest
+    void canvaFixedFrameGrowsWhenEdited()
+    {
+        PerspectiveScope scope;
+        MainWindow window;
+        QVERIFY(openSimple(window));
+        Canvas* canvas = window.canvas();
+        Editor& ed = canvas->editor();
+        auto frame = [&ed](int columns) {
+            auto t = std::make_unique<TextObject>(TextObject::Kind::Paragraph, QSizeF(60, 12));
+            t->setPlainText(QStringLiteral("Platzhalter für den Text"), CharFormat(simpleTestFamily(), 12));
+            t->setStyle(ed.newTextStyle());
+            if (columns > 1)
+                t->setColumns(columns, 4.0);
+            t->applyTransform(xform::translation(QPointF(40, 60)));
+            return ed.addObject(std::move(t), QStringLiteral("Rahmen"));
+        };
+        auto edit = [canvas](NodeId id) {
+            canvas->setTool(ToolId::Text);
+            canvas->textTool().beginEditing(id);
+            QTest::keyClicks(canvas, QStringLiteral(" mit viel mehr Inhalt, der in den kleinen Rahmen der Vorlage nicht mehr hineinpasst"));
+            canvas->textTool().finishEditing();
+            canvas->setTool(ToolId::Pick);
+        };
+        auto text = [&ed](NodeId id) { return ed.document().findAs<TextObject>(id); };
+        const NodeId simple = frame(1);
+        const int undo = ed.document().undoCount();
+        edit(simple);
+        QCOMPARE(ed.document().undoCount(), undo + 1);
+        QVERIFY(text(simple)->growsWithText());
+        QVERIFY(!text(simple)->overflows());
+        QVERIFY(text(simple)->frameSize().height() > 12.0);
+        QCOMPARE(text(simple)->frameSize().width(), 60.0);
+        ed.document().undo();
+        QVERIFY(!text(simple)->autoHeight());
+        // Nur öffnen und schliessen ändert nichts
+        canvas->setTool(ToolId::Text);
+        canvas->textTool().beginEditing(simple);
+        canvas->textTool().finishEditing();
+        QVERIFY(!text(simple)->autoHeight());
+        // Spalten: bleibt fest
+        const NodeId columns = frame(2);
+        edit(columns);
+        QVERIFY(!text(columns)->autoHeight());
+        // «Fortgeschritten»: wie bisher
+        window.perspectives()->setCurrent(Perspective::Advanced);
+        const NodeId advanced = frame(1);
+        edit(advanced);
+        QVERIFY(!text(advanced)->autoHeight());
+        QVERIFY(text(advanced)->overflows());
+        cleanDocuments(window);
+    }
+
+    // --- Mockups: Design auf Fotos (ROKA 15.12.2026) --------------------------------------------------------------------
+private:
+    static void mockupShot(const QImage& image, const QString& name)
+    {
+        if (const QString dir = qEnvironmentVariable("VEK_SCREENSHOT_DIR"); !dir.isEmpty())
+            image.save(dir + QStringLiteral("/mockup-") + name + QStringLiteral(".png"));
+    }
+    static void mockupShot(QWidget& w, const QString& name)
+    {
+        if (!qEnvironmentVariable("VEK_SCREENSHOT_DIR").isEmpty()) {
+            QTest::qWait(60);
+            mockupShot(w.grab().toImage(), name);
+        }
+    }
+    // Ein Flyer auf der aktuellen Seite: Fläche in einer Farbe über die ganze Seite, Sonne, Titel und Zeile (Source Sans 3
+    // aus tests/data, keine Systemschrift); Id der Fläche
+    static NodeId mockupFlyer(Editor& ed, const Color& color, bool decorate)
+    {
+        const QSizeF page = ed.currentPage().size();
+        auto bg = std::make_unique<RectangleObject>(page);
+        Style s;
+        s.fill = Fill::solid(color);
+        s.stroke.reset();
+        bg->setStyle(s);
+        const NodeId id = ed.addObject(std::move(bg), QStringLiteral("Fläche"));
+        if (!decorate)
+            return id;
+        auto sun = std::make_unique<EllipseObject>(QSizeF(page.width() * 0.5, page.width() * 0.5));
+        Style ss;
+        ss.fill = Fill::solid(Color(0xF2, 0xA5, 0x41));
+        ss.stroke.reset();
+        sun->setStyle(ss);
+        sun->setTransform(QTransform::fromTranslate(page.width() * 0.42, page.height() * 0.12));
+        ed.addObject(std::move(sun), QStringLiteral("Sonne"));
+        auto band = std::make_unique<RectangleObject>(QSizeF(page.width(), page.height() * 0.3));
+        Style bs;
+        bs.fill = Fill::solid(Color(0x1E, 0x3D, 0x45));
+        bs.stroke.reset();
+        band->setStyle(bs);
+        band->setTransform(QTransform::fromTranslate(0, page.height() * 0.7));
+        ed.addObject(std::move(band), QStringLiteral("Band"));
+        QFontDatabase::addApplicationFont(QStringLiteral(VEK_SOURCE_DIR "/tests/data/SourceSans3-VF.ttf"));
+        for (const auto& [text, size, y, bold] : {std::tuple{QStringLiteral("SOMMERFEST"), 30.0, 0.79, true},
+                                                  std::tuple{QStringLiteral("Samstag, 12. Juli · Seepark"), 13.0, 0.88, false}}) {
+            auto t = std::make_unique<TextObject>(TextObject::Kind::Artistic);
+            t->setPlainText(text, CharFormat(QStringLiteral("Source Sans 3"), size, bold));
+            Style ts;
+            ts.fill = Fill::solid(Color(0xF3, 0xEB, 0xDD));
+            ts.stroke.reset();
+            t->setStyle(ts);
+            const QRectF b = t->boundingRect();
+            t->setTransform(QTransform::fromTranslate(page.width() * 0.08 - b.left(), page.height() * y - b.top()));
+            ed.addObject(std::move(t), QStringLiteral("Text"));
+        }
+        return id;
+    }
+    // Farbe in der Mitte der ersten Fläche des zusammengesetzten Fotos
+    static QColor mockupSurfaceColor(const Canvas& canvas, const MockupObject& m, double scale = 0.25)
+    {
+        const QImage img = canvas.mockupImage(m, scale);
+        if (img.isNull() || m.surfaces().isEmpty())
+            return {};
+        const QPointF c = m.surfaces().first().quad.boundingRect().center() * (double(img.width()) / m.pixelSize().width());
+        return img.pixelColor(c.toPoint());
+    }
+    static bool mockupReddish(const QColor& c) { return c.red() > c.green() + 50 && c.red() > c.blue() + 50; }
+    static bool mockupBluish(const QColor& c) { return c.blue() > c.red() + 50 && c.blue() > c.green() + 20; }
+    static const MockupObject* selectedMockup(Editor& ed)
+    {
+        return ed.selectedObjects().size() == 1 ? node_cast<MockupObject>(ed.selectedObjects().first()) : nullptr;
+    }
+
+private slots:
+    // Register «Elemente» › Mockups: Fotos der Bibliothek in fünf Gruppen, Suche deutsch und englisch; Klick legt das Mockup
+    // der Seite auf eine neue Seite (ein Rückgängig-Schritt), es ändert sich mit der Seite; gewählte Objekte als Quelle;
+    // gewähltes Mockup: Foto wechseln; Ziehen legt es auf die Seite; «In Bild umwandeln»; Kontextleiste; Menü
+    void simpleMockupsRegister()
+    {
+        PerspectiveScope scope;
+        MainWindow window;
+        simple::ElementsRegister* reg = openElements(window);
+        QVERIFY(reg);
+        Editor& ed = window.canvas()->editor();
+        Canvas* canvas = window.canvas();
+        const simple::Catalog& cat = reg->catalog();
+        const QList<int> items = cat.section(simple::Section::Mockups);
+        QCOMPARE(items.size(), int(mockup::entries().size()));
+        QVERIFY(items.size() >= 85);
+        QSet<QString> groups;
+        for (int i : items)
+            groups << cat.elements()[i].group;
+        QCOMPARE(groups.size(), 5);
+        for (const QString& s : mockup::sections())
+            QVERIFY2(groups.contains(simple::mockups::sectionName(s)), qPrintable(s));
+        // Suche: deutsch, englisch, Umlaute
+        auto hits = [reg](const QString& word) {
+            reg->setSearchText(word);
+            return resultIds(reg, simple::Section::Mockups);
+        };
+        QVERIFY(hits(QStringLiteral("Visitenkarte")).contains(QStringLiteral("mockup-print-card-fingers")));
+        QVERIFY(hits(QStringLiteral("business card")).contains(QStringLiteral("mockup-print-cards-slate")));
+        QVERIFY(hits(QStringLiteral("Tasse")).contains(QStringLiteral("mockup-pack-mug")));
+        QVERIFY(hits(QStringLiteral("mug")).contains(QStringLiteral("mockup-pack-mug")));
+        QVERIFY(hits(QStringLiteral("Laptop")).contains(QStringLiteral("mockup-dev-laptop-desk")));
+        QVERIFY(hits(QStringLiteral("T-Shirt")).contains(QStringLiteral("mockup-wear-tshirt-flat")));
+        QVERIFY(hits(QStringLiteral("tote bag")).contains(QStringLiteral("mockup-wear-tote-hook")));
+        QVERIFY(hits(QStringLiteral("Weinflasche")).contains(QStringLiteral("mockup-pack-wine")));
+        QVERIFY(hits(QStringLiteral("Handy")).contains(QStringLiteral("mockup-dev-phone-street")));
+        QVERIFY(hits(QStringLiteral("Plakatwand")).contains(QStringLiteral("mockup-wall-billboard")));
+        QVERIFY(hits(QStringLiteral("Broschuere")).contains(QStringLiteral("mockup-print-brochure")));
+        QVERIFY(!hits(QStringLiteral("Mockup")).isEmpty());
+        reg->setSearchText(QString());
+        // «Alle anzeigen»: Gruppen Print, Geräte, Kleidung und Taschen, Verpackung, Wand und Rahmen
+        reg->openSection(simple::Section::Mockups);
+        QCOMPARE(reg->currentPage(), QStringLiteral("section:mockups"));
+        QCOMPARE(reg->sectionViews().size(), 5);
+        reg->showOverview();
+
+        // Seite 1: rote Fläche über die ganze Seite
+        const NodeId red = mockupFlyer(ed, Color(220, 30, 30), false);
+        const NodeId firstPage = ed.document().originalPage(0).id();
+        ed.setSelection({});
+        simple::TileView* overview = reg->overviewView(simple::Section::Mockups);
+        QVERIFY(overview && !overview->items().isEmpty());
+        const QString first = overview->idAt(0);
+        QCOMPARE(first, QStringLiteral("mockup-print-flyer-hands"));
+        int undo = ed.document().undoCount();
+        QVERIFY(clickTile(overview, first));
+        QCOMPARE(ed.document().undoCount(), undo + 1);
+        QCOMPARE(ed.document().pageCount(), 2);
+        QCOMPARE(ed.currentPageIndex(), 1);
+        QCOMPARE(ed.currentPage().name(), SimpleSidebar::tr("Mockup"));
+        const MockupObject* m = selectedMockup(ed);
+        QVERIFY(m);
+        const NodeId mockupId = m->id();
+        QCOMPARE(m->libraryId(), QStringLiteral("print-flyer-hands"));
+        QCOMPARE(m->pages(), QList<NodeId>{firstPage});
+        // Neue Seite im Seitenverhältnis des Fotos, das Foto füllt sie
+        const QSizeF page2 = ed.currentPage().size();
+        QVERIFY(std::abs(page2.width() / page2.height() - double(m->pixelSize().width()) / m->pixelSize().height()) < 0.01);
+        QVERIFY(QLineF(m->boundingRect().topLeft(), QPointF(0, 0)).length() < 0.01);
+        QVERIFY2(mockupReddish(mockupSurfaceColor(*canvas, *m)), qPrintable(mockupSurfaceColor(*canvas, *m).name()));
+        // Auch über die Zeichenfläche (wie Export und Druck): rote Mitte der Fläche
+        {
+            output::ExportOptions opt;
+            opt.page = 1;
+            opt.dpi = 60;
+            const QImage shot = output::renderImage(*canvas, opt);
+            QVERIFY(!shot.isNull());
+            const QPointF c = m->transform().map(m->surfaces().first().quad.boundingRect().center()
+                                                 * (m->size().width() / m->pixelSize().width())) * (60 / 25.4);
+            QVERIFY2(mockupReddish(shot.pixelColor(c.toPoint())), qPrintable(shot.pixelColor(c.toPoint()).name()));
+            // Ausserhalb der Fläche das Foto (keine rote Seite)
+            QVERIFY(!mockupReddish(shot.pixelColor(5, 5)));
+        }
+        // Lebt mit: Fläche auf Seite 1 blau
+        ed.modifyObject(red, [](DrawObject& d) {
+            Style s = d.style();
+            s.fill = Fill::solid(Color(20, 60, 220));
+            d.setStyle(s);
+        }, QStringLiteral("Blau"));
+        m = ed.document().findAs<MockupObject>(mockupId);
+        QVERIFY2(mockupBluish(mockupSurfaceColor(*canvas, *m)), qPrintable(mockupSurfaceColor(*canvas, *m).name()));
+        ed.document().undo();
+        m = ed.document().findAs<MockupObject>(mockupId);
+        QVERIFY(mockupReddish(mockupSurfaceColor(*canvas, *m)));
+        // Einpassen «Ganz zeigen»: eine Eigenschaft, ein Rückgängig-Schritt
+        ed.setSelection({mockupId});
+        undo = ed.document().undoCount();
+        ed.setObjectProperty(QStringLiteral("fit"), 1, QStringLiteral("Einpassen"));
+        QCOMPARE(ed.document().undoCount(), undo + 1);
+        QCOMPARE(ed.document().findAs<MockupObject>(mockupId)->fit(), MockupObject::Fit::Contain);
+
+        // Kontextleiste in «Einfach»: Zeigt, Einpassen, Foto wechseln, In Bild umwandeln
+        ed.setSelection({mockupId});
+        QTRY_VERIFY(simpleVisible(&window, QStringLiteral("compactMockupSource")));
+        QVERIFY(simpleVisible(&window, QStringLiteral("compactMockupFit")));
+        QVERIFY(simpleVisible(&window, QStringLiteral("mockupPhoto")));
+        QVERIFY(simpleVisible(&window, QStringLiteral("mockupFreeze")));
+
+        // Gewähltes Mockup + andere Kachel: nur das Foto wechselt (gleiches Objekt, Quelle bleibt, ein Schritt)
+        const QString other = overview->idAt(1);
+        undo = ed.document().undoCount();
+        QVERIFY(clickTile(overview, other));
+        QCOMPARE(ed.document().undoCount(), undo + 1);
+        QCOMPARE(ed.document().pageCount(), 2);
+        m = ed.document().findAs<MockupObject>(mockupId);
+        QVERIFY(m);
+        QCOMPARE(simple::mockups::prefix() + m->libraryId(), other);
+        QCOMPARE(m->pages().first(), firstPage);
+        ed.document().undo();
+        QCOMPARE(ed.document().findAs<MockupObject>(mockupId)->libraryId(), QStringLiteral("print-flyer-hands"));
+
+        // Gewählte Objekte als Quelle: die rote Fläche
+        ed.setCurrentPageIndex(0);
+        ed.setSelection({red});
+        QVERIFY(clickTile(overview, QStringLiteral("mockup-print-flyer-hands")));
+        QCOMPARE(ed.document().pageCount(), 3);
+        QCOMPARE(ed.currentPageIndex(), 1); // gleich nach der Seite
+        const MockupObject* fromSelection = selectedMockup(ed);
+        QVERIFY(fromSelection);
+        QCOMPARE(fromSelection->objects(), QList<NodeId>{red});
+        QVERIFY(mockupReddish(mockupSurfaceColor(*canvas, *fromSelection)));
+        // Auf einer Mockup-Seite ohne Auswahl: dieselbe Quelle wie das Mockup dort
+        ed.setSelection({});
+        const simple::mockups::Source src = simple::mockups::defaultSource(ed);
+        QCOMPARE(src.objects, QList<NodeId>{red});
+        // Seite wählen (Kontextleiste «Zeigt»): Quelle wird die Seite 1
+        simple::mockups::setSourcePage(ed, fromSelection->id(), -1, 0);
+        QVERIFY(!ed.document().findAs<MockupObject>(fromSelection->id())->showsObjects());
+
+        // Ziehen auf die Seite: an die Stelle, auf der aktuellen Seite, ein Schritt
+        ed.setCurrentPageIndex(0);
+        ed.setSelection({});
+        SimpleSidebar* bar = window.simpleSidebar();
+        undo = ed.document().undoCount();
+        const NodeId dropped = bar->insertElement(QStringLiteral("mockup-pack-mug"), QPointF(80, 120));
+        QVERIFY(dropped != InvalidNodeId);
+        QCOMPARE(ed.document().undoCount(), undo + 1);
+        QCOMPARE(ed.document().pageCount(), 3);
+        QCOMPARE(ed.document().pageOf(dropped), &ed.document().page(0));
+        QVERIFY(QLineF(ed.document().findAs<MockupObject>(dropped)->boundingRect().center(), QPointF(80, 120)).length() < 0.05);
+        // Das Mockup auf der eigenen Seite zeigt sich nicht endlos selbst
+        QVERIFY(!canvas->mockupImage(*ed.document().findAs<MockupObject>(dropped), 0.25).isNull());
+
+        // In Bild umwandeln: Bild an derselben Stelle, ein Schritt
+        const QRectF bounds = ed.document().findAs<MockupObject>(dropped)->boundingRect();
+        undo = ed.document().undoCount();
+        const NodeId frozen = simple::mockups::freeze(ed, *canvas, dropped);
+        QVERIFY(frozen != InvalidNodeId);
+        QCOMPARE(ed.document().undoCount(), undo + 1);
+        const auto* image = ed.document().findAs<ImageObject>(frozen);
+        QVERIFY(image);
+        QVERIFY(!ed.document().find(dropped));
+        QVERIFY(QLineF(image->boundingRect().topLeft(), bounds.topLeft()).length() < 0.01);
+        QVERIFY(std::abs(image->boundingRect().width() - bounds.width()) < 0.01);
+
+        // «Fortgeschritten»: Bearbeiten › Mockup …
+        QVERIFY(window.findChild<QAction*>(QStringLiteral("insertMockup")));
+        cleanDocuments(window);
+    }
+
+    // Dialog «Mockup einfügen» (Fortgeschritten): alle Fotos, Gruppe und Suche filtern, Quelle wählen, einfügen; als
+    // «Foto wechseln» für ein gewähltes Mockup
+    void simpleMockupsDialog()
+    {
+        PerspectiveScope scope;
+        MainWindow window;
+        window.resize(1200, 800);
+        Editor& ed = window.canvas()->editor();
+        mockupFlyer(ed, Color(220, 30, 30), false);
+        ed.setSelection({});
+        std::unique_ptr<QDialog> dialog(simple::mockups::createDialog(&window, ed));
+        auto* list = dialog->findChild<QListWidget*>(QStringLiteral("mockupDialogList"));
+        auto* section = dialog->findChild<QComboBox*>(QStringLiteral("mockupDialogSection"));
+        auto* search = dialog->findChild<QLineEdit*>(QStringLiteral("mockupDialogSearch"));
+        auto* source = dialog->findChild<QComboBox*>(QStringLiteral("mockupDialogSource"));
+        QVERIFY(list && section && search && source);
+        QCOMPARE(list->count(), int(mockup::entries().size()));
+        int devices = 0;
+        for (const mockup::Entry& e : mockup::entries())
+            devices += e.section == QLatin1String("devices") ? 1 : 0;
+        section->setCurrentIndex(section->findData(QStringLiteral("devices")));
+        QCOMPARE(list->count(), devices);
+        section->setCurrentIndex(0);
+        search->setText(QStringLiteral("Tasse"));
+        QVERIFY(list->count() >= 1);
+        QCOMPARE(list->item(0)->data(Qt::UserRole).toString(), QStringLiteral("mockup-pack-mug"));
+        QCOMPARE(source->currentData().toInt(), 0); // Seite 1
+        dialog->show();
+        QVERIFY(QTest::qWaitForWindowExposed(dialog.get()));
+        // Vorschaubilder kommen nach und nach (Zeitgeber), die Liste steht sofort
+        QTRY_VERIFY_WITH_TIMEOUT(!list->item(list->count() - 1)->icon().isNull(), 20000);
+        mockupShot(*dialog, QStringLiteral("dialog-suche"));
+        search->clear();
+        QTRY_VERIFY_WITH_TIMEOUT(!list->item(list->count() - 1)->icon().isNull(), 60000);
+        mockupShot(*dialog, QStringLiteral("dialog"));
+        // Einfügen: Suche «mug» wählt die Tasse
+        search->setText(QStringLiteral("mug"));
+        const int undo = ed.document().undoCount();
+        const NodeId placed = simple::mockups::applyDialog(dialog.get());
+        QVERIFY(placed != InvalidNodeId);
+        QCOMPARE(ed.document().undoCount(), undo + 1);
+        const auto* m = ed.document().findAs<MockupObject>(placed);
+        QVERIFY(m && m->libraryId() == QStringLiteral("pack-mug"));
+        QCOMPARE(m->pages(), QList<NodeId>{ed.document().originalPage(0).id()});
+        dialog.reset();
+        // Foto wechseln
+        dialog.reset(simple::mockups::createDialog(&window, ed, placed));
+        QVERIFY(!dialog->findChild<QComboBox*>(QStringLiteral("mockupDialogSource")));
+        dialog->findChild<QLineEdit*>(QStringLiteral("mockupDialogSearch"))->setText(QStringLiteral("Homeoffice"));
+        QCOMPARE(simple::mockups::applyDialog(dialog.get()), placed);
+        QCOMPARE(ed.document().findAs<MockupObject>(placed)->libraryId(), QStringLiteral("dev-laptop-desk"));
+        cleanDocuments(window);
+    }
+
+    // Bibliothek fehlt: Hinweis statt Kacheln, Einfügen meldet es; eingefügte Mockups zeigen weiter (Foto im Dokument)
+    void simpleMockupsMissingLibrary()
+    {
+        PerspectiveScope scope;
+        const auto reset = qScopeGuard([] { mockup::setPackPath(QString()); });
+        std::unique_ptr<MockupObject> kept = simple::mockups::make(QStringLiteral("mockup-print-flyer-hands"), 100);
+        QVERIFY(kept);
+        mockup::setPackPath(QDir::temp().filePath(QStringLiteral("tangenta-fehlt.tgm")), false);
+        QVERIFY(!mockup::available());
+        QVERIFY(simple::mockups::catalog().isEmpty());
+        MainWindow window;
+        simple::ElementsRegister* reg = openElements(window);
+        QVERIFY(reg);
+        QVERIFY(reg->catalog().section(simple::Section::Mockups).isEmpty());
+        QVERIFY(!reg->overviewView(simple::Section::Mockups));
+        QTRY_VERIFY(simpleVisible(reg, QStringLiteral("simpleMockupsMissing")));
+        Editor& ed = window.canvas()->editor();
+        QString message;
+        QCOMPARE(simple::mockups::insertFromRegister(ed, QStringLiteral("mockup-print-flyer-hands"), std::nullopt, &message), InvalidNodeId);
+        QVERIFY2(message.contains(QStringLiteral("mockups.tgm")), qPrintable(message));
+        const int pages = ed.document().pageCount();
+        QCOMPARE(ed.document().pageCount(), pages);
+        kept->setPages({ed.document().originalPage(0).id()});
+        QVERIFY(!window.canvas()->mockupImage(*kept, 0.25).isNull());
+        std::unique_ptr<QDialog> dialog(simple::mockups::createDialog(&window, ed));
+        QCOMPARE(dialog->findChild<QListWidget*>(QStringLiteral("mockupDialogList"))->count(), 0);
+        QVERIFY(!dialog->findChild<QLabel*>(QStringLiteral("mockupDialogMissing"))->isHidden());
+        cleanDocuments(window);
+    }
+
+    // PDF und Bild: das Mockup kommt in voller Auflösung mit; Bildschirmfotos aller Fotos mit einem Flyer (Prüfung von
+    // Lage, Licht und Fingern) und des Registers hell und dunkel
+    void simpleMockupsLook()
+    {
+        PerspectiveScope scope;
+        MainWindow window;
+        simple::ElementsRegister* reg = openElements(window);
+        QVERIFY(reg);
+        Editor& ed = window.canvas()->editor();
+        Canvas* canvas = window.canvas();
+        mockupFlyer(ed, Color(0x2F, 0x6F, 0x73), true);
+        ed.insertPage(1);
+        mockupFlyer(ed, Color(0xE4, 0x57, 0x2E), true);
+        ed.setCurrentPageIndex(0);
+        ed.setSelection({});
+        const NodeId front = ed.document().originalPage(0).id(), back = ed.document().originalPage(1).id();
+        const NodeId placed = simple::mockups::insert(ed, QStringLiteral("mockup-print-cards-slate"), simple::mockups::defaultSource(ed), true, std::nullopt);
+        QVERIFY(placed != InvalidNodeId);
+        const auto* m = ed.document().findAs<MockupObject>(placed);
+        // Zwei Flächen: Seite 1 und 2 (Vorder- und Rückseite); das Mockup kommt dazwischen (nach der aktuellen Seite)
+        QCOMPARE(m->pages(), (QList<NodeId>{front, back}));
+        QCOMPARE(ed.document().originalPage(1).id(), ed.document().pageOf(placed)->id());
+        QTemporaryDir dir;
+        const QString pdf = dir.filePath(QStringLiteral("mockup.pdf"));
+        QString error;
+        QVERIFY2(output::exportPdf(*canvas, pdf, QList<int>{ed.currentPageIndex()}, &error), qPrintable(error));
+        QVERIFY(QFileInfo(pdf).size() > 100 * 1024); // Foto in voller Auflösung
+        output::ExportOptions opt;
+        opt.page = ed.currentPageIndex();
+        opt.dpi = 150;
+        const QImage png = output::renderImage(*canvas, opt);
+        QVERIFY(!png.isNull());
+        mockupShot(png, QStringLiteral("export-visitenkarten"));
+
+        // Bildschirmfotos (nur mit VEK_SCREENSHOT_DIR)
+        if (qEnvironmentVariable("VEK_SCREENSHOT_DIR").isEmpty()) {
+            cleanDocuments(window);
+            return;
+        }
+        // Alle Fotos mit dem Flyer von Seite 1 (bzw. 1 und 2)
+        for (const simple::mockups::Info& info : simple::mockups::catalog()) {
+            std::unique_ptr<MockupObject> probe = simple::mockups::make(info.id, 100);
+            QVERIFY(probe);
+            probe->setPages({front, back, front});
+            mockupShot(canvas->mockupImage(*probe, 0.5), QStringLiteral("foto-") + info.id.mid(7));
+        }
+        // Flyer-Mockup für die Ansicht der Seite (Seite 1 ist ein A4-Flyer: passt zum Flyer in Händen)
+        ed.setCurrentPageIndex(0);
+        ed.setSelection({});
+        const NodeId flyer = simple::mockups::insert(ed, QStringLiteral("mockup-print-flyer-hands"), simple::mockups::defaultSource(ed), true, std::nullopt);
+        QVERIFY(flyer != InvalidNodeId);
+        // Register hell und dunkel: Übersicht (Abschnitt Mockups sichtbar), «Alle anzeigen», Suche; Mockup-Seite gewählt
+        elementsSchemes(window, [&](const QString& prefix) {
+            reg->setSearchText(QString());
+            reg->showOverview();
+            ed.setCurrentPageIndex(1);
+            ed.setSelection({flyer});
+            canvas->fitPage();
+            QTest::qWait(30);
+            if (simple::TileView* view = reg->overviewView(simple::Section::Mockups))
+                for (QScrollArea* scroll : reg->findChildren<QScrollArea*>())
+                    if (scroll->widget() && scroll->widget()->isAncestorOf(view)) {
+                        scroll->ensureWidgetVisible(view, 0, 80);
+                        QTest::qWait(30);
+                    }
+            reg->flushThumbnails();
+            mockupShot(window, prefix + QStringLiteral("-uebersicht"));
+            reg->openSection(simple::Section::Mockups);
+            QTest::qWait(30);
+            reg->flushThumbnails();
+            mockupShot(window, prefix + QStringLiteral("-alle"));
+            // jede Gruppe einmal oben im Bild (Geräte, Kleidung und Taschen, Verpackung, Wand und Rahmen)
+            const QList<simple::TileView*> groupViews = reg->sectionViews();
+            for (int g = 1; g < groupViews.size(); ++g)
+                for (QScrollArea* scroll : reg->findChildren<QScrollArea*>())
+                    if (scroll->isVisible() && scroll->widget() && scroll->widget()->isAncestorOf(groupViews[g])) {
+                        scroll->verticalScrollBar()->setValue(groupViews[g]->mapTo(scroll->widget(), QPoint(0, 0)).y() - 28);
+                        QTest::qWait(30);
+                        reg->flushThumbnails();
+                        mockupShot(window, prefix + QStringLiteral("-alle-gruppe%1").arg(g + 1));
+                    }
+            reg->setSearchText(QStringLiteral("Visitenkarte"));
+            reg->flushThumbnails();
+            mockupShot(window, prefix + QStringLiteral("-suche"));
+            reg->setSearchText(QString());
+            ed.setCurrentPageIndex(2);
+            ed.setSelection({placed});
+            canvas->fitPage();
+            QTest::qWait(80);
+            mockupShot(window, prefix + QStringLiteral("-seite"));
+        });
+        // «Fortgeschritten»: Eigenschaftsleiste des gewählten Mockups
+        window.resize(1366, 768);
+        window.perspectives()->setCurrent(Perspective::Advanced);
+        QCoreApplication::processEvents();
+        ed.setCurrentPageIndex(2);
+        ed.setSelection({placed});
+        canvas->fitPage();
+        QTRY_VERIFY(simpleVisible(&window, QStringLiteral("mockupSource-1")));
+        mockupShot(window, QStringLiteral("fortgeschritten"));
+        cleanDocuments(window);
+    }
+
+
+    // --- «Einfach» › Elemente › Grafiken: Fluent Emoji, OpenMoji, Simple Icons (ROKA 15.12.2026) -----------------------------
+    // SVG-Import für die Grafiken: Darstellungsattribute der Wurzel, gestreckte radiale Verläufe (Figma, gradientTransform),
+    // Weichzeichner-Filter, Beschneidungspfade und Alpha-Masken, überlappende Nonzero-Teilpfade
+    void svgImportFiltersClipsEllipses()
+    {
+        const QByteArray data =
+            "<svg width=\"32\" height=\"32\" viewBox=\"0 0 32 32\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\n"
+            "<path d=\"M2 2H30V30H2Z\" stroke=\"#ff0000\"/>\n"
+            "<circle cx=\"16\" cy=\"16\" r=\"14\" fill=\"url(#e)\"/>\n"
+            "<g filter=\"url(#f)\"><ellipse cx=\"10\" cy=\"8\" rx=\"4\" ry=\"2\" fill=\"#ffffff\"/></g>\n"
+            "<g filter=\"url(#s)\"><rect x=\"20\" y=\"20\" width=\"4\" height=\"4\" fill=\"#445566\"/></g>\n"
+            "<g clip-path=\"url(#c)\"><rect width=\"32\" height=\"32\" fill=\"#00ff00\"/><rect x=\"4\" y=\"4\" width=\"4\" height=\"4\" fill=\"#0000ff\"/></g>\n"
+            "<g clip-path=\"url(#full)\"><rect x=\"10\" y=\"10\" width=\"4\" height=\"4\" fill=\"#123456\"/></g>\n"
+            "<g mask=\"url(#m)\"><rect width=\"32\" height=\"32\" fill=\"#654321\"/></g>\n"
+            "<path d=\"M0 0H10V10H0Z M5 5H15V15H5Z\" fill=\"#808080\"/>\n"
+            "<path d=\"M19 1h6v6h-6z\" fill=\"#222222\" mask=\"url(#in)\"/>\n"
+            "<path d=\"M8 24h8v8h-8z\" fill=\"#333333\" mask=\"url(#out)\"/>\n"
+            "<defs>\n"
+            "<mask id=\"in\" fill=\"white\"><path d=\"M20 2h4v4h-4z\"/></mask>\n"
+            "<mask id=\"out\" maskUnits=\"userSpaceOnUse\" x=\"0\" y=\"0\" width=\"32\" height=\"32\" fill=\"black\">"
+            "<rect width=\"32\" height=\"32\" fill=\"white\"/><path d=\"M10 26h4v4h-4z\"/></mask>\n"
+            "<radialGradient id=\"e\" cx=\"0\" cy=\"0\" r=\"1\" gradientUnits=\"userSpaceOnUse\" gradientTransform=\"translate(16 16) rotate(30) scale(14 6)\">"
+            "<stop stop-color=\"#ffcc00\"/><stop offset=\"1\" stop-color=\"#ff6600\"/></radialGradient>\n"
+            "<filter id=\"f\" x=\"0\" y=\"0\" width=\"32\" height=\"32\" filterUnits=\"userSpaceOnUse\"><feFlood flood-opacity=\"0\" result=\"BackgroundImageFix\"/>"
+            "<feBlend mode=\"normal\" in=\"SourceGraphic\" in2=\"BackgroundImageFix\" result=\"shape\"/>"
+            "<feGaussianBlur stdDeviation=\"0.75\" result=\"effect1_foregroundBlur_1\"/></filter>\n"
+            "<filter id=\"s\"><feColorMatrix in=\"SourceAlpha\" type=\"matrix\" values=\"0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0\" result=\"hardAlpha\"/>"
+            "<feOffset dy=\"1\"/><feGaussianBlur stdDeviation=\"1\"/><feBlend mode=\"normal\" in2=\"shape\" result=\"effect1_innerShadow\"/></filter>\n"
+            "<clipPath id=\"c\"><circle cx=\"16\" cy=\"16\" r=\"8\"/></clipPath>\n"
+            "<clipPath id=\"full\"><rect width=\"32\" height=\"32\" fill=\"white\"/></clipPath>\n"
+            "<mask id=\"m\" style=\"mask-type:alpha\" maskUnits=\"userSpaceOnUse\" x=\"0\" y=\"0\" width=\"32\" height=\"32\">"
+            "<rect x=\"2\" y=\"26\" width=\"6\" height=\"4\" fill=\"#d3883e\"/></mask>\n"
+            "</defs></svg>\n";
+        QString error;
+        const svg::Import imp = svg::read(data, &error);
+        QVERIFY2(imp.group, qPrintable(error));
+        const double u = 25.4 / 96.0; // eine Einheit in mm
+        QList<const DrawObject*> top;
+        for (int i = 0; i < imp.group->childCount(); ++i)
+            top << node_cast<DrawObject>(imp.group->child(i));
+        QCOMPARE(top.size(), 10);
+        // Wurzel fill="none": der Pfad ohne eigene Füllung bleibt leer, nur die Kontur
+        QVERIFY(top[0]->style().fill.isNone());
+        QCOMPARE(top[0]->style().stroke, std::optional<Color>(Color(255, 0, 0)));
+        // Gestreckter radialer Verlauf: Form im Raum des Verlaufs, Abbildung als Transformation; der Kreis bleibt ein Kreis
+        const DrawObject* disc = top[1];
+        QCOMPARE(disc->style().fill.type, Fill::Type::Radial);
+        QVERIFY2(near(disc->path().boundingRect(), QRectF(2 * u, 2 * u, 28 * u, 28 * u), 0.01), qPrintable(describe(disc->path().boundingRect())));
+        const QTransform t = disc->transform();
+        QVERIFY(std::abs(std::hypot(t.m11(), t.m12()) - std::hypot(t.m21(), t.m22())) > 1.0); // ungleich skaliert
+        {
+            const QRectF lb = disc->localPath().boundingRect();
+            const Fill& f = disc->style().fill;
+            const QPointF c(lb.left() + f.start.x() * lb.width(), lb.top() + f.start.y() * lb.height());
+            const QPointF e(lb.left() + f.end.x() * lb.width(), lb.top() + f.end.y() * lb.height());
+            const double radius = QLineF(c, e).length();
+            const double a = 30.0 * M_PI / 180.0;
+            // Ende des Verlaufs: 14 Einheiten entlang der gedrehten Hauptachse, 6 entlang der Nebenachse
+            const QPointF major = QPointF(16 + 14 * std::cos(a), 16 + 14 * std::sin(a)) * u;
+            const QPointF minor = QPointF(16 - 6 * std::sin(a), 16 + 6 * std::cos(a)) * u;
+            const QTransform back = t.inverted();
+            QVERIFY(std::abs(QLineF(back.map(major), c).length() - radius) < radius * 0.01);
+            QVERIFY(std::abs(QLineF(back.map(minor), c).length() - radius) < radius * 0.01);
+        }
+        // Weichzeichner (Figma «Layer blur») als Unschärfe in mm; Innenschatten (SourceAlpha) bleiben weg
+        QVERIFY(std::abs(top[2]->effect(Effect::Blur).maximum() - 0.75 * u) < 1e-6);
+        QVERIFY(!top[3]->effect(Effect::Blur).isActive());
+        // Beschneidungspfad: SuperClip mit ausgeblendetem Kreis als Rahmen, die Inhalte darin
+        const auto* clip = node_cast<SuperClipObject>(top[4]);
+        QVERIFY(clip && clip->frameHidden() && clip->frame());
+        QVERIFY2(near(clip->frame()->boundingRect(), QRectF(8 * u, 8 * u, 16 * u, 16 * u), 0.01), qPrintable(describe(clip->frame()->boundingRect())));
+        QCOMPARE(clip->contents().size(), 1); // die Gruppe der zwei Rechtecke
+        // Beschneidung über alles: nichts zu tun
+        QVERIFY(node_cast<CurveObject>(top[5]));
+        QCOMPARE(top[5]->style().fill, Fill::solid(Color(0x12, 0x34, 0x56)));
+        // Alpha-Maske mit deckender Form wirkt wie ein Beschneidungspfad
+        const auto* masked = node_cast<SuperClipObject>(top[6]);
+        QVERIFY(masked && masked->frameHidden());
+        QVERIFY2(near(masked->frame()->boundingRect(), QRectF(2 * u, 26 * u, 6 * u, 4 * u), 0.01), qPrintable(describe(masked->frame()->boundingRect())));
+        // Zwei überlappende Quadrate in einem Nonzero-Pfad: eine Fläche (gerade-ungerade hätte ein Loch)
+        const auto* overlap = node_cast<CurveObject>(top[7]);
+        QVERIFY(overlap);
+        QCOMPARE(overlap->subPaths().size(), 1);
+        QVERIFY(overlap->path().contains(QPointF(7.5 * u, 7.5 * u)));
+        // Figma «Kontur innen»: Helligkeitsmaske, die Form erbt fill="white" vom mask-Element
+        const auto* inside = node_cast<SuperClipObject>(top[8]);
+        QVERIFY(inside && inside->frameHidden() && !inside->cutOut());
+        QVERIFY2(near(inside->frame()->boundingRect(), QRectF(20 * u, 2 * u, 4 * u, 4 * u), 0.01), qPrintable(describe(inside->frame()->boundingRect())));
+        // Figma «Kontur aussen»: weisses Rechteck um alles, schwarz die Form: ausgestanzt
+        const auto* outside = node_cast<SuperClipObject>(top[9]);
+        QVERIFY(outside && outside->frameHidden() && outside->cutOut());
+        QVERIFY2(near(outside->frame()->boundingRect(), QRectF(10 * u, 26 * u, 4 * u, 4 * u), 0.01), qPrintable(describe(outside->frame()->boundingRect())));
+        // Bogen-Flags ohne Trenner (Simple Icons): «a.5.5 0 00.5.5» = Flags 0 0, Ziel (.5, .5)
+        const QPainterPath arc = svg::parsePathData(QStringLiteral("M0 0a.5.5 0 00.5.5"));
+        QVERIFY2(QLineF(arc.currentPosition(), QPointF(0.5, 0.5)).length() < 1e-6, qPrintable(QStringLiteral("%1 %2").arg(arc.currentPosition().x()).arg(arc.currentPosition().y())));
+        // Verschachtelt wie ein Logo (Quadrat, Loch, Kreis darin): abwechselnd gerichtet bleibt alles; ein gleich gerichteter
+        // Teilpfad in einer gefüllten Fläche ändert nichts und fällt weg
+        auto square = [](double a, double b, bool reverse) {
+            QPolygonF poly{QPointF(a, a), QPointF(b, a), QPointF(b, b), QPointF(a, b)};
+            if (reverse)
+                std::reverse(poly.begin(), poly.end());
+            QPainterPath p;
+            p.addPolygon(poly);
+            p.closeSubpath();
+            return p;
+        };
+        QPainterPath logo = square(0, 10, false);
+        logo.addPath(square(2, 8, true));
+        logo.addPath(square(4, 6, false));
+        const QPainterPath kept = svg::nonzeroAsEvenOdd(logo);
+        QCOMPARE(kept.elementCount(), logo.elementCount());
+        QVERIFY(kept.contains(QPointF(5, 5)) && !kept.contains(QPointF(3, 3)) && kept.contains(QPointF(1, 1)));
+        QPainterPath same = square(0, 10, false);
+        same.addPath(square(4, 6, false));
+        const QPainterPath merged = svg::nonzeroAsEvenOdd(same);
+        QVERIFY(merged.contains(QPointF(5, 5)) && merged.contains(QPointF(1, 1)));
+        // Gefüllte Teilpfade ohne «z» (Logos: «…m») werden geschlossen, sonst füllten die Kurven sie nicht
+        QPainterPath open;
+        open.moveTo(0, 0);
+        open.lineTo(4, 0);
+        open.lineTo(4, 4);
+        open.moveTo(10, 10);
+        open.lineTo(12, 10);
+        open.lineTo(12, 12);
+        const std::unique_ptr<CurveObject> closed = CurveObject::fromPath(svg::closedSubpaths(open));
+        QCOMPARE(closed->subPaths().size(), 2);
+        QVERIFY(closed->subPaths()[0].closed && closed->subPaths()[1].closed);
+        const svg::Import logo2 = svg::read("<svg viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M2 2h20v20H2zm4 4v12h12V6m-9 3h6v6H9z\"/></svg>");
+        QVERIFY(logo2.group && logo2.group->childCount() == 1);
+        const auto* ring = node_cast<CurveObject>(logo2.group->child(0));
+        QVERIFY(ring && ring->subPaths().size() == 3);
+        for (const SubPath& sp : ring->subPaths())
+            QVERIFY(sp.closed);
+    }
+
+    // Datenpaket der Grafiken: Sammlungen und Mengen, Herkunft und Lizenzen, Themen, unveränderte OpenMoji-Dateien; ohne
+    // Paket (oder mit kaputtem) bleibt der Abschnitt leer mit Hinweis, nichts stürzt ab
+    void simpleGraphicsPackAndFallback()
+    {
+        namespace gfx = simple::graphics;
+        // Schnell: nur das Verzeichnis wird gelesen (die Bilder erst beim Zeigen), der Katalog des Registers folgt sofort
+        QElapsedTimer clock;
+        clock.start();
+        gfx::reload();
+        QVERIFY2(gfx::available(), qPrintable(gfx::packPath()));
+        const qint64 indexMs = clock.restart();
+        { const simple::Catalog catalog; QVERIFY(catalog.section(simple::Section::Graphics).size() > 8800); }
+        const qint64 catalogMs = clock.elapsed();
+        qInfo("Verzeichnis des Pakets %lld ms, Katalog des Registers %lld ms", indexMs, catalogMs);
+        QVERIFY2(indexMs + catalogMs < 1500, qPrintable(QStringLiteral("%1 + %2 ms").arg(indexMs).arg(catalogMs)));
+        QMap<gfx::Collection, int> counts;
+        for (const gfx::Graphic& g : gfx::all())
+            ++counts[g.collection];
+        QVERIFY2(counts[gfx::Collection::FluentColor] >= 1500, qPrintable(QString::number(counts[gfx::Collection::FluentColor])));
+        QVERIFY(counts[gfx::Collection::FluentFlat] >= 1500);
+        QVERIFY(counts[gfx::Collection::OpenMoji] >= 2400);
+        QVERIFY(counts[gfx::Collection::SimpleIcons] >= 3300);
+        qInfo("Grafiken: Fluent Color %d, Fluent Flat %d, OpenMoji %d, Simple Icons %d, Paket %.1f MB", counts[gfx::Collection::FluentColor],
+              counts[gfx::Collection::FluentFlat], counts[gfx::Collection::OpenMoji], counts[gfx::Collection::SimpleIcons],
+              QFileInfo(gfx::packPath()).size() / 1e6);
+        // Herkunft im Paket
+        QStringList licences;
+        for (const gfx::Source& s : gfx::sources())
+            licences << s.key + QLatin1Char('=') + s.license;
+        QCOMPARE(licences, QStringList({QStringLiteral("fc=MIT"), QStringLiteral("ff=MIT"), QStringLiteral("om=CC BY-SA 4.0"), QStringLiteral("si=CC0 1.0")}));
+        // Themen: alle mit Grafiken und einem Schaufenster; Anlässe aus der Stichwortdatei
+        QVERIFY(gfx::sets().size() >= 24);
+        for (const gfx::Set& s : gfx::sets()) {
+            QVERIFY2(s.items.size() >= 10 && s.showcase.size() >= 4, qPrintable(s.id));
+            QVERIFY2(!s.name.isEmpty(), qPrintable(s.id));
+        }
+        auto inSet = [](const QString& set, const QString& id) {
+            const gfx::Set* s = gfx::findSet(set);
+            return s && s->items.contains(gfx::indexOfId(id));
+        };
+        QVERIFY(inSet(QStringLiteral("christmas"), QStringLiteral("gfx-fc-1F384")));    // Weihnachtsbaum
+        QVERIFY(inSet(QStringLiteral("swiss"), QStringLiteral("gfx-om-1F1E8-1F1ED")));  // Schweizer Flagge
+        QVERIFY(inSet(QStringLiteral("easter"), QStringLiteral("gfx-ff-1F423")));      // schlüpfendes Küken
+        QVERIFY(inSet(QStringLiteral("animals"), QStringLiteral("gfx-om-1F98A")));     // Fuchs
+        QVERIFY(inSet(QStringLiteral("logos"), QStringLiteral("gfx-si-github")));
+        QCOMPARE(gfx::overview().size(), 8);
+        // Deutsche Namen (Stichwortdatei) in deutscher Oberfläche, sonst die englischen
+        QCOMPARE(gfx::englishName(gfx::indexOfId(QStringLiteral("gfx-fc-1F384"))), QStringLiteral("Christmas tree"));
+        QVERIFY(gfx::keywords(gfx::indexOfId(QStringLiteral("gfx-fc-1F384"))).contains(QStringLiteral("Weihnachtsbaum")));
+        // Dateien unverändert: OpenMoji mit ihrem Kopf, Simple Icons ein Pfad ohne Farbe (die Farbe kommt beim Einfügen)
+        const QByteArray om = gfx::svg(gfx::indexOfId(QStringLiteral("gfx-om-1F600")));
+        QVERIFY(om.startsWith("<svg id=\"emoji\"") && om.contains("viewBox=\"0 0 72 72\""));
+        const QByteArray si = gfx::svg(gfx::indexOfId(QStringLiteral("gfx-si-github")));
+        QVERIFY(si.contains("<title>GitHub</title>") && !si.contains("fill="));
+        // Lizenzen: Texte neben den anderen, in jedem Paket, im Fenster «Über TANGENTA» die verlangte Zeile zu OpenMoji
+        auto read = [](const QString& rel) {
+            QFile f(QStringLiteral(VEK_SOURCE_DIR "/") + rel);
+            return f.open(QIODevice::ReadOnly) ? QString::fromUtf8(f.readAll()) : QString();
+        };
+        QVERIFY(read(QStringLiteral("packaging/LICENSE-FluentEmoji.txt")).contains(QStringLiteral("Copyright (c) Microsoft Corporation")));
+        QVERIFY(read(QStringLiteral("packaging/LICENSE-OpenMoji.txt")).contains(QStringLiteral("Attribution-ShareAlike 4.0 International")));
+        QVERIFY(read(QStringLiteral("packaging/LICENSE-OpenMoji.txt")).contains(QStringLiteral("OpenMoji – the open-source emoji and icon project. License: CC BY-SA 4.0")));
+        QVERIFY(read(QStringLiteral("packaging/LICENSE-SimpleIcons.txt")).contains(QStringLiteral("CC0 1.0 Universal")));
+        for (const char* script : {"tools/package-windows.ps1", "packaging/linux/build-deb.sh", "packaging/linux/build-rpm.sh",
+                                   "packaging/macos/package-macos.sh", "packaging/flatpak/ch.tangenta.Tangenta.yml"}) {
+            const QString text = read(QString::fromLatin1(script));
+            QVERIFY2(text.contains(QStringLiteral("LICENSE-OpenMoji.txt")) && text.contains(QStringLiteral("LICENSE-FluentEmoji.txt"))
+                         && text.contains(QStringLiteral("LICENSE-SimpleIcons.txt")),
+                     script);
+        }
+        QVERIFY(read(QStringLiteral("tools/build-windows.ps1")).contains(QStringLiteral("graphics.pack")));
+        QVERIFY(read(QStringLiteral("CMakeLists.txt")).contains(QStringLiteral("resources/graphics/graphics.pack")));
+        QVERIFY(read(QStringLiteral("src/app/Splash.cpp")).contains(QStringLiteral("OpenMoji</a> – the open-source emoji and icon project. License: CC BY-SA 4.0")));
+
+        // Ohne Paket bzw. mit einer kaputten Datei
+        PerspectiveScope scope;
+        MainWindow window;
+        SimpleSidebar* bar = openSimple(window);
+        QVERIFY(bar);
+        QTemporaryDir tmp;
+        QFile broken(tmp.filePath(QStringLiteral("graphics.pack")));
+        QVERIFY(broken.open(QIODevice::WriteOnly));
+        broken.write("TGFXPACK kaputt");
+        broken.close();
+        const auto restore = qScopeGuard([] {
+            qunsetenv("TANGENTA_GRAPHICS_PACK");
+            simple::graphics::reload();
+        });
+        for (const QString& file : {tmp.filePath(QStringLiteral("fehlt.pack")), broken.fileName()}) {
+            qputenv("TANGENTA_GRAPHICS_PACK", file.toUtf8());
+            gfx::reload();
+            QVERIFY2(!gfx::available() && gfx::all().isEmpty() && gfx::sets().isEmpty(), qPrintable(file));
+            QVERIFY(!simple::makeElement(QStringLiteral("gfx-fc-1F384"), window.canvas()->editor()));
+            simple::ElementsRegister fresh(*bar);
+            fresh.ensureBuilt();
+            QVERIFY(fresh.catalog().section(simple::Section::Graphics).isEmpty());
+            QVERIFY(fresh.findChild<QLabel*>(QStringLiteral("simpleGraphicsMissing")));
+            QVERIFY(!fresh.overviewView(simple::Section::Graphics));
+            fresh.setSearchText(QStringLiteral("Herz"));
+            QVERIFY(!fresh.resultSections().contains(simple::Section::Graphics));
+            QVERIFY(fresh.resultSections().contains(simple::Section::Shapes));
+            fresh.openSection(simple::Section::Graphics);
+            QVERIFY(fresh.graphicsPane()->missingLabel());
+            QCOMPARE(bar->insertElement(QStringLiteral("gfx-fc-1F384")), InvalidNodeId);
+        }
+        qunsetenv("TANGENTA_GRAPHICS_PACK");
+        gfx::reload();
+        QVERIFY(gfx::available());
+        cleanDocuments(window);
+    }
+
+private:
+    // Kachel in der Liste einer Grafik-Seite (Thema oder Treffer) suchen und anklicken
+    static bool clickGraphic(simple::TileView* view, const QString& id) { return clickTile(view, id); }
+    // Alle Grafiken einer Gruppe (auch in SuperClips) mit ihrer Füllung
+    static int colourCount(const DrawObject& o)
+    {
+        return int(simple::graphics::mainColors(o, 50).size());
+    }
+
+private slots:
+    // Register: Übersicht, Suche (deutsch, englisch, Marken), Themen mit «Alle anzeigen», Stil-Chips, Einfügen per Klick
+    // (ein Rückgängig-Schritt, mitten auf der Seite, mit den eigenen Farben), Logos in der Markenfarbe, «Farben ändern» in der
+    // Kontextleiste; Bildschirmfotos hell und dunkel
+    void simpleGraphicsRegister()
+    {
+        namespace gfx = simple::graphics;
+        QVERIFY(gfx::available());
+        PerspectiveScope scope;
+        MainWindow window;
+        QElapsedTimer opening;
+        opening.start();
+        simple::ElementsRegister* reg = openElements(window);
+        QVERIFY(reg);
+        qInfo("Register mit %d Einträgen aufgebaut in %lld ms", int(reg->catalog().elements().size()), opening.elapsed());
+        Editor& ed = window.canvas()->editor();
+        const QSizeF page = ed.currentPage().size();
+        // Übersicht: acht Kacheln, gemischt aus mindestens drei Sammlungen
+        simple::TileView* overview = reg->overviewView(simple::Section::Graphics);
+        QVERIFY(overview);
+        QCOMPARE(overview->items().size(), 8);
+        QSet<QString> collections;
+        for (int row = 0; row < overview->items().size(); ++row)
+            collections << overview->idAt(row).mid(4, 2);
+        QVERIFY(collections.size() >= 3);
+        // Suche: deutsch (mit Faltung), englisch, Marken; die Grafiken erscheinen als eigene Gruppe
+        const QList<std::pair<QString, QString>> searches{
+            {QStringLiteral("Herz"), QStringLiteral("gfx-fc-2764")},          {QStringLiteral("Katze"), QStringLiteral("gfx-fc-1F431")},
+            {QStringLiteral("Pizza"), QStringLiteral("gfx-om-1F355")},         {QStringLiteral("Weihnachtsbaum"), QStringLiteral("gfx-fc-1F384")},
+            {QStringLiteral("Schweiz"), QStringLiteral("gfx-om-1F1E8-1F1ED")}, {QStringLiteral("Ruebli"), QStringLiteral("gfx-fc-1F955")},
+            {QStringLiteral("dog"), QStringLiteral("gfx-fc-1F436")},          {QStringLiteral("instagram"), QStringLiteral("gfx-si-instagram")},
+            {QStringLiteral("GitHub"), QStringLiteral("gfx-si-github")},       {QStringLiteral("Geschenk"), QStringLiteral("gfx-ff-1F381")}};
+        for (const auto& [word, id] : searches) {
+            reg->setSearchText(word);
+            QVERIFY2(reg->resultSections().contains(simple::Section::Graphics), qPrintable(word));
+            QStringList hits;
+            for (const simple::Catalog::Group& g : reg->catalog().search(word, simple::Section::Graphics))
+                for (int k : g.items)
+                    hits << reg->catalog().elements()[k].id;
+            QVERIFY2(hits.indexOf(id) >= 0 && hits.indexOf(id) < 60, qPrintable(QStringLiteral("%1: %2 an Stelle %3").arg(word, id).arg(hits.indexOf(id))));
+        }
+        reg->setSearchText(QStringLiteral("instagram"));
+        QCOMPARE(reg->resultSections().first(), simple::Section::Graphics);
+        QCOMPARE(resultIds(reg, simple::Section::Graphics).value(0), QStringLiteral("gfx-si-instagram"));
+        reg->setSearchText(QString());
+
+        // «Alle anzeigen»: die Themen, je eine Reihe und «Alle anzeigen ›»
+        QTest::mouseClick(reg->showAllButton(simple::Section::Graphics), Qt::LeftButton);
+        simple::GraphicsPane* pane = reg->graphicsPane();
+        QVERIFY(pane && pane->isVisible());
+        QCOMPARE(pane->page(), QStringLiteral("sets"));
+        for (const gfx::Set& s : gfx::sets()) {
+            QVERIFY2(pane->setTiles(s.id) && pane->setTiles(s.id)->items().size() == 4, qPrintable(s.id));
+            QVERIFY(pane->showAllButton(s.id));
+        }
+        // Thema «Tiere»: alle Grafiken in einer rollenden Liste, Kopf «‹ Grafiken» und der Name des Themas
+        QTest::mouseClick(pane->showAllButton(QStringLiteral("animals")), Qt::LeftButton);
+        QCOMPARE(pane->page(), QStringLiteral("set:animals"));
+        QCOMPARE(pane->listView()->items().size(), gfx::findSet(QStringLiteral("animals"))->items.size());
+        QCOMPARE(reg->backButton()->text(), SimpleSidebar::tr("‹ Grafiken"));
+        QCOMPARE(reg->findChild<QLabel*>(QStringLiteral("simpleElementsSectionTitle"))->text(), SimpleSidebar::tr("Tiere"));
+        // Stil-Chips: nur plastisch, gezeichnet bzw. flach
+        const QStringList prefixes{QString(), QStringLiteral("gfx-fc-"), QStringLiteral("gfx-om-"), QStringLiteral("gfx-ff-")};
+        for (int style = 1; style <= 3; ++style) {
+            QTest::mouseClick(pane->styleChips()[style], Qt::LeftButton);
+            simple::TileView* list = pane->listView();
+            QVERIFY(list->items().size() >= 60);
+            for (int row = 0; row < list->items().size(); ++row)
+                QVERIFY2(list->idAt(row).startsWith(prefixes[style]), qPrintable(list->idAt(row)));
+        }
+        QTest::mouseClick(pane->styleChips()[0], Qt::LeftButton);
+        // Zurück: erst zu den Themen, dann zur Übersicht
+        QTest::mouseClick(reg->backButton(), Qt::LeftButton);
+        QCOMPARE(pane->page(), QStringLiteral("sets"));
+        QCOMPARE(reg->backButton()->text(), SimpleSidebar::tr("‹ Elemente"));
+        QTest::mouseClick(reg->backButton(), Qt::LeftButton);
+        QCOMPARE(reg->currentPage(), QStringLiteral("overview"));
+        // Suche im Abschnitt: Treffer in der grossen Liste
+        reg->openSection(simple::Section::Graphics, QStringLiteral("Katze"));
+        QCOMPARE(pane->page(), QStringLiteral("results"));
+        QVERIFY(pane->listView()->rowOf(QStringLiteral("gfx-om-1F431")) >= 0);
+
+        // Einfügen per Klick: Fluent plastisch (Verläufe, Unschärfe) mitten auf die Seite, gewählt, ein Rückgängig-Schritt
+        reg->openSection(simple::Section::Graphics);
+        pane->openSet(QStringLiteral("animals"));
+        int undo = ed.document().undoCount();
+        QVERIFY(clickGraphic(pane->listView(), QStringLiteral("gfx-fc-1F98A")));
+        QCOMPARE(ed.document().undoCount(), undo + 1);
+        const auto* fox = node_cast<GroupObject>(ed.selectedObjects().value(0));
+        QVERIFY(fox && !fox->accent());
+        QVERIFY(QLineF(fox->boundingRect().center(), QPointF(page.width() / 2, page.height() / 2)).length() < 0.05);
+        QVERIFY(std::abs(fox->boundingRect().width() - page.width() / 3.0 * 0.75) < 0.5 || std::abs(fox->boundingRect().height() - page.width() / 3.0 * 0.75) < 0.5);
+        QCOMPARE(fox->name(), simple::elementName(QStringLiteral("gfx-fc-1F98A")));
+        QVERIFY(colourCount(*fox) >= 3);
+        bool gradients = false, blurred = false;
+        std::function<void(const DrawObject&)> walk = [&](const DrawObject& o) {
+            for (int i = 0; i < o.childCount(); ++i)
+                if (const auto* c = node_cast<DrawObject>(o.child(i)))
+                    walk(*c);
+            gradients = gradients || o.style().fill.isGradient();
+            blurred = blurred || o.effect(Effect::Blur).isActive();
+        };
+        walk(*fox);
+        QVERIFY(gradients && blurred);
+        // Kontextleiste: «Farben ändern» statt «Füllung»
+        auto visibleButton = [&window](const QString& name) -> QToolButton* {
+            for (QToolButton* b : window.findChildren<QToolButton*>(name))
+                if (b->isVisible())
+                    return b;
+            return nullptr;
+        };
+        QToolButton* colors = nullptr;
+        QTRY_VERIFY((colors = visibleButton(QStringLiteral("compactGraphicColors"))));
+        QVERIFY(!visibleButton(QStringLiteral("compactFillColor")));
+        // Farben ändern: Hauptfarbe anklicken, neue Farbe wählen; ein Rückgängig-Schritt, Schattierungen bleiben
+        const QList<Color> before = gfx::mainColors(*fox);
+        QVERIFY(before.size() >= 3);
+        QTest::mouseClick(colors, Qt::LeftButton);
+        auto* popup = colors->findChild<QFrame*>(QStringLiteral("simpleGraphicColors"));
+        QTRY_VERIFY(popup && popup->isVisible());
+        const QList<QToolButton*> swatches = popup->findChildren<QToolButton*>(QStringLiteral("graphicColorSwatch"));
+        QCOMPARE(swatches.size(), before.size());
+        QCOMPARE(swatches.first()->property("color").toString(), before.first().toHex());
+        QTest::mouseClick(swatches.first(), Qt::LeftButton);
+        auto* chooser = swatches.first()->findChild<SimpleColorPopup*>();
+        QTRY_VERIFY(chooser && chooser->isVisible());
+        const Color blue(47, 127, 216);
+        QToolButton* blueButton = nullptr;
+        for (QToolButton* b : chooser->findChildren<QToolButton*>(QStringLiteral("color")))
+            if (b->property("color").toString() == blue.toHex())
+                blueButton = b;
+        QVERIFY(blueButton);
+        undo = ed.document().undoCount();
+        QTest::mouseClick(blueButton, Qt::LeftButton);
+        QCOMPARE(ed.document().undoCount(), undo + 1);
+        const auto* recoloured = node_cast<GroupObject>(ed.selectedObjects().value(0));
+        QVERIFY(recoloured);
+        const QList<Color> after = gfx::mainColors(*recoloured);
+        auto close = [](const Color& a, const Color& b) { return std::abs(a.r - b.r) + std::abs(a.g - b.g) + std::abs(a.b - b.b) <= 9; };
+        QVERIFY(std::any_of(after.cbegin(), after.cend(), [&](const Color& c) { return close(c, blue); }));
+        QVERIFY(!std::any_of(after.cbegin(), after.cend(), [&](const Color& c) { return close(c, before.first()); }));
+        QVERIFY(std::any_of(after.cbegin(), after.cend(), [&](const Color& c) { return close(c, before[1]); })); // andere bleiben
+        if (popup)
+            popup->close();
+        ed.document().undo();
+        QCOMPARE(gfx::mainColors(*node_cast<GroupObject>(ed.selectedObjects().value(0))).first(), before.first());
+
+        // Gezeichnet (OpenMoji): Konturen wachsen mit der Grafik
+        undo = ed.document().undoCount();
+        QVERIFY(sidebarOf(window)->insertElement(QStringLiteral("gfx-om-1F98A")) != InvalidNodeId);
+        QCOMPARE(ed.document().undoCount(), undo + 1);
+        const DrawObject* drawn = ed.selectedObjects().value(0);
+        QVERIFY(drawn);
+        double strokeBefore = 0;
+        std::function<void(const DrawObject&)> stroke = [&](const DrawObject& o) {
+            for (int i = 0; i < o.childCount(); ++i)
+                if (const auto* c = node_cast<DrawObject>(o.child(i)))
+                    stroke(*c);
+            if (o.childCount() == 0 && o.style().stroke && o.style().strokeWidth > strokeBefore) {
+                QVERIFY(o.style().scaleWithObject);
+                strokeBefore = o.style().strokeWidth;
+            }
+        };
+        stroke(*drawn);
+        QVERIFY(strokeBefore > 0.3); // Kontur wie im Original: 2 von 72 Einheiten
+        ed.scaleSelection(2.0, 2.0);
+        const double strokeSmall = strokeBefore;
+        strokeBefore = 0;
+        stroke(*ed.selectedObjects().value(0));
+        QVERIFY(std::abs(strokeBefore - 2 * strokeSmall) < 0.01);
+        // Logo: eine Kurve in der Markenfarbe, Kontextleiste wie bei jeder Form
+        QVERIFY(sidebarOf(window)->insertElement(QStringLiteral("gfx-si-instagram")) != InvalidNodeId);
+        const DrawObject* logo = ed.selectedObjects().value(0);
+        QVERIFY(logo && node_cast<CurveObject>(logo));
+        const gfx::Graphic& insta = gfx::all()[gfx::indexOfId(QStringLiteral("gfx-si-instagram"))];
+        QCOMPARE(logo->style().fill, Fill::solid(*insta.brand));
+        QTRY_VERIFY(visibleButton(QStringLiteral("compactFillColor")) && !visibleButton(QStringLiteral("compactGraphicColors")));
+        // Ablegen an einer Stelle (Ziehen)
+        QVERIFY(sidebarOf(window)->insertElement(QStringLiteral("gfx-ff-1F381"), QPointF(40, 50)) != InvalidNodeId);
+        QVERIFY(QLineF(ed.selectedObjects().value(0)->boundingRect().center(), QPointF(40, 50)).length() < 0.05);
+
+        // Bildschirmfotos
+        const QString shots = qEnvironmentVariable("VEK_SCREENSHOT_DIR");
+        if (shots.isEmpty()) {
+            cleanDocuments(window);
+            return;
+        }
+        // Seiten voller Grafiken: je Sammlung eine, dazu ein Thema
+        auto pageOf = [&](const QStringList& ids, const QString& name) {
+            window.createDocument(QSizeF(210, 297), 1);
+            const int columns = 6;
+            const double cell = 210.0 / columns;
+            for (int k = 0; k < ids.size(); ++k) {
+                std::unique_ptr<DrawObject> o = simple::makeElement(ids[k], ed, cell * 0.8 / 0.75, simple::elementColors(ed));
+                if (!o)
+                    continue;
+                ed.insertCentered(std::move(o), QPointF(cell * (k % columns + 0.5), 14 + cell * (k / columns + 0.5)), QStringLiteral("Grafik"));
+            }
+            ed.clearSelection();
+            QImage::fromData(templates::renderThumbnail(*window.canvas(), 0, 1500), "PNG").save(shots + QStringLiteral("/grafiken-seite-%1.png").arg(name));
+        };
+        for (const auto& [set, prefix] : {std::pair{QStringLiteral("smileys"), QStringLiteral("gfx-fc-")}, std::pair{QStringLiteral("animals"), QStringLiteral("gfx-om-")},
+                                          std::pair{QStringLiteral("food"), QStringLiteral("gfx-ff-")}, std::pair{QStringLiteral("logos"), QStringLiteral("gfx-si-")},
+                                          std::pair{QStringLiteral("christmas"), QString()}, std::pair{QStringLiteral("swiss"), QString()}}) {
+            QStringList ids;
+            for (int i : gfx::findSet(set)->items)
+                if (ids.size() < 48 && (prefix.isEmpty() || gfx::elementId(i).startsWith(prefix)))
+                    ids << gfx::elementId(i);
+            pageOf(ids, set + (prefix.isEmpty() ? QString() : QLatin1Char('-') + prefix.mid(4, 2)));
+        }
+        // Vergleich mit der SVG-Darstellung von Qt (links das Original, rechts der Import)
+        {
+            QStringList ids;
+            for (const char* key : {"fc-1F600", "fc-1F60D", "fc-1F602", "fc-1F973", "fc-1F98A", "fc-1F984", "fc-1F355", "fc-1F384", "fc-1F381",
+                                    "fc-1F389", "fc-1F3C6", "fc-1F680", "fc-2764", "fc-1F44D", "fc-1F31E", "fc-1F308", "fc-1F33B", "fc-1F4F7",
+                                    "fc-1F3B8", "fc-1F697", "fc-1F3E0", "fc-1F4DA", "fc-1F9C0", "fc-26C4", "fc-1F61A", "fc-1F917",
+                                    "fc-1F92D", "fc-263A", "fc-1F605", "fc-1F636-200D-1F32B", "si-instagram", "si-threads", "si-discord",
+                                    "si-signal", "si-reddit", "si-whatsapp", "om-1F600", "om-1F98A", "om-1F384", "ff-1F600", "ff-1F98A", "ff-1F384"})
+                ids << QStringLiteral("gfx-") + QLatin1String(key);
+            window.createDocument(QSizeF(300, 350), 1);
+            const int columns = 6;
+            const double cell = 300.0 / columns;
+            QImage reference(1500, 1750, QImage::Format_ARGB32_Premultiplied);
+            reference.fill(Qt::white);
+            QPainter p(&reference);
+            for (int k = 0; k < ids.size(); ++k) {
+                const int i = gfx::indexOfId(ids[k]);
+                QSvgRenderer svg(gfx::svg(i));
+                const double px = 1500.0 / 300.0;
+                const QRectF r(cell * (k % columns) * px + 0.1 * cell * px, cell * (k / columns) * px + 0.1 * cell * px, 0.8 * cell * px, 0.8 * cell * px);
+                svg.render(&p, r);
+                std::unique_ptr<DrawObject> o = simple::makeElement(ids[k], ed, cell * 0.8 / 0.75, simple::elementColors(ed));
+                if (o)
+                    ed.insertCentered(std::move(o), QPointF(cell * (k % columns + 0.5), cell * (k / columns + 0.5)), QStringLiteral("Grafik"));
+            }
+            p.end();
+            ed.clearSelection();
+            const QImage ours = QImage::fromData(templates::renderThumbnail(*window.canvas(), 0, 1500), "PNG");
+            QImage both(3000 + 20, 1750, QImage::Format_ARGB32_Premultiplied);
+            both.fill(Qt::lightGray);
+            QPainter q(&both);
+            q.drawImage(0, 0, reference);
+            q.drawImage(1520, 0, ours.scaled(1500, 1750, Qt::KeepAspectRatio, Qt::SmoothTransformation));
+            q.end();
+            both.save(shots + QStringLiteral("/grafiken-vergleich.png"));
+        }
+        // Register: Übersicht (Abschnitt Grafiken), Themen, ein Thema, Logos, Treffer, «Farben ändern»
+        window.createDocument(QSizeF(210, 297), 1);
+        QVERIFY(sidebarOf(window)->insertElement(QStringLiteral("gfx-fc-1F973")) != InvalidNodeId);
+        elementsSchemes(window, [&](const QString& prefix) {
+            reg->setSearchText(QString());
+            reg->showOverview();
+            if (auto* area = reg->findChild<QScrollArea*>(QStringLiteral("simpleElementsOverview")))
+                if (QWidget* label = reg->findChild<QLabel*>(QStringLiteral("simpleSection-graphics")))
+                    area->verticalScrollBar()->setValue(label->mapTo(area->widget(), QPoint(0, 0)).y() - 40);
+            reg->flushThumbnails();
+            elementsShot(window, QStringLiteral("grafiken-uebersicht-") + prefix);
+            reg->openSection(simple::Section::Graphics);
+            reg->flushThumbnails();
+            elementsShot(window, QStringLiteral("grafiken-themen-") + prefix);
+            pane->openSet(QStringLiteral("animals"));
+            reg->flushThumbnails();
+            elementsShot(window, QStringLiteral("grafiken-tiere-") + prefix);
+            pane->openSet(QStringLiteral("logos"));
+            reg->flushThumbnails();
+            elementsShot(window, QStringLiteral("grafiken-logos-") + prefix);
+            reg->setSearchText(QStringLiteral("Herz"));
+            reg->flushThumbnails();
+            elementsShot(window, QStringLiteral("grafiken-suche-") + prefix);
+            reg->setSearchText(QString());
+            ed.setSelection({});
+            QVERIFY(sidebarOf(window)->insertElement(QStringLiteral("gfx-fc-1F973")) != InvalidNodeId);
+            QTRY_VERIFY((colors = visibleButton(QStringLiteral("compactGraphicColors"))));
+            QTest::mouseClick(colors, Qt::LeftButton);
+            if (auto* open = colors->findChild<QFrame*>(QStringLiteral("simpleGraphicColors"))) {
+                QTest::qWait(60);
+                QImage shot = window.grab().toImage();
+                QPainter s(&shot);
+                const QPoint at = window.mapFromGlobal(open->mapToGlobal(QPoint(0, 0)));
+                s.drawPixmap(at, open->grab());
+                s.end();
+                shot.save(shots + QStringLiteral("/elemente-grafiken-farben-") + prefix + QStringLiteral(".png"));
+                open->close();
+            }
+        });
+        cleanDocuments(window);
+    }
+
+private:
+    static SimpleSidebar* sidebarOf(MainWindow& window) { return window.simpleSidebar(); }
+
+private slots:
+
+    // --- Perspektiven für Umsteiger «Adobe® Illustrator®» und «Adobe® InDesign®» (ROKA 15.12.2026) -----------------
+
+private:
+    // Kürzel aller Befehle eines Fensters (Aktion -> Tasten), zum Vergleich vor und nach einem Ausflug in andere
+    // Perspektiven
+    static QHash<QAction*, QStringList> switcherShortcutSnapshot(MainWindow& window)
+    {
+        QHash<QAction*, QStringList> out;
+        for (QAction* a : window.findChildren<QAction*>()) {
+            QStringList keys;
+            for (const QKeySequence& k : a->shortcuts())
+                keys << k.toString(QKeySequence::PortableText);
+            out.insert(a, keys);
+        }
+        return out;
+    }
+    static QString switcherSnapshotDiff(const QHash<QAction*, QStringList>& before, const QHash<QAction*, QStringList>& after)
+    {
+        QStringList out;
+        for (auto it = before.cbegin(); it != before.cend(); ++it)
+            if (after.value(it.key()) != it.value())
+                out << QStringLiteral("%1 «%2»: %3 -> %4")
+                           .arg(it.key()->objectName(), it.key()->text(), it.value().join(QLatin1Char(',')),
+                                after.value(it.key()).join(QLatin1Char(',')));
+        return out.join(QStringLiteral("; "));
+    }
+    // Reitergruppe eines Andockfensters: Namen sortiert, mit ihm selbst, durch Kommas getrennt
+    static QString switcherDockGroup(MainWindow& window, const QString& name)
+    {
+        QDockWidget* dock = window.findChild<QDockWidget*>(name);
+        QStringList out{name};
+        if (dock)
+            for (QDockWidget* t : window.tabifiedDockWidgets(dock))
+                out << t->objectName();
+        out.sort();
+        return out.join(QLatin1Char(','));
+    }
+    static void switcherShot(QWidget& w, const QString& name)
+    {
+        if (const QString dir = qEnvironmentVariable("VEK_SCREENSHOT_DIR"); !dir.isEmpty())
+            w.grab().save(dir + QStringLiteral("/umsteiger-") + name + QStringLiteral(".png"));
+    }
+    static QAction* switcherAction(MainWindow& window, const char* id)
+    {
+        return window.findChild<QAction*>(QString::fromLatin1(id));
+    }
+    // Andockfenster zu sehen (in einer Reitergruppe: vorderster Reiter)
+    static bool switcherFront(MainWindow& window, const QString& name)
+    {
+        return perspective::dockInFront(&window, window.findChild<QDockWidget*>(name));
+    }
+    // Reiterleisten der Andockfenster (für Fehlermeldungen): sichtbar, vorderster Reiter, alle Reiter
+    static QString switcherTabBars(MainWindow& window)
+    {
+        QStringList out;
+        for (QTabBar* bar : window.findChildren<QTabBar*>(Qt::FindDirectChildrenOnly)) {
+            QStringList tabs;
+            for (int i = 0; i < bar->count(); ++i)
+                tabs << bar->tabText(i);
+            out << QStringLiteral("[%1 %2: %3]").arg(bar->isVisible() ? QStringLiteral("sichtbar") : QStringLiteral("aus"))
+                       .arg(bar->currentIndex())
+                       .arg(tabs.join(QLatin1Char(',')));
+        }
+        return out.join(QLatin1Char(' '));
+    }
+
+private slots:
+    // Wechsel über den Knopf «Für Umsteiger» und zurück: Dokument, Auswahl und Rückgängig bleiben, alle Menüs von
+    // «Fortgeschritten»; Anordnung ab Werk je Perspektive; Lage je Perspektive gespeichert, Zurücksetzen, nächster Start,
+    // eigene Perspektive auf Grundlage von Illustrator
+    void perspectiveSwitcherRoundTrip()
+    {
+        PerspectiveScope scope;
+        MainWindow window;
+        window.resize(1366, 768);
+        window.show();
+        QVERIFY(QTest::qWaitForWindowExposed(&window));
+        PerspectiveManager* perspectives = window.perspectives();
+        Editor& ed = window.canvas()->editor();
+        const auto clean = qScopeGuard([&ed] {
+            for (int i = 0; i < ed.documentCount(); ++i)
+                ed.documentAt(i).setClean();
+        });
+        const QStringList advancedBar = menuBarNames(window);
+        const NodeId rect = ed.addObject(std::make_unique<RectangleObject>(QSizeF(40, 30)), QStringLiteral("Rechteck"));
+        ed.setSelection({rect});
+        const Document* doc = &ed.document();
+        const int undo = ed.document().undoCount();
+        // Umschalter: ein Dropdown mit der aktuellen Perspektive; sein Menü hat alle vier (Umsteiger unter einer Überschrift)
+        QToolButton* switcher = perspectives->switcher();
+        QVERIFY(switcher && switcher->menu() == perspectives->menu());
+        QTRY_VERIFY(switcher->isVisible());
+        QCOMPARE(switcher->text(), QStringLiteral("Fortgeschritten"));
+        emit switcher->menu()->aboutToShow();
+        QStringList items;
+        for (QAction* a : switcher->menu()->actions())
+            items << (a->isSeparator() ? QStringLiteral("-") : a->objectName());
+        QCOMPARE(items.join(QLatin1Char(' ')), QStringLiteral("perspectiveChooseSimple perspectiveChooseAdvanced - perspectiveSwitchersCaption "
+                                                             "perspectiveChooseIllustrator perspectiveChooseInDesign - perspectiveSaveAs "
+                                                             "perspectiveReset perspectiveDelete"));
+        QVERIFY(perspectives->chooseAction(Perspective::Advanced)->isChecked());
+        QSignalSpy changed(perspectives, &PerspectiveManager::changed);
+        QVERIFY(switchVia(window, Perspective::Illustrator));
+        QCOMPARE(changed.size(), 1);
+        QCOMPARE(switcher->text(), QStringLiteral("Adobe® Illustrator®"));
+        QVERIFY(perspectives->chooseAction(Perspective::Illustrator)->isChecked());
+        QVERIFY(!perspectives->chooseAction(Perspective::Advanced)->isChecked());
+        QVERIFY(switcher->toolTip().contains(QStringLiteral("Illustrator-Benutzer")));
+        // Die Ecke der Menüleiste passt sich dem längeren Namen an: nichts abgeschnitten
+        QTRY_VERIFY(switcher->width() >= switcher->sizeHint().width());
+        // Alle Befehle wie in «Fortgeschritten»
+        QCOMPARE(menuBarNames(window), advancedBar);
+        QVERIFY(&ed.document() == doc);
+        QCOMPARE(ed.selection(), QList<NodeId>{rect});
+        QCOMPARE(ed.document().undoCount(), undo);
+        // Anordnung Illustrator: Werkzeugspalte links, Steuerung oben, keine Standardleiste, Bedienfelder rechts
+        QTest::qWait(30);
+        QVERIFY(!shown(window, QStringLiteral("standard")));
+        QVERIFY(shown(window, QStringLiteral("propertyBar")) && shown(window, QStringLiteral("toolbox")));
+        QVERIFY(shown(window, QStringLiteral("palette")) && !shown(window, QStringLiteral("documentPaletteBar")));
+        QCOMPARE(window.toolBarArea(window.findChild<QToolBar*>(QStringLiteral("toolbox"))), Qt::LeftToolBarArea);
+        QCOMPARE(window.toolBarArea(window.findChild<QToolBar*>(QStringLiteral("propertyBar"))), Qt::TopToolBarArea);
+        for (const QString& name : {QStringLiteral("objectProperties"), QStringLiteral("objectManager"), QStringLiteral("pages"),
+                                    QStringLiteral("transform"), QStringLiteral("shaping"), QStringLiteral("symbols")})
+            QCOMPARE(window.dockWidgetArea(window.findChild<QDockWidget*>(name)), Qt::RightDockWidgetArea);
+        QCOMPARE(switcherDockGroup(window, QStringLiteral("objectProperties")), QStringLiteral("objectManager,objectProperties,pages"));
+        QCOMPARE(switcherDockGroup(window, QStringLiteral("transform")), QStringLiteral("shaping,symbols,transform"));
+        QVERIFY(switcherFront(window, QStringLiteral("objectProperties")) && switcherFront(window, QStringLiteral("transform")));
+        QVERIFY(!switcherFront(window, QStringLiteral("objectManager")) && !switcherFront(window, QStringLiteral("lens")));
+        auto* propertiesDock = window.findChild<QDockWidget*>(QStringLiteral("objectProperties"));
+        auto* transformDock = window.findChild<QDockWidget*>(QStringLiteral("transform"));
+        QVERIFY2(propertiesDock->geometry().bottom() < transformDock->geometry().top(), "obere Gruppe über der unteren");
+        QVERIFY2(propertiesDock->width() >= 200, qPrintable(QString::number(propertiesDock->width())));
+        QVERIFY2(propertiesDock->height() >= 150 && transformDock->height() >= 120,
+                 qPrintable(QStringLiteral("%1 %2").arg(propertiesDock->height()).arg(transformDock->height())));
+        // Lage dieser Perspektive ändern: Linse dazu, Symbol-Manager weg
+        window.findChild<QDockWidget*>(QStringLiteral("lens"))->show();
+        window.findChild<QDockWidget*>(QStringLiteral("lens"))->raise(); // wie über Fenster › Andockfenster
+        window.findChild<QDockWidget*>(QStringLiteral("symbols"))->close();
+        QTRY_VERIFY(switcherFront(window, QStringLiteral("lens")));
+        // InDesign: Seiten und Objekt-Manager oben, Stile, Texteigenschaften und Objekteigenschaften unten
+        perspectives->setCurrent(Perspective::InDesign);
+        QCOMPARE(switcher->text(), QStringLiteral("Adobe® InDesign®"));
+        QTRY_VERIFY(switcher->width() >= switcher->sizeHint().width());
+        QCOMPARE(menuBarNames(window), advancedBar);
+        QTest::qWait(30);
+        QVERIFY(!shown(window, QStringLiteral("standard")) && shown(window, QStringLiteral("toolbox")));
+        QCOMPARE(switcherDockGroup(window, QStringLiteral("pages")), QStringLiteral("objectManager,pages"));
+        QCOMPARE(switcherDockGroup(window, QStringLiteral("styles")), QStringLiteral("objectProperties,styles,textProperties"));
+        QVERIFY(switcherFront(window, QStringLiteral("pages")) && switcherFront(window, QStringLiteral("styles")));
+        QVERIFY(!switcherFront(window, QStringLiteral("lens")));
+        QVERIFY(window.findChild<QDockWidget*>(QStringLiteral("pages"))->geometry().bottom()
+                < window.findChild<QDockWidget*>(QStringLiteral("styles"))->geometry().top());
+        // Lineale und Hilfslinien (gemeinsame Ansicht) sind an
+        QVERIFY(Options::instance().flag(QStringLiteral("ws/custom/bar/rulers")));
+        // zurück nach Illustrator: die eigene Lage; Zurücksetzen: Vorgabe
+        perspectives->setCurrent(Perspective::Illustrator);
+        QVERIFY(switcherFront(window, QStringLiteral("lens")));
+        QVERIFY(!window.findChild<QDockWidget*>(QStringLiteral("symbols"))->isVisibleTo(&window)
+                && switcherDockGroup(window, QStringLiteral("transform")) == QStringLiteral("lens,shaping,transform"));
+        perspectives->reset();
+        QVERIFY(!switcherFront(window, QStringLiteral("lens")));
+        QCOMPARE(switcherDockGroup(window, QStringLiteral("transform")), QStringLiteral("shaping,symbols,transform"));
+        // Fortgeschritten und Einfach: wie ab Werk
+        perspectives->setCurrent(Perspective::Advanced);
+        QVERIFY(perspectives->chooseAction(Perspective::Advanced)->isChecked());
+        QCOMPARE(switcher->text(), QStringLiteral("Fortgeschritten"));
+        QVERIFY(shown(window, QStringLiteral("standard")) && shown(window, QStringLiteral("toolbox")));
+        QVERIFY(shown(window, QStringLiteral("palette")) && shown(window, QStringLiteral("documentPaletteBar")));
+        QVERIFY(switcherFront(window, QStringLiteral("objectManager")) && !switcherFront(window, QStringLiteral("pages")));
+        QVERIFY(!switcherFront(window, QStringLiteral("lens")));
+        perspectives->setCurrent(Perspective::Simple);
+        QVERIFY(!shown(window, QStringLiteral("toolbox")) && !switcherFront(window, QStringLiteral("objectManager")));
+        QVERIFY(shown(window, QStringLiteral("propertyBar")));
+        // Fenster › Perspektive: die vier eingebauten
+        emit perspectives->menu()->aboutToShow();
+        QStringList entries;
+        for (QAction* a : perspectives->menu()->actions())
+            if (!a->isSeparator())
+                entries << a->objectName();
+        QCOMPARE(entries, (QStringList{QStringLiteral("perspectiveChooseSimple"), QStringLiteral("perspectiveChooseAdvanced"),
+                                       QStringLiteral("perspectiveSwitchersCaption"), QStringLiteral("perspectiveChooseIllustrator"),
+                                       QStringLiteral("perspectiveChooseInDesign"), QStringLiteral("perspectiveSaveAs"),
+                                       QStringLiteral("perspectiveReset"), QStringLiteral("perspectiveDelete")}));
+        QAction* chooseInDesign = window.findChild<QAction*>(QStringLiteral("perspectiveChooseInDesign"));
+        chooseInDesign->trigger();
+        QTRY_COMPARE(perspectives->current(), Perspective::InDesign);
+        QVERIFY(chooseInDesign->isChecked());
+        QVERIFY(perspectives->currentTitle() == QStringLiteral("Adobe® InDesign®"));
+        // Eigene Perspektive auf Grundlage von Illustrator
+        perspectives->setCurrent(Perspective::Illustrator);
+        perspectives->saveAs(QStringLiteral("Umstieg"));
+        QVERIFY(perspectives->customLevel(QStringLiteral("Umstieg")) == Perspective::Illustrator);
+        {
+            QSettings s;
+            s.beginGroup(QStringLiteral("perspectives/custom"));
+            QCOMPARE(s.value(s.childGroups().value(0) + QStringLiteral("/level")).toString(), QStringLiteral("Illustrator"));
+        }
+        QCOMPARE(switcher->text(), QStringLiteral("Umstieg"));
+        QVERIFY(switcher->toolTip().contains(QStringLiteral("«Umstieg»")) && switcher->toolTip().contains(QStringLiteral("Illustrator")));
+        perspectives->setCurrent(Perspective::Advanced);
+        QVERIFY(perspectives->setCustom(QStringLiteral("Umstieg")));
+        QCOMPARE(perspectives->current(), Perspective::Illustrator);
+        QVERIFY(perspectives->remove(QStringLiteral("Umstieg")));
+        QCOMPARE(perspectives->current(), Perspective::Illustrator);
+        // Beim Beenden gespeichert, beim nächsten Start wieder da
+        perspectives->setCurrent(Perspective::InDesign);
+        window.findChild<QDockWidget*>(QStringLiteral("lens"))->show();
+        window.findChild<QDockWidget*>(QStringLiteral("lens"))->raise();
+        QTRY_VERIFY(switcherFront(window, QStringLiteral("lens")));
+        perspectives->saveSettings();
+        QCOMPARE(QSettings().value(QStringLiteral("ui/perspective")).toString(), QStringLiteral("InDesign"));
+        QVERIFY(!QSettings().value(QStringLiteral("perspectives/indesign/state")).toByteArray().isEmpty());
+        QVERIFY(!QSettings().value(QStringLiteral("perspectives/illustrator/state")).toByteArray().isEmpty());
+        // window/state behält die Lage von «Fortgeschritten» (ältere Versionen)
+        QCOMPARE(QSettings().value(QStringLiteral("window/state")).toByteArray(), perspectives->storedState(Perspective::Advanced));
+        ed.document().setClean();
+        MainWindow again;
+        again.resize(1366, 768);
+        again.show();
+        QVERIFY(QTest::qWaitForWindowExposed(&again));
+        QCOMPARE(again.perspectives()->current(), Perspective::InDesign);
+        QVERIFY(switcherFront(again, QStringLiteral("lens")) && !shown(again, QStringLiteral("standard")));
+        again.canvas()->editor().document().setClean();
+    }
+
+    // Kürzel der Umsteiger: gelten nur in ihrer Perspektive, gewinnen bei gleicher Taste, die Menüs zeigen sie;
+    // «Fortgeschritten» und «Einfach» behalten genau ihre Kürzel
+    void perspectiveSwitcherShortcuts()
+    {
+        PerspectiveScope scope;
+        MainWindow window;
+        window.resize(1366, 768);
+        window.show();
+        window.activateWindow();
+        QVERIFY(QTest::qWaitForWindowActive(&window));
+        PerspectiveManager* perspectives = window.perspectives();
+        Canvas* canvas = window.canvas();
+        Editor& ed = canvas->editor();
+        const auto clean = qScopeGuard([&ed] {
+            for (int i = 0; i < ed.documentCount(); ++i)
+                ed.documentAt(i).setClean();
+        });
+        const auto viewMode = qScopeGuard([] { Options::instance().set(QStringLiteral("doc/general/viewMode"), 4); });
+        // Vorher (einmal in «Einfach», damit dessen Menüs schon gebaut sind)
+        perspectives->setCurrent(Perspective::Simple);
+        const QHash<QAction*, QStringList> simple = switcherShortcutSnapshot(window);
+        perspectives->setCurrent(Perspective::Advanced);
+        const QHash<QAction*, QStringList> advanced = switcherShortcutSnapshot(window);
+        // Fortgeschritten: wie bisher (M = Maschenfüllung, V ohne Wirkung, Strg+U = Gruppierung aufheben)
+        QCOMPARE(switcherAction(window, "arrangeUngroup")->shortcut(), QKeySequence(Qt::CTRL | Qt::Key_U));
+        QCOMPARE(switcherAction(window, "tool:rectangle")->shortcut(), QKeySequence(Qt::Key_F6));
+        QVERIFY(switcherAction(window, "tool:rectangle")->toolTip().contains(QStringLiteral("F6")));
+        canvas->setFocus();
+        QTest::keyClick(canvas, Qt::Key_M);
+        QCOMPARE(canvas->toolId(), ToolId::Mesh);
+        QTest::keyClick(canvas, Qt::Key_V);
+        QCOMPARE(canvas->toolId(), ToolId::Mesh);
+        canvas->setTool(ToolId::Pick);
+
+        // Illustrator
+        perspectives->setCurrent(Perspective::Illustrator);
+        canvas->setFocus();
+        const QList<std::pair<Qt::Key, ToolId>> tools{{Qt::Key_M, ToolId::Rectangle}, {Qt::Key_L, ToolId::Ellipse}, {Qt::Key_P, ToolId::Pen},
+                                                      {Qt::Key_A, ToolId::Shape},     {Qt::Key_N, ToolId::Freehand}, {Qt::Key_B, ToolId::ArtisticMedia},
+                                                      {Qt::Key_E, ToolId::FreeTransform}, {Qt::Key_G, ToolId::InteractiveFill},
+                                                      {Qt::Key_I, ToolId::AttributePipette}, {Qt::Key_H, ToolId::Pan},
+                                                      {Qt::Key_Z, ToolId::Zoom},      {Qt::Key_V, ToolId::Pick}};
+        for (const auto& [key, tool] : tools) {
+            QTest::keyClick(canvas, key);
+            QVERIFY2(canvas->toolId() == tool, qPrintable(QKeySequence(key).toString()));
+        }
+        QTest::keyClick(canvas, Qt::Key_E, Qt::ShiftModifier);
+        QCOMPARE(canvas->toolId(), ToolId::Eraser);
+        canvas->setTool(ToolId::Pick);
+        // gleiche Taste: die von Illustrator gilt (F6 = Farbe, das Rechteck hat M), die Menüs zeigen sie
+        QVERIFY(!switcherAction(window, "tool:rectangle")->shortcuts().contains(QKeySequence(Qt::Key_F6)));
+        QCOMPARE(switcherAction(window, "fillUniform")->shortcut(), QKeySequence(Qt::Key_F6));
+        QCOMPARE(switcherAction(window, "arrangeUngroup")->shortcut(), QKeySequence(Qt::CTRL | Qt::SHIFT | Qt::Key_G));
+        QVERIFY(!switcherAction(window, "arrangeUngroup")->shortcuts().contains(QKeySequence(Qt::CTRL | Qt::Key_U)));
+        QCOMPARE(switcherAction(window, "viewAlignGuides")->shortcut(), QKeySequence(Qt::CTRL | Qt::Key_U));
+        QCOMPARE(switcherAction(window, "arrangeToCurves")->shortcut(), QKeySequence(Qt::CTRL | Qt::SHIFT | Qt::Key_O));
+        QCOMPARE(switcherAction(window, "fileQuit")->shortcut(), QKeySequence(Qt::CTRL | Qt::Key_Q));
+        QCOMPARE(switcherAction(window, "fileImport")->shortcut(), QKeySequence(Qt::CTRL | Qt::SHIFT | Qt::Key_P));
+        QCOMPARE(switcherAction(window, "editRepeat")->shortcut(), QKeySequence(Qt::CTRL | Qt::Key_D));
+        QVERIFY(switcherAction(window, "editDuplicate")->shortcuts().isEmpty()); // Strg+D gehört «Erneut transformieren»
+        // übrige TANGENTA-Kürzel bleiben (F10 Form, Strg+L Kombinieren daneben Strg+8)
+        QCOMPARE(switcherAction(window, "tool:shape")->shortcut(), QKeySequence(Qt::Key_F10));
+        QCOMPARE(switcherAction(window, "arrangeCombine")->shortcuts(),
+                 (QList<QKeySequence>{QKeySequence(Qt::CTRL | Qt::Key_8), QKeySequence(Qt::CTRL | Qt::Key_L)}));
+        // Kurzinfo der Werkzeuge mit dem Kürzel, das gilt
+        QVERIFY2(switcherAction(window, "tool:rectangle")->toolTip().endsWith(QStringLiteral("(M)")),
+                 qPrintable(switcherAction(window, "tool:rectangle")->toolTip()));
+        // Befehle über die Tasten
+        const NodeId a = ed.addObject(std::make_unique<RectangleObject>(QSizeF(20, 20)), QStringLiteral("A"));
+        const NodeId b = ed.addObject(std::make_unique<RectangleObject>(QSizeF(10, 30)), QStringLiteral("B"));
+        ed.setSelection({a, b});
+        canvas->setFocus();
+        QTest::keyClick(canvas, Qt::Key_G, Qt::ControlModifier);
+        QCOMPARE(ed.selectedObjects().size(), 1);
+        QVERIFY(node_cast<GroupObject>(ed.selectedObjects().first()));
+        QTest::keyClick(canvas, Qt::Key_G, Qt::ControlModifier | Qt::ShiftModifier);
+        QCOMPARE(ed.selectedObjects().size(), 2);
+        ed.setSelection({a});
+        QTest::keyClick(canvas, Qt::Key_O, Qt::ControlModifier | Qt::ShiftModifier);
+        QVERIFY(node_cast<CurveObject>(ed.selectedObjects().value(0)));
+        const NodeId curve = ed.selection().value(0);
+        QTest::keyClick(canvas, Qt::Key_2, Qt::ControlModifier);
+        QVERIFY(ed.document().findAs<DrawObject>(curve)->locked());
+        QTest::keyClick(canvas, Qt::Key_2, Qt::ControlModifier | Qt::AltModifier);
+        QVERIFY(!ed.document().findAs<DrawObject>(curve)->locked());
+        // Ansicht: Strg+Y Umriss ein und zurück, Strg+1 = 100 %, F7 Objekt-Manager ein/aus
+        Options::instance().set(QStringLiteral("doc/general/viewMode"), 4);
+        QTest::keyClick(canvas, Qt::Key_Y, Qt::ControlModifier);
+        QCOMPARE(Options::instance().integer(QStringLiteral("doc/general/viewMode")), 3);
+        QTest::keyClick(canvas, Qt::Key_Y, Qt::ControlModifier);
+        QCOMPARE(Options::instance().integer(QStringLiteral("doc/general/viewMode")), 4);
+        canvas->setZoomPercent(37);
+        QTest::keyClick(canvas, Qt::Key_1, Qt::ControlModifier);
+        QVERIFY2(std::abs(canvas->zoomPercent() - 100.0) < 0.5, qPrintable(QString::number(canvas->zoomPercent())));
+        QVERIFY2(!switcherFront(window, QStringLiteral("objectManager")), qPrintable(switcherTabBars(window)));
+        QTest::keyClick(canvas, Qt::Key_F7);
+        QTRY_VERIFY(switcherFront(window, QStringLiteral("objectManager")));
+        canvas->setFocus();
+        QTest::keyClick(canvas, Qt::Key_F7);
+        QTRY_VERIFY(!switcherFront(window, QStringLiteral("objectManager")));
+
+        // InDesign
+        perspectives->setCurrent(Perspective::InDesign);
+        QCOMPARE(switcherAction(window, "fileImport")->shortcut(), QKeySequence(Qt::CTRL | Qt::Key_D));
+        QCOMPARE(switcherAction(window, "editDuplicate")->shortcut(), QKeySequence(Qt::CTRL | Qt::SHIFT | Qt::ALT | Qt::Key_D));
+        QCOMPARE(switcherAction(window, "arrangeLock")->shortcut(), QKeySequence(Qt::CTRL | Qt::Key_L));
+        QCOMPARE(switcherAction(window, "arrangeCombine")->shortcuts(), QList<QKeySequence>{QKeySequence(Qt::CTRL | Qt::Key_8)});
+        QCOMPARE(switcherAction(window, "outlinePen")->shortcut(), QKeySequence(Qt::Key_F10));
+        QVERIFY(switcherAction(window, "editRepeat")->shortcuts().contains(QKeySequence(Qt::CTRL | Qt::ALT | Qt::Key_4)));
+        QCOMPARE(switcherAction(window, "fileQuit")->shortcut(), QKeySequence(Qt::CTRL | Qt::Key_Q));
+        // Seiten: Umschalt+Bild↓ / Bild↑ blättern (in «Fortgeschritten» Anordnung auf der Ebene)
+        ed.insertPage(1);
+        ed.setCurrentPageIndex(0);
+        canvas->setFocus();
+        QTest::keyClick(canvas, Qt::Key_PageDown, Qt::ShiftModifier);
+        QCOMPARE(ed.currentPageIndex(), 1);
+        QTest::keyClick(canvas, Qt::Key_PageUp, Qt::ShiftModifier);
+        QCOMPARE(ed.currentPageIndex(), 0);
+        QTest::keyClick(canvas, Qt::Key_M);
+        QCOMPARE(canvas->toolId(), ToolId::Rectangle);
+        canvas->setTool(ToolId::Pick);
+
+        // Zurück: alle Kürzel wie vorher, in «Fortgeschritten» und in «Einfach»
+        perspectives->setCurrent(Perspective::Advanced);
+        QVERIFY2(switcherSnapshotDiff(advanced, switcherShortcutSnapshot(window)).isEmpty(),
+                 qPrintable(switcherSnapshotDiff(advanced, switcherShortcutSnapshot(window))));
+        QVERIFY(switcherAction(window, "tool:rectangle")->toolTip().contains(QStringLiteral("F6")));
+        perspectives->setCurrent(Perspective::Simple);
+        QVERIFY2(switcherSnapshotDiff(simple, switcherShortcutSnapshot(window)).isEmpty(),
+                 qPrintable(switcherSnapshotDiff(simple, switcherShortcutSnapshot(window))));
+        perspectives->setCurrent(Perspective::Advanced);
+        // Optionen › Befehle setzt die Kürzel neu: die Perspektive behält den Vorrang, zurück wieder wie vorher
+        perspectives->setCurrent(Perspective::Illustrator);
+        Options::instance().set(QStringLiteral("ws/edit/angleStep"), 20.0);
+        Options::instance().set(QStringLiteral("ws/edit/angleStep"), 15.0);
+        QCOMPARE(switcherAction(window, "arrangeUngroup")->shortcut(), QKeySequence(Qt::CTRL | Qt::SHIFT | Qt::Key_G));
+        canvas->setFocus();
+        QTest::keyClick(canvas, Qt::Key_M);
+        QCOMPARE(canvas->toolId(), ToolId::Rectangle);
+        canvas->setTool(ToolId::Pick);
+        perspectives->setCurrent(Perspective::Advanced);
+        QVERIFY2(switcherSnapshotDiff(advanced, switcherShortcutSnapshot(window)).isEmpty(),
+                 qPrintable(switcherSnapshotDiff(advanced, switcherShortcutSnapshot(window))));
+    }
+
+    // Einzelne Buchstaben der Umsteiger nie beim Schreiben: Eingabefeld mit Fokus, Textwerkzeug beim Bearbeiten
+    void perspectiveSwitcherTypingGuard()
+    {
+        PerspectiveScope scope;
+        MainWindow window;
+        window.resize(1366, 768);
+        window.show();
+        window.activateWindow();
+        QVERIFY(QTest::qWaitForWindowActive(&window));
+        Canvas* canvas = window.canvas();
+        Editor& ed = canvas->editor();
+        const auto clean = qScopeGuard([&ed] { ed.document().setClean(); });
+        window.perspectives()->setCurrent(Perspective::Illustrator);
+        canvas->setTool(ToolId::Pick);
+        // Eingabefeld
+        auto* field = new QLineEdit(window.statusBar());
+        window.statusBar()->addWidget(field);
+        field->show();
+        field->setFocus();
+        QTRY_VERIFY(field->hasFocus());
+        QTest::keyClick(field, Qt::Key_M);
+        QTest::keyClick(field, Qt::Key_E, Qt::ShiftModifier); // Umschalt+E = Radiergummi
+        QTest::keyClick(field, Qt::Key_Backslash);
+        QCOMPARE(field->text().toLower(), QStringLiteral("me\\"));
+        QCOMPARE(canvas->toolId(), ToolId::Pick);
+        // Textwerkzeug beim Schreiben
+        auto text = std::make_unique<TextObject>(TextObject::Kind::Artistic);
+        text->setPlainText(QStringLiteral("Mo"), CharFormat(simpleTestFamily(), 24));
+        text->applyTransform(xform::translation(QPointF(30, 40)));
+        const NodeId t = ed.addObject(std::move(text), QStringLiteral("T"));
+        canvas->setTool(ToolId::Text);
+        canvas->textTool().beginEditing(t);
+        canvas->setFocus();
+        QTRY_VERIFY(canvas->hasFocus());
+        QTest::keyClick(canvas, Qt::Key_End, Qt::ControlModifier);
+        for (Qt::Key key : {Qt::Key_V, Qt::Key_M, Qt::Key_A})
+            QTest::keyClick(canvas, key);
+        QCOMPARE(canvas->toolId(), ToolId::Text);
+        canvas->textTool().finishEditing();
+        QCOMPARE(ed.document().findAs<TextObject>(t)->plainText(), QStringLiteral("Movma"));
+        // ohne Schreiben wieder ein Werkzeug
+        canvas->setTool(ToolId::Pick);
+        canvas->setFocus();
+        QTest::keyClick(canvas, Qt::Key_T);
+        QCOMPARE(canvas->toolId(), ToolId::Text);
+        canvas->setTool(ToolId::Pick);
+    }
+
+    // Kennungen, Rechnervorgabe, Optionen und MSI-Eigenschaft PERSPECTIVE für Illustrator und InDesign
+    void perspectiveSwitcherMachineAndOptions()
+    {
+        PerspectiveScope scope;
+        // Kennungen, Namen, Symbole
+        QCOMPARE(perspective::all().size(), 4);
+        for (Perspective p : perspective::all()) {
+            QVERIFY(perspective::fromKey(perspective::key(p)) == p);
+            QVERIFY(perspective::fromKey(perspective::key(p).toLower()) == p);
+            QVERIFY(!perspective::description(p).isEmpty());
+            QVERIFY2(QFile::exists(QStringLiteral(":/icons/") + perspective::iconName(p) + QStringLiteral(".svg")), qPrintable(perspective::iconName(p)));
+        }
+        QCOMPARE(perspective::key(Perspective::Illustrator), QStringLiteral("Illustrator"));
+        QCOMPARE(perspective::key(Perspective::InDesign), QStringLiteral("InDesign"));
+        QCOMPARE(perspective::displayName(Perspective::Illustrator), QStringLiteral("Adobe® Illustrator®"));
+        QCOMPARE(perspective::displayName(Perspective::InDesign), QStringLiteral("Adobe® InDesign®"));
+        QCOMPARE(perspective::description(Perspective::Illustrator),
+                 QStringLiteral("Aussehen und Tastenkürzel wie in Adobe® Illustrator®, damit Illustrator-Benutzer sofort mit TANGENTA loslegen können."));
+        QCOMPARE(perspective::description(Perspective::InDesign),
+                 QStringLiteral("Aussehen und Tastenkürzel wie in Adobe® InDesign®, damit InDesign-Benutzer sofort mit TANGENTA loslegen können."));
+        QVERIFY(perspective::forSwitchers(Perspective::Illustrator) && perspective::forSwitchers(Perspective::InDesign));
+        QVERIFY(!perspective::forSwitchers(Perspective::Simple) && !perspective::forSwitchers(Perspective::Advanced));
+        // Rechnervorgabe
+        QTemporaryDir dir;
+        const QString ini = dir.filePath(QStringLiteral("tangenta.ini"));
+        {
+            QSettings s(ini, QSettings::IniFormat);
+            s.setValue(QStringLiteral("Perspective/DefaultPerspective"), QStringLiteral("Illustrator"));
+        }
+        perspective::MachinePolicy policy;
+        QVERIFY(perspective::readSystemConfig(ini, &policy));
+        QVERIFY(policy.perspective == Perspective::Illustrator);
+        qputenv("VEK_SYSTEM_CONFIG", QFile::encodeName(ini));
+        {
+            MainWindow window;
+            QCOMPARE(window.perspectives()->current(), Perspective::Illustrator);
+            QVERIFY(menuBarNames(window).contains(QStringLiteral("menu-effects"))); // alle Menüs
+        }
+        const QString flat = dir.filePath(QStringLiteral("flat.ini"));
+        {
+            QSettings s(flat, QSettings::IniFormat);
+            s.setValue(QStringLiteral("DefaultPerspective"), QStringLiteral("indesign"));
+        }
+        QVERIFY(perspective::readSystemConfig(flat, &policy));
+        QVERIFY(policy.perspective == Perspective::InDesign);
+        qputenv("VEK_SYSTEM_CONFIG", QFile::encodeName(flat));
+        {
+            MainWindow window;
+            QCOMPARE(window.perspectives()->current(), Perspective::InDesign);
+        }
+        // Optionen › Perspektive beim Start: 3 Illustrator, 4 InDesign (0–2 wie bisher)
+        Options::instance().set(QStringLiteral("ws/general/startPerspective"), 3);
+        {
+            MainWindow window;
+            QCOMPARE(window.perspectives()->current(), Perspective::Illustrator);
+            OptionsDialog options(window.canvas()->editor(), &window, &window);
+            QVERIFY(options.selectPage(QStringLiteral("Arbeitsbereich/Allgemein")));
+            auto* startCombo = options.findChild<QComboBox*>(QStringLiteral("startPerspective"));
+            QVERIFY(startCombo);
+            QCOMPARE(startCombo->count(), 5);
+            QCOMPARE(startCombo->itemText(2), QStringLiteral("Zuletzt verwendet"));
+            QCOMPARE(startCombo->itemText(3), QStringLiteral("Adobe® Illustrator®"));
+            QCOMPARE(startCombo->itemText(4), QStringLiteral("Adobe® InDesign®"));
+            QCOMPARE(startCombo->currentIndex(), 3);
+        }
+        Options::instance().set(QStringLiteral("ws/general/startPerspective"), 4);
+        {
+            MainWindow window;
+            QCOMPARE(window.perspectives()->current(), Perspective::InDesign);
+        }
+        Options::instance().set(QStringLiteral("ws/general/startPerspective"), 2);
+        // MSI: PERSPECTIVE nimmt die neuen Werte (Bedingung der Registry-Komponente)
+        QFile ps(QStringLiteral(VEK_SOURCE_DIR "/tools/package-windows.ps1"));
+        QVERIFY(ps.open(QIODevice::ReadOnly));
+        const QString script = QString::fromUtf8(ps.readAll());
+        for (const char* value : {"Simple", "Advanced", "Illustrator", "InDesign"})
+            QVERIFY2(script.contains(QStringLiteral("PERSPECTIVE ~= &quot;%1&quot;").arg(QLatin1String(value))), value);
+    }
+
+    // Frage beim Anlegen und Öffnen: zwei Hauptwahlen, der Verweis «Sie kommen von …» klappt die Umsteiger auf
+    void perspectiveSwitcherAskDialog()
+    {
+        PerspectiveScope scope;
+        MainWindow window;
+        window.resize(1366, 768);
+        window.show();
+        window.activateWindow();
+        QVERIFY(QTest::qWaitForWindowActive(&window));
+        {
+            PerspectiveDialog dialog(QStringLiteral("Broschüre"), Perspective::Advanced, &window);
+            dialog.show();
+            QVERIFY(QTest::qWaitForWindowExposed(&dialog));
+            QVERIFY(dialog.button(Perspective::Simple)->isVisible() && dialog.button(Perspective::Advanced)->isVisible());
+            QVERIFY(!dialog.switchersShown() && dialog.switchersLink()->isVisible());
+            QCOMPARE(dialog.switchersLink()->text().contains(QStringLiteral("Sie kommen von Adobe Illustrator oder InDesign? …")), true);
+            QVERIFY(!dialog.button(Perspective::Illustrator)->isVisible());
+            const int height = dialog.height();
+            QTest::qWait(30);
+            switcherShot(dialog, QStringLiteral("frage-zugeklappt-hell"));
+            emit dialog.switchersLink()->linkActivated(QStringLiteral("#switchers"));
+            QVERIFY(dialog.switchersShown());
+            QTRY_VERIFY(dialog.button(Perspective::Illustrator)->isVisible() && dialog.button(Perspective::InDesign)->isVisible());
+            QVERIFY(!dialog.switchersLink()->isVisible());
+            QTRY_VERIFY(dialog.height() > height);
+            QCOMPARE(dialog.button(Perspective::Illustrator)->accessibleName(), QStringLiteral("Adobe® Illustrator®"));
+            QVERIFY2(coveredByHelpButton(dialog).isEmpty(), qPrintable(coveredByHelpButton(dialog).join(QStringLiteral(", "))));
+            QTest::qWait(30);
+            switcherShot(dialog, QStringLiteral("frage-hell"));
+            QTest::mouseClick(dialog.button(Perspective::InDesign), Qt::LeftButton);
+            QCOMPARE(dialog.result(), int(QDialog::Accepted));
+            QCOMPARE(dialog.choice(), Perspective::InDesign);
+        }
+        {
+            // aktuell eine für Umsteiger: schon aufgeklappt und vorgewählt
+            PerspectiveDialog dialog(QStringLiteral("Broschüre"), Perspective::Illustrator, &window);
+            QVERIFY(dialog.switchersShown());
+            QVERIFY(dialog.button(Perspective::Illustrator)->isDefault());
+            dialog.show();
+            QVERIFY(QTest::qWaitForWindowExposed(&dialog));
+            QCOMPARE(dialog.focusWidget(), dialog.button(Perspective::Illustrator));
+            QTest::keyClick(&dialog, Qt::Key_Escape);
+            QCOMPARE(dialog.choice(), Perspective::Illustrator);
+        }
+        // Im Programm: Datei › Neu fragt, Klick auf Illustrator wechselt
+        perspective::setAskEnabled(true);
+        int asked = 0;
+        QTimer::singleShot(150, &window, [&asked] {
+            if (auto* dialog = qobject_cast<PerspectiveDialog*>(QApplication::activeModalWidget())) {
+                ++asked;
+                emit dialog->switchersLink()->linkActivated(QStringLiteral("#switchers"));
+                QTest::mouseClick(dialog->button(Perspective::Illustrator), Qt::LeftButton);
+            }
+        });
+        window.findChild<QAction*>(QStringLiteral("fileNew"))->trigger();
+        QCOMPARE(asked, 1);
+        QCOMPARE(window.perspectives()->current(), Perspective::Illustrator);
+        perspective::setAskEnabled(false);
+        // Über TANGENTA: Markenhinweis
+        QString trademarks;
+        QTimer::singleShot(150, &window, [&trademarks] {
+            if (auto* about = qobject_cast<QDialog*>(QApplication::activeModalWidget())) {
+                if (auto* label = about->findChild<QLabel*>(QStringLiteral("aboutTrademarks")))
+                    trademarks = label->text();
+                about->reject();
+            }
+        });
+        showAbout(&window);
+        QCOMPARE(trademarks, QStringLiteral("Adobe, Illustrator und InDesign sind Marken von Adobe Inc. TANGENTA steht in keiner Verbindung zu Adobe."));
+        // Dunkel
+        if (!qEnvironmentVariable("VEK_SCREENSHOT_DIR").isEmpty()) {
+            const QString schemeKey = QString::fromLatin1(theme::SettingKey);
+            const auto light = qScopeGuard([schemeKey] {
+                Options::instance().set(schemeKey, 1);
+                theme::apply(theme::Scheme::Light);
+            });
+            Options::instance().set(schemeKey, 2);
+            theme::apply(theme::Scheme::Dark);
+            PerspectiveDialog dark(QStringLiteral("Broschüre"), Perspective::InDesign, &window);
+            dark.show();
+            QVERIFY(QTest::qWaitForWindowExposed(&dark));
+            QTest::qWait(60);
+            switcherShot(dark, QStringLiteral("frage-dunkel"));
+        }
+        for (int i = 0; i < window.canvas()->editor().documentCount(); ++i)
+            window.canvas()->editor().documentAt(i).setClean();
+    }
+
+    // Die Tabelle der Kürzel ist vollständig: jede Zeile hat einen Befehl im Hauptfenster, jede Taste gibt es je
+    // Perspektive nur einmal, Buchstaben gehen über registerShortcut; Zusammenstoss mit TANGENTA-Kürzeln (Ausgabe)
+    void perspectiveSwitcherTableComplete()
+    {
+        PerspectiveScope scope;
+        MainWindow window;
+        const QHash<QAction*, QStringList> advanced = switcherShortcutSnapshot(window);
+        for (Perspective p : {Perspective::Illustrator, Perspective::InDesign}) {
+            const QList<perspective::ShortcutEntry> entries = perspective::shortcutTable(p);
+            QVERIFY2(entries.size() >= 60, qPrintable(QString::number(entries.size())));
+            QSet<QString> keys;
+            QStringList collisions;
+            int typing = 0;
+            for (const perspective::ShortcutEntry& e : entries) {
+                QAction* target = window.findChild<QAction*>(QString::fromLatin1(e.command));
+                QVERIFY2(target, e.command);
+                const QKeySequence key = perspective::entryKey(e);
+                QVERIFY2(!key.isEmpty() && key.count() == 1, e.keys);
+                QVERIFY2(!keys.contains(key.toString()), e.keys);
+                keys.insert(key.toString());
+                // Strg+H gehört «Link …» (ROKA 15.12.2026, feat/canva-d): keine Perspektive belegt es
+                QVERIFY2(key != QKeySequence(Qt::CTRL | Qt::Key_H), e.command);
+                QVERIFY(QString::fromUtf8(e.adobe).size() > 3);
+                if (perspective::isTypingKey(key)) {
+                    ++typing;
+                    // eigene Aktion mit Schreibschutz (registerShortcut), nie direkt am Befehl
+                    QVERIFY2(window.findChild<QAction*>(QStringLiteral("perspectiveKey-%1-%2").arg(perspective::key(p), QString::fromLatin1(e.command))),
+                             e.command);
+                }
+                // Zusammenstoss: diese Taste hat in «Fortgeschritten» ein anderer Befehl
+                for (auto it = advanced.cbegin(); it != advanced.cend(); ++it)
+                    if (it.key() != target && it.value().contains(key.toString(QKeySequence::PortableText)))
+                        collisions << QStringLiteral("%1 %2 (statt «%3»)").arg(QString::fromLatin1(e.keys), QString::fromLatin1(e.command),
+                                                                              it.key()->text().remove(QLatin1Char('&')));
+            }
+            QVERIFY(typing >= 10);
+            qInfo("%s: %d Kürzel, %d Buchstaben/Tasten ohne Strg/Alt, %d Zusammenstösse: %s", qPrintable(perspective::key(p)),
+                  int(entries.size()), typing, int(collisions.size()), qPrintable(collisions.join(QStringLiteral("; "))));
+        }
+        window.canvas()->editor().document().setClean();
+    }
+
+    // Die Tabellen der Hilfe (15-tastenkuerzel.md) entstehen aus der Tabelle im Code (VEK_WRITE_HELP_TABLES=1 schreibt
+    // sie neu); die Kennungen der Hilfe gibt es
+    void perspectiveSwitcherHelpTables()
+    {
+        PerspectiveScope scope;
+        MainWindow window;
+        const QString path = QStringLiteral(VEK_SOURCE_DIR "/docs/help/de/15-tastenkuerzel.md");
+        QFile file(path);
+        QVERIFY(file.open(QIODevice::ReadOnly));
+        QStringList lines = QString::fromUtf8(file.readAll()).split(QLatin1Char('\n'));
+        file.close();
+        bool rewritten = false;
+        for (const auto& [p, anchor] : {std::pair{Perspective::Illustrator, QStringLiteral("{#keys-illustrator}")},
+                                        std::pair{Perspective::InDesign, QStringLiteral("{#keys-indesign}")}}) {
+            int at = -1;
+            for (int i = 0; i < lines.size(); ++i)
+                if (lines[i].startsWith(QLatin1Char('#')) && lines[i].contains(anchor))
+                    at = i;
+            QVERIFY2(at >= 0, qPrintable(anchor));
+            int first = at + 1;
+            while (first < lines.size() && lines[first].trimmed().isEmpty())
+                ++first;
+            int last = first;
+            while (last < lines.size() && lines[last].startsWith(QLatin1Char('|')))
+                ++last;
+            const QStringList table = lines.mid(first, last - first);
+            const QStringList expected = perspective::helpTable(&window, p).split(QLatin1Char('\n'));
+            QVERIFY(!expected.join(QLatin1Char('\n')).contains(QStringLiteral("| ? |")));
+            if (table == expected)
+                continue;
+            if (qEnvironmentVariableIsSet("VEK_WRITE_HELP_TABLES")) {
+                lines = lines.mid(0, first) + expected + lines.mid(last);
+                rewritten = true;
+                continue;
+            }
+            QCOMPARE(table.join(QLatin1Char('\n')), expected.join(QLatin1Char('\n')));
+        }
+        if (rewritten) {
+            QVERIFY(file.open(QIODevice::WriteOnly | QIODevice::Truncate));
+            file.write(lines.join(QLatin1Char('\n')).toUtf8());
+            file.close();
+            QSKIP("15-tastenkuerzel.md neu geschrieben: tools/build-help.py ausführen");
+        }
+        // Kennungen der deutschen Hilfe (Kapitel 21 und 15)
+        const QSet<QString> anchors = germanHelpAnchors();
+        for (const char* id : {"perspective-adobe", "perspective-illustrator", "perspective-indesign", "keys-switchers", "keys-illustrator",
+                               "keys-indesign", "simple-perspectives"})
+            QVERIFY2(anchors.contains(QLatin1String(id)), id);
+        QFile chapter(QStringLiteral(":/help/de/21-einfach.html"));
+        QVERIFY(chapter.open(QIODevice::ReadOnly));
+        QVERIFY(QString::fromUtf8(chapter.readAll()).contains(perspective::trademarkNote()));
+        window.canvas()->editor().document().setClean();
+    }
+
+    // Nichts abgeschnitten (ROKA 15.12.2026): die Eigenschaftsleiste ist in jeder Perspektive so hoch wie ihr Inhalt,
+    // auch nach dem Wechsel mit einer Auswahl, die mehr Zeilen braucht; die Reiter der Andockfenster rechts haben Platz;
+    // der Umschalter oben rechts zeigt den ganzen Namen (lange eigene Namen in der Mitte gekürzt), auch bei 1024 Pixeln
+    void perspectiveSwitcherBarsNotClipped()
+    {
+        PerspectiveScope scope;
+        for (const QSize size : {QSize(1024, 768), QSize(1366, 768), QSize(1920, 1080)}) {
+            MainWindow window;
+            window.resize(size);
+            window.show();
+            QVERIFY(QTest::qWaitForWindowExposed(&window));
+            Editor& ed = window.canvas()->editor();
+            const auto clean = qScopeGuard([&ed] { ed.document().setClean(); });
+            auto text = std::make_unique<TextObject>(TextObject::Kind::Artistic);
+            text->setPlainText(QStringLiteral("Umsteigen"), CharFormat(simpleTestFamily(), 24));
+            const NodeId t = ed.addObject(std::move(text), QStringLiteral("T"));
+            const NodeId r = ed.addObject(std::make_unique<RectangleObject>(QSizeF(80, 50)), QStringLiteral("R"));
+            auto* bar = window.findChild<QToolBar*>(QStringLiteral("propertyBar"));
+            auto* scroll = bar ? bar->findChild<QScrollArea*>() : nullptr;
+            QVERIFY(scroll && scroll->widget());
+            // Höhe der Leiste gegenüber ihrem Inhalt; Reiter rechts: Text nicht gekürzt
+            auto problems = [&] {
+                QStringList out;
+                const int need = scroll->widget()->minimumSizeHint().height();
+                if (scroll->viewport()->height() < need)
+                    out << QStringLiteral("Eigenschaftsleiste: Platz %1, Inhalt %2 (Leiste %3)")
+                               .arg(scroll->viewport()->height())
+                               .arg(need)
+                               .arg(bar->height());
+                QToolButton* switcher = window.perspectives()->switcher();
+                QWidget* corner = window.menuBar()->cornerWidget(Qt::TopRightCorner);
+                if (switcher->width() < switcher->sizeHint().width())
+                    out << QStringLiteral("Umschalter gekürzt: %1 statt %2").arg(switcher->width()).arg(switcher->sizeHint().width());
+                if (!corner || corner->geometry().right() > window.menuBar()->width() || corner->geometry().left() < 0)
+                    out << QStringLiteral("Ecke der Menüleiste ausserhalb");
+                for (QTabBar* tabs : window.findChildren<QTabBar*>(Qt::FindDirectChildrenOnly)) {
+                    if (!tabs->isVisible() || !QRect(QPoint(0, 0), window.size()).intersects(tabs->geometry()))
+                        continue;
+                    for (int i = 0; i < tabs->count(); ++i) {
+                        const QRect tab = tabs->tabRect(i);
+                        const int length = std::max(tab.width(), tab.height());
+                        if (length < tabs->fontMetrics().horizontalAdvance(tabs->tabText(i)))
+                            out << QStringLiteral("Reiter «%1» gekürzt (%2 px)").arg(tabs->tabText(i)).arg(length);
+                    }
+                }
+                return out.join(QStringLiteral("; "));
+            };
+            for (Perspective p : {Perspective::Advanced, Perspective::Illustrator, Perspective::InDesign, Perspective::Advanced}) {
+                // Wechsel mit Auswahl (Rechteck: zwei Zeilen Felder) und Auswahl erst danach
+                ed.setSelection({r});
+                window.perspectives()->setCurrent(p);
+                for (const QList<NodeId>& selection : {QList<NodeId>{r}, QList<NodeId>{}, QList<NodeId>{t}, QList<NodeId>{r}}) {
+                    ed.setSelection(selection);
+                    QTest::qWait(40);
+                    const QString found = problems();
+                    QVERIFY2(found.isEmpty(), qPrintable(QStringLiteral("%1 %2×%3: %4")
+                                                             .arg(perspective::key(p))
+                                                             .arg(size.width())
+                                                             .arg(size.height())
+                                                             .arg(found)));
+                }
+            }
+            // Langer eigener Name: in der Mitte gekürzt, ganz in der Kurzinfo, passt in die Ecke
+            const QString longName = QStringLiteral("Meine Perspektive für Plakate, Flyer und Broschüren im Verein");
+            window.perspectives()->setCurrent(Perspective::InDesign);
+            window.perspectives()->saveAs(longName);
+            QToolButton* switcher = window.perspectives()->switcher();
+            QVERIFY(switcher->text().contains(QChar(0x2026)) && switcher->text().startsWith(QStringLiteral("Meine")));
+            QVERIFY(switcher->toolTip().contains(longName));
+            QTest::qWait(40);
+            QVERIFY2(problems().isEmpty(), qPrintable(problems()));
+            QVERIFY(window.perspectives()->remove(longName));
+            QCOMPARE(switcher->text(), QStringLiteral("Adobe® InDesign®"));
+        }
+    }
+
+    // Bildschirmfotos zum Ansehen: Hauptfenster in allen vier Perspektiven (Rechteck ausgewählt), hell und dunkel,
+    // 1366 × 768 und 1920 × 1080; dazu der Umschalter mit offenem Menü (nur mit VEK_SCREENSHOT_DIR)
+    void perspectiveSwitcherScreenshots()
+    {
+        if (qEnvironmentVariable("VEK_SCREENSHOT_DIR").isEmpty())
+            QSKIP("VEK_SCREENSHOT_DIR");
+        PerspectiveScope scope;
+        // Symbole der vier Perspektiven gross
+        {
+            QImage icons(4 * 104, 104, QImage::Format_ARGB32);
+            icons.fill(Qt::white);
+            QPainter painter(&icons);
+            for (int i = 0; i < perspective::all().size(); ++i)
+                painter.drawPixmap(4 + i * 104, 4, icon(perspective::iconName(perspective::all()[i])).pixmap(96, 96));
+            painter.end();
+            icons.save(qEnvironmentVariable("VEK_SCREENSHOT_DIR") + QStringLiteral("/umsteiger-symbole.png"));
+        }
+        const QString schemeKey = QString::fromLatin1(theme::SettingKey);
+        const auto light = qScopeGuard([schemeKey] {
+            Options::instance().set(schemeKey, 1);
+            theme::apply(theme::Scheme::Light);
+        });
+        for (const bool dark : {false, true}) {
+            Options::instance().set(schemeKey, dark ? 2 : 1);
+            theme::apply(dark ? theme::Scheme::Dark : theme::Scheme::Light);
+            for (const QSize size : {QSize(1366, 768), QSize(1920, 1080)}) {
+                MainWindow window;
+                window.resize(size);
+                window.show();
+                QVERIFY(QTest::qWaitForWindowExposed(&window));
+                Editor& ed = window.canvas()->editor();
+                auto text = std::make_unique<TextObject>(TextObject::Kind::Artistic);
+                text->setPlainText(QStringLiteral("Umsteigen"), CharFormat(simpleTestFamily(), 36));
+                text->applyTransform(xform::translation(QPointF(30, 40)));
+                ed.addObject(std::move(text), QStringLiteral("T"));
+                const NodeId r = ed.addObject(std::make_unique<RectangleObject>(QSizeF(80, 50)), QStringLiteral("R"));
+                ed.setSelection({r});
+                for (Perspective p : {Perspective::Advanced, Perspective::Simple, Perspective::Illustrator, Perspective::InDesign}) {
+                    window.perspectives()->setCurrent(p);
+                    QTest::qWait(120);
+                    window.canvas()->fitPage();
+                    QTest::qWait(60);
+                    switcherShot(window, QStringLiteral("%1-%2x%3-%4")
+                                             .arg(perspective::key(p).toLower())
+                                             .arg(size.width())
+                                             .arg(size.height())
+                                             .arg(dark ? QStringLiteral("dunkel") : QStringLiteral("hell")));
+                }
+                if (size.width() == 1366) {
+                    // Umschalter in der Ecke mit offenem Menü
+                    window.perspectives()->setCurrent(Perspective::Advanced);
+                    QTest::qWait(60);
+                    QWidget* corner = window.menuBar()->cornerWidget(Qt::TopRightCorner);
+                    switcherShot(*corner, QStringLiteral("umschalter-") + (dark ? QStringLiteral("dunkel") : QStringLiteral("hell")));
+                    QToolButton* button = window.perspectives()->switcher();
+                    button->menu()->popup(button->mapToGlobal(QPoint(0, button->height())));
+                    QTest::qWait(60);
+                    switcherShot(*button->menu(), QStringLiteral("umschalter-menue-") + (dark ? QStringLiteral("dunkel") : QStringLiteral("hell")));
+                    button->menu()->hide();
+                    window.perspectives()->setCurrent(Perspective::Illustrator);
+                    QTest::qWait(60);
+                    switcherShot(*corner, QStringLiteral("umschalter-illustrator-") + (dark ? QStringLiteral("dunkel") : QStringLiteral("hell")));
+                    // Menü Anordnen mit den Kürzeln von Illustrator
+                    QMenu* arrange = window.findChild<QMenu*>(QStringLiteral("menu-arrange"));
+                    arrange->popup(window.mapToGlobal(QPoint(300, window.menuBar()->height())));
+                    QTest::qWait(60);
+                    switcherShot(*arrange, QStringLiteral("menue-anordnen-illustrator-") + (dark ? QStringLiteral("dunkel") : QStringLiteral("hell")));
+                    arrange->hide();
+                }
+                for (int i = 0; i < ed.documentCount(); ++i)
+                    ed.documentAt(i).setClean();
+            }
+        }
+    }
+
+    // --- «Einfach»: Vorlagen seitenweise, Favoriten und «Zuletzt verwendet» (ROKA 15.12.2026, L04 L05 L22) ----------------
+private:
+    // Vorlage mit drei Seiten: Rechteck, Ellipse, Vieleck (A5 hoch), je eines mittig
+    static QString threePageTemplate(const QString& path)
+    {
+        Document doc(QSizeF(148, 210));
+        Transaction tx(doc, QStringLiteral("Vorlage"));
+        auto r = std::make_unique<RectangleObject>(QSizeF(60, 40));
+        r->setTransform(QTransform::fromTranslate(44, 85));
+        tx.insert(doc.page(0).child(0)->id(), -1, std::move(r));
+        const NodeId second = tx.insert(doc.root().id(), 2, createPage(QSizeF(148, 210), QStringLiteral("Ebene 1")));
+        auto e = std::make_unique<EllipseObject>(QSizeF(50, 50));
+        e->setTransform(QTransform::fromTranslate(49, 80));
+        tx.insert(doc.find(second)->child(0)->id(), -1, std::move(e));
+        const NodeId third = tx.insert(doc.root().id(), 3, createPage(QSizeF(148, 210), QStringLiteral("Ebene 1")));
+        auto poly = std::make_unique<PolygonObject>(QSizeF(50, 50), PolygonObject::Kind::Polygon, 6, 0);
+        poly->setTransform(QTransform::fromTranslate(49, 80));
+        tx.insert(doc.find(third)->child(0)->id(), -1, std::move(poly));
+        tx.commit();
+        return io::save(doc, path) ? path : QString();
+    }
+    // Objekte der aktuellen Seite (bearbeitbare Ebenen)
+    static QList<const DrawObject*> templatePageObjects(const Editor& ed)
+    {
+        QList<const DrawObject*> out;
+        const Page& page = ed.currentPage();
+        for (int l = 0; l < page.childCount(); ++l)
+            if (const auto* layer = node_cast<Layer>(page.child(l)); layer && !layer->locked())
+                for (int i = 0; i < layer->childCount(); ++i)
+                    if (const auto* o = node_cast<DrawObject>(layer->child(i)))
+                        out << o;
+        return out;
+    }
+    // Sobald die Frage «Alle Seiten ersetzen» offen ist: Knopf button drücken
+    static std::unique_ptr<LayoutQuestionWatch> onReplaceQuestion(const QString& button)
+    {
+        auto watch = std::make_unique<LayoutQuestionWatch>();
+        auto seen = watch->seen;
+        auto* timer = new QTimer;
+        watch->timer = timer;
+        timer->setInterval(15);
+        auto tries = std::make_shared<int>(0);
+        QObject::connect(timer, &QTimer::timeout, timer, [timer, button, seen, tries] {
+            auto* box = qobject_cast<QMessageBox*>(QApplication::activeModalWidget());
+            if (!box || box->objectName() != QLatin1String("simpleTemplateReplaceQuestion")) {
+                if (++*tries > 200)
+                    timer->deleteLater();
+                return;
+            }
+            timer->stop();
+            timer->deleteLater();
+            *seen = true;
+            if (const QString dir = qEnvironmentVariable("VEK_SCREENSHOT_DIR"); !dir.isEmpty())
+                box->grab().save(dir + QStringLiteral("/vorlagen-frage-ersetzen%1.png").arg(theme::isDark() ? QStringLiteral("-dunkel") : QString()));
+            if (auto* b = box->findChild<QPushButton*>(button))
+                b->click();
+            else
+                box->reject();
+        });
+        timer->start();
+        return watch;
+    }
+    struct TemplateFolders {
+        QTemporaryDir global, local;
+        QString globalBefore, localBefore;
+#ifdef Q_OS_WIN
+        QVariant hkcuBefore;
+#endif
+        explicit TemplateFolders(const QString& globalPath = QString())
+        {
+            Options& o = Options::instance();
+            globalBefore = o.text(QStringLiteral("global/templates/global"));
+            localBefore = o.text(QStringLiteral("global/templates/local"));
+#ifdef Q_OS_WIN
+            hkcuBefore = QSettings(QStringLiteral("HKEY_CURRENT_USER\\Software\\TANGENTA"), QSettings::NativeFormat).value(QStringLiteral("GlobalTemplateFolder"));
+#endif
+            o.set(QStringLiteral("global/templates/global"), globalPath.isEmpty() ? global.path() : globalPath);
+            o.set(QStringLiteral("global/templates/local"), local.path());
+        }
+        ~TemplateFolders()
+        {
+            Options& o = Options::instance();
+            o.set(QStringLiteral("global/templates/global"), globalBefore);
+            o.set(QStringLiteral("global/templates/local"), localBefore);
+#ifdef Q_OS_WIN
+            QSettings hkcu(QStringLiteral("HKEY_CURRENT_USER\\Software\\TANGENTA"), QSettings::NativeFormat);
+            if (hkcuBefore.isValid())
+                hkcu.setValue(QStringLiteral("GlobalTemplateFolder"), hkcuBefore);
+            else
+                hkcu.remove(QStringLiteral("GlobalTemplateFolder"));
+#endif
+        }
+    };
+    static void usageShot(QWidget& w, const QString& name)
+    {
+        if (const QString dir = qEnvironmentVariable("VEK_SCREENSHOT_DIR"); !dir.isEmpty()) {
+            QTest::qWait(90);
+            QCoreApplication::processEvents();
+            w.grab().save(dir + QStringLiteral("/") + name + QStringLiteral(".png"));
+        }
+    }
+
+private slots:
+    // Seitenwahl (L05): «Auf diese Seite anwenden» und «Als neue Seite einfügen» für eine gewählte Seite einer mehrseitigen
+    // Vorlage, «Alle … Seiten», «Alle Seiten ersetzen» mit Rückfrage; je ein Rückgängig-Schritt
+    void simpleTemplatePagesChooseAndReplace()
+    {
+        PerspectiveScope scope;
+        QSettings().remove(QStringLiteral("simple/vorlagen/replaceNoAsk"));
+        TemplateFolders folders;
+        QDir(folders.global.path()).mkpath(QStringLiteral("Flyer"));
+        const QString three = threePageTemplate(QDir(folders.global.path()).filePath(QStringLiteral("Flyer/Faltblatt.vte")));
+        QVERIFY(!three.isEmpty());
+        QCOMPARE(templates::pageCount(three), 3);
+        QCOMPARE(int(io::pageSizes(three).size()), 3);
+        MainWindow window;
+        SimpleSidebar* bar = openSimple(window);
+        QVERIFY(bar);
+        window.createDocument(QSizeF(210, 297), 1);
+        Editor& ed = window.canvas()->editor();
+        bar->setCurrent(QStringLiteral("vorlagen"));
+        auto* reg = qobject_cast<simple::TemplatesRegister*>(bar->registerWidget(QStringLiteral("vorlagen")));
+        QVERIFY(reg);
+        reg->reload();
+        QCOMPARE(reg->shownPaths(), QStringList{three});
+        // Menü: Untermenüs mit den drei Seiten (Bildchen, sobald es aufgeht)
+        QMenu* menu = reg->showMenu(three, window.mapToGlobal(QPoint(200, 200)));
+        QVERIFY(menu);
+        auto* thisPage = menu->findChild<QMenu*>(QStringLiteral("simpleTemplateThisPageMenu"));
+        auto* newPage = menu->findChild<QMenu*>(QStringLiteral("simpleTemplateNewPageMenu"));
+        QVERIFY(thisPage && newPage);
+        QCOMPARE(thisPage->actions().size(), 3);
+        emit thisPage->aboutToShow();
+        QVERIFY(!thisPage->actions().at(2)->icon().isNull());
+        QVERIFY(menu->findChild<QAction*>(QStringLiteral("simpleTemplateReplaceAll")));
+        QVERIFY(menu->findChild<QAction*>(QStringLiteral("simpleTemplateDetails")));
+        // Seite 2 auf diese Seite: die Ellipse, eingepasst und mittig
+        int undo = ed.document().undoCount();
+        menu->findChild<QAction*>(QStringLiteral("simpleTemplateThisPage-2"))->trigger();
+        menu->close();
+        QCOMPARE(ed.document().undoCount(), undo + 1);
+        QList<const DrawObject*> objects = templatePageObjects(ed);
+        QCOMPARE(int(objects.size()), 1);
+        QVERIFY(node_cast<EllipseObject>(objects.first()));
+        QVERIFY(QLineF(objects.first()->boundingRect().center(), QPointF(105, 148.5)).length() < 0.05);
+        // Seite 3 als neue Seite: genau eine Seite mit dem Vieleck dazu
+        undo = ed.document().undoCount();
+        QVERIFY(reg->use(three, simple::TemplatesRegister::Use::NewPages, 2));
+        QCOMPARE(ed.document().undoCount(), undo + 1);
+        QCOMPARE(ed.document().pageCount(), 2);
+        QCOMPARE(ed.currentPageIndex(), 1);
+        QCOMPARE(ed.currentPage().size(), QSizeF(210, 297));
+        objects = templatePageObjects(ed);
+        QVERIFY(objects.size() == 1 && node_cast<PolygonObject>(objects.first()));
+        // Alle Seiten einfügen: drei dazu
+        QVERIFY(reg->use(three, simple::TemplatesRegister::Use::NewPages, -1));
+        QCOMPARE(ed.document().pageCount(), 5);
+        // Alle Seiten ersetzen: Abbrechen ändert nichts, Ersetzen gibt genau die drei Seiten (ein Schritt)
+        {
+            auto seen = onReplaceQuestion(QStringLiteral("simpleTemplateReplaceCancel"));
+            undo = ed.document().undoCount();
+            QVERIFY(!reg->use(three, simple::TemplatesRegister::Use::ReplaceAll));
+            QVERIFY(seen->shown());
+            QCOMPARE(ed.document().undoCount(), undo);
+            QCOMPARE(ed.document().pageCount(), 5);
+        }
+        {
+            auto seen = onReplaceQuestion(QStringLiteral("simpleTemplateReplaceYes"));
+            QVERIFY(reg->use(three, simple::TemplatesRegister::Use::ReplaceAll));
+            QVERIFY(seen->shown());
+        }
+        QCOMPARE(ed.document().undoCount(), undo + 1);
+        QCOMPARE(ed.document().pageCount(), 3);
+        QCOMPARE(ed.currentPageIndex(), 0);
+        for (int i = 0; i < 3; ++i)
+            QCOMPARE(ed.document().page(i).size(), QSizeF(210, 297));
+        QVERIFY(node_cast<RectangleObject>(ed.document().page(0).child(0)->child(0)));
+        QVERIFY(node_cast<EllipseObject>(ed.document().page(1).child(0)->child(0)));
+        QVERIFY(node_cast<PolygonObject>(ed.document().page(2).child(0)->child(0)));
+        ed.document().undo();
+        QCOMPARE(ed.document().pageCount(), 5);
+        // «Zuletzt verwendet» merkt die Vorlage
+        QCOMPARE(simple::Usage::instance().recent(QStringLiteral("vorlagen")).value(0), three);
+        simple::Usage::instance().clear(QStringLiteral("vorlagen"));
+        QSettings().remove(QStringLiteral("simple/vorlagen/replaceNoAsk"));
+        for (int i = 0; i < ed.documentCount(); ++i)
+            ed.documentAt(i).setClean();
+    }
+
+    // Mehrseitige Vorschau (L04): Überfahren blättert die Seiten durch, die Detailansicht zeigt alle Seiten zum Wählen und
+    // «Ähnliche Vorlagen»; auf der Startseite blättern die Kacheln ebenso
+    void simpleTemplateHoverAndDetail()
+    {
+        PerspectiveScope scope;
+        simple::Usage::instance().clear(QStringLiteral("vorlagen"));
+        TemplateFolders folders;
+        QDir(folders.global.path()).mkpath(QStringLiteral("Flyer"));
+        const QString three = threePageTemplate(QDir(folders.global.path()).filePath(QStringLiteral("Flyer/Faltblatt.vte")));
+        const QString other = threePageTemplate(QDir(folders.global.path()).filePath(QStringLiteral("Flyer/Zweites-Blatt.vte")));
+        QVERIFY(!three.isEmpty() && !other.isEmpty());
+        MainWindow window;
+        SimpleSidebar* bar = openSimple(window);
+        QVERIFY(bar);
+        window.createDocument(QSizeF(148, 210), 1);
+        Editor& ed = window.canvas()->editor();
+        bar->setCurrent(QStringLiteral("vorlagen"));
+        auto* reg = qobject_cast<simple::TemplatesRegister*>(bar->registerWidget(QStringLiteral("vorlagen")));
+        QVERIFY(reg);
+        reg->reload();
+        reg->flushPreviews();
+        QListWidget* list = reg->matchingList();
+        QTRY_VERIFY(list->isVisible());
+        QListWidgetItem* item = nullptr;
+        for (int i = 0; i < list->count(); ++i)
+            if (list->item(i)->data(Qt::UserRole).toString() == three)
+                item = list->item(i);
+        QVERIFY(item);
+        // Überfahren: Seite 2, 3, wieder 1; danach (Maus weg) wieder die erste Seite
+        const QImage first = item->icon().pixmap(QSize(104, 136)).toImage();
+        reg->hoverItem(list, item);
+        reg->stepHover();
+        QCOMPARE(reg->shownPage(item), 1);
+        QVERIFY(item->icon().pixmap(QSize(104, 136)).toImage() != first);
+        reg->stepHover();
+        QCOMPARE(reg->shownPage(item), 2);
+        reg->stepHover();
+        QCOMPARE(reg->shownPage(item), 0);
+        reg->stepHover();
+        reg->hoverItem(nullptr, nullptr);
+        QCOMPARE(reg->shownPage(item), 0);
+        // Detailansicht: alle Seiten, Seite wählen, Befehle mit der Seitenzahl, ähnliche Vorlagen
+        reg->showDetail(three, 0);
+        QVERIFY(reg->detailShown());
+        simple::TemplateDetail* detail = reg->detail();
+        QCOMPARE(detail->pageCount(), 3);
+        QCOMPARE(detail->pageList()->count(), 3);
+        QCOMPARE(reg->property("helpTopic").toString(), QStringLiteral("simple-vorlagen-details"));
+        QTest::mouseClick(detail->pageList()->viewport(), Qt::LeftButton, {}, detail->pageList()->visualItemRect(detail->pageList()->item(1)).center());
+        QCOMPARE(detail->page(), 1);
+        QPushButton* apply = detail->actionButton(simple::TemplateDetail::Action::ThisPage);
+        QVERIFY(apply && apply->accessibleName().contains(QStringLiteral("Seite 2")));
+        QVERIFY(detail->actionButton(simple::TemplateDetail::Action::ReplaceAll)->isVisible());
+        const int undo = ed.document().undoCount();
+        QTest::mouseClick(apply, Qt::LeftButton);
+        QCOMPARE(ed.document().undoCount(), undo + 1);
+        QVERIFY(templatePageObjects(ed).size() == 1 && node_cast<EllipseObject>(templatePageObjects(ed).first()));
+        QCOMPARE(detail->similarList()->count(), 1); // dieselbe Kategorie
+        QCOMPARE(detail->similarList()->item(0)->text(), QStringLiteral("Zweites Blatt"));
+        // Stern in der Detailansicht
+        QTest::mouseClick(detail->starButton(), Qt::LeftButton);
+        QVERIFY(simple::Usage::instance().isFavorite(QStringLiteral("vorlagen"), three));
+        // ähnliche Vorlage öffnen, dann zurück zur Liste
+        QTest::mouseClick(detail->similarList()->viewport(), Qt::LeftButton, {}, detail->similarList()->visualItemRect(detail->similarList()->item(0)).center());
+        QCOMPARE(detail->path(), other);
+        if (!qEnvironmentVariable("VEK_SCREENSHOT_DIR").isEmpty()) {
+            detail->flushPreviews();
+            usageShot(window, QStringLiteral("vorlagen-detail"));
+        }
+        QTest::mouseClick(detail->backButton(), Qt::LeftButton);
+        QVERIFY(!reg->detailShown());
+        QVERIFY(reg->property("helpTopic").toString().isEmpty());
+        // Startseite: dieselben Kacheln blättern
+        QTest::mouseClick(window.simpleTopBar()->startButton(), Qt::LeftButton);
+        auto* start = window.findChild<StartPanel*>();
+        QTRY_VERIFY(start && start->templateTile(three));
+        QCOMPARE(start->stepTemplatePage(three), 1);
+        QCOMPARE(start->stepTemplatePage(three), 2);
+        QTest::mouseClick(window.simpleTopBar()->startButton(), Qt::LeftButton);
+        simple::Usage::instance().clear(QStringLiteral("vorlagen"));
+        for (int i = 0; i < ed.documentCount(); ++i)
+            ed.documentAt(i).setClean();
+    }
+
+    // Favoriten und «Zuletzt verwendet» (L04, L22): Stern auf den Kacheln von Vorlagen, Layouts und Elementen (ohne
+    // Einfügen), Abschnitte zuoberst, nur wenn es etwas zu zeigen gibt; auf der Startseite der Knopf «Favoriten»
+    void simpleFavoritesAndRecent()
+    {
+        PerspectiveScope scope;
+        for (const char* area : {"vorlagen", "layouts", "elemente"})
+            simple::Usage::instance().clear(QString::fromLatin1(area));
+        const auto clean = qScopeGuard([] {
+            for (const char* area : {"vorlagen", "layouts", "elemente"})
+                simple::Usage::instance().clear(QString::fromLatin1(area));
+        });
+        simple::setLayoutMode(simple::LayoutMode::Add);
+        const auto ask = qScopeGuard([] { simple::setLayoutMode(simple::LayoutMode::Ask); });
+        TemplateFolders folders(QStringLiteral(VEK_SOURCE_DIR "/packaging/templates/de"));
+        MainWindow window;
+        SimpleSidebar* bar = openSimple(window);
+        QVERIFY(bar);
+        window.resize(1366, 768);
+        window.createDocument(QSizeF(210, 297), 1);
+        Editor& ed = window.canvas()->editor();
+        // --- Vorlagen: Stern auf der Kachel (kein Menü), Favoriten zuoberst
+        bar->setCurrent(QStringLiteral("vorlagen"));
+        auto* reg = qobject_cast<simple::TemplatesRegister*>(bar->registerWidget(QStringLiteral("vorlagen")));
+        reg->reload();
+        QVERIFY(!reg->favoritesList()->isVisible() && !reg->recentList()->isVisible());
+        QListWidget* list = reg->matchingList();
+        QTRY_VERIFY(list->isVisible() && list->count() > 2);
+        QListWidgetItem* item = list->item(1);
+        const QString path = item->data(Qt::UserRole).toString();
+        const QPoint star = reg->starRect(list, item).center();
+        QVERIFY(list->visualItemRect(item).contains(star));
+        QTest::mouseClick(list->viewport(), Qt::LeftButton, {}, star);
+        QVERIFY(!qobject_cast<QMenu*>(QApplication::activePopupWidget()));
+        QVERIFY(simple::Usage::instance().isFavorite(QStringLiteral("vorlagen"), path));
+        QTRY_VERIFY(reg->favoritesList()->isVisible());
+        QCOMPARE(reg->favoritesList()->count(), 1);
+        QCOMPARE(reg->favoritesList()->item(0)->data(Qt::UserRole).toString(), path);
+        // zuletzt verwendet: nach dem Anwenden
+        const QString usedPath = list->item(0)->data(Qt::UserRole).toString();
+        QVERIFY(reg->use(usedPath, simple::TemplatesRegister::Use::ThisPage));
+        QTRY_VERIFY(reg->recentList()->isVisible());
+        QCOMPARE(reg->recentList()->item(0)->data(Qt::UserRole).toString(), usedPath);
+        // mit Suche: keine Abschnitte
+        reg->searchField()->setText(QStringLiteral("Plakat"));
+        QVERIFY(!reg->favoritesList()->isVisible() && !reg->recentList()->isVisible());
+        reg->searchField()->clear();
+        QVERIFY(reg->favoritesList()->isVisible());
+        reg->flushPreviews();
+        reg->hoverItem(list, list->item(1));
+        QTest::mouseMove(list->viewport(), list->visualItemRect(list->item(1)).center());
+        if (!qEnvironmentVariable("VEK_SCREENSHOT_DIR").isEmpty()) {
+            const QString schemeKey = QString::fromLatin1(theme::SettingKey);
+            const auto light = qScopeGuard([schemeKey] {
+                Options::instance().set(schemeKey, 1);
+                theme::apply(theme::Scheme::Light);
+            });
+            for (const QSize size : {QSize(1366, 768), QSize(1920, 1080)})
+                for (const char* scheme : {"hell", "dunkel"}) {
+                    const bool dark = QLatin1String(scheme) == QLatin1String("dunkel");
+                    Options::instance().set(schemeKey, dark ? 2 : 1);
+                    theme::apply(dark ? theme::Scheme::Dark : theme::Scheme::Light);
+                    window.resize(size);
+                    QTest::qWait(150);
+                    reg->flushPreviews();
+                    usageShot(window, QStringLiteral("vorlagen-favoriten-%1x%2-%3").arg(size.width()).arg(size.height()).arg(QLatin1String(scheme)));
+                }
+            // Mehrseitige Vorlage: Blättern, Menü mit Seitenwahl, Detailansicht (1366 × 768, hell und dunkel)
+            window.resize(1366, 768);
+            reg->searchField()->setText(QStringLiteral("Rezeptheft"));
+            QTRY_VERIFY(list->count() >= 1);
+            QListWidgetItem* multi = list->item(0);
+            const QString multiPath = multi->data(Qt::UserRole).toString();
+            QVERIFY(templates::pageCount(multiPath) > 2);
+            const QString dir = qEnvironmentVariable("VEK_SCREENSHOT_DIR");
+            for (const char* scheme : {"hell", "dunkel"}) {
+                const bool dark = QLatin1String(scheme) == QLatin1String("dunkel");
+                Options::instance().set(schemeKey, dark ? 2 : 1);
+                theme::apply(dark ? theme::Scheme::Dark : theme::Scheme::Light);
+                reg->flushPreviews();
+                reg->hoverItem(list, multi);
+                reg->stepHover();
+                reg->stepHover();
+                QTest::mouseMove(list->viewport(), list->visualItemRect(multi).center());
+                usageShot(window, QStringLiteral("vorlagen-blaettern-%1").arg(QLatin1String(scheme)));
+                reg->hoverItem(nullptr, nullptr);
+                if (QMenu* m = reg->showMenu(multiPath, window.mapToGlobal(QPoint(220, 300)))) {
+                    QTest::qWait(60);
+                    m->grab().save(dir + QStringLiteral("/vorlagen-menue-%1.png").arg(QLatin1String(scheme)));
+                    if (auto* sub = m->findChild<QMenu*>(QStringLiteral("simpleTemplateThisPageMenu"))) {
+                        emit sub->aboutToShow();
+                        sub->adjustSize();
+                        sub->grab().save(dir + QStringLiteral("/vorlagen-menue-seite-%1.png").arg(QLatin1String(scheme)));
+                    }
+                    m->close();
+                }
+                reg->showDetail(multiPath, 2);
+                reg->detail()->flushPreviews();
+                usageShot(window, QStringLiteral("vorlagen-detail-1366x768-%1").arg(QLatin1String(scheme)));
+                reg->showList();
+            }
+            reg->searchField()->clear();
+        }
+        // Startseite: Knopf «Favoriten» zeigt nur die Favoriten; Stern auf der Kachel
+        QTest::mouseClick(window.simpleTopBar()->startButton(), Qt::LeftButton);
+        auto* start = window.findChild<StartPanel*>();
+        QTRY_VERIFY(start && start->templateTile(path));
+        start->setCategoryFilter(QStringLiteral("\x01" "fav"));
+        QCOMPARE(start->visibleTemplates(), QStringList{path});
+        start->setCategoryFilter(QString());
+        QAbstractButton* tile = start->templateTile(usedPath);
+        QVERIFY(tile);
+        const int documents = ed.documentCount();
+        QTest::mouseClick(tile, Qt::LeftButton, {}, start->templateStarRect(usedPath).center());
+        QVERIFY(simple::Usage::instance().isFavorite(QStringLiteral("vorlagen"), usedPath));
+        QCOMPARE(ed.documentCount(), documents); // der Stern öffnet keine Vorlage
+        QVERIFY(window.isStartPageShown());
+        usageShot(window, QStringLiteral("startseite-favoriten"));
+        if (!qEnvironmentVariable("VEK_SCREENSHOT_DIR").isEmpty()) {
+            start->setCategoryFilter(QStringLiteral("" "fav"));
+            start->stepTemplatePage(path); // zweite Seite mit «2 von …»
+            usageShot(window, QStringLiteral("startseite-favoriten-blaettern"));
+            start->setCategoryFilter(QString());
+        }
+        QTest::mouseClick(window.simpleTopBar()->startButton(), Qt::LeftButton);
+        // --- Layouts: Stern und zuletzt verwendet
+        bar->setCurrent(QStringLiteral("layouts"));
+        auto* layouts = qobject_cast<simple::LayoutsRegister*>(bar->registerWidget(QStringLiteral("layouts")));
+        QVERIFY(layouts);
+        simple::UsageSections* usage = layouts->usageSections();
+        QVERIFY(usage && !usage->isVisible());
+        simple::TileView* photos = layouts->overviewView(basiclayout::Group::Photos);
+        QTRY_VERIFY(photos->isVisible());
+        const int undo = ed.document().undoCount();
+        QTest::mouseClick(photos->viewport(), Qt::LeftButton, {}, photos->starRect(1).center());
+        QCOMPARE(ed.document().undoCount(), undo); // der Stern wendet nichts an
+        QVERIFY(simple::Usage::instance().isFavorite(QStringLiteral("layouts"), photos->idAt(1)));
+        QTRY_VERIFY(usage->isVisible() && usage->favoritesView()->isVisible());
+        QCOMPARE(usage->favoritesView()->idAt(0), photos->idAt(1));
+        QVERIFY(bar->applyLayout(QStringLiteral("pt-top")));
+        QTRY_VERIFY(usage->recentView()->isVisible());
+        QCOMPARE(usage->recentView()->idAt(0), QStringLiteral("pt-top"));
+        // Klick auf eine Kachel der Favoriten wendet das Layout an
+        const int before = ed.document().undoCount();
+        QTest::mouseClick(usage->favoritesView()->viewport(), Qt::LeftButton, {}, usage->favoritesView()->tileRect(0).center());
+        QCOMPARE(ed.document().undoCount(), before + 1);
+        usageShot(window, QStringLiteral("layouts-favoriten"));
+        // --- Elemente: Stern, zuletzt verwendet (Klick und Ziehen)
+        bar->setCurrent(QStringLiteral("elemente"));
+        auto* elements = qobject_cast<simple::ElementsRegister*>(bar->registerWidget(QStringLiteral("elemente")));
+        QVERIFY(elements);
+        elements->ensureBuilt();
+        simple::TileView* shapes = elements->overviewView(simple::Section::Shapes);
+        QTRY_VERIFY(shapes->isVisible());
+        auto* elementUsage = elements->findChild<simple::UsageSections*>(QStringLiteral("simpleUsage-elemente"));
+        QVERIFY(elementUsage && !elementUsage->isVisible());
+        QTest::mouseClick(shapes->viewport(), Qt::LeftButton, {}, shapes->starRect(2).center());
+        QVERIFY(simple::Usage::instance().isFavorite(QStringLiteral("elemente"), shapes->idAt(2)));
+        QTRY_VERIFY(elementUsage->isVisible() && elementUsage->favoritesView()->items().size() == 1);
+        QTest::mouseClick(shapes->viewport(), Qt::LeftButton, {}, shapes->tileRect(0).center());
+        QCOMPARE(simple::Usage::instance().recent(QStringLiteral("elemente")).value(0), shapes->idAt(0));
+        {
+            DragCatcher drag;
+            dragFrom(shapes->viewport(), shapes->tileRect(3).center());
+            QVERIFY(drag.mime);
+            QVERIFY(dropOn(window.canvas(), window.canvas()->toScreen(QPointF(60, 60)).toPoint(), drag.mime.get()));
+        }
+        QCOMPARE(simple::Usage::instance().recent(QStringLiteral("elemente")).value(0), shapes->idAt(3));
+        QTRY_VERIFY(elementUsage->recentView()->items().size() == 2);
+        elements->flushThumbnails();
+        usageShot(window, QStringLiteral("elemente-favoriten"));
+        // höchstens zwölf zuletzt verwendete
+        for (int i = 0; i < 20; ++i)
+            simple::Usage::instance().noteUsed(QStringLiteral("elemente"), QStringLiteral("perfect-%1").arg(i));
+        QCOMPARE(int(simple::Usage::instance().recent(QStringLiteral("elemente")).size()), simple::Usage::RecentMax);
+        for (int i = 0; i < ed.documentCount(); ++i)
+            ed.documentAt(i).setClean();
+    }
+
+    // --- «Einfach» › Elemente: Tabellen nach Zweck und Diagramm-Galerie (ROKA 15.12.2026, Runde 3, Teil 2) ---------------
+private:
+    static const TableObject* selectedTableOf(Editor& ed)
+    {
+        const QList<const DrawObject*> sel = ed.selectedObjects();
+        return sel.size() == 1 ? node_cast<TableObject>(sel.first()) : nullptr;
+    }
+    static void tablesShot(QWidget& w, const QString& name)
+    {
+        if (const QString dir = qEnvironmentVariable("VEK_SCREENSHOT_DIR"); !dir.isEmpty()) {
+            QTest::qWait(80);
+            w.grab().save(dir + QStringLiteral("/tabellen-") + name + QStringLiteral(".png"));
+        }
+    }
+
+private slots:
+    // Tabellen: rund 30 Vorlagen in 7 Gruppen; jede fügt eine gestaltete Tabelle ein (ein Rückgängig-Schritt), Akzentfarbe aus
+    // dem CI; Summen als Formeln im Zahlenformat der Oberfläche; Suche deutsch und englisch; Bildzellen nehmen Fotos an;
+    // Kontextleiste «Einfach» und Eigenschaftsleiste «Fortgeschritten» schalten den Stil um
+    void simpleTablesByPurpose()
+    {
+        PerspectiveScope scope;
+        MainWindow window;
+        simple::ElementsRegister* reg = openElements(window);
+        QVERIFY(reg);
+        Editor& ed = window.canvas()->editor();
+        Canvas* canvas = window.canvas();
+        SimpleSidebar* bar = window.simpleSidebar();
+        const simple::Catalog& cat = reg->catalog();
+        QVERIFY2(cat.section(simple::Section::Tables).size() >= 30, qPrintable(QString::number(cat.section(simple::Section::Tables).size())));
+        QCOMPARE(simple::tables::groups().size(), 7);
+        QCOMPARE(simple::sectionName(simple::Section::Tables), SimpleSidebar::tr("Tabellen"));
+        QVERIFY(reg->overviewView(simple::Section::Tables) && reg->overviewView(simple::Section::Tables)->items().size() == 2);
+
+        // Jede Vorlage: echte Tabelle mit Stil (ausser «Schlicht»), Name, ein Rückgängig-Schritt, Mitte der Seite
+        const QSizeF page = ed.currentPage().size();
+        for (const QString& id : simple::tableIds()) {
+            const int undo = ed.document().undoCount();
+            const NodeId nid = bar->insertElement(id);
+            QVERIFY2(nid != InvalidNodeId, qPrintable(id));
+            QCOMPARE(ed.document().undoCount(), undo + 1);
+            const auto* t = ed.document().findAs<TableObject>(nid);
+            QVERIFY2(t, qPrintable(id));
+            QVERIFY2(t->look().active() == (id != QLatin1String("table-start-plain")), qPrintable(id));
+            QCOMPARE(t->name(), simple::elementName(id));
+            QVERIFY2(QLineF(t->boundingRect().center(), QPointF(page.width() / 2, page.height() / 2)).length() < 1.0, qPrintable(id));
+            QVERIFY2(t->boundingRect().width() < page.width(), qPrintable(id));
+            QVERIFY2(t->overflowingCells().isEmpty(), qPrintable(id + QStringLiteral(" %1,%2").arg(t->overflowingCells().value(0).first).arg(t->overflowingCells().value(0).second)));
+            ed.deleteSelection();
+        }
+        // Akzentfarbe: mit CI die Hausfarbe, sonst die eigene der Vorlage
+        simple::ElementColors colors = simple::elementColors(ed);
+        colors.ci = true;
+        colors.primary = Color(0x8a, 0x1c, 0x4f);
+        QCOMPARE(simple::tables::make(QStringLiteral("table-calc-budget"), ed, 70, colors)->look().accent, std::optional<Color>(Color(0x8a, 0x1c, 0x4f)));
+        // Budget: Summenzeile mit Formel, Zahlenformat Währung
+        NodeId nid = bar->insertElement(QStringLiteral("table-calc-budget"));
+        const auto* budget = ed.document().findAs<TableObject>(nid);
+        QVERIFY(budget);
+        const int last = budget->rows() - 1;
+        QCOMPARE(budget->look().totalRows, 1);
+        QCOMPARE(budget->rowRole(last), TableObject::RowRole::Total);
+        QVERIFY(budget->cell(last, 1).text.startsWith(QLatin1Char('=')));
+        tablecalc::Value sum;
+        sum.kind = tablecalc::Value::Kind::Number;
+        sum.number = 5200 - 1650 - 420 - 780 - 350;
+        QCOMPARE(budget->displayText(last, 1), tablecalc::formatValue(sum, budget->cell(last, 1).numberFormat));
+        QVERIFY(budget->cell(last, 1).numberFormat.startsWith(QLatin1String("c:2:")));
+        ed.deleteSelection();
+
+        // Suche: deutsch, englisch, Zweck
+        for (const auto& [word, id] : {std::pair{"Budget", "table-calc-budget"}, std::pair{"Stundenplan", "table-plan-timetable"},
+                                       std::pair{"timetable", "table-plan-timetable"}, std::pair{"Rechnung", "table-calc-invoice"},
+                                       std::pair{"invoice", "table-calc-invoice"}, std::pair{"Noten", "table-edu-grades"},
+                                       std::pair{"inventory", "table-track-inventory"}, std::pair{"Checkliste", "table-task-checklist"}}) {
+            reg->setSearchText(QString::fromLatin1(word));
+            QVERIFY2(resultIds(reg, simple::Section::Tables).contains(QString::fromLatin1(id)), word);
+        }
+        reg->setSearchText(QStringLiteral("Tabelle"));
+        QCOMPARE(resultIds(reg, simple::Section::Tables).size(), 4); // zwei Zeilen, dazu «Alle … ›»
+        int tableHits = 0;
+        for (const simple::Catalog::Group& g : cat.search(QStringLiteral("Tabelle"), simple::Section::Tables))
+            tableHits += int(g.items.size());
+        QVERIFY(tableHits >= 30);
+        reg->setSearchText(QString());
+
+        // Klick auf eine Kachel in «Alle anzeigen» (Gruppen), Ziehen an die Ablagestelle
+        simple::TileView* view = sectionViewWith(reg, simple::Section::Tables, QStringLiteral("table-task-checklist"));
+        QVERIFY(view);
+        int undo = ed.document().undoCount();
+        QVERIFY(clickTile(view, QStringLiteral("table-task-checklist")));
+        QCOMPARE(ed.document().undoCount(), undo + 1);
+        const TableObject* checklist = selectedTableOf(ed);
+        QVERIFY(checklist);
+        // Status als Etiketten: Marken in eigener Farbe, die Zellen selbst ohne diese Farbe
+        QVERIFY(checklist->cell(2, 1).chip);
+        QCOMPARE(checklist->chipShapes().size(), 4);
+        QVERIFY(checklist->shownFill(2, 1) != checklist->cell(2, 1).fill);
+        ed.deleteSelection();
+        {
+            DragCatcher drag;
+            const int row = view->rowOf(QStringLiteral("table-task-checklist"));
+            dragFrom(view->viewport(), view->tileRect(row).center());
+            QVERIFY(drag.mime);
+            const QPoint at = canvas->toScreen(QPointF(90, 150)).toPoint();
+            undo = ed.document().undoCount();
+            QVERIFY(dropOn(canvas, at, drag.mime.get()));
+            QCOMPARE(ed.document().undoCount(), undo + 1);
+            QVERIFY(selectedTableOf(ed));
+            QVERIFY(QLineF(selectedTableOf(ed)->boundingRect().center(), canvas->toDoc(at)).length() < 0.5);
+            ed.deleteSelection();
+        }
+
+        // Bildzellen: Foto auf die Zelle ziehen füllt sie (ein Schritt); Klick auf ein Foto füllt die nächste leere
+        nid = bar->insertElement(QStringLiteral("table-track-inventory"));
+        const auto* inventory = ed.document().findAs<TableObject>(nid);
+        QVERIFY(inventory);
+        QList<simple::tables::PictureCell> empty = simple::tables::emptyPictureCells(*inventory);
+        QCOMPARE(empty.size(), 4);
+        QTemporaryDir dir;
+        const QString png = writePng(dir.filePath(QStringLiteral("maus.png")), QSize(60, 40), QColor(220, 120, 40));
+        QMimeData files;
+        files.setUrls({QUrl::fromLocalFile(png)});
+        ed.clearSelection();
+        undo = ed.document().undoCount();
+        const QPointF second = empty[1].shape.boundingRect().center();
+        QVERIFY(dropOn(canvas, canvas->toScreen(second).toPoint(), &files));
+        QCOMPARE(ed.document().undoCount(), undo + 1);
+        inventory = ed.document().findAs<TableObject>(nid);
+        QVERIFY(!inventory->cell(empty[1].row, empty[1].column).image.isEmpty());
+        QVERIFY(inventory->cell(empty[0].row, empty[0].column).image.isEmpty());
+        QCOMPARE(simple::tables::emptyPictureCells(*inventory).size(), 3);
+        ed.setSelection({nid});
+        QFile f(png);
+        QVERIFY(f.open(QIODevice::ReadOnly));
+        undo = ed.document().undoCount();
+        QCOMPARE(bar->insertImage(f.readAll(), QStringLiteral("maus.png")), nid);
+        QCOMPARE(ed.document().undoCount(), undo + 1);
+        inventory = ed.document().findAs<TableObject>(nid);
+        QVERIFY(!inventory->cell(empty[0].row, empty[0].column).image.isEmpty());
+        // Das Bild ist in der Zelle zu sehen (Seite gerechnet) und reist mit der Datei
+        {
+            const QRectF cell = inventory->transform().mapRect(inventory->pictureRect(empty[1].row, empty[1].column));
+            output::ExportOptions o;
+            o.dpi = 96;
+            const QImage pageImage = output::renderImage(*canvas, o);
+            const double px = 96.0 / 25.4;
+            const QRgb mid = pageImage.pixel(QPoint(int(cell.center().x() * px), int(cell.center().y() * px)));
+            QVERIFY2(std::abs(qRed(mid) - 220) < 30 && std::abs(qGreen(mid) - 120) < 30, qPrintable(QColor(mid).name()));
+            std::unique_ptr<Document> back = io::loadFromBytes(io::saveToBytes(ed.document()));
+            QVERIFY(back);
+            const TableObject* again = nullptr;
+            std::function<void(const Node&)> find = [&](const Node& n) {
+                if (const auto* t = node_cast<TableObject>(&n); t && !t->imageKeys().isEmpty())
+                    again = t;
+                for (int i = 0; i < n.childCount(); ++i)
+                    find(*n.child(i));
+            };
+            find(back->root());
+            QVERIFY(again);
+            QVERIFY(!imagepool::image(again->imageKeys().first()).isNull());
+        }
+
+        // Kontextleiste «Einfach»: Stil, Farbe, Linien; Stilmenü mit Aufbau-Schaltern, je ein Rückgängig-Schritt
+        ed.setSelection({nid});
+        auto* propertyBar = window.findChild<PropertyBar*>();
+        QVERIFY(propertyBar);
+        QTRY_COMPARE(propertyBar->compactKind(), QStringLiteral("table"));
+        auto button = [propertyBar](const char* name) { return qobject_cast<QToolButton*>(simpleVisible(propertyBar, QLatin1String(name))); };
+        QTRY_VERIFY(button("compactTableStyle"));
+        for (const char* name : {"compactTableStyle", "compactTableColor", "compactTableLines", "compactTransparency", "compactDuplicate", "compactMore"})
+            QVERIFY2(button(name), name);
+        tablesShot(*propertyBar, QStringLiteral("kontextleiste"));
+        auto menuShot = [](QToolButton* b, const QString& name) {
+            if (qEnvironmentVariable("VEK_SCREENSHOT_DIR").isEmpty() || !b || !b->menu())
+                return;
+            emit b->menu()->aboutToShow();
+            b->menu()->popup(b->mapToGlobal(QPoint(0, b->height())));
+            QTest::qWait(80);
+            tablesShot(*b->menu(), name);
+            b->menu()->close();
+        };
+        for (const auto scheme : {theme::Scheme::Light, theme::Scheme::Dark}) {
+            theme::apply(scheme);
+            QTest::qWait(30);
+            menuShot(button("compactTableStyle"), scheme == theme::Scheme::Dark ? QStringLiteral("stilmenue-dunkel") : QStringLiteral("stilmenue-hell"));
+            tablesShot(*propertyBar, scheme == theme::Scheme::Dark ? QStringLiteral("kontextleiste-dunkel") : QStringLiteral("kontextleiste-hell"));
+        }
+        theme::apply(theme::Scheme::Light);
+        auto tableNow = [&ed, nid] { return ed.document().findAs<TableObject>(nid); };
+        undo = ed.document().undoCount();
+        QVERIFY(chartMenuPick(button("compactTableStyle"), QStringLiteral("tableStyle-grid")));
+        QCOMPARE(tableNow()->look().lines, TableObject::Lines::All);
+        QVERIFY(chartMenuPick(button("compactTableStyle"), QStringLiteral("tableStyle-rounded")));
+        QVERIFY(tableNow()->look().radius > 0.0 && tableNow()->look().bands);
+        QVERIFY(chartMenuPick(button("compactTableStyle"), QStringLiteral("tableLook-total")));
+        QCOMPARE(tableNow()->look().totalRows, 1);
+        QCOMPARE(tableNow()->look().titleRows, 1); // der Aufbau bleibt beim Stilwechsel
+        QVERIFY(chartMenuPick(button("compactTableStyle"), QStringLiteral("tableStyle-plain")));
+        QVERIFY(!tableNow()->look().active());
+        QVERIFY(chartMenuPick(button("compactTableStyle"), QStringLiteral("tableStyle-bands")));
+        QVERIFY(tableNow()->look().active() && tableNow()->look().titleRows == 1 && tableNow()->look().totalRows == 1);
+        QCOMPARE(ed.document().undoCount(), undo + 5);
+        // Farbe: Feld der Kontextleiste
+        QTest::mouseClick(button("compactTableColor"), Qt::LeftButton);
+        auto* popup = window.findChild<SimpleColorPopup*>();
+        QTRY_VERIFY(popup);
+        undo = ed.document().undoCount();
+        emit popup->colorChosen(Color(0x2f, 0x9a, 0x5c), QString());
+        QCOMPARE(tableNow()->look().accent, std::optional<Color>(Color(0x2f, 0x9a, 0x5c)));
+        QCOMPARE(ed.document().undoCount(), undo + 1);
+        popup->close();
+        // Rückgängig stellt den vorigen Stil wieder her
+        ed.document().undo();
+        QVERIFY(tableNow()->look().accent != std::optional<Color>(Color(0x2f, 0x9a, 0x5c)));
+
+        // «Fortgeschritten»: Knopf «Tabellenstil» nach den Feldern der Tabelle
+        window.resize(1700, 900);
+        window.perspectives()->setCurrent(Perspective::Advanced);
+        QCoreApplication::processEvents();
+        ed.setSelection({});
+        ed.setSelection({nid});
+        QTRY_VERIFY(qobject_cast<QToolButton*>(simpleVisible(propertyBar, QStringLiteral("tableStyle"))));
+        auto* full = qobject_cast<QToolButton*>(simpleVisible(propertyBar, QStringLiteral("tableStyle")));
+        undo = ed.document().undoCount();
+        QVERIFY(chartMenuPick(full, QStringLiteral("tableStyle-frame")));
+        QCOMPARE(tableNow()->look().lines, TableObject::Lines::FrameRows);
+        QVERIFY(chartMenuPick(full, QStringLiteral("tableLook-firstColumn")));
+        QVERIFY(tableNow()->look().firstColumn);
+        QCOMPARE(ed.document().undoCount(), undo + 2);
+        tablesShot(*propertyBar, QStringLiteral("eigenschaftsleiste"));
+        menuShot(full, QStringLiteral("stilmenue-fortgeschritten"));
+        tablesShot(window, QStringLiteral("fortgeschritten"));
+        simpleCleanUp(window);
+    }
+
+    // Diagramm-Galerie: Gruppen Säulen und Balken, Linien, Kreis und Ring, Flächen, Fortschritt; jede Vorlage fügt über den
+    // Befehl ihrer Art ein und übernimmt ihre Vorgaben (ein Rückgängig-Schritt); «Daten hinzufügen» öffnet «Diagramm …»;
+    // Vorschaubilder ohne Schrift
+    void simpleChartGallery()
+    {
+        PerspectiveScope scope;
+        MainWindow window;
+        simple::ElementsRegister* reg = openElements(window);
+        QVERIFY(reg);
+        Editor& ed = window.canvas()->editor();
+        SimpleSidebar* bar = window.simpleSidebar();
+        const simple::Catalog& cat = reg->catalog();
+        QVERIFY(cat.section(simple::Section::Charts).size() >= 20);
+        QStringList groups;
+        for (int i : cat.section(simple::Section::Charts))
+            if (!groups.contains(cat.elements()[i].group))
+                groups << cat.elements()[i].group;
+        QCOMPARE(groups.size(), 5);
+        const QSizeF page = ed.currentPage().size();
+        struct Expect {
+            const char* id;
+            chart::Kind kind;
+            std::function<bool(const ChartObject&)> check;
+        };
+        const QList<Expect> expects{
+            {"chart-column", chart::Kind::Column, [](const ChartObject& c) { return c.data().seriesCount() == 1 && !c.stacked(); }},
+            {"chart-column-grouped", chart::Kind::Column, [](const ChartObject& c) { return c.data().seriesCount() == 3 && !c.stacked(); }},
+            {"chart-bar-stacked", chart::Kind::Bar, [](const ChartObject& c) { return c.stacked() && !c.percent(); }},
+            {"chart-column-percent", chart::Kind::Column, [](const ChartObject& c) { return c.stacked() && c.percent(); }},
+            {"chart-bar-percent", chart::Kind::Bar, [](const ChartObject& c) { return c.stacked() && c.percent() && c.data().seriesCount() == 3; }},
+            {"chart-line", chart::Kind::Line, [](const ChartObject& c) { return c.data().seriesCount() == 1 && !c.markers(); }},
+            {"chart-line-points", chart::Kind::Line, [](const ChartObject& c) { return c.markers(); }},
+            {"chart-line-multi", chart::Kind::Line, [](const ChartObject& c) { return c.data().seriesCount() == 3; }},
+            {"chart-line-smooth", chart::Kind::Line, [](const ChartObject& c) { return c.smooth(); }},
+            {"chart-halfdonut", chart::Kind::Donut, [](const ChartObject& c) { return c.sweep() == 180.0 && c.startAngle() == 270.0; }},
+            {"chart-halfpie", chart::Kind::Pie, [](const ChartObject& c) { return c.sweep() == 180.0; }},
+            {"chart-area-stacked", chart::Kind::Area, [](const ChartObject& c) { return c.stacked(); }},
+            {"chart-progress-bar", chart::Kind::Progress, [](const ChartObject& c) { return c.progressStyle() == ChartObject::ProgressStyle::Bar && c.size().width() > c.size().height() * 2; }},
+            {"chart-progress-gauge", chart::Kind::Progress, [](const ChartObject& c) { return c.sweep() == 180.0 && c.progressStyle() == ChartObject::ProgressStyle::Ring; }},
+        };
+        for (const QString& id : simple::chartIds()) {
+            const int undo = ed.document().undoCount();
+            const NodeId nid = bar->insertElement(id);
+            QVERIFY2(nid != InvalidNodeId, qPrintable(id));
+            QCOMPARE(ed.document().undoCount(), undo + 1);
+            const auto* c = ed.document().findAs<ChartObject>(nid);
+            QVERIFY2(c, qPrintable(id));
+            QCOMPARE(c->kind(), simple::charts::find(id)->kind);
+            QVERIFY2(QLineF(c->boundingRect().center(), QPointF(page.width() / 2, page.height() / 2)).length() < 1.0, qPrintable(id));
+            for (const Expect& e : expects)
+                if (id == QLatin1String(e.id))
+                    QVERIFY2(e.check(*c), qPrintable(id));
+            // Vorschaubild: etwas Farbe zu sehen
+            const QImage thumb = simple::charts::thumbnail(id, ed, QSize(80, 80));
+            int colored = 0;
+            for (int y = 0; y < thumb.height(); y += 2)
+                for (int x = 0; x < thumb.width(); x += 2)
+                    colored += qAlpha(thumb.pixel(x, y)) > 200 ? 1 : 0;
+            QVERIFY2(colored > 40, qPrintable(id));
+            // Ein Rückgängig: ganz weg
+            ed.document().undo();
+            QVERIFY2(!ed.document().find(nid), qPrintable(id));
+        }
+        // Suche
+        reg->setSearchText(QStringLiteral("Tacho"));
+        QVERIFY(resultIds(reg, simple::Section::Charts).contains(QStringLiteral("chart-progress-gauge")));
+        reg->setSearchText(QStringLiteral("stacked"));
+        QVERIFY(resultIds(reg, simple::Section::Charts).contains(QStringLiteral("chart-column-stacked")));
+        reg->setSearchText(QStringLiteral("Halbring"));
+        QVERIFY(resultIds(reg, simple::Section::Charts).contains(QStringLiteral("chart-halfdonut")));
+        reg->setSearchText(QString());
+        // «Daten hinzufügen» oben in «Alle anzeigen»: öffnet «Diagramm …»
+        reg->openSection(simple::Section::Charts);
+        auto* data = reg->findChild<QPushButton*>(QStringLiteral("simpleChartData"));
+        QVERIFY(data && data->isEnabled());
+        auto seen = onChartDialog([](ChartDialog& d) { d.reject(); });
+        QTest::mouseClick(data, Qt::LeftButton);
+        QTRY_VERIFY(*seen);
+        // Gruppen in «Alle anzeigen»: fünf Listen
+        QCOMPARE(reg->sectionViews().size(), 5);
+        simpleCleanUp(window);
+    }
+
+    // Bildschirmfotos: Übersicht mit «Tabellen» und «Diagramme», beide «Alle anzeigen», eingefügte Tabellen und Diagramme
+    // auf einer Seite, hell und dunkel, 1366 × 768 und 1920 × 1080
+    void simpleTablesAndChartsScreenshots()
+    {
+        if (qEnvironmentVariable("VEK_SCREENSHOT_DIR").isEmpty())
+            QSKIP("nur mit VEK_SCREENSHOT_DIR");
+        PerspectiveScope scope;
+        MainWindow window;
+        simple::ElementsRegister* reg = openElements(window);
+        QVERIFY(reg);
+        Editor& ed = window.canvas()->editor();
+        SimpleSidebar* bar = window.simpleSidebar();
+        // Vorschaubilder fertig rechnen: Liste angeordnet, sichtbare Kacheln angefordert und gerechnet
+        auto settle = [reg] {
+            QTest::qWait(60);
+            reg->flushThumbnails();
+            QTest::qWait(30);
+            reg->flushThumbnails();
+        };
+        elementsSchemes(window, [&](const QString& key) {
+            reg->showOverview();
+            if (auto* area = reg->findChild<QScrollArea*>(QStringLiteral("simpleElementsOverview"))) {
+                if (QWidget* tables = reg->findChild<QWidget*>(QStringLiteral("simpleSection-tables")))
+                    area->ensureWidgetVisible(tables, 0, 0);
+                QTest::qWait(30);
+                if (QWidget* tables = reg->findChild<QWidget*>(QStringLiteral("simpleSection-tables")))
+                    area->verticalScrollBar()->setValue(area->verticalScrollBar()->value() + tables->mapTo(area->widget(), QPoint()).y()
+                                                        - area->verticalScrollBar()->value() - 8);
+            }
+            settle();
+            tablesShot(*bar, QStringLiteral("uebersicht-") + key);
+            reg->openSection(simple::Section::Tables);
+            settle();
+            tablesShot(*bar, QStringLiteral("alle-") + key);
+            if (auto* scroll = reg->findChild<QWidget*>(QStringLiteral("simpleElementsSection"))->findChild<QScrollArea*>()) {
+                scroll->verticalScrollBar()->setValue(scroll->verticalScrollBar()->maximum() / 2);
+                settle();
+                tablesShot(*bar, QStringLiteral("alle-mitte-") + key);
+                scroll->verticalScrollBar()->setValue(scroll->verticalScrollBar()->maximum());
+                settle();
+                tablesShot(*bar, QStringLiteral("alle-ende-") + key);
+            }
+            reg->openSection(simple::Section::Charts);
+            settle();
+            tablesShot(*bar, QStringLiteral("diagramme-") + key);
+            if (auto* scroll = reg->findChild<QWidget*>(QStringLiteral("simpleElementsSection"))->findChild<QScrollArea*>()) {
+                scroll->verticalScrollBar()->setValue(scroll->verticalScrollBar()->maximum());
+                settle();
+                tablesShot(*bar, QStringLiteral("diagramme-ende-") + key);
+            }
+            reg->setSearchText(QStringLiteral("Plan"));
+            settle();
+            tablesShot(*bar, QStringLiteral("suche-") + key);
+            reg->setSearchText(QString());
+        });
+        // Alle Vorlagen gross auf Seiten (A4 hoch, je vier) und alle Diagramme (A4 quer, je sechs)
+        const QString shots = qEnvironmentVariable("VEK_SCREENSHOT_DIR");
+        ed.setPageSize(QSizeF(210, 297), true);
+        const QStringList ids = simple::tableIds();
+        for (int sheet = 0; sheet * 4 < ids.size(); ++sheet) {
+            Transaction tx(ed.document(), QStringLiteral("Seite"));
+            for (const DrawObject* o : ed.pickableObjects())
+                tx.remove(o->id());
+            tx.commit();
+            double y = 10;
+            for (int i = sheet * 4; i < std::min(int(ids.size()), sheet * 4 + 4); ++i) {
+                std::unique_ptr<TableObject> t = simple::tables::make(ids[i], ed, 80, simple::elementColors(ed));
+                t->setTransform(QTransform::fromTranslate((210 - t->size().width()) / 2, y));
+                y += t->size().height() + 8;
+                ed.addObject(std::move(t), QStringLiteral("T"));
+            }
+            output::ExportOptions o;
+            o.dpi = 150;
+            output::renderImage(*window.canvas(), o).save(shots + QStringLiteral("/tabellen-seite-%1.png").arg(sheet + 1));
+        }
+        ed.setPageSize(QSizeF(297, 210), true);
+        const QStringList chartIds = simple::chartIds();
+        for (int sheet = 0; sheet * 6 < chartIds.size(); ++sheet) {
+            {
+                Transaction tx(ed.document(), QStringLiteral("Seite"));
+                for (const DrawObject* o : ed.pickableObjects())
+                    tx.remove(o->id());
+                tx.commit();
+            }
+            for (int i = sheet * 6; i < std::min(int(chartIds.size()), sheet * 6 + 6); ++i) {
+                std::unique_ptr<ChartObject> c = chartui::newChart(ed, simple::charts::find(chartIds[i])->kind);
+                c->setSize(c->kind() == chart::Kind::Progress ? QSizeF(60, 60) : QSizeF(86, 58));
+                c->setFontSize(ChartObject::fontSizeFor(86));
+                simple::charts::apply(chartIds[i], *c);
+                const int k = i - sheet * 6;
+                const QPointF at(10 + (k % 3) * 95 + 43, 10 + (k / 3) * 98 + 40);
+                c->setTransform(QTransform::fromTranslate(at.x() - c->size().width() / 2, at.y() - c->size().height() / 2));
+                ed.addObject(std::move(c), QStringLiteral("D"));
+            }
+            output::ExportOptions o;
+            o.dpi = 120;
+            output::renderImage(*window.canvas(), o).save(shots + QStringLiteral("/diagramme-seite-%1.png").arg(sheet + 1));
+        }
+        // Eine Tabelle mit Bildern und Platzhaltern auf der Zeichenfläche
+        ed.setPageSize(QSizeF(210, 297), true);
+        {
+            Transaction tx(ed.document(), QStringLiteral("Seite"));
+            for (const DrawObject* o : ed.pickableObjects())
+                tx.remove(o->id());
+            tx.commit();
+        }
+        const NodeId nid = bar->insertElement(QStringLiteral("table-track-inventory"));
+        QTemporaryDir dir;
+        QImage photo(120, 80, QImage::Format_RGB32);
+        {
+            QPainter p(&photo);
+            QLinearGradient g(0, 0, 120, 80);
+            g.setColorAt(0, QColor(0x6d, 0xb3, 0xe8));
+            g.setColorAt(1, QColor(0xf2, 0xc1, 0x6b));
+            p.fillRect(photo.rect(), g);
+            p.setBrush(QColor(0x2f, 0x6f, 0x3a));
+            p.setPen(Qt::NoPen);
+            p.drawEllipse(QPointF(60, 90), 70, 35);
+        }
+        photo.save(dir.filePath(QStringLiteral("foto.png")));
+        QFile f(dir.filePath(QStringLiteral("foto.png")));
+        QVERIFY(f.open(QIODevice::ReadOnly));
+        const QByteArray bytes = f.readAll();
+        ed.setSelection({nid});
+        bar->insertImage(bytes, QStringLiteral("foto.png"));
+        bar->insertImage(bytes, QStringLiteral("foto.png"));
+        ed.setSelection({nid});
+        window.canvas()->fitPage();
+        elementsSchemes(window, [&](const QString& key) {
+            reg->showOverview();
+            tablesShot(window, QStringLiteral("fenster-") + key);
+        });
+        simpleCleanUp(window);
+    }
+
+    // --- Links und Alternativtext (Teil D, ROKA 15.12.2026) ---------------------------------------------------------
+
+private:
+    // PDF lesen: alle Objekte (auch in Objektströmen, spätere Fassungen gewinnen) als Text je Nummer
+    static QHash<int, QByteArray> linkPdfObjects(const QByteArray& data)
+    {
+        QHash<int, QByteArray> objects;
+        auto inflate = [](const QByteArray& raw) {
+            QByteArray framed;
+            const quint32 n = 8u << 20;
+            framed.append(char(n >> 24)).append(char(n >> 16)).append(char(n >> 8)).append(char(n));
+            return qUncompress(framed + raw);
+        };
+        static const QRegularExpression head(QStringLiteral("(?:^|[\\r\\n ])(\\d+)\\s+(\\d+)\\s+obj\\b"));
+        QList<QByteArray> streams;
+        for (auto it = head.globalMatch(QString::fromLatin1(data)); it.hasNext();) {
+            const QRegularExpressionMatch m = it.next();
+            const qsizetype start = m.capturedEnd();
+            const qsizetype end = data.indexOf("endobj", start);
+            if (end < 0)
+                break;
+            QByteArray body = data.mid(start, end - start);
+            const qsizetype s = body.indexOf("stream");
+            if (s >= 0) {
+                const QByteArray dict = body.left(s);
+                qsizetype from = s + 6;
+                if (body.mid(from, 2) == "\r\n")
+                    from += 2;
+                else if (from < body.size() && (body[from] == '\n' || body[from] == '\r'))
+                    ++from;
+                const qsizetype stop = body.lastIndexOf("endstream");
+                QByteArray content = body.mid(from, stop - from);
+                if (dict.contains("FlateDecode"))
+                    content = inflate(content);
+                if (dict.contains("/ObjStm"))
+                    streams << dict + QByteArray("\x01") + content;
+                body = dict;
+            }
+            objects.insert(m.captured(1).toInt(), body.trimmed());
+        }
+        // Objektströme: Kopf «Nummer Versatz …», Objekte ab /First
+        static const QRegularExpression firstRe(QStringLiteral("/First\\s+(\\d+)")), nRe(QStringLiteral("/N\\s+(\\d+)"));
+        for (const QByteArray& s : std::as_const(streams)) {
+            const qsizetype cut = s.indexOf('\x01');
+            const QString dict = QString::fromLatin1(s.left(cut));
+            const QByteArray content = s.mid(cut + 1);
+            const int first = firstRe.match(dict).captured(1).toInt(), count = nRe.match(dict).captured(1).toInt();
+            const QList<QByteArray> numbers = content.left(first).simplified().split(' ');
+            for (int i = 0; i < count && 2 * i + 1 < numbers.size(); ++i) {
+                const int number = numbers[2 * i].toInt();
+                const int at = numbers[2 * i + 1].toInt();
+                const int next = 2 * i + 3 < numbers.size() ? numbers[2 * i + 3].toInt() : int(content.size()) - first;
+                if (!objects.contains(number))
+                    objects.insert(number, content.mid(first + at, next - at).trimmed());
+            }
+        }
+        return objects;
+    }
+    static QList<double> linkPdfNumbers(const QByteArray& dict, const char* key)
+    {
+        const QRegularExpression re(QStringLiteral("/%1\\s*\\[([^\\]]*)\\]").arg(QLatin1String(key)));
+        QList<double> out;
+        for (const QString& n : re.match(QString::fromLatin1(dict)).captured(1).simplified().split(QLatin1Char(' '), Qt::SkipEmptyParts))
+            out << n.toDouble();
+        return out;
+    }
+    static QList<int> linkPdfRefs(const QByteArray& text)
+    {
+        static const QRegularExpression ref(QStringLiteral("(\\d+)\\s+0\\s+R"));
+        QList<int> out;
+        for (auto it = ref.globalMatch(QString::fromLatin1(text)); it.hasNext();)
+            out << it.next().captured(1).toInt();
+        return out;
+    }
+    // PDF-Zeichenkette (…) oder <…> beim Schlüssel
+    static QString linkPdfString(const QByteArray& dict, const char* key)
+    {
+        // der Schlüssel, dem eine Zeichenkette folgt («/S /URI /URI (…)»: das erste /URI ist ein Wert)
+        qsizetype i = -1;
+        for (qsizetype at = dict.indexOf(QByteArray("/") + key); at >= 0; at = dict.indexOf(QByteArray("/") + key, at + 1)) {
+            qsizetype k = at + qsizetype(qstrlen(key)) + 1;
+            while (k < dict.size() && (dict[k] == ' ' || dict[k] == '\n' || dict[k] == '\r'))
+                ++k;
+            if (k < dict.size() && (dict[k] == '(' || (dict[k] == '<' && dict.mid(k, 2) != "<<"))) {
+                i = k;
+                break;
+            }
+        }
+        if (i < 0)
+            return {};
+        if (i < dict.size() && dict[i] == '<' && dict.mid(i, 2) != "<<") {
+            const QByteArray hex = QByteArray::fromHex(dict.mid(i + 1, dict.indexOf('>', i) - i - 1));
+            if (hex.startsWith("\xFE\xFF")) {
+                QString s;
+                for (qsizetype k = 2; k + 1 < hex.size(); k += 2)
+                    s += QChar(char16_t(quint8(hex[k]) << 8 | quint8(hex[k + 1])));
+                return s;
+            }
+            return QString::fromLatin1(hex);
+        }
+        if (i >= dict.size() || dict[i] != '(')
+            return {};
+        QByteArray out;
+        int depth = 0;
+        for (++i; i < dict.size(); ++i) {
+            const char c = dict[i];
+            if (c == '\\' && i + 1 < dict.size()) {
+                const char e = dict[++i];
+                if (e >= '0' && e <= '7') { // \ddd oktal
+                    int v = e - '0';
+                    for (int k = 0; k < 2 && i + 1 < dict.size() && dict[i + 1] >= '0' && dict[i + 1] <= '7'; ++k)
+                        v = v * 8 + (dict[++i] - '0');
+                    out += char(v);
+                } else {
+                    out += e == 'n' ? '\n' : e == 'r' ? '\r' : e == 't' ? '\t' : e == 'b' ? '\b' : e == 'f' ? '\f' : e;
+                }
+                continue;
+            }
+            if (c == '(')
+                ++depth;
+            if (c == ')' && depth-- == 0)
+                break;
+            out += c;
+        }
+        if (out.startsWith("\xFE\xFF")) {
+            QString s;
+            for (qsizetype k = 2; k + 1 < out.size(); k += 2)
+                s += QChar(char16_t(quint8(out[k]) << 8 | quint8(out[k + 1])));
+            return s;
+        }
+        return QString::fromUtf8(out);
+    }
+    struct PdfLinkFound {
+        int page = -1;        // PDF-Seite (0-basiert)
+        QRectF rect;          // PDF-Punkte
+        QList<double> quad;   // /QuadPoints
+        QString uri;          // /URI
+        int destPage = -1;    // /Dest: PDF-Seite
+        QString contents;
+    };
+    struct PdfPageFound {
+        QRectF media;
+        QList<PdfLinkFound> links;
+    };
+    // Seiten in Reihenfolge mit MediaBox und Linkflächen
+    static QList<PdfPageFound> linkPdfPages(const QString& path)
+    {
+        QFile f(path);
+        if (!f.open(QIODevice::ReadOnly))
+            return {};
+        const QByteArray data = f.readAll();
+        const QHash<int, QByteArray> objects = linkPdfObjects(data);
+        static const QRegularExpression rootRe(QStringLiteral("/Root\\s+(\\d+)\\s+0\\s+R"));
+        QRegularExpressionMatch root;
+        for (auto it = rootRe.globalMatch(QString::fromLatin1(data)); it.hasNext();)
+            root = it.next();
+        if (!root.hasMatch())
+            return {};
+        static const QRegularExpression pagesRe(QStringLiteral("/Pages\\s+(\\d+)\\s+0\\s+R"));
+        const int pagesRoot = pagesRe.match(QString::fromLatin1(objects.value(root.captured(1).toInt()))).captured(1).toInt();
+        QList<int> pageIds;
+        std::function<void(int)> collect = [&](int id) {
+            const QByteArray dict = objects.value(id);
+            if (dict.contains("/Kids")) {
+                const qsizetype k = dict.indexOf("/Kids");
+                for (int kid : linkPdfRefs(dict.mid(k, dict.indexOf(']', k) - k)))
+                    collect(kid);
+            } else {
+                pageIds << id;
+            }
+        };
+        collect(pagesRoot);
+        QList<PdfPageFound> pages;
+        for (int id : std::as_const(pageIds)) {
+            const QByteArray dict = objects.value(id);
+            PdfPageFound page;
+            const QList<double> m = linkPdfNumbers(dict, "MediaBox");
+            if (m.size() == 4)
+                page.media = QRectF(QPointF(m[0], m[1]), QPointF(m[2], m[3]));
+            QList<int> annots;
+            if (const qsizetype a = dict.indexOf("/Annots"); a >= 0) {
+                QByteArray rest = dict.mid(a + 7).trimmed();
+                if (rest.startsWith('['))
+                    annots = linkPdfRefs(rest.left(rest.indexOf(']')));
+                else // Verweis auf ein Feld
+                    annots = linkPdfRefs(objects.value(linkPdfRefs(rest.left(rest.indexOf('R') + 1)).value(0)));
+            }
+            for (int ref : std::as_const(annots)) {
+                const QByteArray annot = objects.value(ref);
+                if (!annot.contains("/Link"))
+                    continue;
+                PdfLinkFound link;
+                link.page = int(pages.size());
+                const QList<double> r = linkPdfNumbers(annot, "Rect");
+                if (r.size() == 4)
+                    link.rect = QRectF(QPointF(std::min(r[0], r[2]), std::min(r[1], r[3])), QPointF(std::max(r[0], r[2]), std::max(r[1], r[3])));
+                link.quad = linkPdfNumbers(annot, "QuadPoints");
+                QByteArray action = annot;
+                if (const qsizetype at = annot.indexOf("/A "); at >= 0 && !annot.mid(at + 3).trimmed().startsWith("<<"))
+                    action = objects.value(linkPdfRefs(annot.mid(at + 3, 20)).value(0));
+                link.uri = linkPdfString(action, "URI");
+                link.contents = linkPdfString(annot, "Contents");
+                if (const qsizetype d = annot.indexOf("/Dest"); d >= 0)
+                    link.destPage = int(pageIds.indexOf(linkPdfRefs(annot.mid(d, annot.indexOf(']', d) - d)).value(0)));
+                page.links << link;
+            }
+            pages << page;
+        }
+        return pages;
+    }
+    // Erwartete Fläche (PDF-Punkte) einer Seitenfläche in mm: Blatt mit Rand margin um die Seite, Höhe des Blatts in mm
+    static QRectF linkExpectedRect(const QPolygonF& quadMm, double margin, double mediaHeightMm, const QRectF& clipMm)
+    {
+        constexpr double pt = 72.0 / 25.4;
+        QRectF mm = quadMm.boundingRect().translated(margin, margin);
+        if (!clipMm.isEmpty())
+            mm = mm.intersected(clipMm);
+        return QRectF(QPointF(mm.left() * pt, (mediaHeightMm - mm.bottom()) * pt), QPointF(mm.right() * pt, (mediaHeightMm - mm.top()) * pt));
+    }
+    static bool linkRectNear(const QRectF& a, const QRectF& b, double tolerance = 0.6)
+    {
+        return std::abs(a.left() - b.left()) < tolerance && std::abs(a.top() - b.top()) < tolerance && std::abs(a.right() - b.right()) < tolerance
+               && std::abs(a.bottom() - b.bottom()) < tolerance;
+    }
+    static QString linkDescribe(const QRectF& r)
+    {
+        return QStringLiteral("[%1 %2 %3 %4]").arg(r.left(), 0, 'f', 2).arg(r.top(), 0, 'f', 2).arg(r.right(), 0, 'f', 2).arg(r.bottom(), 0, 'f', 2);
+    }
+    // Zwei Seiten (A4 hoch, A5 quer) mit Links: gedrehtes Rechteck (Web, Alternativtext), Textstelle über zwei Zeilen,
+    // Mail, Telefon, Sprung auf Seite 1, ausgeblendetes Objekt mit Link (darf nicht vorkommen)
+    struct LinkDoc {
+        NodeId rotated = 0, text = 0, mail = 0, page = 0, hidden = 0, image = 0;
+    };
+    LinkDoc buildLinkDocument()
+    {
+        LinkDoc ids;
+        m_editor->setDocument(std::make_unique<Document>(), QString());
+        auto r = std::make_unique<RectangleObject>(QSizeF(50, 20));
+        r->setTransform(QTransform().translate(60, 60).rotate(25));
+        Style st;
+        st.fill = Fill::solid(Color(30, 90, 200));
+        st.stroke.reset();
+        r->setStyle(st);
+        r->setHyperlink(QStringLiteral("https://www.tangenta.ch/anmeldung"));
+        r->setAltText(QStringLiteral("Knopf «Anmelden»"));
+        ids.rotated = m_editor->addObject(std::move(r), QStringLiteral("R"));
+        const QString family = simpleTestFamily();
+        auto t = std::make_unique<TextObject>(TextObject::Kind::Paragraph, QSizeF(60, 50));
+        CharFormat normal(family, 12), linked(family, 12);
+        linked.hyperlink = QStringLiteral("mailto:info@tangenta.ch");
+        TextParagraph par;
+        par.runs << TextRun{QStringLiteral("Fragen an "), normal} << TextRun{QStringLiteral("unser Sekretariat schreiben Sie bitte"), linked}
+                 << TextRun{QStringLiteral(" gern."), normal};
+        t->setParagraphs({par});
+        t->setStyle(st);
+        t->setTransform(QTransform::fromTranslate(30, 150));
+        ids.text = m_editor->addObject(std::move(t), QStringLiteral("T"));
+        auto h = std::make_unique<RectangleObject>(QSizeF(30, 30));
+        h->setStyle(st);
+        h->setTransform(QTransform::fromTranslate(120, 200));
+        h->setHyperlink(QStringLiteral("https://versteckt.ch"));
+        h->setHidden(true);
+        ids.hidden = m_editor->addObject(std::move(h), QStringLiteral("H"));
+        QImage pixels(20, 10, QImage::Format_RGB32);
+        pixels.fill(QColor(200, 120, 0));
+        auto img = std::make_unique<ImageObject>(imagepool::addImage(pixels), QSizeF(40, 20));
+        img->setTransform(QTransform::fromTranslate(120, 30));
+        ids.image = m_editor->addObject(std::move(img), QStringLiteral("I"));
+        // Seite 2: A5 quer
+        m_editor->insertPage(1);
+        m_editor->setCurrentPageIndex(1);
+        m_editor->setPageSize(QSizeF(210, 148), false);
+        auto m = std::make_unique<RectangleObject>(QSizeF(40, 15));
+        m->setStyle(st);
+        m->setTransform(QTransform::fromTranslate(20, 20));
+        m->setHyperlink(QStringLiteral("tel:+41711234567"));
+        ids.mail = m_editor->addObject(std::move(m), QStringLiteral("M"));
+        auto back = std::make_unique<RectangleObject>(QSizeF(30, 12));
+        back->setStyle(st);
+        back->setTransform(QTransform::fromTranslate(150, 120));
+        back->setHyperlink(QStringLiteral("#seite-1"));
+        ids.page = m_editor->addObject(std::move(back), QStringLiteral("P"));
+        m_editor->setCurrentPageIndex(0);
+        return ids;
+    }
+    // Bildschirmfoto: Fenster und darüber ein Dialog oder Menü (mittig bzw. an seiner Stelle), hell und dunkel getrennt
+    static void linkShot(QWidget& window, QWidget* over, const QString& name)
+    {
+        const QString dir = qEnvironmentVariable("VEK_SCREENSHOT_DIR");
+        if (dir.isEmpty())
+            return;
+        QCoreApplication::processEvents();
+        QPixmap shot = window.grab();
+        if (over) {
+            QPainter p(&shot);
+            const QPixmap top = over->grab();
+            const QPoint at = over->isWindow() ? QPoint((shot.width() - top.width()) / 2, (shot.height() - top.height()) / 2)
+                                               : over->mapTo(&window, QPoint(0, 0));
+            p.fillRect(QRect(at + QPoint(4, 4), top.size()), QColor(0, 0, 0, 60));
+            p.drawPixmap(at, top);
+        }
+        shot.save(dir + QStringLiteral("/links-") + name + (theme::isDark() ? QStringLiteral("-dunkel") : QStringLiteral("-hell")) + QStringLiteral(".png"));
+    }
+
+private slots:
+    // Dialog «Link»: Arten, Normalform, Fehler, Entfernen, Unterstreichen beim Text
+    void hyperlinkDialog()
+    {
+        LinkDialog dialog(QString(), {QString(), QStringLiteral("Anmeldung")}, QStringLiteral("Für «Rechteck»"), false);
+        dialog.show();
+        QVERIFY(QTest::qWaitForWindowExposed(&dialog));
+        auto* address = dialog.findChild<QLineEdit*>(QStringLiteral("linkAddress"));
+        auto* result = dialog.findChild<QLabel*>(QStringLiteral("linkResult"));
+        auto* buttons = dialog.findChild<QDialogButtonBox*>();
+        QVERIFY(address && result && buttons);
+        QPushButton* ok = buttons->button(QDialogButtonBox::Ok);
+        QVERIFY(!ok->isEnabled()); // leer
+        QVERIFY(!dialog.findChild<QPushButton*>(QStringLiteral("linkRemove")));
+        QVERIFY(!dialog.findChild<QCheckBox*>(QStringLiteral("linkUnderline")));
+        QTest::keyClicks(address, QStringLiteral("www.tangenta.ch"));
+        QVERIFY(ok->isEnabled());
+        QCOMPARE(dialog.url(), QStringLiteral("https://www.tangenta.ch"));
+        QVERIFY(result->text().contains(QStringLiteral("https://www.tangenta.ch")));
+        // ungültig
+        address->clear();
+        QTest::keyClicks(address, QStringLiteral("kein link"));
+        QVERIFY(!ok->isEnabled());
+        QVERIFY(dialog.url().isEmpty());
+        QVERIFY(result->text().contains(QStringLiteral("Keine gültige Webadresse")));
+        // Mail unter «Webseite» getippt: die erkannte Art gewinnt
+        address->clear();
+        QTest::keyClicks(address, QStringLiteral("info@tangenta.ch"));
+        QCOMPARE(dialog.url(), QStringLiteral("mailto:info@tangenta.ch"));
+        QVERIFY(result->text().contains(QStringLiteral("E-Mail")));
+        // Telefon gewählt
+        QTest::mouseClick(dialog.findChild<QToolButton*>(QStringLiteral("linkKindPhone")), Qt::LeftButton);
+        address->clear();
+        QTest::keyClicks(address, QStringLiteral("071 123 45 67"));
+        QCOMPARE(dialog.url(), QStringLiteral("tel:0711234567"));
+        // Seite im Dokument
+        QTest::mouseClick(dialog.findChild<QToolButton*>(QStringLiteral("linkKindPage")), Qt::LeftButton);
+        auto* page = dialog.findChild<QComboBox*>(QStringLiteral("linkPage"));
+        QVERIFY(page && page->isVisible() && !address->isVisible());
+        QCOMPARE(page->count(), 2);
+        QVERIFY(page->itemText(1).contains(QStringLiteral("Anmeldung")));
+        page->setCurrentIndex(1);
+        QCOMPARE(dialog.url(), QStringLiteral("#seite-2"));
+        QVERIFY(ok->isEnabled());
+
+        // Vorhandener Link: vorbelegt, «Link entfernen»; für Text mit «Unterstreichen» (bei neuem Link vorgewählt)
+        LinkDialog edit(QStringLiteral("mailto:info@tangenta.ch"), {QString()}, QStringLiteral("Für den markierten Text «x»"), true);
+        edit.show();
+        QVERIFY(QTest::qWaitForWindowExposed(&edit));
+        QVERIFY(edit.findChild<QToolButton*>(QStringLiteral("linkKindMail"))->isChecked());
+        QCOMPARE(edit.findChild<QLineEdit*>(QStringLiteral("linkAddress"))->text(), QStringLiteral("info@tangenta.ch"));
+        QVERIFY(!edit.findChild<QToolButton*>(QStringLiteral("linkKindPage"))->isEnabled()); // nur eine Seite
+        auto* underline = edit.findChild<QCheckBox*>(QStringLiteral("linkUnderline"));
+        QVERIFY(underline && !underline->isChecked());
+        QCOMPARE(edit.url(), QStringLiteral("mailto:info@tangenta.ch"));
+        QTest::mouseClick(edit.findChild<QPushButton*>(QStringLiteral("linkRemove")), Qt::LeftButton);
+        QCOMPARE(edit.result(), int(QDialog::Accepted));
+        QVERIFY(edit.removeRequested());
+        QVERIFY(edit.url().isEmpty());
+        LinkDialog fresh(QString(), {QString()}, QStringLiteral("x"), true);
+        QVERIFY(fresh.findChild<QCheckBox*>(QStringLiteral("linkUnderline"))->isChecked());
+
+        // Alternativtext: Leerraum zusammengefasst, Zähler mit Hinweis über der empfohlenen Länge
+        QPixmap preview(120, 80);
+        preview.fill(QColor(40, 120, 200));
+        AltTextDialog alt(QStringLiteral("Alt"), preview);
+        alt.show();
+        QVERIFY(QTest::qWaitForWindowExposed(&alt));
+        auto* text = alt.findChild<QPlainTextEdit*>(QStringLiteral("altTextEdit"));
+        auto* count = alt.findChild<QLabel*>(QStringLiteral("altTextCount"));
+        QVERIFY(text && count && alt.findChild<QLabel*>(QStringLiteral("altTextPreview")));
+        text->clear();
+        QTest::keyClicks(text, QStringLiteral("Drei  Kinder"));
+        QTest::keyClick(text, Qt::Key_Return);
+        QTest::keyClicks(text, QStringLiteral("auf der Wiese"));
+        QCOMPARE(alt.text(), QStringLiteral("Drei Kinder auf der Wiese"));
+        QVERIFY(count->text().startsWith(QStringLiteral("25 von")));
+        text->setPlainText(QString(200, QLatin1Char('x')));
+        QVERIFY(count->text().contains(QStringLiteral("kürzer ist besser")));
+    }
+
+    // Befehle: Menü, Kontextmenü, Strg+H in beiden Perspektiven und beim Schreiben (Strg+K bleibt «Kombination aufheben»),
+    // Andockfenster, Kurzinfo; je ein Undo-Schritt
+    void hyperlinkCommands()
+    {
+        PerspectiveScope scope;
+        MainWindow window;
+        window.resize(1366, 768);
+        window.show();
+        QVERIFY(QTest::qWaitForWindowExposed(&window));
+        window.activateWindow();
+        QVERIFY(QTest::qWaitForWindowActive(&window));
+        window.perspectives()->setCurrent(Perspective::Advanced);
+        QCoreApplication::processEvents();
+        Canvas* canvas = window.canvas();
+        Editor& ed = canvas->editor();
+        const auto restoreClean = qScopeGuard([&ed] { ed.document().setClean(); });
+        auto rect = std::make_unique<RectangleObject>(QSizeF(60, 30));
+        Style st;
+        st.fill = Fill::solid(Color(200, 40, 40));
+        rect->setStyle(st);
+        rect->setTransform(QTransform::fromTranslate(30, 30));
+        const NodeId id = ed.addObject(std::move(rect), QStringLiteral("R"));
+        ed.setSelection({id});
+        QAction* link = window.findChild<QAction*>(QStringLiteral("objectLink"));
+        QAction* alt = window.findChild<QAction*>(QStringLiteral("objectAltText"));
+        QVERIFY(link && alt && !link->icon().isNull() && !alt->icon().isNull());
+
+        // Dialog beantworten: Adresse tippen und OK; Hilfekennung des Dialogs prüfen
+        auto answerLink = [](const QString& address, bool* seen, QString* topic = nullptr) {
+            QTimer::singleShot(0, [address, seen, topic] {
+                auto* dialog = qobject_cast<LinkDialog*>(QApplication::activeModalWidget());
+                if (!dialog)
+                    return;
+                *seen = true;
+                if (topic)
+                    *topic = MainWindow::windowHelpTopic(dialog);
+                if (address.isEmpty()) {
+                    dialog->reject();
+                    return;
+                }
+                auto* field = dialog->findChild<QLineEdit*>(QStringLiteral("linkAddress"));
+                field->clear();
+                QTest::keyClicks(field, address);
+                dialog->findChild<QDialogButtonBox*>()->button(QDialogButtonBox::Ok)->click();
+            });
+        };
+        bool seen = false;
+        QString topic;
+        answerLink(QStringLiteral("www.tangenta.ch"), &seen, &topic);
+        link->trigger();
+        QVERIFY(seen);
+        QCOMPARE(topic, QStringLiteral("dlg-link"));
+        QCOMPARE(ed.document().findAs<DrawObject>(id)->hyperlink(), QStringLiteral("https://www.tangenta.ch"));
+        QCOMPARE(ed.document().undoText(), QStringLiteral("Link"));
+        ed.document().undo();
+        QVERIFY(ed.document().findAs<DrawObject>(id)->hyperlink().isEmpty());
+        ed.document().redo();
+
+        // Alternativtext
+        seen = false;
+        QTimer::singleShot(0, [&seen, &topic] {
+            auto* dialog = qobject_cast<AltTextDialog*>(QApplication::activeModalWidget());
+            if (!dialog)
+                return;
+            seen = true;
+            topic = MainWindow::windowHelpTopic(dialog);
+            auto* field = dialog->findChild<QPlainTextEdit*>(QStringLiteral("altTextEdit"));
+            field->setPlainText(QStringLiteral("Rotes Feld"));
+            dialog->findChild<QDialogButtonBox*>()->button(QDialogButtonBox::Ok)->click();
+        });
+        alt->trigger();
+        QVERIFY(seen);
+        QCOMPARE(topic, QStringLiteral("dlg-alt-text"));
+        QCOMPARE(ed.document().findAs<DrawObject>(id)->altText(), QStringLiteral("Rotes Feld"));
+        QCOMPARE(ed.document().undoText(), QStringLiteral("Alternativtext"));
+
+        // Andockfenster Objekteigenschaften: zeigt beides, ändert direkt, ungültige Adresse ändert nichts
+        auto* dock = window.findChild<QDockWidget*>(QStringLiteral("objectProperties"));
+        QVERIFY(dock);
+        dock->show();
+        dock->raise();
+        QCoreApplication::processEvents();
+        auto* linkField = dock->findChild<QLineEdit*>(QStringLiteral("propertiesLink"));
+        auto* altField = dock->findChild<QLineEdit*>(QStringLiteral("propertiesAltText"));
+        QVERIFY(linkField && altField);
+        QCOMPARE(linkField->text(), QStringLiteral("https://www.tangenta.ch"));
+        QCOMPARE(altField->text(), QStringLiteral("Rotes Feld"));
+        for (const bool dark : {false, true}) {
+            theme::apply(dark ? theme::Scheme::Dark : theme::Scheme::Light);
+            for (const QSize size : {QSize(1366, 768), QSize(1920, 1080)}) {
+                window.resize(size);
+                QTest::qWait(30);
+                linkShot(window, nullptr, QStringLiteral("eigenschaften-%1").arg(size.width()));
+            }
+        }
+        theme::apply(theme::Scheme::Light);
+        window.resize(1366, 768);
+        linkField->setText(QStringLiteral("info@tangenta.ch"));
+        emit linkField->editingFinished();
+        QCOMPARE(ed.document().findAs<DrawObject>(id)->hyperlink(), QStringLiteral("mailto:info@tangenta.ch"));
+        QCOMPARE(linkField->text(), QStringLiteral("info@tangenta.ch"));
+        linkField->setText(QStringLiteral("so nicht"));
+        emit linkField->editingFinished();
+        QCOMPARE(ed.document().findAs<DrawObject>(id)->hyperlink(), QStringLiteral("mailto:info@tangenta.ch"));
+        QVERIFY(linkField->styleSheet().contains(QStringLiteral("border")));
+        altField->setText(QStringLiteral("Rotes Feld mit Rand"));
+        emit altField->editingFinished();
+        QCOMPARE(ed.document().findAs<DrawObject>(id)->altText(), QStringLiteral("Rotes Feld mit Rand"));
+        QCOMPARE(ed.document().undoText(), QStringLiteral("Alternativtext"));
+
+        // Kurzinfo über dem Objekt
+        {
+            const QPoint at = canvas->toScreen(QPointF(60, 45)).toPoint();
+            QHelpEvent help(QEvent::ToolTip, at, canvas->mapToGlobal(at));
+            QCoreApplication::sendEvent(canvas, &help);
+            QVERIFY2(QToolTip::text().contains(QStringLiteral("Link: info@tangenta.ch")), qPrintable(QToolTip::text()));
+            QToolTip::hideText();
+        }
+
+        // Kontextmenü auf dem Objekt: «Link …» und «Alternativtext …»
+        QStringList entries;
+        QTimer::singleShot(50, [&entries, &window] {
+            auto* menu = qobject_cast<QMenu*>(QApplication::activePopupWidget());
+            if (!menu)
+                return;
+            for (QAction* a : menu->actions())
+                entries << a->objectName();
+            for (const bool dark : {false, true}) {
+                theme::apply(dark ? theme::Scheme::Dark : theme::Scheme::Light);
+                QTest::qWait(20);
+                linkShot(window, menu, QStringLiteral("kontextmenue"));
+            }
+            theme::apply(theme::Scheme::Light);
+            menu->close();
+        });
+        emit canvas->contextMenuRequested(canvas->mapToGlobal(canvas->toScreen(QPointF(60, 45)).toPoint()));
+        QVERIFY2(entries.contains(QStringLiteral("objectLink")) && entries.contains(QStringLiteral("objectAltText")), qPrintable(entries.join(',')));
+
+        // Strg+K bleibt in beiden Perspektiven «Kombination aufheben», Strg+H öffnet «Link …» (ROKA 15.12.2026)
+        auto second = std::make_unique<RectangleObject>(QSizeF(20, 20));
+        second->setStyle(st);
+        second->setTransform(QTransform::fromTranslate(120, 30));
+        const NodeId other = ed.addObject(std::move(second), QStringLiteral("R2"));
+        auto third = std::make_unique<RectangleObject>(QSizeF(20, 20));
+        third->setStyle(st);
+        third->setTransform(QTransform::fromTranslate(150, 30));
+        const NodeId other2 = ed.addObject(std::move(third), QStringLiteral("R3"));
+        ed.setSelection({other, other2});
+        ed.combineSelection();
+        QCOMPARE(ed.selection().size(), 1);
+        const NodeId combined = ed.selection().first();
+        QCOMPARE(link->shortcut(), QKeySequence(Qt::CTRL | Qt::Key_H));
+        for (const Perspective p : {Perspective::Advanced, Perspective::Simple}) {
+            window.perspectives()->setCurrent(p);
+            QCoreApplication::processEvents();
+            const QString which = perspective::key(p);
+            QVERIFY2(link->shortcut() == QKeySequence(Qt::CTRL | Qt::Key_H), qPrintable(which));
+            // Der Wechsel baut Leisten um; offscreen geht dabei die Aktivierung verloren (Kürzel gelten nur im aktiven Fenster)
+            window.activateWindow();
+            QVERIFY(QTest::qWaitForWindowActive(&window));
+            ed.setSelection({combined});
+            seen = false;
+            answerLink(QString(), &seen);
+            canvas->setFocus();
+            QTest::keyClick(canvas, Qt::Key_K, Qt::ControlModifier);
+            QCoreApplication::processEvents();
+            QVERIFY2(!seen, qPrintable(which));
+            QVERIFY2(ed.selection().size() == 2, qPrintable(which)); // aufgeteilt
+            ed.document().undo();
+            ed.setSelection({combined});
+            seen = false;
+            answerLink(p == Perspective::Simple ? QStringLiteral("+41 71 000 00 00") : QStringLiteral("www.tangenta.ch/kontakt"), &seen);
+            canvas->setFocus();
+            QTest::keyClick(canvas, Qt::Key_H, Qt::ControlModifier);
+            QTRY_VERIFY2(seen, qPrintable(which));
+            QCOMPARE(ed.selection(), QList<NodeId>{combined}); // nicht aufgeteilt
+            QCOMPARE(ed.document().findAs<DrawObject>(combined)->hyperlink(),
+                     p == Perspective::Simple ? QStringLiteral("tel:+41710000000") : QStringLiteral("https://www.tangenta.ch/kontakt"));
+        }
+        // Dialog in «Einfach» über dem Fenster (hell, dunkel; 1366 × 768 und 1920 × 1080)
+        for (const bool dark : {false, true}) {
+            theme::apply(dark ? theme::Scheme::Dark : theme::Scheme::Light);
+            for (const QSize size : {QSize(1366, 768), QSize(1920, 1080)}) {
+                window.resize(size);
+                QTest::qWait(30);
+                LinkDialog shown(QStringLiteral("https://www.tangenta.ch/anmeldung"), {QString(), QString()}, QStringLiteral("Für «Rechteck»"), false, &window);
+                shown.show();
+                QVERIFY(QTest::qWaitForWindowExposed(&shown));
+                linkShot(window, &shown, QStringLiteral("dialog-link-%1").arg(size.width()));
+                QPixmap preview(140, 90);
+                preview.fill(QColor(200, 40, 40));
+                AltTextDialog altShown(QStringLiteral("Rotes Feld mit Rand"), preview, &window);
+                altShown.show();
+                QVERIFY(QTest::qWaitForWindowExposed(&altShown));
+                linkShot(window, &altShown, QStringLiteral("dialog-alternativtext-%1").arg(size.width()));
+                LinkDialog textLink(QString(), {QString(), QString()}, QStringLiteral("Für den markierten Text «www.tangenta.ch»"), true, &window);
+                textLink.show();
+                QVERIFY(QTest::qWaitForWindowExposed(&textLink));
+                QTest::keyClicks(textLink.findChild<QLineEdit*>(QStringLiteral("linkAddress")), QStringLiteral("www.tangenta.ch"));
+                linkShot(window, &textLink, QStringLiteral("dialog-textlink-%1").arg(size.width()));
+            }
+        }
+        theme::apply(theme::Scheme::Light);
+        window.resize(1366, 768);
+
+        // Beim Schreiben (beide Perspektiven): Strg+H verlinkt das Wort unter der Schreibmarke, unterstrichen; ein Undo-Schritt
+        for (const Perspective p : {Perspective::Simple, Perspective::Advanced}) {
+            window.perspectives()->setCurrent(p);
+            QCoreApplication::processEvents();
+            auto t = std::make_unique<TextObject>(TextObject::Kind::Paragraph, QSizeF(100, 30));
+            t->setPlainText(QStringLiteral("Mehr unter tangenta.ch heute"), CharFormat(simpleTestFamily(), 14));
+            t->setTransform(QTransform::fromTranslate(30, 120));
+            t->setStyle(st);
+            const NodeId textId = ed.addObject(std::move(t), QStringLiteral("T"));
+            canvas->setTool(ToolId::Text);
+            TextTool& tool = canvas->textTool();
+            tool.beginEditing(textId);
+            QVERIFY(tool.editing());
+            tool.cursor().setPosition(13); // in «tangenta.ch»
+            seen = false;
+            answerLink(QStringLiteral("tangenta.ch"), &seen);
+            canvas->setFocus();
+            QTest::keyClick(canvas, Qt::Key_H, Qt::ControlModifier);
+            QTRY_VERIFY(seen);
+            QVERIFY(tool.editing());
+            const QList<std::tuple<int, int, QString>> ranges = tool.linkRanges();
+            QCOMPARE(ranges.size(), 1);
+            QCOMPARE(std::get<0>(ranges.first()), 11);
+            QCOMPARE(std::get<1>(ranges.first()), 22);
+            // Weitertippen am Linkende: ohne Link und ohne dessen Unterstreichung
+            tool.cursor().setPosition(22);
+            QTest::keyClicks(canvas, QStringLiteral("!"));
+            tool.finishEditing();
+            const TextObject* done = ed.document().findAs<TextObject>(textId);
+            QString linkedText;
+            bool underlined = true, plainAfter = false;
+            for (const TextRun& r : done->paragraphs().first().runs) {
+                if (r.format.hyperlink == QStringLiteral("https://tangenta.ch")) {
+                    linkedText += r.text;
+                    underlined = underlined && r.format.underline;
+                } else if (r.text.startsWith(QLatin1Char('!'))) {
+                    plainAfter = !r.format.underline;
+                }
+            }
+            QCOMPARE(linkedText, QStringLiteral("tangenta.ch"));
+            QVERIFY(underlined);
+            QVERIFY(plainAfter);
+            QVERIFY(!ed.document().findAs<TextObject>(textId)->linkSpans().isEmpty());
+            canvas->setTool(ToolId::Pick);
+        }
+        // Kontextmenü beim Schreiben hat «Link …»
+        window.perspectives()->setCurrent(Perspective::Advanced);
+    }
+
+    // PDF: Flächen mit richtigen Rechtecken und Adressen auf den richtigen Seiten (gedreht, Text über zwei Zeilen, zwei
+    // Seitengrössen, Rand für Marken und Anschnitt), Sprung auf Seite 1; ohne «Verknüpfungen» und bei PDF/X keine;
+    // auch ohne Ghostscript (Datei › Exportieren) und für die Auswahl
+    void hyperlinkPdfExport()
+    {
+        const LinkDoc ids = buildLinkDocument();
+        const Document& doc = m_editor->document();
+        QTemporaryDir dir;
+        QString error;
+        // Erwartet je Dokumentseite: Fläche (mm auf der Seite) und Adresse
+        auto expected = [&doc](int page) { return hyperlink::linkAreas(doc, page); };
+        QCOMPARE(expected(0).size(), 3); // Rechteck + zwei Zeilen Text (das ausgeblendete nicht)
+        QCOMPARE(expected(1).size(), 2);
+        auto check = [&](const QList<PdfPageFound>& pages, double margin, const QList<QRectF>& clips) {
+            QCOMPARE(pages.size(), 2);
+            for (int i = 0; i < 2; ++i) {
+                const QList<hyperlink::Area> want = expected(i);
+                const double mediaHeight = pages[i].media.height() / (72.0 / 25.4);
+                QVERIFY2(pages[i].links.size() == want.size(), qPrintable(QStringLiteral("Seite %1: %2 statt %3").arg(i + 1).arg(pages[i].links.size()).arg(want.size())));
+                for (const hyperlink::Area& a : want) {
+                    const QRectF rect = linkExpectedRect(a.quad, margin, mediaHeight, clips.value(i));
+                    bool found = false;
+                    for (const PdfLinkFound& l : pages[i].links) {
+                        const bool sameTarget = hyperlink::pageIndex(a.url) ? l.destPage == *hyperlink::pageIndex(a.url) : l.uri == a.url;
+                        if (sameTarget && linkRectNear(l.rect, rect))
+                            found = true;
+                    }
+                    QString got;
+                    for (const PdfLinkFound& l : pages[i].links)
+                        got += l.uri + QLatin1Char(' ') + linkDescribe(l.rect) + QStringLiteral("; ");
+                    QVERIFY2(found, qPrintable(QStringLiteral("Seite %1: %2 %3 fehlt, gefunden: %4").arg(i + 1).arg(a.url, linkDescribe(rect), got)));
+                }
+            }
+        };
+
+        // 1. Ghostscript-Stufe (pdfmark), mit Anschnitt 3 mm und Schneidemarken (Blatt grösser als die Seite)
+        if (!pdf::ghostscript().isEmpty()) {
+            PdfSettings s = PdfSettings::preset(QStringLiteral("Dokumentverteilung"));
+            s.bleedLimit = true;
+            s.bleed = 3.0;
+            s.cropMarks = true;
+            const QString path = dir.filePath(QStringLiteral("links.pdf"));
+            QVERIFY2(pdfexport::exportPdf(*m_canvas, path, s, &error), qPrintable(error));
+            const QList<PdfPageFound> pages = linkPdfPages(path);
+            const double margin = 3.0 + 15.0;
+            check(pages, margin, {QRectF(15, 15, 216, 303), QRectF(15, 15, 216, 154)});
+            // gedrehtes Rechteck: Beschreibung aus dem Alternativtext, Viereck schräg
+            bool described = false;
+            QString contents;
+            for (const PdfLinkFound& l : pages[0].links)
+                if (l.uri == QStringLiteral("https://www.tangenta.ch/anmeldung")) {
+                    contents = l.contents;
+                    described = l.contents == QStringLiteral("Knopf «Anmelden»");
+                    QCOMPARE(l.quad.size(), 8);
+                }
+            QVERIFY2(described, qPrintable(contents));
+            QCOMPARE(pages[1].links.size(), 2);
+            // Ohne «Verknüpfungen berücksichtigen»: keine
+            s.links = false;
+            QVERIFY2(pdfexport::exportPdf(*m_canvas, path, s, &error), qPrintable(error));
+            for (const PdfPageFound& p : linkPdfPages(path))
+                QVERIFY(p.links.isEmpty());
+            // PDF/X: keine, Vorabkontrolle sagt es
+            s = PdfSettings::preset(QStringLiteral("PDF/X-3"));
+            QVERIFY2(pdfexport::exportPdf(*m_canvas, path, s, &error), qPrintable(error));
+            for (const PdfPageFound& p : linkPdfPages(path))
+                QVERIFY(p.links.isEmpty());
+            bool info = false;
+            for (const pdfexport::Issue& i : pdfexport::preflight(*m_canvas, s))
+                info = info || i.title == QStringLiteral("Links entfallen bei PDF/X");
+            QVERIFY(info);
+            // Nur die Auswahl (Seitengrösse aus der Auswahl): Fläche relativ zum Ausschnitt
+            m_editor->setSelection({ids.rotated});
+            s = PdfSettings::preset(QStringLiteral("Dokumentverteilung"));
+            s.range = PdfSettings::Range::Selection;
+            s.sizeFromSelection = true;
+            QVERIFY2(pdfexport::exportPdf(*m_canvas, path, s, &error), qPrintable(error));
+            const QList<PdfPageFound> one = linkPdfPages(path);
+            QCOMPARE(one.size(), 1);
+            QCOMPARE(one.first().links.size(), 1);
+            output::ExportOptions o;
+            o.page = 0;
+            o.only = {ids.rotated};
+            const QRectF area = output::exportArea(*m_canvas, o);
+            const QRectF want = linkExpectedRect(expected(0).first().quad.translated(-area.topLeft()), 0, area.height(), QRectF(QPointF(0, 0), area.size()));
+            QVERIFY2(linkRectNear(one.first().links.first().rect, want), qPrintable(linkDescribe(one.first().links.first().rect) + linkDescribe(want)));
+            m_editor->setSelection({});
+        }
+
+        // 2. Ohne Ghostscript: Datei › Exportieren (QPdfWriter, Annotationen inkrementell angehängt), mit /QuadPoints
+        {
+            const QString path = dir.filePath(QStringLiteral("einfach.pdf"));
+            QVERIFY2(output::exportPdf(*m_canvas, path, QList<int>{0, 1}, &error), qPrintable(error));
+            const QList<PdfPageFound> pages = linkPdfPages(path);
+            check(pages, 0.0, {});
+            // QuadPoints des gedrehten Rechtecks: die vier Ecken
+            const QPolygonF quad = doc.findAs<DrawObject>(ids.rotated)->transform().map(QPolygonF(QRectF(0, 0, 50, 20)));
+            const double h = pages[0].media.height() / (72.0 / 25.4);
+            for (const PdfLinkFound& l : pages[0].links) {
+                if (l.uri != QStringLiteral("https://www.tangenta.ch/anmeldung"))
+                    continue;
+                QCOMPARE(l.quad.size(), 8);
+                for (int c = 0; c < 4; ++c) {
+                    const QPointF want(quad[c].x() * 72.0 / 25.4, (h - quad[c].y()) * 72.0 / 25.4);
+                    bool hit = false;
+                    for (int k = 0; k < 4; ++k)
+                        hit = hit || QLineF(want, QPointF(l.quad[2 * k], l.quad[2 * k + 1])).length() < 0.6;
+                    QVERIFY2(hit, qPrintable(QString::number(c)));
+                }
+            }
+            // Seite 2 springt auf Seite 1
+            bool jump = false;
+            for (const PdfLinkFound& l : pages[1].links)
+                jump = jump || l.destPage == 0;
+            QVERIFY(jump);
+            // Nur Seite 2 exportiert: der Sprung auf Seite 1 entfällt, der Telefonlink bleibt
+            QVERIFY2(output::exportPdf(*m_canvas, path, QList<int>{1}, &error), qPrintable(error));
+            const QList<PdfPageFound> single = linkPdfPages(path);
+            QCOMPARE(single.size(), 1);
+            QCOMPARE(single.first().links.size(), 1);
+            QCOMPARE(single.first().links.first().uri, QStringLiteral("tel:+41711234567"));
+            // Auswahl als PDF (Datei › Exportieren mit «Nur markierte Objekte»)
+            output::ExportOptions o;
+            o.page = 0;
+            o.only = {ids.text};
+            QVERIFY2(output::exportPdf(*m_canvas, path, o, &error), qPrintable(error));
+            const QList<PdfPageFound> part = linkPdfPages(path);
+            QCOMPARE(part.size(), 1);
+            QCOMPARE(part.first().links.size(), 2);
+            for (const PdfLinkFound& l : part.first().links)
+                QCOMPARE(l.uri, QStringLiteral("mailto:info@tangenta.ch"));
+        }
+    }
+
+    // SVG und HTML: <a> mit Adresse über der Fläche, Alternativtext als <title> und aria-label
+    void hyperlinkSvgHtml()
+    {
+        const LinkDoc ids = buildLinkDocument();
+        {
+            Transaction tx(m_editor->document(), QStringLiteral("Alt"));
+            tx.modify<DrawObject>(ids.image, [](DrawObject& o) { o.setAltText(QStringLiteral("Orange Fläche & mehr")); });
+            tx.commit();
+        }
+        QTemporaryDir dir;
+        QString error;
+        const QString svgPath = dir.filePath(QStringLiteral("seite.svg"));
+        output::ExportOptions o;
+        o.page = 0;
+        QVERIFY2(output::exportSvg(*m_canvas, svgPath, o, &error), qPrintable(error));
+        QFile f(svgPath);
+        QVERIFY(f.open(QIODevice::ReadOnly));
+        const QString svg = QString::fromUtf8(f.readAll());
+        f.close();
+        QVERIFY(svg.contains(QStringLiteral("<a href=\"https://www.tangenta.ch/anmeldung\"")));
+        QVERIFY(svg.contains(QStringLiteral("<title>Knopf «Anmelden»</title>")));
+        QVERIFY(svg.contains(QStringLiteral("href=\"mailto:info@tangenta.ch\"")));
+        QVERIFY(svg.contains(QStringLiteral("role=\"img\" aria-label=\"Orange Fläche &amp; mehr\"")));
+        QVERIFY(!svg.contains(QStringLiteral("versteckt.ch")));
+        QVERIFY(svg.indexOf(QStringLiteral("tangenta-links")) < svg.lastIndexOf(QStringLiteral("</svg>")));
+        // Fläche: die Ecken des gedrehten Rechtecks in SVG-Einheiten (96 dpi)
+        const QPolygonF quad = m_editor->document().findAs<DrawObject>(ids.rotated)->transform().map(QPolygonF(QRectF(0, 0, 50, 20)));
+        const double px = 96.0 / 25.4;
+        QVERIFY2(svg.contains(QStringLiteral("%1,%2").arg(QString::number(quad[0].x() * px, 'f', 2), QString::number(quad[0].y() * px, 'f', 2))),
+                 qPrintable(svg.mid(svg.indexOf(QStringLiteral("tangenta-links")), 600)));
+        // Gültiges XML
+        QXmlStreamReader xml(svg);
+        while (!xml.atEnd())
+            xml.readNext();
+        QVERIFY2(!xml.hasError(), qPrintable(xml.errorString()));
+        // HTML: beide Seiten, Sprung auf Seite 1 zum Abschnitt
+        const QString htmlPath = dir.filePath(QStringLiteral("seiten.html"));
+        QVERIFY2(output::exportHtml(*m_canvas, htmlPath, QStringLiteral("Links"), &error), qPrintable(error));
+        QFile h(htmlPath);
+        QVERIFY(h.open(QIODevice::ReadOnly));
+        const QString html = QString::fromUtf8(h.readAll());
+        QVERIFY(html.contains(QStringLiteral("href=\"#seite-1\"")) && html.contains(QStringLiteral("id=\"seite-1\"")));
+        QVERIFY(html.contains(QStringLiteral("href=\"tel:+41711234567\"")));
+        QVERIFY(html.contains(QStringLiteral("aria-label=\"Orange Fläche &amp; mehr\"")));
+    }
+
+    // Vorabkontrolle: Bilder ohne Alternativtext nur auf Wunsch; Einstellungen gespeichert; Dialog
+    void hyperlinkPreflight()
+    {
+        const LinkDoc ids = buildLinkDocument();
+        PdfSettings s = PdfSettings::preset(QStringLiteral("Dokumentverteilung"));
+        QVERIFY(s.links && !s.checkAltText);
+        auto altIssue = [this](const PdfSettings& settings) {
+            for (const pdfexport::Issue& i : pdfexport::preflight(*m_canvas, settings))
+                if (i.title.contains(QStringLiteral("ohne Alternativtext")))
+                    return i.title;
+            return QString();
+        };
+        QVERIFY(altIssue(s).isEmpty());
+        s.checkAltText = true;
+        QCOMPARE(altIssue(s), QStringLiteral("1 Bild(er) ohne Alternativtext"));
+        m_editor->setObjectsAltText({ids.image}, QStringLiteral("  Orange Fläche "));
+        QCOMPARE(m_editor->document().findAs<DrawObject>(ids.image)->altText(), QStringLiteral("Orange Fläche"));
+        QVERIFY(altIssue(s).isEmpty());
+        // gespeichert
+        const PdfSettings back = PdfSettings::fromJson(s.toJson());
+        QVERIFY(back.checkAltText && back.links);
+        s.links = false;
+        QVERIFY(!PdfSettings::fromJson(s.toJson()).links);
+        QVERIFY(PdfSettings::fromJson(QJsonObject()).links); // ältere Einstellungen: an
+        // Dialog: «Verknüpfungen berücksichtigen» wirkt, bei PDF/X aus; «Bilder ohne Alternativtext melden» prüft neu
+        m_editor->setObjectsAltText({ids.image}, QString());
+        PdfSettingsDialog dialog(*m_canvas, QStringLiteral("x.pdf"), PdfSettings::preset(QStringLiteral("Dokumentverteilung")),
+                                 QStringLiteral("Dokumentverteilung"));
+        auto* links = dialog.findChild<QCheckBox*>(QStringLiteral("pdfLinks"));
+        auto* check = dialog.findChild<QCheckBox*>(QStringLiteral("pdfCheckAltText"));
+        QVERIFY(links && check);
+        QVERIFY(links->isEnabled() && links->isChecked() && !check->isChecked());
+        auto* list = dialog.findChild<QListWidget*>();
+        auto listed = [list] {
+            for (int i = 0; list && i < list->count(); ++i)
+                if (list->item(i)->text().contains(QStringLiteral("ohne Alternativtext")))
+                    return true;
+            return false;
+        };
+        QVERIFY(!listed());
+        check->setChecked(true);
+        QVERIFY(listed());
+        QVERIFY(dialog.settings().checkAltText);
+        links->setChecked(false);
+        QVERIFY(!dialog.settings().links);
+        auto* tabs = dialog.findChild<QTabWidget*>();
+        QVERIFY(tabs);
+        dialog.show();
+        QVERIFY(QTest::qWaitForWindowExposed(&dialog));
+        tabs->setCurrentIndex(2);
+        for (const bool dark : {false, true}) {
+            theme::apply(dark ? theme::Scheme::Dark : theme::Scheme::Light);
+            QTest::qWait(30);
+            linkShot(dialog, nullptr, QStringLiteral("pdf-dokument"));
+        }
+        theme::apply(theme::Scheme::Light);
+        QComboBox* compatibility = nullptr;
+        for (QComboBox* c : dialog.findChildren<QComboBox*>())
+            if (c->findText(QStringLiteral("PDF/X-3")) >= 0)
+                compatibility = c;
+        QVERIFY(compatibility);
+        compatibility->setCurrentIndex(int(PdfSettings::Compatibility::PdfX3));
+        QVERIFY(!links->isEnabled());
+    }
+
+    // Blitzkorrektur «Automatisch Hyperlink setzen»: Webadresse und Mail beim Tippen verlinkt, abschaltbar
+    void hyperlinkAutoCorrect()
+    {
+        m_editor->setDocument(std::make_unique<Document>(), QString());
+        Options& opt = Options::instance();
+        const bool before = opt.flag(QStringLiteral("ws/text/autocorrect/hyperlink"));
+        const auto restore = qScopeGuard([&opt, before] { opt.set(QStringLiteral("ws/text/autocorrect/hyperlink"), before); });
+        auto typeText = [this](const QString& text) {
+            auto t = std::make_unique<TextObject>(TextObject::Kind::Paragraph, QSizeF(120, 40));
+            t->setPlainText(QString(), CharFormat(simpleTestFamily(), 12));
+            t->setTransform(QTransform::fromTranslate(20, 20));
+            const NodeId id = m_editor->addObject(std::move(t), QStringLiteral("T"));
+            m_canvas->setTool(ToolId::Text);
+            m_canvas->textTool().beginEditing(id);
+            m_canvas->setFocus();
+            QTest::keyClicks(m_canvas.get(), text);
+            m_canvas->textTool().finishEditing();
+            QStringList links;
+            for (const TextParagraph& p : m_editor->document().findAs<TextObject>(id)->paragraphs())
+                for (const TextRun& r : p.runs)
+                    if (!r.format.hyperlink.isEmpty())
+                        links << r.text + QLatin1Char('=') + r.format.hyperlink;
+            return links;
+        };
+        opt.set(QStringLiteral("ws/text/autocorrect/hyperlink"), true);
+        QCOMPARE(typeText(QStringLiteral("Siehe www.tangenta.ch oder info@tangenta.ch. Danke")),
+                 (QStringList{QStringLiteral("www.tangenta.ch=https://www.tangenta.ch"), QStringLiteral("info@tangenta.ch=mailto:info@tangenta.ch")}));
+        opt.set(QStringLiteral("ws/text/autocorrect/hyperlink"), false);
+        QVERIFY(typeText(QStringLiteral("Siehe www.tangenta.ch heute")).isEmpty());
+    }
+
+    // Zahlen in Tabellen folgen der Region (ROKA 16.12.2026): Beispiele im Menü «Zahlenformat» so, wie die Zelle sie
+    // zeigen wird; Tippen und Strg+V nach denselben Regeln
+    void tableNumbersFollowRegionInTool()
+    {
+        QCoreApplication::setOrganizationName(QStringLiteral("VektoreditorTest"));
+        const QLocale system;
+        const auto restore = qScopeGuard([&system] { QLocale::setDefault(system); });
+        m_editor->setDocument(std::make_unique<Document>(), QString());
+        auto table = std::make_unique<TableObject>(QSizeF(60, 40), 4, 2);
+        table->setTransform(QTransform::fromTranslate(20, 20));
+        const NodeId id = m_editor->addObject(std::move(table), QStringLiteral("T"));
+        m_canvas->setTool(ToolId::Table);
+        TableTool& tool = m_canvas->tableTool();
+        tool.beginEditing(id, 0, 0);
+        QVERIFY(tool.editing());
+        auto labels = [&tool] {
+            QMenu menu;
+            tool.fillFormatMenu(&menu, TableTool::FormatNumber, true);
+            QStringList out;
+            for (QAction* a : menu.actions())
+                if (!a->isSeparator())
+                    out << a->text();
+            return out;
+        };
+        const QString nnb(QChar(0x202f));
+        struct Case {
+            QLocale locale;
+            QStringList expected;
+        };
+        const QList<Case> cases{
+            // de-CH: genau die bisherigen Beschriftungen
+            {QLocale(QLocale::German, QLocale::Switzerland),
+             {QStringLiteral("Zahl (1234)"), QStringLiteral("Zahl (1234.50)"), QStringLiteral("Zahl mit Tausendertrennzeichen (1’234.50)"),
+              QStringLiteral("Prozent (15 %)"), QStringLiteral("Prozent (15.5 %)"), QStringLiteral("Währung CHF (CHF 1’234.50)"),
+              QStringLiteral("Währung Euro (1’234.50 €)"), QStringLiteral("Währung Dollar ($1’234.50)")}},
+            {QLocale(QLocale::German, QLocale::Germany),
+             {QStringLiteral("Zahl (1234)"), QStringLiteral("Zahl (1234,50)"), QStringLiteral("Zahl mit Tausendertrennzeichen (1.234,50)"),
+              QStringLiteral("Prozent (15 %)"), QStringLiteral("Prozent (15,5 %)"), QStringLiteral("Währung CHF (CHF 1.234,50)"),
+              QStringLiteral("Währung Euro (1.234,50 €)"), QStringLiteral("Währung Dollar ($1.234,50)")}},
+            {QLocale(QLocale::French, QLocale::Switzerland),
+             {QStringLiteral("Zahl (1234,50)"), QStringLiteral("Zahl mit Tausendertrennzeichen (1") + nnb + QStringLiteral("234,50)"),
+              QStringLiteral("Prozent (15%)"), QStringLiteral("Prozent (15,5%)"), QStringLiteral("Währung CHF (1") + nnb + QStringLiteral("234,50 CHF)"),
+              QStringLiteral("Währung Euro (1") + nnb + QStringLiteral("234,50 €)"), QStringLiteral("Währung Dollar ($1") + nnb + QStringLiteral("234,50)")}},
+            {QLocale(QLocale::English, QLocale::UnitedStates),
+             {QStringLiteral("Zahl (1234.50)"), QStringLiteral("Zahl mit Tausendertrennzeichen (1,234.50)"), QStringLiteral("Prozent (15%)"),
+              QStringLiteral("Prozent (15.5%)"), QStringLiteral("Währung CHF (CHF 1,234.50)"), QStringLiteral("Währung Euro (1,234.50 €)"),
+              QStringLiteral("Währung Dollar ($1,234.50)")}},
+        };
+        for (const Case& c : cases) {
+            QLocale::setDefault(c.locale);
+            const QStringList got = labels();
+            for (const QString& e : c.expected)
+                QVERIFY2(got.contains(e), qPrintable(c.locale.name() + QStringLiteral(": ") + e + QStringLiteral(" | ") + got.join(QStringLiteral(" | "))));
+        }
+
+        // Region Deutschland: «2,5» tippen ist 2.5, «1.234,50» aus Excel einfügen ist 1234.5
+        QLocale::setDefault(QLocale(QLocale::German, QLocale::Germany));
+        tool.beginEditing(id, 2, 0);
+        m_canvas->setFocus();
+        QTest::keyClicks(m_canvas.get(), QStringLiteral("2,5"));
+        QCOMPARE(tool.workingCopy()->cell(2, 0).text, QStringLiteral("2,5"));
+        QCOMPARE(tool.workingCopy()->value(2, 0).number, 2.5);
+        tool.beginEditing(id, 0, 0);
+        auto* mime = new QMimeData;
+        mime->setText(QStringLiteral("1.234,50\r\n10 %\r\n"));
+        QApplication::clipboard()->setMimeData(mime);
+        QKeyEvent ctrlV(QEvent::KeyPress, Qt::Key_V, Qt::ControlModifier, QStringLiteral("\x16"));
+        QVERIFY(tool.keyPress(&ctrlV));
+        QCOMPARE(tool.selection(), (TableObject::Range{0, 0, 1, 0}));
+        QCOMPARE(tool.workingCopy()->value(0, 0).number, 1234.5);
+        QCOMPARE(tool.workingCopy()->value(1, 0).number, 0.1);
+        // Format über das Menü mit dem deutschen Beispiel
+        {
+            QMenu menu;
+            tool.fillFormatMenu(&menu, TableTool::FormatNumber, true);
+            QAction* grouped = nullptr;
+            for (QAction* a : menu.actions())
+                if (a->text() == QStringLiteral("Zahl mit Tausendertrennzeichen (1.234,50)"))
+                    grouped = a;
+            QVERIFY(grouped);
+            grouped->trigger();
+        }
+        tool.finishEditing();
+        const auto* t = m_editor->document().findAs<TableObject>(id);
+        QCOMPARE(t->cell(0, 0).numberFormat, QStringLiteral("n:2:1"));
+        QCOMPARE(t->displayText(0, 0), QStringLiteral("1.234,50"));
+        QCOMPARE(t->displayText(1, 0), QStringLiteral("0,10"));
+        QCOMPARE(t->cell(2, 0).text, QStringLiteral("2,5"));
+        // dasselbe Dokument in der Schweiz
+        QLocale::setDefault(QLocale(QLocale::German, QLocale::Switzerland));
+        QCOMPARE(t->displayText(0, 0), QStringLiteral("1’234.50"));
+        QCOMPARE(t->value(2, 0).number, 2.5);
     }
 
 };

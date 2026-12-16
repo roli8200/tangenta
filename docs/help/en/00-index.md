@@ -6,10 +6,12 @@ Welcome to TANGENTA. This help explains how to draw, design, edit images, and pr
 
 TANGENTA is a free vector graphics program for Windows, macOS, and Linux. It is made for everyone who works with classic vector graphics: menus, shortcuts, dockers, and tools are where you expect them. `F6` draws a rectangle, `Ctrl+Q` converts to curves, `G` starts the interactive fill.
 
-- **Drawing and shapes**: rectangle, ellipse, polygon, star, spiral, freehand, Bézier, artistic media, perfect shapes, tables, dimensions, and connectors; node editing, weld, trim, knife, and eraser.
+If you just want to design a flyer, an invitation or a social media post quickly, choose the **Simple** perspective: templates, shapes, text and photos with a few clicks, and **Download** by purpose. The full user interface is called **Advanced**; you can switch at any time at the top right next to the menus (see [Working in Simple](21-einfach.md)).
+
+- **Drawing and shapes**: rectangle, ellipse, polygon, star, spiral, freehand, Bézier, artistic media, perfect shapes, tables, charts, dimensions, and connectors; node editing, weld, trim, knife, and eraser.
 - **Fill, outline, and effects**: fountain fills, patterns, textures, mesh fill, blend, contour, extrude, envelope, shadow, transparency, lens, and SuperClip.
 - **Text**: artistic and paragraph text, linked frames, text on a path, baseline grid, and spell check.
-- **Images**: import up to camera raw data, image corrections, bitmap effects, SuperTrace (convert bitmaps to vectors), AI image editing, and cutouts.
+- **Images**: import up to camera raw data, image corrections, bitmap effects, SuperTrace (convert bitmaps to vectors), AI image editing, increasing resolution with AI, and cutouts.
 - **AI Assistant**: describes, draws, and operates TANGENTA in your document.
 - **Files**: native `.vek` format; opens CDR, CMX, PDF, AI, SVG, EPS, and DXF; exports PDF, SVG, EPS, DXF, CDR, and the common image formats.
 
@@ -29,7 +31,7 @@ TANGENTA is free software under the GNU General Public License, version 3. You m
 
 ## How this help is organized
 
-The chapters build on each other. If you are new, start with the first two. If you want to complete a specific task, such as printing a booklet or creating a PDF for the print shop, the chapter [Step by Step](18-ablaeufe.md) takes you through each workflow from start to finish.
+The chapters build on each other. If you are new, start with the first two or go straight to [Working in Simple](21-einfach.md). If you want to complete a specific task, such as printing a booklet or creating a PDF for the print shop, the chapter [Step by Step](18-ablaeufe.md) takes you through each workflow from start to finish.
 
 This help is available in German, English, French, Italian, Spanish, Portuguese, and Chinese. The language follows the user interface language you set under **View > Language**.
 
@@ -38,7 +40,7 @@ This help is available in German, English, French, Italian, Spanish, Portuguese,
 | [Getting Started](01-erste-schritte.md) | Installation, first document, page size, saving, opening, undo |
 | [The User Interface](02-oberflaeche.md) | Main window, bars, dockers, color palette, view, zoom, multiple documents, clipboard |
 | [Tools](03-werkzeuge.md) | all tools in the toolbox |
-| [Editing Objects](04-objekte.md) | select, transform, order, align, group, shape, edit curves |
+| [Editing Objects](04-objekte.md) | select, transform, order, align, group, shape, edit curves, charts |
 | [Fill and Outline](05-fuellung-kontur.md) | fills, outlines, colors, color palette |
 | [Text](06-text.md) | artistic text, paragraph text, baseline grid, spell check |
 | [Effects](07-effekte.md) | blend, contour, extrude, envelope, shadow, transparency, lens, SuperClip, and more |
@@ -52,9 +54,10 @@ This help is available in German, English, French, Italian, Spanish, Portuguese,
 | [Shortcuts](15-tastenkuerzel.md) | all shortcuts by area |
 | [Frequently Asked Questions](16-fragen.md) | answers to common questions and help with problems |
 | [CI and Projects](17-ci-projekte.md) | corporate identity as a CI package, cascade Customer → Project → Publication, locks, signing, projects, CI check |
-| [Step by Step](18-ablaeufe.md) | workflows from A to Z: printing, print-ready PDF, booklet and imposition, multilingual documents, print merge, templates, books, cutouts, tracing, handing over files, web |
+| [Step by Step](18-ablaeufe.md) | workflows from A to Z: printing, print-ready PDF, booklet and imposition, multilingual documents, print merge, templates, books, cutouts, tracing, handing over files, web, flyer in "Simple", upscaling images, chart from Excel |
 | [Bitmap Effects in Detail](19-bitmap-effekte.md) | every effect and correction dialog with all fields |
 | [Options in Detail](20-optionen.md) | every page of the Options dialog with all fields |
+| [Working in Simple](21-einfach.md) | the "Simple" and "Advanced" perspectives, start page, sidebar with templates, elements, text, photos, brand, AI and layers, context bar, editing images, pages, resize, download |
 
 ### Opening the help
 

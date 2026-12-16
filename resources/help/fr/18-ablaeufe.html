@@ -81,6 +81,18 @@ a { color: #1f5fae; }
 <td>créer des images pour un site web ou les réseaux sociaux</td>
 <td><a href="#workflow-web">Exporter pour le web et les réseaux sociaux</a></td>
 </tr>
+<tr>
+<td>créer rapidement un flyer, sans les nombreux outils</td>
+<td><a href="#workflow-flyer-simple">Créer un flyer en « Simple »</a></td>
+</tr>
+<tr>
+<td>rendre plus nettes pour l'impression des photos trop petites</td>
+<td><a href="#workflow-upscale">Augmenter la résolution des images pour l'impression</a></td>
+</tr>
+<tr>
+<td>présenter des chiffres d'Excel ou de Calc sous forme de graphique</td>
+<td><a href="#workflow-chart">Graphique à partir d'un tableau Excel ou Calc</a></td>
+</tr>
 </tbody>
 </table>
 <h2 id="workflow-print"><a name="workflow-print"></a>Imprimer sur votre propre imprimante</h2>
@@ -103,7 +115,7 @@ a { color: #1f5fae; }
 <li>Créez d'emblée le document au <strong>format fini</strong> (par exemple A4 ou 85 x 55 mm), avec <strong>Fichier &gt; Nouveau</strong> ou dans la barre de propriétés lorsque rien n'est sélectionné.</li>
 <li>Demandez à l'imprimerie quel <strong>fond perdu</strong> elle souhaite (souvent 2 ou 3 mm). Saisissez-le sous <strong>Outils &gt; Options … &gt; Document &gt; Taille de page</strong> dans <strong>Fond perdu :</strong> et activez <strong>Afficher la zone de fond perdu</strong> : une ligne rouge en tirets montre alors jusqu'où les images et les surfaces doivent dépasser le bord de la page.</li>
 <li>Étirez les images d'arrière-plan et les surfaces de couleur qui doivent aller jusqu'au bord <strong>jusqu'à la ligne en tirets</strong>. Les textes et logos importants gardent en revanche quelques millimètres de distance par rapport au bord de la page.</li>
-<li>Vérifiez les images : à l'impression, elles ont besoin d'environ 300 dpi à la taille imprimée. Une image fortement agrandie devient floue.</li>
+<li>Vérifiez les images : à l'impression, elles ont besoin d'environ 300 dpi à la taille imprimée. Une image fortement agrandie devient floue. Augmentez la résolution des images trop petites avec <a href="#workflow-upscale">Augmenter la résolution des images pour l'impression</a>.</li>
 </ol>
 <p><strong>Écrire le PDF</strong></p>
 <p>Il existe deux méthodes ; demandez à l'imprimerie ce qu'elle exige.</p>
@@ -120,12 +132,12 @@ a { color: #1f5fae; }
 <li>Onglet <strong>Prépresse</strong> : activez <strong>Limite de fond perdu :</strong> et saisissez le fond perdu ; <strong>Traits de coupe</strong> et les autres <strong>Repères d'impression</strong> uniquement si l'imprimerie les demande.</li>
 <li>Onglet <strong>Couleur</strong> : <strong>Sortie des couleurs en :</strong> <strong>CMJN</strong>.</li>
 <li>Onglet <strong>Objets</strong> : laissez <strong>Incorporer les polices dans le document</strong> activé (ou <strong>Exporter tout le texte en courbes</strong> si l'imprimerie ne veut pas de polices).</li>
-<li>Dernier onglet (<strong>Aucun problème</strong> ou <strong>Problème(s)</strong>) : le contrôle préalable signale par exemple les images de moins de 150 dpi, les filets de moins de 0,1 mm, la conversion de RVB en CMJN ou l'absence de Ghostscript. Corrigez ce que vous pouvez corriger et cliquez sur <strong>OK</strong>.</li>
+<li>Dernier onglet (<strong>Aucun problème</strong> ou <strong>Problème(s)</strong>) : le contrôle en amont signale par exemple les images de moins de 150 dpi, les filets de moins de 0,1 mm, la conversion de RVB en CMJN ou l'absence de Ghostscript. Corrigez ce que vous pouvez corriger et cliquez sur <strong>OK</strong>.</li>
 </ol>
 </li>
 </ul>
 <blockquote>
-<p><strong>Attention :</strong> CMJN, PDF/X, les signets et les mots de passe nécessitent Ghostscript. S'il manque, TANGENTA écrit quand même le PDF, mais sans ces éléments ; le contrôle préalable vous en avertit à l'avance.</p>
+<p><strong>Attention :</strong> CMJN, PDF/X, les signets et les mots de passe nécessitent Ghostscript. S'il manque, TANGENTA écrit quand même le PDF, mais sans ces éléments ; le contrôle en amont vous en avertit à l'avance.</p>
 </blockquote>
 <p><strong>Vérifier avant l'envoi</strong></p>
 <ul>
@@ -343,7 +355,7 @@ a { color: #1f5fae; }
 <li>Enregistrez le document.</li>
 <li>Choisissez <strong>Fichier &gt; Rassembler pour la sortie …</strong> et un dossier cible. TANGENTA y crée le dossier « ‹Nom› – Sortie ».</li>
 <li>Il contient : une copie du document (<code>.vek</code>), un PDF de toutes les pages, les dossiers « Polices » (tous les fichiers de police utilisés) et « Images » (les images sous leur forme d'origine), pour les pages placées le dossier « Documents liés », ainsi que le rapport « Infos-sortie.txt ».</li>
-<li>Lisez le message final : il indique les polices dont le fichier est introuvable et les images de faible résolution (moins de 200 dpi). Remplacez ces images ou clarifiez la question avec le destinataire.</li>
+<li>Lisez le message final : il indique les polices dont le fichier est introuvable et les images de faible résolution (moins de 200 dpi). Remplacez ces images, augmentez leur résolution avec <a href="#workflow-upscale">Augmenter la résolution des images pour l'impression</a> ou clarifiez la question avec le destinataire.</li>
 <li>Compressez le dossier (par exemple en ZIP) et envoyez-le.</li>
 </ol>
 <blockquote>
@@ -367,8 +379,61 @@ a { color: #1f5fae; }
 </ol>
 <blockquote>
 <p><strong>Astuce :</strong> <strong>Fichier &gt; Publier sur le Web : HTML …</strong> écrit plusieurs pages sous forme de petit site web.</p>
+<p><strong>Astuce :</strong> En « Simple », c'est plus court : <strong>Redimensionner …</strong> transforme par exemple une affiche en publication Instagram (1080 × 1350 px), <strong>Télécharger &gt; Image PNG</strong> écrit chaque page exactement avec ces pixels. Voir <a href="21-einfach.html#simple-resize">Redimensionner</a> et <a href="21-einfach.html#simple-download">Télécharger</a>.</p>
 </blockquote>
 <p>Pour en savoir plus : <a href="12-dateien.html#dlg-export">Exporter</a>.</p>
+<h2 id="workflow-flyer-simple"><a name="workflow-flyer-simple"></a>Créer un flyer en « Simple »</h2>
+<p>Vous voulez créer rapidement un flyer, par exemple pour la fête d'une association, et le confier à l'imprimerie sous forme de PDF. Pour cela, la perspective « Simple » suffit.</p>
+<ol>
+<li><strong>Commencer :</strong> cliquez en haut à droite, à côté des menus, sur le bouton qui affiche la perspective actuelle et choisissez <strong>Simple</strong>. Si aucun document n'est ouvert, vous voyez la page d'accueil ; sinon, <strong>Accueil</strong> dans la barre supérieure l'ouvre.</li>
+<li><strong>Choisir un modèle ou un format :</strong> saisissez « flyer » dans le champ de recherche de la page d'accueil. Cliquez sur un modèle qui vous plaît ou sur le format <strong>Flyer A5</strong> pour une page vide. Si TANGENTA demande comment vous souhaitez travailler, cliquez sur <strong>Simple</strong>.</li>
+<li><strong>Appliquer un modèle à une page vide (si vous avez commencé à vide) :</strong> ouvrez à gauche l'onglet <strong>Modèles</strong>, cliquez sur un modèle et choisissez <strong>Appliquer à cette page</strong>.</li>
+<li><strong>Modifier les textes :</strong> double-cliquez sur un texte du modèle et tapez votre texte. Modifiez la police, la taille, la couleur et l'alignement en haut, dans la barre contextuelle. Insérez un texte supplémentaire dans l'onglet <strong>Texte</strong> ou avec la touche <code>T</code>.</li>
+<li><strong>Insérer des photos :</strong> ouvrez l'onglet <strong>Photos</strong>, recherchez un sujet et faites glisser la photo sur un cadre photo du modèle ou à un endroit libre. Faites glisser vos propres photos depuis l'Explorateur de fichiers sur la page ou insérez-les avec <strong>Insérer une image …</strong>. Un double-clic sur le cadre sélectionne la photo qu'il contient ; déplacez-la ou agrandissez-la jusqu'à ce que le cadrage convienne.</li>
+<li><strong>Décorer (si vous le souhaitez) :</strong> dans l'onglet <strong>Éléments</strong>, vous trouvez des autocollants comme « Nouveau » ou « Ouverture », des icônes et des arrière-plans. Un clic les insère ; modifiez la couleur dans la barre contextuelle.</li>
+<li><strong>Vérifier le fond perdu :</strong> cliquez sur une zone vide à côté de la page afin que rien ne soit sélectionné. La barre contextuelle affiche <strong>Fond perdu :</strong> ; saisissez la valeur de l'imprimerie (généralement 3 mm). Les arrière-plans et les photos qui vont jusqu'au bord doivent dépasser le bord de la page.</li>
+<li><strong>Télécharger :</strong> cliquez en haut à droite sur <strong>Télécharger</strong>, puis sur <strong>PDF pour l’imprimerie</strong>. Laissez <strong>Toutes</strong> les pages choisies et cliquez sur <strong>Télécharger</strong>. Enregistrez le fichier ; TANGENTA propose « Nom – pret-a-imprimer.pdf ».</li>
+<li><strong>Enregistrer :</strong> enregistrez aussi le flyer avec <strong>Fichier &gt; Enregistrer</strong> (<code>Ctrl+S</code>) sous forme de fichier <code>.vek</code>. C'est la seule façon de pouvoir le modifier plus tard.</li>
+</ol>
+<blockquote>
+<p><strong>Attention :</strong> Les textes et logos importants ont besoin de quelques millimètres de distance par rapport au bord de la page ; sinon, l'imprimerie risque de les couper.</p>
+<p><strong>Attention :</strong> Pour l'impression, les photos ont besoin d'environ 300 dpi à la taille imprimée. Augmentez la résolution des photos trop petites avec <a href="#workflow-upscale">Augmenter la résolution des images pour l'impression</a>. De nombreuses photos libres exigent la mention de l'auteur : indiquez la source en petit sur le flyer.</p>
+</blockquote>
+<p>Pour en savoir plus : <a href="21-einfach.html">Travailler simplement</a>, <a href="21-einfach.html#simple-start">La page d'accueil</a>, <a href="21-einfach.html#simple-download">Télécharger</a>, <a href="#workflow-print-pdf">PDF prêt à imprimer pour l'imprimerie</a>.</p>
+<h2 id="workflow-upscale"><a name="workflow-upscale"></a>Augmenter la résolution des images pour l'impression</h2>
+<p>Vous voulez faire imprimer un document, mais certaines photos ont trop peu de pixels pour leur taille sur la page. À l'impression, elles seraient floues. Avec l'IA, vous augmentez la résolution de toutes les photos trop petites en une seule fois, sans que la mise en page change.</p>
+<ol>
+<li><strong>Trouver les images trop petites :</strong> choisissez <strong>Fichier &gt; Partager en PDF …</strong>, sous <strong>Prédéf. PDF :</strong> <strong>Prépresse</strong>, et cliquez sur <strong>Paramètres …</strong>. Le dernier onglet (<strong>Aucun problème</strong> ou <strong>Problème(s)</strong>) signale par exemple « 2 bitmaps à moins de 150 dpi » et indique la résolution la plus basse. <strong>Fichier &gt; Rassembler pour la sortie …</strong> cite dans son rapport les images de moins de 200 dpi. La boîte de dialogue de l'étape suivante donne la vue d'ensemble précise.</li>
+<li><strong>Ouvrir la boîte de dialogue :</strong> sélectionnez n'importe quelle photo du document et ouvrez <strong>Bitmaps &gt; Augmenter la résolution avec l’IA …</strong>. En « Simple », cliquez dans la barre contextuelle sur <strong>Augmenter la résolution</strong>.</li>
+<li><strong>Choisir la cible :</strong> laissez <strong>Pour l’impression : 300 dpi</strong>. Pour les grands formats que l'on regarde de près, choisissez <strong>Pour les grands formats : 400 dpi</strong>.</li>
+<li><strong>Toutes les images trop petites :</strong> sous <strong>Images :</strong>, choisissez <strong>Toutes les images sous 300 dpi</strong>. La boîte de dialogue indique combien d'images sont concernées (toutes les pages, page maître et langues) et la taille approximative des fichiers après le calcul.</li>
+<li><strong>Choisir la qualité :</strong> avec une carte graphique dédiée, <strong>Meilleure qualité (photos)</strong> est présélectionné, sinon <strong>Rapide</strong>. La ligne en dessous indique la durée approximative. Regardez dans l'aperçu à gauche ce que l'IA fait du centre de l'image (à gauche sans, à droite avec IA).</li>
+<li><strong>Lancer :</strong> cliquez sur <strong>Augmenter la résolution</strong>. Si les modèles manquent, téléchargez-les d'abord avec <strong>Télécharger les modèles</strong> (une seule fois). Pendant le calcul, une fenêtre indique l'avancement ; <strong>Annuler</strong> laisse toutes les images telles qu'elles étaient.</li>
+<li><strong>Vérifier et enregistrer :</strong> zoomez à 100 % et vérifiez les photos, en particulier les visages et le texte dans l'image. Si quelque chose ne vous plaît pas, <code>Ctrl+Z</code> annule toutes les images en une seule étape. Enregistrez le document et écrivez le PDF pour l'imprimerie (voir <a href="#workflow-print-pdf">PDF prêt à imprimer pour l'imprimerie</a>) ; le contrôle en amont ne signale plus ces images.</li>
+</ol>
+<blockquote>
+<p><strong>Attention :</strong> Si vous disposez des photos dans une meilleure résolution (par exemple l'original de l'appareil photo au lieu d'une image réduite reçue par e-mail), insérez-les d'abord. L'IA ajoute des détails qu'elle invente ; une vraie photo plus grande est toujours meilleure.</p>
+<p><strong>Astuce :</strong> Sur le processeur, « Meilleure qualité » prend du temps pour les grandes photos. Calculez d'abord avec <strong>Rapide</strong> et vérifiez le résultat ; pour la plupart des imprimés, cela suffit. Vous réglez une carte graphique sous <a href="09-ki.html#ai-gpu">Carte graphique pour les modèles d'IA</a>.</p>
+</blockquote>
+<p>Pour en savoir plus : <a href="08-bitmaps.html#dlg-ai-upscale">Augmenter la résolution avec l’IA</a>, <a href="12-dateien.html#dlg-pdf">PDF</a>, <a href="12-dateien.html#collect-output">Rassembler pour la sortie</a>.</p>
+<h2 id="workflow-chart"><a name="workflow-chart"></a>Graphique à partir d'un tableau Excel ou Calc</h2>
+<p>Vous avez des chiffres dans Microsoft Excel ou LibreOffice Calc, par exemple le chiffre d'affaires par trimestre, et vous voulez en faire un graphique pour un rapport ou une affiche.</p>
+<ol>
+<li><strong>Préparer le tableau :</strong> écrivez dans la première ligne les noms des séries (par exemple « 2025 », « 2026 ») et dans la première colonne les catégories (par exemple « T1 » à « T4 »). Les cellules ne contiennent que des nombres, sans unité comme « CHF ».</li>
+<li><strong>Copier :</strong> dans Excel ou Calc, sélectionnez tout le tableau, première ligne et première colonne comprises, et copiez-le (<code>Ctrl+C</code>).</li>
+<li><strong>Ouvrir la boîte de dialogue :</strong> dans TANGENTA, choisissez <strong>Édition &gt; Graphique &gt; Graphique …</strong>. En « Simple », insérez un type dans l'onglet <strong>Éléments</strong> sous <strong>Graphiques</strong>, puis cliquez dans la barre contextuelle sur <strong>Modifier les données …</strong>.</li>
+<li><strong>Choisir le type :</strong> cliquez en haut sur le type, par exemple <strong>Histogramme</strong>.</li>
+<li><strong>Coller :</strong> cliquez dans le tableau de la boîte de dialogue et appuyez sur <code>Ctrl+V</code> (ou sur le bouton <strong>Reprendre le tableau du presse-papiers (Excel, LibreOffice Calc)</strong>). L'aperçu affiche aussitôt le graphique. Sous le tableau figure le nombre de catégories et de séries reconnues. Les cellules rouges ne contiennent pas de nombre.</li>
+<li><strong>Au lieu de copier : lire un fichier :</strong> <strong>Importer un tableau (CSV, Excel, Calc) …</strong> lit directement un fichier <code>.xlsx</code>, <code>.ods</code> ou <code>.csv</code>.</li>
+<li><strong>Mettre en forme :</strong> dans l'onglet <strong>Apparence</strong>, saisissez le <strong>Titre :</strong>, choisissez la <strong>Légende :</strong> et activez <strong>Afficher les valeurs</strong> ; sous <strong>Unité :</strong>, choisissez par exemple CHF ou %. Dans l'onglet <strong>Couleurs et police</strong>, choisissez la <strong>Palette :</strong> ; si un paquet CI est lié, les couleurs de marque y figurent.</li>
+<li><strong>Insérer :</strong> cliquez sur <strong>Insérer</strong> (ou <strong>OK</strong>). Déplacez et mettez à l'échelle le graphique comme n'importe quel objet.</li>
+</ol>
+<blockquote>
+<p><strong>Attention :</strong> Le graphique reprend les nombres ; il ne reste pas lié au fichier Excel ou Calc. Si les nombres changent, double-cliquez sur le graphique et collez à nouveau le tableau.</p>
+<p><strong>Attention :</strong> Les graphiques en secteurs et en anneau n'affichent que la première série. Pour comparer plusieurs années, utilisez des colonnes ou des barres.</p>
+<p><strong>Astuce :</strong> Si le document doit aussi s'ouvrir avec une version plus ancienne de TANGENTA (jusqu'à 0.95) ou si vous voulez mettre en forme librement des colonnes individuelles, convertissez à la fin le graphique en formes et textes avec <strong>Disposition &gt; Convertir en courbes</strong> (<code>Ctrl+Q</code>).</p>
+</blockquote>
+<p>Pour en savoir plus : <a href="04-objekte.html#charts">Graphiques</a>, <a href="04-objekte.html#dlg-chart">Données du graphique</a>.</p>
 <h2 id="workflow-more"><a name="workflow-more"></a>Autres procédures</h2>
 <ul>
 <li><strong>Créer une QR-facture :</strong> la façon de créer une facture avec une section paiement QR suisse et de la lier à un tableau est décrite sous <a href="07-effekte.html#dlg-qrbill">QR-facture suisse</a>.</li>

@@ -6,10 +6,12 @@ Willkommen bei TANGENTA. Diese Hilfe erklärt, wie Sie mit dem Programm zeichnen
 
 TANGENTA ist ein freies Vektorgrafikprogramm für Windows, macOS und Linux. Es richtet sich an alle, die mit klassischer Vektorgrafik arbeiten: Menüs, Tastenkürzel, Andockfenster und Werkzeuge liegen dort, wo Sie sie erwarten. `F6` zeichnet ein Rechteck, `Strg+Q` wandelt in Kurven um, `G` startet die interaktive Füllung.
 
-- **Zeichnen und Formen**: Rechteck, Ellipse, Polygon, Stern, Spirale, Freihand, Bézier, künstlerische Medien, perfekte Formen, Tabellen, Bemassung und Verbindungen; Knotenbearbeitung, Verschmelzen, Zuschneiden, Messer und Radierer.
+Wer nur schnell einen Flyer, eine Einladung oder einen Beitrag für soziale Medien gestalten will, wählt die Perspektive **Einfach**: Vorlagen, Formen, Text und Fotos mit wenigen Klicks und **Herunterladen** nach Zweck. Die volle Oberfläche heisst **Fortgeschritten**; Sie wechseln jederzeit oben rechts neben den Menüs (siehe [Einfach arbeiten](21-einfach.md)).
+
+- **Zeichnen und Formen**: Rechteck, Ellipse, Polygon, Stern, Spirale, Freihand, Bézier, künstlerische Medien, perfekte Formen, Tabellen, Diagramme, Bemassung und Verbindungen; Knotenbearbeitung, Verschmelzen, Zuschneiden, Messer und Radierer.
 - **Füllung, Kontur und Effekte**: Verläufe, Muster, Texturen, Maschenfüllung, Überblendung, Kontur, Extrusion, Hülle, Schatten, Transparenz, Linse und SuperClip.
 - **Text**: Grafik- und Mengentext, verknüpfte Rahmen, Text an Pfad, Grundlinienraster und Rechtschreibprüfung.
-- **Bilder**: Import bis zu Kamera-Rohdaten, Bildkorrekturen, Bitmap-Effekte, SuperTrace (Bitmaps in Vektoren umwandeln), KI-Bildbearbeitung und Freistellen.
+- **Bilder**: Import bis zu Kamera-Rohdaten, Bildkorrekturen, Bitmap-Effekte, SuperTrace (Bitmaps in Vektoren umwandeln), KI-Bildbearbeitung, Auflösung mit KI erhöhen und Freistellen.
 - **KI-Assistent**: beschreibt, zeichnet und bedient TANGENTA in Ihrem Dokument.
 - **Dateien**: eigenes Format `.vek`; öffnet CDR, CMX, PDF, AI, SVG, EPS und DXF; exportiert PDF, SVG, EPS, DXF, CDR und die gängigen Bildformate.
 
@@ -29,7 +31,7 @@ TANGENTA ist freie Software unter der GNU General Public License, Version 3. Sie
 
 ## So ist die Hilfe aufgebaut
 
-Die Kapitel bauen aufeinander auf. Wenn Sie neu sind, beginnen Sie mit den ersten beiden. Wollen Sie eine bestimmte Aufgabe erledigen, etwa ein Heft drucken oder ein PDF für die Druckerei erstellen, finden Sie im Kapitel [Schritt für Schritt](18-ablaeufe.md) die Abläufe von Anfang bis Ende.
+Die Kapitel bauen aufeinander auf. Wenn Sie neu sind, beginnen Sie mit den ersten beiden oder gleich mit [Einfach arbeiten](21-einfach.md). Wollen Sie eine bestimmte Aufgabe erledigen, etwa ein Heft drucken oder ein PDF für die Druckerei erstellen, finden Sie im Kapitel [Schritt für Schritt](18-ablaeufe.md) die Abläufe von Anfang bis Ende.
 
 Diese Hilfe gibt es auf Deutsch, Englisch, Französisch, Italienisch, Spanisch, Portugiesisch und Chinesisch. Die Sprache richtet sich nach der Sprache der Oberfläche, die Sie unter **Ansicht > Sprache** einstellen.
 
@@ -38,7 +40,7 @@ Diese Hilfe gibt es auf Deutsch, Englisch, Französisch, Italienisch, Spanisch, 
 | [Erste Schritte](01-erste-schritte.md) | Installation, erstes Dokument, Seitengrösse, speichern, öffnen, rückgängig machen |
 | [Die Oberfläche](02-oberflaeche.md) | Hauptfenster, Leisten, Andockfenster, Farbpalette, Ansicht, Zoom, mehrere Dokumente, Zwischenablage |
 | [Werkzeuge](03-werkzeuge.md) | alle Werkzeuge der Hilfsmittelpalette |
-| [Objekte bearbeiten](04-objekte.md) | auswählen, transformieren, anordnen, ausrichten, gruppieren, formen, Kurven bearbeiten |
+| [Objekte bearbeiten](04-objekte.md) | auswählen, transformieren, anordnen, ausrichten, gruppieren, formen, Kurven bearbeiten, Diagramme |
 | [Füllung und Kontur](05-fuellung-kontur.md) | Füllungen, Konturen, Farben, Farbpalette |
 | [Text](06-text.md) | Grafiktext, Mengentext, Grundlinienraster, Rechtschreibung |
 | [Effekte](07-effekte.md) | Überblendung, Kontur, Extrusion, Hülle, Schatten, Transparenz, Linse, SuperClip und mehr |
@@ -52,9 +54,10 @@ Diese Hilfe gibt es auf Deutsch, Englisch, Französisch, Italienisch, Spanisch, 
 | [Tastenkürzel](15-tastenkuerzel.md) | alle Tastenkürzel nach Bereichen |
 | [Häufige Fragen](16-fragen.md) | Antworten auf häufige Fragen und Hilfe bei Problemen |
 | [CI und Projekte](17-ci-projekte.md) | Erscheinungsbild als CI-Paket, Kaskade Kunde → Projekt → Publikation, Sperren, Signieren, Projekte, CI-Prüfung |
-| [Schritt für Schritt](18-ablaeufe.md) | Abläufe von A bis Z: drucken, druckfertiges PDF, Heft und Ausschiessen, mehrsprachige Dokumente, Seriendruck, Vorlagen, Bücher, Freistellen, Vektorisieren, Weitergabe, Web |
+| [Schritt für Schritt](18-ablaeufe.md) | Abläufe von A bis Z: drucken, druckfertiges PDF, Heft und Ausschiessen, mehrsprachige Dokumente, Seriendruck, Vorlagen, Bücher, Freistellen, Vektorisieren, Weitergabe, Web, Flyer in «Einfach», Bilder hochrechnen, Diagramm aus Excel |
 | [Bitmap-Effekte im Einzelnen](19-bitmap-effekte.md) | jeder Effekt- und Korrekturdialog mit allen Feldern |
 | [Optionen im Einzelnen](20-optionen.md) | jede Seite des Dialogs Optionen mit allen Feldern |
+| [Einfach arbeiten](21-einfach.md) | die Perspektiven «Einfach» und «Fortgeschritten», Startseite, Seitenleiste mit Vorlagen, Elementen, Text, Fotos, Marke, KI und Ebenen, Kontextleiste, Bilder bearbeiten, Seiten, Grösse ändern, Herunterladen |
 
 ### Hilfe aufrufen
 

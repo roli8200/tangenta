@@ -503,7 +503,7 @@ More settings:
 | **Light direction:** | the direction the light comes from (0 to 360°) |
 | **Light elevation:** | how high the light is (1 to 89°) |
 
-## SuperClip
+## SuperClip {#superclip}
 
 With SuperClip, you place photos, patterns, or graphics inside a frame: in a shape, a circle, or even in text. Only what lies inside the frame is visible; the contents remain movable and replaceable.
 

@@ -49,9 +49,9 @@ Importieren Sie mit **Datei > Importieren …** eine Datei mit mehreren Seiten (
 
 Soll die Datei ein eigenes Dokument werden, öffnen Sie sie mit **Datei > Öffnen …** statt zu importieren.
 
-### CorelDRAW-Dateien (CDR, CMX) {#cdr}
+### CDR- und CMX-Dateien {#cdr}
 
-TANGENTA öffnet CDR- und CMX-Dateien direkt, ohne Zusatzprogramm. Übernommen werden Kurven, Füllungen (auch Farbverläufe und Maschenfüllungen), Konturen, Transparenz, PowerClip-Inhalte (in TANGENTA als SuperClip), Texte, Ebenen und alle Seiten.
+TANGENTA öffnet CDR- und CMX-Dateien direkt, ohne Zusatzprogramm. Übernommen werden Kurven, Füllungen (auch Farbverläufe und Maschenfüllungen), Konturen, Transparenz, Rahmeninhalte (in TANGENTA als SuperClip), Texte, Ebenen und alle Seiten.
 
 Beim Export wählen Sie im Dateityp zwischen **CDR – Vektorzeichnung (Version 16, X6)** und **CDR – Vektorzeichnung (Version 13, X3)**. Geschrieben werden Kurven, Füllungen, Konturen, Ebenen und Seiten.
 
@@ -257,11 +257,11 @@ Eingebaute Voreinstellungen sind **Druckvorstufe**, **Web**, **Dokumentverteilun
 |---|---|
 | **Allgemein** | **Exportbereich** (**Aktuelles Dokument**, **Auswahl**, **Aktuelle Seite**, **Seiten:** z.B. `1-3, 5`), **Seitengrösse** (**Wie in TANGENTA definiert** oder **Durch die ausgewählten Objekte festgelegt**), **PDF-Voreinst.**, **Kompatibilität** (Acrobat 4.0 bis 9.0, PDF/X-1a, PDF/X-3, PDF/A-1b, PDF/A-2b) |
 | **Farbe** | **Farben ausgeben als** **Programmeigen** (wie im Dokument, RGB), **RGB**, **CMYK** oder **Graustufen**; **Farbprofil einbetten: sRGB IEC61966-2.1**; **Dokument-Überdruckung beibehalten** |
-| **Dokument** | **Autor**, **Stichwörter**, **Betreff**, **Für schnelle Webanzeige optimieren**, **Lesezeichen erstellen** (eines je Seite mit ihrem Namen), **Skizzen erstellen**, **Beim Start anzeigen**, **Kodierung** ASCII 85 oder Binär |
+| **Dokument** | **Autor**, **Stichwörter**, **Betreff**, **Für schnelle Webanzeige optimieren**, **Verknüpfungen berücksichtigen** ([Links](04-objekte.md#links) anklickbar; bei PDF/X aus), **Lesezeichen erstellen** (eines je Seite mit ihrem Namen), **Skizzen erstellen**, **Beim Start anzeigen**, **Kodierung** ASCII 85 oder Binär, **Barrierefreiheit**: **Bilder ohne Alternativtext melden** (Vorabkontrolle) |
 | **Objekte** | **Bitmap-Komprimierung** (Keine, ZIP, JPEG mit JPEG-Qualität), **Bitmap herunterskalieren** für Farbe, Graustufen und Monochrom, **Text und Strichgrafiken komprimieren**, **Allen Text als Kurven exportieren**, **Schriften im Dokument einbetten**, **Base 14-Schriften einbetten**, **Schriftart-Teilmengen**, **Komplexe Füllungen als Bitmaps wiedergeben** (für ältere Belichter) |
 | **Druckvorstufe** | **Randanschnittgrenze** in mm, **Druckermarkierungen**: **Schneidemarken**, **Registriermarken**, **Dateiinformationen**, **Densitometerskalen**. Mit Anschnitt oder Marken wird die PDF-Seite grösser; Endformat (TrimBox) und Anschnitt (BleedBox) stehen im PDF. |
 | **Sicherheit** | **Kennwort zum Öffnen des Dokuments**, **Berechtigungskennwort**, **Zulässiges Drucken**, **Zulässige Änderungen**, **Kopieren von Text, Bildern und anderem Inhalt zulassen** |
-| **Keine Probleme** / **Problem(e)** | Vorabkontrolle: listet mögliche Probleme mit Erklärung. **Nicht mehr überprüfen** schaltet sie ab. Meldet sie Fehler, fragt TANGENTA vor dem Schreiben nach. |
+| **Keine Probleme** / **Problem(e)** | Vorabkontrolle: listet mögliche Probleme mit Erklärung. **Nicht mehr überprüfen** schaltet sie ab. Meldet sie Fehler, fragt TANGENTA vor dem Schreiben nach. Bei Bitmaps mit weniger als 150 dpi (CMYK und PDF/X) nennt sie die niedrigste Auflösung und als Abhilfe [Auflösung mit KI erhöhen](08-bitmaps.md#dlg-ai-upscale). |
 
 Einige Einstellungen brauchen Ghostscript: CMYK- und Graustufen-Ausgabe, PDF/X, PDF/A-2b, Kennwortschutz, Autor und Stichwörter, Lesezeichen, Skizzen und schnelle Webanzeige. Fehlt Ghostscript, schreibt TANGENTA das PDF trotzdem und meldet, was fehlt. Die Vorabkontrolle warnt bereits vorher.
 
@@ -335,7 +335,7 @@ Der Dialog zeigt, welche Platzhalter im Dokument stehen und für welche es keine
 - im Ordner «Verknüpfte Dokumente» die Dokumente, aus denen [platzierte Seiten](#dlg-place-page) stammen; die Kopie des Dokuments zeigt auf diese Dateien,
 - den Bericht «Ausgabe-Info.txt» mit Seitengrössen, Schriften, Bildern und deren wirksamer Auflösung.
 
-Schriften ohne auffindbare Datei und Bilder unter 200 dpi meldet TANGENTA am Schluss und im Bericht.
+Schriften ohne auffindbare Datei und Bilder unter 200 dpi meldet TANGENTA am Schluss und im Bericht. Für zu kleine Bilder nennt die Meldung **Bitmaps > Auflösung mit KI erhöhen …** als Abhilfe (siehe [Auflösung mit KI erhöhen](08-bitmaps.md#dlg-ai-upscale)).
 
 > **Achtung:** Prüfen Sie die Lizenz einer Schrift, bevor Sie Schriftdateien weitergeben.
 
@@ -378,3 +378,5 @@ Druckereien verlangen die Daten meist als PDF im **Endformat plus Anschnitt**: F
 5. **Als PDF speichern …** – der Vorschlag heisst «… – druckfertig.pdf».
 
 Im PDF stehen Endformat (TrimBox) und Anschnitt (BleedBox) je Seite, so dass die Druckerei richtig beschneidet. Das Papierformat spielt hier keine Rolle: Jede Seite wird ein eigenes PDF-Blatt.
+
+> **Tipp:** In der Perspektive «Einfach» erledigt **Herunterladen > PDF für die Druckerei** dasselbe in einem Schritt: Anschnitt aus der Kontextleiste (sonst 3 mm), fehlender Anschnitt gespiegelt, Voreinstellung Druckvorstufe. Siehe [Herunterladen](21-einfach.md#simple-download).

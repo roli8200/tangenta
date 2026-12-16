@@ -40,6 +40,10 @@ Impostare un altro livello sotto **Visualizza > Dimensioni interfaccia** (da 70%
 
 **Aiuto > Cerca nuova versione …** chiede a GitHub l'ultima release. Se l'opzione "Cerca nuove versioni all'avvio" sotto **Strumenti > Opzioni > Area di lavoro > Generale** è attivata, TANGENTA lo verifica a ogni avvio. Viene interrogato solo l'elenco pubblico delle release, senza alcuna informazione sull'utente. **Aiuto > Informazioni su TANGENTA …** mostra la versione installata.
 
+### Come si modificano in seguito font, modelli o modelli IA? (Windows)
+
+Aprire **Impostazioni > App > TANGENTA > Modifica** e nel setup scegliere **Modifica**. Le schede **Modelli IA**, **Font** e **Modelli** mostrano ciò che è installato; selezionare o deselezionare le caselle e fare clic su **Applica**. Se il setup non ha conservato una copia di sé, chiede il setup della versione installata oppure lo scarica. Vedere [Modificare, riparare o rimuovere in seguito](01-erste-schritte.md#setup-maintenance).
+
 ## IA
 
 ### Il campo dell'accesso IA è disattivato
@@ -95,6 +99,10 @@ Al primo uso dello scontorno locale, TANGENTA scarica inoltre una volta il model
 
 Per i file EPS, PS e i file AI più vecchi, TANGENTA usa il programma Ghostscript. È incluso nei pacchetti per Windows. Su Linux e macOS installare Ghostscript da sé, ad esempio con `sudo apt install ghostscript` o tramite Homebrew. Se TANGENTA segnala "Impossibile avviare Ghostscript.", il programma manca o non si trova nel percorso di ricerca.
 
+### Lo scontorno o l'aumento della risoluzione richiede molto tempo
+
+Questi modelli IA calcolano sul proprio computer. Su una scheda grafica sono molte volte più veloci che sul processore. Controllare in **Strumenti > Opzioni > Globale > IA** il campo **Scheda grafica per i modelli IA:**; **Automatico** usa la scheda dedicata con più memoria (vedere [Scheda grafica per i modelli IA](09-ki.md#ai-gpu)). Se la barra di stato segnala che un modello continua a calcolare sul processore, la memoria della scheda non basta per quel modello. Con **Aumenta risoluzione con IA**, senza scheda grafica scegliere **Veloce**: è circa dieci volte più rapido di **Qualità migliore (foto)**.
+
 ### Uno screenshot incollato è più piccolo del previsto
 
 TANGENTA riduce le immagini grandi provenienti dagli appunti alle dimensioni della pagina durante l'incollaggio. Ridimensionare poi l'immagine alla dimensione desiderata. Vedere [Appunti](02-oberflaeche.md#clipboard).
@@ -106,6 +114,10 @@ TANGENTA riduce le immagini grandi provenienti dagli appunti alle dimensioni del
 Questi tasti funzionano solo quando l'area di disegno ha lo stato attivo. Se il cursore si trova in un campo della barra delle proprietà o di una finestra mobile, il tasto appartiene a quel campo. Fare clic una volta sull'area di disegno e riprovare.
 
 Mentre si digita un testo, i tasti appartengono inoltre allo strumento Testo. Passare prima allo strumento Puntatore.
+
+### Mancano menu, strumenti e finestre mobili
+
+Probabilmente si sta lavorando nella prospettiva «Semplice», che mostra solo menu brevi, la barra laterale e la barra contestuale. Fare clic in alto a destra accanto ai menu sul pulsante **Semplice** e scegliere **Avanzato**, oppure fare clic, in un menu, su **Tutti i comandi: passa ad «Avanzato»**. Il documento resta invariato. Le scorciatoie da tastiera, del resto, funzionano in entrambe le prospettive. Vedere [Lavorare in modo semplice](21-einfach.md#simple-perspectives).
 
 ### Una finestra mobile è scomparsa
 

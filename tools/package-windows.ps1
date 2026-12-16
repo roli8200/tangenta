@@ -7,7 +7,10 @@
 #                                                     selbst in C:\Windows\Fonts (ROKA 14.12.2026);
 #                                                     TEMPLATELANG=de|en|fr|it|de,fr|All|None = Sprachen der Vorlagen,
 #                                                     leer = bisherige Auswahl, sonst Anzeigesprache von Windows;
-#                                                     TEMPLATECATS=All|Flyers,Cards,… = Kategorien; ASSOCIATE=0|1 Dateitypen)
+#                                                     TEMPLATECATS=All|Flyers,Cards,… = Kategorien; ASSOCIATE=0|1 Dateitypen;
+#                                                     PERSPECTIVE=Simple|Advanced|Illustrator|InDesign,
+#                                                     ASKPERSPECTIVE=0|1 = Perspektive für
+#                                                     alle Benutzer (Schulen, Vereine), leer = nichts vorgeben)
 #   build\packages\TANGENTA-<version>-x64-setup.exe  (eigenes Setup, ROKA 14.12.2026: Qt-Oberfläche tangenta-setup.exe
 #                                                     in einem selbstentpackenden Stub mit dem MSI; lädt die KI-Modelle
 #                                                     beim Installieren, SHA-256 geprüft)
@@ -23,8 +26,10 @@
 #   Vorlagen, Zielordner, Installation mit Bilderschau; ist TANGENTA installiert: Aktualisieren, Ändern, Reparieren,
 #   Entfernen. Schalter: /quiet, /passive, /lang <LCID>, --uninstall, --repair, --modify, InstallFolder=<ordner>,
 #   DesktopShortcut=1, InstallDrawingModels=0, InstallMattingModel=0, Install<Gruppe>Models=0, MODELS=…, FONTS=…,
-#   TemplateLang=…, TEMPLATECATS=…, ASSOCIATE=0, KEEPSETUP=0 (keine Setup-Kopie für «Ändern» behalten),
-#   SETUPURL=… (Herkunft des Setups für «Ändern» ohne Kopie) und jede weitere EIGENSCHAFT=Wert (unverändert ans MSI).
+#   TemplateLang=…, TEMPLATECATS=…, ASSOCIATE=0, PERSPECTIVE=Simple|Advanced|Illustrator|InDesign, ASKPERSPECTIVE=0|1,
+#   KEEPSETUP=0 (keine Setup-Kopie für «Ändern» behalten), SETUPURL=… (Herkunft des Setups für «Ändern» ohne Kopie) und
+#   jede weitere
+#   EIGENSCHAFT=Wert (unverändert ans MSI). Die Burn-Setups (-LegacyBundles) nehmen Perspective=…, AskPerspective=….
 #
 # Voraussetzungen (ohne Administratorrechte, siehe BUILD.md):
 #   dotnet tool install --global wix --version 4.0.6
@@ -108,6 +113,19 @@ foreach ($m in 'adain-encoder.onnx', 'adain-decoder.onnx') {
 Copy-Item (Join-Path $source 'packaging\LICENSE-AdaIN.txt') (Join-Path $dist 'LICENSE-AdaIN.txt') -Force
 # Hochrechnen Real-ESRGAN (BSD-3-Clause): die Modelle kommen wie die übrigen über das Setup bzw. den Download im Programm
 Copy-Item (Join-Path $source 'packaging\LICENSE-RealESRGAN.txt') (Join-Path $dist 'LICENSE-RealESRGAN.txt') -Force
+# Symbole in «Einfach» › Elemente: Tabler Icons (MIT), fest im Programm (resources/elements)
+Copy-Item (Join-Path $source 'packaging\LICENSE-TablerIcons.txt') (Join-Path $dist 'LICENSE-TablerIcons.txt') -Force
+# Grafiken in «Einfach» › Elemente: Datenpaket graphics\graphics.pack (von build-windows.ps1, eine Komponente des MSI wie
+# jede Datei im Programmordner) mit Fluent Emoji (MIT), OpenMoji (CC BY-SA 4.0) und Simple Icons (CC0)
+if (-not (Test-Path (Join-Path $dist 'graphics\graphics.pack'))) {
+    New-Item -ItemType Directory -Force (Join-Path $dist 'graphics') | Out-Null
+    Copy-Item (Join-Path $source 'resources\graphics\graphics.pack') (Join-Path $dist 'graphics\graphics.pack') -Force
+}
+foreach ($gfx in 'LICENSE-FluentEmoji.txt', 'LICENSE-OpenMoji.txt', 'LICENSE-SimpleIcons.txt') {
+    Copy-Item (Join-Path $source "packaging\$gfx") (Join-Path $dist $gfx) -Force
+}
+# Mockup-Fotos (eigene, KI-erzeugt, rund 17 MB; build-windows.ps1 legt sie nach mockups\mockups.tgm, das MSI nimmt den Ordner mit)
+if (-not (Test-Path (Join-Path $dist 'mockups\mockups.tgm'))) { Write-Warning 'Mockup-Fotos fehlen (resources\mockups\mockups.tgm): Paket ohne Mockups' }
 # Ed25519-Signatur der CI-Pakete: TweetNaCl (gemeinfrei), fest im Programm
 Copy-Item (Join-Path $source 'third_party\tweetnacl\LICENSE') (Join-Path $dist 'LICENSE-TweetNaCl.txt') -Force
 
@@ -509,6 +527,13 @@ $product = @"
       <Custom Action="NormalizeSelection" Before="CostFinalize" />
       <Custom Action="SkipPresentFonts" Before="CostFinalize" Condition="NOT REMOVE~=&quot;ALL&quot;" />
     </InstallUISequence>
+    <!-- Perspektive für alle Benutzer des Rechners (Schulen, Vereine; ROKA 14.12.2026): PERSPECTIVE=Simple|Advanced,
+         für Umsteiger auch Illustrator|InDesign (ROKA 15.12.2026)
+         (HKLM\Software\TANGENTA DefaultPerspective: Perspektive, solange ein Benutzer noch keine verwendet hat) und
+         ASKPERSPECTIVE=0|1 (AskPerspective: Vorgabe von «Beim Anlegen und Öffnen nach der Perspektive fragen»).
+         Leer = nichts vorgeben; einmal gesetzt bleibt der Wert bei Updates (Permanent), ein neuer Wert ersetzt ihn. -->
+    <Property Id="PERSPECTIVE" Secure="yes" />
+    <Property Id="ASKPERSPECTIVE" Secure="yes" />
     <!-- Registry-Namen und Dateinamen der Schriften für SkipPresentFonts/PrepareLegacyFonts -->
     <CustomTable Id="TangentaFont">
       <Column Id="Component_" Type="string" Width="72" PrimaryKey="yes" Category="identifier" KeyTable="Component" KeyColumn="1" Modularize="column" Description="Komponente der Schrift" />
@@ -546,6 +571,14 @@ $($fontXml.ToString())    </StandardDirectory>
             <RegistryValue Root="HKLM" Key="Software\TANGENTA" Name="GlobalTemplateFolderHasPriority" Type="integer" Value="0" KeyPath="yes" />
             <CreateFolder />
           </Component>
+          <Component Id="PerspectiveDefault" Bitness="always64" Permanent="yes"
+                     Condition="PERSPECTIVE ~= &quot;Simple&quot; OR PERSPECTIVE ~= &quot;Advanced&quot; OR PERSPECTIVE ~= &quot;Illustrator&quot; OR PERSPECTIVE ~= &quot;InDesign&quot;">
+            <RegistryValue Root="HKLM" Key="Software\TANGENTA" Name="DefaultPerspective" Type="string" Value="[PERSPECTIVE]" KeyPath="yes" />
+          </Component>
+          <Component Id="PerspectiveAsk" Bitness="always64" Permanent="yes"
+                     Condition="ASKPERSPECTIVE = &quot;0&quot; OR ASKPERSPECTIVE = &quot;1&quot;">
+            <RegistryValue Root="HKLM" Key="Software\TANGENTA" Name="AskPerspective" Type="integer" Value="[ASKPERSPECTIVE]" KeyPath="yes" />
+          </Component>
 $($tplXml.ToString())        </Directory>
       </Directory>
     </StandardDirectory>
@@ -565,6 +598,7 @@ foreach ($m in [regex]::Matches($sb.ToString(), '<Component Id="([^"]+)"')) {
     $product += "      <ComponentRef Id=`"$($m.Groups[1].Value)`" />`r`n"
 }
 $product += "      <ComponentRef Id=`"TemplateFolderKey`" />`r`n      <ComponentRef Id=`"TemplateFolderPriority`" />`r`n"
+$product += "      <ComponentRef Id=`"PerspectiveDefault`" />`r`n      <ComponentRef Id=`"PerspectiveAsk`" />`r`n"
 foreach ($id in $tplIds) { $product += "      <ComponentRef Id=`"$id`" />`r`n" }
 foreach ($id in $fontIds) { $product += "      <ComponentRef Id=`"$id`" />`r`n" }
 $product += "    </Feature>`r`n"
@@ -893,6 +927,9 @@ $($variables.ToString())    <!-- Schriften installiert das MSI selbst (Vorgabe A
     <Variable Name="FONTS" Type="string" Value="" bal:Overridable="yes" Persisted="yes" />
     <!-- Sprachen der Vorlagen wie TEMPLATELANG beim MSI (de, en, fr, it, de,fr, All, None); leer = automatisch -->
     <Variable Name="TemplateLang" bal:Overridable="yes" Persisted="yes" />
+    <!-- Perspektive für alle Benutzer wie PERSPECTIVE / ASKPERSPECTIVE beim MSI; leer = nichts vorgeben -->
+    <Variable Name="Perspective" bal:Overridable="yes" Persisted="yes" />
+    <Variable Name="AskPerspective" bal:Overridable="yes" Persisted="yes" />
     <Variable Name="LaunchTarget" Type="formatted" Value="[InstallFolder]\tangenta.exe" />
     <!-- Beim Aktualisieren den bisherigen Zielordner vorschlagen -->
     <util:RegistrySearch Id="FindPreviousFolder" Variable="PreviousInstallFolder" Root="HKLM" Key="Software\TANGENTA"
@@ -905,6 +942,8 @@ $($searches.ToString())    <Chain>
         <MsiProperty Name="DESKTOPSHORTCUT" Value="[DesktopShortcut]" />
         <MsiProperty Name="FONTS" Value="[FONTS]" Condition="FONTS" />
         <MsiProperty Name="TEMPLATELANG" Value="[TemplateLang]" Condition="TemplateLang" />
+        <MsiProperty Name="PERSPECTIVE" Value="[Perspective]" Condition="Perspective" />
+        <MsiProperty Name="ASKPERSPECTIVE" Value="[AskPerspective]" Condition="AskPerspective = &quot;0&quot; OR AskPerspective = &quot;1&quot;" />
       </MsiPackage>
 $chain    </Chain>
   </Bundle>

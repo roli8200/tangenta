@@ -23,6 +23,9 @@ Vous définissez ici comment TANGENTA démarre, combien d'étapes il peut annule
 | **Au démarrage de TANGENTA :** | **Écran d'accueil** et **Rien** : page d'accueil sans document (Nouveau, Ouvrir, fichiers récemment ouverts) ; **Nouveau document** : un document vide ; **Nouveau document à partir d'un modèle** : la boîte de dialogue des modèles ; **Ouvrir un document** : la boîte de dialogue d'ouverture ; **Ouvrir le dernier document modifié** : le dernier fichier utilisé, s'il existe encore | Nouveau document |
 | **Afficher la boîte de dialogue « Nouveau document »** | **Fichier > Nouveau** affiche la boîte de dialogue « Créer un nouveau document » avec le format et le nombre de pages, de même au démarrage avec « Nouveau document » ; désactivé, un document A4 d'une page est créé immédiatement | désactivé |
 | **Rechercher les nouvelles versions au démarrage** | après le démarrage, interroge GitHub sur la dernière publication (uniquement la liste publique des versions, sans données vous concernant) et signale une version plus récente | activé |
+| **Perspective** (groupe) | | |
+| **Perspective au démarrage :** | **Simple**, **Avancé** ou **Dernière utilisée** : la perspective dans laquelle TANGENTA démarre. Si un utilisateur n'en a encore jamais utilisé, « Dernière utilisée » applique le réglage par défaut de l'ordinateur, sinon « Avancé ». | Dernière utilisée |
+| **Demander la perspective lors de la création et de l’ouverture** | demande, pour Nouveau, Ouvrir et les modèles, si vous souhaitez travailler en « Simple » ou en « Avancé » ; réactive la question après que vous avez choisi « Ne plus demander » | activé (le service informatique peut l'imposer pour tous les utilisateurs) |
 | **Niveaux d'annulation** (groupe) | | |
 | **Normal :** | nombre d'étapes sur lesquelles **Édition > Annuler** peut revenir (1–99999) | 150 |
 | **Effets bitmap :** | (pas encore fonctionnel) | 2 |
@@ -34,7 +37,7 @@ Vous définissez ici comment TANGENTA démarre, combien d'étapes il peut annule
 | **Exécuter automatiquement les menus contextuels à une seule entrée** | (pas encore fonctionnel) | désactivé |
 | **Activer les sons** | (pas encore fonctionnel) | activé |
 
-Pour en savoir plus : [Le premier démarrage](01-erste-schritte.md#first-start), [Créer un nouveau document](01-erste-schritte.md#dlg-new-document), [Jeu de couleurs : clair ou sombre](13-anpassen.md#color-scheme).
+Pour en savoir plus : [Le premier démarrage](01-erste-schritte.md#first-start), [Créer un nouveau document](01-erste-schritte.md#dlg-new-document), [Deux façons de travailler : Simple et Avancé](21-einfach.md#simple-perspectives), [Jeu de couleurs : clair ou sombre](13-anpassen.md#color-scheme).
 
 ### Affichage {#opt-ws-display}
 
@@ -126,6 +129,7 @@ Les repères d'alignement apparaissent lors du déplacement dès que les bords o
 | **Utiliser les marges comme repères d'alignement** | lignes supplémentaires à la distance **Marge :** à l'extérieur des bords des objets | désactivé |
 | **Marge :** | distance de ces lignes de marge par rapport aux bords des objets (0–100 mm) | 5,0 mm |
 | **Afficher pour :** | **Marges uniquement** : uniquement les lignes de marge ; **Marges et objet** : lignes de marge et bords des objets | Marges et objet |
+| **Afficher les espacements égaux** | lors du déplacement et du redimensionnement, affiche les espacements égaux avec les objets voisins et leur cote, et y aligne l'objet ; lors du déplacement, aussi sur le centre de la page. S'applique indépendamment de l'interrupteur **Repères d'alignement activés**, dans les deux perspectives. | activé |
 
 Pour en savoir plus : [Alignement magnétique](04-objekte.md#snapping).
 
@@ -246,7 +250,7 @@ La correction rapide améliore le texte pendant la saisie.
 | **Mettre une majuscule à la première lettre des phrases** | met en majuscule la première lettre après la fin d'une phrase | désactivé |
 | **Corriger deux majuscules consécutives en début de mot** | « TAngenta » devient « Tangenta » | activé |
 | **Mettre une majuscule aux noms des jours** | les jours de la semaine commencent par une majuscule | activé |
-| **Créer automatiquement les liens hypertexte** | (pas encore fonctionnel) | activé |
+| **Créer automatiquement les liens hypertexte** | transforme en [liens](04-objekte.md#links), pendant la saisie, les adresses web (`www.…`, `https://…`) et les adresses e-mail dès qu'elles sont suivies d'une espace ou d'une fin de paragraphe | activé |
 | **Langue :** | **Allemand (Suisse)**, **Allemand (Allemagne)**, **Anglais** ou **Français** ; détermine aussi le dictionnaire de la vérification orthographique | Allemand (Suisse) |
 | **Remplacer les guillemets droits par des guillemets typographiques** | pendant la saisie, remplace les guillemets droits par les caractères des quatre champs situés en dessous | activé |
 | **Utiliser des guillemets droits après les chiffres** | laisse droits les guillemets placés directement après des chiffres (signes de pouce et de minute) | activé |

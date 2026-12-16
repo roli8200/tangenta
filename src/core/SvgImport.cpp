@@ -3,7 +3,9 @@
 #include "CurveObject.h"
 #include "ImageObject.h"
 #include "ImagePool.h"
+#include "PathOps.h"
 #include "Serialization.h"
+#include "SuperClipObject.h"
 #include "TextObject.h"
 
 #include <QColor>
@@ -14,7 +16,9 @@
 #include <QXmlStreamReader>
 #include <QtMath>
 
+#include <algorithm>
 #include <cmath>
+#include <functional>
 #include <numbers>
 
 namespace vek::svg {
@@ -235,7 +239,9 @@ public:
             m_viewport = QSizeF(wpx, hpx);
         }
         result.group = std::make_unique<GroupObject>();
-        Style base;
+        // Darstellungsattribute der Wurzel erben die Kinder (z.B. fill="none" bei Fluent Emoji)
+        Style base = inherit(Style(), properties(*m_root));
+        base.hidden = false;
         for (const ElementPtr& child : m_root->children)
             convert(*child, root, base, *result.group);
         return result;
@@ -345,16 +351,19 @@ private:
         return Color(std::uint8_t(c.red()), std::uint8_t(c.green()), std::uint8_t(c.blue()), std::uint8_t(std::clamp(opacity, 0.0, 1.0) * 255 + 0.5));
     }
 
-    // Verlauf zu url(#id) für ein Objekt mit Rechteck bbox (mm) und Abbildung ctm
-    std::optional<Fill> gradientFill(const QString& spec, const QRectF& bbox, const QTransform& ctm, double opacity) const
+    // Element zu url(#id)
+    ElementPtr referenced(const QString& spec) const
     {
         static const QRegularExpression urlRe(QStringLiteral(R"(url\(\s*['"]?#([^)'"]+)['"]?\s*\))"));
         const auto m = urlRe.match(spec);
-        if (!m.hasMatch())
-            return std::nullopt;
-        // Verweiskette (href) auflösen: Stopps und Attribute erben
+        return m.hasMatch() ? m_ids.value(m.captured(1)) : nullptr;
+    }
+
+    // Verlauf zu url(#id) samt Verweiskette (href: Stopps und Attribute erben); nullopt = kein Verlauf
+    std::optional<Gradient> resolveGradient(const QString& spec, double opacity) const
+    {
         Gradient g;
-        ElementPtr e = m_ids.value(m.captured(1));
+        ElementPtr e = referenced(spec);
         if (!e || (e->name != QLatin1String("linearGradient") && e->name != QLatin1String("radialGradient")))
             return std::nullopt;
         g.radial = e->name == QLatin1String("radialGradient");
@@ -380,13 +389,29 @@ private:
             return std::nullopt;
         g.userSpace = g.attrs.value(QStringLiteral("gradientUnits")) == QLatin1String("userSpaceOnUse");
         g.transform = parseTransform(g.attrs.value(QStringLiteral("gradientTransform")));
+        return g;
+    }
+
+    // Lage eines Verlaufsattributs: Benutzereinheiten bzw. Anteil am Rechteck der Form
+    double gradientValue(const Gradient& g, const char* key, double def, double ref) const
+    {
+        const QString v = g.attrs.value(QLatin1String(key));
+        if (v.isEmpty())
+            return def;
+        if (!g.userSpace)
+            return v.endsWith(QLatin1Char('%')) ? v.chopped(1).toDouble() / 100.0 : v.toDouble();
+        return length(v, ref, def);
+    }
+
+    // Verlauf zu url(#id) für ein Objekt mit Rechteck bbox (mm) und Abbildung ctm
+    std::optional<Fill> gradientFill(const QString& spec, const QRectF& bbox, const QTransform& ctm, double opacity) const
+    {
+        const std::optional<Gradient> resolved = resolveGradient(spec, opacity);
+        if (!resolved)
+            return std::nullopt;
+        const Gradient& g = *resolved;
         auto value = [&](const char* key, double def, double ref) {
-            const QString v = g.attrs.value(QLatin1String(key));
-            if (v.isEmpty())
-                return def;
-            if (!g.userSpace)
-                return v.endsWith(QLatin1Char('%')) ? v.chopped(1).toDouble() / 100.0 : v.toDouble();
-            return length(v, ref, def);
+            return gradientValue(g, key, def, ref);
         };
         QPointF a, b;
         if (g.radial) {
@@ -418,6 +443,65 @@ private:
         return f;
     }
 
+    // Farbe der Kontur; ein Verlauf (stroke="url(#…)") wird zur mittleren Farbe seiner Stufen, Konturen kennen keinen
+    std::optional<Color> strokeColor(const Style& s) const
+    {
+        if (std::optional<Color> c = color(s.stroke, s, s.strokeOpacity))
+            return c;
+        const std::optional<Gradient> g = resolveGradient(s.stroke, s.strokeOpacity);
+        if (!g || g->stops.isEmpty())
+            return std::nullopt;
+        double r = 0, gr = 0, b = 0, a = 0;
+        for (const GradientStop& stop : g->stops) {
+            r += stop.color.r;
+            gr += stop.color.g;
+            b += stop.color.b;
+            a += stop.color.a;
+        }
+        const double n = double(g->stops.size());
+        return Color(std::uint8_t(std::lround(r / n)), std::uint8_t(std::lround(gr / n)), std::uint8_t(std::lround(b / n)), std::uint8_t(std::lround(a / n)));
+    }
+
+    // Radialer Verlauf, den die Abbildung streckt, dreht oder neigt (gradientTransform mit ungleicher Skalierung, wie
+    // Figma und Illustrator ihn schreiben): Fill kennt nur Kreise. Liefert die Füllung im Raum des Verlaufs (dort ist
+    // er ein Kreis um (cx, cy) mit Radius r) und die Abbildung dieses Raums nach mm; die Form wird dann in diesem Raum
+    // angelegt und bekommt die Abbildung als Transformation. nullopt = ein Kreis genügt bzw. eine Kontur würde mitverzerrt
+    std::optional<std::pair<Fill, QTransform>> ellipticalGradient(const Style& s, const QTransform& ctm, const QPainterPath& userPath) const
+    {
+        if (strokeColor(s))
+            return std::nullopt;
+        const std::optional<Gradient> resolved = resolveGradient(s.fill, s.fillOpacity);
+        if (!resolved || !resolved->radial)
+            return std::nullopt;
+        const Gradient& g = *resolved;
+        QTransform unit; // Einheiten des Verlaufs -> Benutzereinheiten
+        if (!g.userSpace) {
+            const QRectF b = userPath.boundingRect();
+            if (b.width() <= 0 || b.height() <= 0)
+                return std::nullopt;
+            unit = QTransform(b.width(), 0, 0, b.height(), b.left(), b.top());
+        }
+        const QTransform space = g.transform * unit * ctm;
+        const double a = space.m11(), b = space.m12(), c = space.m21(), d = space.m22();
+        const double scale = std::max({std::abs(a), std::abs(b), std::abs(c), std::abs(d)});
+        const double tol = 0.01 * scale;
+        const bool round = (std::abs(a - d) < tol && std::abs(b + c) < tol) || (std::abs(a + d) < tol && std::abs(b - c) < tol);
+        if (round || scale <= 0 || !space.isInvertible())
+            return std::nullopt;
+        const double cx = gradientValue(g, "cx", g.userSpace ? 0 : 0.5, m_viewport.width());
+        const double cy = gradientValue(g, "cy", g.userSpace ? 0 : 0.5, m_viewport.height());
+        const double r = gradientValue(g, "r", g.userSpace ? 0 : 0.5, m_viewport.width());
+        if (r <= 0)
+            return std::nullopt;
+        Fill f;
+        f.type = Fill::Type::Radial;
+        f.stops = g.stops;
+        f.start = QPointF(cx, cy); // noch im Raum des Verlaufs; addShape rechnet sie aufs Rechteck der Form um
+        f.end = QPointF(cx + r, cy);
+        f.sortStops();
+        return std::pair{f, space};
+    }
+
     void applyStyle(DrawObject& o, const Style& s, const QTransform& ctm, const QRectF& bbox, bool closedShape) const
     {
         vek::Style st;
@@ -427,7 +511,7 @@ private:
             else if (const std::optional<Color> c = color(s.fill, s, s.fillOpacity))
                 st.fill = Fill::solid(*c);
         }
-        if (const std::optional<Color> c = color(s.stroke, s, s.strokeOpacity)) {
+        if (const std::optional<Color> c = strokeColor(s)) {
             st.stroke = *c;
             st.strokeWidth = std::max(0.0, s.strokeWidth * std::sqrt(std::abs(ctm.determinant())));
         } else {
@@ -449,21 +533,231 @@ private:
         }
     }
 
-    void addShape(const QPainterPath& userPath, const QTransform& ctm, const Style& s, const QHash<QString, QString>& p, DrawObject& parent,
-                  bool closedShape)
+    std::unique_ptr<CurveObject> makeShape(const QPainterPath& userPath, const QTransform& ctm, const Style& s, const QHash<QString, QString>& p,
+                                           bool closedShape) const
     {
         if (userPath.isEmpty())
-            return;
+            return {};
         QPainterPath mm = ctm.map(userPath);
         mm.setFillRule(s.fillRule == QLatin1String("evenodd") ? Qt::OddEvenFill : Qt::WindingFill);
-        std::unique_ptr<CurveObject> c = CurveObject::fromPath(mm);
-        if (c->subPaths().isEmpty())
-            return;
-        applyStyle(*c, s, ctm, mm.boundingRect(), closedShape);
+        // SVG füllt auch offene Teilpfade (Logos ohne «z» vor dem nächsten «m»); offene Kurven füllt TANGENTA nicht: schliessen
+        if (s.fill != QLatin1String("none") && !strokeColor(s)) {
+            const Qt::FillRule rule = mm.fillRule();
+            mm = closedSubpaths(mm);
+            mm.setFillRule(rule);
+        }
+        // Kurven füllen gerade-ungerade: eine Nonzero-Fläche so umschreiben, dass beide Regeln gleich füllen
+        if (mm.fillRule() == Qt::WindingFill && s.fill != QLatin1String("none")) {
+            mm = nonzeroAsEvenOdd(mm);
+            mm.setFillRule(Qt::WindingFill);
+        }
+        std::unique_ptr<CurveObject> c;
+        if (closedShape) {
+            if (std::optional<std::pair<Fill, QTransform>> elliptic = ellipticalGradient(s, ctm, userPath)) {
+                // Form im Raum des Verlaufs, Abbildung als Transformation: der Kreis wird zur Ellipse
+                const QTransform& space = elliptic->second;
+                const QPainterPath local = space.inverted().map(mm);
+                const QRectF lb = local.boundingRect();
+                if (lb.width() > 0 && lb.height() > 0) {
+                    c = CurveObject::fromPath(local);
+                    if (c->subPaths().isEmpty())
+                        return {};
+                    applyStyle(*c, s, ctm, mm.boundingRect(), closedShape);
+                    Fill f = elliptic->first;
+                    auto frac = [&lb](const QPointF& q) { return QPointF((q.x() - lb.left()) / lb.width(), (q.y() - lb.top()) / lb.height()); };
+                    f.start = frac(f.start);
+                    f.end = frac(f.end);
+                    vek::Style st = c->style();
+                    st.fill = f;
+                    c->setStyle(st);
+                    c->setTransform(space);
+                }
+            }
+        }
+        if (!c) {
+            c = CurveObject::fromPath(mm);
+            if (c->subPaths().isEmpty())
+                return {};
+            applyStyle(*c, s, ctm, mm.boundingRect(), closedShape);
+        }
         addOpacity(*c, p);
         if (const QString id = p.value(QStringLiteral("id")); !id.isEmpty())
             c->setName(id);
-        attachDetachedChild(parent, std::move(c));
+        return c;
+    }
+
+    // Weichzeichner eines Filters (Figma «Layer blur»: feGaussianBlur auf der Grafik selbst) in Benutzereinheiten;
+    // 0 = keiner. Schatten (aus SourceAlpha) lässt der Import weg.
+    double foregroundBlur(const QString& spec) const
+    {
+        const ElementPtr f = referenced(spec);
+        if (!f || f->name != QLatin1String("filter"))
+            return 0.0;
+        bool alpha = false;
+        double blur = 0.0, named = 0.0;
+        for (const ElementPtr& prim : f->children) {
+            if (prim->attrs.value(QStringLiteral("in")) == QLatin1String("SourceAlpha"))
+                alpha = true;
+            if (prim->name != QLatin1String("feGaussianBlur"))
+                continue;
+            const double sd = numbers(prim->attrs.value(QStringLiteral("stdDeviation"))).value(0, 0.0);
+            if (prim->attrs.value(QStringLiteral("result")).contains(QLatin1String("foregroundBlur")))
+                named = sd;
+            else if (blur == 0.0)
+                blur = sd;
+        }
+        if (named > 0)
+            return named;
+        return alpha ? 0.0 : blur;
+    }
+
+    // Umriss einer Grundform bzw. eines Pfads in Benutzereinheiten; leer = kein Formelement
+    QPainterPath shapePath(const Element& e, const QHash<QString, QString>& p, bool& closed) const
+    {
+        const QString& n = e.name;
+        auto num = [&](const char* key, double ref = 0.0) { return length(p.value(QLatin1String(key)), ref, 0.0); };
+        const double vw = m_viewport.width(), vh = m_viewport.height();
+        QPainterPath path;
+        closed = true;
+        if (n == QLatin1String("path")) {
+            path = parsePathData(p.value(QStringLiteral("d"))); // offene Teilpfade werden trotzdem gefüllt, wie in SVG
+        } else if (n == QLatin1String("rect")) {
+            const double w = num("width", vw), h = num("height", vh);
+            double rx = num("rx", vw), ry = num("ry", vh);
+            if (!p.contains(QStringLiteral("rx")))
+                rx = ry;
+            if (!p.contains(QStringLiteral("ry")))
+                ry = rx;
+            if (w <= 0 || h <= 0)
+                return {};
+            if (rx > 0 || ry > 0)
+                path.addRoundedRect(QRectF(num("x", vw), num("y", vh), w, h), std::min(rx, w / 2), std::min(ry, h / 2));
+            else
+                path.addRect(QRectF(num("x", vw), num("y", vh), w, h));
+        } else if (n == QLatin1String("circle")) {
+            const double r = num("r", std::hypot(vw, vh) / std::sqrt(2.0));
+            if (r <= 0)
+                return {};
+            path.addEllipse(QPointF(num("cx", vw), num("cy", vh)), r, r);
+        } else if (n == QLatin1String("ellipse")) {
+            path.addEllipse(QPointF(num("cx", vw), num("cy", vh)), num("rx", vw), num("ry", vh));
+        } else if (n == QLatin1String("line")) {
+            path.moveTo(num("x1", vw), num("y1", vh));
+            path.lineTo(num("x2", vw), num("y2", vh));
+            closed = false;
+        } else if (n == QLatin1String("polyline") || n == QLatin1String("polygon")) {
+            const QList<double> v = numbers(p.value(QStringLiteral("points")));
+            for (int i = 0; i + 1 < v.size(); i += 2)
+                i == 0 ? path.moveTo(v[i], v[i + 1]) : path.lineTo(v[i], v[i + 1]);
+            if (n == QLatin1String("polygon"))
+                path.closeSubpath();
+            else
+                closed = false;
+        }
+        return path;
+    }
+
+    // Beschneidungspfad (clip-path) bzw. Maske als Flächen in mm: inside = sichtbar, outside = ausgestanzt (Figma «Kontur
+    // aussen»: weisses Rechteck, darin schwarz die Form). Masken: mask-type:alpha mit deckenden Formen oder Helligkeit aus
+    // nur weissen und schwarzen deckenden Formen (die Füllung erben sie auch vom mask-Element, Figma «Kontur innen»); leer
+    // = keine bzw. nicht darstellbar (Graustufen, Einheiten der Objektgrenzen)
+    struct Clip {
+        QPainterPath inside;
+        QPainterPath outside;
+    };
+    Clip clipRegion(const QHash<QString, QString>& p, const QTransform& ctm) const
+    {
+        QString spec = p.value(QStringLiteral("clip-path"));
+        bool mask = false;
+        if (spec.isEmpty() || spec == QLatin1String("none")) {
+            spec = p.value(QStringLiteral("mask"));
+            mask = true;
+        }
+        const ElementPtr ce = referenced(spec);
+        if (!ce || ce->name != (mask ? QLatin1String("mask") : QLatin1String("clipPath")))
+            return {};
+        if (ce->attrs.value(mask ? QStringLiteral("maskContentUnits") : QStringLiteral("clipPathUnits")) == QLatin1String("objectBoundingBox"))
+            return {};
+        const QHash<QString, QString> mp = properties(*ce);
+        const bool luminance = mask && mp.value(QStringLiteral("mask-type")) != QLatin1String("alpha");
+        const QTransform own = parseTransform(ce->attrs.value(QStringLiteral("transform"))) * ctm;
+        Clip out;
+        out.inside.setFillRule(Qt::WindingFill);
+        out.outside.setFillRule(Qt::WindingFill);
+        for (const ElementPtr& child : ce->children) {
+            const QHash<QString, QString> cp = properties(*child);
+            bool closed = true;
+            const QPainterPath user = shapePath(*child, cp, closed);
+            if (user.isEmpty())
+                continue;
+            bool white = true;
+            if (luminance) {
+                const QColor c = QColor::fromString(cp.value(QStringLiteral("fill"), mp.value(QStringLiteral("fill"), QStringLiteral("black"))));
+                if (!c.isValid() || cp.contains(QStringLiteral("opacity")) || cp.contains(QStringLiteral("fill-opacity")))
+                    return {};
+                if (c.lightness() >= 250)
+                    white = true;
+                else if (c.lightness() <= 5)
+                    white = false;
+                else
+                    return {}; // Graustufen: halb durchsichtig, das kann ein SuperClip nicht
+                if (white && !out.outside.isEmpty())
+                    return {}; // weiss über schwarz: Reihenfolge, die wir nicht nachbilden
+            }
+            (white ? out.inside : out.outside).addPath((parseTransform(cp.value(QStringLiteral("transform"))) * own).map(user));
+        }
+        return out;
+    }
+
+    // Filter (Weichzeichner), Beschneidungspfad bzw. Alpha-Maske anwenden und an parent hängen; flatten: eine Gruppe mit
+    // nur einem Objekt auflösen (wie «Gruppierung aufheben»)
+    void finish(std::unique_ptr<DrawObject> node, const QHash<QString, QString>& p, const QTransform& ctm, DrawObject& parent, bool flatten)
+    {
+        if (const double blur = foregroundBlur(p.value(QStringLiteral("filter"))); blur > 0) {
+            const double mm = blur * std::sqrt(std::abs(ctm.determinant()));
+            std::function<void(DrawObject&)> leaves = [&](DrawObject& d) {
+                if (d.childCount() > 0) {
+                    for (int i = 0; i < d.childCount(); ++i)
+                        if (auto* c = dynamic_cast<DrawObject*>(d.child(i)))
+                            leaves(*c);
+                    return;
+                }
+                d.setEffect(Effect::Blur, Ramp::uniform(std::max(mm, d.effect(Effect::Blur).maximum())));
+            };
+            leaves(*node);
+        }
+        if (flatten && node_cast<GroupObject>(node.get()) && node->childCount() == 1) {
+            std::unique_ptr<Node> only = serial::fromJson(serial::toJson(*node->child(0), serial::Ids::Drop), serial::Ids::Drop);
+            if (auto* d = dynamic_cast<DrawObject*>(only.get())) {
+                only.release();
+                node.reset(d);
+            }
+        }
+        const Clip region = clipRegion(p, ctm);
+        // Liegt das Objekt ganz in der Fläche? (ein wenig nach innen: an der Kante berührt es sie nur)
+        const QRectF bounds = node->boundingRect();
+        const double eps = std::max(1e-6, std::max(bounds.width(), bounds.height()) * 1e-3);
+        const QRectF core = bounds.adjusted(eps, eps, -eps, -eps);
+        // Ausstanzen (Maske: weiss um alles, schwarz die Form): SuperClip «Aussen zeigen»
+        const bool cut = !region.outside.isEmpty() && region.inside.contains(core);
+        const QPainterPath clip = cut ? region.outside : region.outside.isEmpty() ? region.inside : QPainterPath();
+        if (!clip.isEmpty() && (cut || !clip.contains(core))) {
+            // Wie ein SuperClip mit ausgeblendetem Rahmen: die Inhalte nur innerhalb (bzw. ausserhalb) der Form, auch ihre
+            // Unschärfe
+            auto frame = CurveObject::fromPath(nonzeroAsEvenOdd(closedSubpaths(clip)));
+            vek::Style none;
+            none.fill = Fill::none();
+            none.stroke.reset();
+            frame->setStyle(none);
+            auto superclip = std::make_unique<SuperClipObject>();
+            superclip->setFrameHidden(true);
+            superclip->setCutOut(cut);
+            attachDetachedChild(*superclip, std::move(frame));
+            attachDetachedChild(*superclip, std::move(node));
+            attachDetachedChild(parent, std::move(superclip));
+            return;
+        }
+        attachDetachedChild(parent, std::move(node));
     }
 
     void convert(const Element& e, const QTransform& parentCtm, const Style& parentStyle, DrawObject& parent, int depth = 0)
@@ -495,13 +789,7 @@ private:
             if (const QString id = p.value(QStringLiteral("id")); !id.isEmpty())
                 group->setName(id);
             // Gruppen mit nur einem Objekt auflösen (wie "Gruppierung aufheben")
-            if (group->childCount() == 1 && !p.contains(QStringLiteral("opacity"))) {
-                std::unique_ptr<Node> only = serial::fromJson(serial::toJson(*group->child(0), serial::Ids::Drop), serial::Ids::Drop);
-                if (only)
-                    attachDetachedChild(parent, std::move(only));
-            } else {
-                attachDetachedChild(parent, std::move(group));
-            }
+            finish(std::move(group), p, ctm, parent, !p.contains(QStringLiteral("opacity")));
             return;
         }
         if (n == QLatin1String("use")) {
@@ -519,54 +807,20 @@ private:
             }
             return;
         }
-        QPainterPath path;
-        bool closed = true;
-        if (n == QLatin1String("path")) {
-            path = parsePathData(p.value(QStringLiteral("d")));
-            closed = false; // offene Teilpfade werden trotzdem gefüllt, wie in SVG
-            closed = true;
-        } else if (n == QLatin1String("rect")) {
-            const double w = num("width", vw), h = num("height", vh);
-            double rx = num("rx", vw), ry = num("ry", vh);
-            if (!p.contains(QStringLiteral("rx")))
-                rx = ry;
-            if (!p.contains(QStringLiteral("ry")))
-                ry = rx;
-            if (w <= 0 || h <= 0)
-                return;
-            if (rx > 0 || ry > 0)
-                path.addRoundedRect(QRectF(num("x", vw), num("y", vh), w, h), std::min(rx, w / 2), std::min(ry, h / 2));
-            else
-                path.addRect(QRectF(num("x", vw), num("y", vh), w, h));
-        } else if (n == QLatin1String("circle")) {
-            const double r = num("r", std::hypot(vw, vh) / std::sqrt(2.0));
-            if (r <= 0)
-                return;
-            path.addEllipse(QPointF(num("cx", vw), num("cy", vh)), r, r);
-        } else if (n == QLatin1String("ellipse")) {
-            path.addEllipse(QPointF(num("cx", vw), num("cy", vh)), num("rx", vw), num("ry", vh));
-        } else if (n == QLatin1String("line")) {
-            path.moveTo(num("x1", vw), num("y1", vh));
-            path.lineTo(num("x2", vw), num("y2", vh));
-            closed = false;
-        } else if (n == QLatin1String("polyline") || n == QLatin1String("polygon")) {
-            const QList<double> v = numbers(p.value(QStringLiteral("points")));
-            for (int i = 0; i + 1 < v.size(); i += 2)
-                i == 0 ? path.moveTo(v[i], v[i + 1]) : path.lineTo(v[i], v[i + 1]);
-            if (n == QLatin1String("polygon"))
-                path.closeSubpath();
-            else
-                closed = false;
-        } else if (n == QLatin1String("text")) {
+        if (n == QLatin1String("text")) {
             addText(e, ctm, s, p, parent);
             return;
-        } else if (n == QLatin1String("image")) {
+        }
+        if (n == QLatin1String("image")) {
             addImage(p, ctm, parent);
             return;
-        } else {
-            return;
         }
-        addShape(path, ctm, s, p, parent, closed);
+        bool closed = true;
+        const QPainterPath path = shapePath(e, p, closed);
+        if (path.isEmpty())
+            return;
+        if (std::unique_ptr<CurveObject> c = makeShape(path, ctm, s, p, closed))
+            finish(std::move(c), p, ctm, parent, false);
     }
 
     void addText(const Element& e, const QTransform& ctm, const Style& s, const QHash<QString, QString>& p, DrawObject& parent)
@@ -662,7 +916,8 @@ QPainterPath parsePathData(const QString& d)
             return false;
         QString& t = tokens[i];
         const bool f = t.startsWith(QLatin1Char('1'));
-        if (t.size() > 1 && (t.startsWith(QLatin1Char('0')) || t.startsWith(QLatin1Char('1'))) && !t.startsWith(QLatin1String("0.")))
+        // Ein Flag ist genau ein Zeichen; «00.0312» sind zwei Flags und .0312, «0.5» ist Flag 0 und .5
+        if (t.size() > 1 && (t.startsWith(QLatin1Char('0')) || t.startsWith(QLatin1Char('1'))))
             t = t.mid(1);
         else
             ++i;
@@ -745,6 +1000,99 @@ QPainterPath parsePathData(const QString& d)
             cmd = QChar();
     }
     return path;
+}
+
+QPainterPath closedSubpaths(const QPainterPath& path)
+{
+    QPainterPath out;
+    out.setFillRule(path.fillRule());
+    for (int i = 0; i < path.elementCount(); ++i) {
+        const QPainterPath::Element e = path.elementAt(i);
+        if (e.isMoveTo()) {
+            if (i > 0)
+                out.closeSubpath();
+            out.moveTo(e.x, e.y);
+        } else if (e.isLineTo()) {
+            out.lineTo(e.x, e.y);
+        } else if (e.isCurveTo() && i + 2 < path.elementCount()) {
+            const QPainterPath::Element c2 = path.elementAt(i + 1), to = path.elementAt(i + 2);
+            out.cubicTo(QPointF(e.x, e.y), QPointF(c2.x, c2.y), QPointF(to.x, to.y));
+            i += 2;
+        }
+    }
+    if (!out.isEmpty())
+        out.closeSubpath();
+    return out;
+}
+
+QPainterPath nonzeroAsEvenOdd(const QPainterPath& path)
+{
+    QList<QPainterPath> parts;
+    for (int i = 0; i < path.elementCount(); ++i) {
+        const QPainterPath::Element e = path.elementAt(i);
+        if (e.isMoveTo() || parts.isEmpty()) {
+            parts.append(QPainterPath(QPointF(e.x, e.y)));
+        } else if (e.isLineTo()) {
+            parts.last().lineTo(e.x, e.y);
+        } else if (e.isCurveTo() && i + 2 < path.elementCount()) {
+            const QPainterPath::Element c2 = path.elementAt(i + 1), end = path.elementAt(i + 2);
+            parts.last().cubicTo(QPointF(e.x, e.y), QPointF(c2.x, c2.y), QPointF(end.x, end.y));
+            i += 2;
+        }
+    }
+    // Viele Teilpfade (Schrift als Kurven): so lassen, die Prüfung kostete zu viel Zeit
+    if (parts.size() < 2 || parts.size() > 32)
+        return path;
+    // Als Vielecke, fein genug unabhängig von der Grösse (Kurven werden in absoluten Einheiten angenähert)
+    const QRectF all = path.boundingRect();
+    const double k = 1000.0 / std::max({all.width(), all.height(), 1e-9});
+    const QTransform up = QTransform::fromScale(k, k);
+    QList<QPolygonF> polys;
+    QList<int> sign;
+    for (const QPainterPath& part : std::as_const(parts)) {
+        const QPolygonF poly = part.toFillPolygon(up);
+        double area = 0.0;
+        for (int i = 0; i < poly.size(); ++i)
+            area += poly[i].x() * poly[(i + 1) % poly.size()].y() - poly[(i + 1) % poly.size()].x() * poly[i].y();
+        polys << poly;
+        sign << (area < 0 ? -1 : 1);
+    }
+    // Wer liegt in wem (Anteil der Ecken innerhalb, Berührungen dürfen sein); überschneiden sich zwei Teilpfade nur
+    // teilweise, vereinigen (pathops)
+    const qsizetype n = parts.size();
+    QList<int> winding(sign); // Umlaufzahl gleich innerhalb des Teilpfads
+    for (qsizetype i = 0; i < n; ++i) {
+        for (qsizetype j = 0; j < n; ++j) {
+            if (i == j || polys[i].isEmpty() || !polys[i].boundingRect().intersects(polys[j].boundingRect()))
+                continue;
+            int inside = 0;
+            for (const QPointF& q : std::as_const(polys[i]))
+                inside += polys[j].containsPoint(q, Qt::OddEvenFill) ? 1 : 0;
+            const double share = double(inside) / double(polys[i].size());
+            if (share > 0.98)
+                winding[i] += sign[j];
+            else if (share > 0.02)
+                return pathops::withoutOverlaps(path, 0.002);
+        }
+    }
+    // Ineinander liegende Teilpfade: eine Kante, an der die Füllung nicht wechselt (gleich gerichtet in einer gefüllten
+    // Fläche), fällt weg; dann wechselt jede Kante die Füllung, wie bei gerade-ungerade
+    QList<bool> keep(n, true);
+    bool drop = false;
+    for (qsizetype i = 0; i < n; ++i) {
+        const bool inside = winding[i] != 0, outside = winding[i] - sign[i] != 0;
+        if (inside == outside) {
+            keep[i] = false;
+            drop = true;
+        }
+    }
+    if (!drop)
+        return path;
+    QPainterPath out;
+    for (qsizetype i = 0; i < n; ++i)
+        if (keep[i])
+            out.addPath(parts[i]);
+    return out;
 }
 
 Import read(const QByteArray& data, QString* error)

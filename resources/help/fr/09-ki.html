@@ -162,6 +162,33 @@ a { color: #1f5fae; }
 <blockquote>
 <p><strong>Remarque :</strong> L'accès Claude Code ne peut pas transmettre d'images. Pour <strong>Optimiser l'image avec l'IA</strong>, il vous faut un accès avec une clé API.</p>
 </blockquote>
+<h3 id="ai-gpu"><a name="ai-gpu"></a>Carte graphique pour les modèles d'IA</h3>
+<p>Certains modèles d'IA ne calculent pas chez un fournisseur sur Internet, mais sur votre ordinateur : <strong>Détourer l'image</strong>, les modèles de dessin et le transfert de style des <strong>traits artistiques</strong>, ainsi que <strong>Augmenter la résolution avec l’IA</strong>. Sur une carte graphique, ils calculent bien plus vite que sur le processeur. Sur la même page <strong>Outils &gt; Options &gt; Global &gt; IA</strong>, le champ <strong>Carte graphique pour les modèles d’IA :</strong> détermine où ils calculent :</p>
+<table>
+<thead>
+<tr>
+<th>Choix</th>
+<th>Effet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Automatique</strong> (par défaut)</td>
+<td>utilise la carte graphique dédiée dotée du plus de mémoire ; s'il n'y en a pas, le circuit graphique intégré au processeur</td>
+</tr>
+<tr>
+<td>une carte graphique, p. ex. « NVIDIA Quadro P620 (2 Go) · DirectML »</td>
+<td>calcule sur cette carte ; après le nom figure la voie utilisée</td>
+</tr>
+<tr>
+<td><strong>Désactivée (processeur uniquement)</strong></td>
+<td>tous les modèles calculent sur le processeur</td>
+</tr>
+</tbody>
+</table>
+<p>La liste affiche les cartes graphiques que TANGENTA trouve sur cet ordinateur. Sous Windows, la voie passe par <strong>DirectML</strong> ou <strong>WebGPU</strong>, sous Linux par <strong>WebGPU</strong> (Vulkan) ou <strong>CUDA</strong> si CUDA et cuDNN sont installés. Sous macOS, les modèles calculent pour l'instant sur le processeur. Si TANGENTA ne trouve aucune carte adaptée, cela est indiqué sous le champ.</p>
+<p><strong>Repli sur le processeur :</strong> si la mémoire d'une carte ne suffit pas pour un modèle ou si la carte échoue (pilote, type de calcul manquant), le modèle continue de calculer sur le processeur. Le résultat est le même, cela prend seulement plus de temps. TANGENTA s'en souvient pour ce modèle et cette carte et le signale une fois dans la barre d'état. Si vous faites ici un nouveau choix, TANGENTA réessaie avec la carte.</p>
+<p><strong>Circuit graphique intégré au processeur :</strong> le circuit graphique présent dans de nombreux processeurs (par exemple Intel UHD Graphics) partage la mémoire vive et ne calcule guère plus vite que le processeur lui-même. TANGENTA ne l'utilise que pour les modèles pour lesquels cela vaut la peine. C'est pourquoi, pour <strong>Augmenter la résolution avec l’IA</strong>, <strong>Meilleure qualité (photos)</strong> n'est présélectionné qu'avec une carte graphique dédiée, sinon <strong>Rapide</strong> (voir <a href="08-bitmaps.html#dlg-ai-upscale">Augmenter la résolution avec l’IA</a>).</p>
 <h2 id="dlg-mcp"><a name="dlg-mcp"></a>Interface MCP pour programmes externes</h2>
 <p>Les programmes qui parlent le Model Context Protocol (MCP) – comme Claude Code, Claude Desktop ou vos propres agents – peuvent piloter TANGENTA : consulter le document, dessiner, insérer du SVG et des images, exécuter des scripts et exporter. Il s'agit des mêmes outils que ceux qu'utilise l'Assistant IA.</p>
 <ol>

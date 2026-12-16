@@ -175,6 +175,12 @@ int TangentaStyle::pixelMetric(PixelMetric metric, const QStyleOption* option, c
         if (isMdiControls(widget))
             return MdiButtonWidth;
         break;
+    case PM_SmallIconSize:
+        // Menüs mit Bildern statt Symbolen (Seitenwahl der Vorlagen) legen ihre Grösse selbst fest
+        if (widget)
+            if (const QVariant size = widget->property("vekMenuIconSize"); size.isValid())
+                return size.toInt();
+        break;
     default:
         break;
     }

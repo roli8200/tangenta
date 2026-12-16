@@ -314,6 +314,38 @@ Jeder weitere Klick auf **Weitere Variante** schickt eine neue Anfrage und legt 
 
 Abgerechnet wird beim Anbieter nach Verbrauch, nicht von TANGENTA. Für die Bildbearbeitung schickt TANGENTA das Bild mit höchstens 1536 Pixeln, für Reglervorschläge eine verkleinerte Kopie.
 
+## Auflösung mit KI erhöhen {#dlg-ai-upscale}
+
+> **Ablauf:** Schritt für Schritt unter [Bilder für den Druck hochrechnen](18-ablaeufe.md#workflow-upscale).
+
+Ein Foto, das im Druck gross erscheint, braucht viele Pixel: rund 300 dpi in der gedruckten Grösse. Hat es zu wenige, wirkt es unscharf oder pixelig. **Bitmaps > Auflösung mit KI erhöhen …** rechnet das Bild auf mehr Pixel hoch. Eine KI ergänzt dabei feine Einzelheiten, die im Original fehlen; das wirkt schärfer als ein gewöhnliches Vergrössern.
+
+- Die Grösse auf der Seite bleibt genau gleich. Nur die Pixel werden ersetzt; Rahmen, Zuschnitt, Drehung und Effekte bleiben, wie sie sind.
+- Alles wird auf Ihrem Rechner gerechnet. Kein Bild verlässt den Rechner, es entstehen keine Kosten.
+- Ein JPEG bleibt ein JPEG (hohe Qualität), ein Bild mit Transparenz wird als PNG gespeichert. So bleiben die Dateien vernünftig gross.
+
+Wählen Sie ein Bild aus und öffnen Sie den Dialog. In «Einfach» geht es auch mit **Auflösung erhöhen** in der Kontextleiste oder im Register **KI**.
+
+| Feld | Bedeutung |
+|---|---|
+| **Bild:** | Pixel des Bildes und seine Grösse auf der Seite in mm |
+| **Auflösung:** | die wirksame Auflösung in dpi bei dieser Grösse |
+| **Ziel:** | **Für den Druck: 300 dpi** (Vorgabe), **Für grosse Drucke: 400 dpi**, **Doppelte Grösse (2 ×)** oder **Vierfache Grösse (4 ×)**. Darunter stehen die neuen Pixel, der Faktor, die neue Auflösung und die ungefähre Dateigrösse. Hat das Bild das Ziel schon, meldet der Dialog «hier gibt es nichts zu tun». Mehr als achtfach rechnet TANGENTA nicht hoch. |
+| **Qualität:** | **Beste Qualität (Fotos)**: Modell Real-ESRGAN x4plus, für Fotos. **Schnell**: Modell Real-ESRGAN General x4v3, etwa zehnmal schneller, etwas weicher. Darunter steht, wie lange es etwa dauert und ob der Prozessor oder die Grafikkarte rechnet. |
+| **Bilder:** | **Nur das ausgewählte Bild** oder **Alle Bilder unter … dpi** im Dokument. Die Schwelle ist 300 dpi; der Dialog nennt, wie viele Bilder darunter liegen. Gezählt werden alle Seiten, die Masterseite und alle Sprachen eines mehrsprachigen Dokuments, je mit ihrer Grösse auf der Seite. |
+
+**Vorschau:** Links zeigt der Dialog die Mitte des Bildes in der Zielauflösung, Pixel für Pixel: links ohne KI (nur vergrössert), rechts mit KI. So sehen Sie vor dem Rechnen, was die KI bringt.
+
+**Auflösung erhöhen** startet. Ein Fortschrittsfenster zeigt den Stand, bei mehreren Bildern zum Beispiel «Auflösung wird mit KI erhöht: Bild 2 von 5 …». Nach **Abbrechen** bleiben alle Bilder, wie sie waren. Alle hochgerechneten Bilder zusammen sind ein einziger Rückgängig-Schritt. Die Statusleiste meldet danach, wie viele Bilder hochgerechnet sind.
+
+**Welche Qualität?** Rechnet eine eigenständige Grafikkarte (siehe [Grafikkarte für KI-Modelle](09-ki.md#ai-gpu)), ist **Beste Qualität (Fotos)** vorgewählt, sonst **Schnell**. Auf dem Prozessor dauert «Beste Qualität» bei einem grossen Foto leicht eine halbe Stunde; «Schnell» reicht für die meisten Drucksachen. Die Zeitangabe stützt sich auf Messungen auf Ihrem Rechner und wird mit jedem Lauf genauer.
+
+**Modelle:** Die typische Installation bringt die beiden Modelle Real-ESRGAN (Lizenz BSD-3-Clause) mit. Fehlen sie, zeigt der Dialog **Modelle herunterladen**: TANGENTA lädt sie einmal aus dem Internet, prüft sie und legt sie im Modellordner ab. Ihre Bilder werden dabei nicht übertragen.
+
+> **Tipp:** Welche Bilder zu klein sind, verraten auch die Vorabkontrolle von **Als PDF freigeben** (bei CMYK und PDF/X: Bitmaps unter 150 dpi) und der Bericht von [Für Ausgabe sammeln](12-dateien.md#collect-output) (Bilder unter 200 dpi). Beide nennen **Bitmaps > Auflösung mit KI erhöhen …** als Abhilfe.
+
+> **Achtung:** Die KI erfindet Einzelheiten. Bei Schrift im Bild, Gesichtern und feinen Mustern kann sie danebenliegen. Prüfen Sie das Ergebnis in der Vorschau und bei 100 % Zoom.
+
 ## Bild mit KI erweitern {#dlg-ai-expand}
 
 **Bitmaps > Bild mit KI erweitern …** malt einen fehlenden Rand an ein Foto, passend zum Bild: mehr Himmel, mehr Wiese, die Fortsetzung einer Wand. Das braucht man im Layout oft: Ein Hochformat-Foto soll in einen Querformat-Rahmen, oder für den Druck fehlen ein paar Millimeter Anschnitt am Seitenrand.

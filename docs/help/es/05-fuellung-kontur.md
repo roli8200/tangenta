@@ -207,6 +207,8 @@ En la parte superior se muestra lo que está seleccionado (un objeto con su tipo
 | **Modo de fusión:** | cómo se combina el objeto con lo que hay debajo; véase [Efectos](07-effekte.md) |
 | **Desenfoque:** | desenfoque gaussiano en mm |
 | **Bloqueado** | bloquea el objeto contra la selección y los cambios |
+| **Enlace:** | dirección web, dirección de correo electrónico, número de teléfono o `#seite-N`; las direcciones no válidas quedan con un borde rojo y no cambian nada. **…** abre el cuadro de diálogo [Enlace](04-objekte.md#dlg-link) |
+| **Texto alternativo:** | breve descripción para lectores de pantalla; **…** abre el cuadro de diálogo [Texto alternativo](04-objekte.md#dlg-alt-text) |
 
 ## Tomar colores con el cuentagotas
 

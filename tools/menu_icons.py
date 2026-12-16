@@ -328,6 +328,45 @@ ICONS = {
     'win-next': window(2, 3, 14, 12) + arrow(14, 19, 21.5, 19, BLUE, 1.6, 2.6),
     'win-prev': window(8, 3, 14, 12) + arrow(10, 19, 2.5, 19, BLUE, 1.6, 2.6),
     'docker': window(2, 3, 20, 18) + '<rect x="14" y="6.5" width="7.5" height="14" fill="url(#steel)" ' + S + '/>' + lines(15.5, 9.5, 4.5, 3, 2.8, INK, 0.9),
+    # Perspektiven (ROKA 14.12.2026): Einfach = breite Leiste mit grossen Kacheln und viel Seite,
+    # Fortgeschritten = Leisten, Werkzeugspalte und Andockfenster; Perspektive = Umschalter über dem Fenster
+    'perspective-simple': (window(2, 3, 20, 18) + '<rect x="2.5" y="6.5" width="6.5" height="14" fill="url(#steel)"/>'
+                           + '<path d="M9 6.5v14" ' + S + '/>'
+                           + '<rect x="3.8" y="8" width="3.9" height="3.4" rx="0.8" fill="' + BLUE + '"/>'
+                           + '<rect x="3.8" y="12.3" width="3.9" height="3.4" rx="0.8" fill="' + ORANGE + '"/>'
+                           + '<rect x="3.8" y="16.6" width="3.9" height="3.4" rx="0.8" fill="' + GREEN + '"/>'
+                           + '<rect x="11.5" y="8.5" width="8" height="10.5" fill="#ffffff" ' + S + '/>'
+                           + lines(13, 11.5, 5, 3, 2.4, INK, 0.9)),
+    'perspective-advanced': (window(2, 3, 20, 18) + '<path d="M2.5 8.5h19" ' + S + '/>'
+                             + ''.join(f'<rect x="{3.5 + i * 2.2:.1f}" y="7" width="1.4" height="1" fill="{INK}"/>' for i in range(7))
+                             + '<rect x="2.5" y="9" width="3" height="11.5" fill="url(#steel)"/><path d="M5.5 9v11.5M16.5 9v11.5" ' + S + '/>'
+                             + ''.join(f'<rect x="3.3" y="{10 + i * 2.5:.1f}" width="1.4" height="1.4" fill="{INK}"/>' for i in range(4))
+                             + '<rect x="16.5" y="9" width="5" height="11.5" fill="url(#steel)"/>' + lines(17.5, 11, 3, 4, 2.4, INK, 0.8)
+                             + '<rect x="8" y="11" width="6.5" height="8" fill="#ffffff" ' + S + '/>'),
+    # Für Umsteiger (ROKA 15.12.2026): schmale Werkzeugspalte, Steuerleiste oben, Bedienfelder rechts; Illustrator mit
+    # Bézierkurve und Griffen, InDesign mit Seite in zwei Spalten und Seitenminiaturen im Bedienfeld
+    'perspective-illustrator': (window(2, 3, 20, 18) + '<rect x="2.5" y="6.5" width="19" height="2" fill="url(#steel)"/>'
+                                + '<path d="M2.5 8.5h19M4.6 8.5v12M16.5 8.5v12" ' + S + '/>'
+                                + ''.join(f'<rect x="3.05" y="{10 + i * 2.4:.1f}" width="1.1" height="1.1" fill="{INK}"/>' for i in range(4))
+                                + '<rect x="16.5" y="8.5" width="5" height="12" fill="url(#steel)"/>' + lines(17.5, 11, 3, 3, 2.6, INK, 0.8)
+                                + '<path d="M6.5 18.5C8 12 12 11 14.5 15" fill="none" stroke="' + ORANGE + '" stroke-width="1.4" stroke-linecap="round"/>'
+                                + '<path d="M6.5 18.5l2.2-5.2M14.5 15l-1.8-4.4" stroke="' + BLUE + '" stroke-width="0.8"/>'
+                                + '<rect x="5.7" y="17.7" width="1.6" height="1.6" fill="#ffffff" stroke="' + BLUE + '" stroke-width="0.7"/>'
+                                + '<rect x="13.7" y="14.2" width="1.6" height="1.6" fill="#ffffff" stroke="' + BLUE + '" stroke-width="0.7"/>'
+                                + '<circle cx="8.7" cy="13.3" r="0.8" fill="' + BLUE + '"/><circle cx="12.7" cy="10.6" r="0.8" fill="' + BLUE + '"/>'),
+    'perspective-indesign': (window(2, 3, 20, 18) + '<rect x="2.5" y="6.5" width="19" height="2" fill="url(#steel)"/>'
+                             + '<path d="M2.5 8.5h19M4.6 8.5v12M16.5 8.5v12" ' + S + '/>'
+                             + ''.join(f'<rect x="3.05" y="{10 + i * 2.4:.1f}" width="1.1" height="1.1" fill="{INK}"/>' for i in range(4))
+                             + '<rect x="16.5" y="8.5" width="5" height="12" fill="url(#steel)"/>'
+                             + '<rect x="17.5" y="9.6" width="3" height="3.6" fill="#ffffff" stroke="' + INK + '" stroke-width="0.6"/>'
+                             + '<rect x="17.5" y="14.4" width="3" height="3.6" fill="#ffffff" stroke="' + BLUE + '" stroke-width="0.8"/>'
+                             + '<rect x="6.3" y="10" width="8.6" height="9.4" fill="#ffffff" ' + S + '/>'
+                             + '<rect x="7.3" y="11" width="6.6" height="2.6" fill="' + ORANGE + '"/>'
+                             + lines(7.3, 15, 2.8, 3, 1.4, INK, 0.7) + lines(11.1, 15, 2.8, 3, 1.4, INK, 0.7)),
+    'perspective': (window(2, 6, 20, 15) + '<rect x="2.5" y="9.5" width="5" height="11" fill="url(#steel)"/><path d="M7.5 9.5v11" ' + S + '/>'
+                    + '<rect x="10" y="11.5" width="7" height="7.5" fill="#ffffff" ' + S + '/>'
+                    + '<rect x="7.5" y="1.5" width="14" height="4" rx="2" fill="#ffffff" ' + S + '/>'
+                    + '<rect x="8.5" y="2.5" width="6" height="2" rx="1" fill="' + BLUE + '"/>'),
     'docker-objects': (window(2.5, 2.5, 19, 19) + '<path d="M6 9.5h3M8 12.5h3M8 15.5h3M8 18.5h3M6.8 10v8.5" fill="none" stroke="' + INK + '" stroke-width="0.9"/>'
                        + '<rect x="12" y="11" width="3" height="3" fill="url(#blue)"/><circle cx="13.5" cy="16.5" r="1.5" fill="' + ORANGE + '"/><path d="M17 12.5h3M17 16.5h3" stroke="' + INK + '" stroke-width="0.9"/>'),
     'docker-history': (window(2.5, 2.5, 19, 19) + '<circle cx="12" cy="14" r="5" fill="#ffffff" ' + S + '/><path d="M12 11v3l2 1.5" fill="none" stroke="' + INK + '" stroke-width="1.1" stroke-linecap="round"/>'
@@ -584,3 +623,65 @@ ICONS['tool-livesketch'] = ('<path d="M3 17c3-6 6-8 9-6s5 2 9-4" fill="none" str
 ICONS['smartfill-inside'] = ('<rect x="3" y="3" width="18" height="18" rx="2" fill="none" stroke="' + INK + '" stroke-width="3.2"/>'
                              '<rect x="5.6" y="5.6" width="12.8" height="12.8" fill="url(#gold)"/>'
                              '<path d="M8 12h8M12 8v8" stroke="' + INK + '" stroke-width="0.8" stroke-dasharray="1 1"/>')
+
+# --- Perspektive «Einfach», Etappe B2 (obere Leiste) ---------------------
+ICONS['start-page'] = ('<path d="M3 11.5 12 3.5l9 8" fill="none" ' + S + '/>'
+                       '<path d="M5.5 10v10.5h13V10L12 4.3z" fill="url(#paper)" ' + S + '/>'
+                       '<rect x="10" y="14" width="4" height="6.5" fill="url(#blue)" ' + S + '/>')
+ICONS['download'] = ('<path d="M3 15.5v4.5h18v-4.5" fill="none" ' + S + '/>'
+                     + arrow(12, 3, 12, 15.5, BLUE, 2.2, 3.4))
+ICONS['page-resize'] = (page(2.5, 2.5, 13, 17, 3.5)
+                        + '<rect x="11" y="11" width="10.5" height="10.5" rx="0.8" fill="#ffffff" fill-opacity="0.85" stroke="' + BLUE + '" stroke-width="1" stroke-dasharray="1.6 1"/>'
+                        + arrow(13, 13, 20, 20, BLUE, 1.5, 2.4))
+
+# --- Diagramme (ROKA 15.12.2026) -------------------------------------------
+def _chart_axes():
+    return '<path d="M3.5 3v17.5H21" fill="none" ' + S + '/>'
+
+
+ICONS['chart-column'] = (_chart_axes() + '<rect x="6" y="11" width="3.4" height="9.5" fill="url(#blue)" ' + S + '/>'
+                         '<rect x="11" y="5.5" width="3.4" height="15" fill="url(#orange)" ' + S + '/>'
+                         '<rect x="16" y="13.5" width="3.4" height="7" fill="url(#blue)" ' + S + '/>')
+ICONS['chart-bar'] = (_chart_axes() + '<rect x="3.5" y="5" width="9.5" height="3.4" fill="url(#blue)" ' + S + '/>'
+                      '<rect x="3.5" y="10" width="15.5" height="3.4" fill="url(#orange)" ' + S + '/>'
+                      '<rect x="3.5" y="15" width="7" height="3.4" fill="url(#blue)" ' + S + '/>')
+ICONS['chart-line'] = (_chart_axes() + '<path d="M5.5 16.5l4-5 4 2.5 5.5-7.5" fill="none" stroke="' + BLUE + '" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>'
+                       + ''.join(f'<circle cx="{x}" cy="{y}" r="1.4" fill="#ffffff" stroke="{BLUE}" stroke-width="1.1"/>'
+                                 for x, y in [(5.5, 16.5), (9.5, 11.5), (13.5, 14), (19, 6.5)]))
+ICONS['chart-area'] = (_chart_axes() + '<path d="M4 20.5V15l4.5-5 4.5 3 7-6.5v14z" fill="url(#glass)"/>'
+                       '<path d="M4 15l4.5-5 4.5 3 7-6.5" fill="none" stroke="' + BLUE + '" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>')
+ICONS['chart-pie'] = ('<circle cx="11" cy="12.5" r="8" fill="url(#steel)" ' + S + '/>'
+                      '<path d="M12.5 11V3a8 8 0 0 1 7.6 10.5z" fill="url(#blue)" ' + S + '/>')
+ICONS['chart-donut'] = ('<circle cx="12" cy="12" r="8.5" fill="url(#steel)" ' + S + '/><circle cx="12" cy="12" r="4.2" fill="#ffffff" ' + S + '/>'
+                        '<path d="M12 3.5a8.5 8.5 0 0 1 8.1 11.1l-4-1.3A4.2 4.2 0 0 0 12 7.8z" fill="url(#blue)" ' + S + '/>')
+ICONS['chart-progress'] = ('<circle cx="12" cy="12" r="7.5" fill="none" stroke="#c9d3dd" stroke-width="3.2"/>'
+                           '<path d="M12 4.5a7.5 7.5 0 1 1-7.1 9.9" fill="none" stroke="' + BLUE + '" stroke-width="3.2" stroke-linecap="round"/>'
+                           '<path d="M10 12h4" stroke="' + INK + '" stroke-width="1.2" stroke-linecap="round"/>')
+ICONS['chart'] = ICONS['chart-column']
+ICONS['chart-data'] = (table(2.5, 3, 13, 11, 2, 3)
+                       + '<rect x="12.5" y="10.5" width="9" height="11" rx="0.8" fill="#ffffff" ' + S + '/>'
+                       '<rect x="14" y="16" width="1.8" height="4" fill="url(#blue)"/><rect x="16.6" y="13" width="1.8" height="7" fill="url(#orange)"/>'
+                       '<rect x="19.2" y="15" width="1.6" height="5" fill="url(#blue)"/>')
+ICONS['chart-stacked'] = (_chart_axes() + '<rect x="6.5" y="13" width="4" height="7.5" fill="url(#blue)" ' + S + '/>'
+                          '<rect x="6.5" y="8" width="4" height="5" fill="url(#orange)" ' + S + '/>'
+                          '<rect x="13.5" y="11" width="4" height="9.5" fill="url(#blue)" ' + S + '/>'
+                          '<rect x="13.5" y="4.5" width="4" height="6.5" fill="url(#orange)" ' + S + '/>')
+ICONS['chart-labels'] = (_chart_axes() + '<rect x="7" y="12" width="4" height="8.5" fill="url(#blue)" ' + S + '/>'
+                         '<rect x="14" y="9" width="4" height="11.5" fill="url(#blue)" ' + S + '/>'
+                         '<rect x="5.5" y="6.5" width="7" height="3.6" rx="0.8" fill="#ffffff" stroke="' + INK + '" stroke-width="0.8"/>'
+                         '<path d="M7 8.3h4" stroke="' + INK + '" stroke-width="1"/>'
+                         '<rect x="12.5" y="3.5" width="7" height="3.6" rx="0.8" fill="#ffffff" stroke="' + INK + '" stroke-width="0.8"/>'
+                         '<path d="M14 5.3h4" stroke="' + INK + '" stroke-width="1"/>')
+ICONS['chart-grid'] = (_chart_axes() + ''.join(f'<path d="M4 {y}h17" stroke="#9aa4b1" stroke-width="0.8"/>' for y in (6, 10.5, 15))
+                       + '<rect x="7" y="12" width="3.4" height="8.5" fill="url(#blue)" ' + S + '/>'
+                       '<rect x="14" y="8" width="3.4" height="12.5" fill="url(#blue)" ' + S + '/>')
+ICONS['chart-smooth'] = (_chart_axes() + '<path d="M5 17c3 0 3.5-8 7-8s3.5 5 8.5-3" fill="none" stroke="' + BLUE + '" stroke-width="1.8" stroke-linecap="round"/>')
+ICONS['chart-markers'] = (_chart_axes() + '<path d="M5.5 16l4.5-6 4 3.5 5-7" fill="none" stroke="#9aa4b1" stroke-width="1.1"/>'
+                          + ''.join(f'<circle cx="{x}" cy="{y}" r="2" fill="url(#blue)" stroke="#ffffff" stroke-width="0.9"/>'
+                                    for x, y in [(5.5, 16), (10, 10), (14, 13.5), (19, 6.5)]))
+ICONS['chart-colors'] = ('<rect x="3" y="4" width="5" height="16" rx="1" fill="url(#blue)" ' + S + '/>'
+                         '<rect x="9.5" y="4" width="5" height="16" rx="1" fill="url(#orange)" ' + S + '/>'
+                         '<rect x="16" y="4" width="5" height="16" rx="1" fill="' + GREEN + '" ' + S + '/>')
+ICONS['chart-legend'] = ('<rect x="2.5" y="3.5" width="19" height="17" rx="1" fill="#ffffff" ' + S + '/>'
+                         + ''.join(f'<rect x="5" y="{y}" width="3" height="3" rx="0.6" fill="{c}"/><path d="M10 {y + 1.5}h8.5" stroke="{INK}" stroke-width="1" stroke-linecap="round"/>'
+                                   for y, c in [(6, 'url(#blue)'), (10.5, 'url(#orange)'), (15, GREEN)]))

@@ -299,6 +299,7 @@ The **Text** tool (`F8`):
 - `Shift`+click or dragging across cells selects a range.
 - A palette color (left-click) colors the background of the current cell.
 - `Esc` or a click outside ends editing.
+- **Table Style** in the property bar designs the whole table from one accent color: style (Lines, Banded, Rounded, Frame, Grid, Header Line Only, Plain), title, header and total row, first column and **Accent Color …**. New rows take on the style; your own cell colors take precedence (see [Tables in "Simple"](21-einfach.md#simple-elemente-tables)).
 
 ### Paste from Excel or Calc {#table-paste}
 

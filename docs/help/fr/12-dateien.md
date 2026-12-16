@@ -49,9 +49,9 @@ Si vous importez avec **Fichier > Importer …** un fichier de plusieurs pages (
 
 Si le fichier doit devenir un document à part entière, ouvrez-le avec **Fichier > Ouvrir …** au lieu de l'importer.
 
-### Fichiers CorelDRAW (CDR, CMX) {#cdr}
+### Fichiers CDR et CMX {#cdr}
 
-TANGENTA ouvre directement les fichiers CDR et CMX, sans programme supplémentaire. Il importe les courbes, les remplissages (y compris les remplissages dégradés et les remplissages en maille), les contours, la transparence, les contenus PowerClip (sous forme de SuperClip dans TANGENTA), le texte, les calques et toutes les pages.
+TANGENTA ouvre directement les fichiers CDR et CMX, sans programme supplémentaire. Il importe les courbes, les remplissages (y compris les remplissages dégradés et les remplissages en maille), les contours, la transparence, les contenus de cadres (sous forme de SuperClip dans TANGENTA), le texte, les calques et toutes les pages.
 
 À l'exportation, choisissez comme type de fichier **CDR – dessin vectoriel (version 16, X6)** ou **CDR – dessin vectoriel (version 13, X3)**. Les courbes, les remplissages, les contours, les calques et les pages sont écrits.
 
@@ -257,13 +257,13 @@ Les préréglages intégrés sont **Prépresse**, **Web**, **Diffusion de docume
 |---|---|
 | **Général** | **Plage d'exportation** (**Document actif**, **Sélection**, **Page active**, **Pages :** par exemple `1-3, 5`), **Format de page** (**Tel que défini dans TANGENTA** ou **Déterminée par les objets sélectionnés**), **Prédéf. PDF :**, **Compatibilité :** (Acrobat 4.0 à 9.0, PDF/X-1a, PDF/X-3, PDF/A-1b, PDF/A-2b) |
 | **Couleur** | **Sortie des couleurs en :** **Natif** (comme dans le document, RVB), **RVB**, **CMJN** ou **Niveaux de gris** ; **Incorporer le profil de couleur : sRGB IEC61966-2.1** ; **Conserver la surimpression du document** |
-| **Document** | **Auteur :**, **Mots-clés :**, **Sujet :**, **Optimiser pour un affichage web rapide**, **Générer des signets** (un par page avec son nom), **Générer des vignettes**, **Au démarrage, afficher :**, **Codage** ASCII 85 ou binaire |
+| **Document** | **Auteur :**, **Mots-clés :**, **Sujet :**, **Optimiser pour un affichage web rapide**, **Inclure les hyperliens** ([liens](04-objekte.md#links) cliquables ; désactivé en PDF/X), **Générer des signets** (un par page avec son nom), **Générer des vignettes**, **Au démarrage, afficher :**, **Codage** ASCII 85 ou binaire, **Accessibilité** : **Signaler les images sans texte de remplacement** (contrôle en amont) |
 | **Objets** | **Compression des bitmaps** (aucune, ZIP, JPEG avec qualité JPEG), **Sous-échantillonnage des bitmaps** pour la couleur, les niveaux de gris et le monochrome, **Compresser le texte et les dessins au trait**, **Exporter tout le texte en courbes**, **Incorporer les polices dans le document**, **Incorporer les polices Base 14**, **Sous-ensembles de polices**, **Rendre les remplissages complexes en bitmaps** (pour les anciennes flasheuses) |
 | **Prépresse** | **Limite de fond perdu :** en mm, **Repères d'impression** : **Traits de coupe**, **Repères de montage**, **Informations sur le fichier**, **Échelles densitométriques**. Avec un fond perdu ou des repères, la page PDF devient plus grande ; le format fini (TrimBox) et le fond perdu (BleedBox) sont enregistrés dans le PDF. |
 | **Sécurité** | **Mot de passe d'ouverture du document**, **Mot de passe des autorisations**, **Impression autorisée :**, **Modifications autorisées :**, **Autoriser la copie de texte, d'images et d'autres contenus** |
-| **Aucun problème** / **Problème(s)** | Contrôle préalable : liste les problèmes possibles avec une explication. **Ne plus vérifier** le désactive. S'il signale des erreurs, TANGENTA demande confirmation avant d'écrire le fichier. |
+| **Aucun problème** / **Problème(s)** | Contrôle en amont : liste les problèmes possibles avec une explication. **Ne plus vérifier** le désactive. S'il signale des erreurs, TANGENTA demande confirmation avant d'écrire le fichier. Pour les bitmaps de moins de 150 dpi (CMJN et PDF/X), il indique la résolution la plus basse et propose comme solution [Augmenter la résolution avec l’IA](08-bitmaps.md#dlg-ai-upscale). |
 
-Certains paramètres nécessitent Ghostscript : la sortie CMJN et en niveaux de gris, PDF/X, PDF/A-2b, la protection par mot de passe, l'auteur et les mots-clés, les signets, les vignettes et l'affichage web rapide. Si Ghostscript manque, TANGENTA écrit quand même le PDF et signale ce qui manque. Le contrôle préalable vous en avertit à l'avance.
+Certains paramètres nécessitent Ghostscript : la sortie CMJN et en niveaux de gris, PDF/X, PDF/A-2b, la protection par mot de passe, l'auteur et les mots-clés, les signets, les vignettes et l'affichage web rapide. Si Ghostscript manque, TANGENTA écrit quand même le PDF et signale ce qui manque. Le contrôle en amont vous en avertit à l'avance.
 
 ## Imprimer {#dlg-print}
 
@@ -335,7 +335,7 @@ La boîte de dialogue indique quels champs le document contient et lesquels n'on
 - dans le dossier « Documents liés », les documents dont proviennent les [pages placées](#dlg-place-page) ; la copie du document pointe vers ces fichiers,
 - le rapport « Infos-sortie.txt » avec les formats de page, les polices, les images et leur résolution effective.
 
-Les polices sans fichier de police et les images de moins de 200 dpi sont signalées à la fin et dans le rapport.
+Les polices sans fichier de police et les images de moins de 200 dpi sont signalées à la fin et dans le rapport. Pour les images trop petites, le message propose comme solution **Bitmaps > Augmenter la résolution avec l’IA …** (voir [Augmenter la résolution avec l’IA](08-bitmaps.md#dlg-ai-upscale)).
 
 > **Attention :** Vérifiez la licence d'une police avant de transmettre des fichiers de police.
 
@@ -378,3 +378,5 @@ Les imprimeries veulent généralement les données sous forme de PDF au **forma
 5. **Enregistrer en PDF …** : le nom proposé est « … – pret-a-imprimer.pdf ».
 
 Le PDF contient le format fini (TrimBox) et le fond perdu (BleedBox) pour chaque page, afin que l'imprimerie coupe correctement. Le format du papier n'a pas d'importance ici : chaque page devient sa propre feuille PDF.
+
+> **Astuce :** Dans la perspective « Simple », **Télécharger > PDF pour l’imprimerie** fait la même chose en une seule étape : fond perdu repris de la barre contextuelle (sinon 3 mm), fond perdu manquant complété par réflexion, préréglage Prépresse. Voir [Télécharger](21-einfach.md#simple-download).

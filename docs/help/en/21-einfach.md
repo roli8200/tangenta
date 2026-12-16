@@ -1,0 +1,910 @@
+# Working in Simple
+
+TANGENTA has two ways of working. In "Simple" you design flyers, posters, cards and social media posts with a few clicks: templates, shapes, text and photos are in a bar on the left; you click them or drag them onto the page. "Advanced" is the full user interface with all tools, menus and dockers. This chapter explains "Simple" step by step.
+
+> **Workflow:** A flyer from the start page to the PDF for the print shop is shown in [Designing a flyer in "Simple"](18-ablaeufe.md#workflow-flyer-simple).
+
+## Two ways of working: Simple and Advanced {#simple-perspectives}
+
+A **perspective** is a saved working environment. It only determines what you see in the window: bars, menus and dockers. It never changes the document.
+
+| Perspective | For whom | What you see |
+|---|---|---|
+| **Simple** | beginners, schools, clubs, quick designs | a sidebar with templates, elements, text and photos, a slim context bar, the page strip and the **Download** button; short menus |
+| **Advanced** | everyone who works with classic vector graphics | all tools, menus, dockers and the color palette as before |
+
+Both perspectives work on the same document. The selection, the undo steps and the options are kept when you switch. So you can switch in the middle of your work, for example for a single command, and then switch back.
+
+In addition, there are the **Adobe® Illustrator®** and **Adobe® InDesign®** perspectives for switchers: all commands of "Advanced", arranged and with shortcuts as in the familiar program (see [For Switchers](#perspective-adobe)).
+
+### Switching
+
+- **At the top right next to the menus**, a button shows the perspective you are currently in, for example **Advanced**. A click opens the list of all perspectives: **Simple**, **Advanced**, under **For Switchers** the perspectives [Adobe® Illustrator® and Adobe® InDesign®](#perspective-adobe), your custom perspectives and the commands for saving, resetting and deleting. A click on a perspective switches to it.
+- **Window > Perspective** contains the same list.
+- In "Simple", every menu ends with **All commands: switch to “Advanced”**.
+
+Each perspective remembers its own arrangement of bars and dockers. What you set up in "Advanced" stays there, even if you work in "Simple" in between.
+
+### The question when creating and opening
+
+When you create or open a document, TANGENTA asks in the **Choose Perspective** window: "How would you like to work on “Name”?". This applies to **File > New**, **New from Template …**, **Open …**, the recently opened files, the start page and files you drag into the window.
+
+1. Click **Simple** or **Advanced**. The perspective you are currently in is preselected; `Enter` confirms it.
+2. If you no longer want to see the question, check **Don’t ask again** first. TANGENTA then always opens in the current perspective.
+
+Below the two buttons is the link **Coming from Adobe Illustrator or InDesign? …**. It expands two more buttons: **Adobe® Illustrator®** and **Adobe® InDesign®**. If one of them is the current perspective, they are already expanded.
+
+There is no question when you import into an open document, during print merge and when recovering after a crash.
+
+Under **Tools > Options > Workspace > General**, group **Perspective**:
+
+| Field | Effect | Default |
+|---|---|---|
+| **Perspective at startup:** | **Simple**, **Advanced**, **Last used**, **Adobe® Illustrator®** or **Adobe® InDesign®** | Last used |
+| **Ask for the perspective when creating and opening** | turns the question back on after you have chosen "Don’t ask again" | on |
+
+If you start TANGENTA for the first time or come from an older version, you begin in "Advanced", unless the computer's default says otherwise (see below).
+
+### Custom perspectives
+
+You can save the arrangement of bars and dockers under a name of your own, for example "Advanced" with the Object Manager open under the name "Photos".
+
+| Command under **Window > Perspective** | Effect |
+|---|---|
+| **Save Perspective As …** | saves the current arrangement under a name; it is based on the current perspective (Simple, Advanced, Adobe® Illustrator® or Adobe® InDesign®) |
+| Name of a custom perspective | switches to it |
+| **Reset Perspective** | restores the bars and dockers of the current perspective to their factory state |
+| **Delete Custom Perspective …** | deletes a custom perspective |
+
+Custom perspectives appear in the list of the button at the top right and under **Window > Perspective**. If a custom perspective is chosen, the button shows its name (very long names are shortened); its tooltip names the perspective it is based on.
+
+### Default for all users of a computer
+
+Schools, clubs and companies can specify the perspective in which TANGENTA starts for new users and whether it asks when creating and opening.
+
+| Value | Meaning |
+|---|---|
+| `DefaultPerspective` | `Simple`, `Advanced`, `Illustrator` (Adobe® Illustrator®) or `InDesign` (Adobe® InDesign®): applies to every user who has not used a perspective yet (with "Perspective at startup: Last used", the default) |
+| `AskPerspective` | `1` or `0`: default for "Ask for the perspective when creating and opening"; every user can change it in the options |
+
+- **Windows:** During installation with `PERSPECTIVE=Simple` and `ASKPERSPECTIVE=0`, for example `TANGENTA-0.96-x64-setup.exe /quiet PERSPECTIVE=Simple ASKPERSPECTIVE=0`. The setup writes the values to `HKLM\Software\TANGENTA` (see [Installation](01-erste-schritte.md#setup-silent)).
+- **Linux:** In the file `/etc/tangenta/tangenta.ini`, section `[Perspective]`; the Flatpak reads the same file of the computer.
+- **macOS:** With the same keys in `/Library/Preferences/ch.tangenta.Tangenta.plist` or in a configuration profile.
+
+```ini
+# /etc/tangenta/tangenta.ini
+[Perspective]
+DefaultPerspective=Simple
+AskPerspective=0
+```
+
+## For Switchers: Adobe® Illustrator® and Adobe® InDesign® {#perspective-adobe}
+
+If you have been working with Adobe Illustrator or Adobe InDesign, you will find your way around the **Adobe® Illustrator®** and **Adobe® InDesign®** perspectives right away: bars and dockers are where they are in the familiar program, and the familiar shortcuts apply. Both perspectives have all the commands and menus of "Advanced"; only the arrangement and the shortcuts are different.
+
+| Perspective | For whom | What is different from "Advanced" |
+|---|---|---|
+| **Adobe® Illustrator®** | anyone who has designed illustrations, logos and graphics with Illustrator | tools on the left in one column, the property bar at the top as the control panel, panels on the right, shortcuts as in Illustrator |
+| **Adobe® InDesign®** | anyone who has laid out brochures, magazines and multi-page documents with InDesign | pages and layers at the top right, styles and text properties below them, shortcuts as in InDesign |
+
+### Switching {#perspective-adobe-switch}
+
+- **At the top right next to the menus:** The button with the current perspective opens the list of perspectives; under **For Switchers** you find **Adobe® Illustrator®** and **Adobe® InDesign®**. If one of them is chosen, the button shows its name.
+- **Window > Perspective** contains the same list.
+- In the question when creating and opening, the link **Coming from Adobe Illustrator or InDesign? …** expands the two perspectives as two more buttons.
+- Under **Tools > Options > Workspace > General**, you can also choose **Adobe® Illustrator®** or **Adobe® InDesign®** for **Perspective at startup:**.
+
+The document, the selection and the undo steps are kept when you switch. Each perspective remembers its own arrangement of bars and dockers; **Window > Perspective > Reset Perspective** restores the factory arrangement. **Save Perspective As …** creates a custom perspective based on Illustrator or InDesign; it has the same shortcuts.
+
+### Shortcuts {#perspective-adobe-keys}
+
+The default Windows shortcuts of the familiar program apply wherever TANGENTA has a command that does the same. The complete tables are in the chapter Shortcuts under [For Switchers](15-tastenkuerzel.md#keys-switchers).
+
+- If the familiar program assigns a key that TANGENTA otherwise uses for something else, the key of the familiar program applies, but only in this perspective. Example: in "Advanced", `F6` selects the rectangle; in "Adobe® Illustrator®", it opens the fill color, and you get the rectangle with `M`.
+- All other TANGENTA shortcuts keep working, for example `F10` for the Shape tool.
+- The menus and the tooltips of the tools show the shortcuts that currently apply.
+- Single letters such as `V`, `A`, `P`, `T` or `M` never act while you are typing text or an input field has the cursor.
+- The shortcuts follow Adobe's overview for Windows with a US keyboard. Characters such as `[`, `]`, `;` or `'` are in different places on German and Swiss keyboards; if you cannot reach a shortcut, choose the command from the menu.
+
+### Adobe® Illustrator® {#perspective-illustrator}
+
+| Area | Position | Corresponds in Illustrator to |
+|---|---|---|
+| Menu bar | top | all menus of "Advanced" |
+| Property bar | below the menus, across the full width | Control panel |
+| Toolbox | left, one column | Toolbar |
+| Dockers at the top right | **Object Properties**, **Object Manager**, **Pages** | Properties, Layers, Artboards |
+| Dockers at the bottom right | **Transformations**, **Shaping**, **Symbol Manager** | Transform, Pathfinder, Symbols |
+| Color palette | far right | Swatches |
+| Pages and status bar | bottom | Status bar |
+
+The standard toolbar and the document palette are hidden, as in the familiar program. **Window > Document palette** shows the document palette; a right-click on a bar shows the standard toolbar.
+
+This is what the familiar commands are called in TANGENTA:
+
+| In Illustrator | In TANGENTA |
+|---|---|
+| Make Clipping Mask (`Ctrl+7`) | **Effects > SuperClip > Place Inside Frame …**: then click the frame |
+| Compound Path (`Ctrl+8`) | **Arrange > Combine** |
+| Create Outlines (`Ctrl+Shift+O`) | **Arrange > Convert to Curves** |
+| Transform Again (`Ctrl+D`) | **Edit > Repeat** |
+| Outline view (`Ctrl+Y`) | **View > Wireframe** on and off again |
+| Artboards | pages (**Pages** docker) |
+| Align (`Shift+F7`) | dialog **Arrange > Align and Distribute > Align and Distribute …** |
+| Place (`Ctrl+Shift+P`) | **File > Import …** |
+| Package | **File > Collect for output …** |
+
+### Adobe® InDesign® {#perspective-indesign}
+
+| Area | Position | Corresponds in InDesign to |
+|---|---|---|
+| Menu bar | top | all menus of "Advanced" |
+| Property bar | below the menus, across the full width | Control panel |
+| Toolbox | left, one column | Toolbar |
+| Dockers at the top right | **Pages**, **Object Manager** (with the master page at the top) | Pages with parent pages, Layers |
+| Dockers at the bottom right | **Styles**, **Text properties**, **Object Properties** | Paragraph and character styles; Character, Paragraph and Text Wrap; Stroke and Color |
+| Rulers and guidelines | at the edge of the drawing area | Rulers and guides (`Ctrl+R`, `Ctrl+;`) |
+| Color palette | far right | Swatches |
+| Pages and status bar | bottom | Page navigation |
+
+Rulers and guidelines are turned on by default; **View > Rulers** and **View > Guidelines** work the same in all perspectives.
+
+| In InDesign | In TANGENTA |
+|---|---|
+| Place (`Ctrl+D`) | **File > Import …** |
+| Step and Repeat (`Ctrl+Alt+U`) | **Edit > Step and Repeat …** |
+| Paragraph and character styles (`F11`, `Shift+F11`) | **Styles** docker |
+| Text Wrap (`Ctrl+Alt+W`) | **Text properties** docker, **Text wrap** group |
+| Add Page (`Ctrl+Shift+P`) | **Layout > Insert Page** |
+| Parent pages (formerly master pages) | the master page, at the top of the **Object Manager** docker; **Arrange > Move to Master Page** |
+| Package (`Ctrl+Shift+Alt+P`) | **File > Collect for output …** |
+
+### Trademark notice {#perspective-adobe-trademarks}
+
+Adobe, Illustrator and InDesign are trademarks of Adobe Inc. TANGENTA is not affiliated with Adobe.
+
+## The window in "Simple" {#simple-window}
+
+| Area | Position | Purpose |
+|---|---|---|
+| Menu bar | top | short menus with the most important commands; on the right, switching the perspective |
+| [Top bar](#simple-topbar) | below it | start page, undo, name and format of the document, **Resize …**, **Download** |
+| [Context bar](#simple-context) | below it | color, font, size and more for whatever is selected; plus the short [context menu](#simple-contextmenu) with the right mouse button |
+| [Sidebar](#simple-sidebar) | left | templates, layouts, elements, text, photos, image search, brand, AI and layers |
+| Drawing area | center | the page |
+| [Page strip](#simple-pages) | bottom | all pages as thumbnails, new pages, zoom |
+| Status bar | very bottom | mouse position, information about the selection, messages |
+
+### Menus and shortcuts {#simple-menus}
+
+The menus in "Simple" show only the most important commands:
+
+| Menu | Commands |
+|---|---|
+| **File** | New, New from Template, Open, Open Recent, Save, Save As, Save as Template, **Resize …**, **Download …**, Share as PDF, Export, Print, Exit |
+| **Edit** | Undo, Redo, Cut, Copy, Paste, Duplicate, Delete, Select All, **Link …** (`Ctrl+H`), **Alt Text …** |
+| **View** | Zoom In, Zoom Out, Zoom to Page, Book View, Language |
+| **Arrange** | forward and backward, Group, Ungroup |
+| **Window** | Perspective |
+| **Help** | as in "Advanced", plus **Show Hints Again** |
+
+All shortcuts work in both perspectives, including those of commands that are missing from the short menus: `Ctrl+Z` undoes, `F6` selects the Rectangle tool, `Ctrl+Q` converts to curves. In "Simple" there are also the [letters T, R, C and L](#simple-letters).
+
+## The start page {#simple-start}
+
+The start page helps you get started: it asks "What would you like to design?" and shows formats and templates to click. It appears in both perspectives when no document is open (for example after closing the last document or when starting with **Welcome Screen**). In "Simple", the **Home** button in the top bar opens it over the document at any time; a second click takes you back.
+
+**Search:** Type what you want to design into the search field, for example "summer party poster", "voucher" or "business card". The search finds formats and templates by name, category and keyword; accents and umlauts do not matter ("cafe" also finds "café"). The results appear as you type. `Enter` opens the first result, the Down arrow key jumps into the results.
+
+**Formats:** One click creates an empty document in this size. For the formats in pixels, the rulers show pixels.
+
+| Format | Size |
+|---|---|
+| Poster A3 | 297 × 420 mm |
+| Flyer A5 | 148 × 210 mm |
+| Business card | 85 × 55 mm |
+| Invitation A6 | 105 × 148 mm |
+| Calendar A3 landscape | 420 × 297 mm |
+| Instagram post | 1080 × 1350 px |
+| Presentation 16:9 | 1920 × 1080 px |
+| Custom Size … | opens the dialog [Create a New Document](01-erste-schritte.md#dlg-new-document) |
+
+**On the left** are **New Document …**, **New from Template …** and **Open …**, below them the recently opened files and the help (**Getting Started**, **Tutorial Videos**). You can also simply drag files onto the start page.
+
+**Templates** are on the right, with their number:
+
+- The category buttons (**All**, Flyers, Cards, Calendars … and **My templates**) show only this category.
+- Under **Color:**, choose a main color (Red, Orange, Yellow, Green, Blue, Violet, Dark, Light). The templates whose thumbnail mainly has this color remain. A second click removes the filter.
+- A click on a template opens it as a new, untitled document. The template itself stays unchanged.
+- Multi-page templates flip through their pages when you hover over them ("2 of 4").
+- The star at the top right of a template adds it to the favorites; the **Favorites** button next to **All** shows only these (the same favorites as in the [Templates](#simple-vorlagen) tab).
+- If no templates are installed, this area shows where TANGENTA looked, with **Choose Folder …** and **Install Templates with Setup …**.
+
+> **Tip:** Where your templates are stored and how to create your own is described under [Templates](12-dateien.md#templates).
+
+## The top bar {#simple-topbar}
+
+The top bar exists only in "Simple". From left to right:
+
+| Part | Effect |
+|---|---|
+| **Home** | shows the [start page](#simple-start) over the document; a second click takes you back |
+| Undo, Redo | like `Ctrl+Z` and `Ctrl+Shift+Z` |
+| Name and format | name of the document and format of the current page, for example "A3 Portrait · 297 × 420 mm" |
+| **Resize …** | the same document in a different format, see [Resize](#simple-resize) |
+| **Download** | PDF for the print shop, PDF for sending, image or SVG, see [Download](#simple-download) |
+
+## The sidebar {#simple-sidebar}
+
+The sidebar on the left contains everything you put on the page. It consists of a narrow column with nine tabs and the panel next to it, which shows the chosen tab. If the window is low, the buttons of the column become smaller and in the end show only their icon; the name is then in the tooltip.
+
+| Tab | Contents |
+|---|---|
+| [Templates](#simple-vorlagen) | ready-made designs for the page, as a new page or as a new document |
+| [Layouts](#simple-layouts) | basic layouts with photo fields, texts and color areas for the current page |
+| [Elements](#simple-elemente) | shapes, lines, icons, stickers, photo frames, grids, charts, backgrounds, table, QR code |
+| [Text](#simple-text) | heading, subtitle, body text and the document's paragraph styles |
+| [Photos](#simple-fotos) | your own images and the images that are already in the document |
+| [Image Search](#simple-bildersuche) | free photos and icons from the internet, with author and license |
+| [Brand](#simple-marke) | brand colors, fonts, logos and paragraph styles from the CI package |
+| [AI](#simple-ki) | draw images with AI, enhance, expand, cut out, translate texts |
+| [Layers](#simple-ebenen) | the objects on the page as a list: select, order, hide, lock |
+
+How to work with the sidebar:
+
+- **Clicking** inserts an element in the middle of the visible page and selects it.
+- **Dragging** places it exactly where you release the mouse button.
+- A click on the tab that is already open collapses the panel. The page then gets more space.
+- The **?** button at the top of the panel opens the help for this tab.
+
+Each insertion is a single undo step. You then change color, font and size at the top in the [context bar](#simple-context).
+
+## Templates {#simple-vorlagen}
+
+The **Templates** tab shows the templates from the template folders as thumbnails.
+
+- **Search templates**: the search field finds the same templates as the search on the start page.
+- The category buttons narrow down the list; **All** shows everything again.
+- At the top, under **Suitable for …**, are the templates in the format of the current page; below, under **More templates**, the others.
+- **Favorites:** Move the mouse over a template and click the star at the top right. The template then appears at the top under **Favorites**; a second click on the star removes it again.
+- **Recently Used** shows the templates you have most recently applied, inserted or opened.
+- If a template has several pages, it flips through its pages while the mouse rests on it; at the bottom left you see, for example, "2 of 4".
+
+A click on a template opens a menu:
+
+| Command | Effect |
+|---|---|
+| **Apply to This Page** | replaces the objects on the current page with a page of the template. If there are several pages, choose the page (for example the back of a flyer) in the submenu. If the template has a different size, it is fitted and centered |
+| **Insert as New Page** | inserts a chosen page or **All … pages** of the template after the current page, in the page size of your document |
+| **Replace All Pages with These … …** | only for multi-page templates: the document gets all pages of the template, and the previous pages are removed. TANGENTA asks first (with **Don’t ask again**) |
+| **Open as New Document** | opens the template as a new, untitled document |
+| **All Pages and Similar Templates …** | opens the [detail view](#simple-vorlagen-details) |
+| **Add to Favorites** | like the star on the tile |
+
+Applying, inserting and replacing are one undo step each.
+
+**No templates found:** If no templates are installed yet, the tab shows the folder in which TANGENTA looked instead of an empty list. **Choose Folder …** sets the template folder like **Tools > Options > Global > Templates** (see [Template folders](12-dateien.md#template-folders)); on Windows, **Install Templates with Setup …** opens the installed setup with **Change**, where you add the templates, otherwise the download page on tangenta.ch. The same appears on the [start page](#simple-start).
+
+### Pages and similar templates {#simple-vorlagen-details}
+
+The detail view shows a template in a large size, with all its pages:
+
+1. Under **Pages**, click the page you need. The large preview shows it.
+2. Choose the command: **Apply Page … to This Page**, **Insert Page … as New Page**, **Insert All … Pages**, **Replace All Pages with These … …** or **Open as New Document**.
+3. The star at the top right adds the template to the favorites.
+
+Under **Similar Templates** are templates of the same category, with the same main color or in the same format; a click shows their details. **‹ Templates** takes you back to the list.
+
+> **Tip:** You can already see in the list what a multi-page template contains: let the mouse pointer rest on the tile, and it flips through its pages ("2 of 8").
+
+## Layouts {#simple-layouts}
+
+The **Layouts** tab sets up the current page with a basic layout: photo fields, texts and color areas, matching the portrait, landscape or square format of the page. The thumbnails show each layout in the format of your page and in the colors and fonts of the document; the gray fields with a gradient stand for photos.
+
+- **Clicking** sets up the current page, and so does **dragging** onto the page. This is a single undo step.
+- If there is already something on the page, TANGENTA asks: **Add Layout** keeps the existing objects, **Replace Page** removes them (a locked [background](#simple-elemente-backgrounds) stays), **Cancel** changes nothing. With **Don’t ask again**, your answer applies from then on; **Ask Again** at the bottom of the tab turns the question back on.
+- **Inserting photos:** Drag a photo from [Photos](#simple-fotos), [Image Search](#simple-bildersuche) or File Explorer onto a field with "Drag a photo here". A double-click moves the photo within the field.
+- **Changing texts:** The texts are sample texts in the document's fonts (with a CI package, in its paragraph styles). A double-click selects the text; then simply start typing.
+- **Search:** The field at the top finds layouts by name and kind, for example "3 photos", "full-bleed", "quote" or "columns".
+- The star on a tile adds a layout to the **Favorites**; **Recently Used** shows the layouts you applied most recently.
+
+Each group shows the most important layouts; **Show all ›** opens the whole group, **‹ Layouts** takes you back. "Full-bleed" means that the photo extends to the edge of the sheet (into the bleed), so no white edge remains after trimming.
+
+### Photos Only {#simple-layouts-photos}
+
+One to six photo fields: one large photo, two side by side or one above the other, a large one on the left with two on the right, three columns, grids with four and six fields, five photos and three tilted Polaroids. Many are also available full-bleed. The gap between the fields is the same everywhere.
+
+### Photo and Text {#simple-layouts-phototext}
+
+A photo with a title and text: photo at the top and text below, photo on the left and text on the right, a full-page photo with a title box, a photo with a caption, two photos with a title, three photos each with a text, a round photo with text and a magazine page with two text columns.
+
+### Text {#simple-layouts-text}
+
+Pages with text only: title and subtitle, title and text, title with two or three columns, a quote, a list and a program with times (a tab between the time and the program item).
+
+### With Color Block {#simple-layouts-color}
+
+Layouts with an area in the main color of the document (with a CI package, its brand color): color band at the top, photo with a color band at the bottom, half photo and half color, color area on the left, an invitation card on a softly tinted background, a photo on a color area and a quote between two photos. The texts on the color area are light. You change the color as for any object in the [context bar](#simple-context).
+
+## Elements {#simple-elemente}
+
+The **Elements** tab contains everything you need for designing. At the top is a search field, followed by the sections **Shapes**, **Lines**, **Strokes and Accents**, **Graphics**, **Icons**, **Badges and Stickers**, **Frames and Grids**, **Tables**, **Charts**, **Backgrounds**, **Mockups** and **More**. Each section shows the most important elements; **Show all ›** opens the whole section, **‹ Elements** takes you back to the overview.
+
+Click an element and it goes in the middle of the visible page; drag it and it goes where you release it. The colors follow the document: if a CI package is linked, TANGENTA uses its main color. Change the color afterwards in the [context bar](#simple-context).
+
+**Favorites and recently used:** The star that appears at the top right of a tile when you hover over it adds the element to the **Favorites**; they are at the top of the tab. Below them, **Recently Used** shows the elements you inserted most recently.
+
+**Search:** Type into the field **Search shapes, icons, stickers …**. The results are sorted by kind, the best first. The names are searched in English and German, also without umlauts: "phone", "Telefon", "arrow", "heart" or "sale". In an open section, the field **Search in “…”** searches only there.
+
+### Shapes {#simple-elemente-shapes}
+
+About 290 shapes in 16 groups: **Basic Shapes**, **Polygons** (pentagon to dodecagon, also rounded), **Stars and Seals** (4 to 24 points, bursts, scalloped and wavy seals, rosettes), **Arrows** (block, angled, curved, circular and U-turn arrows), **Flowchart**, **Speech Bubbles**, **Clouds**, **Hearts**, **Banners and Ribbons**, **Drops**, **Gears**, **Asterisks**, **Flowers and Organic Shapes**, **Abstract Shapes**, **Crosses and Plus Signs** and **Outline Shapes**.
+
+**Show all ›** shows each group in a row; **All … ›** next to the group name opens the whole group, **‹ Shapes** takes you back to all groups. The search finds shapes in English and German, also by the name of the group: "gear", "Zahnrad", "cloud", "seal", "flowchart".
+
+Shapes remain editable. Polygons and stars keep their corners and points, rectangles their corners (**Corners** in the context bar), speech bubbles and arrows from the perfect shapes their handle; all others are curves. Every shape comes in the main color of the document; change the color in the context bar under **Fill**, all other properties under **More …**. You also find the perfect shapes in the [Perfect Shapes](03-werkzeuge.md#tool-shapes) tool.
+
+### Lines {#simple-elemente-lines}
+
+| Group | Elements |
+|---|---|
+| **Lines** | solid, dashed (short, long), dotted, dash-dot, thick, hairline, double line |
+| **Lines with Arrows** | filled and open heads, slim head, barbed head, double head, half head, dashed and dotted arrows |
+| **Line Ends** | dots, rings, squares and diamonds (filled and open), dimension line, dot and arrow |
+| **Curved and Angled** | curved line and curved arrow, arc, elbow and step arrow, wavy and zigzag line, loop arrow |
+
+If a line is selected, the [context bar](#simple-context) shows the **Dash Type** and **Line Ends** buttons next to **Color** and **Width**. At the top, **Line Ends** offers the quick choice (no arrow, arrow at the end, at the start, at both ends), below it all line ends for **Start** and **End** separately: open and filled arrows, circle, ring, square, diamond (filled and open), bar and dot. This applies to every line, including one you have drawn yourself.
+
+### Strokes and Accents {#simple-elemente-strokes}
+
+About 130 strokes that look as if drawn by hand: **Underlines**, **Brush Strokes and Swooshes**, **Dividers and Ornamental Lines**, **Hand-Drawn Arrows**, **Circles and Marks** (circled, checked, exclamation marks, sparks) and **Brackets and Frames**. Plus the brush strokes with an artistic stroke: Brush Stroke, Underline, Swoosh, Circled, Highlighter and Brush Wave.
+
+A stroke is a filled area: you recolor it in the context bar under **Fill**, and it grows along when you enlarge it.
+
+> **Tip:** "Circled" and "Highlighter" make a word stand out on a poster: drag the stroke over the word and put it behind the text with **Position > Send Backward** (or with the right mouse button: **Layer > Send Backward**).
+
+### Graphics {#simple-elemente-graphics}
+
+More than 9000 colorful graphics from three free collections: smileys, hearts, people and gestures, animals, plants, food and drinks, vehicles, music, office and technology, symbols, flags and the logos of well-known brands. **Show all ›** shows them sorted by theme, each with a row of examples and its own **Show all ›**. In addition, there are themes for occasions: **Holidays and Celebrations**, **Christmas and Winter**, **Easter and Spring**, **Carnival and Party**, **Switzerland and Swiss National Day** and **School and Learning**.
+
+In a theme, choose the style at the top:
+
+| Style | Look | Collection |
+|---|---|---|
+| **3D** | soft gradients, light and shadow | Microsoft Fluent Emoji (MIT license) |
+| **Drawn** | clear colors with a black outline, as if drawn | OpenMoji (CC BY-SA 4.0) |
+| **Flat** | clear colors without an outline | Microsoft Fluent Emoji (MIT license) |
+| **Logos** | logos of social media and brands in the brand color | Simple Icons (CC0) |
+
+Search in English or German for what the graphic shows: "heart", "cat", "pizza", "gift", "Christmas tree", "Hund" or "Switzerland" for the Swiss flag. You find logos by the name of the brand, such as "Instagram", "WhatsApp" or "YouTube".
+
+A graphic is placed on the page as vector objects with its own colors: it stays sharp when enlarged and prints cleanly. Outlines and soft highlights grow along when you insert it. A logo is a single shape in the color of the brand; change it like any shape with **Fill**.
+
+#### Changing colors {#simple-graphics-colors}
+
+If you select a multicolored graphic, the context bar shows the **Change Colors** button with the main colors of the graphic instead of **Fill**. A click opens the individual colors; click one and choose the new color. Lighter and darker shades of the same color (shading and gradients) change along with it; the other colors stay. You can take back every change with **Undo**. This also applies to other groups made of several colors.
+
+> **Note on the licenses:** You may use the graphics freely, also for printed matter you sell. Anyone who passes on a graphic from OpenMoji names the source, for example "Graphic: OpenMoji, CC BY-SA 4.0". Logos are trademarks of their owners: use them only where the brand is meant (such as "Follow us on Instagram") and observe the brand's guidelines. The license texts are included with the program (LICENSE-FluentEmoji.txt, LICENSE-OpenMoji.txt, LICENSE-SimpleIcons.txt).
+
+The graphics are stored in a separate file next to the program (graphics/graphics.pack, about 11 MB). If it is missing, the section shows a note; then repair the installation.
+
+### Icons {#simple-elemente-icons}
+
+More than 5000 icons from the free collection **Tabler Icons** (MIT license): phone, mail, location, clock, calendar, person, house, car, heart, arrows and many more. In **Show all ›**, choose **Outline** (lines) or **Filled** at the top and a category under **All categories**.
+
+An icon is placed on the page as vector curves, in the text color of the document or the CI color. If you enlarge an outline icon, the stroke width grows with it, so the icon keeps its look.
+
+> **Tip:** Search for what the icon shows, not for its purpose: "phone" instead of "contact", "map pin" or "map" for an address.
+
+### Badges and stickers {#simple-elemente-stickers}
+
+Around 40 ready-made eye-catchers for posters and flyers: seals ("New", "Top", "Quality", "Organic"), bursts ("Sale", "Offer", "Wow!"), labels and price tags, ribbons ("Bestseller", "Grand Opening"), corner ribbons, stamps ("Limited") and speech bubbles with text.
+
+A sticker is a group of shapes and text. Change the text with a double-click and the color in the context bar. The texts appear in the language of the user interface.
+
+### Frames and grids {#simple-elemente-frames}
+
+**Photo frames** are empty frames for a photo, more than 120 in nine groups:
+
+| Group | Frames |
+|---|---|
+| **Basic Shapes** | circle, square, rounded, oval, arch, hexagon, star, heart, triangle, diamond, capsule, drop, cloud, speech bubble, seal, shield, ticket … |
+| **Film and Photo** | Polaroid, instant photo landscape and stacked, film strip, negative, slide, photo strip, print with a white border, photo corners, postage stamp |
+| **Devices** | phone (also landscape and with a button), tablet, laptop, monitor, monitor with a chin, watch, browser window, TV: the screen is the frame |
+| **Paper** | torn paper, paper strip, photo with tape, curled corner, dog-ear, note with a pin, paper stack, deckle edge |
+| **Flowers**, **Paint Splashes** | blossoms, cloverleaf, quatrefoil; organic shapes with a splash of paint in the main or secondary color behind them |
+| **Retro** | ornamental frames, oval and with arches, Art Deco, double frame, cartouche, window arch, dot wreath, vintage label, rays, wavy edge |
+| **Letters**, **Numbers** | A to Z and 0 to 9 in a bold font: the photo fills the character |
+
+Ornaments, paint splashes and device colors are part of the frame: select it and change the color in the context bar. An empty frame shows "Drag a photo here".
+
+**Grids and Collages** divide the page into 2 to 25 fields, about 160 arrangements sorted by the number of fields: even grids, one large field with small ones next to it, mosaics and pinwheels, for example "Grid: 2 × 2" or "Grid: 5 Cells, Variant 3". The grid fills the page within the margins, with a small gap between the fields. Each field is a photo frame. You find whole pages with text and images under [Templates](#simple-vorlagen).
+
+How a photo gets into the frame:
+
+- Drag a photo from the **Photos** tab, from File Explorer or from the desktop onto the frame.
+- Or select the frame and then click a photo in the **Photos** tab.
+
+The photo fills the frame and is centered. A double-click on the frame selects the photo inside it: now move or enlarge it until the right section is visible. Technically, the frame is a [SuperClip](07-effekte.md#superclip).
+
+### Tables {#simple-elemente-tables}
+
+About 30 ready-designed tables, sorted by purpose. Each has a colored header, many also have stripes, colored labels or a total row. Simply replace the sample texts with your own.
+
+| Group | Tables |
+|---|---|
+| **Basics** | empty tables in six styles: Header and Lines, Banded, Plain, Title and Header, Rounded, With Border |
+| **Tracking** | Inventory (with images), Contact List, Leads, Orders, Member List |
+| **Calculation** | Budget, Cost Table, Invoice Items (with VAT), Savings Plan, Expense Report |
+| **Tasks** | Task Tracker, Checklist, Project Plan, Plan an Event |
+| **Planning** | Weekly Plan, Daily Schedule, Timetable, Meal Plan, Shift Schedule |
+| **Education** | Attendance List, Grade List, Homework |
+| **Pricing** | Price List, Compare Plans, Drinks Menu, Packages |
+
+- **Changing text:** Double-click in a cell and type, as with any [table](03-werkzeuge.md#tool-table).
+- **Totals calculate themselves:** Budget, Cost Table, Invoice Items, Savings Plan, Expense Report and Grade List contain formulas such as `=SUMME(B3:B7)` or `=MITTELWERT(B3:D3)` (the German names of SUM and AVERAGE). If you change a number, the total is correct right away. Amounts appear as currency, for example "CHF 2’000.00". Numbers and currency follow the Windows region settings, not the user interface language: with the region set to Germany, the same amount reads "2.000,00 €". The currency is the euro or the US dollar where the region uses it, otherwise Swiss francs.
+- **Labels:** Statuses such as "Done", "In Progress" or "Open" and categories are on a colored tag. Type the text as usual; the color of the tag is the fill color of the cell.
+- **Image cells:** In the Inventory, the **Image** column shows empty image fields. Drag a photo onto one, or select the table and click a photo in the **Photos** tab: it fills the next empty field.
+
+**Changing the style:** If a table is selected, the [context bar](#simple-context) shows **Style**, **Color** and **Lines**.
+
+| Button | Effect |
+|---|---|
+| **Style** | **Lines**, **Banded**, **Bands and Lines**, **Rounded**, **Frame**, **Grid**, **Header Line Only** or **Plain (No Color)**; below them, turn **Title Row**, **Header Row**, **Banded Rows**, **Total Row**, **Highlight First Column** and **Round corners** on and off; **Accent Color …** |
+| **Color** | the accent color: title and header strong, stripes and total row lightly tinted |
+| **Lines** | color of the lines between the rows |
+
+A different style only changes the look; title, header and total row stay. New rows take on the style right away. A color of your own that you give a cell takes precedence over the style. If a CI package is linked, new tables come in the main color of the CI. In "Advanced", you find the same menu under **Table Style** in the property bar.
+
+### Charts {#simple-elemente-charts}
+
+A gallery of templates in five groups. Each template is a real chart with suitable sample data:
+
+| Group | Templates |
+|---|---|
+| **Columns and Bars** | Column, Bar, Clustered Columns, Clustered Bars, Stacked Columns, Stacked Bars, 100% Stacked Columns, 100% Stacked Bars |
+| **Lines** | Line, Line with Dots, Multiple Lines, Smooth Lines |
+| **Pie and Donut** | Pie, Donut, Half Donut, Semicircle |
+| **Areas** | Area, Stacked Areas, Smooth Area |
+| **Progress** | Progress, Progress Bar, Gauge |
+
+- A click inserts the chart in the middle of the visible page; dragging places it where you release it.
+- **Add Data** (at the top in **Show all ›**) opens [Chart data](04-objekte.md#dlg-chart): choose the type and type in your own numbers or paste them from Excel and Calc.
+- Change the numbers of an inserted chart with **Edit Data …** in the context bar or by double-clicking the chart.
+- **100%** shows the shares per category: every column reaches 100%. **Half Donut**, **Semicircle** and **Gauge** draw only half of the circle, from the left over the top to the right.
+
+Everything else is described under [Charts](04-objekte.md#charts) and [Chart data](04-objekte.md#dlg-chart).
+
+### Backgrounds {#simple-elemente-backgrounds}
+
+One click puts a background on the current page: **Colors** (first the colors of the document or the CI), **Gradients** (including "Gradient in the main color" and "Main and secondary color gradient") and **Patterns** such as dots, stripes, checks and waves.
+
+- The background covers the whole page including the bleed.
+- It lies at the very bottom on the layer "Background" and is locked. This way you do not move it by accident when you click on the page.
+- Another background replaces the previous one.
+- **Remove Background** (first entry) takes it away again.
+
+### Mockups {#simple-elemente-mockups}
+
+A **mockup** shows your design on a photo: the flyer in two hands, the business card between fingers, the poster in a frame on the wall, the website on the laptop, the label on the mug. This way you and your customers see how the printed result will look before it goes to the print shop.
+
+The photos are sorted into groups:
+
+| Group | Photos |
+|---|---|
+| **Print** (27) | flyer in hands, in front of a light wall, on the desk, in the old town, as a stack and on the pinboard; A4 sheet; postcards; business cards between fingers, upright, as a stack and front and back; greeting card; invitation with envelope; book; magazine; brochure; notebook; menu; letterhead with envelope; wall calendar; round and square stickers; admission ticket; instant photo |
+| **Devices** (17) | laptop, smartphone (in the hand, with a thumb, landscape, on the desk, two side by side), tablet, monitor, TV, smartwatch, laptop and smartphone together |
+| **Clothing and Bags** (12) | T-shirt (white, black, on a hanger, worn), hoodie, sweatshirt, tote bag, paper bag, apron |
+| **Packaging** (15) | mug, mug in hands, honey jar, wine bottle, cosmetics bottle, can, candle jar, coffee cup (the design follows the curve); coffee bag, shipping box, product box (front and side), pizza box, gift box, label on the lid, tube |
+| **Wall and Frames** (16) | poster in a frame, with tape, on a brick wall and with wooden hangers; picture frame; canvas; three frames; billboard; bus stop; shop window; roll-up; sidewalk sign; door sign |
+
+**Inserting:** Click a photo. After the current page, TANGENTA creates a new page "Mockup" in the size of the photo and places the photo on it. Your page lies in the area of the photo, distorted in perspective and with the light of the photo: shadows and highlights stay, fingers and tape lie over the design. If the photo has several areas (for example the front and back of two business cards), the second area shows the next page.
+
+- If objects are selected when you click, the mockup shows only these objects, for example a logo.
+- If you drag a photo onto the page, it goes to that spot on the current page instead of onto a new page.
+- If a mockup is selected, a click on another photo only changes the photo; what it shows stays.
+
+**It stays live:** If you change your page, the mockup changes along with it right away. A mockup is saved with the document and is included in full resolution when you download as PDF or image. The quickest way to get an image of the mockup is to download the "Mockup" page as PNG or JPG.
+
+In the context bar of a mockup:
+
+| Button | Effect |
+|---|---|
+| **Shows: page …** | which page lies in the area (with several areas, the first one; the others show the following pages) |
+| **Fill** / **Show Whole** | Fill covers the area completely and cuts off what extends beyond it; Show Whole shows the whole page with a white border |
+| **Change Photo** | another photo, same page |
+| **Convert to Image** | the mockup becomes an ordinary photo and no longer changes with the design |
+
+> **Tip:** If the page format matches the photo (A5 portrait for the flyer, 85 × 55 mm for the business card), the design is shown without a border and without bleed. Otherwise, choose **Show Whole**.
+
+The photos were created for TANGENTA with an image AI; they show no real people and no brands. They are stored in the file "mockups.tgm" next to the program. If it is missing, the section shows a note; mockups you have already inserted are kept, because the photo and the areas are stored in the document.
+
+#### Insert Mockup (Advanced) {#dlg-mockup}
+
+In "Advanced", **Edit > Mockup …** opens the same catalog as a dialog: at the top the group and a search field, below them the photos. Under **The mockup shows:**, choose a page or the selected objects; with **On a new page after the current one (in the size of the photo)**, you decide whether the mockup gets its own page or goes in the middle of the current page. A double-click on a photo inserts it right away.
+
+In the property bar of a mockup, you find the same settings as in the context bar of "Simple": which page each area shows, **Fill** or **Show Whole**, **Change Photo …** and **Convert to Image**. Like any object, a mockup can be moved, scaled, rotated and given transparency or a shadow.
+
+### More {#simple-elemente-more}
+
+| Element | Effect |
+|---|---|
+| **Table** | 3 × 3 cells in the middle of the page, see [Table](03-werkzeuge.md#tool-table) |
+| **QR code** | web address, contact or text as a QR code, see [QR code](07-effekte.md#dlg-qrcode) |
+| **QR-bill** | Swiss payment slip with QR code, see [Swiss QR-bill](07-effekte.md#dlg-qrbill) |
+| **Barcode** | EAN-13 and others; change the content in the context bar, see [Barcode](07-effekte.md#barcode) |
+
+## Text {#simple-text}
+
+| Button | Effect |
+|---|---|
+| **Add a Heading** | large title |
+| **Add a Subtitle** | medium size |
+| **Add Body Text** | normal text for further details |
+
+The new text goes in the middle of the page as a **text field** and is selected. Double-click the text to edit it. Change font, size, color and alignment in the [context bar](#simple-context).
+
+### The text field {#simple-textfeld}
+
+A text field wraps the text at its width, like a paragraph in a letter:
+
+- **Typing:** If a line gets too long, the text wraps and the field becomes taller. If you delete text, it becomes shorter again.
+- **Changing the width:** Drag the handle on the left or right. The text wraps anew; the letters stay as they are.
+- **Larger or smaller:** Drag a corner handle. The field grows together with the font, without being distorted.
+- **Rotating:** Drag the round [rotation handle](#simple-handles) below the field.
+
+A new text field is as wide as its sample text; with the letter `T`, it is at least half as wide as the page. If your text gets longer, drag the field wider by its side handle.
+
+Texts from older documents and from some templates do not wrap (artistic text): each line is as long as its text. If you drag a side handle there, the text becomes a text field of this width, with the same font and size. A double-click edits both kinds in the same way.
+
+Other templates have text frames with a fixed height. If you change their text in "Simple", the frame becomes a text field and grows along with the text; this way no text disappears at the bottom of the frame. Frames with several columns and linked frames keep their fixed height.
+
+> **Tip:** In "Advanced", a text field is a paragraph text frame whose height follows the text, see [Text fields with automatic height](06-text.md#text-autoheight).
+
+If the document has a CI package, the texts take its paragraph styles (title, subtitle, body text). Under **Document paragraph styles**, all paragraph styles are shown as samples: a click gives the selected text this style; if no text is selected, it inserts a new text in this style.
+
+> **Tip:** The `T` key inserts a text right away, see [Letters T, R, C and L](#simple-letters).
+
+## Photos {#simple-fotos}
+
+The **Photos** tab is for your own images:
+
+- **Insert Image …** chooses an image file on your computer.
+- Drag images from File Explorer onto the field **Drag your own images here or directly onto the page**, or straight onto the page or onto a photo frame.
+- **Images in the Document** shows the images that are already in the document (those of the current page first). A click inserts an image again; dragging places it at that spot or into a photo frame. If a photo frame is selected, the image goes into the frame.
+- **Search Images on the Internet ›** opens the [Image Search](#simple-bildersuche) tab.
+
+## Image Search {#simple-bildersuche}
+
+The **Image Search** tab contains the complete [Image Search](10-bildersuche.md#dlg-image-search): free photos and icons from Wikimedia Commons, Openverse and other archives, with author and license.
+
+1. Type what the photo should show into the search field, for example "sunflower", and click **Search**.
+2. Click a photo: it goes in the middle of the page. Or drag it to the desired place or onto a photo frame.
+3. If a photo frame is selected, the clicked photo goes into the frame. A double-click shows the photo in a large view.
+
+Under **Photos and Icons**, choose what to search for; **Sources and Licenses** shows the archives, the **free to use only** switch and the keys. **Show:** hides the results of individual archives, **Load More** fetches more results, **Resolution:** determines which version is inserted. Author and license are then in the name of the image (**Layers** tab or Object Manager) and briefly in the status bar. Some archives need a key; how to enter it is described under [Image Search](10-bildersuche.md#dlg-image-search).
+
+> **Caution:** Many free licenses require attribution. Put the credit on your finished work as the license requires.
+
+## Brand {#simple-marke}
+
+The **Brand** tab shows the corporate design of your company or club from the [CI package](17-ci-projekte.md#ci-overview) the document is linked to:
+
+| Part | Effect |
+|---|---|
+| **Brand colors** | One click colors the selected object. The color stays linked to the CI: if the brand color changes in the CI, it follows in the document. |
+| **Fonts** | the allowed fonts; one click gives them to the selected text |
+| **Logos** | one click inserts the logo |
+| **Paragraph styles** | the styles of the CI, as in the Text tab |
+
+If the document is not linked to a CI package, the tab says so and offers **Link CI Package …** (see [Linking a document to a CI](17-ci-projekte.md#dlg-ci-link)). Below it are the **Document colors** to click.
+
+## AI {#simple-ki}
+
+The **AI** tab brings the AI functions together in large buttons. A button is gray as long as nothing suitable is selected; its tooltip gives the reason.
+
+| Button | Effect | Needs |
+|---|---|---|
+| **Draw with AI** | an image model draws the photo as a pencil, charcoal or watercolor picture | AI access with an image model |
+| **Enhance Image** | optimize colors and light with AI | AI access with an image model |
+| **Expand Image** | fills in the missing image up to the page edge with bleed | AI access with an image model |
+| **Increase Resolution** | more pixels for printing; the size on the page stays the same | only this computer |
+| **Cut Out** | removes the background, on this computer without upload | only this computer |
+| **Art Strokes** | pencil, charcoal, watercolor and painting styles like Monet or Van Gogh, without the cloud | only this computer |
+| **Translate Text** | translates the pages of a multilingual document (see [Multilingual documents](11-seiten-ebenen.md#languages)) | AI access |
+| **AI Assistant** | work with the AI in the document: ask, change, design (see [AI Assistant](09-ki.md#docker-ai)) | AI access |
+
+The image buttons open the simple versions of the image tools, see [Editing images](#simple-image). If no AI access is set up yet, **Set Up AI …** leads to **Tools > Options > Global > AI** (see [AI accounts](09-ki.md#dlg-ai-accounts)). For images, you need access to OpenAI or Google Gemini with an API key; the provider bills by usage. Cut Out, Increase Resolution and Art Strokes compute on your computer and cost nothing.
+
+## Layers {#simple-ebenen}
+
+The **Layers** tab lists the objects on the current page. The top is in front.
+
+- **Click** an entry to select the object.
+- **Drag** in the list to change the order: what you drag upwards is then in front of the other objects.
+- The **eye** hides an object and shows it again. Hidden objects appear neither on screen nor in print nor in PDFs and images.
+- The **lock** locks an object: it can no longer be moved or changed. This way you protect a background, for example.
+
+If there is nothing on the page yet, the tab says so. The [Object Manager](11-seiten-ebenen.md#docker-objects) in "Advanced" offers more options.
+
+## Letters T, R, C and L {#simple-letters}
+
+In "Simple", a single letter immediately inserts an object in the middle of the visible page and selects it:
+
+| Key | Inserts |
+|---|---|
+| `T` | a [text field](#simple-textfeld); you can start typing right away |
+| `R` | a rectangle |
+| `C` | a circle |
+| `L` | a line |
+
+The letters only work when you are not editing text and no input field has the cursor. When you type into a text or a field, they write as usual. In "Advanced", these letters have no such effect.
+
+## The context bar {#simple-context}
+
+The context bar at the top shows only the essentials for what you have selected. It is the property bar of "Advanced" in a short form with large buttons.
+
+| Selected | Buttons |
+|---|---|
+| nothing | **Page format** (with **Custom size**), width and height, **Portrait** and **Landscape**, **Background** (color of the pages), **Bleed:** |
+| Text | **Font**, **Smaller**, font size, **Larger**, **Color**, **Bold**, **Italic**, **Alignment** (left, centered, right, justified), **Underline**, **Strikethrough**, **Capitalization**, **List**, **Spacing**, **Transparency**, see [Formatting text](#simple-context-text) |
+| Shape, group, photo frame | **Fill**, **Outline** (width and color, **No Outline**), **Corners** (for rectangles), **Transparency**, **Mirror** |
+| Graphic (multicolored) | **Change Colors** instead of **Fill**, see [Changing colors](#simple-graphics-colors), plus **Outline**, **Transparency** and **Mirror** |
+| Line | **Color**, **Width**, **Dash Type**, **Line Ends** (also **Start** and **End** separately, see [Lines](#simple-elemente-lines)), **Transparency**, **Mirror** |
+| Image | the image tools, see [Editing images](#simple-image); plus **Border**, **Transparency** and **Mirror** |
+| Chart | **Type**, **Edit Data …**, **Colors**, **Legend**, show values, stacked, **Transparency** |
+| Table | **Style**, **Color**, **Lines**, **Transparency**, see [Tables](#simple-elemente-tables) |
+
+For every selection there are also: **Position** (forward and backward, align to the page, see [Position](#simple-position)), **Format Painter** (see [Format Painter](#simple-format-painter)), **Duplicate** (`Ctrl+D`), **Delete** (`Del`), **Lock** or **Unlock** and **More …**.
+
+If the window is narrow, the buttons show only their icon (the name is then in the tooltip), and the font field becomes narrower.
+
+**More …** opens the full dialogs as in "Advanced", depending on the selection for example **Character and Paragraph …**, **Styles …**, **Fill …**, **Fountain Fill …**, **Outline Pen …**, **Corners …**, **Transform …** and **Object Properties …**. With nothing selected, it offers **Page Setup …**, **Background …** and **Manage Pages …**; for an image, all commands of the **Bitmaps** menu.
+
+**Choosing colors:** A color button opens a selection with the CI's **Brand colors**, the **Document colors** and the **Basic colors**; **None** removes the color, **More Colors …** opens the full color dialog. A brand color stays linked to the CI.
+
+**Bleed:** How far backgrounds and images may extend beyond the page edge. Print shops usually require 3 mm. The value also applies to **PDF for the print shop**.
+
+### Formatting text {#simple-context-text}
+
+While you are editing a text, the buttons apply to the selection or to the paragraph containing the cursor; if the text is only selected, they apply to the entire text.
+
+| Button | Effect |
+|---|---|
+| **Underline**, **Strikethrough** | a line under or through the text; a second click removes it |
+| **Capitalization** (aA) | **As Typed**, **UPPERCASE**, **lowercase** or **Small Caps**. Only the display changes: if you choose **As Typed** again, the text appears as you typed it |
+| **List** | **No List**, **Bullets** (•) or **Numbering** (1., 2., 3. …). The numbers count across consecutive numbered paragraphs; each paragraph (`Enter`) is one item of the list |
+| **Spacing** | **Letter spacing** (in thousandths of the font size, −200 to 800; 0 = normal) and **Line spacing** (50 to 300%; 100% = normal), each with a slider. You see the effect while you drag; the whole change is one undo step |
+| **Transparency** | as for shapes, 0% = opaque |
+
+### Lines, border and mirroring {#simple-context-lines}
+
+| Button | Effect |
+|---|---|
+| **Dash Type** (for lines) | solid, dashed, dotted and other line styles |
+| **Line Ends** (for lines) | **No Arrow**, **Arrow at End**, **Arrow at Start**, **Arrows at Both Ends** |
+| **Border** (for images) | a frame around the image: **No Border**, a width (an image without a border gets a dark gray one) and **Border Color …** |
+| **Mirror** | **Mirror Horizontally** (swap left and right) or **Mirror Vertically** (swap top and bottom) |
+
+### Position {#simple-position}
+
+**Position** opens a pop-up with two parts. It stays open until you click next to it, so you can try out several positions one after another.
+
+| Part | Buttons |
+|---|---|
+| **Layer** | **Bring to Front**, **Bring Forward**, **Send Backward**, **Send to Back**. A locked background always stays at the very bottom |
+| **Align to Page** | **Left**, **Center**, **Right**, **Top**, **Middle**, **Bottom**: moves the selection to the edge of the page or to the middle of the page |
+
+If several objects are selected, **Align to Page** moves them as a whole; their positions relative to each other stay the same. Each click is one undo step. If you want to align objects to each other or place them exactly in millimeters, switch to "Advanced" for this step (**Arrange > Align and Distribute**) or use **More … > Transform …**.
+
+### Format Painter {#simple-format-painter}
+
+**Format Painter** (the paint roller) gives an object the look of another one:
+
+1. Select the object that already looks the way you want.
+2. Click **Format Painter** in the context bar (or in the [context menu](#simple-contextmenu)). The mouse pointer becomes a paint roller.
+3. Click the object that should get this formatting. `Esc` cancels.
+
+| From → to | What is transferred |
+|---|---|
+| Text → text | font, size, color, bold, italic and the other character formats, the paragraph format (alignment, spacing), outline and transparency; the text itself stays |
+| Shape → shape | fill, outline (color, width, dash type, line ends) and transparency |
+| Text → shape, shape → text | the color (the text color becomes the fill and vice versa), outline and transparency |
+| from or to an image | border and transparency |
+
+Transferring is one undo step; afterwards the target is selected.
+
+## Handles: resizing and rotating {#simple-handles}
+
+A selected object shows round handles at the corners, bars on the sides and, below it, the **rotation handle**, a round button with an arrow.
+
+| Handle | Effect |
+|---|---|
+| Corner | changes the size evenly; nothing is distorted; a text grows together with its font |
+| Side | changes only the width or height of a shape or an image. A text has only the handles on the left and right: they change the width of the [text field](#simple-textfeld), and the letters stay as they are. A text frame with a fixed height also has the handles at the top and bottom for its height; a rotated text has only the corners |
+| Rotation handle | rotates around the center of the selection. It snaps at 0°, 45°, 90° …; with `Shift` or `Ctrl` it rotates in steps of the [constrain angle](20-optionen.md#opt-ws-edit) (default 15°). The angle is shown next to the mouse pointer, counted clockwise (a quarter turn to the right shows 90°) |
+
+- If several objects are selected or a group contains text, there are only the corners and the rotation handle, so that no font is distorted.
+- Holding `Shift` while dragging a handle changes the size from the center.
+- If the rotation handle would lie below the window, it appears above the object.
+
+In "Advanced", the usual handles apply: a second click on the selection shows the handles for rotating and skewing.
+
+## The context menu {#simple-contextmenu}
+
+In "Simple", a right-click on an object opens a short menu:
+
+| Entry | Effect |
+|---|---|
+| **Edit Chart Data …** | only for a chart, at the top: opens the [Chart data](04-objekte.md#dlg-chart) dialog |
+| **Copy**, **Paste**, **Duplicate**, **Delete** | like `Ctrl+C`, `Ctrl+V`, `Ctrl+D` and `Del` |
+| **Format Painter** | see [Format Painter](#simple-format-painter) |
+| **Align to Page ›** | **Left**, **Center**, **Right**, **Top**, **Middle**, **Bottom**, as under [Position](#simple-position) |
+| **Layer ›** | **Bring to Front**, **Bring Forward**, **Send Backward**, **Send to Back** |
+| **Link …**, **Alt Text …** | a link or a description for screen readers on the object |
+| **Lock Object** or **Unlock Object** | a locked object can no longer be moved or changed |
+| **Group** or **Ungroup** | combines several selected objects into a group or dissolves it again |
+| **All Commands …** | opens the full context menu as in "Advanced" at the same spot |
+
+A right-click on an empty spot offers **Paste**, **Select All** and **All Commands …**.
+
+## Editing images {#simple-image}
+
+When you select an image, the context bar shows the image tools. They offer the image functions of "Advanced" in a simple form: one click or a few suggestions with a preview, at most a **Strength** slider, then **Apply**. **More …** opens the full dialog with all settings in each case. Each **Apply** is one undo step.
+
+| Button | Effect |
+|---|---|
+| **Enhance** | optimize the image with AI: colors, light and sharpness |
+| **Expand** | expand the image with AI, for example to the page edge with bleed |
+| **Cut Out** | remove the background with one click; the arrow next to it opens the **Cutout Assistant …** |
+| **Effects** | art strokes, photo filters, creative and 3D effects with previews |
+| **Crop** | drag a frame around the image and crop |
+| **Straighten** | straighten a tilted horizon with a slider |
+| **Trace** | convert to vectors (SuperTrace) |
+| **Increase Resolution** | more pixels with AI for printing; the size on the page stays the same |
+
+If a button is gray, its tooltip gives the reason, for example "The image is locked. Unlock it first to edit it.".
+
+### Enhance {#simple-image-improve}
+
+The **Enhance Image** dialog offers the suggestions **Natural**, **Vivid**, **Warm**, **Cool** and **Bright**.
+
+- **Enhance with AI** sends the image to the configured AI provider. The AI usually needs half a minute to two minutes. Each request gives one variant; **Apply** takes it, **Another Variant** asks again.
+- **Adjust automatically without AI** balances tones and colors right in TANGENTA, without AI and at no cost.
+
+If there is no AI access with an image model, **Set Up AI …** leads to the options. More information: [Optimize Image with AI](08-bitmaps.md#dlg-ai-image).
+
+### Expand {#simple-image-expand}
+
+The **Expand Image** dialog lets the AI paint the missing image at the edges. Suggestions:
+
+| Suggestion | Effect |
+|---|---|
+| **To the page edge with bleed** | the image then reaches beyond the page edge |
+| **Aspect ratio …** | extends the image to a different aspect ratio |
+| **Fill frame** | fills the photo frame completely |
+| **Free (mm per side) …** | your own measurements per side |
+
+The preview shows the new size in pixels and the checkered border that the AI paints. **Expand with AI** starts. More information: [Expand Image with AI](08-bitmaps.md#dlg-ai-expand).
+
+### Cut Out
+
+**Cut Out** removes the background with one click. The AI model computes on this computer; no image is uploaded. A window shows the steps **Load model**, **AI finds the subject** and **Compute edges**. For difficult images (hair, glass, similar colors), the arrow next to the button opens the [Cutout Assistant](08-bitmaps.md#dlg-cutout-assistant).
+
+### Effects {#simple-image-effects}
+
+The **Effects** dialog shows thumbnails of your photo on the left, sorted into groups:
+
+| Group | Effects |
+|---|---|
+| **Art Strokes** | Pencil, Charcoal, Watercolor, Oil Paint and the painting styles Monet, Renoir, Van Gogh, Seurat and Cézanne |
+| **Photo Filters** | Auto, Warmer, Cooler, Brighter, More vivid, Black and white, Duotone, Blur, Sharper |
+| **Creative** | Vignette, Frame, Mosaic, Crystals, Glass Block, Halftone, Poster, Solarize, Smoked Glass |
+| **3D** | Emboss, Sphere, Bulge, Pinch, Rotate, Perspective, Cylinder, Page Curl |
+
+1. Click a thumbnail. The large preview appears on the right.
+2. Use **Strength:** to set how strongly the effect works.
+3. **Compare before and after** shows the original for comparison.
+4. Click **Apply**.
+
+**More …** opens the full dialog of this effect, see [Bitmap effects](08-bitmaps.md#dlg-bitmap-effects).
+
+### Crop
+
+**Crop** places a frame with handles over the image. Drag the handles until only the desired section lies within the frame, and double-click inside the frame or press `Enter`.
+
+### Straighten {#simple-image-straighten}
+
+Drag the **Rotate:** slider until the horizon or edges are parallel to the guidelines. The border is then cropped so that no empty corners remain. **0°** resets the slider. More information: [Straighten Image](08-bitmaps.md#dlg-straighten).
+
+### Trace {#simple-image-trace}
+
+Tracing turns the image into vector areas that can be enlarged and recolored without loss of quality. Choose a suggestion:
+
+| Suggestion | For |
+|---|---|
+| **Logo** | few clear color areas with smooth edges |
+| **Detailed photo** | many colors and fine details |
+| **Line drawing** | dark lines on a light background, for example a sketch |
+
+More information: [SuperTrace](08-bitmaps.md#dlg-trace).
+
+### Increase Resolution
+
+**Increase Resolution** opens the dialog [Increase Resolution with AI](08-bitmaps.md#dlg-ai-upscale). It upscales photos that are too small for printing, on request all images of the document at once.
+
+### Draw with AI {#simple-image-draw}
+
+Choose a style (**Pencil**, **Charcoal**, **Ink**, **Watercolor**, **Impressionist**) and, if you like, add what you want, for example "soft stroke" or "more color". **Draw** sends the image to the image model. More information: [Draw with AI](08-bitmaps.md#dlg-ai-art).
+
+## Pages: the page strip {#simple-pages}
+
+The page strip at the bottom shows all pages as thumbnails. The current page is highlighted.
+
+| Part | Effect |
+|---|---|
+| Click a page thumbnail | switches to this page |
+| Drag a page thumbnail | reorders the pages (one undo step) |
+| Right-click | **Duplicate** or **Delete** the page |
+| **+** | inserts a page of the same size after the current page |
+| **Grid View** | shows all pages side by side (Multi-Page View); you can also edit them there |
+| Zoom | **Zoom to Page** or a fixed level from 25% to 400% |
+
+In a low window (for example on a small notebook), the strip becomes narrower: the page thumbnails get smaller and carry their own number. This leaves more space for the page.
+
+## Resize {#simple-resize}
+
+**Resize …** in the top bar or in the **File** menu turns your document into the same design in a different format, for example an A4 poster into an Instagram post.
+
+1. Choose a format from the list:
+    - **Paper**: A0 to A6, Letter, Legal, Business card
+    - **Screen and social media**: Instagram post, Instagram square, Instagram story, Facebook post, YouTube thumbnail, Presentation 16:9 (in pixels)
+    - **Custom Size …**: width and height in mm or px
+2. For paper formats, choose the **Orientation:** **Portrait** or **Landscape**. Below the list you can see how large the page will be.
+3. Decide whether a copy is created or this document is changed (see below).
+4. Click **Create Copy** or **Resize**.
+
+| Setting | Effect |
+|---|---|
+| **Change this document** turned off (default) | TANGENTA creates a copy in the new format, for example "Poster (A4 Portrait)". Your document stays as it is. |
+| **Change this document** turned on | changes the format of this document; one undo step |
+
+The content is scaled proportionally and centered; nothing is distorted. If the aspect ratio does not match, space remains at the edge. For a photo, **Expand** (Expand Image with AI) fills it in up to the edge. If the page format is locked by the CI, TANGENTA reports this and changes nothing.
+
+> **Tip:** TANGENTA converts pixel formats to mm at 96 dpi. When you download as an image, the image is created with exactly these pixels.
+
+## Download {#simple-download}
+
+**Download** in the top bar (or **File > Download …**) does not ask for file formats but for the purpose:
+
+| Purpose | Result |
+|---|---|
+| **PDF for the print shop** | trim size with bleed (value from the context bar, otherwise 3 mm), missing bleed mirrored, Prepress preset (CMYK); each page is its own sheet with trim size (TrimBox) and bleed (BleedBox) |
+| **PDF for sending** | small PDF, fonts embedded, text searchable, [links](04-objekte.md#links) clickable |
+| **PNG image** | for screen and web, one image per page |
+| **JPG image** | for photos and email, small files, one image per page |
+| **SVG** | vector graphics for the web, one file per page |
+
+1. Click **Download** and choose the purpose.
+2. Under **Pages:**, choose **All** or **Only** and enter the pages, for example `1-3, 5`.
+3. Click **Download** and choose the folder and file name. For the print shop, TANGENTA suggests "Name – print-ready.pdf".
+
+The status bar then reports where the file is. Images of several pages get a number in the name, for example `Poster-1.png`, `Poster-2.png`. Paper formats are written as images at 150 dpi, screen formats with exactly their pixels.
+
+If the document is linked to a CI, TANGENTA checks the CI rules before writing a PDF, as with **Share as PDF**. CMYK needs Ghostscript; if it is missing, the PDF is still created, and the status bar states what is missing.
+
+> **Caution:** For printing, photos need about 300 dpi at the printed size. How to find photos that are too small and upscale them is shown in [Upscaling images for print](18-ablaeufe.md#workflow-upscale).
+
+More information: [Prepare for print](12-dateien.md#print-ready), [PDF](12-dateien.md#dlg-pdf), [Exporting](12-dateien.md#dlg-export).
+
+## Hints the first time {#simple-hinweise}
+
+The first time you work in "Simple", TANGENTA shows three short hints with an arrow:
+
+1. **Everything to insert** points to the sidebar.
+2. **Edit** points to the context bar.
+3. **Done?** points to **Download**.
+
+**Next** goes to the next hint, **Done** closes the last one, **Skip** closes all of them. The hints appear only when a document is open, never over the start page and never together with the question about the perspective. They do not block anything: you can keep working next to them.
+
+TANGENTA shows the hints only once. **Help > Show Hints Again** (only in "Simple") shows them once more.

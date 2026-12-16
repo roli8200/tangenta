@@ -49,9 +49,9 @@ Se você importar com **Arquivo > Importar …** um arquivo com várias páginas
 
 Se o arquivo tiver de virar um documento próprio, abra-o com **Arquivo > Abrir …** em vez de importá-lo.
 
-### Arquivos do CorelDRAW (CDR, CMX) {#cdr}
+### Arquivos CDR e CMX {#cdr}
 
-O TANGENTA abre arquivos CDR e CMX diretamente, sem nenhum programa adicional. Ele importa curvas, preenchimentos (inclusive preenchimentos gradientes e preenchimentos de malha), contornos, transparência, conteúdos de PowerClip (como SuperClip no TANGENTA), texto, camadas e todas as páginas.
+O TANGENTA abre arquivos CDR e CMX diretamente, sem nenhum programa adicional. Ele importa curvas, preenchimentos (inclusive preenchimentos gradientes e preenchimentos de malha), contornos, transparência, conteúdos de quadros (como SuperClip no TANGENTA), texto, camadas e todas as páginas.
 
 Ao exportar, escolha entre **CDR – desenho vetorial (versão 16, X6)** e **CDR – desenho vetorial (versão 13, X3)** como tipo de arquivo. São gravados curvas, preenchimentos, contornos, camadas e páginas.
 
@@ -257,11 +257,11 @@ As predefinições incluídas são **Pré-impressão**, **Web**, **Distribuiçã
 |---|---|
 | **Geral** | **Intervalo de exportação** (**Documento atual**, **Seleção**, **Página atual**, **Páginas:** p. ex. `1-3, 5`), **Tamanho da página** (**Como definido no TANGENTA** ou **Determinado pelos objetos selecionados**), **Predefinição de PDF:**, **Compatibilidade:** (Acrobat 4.0 a 9.0, PDF/X-1a, PDF/X-3, PDF/A-1b, PDF/A-2b) |
 | **Cor** | **Exportar cores como:** **Nativo** (como no documento, RGB), **RGB**, **CMYK** ou **Tons de cinza**; **Incorporar perfil de cor: sRGB IEC61966-2.1**; **Preservar sobreimpressões do documento** |
-| **Documento** | **Autor:**, **Palavras-chave:**, **Assunto:**, **Otimizar para exibição rápida na web**, **Gerar marcadores** (um por página, com o nome dela), **Gerar miniaturas**, **Ao abrir, exibir:**, **Codificação** ASCII 85 ou binária |
+| **Documento** | **Autor:**, **Palavras-chave:**, **Assunto:**, **Otimizar para exibição rápida na web**, **Incluir hiperlinks** ([links](04-objekte.md#links) clicáveis; desativado em PDF/X), **Gerar marcadores** (um por página, com o nome dela), **Gerar miniaturas**, **Ao abrir, exibir:**, **Codificação** ASCII 85 ou binária, **Acessibilidade**: **Avisar sobre imagens sem texto alternativo** (comprovação) |
 | **Objetos** | **Compactação de bitmap** (nenhuma, ZIP, JPEG com qualidade JPEG), **Redução da resolução de bitmaps** para cor, tons de cinza e monocromático, **Compactar texto e arte de linha**, **Exportar todo o texto como curvas**, **Incorporar fontes no documento**, **Incorporar fontes Base 14**, **Subconjuntos de fontes**, **Renderizar preenchimentos complexos como bitmaps** (para fotocompositoras mais antigas) |
 | **Pré-impressão** | **Limite de sangria:** em mm, **Marcas de impressão**: **Marcas de corte**, **Marcas de registro**, **Informações do arquivo**, **Escalas densitométricas**. Com sangria ou marcas, a página do PDF fica maior; o formato final (TrimBox) e a sangria (BleedBox) são armazenados no PDF. |
 | **Segurança** | **Senha para abrir o documento**, **Senha de permissões**, **Impressão permitida:**, **Alterações permitidas:**, **Permitir a cópia de texto, imagens e outros conteúdos** |
-| **Nenhum problema** / **Problemas** | Comprovação (preflight): lista possíveis problemas com uma explicação. **Não verificar novamente** a desativa. Se ela informar erros, o TANGENTA pergunta antes de gravar o arquivo. |
+| **Nenhum problema** / **Problemas** | Comprovação (preflight): lista possíveis problemas com uma explicação. **Não verificar novamente** a desativa. Se ela informar erros, o TANGENTA pergunta antes de gravar o arquivo. Para bitmaps com menos de 150 dpi (CMYK e PDF/X), ela informa a resolução mais baixa e indica como solução [Aumentar resolução com IA](08-bitmaps.md#dlg-ai-upscale). |
 
 Algumas configurações exigem o Ghostscript: saída em CMYK e em tons de cinza, PDF/X, PDF/A-2b, proteção por senha, autor e palavras-chave, marcadores, miniaturas e exibição rápida na web. Se o Ghostscript estiver faltando, o TANGENTA grava o PDF mesmo assim e informa o que está faltando. A comprovação avisa você antes.
 
@@ -335,7 +335,7 @@ O diálogo mostra quais marcadores o documento contém e quais deles não têm c
 - na pasta "Documentos vinculados", os documentos de onde vêm as [páginas colocadas](#dlg-place-page); a cópia do documento aponta para esses arquivos,
 - o relatório "Info-saida.txt" com tamanhos de página, fontes, imagens e sua resolução efetiva.
 
-Fontes sem arquivo de fonte e imagens abaixo de 200 dpi são informadas no final e no relatório.
+Fontes sem arquivo de fonte e imagens abaixo de 200 dpi são informadas no final e no relatório. Para imagens pequenas demais, a mensagem indica **Bitmaps > Aumentar resolução com IA …** como solução (veja [Aumentar resolução com IA](08-bitmaps.md#dlg-ai-upscale)).
 
 > **Atenção:** Verifique a licença de uma fonte antes de repassar arquivos de fonte.
 
@@ -378,3 +378,5 @@ As gráficas geralmente querem os dados como PDF no **formato final mais sangria
 5. **Salvar como PDF …** – o nome sugerido é "… – pronto-para-impressao.pdf".
 
 O PDF contém o formato final (TrimBox) e a sangria (BleedBox) de cada página, para que a gráfica refile corretamente. O formato do papel não importa aqui: cada página se torna sua própria folha PDF.
+
+> **Dica:** Na perspectiva "Simples", **Baixar > PDF para a gráfica** faz o mesmo em um só passo: sangria da barra contextual (caso contrário, 3 mm), sangria em falta espelhada, predefinição Pré-impressão. Veja [Baixar](21-einfach.md#simple-download).

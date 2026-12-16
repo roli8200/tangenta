@@ -10,13 +10,18 @@
 #include "TextTool.h"
 #include "QrCodeObject.h"
 #include "QrBillObject.h"
+#include "ChartObject.h"
 #include "ImageObject.h"
 
+#include "Theme.h"
+
 #include <QGuiApplication>
+#include <QLocale>
 #include <QMenu>
 #include <QPixmap>
 #include <QtMath>
 
+#include <algorithm>
 #include <cmath>
 
 namespace vek {
@@ -35,6 +40,14 @@ double angleStep()
 bool isCorner(int handle)
 {
     return handle % 2 == 0;
+}
+
+// Kanten, die ein Griff bewegt (0 = oben links, im Uhrzeigersinn; gleiche Abstände beim Ändern der Grösse)
+Qt::Edges handleEdges(int handle)
+{
+    static const Qt::Edges edges[] = {Qt::TopEdge | Qt::LeftEdge, Qt::TopEdge, Qt::TopEdge | Qt::RightEdge, Qt::RightEdge,
+                                      Qt::BottomEdge | Qt::RightEdge, Qt::BottomEdge, Qt::BottomEdge | Qt::LeftEdge, Qt::LeftEdge};
+    return handle >= 0 && handle < 8 ? edges[handle] : Qt::Edges();
 }
 
 double snapAngle(double degrees)
@@ -189,6 +202,8 @@ int PickTool::handleAt(const QPointF& screen) const
         return NoHandle;
     const QRectF bounds = editor().selectionBounds();
     for (int h = 0; h < HandleCount; ++h) {
+        if (!handleShown(h))
+            continue;
         const QPointF d = handleScreenPoint(h, bounds) - screen;
         if (std::abs(d.x()) <= kHandleHit && std::abs(d.y()) <= kHandleHit)
             return h;
@@ -261,12 +276,16 @@ void PickTool::mousePress(QMouseEvent* event, const QPointF& doc)
         const DrawObject* hit = ed.objectAt(doc, m_canvas.pixelsToDoc(4.0));
         if (hit && !ed.isSelected(hit->id()))
             ed.setSelection({hit->id()});
-        if (ed.selection().isEmpty())
+        if (ed.selection().isEmpty()) {
+            if (beginner()) // «Einfach»: Einfügen und Co. auch ohne Auswahl
+                emit m_canvas.contextMenuRequested(event->globalPosition().toPoint());
             return;
+        }
         m_pressDoc = m_currentDoc = doc;
         m_pressScreen = event->position();
         m_preview = QTransform();
         m_drag = hit && !selectionFullyLocked() ? Drag::RightPending : Drag::None;
+        m_dragBounds = ed.selectionBounds();
         if (m_drag == Drag::RightPending)
             prepareSnapping();
         else
@@ -328,7 +347,7 @@ void PickTool::mousePress(QMouseEvent* event, const QPointF& doc)
     }
 
     // Untere Lasche eines ausgewählten Mengentextrahmens: verknüpfen
-    if (const QList<TextFrameGeometry> frames = selectedTextChain(); !frames.isEmpty()) {
+    if (const QList<TextFrameGeometry> frames = beginner() ? QList<TextFrameGeometry>() : selectedTextChain(); !frames.isEmpty()) {
         if (const int tab = m_canvas.textLinkTabAt(event->position(), frames); tab >= 0) {
             const NodeId from = frames[tab].id;
             m_canvas.setTool(ToolId::Text);
@@ -338,6 +357,12 @@ void PickTool::mousePress(QMouseEvent* event, const QPointF& doc)
     }
 
     if (!ed.selection().isEmpty() && !selectionFullyLocked()) {
+        if (beginner() && hitsRotateHandle(event->position())) {
+            m_drag = Drag::Rotate;
+            m_dragBounds = ed.selectionBounds();
+            m_rotateCenter = m_dragBounds.center();
+            return;
+        }
         if (m_mode == Mode::Rotate && hitsCenter(event->position())) {
             m_drag = Drag::Center;
             return;
@@ -406,6 +431,7 @@ void PickTool::prepareSnapping()
 {
     const Editor& ed = editor();
     m_snapEngine.emplace(m_canvas, ed.selection());
+    m_snapEngine->prepareSpacing(m_canvas, ed.selection()); // gleiche Abstände, Seitenmitte (B3)
     m_snapSources.clear();
     m_baselineSources.clear();
     for (const DrawObject* o : ed.selectedObjects()) {
@@ -518,7 +544,7 @@ void PickTool::mouseMove(QMouseEvent* event, const QPointF& doc)
     default:
         break;
     }
-    if (m_drag == Drag::Move || m_drag == Drag::Handle || m_drag == Drag::RightMove)
+    if (m_drag == Drag::Move || m_drag == Drag::Handle || m_drag == Drag::RightMove || m_drag == Drag::Rotate)
         m_preview = computePreview(doc, event->modifiers());
     m_canvas.update();
 }
@@ -542,7 +568,7 @@ void PickTool::mouseDoubleClick(QMouseEvent* event, const QPointF& doc)
         return;
     }
     if (const DrawObject* code = editor().objectAt(doc, m_canvas.pixelsToDoc(3.0));
-        code && (node_cast<QrCodeObject>(code) || node_cast<QrBillObject>(code)) && !editor().isLocked(code->id())) {
+        code && (node_cast<QrCodeObject>(code) || node_cast<QrBillObject>(code) || node_cast<ChartObject>(code)) && !editor().isLocked(code->id())) {
         m_drag = Drag::None;
         emit m_canvas.objectEditRequested(code->id());
         return;
@@ -661,14 +687,20 @@ void PickTool::mouseRelease(QMouseEvent* event, const QPointF& doc)
     Editor& ed = editor();
     switch (m_drag) {
     case Drag::Pending:
-        // Zweiter Klick auf die bestehende Auswahl: Skalieren <-> Drehen/Neigen
-        if (m_clickOnSelected)
+        // Zweiter Klick auf die bestehende Auswahl: Skalieren <-> Drehen/Neigen (Einsteiger drehen am Drehgriff)
+        if (m_clickOnSelected && !beginner())
             m_mode = m_mode == Mode::Scale ? Mode::Rotate : Mode::Scale;
+        break;
+    case Drag::Rotate:
+        m_preview = computePreview(doc, event->modifiers());
+        commitPreview();
         break;
     case Drag::Move:
     case Drag::Handle:
         m_preview = computePreview(doc, event->modifiers());
-        if (Options::instance().integer(QStringLiteral("ws/tools/pick/modifiers")) == 1
+        if (m_drag == Drag::Handle && beginner() && !m_leaveCopy && m_stamps.isEmpty() && commitBeginnerHandle()) {
+            // Einsteiger: Ecke samt Schrift, Seitengriff an Grafiktext = Textfeld
+        } else if (Options::instance().integer(QStringLiteral("ws/tools/pick/modifiers")) == 1
             && (event->modifiers() & Qt::ControlModifier) && !m_preview.isIdentity() && m_stamps.isEmpty())
             ed.duplicateSelectionWith(m_preview, QObject::tr("Duplizieren"));
         else if (m_leaveCopy || !m_stamps.isEmpty())
@@ -764,9 +796,32 @@ QTransform PickTool::computePreview(const QPointF& doc, Qt::KeyboardModifiers mo
     QPointF delta = doc - m_pressDoc;
     m_snapResult = SnapResult();
 
+    if (m_drag == Drag::Rotate) {
+        // Drehgriff (Einsteiger): um die Mitte der Auswahl. Ein einzelnes Objekt rastet bei Vielfachen von 45° ein (3°
+        // Fang), mit Umschalt in den Winkelschritten der Optionen
+        const QPointF c = m_rotateCenter;
+        const QPointF a = m_pressDoc - c;
+        const QPointF n = doc - c;
+        double deg = normalizeDegrees(qRadiansToDegrees(std::atan2(n.y(), n.x()) - std::atan2(a.y(), a.x())));
+        const QList<const DrawObject*> objects = editor().selectedObjects();
+        const double start = objects.size() == 1 ? objects.first()->rotationAngle() : 0.0;
+        if (mods & (Qt::ShiftModifier | Qt::ControlModifier)) {
+            deg = snapAngle(start + deg) - start;
+        } else {
+            const double magnet = std::round((start + deg) / 45.0) * 45.0;
+            if (std::abs(start + deg - magnet) < 3.0)
+                deg = magnet - start;
+        }
+        return xform::rotation(deg, c);
+    }
+
     if (m_drag == Drag::Move || m_drag == Drag::RightMove) {
+        // Gleiche Abstände (B3): nur Richtungen, die das übrige Einrasten nicht festgelegt hat
+        bool lockX = false, lockY = false;
         if (ctrl) { // nur waagrecht oder senkrecht; die freie Richtung rastet weiter ein (ROKA 06.12.)
             const bool horizontal = std::abs(delta.x()) > std::abs(delta.y());
+            lockX = !horizontal;
+            lockY = horizontal;
             if (horizontal)
                 delta.setY(0);
             else
@@ -780,18 +835,24 @@ QTransform PickTool::computePreview(const QPointF& doc, Qt::KeyboardModifiers mo
                     else
                         delta.setY(snapped.y());
                     m_snapResult = r;
+                    lockX = lockY = true;
                 }
             }
         } else if (m_snapEngine) {
             const QPointF raw = delta;
             delta = m_snapEngine->snapDelta(m_snapSources, delta, &m_snapResult);
+            lockX = std::abs(delta.x() - raw.x()) > 1e-9;
+            lockY = std::abs(delta.y() - raw.y()) > 1e-9;
             // Sonst rastet womöglich Mitte oder Rand des Textrahmens an einer Rasterlinie ein
             SnapResult base;
             if (const std::optional<double> y = m_snapEngine->snapBaselineY(m_baselineSources, QPointF(delta.x(), raw.y()), &base)) {
                 delta.setY(*y);
                 m_snapResult = base;
+                lockY = true;
             }
         }
+        if (m_snapEngine)
+            delta = m_snapEngine->snapSpacing(m_dragBounds, delta, lockX, lockY, &m_snapResult);
         return xform::translation(delta);
     }
 
@@ -824,6 +885,20 @@ QTransform PickTool::computePreview(const QPointF& doc, Qt::KeyboardModifiers mo
                     m_snapResult = r;
                     m_snapResult.point = anchor + v0 * s;
                 }
+                // Gleiche Abstände (B3): bewegte Kante der Ecke einrasten; die Richtung mit der kleineren Änderung des
+                // Faktors gilt (von der Mitte aus nur anzeigen)
+                if (m_snapEngine->spacingEnabled() && !m_snapResult.snapped() && !shift && s > 0.0) {
+                    const QPointF moved = anchor + v0 * s;
+                    const QPointF c = m_snapEngine->snapSpacingEdges(xform::scaling(s, s, anchor).mapRect(b), handleEdges(m_handle),
+                                                                     false, false, nullptr);
+                    const double sx = c.x() != 0.0 && std::abs(v0.x()) > 1e-9 ? (moved.x() + c.x() - anchor.x()) / v0.x() : s;
+                    const double sy = c.y() != 0.0 && std::abs(v0.y()) > 1e-9 ? (moved.y() + c.y() - anchor.y()) / v0.y() : s;
+                    if (sx != s && (sy == s || std::abs(sx - s) <= std::abs(sy - s)))
+                        s = sx;
+                    else if (sy != s)
+                        s = sy;
+                }
+                m_snapEngine->markSpacing(xform::scaling(s, s, anchor).mapRect(b), false, &m_snapResult);
             }
             return xform::scaling(s, s, anchor);
         }
@@ -831,6 +906,20 @@ QTransform PickTool::computePreview(const QPointF& doc, Qt::KeyboardModifiers mo
             m_snapResult = m_snapEngine->snap(grabbed + delta);
             if (m_snapResult.snapped())
                 delta = m_snapResult.point - grabbed;
+            // Gleiche Abstände (B3): die bewegte Kante (Seitengriff) einrasten, wenn sonst nichts eingerastet ist
+            else if (!isCorner(m_handle) && !shift) {
+                QRectF moved = b;
+                if (m_handle == Left)
+                    moved.setLeft(b.left() + delta.x());
+                else if (m_handle == Right)
+                    moved.setRight(b.right() + delta.x());
+                else if (m_handle == Top)
+                    moved.setTop(b.top() + delta.y());
+                else
+                    moved.setBottom(b.bottom() + delta.y());
+                if (moved.width() > 0 && moved.height() > 0)
+                    delta += m_snapEngine->snapSpacingEdges(moved, handleEdges(m_handle), false, false, nullptr);
+            }
         }
         const QPointF v0 = grabbed - anchor;
         const QPointF v1 = grabbed + delta - anchor;
@@ -852,6 +941,8 @@ QTransform PickTool::computePreview(const QPointF& doc, Qt::KeyboardModifiers mo
             if (ctrl)
                 sy = snapScale(sy);
         }
+        if (m_snapEngine) // gleiche Abstände an der neuen Grösse anzeigen (B3)
+            m_snapEngine->markSpacing(xform::scaling(sx, sy, anchor).mapRect(b), false, &m_snapResult);
         return xform::scaling(sx, sy, anchor);
     }
 
@@ -887,6 +978,8 @@ QString PickTool::dragLabel() const
 {
     if (m_drag == Drag::Move)
         return QObject::tr("Verschieben");
+    if (m_drag == Drag::Rotate)
+        return QObject::tr("Drehen");
     if (m_mode == Mode::Scale)
         return isCorner(m_handle) ? QObject::tr("Skalieren") : QObject::tr("Strecken");
     return isCorner(m_handle) ? QObject::tr("Drehen") : QObject::tr("Neigen");
@@ -925,8 +1018,14 @@ void PickTool::cancelDrag()
 
 void PickTool::updateHoverCursor(const QPointF& screen, const QPointF& doc)
 {
+    if (m_pickTarget || m_placeInFront)
+        return; // der Mauszeiger zeigt, dass ein Ziel gesucht wird (bis zum Klick oder Esc)
     const Editor& ed = editor();
     if (!ed.selection().isEmpty()) {
+        if (beginner() && !selectionFullyLocked() && hitsRotateHandle(screen)) {
+            m_canvas.setCursor(rotateCursor());
+            return;
+        }
         if (m_mode == Mode::Rotate && hitsCenter(screen)) {
             m_canvas.setCursor(Qt::CrossCursor);
             return;
@@ -1109,7 +1208,7 @@ void PickTool::paintOverlay(QPainter& p)
         p.drawLine(QPointF(0, s.y()), QPointF(m_canvas.width(), s.y()));
         p.drawLine(QPointF(s.x(), 0), QPointF(s.x(), m_canvas.height()));
     }
-    if ((m_drag == Drag::Move || m_drag == Drag::Handle || m_drag == Drag::RightMove) && !m_preview.isIdentity()) {
+    if ((m_drag == Drag::Move || m_drag == Drag::Handle || m_drag == Drag::RightMove || m_drag == Drag::Rotate) && !m_preview.isIdentity()) {
         // Vorschau: Original bleibt stehen, die neue Lage erscheint als blauer Umriss. "Komplexe
         // Objekte neu zeichnen": nach der Verzögerung erscheint das Objekt selbst
         const Options& opt = Options::instance();
@@ -1138,6 +1237,27 @@ void PickTool::paintOverlay(QPainter& p)
             p.drawLine(s - QPointF(0, 5), s + QPointF(0, 5));
         }
         m_canvas.paintSnapHint(p, m_snapResult);
+        if (m_drag == Drag::Rotate && !std::isnan(m_hover.x())) {
+            // Winkel neben dem Mauszeiger, für Einsteiger im Uhrzeigersinn (eine Vierteldrehung nach rechts = 90°; die
+            // Eigenschaftsleiste von «Fortgeschritten» zählt weiter gegen den Uhrzeigersinn)
+            const QList<const DrawObject*> objects = ed.selectedObjects();
+            const double turned = qRadiansToDegrees(std::atan2(m_preview.m12(), m_preview.m11()));
+            double angle = objects.size() == 1 ? objects.first()->rotationAngle() + turned : turned;
+            angle = std::fmod(std::fmod(angle, 360.0) + 360.0, 360.0);
+            if (angle > 359.95)
+                angle = 0.0;
+            const QString tip = QStringLiteral("%1°").arg(QLocale().toString(angle, 'f', 0));
+            QFont f = m_canvas.font();
+            p.setFont(f);
+            const QPointF at = m_canvas.toScreen(m_hover) + QPointF(16, 18);
+            const QRectF box = QFontMetricsF(f).boundingRect(tip).adjusted(-6, -3, 6, 3).translated(at);
+            p.setRenderHint(QPainter::Antialiasing);
+            p.setPen(Qt::NoPen);
+            p.setBrush(QColor(0x2b, 0x2d, 0x31, 230));
+            p.drawRoundedRect(box, 4, 4);
+            p.setPen(Qt::white);
+            p.drawText(box, Qt::AlignCenter, tip);
+        }
     } else if (m_drag == Drag::Marquee) {
         QPen pen(QColor(80, 80, 80), 1.0, Qt::DashLine);
         p.setPen(pen);
@@ -1145,6 +1265,8 @@ void PickTool::paintOverlay(QPainter& p)
         p.drawRect(QRectF(m_canvas.toScreen(m_pressDoc), m_canvas.toScreen(m_currentDoc)).normalized());
     } else if (selectionFullyLocked()) {
         paintLockHandles(p, ed.selectionBounds());
+    } else if (!ed.selection().isEmpty() && beginner()) {
+        paintBeginnerHandles(p, ed.selectionBounds()); // ohne Laschen zum Verketten
     } else if (!ed.selection().isEmpty()) {
         paintHandles(p, ed.selectionBounds());
         m_canvas.paintTextChain(p, selectedTextChain(), std::nullopt);
@@ -1168,6 +1290,149 @@ QList<TextFrameGeometry> PickTool::selectedTextChain() const
 QPointF PickTool::guidePivot(const Guide& g) const
 {
     return m_guidePivot.value_or(g.anchor);
+}
+
+// --- Griffe für Einsteiger («Einfach», ROKA 15.12.2026) ---------------------------------------------------------------
+
+namespace {
+
+constexpr double kRotateHandleRadius = 10.0; // px
+constexpr double kRotateHandleGap = 26.0;    // Abstand der Mitte vom unteren Griff, px
+
+bool containsText(const Node& n)
+{
+    if (node_cast<TextObject>(&n))
+        return true;
+    for (int i = 0; i < n.childCount(); ++i)
+        if (containsText(*n.child(i)))
+            return true;
+    return false;
+}
+
+} // namespace
+
+bool PickTool::beginner() const
+{
+    return m_canvas.beginnerHandles();
+}
+
+const TextObject* PickTool::widthAdjustableText() const
+{
+    const QList<const DrawObject*> objects = editor().selectedObjects();
+    if (objects.size() != 1)
+        return nullptr;
+    const auto* text = node_cast<TextObject>(objects.first());
+    return text && Editor::textWidthAdjustable(*text) ? text : nullptr;
+}
+
+bool PickTool::handleShown(int handle) const
+{
+    if (!beginner())
+        return true;
+    // Waagrechte bzw. senkrechte Linie: nur die Griffe an den Enden (Ecken und die Griffe der fehlenden Höhe bzw.
+    // Breite lägen doppelt übereinander)
+    const QRectF bounds = editor().selectionBounds();
+    const bool flat = bounds.height() < 1e-3;
+    const bool thin = bounds.width() < 1e-3;
+    if (isCorner(handle))
+        return !flat && !thin;
+    if ((handle == Top || handle == Bottom) && flat)
+        return false;
+    if ((handle == Left || handle == Right) && thin)
+        return false;
+    // Text darin (auch in Gruppen): Seiten- und obere/untere Griffe würden die Schrift strecken
+    const QList<const DrawObject*> objects = editor().selectedObjects();
+    if (std::none_of(objects.begin(), objects.end(), [](const DrawObject* o) { return containsText(*o); }))
+        return true;
+    const TextObject* text = widthAdjustableText();
+    if (!text)
+        return false;
+    if (handle == Left || handle == Right)
+        return true; // Breite (Grafiktext wird zum Textfeld)
+    return text->kind() == TextObject::Kind::Paragraph && !text->growsWithText(); // fester Rahmen: Höhe ohne Strecken
+}
+
+QPointF PickTool::rotateHandlePoint(const QRectF& bounds) const
+{
+    const QPointF bottom = handleScreenPoint(Bottom, bounds);
+    if (bottom.y() + kRotateHandleGap + kRotateHandleRadius + 2.0 <= m_canvas.height())
+        return bottom + QPointF(0, kRotateHandleGap);
+    return handleScreenPoint(Top, bounds) - QPointF(0, kRotateHandleGap); // unten kein Platz: darüber
+}
+
+bool PickTool::hitsRotateHandle(const QPointF& screen) const
+{
+    if (editor().selection().isEmpty())
+        return false;
+    const QPointF d = rotateHandlePoint(editor().selectionBounds()) - screen;
+    return std::hypot(d.x(), d.y()) <= kRotateHandleRadius + 2.0;
+}
+
+bool PickTool::commitBeginnerHandle()
+{
+    Editor& ed = editor();
+    if (m_preview.isIdentity())
+        return true;
+    if (isCorner(m_handle)) {
+        // Ecke: gleichmässig, die Schrift von Textfeldern und Mengentext wächst mit
+        m_centerSet = false;
+        ed.scaleSelectionWithText(m_preview, m_preview.m11(), QObject::tr("Skalieren"));
+        return true;
+    }
+    const TextObject* text = widthAdjustableText();
+    if (!text || (m_handle != Left && m_handle != Right) || text->kind() != TextObject::Kind::Artistic)
+        return false; // Mengentext: der Rahmen nimmt die Breite auf (wie bisher)
+    // Grafiktext am Seitengriff: wird zum Textfeld in der neuen Breite
+    const QRectF moved = m_preview.mapRect(m_dragBounds);
+    m_centerSet = false;
+    return ed.setTextFrameSpan(text->id(), moved.left(), moved.right(), m_handle == Left, QObject::tr("Textbreite"));
+}
+
+void PickTool::paintBeginnerHandles(QPainter& p, const QRectF& bounds) const
+{
+    p.save();
+    p.setRenderHint(QPainter::Antialiasing);
+    const QColor accent = theme::color(theme::Ui::Accent);
+    // Rahmen durch die Griffe
+    const QRectF box = m_canvas.viewTransform().mapRect(bounds).adjusted(-kHandleOffset, -kHandleOffset, kHandleOffset, kHandleOffset);
+    p.setPen(QPen(accent, 1.0));
+    p.setBrush(Qt::NoBrush);
+    p.drawRect(box);
+    p.setPen(QPen(accent, 1.2));
+    p.setBrush(Qt::white);
+    for (int h = 0; h < HandleCount; ++h) {
+        if (!handleShown(h))
+            continue;
+        const QPointF c = handleScreenPoint(h, bounds);
+        if (isCorner(h)) {
+            p.drawEllipse(c, 5.0, 5.0);
+        } else {
+            // Seiten: kleine Balken längs der Kante
+            const bool horizontal = h == Top || h == Bottom;
+            const QSizeF s = horizontal ? QSizeF(16, 6) : QSizeF(6, 16);
+            p.drawRoundedRect(QRectF(c - QPointF(s.width() / 2, s.height() / 2), s), 3, 3);
+        }
+    }
+    // Drehgriff: Kreis mit Pfeil
+    const QPointF r = rotateHandlePoint(bounds);
+    p.setPen(QPen(QColor(0, 0, 0, 40), 3.0));
+    p.drawEllipse(r, kRotateHandleRadius, kRotateHandleRadius);
+    p.setPen(QPen(accent, 1.2));
+    p.setBrush(Qt::white);
+    p.drawEllipse(r, kRotateHandleRadius, kRotateHandleRadius);
+    QPen glyph(QColor(0x3a, 0x3d, 0x42), 1.4);
+    glyph.setCapStyle(Qt::RoundCap);
+    p.setPen(glyph);
+    p.setBrush(Qt::NoBrush);
+    const QRectF arc(r.x() - 5.0, r.y() - 5.0, 10.0, 10.0);
+    p.drawArc(arc, 60 * 16, 280 * 16);
+    // Pfeilspitze am Bogenende (oben rechts)
+    const double t = qDegreesToRadians(60.0);
+    const QPointF tip(r.x() + 5.0 * std::cos(t), r.y() - 5.0 * std::sin(t));
+    p.setBrush(QColor(0x3a, 0x3d, 0x42));
+    p.setPen(Qt::NoPen);
+    p.drawPolygon(QPolygonF{tip + QPointF(-3.2, -1.6), tip + QPointF(1.6, -0.4), tip + QPointF(-0.8, 3.0)});
+    p.restore();
 }
 
 void PickTool::paintGuideHandles(QPainter& p) const

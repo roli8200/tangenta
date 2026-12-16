@@ -207,6 +207,8 @@ The top shows what is selected (one object with its type, or the number of objec
 | **Merge mode:** | how the object is combined with what lies beneath it; see [Effects](07-effekte.md) |
 | **Blur:** | Gaussian blur in mm |
 | **Locked** | locks the object against selection and changes |
+| **Link:** | web address, email address, phone number or `#seite-N` (a page of the document); invalid addresses stay outlined in red and change nothing. **…** opens the dialog for [inserting a link](04-objekte.md#dlg-link) |
+| **Alt text:** | short description for screen readers; **…** opens the [Alt text](04-objekte.md#dlg-alt-text) dialog |
 
 ## Picking up colors with the eyedropper
 

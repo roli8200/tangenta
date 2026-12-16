@@ -2,6 +2,8 @@
 
 Este capítulo muestra dónde se encuentra cada cosa en la ventana principal: menús, barras, caja de herramientas, paleta de colores, ventanas acoplables, barra de estado y reglas. También trata el zoom y los modos de vista, las distintas ventanas de documento y el intercambio a través del portapapeles.
 
+Aquí se describe la perspectiva «Avanzado», con todas las herramientas. La perspectiva «Sencillo» muestra en su lugar una barra lateral con plantillas, elementos, texto y fotos, una barra contextual reducida y la tira de páginas; tiene su propio capítulo: [Trabajar de forma sencilla](21-einfach.md). Puede cambiar en cualquier momento con el botón de arriba a la derecha, junto a los menús, que muestra la perspectiva actual, o en **Ventana > Perspectiva**; el documento no cambia.
+
 ## La ventana principal de un vistazo
 
 ![ventana principal con las áreas rotuladas (barra de menús, barra estándar, barra de propiedades, caja de herramientas, área de dibujo con reglas, pestañas de página, ventanas acoplables, paleta de colores, barra de estado)](img/main-window.png)
@@ -26,16 +28,16 @@ Qué barras se muestran se elige en **Herramientas > Opciones > Espacio de traba
 | Menú | Contenido |
 |---|---|
 | Archivo | Nuevo, Abrir, Cerrar, Guardar, Importar, Búsqueda de imágenes, Exportar, Compartir como PDF, Imprimir, Vista previa de impresión, Imposición, Salir |
-| Edición | Deshacer, Repetir, portapapeles, Símbolo, Insertar código QR, código de barras y factura QR suiza, Duplicar, Clonar, Duplicar por pasos, Seleccionar todo, Buscar y reemplazar, Propiedades de objeto |
+| Edición | Deshacer, Repetir, portapapeles, Símbolo, Insertar código QR, código de barras, factura QR suiza y gráfico, Duplicar, Clonar, Duplicar por pasos, Seleccionar todo, Buscar y reemplazar, Propiedades de objeto |
 | Ver | modos de vista, Vista de varias páginas, Vista previa a pantalla completa, Zoom, Reglas, Líneas guía, Cuadrícula, Ajustar a, Tamaño de la interfaz, Idioma |
 | Diseño | insertar, duplicar, cambiar el nombre, eliminar, mover y recorrer páginas, cambiar la orientación |
 | Organizar | Transformaciones, Alinear y distribuir, Orden, Agrupar, Convertir en curvas, Combinar, Dar forma, Bloquear, Reflejar, Relleno, Contorno |
 | Efectos | Desenfoque, Transparencia, Ajustar, Corrección, Mezcla, Silueta, Envoltura, Extrusión, Lente, Perspectiva, SuperClip y más |
-| Mapas de bits | Búsqueda de imágenes, Optimizar imagen con IA, Asistente de recorte (también con IA), vectorización, efectos de mapa de bits |
+| Mapas de bits | Búsqueda de imágenes, Optimizar imagen con IA, Aumentar resolución con IA, Ampliar la imagen con IA, Asistente de recorte (también con IA), vectorización, efectos de mapa de bits |
 | Texto | Adaptar texto a trayecto, Viñetas, Letra capitular, Marcos de texto de párrafo, Revisión ortográfica |
 | Tabla | insertar, seleccionar, eliminar y distribuir tablas, combinar celdas |
 | Herramientas | Opciones, Asistente de IA, Scripts |
-| Ventana | organizar y cambiar ventanas de documento, Ventanas acoplables |
+| Ventana | organizar y cambiar ventanas de documento, Ventanas acoplables, Perspectiva |
 | Ayuda | Contenido de la ayuda, TANGENTA en la Web, Buscar nueva versión, Acerca de TANGENTA |
 
 La mayoría de los comandos de menú muestran un icono y, si lo hay, el atajo de teclado. Al hacer clic con el botón derecho en los objetos, TANGENTA muestra un menú contextual: Agrupar, Convertir en curvas, Separar, Deshacer, Cortar, Copiar, Eliminar, Bloquear objeto y Orden.

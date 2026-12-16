@@ -2,6 +2,8 @@
 
 Dieses Kapitel zeigt, wo im Hauptfenster was liegt: Menüs, Leisten, Hilfsmittelpalette, Farbpalette, Andockfenster, Statusleiste und Lineale. Dazu kommen Zoom und Ansichtsarten, mehrere Dokumentfenster und der Austausch über die Zwischenablage.
 
+Beschrieben ist die Perspektive «Fortgeschritten» mit allen Werkzeugen. Die Perspektive «Einfach» zeigt stattdessen eine Seitenleiste mit Vorlagen, Elementen, Text und Fotos, eine schlanke Kontextleiste und den Seitenstreifen; sie hat ein eigenes Kapitel: [Einfach arbeiten](21-einfach.md). Sie wechseln jederzeit mit dem Knopf oben rechts neben den Menüs, der die aktuelle Perspektive zeigt, oder unter **Fenster > Perspektive**; das Dokument bleibt dabei, wie es ist.
+
 ## Das Hauptfenster im Überblick
 
 ![Hauptfenster mit beschrifteten Bereichen (Menüleiste, Standardleiste, Eigenschaftsleiste, Hilfsmittelpalette, Zeichenfläche mit Linealen, Seitenreiter, Andockfenster, Farbpalette, Statusleiste)](img/main-window.png)
@@ -26,16 +28,16 @@ Welche Leisten sichtbar sind, stellen Sie unter **Extras > Optionen > Arbeitsber
 | Menü | Inhalt |
 |---|---|
 | Datei | Neu, Öffnen, Schliessen, Speichern, Importieren, Bildersuche, Exportieren, Als PDF freigeben, Drucken, Druckvorschau, Ausschiessen, Beenden |
-| Bearbeiten | Rückgängig, Wiederholen, Zwischenablage, Symbol, QR-Code, Strichcode und Schweizer QR-Rechnung einfügen, Duplizieren, Klonen, Vielfach duplizieren, Alles auswählen, Suchen und ersetzen, Objekteigenschaften |
+| Bearbeiten | Rückgängig, Wiederholen, Zwischenablage, Symbol, QR-Code, Strichcode, Schweizer QR-Rechnung und Diagramm einfügen, Duplizieren, Klonen, Vielfach duplizieren, Alles auswählen, Suchen und ersetzen, Objekteigenschaften |
 | Ansicht | Ansichtsarten, Mehrseitenansicht, Ganzseitenvorschau, Zoom, Lineale, Hilfslinien, Gitter, Ausrichten an, Oberflächengrösse, Sprache |
 | Layout | Seiten einfügen, duplizieren, umbenennen, löschen, verschieben, blättern, Ausrichtung wechseln |
 | Anordnen | Änderungen, Ausrichten und verteilen, Anordnung, Gruppieren, In Kurven konvertieren, Kombinieren, Formen, Sperren, Spiegeln, Füllung, Kontur |
 | Effekte | Blur (Unschärfe), Transparenz, Anpassen, Korrektur, Überblendung, Kontur, Hülle, Extrudieren, Linse, Perspektive, SuperClip und weitere |
-| Bitmaps | Bildersuche, Bild mit KI optimieren, Freistellungs-Assistent (auch mit KI), Vektorisierung, Bitmap-Effekte |
+| Bitmaps | Bildersuche, Bild mit KI optimieren, Auflösung mit KI erhöhen, Bild mit KI erweitern, Freistellungs-Assistent (auch mit KI), Vektorisierung, Bitmap-Effekte |
 | Text | Text an Pfad anpassen, Aufzählungszeichen, Initiale, Mengentextrahmen, Rechtschreibprüfung |
 | Tabelle | Tabellen einfügen, auswählen, löschen, verteilen, Zellen verbinden |
 | Extras | Optionen, KI-Assistent, Skripte |
-| Fenster | Dokumentfenster anordnen und wechseln, Andockfenster |
+| Fenster | Dokumentfenster anordnen und wechseln, Andockfenster, Perspektive |
 | Hilfe | Hilfe-Inhalt, TANGENTA im Web, Nach neuer Version suchen, Über TANGENTA |
 
 Neben den meisten Menübefehlen stehen ein Symbol und, falls vorhanden, das Tastenkürzel. Einen Rechtsklick auf Objekte beantwortet TANGENTA mit einem Kontextmenü: Gruppieren, In Kurven konvertieren, Kombination aufheben, Rückgängig, Ausschneiden, Kopieren, Löschen, Objekt sperren und Anordnung.

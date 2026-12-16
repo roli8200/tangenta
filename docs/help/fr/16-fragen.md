@@ -40,6 +40,10 @@ Réglez un autre niveau sous **Affichage > Taille de l'interface** (70% à 200%)
 
 **Aide > Rechercher une nouvelle version …** interroge GitHub sur la dernière version publiée. Si l'option « Rechercher les nouvelles versions au démarrage » est activée sous **Outils > Options > Espace de travail > Général**, TANGENTA effectue cette vérification à chaque démarrage. Seule la liste publique des versions est consultée, sans aucune information vous concernant. **Aide > À propos de TANGENTA …** affiche la version installée.
 
+### Comment modifier plus tard les polices, les modèles de documents ou les modèles d'IA ? (Windows)
+
+Ouvrez **Paramètres > Applications > TANGENTA > Modifier** et choisissez **Modifier** dans le setup. Les onglets **Modèles d’IA**, **Polices** et **Gabarits** (les modèles de documents) montrent ce qui est installé ; cochez ou décochez les cases et cliquez sur **Appliquer**. Si le setup n'a pas conservé de copie de lui-même, il demande le setup de la version installée ou le télécharge. Voir [Modifier, réparer ou supprimer plus tard](01-erste-schritte.md#setup-maintenance).
+
 ## IA
 
 ### Le champ d'accès IA est grisé
@@ -95,6 +99,10 @@ Lors de la première utilisation du détourage local, TANGENTA télécharge en o
 
 Pour les fichiers EPS, PS et les anciens fichiers AI, TANGENTA utilise le programme Ghostscript. Il est inclus dans les paquets Windows. Sous Linux et macOS, installez Ghostscript vous-même, par exemple avec `sudo apt install ghostscript` ou via Homebrew. Si TANGENTA signale « Impossible de démarrer Ghostscript. », il manque ou ne se trouve pas dans le chemin de recherche.
 
+### Le détourage ou l'augmentation de la résolution prend beaucoup de temps
+
+Ces modèles d'IA calculent sur votre ordinateur. Sur une carte graphique, ils sont bien plus rapides que sur le processeur. Vérifiez sous **Outils > Options > Global > IA** le champ **Carte graphique pour les modèles d’IA :** ; **Automatique** choisit la carte dédiée dotée du plus de mémoire (voir [Carte graphique pour les modèles d'IA](09-ki.md#ai-gpu)). Si la barre d'état signale qu'un modèle continue de calculer sur le processeur, la mémoire de la carte ne suffit pas pour ce modèle. Pour **Augmenter la résolution avec l’IA**, choisissez **Rapide** si vous n'avez pas de carte graphique : c'est environ dix fois plus rapide que **Meilleure qualité (photos)**.
+
 ### Une capture d'écran collée est plus petite que prévu
 
 TANGENTA réduit les grandes images du presse-papiers à la taille de la page lors du collage. Mettez ensuite l'image à l'échelle à la taille souhaitée. Voir [Presse-papiers](02-oberflaeche.md#clipboard).
@@ -106,6 +114,10 @@ TANGENTA réduit les grandes images du presse-papiers à la taille de la page lo
 Ces touches ne fonctionnent que lorsque la zone de dessin a le focus. Si le curseur se trouve dans un champ de la barre de propriétés ou d'un menu fixe, la touche appartient à ce champ. Cliquez une fois dans la zone de dessin et réessayez.
 
 Pendant la saisie d'un texte, les touches appartiennent aussi à l'outil Texte. Passez d'abord à l'outil Sélecteur.
+
+### Des menus, des outils et des menus fixes manquent
+
+Vous travaillez probablement dans la perspective « Simple ». Elle n'affiche que des menus courts, la barre latérale et la barre contextuelle. Cliquez en haut à droite, à côté des menus, sur le bouton **Simple** et choisissez **Avancé**, ou cliquez dans un menu sur **Toutes les commandes : passer à « Avancé »**. Votre document reste tel quel. Les raccourcis clavier fonctionnent d'ailleurs dans les deux perspectives. Voir [Travailler simplement](21-einfach.md#simple-perspectives).
 
 ### Un menu fixe a disparu
 

@@ -112,6 +112,11 @@ include(third_party/cdr-support/cdr.cmake)
 set(VEK_DICTIONARY_SOURCE ${CMAKE_CURRENT_SOURCE_DIR}/resources/dictionaries)
 # 3D-Materialbibliothek (tools/fetch-material-library.py): neben das Programm bzw. nach share/tangenta
 set(VEK_MATERIALS3D_SOURCE ${CMAKE_CURRENT_SOURCE_DIR}/resources/materials3d)
+# «Einfach» › Elemente › Grafiken (tools/graphics-pack.py): ein Datenpaket graphics/graphics.pack neben das Programm bzw.
+# nach share/tangenta und ins Mac-Paket; Entwicklungsfassungen lesen es im Quellbaum
+set(VEK_GRAPHICS_SOURCE ${CMAKE_CURRENT_SOURCE_DIR}/resources/graphics)
+# Mockup-Fotos (tools/mockups, Datei mockups.tgm): neben das Programm bzw. nach share/tangenta/mockups
+set(VEK_MOCKUPS_SOURCE ${CMAKE_CURRENT_SOURCE_DIR}/resources/mockups)
 
 # --- Dokumentkern: kennt keine Widgets ----------------------------------------
 add_library(vekcore STATIC
@@ -120,17 +125,23 @@ add_library(vekcore STATIC
     src/core/Node.cpp
     src/core/Page.cpp
     src/core/PageLayout.cpp
+    src/core/BasicLayouts.cpp
     src/core/DrawObject.cpp
     src/core/RectangleObject.cpp
     src/core/DimensionObject.cpp
     src/core/QrCodeObject.cpp
+    src/core/Chart.cpp
+    src/core/ChartObject.cpp
     src/core/QrBill.cpp
     src/core/QrBillObject.cpp
     src/core/TableObject.cpp
     src/core/AutoCorrect.cpp
     src/core/Align.cpp
+    src/core/EqualSpacing.cpp
     src/core/CloneObject.cpp
     src/core/PlacedPageObject.cpp
+    src/core/MockupLibrary.cpp
+    src/core/MockupObject.cpp
     src/core/Blend.cpp
     src/core/Effects.cpp
     src/core/Mosaic.cpp
@@ -167,6 +178,7 @@ add_library(vekcore STATIC
     src/core/BarcodeObject.cpp
     src/core/Centerline.cpp
     src/core/TextObject.cpp
+    src/core/Hyperlink.cpp
     src/core/Hyphenator.cpp
     src/core/ImageObject.cpp
     src/core/ImageExpand.cpp
@@ -233,6 +245,7 @@ if(OpenMP_CXX_FOUND)
 endif()
 target_compile_definitions(vekcore PUBLIC VEK_DICTIONARY_SOURCE="${VEK_DICTIONARY_SOURCE}")
 target_compile_definitions(vekcore PUBLIC VEK_MATERIALS3D_SOURCE="${VEK_MATERIALS3D_SOURCE}")
+set_source_files_properties(src/core/MockupLibrary.cpp PROPERTIES COMPILE_DEFINITIONS VEK_MOCKUPS_SOURCE="${VEK_MOCKUPS_SOURCE}")
 # Deutsche Trennmuster (hyph-utf8, MIT) für die Silbentrennung im Mengentext
 qt_add_resources(vekcore "hyphenation" PREFIX "/hyphenation" BASE resources/hyphenation
     FILES resources/hyphenation/hyph-de-1996.pat resources/hyphenation/hyph-en-us.pat resources/hyphenation/hyph-en-gb.pat
@@ -280,6 +293,8 @@ if(VEK_BUILD_APP)
         src/app/PerfectShapeTool.cpp
         src/app/PatternDialog.cpp
         src/app/QrCodeDialog.cpp
+        src/app/ChartDialog.cpp
+        src/app/PropertyBarChart.cpp
         src/app/QrBillDialog.cpp
         src/app/ExportDialog.cpp
         src/app/VectorRecorder.cpp
@@ -308,6 +323,62 @@ if(VEK_BUILD_APP)
         src/app/EditDockers.cpp
         src/app/PipetteTools.cpp
         src/app/PerspectiveTool.cpp
+        src/app/Perspective.cpp
+        src/app/PerspectiveDialog.cpp
+        src/app/PerspectiveShortcuts.cpp
+        src/app/SimpleImageTools.cpp
+        src/app/SimpleImagePages.cpp
+        src/app/SimpleImageWidgets.cpp
+        # Perspektive «Einfach», Etappe B2: obere Leiste, Kontextleiste, Seitenstreifen, Herunterladen, Grösse ändern
+        src/app/PageFormats.cpp
+        src/app/EditorResize.cpp
+        src/app/PropertyBarCompact.cpp
+        src/app/SimpleColorPopup.cpp
+        src/app/SimpleTopBar.cpp
+        src/app/SimplePageStrip.cpp
+        src/app/SimpleDownload.cpp
+        src/app/ResizeDocumentDialog.cpp
+        # «Einfach»: Seitenleiste (Etappe B1)
+        src/app/SimpleSidebar.cpp
+        src/app/SimpleRegisters.cpp
+        src/app/SimpleWidgets.cpp
+        # «Einfach»: Register Elemente, Hinweise beim ersten Start (ROKA 15.12.2026)
+        src/app/SimpleElements.cpp
+        src/app/SimpleIcons.cpp
+        src/app/SimpleStickers.cpp
+        src/app/SimpleStrokes.cpp
+        # Elemente Runde 3: Formen, Linien, Fotorahmen, Raster; Linienenden in der Kontextleiste
+        src/app/SimpleShapes.cpp
+        src/app/SimpleFrames.cpp
+        src/app/PropertyBarLineEnds.cpp
+        src/app/SimpleGraphics.cpp
+        src/app/SimpleGraphicsPane.cpp
+        src/app/SimpleMockups.cpp
+        src/app/CanvasMockup.cpp
+        src/app/PropertyBarMockup.cpp
+        src/app/SimpleElementsRegister.cpp
+        src/app/SimpleLayouts.cpp
+        src/app/TemplatesEmptyState.cpp
+        src/app/TemplatePages.cpp
+        src/app/SimpleUsage.cpp
+        src/app/SimpleTemplateDetail.cpp
+        # «Einfach»: Tabellen nach Zweck, Diagramm-Galerie (ROKA 15.12.2026, Runde 3)
+        src/app/SimpleTables.cpp
+        src/app/SimpleChartGallery.cpp
+        src/app/PropertyBarTable.cpp
+        src/app/SimpleHints.cpp
+        src/app/EditorSimple.cpp
+        src/app/EditorSimpleText.cpp
+        src/app/SimpleContext.cpp
+        src/app/PropertyBarCompactExtras.cpp
+        src/app/MainWindowSimpleMenu.cpp
+        # Links und Alternativtext (Teil D, ROKA 15.12.2026)
+        src/app/EditorLinks.cpp
+        src/app/LinkDialog.cpp
+        src/app/MainWindowLinks.cpp
+        src/app/OutputLinks.cpp
+        src/app/MainWindowSimple.cpp
+        src/app/MainWindowSwitchers.cpp
         src/app/ShadowTool.cpp
         src/app/BlockShadowTool.cpp
         src/app/MosaicDialogs.cpp
@@ -380,6 +451,7 @@ if(VEK_BUILD_APP)
         src/app/Theme.cpp
         src/app/Splash.cpp
         src/app/StartPanel.cpp
+        src/app/TemplateSearch.cpp
         src/app/BusyStripe.cpp
         src/app/LanguageBar.cpp
         src/app/LanguagePicker.cpp
@@ -423,6 +495,11 @@ if(VEK_BUILD_APP)
     file(GLOB_RECURSE VEK_HELP RELATIVE ${CMAKE_CURRENT_SOURCE_DIR} resources/help/*.html resources/help/*.json resources/help/img/*)
     qt_add_resources(vekapp "help" PREFIX "/help" BASE resources/help FILES ${VEK_HELP})
     qt_add_resources(vekapp "dxf" PREFIX "/dxf" BASE resources/dxf FILES resources/dxf/acad2004.dxf)
+    # «Einfach» › Elemente › Symbole: Tabler Icons (MIT, tools/tabler-icons.py) und eigene Stichwörter, stark komprimiert
+    qt_add_resources(vekapp "elements" PREFIX "/elements" BASE resources/elements OPTIONS -compress 9 -threshold 0 FILES
+        resources/elements/tabler-icons.tsv resources/elements/icon-keywords.txt resources/elements/graphics-keywords.txt)
+    # Nur diese Datei kennt den Quellordner des Grafikpakets (keine neue Definition für alle Ziele)
+    set_source_files_properties(src/app/SimpleGraphics.cpp PROPERTIES COMPILE_DEFINITIONS VEK_GRAPHICS_SOURCE="${VEK_GRAPHICS_SOURCE}")
     qt_add_resources(vekapp "claude-skill" PREFIX "/claude-skill" BASE resources/claude-skill FILES resources/claude-skill/SKILL.md)
     qt_add_resources(vekapp "brand" PREFIX "/brand" BASE resources/brand FILES
         resources/brand/tangenta.svg resources/brand/tangenta-mark.svg
@@ -488,7 +565,11 @@ if(VEK_BUILD_APP)
             COMMAND ${CMAKE_COMMAND} -E copy_directory ${VEK_DICTIONARY_SOURCE}
                     $<TARGET_BUNDLE_CONTENT_DIR:tangenta>/Resources/dictionaries
             COMMAND ${CMAKE_COMMAND} -E copy_directory ${VEK_MATERIALS3D_SOURCE}
-                    $<TARGET_BUNDLE_CONTENT_DIR:tangenta>/Resources/materials3d)
+                    $<TARGET_BUNDLE_CONTENT_DIR:tangenta>/Resources/materials3d
+            COMMAND ${CMAKE_COMMAND} -E copy_directory ${VEK_GRAPHICS_SOURCE}
+                    $<TARGET_BUNDLE_CONTENT_DIR:tangenta>/Resources/graphics
+            COMMAND ${CMAKE_COMMAND} -E copy_directory ${VEK_MOCKUPS_SOURCE}
+                    $<TARGET_BUNDLE_CONTENT_DIR:tangenta>/Resources/mockups)
     endif()
 
     if(UNIX AND NOT APPLE)
@@ -500,6 +581,8 @@ if(VEK_BUILD_APP)
         install(FILES resources/brand/tangenta.desktop DESTINATION ${CMAKE_INSTALL_DATADIR}/applications)
         install(DIRECTORY resources/dictionaries/ DESTINATION ${CMAKE_INSTALL_DATADIR}/tangenta/dictionaries)
         install(DIRECTORY resources/materials3d/ DESTINATION ${CMAKE_INSTALL_DATADIR}/tangenta/materials3d)
+        install(FILES resources/graphics/graphics.pack DESTINATION ${CMAKE_INSTALL_DATADIR}/tangenta/graphics)
+        install(FILES resources/mockups/mockups.tgm DESTINATION ${CMAKE_INSTALL_DATADIR}/tangenta/mockups)
         install(FILES resources/brand/tangenta.svg
                 DESTINATION ${CMAKE_INSTALL_DATADIR}/icons/hicolor/scalable/apps)
         foreach(size 16 24 32 48 64 128 256 512)

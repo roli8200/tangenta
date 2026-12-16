@@ -8,6 +8,7 @@
 #include "Editor.h"
 #include "Imposition.h"
 #include "GroupObject.h"
+#include "Hyperlink.h"
 #include "ImageObject.h"
 #include "ImagePool.h"
 #include "Output.h"
@@ -47,6 +48,7 @@ struct DistillPage {
     QRectF bleed;
     QSizeF thumbSize;
     std::function<void(QPainter&, double)> paintThumb;
+    QList<output::PdfLink> links; // anklickbare Flächen (mm auf dem Blatt)
 };
 
 bool distill(const QString& stage1, const QString& path, const PdfSettings& s, const QTemporaryDir& tmp, const QList<DistillPage>& pages,
@@ -102,12 +104,13 @@ QList<OutPage> outputPages(const Canvas& canvas, const PdfSettings& s)
     return out;
 }
 
-// Alle Zeichenobjekte einer Seite (auch in Gruppen), gefiltert auf die oberste Ebene von only
+// Alle Zeichenobjekte einer Seite (auch in Gruppen), gefiltert auf die oberste Ebene von only; ausgeblendete
+// («Einfach» › Ebenen) samt Inhalt nicht, sie kommen nicht ins PDF
 void forEachObject(const Document& doc, const OutPage& page, const std::function<void(const DrawObject&)>& visit)
 {
     std::function<void(const Node&)> walk = [&](const Node& n) {
         for (int i = 0; i < n.childCount(); ++i)
-            if (const auto* d = node_cast<DrawObject>(n.child(i))) {
+            if (const auto* d = node_cast<DrawObject>(n.child(i)); d && !d->hidden()) {
                 visit(*d);
                 walk(*d);
             }
@@ -120,7 +123,7 @@ void forEachObject(const Document& doc, const OutPage& page, const std::function
                 continue;
             for (int i = 0; i < layer->childCount(); ++i) {
                 const auto* d = node_cast<DrawObject>(layer->child(i));
-                if (!d || (!page.only.isEmpty() && !page.only.contains(d->id())))
+                if (!d || d->hidden() || (!page.only.isEmpty() && !page.only.contains(d->id())))
                     continue;
                 visit(*d);
                 walk(*d);
@@ -406,6 +409,27 @@ QList<Issue> preflight(const Canvas& canvas, const PdfSettings& s)
     if (placedBroken > 0)
         issues << Issue{S::Error, QObject::tr("%n platzierte Seite(n) ohne Inhalt", nullptr, placedBroken),
                         QObject::tr("Die Quellseite fehlt oder die Seite zeigt sich selbst; das Objekt bleibt leer.")};
+    // Links und Alternativtext (ROKA 15.12.2026)
+    int links = 0, withoutAlt = 0;
+    for (const OutPage& page : pages) {
+        links += int(hyperlink::linkAreas(doc, page.page, page.only).size());
+        if (s.checkAltText) {
+            const QList<NodeId> missing = hyperlink::imagesWithoutAltText(doc, page.page);
+            withoutAlt += int(page.only.isEmpty() ? missing.size() : std::count_if(missing.begin(), missing.end(), [&](NodeId id) {
+                for (const Node* n = doc.find(id); n; n = n->parent())
+                    if (page.only.contains(n->id()))
+                        return true;
+                return false;
+            }));
+        }
+    }
+    if (links > 0 && s.links && s.isPdfX())
+        issues << Issue{S::Info, QObject::tr("Links entfallen bei PDF/X"),
+                        QObject::tr("PDF/X erlaubt keine anklickbaren Flächen im Endformat; %n Link(s) werden weggelassen.", nullptr, links)};
+    if (withoutAlt > 0)
+        issues << Issue{S::Warning, QObject::tr("%n Bild(er) ohne Alternativtext", nullptr, withoutAlt),
+                        QObject::tr("Bildschirmleser können diese Bilder nicht beschreiben. Abhilfe: Bild wählen und «Bearbeiten › "
+                                    "Alternativtext …» (auch im Kontextmenü).")};
     for (const QString& f : std::as_const(missingFonts))
         issues << Issue{S::Warning, QObject::tr("Schrift fehlt: %1", nullptr).arg(f), QObject::tr("Sie ist nicht installiert und wird ersetzt.")};
     for (const QString& f : std::as_const(restrictedFonts))
@@ -506,15 +530,36 @@ bool exportPdf(const Canvas& canvas, const QString& path, const PdfSettings& s, 
         c.setTextAsGlyphs(false);
         c.setComplexFillsAsBitmaps(false);
     }
-    // Genaues Blattformat (QPdfWriter rundet auf ganze Punkte) und, auch ohne Ghostscript, Endformat- und Anschnittrahmen
+    // Links (ROKA 15.12.2026): anklickbare Flächen auf dem sichtbaren Teil des Blatts (bis zum Anschnitt); Seitenlinks
+    // springen auf die PDF-Seite derselben Dokumentseite. PDF/X verbietet Annotationen im Endformat.
+    QList<QList<output::PdfLink>> links;
+    {
+        const Document& doc = canvas.editor().document();
+        auto target = [&pages](int docPage) -> std::optional<int> {
+            for (int i = 0; i < pages.size(); ++i)
+                if (pages[i].page == docPage && pages[i].only.isEmpty())
+                    return i;
+            return std::nullopt;
+        };
+        for (const OutPage& op : pages)
+            links << (s.links && !s.isPdfX()
+                          ? output::pdfLinks(doc, op.page, op.only, QPointF(margin, margin) - op.trim.topLeft(),
+                                             QRectF(QPointF(slug, slug), op.trim.size() + QSizeF(2 * bleed, 2 * bleed)), target)
+                          : QList<output::PdfLink>());
+    }
+    // Genaues Blattformat (QPdfWriter rundet auf ganze Punkte) und, auch ohne Ghostscript, Endformat- und Anschnittrahmen;
+    // ohne Ghostscript hier auch die Links (sonst als pdfmark in der Ghostscript-Stufe)
     {
         QList<output::PdfPageBoxes> boxes;
-        for (const OutPage& op : pages) {
+        for (int i = 0; i < pages.size(); ++i) {
+            const OutPage& op = pages[i];
             output::PdfPageBoxes b;
             b.media = op.trim.size() + QSizeF(2 * margin, 2 * margin);
             b.trim = QRectF(QPointF(margin, margin), op.trim.size());
             b.bleed = b.trim.adjusted(-bleed, -bleed, bleed, bleed);
             b.exactMedia = true;
+            if (!gs)
+                b.links = links.value(i);
             boxes << b;
         }
         output::addPdfPageBoxes(stage1, boxes);
@@ -524,6 +569,7 @@ bool exportPdf(const Canvas& canvas, const QString& path, const PdfSettings& s, 
     QList<DistillPage> out;
     for (const OutPage& op : pages) {
         DistillPage dp;
+        dp.links = links.value(int(out.size()));
         dp.name = op.name;
         dp.media = op.trim.size() + QSizeF(2 * margin, 2 * margin);
         if (margin > 0) {
@@ -647,6 +693,20 @@ bool distill(const QString& stage1, const QString& path, const PdfSettings& s, c
                 .arg(num(r.left() * kPtPerMm), num((h - r.bottom()) * kPtPerMm), num(r.right() * kPtPerMm), num((h - r.top()) * kPtPerMm));
         };
         post += QStringLiteral("[ {Page%1} << /TrimBox %2 /BleedBox %3 >> /PUT pdfmark\n").arg(i + 1).arg(box(dp.trim), box(dp.bleed));
+    }
+    // Links: je Fläche ein pdfmark /ANN mit /SrcPg (nach allen Seiten, wie die Rahmen); Koordinaten in PDF-Punkten
+    for (int i = 0; i < pages.size(); ++i) {
+        const DistillPage& dp = pages[i];
+        const double h = dp.media.height();
+        auto toPdf = [h](const QPointF& mm) { return QPointF(mm.x() * kPtPerMm, (h - mm.y()) * kPtPerMm); };
+        for (const output::PdfLink& link : dp.links) {
+            const QString geometry = output::pdfLinkGeometry(link, toPdf, QRectF(QPointF(0, 0), dp.media));
+            if (geometry.isEmpty())
+                continue;
+            const QString action = link.page ? QStringLiteral("/Page %1 /View [/XYZ null null null]").arg(*link.page + 1)
+                                             : QStringLiteral("/Action << /Subtype /URI /URI %1 >>").arg(output::pdfUriString(link.url));
+            post += QStringLiteral("[ %1 %2 /Subtype /Link /SrcPg %3 /ANN pdfmark\n").arg(geometry, action, QString::number(i + 1)); // in einem Zug (%2F in Adressen)
+        }
     }
     const char* modes[] = {"/UseNone", "/FullScreen", "/UseOutlines", "/UseThumbs"};
     post += QStringLiteral("[ /PageMode %1 /DOCVIEW pdfmark\n").arg(QLatin1String(modes[int(s.startView)]));

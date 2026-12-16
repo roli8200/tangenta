@@ -299,6 +299,7 @@ L'outil **Texte** (`F8`) :
 - `Shift`+clic ou un glissement sur plusieurs cellules sélectionne une plage.
 - Une couleur de la palette (clic gauche) colore le fond de la cellule active.
 - `Esc` ou un clic à l'extérieur met fin à la modification.
+- **Style de tableau** dans la barre de propriétés met en forme tout le tableau à partir d'une couleur d'accent : style (Lignes, Bandes, Arrondi, Cadre, Grille, Ligne d’en-tête seule, Sobre), ligne de titre, ligne d'en-tête et ligne de total, première colonne et **Couleur d’accent …**. Les nouvelles lignes reprennent le style ; les couleurs que vous donnez vous-même aux cellules sont prioritaires (voir [Tableaux en « Simple »](21-einfach.md#simple-elemente-tables)).
 
 ### Coller depuis Excel ou Calc {#table-paste}
 

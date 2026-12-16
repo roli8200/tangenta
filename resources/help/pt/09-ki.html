@@ -162,6 +162,33 @@ a { color: #1f5fae; }
 <blockquote>
 <p><strong>Observação:</strong> O acesso via Claude Code não consegue transmitir imagens. Para <strong>Otimizar imagem com IA</strong>, você precisa de um acesso com chave de API.</p>
 </blockquote>
+<h3 id="ai-gpu"><a name="ai-gpu"></a>Placa gráfica para os modelos de IA</h3>
+<p>Alguns modelos de IA não calculam em um provedor na internet, mas no seu computador: <strong>Remover fundo</strong>, os modelos de desenho e a transferência de estilo dos <strong>Traços artísticos</strong> e <strong>Aumentar resolução com IA</strong>. Em uma placa gráfica, eles calculam muitas vezes mais rápido do que no processador. Na mesma página <strong>Ferramentas &gt; Opções &gt; Global &gt; IA</strong>, você escolhe no campo <strong>Placa gráfica para os modelos de IA:</strong> onde eles calculam:</p>
+<table>
+<thead>
+<tr>
+<th>Opção</th>
+<th>Efeito</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Automático</strong> (padrão)</td>
+<td>usa a placa gráfica dedicada com mais memória; se não houver nenhuma, a placa gráfica integrada ao processador</td>
+</tr>
+<tr>
+<td>uma placa gráfica, p. ex. "NVIDIA Quadro P620 (2 GB) · DirectML"</td>
+<td>calcula nessa placa; depois do nome aparece a via usada até ela</td>
+</tr>
+<tr>
+<td><strong>Desativada (somente processador)</strong></td>
+<td>todos os modelos calculam no processador</td>
+</tr>
+</tbody>
+</table>
+<p>A lista mostra as placas gráficas que o TANGENTA encontra neste computador. No Windows, a via é <strong>DirectML</strong> ou <strong>WebGPU</strong>; no Linux, <strong>WebGPU</strong> (Vulkan) ou <strong>CUDA</strong>, se o CUDA e o cuDNN estiverem instalados. No macOS, por enquanto, os modelos calculam no processador. Se o TANGENTA não encontrar nenhuma placa adequada, isso aparece abaixo do campo.</p>
+<p><strong>Retorno ao processador:</strong> se a memória de uma placa não bastar para um modelo ou se ela falhar com ele (driver, tipo de cálculo não suportado), o modelo continua calculando no processador. O resultado é o mesmo, só demora mais. O TANGENTA guarda isso para esse modelo e essa placa e informa uma vez na barra de status. Se você escolher algo novo aqui, o TANGENTA tenta novamente com a placa.</p>
+<p><strong>Placa gráfica integrada ao processador:</strong> a parte gráfica que existe em muitos processadores (por exemplo Intel UHD Graphics) compartilha a memória principal e calcula pouco mais rápido do que o próprio processador. O TANGENTA só a usa para os modelos em que vale a pena. Por isso, em <strong>Aumentar resolução com IA</strong>, a opção <strong>Melhor qualidade (fotos)</strong> só vem pré-selecionada com uma placa gráfica dedicada; caso contrário, <strong>Rápido</strong> (veja <a href="08-bitmaps.html#dlg-ai-upscale">Aumentar resolução com IA</a>).</p>
 <h2 id="dlg-mcp"><a name="dlg-mcp"></a>Interface MCP para programas externos</h2>
 <p>Programas que falam o Model Context Protocol (MCP) – como o Claude Code, o Claude Desktop ou agentes próprios – podem controlar o TANGENTA: ver o documento, desenhar, inserir SVG e imagens, executar scripts e exportar. São as mesmas ferramentas que o Assistente de IA usa.</p>
 <ol>

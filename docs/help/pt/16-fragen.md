@@ -40,6 +40,10 @@ Defina outro nível em **Exibir > Tamanho da interface** (70% a 200%) ou escolha
 
 **Ajuda > Procurar nova versão …** consulta o GitHub sobre a versão mais recente. Se a opção "Procurar novas versões ao iniciar" em **Ferramentas > Opções > Área de trabalho > Geral** estiver ativada, o TANGENTA verifica isso a cada inicialização. Apenas a lista pública de versões é consultada, sem nenhuma informação sobre você. **Ajuda > Sobre o TANGENTA …** mostra a versão instalada.
 
+### Como altero depois as fontes, os modelos ou os modelos de IA? (Windows)
+
+Abra **Configurações > Aplicativos > TANGENTA > Modificar** e escolha **Alterar** no setup. As abas **Modelos IA**, **Fontes** e **Modelos** mostram o que está instalado; marque ou desmarque as caixas e clique em **Aplicar**. Se o setup não tiver guardado uma cópia de si mesmo, ele pede o setup da versão instalada ou o baixa. Veja [Alterar, reparar ou remover depois](01-erste-schritte.md#setup-maintenance).
+
 ## IA
 
 ### O campo de acesso à IA está acinzentado
@@ -95,6 +99,10 @@ Na primeira vez que você usa o recorte local, o TANGENTA também baixa uma úni
 
 Para arquivos EPS, PS e arquivos AI mais antigos, o TANGENTA usa o programa Ghostscript. Ele está incluído nos pacotes para Windows. No Linux e no macOS, instale o Ghostscript você mesmo, por exemplo com `sudo apt install ghostscript` ou via Homebrew. Se o TANGENTA informar "Não foi possível iniciar o Ghostscript.", ele está faltando ou não está no caminho de pesquisa.
 
+### Remover o fundo ou aumentar a resolução demora muito
+
+Esses modelos de IA calculam no seu computador. Em uma placa gráfica, eles são muitas vezes mais rápidos do que no processador. Verifique, em **Ferramentas > Opções > Global > IA**, o campo **Placa gráfica para os modelos de IA:**; **Automático** escolhe a placa gráfica dedicada com mais memória (veja [Placa gráfica para os modelos de IA](09-ki.md#ai-gpu)). Se a barra de status informar que um modelo continua calculando no processador, a memória da placa não basta para esse modelo. Em **Aumentar resolução com IA**, sem placa gráfica, escolha **Rápido**: é cerca de dez vezes mais rápido do que **Melhor qualidade (fotos)**.
+
 ### Uma captura de tela colada fica menor do que o esperado
 
 O TANGENTA reduz imagens grandes da área de transferência ao tamanho da página ao colá-las. Depois, dimensione a imagem para o tamanho desejado. Veja [Área de transferência](02-oberflaeche.md#clipboard).
@@ -106,6 +114,10 @@ O TANGENTA reduz imagens grandes da área de transferência ao tamanho da págin
 Essas teclas só funcionam quando a área de desenho está em foco. Se o cursor estiver em um campo da barra de propriedades ou de uma janela de encaixe, a tecla pertence a esse campo. Clique uma vez na área de desenho e tente novamente.
 
 Enquanto você digita texto, as teclas também pertencem à ferramenta Texto. Mude antes para a ferramenta Seleção.
+
+### Faltam menus, ferramentas e janelas de encaixe
+
+Você provavelmente está trabalhando na perspectiva "Simples". Ela mostra apenas menus curtos, a barra lateral e a barra contextual. Clique no botão **Simples** no canto superior direito, ao lado dos menus, e escolha **Avançado**, ou clique, em um menu, em **Todos os comandos: mudar para “Avançado”**. O seu documento continua como está. Os atalhos de teclado, aliás, funcionam nas duas perspectivas. Veja [Trabalhar na perspectiva Simples](21-einfach.md#simple-perspectives).
 
 ### Uma janela de encaixe desapareceu
 

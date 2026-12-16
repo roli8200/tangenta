@@ -299,6 +299,7 @@ A ferramenta **Texto** (`F8`):
 - `Shift`+clique ou arrastar sobre as células seleciona um intervalo.
 - Uma cor da paleta (clique esquerdo) colore o fundo da célula atual.
 - `Esc` ou um clique fora encerra a edição.
+- **Estilo de tabela** na barra de propriedades configura a tabela inteira a partir de uma cor de destaque: estilo (Linhas, Faixas, Arredondado, Moldura, Grade, Só linha do cabeçalho, Simples), linha de título, de cabeçalho e de total, primeira coluna e **Cor de destaque …**. As novas linhas adotam o estilo; as cores próprias das células têm prioridade (veja [Tabelas na perspectiva "Simples"](21-einfach.md#simple-elemente-tables)).
 
 ### Colar do Excel ou do Calc {#table-paste}
 

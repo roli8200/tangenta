@@ -81,6 +81,8 @@ private:
     QLineEdit* m_keywords = nullptr;
     QLineEdit* m_subject = nullptr;
     QCheckBox* m_fastWeb = nullptr;
+    QCheckBox* m_links = nullptr;
+    QCheckBox* m_checkAltText = nullptr;
     QCheckBox* m_bookmarks = nullptr;
     QCheckBox* m_thumbnails = nullptr;
     QButtonGroup* m_startView = nullptr;

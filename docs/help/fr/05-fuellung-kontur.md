@@ -207,6 +207,8 @@ En haut s'affiche ce qui est sélectionné (un objet avec son type, ou le nombre
 | **Mode de fusion :** | manière dont l'objet est combiné avec ce qui se trouve en dessous ; voir [Effets](07-effekte.md) |
 | **Flou :** | flou gaussien en mm |
 | **Verrouillé** | protège l'objet contre la sélection et les modifications |
+| **Lien :** | adresse web, adresse e-mail, numéro de téléphone ou `#seite-N` ; une adresse non valide reste entourée de rouge et ne modifie rien. **…** ouvre la boîte de dialogue [Insérer un lien](04-objekte.md#dlg-link) |
+| **Texte de remplacement :** | courte description pour les lecteurs d'écran ; **…** ouvre la boîte de dialogue [Texte de remplacement](04-objekte.md#dlg-alt-text) |
 
 ## Prélever des couleurs avec la pipette
 

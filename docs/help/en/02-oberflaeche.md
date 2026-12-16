@@ -2,6 +2,8 @@
 
 This chapter shows where everything is in the main window: menus, bars, toolbox, color palette, dockers, status bar, and rulers. It also covers zoom and view modes, multiple document windows, and exchange via the clipboard.
 
+This chapter describes the "Advanced" perspective with all tools. The "Simple" perspective shows a sidebar with templates, elements, text and photos, a slim context bar and the page strip instead; it has its own chapter: [Working in Simple](21-einfach.md). You can switch at any time with the button at the top right next to the menus, which shows the current perspective, or under **Window > Perspective**; the document stays as it is.
+
 ## The main window at a glance
 
 ![main window with labeled areas (menu bar, standard toolbar, property bar, toolbox, drawing area with rulers, page tabs, dockers, color palette, status bar)](img/main-window.png)
@@ -26,16 +28,16 @@ To choose which bars are visible, use **Tools > Options > Workspace > Customizat
 | Menu | Contents |
 |---|---|
 | File | New, Open, Close, Save, Import, Image Search, Export, Share as PDF, Print, Print Preview, Imposition, Exit |
-| Edit | Undo, Repeat, clipboard, Symbol, Insert QR code, barcode and Swiss QR-bill, Duplicate, Clone, Step and Repeat, Select All, Find and Replace, Object Properties |
+| Edit | Undo, Repeat, clipboard, Symbol, Insert QR code, barcode, Swiss QR-bill and chart, Duplicate, Clone, Step and Repeat, Select All, Find and Replace, Object Properties |
 | View | view modes, Multi-Page View, Full-Screen Preview, Zoom, Rulers, Guidelines, Grid, Snap To, Interface Size, Language |
 | Layout | insert, duplicate, rename, delete, move, and browse pages, switch orientation |
 | Arrange | Transformations, Align and Distribute, Order, Group, Convert to Curves, Combine, Shaping, Lock, Mirror, Fill, Outline |
 | Effects | Blur, Transparency, Adjust, Correction, Blend, Contour, Envelope, Extrude, Lens, Perspective, SuperClip, and more |
-| Bitmaps | Image Search, Optimize Image with AI, Cutout Assistant (also with AI), tracing, bitmap effects |
+| Bitmaps | Image Search, Optimize Image with AI, Increase Resolution with AI, Expand Image with AI, Cutout Assistant (also with AI), tracing, bitmap effects |
 | Text | Fit Text to Path, Bullets, Drop Cap, Paragraph Text Frames, Spell Check |
 | Table | insert, select, delete, and distribute tables, merge cells |
 | Tools | Options, AI Assistant, Scripts |
-| Window | arrange and switch document windows, Dockers |
+| Window | arrange and switch document windows, Dockers, Perspective |
 | Help | Help Contents, TANGENTA on the Web, Check for Updates, About TANGENTA |
 
 Most menu commands show an icon and, if available, the shortcut. When you right-click objects, TANGENTA shows a context menu: Group, Convert to Curves, Break Apart, Undo, Cut, Copy, Delete, Lock Object, and Order.

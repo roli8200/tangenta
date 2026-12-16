@@ -27,6 +27,16 @@ Durante la digitazione valgono questi tasti:
 
 > **Suggerimento:** Durante la digitazione tutti i tasti appartengono al testo. Le scorciatoie con lettere come `F` o `T` non cambiano quindi strumento.
 
+### Caselle di testo ad altezza automatica {#text-autoheight}
+
+I testi che si inseriscono in «Semplice» sono **caselle di testo**: cornici di testo paragrafo la cui altezza segue il testo. Il testo va a capo alla larghezza della cornice; se si scrive di più, la cornice diventa più alta, se si cancella del testo, diventa più bassa. Così il testo non trabocca mai e sotto il testo non resta spazio vuoto.
+
+- Le maniglie a sinistra e a destra cambiano la larghezza; la cornice mantiene la sua altezza automatica.
+- Se in «Avanzato» si trascina la maniglia superiore o inferiore, la casella di testo diventa una normale cornice di testo paragrafo con questa altezza fissa.
+- Se si collega una casella di testo a un'altra cornice, valgono le altezze fisse della catena.
+
+Le versioni precedenti di TANGENTA leggono una casella di testo come cornice di testo paragrafo con l'altezza che aveva al momento del salvataggio. Per saperne di più sulle caselle di testo in «Semplice»: [La casella di testo](21-einfach.md#simple-textfeld).
+
 <!-- Immagine: testo artistico e testo paragrafo con cornice tratteggiata affiancati -->
 
 ## Formattare caratteri e paragrafi
@@ -70,6 +80,8 @@ Nel menu **Testo** si attivano e disattivano due formati di paragrafo:
 
 - **Testo > Elenchi puntati**: mette un punto elenco davanti al paragrafo.
 - **Testo > Capolettera**: ingrandisce la prima lettera del paragrafo su tre righe.
+
+Gli elenchi numerati (1., 2., 3. …), il barrato e le maiuscole e minuscole si impostano in «Semplice» nella barra contestuale, vedere [Formattare il testo](21-einfach.md#simple-context-text). Restano invariati in «Avanzato».
 
 Durante la digitazione, entrambi i comandi valgono per il paragrafo che contiene il cursore o per tutti i paragrafi selezionati; se un oggetto di testo è soltanto selezionato, valgono per l'intero testo.
 
@@ -264,20 +276,24 @@ La Correzione rapida migliora il testo durante la digitazione. La si configura i
 
 ## Installare i font forniti {#dlg-fonts}
 
-In Windows TANGENTA include 226 famiglie di font libere (licenze OFL, Apache e simili). Il setup le copia nella cartella del programma e alla fine apre questa finestra di dialogo; in seguito la si raggiunge da **Strumenti > Installa caratteri**. I font installati sono disponibili in tutti i programmi, ad esempio anche in Word.
+TANGENTA include 226 famiglie di font libere (licenze OFL, Apache e simili). I font installati sono disponibili in tutti i programmi, ad esempio anche in Word.
+
+**Windows:** i font si scelgono già nel setup, che li installa subito in Windows: tutti con l'installazione tipica, quelli scelti con l'installazione personalizzata (scheda **Font**, vedere [Installazione](01-erste-schritte.md#setup-custom)). In seguito si modifica la selezione da **Impostazioni > App > TANGENTA > Modifica**, scheda **Font**. **Strumenti > Installa caratteri …** spiega questa procedura; se il setup ha conservato una copia di sé, **Apri il programma di installazione** lo apre direttamente su **Modifica**.
+
+La finestra di dialogo **Installa caratteri** compare solo se i font si trovano nella cartella del programma, ad esempio in un'installazione creata da una versione precedente di TANGENTA:
 
 | Parte | Funzione |
 |---|---|
 | Elenco a sinistra | font per gruppi (senza grazie, con grazie, per titoli, scrittura a mano, tecnici, decorativi, storici); per ogni famiglia il numero di stili, la licenza e lo stato |
 | **Cerca** | mostra solo le famiglie il cui nome, gruppo o licenza contiene il testo cercato |
 | Anteprima a destra | tutti gli stili della famiglia selezionata con un testo di prova personalizzato e in una dimensione a scelta; l'anteprima proviene direttamente dal file del font, non viene installato nulla |
-| **Tutti**, **Nessuno**, **Come installato** | seleziona tutte le caselle, le deseleziona tutte o ripristina lo stato attuale |
+| **Tutti**, **Nessuno**, **Consigliati**, **Come installato** | seleziona tutte le caselle, le deseleziona tutte, sceglie circa 30 famiglie popolari di tutte le categorie o ripristina lo stato attuale |
 | **Per tutti gli utenti di questo computer** | installa in `C:\Windows\Fonts`; Windows chiede i diritti di amministratore |
 | **Solo per me** | installa solo per l'utente connesso, senza diritti di amministratore |
 
 Una casella selezionata significa: installare o lasciare installato. Se si deseleziona una famiglia installata, **Applica** la rimuove. La colonna **Stato** mostra in anticipo che cosa succederà («verrà installato», «verrà rimosso»), la riga in basso mostra il totale. Le famiglie già presenti sul computer per altra via compaiono nell'elenco come «già presente nel sistema»; TANGENTA non le modifica.
 
-Anche senza installazione, i modelli e i documenti con i font forniti vengono visualizzati correttamente in TANGENTA: all'apertura TANGENTA carica i font mancanti per uso proprio. È necessario installarli solo se servono anche in altri programmi o se si desidera vederli sempre nell'elenco dei font.
+Se i font si trovano nella cartella del programma, i modelli e i documenti con i font forniti vengono visualizzati correttamente in TANGENTA anche senza installazione: all'apertura TANGENTA carica i font mancanti per uso proprio. Se un font manca del tutto (in Windows: non scelto nel setup), TANGENTA ne mostra uno simile. È necessario installarli solo se servono anche in altri programmi o se si desidera vederli sempre nell'elenco dei font.
 
 In macOS i font si scelgono nel programma di installazione (**Personalizza**), in Linux con il pacchetto `tangenta-fonts`.
 

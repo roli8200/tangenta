@@ -393,6 +393,11 @@ void AiArtDialog::showVariant(int index)
     updateButtons();
 }
 
+void AiArtDialog::setWish(const QString& wish)
+{
+    m_wish->setText(wish);
+}
+
 QImage AiArtDialog::resultImage() const
 {
     return m_current >= 0 && m_current < m_variants.size() ? m_variants[m_current] : QImage();

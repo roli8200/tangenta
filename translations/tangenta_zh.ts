@@ -412,8 +412,154 @@
         <translation>十字形</translation>
     </message>
     <message>
+        <source>Balken</source>
+        <translation>条形</translation>
+    </message>
+    <message>
         <source>Ring</source>
         <translation>圆环</translation>
+    </message>
+    <message>
+        <source>Fortschritt</source>
+        <translation>进度</translation>
+    </message>
+    <message>
+        <source>Mrd.</source>
+        <comment>Milliarden, Achsenbeschriftung</comment>
+        <translation>十亿</translation>
+    </message>
+    <message>
+        <source>Säulen</source>
+        <comment>Diagramm</comment>
+        <translation>柱形</translation>
+    </message>
+    <message>
+        <source>Balken</source>
+        <comment>Diagramm</comment>
+        <translation>条形</translation>
+    </message>
+    <message>
+        <source>Linie</source>
+        <comment>Diagramm</comment>
+        <translation>折线</translation>
+    </message>
+    <message>
+        <source>Fläche</source>
+        <comment>Diagramm</comment>
+        <translation>面积</translation>
+    </message>
+    <message>
+        <source>Kreis</source>
+        <comment>Diagramm</comment>
+        <translation>饼图</translation>
+    </message>
+    <message>
+        <source>Ring</source>
+        <comment>Diagramm</comment>
+        <translation>圆环</translation>
+    </message>
+    <message>
+        <source>Fortschritt</source>
+        <comment>Diagramm</comment>
+        <translation>进度</translation>
+    </message>
+    <message>
+        <source>Mio.</source>
+        <comment>Millionen, Achsenbeschriftung</comment>
+        <translation>百万</translation>
+    </message>
+    <message>
+        <source>Tsd.</source>
+        <comment>Tausend, Achsenbeschriftung</comment>
+        <translation>千</translation>
+    </message>
+    <message>
+        <source>Reihe %1</source>
+        <translation>系列 %1</translation>
+    </message>
+    <message>
+        <source>Online</source>
+        <translation>线上</translation>
+    </message>
+    <message>
+        <source>Laden</source>
+        <translation>门店</translation>
+    </message>
+    <message>
+        <source>Andere</source>
+        <translation>其他</translation>
+    </message>
+    <message>
+        <source>Anteil</source>
+        <translation>占比</translation>
+    </message>
+    <message>
+        <source>Ziel erreicht</source>
+        <translation>目标完成</translation>
+    </message>
+    <message>
+        <source>Jan</source>
+        <translation>1月</translation>
+    </message>
+    <message>
+        <source>Feb</source>
+        <translation>2月</translation>
+    </message>
+    <message>
+        <source>Mär</source>
+        <translation>3月</translation>
+    </message>
+    <message>
+        <source>Apr</source>
+        <translation>4月</translation>
+    </message>
+    <message>
+        <source>Mai</source>
+        <translation>5月</translation>
+    </message>
+    <message>
+        <source>Jun</source>
+        <translation>6月</translation>
+    </message>
+    <message>
+        <source>2025</source>
+        <translation>2025</translation>
+    </message>
+    <message>
+        <source>2026</source>
+        <translation>2026</translation>
+    </message>
+    <message>
+        <source>Q1</source>
+        <translation>一季度</translation>
+    </message>
+    <message>
+        <source>Q2</source>
+        <translation>二季度</translation>
+    </message>
+    <message>
+        <source>Q3</source>
+        <translation>三季度</translation>
+    </message>
+    <message>
+        <source>Q4</source>
+        <translation>四季度</translation>
+    </message>
+    <message>
+        <source>Blautöne</source>
+        <translation>蓝色系</translation>
+    </message>
+    <message>
+        <source>Warm</source>
+        <translation>暖色系</translation>
+    </message>
+    <message>
+        <source>Grüntöne</source>
+        <translation>绿色系</translation>
+    </message>
+    <message>
+        <source>Graustufen</source>
+        <translation>灰度</translation>
     </message>
     <message>
         <source>Zylinder</source>
@@ -1039,6 +1185,10 @@
         <source>Die niedrigste wirksame Auflösung ist %1 dpi; im Druck wirken solche Bilder unscharf.</source>
         <translation>最低有效分辨率为 %1 dpi；此类图像在印刷中会显得模糊。</translation>
     </message>
+    <message>
+        <source>Abhilfe: Bild wählen und «Bitmaps › Auflösung mit KI erhöhen …» (auch für alle Bilder des Dokuments).</source>
+        <translation>解决办法：选择图像后使用「位图 › 用 AI 提高分辨率…」（也可用于文档中的所有图像）。</translation>
+    </message>
     <message numerus="yes">
         <source>%n Haarlinie(n)</source>
         <translation>
@@ -1096,6 +1246,26 @@
     <message>
         <source>Die Quellseite fehlt oder die Seite zeigt sich selbst; das Objekt bleibt leer.</source>
         <translation>源页面缺失或页面显示自身；对象保持为空。</translation>
+    </message>
+    <message>
+        <source>Links entfallen bei PDF/X</source>
+        <translation>PDF/X 不含链接</translation>
+    </message>
+    <message numerus="yes">
+        <source>PDF/X erlaubt keine anklickbaren Flächen im Endformat; %n Link(s) werden weggelassen.</source>
+        <translation>
+            <numerusform>PDF/X 不允许最终格式中出现可点击区域；将省略 %n 个链接。</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n Bild(er) ohne Alternativtext</source>
+        <translation>
+            <numerusform>%n 张图像没有替代文字</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Bildschirmleser können diese Bilder nicht beschreiben. Abhilfe: Bild wählen und «Bearbeiten › Alternativtext …» (auch im Kontextmenü).</source>
+        <translation>屏幕阅读器无法描述这些图像。解决方法：选择图像，然后选择「编辑 › 替代文字…」（也在上下文菜单中）。</translation>
     </message>
     <message>
         <source>Schrift fehlt: %1</source>
@@ -1642,6 +1812,10 @@
         <translation>拉伸</translation>
     </message>
     <message>
+        <source>Textbreite</source>
+        <translation>文本宽度</translation>
+    </message>
+    <message>
         <source>Drehen</source>
         <translation>旋转</translation>
     </message>
@@ -1968,6 +2142,10 @@
     <message>
         <source>QR-Rechnung</source>
         <translation>QR 账单</translation>
+    </message>
+    <message>
+        <source>Diagramm</source>
+        <translation>图表</translation>
     </message>
     <message>
         <source>SuperClip</source>
@@ -2610,16 +2788,24 @@
         <translation>免费开源，支持 Windows、Linux 和 macOS</translation>
     </message>
     <message>
-        <source>© Intersoft Networks · GPLv3</source>
-        <translation>© Intersoft Networks · GPLv3</translation>
+        <source>© Roland Käser (InterSoft Networks) · GPLv3</source>
+        <translation>© Roland Käser (InterSoft Networks) · GPLv3</translation>
+    </message>
+    <message>
+        <source>&lt;p&gt;&lt;b&gt;TANGENTA %1&lt;/b&gt; – Vektorgrafik, Layout und Bildbearbeitung.&lt;br&gt;Qt %2 · %3&lt;/p&gt;&lt;p&gt;Freie Software unter der GNU General Public License, Version 3.&lt;br&gt;© Roland Käser (InterSoft Networks), Frauenfeld&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://tangenta.ch&quot;&gt;tangenta.ch&lt;/a&gt; · &lt;a href=&quot;https://github.com/roli8200/tangenta&quot;&gt;Quellcode auf GitHub&lt;/a&gt;&lt;/p&gt;</source>
+        <translation>&lt;p&gt;&lt;b&gt;TANGENTA %1&lt;/b&gt; – 矢量图形、版面设计与图像编辑。&lt;br&gt;Qt %2 · %3&lt;/p&gt;&lt;p&gt;依据 GNU General Public License 第 3 版发布的自由软件。&lt;br&gt;© Roland Käser (InterSoft Networks), Frauenfeld&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://tangenta.ch&quot;&gt;tangenta.ch&lt;/a&gt; · &lt;a href=&quot;https://github.com/roli8200/tangenta&quot;&gt;GitHub 上的源代码&lt;/a&gt;&lt;/p&gt;</translation>
+    </message>
+    <message>
+        <source>&lt;p&gt;Grafiken: &lt;a href=&quot;https://github.com/microsoft/fluentui-emoji&quot;&gt;Microsoft Fluent Emoji&lt;/a&gt;, MIT-Lizenz, © Microsoft Corporation · &lt;a href=&quot;https://openmoji.org&quot;&gt;OpenMoji&lt;/a&gt; – the open-source emoji and icon project. License: CC BY-SA 4.0 · &lt;a href=&quot;https://simpleicons.org&quot;&gt;Simple Icons&lt;/a&gt; %1, CC0; die Logos sind Marken ihrer Inhaber (LICENSE-FluentEmoji.txt, LICENSE-OpenMoji.txt, LICENSE-SimpleIcons.txt beim Programm)&lt;/p&gt;</source>
+        <translation>&lt;p&gt;图形：&lt;a href=&quot;https://github.com/microsoft/fluentui-emoji&quot;&gt;Microsoft Fluent Emoji&lt;/a&gt;，MIT 许可证，© Microsoft Corporation · &lt;a href=&quot;https://openmoji.org&quot;&gt;OpenMoji&lt;/a&gt; – the open-source emoji and icon project. License: CC BY-SA 4.0 · &lt;a href=&quot;https://simpleicons.org&quot;&gt;Simple Icons&lt;/a&gt; %1，CC0；各徽标为其所有者的商标（程序目录中的 LICENSE-FluentEmoji.txt、LICENSE-OpenMoji.txt、LICENSE-SimpleIcons.txt）&lt;/p&gt;</translation>
     </message>
     <message>
         <source>Über TANGENTA</source>
         <translation>关于 TANGENTA</translation>
     </message>
     <message>
-        <source>&lt;p&gt;&lt;b&gt;TANGENTA %1&lt;/b&gt; – Vektorgrafik, Layout und Bildbearbeitung.&lt;br&gt;Qt %2 · %3&lt;/p&gt;&lt;p&gt;Freie Software unter der GNU General Public License, Version 3.&lt;br&gt;© Intersoft Networks, Frauenfeld&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://tangenta.ch&quot;&gt;tangenta.ch&lt;/a&gt; · &lt;a href=&quot;https://github.com/roli8200/tangenta&quot;&gt;Quellcode auf GitHub&lt;/a&gt;&lt;/p&gt;</source>
-        <translation>&lt;p&gt;&lt;b&gt;TANGENTA %1&lt;/b&gt; – 矢量图形、版面设计与图像编辑。&lt;br&gt;Qt %2 · %3&lt;/p&gt;&lt;p&gt;依据 GNU General Public License 第 3 版发布的自由软件。&lt;br&gt;© Intersoft Networks, Frauenfeld&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://tangenta.ch&quot;&gt;tangenta.ch&lt;/a&gt; · &lt;a href=&quot;https://github.com/roli8200/tangenta&quot;&gt;GitHub 上的源代码&lt;/a&gt;&lt;/p&gt;</translation>
+        <source>&lt;p&gt;Symbole: &lt;a href=&quot;https://tabler.io/icons&quot;&gt;Tabler Icons&lt;/a&gt; %1, MIT-Lizenz, © Paweł Kuna (LICENSE-TablerIcons.txt beim Programm)&lt;/p&gt;</source>
+        <translation>&lt;p&gt;图标：&lt;a href=&quot;https://tabler.io/icons&quot;&gt;Tabler Icons&lt;/a&gt; %1，MIT 许可证，© Paweł Kuna（程序附带 LICENSE-TablerIcons.txt）&lt;/p&gt;</translation>
     </message>
     <message>
         <source>%1 lässt sich nicht lesen.</source>
@@ -2696,6 +2882,10 @@
     <message>
         <source>Achtung, geringe Auflösung für den Druck:</source>
         <translation>注意，打印分辨率过低：</translation>
+    </message>
+    <message>
+        <source>Abhilfe in TANGENTA: «Bitmaps › Auflösung mit KI erhöhen …» rechnet die Bilder hoch.</source>
+        <translation>TANGENTA 中的解决办法：「位图 › 用 AI 提高分辨率…」可提高图像的分辨率。</translation>
     </message>
     <message>
         <source>Platzierte Seiten aus anderen Dokumenten (Ordner «%1»):</source>
@@ -3461,6 +3651,186 @@
         <source>Schlüssel %1</source>
         <translation>密钥 %1</translation>
     </message>
+    <message>
+        <source>Diagrammdaten bearbeiten …</source>
+        <translation>编辑图表数据…</translation>
+    </message>
+    <message>
+        <source>Diagrammart</source>
+        <translation>图表类型</translation>
+    </message>
+    <message>
+        <source>Gestapelt</source>
+        <translation>堆积</translation>
+    </message>
+    <message>
+        <source>100 % (Anteile)</source>
+        <translation>100%（占比）</translation>
+    </message>
+    <message>
+        <source>Geglättet</source>
+        <translation>平滑</translation>
+    </message>
+    <message>
+        <source>Punkte zeigen</source>
+        <translation>显示数据点</translation>
+    </message>
+    <message>
+        <source>Legende</source>
+        <translation>图例</translation>
+    </message>
+    <message>
+        <source>Keine Legende</source>
+        <translation>无图例</translation>
+    </message>
+    <message>
+        <source>Legende oben</source>
+        <translation>图例在顶部</translation>
+    </message>
+    <message>
+        <source>Legende rechts</source>
+        <translation>图例在右侧</translation>
+    </message>
+    <message>
+        <source>Legende unten</source>
+        <translation>图例在底部</translation>
+    </message>
+    <message>
+        <source>Werte anzeigen</source>
+        <translation>显示数值</translation>
+    </message>
+    <message>
+        <source>Gitternetzlinien</source>
+        <translation>网格线</translation>
+    </message>
+    <message>
+        <source>Startwinkel</source>
+        <translation>起始角度</translation>
+    </message>
+    <message>
+        <source>Halbkreis (Tacho)</source>
+        <translation>半圆（仪表）</translation>
+    </message>
+    <message>
+        <source>Halbkreis</source>
+        <translation>半圆</translation>
+    </message>
+    <message>
+        <source>Darstellung</source>
+        <translation>外观</translation>
+    </message>
+    <message>
+        <source>Lochgrösse in Prozent</source>
+        <translation>内孔大小（百分比）</translation>
+    </message>
+    <message>
+        <source>Schriftgrösse in Punkt</source>
+        <translation>字号（磅）</translation>
+    </message>
+    <message>
+        <source>Säulendiagramm</source>
+        <translation>柱形图</translation>
+    </message>
+    <message>
+        <source>Balkendiagramm</source>
+        <translation>条形图</translation>
+    </message>
+    <message>
+        <source>Liniendiagramm</source>
+        <translation>折线图</translation>
+    </message>
+    <message>
+        <source>Flächendiagramm</source>
+        <translation>面积图</translation>
+    </message>
+    <message>
+        <source>Kreisdiagramm</source>
+        <translation>饼图</translation>
+    </message>
+    <message>
+        <source>Ringdiagramm</source>
+        <translation>圆环图</translation>
+    </message>
+    <message>
+        <source>Fortschrittsanzeige</source>
+        <translation>进度指示器</translation>
+    </message>
+    <message>
+        <source>Hausfarben (CI «%1»)</source>
+        <translation>品牌色（CI「%1」）</translation>
+    </message>
+    <message>
+        <source>Dokumentfarben</source>
+        <translation>文档颜色</translation>
+    </message>
+    <message>
+        <source>Umsatz nach Quartal</source>
+        <translation>季度营业额</translation>
+    </message>
+    <message>
+        <source>Besucher pro Monat</source>
+        <translation>每月访客</translation>
+    </message>
+    <message>
+        <source>Verkauf nach Kanal</source>
+        <translation>各渠道销售</translation>
+    </message>
+    <message>
+        <source>Links</source>
+        <translation>左对齐</translation>
+    </message>
+    <message>
+        <source>Zentriert</source>
+        <translation>水平居中</translation>
+    </message>
+    <message>
+        <source>Rechts</source>
+        <translation>右对齐</translation>
+    </message>
+    <message>
+        <source>Oben</source>
+        <translation>顶端对齐</translation>
+    </message>
+    <message>
+        <source>Mitte</source>
+        <translation>垂直居中</translation>
+    </message>
+    <message>
+        <source>Unten</source>
+        <translation>底端对齐</translation>
+    </message>
+    <message>
+        <source>Ganz nach vorne</source>
+        <translation>置于顶层</translation>
+    </message>
+    <message>
+        <source>Nach vorne</source>
+        <translation>上移一层</translation>
+    </message>
+    <message>
+        <source>Nach hinten</source>
+        <translation>下移一层</translation>
+    </message>
+    <message>
+        <source>Ganz nach hinten</source>
+        <translation>置于底层</translation>
+    </message>
+    <message>
+        <source>Wählen Sie zuerst genau ein Objekt aus, dessen Format Sie übertragen möchten.</source>
+        <translation>请先选择一个要复制其格式的对象。</translation>
+    </message>
+    <message>
+        <source>Format übertragen.</source>
+        <translation>已复制格式。</translation>
+    </message>
+    <message>
+        <source>Dieses Objekt hat das Format schon oder ist gesperrt.</source>
+        <translation>此对象已具有该格式或已锁定。</translation>
+    </message>
+    <message>
+        <source>Klicken Sie auf das Objekt, das dieses Format bekommen soll (Esc bricht ab).</source>
+        <translation>单击要应用此格式的对象（按 Esc 取消）。</translation>
+    </message>
 </context>
 <context>
     <name>media</name>
@@ -3538,6 +3908,18 @@
     <message>
         <source>Punkt</source>
         <translation>圆点</translation>
+    </message>
+    <message>
+        <source>Dreieck offen</source>
+        <translation>空心三角形</translation>
+    </message>
+    <message>
+        <source>Quadrat offen</source>
+        <translation>空心正方形</translation>
+    </message>
+    <message>
+        <source>Raute offen</source>
+        <translation>空心菱形</translation>
     </message>
 </context>
 <context>
@@ -5477,6 +5859,37 @@ tg.objects()（当前页面的顶层，从后到前）、tg.find(id)、tg.select
     </message>
 </context>
 <context>
+    <name>vek::AltTextDialog</name>
+    <message>
+        <source>Alternativtext</source>
+        <translation>替代文字</translation>
+    </message>
+    <message>
+        <source>Beschreiben Sie in einem Satz, was das Bild zeigt. Bildschirmleser lesen ihn vor; in SVG und HTML steht er beim Bild, im PDF als Beschreibung eines Links.</source>
+        <translation>用一句话描述图像的内容。屏幕阅读器会朗读它；在 SVG 和 HTML 中它随图像保存，在 PDF 中作为链接的说明。</translation>
+    </message>
+    <message>
+        <source>z. B. «Drei Kinder lachen auf einer Wiese vor dem Schulhaus»</source>
+        <translation>例如「三个孩子在学校前的草地上欢笑」</translation>
+    </message>
+    <message>
+        <source>Reine Zierde (Linien, Hintergründe) braucht keinen Alternativtext.</source>
+        <translation>纯装饰元素（线条、背景）不需要替代文字。</translation>
+    </message>
+    <message>
+        <source>Abbrechen</source>
+        <translation>取消</translation>
+    </message>
+    <message>
+        <source>%1 von etwa %2 Zeichen</source>
+        <translation>%1 / 约 %2 个字符</translation>
+    </message>
+    <message>
+        <source>kürzer ist besser</source>
+        <translation>越短越好</translation>
+    </message>
+</context>
+<context>
     <name>vek::BitmapEffectsDocker</name>
     <message>
         <source>Häkchen (Auge): Effekt ein/aus; Doppelklick: Einstellungen</source>
@@ -5723,6 +6136,10 @@ tg.objects()（当前页面的顶层，从后到前）、tg.find(id)、tg.select
         <translation>向前翻页（Page Up）</translation>
     </message>
     <message>
+        <source>Link: %1</source>
+        <translation>链接：%1</translation>
+    </message>
+    <message>
         <source>Buchansicht</source>
         <translation>书本视图</translation>
     </message>
@@ -5780,6 +6197,271 @@ tg.objects()（当前页面的顶层，从后到前）、tg.find(id)、tg.select
     <message>
         <source>Zurücksetzen</source>
         <translation>重置</translation>
+    </message>
+</context>
+<context>
+    <name>vek::ChartDialog</name>
+    <message>
+        <source>Diagramm einfügen</source>
+        <translation>插入图表</translation>
+    </message>
+    <message>
+        <source>Diagrammdaten bearbeiten</source>
+        <translation>编辑图表数据</translation>
+    </message>
+    <message>
+        <source>Vorschau</source>
+        <translation>预览</translation>
+    </message>
+    <message>
+        <source>Darstellung</source>
+        <translation>外观</translation>
+    </message>
+    <message>
+        <source>Farben und Schrift</source>
+        <translation>颜色和字体</translation>
+    </message>
+    <message>
+        <source>Einfügen</source>
+        <translation>插入</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>确定</translation>
+    </message>
+    <message>
+        <source>Abbrechen</source>
+        <translation>取消</translation>
+    </message>
+    <message>
+        <source>Daten</source>
+        <translation>数据</translation>
+    </message>
+    <message>
+        <source>Kategorie (Zeile) hinzufügen</source>
+        <translation>添加类别（行）</translation>
+    </message>
+    <message>
+        <source>Markierte Zeilen entfernen</source>
+        <translation>删除所选行</translation>
+    </message>
+    <message>
+        <source>Reihe (Spalte) hinzufügen</source>
+        <translation>添加系列（列）</translation>
+    </message>
+    <message>
+        <source>Markierte Reihen entfernen</source>
+        <translation>删除所选系列</translation>
+    </message>
+    <message>
+        <source>Tabelle aus der Zwischenablage übernehmen (Excel, LibreOffice Calc)</source>
+        <translation>从剪贴板获取表格（Excel、LibreOffice Calc）</translation>
+    </message>
+    <message>
+        <source>Tabelle importieren (CSV, Excel, Calc) …</source>
+        <translation>导入表格（CSV、Excel、Calc）…</translation>
+    </message>
+    <message>
+        <source>Tabelle importieren</source>
+        <translation>导入表格</translation>
+    </message>
+    <message>
+        <source>Tabellen (*.csv *.tsv *.txt *.xlsx *.ods);;Alle Dateien (*)</source>
+        <translation>表格 (*.csv *.tsv *.txt *.xlsx *.ods);;所有文件 (*)</translation>
+    </message>
+    <message>
+        <source>ohne Titel</source>
+        <translation>无标题</translation>
+    </message>
+    <message>
+        <source>Titel:</source>
+        <translation>标题：</translation>
+    </message>
+    <message>
+        <source>Keine</source>
+        <translation>无</translation>
+    </message>
+    <message>
+        <source>Oben</source>
+        <translation>顶部</translation>
+    </message>
+    <message>
+        <source>Rechts</source>
+        <translation>右侧</translation>
+    </message>
+    <message>
+        <source>Unten</source>
+        <translation>底部</translation>
+    </message>
+    <message>
+        <source>Legende:</source>
+        <translation>图例：</translation>
+    </message>
+    <message>
+        <source>Werte anzeigen</source>
+        <translation>显示数值</translation>
+    </message>
+    <message>
+        <source>Gitternetzlinien</source>
+        <translation>网格线</translation>
+    </message>
+    <message>
+        <source>Gestapelt</source>
+        <translation>堆积</translation>
+    </message>
+    <message>
+        <source>Geglättet</source>
+        <translation>平滑</translation>
+    </message>
+    <message>
+        <source>Punkte zeigen</source>
+        <translation>显示数据点</translation>
+    </message>
+    <message>
+        <source>Anzeigen:</source>
+        <translation>显示：</translation>
+    </message>
+    <message>
+        <source>keine</source>
+        <translation>无</translation>
+    </message>
+    <message>
+        <source>Einheit der Werte, z. B. %, CHF oder kg</source>
+        <translation>数值的单位，例如 %、CHF 或 kg</translation>
+    </message>
+    <message>
+        <source>Nachkommastellen:</source>
+        <translation>小数位数：</translation>
+    </message>
+    <message>
+        <source>Automatisch</source>
+        <translation>自动</translation>
+    </message>
+    <message>
+        <source>Einheit:</source>
+        <translation>单位：</translation>
+    </message>
+    <message>
+        <source>Startwinkel:</source>
+        <translation>起始角度：</translation>
+    </message>
+    <message>
+        <source>Lochgrösse:</source>
+        <translation>内孔大小：</translation>
+    </message>
+    <message>
+        <source>Der Wert in der Tabelle ist so viel von diesem Maximum (100 = Prozent)</source>
+        <translation>表格中的数值相对于此最大值（100 = 百分比）</translation>
+    </message>
+    <message>
+        <source>Maximum:</source>
+        <translation>最大值：</translation>
+    </message>
+    <message>
+        <source>Ring</source>
+        <translation>圆环</translation>
+    </message>
+    <message>
+        <source>Balken</source>
+        <translation>条形</translation>
+    </message>
+    <message>
+        <source>Darstellung:</source>
+        <translation>样式：</translation>
+    </message>
+    <message>
+        <source>Eigene Farben</source>
+        <translation>自定义颜色</translation>
+    </message>
+    <message>
+        <source>Farbreihe:</source>
+        <translation>配色：</translation>
+    </message>
+    <message>
+        <source>Je Reihe:</source>
+        <translation>每个系列：</translation>
+    </message>
+    <message>
+        <source>Schriftfarbe</source>
+        <translation>文字颜色</translation>
+    </message>
+    <message>
+        <source>Schrift:</source>
+        <translation>文字：</translation>
+    </message>
+    <message>
+        <source>Fläche hinter dem Diagramm</source>
+        <translation>图表背景区域</translation>
+    </message>
+    <message>
+        <source>Hintergrund des Diagramms</source>
+        <translation>图表背景</translation>
+    </message>
+    <message>
+        <source>Hintergrund:</source>
+        <translation>背景：</translation>
+    </message>
+    <message>
+        <source>Schriftgrösse:</source>
+        <translation>字号：</translation>
+    </message>
+    <message>
+        <source>Ecken der Säulen:</source>
+        <translation>柱形圆角：</translation>
+    </message>
+    <message>
+        <source>Linienstärke:</source>
+        <translation>线条粗细：</translation>
+    </message>
+    <message>
+        <source>Erste Zeile: Namen der Reihen; erste Spalte: Kategorien</source>
+        <translation>第一行：系列名称；第一列：类别</translation>
+    </message>
+    <message>
+        <source>Kategorie</source>
+        <translation>类别</translation>
+    </message>
+    <message>
+        <source>Reihe %1</source>
+        <translation>系列 %1</translation>
+    </message>
+    <message>
+        <source>Name</source>
+        <translation>名称</translation>
+    </message>
+    <message>
+        <source>%1 Kategorien, %2 Reihen</source>
+        <translation>%1 个类别，%2 个系列</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n Zelle(n) ohne Zahl (rot) bleiben leer</source>
+        <translation>
+            <numerusform>%n 个无数字的单元格（红色）将留空</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Tabellen aus Excel oder LibreOffice Calc mit Strg+V einfügen</source>
+        <translation>用 Ctrl+V 粘贴来自 Excel 或 LibreOffice Calc 的表格</translation>
+    </message>
+    <message>
+        <source>Neu %1</source>
+        <translation>新类别 %1</translation>
+    </message>
+    <message>
+        <source>In «%1» steht keine Tabelle.</source>
+        <translation>「%1」中没有表格。</translation>
+    </message>
+    <message>
+        <source>In «%1» stehen keine Zahlen.</source>
+        <translation>「%1」中没有数字。</translation>
+    </message>
+    <message>
+        <source>Farbe von «%1»</source>
+        <translation>「%1」的颜色</translation>
+    </message>
+    <message>
+        <source>Je Kategorie:</source>
+        <translation>每个类别：</translation>
     </message>
 </context>
 <context>
@@ -7250,6 +7932,37 @@ Linksklick: Füllung entfernen · Rechtsklick: Kontur entfernen</source>
     </message>
 </context>
 <context>
+    <name>vek::DownloadPanel</name>
+    <message>
+        <source>Herunterladen</source>
+        <translation>下载</translation>
+    </message>
+    <message>
+        <source>Seiten:</source>
+        <translation>页面：</translation>
+    </message>
+    <message>
+        <source>Alle (%1)</source>
+        <translation>全部（%1）</translation>
+    </message>
+    <message>
+        <source>Nur</source>
+        <translation>仅</translation>
+    </message>
+    <message>
+        <source>z. B. 1-3, 5</source>
+        <translation>例如 1-3, 5</translation>
+    </message>
+    <message>
+        <source>Seitennummern, z. B. 1-3, 5</source>
+        <translation>页码，例如 1-3, 5</translation>
+    </message>
+    <message>
+        <source>Bitte Seiten angeben, z. B. 1-3</source>
+        <translation>请输入页码，例如 1-3</translation>
+    </message>
+</context>
+<context>
     <name>vek::Editor</name>
     <message>
         <source>Ausrichten</source>
@@ -7716,6 +8429,10 @@ Linksklick: Füllung entfernen · Rechtsklick: Kontur entfernen</source>
         <translation>转换为曲线</translation>
     </message>
     <message>
+        <source>Diagramm</source>
+        <translation>图表</translation>
+    </message>
+    <message>
         <source>Kontur</source>
         <translation>轮廓</translation>
     </message>
@@ -7994,6 +8711,42 @@ Linksklick: Füllung entfernen · Rechtsklick: Kontur entfernen</source>
     <message>
         <source>CI-Verknüpfung lösen</source>
         <translation>取消 CI 链接</translation>
+    </message>
+    <message>
+        <source>Grösse ändern</source>
+        <translation>调整尺寸</translation>
+    </message>
+    <message>
+        <source>Ausblenden</source>
+        <translation>隐藏</translation>
+    </message>
+    <message>
+        <source>Einblenden</source>
+        <translation>显示</translation>
+    </message>
+    <message>
+        <source>Hintergrund</source>
+        <translation>背景</translation>
+    </message>
+    <message>
+        <source>An Seite ausrichten</source>
+        <translation>与页面对齐</translation>
+    </message>
+    <message>
+        <source>Format übertragen</source>
+        <translation>格式刷</translation>
+    </message>
+    <message>
+        <source>Link entfernen</source>
+        <translation>删除链接</translation>
+    </message>
+    <message>
+        <source>Link</source>
+        <translation>链接</translation>
+    </message>
+    <message>
+        <source>Alternativtext</source>
+        <translation>替代文字</translation>
     </message>
 </context>
 <context>
@@ -8302,6 +9055,14 @@ Linksklick: Füllung entfernen · Rechtsklick: Kontur entfernen</source>
         <translation>无</translation>
     </message>
     <message>
+        <source>Empfohlen</source>
+        <translation>推荐</translation>
+    </message>
+    <message>
+        <source>Rund 30 beliebte Familien aus allen Kategorien</source>
+        <translation>约 30 个来自各类别的常用字体系列</translation>
+    </message>
+    <message>
         <source>Wie installiert</source>
         <translation>恢复当前状态</translation>
     </message>
@@ -8348,6 +9109,18 @@ Linksklick: Füllung entfernen · Rechtsklick: Kontur entfernen</source>
     <message>
         <source>%1 · %2 · %3</source>
         <translation>%1 · %2 · %3</translation>
+    </message>
+    <message>
+        <source>Die mitgelieferten Schriften installiert und entfernt das Setup von TANGENTA.
+
+Öffnen Sie Einstellungen › Apps › TANGENTA › Ändern und wählen Sie im Register «Fonts», welche Schriften Windows für alle Programme bereitstellt.</source>
+        <translation>随附的字体由 TANGENTA 安装程序安装和删除。
+
+请打开「设置 › 应用 › TANGENTA › 修改」，在「字体」选项卡中选择 Windows 为所有程序提供哪些字体。</translation>
+    </message>
+    <message>
+        <source>Setup öffnen</source>
+        <translation>打开安装程序</translation>
     </message>
     <message>
         <source>wird installiert</source>
@@ -8912,6 +9685,10 @@ Doppelklick fügt einen hinzu, Entf löscht ihn</source>
         <translation>描述主题，例如“服务器机柜”或“monitor”</translation>
     </message>
     <message>
+        <source>Motiv, z.B. „See bei Nacht“</source>
+        <translation>主题，例如「夜晚的湖」</translation>
+    </message>
+    <message>
         <source>Fotos und Symbole</source>
         <translation>照片和图标</translation>
     </message>
@@ -8926,6 +9703,10 @@ Doppelklick fügt einen hinzu, Entf löscht ihn</source>
     <message>
         <source>Suchen</source>
         <translation>搜索</translation>
+    </message>
+    <message>
+        <source>Quellen und Lizenzen</source>
+        <translation>来源和许可证</translation>
     </message>
     <message>
         <source>Kein Schlüssel hinterlegt: Optionen &gt; Global &gt; Bildersuche.</source>
@@ -9283,10 +10064,6 @@ Doppelklick fügt einen hinzu, Entf löscht ihn</source>
         <translation> – 拼版.pdf</translation>
     </message>
     <message>
-        <source>PDF (*.pdf)</source>
-        <translation>PDF (*.pdf)</translation>
-    </message>
-    <message>
         <source>Als PDF speichern</source>
         <translation>另存为 PDF</translation>
     </message>
@@ -9609,6 +10386,101 @@ Doppelklick fügt einen hinzu, Entf löscht ihn</source>
     </message>
 </context>
 <context>
+    <name>vek::LinkDialog</name>
+    <message>
+        <source>Webseite</source>
+        <translation>网站</translation>
+    </message>
+    <message>
+        <source>E-Mail</source>
+        <translation>电子邮件</translation>
+    </message>
+    <message>
+        <source>Telefon</source>
+        <translation>电话</translation>
+    </message>
+    <message>
+        <source>Seite im Dokument</source>
+        <translation>文档中的页面</translation>
+    </message>
+    <message>
+        <source>Link</source>
+        <translation>链接</translation>
+    </message>
+    <message>
+        <source>Link einfügen</source>
+        <translation>插入链接</translation>
+    </message>
+    <message>
+        <source>Link ändern</source>
+        <translation>修改链接</translation>
+    </message>
+    <message>
+        <source>Das Dokument hat nur eine Seite.</source>
+        <translation>文档只有一页。</translation>
+    </message>
+    <message>
+        <source>Seite %1</source>
+        <translation>第 %1 页</translation>
+    </message>
+    <message>
+        <source>Seite %1 – %2</source>
+        <translation>第 %1 页 – %2</translation>
+    </message>
+    <message>
+        <source>Adresse:</source>
+        <translation>地址：</translation>
+    </message>
+    <message>
+        <source>Verlinkten Text unterstreichen</source>
+        <translation>为链接文本加下划线</translation>
+    </message>
+    <message>
+        <source>So sieht man im PDF, wo man klicken kann.</source>
+        <translation>这样在 PDF 中就能看出可点击的位置。</translation>
+    </message>
+    <message>
+        <source>Abbrechen</source>
+        <translation>取消</translation>
+    </message>
+    <message>
+        <source>Link entfernen</source>
+        <translation>删除链接</translation>
+    </message>
+    <message>
+        <source>name@beispiel.ch</source>
+        <translation>name@example.com</translation>
+    </message>
+    <message>
+        <source>+41 71 123 45 67</source>
+        <translation>+41 71 123 45 67</translation>
+    </message>
+    <message>
+        <source>www.beispiel.ch</source>
+        <translation>www.example.com</translation>
+    </message>
+    <message>
+        <source>Geben Sie eine Adresse ein; «https://» ergänzt TANGENTA selbst.</source>
+        <translation>请输入地址；TANGENTA 会自动补上「https://」。</translation>
+    </message>
+    <message>
+        <source>Keine gültige Mailadresse.</source>
+        <translation>电子邮件地址无效。</translation>
+    </message>
+    <message>
+        <source>Keine gültige Telefonnummer (Ziffern, Leerzeichen, + - / ( )).</source>
+        <translation>电话号码无效（数字、空格、+ - / ( )）。</translation>
+    </message>
+    <message>
+        <source>Keine gültige Webadresse.</source>
+        <translation>网址无效。</translation>
+    </message>
+    <message>
+        <source>Wird gespeichert als: %1</source>
+        <translation>将保存为：%1</translation>
+    </message>
+</context>
+<context>
     <name>vek::MainWindow</name>
     <message>
         <source>Keine</source>
@@ -9827,6 +10699,10 @@ Doppelklick fügt einen hinzu, Entf löscht ihn</source>
         <translation>低分辨率：%1</translation>
     </message>
     <message>
+        <source>Abhilfe: «Bitmaps › Auflösung mit KI erhöhen …» rechnet sie hoch.</source>
+        <translation>解决办法：「位图 › 用 AI 提高分辨率…」可提高其分辨率。</translation>
+    </message>
+    <message>
         <source>Seriend&amp;ruck …</source>
         <translation>套打(&amp;M)…</translation>
     </message>
@@ -9945,6 +10821,26 @@ Doppelklick fügt einen hinzu, Entf löscht ihn</source>
     <message>
         <source>Schweizer QR-&amp;Rechnung …</source>
         <translation>瑞士 QR 账单(&amp;B)…</translation>
+    </message>
+    <message>
+        <source>Dia&amp;gramm</source>
+        <translation>图表(&amp;G)</translation>
+    </message>
+    <message>
+        <source>&amp;Diagramm …</source>
+        <translation>图表(&amp;D)…</translation>
+    </message>
+    <message>
+        <source>Diagramm einfügen: Art wählen und Daten eingeben oder einfügen</source>
+        <translation>插入图表：选择类型并输入或粘贴数据</translation>
+    </message>
+    <message>
+        <source>%1 mit Beispieldaten in die Mitte der Seite einfügen</source>
+        <translation>在页面中央插入带示例数据的%1</translation>
+    </message>
+    <message>
+        <source>Mock&amp;up …</source>
+        <translation>样机(&amp;U)…</translation>
     </message>
     <message>
         <source>&amp;Klonen</source>
@@ -10211,6 +11107,14 @@ TANGENTA 在内部以每通道 16 位处理图像（相机原始数据、16 位 
         <translation>目录(&amp;I) …</translation>
     </message>
     <message>
+        <source>Auflösung mit KI &amp;erhöhen …</source>
+        <translation>用 AI 提高分辨率(&amp;R)…</translation>
+    </message>
+    <message>
+        <source>Fotos mit zu wenig Auflösung für den Druck mit KI hochrechnen; die Grösse auf der Seite bleibt</source>
+        <translation>用 AI 提高分辨率不足以打印的照片；页面上的尺寸保持不变</translation>
+    </message>
+    <message>
         <source>Schriften &amp;installieren …</source>
         <translation>安装字体(&amp;I) …</translation>
     </message>
@@ -10225,6 +11129,11 @@ TANGENTA 在内部以每通道 16 位处理图像（相机原始数据、16 位 
     <message>
         <source>Aktualisiert; bei einer platzierten Seite fehlt die Quelle.</source>
         <translation>已更新；某个置入的页面缺少来源。</translation>
+    </message>
+    <message>
+        <source>Kontur</source>
+        <comment>Umrisslinie</comment>
+        <translation>轮廓</translation>
     </message>
     <message>
         <source>Anpassungen</source>
@@ -10273,6 +11182,28 @@ Ihre Änderungen sind noch da: erneut speichern oder mit «Speichern unter» als
     <message>
         <source>Zurückgespeichert: %1</source>
         <translation>已保存回：%1</translation>
+    </message>
+    <message>
+        <source>Auflösung mit KI erhöhen</source>
+        <translation>用 AI 提高分辨率</translation>
+    </message>
+    <message>
+        <source>Auflösung wird mit KI erhöht …</source>
+        <translation>正在用 AI 提高分辨率…</translation>
+    </message>
+    <message>
+        <source>Abgebrochen; die Bilder bleiben, wie sie waren.</source>
+        <translation>已取消；图像保持原样。</translation>
+    </message>
+    <message>
+        <source>Das Hochrechnen ging nicht: %1</source>
+        <translation>提高分辨率失败：%1</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n Bild(er) mit KI hochgerechnet.</source>
+        <translation>
+            <numerusform>已用 AI 提高 %n 张图像的分辨率。</numerusform>
+        </translation>
     </message>
     <message>
         <source>Von Adresse öffnen</source>
@@ -11667,8 +12598,180 @@ Ihre Änderungen sind noch da: erneut speichern oder mit «Speichern unter» als
         <translation>工具箱</translation>
     </message>
     <message>
+        <source>Herunterladen …</source>
+        <translation>下载…</translation>
+    </message>
+    <message>
+        <source>PDF für die Druckerei, PDF zum Verschicken, Bild oder SVG</source>
+        <translation>印刷用 PDF、发送用 PDF、图片或 SVG</translation>
+    </message>
+    <message>
+        <source>Grösse ändern …</source>
+        <translation>调整尺寸…</translation>
+    </message>
+    <message>
+        <source>Dasselbe Dokument in einem anderen Format, der Inhalt wird eingepasst</source>
+        <translation>将同一文档改为其他格式，内容会自动适配</translation>
+    </message>
+    <message>
+        <source>Alles zum Einfügen</source>
+        <translation>可插入的一切</translation>
+    </message>
+    <message>
+        <source>Hier finden Sie Vorlagen, Elemente, Text und Fotos: anklicken oder auf die Seite ziehen.</source>
+        <translation>这里有模板、元素、文本和照片：单击或拖到页面上即可。</translation>
+    </message>
+    <message>
+        <source>Ändern</source>
+        <translation>修改</translation>
+    </message>
+    <message>
+        <source>Wählen Sie etwas auf der Seite aus – hier oben ändern Sie dann Farbe, Schrift und Grösse.</source>
+        <translation>在页面上选中内容后，即可在上方更改颜色、字体和大小。</translation>
+    </message>
+    <message>
+        <source>Fertig?</source>
+        <translation>完成了？</translation>
+    </message>
+    <message>
+        <source>Hier speichern Sie als PDF für die Druckerei oder als Bild für Web und Social Media.</source>
+        <translation>在这里保存为印刷用 PDF，或保存为用于网页和社交媒体的图片。</translation>
+    </message>
+    <message>
+        <source>Hinweise wieder anzeigen</source>
+        <translation>再次显示提示</translation>
+    </message>
+    <message>
+        <source>Die drei Hinweise zu Seitenleiste, Kontextleiste und «Herunterladen» noch einmal zeigen</source>
+        <translation>再次显示关于侧边栏、上下文栏和「下载」的三条提示</translation>
+    </message>
+    <message>
+        <source>Seite einrichten …</source>
+        <translation>页面设置…</translation>
+    </message>
+    <message>
+        <source>/Seitengrösse</source>
+        <translation>/页面尺寸</translation>
+    </message>
+    <message>
+        <source>Hintergrund …</source>
+        <translation>背景…</translation>
+    </message>
+    <message>
+        <source>/Hintergrund</source>
+        <translation>/背景</translation>
+    </message>
+    <message>
+        <source>Seiten verwalten …</source>
+        <translation>管理页面…</translation>
+    </message>
+    <message>
+        <source>Diagrammdaten bearbeiten …</source>
+        <translation>编辑图表数据…</translation>
+    </message>
+    <message>
+        <source>Format übertragen</source>
+        <translation>格式刷</translation>
+    </message>
+    <message>
+        <source>An Seite ausrichten</source>
+        <translation>与页面对齐</translation>
+    </message>
+    <message>
+        <source>Ebene</source>
+        <translation>图层</translation>
+    </message>
+    <message>
+        <source>Alle Befehle …</source>
+        <translation>全部命令…</translation>
+    </message>
+    <message>
+        <source>Das volle Kontextmenü wie in «Fortgeschritten»</source>
+        <translation>与「高级」中相同的完整上下文菜单</translation>
+    </message>
+    <message>
+        <source>In Formen und Texte umwandeln</source>
+        <translation>转换为形状和文本</translation>
+    </message>
+    <message>
+        <source>Transformieren …</source>
+        <translation>变换…</translation>
+    </message>
+    <message>
+        <source>Objekteigenschaften …</source>
+        <translation>对象属性…</translation>
+    </message>
+    <message>
+        <source>Zeichen und Absatz …</source>
+        <translation>字符和段落…</translation>
+    </message>
+    <message>
+        <source>Stile …</source>
+        <translation>样式…</translation>
+    </message>
+    <message>
+        <source>Füllung …</source>
+        <translation>填充…</translation>
+    </message>
+    <message>
+        <source>Farbverlauf …</source>
+        <translation>渐变填充…</translation>
+    </message>
+    <message>
+        <source>Konturstift …</source>
+        <translation>轮廓笔…</translation>
+    </message>
+    <message>
+        <source>Ecken …</source>
+        <translation>角…</translation>
+    </message>
+    <message>
+        <source>%1 – druckfertig.pdf</source>
+        <translation>%1 – 印刷版.pdf</translation>
+    </message>
+    <message>
+        <source>Wird heruntergeladen: %1 …</source>
+        <translation>正在下载：%1…</translation>
+    </message>
+    <message>
+        <source>Heruntergeladen: %1</source>
+        <translation>已下载：%1</translation>
+    </message>
+    <message>
+        <source>%1 Dateien heruntergeladen nach %2</source>
+        <translation>已将 %1 个文件下载到 %2</translation>
+    </message>
+    <message>
+        <source> (ohne Ghostscript fehlt: %1)</source>
+        <translation>（由于没有 Ghostscript，缺少：%1）</translation>
+    </message>
+    <message>
+        <source>Grösse ändern</source>
+        <translation>调整尺寸</translation>
+    </message>
+    <message>
+        <source>Die Kopie liess sich nicht anlegen.
+
+%1</source>
+        <translation>无法创建副本。
+
+%1</translation>
+    </message>
+    <message>
         <source>%1 (%2)</source>
         <translation>%1 (%2)</translation>
+    </message>
+    <message>
+        <source>Das Seitenformat ist durch das CI gesperrt.</source>
+        <translation>页面格式已被 CI 锁定。</translation>
+    </message>
+    <message>
+        <source>Kopie im Format %1 angelegt; der Inhalt ist eingepasst und mittig.</source>
+        <translation>已创建 %1 格式的副本；内容已适配并居中。</translation>
+    </message>
+    <message>
+        <source>Format %1: der Inhalt ist eingepasst und mittig.</source>
+        <translation>格式 %1：内容已适配并居中。</translation>
     </message>
     <message>
         <source>Auswahl</source>
@@ -12874,6 +13977,14 @@ Ihre Änderungen sind noch da: erneut speichern oder mit «Speichern unter» als
         <translation>插入二维码</translation>
     </message>
     <message>
+        <source>Diagramm einfügen</source>
+        <translation>插入图表</translation>
+    </message>
+    <message>
+        <source>Diagrammdaten bearbeiten</source>
+        <translation>编辑图表数据</translation>
+    </message>
+    <message>
         <source>QR-Rechnung einfügen</source>
         <translation>插入 QR 账单</translation>
     </message>
@@ -13855,6 +14966,54 @@ Ihre Änderungen sind noch da: erneut speichern oder mit «Speichern unter» als
         <source>Export abgebrochen: Das gewählte Objekt verstösst gegen das CI. Nach dem Korrigieren erneut exportieren.</source>
         <translation>导出已取消：所选对象违反 CI。更正后请重新导出。</translation>
     </message>
+    <message>
+        <source>&amp;Link …</source>
+        <translation>链接(&amp;L)…</translation>
+    </message>
+    <message>
+        <source>Webadresse, Mail, Telefonnummer oder Seite an die Auswahl bzw. den markierten Text hängen; im PDF anklickbar</source>
+        <translation>为所选对象或选中的文本添加网址、邮件、电话号码或页面链接；在 PDF 中可点击</translation>
+    </message>
+    <message>
+        <source>&amp;Alternativtext …</source>
+        <translation>替代文字(&amp;A)…</translation>
+    </message>
+    <message>
+        <source>Kurze Beschreibung eines Bildes oder einer Grafik für Bildschirmleser (PDF, SVG, HTML)</source>
+        <translation>供屏幕阅读器使用的图像或图形简短说明（PDF、SVG、HTML）</translation>
+    </message>
+    <message>
+        <source>Markieren Sie zuerst den Text, der zum Link werden soll.</source>
+        <translation>请先选中要作为链接的文本。</translation>
+    </message>
+    <message>
+        <source>Für den markierten Text «%1»</source>
+        <translation>用于选中的文本「%1」</translation>
+    </message>
+    <message>
+        <source>Wählen Sie zuerst ein Objekt aus oder markieren Sie beim Schreiben Text.</source>
+        <translation>请先选择一个对象，或在输入时选中文本。</translation>
+    </message>
+    <message>
+        <source>Für «%1»</source>
+        <translation>用于「%1」</translation>
+    </message>
+    <message>
+        <source>Für %1 markierte Objekte</source>
+        <translation>用于 %1 个选中的对象</translation>
+    </message>
+    <message>
+        <source>Wählen Sie zuerst ein Bild oder eine Grafik aus.</source>
+        <translation>请先选择一个图像或图形。</translation>
+    </message>
+    <message>
+        <source>Zoom 100 %</source>
+        <translation>缩放 100%</translation>
+    </message>
+    <message>
+        <source>Umriss ein/aus</source>
+        <translation>线框开/关</translation>
+    </message>
 </context>
 <context>
     <name>vek::MaterialBrowser</name>
@@ -14105,6 +15264,21 @@ Ihre Änderungen sind noch da: erneut speichern oder mit «Speichern unter» als
     <message>
         <source>Eigene Sprühliste</source>
         <translation>自定义喷涂列表</translation>
+    </message>
+</context>
+<context>
+    <name>vek::MockupObject</name>
+    <message>
+        <source>Design in der Fläche</source>
+        <translation>设计适配方式</translation>
+    </message>
+    <message>
+        <source>Füllen</source>
+        <translation>填充</translation>
+    </message>
+    <message>
+        <source>Ganz zeigen</source>
+        <translation>完整显示</translation>
     </message>
 </context>
 <context>
@@ -15105,6 +16279,38 @@ Ihre Änderungen sind noch da: erneut speichern oder mit «Speichern unter» als
         <translation>已锁定</translation>
     </message>
     <message>
+        <source>keiner</source>
+        <translation>无</translation>
+    </message>
+    <message>
+        <source>Webadresse, Mailadresse oder Telefonnummer; im PDF anklickbar</source>
+        <translation>网址、电子邮件地址或电话号码；在 PDF 中可点击</translation>
+    </message>
+    <message>
+        <source>Link:</source>
+        <translation>链接：</translation>
+    </message>
+    <message>
+        <source>Link bearbeiten …</source>
+        <translation>编辑链接…</translation>
+    </message>
+    <message>
+        <source>Kurze Beschreibung für Bildschirmleser</source>
+        <translation>供屏幕阅读器使用的简短说明</translation>
+    </message>
+    <message>
+        <source>Alternativtext:</source>
+        <translation>替代文字：</translation>
+    </message>
+    <message>
+        <source>Alternativtext bearbeiten …</source>
+        <translation>编辑替代文字…</translation>
+    </message>
+    <message>
+        <source>Keine gültige Adresse</source>
+        <translation>地址无效</translation>
+    </message>
+    <message>
         <source>Füllung</source>
         <translation>填充</translation>
     </message>
@@ -15265,6 +16471,38 @@ Ihre Änderungen sind noch da: erneut speichern oder mit «Speichern unter» als
     <message>
         <source>«Begrüssungsbildschirm» und «Nichts» starten ohne Dokument mit der Startseite (Neu, Öffnen, zuletzt geöffnete Dateien).</source>
         <translation>“欢迎屏幕”和“无”会在没有文档的情况下启动，并显示起始页（新建、打开、最近的文件）。</translation>
+    </message>
+    <message>
+        <source>Perspektive</source>
+        <translation>界面模式</translation>
+    </message>
+    <message>
+        <source>Perspektive beim Start:</source>
+        <translation>启动时的界面模式：</translation>
+    </message>
+    <message>
+        <source>Einfach</source>
+        <translation>简单</translation>
+    </message>
+    <message>
+        <source>Fortgeschritten</source>
+        <translation>高级</translation>
+    </message>
+    <message>
+        <source>Zuletzt verwendet</source>
+        <translation>上次使用的</translation>
+    </message>
+    <message>
+        <source>Beim Anlegen und Öffnen nach der Perspektive fragen</source>
+        <translation>新建和打开文档时询问界面模式</translation>
+    </message>
+    <message>
+        <source>«Einfach» zeigt Vorlagen, Formen, Text und Fotos mit wenigen Klicks, «Fortgeschritten» alle Werkzeuge, Menüs und Andockfenster. Wechseln: oben rechts neben den Menüs oder unter Fenster › Perspektive.</source>
+        <translation>「简单」只需几次点击即可使用模板、形状、文本和照片，「高级」提供所有工具、菜单和泊坞窗。切换：在右上角菜单旁边，或通过「窗口 › 界面模式」。</translation>
+    </message>
+    <message>
+        <source>Für Umsteiger: «%1» und «%2» haben alle Befehle von «Fortgeschritten», ordnen Leisten und Andockfenster wie im Vorbild an und übernehmen dessen Tastenkürzel.</source>
+        <translation>面向转换用户：「%1」和「%2」包含「高级」的全部命令，按原软件的方式排列栏和泊坞窗，并采用其键盘快捷键。</translation>
     </message>
     <message>
         <source>Anzahl der Rückgängig-Schritte</source>
@@ -15653,6 +16891,14 @@ Ihre Änderungen sind noch da: erneut speichern oder mit «Speichern unter» als
     <message>
         <source>Ränder und Objekt</source>
         <translation>边距和对象</translation>
+    </message>
+    <message>
+        <source>Gleiche Abstände anzeigen</source>
+        <translation>显示等间距</translation>
+    </message>
+    <message>
+        <source>Beim Verschieben und beim Ändern der Grösse gleiche Abstände zu den Nachbarn mit ihrem Mass zeigen und daran einrasten; beim Verschieben auch an der Seitenmitte.</source>
+        <translation>移动和调整大小时，显示与相邻对象的等间距及其尺寸并吸附；移动时还会吸附到页面中心。</translation>
     </message>
     <message>
         <source>/Warnungen</source>
@@ -16105,10 +17351,6 @@ Ihre Änderungen sind noch da: erneut speichern oder mit «Speichern unter» als
     <message>
         <source>Ersatztext:</source>
         <translation>替换文本：</translation>
-    </message>
-    <message>
-        <source>Beispiel: &quot;zb=z. B.;mfg=Mit freundlichen Grüssen&quot; (Strichpunkt oder neue Zeile trennt die Einträge). Hyperlinks folgen, sobald Objekte Verknüpfungen tragen können.</source>
-        <translation>示例：&quot;cs=此致敬礼;bj=北京&quot;（用分号或换行分隔各条目）。待对象能够携带链接后，将支持超链接。</translation>
     </message>
     <message>
         <source>Arbeitsbereich/Hilfsmittelpalette</source>
@@ -17594,6 +18836,22 @@ Ihre Änderungen sind noch da: erneut speichern oder mit «Speichern unter» als
         <translation>TANGENTA 可以导入 Qt 支持的所有图像格式（PNG、JPEG、16 位 TIFF、WebP、GIF、BMP …）以及相机原始数据（NEF、CR2、CR3、ARW、DNG、RAF、ORF …）。</translation>
     </message>
     <message>
+        <source>Grafikkarte für KI-Modelle:</source>
+        <translation>AI 模型使用的显卡：</translation>
+    </message>
+    <message>
+        <source>Aus (nur Prozessor)</source>
+        <translation>关闭（仅用处理器）</translation>
+    </message>
+    <message>
+        <source>Gilt für die KI-Modelle, die auf diesem Rechner rechnen: Bild freistellen, Zeichnen und Stiltransfer der künstlerischen Striche, Auflösung mit KI erhöhen. Auf der Grafikkarte rechnen sie um ein Vielfaches schneller. Automatisch nimmt die Grafikkarte mit dem meisten Speicher. Modelle, für die ihr Speicher nicht reicht oder an denen sie scheitert, rechnen auf dem Prozessor; TANGENTA merkt sich das und meldet es einmal in der Statusleiste. Eine neue Wahl hier versucht es wieder.</source>
+        <translation>适用于在本机上运行的 AI 模型：图像抠图、艺术笔触的绘制和风格迁移、用 AI 提高分辨率。在显卡上运行可快很多倍。「自动」会选择显存最大的显卡。显存不足或在显卡上运行失败的模型会改在处理器上运行；TANGENTA 会记住这一点，并在状态栏中提示一次。在此重新选择即可再次尝试。</translation>
+    </message>
+    <message>
+        <source>Keine geeignete Grafikkarte gefunden: die Modelle rechnen auf dem Prozessor.</source>
+        <translation>未找到合适的显卡：模型将在处理器上运行。</translation>
+    </message>
+    <message>
         <source>/QR-Rechnung</source>
         <translation>/QR 账单</translation>
     </message>
@@ -17844,6 +19102,10 @@ Ihre Änderungen sind noch da: erneut speichern oder mit «Speichern unter» als
     <message>
         <source>Neu …</source>
         <translation>新建…</translation>
+    </message>
+    <message>
+        <source>Beispiel: &quot;zb=z. B.;mfg=Mit freundlichen Grüssen&quot; (Strichpunkt oder neue Zeile trennt die Einträge). «Automatisch Hyperlink setzen» macht Webadressen (www., https://) und Mailadressen beim Tippen zu Links.</source>
+        <translation>示例：&quot;lx=联系我们;xx=此致敬礼&quot;（用分号或换行分隔条目）。「自动设置超链接」会在输入时将网址（www.、https://）和电子邮件地址转换为链接。</translation>
     </message>
     <message>
         <source>Symbolleiste &apos;%1&apos;</source>
@@ -19267,8 +20529,8 @@ Tastaturbefehl ändern: rechts unter &apos;Tastaturbefehle&apos;</source>
         <translation>包含超链接</translation>
     </message>
     <message>
-        <source>TANGENTA-Dokumente enthalten noch keine Verknüpfungen (Hyperlinks).</source>
-        <translation>TANGENTA 文档尚不包含链接（超链接）。</translation>
+        <source>Links an Objekten und Textstellen (Webadresse, Mail, Telefon, Seite) werden im PDF anklickbar. Bei PDF/X entfallen sie.</source>
+        <translation>对象和文本上的链接（网址、邮件、电话、页面）在 PDF 中可点击。PDF/X 中不含链接。</translation>
     </message>
     <message>
         <source>Lesezeichen erstellen</source>
@@ -19309,6 +20571,18 @@ Tastaturbefehl ändern: rechts unter &apos;Tastaturbefehle&apos;</source>
     <message>
         <source>Binär</source>
         <translation>二进制</translation>
+    </message>
+    <message>
+        <source>Barrierefreiheit</source>
+        <translation>无障碍</translation>
+    </message>
+    <message>
+        <source>Bilder ohne Alternativtext melden</source>
+        <translation>报告没有替代文字的图像</translation>
+    </message>
+    <message>
+        <source>Die Vorabkontrolle nennt Bilder, denen eine Beschreibung für Bildschirmleser fehlt (Bearbeiten › Alternativtext …).</source>
+        <translation>印前检查会列出缺少屏幕阅读器说明的图像（编辑 › 替代文字…）。</translation>
     </message>
     <message>
         <source>Bitmap-Komprimierung</source>
@@ -19519,6 +20793,148 @@ Tastaturbefehl ändern: rechts unter &apos;Tastaturbefehle&apos;</source>
     <message>
         <source>Die Vorabkontrolle meldet Fehler. Trotzdem fortfahren?</source>
         <translation>印前检查报告了错误。仍要继续吗？</translation>
+    </message>
+</context>
+<context>
+    <name>vek::PerspectiveDialog</name>
+    <message>
+        <source>Perspektive wählen</source>
+        <translation>选择界面模式</translation>
+    </message>
+    <message>
+        <source>Wie möchten Sie an «%1» arbeiten?</source>
+        <translation>您希望如何编辑「%1」？</translation>
+    </message>
+    <message>
+        <source>Sie kommen von Adobe Illustrator oder InDesign? …</source>
+        <translation>您来自 Adobe Illustrator 或 InDesign？…</translation>
+    </message>
+    <message>
+        <source>Perspektiven mit Aussehen und Tastenkürzeln wie in %1 bzw. %2</source>
+        <translation>外观和键盘快捷键分别与 %1 或 %2 相同的界面模式</translation>
+    </message>
+    <message>
+        <source>Für Umsteiger</source>
+        <translation>转换用户</translation>
+    </message>
+    <message>
+        <source>Sie können jederzeit wechseln: oben rechts neben den Menüs oder unter Fenster › Perspektive. Das Dokument bleibt dabei, wie es ist.</source>
+        <translation>您可以随时切换：在右上角菜单旁边，或通过「窗口 › 界面模式」。文档本身保持不变。</translation>
+    </message>
+    <message>
+        <source>Nicht mehr fragen</source>
+        <translation>不再询问</translation>
+    </message>
+    <message>
+        <source>Wieder einschalten unter Extras › Optionen › Arbeitsbereich › Allgemein</source>
+        <translation>可在「工具 › 选项 › 工作区 › 常规」中重新开启</translation>
+    </message>
+</context>
+<context>
+    <name>vek::PerspectiveManager</name>
+    <message>
+        <source>Einfach</source>
+        <translation>简单</translation>
+    </message>
+    <message>
+        <source>Adobe® Illustrator®</source>
+        <translation>Adobe® Illustrator®</translation>
+    </message>
+    <message>
+        <source>Adobe® InDesign®</source>
+        <translation>Adobe® InDesign®</translation>
+    </message>
+    <message>
+        <source>Fortgeschritten</source>
+        <translation>高级</translation>
+    </message>
+    <message>
+        <source>Vorlagen, Formen, Text und Fotos mit wenigen Klicks, Herunterladen nach Zweck</source>
+        <translation>几次点击即可使用模板、形状、文本和照片，按用途下载</translation>
+    </message>
+    <message>
+        <source>Aussehen und Tastenkürzel wie in Adobe® Illustrator®, damit Illustrator-Benutzer sofort mit TANGENTA loslegen können.</source>
+        <translation>外观和键盘快捷键与 Adobe® Illustrator® 相同，让 Illustrator 用户立即上手 TANGENTA。</translation>
+    </message>
+    <message>
+        <source>Aussehen und Tastenkürzel wie in Adobe® InDesign®, damit InDesign-Benutzer sofort mit TANGENTA loslegen können.</source>
+        <translation>外观和键盘快捷键与 Adobe® InDesign® 相同，让 InDesign 用户立即上手 TANGENTA。</translation>
+    </message>
+    <message>
+        <source>Alle Werkzeuge, Menüs und Andockfenster wie bisher</source>
+        <translation>所有工具、菜单和泊坞窗，与以往相同</translation>
+    </message>
+    <message>
+        <source>Adobe, Illustrator und InDesign sind Marken von Adobe Inc. TANGENTA steht in keiner Verbindung zu Adobe.</source>
+        <translation>Adobe、Illustrator 和 InDesign 是 Adobe Inc. 的商标。TANGENTA 与 Adobe 无任何关联。</translation>
+    </message>
+    <message>
+        <source>&amp;Perspektive</source>
+        <translation>界面模式(&amp;P)</translation>
+    </message>
+    <message>
+        <source>Alle Befehle: zu «Fortgeschritten» wechseln</source>
+        <translation>所有命令：切换到「高级」</translation>
+    </message>
+    <message>
+        <source>Perspektive</source>
+        <translation>界面模式</translation>
+    </message>
+    <message>
+        <source>Perspektive «%1»: %2</source>
+        <translation>界面模式「%1」：%2</translation>
+    </message>
+    <message>
+        <source>Eigene Perspektive «%1» auf Grundlage von «%2»</source>
+        <translation>基于「%2」的自定义界面模式「%1」</translation>
+    </message>
+    <message>
+        <source>Für Umsteiger</source>
+        <translation>转换用户</translation>
+    </message>
+    <message>
+        <source>Perspektive &amp;speichern unter …</source>
+        <translation>界面模式另存为(&amp;S)…</translation>
+    </message>
+    <message>
+        <source>Perspektive speichern unter</source>
+        <translation>界面模式另存为</translation>
+    </message>
+    <message>
+        <source>Name der Perspektive:</source>
+        <translation>界面模式名称：</translation>
+    </message>
+    <message>
+        <source>«%1» ist eine eingebaute Perspektive. Bitte einen anderen Namen wählen.</source>
+        <translation>「%1」是内置界面模式。请选择其他名称。</translation>
+    </message>
+    <message>
+        <source>Die Perspektive «%1» gibt es schon. Ersetzen?</source>
+        <translation>界面模式「%1」已存在。是否替换？</translation>
+    </message>
+    <message>
+        <source>Perspektive &amp;zurücksetzen</source>
+        <translation>重置界面模式(&amp;R)</translation>
+    </message>
+    <message>
+        <source>Leisten und Andockfenster wie in der Vorgabe dieser Perspektive</source>
+        <translation>将工具栏和泊坞窗恢复为此界面模式的默认设置</translation>
+    </message>
+    <message>
+        <source>Eigene Perspektive &amp;löschen …</source>
+        <translation>删除自定义界面模式(&amp;D)…</translation>
+    </message>
+    <message>
+        <source>Eigene Perspektive löschen</source>
+        <translation>删除自定义界面模式</translation>
+    </message>
+    <message>
+        <source>Eigene Perspektive:</source>
+        <translation>自定义界面模式：</translation>
+    </message>
+    <message>
+        <source>Eigene Perspektive auf Grundlage von «%1»</source>
+        <translation>基于「%1」的自定义界面模式</translation>
     </message>
 </context>
 <context>
@@ -20851,12 +22267,124 @@ Tastaturbefehl ändern: rechts unter &apos;Tastaturbefehle&apos;</source>
         <translation>旋转角度（逆时针）</translation>
     </message>
     <message>
+        <source>Durchgestrichen</source>
+        <translation>删除线</translation>
+    </message>
+    <message>
+        <source>Gross- und Kleinschreibung</source>
+        <translation>大小写</translation>
+    </message>
+    <message>
+        <source>Wie geschrieben</source>
+        <translation>按输入原样</translation>
+    </message>
+    <message>
+        <source>GROSSBUCHSTABEN</source>
+        <translation>全部大写</translation>
+    </message>
+    <message>
+        <source>kleinbuchstaben</source>
+        <translation>全部小写</translation>
+    </message>
+    <message>
+        <source>Kapitälchen</source>
+        <translation>小型大写字母</translation>
+    </message>
+    <message>
+        <source>Liste</source>
+        <translation>列表</translation>
+    </message>
+    <message>
+        <source>Keine Liste</source>
+        <translation>无列表</translation>
+    </message>
+    <message>
+        <source>Aufzählung</source>
+        <translation>项目符号</translation>
+    </message>
+    <message>
+        <source>Nummerierung</source>
+        <translation>编号</translation>
+    </message>
+    <message>
+        <source>Abstände</source>
+        <translation>间距</translation>
+    </message>
+    <message>
+        <source>Zeichenabstand</source>
+        <translation>字符间距</translation>
+    </message>
+    <message>
+        <source>Zeilenabstand</source>
+        <translation>行距</translation>
+    </message>
+    <message>
+        <source>Zeichenabstand in Tausendstel der Schriftgrösse, Zeilenabstand in Prozent</source>
+        <translation>字符间距以字号的千分之一为单位，行距以百分比为单位</translation>
+    </message>
+    <message>
+        <source>Strichart</source>
+        <translation>短划线类型</translation>
+    </message>
+    <message>
+        <source>Durchgehend</source>
+        <translation>实线</translation>
+    </message>
+    <message>
+        <source>Linienstil %1</source>
+        <translation>线条样式 %1</translation>
+    </message>
+    <message>
+        <source>Ohne Pfeil</source>
+        <translation>无箭头</translation>
+    </message>
+    <message>
+        <source>Pfeil am Ende</source>
+        <translation>终点箭头</translation>
+    </message>
+    <message>
+        <source>Pfeil am Anfang</source>
+        <translation>起点箭头</translation>
+    </message>
+    <message>
+        <source>Pfeile an beiden Enden</source>
+        <translation>两端箭头</translation>
+    </message>
+    <message>
+        <source>Spiegeln</source>
+        <translation>镜像</translation>
+    </message>
+    <message>
+        <source>Waagrecht oder senkrecht spiegeln</source>
+        <translation>水平或垂直镜像</translation>
+    </message>
+    <message>
         <source>Waagrecht spiegeln</source>
         <translation>水平镜像</translation>
     </message>
     <message>
         <source>Senkrecht spiegeln</source>
         <translation>垂直镜像</translation>
+    </message>
+    <message>
+        <source>Position</source>
+        <translation>位置</translation>
+    </message>
+    <message>
+        <source>Ebene und an der Seite ausrichten</source>
+        <translation>图层顺序和与页面对齐</translation>
+    </message>
+    <message>
+        <source>Ebene</source>
+        <translation>图层</translation>
+    </message>
+    <message>
+        <source>An Seite ausrichten</source>
+        <translation>与页面对齐</translation>
+    </message>
+    <message>
+        <source>Format übertragen: danach auf das Objekt klicken, das dieses Format bekommen soll</source>
+        <translation>格式刷：然后单击要应用此格式的对象</translation>
     </message>
     <message>
         <source>Bitmap bearbeiten …</source>
@@ -21039,16 +22567,76 @@ Tastaturbefehl ändern: rechts unter &apos;Tastaturbefehle&apos;</source>
         <translation>转换为曲线时模糊渐变的色带数</translation>
     </message>
     <message>
+        <source>Textfarbe</source>
+        <translation>文字颜色</translation>
+    </message>
+    <message>
+        <source>Seitenformat</source>
+        <translation>页面格式</translation>
+    </message>
+    <message>
+        <source>Eigene Grösse</source>
+        <translation>自定义尺寸</translation>
+    </message>
+    <message>
+        <source>Hintergrund</source>
+        <translation>背景</translation>
+    </message>
+    <message>
+        <source>Hintergrundfarbe der Seiten</source>
+        <translation>页面背景色</translation>
+    </message>
+    <message>
+        <source>Hintergrundfarbe</source>
+        <translation>背景色</translation>
+    </message>
+    <message>
+        <source>Anschnitt:</source>
+        <translation>出血：</translation>
+    </message>
+    <message>
+        <source>Anschnitt: so weit dürfen Hintergründe und Bilder über den Seitenrand ragen (Druckerei meist 3 mm)</source>
+        <translation>出血：背景和图像可超出页面边缘的距离（印刷厂通常为 3 mm）</translation>
+    </message>
+    <message>
+        <source>Anschnitt</source>
+        <translation>出血</translation>
+    </message>
+    <message>
+        <source>Mehr …</source>
+        <translation>更多…</translation>
+    </message>
+    <message>
+        <source>Alle Einstellungen der Seite</source>
+        <translation>页面的所有设置</translation>
+    </message>
+    <message>
+        <source>Schrift</source>
+        <translation>字体</translation>
+    </message>
+    <message>
         <source>Schriftart</source>
         <translation>字体</translation>
+    </message>
+    <message>
+        <source>Kleiner</source>
+        <translation>缩小</translation>
     </message>
     <message>
         <source>Schriftgrösse in Punkt</source>
         <translation>字号（磅）</translation>
     </message>
     <message>
+        <source>Grösser</source>
+        <translation>放大</translation>
+    </message>
+    <message>
         <source>Schriftgrösse</source>
         <translation>字号</translation>
+    </message>
+    <message>
+        <source>Farbe</source>
+        <translation>颜色</translation>
     </message>
     <message>
         <source>Fett (Strg+B)</source>
@@ -21057,6 +22645,100 @@ Tastaturbefehl ändern: rechts unter &apos;Tastaturbefehle&apos;</source>
     <message>
         <source>Kursiv (Strg+I)</source>
         <translation>斜体 (Ctrl+I)</translation>
+    </message>
+    <message>
+        <source>Ausrichtung</source>
+        <translation>对齐</translation>
+    </message>
+    <message>
+        <source>Ausrichtung: %1</source>
+        <translation>对齐：%1</translation>
+    </message>
+    <message>
+        <source>Farbe der Linie</source>
+        <translation>线条颜色</translation>
+    </message>
+    <message>
+        <source>Füllung</source>
+        <translation>填充</translation>
+    </message>
+    <message>
+        <source>Rand</source>
+        <translation>边框</translation>
+    </message>
+    <message>
+        <source>Stärke</source>
+        <comment>Linienstärke</comment>
+        <translation>粗细</translation>
+    </message>
+    <message>
+        <source>Kontur</source>
+        <comment>Umrisslinie</comment>
+        <translation>轮廓</translation>
+    </message>
+    <message>
+        <source>Stärke der Linie</source>
+        <translation>线条粗细</translation>
+    </message>
+    <message>
+        <source>Kontur: Stärke und Farbe</source>
+        <translation>轮廓：粗细和颜色</translation>
+    </message>
+    <message>
+        <source>Rand: Stärke und Farbe</source>
+        <translation>边框：粗细和颜色</translation>
+    </message>
+    <message>
+        <source>Keine Kontur</source>
+        <translation>无轮廓</translation>
+    </message>
+    <message>
+        <source>Kein Rand</source>
+        <translation>无边框</translation>
+    </message>
+    <message>
+        <source>%1 pt</source>
+        <translation>%1 pt</translation>
+    </message>
+    <message>
+        <source>Konturfarbe …</source>
+        <translation>轮廓色…</translation>
+    </message>
+    <message>
+        <source>Randfarbe …</source>
+        <translation>边框颜色…</translation>
+    </message>
+    <message>
+        <source>Randfarbe</source>
+        <translation>边框颜色</translation>
+    </message>
+    <message>
+        <source>Ecken</source>
+        <translation>角</translation>
+    </message>
+    <message>
+        <source>Ecken abrunden</source>
+        <translation>圆角</translation>
+    </message>
+    <message>
+        <source>Duplizieren (Strg+D)</source>
+        <translation>再制 (Ctrl+D)</translation>
+    </message>
+    <message>
+        <source>Löschen (Entf)</source>
+        <translation>删除 (Del)</translation>
+    </message>
+    <message>
+        <source>Sperren</source>
+        <translation>锁定</translation>
+    </message>
+    <message>
+        <source>Entsperren</source>
+        <translation>解锁</translation>
+    </message>
+    <message>
+        <source>Die vollen Dialoge wie in «Fortgeschritten»</source>
+        <translation>与「高级」相同的完整对话框</translation>
     </message>
     <message>
         <source>Unterstrichen (Strg+U)</source>
@@ -21213,6 +22895,246 @@ Tastaturbefehl ändern: rechts unter &apos;Tastaturbefehle&apos;</source>
     <message>
         <source>Pfeilspitze am Ende</source>
         <translation>终止箭头</translation>
+    </message>
+    <message>
+        <source>Diagrammfarben</source>
+        <translation>图表颜色</translation>
+    </message>
+    <message>
+        <source>Reihe %1</source>
+        <translation>系列 %1</translation>
+    </message>
+    <message>
+        <source>Farbe von «%1» …</source>
+        <translation>「%1」的颜色…</translation>
+    </message>
+    <message>
+        <source>Diagrammfarbe</source>
+        <translation>图表颜色</translation>
+    </message>
+    <message>
+        <source>Farbe von «%1»</source>
+        <translation>「%1」的颜色</translation>
+    </message>
+    <message>
+        <source>Farben</source>
+        <translation>颜色</translation>
+    </message>
+    <message>
+        <source>Farben des Diagramms</source>
+        <translation>图表的颜色</translation>
+    </message>
+    <message>
+        <source>Typ</source>
+        <translation>类型</translation>
+    </message>
+    <message>
+        <source>Art des Diagramms</source>
+        <translation>图表类型</translation>
+    </message>
+    <message>
+        <source>Diagrammart</source>
+        <translation>图表类型</translation>
+    </message>
+    <message>
+        <source>Daten bearbeiten …</source>
+        <translation>编辑数据…</translation>
+    </message>
+    <message>
+        <source>Diagrammdaten bearbeiten …</source>
+        <translation>编辑图表数据…</translation>
+    </message>
+    <message>
+        <source>Legende</source>
+        <translation>图例</translation>
+    </message>
+    <message>
+        <source>Legende des Diagramms</source>
+        <translation>图表图例</translation>
+    </message>
+    <message>
+        <source>Keine Legende</source>
+        <translation>无图例</translation>
+    </message>
+    <message>
+        <source>Oben</source>
+        <translation>顶部</translation>
+    </message>
+    <message>
+        <source>Rechts</source>
+        <translation>右侧</translation>
+    </message>
+    <message>
+        <source>Unten</source>
+        <translation>底部</translation>
+    </message>
+    <message>
+        <source>Werte anzeigen</source>
+        <translation>显示数值</translation>
+    </message>
+    <message>
+        <source>Gestapelt</source>
+        <translation>堆积</translation>
+    </message>
+    <message>
+        <source>Art des Diagramms: %1</source>
+        <translation>图表类型：%1</translation>
+    </message>
+    <message>
+        <source>Linienenden</source>
+        <translation>线条端点</translation>
+    </message>
+    <message>
+        <source>Anfang</source>
+        <translation>起点</translation>
+    </message>
+    <message>
+        <source>Ende</source>
+        <translation>终点</translation>
+    </message>
+    <message>
+        <source>Seite %1</source>
+        <translation>第 %1 页</translation>
+    </message>
+    <message>
+        <source>Seite %1: %2</source>
+        <translation>第 %1 页：%2</translation>
+    </message>
+    <message>
+        <source>Zeigt</source>
+        <translation>显示</translation>
+    </message>
+    <message>
+        <source>Was das Mockup zeigt</source>
+        <translation>样机显示的内容</translation>
+    </message>
+    <message>
+        <source>Die beim Einfügen gewählten Objekte</source>
+        <translation>插入时所选的对象</translation>
+    </message>
+    <message>
+        <source>Zeigt: Objekte</source>
+        <translation>显示：对象</translation>
+    </message>
+    <message>
+        <source>Zeigt: Seite %1</source>
+        <translation>显示：第 %1 页</translation>
+    </message>
+    <message>
+        <source>Zeigt: –</source>
+        <translation>显示：–</translation>
+    </message>
+    <message>
+        <source>Füllen</source>
+        <translation>填充</translation>
+    </message>
+    <message>
+        <source>Wie das Design in der Fläche liegt</source>
+        <translation>设计在区域中的摆放方式</translation>
+    </message>
+    <message>
+        <source>Ganz zeigen</source>
+        <translation>完整显示</translation>
+    </message>
+    <message>
+        <source>Einpassen</source>
+        <translation>适配</translation>
+    </message>
+    <message>
+        <source>Zeigt:</source>
+        <translation>显示：</translation>
+    </message>
+    <message>
+        <source>Fläche %1 des Mockups zeigt</source>
+        <translation>样机区域 %1 显示</translation>
+    </message>
+    <message>
+        <source>Das Mockup zeigt</source>
+        <translation>样机显示</translation>
+    </message>
+    <message>
+        <source>Gewählte Objekte</source>
+        <translation>所选对象</translation>
+    </message>
+    <message>
+        <source>Foto wechseln</source>
+        <translation>更换照片</translation>
+    </message>
+    <message>
+        <source>Anderes Foto für dieses Mockup</source>
+        <translation>为此样机换一张照片</translation>
+    </message>
+    <message>
+        <source>Foto wechseln …</source>
+        <translation>更换照片…</translation>
+    </message>
+    <message>
+        <source>In Bild umwandeln</source>
+        <translation>转换为图像</translation>
+    </message>
+    <message>
+        <source>Das Mockup wird ein Foto und ändert sich nicht mehr mit dem Design</source>
+        <translation>样机变为照片，不再随设计变化</translation>
+    </message>
+    <message>
+        <source>In Bild umwandeln (ändert sich nicht mehr mit dem Design)</source>
+        <translation>转换为图像（不再随设计变化）</translation>
+    </message>
+    <message>
+        <source>Tabellenstil</source>
+        <translation>表格样式</translation>
+    </message>
+    <message>
+        <source>Titelzeile</source>
+        <translation>标题行</translation>
+    </message>
+    <message>
+        <source>Kopfzeile</source>
+        <translation>表头行</translation>
+    </message>
+    <message>
+        <source>Streifen</source>
+        <translation>镶边行</translation>
+    </message>
+    <message>
+        <source>Summenzeile</source>
+        <translation>汇总行</translation>
+    </message>
+    <message>
+        <source>Erste Spalte hervorheben</source>
+        <translation>突出显示第一列</translation>
+    </message>
+    <message>
+        <source>Akzentfarbe …</source>
+        <translation>强调色…</translation>
+    </message>
+    <message>
+        <source>Tabellenfarbe</source>
+        <translation>表格颜色</translation>
+    </message>
+    <message>
+        <source>Farbe der Tabelle</source>
+        <translation>表格颜色</translation>
+    </message>
+    <message>
+        <source>Stil</source>
+        <translation>样式</translation>
+    </message>
+    <message>
+        <source>Tabellenstil: Kopf, Streifen, Linien und Farbe</source>
+        <translation>表格样式：表头、镶边、线条和颜色</translation>
+    </message>
+    <message>
+        <source>Farbe der Tabelle (Kopf, Titel und Streifen)</source>
+        <translation>表格颜色（表头、标题和镶边）</translation>
+    </message>
+    <message>
+        <source>Linien</source>
+        <translation>线条</translation>
+    </message>
+    <message>
+        <source>Farbe der Linien</source>
+        <translation>线条颜色</translation>
     </message>
 </context>
 <context>
@@ -21788,6 +23710,73 @@ Tastaturbefehl ändern: rechts unter &apos;Tastaturbefehle&apos;</source>
     </message>
 </context>
 <context>
+    <name>vek::ResizeDocumentDialog</name>
+    <message>
+        <source>Grösse ändern</source>
+        <translation>调整尺寸</translation>
+    </message>
+    <message>
+        <source>Neues Format für «%1»</source>
+        <translation>「%1」的新格式</translation>
+    </message>
+    <message>
+        <source>Jetzt: %1</source>
+        <translation>当前：%1</translation>
+    </message>
+    <message>
+        <source>Papier</source>
+        <translation>纸张</translation>
+    </message>
+    <message>
+        <source>Bildschirm und soziale Medien</source>
+        <translation>屏幕和社交媒体</translation>
+    </message>
+    <message>
+        <source>Eigene Grösse …</source>
+        <translation>自定义尺寸…</translation>
+    </message>
+    <message>
+        <source>Ausrichtung:</source>
+        <translation>方向：</translation>
+    </message>
+    <message>
+        <source>Hochformat</source>
+        <translation>纵向</translation>
+    </message>
+    <message>
+        <source>Querformat</source>
+        <translation>横向</translation>
+    </message>
+    <message>
+        <source>Eigene Grösse:</source>
+        <translation>自定义尺寸：</translation>
+    </message>
+    <message>
+        <source>mm</source>
+        <translation>mm</translation>
+    </message>
+    <message>
+        <source>px</source>
+        <translation>px</translation>
+    </message>
+    <message>
+        <source>Dieses Dokument ändern (sonst entsteht eine Kopie im neuen Format)</source>
+        <translation>更改此文档（否则会创建新格式的副本）</translation>
+    </message>
+    <message>
+        <source>Der Inhalt wird gleichmässig skaliert und mittig gesetzt. Passt das Seitenverhältnis nicht, bleibt am Rand Platz: «Bild mit KI erweitern» (Bitmaps) ergänzt fehlendes Bild an den Rändern.</source>
+        <translation>内容会等比缩放并居中。若宽高比不符，边缘会留出空白：「用 AI 扩展图像」（位图）可在边缘补全缺少的图像。</translation>
+    </message>
+    <message>
+        <source>Neu: %1</source>
+        <translation>新：%1</translation>
+    </message>
+    <message>
+        <source>Kopie anlegen</source>
+        <translation>创建副本</translation>
+    </message>
+</context>
+<context>
     <name>vek::Ruler</name>
     <message>
         <source>Ziehen für eine waagrechte Hilfslinie</source>
@@ -22036,6 +24025,6076 @@ Tastaturbefehl ändern: rechts unter &apos;Tastaturbefehle&apos;</source>
     </message>
 </context>
 <context>
+    <name>vek::SimpleAiPage</name>
+    <message>
+        <source>Schickt das Bild an den eingerichteten KI-Anbieter; abgerechnet wird dort nach Verbrauch.</source>
+        <translation>将图像发送给已设置的 AI 提供商；费用按用量在提供商处结算。</translation>
+    </message>
+    <message>
+        <source>Die KI braucht meist eine halbe bis zwei Minuten. Jede Anfrage gibt eine Variante; «Anwenden» übernimmt die gezeigte.</source>
+        <translation>AI 通常需要半分钟到两分钟。每次请求生成一个变体；「应用」采用当前显示的变体。</translation>
+    </message>
+    <message>
+        <source>Dafür braucht es einen KI-Zugang mit Bildmodell (OpenAI oder Google Gemini) und API-Schlüssel. Abgerechnet wird beim Anbieter.</source>
+        <translation>这需要带图像模型的 AI 访问（OpenAI 或 Google Gemini）和 API 密钥。费用由提供商结算。</translation>
+    </message>
+    <message>
+        <source>KI einrichten …</source>
+        <translation>设置 AI…</translation>
+    </message>
+    <message>
+        <source>Öffnet Extras › Optionen › Global › KI</source>
+        <translation>打开「工具 › 选项 › 全局 › AI」</translation>
+    </message>
+    <message>
+        <source>Die KI arbeitet …</source>
+        <translation>AI 正在处理…</translation>
+    </message>
+    <message>
+        <source>Die Anfrage läuft; den Fortschritt zeigt das eigene Fenster, dort lässt sie sich auch abbrechen.</source>
+        <translation>请求正在进行；进度显示在单独的窗口中，也可在那里取消。</translation>
+    </message>
+    <message>
+        <source>Variante %1 ist da. «Anwenden» übernimmt sie, «Weitere Variante» fragt die KI noch einmal.</source>
+        <translation>变体 %1 已生成。「应用」采用该变体，「再生成一个变体」会再次请求 AI。</translation>
+    </message>
+    <message>
+        <source>Weitere Variante</source>
+        <translation>再生成一个变体</translation>
+    </message>
+    <message>
+        <source>Keine neue Variante: abgebrochen oder fehlgeschlagen (Einzelheiten im Fortschrittsfenster).</source>
+        <translation>没有新变体：已取消或失败（详情见进度窗口）。</translation>
+    </message>
+</context>
+<context>
+    <name>vek::SimpleColorPopup</name>
+    <message>
+        <source>Hausfarben</source>
+        <translation>品牌色</translation>
+    </message>
+    <message>
+        <source>Dokumentfarben</source>
+        <translation>文档颜色</translation>
+    </message>
+    <message>
+        <source>Grundfarben</source>
+        <translation>基本颜色</translation>
+    </message>
+    <message>
+        <source>Keine</source>
+        <translation>无</translation>
+    </message>
+    <message>
+        <source>Weitere Farben …</source>
+        <translation>更多颜色…</translation>
+    </message>
+    <message>
+        <source>%1 (Hausfarbe, %2)</source>
+        <translation>%1（品牌色，%2）</translation>
+    </message>
+</context>
+<context>
+    <name>vek::SimpleEffectsPage</name>
+    <message>
+        <source>Wählen Sie links einen Effekt.</source>
+        <translation>请在左侧选择一种效果。</translation>
+    </message>
+    <message>
+        <source>Vorher und nachher vergleichen</source>
+        <translation>比较前后效果</translation>
+    </message>
+    <message>
+        <source>Stärke:</source>
+        <translation>强度：</translation>
+    </message>
+    <message>
+        <source>Mit den Zeichenmodellen zeichnen Bleistift und Kohle noch mehr wie von Hand. «Mehr …» bietet sie zum einmaligen Herunterladen an.</source>
+        <translation>借助绘图模型，铅笔和炭笔效果更像手绘。「更多…」可一次性下载这些模型。</translation>
+    </message>
+    <message>
+        <source>Wie stark der Effekt über dem Foto liegt</source>
+        <translation>效果叠加在照片上的强度</translation>
+    </message>
+    <message>
+        <source>Wie stark der Effekt wirkt</source>
+        <translation>效果的强度</translation>
+    </message>
+</context>
+<context>
+    <name>vek::SimpleHints</name>
+    <message>
+        <source>Überspringen</source>
+        <translation>跳过</translation>
+    </message>
+    <message>
+        <source>%1 von %2</source>
+        <translation>%1 / %2</translation>
+    </message>
+    <message>
+        <source>Weiter</source>
+        <translation>下一步</translation>
+    </message>
+    <message>
+        <source>Fertig</source>
+        <translation>完成</translation>
+    </message>
+</context>
+<context>
+    <name>vek::SimpleImageBar</name>
+    <message>
+        <source>Verbessern</source>
+        <translation>优化</translation>
+    </message>
+    <message>
+        <source>Bild mit KI optimieren: Farben, Licht und Schärfe</source>
+        <translation>用 AI 优化图像：颜色、光线和清晰度</translation>
+    </message>
+    <message>
+        <source>Erweitern</source>
+        <translation>扩展</translation>
+    </message>
+    <message>
+        <source>Bild mit KI erweitern, z.B. bis zum Seitenrand mit Anschnitt</source>
+        <translation>用 AI 扩展图像，例如扩展到页面边缘并加出血</translation>
+    </message>
+    <message>
+        <source>Freistellen</source>
+        <translation>抠图</translation>
+    </message>
+    <message>
+        <source>Hintergrund mit einem Klick entfernen; das KI-Modell rechnet auf diesem Rechner, kein Bild wird hochgeladen</source>
+        <translation>一键移除背景；AI 模型在本机运行，不上传任何图像</translation>
+    </message>
+    <message>
+        <source>Freistellungs-Assistent …</source>
+        <translation>抠图助手…</translation>
+    </message>
+    <message>
+        <source>Effekte</source>
+        <translation>效果</translation>
+    </message>
+    <message>
+        <source>Künstlerische Striche, Fotofilter, Kreativ und 3D mit Vorschaubildern</source>
+        <translation>艺术笔触、照片滤镜、创意和 3D 效果，带预览图</translation>
+    </message>
+    <message>
+        <source>Zuschneiden</source>
+        <translation>裁剪</translation>
+    </message>
+    <message>
+        <source>Rahmen ums Bild ziehen und zuschneiden</source>
+        <translation>在图像周围拖出框并裁剪</translation>
+    </message>
+    <message>
+        <source>Geraderichten</source>
+        <translation>矫正</translation>
+    </message>
+    <message>
+        <source>Schiefen Horizont mit einem Regler geraderichten</source>
+        <translation>用滑块矫正倾斜的地平线</translation>
+    </message>
+    <message>
+        <source>Nachzeichnen</source>
+        <translation>描摹</translation>
+    </message>
+    <message>
+        <source>In Vektoren umwandeln (SuperTrace): Logo, Foto detailliert oder Strichzeichnung</source>
+        <translation>转换为矢量 (SuperTrace)：徽标、精细照片或线稿</translation>
+    </message>
+    <message>
+        <source>Auflösung erhöhen</source>
+        <translation>提高分辨率</translation>
+    </message>
+    <message>
+        <source>Für den Druck schärfer: mehr Pixel mit KI, Grösse auf der Seite bleibt</source>
+        <translation>打印更清晰：用 AI 增加像素，页面上的尺寸不变</translation>
+    </message>
+    <message>
+        <source>Mehr …</source>
+        <translation>更多…</translation>
+    </message>
+    <message>
+        <source>Alle Bildbefehle aus «Fortgeschritten» (Menü Bitmaps)</source>
+        <translation>「高级」中的所有图像命令（「位图」菜单）</translation>
+    </message>
+    <message>
+        <source>Noch kein KI-Zugang mit Bildmodell: der Dialog zeigt, wie er eingerichtet wird.</source>
+        <translation>尚未设置带图像模型的 AI 访问：对话框会说明如何设置。</translation>
+    </message>
+    <message>
+        <source>Das KI-Modell ist auf diesem Rechner nicht verfügbar: öffnet den Freistellungs-Assistenten.</source>
+        <translation>本机无法使用该 AI 模型：将打开抠图助手。</translation>
+    </message>
+</context>
+<context>
+    <name>vek::SimpleImageDialog</name>
+    <message>
+        <source>Mehr …</source>
+        <translation>更多…</translation>
+    </message>
+    <message>
+        <source>Öffnet den vollständigen Dialog aus «Fortgeschritten» mit allen Einstellungen</source>
+        <translation>打开「高级」中包含全部设置的完整对话框</translation>
+    </message>
+    <message>
+        <source>Abbrechen</source>
+        <translation>取消</translation>
+    </message>
+    <message>
+        <source>Anwenden</source>
+        <translation>应用</translation>
+    </message>
+</context>
+<context>
+    <name>vek::SimpleImageTools</name>
+    <message>
+        <source>Bleistift</source>
+        <translation>铅笔</translation>
+    </message>
+    <message>
+        <source>Kohle</source>
+        <translation>炭笔画</translation>
+    </message>
+    <message>
+        <source>Aquarell</source>
+        <translation>水彩</translation>
+    </message>
+    <message>
+        <source>Ölfarbe</source>
+        <translation>油画</translation>
+    </message>
+    <message>
+        <source>Monet</source>
+        <translation>莫奈</translation>
+    </message>
+    <message>
+        <source>Renoir</source>
+        <translation>雷诺阿</translation>
+    </message>
+    <message>
+        <source>Van Gogh</source>
+        <translation>梵高</translation>
+    </message>
+    <message>
+        <source>Seurat</source>
+        <translation>修拉</translation>
+    </message>
+    <message>
+        <source>Cézanne</source>
+        <translation>塞尚</translation>
+    </message>
+    <message>
+        <source>Automatisch</source>
+        <translation>自动</translation>
+    </message>
+    <message>
+        <source>Wärmer</source>
+        <translation>更暖</translation>
+    </message>
+    <message>
+        <source>Kühler</source>
+        <translation>更冷</translation>
+    </message>
+    <message>
+        <source>Heller</source>
+        <translation>更亮</translation>
+    </message>
+    <message>
+        <source>Kräftiger</source>
+        <translation>更鲜艳</translation>
+    </message>
+    <message>
+        <source>Schwarzweiss</source>
+        <translation>黑白</translation>
+    </message>
+    <message>
+        <source>Duoton</source>
+        <translation>双色调</translation>
+    </message>
+    <message>
+        <source>Unschärfe</source>
+        <translation>模糊</translation>
+    </message>
+    <message>
+        <source>Schärfer</source>
+        <translation>更锐利</translation>
+    </message>
+    <message>
+        <source>Vignette</source>
+        <translation>晕影</translation>
+    </message>
+    <message>
+        <source>Rahmen</source>
+        <translation>边框</translation>
+    </message>
+    <message>
+        <source>Mosaik</source>
+        <translation>马赛克</translation>
+    </message>
+    <message>
+        <source>Kristalle</source>
+        <translation>晶格</translation>
+    </message>
+    <message>
+        <source>Glasblock</source>
+        <translation>玻璃砖</translation>
+    </message>
+    <message>
+        <source>Farbraster</source>
+        <translation>半色调</translation>
+    </message>
+    <message>
+        <source>Plakat</source>
+        <translation>色调分离</translation>
+    </message>
+    <message>
+        <source>Solarisation</source>
+        <translation>曝光过度</translation>
+    </message>
+    <message>
+        <source>Rauchglas</source>
+        <translation>茶色玻璃</translation>
+    </message>
+    <message>
+        <source>Relief</source>
+        <translation>浮雕</translation>
+    </message>
+    <message>
+        <source>Kugel</source>
+        <translation>球体</translation>
+    </message>
+    <message>
+        <source>Ausbuchten</source>
+        <translation>膨胀</translation>
+    </message>
+    <message>
+        <source>Einbuchten</source>
+        <translation>挤压</translation>
+    </message>
+    <message>
+        <source>Drehen</source>
+        <translation>旋转</translation>
+    </message>
+    <message>
+        <source>Perspektive</source>
+        <translation>透视</translation>
+    </message>
+    <message>
+        <source>Zylinder</source>
+        <translation>圆柱</translation>
+    </message>
+    <message>
+        <source>Seite aufrollen</source>
+        <translation>卷页</translation>
+    </message>
+    <message>
+        <source>Künstlerische Striche</source>
+        <translation>艺术笔触</translation>
+    </message>
+    <message>
+        <source>Fotofilter</source>
+        <translation>照片滤镜</translation>
+    </message>
+    <message>
+        <source>Kreativ</source>
+        <translation>创意</translation>
+    </message>
+    <message>
+        <source>3D</source>
+        <translation>3D</translation>
+    </message>
+    <message>
+        <source>Logo</source>
+        <translation>徽标</translation>
+    </message>
+    <message>
+        <source>Wenige klare Farbflächen mit glatten Kanten</source>
+        <translation>少量清晰色块，边缘平滑</translation>
+    </message>
+    <message>
+        <source>Foto detailliert</source>
+        <translation>精细照片</translation>
+    </message>
+    <message>
+        <source>Viele Farben und feine Einzelheiten</source>
+        <translation>色彩丰富，细节精细</translation>
+    </message>
+    <message>
+        <source>Strichzeichnung</source>
+        <translation>线稿</translation>
+    </message>
+    <message>
+        <source>Dunkle Linien auf hellem Grund, z.B. eine Skizze</source>
+        <translation>浅色背景上的深色线条，例如草图</translation>
+    </message>
+    <message>
+        <source>Zuerst ein Dokument anlegen oder öffnen.</source>
+        <translation>请先新建或打开一个文档。</translation>
+    </message>
+    <message>
+        <source>Zuerst ein Bild (Foto) auf der Seite auswählen.</source>
+        <translation>请先在页面上选择一张图像（照片）。</translation>
+    </message>
+    <message>
+        <source>Das Bild ist gesperrt. Zum Bearbeiten erst entsperren.</source>
+        <translation>图像已锁定。请先解锁再编辑。</translation>
+    </message>
+    <message>
+        <source>Noch kein KI-Zugang mit Bildmodell (OpenAI oder Google Gemini). Einrichten unter Extras › Optionen › Global › KI.</source>
+        <translation>尚未设置带图像模型的 AI 访问（OpenAI 或 Google Gemini）。请在「工具 › 选项 › 全局 › AI」中设置。</translation>
+    </message>
+    <message>
+        <source>Noch kein KI-Zugang. Einrichten unter Extras › Optionen › Global › KI.</source>
+        <translation>尚未设置 AI 访问。请在「工具 › 选项 › 全局 › AI」中设置。</translation>
+    </message>
+    <message>
+        <source>Die Übersetzung läuft gerade.</source>
+        <translation>翻译正在进行中。</translation>
+    </message>
+    <message>
+        <source>In dieser Fassung noch nicht verfügbar</source>
+        <translation>此版本中尚不可用</translation>
+    </message>
+    <message>
+        <source>Effekt wird berechnet: %1 …</source>
+        <translation>正在计算效果：%1…</translation>
+    </message>
+    <message>
+        <source>Effekte</source>
+        <translation>效果</translation>
+    </message>
+    <message>
+        <source>Bild geraderichten</source>
+        <translation>矫正图像</translation>
+    </message>
+    <message>
+        <source>Zuschneiden: Rahmen an den Griffen anpassen, dann Doppelklick in den Rahmen oder Eingabe. Esc bricht ab.</source>
+        <translation>裁剪：拖动控制柄调整框，然后在框内双击或按 Enter。按 Esc 取消。</translation>
+    </message>
+    <message>
+        <source>Nachzeichnen</source>
+        <translation>描摹</translation>
+    </message>
+    <message>
+        <source>Bild wird nachgezeichnet …</source>
+        <translation>正在描摹图像…</translation>
+    </message>
+    <message>
+        <source>Freistellen mit KI geht auf diesem Rechner nicht (%1). Im Freistellungs-Assistenten markieren Sie das Motiv von Hand.</source>
+        <translation>本机无法使用 AI 抠图（%1）。请在抠图助手中手动标记主体。</translation>
+    </message>
+    <message>
+        <source>Freistellen</source>
+        <translation>抠图</translation>
+    </message>
+    <message>
+        <source>Modell laden</source>
+        <translation>加载模型</translation>
+    </message>
+    <message>
+        <source>KI sucht das Motiv</source>
+        <translation>AI 查找主体</translation>
+    </message>
+    <message>
+        <source>Kanten berechnen</source>
+        <translation>计算边缘</translation>
+    </message>
+    <message>
+        <source>Weg: KI auf diesem Rechner (kein Bild verlässt ihn)</source>
+        <translation>方式：本机 AI（图像不会离开本机）</translation>
+    </message>
+    <message>
+        <source>Die KI hat das Motiv gefunden.</source>
+        <translation>AI 已找到主体。</translation>
+    </message>
+    <message>
+        <source>TANGENTA berechnet die Kanten …</source>
+        <translation>TANGENTA 正在计算边缘…</translation>
+    </message>
+    <message>
+        <source>Abgebrochen.</source>
+        <translation>已取消。</translation>
+    </message>
+    <message>
+        <source>Die Kanten liessen sich nicht berechnen.</source>
+        <translation>无法计算边缘。</translation>
+    </message>
+    <message>
+        <source>Fertig.</source>
+        <translation>完成。</translation>
+    </message>
+    <message>
+        <source>Bild verbessern</source>
+        <translation>优化图像</translation>
+    </message>
+    <message>
+        <source>Natürlich</source>
+        <translation>自然</translation>
+    </message>
+    <message>
+        <source>Kräftig</source>
+        <translation>鲜艳</translation>
+    </message>
+    <message>
+        <source>Warm</source>
+        <translation>暖色</translation>
+    </message>
+    <message>
+        <source>Kühl</source>
+        <translation>冷色</translation>
+    </message>
+    <message>
+        <source>Hell</source>
+        <translation>明亮</translation>
+    </message>
+    <message>
+        <source>Mit KI verbessern</source>
+        <translation>用 AI 优化</translation>
+    </message>
+    <message>
+        <source>Ohne KI automatisch anpassen</source>
+        <translation>不用 AI 自动调整</translation>
+    </message>
+    <message>
+        <source>Tonwerte und Farben gleich hier in TANGENTA ausgleichen, ohne KI und ohne Kosten</source>
+        <translation>直接在 TANGENTA 中平衡色调和颜色，无需 AI，不产生费用</translation>
+    </message>
+    <message>
+        <source>Bild mit KI optimieren</source>
+        <translation>用 AI 优化图像</translation>
+    </message>
+    <message>
+        <source>Bis zum Seitenrand mit Anschnitt</source>
+        <translation>扩展到页面边缘并加出血</translation>
+    </message>
+    <message>
+        <source>Seitenverhältnis %1</source>
+        <translation>宽高比 %1</translation>
+    </message>
+    <message>
+        <source>Rahmen füllen</source>
+        <translation>填满框架</translation>
+    </message>
+    <message>
+        <source>Frei (mm je Seite) …</source>
+        <translation>自由（每边 mm）…</translation>
+    </message>
+    <message>
+        <source>Hier gibt es nichts zu erweitern: Das Bild reicht schon so weit oder liegt nicht am Seitenrand.</source>
+        <translation>此处无需扩展：图像已延伸到该位置，或不在页面边缘。</translation>
+    </message>
+    <message>
+        <source>Neu %1 × %2 Pixel (bisher %3 × %4); die KI malt den karierten Rand dazu.</source>
+        <translation>新尺寸 %1 × %2 像素（原为 %3 × %4）；AI 会绘制棋盘格边缘部分。</translation>
+    </message>
+    <message>
+        <source>Bild erweitern</source>
+        <translation>扩展图像</translation>
+    </message>
+    <message>
+        <source>Mit KI erweitern</source>
+        <translation>用 AI 扩展</translation>
+    </message>
+    <message>
+        <source>Bild mit KI erweitern</source>
+        <translation>用 AI 扩展图像</translation>
+    </message>
+    <message>
+        <source>Mit KI zeichnen lassen</source>
+        <translation>让 AI 绘制</translation>
+    </message>
+    <message>
+        <source>Tusche</source>
+        <translation>墨水</translation>
+    </message>
+    <message>
+        <source>Impressionismus</source>
+        <translation>印象派</translation>
+    </message>
+    <message>
+        <source>Wunsch (freiwillig), z.B. «weicher Strich» oder «mehr Farbe»</source>
+        <translation>要求（可选），例如「柔和笔触」或「更多颜色」</translation>
+    </message>
+    <message>
+        <source>Zeichnen lassen</source>
+        <translation>开始绘制</translation>
+    </message>
+    <message>
+        <source>Alle Seiten sind in dieser Sprache schon übersetzt.</source>
+        <translation>所有页面都已翻译为该语言。</translation>
+    </message>
+</context>
+<context>
+    <name>vek::SimpleKiPanel</name>
+    <message>
+        <source>KI einrichten …</source>
+        <translation>设置 AI…</translation>
+    </message>
+    <message>
+        <source>Öffnet Extras › Optionen › Global › KI</source>
+        <translation>打开「工具 › 选项 › 全局 › AI」</translation>
+    </message>
+    <message>
+        <source>Mit KI zeichnen lassen</source>
+        <translation>让 AI 绘制</translation>
+    </message>
+    <message>
+        <source>Ein Bildmodell zeichnet das Foto als Bleistift-, Kohle- oder Aquarellbild</source>
+        <translation>由图像模型将照片绘制成铅笔画、炭笔画或水彩画</translation>
+    </message>
+    <message>
+        <source>Bild verbessern</source>
+        <translation>优化图像</translation>
+    </message>
+    <message>
+        <source>Farben und Licht mit KI optimieren</source>
+        <translation>用 AI 优化颜色和光线</translation>
+    </message>
+    <message>
+        <source>Bild erweitern</source>
+        <translation>扩展图像</translation>
+    </message>
+    <message>
+        <source>Fehlendes Bild bis an den Seitenrand mit Anschnitt ergänzen</source>
+        <translation>将缺少的图像补全到页面边缘并加出血</translation>
+    </message>
+    <message>
+        <source>Auflösung erhöhen</source>
+        <translation>提高分辨率</translation>
+    </message>
+    <message>
+        <source>Für den Druck schärfer: mehr Pixel mit KI, Grösse auf der Seite bleibt</source>
+        <translation>打印更清晰：用 AI 增加像素，页面上的尺寸不变</translation>
+    </message>
+    <message>
+        <source>Freistellen</source>
+        <translation>抠图</translation>
+    </message>
+    <message>
+        <source>Hintergrund entfernen, auf diesem Rechner ohne Upload</source>
+        <translation>移除背景，在本机完成，无需上传</translation>
+    </message>
+    <message>
+        <source>Künstlerische Striche</source>
+        <translation>艺术笔触</translation>
+    </message>
+    <message>
+        <source>Bleistift, Kohle, Aquarell und Malstile wie Monet oder Van Gogh, ohne Cloud</source>
+        <translation>铅笔、炭笔、水彩以及莫奈或梵高等绘画风格，无需云端</translation>
+    </message>
+    <message>
+        <source>Text übersetzen</source>
+        <translation>翻译文本</translation>
+    </message>
+    <message>
+        <source>Mehrsprachiges Dokument: Seiten mit der KI übersetzen, je Sprache ein PDF</source>
+        <translation>多语言文档：用 AI 翻译页面，每种语言一个 PDF</translation>
+    </message>
+    <message>
+        <source>KI-Assistent</source>
+        <translation>AI 助手</translation>
+    </message>
+    <message>
+        <source>Mit der KI im Dokument arbeiten: fragen, ändern, gestalten</source>
+        <translation>在文档中与 AI 协作：提问、修改、设计</translation>
+    </message>
+    <message>
+        <source>Für die Bildfunktionen braucht es einen Zugang zu OpenAI oder Google Gemini mit API-Schlüssel.</source>
+        <translation>图像功能需要带 API 密钥的 OpenAI 或 Google Gemini 访问。</translation>
+    </message>
+    <message>
+        <source>Noch kein KI-Zugang eingerichtet. Freistellen und Künstlerische Striche gehen auch ohne; für die übrigen braucht es einen Zugang mit API-Schlüssel (abgerechnet wird beim Anbieter).</source>
+        <translation>尚未设置 AI 访问。抠图和艺术笔触无需访问也可使用；其他功能需要带 API 密钥的访问（由提供商计费）。</translation>
+    </message>
+</context>
+<context>
+    <name>vek::SimplePageStrip</name>
+    <message>
+        <source>Seite hinzufügen (gleiche Grösse, nach der aktuellen)</source>
+        <translation>添加页面（尺寸相同，位于当前页之后）</translation>
+    </message>
+    <message>
+        <source>Seite hinzufügen</source>
+        <translation>添加页面</translation>
+    </message>
+    <message>
+        <source>Rasteransicht</source>
+        <translation>网格视图</translation>
+    </message>
+    <message>
+        <source>Alle Seiten nebeneinander zeigen und bearbeiten (Mehrseitenansicht)</source>
+        <translation>并排显示并编辑所有页面（多页视图）</translation>
+    </message>
+    <message>
+        <source>Zoomstufe</source>
+        <translation>缩放级别</translation>
+    </message>
+    <message>
+        <source>Seite einpassen</source>
+        <translation>缩放到页面</translation>
+    </message>
+    <message>
+        <source>Seiten</source>
+        <translation>页面</translation>
+    </message>
+    <message>
+        <source>Duplizieren</source>
+        <translation>再制</translation>
+    </message>
+    <message>
+        <source>Löschen</source>
+        <translation>删除</translation>
+    </message>
+</context>
+<context>
+    <name>vek::SimpleSidebar</name>
+    <message>
+        <source>Foto hierher ziehen</source>
+        <translation>将照片拖到这里</translation>
+    </message>
+    <message>
+        <source>Seitenleiste</source>
+        <translation>侧边栏</translation>
+    </message>
+    <message>
+        <source>Hilfe zu diesem Register</source>
+        <translation>此选项卡的帮助</translation>
+    </message>
+    <message>
+        <source>Text einfügen</source>
+        <translation>插入文本</translation>
+    </message>
+    <message>
+        <source>Rechteck einfügen</source>
+        <translation>插入矩形</translation>
+    </message>
+    <message>
+        <source>Kreis einfügen</source>
+        <translation>插入圆形</translation>
+    </message>
+    <message>
+        <source>Linie einfügen</source>
+        <translation>插入线条</translation>
+    </message>
+    <message>
+        <source>Vorlagen</source>
+        <translation>模板</translation>
+    </message>
+    <message>
+        <source>Layouts</source>
+        <translation>版式</translation>
+    </message>
+    <message>
+        <source>Elemente</source>
+        <translation>元素</translation>
+    </message>
+    <message>
+        <source>Foto in die Tabelle</source>
+        <translation>将照片放入表格</translation>
+    </message>
+    <message>
+        <source>Layout anwenden</source>
+        <translation>应用版式</translation>
+    </message>
+    <message>
+        <source>Auf dieser Seite liegt schon etwas.</source>
+        <translation>此页面上已有内容。</translation>
+    </message>
+    <message>
+        <source>Soll das Layout «%1» dazukommen, oder soll es die Seite ersetzen?</source>
+        <translation>要添加版式「%1」，还是用它替换页面？</translation>
+    </message>
+    <message>
+        <source>Layout hinzufügen</source>
+        <translation>添加版式</translation>
+    </message>
+    <message>
+        <source>Das Layout kommt über die Objekte der Seite; nichts geht verloren</source>
+        <translation>版式放在页面对象的上方；不会丢失任何内容</translation>
+    </message>
+    <message>
+        <source>Seite ersetzen</source>
+        <translation>替换页面</translation>
+    </message>
+    <message>
+        <source>Die Objekte der Seite fallen weg (Rückgängig holt sie zurück); der gesperrte Hintergrund bleibt</source>
+        <translation>页面上的对象将被移除（撤销可恢复）；锁定的背景保留</translation>
+    </message>
+    <message>
+        <source>Abbrechen</source>
+        <translation>取消</translation>
+    </message>
+    <message>
+        <source>Nicht mehr fragen</source>
+        <translation>不再询问</translation>
+    </message>
+    <message>
+        <source>Wieder fragen lässt sich unten im Register «Layouts»</source>
+        <translation>可在「版式」选项卡底部重新开启询问</translation>
+    </message>
+    <message>
+        <source>Layout «%1»</source>
+        <translation>版式「%1」</translation>
+    </message>
+    <message>
+        <source>Layout «%1»: Fotos auf die grauen Felder ziehen, Texte mit einem Doppelklick ändern.</source>
+        <translation>版式「%1」：将照片拖到灰色区域，双击文本即可修改。</translation>
+    </message>
+    <message>
+        <source>Layout «%1»: Texte mit einem Doppelklick ändern.</source>
+        <translation>版式「%1」：双击文本即可修改。</translation>
+    </message>
+    <message>
+        <source>Gross links, zwei rechts</source>
+        <translation>左大右二</translation>
+    </message>
+    <message>
+        <source>Zwei nebeneinander</source>
+        <translation>两张并排</translation>
+    </message>
+    <message>
+        <source>Vier im Raster</source>
+        <translation>四宫格</translation>
+    </message>
+    <message>
+        <source>Ein Foto</source>
+        <translation>一张照片</translation>
+    </message>
+    <message>
+        <source>Ein Foto randlos</source>
+        <translation>一张满版照片</translation>
+    </message>
+    <message>
+        <source>Zwei übereinander</source>
+        <translation>两张上下排列</translation>
+    </message>
+    <message>
+        <source>Zwei randlos</source>
+        <translation>两张满版</translation>
+    </message>
+    <message>
+        <source>Gross links, zwei rechts, randlos</source>
+        <translation>左大右二，满版</translation>
+    </message>
+    <message>
+        <source>Gross oben, zwei unten</source>
+        <translation>上大下二</translation>
+    </message>
+    <message>
+        <source>Drei Spalten</source>
+        <translation>三栏</translation>
+    </message>
+    <message>
+        <source>Gross links, drei rechts</source>
+        <translation>左大右三</translation>
+    </message>
+    <message>
+        <source>Vier randlos</source>
+        <translation>四张满版</translation>
+    </message>
+    <message>
+        <source>Fünf Fotos</source>
+        <translation>五张照片</translation>
+    </message>
+    <message>
+        <source>Sechs Fotos</source>
+        <translation>六张照片</translation>
+    </message>
+    <message>
+        <source>Drei Polaroids</source>
+        <translation>三张拍立得</translation>
+    </message>
+    <message>
+        <source>Foto oben, Text unten</source>
+        <translation>上图下文</translation>
+    </message>
+    <message>
+        <source>Foto links, Text rechts</source>
+        <translation>左图右文</translation>
+    </message>
+    <message>
+        <source>Ganzseitiges Foto mit Titelfeld</source>
+        <translation>整页照片加标题框</translation>
+    </message>
+    <message>
+        <source>Foto randlos oben, Text unten</source>
+        <translation>上方满版照片，下方文字</translation>
+    </message>
+    <message>
+        <source>Foto randlos links, Text rechts</source>
+        <translation>左侧满版照片，右侧文字</translation>
+    </message>
+    <message>
+        <source>Foto mit Bildunterschrift</source>
+        <translation>照片加图注</translation>
+    </message>
+    <message>
+        <source>Zwei Fotos und Titel</source>
+        <translation>两张照片加标题</translation>
+    </message>
+    <message>
+        <source>Titel, Foto und Text</source>
+        <translation>标题、照片和文字</translation>
+    </message>
+    <message>
+        <source>Drei Fotos mit Text</source>
+        <translation>三张照片加文字</translation>
+    </message>
+    <message>
+        <source>Rundes Foto mit Text</source>
+        <translation>圆形照片加文字</translation>
+    </message>
+    <message>
+        <source>Magazinseite</source>
+        <translation>杂志页</translation>
+    </message>
+    <message>
+        <source>Titel und Untertitel</source>
+        <translation>标题和副标题</translation>
+    </message>
+    <message>
+        <source>Titel und Text</source>
+        <translation>标题和正文</translation>
+    </message>
+    <message>
+        <source>Titel und zwei Spalten</source>
+        <translation>标题加两栏</translation>
+    </message>
+    <message>
+        <source>Titel und drei Spalten</source>
+        <translation>标题加三栏</translation>
+    </message>
+    <message>
+        <source>Zitat</source>
+        <translation>引言</translation>
+    </message>
+    <message>
+        <source>Liste</source>
+        <translation>列表</translation>
+    </message>
+    <message>
+        <source>Programm</source>
+        <translation>日程</translation>
+    </message>
+    <message>
+        <source>Farbband oben</source>
+        <translation>顶部色带</translation>
+    </message>
+    <message>
+        <source>Foto und Farbband unten</source>
+        <translation>照片加底部色带</translation>
+    </message>
+    <message>
+        <source>Halb Foto, halb Farbe</source>
+        <translation>半照片半色块</translation>
+    </message>
+    <message>
+        <source>Farbfläche links</source>
+        <translation>左侧色块</translation>
+    </message>
+    <message>
+        <source>Einladungskarte</source>
+        <translation>邀请卡</translation>
+    </message>
+    <message>
+        <source>Foto auf Farbfläche</source>
+        <translation>色块上的照片</translation>
+    </message>
+    <message>
+        <source>Zitat zwischen Fotos</source>
+        <translation>照片间的引言</translation>
+    </message>
+    <message>
+        <source>Nur Fotos</source>
+        <translation>仅照片</translation>
+    </message>
+    <message>
+        <source>Foto und Text</source>
+        <translation>照片和文字</translation>
+    </message>
+    <message>
+        <source>Text</source>
+        <translation>文本</translation>
+    </message>
+    <message>
+        <source>Mit Farbfläche</source>
+        <translation>带色块</translation>
+    </message>
+    <message>
+        <source>Fotos</source>
+        <translation>照片</translation>
+    </message>
+    <message>
+        <source>Bildersuche</source>
+        <translation>图片搜索</translation>
+    </message>
+    <message>
+        <source>Marke</source>
+        <translation>品牌</translation>
+    </message>
+    <message>
+        <source>KI</source>
+        <translation>AI</translation>
+    </message>
+    <message>
+        <source>Ebenen</source>
+        <translation>图层</translation>
+    </message>
+    <message>
+        <source>Hilfe zu «%1»</source>
+        <translation>「%1」的帮助</translation>
+    </message>
+    <message>
+        <source>Verschieben</source>
+        <translation>移动</translation>
+    </message>
+    <message>
+        <source>%1 einfügen</source>
+        <translation>插入%1</translation>
+    </message>
+    <message>
+        <source>Hintergrund entfernen</source>
+        <translation>移除背景</translation>
+    </message>
+    <message>
+        <source>Diese Seite hat keinen Hintergrund.</source>
+        <translation>此页面没有背景。</translation>
+    </message>
+    <message>
+        <source>Hintergrund</source>
+        <translation>背景</translation>
+    </message>
+    <message>
+        <source>Hintergrund gesetzt; er liegt gesperrt auf der Ebene «Hintergrund». Ein anderer ersetzt ihn.</source>
+        <translation>已设置背景；它锁定在「背景」图层上。选择其他背景会替换它。</translation>
+    </message>
+    <message>
+        <source>Foto in den Rahmen</source>
+        <translation>将照片放入框架</translation>
+    </message>
+    <message>
+        <source>Überschrift</source>
+        <translation>标题</translation>
+    </message>
+    <message>
+        <source>Untertitel</source>
+        <translation>副标题</translation>
+    </message>
+    <message>
+        <source>Fliesstext für weitere Angaben</source>
+        <translation>用于补充信息的正文</translation>
+    </message>
+    <message>
+        <source>Vorlagen durchsuchen</source>
+        <translation>搜索模板</translation>
+    </message>
+    <message>
+        <source>Weitere Vorlagen</source>
+        <translation>更多模板</translation>
+    </message>
+    <message>
+        <source>Alle</source>
+        <translation>全部</translation>
+    </message>
+    <message>
+        <source>Passend für %1</source>
+        <translation>适合%1</translation>
+    </message>
+    <message>
+        <source>Keine Vorlage gefunden. Versuchen Sie ein anderes Wort oder «Alle».</source>
+        <translation>未找到模板。请换一个词或选择「全部」。</translation>
+    </message>
+    <message>
+        <source>Auf diese Seite anwenden</source>
+        <translation>应用到此页面</translation>
+    </message>
+    <message>
+        <source>Ersetzt die Objekte dieser Seite durch die Vorlage, eingepasst und mittig</source>
+        <translation>用模板替换此页面上的对象，自动适配并居中</translation>
+    </message>
+    <message>
+        <source>Als neue Seite einfügen</source>
+        <translation>作为新页面插入</translation>
+    </message>
+    <message>
+        <source>Als neues Dokument öffnen</source>
+        <translation>作为新文档打开</translation>
+    </message>
+    <message>
+        <source>Die Vorlage lässt sich nicht lesen: %1</source>
+        <translation>无法读取模板：%1</translation>
+    </message>
+    <message>
+        <source>Vorlage auf diese Seite</source>
+        <translation>将模板应用到此页面</translation>
+    </message>
+    <message>
+        <source>Vorlage als neue Seite</source>
+        <translation>将模板作为新页面</translation>
+    </message>
+    <message>
+        <source>Vorlage als neue Seiten</source>
+        <translation>将模板作为新页面（多页）</translation>
+    </message>
+    <message>
+        <source>Überschrift hinzufügen</source>
+        <translation>添加标题</translation>
+    </message>
+    <message>
+        <source>Untertitel hinzufügen</source>
+        <translation>添加副标题</translation>
+    </message>
+    <message>
+        <source>Fliesstext hinzufügen</source>
+        <translation>添加正文</translation>
+    </message>
+    <message>
+        <source>Neuer Text kommt mitten auf die Seite; Doppelklick ändert ihn. Taste T fügt sofort Text ein.</source>
+        <translation>新文本会放在页面中央；双击即可编辑。按 T 键可立即插入文本。</translation>
+    </message>
+    <message>
+        <source>Absatzstile des Dokuments</source>
+        <translation>文档的段落样式</translation>
+    </message>
+    <message>
+        <source>Dieses Dokument hat noch keine Absatzstile. Mit einem CI-Paket (Register «Marke») kommen sie dazu.</source>
+        <translation>此文档还没有段落样式。CI 包（「品牌」选项卡）会添加段落样式。</translation>
+    </message>
+    <message>
+        <source>Eigene Bilder hierher ziehen oder direkt auf die Seite</source>
+        <translation>将自己的图片拖到这里或直接拖到页面上</translation>
+    </message>
+    <message>
+        <source>Bild einfügen …</source>
+        <translation>插入图片…</translation>
+    </message>
+    <message>
+        <source>%1 von %2</source>
+        <translation>%1 / %2</translation>
+    </message>
+    <message>
+        <source>Aus den Favoriten entfernen</source>
+        <translation>从收藏中移除</translation>
+    </message>
+    <message>
+        <source>Zu den Favoriten</source>
+        <translation>加入收藏</translation>
+    </message>
+    <message>
+        <source>Favoriten</source>
+        <translation>收藏</translation>
+    </message>
+    <message>
+        <source>Zuletzt verwendet</source>
+        <translation>最近使用</translation>
+    </message>
+    <message>
+        <source>Klick zeigt, was mit der Vorlage geht; beim Überfahren blättert sie ihre Seiten durch. Der Stern merkt sie als Favorit.</source>
+        <translation>单击可查看模板的用法；鼠标悬停时会翻阅其页面。星标可将其加入收藏。</translation>
+    </message>
+    <message>
+        <source>Seite %1</source>
+        <translation>第 %1 页</translation>
+    </message>
+    <message>
+        <source>Alle %1 Seiten</source>
+        <translation>全部 %1 页</translation>
+    </message>
+    <message>
+        <source>Alle Seiten durch diese %1 ersetzen …</source>
+        <translation>用这 %1 页替换所有页面…</translation>
+    </message>
+    <message>
+        <source>Das Dokument bekommt alle Seiten der Vorlage; die bisherigen Seiten fallen weg</source>
+        <translation>文档将获得模板的所有页面；现有页面将被移除</translation>
+    </message>
+    <message>
+        <source>Die Seite der Vorlage nach dieser Seite, in der Seitengrösse des Dokuments</source>
+        <translation>在此页之后插入模板页面，采用文档的页面大小</translation>
+    </message>
+    <message>
+        <source>Alle Seiten und ähnliche Vorlagen …</source>
+        <translation>所有页面和类似模板…</translation>
+    </message>
+    <message>
+        <source>Ansehen und ähnliche Vorlagen …</source>
+        <translation>查看及类似模板…</translation>
+    </message>
+    <message>
+        <source>Vorlagenseite %1 auf diese Seite</source>
+        <translation>将模板第 %1 页应用到此页面</translation>
+    </message>
+    <message>
+        <source>Vorlagenseite %1 als neue Seite</source>
+        <translation>将模板第 %1 页作为新页面</translation>
+    </message>
+    <message>
+        <source>Alle Seiten ersetzen</source>
+        <translation>替换所有页面</translation>
+    </message>
+    <message>
+        <source>Alle Seiten durch die Vorlage ersetzen?</source>
+        <translation>用模板替换所有页面？</translation>
+    </message>
+    <message>
+        <source>Das Dokument bekommt die %1 Seiten von «%2»; die bisherigen %3 Seiten fallen weg. Rückgängig holt sie zurück.</source>
+        <translation>文档将获得「%2」的 %1 个页面；现有的 %3 个页面将被移除。撤销可恢复。</translation>
+    </message>
+    <message>
+        <source>Alle Seiten durch die Vorlage ersetzen</source>
+        <translation>用模板替换所有页面</translation>
+    </message>
+    <message>
+        <source>Foto oder Grafik von diesem Computer</source>
+        <translation>来自本机的照片或图形</translation>
+    </message>
+    <message>
+        <source>Bilder im Internet suchen ›</source>
+        <translation>在互联网上搜索图片 ›</translation>
+    </message>
+    <message>
+        <source>Freie Fotos und Symbole aus Bildarchiven, mit Lizenz und Nachweis (Register «Bildersuche»)</source>
+        <translation>来自图库的免费照片和图标，附带许可证和署名（「图片搜索」选项卡）</translation>
+    </message>
+    <message>
+        <source>Bilder im Dokument</source>
+        <translation>文档中的图像</translation>
+    </message>
+    <message>
+        <source>Noch keine Bilder in diesem Dokument. Eingefügte Bilder erscheinen hier und lassen sich wieder verwenden.</source>
+        <translation>此文档中还没有图像。插入的图像会显示在这里，可重复使用。</translation>
+    </message>
+    <message>
+        <source>Klick fügt ein, Ziehen legt es an die Stelle; ein markierter Fotorahmen bekommt das Bild.</source>
+        <translation>单击插入，拖动可放到指定位置；选中的照片框会接收该图像。</translation>
+    </message>
+    <message>
+        <source>Bild %1</source>
+        <translation>图像 %1</translation>
+    </message>
+    <message>
+        <source>Klick fügt es noch einmal ein</source>
+        <translation>单击可再次插入</translation>
+    </message>
+    <message>
+        <source>Klick fügt ein, Ziehen legt es an die Stelle; ein markierter Fotorahmen bekommt das Foto. Doppelklick zeigt es gross.</source>
+        <translation>单击插入，拖动可放到指定位置；选中的照片框会接收该照片。双击可放大查看。</translation>
+    </message>
+    <message>
+        <source>Dieses Dokument ist mit keinem CI-Paket verknüpft. Ein CI-Paket bringt Hausfarben, Schriften, Logos und Absatzstile mit.</source>
+        <translation>此文档未链接任何 CI 包。CI 包包含品牌色、字体、徽标和段落样式。</translation>
+    </message>
+    <message>
+        <source>CI-Paket verknüpfen …</source>
+        <translation>链接 CI 包…</translation>
+    </message>
+    <message>
+        <source>Farben, Schriften und Logos der Firma oder des Vereins</source>
+        <translation>公司或协会的颜色、字体和徽标</translation>
+    </message>
+    <message>
+        <source>Farben des Dokuments</source>
+        <translation>文档颜色</translation>
+    </message>
+    <message>
+        <source>Noch keine Farben im Dokument.</source>
+        <translation>文档中还没有颜色。</translation>
+    </message>
+    <message>
+        <source>CI-Paket «%1»</source>
+        <translation>CI 包「%1」</translation>
+    </message>
+    <message>
+        <source>Hausfarben</source>
+        <translation>品牌色</translation>
+    </message>
+    <message>
+        <source>Ein Klick färbt das markierte Objekt; ändert sich das CI, zieht die Farbe nach.</source>
+        <translation>单击即可为所选对象着色；CI 变更时颜色会随之更新。</translation>
+    </message>
+    <message>
+        <source>Schriften</source>
+        <translation>字体</translation>
+    </message>
+    <message>
+        <source>Schrift der markierten Texte</source>
+        <translation>所选文本的字体</translation>
+    </message>
+    <message>
+        <source>Zuerst einen Text markieren.</source>
+        <translation>请先选择文本。</translation>
+    </message>
+    <message>
+        <source>Schrift</source>
+        <translation>字体</translation>
+    </message>
+    <message>
+        <source>Logos</source>
+        <translation>徽标</translation>
+    </message>
+    <message>
+        <source>%1 – klicken fügt das Logo ein</source>
+        <translation>%1 – 单击插入徽标</translation>
+    </message>
+    <message>
+        <source>Logo einfügen</source>
+        <translation>插入徽标</translation>
+    </message>
+    <message>
+        <source>Absatzstile</source>
+        <translation>段落样式</translation>
+    </message>
+    <message>
+        <source>Zuerst ein Objekt markieren.</source>
+        <translation>请先选择一个对象。</translation>
+    </message>
+    <message>
+        <source>Oben liegt vorne. Ziehen ändert die Reihenfolge.</source>
+        <translation>上方的对象在前。拖动可更改顺序。</translation>
+    </message>
+    <message>
+        <source>Ausgeblendet</source>
+        <translation>已隐藏</translation>
+    </message>
+    <message>
+        <source>Auf dieser Seite liegt noch nichts. Fügen Sie links Elemente, Text oder Fotos ein.</source>
+        <translation>此页面上还没有内容。请从左侧插入元素、文本或照片。</translation>
+    </message>
+    <message>
+        <source>Rechteck</source>
+        <translation>矩形</translation>
+    </message>
+    <message>
+        <source>Abgerundetes Rechteck</source>
+        <translation>圆角矩形</translation>
+    </message>
+    <message>
+        <source>Kreis</source>
+        <translation>圆形</translation>
+    </message>
+    <message>
+        <source>Dreieck</source>
+        <translation>三角形</translation>
+    </message>
+    <message>
+        <source>Stern</source>
+        <translation>星形</translation>
+    </message>
+    <message>
+        <source>Herz</source>
+        <translation>心形</translation>
+    </message>
+    <message>
+        <source>Pfeil</source>
+        <translation>箭头</translation>
+    </message>
+    <message>
+        <source>Linie</source>
+        <translation>线条</translation>
+    </message>
+    <message>
+        <source>Sprechblase</source>
+        <translation>对话气泡</translation>
+    </message>
+    <message>
+        <source>Vieleck</source>
+        <translation>多边形</translation>
+    </message>
+    <message>
+        <source>Spirale</source>
+        <translation>螺纹</translation>
+    </message>
+    <message>
+        <source>Gestrichelte Linie</source>
+        <translation>虚线</translation>
+    </message>
+    <message>
+        <source>Gepunktete Linie</source>
+        <translation>点线</translation>
+    </message>
+    <message>
+        <source>Linie mit Pfeil</source>
+        <translation>带箭头的线条</translation>
+    </message>
+    <message>
+        <source>Linie mit zwei Pfeilen</source>
+        <translation>双箭头线条</translation>
+    </message>
+    <message>
+        <source>Geschwungene Linie</source>
+        <translation>曲线</translation>
+    </message>
+    <message>
+        <source>Pinselstrich</source>
+        <translation>笔刷笔触</translation>
+    </message>
+    <message>
+        <source>Unterstreichung</source>
+        <translation>下划线</translation>
+    </message>
+    <message>
+        <source>Schwung</source>
+        <translation>弧形笔触</translation>
+    </message>
+    <message>
+        <source>Eingekreist</source>
+        <translation>圈注</translation>
+    </message>
+    <message>
+        <source>Textmarker</source>
+        <translation>荧光笔</translation>
+    </message>
+    <message>
+        <source>Pinselwelle</source>
+        <translation>笔刷波浪</translation>
+    </message>
+    <message>
+        <source>Fotorahmen Kreis</source>
+        <translation>圆形照片框</translation>
+    </message>
+    <message>
+        <source>Fotorahmen Bogen</source>
+        <translation>拱形照片框</translation>
+    </message>
+    <message>
+        <source>Fotorahmen abgerundet</source>
+        <translation>圆角照片框</translation>
+    </message>
+    <message>
+        <source>Polaroid</source>
+        <translation>拍立得</translation>
+    </message>
+    <message>
+        <source>Fotorahmen Herz</source>
+        <translation>心形照片框</translation>
+    </message>
+    <message>
+        <source>Fotorahmen Stern</source>
+        <translation>星形照片框</translation>
+    </message>
+    <message>
+        <source>Fotorahmen Sechseck</source>
+        <translation>六边形照片框</translation>
+    </message>
+    <message>
+        <source>Fotorahmen Oval</source>
+        <translation>椭圆照片框</translation>
+    </message>
+    <message>
+        <source>Fotorahmen Klecks</source>
+        <translation>色块照片框</translation>
+    </message>
+    <message>
+        <source>Fotorahmen Quadrat</source>
+        <translation>方形照片框</translation>
+    </message>
+    <message>
+        <source>Fotorahmen Kreis mit Rand</source>
+        <translation>带外圈的圆形照片框</translation>
+    </message>
+    <message>
+        <source>Filmstreifen</source>
+        <translation>胶片条</translation>
+    </message>
+    <message>
+        <source>Polaroid schräg</source>
+        <translation>倾斜拍立得</translation>
+    </message>
+    <message>
+        <source>Raster: 2 nebeneinander</source>
+        <translation>网格：2 个并排</translation>
+    </message>
+    <message>
+        <source>Raster: 2 übereinander</source>
+        <translation>网格：2 个上下排列</translation>
+    </message>
+    <message>
+        <source>Raster: 3 Spalten</source>
+        <translation>网格：3 列</translation>
+    </message>
+    <message>
+        <source>Raster: 3 Zeilen</source>
+        <translation>网格：3 行</translation>
+    </message>
+    <message>
+        <source>Raster: 1 gross, 2 rechts</source>
+        <translation>网格：1 大，右侧 2 小</translation>
+    </message>
+    <message>
+        <source>Raster: 1 gross, 2 unten</source>
+        <translation>网格：1 大，下方 2 小</translation>
+    </message>
+    <message>
+        <source>Raster: 2 × 2</source>
+        <translation>网格：2 × 2</translation>
+    </message>
+    <message>
+        <source>Raster: 1 gross, 3 rechts</source>
+        <translation>网格：1 大，右侧 3 小</translation>
+    </message>
+    <message>
+        <source>Raster: 1 gross, 3 unten</source>
+        <translation>网格：1 大，下方 3 小</translation>
+    </message>
+    <message>
+        <source>Raster: 2 × 3</source>
+        <translation>网格：2 × 3</translation>
+    </message>
+    <message>
+        <source>Raster: 3 × 2</source>
+        <translation>网格：3 × 2</translation>
+    </message>
+    <message>
+        <source>Tabelle</source>
+        <translation>表格</translation>
+    </message>
+    <message>
+        <source>QR-Code</source>
+        <translation>二维码</translation>
+    </message>
+    <message>
+        <source>QR-Rechnung</source>
+        <translation>QR 账单</translation>
+    </message>
+    <message>
+        <source>Strichcode</source>
+        <translation>条形码</translation>
+    </message>
+    <message>
+        <source>Säulen</source>
+        <comment>Diagramm</comment>
+        <translation>柱形</translation>
+    </message>
+    <message>
+        <source>Balken</source>
+        <comment>Diagramm</comment>
+        <translation>条形</translation>
+    </message>
+    <message>
+        <source>Linie</source>
+        <comment>Diagramm</comment>
+        <translation>折线</translation>
+    </message>
+    <message>
+        <source>Fläche</source>
+        <comment>Diagramm</comment>
+        <translation>面积</translation>
+    </message>
+    <message>
+        <source>Kreis</source>
+        <comment>Diagramm</comment>
+        <translation>饼图</translation>
+    </message>
+    <message>
+        <source>Ring</source>
+        <comment>Diagramm</comment>
+        <translation>圆环</translation>
+    </message>
+    <message>
+        <source>Fortschritt</source>
+        <comment>Diagramm</comment>
+        <translation>进度</translation>
+    </message>
+    <message>
+        <source>Verlauf Sand</source>
+        <translation>沙色渐变</translation>
+    </message>
+    <message>
+        <source>Verlauf Himmel</source>
+        <translation>天空渐变</translation>
+    </message>
+    <message>
+        <source>Verlauf Pastell</source>
+        <translation>粉彩渐变</translation>
+    </message>
+    <message>
+        <source>Verlauf Pfirsich</source>
+        <translation>蜜桃渐变</translation>
+    </message>
+    <message>
+        <source>Verlauf Minze</source>
+        <translation>薄荷渐变</translation>
+    </message>
+    <message>
+        <source>Verlauf Sonne</source>
+        <translation>阳光渐变</translation>
+    </message>
+    <message>
+        <source>Verlauf Violett</source>
+        <translation>紫色渐变</translation>
+    </message>
+    <message>
+        <source>Verlauf Nacht</source>
+        <translation>夜色渐变</translation>
+    </message>
+    <message>
+        <source>Verlauf Frühling</source>
+        <translation>春日渐变</translation>
+    </message>
+    <message>
+        <source>Verlauf Sommer</source>
+        <translation>夏日渐变</translation>
+    </message>
+    <message>
+        <source>Verlauf Tiefsee</source>
+        <translation>深海渐变</translation>
+    </message>
+    <message>
+        <source>Verlauf Lavendel</source>
+        <translation>薰衣草渐变</translation>
+    </message>
+    <message>
+        <source>Lichtkreis</source>
+        <translation>光晕</translation>
+    </message>
+    <message>
+        <source>Lichtkreis Blau</source>
+        <translation>蓝色光晕</translation>
+    </message>
+    <message>
+        <source>Rahmen</source>
+        <translation>边框</translation>
+    </message>
+    <message>
+        <source>Fotorahmen</source>
+        <translation>照片框</translation>
+    </message>
+    <message>
+        <source>Rand</source>
+        <translation>外圈</translation>
+    </message>
+    <message>
+        <source>Foto %1</source>
+        <translation>照片 %1</translation>
+    </message>
+    <message numerus="yes">
+        <source>Raster mit %n Fotos</source>
+        <translation>
+            <numerusform>%n 张照片的网格</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Formen</source>
+        <translation>形状</translation>
+    </message>
+    <message>
+        <source>Linien</source>
+        <translation>线条</translation>
+    </message>
+    <message>
+        <source>Striche und Akzente</source>
+        <translation>笔画和点缀</translation>
+    </message>
+    <message>
+        <source>Grafiken</source>
+        <translation>图形</translation>
+    </message>
+    <message>
+        <source>Symbole</source>
+        <translation>图标</translation>
+    </message>
+    <message>
+        <source>Abzeichen und Sticker</source>
+        <translation>徽章和贴纸</translation>
+    </message>
+    <message>
+        <source>Rahmen und Raster</source>
+        <translation>框架和网格</translation>
+    </message>
+    <message>
+        <source>Tabellen</source>
+        <translation>表格</translation>
+    </message>
+    <message>
+        <source>Diagramme</source>
+        <translation>图表</translation>
+    </message>
+    <message>
+        <source>Hintergründe</source>
+        <translation>背景</translation>
+    </message>
+    <message>
+        <source>Mockups</source>
+        <translation>样机</translation>
+    </message>
+    <message>
+        <source>Mehr</source>
+        <translation>更多</translation>
+    </message>
+    <message>
+        <source>Farbverläufe</source>
+        <translation>渐变</translation>
+    </message>
+    <message>
+        <source>Verlauf in der Hauptfarbe</source>
+        <translation>主色渐变</translation>
+    </message>
+    <message>
+        <source>Verlauf Haupt- und Zweitfarbe</source>
+        <translation>主色和辅色渐变</translation>
+    </message>
+    <message>
+        <source>Muster</source>
+        <translation>图案</translation>
+    </message>
+    <message>
+        <source>Farben</source>
+        <translation>颜色</translation>
+    </message>
+    <message>
+        <source>Farbe %1</source>
+        <translation>颜色 %1</translation>
+    </message>
+    <message>
+        <source>Siegel «Neu»</source>
+        <translation>「新品」印章</translation>
+    </message>
+    <message>
+        <source>NEU</source>
+        <translation>新品</translation>
+    </message>
+    <message>
+        <source>Explosion «Sale»</source>
+        <translation>「特卖」爆炸形</translation>
+    </message>
+    <message>
+        <source>SALE</source>
+        <translation>特卖</translation>
+    </message>
+    <message>
+        <source>Rabatt −20 %</source>
+        <translation>8折优惠</translation>
+    </message>
+    <message>
+        <source>−20 %</source>
+        <translation>8折</translation>
+    </message>
+    <message>
+        <source>RABATT</source>
+        <translation>优惠</translation>
+    </message>
+    <message>
+        <source>Explosion «Aktion»</source>
+        <translation>「活动」爆炸形</translation>
+    </message>
+    <message>
+        <source>AKTION</source>
+        <translation>活动</translation>
+    </message>
+    <message>
+        <source>Etikett «Gratis»</source>
+        <translation>「免费」标签</translation>
+    </message>
+    <message>
+        <source>GRATIS</source>
+        <translation>免费</translation>
+    </message>
+    <message>
+        <source>Band «Bestseller»</source>
+        <translation>「畅销」飘带</translation>
+    </message>
+    <message>
+        <source>BESTSELLER</source>
+        <translation>畅销</translation>
+    </message>
+    <message>
+        <source>Hinweis «Tipp»</source>
+        <translation>「提示」标注</translation>
+    </message>
+    <message>
+        <source>TIPP</source>
+        <translation>提示</translation>
+    </message>
+    <message>
+        <source>Stempel «Limitiert»</source>
+        <translation>「限量」印章</translation>
+    </message>
+    <message>
+        <source>LIMITIERT</source>
+        <translation>限量</translation>
+    </message>
+    <message>
+        <source>Herz «Danke»</source>
+        <translation>「谢谢」爱心</translation>
+    </message>
+    <message>
+        <source>Danke</source>
+        <translation>谢谢</translation>
+    </message>
+    <message>
+        <source>Band «Eröffnung»</source>
+        <translation>「盛大开业」飘带</translation>
+    </message>
+    <message>
+        <source>ERÖFFNUNG</source>
+        <translation>盛大开业</translation>
+    </message>
+    <message>
+        <source>Preisschild</source>
+        <translation>价格标签</translation>
+    </message>
+    <message>
+        <source>9.90</source>
+        <translation>9.90</translation>
+    </message>
+    <message>
+        <source>Siegel «Top»</source>
+        <translation>「精选」印章</translation>
+    </message>
+    <message>
+        <source>TOP</source>
+        <translation>精选</translation>
+    </message>
+    <message>
+        <source>Eckband «Sale»</source>
+        <translation>「特卖」角标</translation>
+    </message>
+    <message>
+        <source>Ecke «Neu»</source>
+        <translation>「新品」角标</translation>
+    </message>
+    <message>
+        <source>Sprechblase «Hallo!»</source>
+        <translation>「你好！」对话气泡</translation>
+    </message>
+    <message>
+        <source>Hallo!</source>
+        <translation>你好！</translation>
+    </message>
+    <message>
+        <source>Gedankenblase</source>
+        <translation>思想气泡</translation>
+    </message>
+    <message>
+        <source>Hmm …</source>
+        <translation>嗯……</translation>
+    </message>
+    <message>
+        <source>Explosion «Wow!»</source>
+        <translation>「哇！」爆炸形</translation>
+    </message>
+    <message>
+        <source>WOW!</source>
+        <translation>哇！</translation>
+    </message>
+    <message>
+        <source>Sprechblase «Fragen?»</source>
+        <translation>「有疑问？」对话气泡</translation>
+    </message>
+    <message>
+        <source>Fragen?</source>
+        <translation>有疑问？</translation>
+    </message>
+    <message>
+        <source>Wellenband «Willkommen»</source>
+        <translation>「欢迎光临」波形条带</translation>
+    </message>
+    <message>
+        <source>Willkommen</source>
+        <translation>欢迎光临</translation>
+    </message>
+    <message>
+        <source>Siegel «Alles Gute!»</source>
+        <translation>「生日快乐！」印章</translation>
+    </message>
+    <message>
+        <source>Alles
+Gute!</source>
+        <translation>生日
+快乐！</translation>
+    </message>
+    <message>
+        <source>Etikett «Herzlichen Glückwunsch»</source>
+        <translation>「衷心祝贺」标签</translation>
+    </message>
+    <message>
+        <source>Herzlichen
+Glückwunsch</source>
+        <translation>衷心
+祝贺</translation>
+    </message>
+    <message>
+        <source>Schild «Nur heute»</source>
+        <translation>「仅限今日」标牌</translation>
+    </message>
+    <message>
+        <source>NUR HEUTE</source>
+        <translation>仅限今日</translation>
+    </message>
+    <message>
+        <source>Rahmen «Letzte Chance»</source>
+        <translation>「最后机会」边框</translation>
+    </message>
+    <message>
+        <source>LETZTE CHANCE</source>
+        <translation>最后机会</translation>
+    </message>
+    <message>
+        <source>Siegel «Qualität»</source>
+        <translation>「品质保证」印章</translation>
+    </message>
+    <message>
+        <source>QUALITÄT</source>
+        <translation>品质保证</translation>
+    </message>
+    <message>
+        <source>Siegel «Bio»</source>
+        <translation>「有机」印章</translation>
+    </message>
+    <message>
+        <source>BIO</source>
+        <translation>有机</translation>
+    </message>
+    <message>
+        <source>Siegel «Vegan»</source>
+        <translation>「纯素」印章</translation>
+    </message>
+    <message>
+        <source>VEGAN</source>
+        <translation>纯素</translation>
+    </message>
+    <message>
+        <source>Stempel «Handgemacht»</source>
+        <translation>「手工制作」印章</translation>
+    </message>
+    <message>
+        <source>HANDGEMACHT</source>
+        <translation>手工制作</translation>
+    </message>
+    <message>
+        <source>Explosion −50 %</source>
+        <translation>「5折」爆炸形</translation>
+    </message>
+    <message>
+        <source>−50 %</source>
+        <translation>5折</translation>
+    </message>
+    <message>
+        <source>Etikett «Neuheit»</source>
+        <translation>「新品上市」标签</translation>
+    </message>
+    <message>
+        <source>NEUHEIT</source>
+        <translation>新品上市</translation>
+    </message>
+    <message>
+        <source>Stempel «Ausverkauft»</source>
+        <translation>「售罄」印章</translation>
+    </message>
+    <message>
+        <source>AUSVERKAUFT</source>
+        <translation>售罄</translation>
+    </message>
+    <message>
+        <source>Pfeil «Gratis Versand»</source>
+        <translation>「免运费」箭头</translation>
+    </message>
+    <message>
+        <source>GRATIS VERSAND</source>
+        <translation>免运费</translation>
+    </message>
+    <message>
+        <source>Kreis «Info»</source>
+        <translation>「信息」圆形</translation>
+    </message>
+    <message>
+        <source>Info</source>
+        <translation>信息</translation>
+    </message>
+    <message>
+        <source>Warnung «Achtung»</source>
+        <translation>「注意」警告</translation>
+    </message>
+    <message>
+        <source>ACHTUNG</source>
+        <translation>注意</translation>
+    </message>
+    <message>
+        <source>Gutschein</source>
+        <translation>代金券</translation>
+    </message>
+    <message>
+        <source>GUTSCHEIN</source>
+        <translation>代金券</translation>
+    </message>
+    <message>
+        <source>Schild «Reserviert»</source>
+        <translation>「已预订」标牌</translation>
+    </message>
+    <message>
+        <source>RESERVIERT</source>
+        <translation>已预订</translation>
+    </message>
+    <message>
+        <source>Sprechblase «Gefällt mir»</source>
+        <translation>「点赞」对话气泡</translation>
+    </message>
+    <message>
+        <source>Gefällt mir</source>
+        <translation>点赞</translation>
+    </message>
+    <message>
+        <source>Etikett «Folgen Sie uns»</source>
+        <translation>「关注我们」标签</translation>
+    </message>
+    <message>
+        <source>Folgen Sie uns</source>
+        <translation>关注我们</translation>
+    </message>
+    <message>
+        <source>Siegel «Save the Date»</source>
+        <translation>「预留日期」印章</translation>
+    </message>
+    <message>
+        <source>Save
+the Date</source>
+        <translation>预留
+日期</translation>
+    </message>
+    <message>
+        <source>Explosion «Party!»</source>
+        <translation>「派对！」爆炸形</translation>
+    </message>
+    <message>
+        <source>PARTY!</source>
+        <translation>派对！</translation>
+    </message>
+    <message>
+        <source>Siegel «Frohe Weihnachten»</source>
+        <translation>「圣诞快乐」印章</translation>
+    </message>
+    <message>
+        <source>Frohe
+Weihnachten</source>
+        <translation>圣诞
+快乐</translation>
+    </message>
+    <message>
+        <source>Sonne «Sommer»</source>
+        <translation>「夏日」太阳</translation>
+    </message>
+    <message>
+        <source>SOMMER</source>
+        <translation>夏日</translation>
+    </message>
+    <message>
+        <source>Formen, Symbole, Sticker … suchen</source>
+        <translation>搜索形状、图标、贴纸…</translation>
+    </message>
+    <message>
+        <source>Alle Stile</source>
+        <translation>全部风格</translation>
+    </message>
+    <message>
+        <source>Plastisch mit Verläufen und Licht (Microsoft Fluent Emoji)</source>
+        <translation>立体，带渐变和光影 (Microsoft Fluent Emoji)</translation>
+    </message>
+    <message>
+        <source>Gezeichnet mit Kontur (OpenMoji)</source>
+        <translation>手绘，带轮廓 (OpenMoji)</translation>
+    </message>
+    <message>
+        <source>Flach in klaren Farben (Microsoft Fluent Emoji)</source>
+        <translation>扁平，色彩鲜明 (Microsoft Fluent Emoji)</translation>
+    </message>
+    <message>
+        <source>Die Grafiken sind nicht installiert: Die Datei «graphics/graphics.pack» fehlt neben dem Programm. Installieren Sie TANGENTA neu oder reparieren Sie die Installation.</source>
+        <translation>图形未安装：程序旁缺少文件「graphics/graphics.pack」。请重新安装 TANGENTA 或修复安装。</translation>
+    </message>
+    <message numerus="yes">
+        <source>Alle %n Grafiken zu «%1»</source>
+        <translation>
+            <numerusform>「%1」的全部 %n 个图形</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Grafiken: Microsoft Fluent Emoji (MIT) · OpenMoji – the open-source emoji and icon project. License: CC BY-SA 4.0 · Simple Icons (CC0). Logos sind Marken ihrer Inhaber.</source>
+        <translation>图形：Microsoft Fluent Emoji (MIT) · OpenMoji – the open-source emoji and icon project. License: CC BY-SA 4.0 · Simple Icons (CC0)。各徽标为其所有者的商标。</translation>
+    </message>
+    <message>
+        <source>Keine Grafik gefunden. Versuchen Sie ein anderes Wort, zum Beispiel «Herz», «Katze» oder «Pizza».</source>
+        <translation>未找到图形。请换一个英文词试试，例如「heart」、「cat」或「pizza」。</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n Grafiken</source>
+        <translation>
+            <numerusform>%n 个图形</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>‹ Elemente</source>
+        <translation>‹ 元素</translation>
+    </message>
+    <message>
+        <source>‹ Grafiken</source>
+        <translation>‹ 图形</translation>
+    </message>
+    <message>
+        <source>Zurück zur Übersicht der Elemente</source>
+        <translation>返回元素概览</translation>
+    </message>
+    <message>
+        <source>Zurück zu allen Themen der Grafiken</source>
+        <translation>返回全部图形主题</translation>
+    </message>
+    <message>
+        <source>Umriss</source>
+        <translation>线框</translation>
+    </message>
+    <message>
+        <source>Gefüllt</source>
+        <translation>填充</translation>
+    </message>
+    <message>
+        <source>Alle Kategorien</source>
+        <translation>所有类别</translation>
+    </message>
+    <message>
+        <source>Alle anzeigen ›</source>
+        <translation>显示全部 ›</translation>
+    </message>
+    <message>
+        <source>Alle %1 zeigen</source>
+        <translation>显示全部%1</translation>
+    </message>
+    <message>
+        <source>3 × 3 Zellen in der Mitte der Seite</source>
+        <translation>页面中央的 3 × 3 单元格</translation>
+    </message>
+    <message>
+        <source>Webadresse, Kontakt oder Text als QR-Code</source>
+        <translation>将网址、联系人或文本生成为二维码</translation>
+    </message>
+    <message>
+        <source>Schweizer Einzahlungsschein mit QR-Code</source>
+        <translation>带二维码的瑞士付款单</translation>
+    </message>
+    <message>
+        <source>EAN-13 und andere; Inhalt in der Kontextleiste</source>
+        <translation>EAN-13 等；内容在上下文栏中设置</translation>
+    </message>
+    <message>
+        <source>Die Grafiken sind nicht installiert (Datei «graphics/graphics.pack» fehlt).</source>
+        <translation>图形未安装（缺少文件「graphics/graphics.pack」）。</translation>
+    </message>
+    <message>
+        <source>Klick fügt mitten auf der Seite ein, Ziehen legt es an die Stelle. Ein Foto auf einen Rahmen ziehen füllt ihn; die Farbe ändern Sie oben in der Kontextleiste.</source>
+        <translation>单击插入到页面中央，拖动可放到指定位置。将照片拖到框架上即可填充；颜色可在上方的上下文栏中更改。</translation>
+    </message>
+    <message>
+        <source>Alle %1 ›</source>
+        <translation>全部 %1 个 ›</translation>
+    </message>
+    <message>
+        <source>Nichts gefunden. Versuchen Sie ein anderes Wort, zum Beispiel «Pfeil», «Herz» oder «Sale».</source>
+        <translation>未找到结果。请换一个词，例如「箭头」、「心形」或「特卖」。</translation>
+    </message>
+    <message>
+        <source>In «%1» suchen</source>
+        <translation>在「%1」中搜索</translation>
+    </message>
+    <message>
+        <source>Zurück zu allen Gruppen</source>
+        <translation>返回全部分组</translation>
+    </message>
+    <message>
+        <source>%1
+Klick legt Ihre Seite ins Foto (auf eine neue Seite); ist ein Mockup gewählt, wechselt nur das Foto.</source>
+        <translation>%1
+单击可将您的页面放入照片（放在新页面上）；如果已选择样机，则只更换照片。</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n Treffer</source>
+        <translation>
+            <numerusform>%n 个结果</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Diagramme folgen in dieser Version.</source>
+        <translation>图表将在此版本中推出。</translation>
+    </message>
+    <message>
+        <source>Daten hinzufügen</source>
+        <translation>添加数据</translation>
+    </message>
+    <message>
+        <source>Eigene Zahlen eintippen oder einfügen</source>
+        <translation>输入或粘贴您自己的数字</translation>
+    </message>
+    <message>
+        <source>%1
+Foto darauf ziehen füllt den Rahmen</source>
+        <translation>%1
+将照片拖到上面即可填充框架</translation>
+    </message>
+    <message>
+        <source>%1
+Klick setzt den Hintergrund der Seite</source>
+        <translation>%1
+单击设为页面背景</translation>
+    </message>
+    <message>
+        <source>Pinsel-Unterstrich</source>
+        <translation>笔刷下划线</translation>
+    </message>
+    <message>
+        <source>Doppelte Unterstreichung</source>
+        <translation>双下划线</translation>
+    </message>
+    <message>
+        <source>Wellige Unterstreichung</source>
+        <translation>波浪下划线</translation>
+    </message>
+    <message>
+        <source>Zickzack-Unterstreichung</source>
+        <translation>锯齿下划线</translation>
+    </message>
+    <message>
+        <source>Gekritzelte Unterstreichung</source>
+        <translation>涂鸦下划线</translation>
+    </message>
+    <message>
+        <source>Marker-Unterstreichung</source>
+        <translation>马克笔下划线</translation>
+    </message>
+    <message>
+        <source>Bleistift-Unterstreichung</source>
+        <translation>铅笔下划线</translation>
+    </message>
+    <message>
+        <source>Kreide-Strich</source>
+        <translation>粉笔笔触</translation>
+    </message>
+    <message>
+        <source>Unterstreichung mit Schlaufe</source>
+        <translation>带圈下划线</translation>
+    </message>
+    <message>
+        <source>Schwungvolle Unterstreichung</source>
+        <translation>花式下划线</translation>
+    </message>
+    <message>
+        <source>Bogen-Swoosh</source>
+        <translation>弧形笔刷</translation>
+    </message>
+    <message>
+        <source>S-Swoosh</source>
+        <translation>S 形笔刷</translation>
+    </message>
+    <message>
+        <source>Kreis-Swoosh</source>
+        <translation>圆形笔刷</translation>
+    </message>
+    <message>
+        <source>Doppel-Swoosh</source>
+        <translation>双弧笔刷</translation>
+    </message>
+    <message>
+        <source>Trockener Pinselstrich</source>
+        <translation>干笔刷笔触</translation>
+    </message>
+    <message>
+        <source>Pinseltupfer</source>
+        <translation>笔刷点</translation>
+    </message>
+    <message>
+        <source>Punktlinie</source>
+        <translation>点状分隔线</translation>
+    </message>
+    <message>
+        <source>Strichellinie</source>
+        <translation>虚线分隔线</translation>
+    </message>
+    <message>
+        <source>Strich-Punkt-Linie</source>
+        <translation>点划线</translation>
+    </message>
+    <message>
+        <source>Trenner mit Raute</source>
+        <translation>菱形分隔线</translation>
+    </message>
+    <message>
+        <source>Trenner mit Kreis</source>
+        <translation>圆形分隔线</translation>
+    </message>
+    <message>
+        <source>Trenner mit Stern</source>
+        <translation>星形分隔线</translation>
+    </message>
+    <message>
+        <source>Drei Punkte</source>
+        <translation>三点</translation>
+    </message>
+    <message>
+        <source>Zierlinie mit Schnörkel</source>
+        <translation>花饰装饰线</translation>
+    </message>
+    <message>
+        <source>Wellenlinie</source>
+        <translation>波浪线</translation>
+    </message>
+    <message>
+        <source>Rankenlinie</source>
+        <translation>藤蔓线</translation>
+    </message>
+    <message>
+        <source>Trenner mit Herz</source>
+        <translation>爱心分隔线</translation>
+    </message>
+    <message>
+        <source>Doppellinie</source>
+        <translation>双线</translation>
+    </message>
+    <message>
+        <source>Gezeichneter Pfeil</source>
+        <translation>手绘箭头</translation>
+    </message>
+    <message>
+        <source>Gebogener Pfeil</source>
+        <translation>弯曲箭头</translation>
+    </message>
+    <message>
+        <source>Pfeil mit Schlaufe</source>
+        <translation>带圈箭头</translation>
+    </message>
+    <message>
+        <source>Abgewinkelter Pfeil</source>
+        <translation>折角箭头</translation>
+    </message>
+    <message>
+        <source>Zickzack-Pfeil</source>
+        <translation>锯齿箭头</translation>
+    </message>
+    <message>
+        <source>Gezeichneter Doppelpfeil</source>
+        <translation>手绘双向箭头</translation>
+    </message>
+    <message>
+        <source>S-Pfeil</source>
+        <translation>S 形箭头</translation>
+    </message>
+    <message>
+        <source>Pfeil mit voller Spitze</source>
+        <translation>实心箭头</translation>
+    </message>
+    <message>
+        <source>Spiralpfeil</source>
+        <translation>螺旋箭头</translation>
+    </message>
+    <message>
+        <source>Hüpfender Pfeil</source>
+        <translation>跳跃箭头</translation>
+    </message>
+    <message>
+        <source>Gekritzelter Kreis</source>
+        <translation>涂鸦圆圈</translation>
+    </message>
+    <message>
+        <source>Ellipse um ein Wort</source>
+        <translation>圈住单词的椭圆</translation>
+    </message>
+    <message>
+        <source>Gezeichneter Kasten</source>
+        <translation>手绘方框</translation>
+    </message>
+    <message>
+        <source>Leuchtmarker-Fläche</source>
+        <translation>荧光笔色块</translation>
+    </message>
+    <message>
+        <source>Haken</source>
+        <translation>对勾</translation>
+    </message>
+    <message>
+        <source>Kreuz</source>
+        <translation>叉号</translation>
+    </message>
+    <message>
+        <source>Strahlen</source>
+        <translation>光芒</translation>
+    </message>
+    <message>
+        <source>Funkeln</source>
+        <translation>闪光</translation>
+    </message>
+    <message>
+        <source>Betonungsstriche</source>
+        <translation>强调线</translation>
+    </message>
+    <message>
+        <source>Bewegungslinien</source>
+        <translation>动态线</translation>
+    </message>
+    <message>
+        <source>Anführungszeichen</source>
+        <translation>引号</translation>
+    </message>
+    <message>
+        <source>Sternchen</source>
+        <translation>星号</translation>
+    </message>
+    <message>
+        <source>Gezeichnetes Herz</source>
+        <translation>手绘爱心</translation>
+    </message>
+    <message>
+        <source>Ausrufezeichen</source>
+        <translation>感叹号</translation>
+    </message>
+    <message>
+        <source>Geschweifte Klammern</source>
+        <translation>花括号</translation>
+    </message>
+    <message>
+        <source>Eckige Klammern</source>
+        <translation>方括号</translation>
+    </message>
+    <message>
+        <source>Runde Klammern</source>
+        <translation>圆括号</translation>
+    </message>
+    <message>
+        <source>Gezeichneter Rahmen</source>
+        <translation>手绘边框</translation>
+    </message>
+    <message>
+        <source>Abgerundeter Rahmen</source>
+        <translation>圆角边框</translation>
+    </message>
+    <message>
+        <source>Eckmarken</source>
+        <translation>角标记</translation>
+    </message>
+    <message>
+        <source>Wolkenrahmen</source>
+        <translation>云朵边框</translation>
+    </message>
+    <message>
+        <source>Unterstreichungen</source>
+        <translation>下划线</translation>
+    </message>
+    <message>
+        <source>Pinselstriche und Swooshes</source>
+        <translation>笔刷和弧形笔触</translation>
+    </message>
+    <message>
+        <source>Trennlinien und Zierlinien</source>
+        <translation>分隔线和装饰线</translation>
+    </message>
+    <message>
+        <source>Handgezeichnete Pfeile</source>
+        <translation>手绘箭头</translation>
+    </message>
+    <message>
+        <source>Kreise und Markierungen</source>
+        <translation>圈注和标记</translation>
+    </message>
+    <message>
+        <source>Klammern und Rahmen</source>
+        <translation>括号和边框</translation>
+    </message>
+    <message>
+        <source>Einfache Formen</source>
+        <translation>基本形状</translation>
+    </message>
+    <message>
+        <source>Polygone</source>
+        <translation>多边形</translation>
+    </message>
+    <message>
+        <source>Sterne und Siegel</source>
+        <translation>星形和印章</translation>
+    </message>
+    <message>
+        <source>Pfeile</source>
+        <translation>箭头</translation>
+    </message>
+    <message>
+        <source>Flussdiagramm</source>
+        <translation>流程图</translation>
+    </message>
+    <message>
+        <source>Sprechblasen</source>
+        <translation>对话气泡</translation>
+    </message>
+    <message>
+        <source>Wolken</source>
+        <translation>云朵</translation>
+    </message>
+    <message>
+        <source>Herzen</source>
+        <translation>心形</translation>
+    </message>
+    <message>
+        <source>Banner und Bänder</source>
+        <translation>横幅和飘带</translation>
+    </message>
+    <message>
+        <source>Streifen</source>
+        <comment>Form</comment>
+        <translation>长条</translation>
+    </message>
+    <message>
+        <source>Tropfen</source>
+        <translation>水滴形</translation>
+    </message>
+    <message>
+        <source>Zahnräder</source>
+        <translation>齿轮</translation>
+    </message>
+    <message>
+        <source>Tropfen</source>
+        <comment>Gruppe von Formen</comment>
+        <translation>水滴</translation>
+    </message>
+    <message>
+        <source>Sternkreuze</source>
+        <translation>星号形</translation>
+    </message>
+    <message>
+        <source>Blumen und organische Formen</source>
+        <translation>花朵和有机形状</translation>
+    </message>
+    <message>
+        <source>Abstrakte Formen</source>
+        <translation>抽象形状</translation>
+    </message>
+    <message>
+        <source>Kreuze und Plus</source>
+        <translation>十字和加号</translation>
+    </message>
+    <message>
+        <source>Rahmenformen</source>
+        <translation>轮廓形状</translation>
+    </message>
+    <message>
+        <source>Quadrat</source>
+        <translation>正方形</translation>
+    </message>
+    <message>
+        <source>Abgerundetes Quadrat</source>
+        <translation>圆角正方形</translation>
+    </message>
+    <message>
+        <source>Kapsel</source>
+        <translation>胶囊形</translation>
+    </message>
+    <message>
+        <source>Ellipse</source>
+        <translation>椭圆形</translation>
+    </message>
+    <message>
+        <source>Dreieck nach unten</source>
+        <translation>向下三角形</translation>
+    </message>
+    <message>
+        <source>Dreieck nach rechts</source>
+        <translation>向右三角形</translation>
+    </message>
+    <message>
+        <source>Trapez umgekehrt</source>
+        <translation>倒梯形</translation>
+    </message>
+    <message>
+        <source>Halbkreis</source>
+        <translation>半圆</translation>
+    </message>
+    <message>
+        <source>Viertelkreis</source>
+        <translation>四分之一圆</translation>
+    </message>
+    <message>
+        <source>Kreis mit Ausschnitt</source>
+        <translation>缺角圆</translation>
+    </message>
+    <message>
+        <source>Bogen</source>
+        <translation>拱形</translation>
+    </message>
+    <message>
+        <source>Reiter</source>
+        <translation>标签形</translation>
+    </message>
+    <message>
+        <source>Blattecken</source>
+        <translation>叶形圆角</translation>
+    </message>
+    <message>
+        <source>Rechteck mit Fasen</source>
+        <translation>倒角矩形</translation>
+    </message>
+    <message>
+        <source>Ticket</source>
+        <translation>票券形</translation>
+    </message>
+    <message>
+        <source>Rechteck mit schräger Ecke</source>
+        <translation>剪角矩形</translation>
+    </message>
+    <message>
+        <source>Mondsichel</source>
+        <translation>新月形</translation>
+    </message>
+    <message>
+        <source>Linse</source>
+        <translation>透镜形</translation>
+    </message>
+    <message>
+        <source>Streifen</source>
+        <translation>镶边</translation>
+    </message>
+    <message>
+        <source>Rechteck hoch</source>
+        <translation>竖向矩形</translation>
+    </message>
+    <message>
+        <source>Raute</source>
+        <translation>菱形</translation>
+    </message>
+    <message>
+        <source>Fünfeck</source>
+        <translation>五边形</translation>
+    </message>
+    <message>
+        <source>Sechseck</source>
+        <translation>六边形</translation>
+    </message>
+    <message>
+        <source>Siebeneck</source>
+        <translation>七边形</translation>
+    </message>
+    <message>
+        <source>Achteck</source>
+        <translation>八边形</translation>
+    </message>
+    <message>
+        <source>Neuneck</source>
+        <translation>九边形</translation>
+    </message>
+    <message>
+        <source>Zehneck</source>
+        <translation>十边形</translation>
+    </message>
+    <message>
+        <source>Elfeck</source>
+        <translation>十一边形</translation>
+    </message>
+    <message>
+        <source>Zwölfeck</source>
+        <translation>十二边形</translation>
+    </message>
+    <message>
+        <source>Sechseck hochkant</source>
+        <translation>竖向六边形</translation>
+    </message>
+    <message>
+        <source>Achteck auf der Spitze</source>
+        <translation>尖角朝上的八边形</translation>
+    </message>
+    <message>
+        <source>%1 abgerundet</source>
+        <translation>圆角%1</translation>
+    </message>
+    <message>
+        <source>Stern mit %1 Zacken</source>
+        <translation>%1 角星</translation>
+    </message>
+    <message>
+        <source>%1, breit</source>
+        <translation>%1（宽）</translation>
+    </message>
+    <message>
+        <source>%1, schlank</source>
+        <translation>%1（细长）</translation>
+    </message>
+    <message>
+        <source>Funkeln schlank</source>
+        <translation>细长闪光</translation>
+    </message>
+    <message>
+        <source>Stern mit %1 Zacken, abgerundet</source>
+        <translation>圆角 %1 角星</translation>
+    </message>
+    <message>
+        <source>Explosion gezackt</source>
+        <translation>锯齿爆炸形</translation>
+    </message>
+    <message>
+        <source>Explosion unregelmässig</source>
+        <translation>不规则爆炸形</translation>
+    </message>
+    <message>
+        <source>Knall</source>
+        <translation>爆炸声</translation>
+    </message>
+    <message>
+        <source>Strahlenkranz</source>
+        <translation>放射光芒</translation>
+    </message>
+    <message>
+        <source>Preisstern</source>
+        <translation>价格爆炸形</translation>
+    </message>
+    <message>
+        <source>Siegel mit %1 Bögen</source>
+        <translation>%1 弧边印章</translation>
+    </message>
+    <message>
+        <source>Wellensiegel mit %1 Wellen</source>
+        <translation>%1 波浪边印章</translation>
+    </message>
+    <message>
+        <source>Rosette</source>
+        <translation>玫瑰花结</translation>
+    </message>
+    <message>
+        <source>Rosette mit Band</source>
+        <translation>带飘带的玫瑰花结</translation>
+    </message>
+    <message>
+        <source>Pfeil schmal</source>
+        <translation>细箭头</translation>
+    </message>
+    <message>
+        <source>Pfeil breit</source>
+        <translation>宽箭头</translation>
+    </message>
+    <message>
+        <source>Pfeil mit Kerbe</source>
+        <translation>燕尾箭头</translation>
+    </message>
+    <message>
+        <source>Wegweiser</source>
+        <translation>五边形箭头</translation>
+    </message>
+    <message>
+        <source>Wegweiser links</source>
+        <translation>向左五边形箭头</translation>
+    </message>
+    <message>
+        <source>Winkel nach rechts</source>
+        <translation>向右 V 形</translation>
+    </message>
+    <message>
+        <source>Winkel nach links</source>
+        <translation>向左 V 形</translation>
+    </message>
+    <message>
+        <source>Winkel nach oben</source>
+        <translation>向上 V 形</translation>
+    </message>
+    <message>
+        <source>Winkel nach unten</source>
+        <translation>向下 V 形</translation>
+    </message>
+    <message>
+        <source>Doppelwinkel</source>
+        <translation>双 V 形</translation>
+    </message>
+    <message>
+        <source>Pfeil abgerundet</source>
+        <translation>圆角箭头</translation>
+    </message>
+    <message>
+        <source>Bogenpfeil nach oben</source>
+        <translation>向上弧形箭头</translation>
+    </message>
+    <message>
+        <source>Bogenpfeil nach unten</source>
+        <translation>向下弧形箭头</translation>
+    </message>
+    <message>
+        <source>Wendepfeil</source>
+        <translation>U 形箭头</translation>
+    </message>
+    <message>
+        <source>Kreispfeil</source>
+        <translation>环形箭头</translation>
+    </message>
+    <message>
+        <source>Kreislauf</source>
+        <translation>循环</translation>
+    </message>
+    <message>
+        <source>Winkelpfeil</source>
+        <translation>直角箭头</translation>
+    </message>
+    <message>
+        <source>Pfeil schräg</source>
+        <translation>斜向箭头</translation>
+    </message>
+    <message>
+        <source>Zickzackpfeil</source>
+        <translation>锯齿箭头</translation>
+    </message>
+    <message>
+        <source>Doppelpfeil schmal</source>
+        <translation>细双向箭头</translation>
+    </message>
+    <message>
+        <source>Pfeil geteilt</source>
+        <translation>分叉箭头</translation>
+    </message>
+    <message>
+        <source>Karte</source>
+        <translation>卡片</translation>
+    </message>
+    <message>
+        <source>Lochstreifen</source>
+        <translation>穿孔纸带</translation>
+    </message>
+    <message>
+        <source>Verzögerung</source>
+        <translation>延期</translation>
+    </message>
+    <message>
+        <source>Anzeige</source>
+        <translation>显示</translation>
+    </message>
+    <message>
+        <source>Manuelle Verarbeitung</source>
+        <translation>手动操作</translation>
+    </message>
+    <message>
+        <source>Gespeicherte Daten</source>
+        <translation>存储数据</translation>
+    </message>
+    <message>
+        <source>Zusammenführung</source>
+        <translation>合并</translation>
+    </message>
+    <message>
+        <source>Mehrere Dokumente</source>
+        <translation>多文档</translation>
+    </message>
+    <message>
+        <source>Schleifenbegrenzung</source>
+        <translation>循环限值</translation>
+    </message>
+    <message>
+        <source>Direktzugriffsspeicher</source>
+        <translation>直接访问存储器</translation>
+    </message>
+    <message>
+        <source>Summierstelle</source>
+        <translation>求和连接</translation>
+    </message>
+    <message>
+        <source>Oder</source>
+        <translation>或者</translation>
+    </message>
+    <message>
+        <source>Sortieren</source>
+        <translation>排序</translation>
+    </message>
+    <message>
+        <source>Sammeln</source>
+        <translation>对照</translation>
+    </message>
+    <message>
+        <source>Interner Speicher</source>
+        <translation>内部存储</translation>
+    </message>
+    <message>
+        <source>Sprechblase eckig, Spitze rechts</source>
+        <translation>矩形对话气泡，尖角朝右</translation>
+    </message>
+    <message>
+        <source>Sprechblase abgerundet, Spitze rechts</source>
+        <translation>圆角对话气泡，尖角朝右</translation>
+    </message>
+    <message>
+        <source>Sprechblase oval, Spitze rechts</source>
+        <translation>椭圆对话气泡，尖角朝右</translation>
+    </message>
+    <message>
+        <source>Sprechblase abgerundet, Spitze links</source>
+        <translation>圆角对话气泡，尖角朝左</translation>
+    </message>
+    <message>
+        <source>Sprechblase abgerundet, Spitze oben</source>
+        <translation>圆角对话气泡，尖角朝上</translation>
+    </message>
+    <message>
+        <source>Sprechblase rund</source>
+        <translation>圆形对话气泡</translation>
+    </message>
+    <message>
+        <source>Chatblase links</source>
+        <translation>左侧聊天气泡</translation>
+    </message>
+    <message>
+        <source>Chatblase rechts</source>
+        <translation>右侧聊天气泡</translation>
+    </message>
+    <message>
+        <source>Ausruf</source>
+        <translation>呼喊气泡</translation>
+    </message>
+    <message>
+        <source>Zwei Sprechblasen</source>
+        <translation>两个对话气泡</translation>
+    </message>
+    <message>
+        <source>Sprechblase eckig, Spitze mittig</source>
+        <translation>矩形对话气泡，尖角居中</translation>
+    </message>
+    <message>
+        <source>Sprechblase flach</source>
+        <translation>扁平对话气泡</translation>
+    </message>
+    <message>
+        <source>Wolke %1</source>
+        <translation>云朵 %1</translation>
+    </message>
+    <message>
+        <source>Wolke rund</source>
+        <translation>圆形云朵</translation>
+    </message>
+    <message>
+        <source>Regenwolke</source>
+        <translation>雨云</translation>
+    </message>
+    <message>
+        <source>Herz klassisch</source>
+        <translation>经典心形</translation>
+    </message>
+    <message>
+        <source>Herz breit</source>
+        <translation>宽心形</translation>
+    </message>
+    <message>
+        <source>Herz schmal</source>
+        <translation>窄心形</translation>
+    </message>
+    <message>
+        <source>Herz rund</source>
+        <translation>圆润心形</translation>
+    </message>
+    <message>
+        <source>Herz spitz</source>
+        <translation>尖心形</translation>
+    </message>
+    <message>
+        <source>Herz schräg</source>
+        <translation>倾斜心形</translation>
+    </message>
+    <message>
+        <source>Zwei Herzen</source>
+        <translation>两颗心</translation>
+    </message>
+    <message>
+        <source>Gebrochenes Herz</source>
+        <translation>破碎的心</translation>
+    </message>
+    <message>
+        <source>Herz mit Herz</source>
+        <translation>心中心</translation>
+    </message>
+    <message>
+        <source>Herz geschwungen</source>
+        <translation>花式心形</translation>
+    </message>
+    <message>
+        <source>Pixelherz</source>
+        <translation>像素心形</translation>
+    </message>
+    <message>
+        <source>Drei Herzen</source>
+        <translation>三颗心</translation>
+    </message>
+    <message>
+        <source>Band mit Falten</source>
+        <translation>折叠飘带</translation>
+    </message>
+    <message>
+        <source>Spruchband</source>
+        <translation>标语横幅</translation>
+    </message>
+    <message>
+        <source>Bogenband</source>
+        <translation>弧形飘带</translation>
+    </message>
+    <message>
+        <source>Wimpel</source>
+        <translation>三角旗</translation>
+    </message>
+    <message>
+        <source>Fahne mit Schwalbenschwanz</source>
+        <translation>燕尾旗</translation>
+    </message>
+    <message>
+        <source>Lesezeichen</source>
+        <translation>书签形</translation>
+    </message>
+    <message>
+        <source>Lesezeichen rund</source>
+        <translation>圆角书签形</translation>
+    </message>
+    <message>
+        <source>Wappen</source>
+        <translation>盾形</translation>
+    </message>
+    <message>
+        <source>Wappen geschwungen</source>
+        <translation>曲边盾形</translation>
+    </message>
+    <message>
+        <source>Anhänger</source>
+        <translation>吊牌</translation>
+    </message>
+    <message>
+        <source>Etikett</source>
+        <translation>标签</translation>
+    </message>
+    <message>
+        <source>Fahne</source>
+        <translation>旗形</translation>
+    </message>
+    <message>
+        <source>Hinweisschild</source>
+        <translation>指示牌</translation>
+    </message>
+    <message>
+        <source>Eckband</source>
+        <translation>角标飘带</translation>
+    </message>
+    <message>
+        <source>Plakette mit Band</source>
+        <translation>带飘带的徽章</translation>
+    </message>
+    <message>
+        <source>Tropfen rund</source>
+        <translation>圆水滴</translation>
+    </message>
+    <message>
+        <source>Tropfen schlank</source>
+        <translation>细长水滴</translation>
+    </message>
+    <message>
+        <source>Tropfen schräg</source>
+        <translation>倾斜水滴</translation>
+    </message>
+    <message>
+        <source>Tropfen umgekehrt</source>
+        <translation>倒水滴</translation>
+    </message>
+    <message>
+        <source>Blatt</source>
+        <translation>叶子</translation>
+    </message>
+    <message>
+        <source>Ortsmarke</source>
+        <translation>地图标记</translation>
+    </message>
+    <message>
+        <source>Zwei Tropfen</source>
+        <translation>两滴水</translation>
+    </message>
+    <message>
+        <source>Zahnrad mit %1 Zähnen</source>
+        <translation>%1 齿齿轮</translation>
+    </message>
+    <message>
+        <source>Zahnrad ohne Loch, %1 Zähne</source>
+        <translation>实心齿轮，%1 齿</translation>
+    </message>
+    <message>
+        <source>Zahnrad weich, %1 Zähne</source>
+        <translation>圆润齿轮，%1 齿</translation>
+    </message>
+    <message>
+        <source>Zahnrad mit %1 Speichen</source>
+        <translation>%1 辐条齿轮</translation>
+    </message>
+    <message>
+        <source>Sternkreuz mit %1 Armen</source>
+        <translation>%1 臂星号形</translation>
+    </message>
+    <message>
+        <source>Sternkreuz fein, %1 Arme</source>
+        <translation>细星号形，%1 臂</translation>
+    </message>
+    <message>
+        <source>Sternkreuz eckig, %1 Arme</source>
+        <translation>方头星号形，%1 臂</translation>
+    </message>
+    <message>
+        <source>Sternkreuz spitz, %1 Arme</source>
+        <translation>尖头星号形，%1 臂</translation>
+    </message>
+    <message>
+        <source>Blume mit %1 Blättern</source>
+        <translation>%1 瓣花</translation>
+    </message>
+    <message>
+        <source>Blume mit Loch, %1 Blätter</source>
+        <translation>空心花，%1 瓣</translation>
+    </message>
+    <message>
+        <source>Margerite mit %1 Blättern</source>
+        <translation>%1 瓣雏菊</translation>
+    </message>
+    <message>
+        <source>Kleeblatt</source>
+        <translation>四叶草</translation>
+    </message>
+    <message>
+        <source>Vierpass</source>
+        <translation>四叶饰</translation>
+    </message>
+    <message>
+        <source>Blatt mit Stiel</source>
+        <translation>带茎叶子</translation>
+    </message>
+    <message>
+        <source>Zweig</source>
+        <translation>树枝</translation>
+    </message>
+    <message>
+        <source>Sonne</source>
+        <translation>太阳</translation>
+    </message>
+    <message>
+        <source>Blüte</source>
+        <translation>花朵</translation>
+    </message>
+    <message>
+        <source>Blütenstern</source>
+        <translation>花形星</translation>
+    </message>
+    <message>
+        <source>Klecks %1</source>
+        <translation>色块 %1</translation>
+    </message>
+    <message>
+        <source>Zwei Halbkreise</source>
+        <translation>两个半圆</translation>
+    </message>
+    <message>
+        <source>Halbkreise versetzt</source>
+        <translation>错位半圆</translation>
+    </message>
+    <message>
+        <source>Viertelkreise</source>
+        <translation>四分之一圆组</translation>
+    </message>
+    <message>
+        <source>Welle</source>
+        <translation>波浪</translation>
+    </message>
+    <message>
+        <source>Drei Wellen</source>
+        <translation>三道波浪</translation>
+    </message>
+    <message>
+        <source>Regenbogen</source>
+        <translation>彩虹</translation>
+    </message>
+    <message>
+        <source>Kapsel schräg</source>
+        <translation>斜胶囊形</translation>
+    </message>
+    <message>
+        <source>Tropfen und Kreis</source>
+        <translation>水滴和圆</translation>
+    </message>
+    <message>
+        <source>Quadrat und Kreis</source>
+        <translation>正方形和圆</translation>
+    </message>
+    <message>
+        <source>Treppe</source>
+        <translation>阶梯</translation>
+    </message>
+    <message>
+        <source>S-Form</source>
+        <translation>S 形</translation>
+    </message>
+    <message>
+        <source>Fächer</source>
+        <translation>扇形</translation>
+    </message>
+    <message>
+        <source>Zickzackband</source>
+        <translation>锯齿带</translation>
+    </message>
+    <message>
+        <source>Drei Kreise</source>
+        <translation>三个圆</translation>
+    </message>
+    <message>
+        <source>Punkteraster</source>
+        <translation>点阵</translation>
+    </message>
+    <message>
+        <source>Plus</source>
+        <translation>加号</translation>
+    </message>
+    <message>
+        <source>Plus schmal</source>
+        <translation>细加号</translation>
+    </message>
+    <message>
+        <source>Plus abgerundet</source>
+        <translation>圆角加号</translation>
+    </message>
+    <message>
+        <source>Kreuz schräg</source>
+        <translation>X 形叉</translation>
+    </message>
+    <message>
+        <source>Kreuz schräg, abgerundet</source>
+        <translation>圆角 X 形叉</translation>
+    </message>
+    <message>
+        <source>Schweizerkreuz</source>
+        <translation>瑞士十字</translation>
+    </message>
+    <message>
+        <source>Tatzenkreuz</source>
+        <translation>铁十字</translation>
+    </message>
+    <message>
+        <source>Lateinisches Kreuz</source>
+        <translation>拉丁十字</translation>
+    </message>
+    <message>
+        <source>Plus als Umriss</source>
+        <translation>加号轮廓</translation>
+    </message>
+    <message>
+        <source>Quadrat als Umriss</source>
+        <translation>正方形轮廓</translation>
+    </message>
+    <message>
+        <source>Abgerundetes Quadrat als Umriss</source>
+        <translation>圆角正方形轮廓</translation>
+    </message>
+    <message>
+        <source>Kreis als Umriss</source>
+        <translation>圆形轮廓</translation>
+    </message>
+    <message>
+        <source>Dreieck als Umriss</source>
+        <translation>三角形轮廓</translation>
+    </message>
+    <message>
+        <source>Sechseck als Umriss</source>
+        <translation>六边形轮廓</translation>
+    </message>
+    <message>
+        <source>Stern als Umriss</source>
+        <translation>星形轮廓</translation>
+    </message>
+    <message>
+        <source>Herz als Umriss</source>
+        <translation>心形轮廓</translation>
+    </message>
+    <message>
+        <source>Doppelrahmen</source>
+        <translation>双线框</translation>
+    </message>
+    <message>
+        <source>Eckenrahmen</source>
+        <translation>角框</translation>
+    </message>
+    <message>
+        <source>Raute als Umriss</source>
+        <translation>菱形轮廓</translation>
+    </message>
+    <message>
+        <source>Oval als Umriss</source>
+        <translation>椭圆轮廓</translation>
+    </message>
+    <message>
+        <source>Bogen als Umriss</source>
+        <translation>拱形轮廓</translation>
+    </message>
+    <message>
+        <source>Linien mit Pfeil</source>
+        <translation>带箭头的线条</translation>
+    </message>
+    <message>
+        <source>Linienenden</source>
+        <translation>线条端点</translation>
+    </message>
+    <message>
+        <source>Geschwungen und gewinkelt</source>
+        <translation>弯曲和折线</translation>
+    </message>
+    <message>
+        <source>Kurz gestrichelt</source>
+        <translation>短划线</translation>
+    </message>
+    <message>
+        <source>Lang gestrichelt</source>
+        <translation>长划线</translation>
+    </message>
+    <message>
+        <source>Strichpunkt</source>
+        <translation>点划线</translation>
+    </message>
+    <message>
+        <source>Strich-Punkt-Punkt</source>
+        <translation>双点划线</translation>
+    </message>
+    <message>
+        <source>Fein gepunktet</source>
+        <translation>细点线</translation>
+    </message>
+    <message>
+        <source>Dicke Linie</source>
+        <translation>粗线</translation>
+    </message>
+    <message>
+        <source>Haarlinie</source>
+        <translation>细线</translation>
+    </message>
+    <message>
+        <source>Doppellinie gestrichelt</source>
+        <translation>双虚线</translation>
+    </message>
+    <message>
+        <source>Linie mit offenem Pfeil</source>
+        <translation>开口箭头线</translation>
+    </message>
+    <message>
+        <source>Linie mit zwei offenen Pfeilen</source>
+        <translation>双开口箭头线</translation>
+    </message>
+    <message>
+        <source>Linie mit schlanker Spitze</source>
+        <translation>细长箭头线</translation>
+    </message>
+    <message>
+        <source>Linie mit Widerhaken</source>
+        <translation>倒钩箭头线</translation>
+    </message>
+    <message>
+        <source>Linie mit Doppelspitze</source>
+        <translation>双头箭头线</translation>
+    </message>
+    <message>
+        <source>Linie mit halber Spitze</source>
+        <translation>半箭头线</translation>
+    </message>
+    <message>
+        <source>Linie mit offenem Dreieck</source>
+        <translation>空心三角箭头线</translation>
+    </message>
+    <message>
+        <source>Gestrichelter Pfeil</source>
+        <translation>虚线箭头</translation>
+    </message>
+    <message>
+        <source>Gepunkteter Pfeil</source>
+        <translation>点线箭头</translation>
+    </message>
+    <message>
+        <source>Dicker Pfeil</source>
+        <translation>粗箭头</translation>
+    </message>
+    <message>
+        <source>Linie mit Punkten</source>
+        <translation>带圆点的线条</translation>
+    </message>
+    <message>
+        <source>Linie mit Ringen</source>
+        <translation>圆环端线</translation>
+    </message>
+    <message>
+        <source>Linie mit Quadraten</source>
+        <translation>方块端线</translation>
+    </message>
+    <message>
+        <source>Linie mit offenen Quadraten</source>
+        <translation>空心方块端线</translation>
+    </message>
+    <message>
+        <source>Linie mit Rauten</source>
+        <translation>菱形端线</translation>
+    </message>
+    <message>
+        <source>Linie mit offenen Rauten</source>
+        <translation>空心菱形端线</translation>
+    </message>
+    <message>
+        <source>Masslinie</source>
+        <translation>尺寸线</translation>
+    </message>
+    <message>
+        <source>Linie mit kleinen Punkten</source>
+        <translation>小圆点端线</translation>
+    </message>
+    <message>
+        <source>Punkt und Pfeil</source>
+        <translation>圆点到箭头</translation>
+    </message>
+    <message>
+        <source>Ring und Pfeil</source>
+        <translation>圆环到箭头</translation>
+    </message>
+    <message>
+        <source>Quadrat und Pfeil</source>
+        <translation>方块到箭头</translation>
+    </message>
+    <message>
+        <source>Strich und Pfeil</source>
+        <translation>横条到箭头</translation>
+    </message>
+    <message>
+        <source>Geschwungener Pfeil</source>
+        <translation>弯曲箭头</translation>
+    </message>
+    <message>
+        <source>Bogenlinie</source>
+        <translation>弧线</translation>
+    </message>
+    <message>
+        <source>Bogenpfeil</source>
+        <translation>弧形箭头</translation>
+    </message>
+    <message>
+        <source>Bogen mit zwei Pfeilen</source>
+        <translation>双箭头弧线</translation>
+    </message>
+    <message>
+        <source>Stufenpfeil</source>
+        <translation>阶梯箭头</translation>
+    </message>
+    <message>
+        <source>Zickzacklinie</source>
+        <translation>锯齿线</translation>
+    </message>
+    <message>
+        <source>Schleifenpfeil</source>
+        <translation>环形折返箭头</translation>
+    </message>
+    <message>
+        <source>Fotorahmen Dreieck</source>
+        <translation>三角形照片框</translation>
+    </message>
+    <message>
+        <source>Fotorahmen Raute</source>
+        <translation>菱形照片框</translation>
+    </message>
+    <message>
+        <source>Fotorahmen Fünfeck</source>
+        <translation>五边形照片框</translation>
+    </message>
+    <message>
+        <source>Fotorahmen Achteck</source>
+        <translation>八边形照片框</translation>
+    </message>
+    <message>
+        <source>Fotorahmen Kapsel</source>
+        <translation>胶囊形照片框</translation>
+    </message>
+    <message>
+        <source>Fotorahmen Halbkreis</source>
+        <translation>半圆照片框</translation>
+    </message>
+    <message>
+        <source>Fotorahmen Viertelkreis</source>
+        <translation>四分之一圆照片框</translation>
+    </message>
+    <message>
+        <source>Fotorahmen Tropfen</source>
+        <translation>水滴形照片框</translation>
+    </message>
+    <message>
+        <source>Fotorahmen Wolke</source>
+        <translation>云朵照片框</translation>
+    </message>
+    <message>
+        <source>Fotorahmen Sprechblase</source>
+        <translation>对话气泡照片框</translation>
+    </message>
+    <message>
+        <source>Fotorahmen Explosion</source>
+        <translation>爆炸形照片框</translation>
+    </message>
+    <message>
+        <source>Fotorahmen Siegel</source>
+        <translation>印章形照片框</translation>
+    </message>
+    <message>
+        <source>Fotorahmen Funkeln</source>
+        <translation>闪光形照片框</translation>
+    </message>
+    <message>
+        <source>Fotorahmen Pfeil</source>
+        <translation>箭头照片框</translation>
+    </message>
+    <message>
+        <source>Fotorahmen Wappen</source>
+        <translation>盾形照片框</translation>
+    </message>
+    <message>
+        <source>Fotorahmen Ticket</source>
+        <translation>票券形照片框</translation>
+    </message>
+    <message>
+        <source>Fotorahmen mit Fasen</source>
+        <translation>倒角照片框</translation>
+    </message>
+    <message>
+        <source>Fotorahmen Plus</source>
+        <translation>加号照片框</translation>
+    </message>
+    <message>
+        <source>Fotorahmen Blatt</source>
+        <translation>叶形照片框</translation>
+    </message>
+    <message>
+        <source>Papier</source>
+        <translation>纸张</translation>
+    </message>
+    <message>
+        <source>Film und Foto</source>
+        <translation>胶片和照片</translation>
+    </message>
+    <message>
+        <source>Loch</source>
+        <translation>孔</translation>
+    </message>
+    <message>
+        <source>Filmstreifen hoch</source>
+        <translation>竖向胶片条</translation>
+    </message>
+    <message>
+        <source>Negativ</source>
+        <translation>底片</translation>
+    </message>
+    <message>
+        <source>Dia</source>
+        <translation>幻灯片</translation>
+    </message>
+    <message>
+        <source>Fotostreifen</source>
+        <translation>大头贴照片条</translation>
+    </message>
+    <message>
+        <source>Abzug mit weissem Rand</source>
+        <translation>白边照片</translation>
+    </message>
+    <message>
+        <source>Foto mit Fotoecken</source>
+        <translation>带相角的照片</translation>
+    </message>
+    <message>
+        <source>Fotoecke</source>
+        <translation>相角</translation>
+    </message>
+    <message>
+        <source>Briefmarke</source>
+        <translation>邮票</translation>
+    </message>
+    <message>
+        <source>Sofortbild quer</source>
+        <translation>横版拍立得</translation>
+    </message>
+    <message>
+        <source>Sofortbilder gestapelt</source>
+        <translation>叠放的拍立得</translation>
+    </message>
+    <message>
+        <source>Sofortbild</source>
+        <translation>拍立得照片</translation>
+    </message>
+    <message>
+        <source>Bild</source>
+        <translation>图像</translation>
+    </message>
+    <message>
+        <source>Geräte</source>
+        <translation>设备</translation>
+    </message>
+    <message>
+        <source>Handy mit Taste</source>
+        <translation>带按键的手机</translation>
+    </message>
+    <message>
+        <source>Handy</source>
+        <translation>手机</translation>
+    </message>
+    <message>
+        <source>Taste</source>
+        <translation>按键</translation>
+    </message>
+    <message>
+        <source>Gehäuse</source>
+        <translation>机身</translation>
+    </message>
+    <message>
+        <source>Bildschirm</source>
+        <translation>屏幕</translation>
+    </message>
+    <message>
+        <source>Lautsprecher</source>
+        <translation>扬声器</translation>
+    </message>
+    <message>
+        <source>Kamera</source>
+        <translation>摄像头</translation>
+    </message>
+    <message>
+        <source>Handy quer</source>
+        <translation>横置手机</translation>
+    </message>
+    <message>
+        <source>Tablet</source>
+        <translation>平板电脑</translation>
+    </message>
+    <message>
+        <source>Tablet quer</source>
+        <translation>横置平板电脑</translation>
+    </message>
+    <message>
+        <source>Laptop</source>
+        <translation>笔记本电脑</translation>
+    </message>
+    <message>
+        <source>Deckel</source>
+        <translation>顶盖</translation>
+    </message>
+    <message>
+        <source>Unterteil</source>
+        <translation>底座</translation>
+    </message>
+    <message>
+        <source>Griffmulde</source>
+        <translation>开合凹槽</translation>
+    </message>
+    <message>
+        <source>Fuss</source>
+        <translation>支架</translation>
+    </message>
+    <message>
+        <source>Bildschirm mit Kinn</source>
+        <translation>一体机屏幕</translation>
+    </message>
+    <message>
+        <source>Uhr rund</source>
+        <translation>圆形手表</translation>
+    </message>
+    <message>
+        <source>Uhr</source>
+        <translation>手表</translation>
+    </message>
+    <message>
+        <source>Armband</source>
+        <translation>表带</translation>
+    </message>
+    <message>
+        <source>Krone</source>
+        <translation>表冠</translation>
+    </message>
+    <message>
+        <source>Zifferblatt</source>
+        <translation>表盘</translation>
+    </message>
+    <message>
+        <source>Browserfenster</source>
+        <translation>浏览器窗口</translation>
+    </message>
+    <message>
+        <source>Fenster</source>
+        <translation>窗口</translation>
+    </message>
+    <message>
+        <source>Knopf</source>
+        <translation>按钮</translation>
+    </message>
+    <message>
+        <source>Adresszeile</source>
+        <translation>地址栏</translation>
+    </message>
+    <message>
+        <source>Seite</source>
+        <translation>页面</translation>
+    </message>
+    <message>
+        <source>Fernseher</source>
+        <translation>电视</translation>
+    </message>
+    <message>
+        <source>Papier gerissen</source>
+        <translation>撕纸</translation>
+    </message>
+    <message>
+        <source>Foto mit gerissenen Kanten</source>
+        <translation>撕边照片</translation>
+    </message>
+    <message>
+        <source>Papierstreifen</source>
+        <translation>纸条</translation>
+    </message>
+    <message>
+        <source>Foto mit Klebeband</source>
+        <translation>胶带固定的照片</translation>
+    </message>
+    <message>
+        <source>Abzug</source>
+        <translation>照片</translation>
+    </message>
+    <message>
+        <source>Klebeband</source>
+        <translation>胶带</translation>
+    </message>
+    <message>
+        <source>Foto mit Klebestreifen oben</source>
+        <translation>顶部贴胶带的照片</translation>
+    </message>
+    <message>
+        <source>Foto mit gewellter Ecke</source>
+        <translation>卷角照片</translation>
+    </message>
+    <message>
+        <source>Ecke</source>
+        <translation>角</translation>
+    </message>
+    <message>
+        <source>Foto mit Eselsohr</source>
+        <translation>折角照片</translation>
+    </message>
+    <message>
+        <source>Notizzettel mit Nadel</source>
+        <translation>图钉便条</translation>
+    </message>
+    <message>
+        <source>Zettel</source>
+        <translation>便条</translation>
+    </message>
+    <message>
+        <source>Nadel</source>
+        <translation>图钉</translation>
+    </message>
+    <message>
+        <source>Papierstapel</source>
+        <translation>纸堆</translation>
+    </message>
+    <message>
+        <source>Foto mit Büttenrand</source>
+        <translation>毛边照片</translation>
+    </message>
+    <message>
+        <source>Blumen</source>
+        <translation>花朵</translation>
+    </message>
+    <message>
+        <source>Fotorahmen Blume mit 5 Blättern</source>
+        <translation>五瓣花照片框</translation>
+    </message>
+    <message>
+        <source>Fotorahmen Blume mit 6 Blättern</source>
+        <translation>六瓣花照片框</translation>
+    </message>
+    <message>
+        <source>Fotorahmen Blume mit 8 Blättern</source>
+        <translation>八瓣花照片框</translation>
+    </message>
+    <message>
+        <source>Fotorahmen Blüte</source>
+        <translation>花朵照片框</translation>
+    </message>
+    <message>
+        <source>Fotorahmen Bogenkreis</source>
+        <translation>花边圆形照片框</translation>
+    </message>
+    <message>
+        <source>Fotorahmen Kleeblatt</source>
+        <translation>四叶草照片框</translation>
+    </message>
+    <message>
+        <source>Fotorahmen Vierpass</source>
+        <translation>四叶饰照片框</translation>
+    </message>
+    <message>
+        <source>Fotorahmen Blütenstern</source>
+        <translation>花形星照片框</translation>
+    </message>
+    <message>
+        <source>Farbkleckse</source>
+        <translation>颜料泼溅</translation>
+    </message>
+    <message>
+        <source>Farbklecks %1</source>
+        <translation>颜料泼溅 %1</translation>
+    </message>
+    <message>
+        <source>Farbklecks</source>
+        <translation>颜料泼溅</translation>
+    </message>
+    <message>
+        <source>Klecks</source>
+        <translation>色块</translation>
+    </message>
+    <message>
+        <source>Punkt</source>
+        <translation>圆点</translation>
+    </message>
+    <message>
+        <source>Retro</source>
+        <translation>复古</translation>
+    </message>
+    <message>
+        <source>Ovaler Zierrahmen</source>
+        <translation>椭圆装饰框</translation>
+    </message>
+    <message>
+        <source>Perlen</source>
+        <translation>珠串</translation>
+    </message>
+    <message>
+        <source>Zierrahmen mit Bögen</source>
+        <translation>花边装饰框</translation>
+    </message>
+    <message>
+        <source>Art-déco-Rahmen</source>
+        <translation>装饰艺术风格边框</translation>
+    </message>
+    <message>
+        <source>Doppelrahmen mit Ecken</source>
+        <translation>带角饰的双线框</translation>
+    </message>
+    <message>
+        <source>Kartusche</source>
+        <translation>涡卷饰框</translation>
+    </message>
+    <message>
+        <source>Fensterbogen</source>
+        <translation>拱窗</translation>
+    </message>
+    <message>
+        <source>Kreis mit Punktekranz</source>
+        <translation>点环圆框</translation>
+    </message>
+    <message>
+        <source>Punkte</source>
+        <translation>圆点</translation>
+    </message>
+    <message>
+        <source>Vintage-Etikett</source>
+        <translation>复古标签</translation>
+    </message>
+    <message>
+        <source>Kreis mit Strahlen</source>
+        <translation>光芒圆框</translation>
+    </message>
+    <message>
+        <source>Kreis mit Wellenrand</source>
+        <translation>波浪边圆框</translation>
+    </message>
+    <message>
+        <source>Buchstaben</source>
+        <translation>字母</translation>
+    </message>
+    <message>
+        <source>Zahlen</source>
+        <translation>数字</translation>
+    </message>
+    <message>
+        <source>Buchstabe %1</source>
+        <translation>字母 %1</translation>
+    </message>
+    <message>
+        <source>Ziffer %1</source>
+        <translation>数字 %1</translation>
+    </message>
+    <message>
+        <source>Raster: 2 und 3 Felder</source>
+        <translation>网格：2 格和 3 格</translation>
+    </message>
+    <message>
+        <source>Raster: %1 Felder</source>
+        <translation>网格：%1 格</translation>
+    </message>
+    <message>
+        <source>Raster: 7 und 8 Felder</source>
+        <translation>网格：7 格和 8 格</translation>
+    </message>
+    <message>
+        <source>Raster: 9 und mehr Felder</source>
+        <translation>网格：9 格及以上</translation>
+    </message>
+    <message>
+        <source>Raster: %1 Felder, Variante %2</source>
+        <translation>网格：%1 格，样式 %2</translation>
+    </message>
+    <message>
+        <source>Logos und Social Media</source>
+        <translation>徽标和社交媒体</translation>
+    </message>
+    <message>
+        <source>Smileys</source>
+        <translation>笑脸</translation>
+    </message>
+    <message>
+        <source>Herzen und Gefühle</source>
+        <translation>爱心和情感</translation>
+    </message>
+    <message>
+        <source>Menschen und Gesten</source>
+        <translation>人物和手势</translation>
+    </message>
+    <message>
+        <source>Tiere</source>
+        <translation>动物</translation>
+    </message>
+    <message>
+        <source>Natur und Pflanzen</source>
+        <translation>自然和植物</translation>
+    </message>
+    <message>
+        <source>Wetter und Himmel</source>
+        <translation>天气和天空</translation>
+    </message>
+    <message>
+        <source>Essen</source>
+        <translation>食物</translation>
+    </message>
+    <message>
+        <source>Getränke und Geschirr</source>
+        <translation>饮品和餐具</translation>
+    </message>
+    <message>
+        <source>Feste und Feiern</source>
+        <translation>节日和庆典</translation>
+    </message>
+    <message>
+        <source>Weihnachten und Winter</source>
+        <translation>圣诞和冬季</translation>
+    </message>
+    <message>
+        <source>Ostern und Frühling</source>
+        <translation>复活节和春季</translation>
+    </message>
+    <message>
+        <source>Fasnacht und Party</source>
+        <translation>狂欢节和派对</translation>
+    </message>
+    <message>
+        <source>Schweiz und 1. August</source>
+        <translation>瑞士和国庆节</translation>
+    </message>
+    <message>
+        <source>Schule und Lernen</source>
+        <translation>学校和学习</translation>
+    </message>
+    <message>
+        <source>Sport und Spiel</source>
+        <translation>运动和游戏</translation>
+    </message>
+    <message>
+        <source>Reisen und Orte</source>
+        <translation>旅行和地点</translation>
+    </message>
+    <message>
+        <source>Fahrzeuge und Verkehr</source>
+        <translation>交通工具和交通</translation>
+    </message>
+    <message>
+        <source>Musik und Kunst</source>
+        <translation>音乐和艺术</translation>
+    </message>
+    <message>
+        <source>Büro und Geld</source>
+        <translation>办公和金钱</translation>
+    </message>
+    <message>
+        <source>Technik und Werkzeug</source>
+        <translation>科技和工具</translation>
+    </message>
+    <message>
+        <source>Haushalt und Kleidung</source>
+        <translation>家居和服饰</translation>
+    </message>
+    <message>
+        <source>Gesundheit und Notfall</source>
+        <translation>健康和急救</translation>
+    </message>
+    <message>
+        <source>Symbole und Zeichen</source>
+        <translation>符号和标志</translation>
+    </message>
+    <message>
+        <source>Flaggen</source>
+        <translation>旗帜</translation>
+    </message>
+    <message>
+        <source>Farben der Grafik</source>
+        <translation>图形颜色</translation>
+    </message>
+    <message>
+        <source>Eine Farbe anklicken und ersetzen.</source>
+        <translation>单击一种颜色并替换。</translation>
+    </message>
+    <message>
+        <source>%1 ersetzen</source>
+        <translation>替换 %1</translation>
+    </message>
+    <message>
+        <source>Neue Farbe</source>
+        <translation>新颜色</translation>
+    </message>
+    <message>
+        <source>Farben ändern</source>
+        <translation>更改颜色</translation>
+    </message>
+    <message>
+        <source>Plastisch</source>
+        <translation>立体</translation>
+    </message>
+    <message>
+        <source>Flach</source>
+        <translation>扁平</translation>
+    </message>
+    <message>
+        <source>Gezeichnet</source>
+        <translation>手绘</translation>
+    </message>
+    <message>
+        <source>Die Farben der Grafik einzeln ersetzen</source>
+        <translation>逐一替换图形的颜色</translation>
+    </message>
+    <message>
+        <source>Flyer in zwei Händen</source>
+        <translation>双手拿着的传单</translation>
+    </message>
+    <message>
+        <source>Flyer vor heller Wand</source>
+        <translation>浅色墙前的传单</translation>
+    </message>
+    <message>
+        <source>Visitenkarte zwischen den Fingern</source>
+        <translation>指间的名片</translation>
+    </message>
+    <message>
+        <source>Flyer auf dem Schreibtisch</source>
+        <translation>书桌上的传单</translation>
+    </message>
+    <message>
+        <source>A4-Blatt auf Marmor</source>
+        <translation>大理石上的 A4 纸</translation>
+    </message>
+    <message>
+        <source>Flyer-Stapel</source>
+        <translation>一叠传单</translation>
+    </message>
+    <message>
+        <source>Flyer in der Altstadt</source>
+        <translation>老城区的传单</translation>
+    </message>
+    <message>
+        <source>Postkarte im Café</source>
+        <translation>咖啡馆里的明信片</translation>
+    </message>
+    <message>
+        <source>Postkarte auf Leinen</source>
+        <translation>亚麻布上的明信片</translation>
+    </message>
+    <message>
+        <source>Visitenkarten vorne und hinten</source>
+        <translation>名片正反面</translation>
+    </message>
+    <message>
+        <source>Visitenkarten-Stapel</source>
+        <translation>一叠名片</translation>
+    </message>
+    <message>
+        <source>Visitenkarte hochkant</source>
+        <translation>竖版名片</translation>
+    </message>
+    <message>
+        <source>Grusskarte auf dem Tisch</source>
+        <translation>桌上的贺卡</translation>
+    </message>
+    <message>
+        <source>Einladung mit Umschlag</source>
+        <translation>带信封的请柬</translation>
+    </message>
+    <message>
+        <source>Buch auf dem Tisch</source>
+        <translation>桌上的书</translation>
+    </message>
+    <message>
+        <source>Buch im Regal</source>
+        <translation>书架上的书</translation>
+    </message>
+    <message>
+        <source>Magazin in Händen</source>
+        <translation>手中的杂志</translation>
+    </message>
+    <message>
+        <source>Broschüre auf dem Schreibtisch</source>
+        <translation>书桌上的宣传册</translation>
+    </message>
+    <message>
+        <source>Notizbuch</source>
+        <translation>笔记本</translation>
+    </message>
+    <message>
+        <source>Speisekarte im Restaurant</source>
+        <translation>餐厅里的菜单</translation>
+    </message>
+    <message>
+        <source>Briefpapier und Umschlag</source>
+        <translation>信纸和信封</translation>
+    </message>
+    <message>
+        <source>Wandkalender</source>
+        <translation>挂历</translation>
+    </message>
+    <message>
+        <source>Flyer an der Pinnwand</source>
+        <translation>软木板上的传单</translation>
+    </message>
+    <message>
+        <source>Runder Aufkleber auf dem Laptop</source>
+        <translation>笔记本电脑上的圆形贴纸</translation>
+    </message>
+    <message>
+        <source>Aufkleber mit gelöster Ecke</source>
+        <translation>翘角贴纸</translation>
+    </message>
+    <message>
+        <source>Eintrittskarte</source>
+        <translation>门票</translation>
+    </message>
+    <message>
+        <source>Laptop im Homeoffice</source>
+        <translation>居家办公的笔记本电脑</translation>
+    </message>
+    <message>
+        <source>Laptop im Café</source>
+        <translation>咖啡馆里的笔记本电脑</translation>
+    </message>
+    <message>
+        <source>Laptop von vorne</source>
+        <translation>笔记本电脑正面</translation>
+    </message>
+    <message>
+        <source>Smartphone in der Stadt</source>
+        <translation>城市中的智能手机</translation>
+    </message>
+    <message>
+        <source>Smartphone auf dem Sofa</source>
+        <translation>沙发上的智能手机</translation>
+    </message>
+    <message>
+        <source>Smartphone auf dem Schreibtisch</source>
+        <translation>书桌上的智能手机</translation>
+    </message>
+    <message>
+        <source>Smartphone mit Daumen</source>
+        <translation>拇指操作的智能手机</translation>
+    </message>
+    <message>
+        <source>Smartphone quer</source>
+        <translation>横置的智能手机</translation>
+    </message>
+    <message>
+        <source>Tablet in Händen</source>
+        <translation>手中的平板电脑</translation>
+    </message>
+    <message>
+        <source>Tablet auf dem Schreibtisch</source>
+        <translation>书桌上的平板电脑</translation>
+    </message>
+    <message>
+        <source>Tablet in der Küche</source>
+        <translation>厨房里的平板电脑</translation>
+    </message>
+    <message>
+        <source>Monitor am Arbeitsplatz</source>
+        <translation>办公桌上的显示器</translation>
+    </message>
+    <message>
+        <source>Monitor von vorne</source>
+        <translation>显示器正面</translation>
+    </message>
+    <message>
+        <source>Fernseher im Wohnzimmer</source>
+        <translation>客厅里的电视</translation>
+    </message>
+    <message>
+        <source>Smartwatch</source>
+        <translation>智能手表</translation>
+    </message>
+    <message>
+        <source>Zwei Smartphones</source>
+        <translation>两部智能手机</translation>
+    </message>
+    <message>
+        <source>Laptop und Smartphone</source>
+        <translation>笔记本电脑和智能手机</translation>
+    </message>
+    <message>
+        <source>T-Shirt weiss, flach gelegt</source>
+        <translation>平铺的白色 T 恤</translation>
+    </message>
+    <message>
+        <source>T-Shirt am Bügel</source>
+        <translation>衣架上的 T 恤</translation>
+    </message>
+    <message>
+        <source>T-Shirt schwarz</source>
+        <translation>黑色 T 恤</translation>
+    </message>
+    <message>
+        <source>Kapuzenpullover</source>
+        <translation>连帽衫</translation>
+    </message>
+    <message>
+        <source>T-Shirt getragen</source>
+        <translation>穿着的 T 恤</translation>
+    </message>
+    <message>
+        <source>Stofftasche am Haken</source>
+        <translation>挂钩上的帆布袋</translation>
+    </message>
+    <message>
+        <source>Stofftasche über der Schulter</source>
+        <translation>肩背帆布袋</translation>
+    </message>
+    <message>
+        <source>Stofftasche flach gelegt</source>
+        <translation>平铺的帆布袋</translation>
+    </message>
+    <message>
+        <source>Papiertragetasche</source>
+        <translation>纸质手提袋</translation>
+    </message>
+    <message>
+        <source>Einkaufstasche in der Hand</source>
+        <translation>手提购物袋</translation>
+    </message>
+    <message>
+        <source>Schürze</source>
+        <translation>围裙</translation>
+    </message>
+    <message>
+        <source>Sweatshirt flach gelegt</source>
+        <translation>平铺的卫衣</translation>
+    </message>
+    <message>
+        <source>Tasse auf dem Tisch</source>
+        <translation>桌上的马克杯</translation>
+    </message>
+    <message>
+        <source>Tasse in Händen</source>
+        <translation>手中的马克杯</translation>
+    </message>
+    <message>
+        <source>Honigglas</source>
+        <translation>蜂蜜罐</translation>
+    </message>
+    <message>
+        <source>Weinflasche</source>
+        <translation>葡萄酒瓶</translation>
+    </message>
+    <message>
+        <source>Kosmetikflasche</source>
+        <translation>化妆品瓶</translation>
+    </message>
+    <message>
+        <source>Getränkedose</source>
+        <translation>饮料罐</translation>
+    </message>
+    <message>
+        <source>Kaffeebeutel</source>
+        <translation>咖啡袋</translation>
+    </message>
+    <message>
+        <source>Versandkarton</source>
+        <translation>快递纸箱</translation>
+    </message>
+    <message>
+        <source>Produktschachtel</source>
+        <translation>产品包装盒</translation>
+    </message>
+    <message>
+        <source>Pizzaschachtel</source>
+        <translation>披萨盒</translation>
+    </message>
+    <message>
+        <source>Kerzenglas</source>
+        <translation>玻璃罐蜡烛</translation>
+    </message>
+    <message>
+        <source>Geschenkschachtel</source>
+        <translation>礼品盒</translation>
+    </message>
+    <message>
+        <source>Etikett auf dem Deckel</source>
+        <translation>盖子上的标签</translation>
+    </message>
+    <message>
+        <source>Kaffeebecher zum Mitnehmen</source>
+        <translation>外带咖啡杯</translation>
+    </message>
+    <message>
+        <source>Kosmetiktube</source>
+        <translation>化妆品软管</translation>
+    </message>
+    <message>
+        <source>Plakat im Rahmen</source>
+        <translation>带框海报</translation>
+    </message>
+    <message>
+        <source>Plakat mit Klebeband</source>
+        <translation>胶带固定的海报</translation>
+    </message>
+    <message>
+        <source>Plakat an der Backsteinmauer</source>
+        <translation>砖墙上的海报</translation>
+    </message>
+    <message>
+        <source>Bild über dem Sofa</source>
+        <translation>沙发上方的挂画</translation>
+    </message>
+    <message>
+        <source>Bilderrahmen auf dem Schreibtisch</source>
+        <translation>书桌上的相框</translation>
+    </message>
+    <message>
+        <source>Angelehnter Rahmen</source>
+        <translation>倚靠的相框</translation>
+    </message>
+    <message>
+        <source>Leinwand</source>
+        <translation>画布</translation>
+    </message>
+    <message>
+        <source>Drei Rahmen</source>
+        <translation>三个相框</translation>
+    </message>
+    <message>
+        <source>Plakatwand</source>
+        <translation>广告牌</translation>
+    </message>
+    <message>
+        <source>Leuchtplakat an der Haltestelle</source>
+        <translation>公交站灯箱海报</translation>
+    </message>
+    <message>
+        <source>Plakat im Schaufenster</source>
+        <translation>橱窗里的海报</translation>
+    </message>
+    <message>
+        <source>Roll-up-Banner</source>
+        <translation>易拉宝</translation>
+    </message>
+    <message>
+        <source>Kundenstopper</source>
+        <translation>门口立牌</translation>
+    </message>
+    <message>
+        <source>Türschild</source>
+        <translation>门牌</translation>
+    </message>
+    <message>
+        <source>Quadratischer Rahmen</source>
+        <translation>方形相框</translation>
+    </message>
+    <message>
+        <source>Plakat mit Holzleisten</source>
+        <translation>木条挂轴海报</translation>
+    </message>
+    <message>
+        <source>Print</source>
+        <translation>印刷品</translation>
+    </message>
+    <message>
+        <source>Kleidung und Taschen</source>
+        <translation>服装和包袋</translation>
+    </message>
+    <message>
+        <source>Verpackung</source>
+        <translation>包装</translation>
+    </message>
+    <message>
+        <source>Wand und Rahmen</source>
+        <translation>墙面和相框</translation>
+    </message>
+    <message>
+        <source>Mockup: %1</source>
+        <translation>样机：%1</translation>
+    </message>
+    <message>
+        <source>Die Mockup-Fotos fehlen (Datei mockups.tgm). Installieren Sie TANGENTA neu, um sie zu erhalten.</source>
+        <translation>缺少样机照片（文件 mockups.tgm）。请重新安装 TANGENTA 以获取。</translation>
+    </message>
+    <message>
+        <source>Mockup einfügen</source>
+        <translation>插入样机</translation>
+    </message>
+    <message>
+        <source>Mockup</source>
+        <translation>样机</translation>
+    </message>
+    <message>
+        <source>Mockup auf einer neuen Seite: es zeigt Seite %1 und ändert sich mit ihr.</source>
+        <translation>样机位于新页面：显示第 %1 页并随之更新。</translation>
+    </message>
+    <message>
+        <source>Mockup auf einer neuen Seite: es zeigt die gewählten Objekte und ändert sich mit ihnen.</source>
+        <translation>样机位于新页面：显示所选对象并随之更新。</translation>
+    </message>
+    <message>
+        <source>Mockup eingefügt; es ändert sich mit dem Design.</source>
+        <translation>已插入样机；它会随设计更新。</translation>
+    </message>
+    <message>
+        <source>Foto des Mockups gewechselt.</source>
+        <translation>已更换样机照片。</translation>
+    </message>
+    <message>
+        <source>Foto des Mockups wechseln</source>
+        <translation>更换样机照片</translation>
+    </message>
+    <message>
+        <source>In Bild umwandeln</source>
+        <translation>转换为图像</translation>
+    </message>
+    <message>
+        <source>Mockup zeigt Seite</source>
+        <translation>样机显示页面</translation>
+    </message>
+    <message>
+        <source>Alle Mockups</source>
+        <translation>全部样机</translation>
+    </message>
+    <message>
+        <source>Mockups suchen</source>
+        <translation>搜索样机</translation>
+    </message>
+    <message>
+        <source>Das Mockup zeigt:</source>
+        <translation>样机显示：</translation>
+    </message>
+    <message numerus="yes">
+        <source>Die gewählten Objekte (%n)</source>
+        <translation>
+            <numerusform>所选对象（%n 个）</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Seite %1: %2</source>
+        <translation>第 %1 页：%2</translation>
+    </message>
+    <message>
+        <source>Auf eine neue Seite nach der aktuellen (in der Grösse des Fotos)</source>
+        <translation>放在当前页之后的新页面上（与照片大小相同）</translation>
+    </message>
+    <message>
+        <source>Wechseln</source>
+        <translation>更换</translation>
+    </message>
+    <message>
+        <source>Einfügen</source>
+        <translation>插入</translation>
+    </message>
+    <message>
+        <source>Hier steht Ihr Text. Ein Doppelklick wählt ihn aus, dann einfach lostippen.</source>
+        <translation>在此输入文字。双击选中后直接输入即可。</translation>
+    </message>
+    <message>
+        <source>Schrift, Grösse und Farbe ändern Sie oben in der Kontextleiste.</source>
+        <translation>字体、字号和颜色可在顶部的上下文栏中更改。</translation>
+    </message>
+    <message>
+        <source>Fotos ziehen Sie aus den Registern «Fotos» und «Bildersuche» auf die grauen Felder.</source>
+        <translation>从「照片」和「图片搜索」选项卡将照片拖到灰色区域。</translation>
+    </message>
+    <message>
+        <source>Titel</source>
+        <translation>标题</translation>
+    </message>
+    <message>
+        <source>Datum und Ort</source>
+        <translation>日期和地点</translation>
+    </message>
+    <message>
+        <source>1 Foto</source>
+        <translation>1 张照片</translation>
+    </message>
+    <message>
+        <source>%1 Fotos</source>
+        <translation>%1 张照片</translation>
+    </message>
+    <message>
+        <source>„Ein guter Satz bleibt im Kopf. Hier steht Ihr Zitat.“</source>
+        <translation>「好句子令人难忘。在此输入您的引言。」</translation>
+    </message>
+    <message>
+        <source>Quelle</source>
+        <translation>出处</translation>
+    </message>
+    <message>
+        <source>– Vorname Name</source>
+        <translation>– 姓名</translation>
+    </message>
+    <message>
+        <source>Bildunterschrift</source>
+        <translation>图注</translation>
+    </message>
+    <message>
+        <source>Bildunterschrift: was, wo und wann</source>
+        <translation>图注：内容、地点和时间</translation>
+    </message>
+    <message>
+        <source>Erster Punkt</source>
+        <translation>第一点</translation>
+    </message>
+    <message>
+        <source>Zweiter Punkt</source>
+        <translation>第二点</translation>
+    </message>
+    <message>
+        <source>Dritter Punkt</source>
+        <translation>第三点</translation>
+    </message>
+    <message>
+        <source>Vierter Punkt</source>
+        <translation>第四点</translation>
+    </message>
+    <message>
+        <source>09.00	Begrüssung</source>
+        <translation>09:00	欢迎致辞</translation>
+    </message>
+    <message>
+        <source>10.30	Vortrag</source>
+        <translation>10:30	演讲</translation>
+    </message>
+    <message>
+        <source>12.00	Mittagessen</source>
+        <translation>12:00	午餐</translation>
+    </message>
+    <message>
+        <source>14.00	Workshop</source>
+        <translation>14:00	工作坊</translation>
+    </message>
+    <message>
+        <source>17.00	Apéro</source>
+        <translation>17:00	酒会</translation>
+    </message>
+    <message>
+        <source>Farbfläche</source>
+        <translation>色块</translation>
+    </message>
+    <message>
+        <source>Fotos Bilder Collage Raster</source>
+        <translation>照片 图片 拼贴 网格</translation>
+    </message>
+    <message>
+        <source>Foto Bild Text Titel Artikel</source>
+        <translation>照片 图片 文字 标题 文章</translation>
+    </message>
+    <message>
+        <source>Titel Schrift Spalten</source>
+        <translation>标题 字体 分栏</translation>
+    </message>
+    <message>
+        <source>Farbe Fläche Band Hintergrund</source>
+        <translation>颜色 色块 色带 背景</translation>
+    </message>
+    <message>
+        <source>randlos Anschnitt</source>
+        <translation>满版 出血</translation>
+    </message>
+    <message>
+        <source>Layouts durchsuchen, z.B. «3 Fotos»</source>
+        <translation>搜索版式，例如「3 张照片」</translation>
+    </message>
+    <message>
+        <source>Alle %1 Layouts «%2» zeigen</source>
+        <translation>显示全部 %1 个「%2」版式</translation>
+    </message>
+    <message>
+        <source>Ein Klick richtet die aktuelle Seite ein, Ziehen auf die Seite ebenso. Danach Fotos auf die grauen Felder ziehen und die Texte mit einem Doppelklick ändern.</source>
+        <translation>单击即可设置当前页面，拖到页面上也一样。然后将照片拖到灰色区域，双击文本即可修改。</translation>
+    </message>
+    <message>
+        <source>‹ Layouts</source>
+        <translation>‹ 版式</translation>
+    </message>
+    <message>
+        <source>Zurück zur Übersicht der Layouts</source>
+        <translation>返回版式概览</translation>
+    </message>
+    <message>
+        <source>Layouts kommen zum Inhalt dazu.</source>
+        <translation>版式会添加到现有内容中。</translation>
+    </message>
+    <message>
+        <source>Layouts ersetzen den Inhalt der Seite.</source>
+        <translation>版式会替换页面内容。</translation>
+    </message>
+    <message>
+        <source>Wieder fragen</source>
+        <translation>重新询问</translation>
+    </message>
+    <message>
+        <source>Kein Layout gefunden. Versuchen Sie zum Beispiel «Foto», «Titel», «Spalten» oder «randlos».</source>
+        <translation>未找到版式。可以试试「照片」、「标题」、「分栏」或「满版」。</translation>
+    </message>
+    <message>
+        <source>Kein Layout in «%1» passt zu «%2».</source>
+        <translation>「%1」中没有与「%2」匹配的版式。</translation>
+    </message>
+    <message>
+        <source>, randlos</source>
+        <translation>，满版</translation>
+    </message>
+    <message>
+        <source>Klick richtet die Seite damit ein</source>
+        <translation>单击即可用它设置页面</translation>
+    </message>
+    <message>
+        <source>‹ Vorlagen</source>
+        <translation>‹ 模板</translation>
+    </message>
+    <message>
+        <source>Zurück zur Liste der Vorlagen</source>
+        <translation>返回模板列表</translation>
+    </message>
+    <message>
+        <source>Seiten</source>
+        <translation>页面</translation>
+    </message>
+    <message>
+        <source>Ähnliche Vorlagen</source>
+        <translation>类似模板</translation>
+    </message>
+    <message>
+        <source>Seite %1 von %2</source>
+        <translation>第 %1 页，共 %2 页</translation>
+    </message>
+    <message>
+        <source>1 Seite</source>
+        <translation>1 页</translation>
+    </message>
+    <message>
+        <source>%1 Seiten</source>
+        <translation>%1 页</translation>
+    </message>
+    <message>
+        <source>Seite %1 auf diese Seite anwenden</source>
+        <translation>将第 %1 页应用到此页面</translation>
+    </message>
+    <message>
+        <source>Seite %1 als neue Seite einfügen</source>
+        <translation>将第 %1 页作为新页面插入</translation>
+    </message>
+    <message>
+        <source>Alle %1 Seiten einfügen</source>
+        <translation>插入全部 %1 页</translation>
+    </message>
+    <message>
+        <source>Ersetzt die Objekte der aktuellen Seite durch diese Seite der Vorlage</source>
+        <translation>用模板的此页面替换当前页面上的对象</translation>
+    </message>
+    <message>
+        <source>Diese Seite der Vorlage nach der aktuellen Seite</source>
+        <translation>在当前页之后插入模板的此页面</translation>
+    </message>
+    <message>
+        <source>Start</source>
+        <translation>入门</translation>
+    </message>
+    <message>
+        <source>Nachverfolgen</source>
+        <translation>跟踪</translation>
+    </message>
+    <message>
+        <source>Berechnung</source>
+        <translation>计算</translation>
+    </message>
+    <message>
+        <source>Aufgaben</source>
+        <translation>任务</translation>
+    </message>
+    <message>
+        <source>Planen</source>
+        <translation>计划</translation>
+    </message>
+    <message>
+        <source>Bildung</source>
+        <translation>教育</translation>
+    </message>
+    <message>
+        <source>Preise</source>
+        <translation>价格</translation>
+    </message>
+    <message>
+        <source>Spalte %1</source>
+        <translation>第 %1 列</translation>
+    </message>
+    <message>
+        <source>Kopfzeile und Linien</source>
+        <translation>表头和线条</translation>
+    </message>
+    <message>
+        <source>Schlicht</source>
+        <translation>简洁</translation>
+    </message>
+    <message>
+        <source>Titel und Kopfzeile</source>
+        <translation>标题和表头</translation>
+    </message>
+    <message>
+        <source>Abgerundet</source>
+        <translation>圆角</translation>
+    </message>
+    <message>
+        <source>Mit Rahmen</source>
+        <translation>带边框</translation>
+    </message>
+    <message>
+        <source>Bestandsliste</source>
+        <translation>库存清单</translation>
+    </message>
+    <message>
+        <source>Artikel</source>
+        <translation>物品</translation>
+    </message>
+    <message>
+        <source>Kategorie</source>
+        <translation>类别</translation>
+    </message>
+    <message>
+        <source>Bestand</source>
+        <translation>库存</translation>
+    </message>
+    <message>
+        <source>Kabellose Maus</source>
+        <translation>无线鼠标</translation>
+    </message>
+    <message>
+        <source>Elektronik</source>
+        <translation>电子产品</translation>
+    </message>
+    <message>
+        <source>Notizbuch A5</source>
+        <translation>A5 笔记本</translation>
+    </message>
+    <message>
+        <source>Büro</source>
+        <translation>办公</translation>
+    </message>
+    <message>
+        <source>Kugelschreiber</source>
+        <translation>圆珠笔</translation>
+    </message>
+    <message>
+        <source>Kopfhörer</source>
+        <translation>耳机</translation>
+    </message>
+    <message>
+        <source>Kontaktliste</source>
+        <translation>联系人列表</translation>
+    </message>
+    <message>
+        <source>Name</source>
+        <translation>姓名</translation>
+    </message>
+    <message>
+        <source>Firma</source>
+        <translation>公司</translation>
+    </message>
+    <message>
+        <source>Telefon</source>
+        <translation>电话</translation>
+    </message>
+    <message>
+        <source>E-Mail</source>
+        <translation>电子邮件</translation>
+    </message>
+    <message>
+        <source>Anna Meier</source>
+        <translation>Anna Meier</translation>
+    </message>
+    <message>
+        <source>Bäckerei Meier</source>
+        <translation>迈尔面包店</translation>
+    </message>
+    <message>
+        <source>Luca Rossi</source>
+        <translation>Luca Rossi</translation>
+    </message>
+    <message>
+        <source>Rossi Bau AG</source>
+        <translation>罗西建筑公司</translation>
+    </message>
+    <message>
+        <source>Sarah Keller</source>
+        <translation>Sarah Keller</translation>
+    </message>
+    <message>
+        <source>Atelier Keller</source>
+        <translation>凯勒工作室</translation>
+    </message>
+    <message>
+        <source>Marco Brunner</source>
+        <translation>Marco Brunner</translation>
+    </message>
+    <message>
+        <source>Brunner Garten</source>
+        <translation>布伦纳园艺</translation>
+    </message>
+    <message>
+        <source>Interessenten</source>
+        <translation>潜在客户</translation>
+    </message>
+    <message>
+        <source>Status</source>
+        <translation>状态</translation>
+    </message>
+    <message>
+        <source>Nächster Schritt</source>
+        <translation>下一步</translation>
+    </message>
+    <message>
+        <source>Ingrid Schwab</source>
+        <translation>Ingrid Schwab</translation>
+    </message>
+    <message>
+        <source>Kreativwerk</source>
+        <translation>创意工坊</translation>
+    </message>
+    <message>
+        <source>Neu</source>
+        <translation>新</translation>
+    </message>
+    <message>
+        <source>Anrufen</source>
+        <translation>致电</translation>
+    </message>
+    <message>
+        <source>Samuel Lee</source>
+        <translation>Samuel Lee</translation>
+    </message>
+    <message>
+        <source>Impact GmbH</source>
+        <translation>Impact 有限公司</translation>
+    </message>
+    <message>
+        <source>Angebot</source>
+        <translation>报价</translation>
+    </message>
+    <message>
+        <source>Offerte senden</source>
+        <translation>发送报价</translation>
+    </message>
+    <message>
+        <source>Ernst Kröger</source>
+        <translation>Ernst Kröger</translation>
+    </message>
+    <message>
+        <source>Vivid Studio</source>
+        <translation>Vivid Studio</translation>
+    </message>
+    <message>
+        <source>Gewonnen</source>
+        <translation>已成交</translation>
+    </message>
+    <message>
+        <source>Rechnung stellen</source>
+        <translation>开具发票</translation>
+    </message>
+    <message>
+        <source>Nora Frei</source>
+        <translation>Nora Frei</translation>
+    </message>
+    <message>
+        <source>Frei &amp; Partner</source>
+        <translation>弗赖合伙人</translation>
+    </message>
+    <message>
+        <source>Kontaktiert</source>
+        <translation>已联系</translation>
+    </message>
+    <message>
+        <source>Termin vereinbaren</source>
+        <translation>预约会面</translation>
+    </message>
+    <message>
+        <source>Bestellungen</source>
+        <translation>订单</translation>
+    </message>
+    <message>
+        <source>Nr.</source>
+        <translation>编号</translation>
+    </message>
+    <message>
+        <source>Datum</source>
+        <translation>日期</translation>
+    </message>
+    <message>
+        <source>Kunde</source>
+        <translation>客户</translation>
+    </message>
+    <message>
+        <source>Betrag</source>
+        <translation>金额</translation>
+    </message>
+    <message>
+        <source>Muster AG</source>
+        <translation>示例股份公司</translation>
+    </message>
+    <message>
+        <source>Bezahlt</source>
+        <translation>已付款</translation>
+    </message>
+    <message>
+        <source>Beispiel GmbH</source>
+        <translation>范例有限公司</translation>
+    </message>
+    <message>
+        <source>Offen</source>
+        <translation>待处理</translation>
+    </message>
+    <message>
+        <source>Café Sonne</source>
+        <translation>阳光咖啡馆</translation>
+    </message>
+    <message>
+        <source>Überfällig</source>
+        <translation>逾期</translation>
+    </message>
+    <message>
+        <source>Velo Huber</source>
+        <translation>胡贝尔自行车</translation>
+    </message>
+    <message>
+        <source>Mitgliederliste</source>
+        <translation>会员名单</translation>
+    </message>
+    <message>
+        <source>Funktion</source>
+        <translation>职务</translation>
+    </message>
+    <message>
+        <source>Seit</source>
+        <translation>加入年份</translation>
+    </message>
+    <message>
+        <source>Beitrag</source>
+        <translation>会费</translation>
+    </message>
+    <message>
+        <source>Ruth Gerber</source>
+        <translation>Ruth Gerber</translation>
+    </message>
+    <message>
+        <source>Präsidentin</source>
+        <translation>会长</translation>
+    </message>
+    <message>
+        <source>Peter Wyss</source>
+        <translation>Peter Wyss</translation>
+    </message>
+    <message>
+        <source>Kassier</source>
+        <translation>财务</translation>
+    </message>
+    <message>
+        <source>Lea Baumann</source>
+        <translation>Lea Baumann</translation>
+    </message>
+    <message>
+        <source>Aktuarin</source>
+        <translation>秘书</translation>
+    </message>
+    <message>
+        <source>Jonas Frei</source>
+        <translation>Jonas Frei</translation>
+    </message>
+    <message>
+        <source>Mitglied</source>
+        <translation>会员</translation>
+    </message>
+    <message>
+        <source>Budget</source>
+        <translation>预算</translation>
+    </message>
+    <message>
+        <source>Posten</source>
+        <translation>项目</translation>
+    </message>
+    <message>
+        <source>Lohn</source>
+        <translation>工资</translation>
+    </message>
+    <message>
+        <source>Miete</source>
+        <translation>房租</translation>
+    </message>
+    <message>
+        <source>Krankenkasse</source>
+        <translation>医疗保险</translation>
+    </message>
+    <message>
+        <source>Lebensmittel</source>
+        <translation>食品杂货</translation>
+    </message>
+    <message>
+        <source>Freizeit</source>
+        <translation>休闲</translation>
+    </message>
+    <message>
+        <source>Übrig</source>
+        <translation>结余</translation>
+    </message>
+    <message>
+        <source>Kostentabelle</source>
+        <translation>费用表</translation>
+    </message>
+    <message>
+        <source>Beschreibung</source>
+        <translation>说明</translation>
+    </message>
+    <message>
+        <source>Reise</source>
+        <translation>差旅</translation>
+    </message>
+    <message>
+        <source>Zugbillett Bern</source>
+        <translation>前往伯尔尼的火车票</translation>
+    </message>
+    <message>
+        <source>Material</source>
+        <translation>物料</translation>
+    </message>
+    <message>
+        <source>Druckerpapier</source>
+        <translation>打印纸</translation>
+    </message>
+    <message>
+        <source>Verpflegung</source>
+        <translation>餐饮</translation>
+    </message>
+    <message>
+        <source>Mittagessen Team</source>
+        <translation>团队午餐</translation>
+    </message>
+    <message>
+        <source>Total</source>
+        <translation>合计</translation>
+    </message>
+    <message>
+        <source>Rechnungspositionen</source>
+        <translation>发票明细</translation>
+    </message>
+    <message>
+        <source>Pos.</source>
+        <translation>序号</translation>
+    </message>
+    <message>
+        <source>Menge</source>
+        <translation>数量</translation>
+    </message>
+    <message>
+        <source>Preis</source>
+        <translation>价格</translation>
+    </message>
+    <message>
+        <source>Beratung (Stunden)</source>
+        <translation>咨询（小时）</translation>
+    </message>
+    <message>
+        <source>Gestaltung Flyer</source>
+        <translation>传单设计</translation>
+    </message>
+    <message>
+        <source>Druck A5 (Stück)</source>
+        <translation>A5 印刷（份）</translation>
+    </message>
+    <message>
+        <source>MWST 8,1 %</source>
+        <translation>增值税 8.1%</translation>
+    </message>
+    <message>
+        <source>Sparplan</source>
+        <translation>储蓄计划</translation>
+    </message>
+    <message>
+        <source>Monat</source>
+        <translation>月份</translation>
+    </message>
+    <message>
+        <source>Einzahlung</source>
+        <translation>存入</translation>
+    </message>
+    <message>
+        <source>Stand</source>
+        <translation>余额</translation>
+    </message>
+    <message>
+        <source>Januar</source>
+        <translation>一月</translation>
+    </message>
+    <message>
+        <source>Februar</source>
+        <translation>二月</translation>
+    </message>
+    <message>
+        <source>März</source>
+        <translation>三月</translation>
+    </message>
+    <message>
+        <source>April</source>
+        <translation>四月</translation>
+    </message>
+    <message>
+        <source>Spesenabrechnung</source>
+        <translation>报销单</translation>
+    </message>
+    <message>
+        <source>Zweck</source>
+        <translation>事由</translation>
+    </message>
+    <message>
+        <source>km</source>
+        <translation>公里</translation>
+    </message>
+    <message>
+        <source>Kundenbesuch Wil</source>
+        <translation>维尔客户拜访</translation>
+    </message>
+    <message>
+        <source>Messe Zürich</source>
+        <translation>苏黎世展会</translation>
+    </message>
+    <message>
+        <source>Lieferung Frauenfeld</source>
+        <translation>弗劳恩费尔德送货</translation>
+    </message>
+    <message>
+        <source>Aufgaben-Tracker</source>
+        <translation>任务跟踪</translation>
+    </message>
+    <message>
+        <source>Aufgabe</source>
+        <translation>任务</translation>
+    </message>
+    <message>
+        <source>Zuständig</source>
+        <translation>负责人</translation>
+    </message>
+    <message>
+        <source>Fällig am</source>
+        <translation>截止日期</translation>
+    </message>
+    <message>
+        <source>Begrüssungsmail senden</source>
+        <translation>发送欢迎邮件</translation>
+    </message>
+    <message>
+        <source>Anna</source>
+        <translation>Anna</translation>
+    </message>
+    <message>
+        <source>Erledigt</source>
+        <translation>已完成</translation>
+    </message>
+    <message>
+        <source>Einrichtung abschliessen</source>
+        <translation>完成设置</translation>
+    </message>
+    <message>
+        <source>Luca</source>
+        <translation>Luca</translation>
+    </message>
+    <message>
+        <source>In Arbeit</source>
+        <translation>进行中</translation>
+    </message>
+    <message>
+        <source>Anleitung schreiben</source>
+        <translation>编写指南</translation>
+    </message>
+    <message>
+        <source>Sarah</source>
+        <translation>Sarah</translation>
+    </message>
+    <message>
+        <source>Checkliste</source>
+        <translation>检查清单</translation>
+    </message>
+    <message>
+        <source>Punkt</source>
+        <comment>Spalte der Checkliste</comment>
+        <translation>事项</translation>
+    </message>
+    <message>
+        <source>Catering</source>
+        <translation>餐饮</translation>
+    </message>
+    <message>
+        <source>Musik und Technik</source>
+        <translation>音乐和设备</translation>
+    </message>
+    <message>
+        <source>Tische und Stühle</source>
+        <translation>桌椅</translation>
+    </message>
+    <message>
+        <source>Nicht begonnen</source>
+        <translation>未开始</translation>
+    </message>
+    <message>
+        <source>Einladungen</source>
+        <translation>邀请函</translation>
+    </message>
+    <message>
+        <source>Projektplan</source>
+        <translation>项目计划</translation>
+    </message>
+    <message>
+        <source>Phase</source>
+        <translation>阶段</translation>
+    </message>
+    <message>
+        <source>Ende</source>
+        <translation>结束</translation>
+    </message>
+    <message>
+        <source>Verantwortlich</source>
+        <translation>负责人</translation>
+    </message>
+    <message>
+        <source>Konzept</source>
+        <translation>构思</translation>
+    </message>
+    <message>
+        <source>Gestaltung</source>
+        <translation>设计</translation>
+    </message>
+    <message>
+        <source>Umsetzung</source>
+        <translation>实施</translation>
+    </message>
+    <message>
+        <source>Geplant</source>
+        <translation>已计划</translation>
+    </message>
+    <message>
+        <source>Abnahme</source>
+        <translation>验收</translation>
+    </message>
+    <message>
+        <source>Marco</source>
+        <translation>Marco</translation>
+    </message>
+    <message>
+        <source>Anlass planen</source>
+        <translation>筹划活动</translation>
+    </message>
+    <message>
+        <source>Was</source>
+        <translation>事项</translation>
+    </message>
+    <message>
+        <source>Wer</source>
+        <translation>负责人</translation>
+    </message>
+    <message>
+        <source>Bis wann</source>
+        <translation>期限</translation>
+    </message>
+    <message>
+        <source>Saal reservieren</source>
+        <translation>预订场地</translation>
+    </message>
+    <message>
+        <source>Ruth</source>
+        <translation>Ruth</translation>
+    </message>
+    <message>
+        <source>Ja</source>
+        <translation>是</translation>
+    </message>
+    <message>
+        <source>Flyer drucken</source>
+        <translation>印刷传单</translation>
+    </message>
+    <message>
+        <source>Peter</source>
+        <translation>Peter</translation>
+    </message>
+    <message>
+        <source>Nein</source>
+        <translation>否</translation>
+    </message>
+    <message>
+        <source>Helfer einteilen</source>
+        <translation>分配帮手</translation>
+    </message>
+    <message>
+        <source>Lea</source>
+        <translation>Lea</translation>
+    </message>
+    <message>
+        <source>Wochenplan</source>
+        <translation>周计划</translation>
+    </message>
+    <message>
+        <source>Zeit</source>
+        <translation>时间</translation>
+    </message>
+    <message>
+        <source>Montag</source>
+        <translation>星期一</translation>
+    </message>
+    <message>
+        <source>Dienstag</source>
+        <translation>星期二</translation>
+    </message>
+    <message>
+        <source>Mittwoch</source>
+        <translation>星期三</translation>
+    </message>
+    <message>
+        <source>Donnerstag</source>
+        <translation>星期四</translation>
+    </message>
+    <message>
+        <source>Freitag</source>
+        <translation>星期五</translation>
+    </message>
+    <message>
+        <source>Planung</source>
+        <translation>计划</translation>
+    </message>
+    <message>
+        <source>Team</source>
+        <translation>团队</translation>
+    </message>
+    <message>
+        <source>Sport</source>
+        <translation>运动</translation>
+    </message>
+    <message>
+        <source>Tagesplan</source>
+        <translation>日程表</translation>
+    </message>
+    <message>
+        <source>Aktivität</source>
+        <translation>活动</translation>
+    </message>
+    <message>
+        <source>Notiz</source>
+        <translation>备注</translation>
+    </message>
+    <message>
+        <source>Morgenroutine</source>
+        <translation>晨间例行</translation>
+    </message>
+    <message>
+        <source>Frühstück</source>
+        <translation>早餐</translation>
+    </message>
+    <message>
+        <source>mit der Familie</source>
+        <translation>与家人一起</translation>
+    </message>
+    <message>
+        <source>Team-Besprechung</source>
+        <translation>团队会议</translation>
+    </message>
+    <message>
+        <source>Raum 2</source>
+        <translation>2 号会议室</translation>
+    </message>
+    <message>
+        <source>Mittagessen</source>
+        <translation>午餐</translation>
+    </message>
+    <message>
+        <source>Kundentermin</source>
+        <translation>客户会面</translation>
+    </message>
+    <message>
+        <source>Unterlagen mitnehmen</source>
+        <translation>带上资料</translation>
+    </message>
+    <message>
+        <source>Stundenplan</source>
+        <translation>课程表</translation>
+    </message>
+    <message>
+        <source>Mo</source>
+        <translation>周一</translation>
+    </message>
+    <message>
+        <source>Di</source>
+        <translation>周二</translation>
+    </message>
+    <message>
+        <source>Mi</source>
+        <translation>周三</translation>
+    </message>
+    <message>
+        <source>Do</source>
+        <translation>周四</translation>
+    </message>
+    <message>
+        <source>Fr</source>
+        <translation>周五</translation>
+    </message>
+    <message>
+        <source>Mathe</source>
+        <translation>数学</translation>
+    </message>
+    <message>
+        <source>Deutsch</source>
+        <translation>德语</translation>
+    </message>
+    <message>
+        <source>Englisch</source>
+        <translation>英语</translation>
+    </message>
+    <message>
+        <source>NMG</source>
+        <translation>科学</translation>
+    </message>
+    <message>
+        <source>Musik</source>
+        <translation>音乐</translation>
+    </message>
+    <message>
+        <source>Gestalten</source>
+        <translation>美术</translation>
+    </message>
+    <message>
+        <source>Menüplan</source>
+        <translation>菜单计划</translation>
+    </message>
+    <message>
+        <source>Tag</source>
+        <translation>日期</translation>
+    </message>
+    <message>
+        <source>Abendessen</source>
+        <translation>晚餐</translation>
+    </message>
+    <message>
+        <source>Gemüsesuppe</source>
+        <translation>蔬菜汤</translation>
+    </message>
+    <message>
+        <source>Älplermagronen</source>
+        <translation>阿尔卑斯通心粉</translation>
+    </message>
+    <message>
+        <source>Risotto</source>
+        <translation>意式烩饭</translation>
+    </message>
+    <message>
+        <source>Salat mit Brot</source>
+        <translation>沙拉配面包</translation>
+    </message>
+    <message>
+        <source>Fischstäbchen</source>
+        <translation>炸鱼条</translation>
+    </message>
+    <message>
+        <source>Rösti mit Spiegelei</source>
+        <translation>瑞士土豆饼配煎蛋</translation>
+    </message>
+    <message>
+        <source>Pasta</source>
+        <translation>意大利面</translation>
+    </message>
+    <message>
+        <source>Gemüsecurry</source>
+        <translation>蔬菜咖喱</translation>
+    </message>
+    <message>
+        <source>Wähe</source>
+        <translation>瑞士咸派</translation>
+    </message>
+    <message>
+        <source>Pizza</source>
+        <translation>披萨</translation>
+    </message>
+    <message>
+        <source>Dienstplan</source>
+        <translation>排班表</translation>
+    </message>
+    <message>
+        <source>Früh</source>
+        <translation>早班</translation>
+    </message>
+    <message>
+        <source>Spät</source>
+        <translation>晚班</translation>
+    </message>
+    <message>
+        <source>Frei</source>
+        <translation>休息</translation>
+    </message>
+    <message>
+        <source>Anwesenheitsliste</source>
+        <translation>考勤表</translation>
+    </message>
+    <message>
+        <source>Da</source>
+        <translation>出席</translation>
+    </message>
+    <message>
+        <source>Fehlt</source>
+        <translation>缺席</translation>
+    </message>
+    <message>
+        <source>Entsch.</source>
+        <translation>请假</translation>
+    </message>
+    <message>
+        <source>Milena Frank</source>
+        <translation>Milena Frank</translation>
+    </message>
+    <message>
+        <source>Tim Reinert</source>
+        <translation>Tim Reinert</translation>
+    </message>
+    <message>
+        <source>Aylin Demir</source>
+        <translation>Aylin Demir</translation>
+    </message>
+    <message>
+        <source>Noah Steiner</source>
+        <translation>Noah Steiner</translation>
+    </message>
+    <message>
+        <source>Notenliste</source>
+        <translation>成绩表</translation>
+    </message>
+    <message>
+        <source>Prüfung 1</source>
+        <translation>测验 1</translation>
+    </message>
+    <message>
+        <source>Prüfung 2</source>
+        <translation>测验 2</translation>
+    </message>
+    <message>
+        <source>Prüfung 3</source>
+        <translation>测验 3</translation>
+    </message>
+    <message>
+        <source>Schnitt</source>
+        <translation>平均分</translation>
+    </message>
+    <message>
+        <source>Hausaufgaben</source>
+        <translation>家庭作业</translation>
+    </message>
+    <message>
+        <source>Fach</source>
+        <translation>科目</translation>
+    </message>
+    <message>
+        <source>Bis</source>
+        <translation>截止</translation>
+    </message>
+    <message>
+        <source>Seite 42, Nr. 1–5</source>
+        <translation>第 42 页，第 1–5 题</translation>
+    </message>
+    <message>
+        <source>Buchbericht</source>
+        <translation>读书报告</translation>
+    </message>
+    <message>
+        <source>Plakat Wald</source>
+        <translation>森林主题海报</translation>
+    </message>
+    <message>
+        <source>Preisliste</source>
+        <translation>价目表</translation>
+    </message>
+    <message>
+        <source>Leistung</source>
+        <translation>服务</translation>
+    </message>
+    <message>
+        <source>Dauer</source>
+        <translation>时长</translation>
+    </message>
+    <message>
+        <source>Haarschnitt Damen</source>
+        <translation>女士剪发</translation>
+    </message>
+    <message>
+        <source>45 Min.</source>
+        <translation>45 分钟</translation>
+    </message>
+    <message>
+        <source>Haarschnitt Herren</source>
+        <translation>男士剪发</translation>
+    </message>
+    <message>
+        <source>30 Min.</source>
+        <translation>30 分钟</translation>
+    </message>
+    <message>
+        <source>Färben</source>
+        <translation>染发</translation>
+    </message>
+    <message>
+        <source>90 Min.</source>
+        <translation>90 分钟</translation>
+    </message>
+    <message>
+        <source>Föhnen</source>
+        <translation>吹发</translation>
+    </message>
+    <message>
+        <source>20 Min.</source>
+        <translation>20 分钟</translation>
+    </message>
+    <message>
+        <source>Angebote vergleichen</source>
+        <translation>方案对比</translation>
+    </message>
+    <message>
+        <source>Merkmal</source>
+        <translation>功能</translation>
+    </message>
+    <message>
+        <source>Basis</source>
+        <translation>基础版</translation>
+    </message>
+    <message>
+        <source>Pro</source>
+        <translation>专业版</translation>
+    </message>
+    <message>
+        <source>Plus</source>
+        <comment>Name eines Angebots</comment>
+        <translation>Plus</translation>
+    </message>
+    <message>
+        <source>Speicher</source>
+        <translation>存储空间</translation>
+    </message>
+    <message>
+        <source>10 GB</source>
+        <translation>10 GB</translation>
+    </message>
+    <message>
+        <source>100 GB</source>
+        <translation>100 GB</translation>
+    </message>
+    <message>
+        <source>1 TB</source>
+        <translation>1 TB</translation>
+    </message>
+    <message>
+        <source>Benutzer</source>
+        <translation>用户数</translation>
+    </message>
+    <message>
+        <source>unbegrenzt</source>
+        <translation>不限</translation>
+    </message>
+    <message>
+        <source>Sicherung</source>
+        <translation>备份</translation>
+    </message>
+    <message>
+        <source>Support</source>
+        <translation>支持</translation>
+    </message>
+    <message>
+        <source>Preis pro Monat</source>
+        <translation>每月价格</translation>
+    </message>
+    <message>
+        <source>Getränkekarte</source>
+        <translation>饮品单</translation>
+    </message>
+    <message>
+        <source>Getränk</source>
+        <translation>饮品</translation>
+    </message>
+    <message>
+        <source>3 dl</source>
+        <translation>300 毫升</translation>
+    </message>
+    <message>
+        <source>5 dl</source>
+        <translation>500 毫升</translation>
+    </message>
+    <message>
+        <source>Mineralwasser</source>
+        <translation>矿泉水</translation>
+    </message>
+    <message>
+        <source>Apfelsaft</source>
+        <translation>苹果汁</translation>
+    </message>
+    <message>
+        <source>Eistee</source>
+        <translation>冰茶</translation>
+    </message>
+    <message>
+        <source>Bier vom Fass</source>
+        <translation>生啤</translation>
+    </message>
+    <message>
+        <source>Pakete</source>
+        <translation>套餐</translation>
+    </message>
+    <message>
+        <source>Paket</source>
+        <translation>套餐</translation>
+    </message>
+    <message>
+        <source>Leistungen</source>
+        <translation>服务内容</translation>
+    </message>
+    <message>
+        <source>Logo und Visitenkarte</source>
+        <translation>徽标和名片</translation>
+    </message>
+    <message>
+        <source>Wachstum</source>
+        <translation>成长版</translation>
+    </message>
+    <message>
+        <source>Logo, Flyer und Webseite</source>
+        <translation>徽标、传单和网站</translation>
+    </message>
+    <message>
+        <source>Komplett</source>
+        <translation>全套版</translation>
+    </message>
+    <message>
+        <source>Alles mit Betreuung</source>
+        <translation>全部内容并提供跟进服务</translation>
+    </message>
+    <message>
+        <source>Streifen und Linien</source>
+        <translation>镶边和线条</translation>
+    </message>
+    <message>
+        <source>Gitter</source>
+        <translation>网格</translation>
+    </message>
+    <message>
+        <source>Nur Kopflinie</source>
+        <translation>仅表头线</translation>
+    </message>
+    <message>
+        <source>Schlicht (ohne Farbe)</source>
+        <translation>简洁（无颜色）</translation>
+    </message>
+    <message>
+        <source>Q1</source>
+        <translation>一季度</translation>
+    </message>
+    <message>
+        <source>Q2</source>
+        <translation>二季度</translation>
+    </message>
+    <message>
+        <source>Q3</source>
+        <translation>三季度</translation>
+    </message>
+    <message>
+        <source>Q4</source>
+        <translation>四季度</translation>
+    </message>
+    <message>
+        <source>Jan</source>
+        <translation>1月</translation>
+    </message>
+    <message>
+        <source>Feb</source>
+        <translation>2月</translation>
+    </message>
+    <message>
+        <source>Mär</source>
+        <translation>3月</translation>
+    </message>
+    <message>
+        <source>Apr</source>
+        <translation>4月</translation>
+    </message>
+    <message>
+        <source>Mai</source>
+        <translation>5月</translation>
+    </message>
+    <message>
+        <source>Jun</source>
+        <translation>6月</translation>
+    </message>
+    <message>
+        <source>Zürich</source>
+        <translation>苏黎世</translation>
+    </message>
+    <message>
+        <source>Bern</source>
+        <translation>伯尔尼</translation>
+    </message>
+    <message>
+        <source>Basel</source>
+        <translation>巴塞尔</translation>
+    </message>
+    <message>
+        <source>Luzern</source>
+        <translation>卢塞恩</translation>
+    </message>
+    <message>
+        <source>St. Gallen</source>
+        <translation>圣加仑</translation>
+    </message>
+    <message>
+        <source>Säulen und Balken</source>
+        <translation>柱形和条形</translation>
+    </message>
+    <message>
+        <source>Kreis und Ring</source>
+        <translation>饼图和圆环</translation>
+    </message>
+    <message>
+        <source>Flächen</source>
+        <translation>面积</translation>
+    </message>
+    <message>
+        <source>Fortschritt</source>
+        <translation>进度</translation>
+    </message>
+    <message>
+        <source>Säulen gruppiert</source>
+        <translation>簇状柱形</translation>
+    </message>
+    <message>
+        <source>Balken gruppiert</source>
+        <translation>簇状条形</translation>
+    </message>
+    <message>
+        <source>Säulen gestapelt</source>
+        <translation>堆积柱形</translation>
+    </message>
+    <message>
+        <source>Balken gestapelt</source>
+        <translation>堆积条形</translation>
+    </message>
+    <message>
+        <source>Säulen 100 %</source>
+        <translation>百分比堆积柱形</translation>
+    </message>
+    <message>
+        <source>Balken 100 %</source>
+        <translation>百分比堆积条形</translation>
+    </message>
+    <message>
+        <source>Mehrere Linien</source>
+        <translation>多条折线</translation>
+    </message>
+    <message>
+        <source>Geglättete Linien</source>
+        <translation>平滑折线</translation>
+    </message>
+    <message>
+        <source>Halbring</source>
+        <translation>半圆环</translation>
+    </message>
+    <message>
+        <source>Flächen gestapelt</source>
+        <translation>堆积面积</translation>
+    </message>
+    <message>
+        <source>Fläche geglättet</source>
+        <translation>平滑面积</translation>
+    </message>
+    <message>
+        <source>Fortschrittsbalken</source>
+        <translation>进度条</translation>
+    </message>
+    <message>
+        <source>Tacho</source>
+        <translation>仪表盘</translation>
+    </message>
+    <message>
+        <source>Umsatz</source>
+        <translation>营业额</translation>
+    </message>
+    <message>
+        <source>Kunden</source>
+        <translation>客户</translation>
+    </message>
+    <message>
+        <source>Kunden nach Ort</source>
+        <translation>各城市客户</translation>
+    </message>
+    <message>
+        <source>Produkt A</source>
+        <translation>产品 A</translation>
+    </message>
+    <message>
+        <source>Produkt B</source>
+        <translation>产品 B</translation>
+    </message>
+    <message>
+        <source>Produkt C</source>
+        <translation>产品 C</translation>
+    </message>
+    <message>
+        <source>2024</source>
+        <translation>2024</translation>
+    </message>
+    <message>
+        <source>2025</source>
+        <translation>2025</translation>
+    </message>
+    <message>
+        <source>2026</source>
+        <translation>2026</translation>
+    </message>
+    <message>
+        <source>Verkauf nach Produkt</source>
+        <translation>各产品销量</translation>
+    </message>
+    <message>
+        <source>Online</source>
+        <translation>线上</translation>
+    </message>
+    <message>
+        <source>Laden</source>
+        <translation>门店</translation>
+    </message>
+    <message>
+        <source>Frage 1</source>
+        <translation>问题 1</translation>
+    </message>
+    <message>
+        <source>Frage 2</source>
+        <translation>问题 2</translation>
+    </message>
+    <message>
+        <source>Frage 3</source>
+        <translation>问题 3</translation>
+    </message>
+    <message>
+        <source>Eher ja</source>
+        <translation>基本同意</translation>
+    </message>
+    <message>
+        <source>Umfrage</source>
+        <translation>调查</translation>
+    </message>
+    <message>
+        <source>Anteile nach Kanal</source>
+        <translation>各渠道占比</translation>
+    </message>
+    <message>
+        <source>Besucher</source>
+        <translation>访客</translation>
+    </message>
+    <message>
+        <source>Web</source>
+        <translation>Web</translation>
+    </message>
+    <message>
+        <source>App</source>
+        <translation>应用</translation>
+    </message>
+    <message>
+        <source>Leer</source>
+        <translation>空白票</translation>
+    </message>
+    <message>
+        <source>Stimmen</source>
+        <translation>票数</translation>
+    </message>
+    <message>
+        <source>Abstimmung</source>
+        <translation>投票</translation>
+    </message>
+    <message>
+        <source>Spendenziel</source>
+        <translation>募捐目标</translation>
+    </message>
+    <message>
+        <source>Zufriedenheit</source>
+        <translation>满意度</translation>
+    </message>
+</context>
+<context>
+    <name>vek::SimpleStraightenPage</name>
+    <message>
+        <source>Ziehen Sie den Regler, bis Horizont oder Kanten parallel zu den Hilfslinien liegen. Der Rand wird danach so zugeschnitten, dass keine leeren Ecken bleiben.</source>
+        <translation>拖动滑块，直到地平线或边缘与辅助线平行。随后会裁剪边缘，不留空角。</translation>
+    </message>
+    <message>
+        <source>Drehen:</source>
+        <translation>旋转：</translation>
+    </message>
+    <message>
+        <source>0°</source>
+        <translation>0°</translation>
+    </message>
+    <message>
+        <source>Zurück auf 0°</source>
+        <translation>恢复为 0°</translation>
+    </message>
+</context>
+<context>
+    <name>vek::SimpleTopBar</name>
+    <message>
+        <source>Obere Leiste (Einfach)</source>
+        <translation>顶部栏（简单）</translation>
+    </message>
+    <message>
+        <source>Startseite</source>
+        <translation>首页</translation>
+    </message>
+    <message>
+        <source>Startseite: neues Dokument, Vorlage oder zuletzt geöffnete Datei</source>
+        <translation>首页：新建文档、模板或最近打开的文件</translation>
+    </message>
+    <message>
+        <source>Grösse ändern …</source>
+        <translation>调整尺寸…</translation>
+    </message>
+    <message>
+        <source>Dasselbe Dokument in einem anderen Format, der Inhalt wird eingepasst</source>
+        <translation>将同一文档改为其他格式，内容会自动适配</translation>
+    </message>
+    <message>
+        <source>Herunterladen</source>
+        <translation>下载</translation>
+    </message>
+    <message>
+        <source>PDF für die Druckerei, PDF zum Verschicken, Bild oder SVG</source>
+        <translation>印刷用 PDF、发送用 PDF、图片或 SVG</translation>
+    </message>
+    <message>
+        <source>Format der aktuellen Seite: %1</source>
+        <translation>当前页面格式：%1</translation>
+    </message>
+</context>
+<context>
+    <name>vek::SimpleTracePage</name>
+    <message>
+        <source>Nachzeichnen macht aus dem Bild Vektorflächen, die sich ohne Qualitätsverlust vergrössern und einfärben lassen. Das Bild bleibt darunter liegen.</source>
+        <translation>描摹会把图像转换为矢量区域，可无损放大和重新着色。原图像保留在下方。</translation>
+    </message>
+    <message>
+        <source>Vorschau wird berechnet …</source>
+        <translation>正在计算预览…</translation>
+    </message>
+</context>
+<context>
     <name>vek::SpellDialog</name>
     <message>
         <source>Rechtschreibprüfung</source>
@@ -22085,8 +30144,112 @@ Tastaturbefehl ändern: rechts unter &apos;Tastaturbefehle&apos;</source>
         <translation>松开即可打开</translation>
     </message>
     <message>
+        <source>Neues Dokument in einer eigenen Grösse</source>
+        <translation>新建自定义尺寸的文档</translation>
+    </message>
+    <message>
+        <source>Neues Dokument: %1, %2</source>
+        <translation>新建文档：%1，%2</translation>
+    </message>
+    <message>
+        <source>%1 von %2</source>
+        <translation>%1 / %2</translation>
+    </message>
+    <message>
+        <source>Vorlagen mit der Hauptfarbe %1</source>
+        <translation>主色为%1的模板</translation>
+    </message>
+    <message>
+        <source>%1 × %2 mm</source>
+        <translation>%1 × %2 mm</translation>
+    </message>
+    <message>
+        <source>Plakat A3</source>
+        <translation>A3 海报</translation>
+    </message>
+    <message>
+        <source>Poster Aushang Anschlag Hochformat</source>
+        <translation>海报 招贴 公告 竖版</translation>
+    </message>
+    <message>
+        <source>Flyer A5</source>
+        <translation>A5 传单</translation>
+    </message>
+    <message>
+        <source>Flugblatt Handzettel Prospekt</source>
+        <translation>宣传单 单页 宣传册</translation>
+    </message>
+    <message>
+        <source>Visitenkarte</source>
+        <translation>名片</translation>
+    </message>
+    <message>
+        <source>Geschäftskarte Kontakt Karte</source>
+        <translation>商务名片 联系方式 卡片</translation>
+    </message>
+    <message>
+        <source>Einladung A6</source>
+        <translation>A6 邀请函</translation>
+    </message>
+    <message>
+        <source>Karte Fest Party Feier</source>
+        <translation>卡片 节日 派对 庆祝</translation>
+    </message>
+    <message>
+        <source>Kalender A3 quer</source>
+        <translation>A3 横版日历</translation>
+    </message>
+    <message>
+        <source>Jahreskalender Wandkalender Querformat</source>
+        <translation>年历 挂历 横版</translation>
+    </message>
+    <message>
+        <source>Instagram-Beitrag</source>
+        <translation>Instagram 帖子</translation>
+    </message>
+    <message>
+        <source>%1 × %2 px</source>
+        <translation>%1 × %2 px</translation>
+    </message>
+    <message>
+        <source>Social Media Post Facebook Beitrag</source>
+        <translation>社交媒体 帖子 Facebook 动态</translation>
+    </message>
+    <message>
+        <source>Präsentation 16:9</source>
+        <translation>16:9 演示文稿</translation>
+    </message>
+    <message>
+        <source>Folien Vortrag Bildschirm Breitbild</source>
+        <translation>幻灯片 演讲 屏幕 宽屏</translation>
+    </message>
+    <message>
+        <source>Eigene Grösse …</source>
+        <translation>自定义尺寸…</translation>
+    </message>
+    <message>
+        <source>Breite × Höhe</source>
+        <translation>宽 × 高</translation>
+    </message>
+    <message>
+        <source>Format Breite Höhe leer neu</source>
+        <translation>格式 宽度 高度 空白 新建</translation>
+    </message>
+    <message>
         <source>Version %1</source>
         <translation>版本 %1</translation>
+    </message>
+    <message>
+        <source>Was möchten Sie gestalten?</source>
+        <translation>您想设计什么？</translation>
+    </message>
+    <message>
+        <source>Zum Beispiel: Plakat Sommerfest, Gutschein, Visitenkarte</source>
+        <translation>例如：夏日派对海报、优惠券、名片</translation>
+    </message>
+    <message>
+        <source>Formate und Vorlagen nach Name, Kategorie und Stichwort suchen. Enter öffnet den ersten Treffer, Pfeil nach unten springt in die Treffer.</source>
+        <translation>按名称、类别和关键字搜索格式和模板。按 Enter 打开第一个结果，按向下箭头跳到结果中。</translation>
     </message>
     <message>
         <source>Start</source>
@@ -22113,12 +30276,44 @@ Tastaturbefehl ändern: rechts unter &apos;Tastaturbefehle&apos;</source>
         <translation>教程视频</translation>
     </message>
     <message>
+        <source>Alle</source>
+        <translation>全部</translation>
+    </message>
+    <message>
+        <source>Favoriten</source>
+        <translation>收藏</translation>
+    </message>
+    <message>
+        <source>Eigene Vorlagen</source>
+        <translation>我的模板</translation>
+    </message>
+    <message>
+        <source>1 Vorlage</source>
+        <translation>1 个模板</translation>
+    </message>
+    <message>
+        <source>%1 Vorlagen</source>
+        <translation>%1 个模板</translation>
+    </message>
+    <message>
+        <source>Keine Vorlage passt zur Suche. Anderen Begriff, eine andere Kategorie oder Farbe wählen.</source>
+        <translation>没有匹配的模板。请换一个关键字、类别或颜色。</translation>
+    </message>
+    <message>
         <source>Noch keine Dateien geöffnet.</source>
         <translation>尚未打开任何文件。</translation>
     </message>
     <message>
         <source>Dateien lassen sich auch einfach hierher ziehen.</source>
         <translation>也可以直接将文件拖到这里。</translation>
+    </message>
+    <message>
+        <source>Vorlagen</source>
+        <translation>模板</translation>
+    </message>
+    <message>
+        <source>Farbe:</source>
+        <translation>颜色：</translation>
     </message>
     <message>
         <source>nicht mehr vorhanden</source>
@@ -22946,6 +31141,144 @@ Mit Datei › Als Vorlage speichern … legen Sie eigene an.</source>
     </message>
 </context>
 <context>
+    <name>vek::TemplateSearch</name>
+    <message>
+        <source>Rot</source>
+        <translation>红色</translation>
+    </message>
+    <message>
+        <source>Orange</source>
+        <translation>橙色</translation>
+    </message>
+    <message>
+        <source>Gelb</source>
+        <translation>黄色</translation>
+    </message>
+    <message>
+        <source>Grün</source>
+        <translation>绿色</translation>
+    </message>
+    <message>
+        <source>Blau</source>
+        <translation>蓝色</translation>
+    </message>
+    <message>
+        <source>Violett</source>
+        <translation>紫色</translation>
+    </message>
+    <message>
+        <source>Dunkel</source>
+        <translation>深色</translation>
+    </message>
+    <message>
+        <source>Hell</source>
+        <translation>浅色</translation>
+    </message>
+    <message>
+        <source>Plakat Poster Aushang Anschlag Werbung</source>
+        <translation>海报 招贴 公告 广告</translation>
+    </message>
+    <message>
+        <source>Flyer Flugblatt Handzettel Prospekt Werbung</source>
+        <translation>传单 宣传单 单页 宣传册 广告</translation>
+    </message>
+    <message>
+        <source>Broschüre Heft Prospekt Katalog Faltblatt Magazin</source>
+        <translation>宣传册 小册子 目录 折页 杂志</translation>
+    </message>
+    <message>
+        <source>Büro Brief Briefpapier Geschäft Firma Formular Rechnung</source>
+        <translation>办公 信函 信纸 商务 公司 表单 发票</translation>
+    </message>
+    <message>
+        <source>Einladung Fest Party Feier Anlass</source>
+        <translation>邀请函 节日 派对 庆祝 活动</translation>
+    </message>
+    <message>
+        <source>Etikette Etikett Aufkleber Sticker Schild</source>
+        <translation>标签 贴纸 不干胶 标牌</translation>
+    </message>
+    <message>
+        <source>Gutschein Urkunde Diplom Zertifikat Geschenk Auszeichnung</source>
+        <translation>优惠券 证书 奖状 文凭 礼品 奖励</translation>
+    </message>
+    <message>
+        <source>Haushalt Liste Plan Checkliste Familie</source>
+        <translation>家庭 清单 计划 核对表 家人</translation>
+    </message>
+    <message>
+        <source>Kalender Jahr Monat Planer Termine</source>
+        <translation>日历 年 月 计划表 日程</translation>
+    </message>
+    <message>
+        <source>Karte Grusskarte Postkarte Klappkarte Glückwunschkarte</source>
+        <translation>卡片 贺卡 明信片 折卡 祝贺卡</translation>
+    </message>
+    <message>
+        <source>Schule Arbeitsblatt Unterricht Klasse Kinder Kindergarten</source>
+        <translation>学校 练习单 课堂 班级 儿童 幼儿园</translation>
+    </message>
+    <message>
+        <source>Social Media Instagram Facebook Beitrag Post Story</source>
+        <translation>社交媒体 Instagram Facebook 帖子 动态 快拍</translation>
+    </message>
+    <message>
+        <source>Speisekarte Menü Restaurant Essen Getränke</source>
+        <translation>菜单 餐厅 美食 饮品</translation>
+    </message>
+    <message>
+        <source>Verein Club Mitglieder Sport Musik</source>
+        <translation>协会 俱乐部 会员 体育 音乐</translation>
+    </message>
+    <message>
+        <source>Visitenkarte Geschäftskarte Kontakt Karte</source>
+        <translation>名片 商务名片 联系方式 卡片</translation>
+    </message>
+</context>
+<context>
+    <name>vek::TemplatesEmptyState</name>
+    <message>
+        <source>Keine Vorlagen gefunden</source>
+        <translation>未找到模板</translation>
+    </message>
+    <message>
+        <source>Ordner wählen …</source>
+        <translation>选择文件夹…</translation>
+    </message>
+    <message>
+        <source>Ein Ordner mit Vorlagen, zum Beispiel auf einem Netzlaufwerk</source>
+        <translation>包含模板的文件夹，例如在网络驱动器上</translation>
+    </message>
+    <message>
+        <source>Vorlagen mit dem Setup installieren …</source>
+        <translation>使用安装程序安装模板…</translation>
+    </message>
+    <message>
+        <source>Die Vorlagen installiert das Setup von TANGENTA. Gesucht wurde im Ordner %1.</source>
+        <translation>模板由 TANGENTA 安装程序安装。已搜索的文件夹：%1。</translation>
+    </message>
+    <message>
+        <source>Den Vorlagenordner gibt die IT vor (Gruppenrichtlinie).</source>
+        <translation>模板文件夹由 IT 部门指定（组策略）。</translation>
+    </message>
+    <message>
+        <source>Ordner mit Vorlagen wählen, zum Beispiel ein Netzlaufwerk (wie Extras › Optionen › Global › Vorlagen)</source>
+        <translation>选择包含模板的文件夹，例如网络驱动器（同 工具 › 选项 › 全局 › 模板）</translation>
+    </message>
+    <message>
+        <source>Öffnet das installierte Setup («Ändern»): dort die Vorlagen wählen</source>
+        <translation>打开已安装的安装程序（「更改」）：在其中选择模板</translation>
+    </message>
+    <message>
+        <source>Lädt das Setup von tangenta.ch: es bringt die Vorlagen mit</source>
+        <translation>从 tangenta.ch 下载安装程序：其中包含模板</translation>
+    </message>
+    <message>
+        <source>Ordner mit Vorlagen wählen</source>
+        <translation>选择包含模板的文件夹</translation>
+    </message>
+</context>
+<context>
     <name>vek::TextPropertiesDocker</name>
     <message>
         <source>Zeichen</source>
@@ -23703,6 +32036,187 @@ Mit Datei › Als Vorlage speichern … legen Sie eigene an.</source>
     </message>
 </context>
 <context>
+    <name>vek::UpscaleDialog</name>
+    <message>
+        <source>unter einer Sekunde</source>
+        <translation>不到一秒</translation>
+    </message>
+    <message numerus="yes">
+        <source>etwa %n Sekunde(n)</source>
+        <translation>
+            <numerusform>约 %n 秒</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>etwa %n Minute(n)</source>
+        <translation>
+            <numerusform>约 %n 分钟</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>etwa %1 Stunden</source>
+        <translation>约 %1 小时</translation>
+    </message>
+    <message>
+        <source>Auflösung mit KI erhöhen</source>
+        <translation>用 AI 提高分辨率</translation>
+    </message>
+    <message>
+        <source>Vorschau</source>
+        <translation>预览</translation>
+    </message>
+    <message>
+        <source>Vorschau wird berechnet …</source>
+        <translation>正在计算预览…</translation>
+    </message>
+    <message>
+        <source>Vorschau: Bildmitte in Zielauflösung, links ohne KI, rechts mit KI</source>
+        <translation>预览：按目标分辨率显示图像中心，左侧未用 AI，右侧使用 AI</translation>
+    </message>
+    <message>
+        <source>Bild:</source>
+        <translation>图像：</translation>
+    </message>
+    <message>
+        <source>Auflösung:</source>
+        <translation>分辨率：</translation>
+    </message>
+    <message>
+        <source>Für den Druck: 300 dpi</source>
+        <translation>用于打印：300 dpi</translation>
+    </message>
+    <message>
+        <source>Für grosse Drucke: 400 dpi</source>
+        <translation>用于大幅打印：400 dpi</translation>
+    </message>
+    <message>
+        <source>Doppelte Grösse (2 ×)</source>
+        <translation>两倍尺寸（2 ×）</translation>
+    </message>
+    <message>
+        <source>Vierfache Grösse (4 ×)</source>
+        <translation>四倍尺寸（4 ×）</translation>
+    </message>
+    <message>
+        <source>Ziel:</source>
+        <translation>目标：</translation>
+    </message>
+    <message>
+        <source>Beste Qualität (Fotos)</source>
+        <translation>最佳质量（照片）</translation>
+    </message>
+    <message>
+        <source>Schnell</source>
+        <translation>快速</translation>
+    </message>
+    <message>
+        <source>Beste Qualität: Real-ESRGAN x4plus, für Fotos. Schnell: Real-ESRGAN General x4v3, etwa zehnmal schneller, etwas weicher.</source>
+        <translation>最佳质量：Real-ESRGAN x4plus，适合照片。快速：Real-ESRGAN General x4v3，约快十倍，效果略柔和。</translation>
+    </message>
+    <message>
+        <source>Qualität:</source>
+        <translation>质量：</translation>
+    </message>
+    <message>
+        <source>Nur das ausgewählte Bild</source>
+        <translation>仅所选图像</translation>
+    </message>
+    <message>
+        <source>Alle Bilder unter</source>
+        <translation>所有低于</translation>
+    </message>
+    <message>
+        <source> dpi</source>
+        <translation> dpi</translation>
+    </message>
+    <message>
+        <source>Schwelle in dpi</source>
+        <translation>阈值（dpi）</translation>
+    </message>
+    <message>
+        <source>Bilder:</source>
+        <translation>图像：</translation>
+    </message>
+    <message>
+        <source>Die Grösse auf der Seite bleibt, wie sie ist; nur die Pixel werden ersetzt. Die KI ergänzt feine Einzelheiten, die im Original fehlen. Alles wird auf diesem Rechner gerechnet.</source>
+        <translation>页面上的尺寸保持不变，只替换像素。AI 会补充原图中缺少的细节。所有计算都在本机上完成。</translation>
+    </message>
+    <message>
+        <source>Modelle herunterladen</source>
+        <translation>下载模型</translation>
+    </message>
+    <message>
+        <source>Auflösung erhöhen</source>
+        <translation>提高分辨率</translation>
+    </message>
+    <message>
+        <source>Abbrechen</source>
+        <translation>取消</translation>
+    </message>
+    <message numerus="yes">
+        <source>im Dokument (%n Bild(er), alle Seiten, Masterseite und Sprachen)</source>
+        <translation>
+            <numerusform>的文档图像（%n 张，所有页面、主页面和语言）</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Zum Hochrechnen braucht TANGENTA einmalig die Modelle «Real-ESRGAN» (Lizenz BSD-3-Clause, zusammen %1 MB). Sie werden von %2 geladen, geprüft und unter %3 gespeichert. Ihre Bilder verlassen den Rechner nicht.</source>
+        <translation>提高分辨率需要一次性下载「Real-ESRGAN」模型（BSD-3-Clause 许可证，共 %1 MB）。模型从 %2 下载，经校验后保存到 %3。您的图像不会离开本机。</translation>
+    </message>
+    <message>
+        <source>%1 × %2 Pixel, auf der Seite %3 × %4 mm</source>
+        <translation>%1 × %2 像素，页面上 %3 × %4 mm</translation>
+    </message>
+    <message>
+        <source>&lt;b&gt;%1 dpi&lt;/b&gt; wirksam bei dieser Grösse</source>
+        <translation>此尺寸下有效分辨率为 &lt;b&gt;%1 dpi&lt;/b&gt;</translation>
+    </message>
+    <message>
+        <source>Hat schon %1 dpi: hier gibt es nichts zu tun.</source>
+        <translation>已有 %1 dpi：无需处理。</translation>
+    </message>
+    <message>
+        <source>Ergebnis: %1 × %2 Pixel (%3 ×), %4 dpi, Datei etwa %5 MB</source>
+        <translation>结果：%1 × %2 像素（%3 ×），%4 dpi，文件约 %5 MB</translation>
+    </message>
+    <message>
+        <source>(höchstens %1-fach)</source>
+        <translation>（最多 %1 倍）</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n Bild(er) werden hochgerechnet, Dateien zusammen etwa %1 MB.</source>
+        <translation>
+            <numerusform>将处理 %n 张图像，文件合计约 %1 MB。</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n Bild(er) haben das Ziel schon erreicht.</source>
+        <translation>
+            <numerusform>%n 张图像已达到目标。</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Dauer: %1 auf dem Prozessor dieses Rechners</source>
+        <translation>耗时：%1（本机处理器）</translation>
+    </message>
+    <message>
+        <source>Dauer: %1 auf der Grafikkarte %2</source>
+        <translation>耗时：%1（显卡 %2）</translation>
+    </message>
+    <message>
+        <source>Auflösung wird mit KI erhöht: Bild %1 von %2 …</source>
+        <translation>正在用 AI 提高分辨率：第 %1 张，共 %2 张…</translation>
+    </message>
+    <message>
+        <source>Auflösung wird mit KI erhöht …</source>
+        <translation>正在用 AI 提高分辨率…</translation>
+    </message>
+    <message>
+        <source>Noch %1</source>
+        <translation>还剩%1</translation>
+    </message>
+</context>
+<context>
     <name>vek::ViewportPicker</name>
     <message>
         <source>Mit der Maus den Bereich markieren, der auf der Seite sichtbar sein soll (Anfang und Ende, Zeilen und Spalten). Blau hinterlegt: feste Kopfzeilen und -spalten, die beim Blättern stehen bleiben.</source>
@@ -23878,6 +32392,25 @@ Mit Datei › Als Vorlage speichern … legen Sie eigene an.</source>
     <message>
         <source>Zugang funktioniert. %1 antwortet mit Modell %2: „%3“</source>
         <translation>访问正常。%1 使用模型 %2 回答：“%3”</translation>
+    </message>
+</context>
+<context>
+    <name>vek::aidevice</name>
+    <message>
+        <source>Prozessor</source>
+        <translation>处理器</translation>
+    </message>
+    <message>
+        <source>%1 (im Prozessor)</source>
+        <translation>%1（集成于处理器）</translation>
+    </message>
+    <message>
+        <source>%1 (%2 GB)</source>
+        <translation>%1（%2 GB）</translation>
+    </message>
+    <message>
+        <source>%1 (%2 MB)</source>
+        <translation>%1（%2 MB）</translation>
     </message>
 </context>
 <context>
@@ -24192,6 +32725,69 @@ Mit Datei › Als Vorlage speichern … legen Sie eigene an.</source>
     </message>
 </context>
 <context>
+    <name>vek::download</name>
+    <message>
+        <source>PDF für die Druckerei</source>
+        <translation>印刷用 PDF</translation>
+    </message>
+    <message>
+        <source>PDF zum Verschicken</source>
+        <translation>发送用 PDF</translation>
+    </message>
+    <message>
+        <source>Bild PNG</source>
+        <translation>PNG 图片</translation>
+    </message>
+    <message>
+        <source>Bild JPG</source>
+        <translation>JPG 图片</translation>
+    </message>
+    <message>
+        <source>SVG</source>
+        <translation>SVG</translation>
+    </message>
+    <message>
+        <source>Endformat mit %1 mm Anschnitt, fehlender Anschnitt gespiegelt, Voreinstellung Druckvorstufe (CMYK)</source>
+        <translation>成品尺寸加 %1 mm 出血，缺少的出血以镜像补齐，预设「印前」(CMYK)</translation>
+    </message>
+    <message>
+        <source>Klein, Schriften eingebettet, Text durchsuchbar</source>
+        <translation>体积小，嵌入字体，文本可搜索</translation>
+    </message>
+    <message>
+        <source>Für Bildschirm und Web, je Seite ein Bild</source>
+        <translation>用于屏幕和网页，每页一张图片</translation>
+    </message>
+    <message>
+        <source>Für Fotos und Mail, klein, je Seite ein Bild</source>
+        <translation>用于照片和邮件，体积小，每页一张图片</translation>
+    </message>
+    <message>
+        <source>Vektorgrafik fürs Web, je Seite eine Datei</source>
+        <translation>用于网页的矢量图形，每页一个文件</translation>
+    </message>
+    <message>
+        <source>PDF (*.pdf)</source>
+        <translation>PDF (*.pdf)</translation>
+    </message>
+    <message>
+        <source>PNG-Bild (*.png)</source>
+        <translation>PNG 图片 (*.png)</translation>
+    </message>
+    <message>
+        <source>JPG-Bild (*.jpg *.jpeg)</source>
+        <translation>JPG 图片 (*.jpg *.jpeg)</translation>
+    </message>
+    <message>
+        <source>SVG (*.svg)</source>
+        <translation>SVG (*.svg)</translation>
+    </message>
+    <message>
+        <source>Keine Seiten gewählt.</source>
+        <translation>未选择页面。</translation>
+    </message>
+</context>
+<context>
     <name>vek::fx</name>
     <message>
         <source>Gerissenes Papier</source>
@@ -24289,6 +32885,22 @@ Mit Datei › Als Vorlage speichern … legen Sie eigene an.</source>
         <source>ONNX Runtime wurde nicht gefunden. Sie gehört neben das Programm (onnxruntime.dll bzw. libonnxruntime) oder wird als Paket installiert.</source>
         <translation>找不到 ONNX Runtime。它应位于程序旁边（onnxruntime.dll 或 libonnxruntime），或作为软件包安装。</translation>
     </message>
+    <message>
+        <source>zu wenig Grafikspeicher</source>
+        <translation>显存不足</translation>
+    </message>
+    <message>
+        <source>Fehler der Grafikkarte</source>
+        <translation>显卡错误</translation>
+    </message>
+    <message>
+        <source>KI-Modell «%1» rechnet auf dem Prozessor: %2 hat es nicht geschafft (%3).</source>
+        <translation>AI 模型「%1」改在处理器上运行：%2 未能完成（%3）。</translation>
+    </message>
+    <message>
+        <source>KI-Modell «%1» rechnet über %2: %3 hat es nicht geschafft (%4).</source>
+        <translation>AI 模型「%1」改经由 %2 运行：%3 未能完成（%4）。</translation>
+    </message>
 </context>
 <context>
     <name>vek::outline</name>
@@ -24319,6 +32931,81 @@ Mit Datei › Als Vorlage speichern … legen Sie eigene an.</source>
     <message>
         <source>Pinselstrich</source>
         <translation>笔刷笔触</translation>
+    </message>
+</context>
+<context>
+    <name>vek::pageformat</name>
+    <message>
+        <source>Letter</source>
+        <translation>Letter</translation>
+    </message>
+    <message>
+        <source>Legal</source>
+        <translation>Legal</translation>
+    </message>
+    <message>
+        <source>Visitenkarte</source>
+        <translation>名片</translation>
+    </message>
+    <message>
+        <source>Instagram-Beitrag</source>
+        <translation>Instagram 帖子</translation>
+    </message>
+    <message>
+        <source>Instagram quadratisch</source>
+        <translation>Instagram 方形</translation>
+    </message>
+    <message>
+        <source>Instagram-Story</source>
+        <translation>Instagram 快拍</translation>
+    </message>
+    <message>
+        <source>Facebook-Beitrag</source>
+        <translation>Facebook 帖子</translation>
+    </message>
+    <message>
+        <source>YouTube-Vorschaubild</source>
+        <translation>YouTube 缩略图</translation>
+    </message>
+    <message>
+        <source>Präsentation 16:9</source>
+        <translation>16:9 演示文稿</translation>
+    </message>
+    <message>
+        <source>Quadratisch</source>
+        <translation>方形</translation>
+    </message>
+    <message>
+        <source>Querformat</source>
+        <translation>横向</translation>
+    </message>
+    <message>
+        <source>Hochformat</source>
+        <translation>纵向</translation>
+    </message>
+    <message>
+        <source>%1 × %2 px</source>
+        <translation>%1 × %2 px</translation>
+    </message>
+    <message>
+        <source>%1 × %2 mm</source>
+        <translation>%1 × %2 mm</translation>
+    </message>
+    <message>
+        <source>%1 %2</source>
+        <translation>%1 %2</translation>
+    </message>
+    <message>
+        <source>%1 · %2</source>
+        <translation>%1 · %2</translation>
+    </message>
+    <message>
+        <source>%1 %2 · %3</source>
+        <translation>%1 %2 · %3</translation>
+    </message>
+    <message>
+        <source>Eigene Grösse · %1</source>
+        <translation>自定义尺寸 · %1</translation>
     </message>
 </context>
 <context>
@@ -24425,6 +33112,45 @@ Mit Datei › Als Vorlage speichern … legen Sie eigene an.</source>
     <message>
         <source>PTX fehlt</source>
         <translation>缺少 PTX</translation>
+    </message>
+</context>
+<context>
+    <name>vek::upscale</name>
+    <message>
+        <source>Das Modell %1 fehlt.</source>
+        <translation>缺少模型 %1。</translation>
+    </message>
+    <message>
+        <source>Kein Bild</source>
+        <translation>没有图像</translation>
+    </message>
+    <message>
+        <source>Mehr als vierfach geht in einem Durchgang nicht</source>
+        <translation>单次最多只能放大四倍</translation>
+    </message>
+    <message>
+        <source>Abgebrochen.</source>
+        <translation>已取消。</translation>
+    </message>
+    <message>
+        <source>Das Modell hat nicht gerechnet</source>
+        <translation>模型未运行</translation>
+    </message>
+    <message>
+        <source>Unerwartete Ausgabe des Modells</source>
+        <translation>模型输出异常</translation>
+    </message>
+    <message>
+        <source>Höchstens %1-fach</source>
+        <translation>最多 %1 倍</translation>
+    </message>
+    <message>
+        <source>Das Bild fehlt im Bildspeicher.</source>
+        <translation>图像存储中缺少该图像。</translation>
+    </message>
+    <message>
+        <source>Das Bild liess sich nicht speichern.</source>
+        <translation>无法保存图像。</translation>
     </message>
 </context>
 </TS>

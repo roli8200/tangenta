@@ -40,6 +40,8 @@ a { color: #1f5fae; }
 <p>在 <strong>视图 &gt; 界面大小</strong> 下设置其他级别（70% 到 200%），或选择“适合屏幕大小”。更改在重新启动后生效。</p>
 <h3 id="_5"><a name="_5"></a>如何得知新版本？</h3>
 <p><strong>帮助 &gt; 检查新版本…</strong> 向 GitHub 查询最新版本。如果 <strong>工具 &gt; 选项 &gt; 工作区 &gt; 常规</strong> 下的“启动时检查新版本”选项已打开，TANGENTA 每次启动时都会进行检查。只会查询公开的版本列表，不会发送任何有关您的信息。<strong>帮助 &gt; 关于 TANGENTA…</strong> 显示您安装的版本。</p>
+<h3 id="ai-windows"><a name="ai-windows"></a>以后如何更改字体、模板或 AI 模型？（Windows）</h3>
+<p>打开 <strong>设置 &gt; 应用 &gt; TANGENTA &gt; 修改</strong>，然后在安装程序中选择 <strong>更改</strong>。<strong>AI 模型</strong>、<strong>字体</strong> 和 <strong>模板</strong> 选项卡显示已安装的内容；勾选或取消勾选，然后单击 <strong>应用</strong>。如果安装程序没有保留自身的副本，它会要求提供已安装版本的安装程序，或者将其下载。参见<a href="01-erste-schritte.html#setup-maintenance">以后更改、修复或移除</a>。</p>
 <h2 id="ai"><a name="ai"></a>AI</h2>
 <h3 id="ai_1"><a name="ai_1"></a>AI 访问字段显示为灰色</h3>
 <p>这涉及 <strong>位图 &gt; 用 AI 优化图像…</strong> 对话框。访问选择和请求按钮显示为灰色，其下方显示“尚无合适的 AI 访问。”</p>
@@ -81,22 +83,26 @@ a { color: #1f5fae; }
 <p>第一次使用本地抠图时，TANGENTA 还会一次性下载抠图模型（约 224 MB），并会事先询问您。参见<a href="08-bitmaps.html#dlg-cutout">位图</a>。</p>
 <h3 id="eps-postscript"><a name="eps-postscript"></a>无法打开 EPS 或 PostScript 文件</h3>
 <p>对于 EPS、PS 和较旧的 AI 文件，TANGENTA 使用 Ghostscript 程序。它包含在 Windows 软件包中。在 Linux 和 macOS 上，请自行安装 Ghostscript，例如使用 <code>sudo apt install ghostscript</code> 或通过 Homebrew。如果 TANGENTA 报告“无法启动 Ghostscript。”，则说明它缺失或不在搜索路径中。</p>
-<h3 id="_7"><a name="_7"></a>粘贴的屏幕截图比预期的小</h3>
+<h3 id="_7"><a name="_7"></a>抠图或提高分辨率耗时很长</h3>
+<p>这些 AI 模型在您的计算机上运行。在显卡上，它们比在处理器上快很多倍。请检查 <strong>工具 &gt; 选项 &gt; 全局 &gt; AI</strong> 中的 <strong>AI 模型使用的显卡：</strong> 字段；<strong>自动</strong> 会使用显存最大的独立显卡（参见<a href="09-ki.html#ai-gpu">AI 模型使用的显卡</a>）。如果状态栏提示某个模型改在处理器上继续运行，说明显卡的显存不足以运行该模型。使用 <strong>用 AI 提高分辨率</strong> 时，如果没有显卡，请选择 <strong>快速</strong>：它比 <strong>最佳质量（照片）</strong> 快约十倍。</p>
+<h3 id="_8"><a name="_8"></a>粘贴的屏幕截图比预期的小</h3>
 <p>粘贴时，TANGENTA 会将剪贴板中的大图像缩小到页面大小。之后请将图像缩放到所需的大小。参见<a href="02-oberflaeche.html#clipboard">剪贴板</a>。</p>
-<h2 id="_8"><a name="_8"></a>操作</h2>
+<h2 id="_9"><a name="_9"></a>操作</h2>
 <h3 id="space"><a name="space"></a>Space 或方向键等按键不起作用</h3>
 <p>这些键只有在绘图区具有焦点时才起作用。如果光标位于属性栏或泊坞窗的字段中，按键归该字段所有。请在绘图区上单击一次，然后重试。</p>
 <p>输入文本时，按键也归文本工具所有。请先切换到选择工具。</p>
-<h3 id="_9"><a name="_9"></a>某个泊坞窗消失了</h3>
+<h3 id="_10"><a name="_10"></a>菜单、工具和泊坞窗不见了</h3>
+<p>您可能正在“简单”界面模式中工作。它只显示精简的菜单、侧边栏和上下文栏。请单击右上角菜单旁边的 <strong>简单</strong> 按钮并选择 <strong>高级</strong>，或在任一菜单中单击 <strong>所有命令：切换到「高级」</strong>。您的文档保持不变。顺便一提，快捷键在两种界面模式中都有效。参见<a href="21-einfach.html#simple-perspectives">简单模式</a>。</p>
+<h3 id="_11"><a name="_11"></a>某个泊坞窗消失了</h3>
 <p>通过 <strong>窗口 &gt; 泊坞窗</strong> 重新显示它。如果多个泊坞窗以选项卡形式叠放，请单击右边缘的垂直选项卡。</p>
-<h3 id="_10"><a name="_10"></a>选项中的某个字段显示为灰色</h3>
+<h3 id="_12"><a name="_12"></a>选项中的某个字段显示为灰色</h3>
 <p>灰色显示的字段属于 TANGENTA 尚不具备的功能。它们的工具提示为“将在 TANGENTA 的后续版本中提供”。</p>
-<h3 id="_11"><a name="_11"></a>选项打开时主窗口没有响应</h3>
+<h3 id="_13"><a name="_13"></a>选项打开时主窗口没有响应</h3>
 <p>这是有意设计的：<strong>工具 &gt; 选项</strong> 打开时，只有自定义工具栏仍可使用，以便您可以将命令拖到上面。单击“确定”或“取消”关闭选项。</p>
-<h3 id="_12"><a name="_12"></a>可以撤销多少步？</h3>
+<h3 id="_14"><a name="_14"></a>可以撤销多少步？</h3>
 <p>默认为 150 步。您可以在 <strong>工具 &gt; 选项 &gt; 工作区 &gt; 常规</strong> 的“常规：”字段中设置该数量。</p>
-<h2 id="_13"><a name="_13"></a>文件和设置</h2>
-<h3 id="_14"><a name="_14"></a>在哪里可以找到自动备份？</h3>
+<h2 id="_15"><a name="_15"></a>文件和设置</h2>
+<h3 id="_16"><a name="_16"></a>在哪里可以找到自动备份？</h3>
 <p>TANGENTA 每 20 分钟将已更改的文档备份为 <code>AutoBackup_of_&lt;name&gt;.vek</code>，默认保存在您的用户临时文件夹中。保存时，它还会将上一个版本作为 <code>Backup_of_&lt;file name&gt;</code> 放在文件旁边。您可以在 <strong>工具 &gt; 选项 &gt; 工作区 &gt; 保存</strong> 下设置这两项。</p>
 <h3 id="tangenta"><a name="tangenta"></a>TANGENTA 将设置存储在哪里？</h3>
 <p>设置（选项、快捷键、自定义工具栏、窗口位置、语言、界面大小、AI 访问和 API 密钥）按用户存储：</p>
@@ -160,7 +166,7 @@ a { color: #1f5fae; }
 <p>在 Windows 上，您可以在 <strong>工具 &gt; 选项 &gt; 全局 &gt; 过滤器 &gt; 关联</strong> 下关联文件类型。勾选“VEK (TANGENTA)”会使 TANGENTA 成为 <code>.vek</code> 文件的默认程序。SVG、NEF 和 PNG 会出现在资源管理器的“打开方式”下，而不会替换现有的默认程序。在 macOS 和 Linux 上，由应用程序包或桌面文件关联文件类型。</p>
 <h3 id="vek_1"><a name="vek_1"></a>资源管理器不显示 .vek 文件的预览？</h3>
 <p>在 Windows 上，安装程序会为 <code>.vek</code> 绘图和 <code>.vte</code> 模板设置缩略图和预览窗格（在资源管理器中按 <code>Alt+P</code>）。两者都显示 TANGENTA 在保存时写入文件的预览图像。没有预览图像的文件（例如由脚本生成的文件）在预览窗格中显示“未保存预览”；请用 TANGENTA 打开并保存一次。</p>
-<h3 id="_15"><a name="_15"></a>有哪些命令行选项？</h3>
+<h3 id="_17"><a name="_17"></a>有哪些命令行选项？</h3>
 <p><code>tangenta --help</code> 会输出这些选项，而不打开窗口：</p>
 <table>
 <thead>
@@ -191,7 +197,7 @@ a { color: #1f5fae; }
 <p>TANGENTA 会报告未知选项并退出，而不是将其当作文件名。</p>
 <h3 id="coreldraw"><a name="coreldraw"></a>可以打开 CorelDRAW 文件吗？</h3>
 <p>可以。<strong>文件 &gt; 打开…</strong> 将 CDR 和 CMX 文件读取为可编辑的曲线和文本。参见<a href="12-dateien.html#cdr">文件</a>。</p>
-<h2 id="_16"><a name="_16"></a>更多帮助</h2>
+<h2 id="_18"><a name="_18"></a>更多帮助</h2>
 <ul>
 <li>教程视频：https://tangenta.ch/tutorials.html</li>
 <li>报告错误和提出建议：https://github.com/roli8200/tangenta/issues</li>

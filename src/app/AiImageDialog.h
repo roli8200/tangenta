@@ -199,6 +199,8 @@ public:
     Apply applyMode() const;
     void setApplyMode(Apply apply);
     aiopt::EditSettings editSettings() const;
+    // Ziel (Natürlich, Lebendig, Warm …), z.B. aus der einfachen Seite in «Einfach»
+    void setGoal(aiopt::Goal goal);
     // KI bearbeitet das Bild (Knopf); jedes Ergebnis wird eine weitere Variante
     void editImage();
     // Ergebnis der KI als neue Variante (auch für Tests)

@@ -1,6 +1,7 @@
 #pragma once
 
 #include <QList>
+#include <QLocale>
 #include <QString>
 
 namespace vek {
@@ -19,6 +20,9 @@ QString languageSetting();
 void setLanguageSetting(const QString& code);
 // Tatsächlich verwendete Sprache: Wahl, sonst Systemsprache, sonst Englisch
 QString activeLanguage();
+// Zahlen in der Sprache der Oberfläche (Deutsch: 338,7), ohne Tausendertrennung; für Masse und Werte in den Anzeigen von
+// «Einfach», der Startseite und den Abstandsmarken (die Regionaleinstellung des Systems kann davon abweichen)
+QLocale uiLocale();
 // Nach dem Anlegen der QApplication aufrufen: lädt die Übersetzungen von TANGENTA und Qt
 void installTranslations();
 // Schrift der Oberfläche für die Sprache: Chinesisch braucht chinesische Ersatzschriften, sonst

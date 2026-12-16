@@ -162,6 +162,33 @@ a { color: #1f5fae; }
 <blockquote>
 <p><strong>Hinweis:</strong> Der Zugang über Claude Code kann keine Bilder übergeben. Für <strong>Bild mit KI optimieren</strong> brauchen Sie einen Zugang mit API-Schlüssel.</p>
 </blockquote>
+<h3 id="ai-gpu"><a name="ai-gpu"></a>Grafikkarte für KI-Modelle</h3>
+<p>Einige KI-Modelle rechnen nicht bei einem Anbieter im Internet, sondern auf Ihrem Rechner: <strong>Bild freistellen</strong>, die Zeichenmodelle und der Stiltransfer der <strong>künstlerischen Striche</strong> und <strong>Auflösung mit KI erhöhen</strong>. Auf einer Grafikkarte rechnen sie um ein Vielfaches schneller als auf dem Prozessor. Auf derselben Seite <strong>Extras &gt; Optionen &gt; Global &gt; KI</strong> wählen Sie im Feld <strong>Grafikkarte für KI-Modelle:</strong>, wo sie rechnen:</p>
+<table>
+<thead>
+<tr>
+<th>Wahl</th>
+<th>Wirkung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Automatisch</strong> (Vorgabe)</td>
+<td>nimmt die eigenständige Grafikkarte mit dem meisten Speicher; gibt es keine, die Grafik im Prozessor</td>
+</tr>
+<tr>
+<td>eine Grafikkarte, z. B. «NVIDIA Quadro P620 (2 GB) · DirectML»</td>
+<td>rechnet auf dieser Karte; hinter dem Namen steht der Weg dorthin</td>
+</tr>
+<tr>
+<td><strong>Aus (nur Prozessor)</strong></td>
+<td>alle Modelle rechnen auf dem Prozessor</td>
+</tr>
+</tbody>
+</table>
+<p>Die Liste zeigt die Grafikkarten, die TANGENTA auf diesem Rechner findet. Unter Windows führt der Weg über <strong>DirectML</strong> oder <strong>WebGPU</strong>, unter Linux über <strong>WebGPU</strong> (Vulkan) oder <strong>CUDA</strong>, wenn CUDA und cuDNN installiert sind. Unter macOS rechnen die Modelle vorerst auf dem Prozessor. Findet TANGENTA keine geeignete Karte, steht das unter dem Feld.</p>
+<p><strong>Rückfall auf den Prozessor:</strong> Reicht der Speicher einer Karte für ein Modell nicht oder scheitert sie daran (Treiber, fehlende Rechenart), rechnet das Modell auf dem Prozessor weiter. Das Ergebnis ist dasselbe, es dauert nur länger. TANGENTA merkt sich das für dieses Modell und diese Karte und meldet es einmal in der Statusleiste. Wählen Sie hier etwas Neues, versucht TANGENTA es wieder mit der Karte.</p>
+<p><strong>Grafik im Prozessor:</strong> Die Grafik, die in vielen Prozessoren steckt (zum Beispiel Intel UHD Graphics), teilt sich den Arbeitsspeicher und rechnet kaum schneller als der Prozessor selbst. TANGENTA nimmt sie nur für die Modelle, bei denen es sich lohnt. Deshalb ist bei <strong>Auflösung mit KI erhöhen</strong> die <strong>Beste Qualität (Fotos)</strong> nur mit einer eigenständigen Grafikkarte vorgewählt, sonst <strong>Schnell</strong> (siehe <a href="08-bitmaps.html#dlg-ai-upscale">Auflösung mit KI erhöhen</a>).</p>
 <h2 id="dlg-mcp"><a name="dlg-mcp"></a>MCP-Schnittstelle für externe Programme</h2>
 <p>Programme, die das Model Context Protocol (MCP) sprechen – etwa Claude Code, Claude Desktop oder eigene Agenten –, können TANGENTA steuern: das Dokument ansehen, zeichnen, SVG und Bilder einfügen, Skripte ausführen und exportieren. Es sind dieselben Werkzeuge, die der KI-Assistent benutzt.</p>
 <ol>

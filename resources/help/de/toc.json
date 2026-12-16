@@ -245,6 +245,10 @@
      "title": "Sperren"
     },
     {
+     "id": "links",
+     "title": "Links und Alternativtext"
+    },
+    {
      "id": "formen-verschmelzen-zuschneiden-schnittmenge",
      "title": "Formen: verschmelzen, zuschneiden, Schnittmenge"
     },
@@ -263,6 +267,14 @@
     {
      "id": "snapping",
      "title": "Einrasten"
+    },
+    {
+     "id": "charts",
+     "title": "Diagramme"
+    },
+    {
+     "id": "dlg-chart",
+     "title": "Diagrammdaten"
     }
    ]
   },
@@ -511,6 +523,10 @@
     {
      "id": "dlg-ai-image",
      "title": "Bild mit KI optimieren"
+    },
+    {
+     "id": "dlg-ai-upscale",
+     "title": "Auflösung mit KI erhöhen"
     },
     {
      "id": "dlg-ai-expand",
@@ -783,6 +799,14 @@
      "title": "Werkzeuge"
     },
     {
+     "id": "nur-in-einfach",
+     "title": "Nur in «Einfach»"
+    },
+    {
+     "id": "keys-switchers",
+     "title": "Für Umsteiger"
+    },
+    {
      "id": "auf-der-zeichenfl-che",
      "title": "Auf der Zeichenfläche"
     },
@@ -941,6 +965,18 @@
      "title": "Export fürs Web und für soziale Medien"
     },
     {
+     "id": "workflow-flyer-simple",
+     "title": "Einen Flyer in «Einfach» gestalten"
+    },
+    {
+     "id": "workflow-upscale",
+     "title": "Bilder für den Druck hochrechnen"
+    },
+    {
+     "id": "workflow-chart",
+     "title": "Diagramm aus einer Excel- oder Calc-Tabelle"
+    },
+    {
      "id": "workflow-more",
      "title": "Weitere Abläufe"
     }
@@ -1017,6 +1053,108 @@
      "title": "Global"
     }
    ]
+  },
+  {
+   "file": "21-einfach.html",
+   "title": "Einfach arbeiten",
+   "sections": [
+    {
+     "id": "simple-perspectives",
+     "title": "Zwei Arbeitsweisen: Einfach und Fortgeschritten"
+    },
+    {
+     "id": "perspective-adobe",
+     "title": "Für Umsteiger: Adobe® Illustrator® und Adobe® InDesign®"
+    },
+    {
+     "id": "simple-window",
+     "title": "Das Fenster in «Einfach»"
+    },
+    {
+     "id": "simple-start",
+     "title": "Die Startseite"
+    },
+    {
+     "id": "simple-topbar",
+     "title": "Die obere Leiste"
+    },
+    {
+     "id": "simple-sidebar",
+     "title": "Die Seitenleiste"
+    },
+    {
+     "id": "simple-vorlagen",
+     "title": "Vorlagen"
+    },
+    {
+     "id": "simple-layouts",
+     "title": "Layouts"
+    },
+    {
+     "id": "simple-elemente",
+     "title": "Elemente"
+    },
+    {
+     "id": "simple-text",
+     "title": "Text"
+    },
+    {
+     "id": "simple-fotos",
+     "title": "Fotos"
+    },
+    {
+     "id": "simple-bildersuche",
+     "title": "Bildersuche"
+    },
+    {
+     "id": "simple-marke",
+     "title": "Marke"
+    },
+    {
+     "id": "simple-ki",
+     "title": "KI"
+    },
+    {
+     "id": "simple-ebenen",
+     "title": "Ebenen"
+    },
+    {
+     "id": "simple-letters",
+     "title": "Buchstaben T, R, C und L"
+    },
+    {
+     "id": "simple-context",
+     "title": "Die Kontextleiste"
+    },
+    {
+     "id": "simple-handles",
+     "title": "Griffe: Grösse ändern und drehen"
+    },
+    {
+     "id": "simple-contextmenu",
+     "title": "Das Kontextmenü"
+    },
+    {
+     "id": "simple-image",
+     "title": "Bilder bearbeiten"
+    },
+    {
+     "id": "simple-pages",
+     "title": "Seiten: der Seitenstreifen"
+    },
+    {
+     "id": "simple-resize",
+     "title": "Grösse ändern"
+    },
+    {
+     "id": "simple-download",
+     "title": "Herunterladen"
+    },
+    {
+     "id": "simple-hinweise",
+     "title": "Hinweise beim ersten Mal"
+    }
+   ]
   }
  ],
  "anchors": {
@@ -1029,7 +1167,11 @@
   "tutorial-videos": "00-index",
   "erste-schritte": "01-erste-schritte",
   "installation": "01-erste-schritte",
-  "windows-10-und-11": "01-erste-schritte",
+  "setup-windows": "01-erste-schritte",
+  "die-seiten-des-setups": "01-erste-schritte",
+  "setup-custom": "01-erste-schritte",
+  "setup-maintenance": "01-erste-schritte",
+  "setup-silent": "01-erste-schritte",
   "macos-13-oder-neuer": "01-erste-schritte",
   "debian-und-ubuntu": "01-erste-schritte",
   "fedora-almalinux-rocky-linux-rhel-und-opensuse": "01-erste-schritte",
@@ -1133,6 +1275,10 @@
   "dlg-align": "04-objekte",
   "gruppieren-und-kombinieren": "04-objekte",
   "sperren": "04-objekte",
+  "links": "04-objekte",
+  "dlg-link": "04-objekte",
+  "dlg-alt-text": "04-objekte",
+  "links-output": "04-objekte",
   "formen-verschmelzen-zuschneiden-schnittmenge": "04-objekte",
   "docker-shaping": "04-objekte",
   "in-kurven-umwandeln": "04-objekte",
@@ -1144,6 +1290,17 @@
   "grundformen-ohne-umwandlung": "04-objekte",
   "docker-corners": "04-objekte",
   "snapping": "04-objekte",
+  "equal-spacing": "04-objekte",
+  "charts": "04-objekte",
+  "einf-gen": "04-objekte",
+  "ndern": "04-objekte",
+  "in-formen-und-texte-umwandeln": "04-objekte",
+  "ausgabe-und-grenzen": "04-objekte",
+  "dlg-chart": "04-objekte",
+  "art": "04-objekte",
+  "daten": "04-objekte",
+  "darstellung": "04-objekte",
+  "farben-und-schrift": "04-objekte",
   "f-llung-und-kontur": "05-fuellung-kontur",
   "berblick": "05-fuellung-kontur",
   "dokumentpalette": "05-fuellung-kontur",
@@ -1159,6 +1316,7 @@
   "dlg-copy-properties": "05-fuellung-kontur",
   "text": "06-text",
   "text-schreiben": "06-text",
+  "text-autoheight": "06-text",
   "zeichen-und-abs-tze-formatieren": "06-text",
   "schrift-suchen": "06-text",
   "tabulatoren": "06-text",
@@ -1217,7 +1375,6 @@
   "dlg-qrbill-cell": "07-effekte",
   "seriendruck-und-datumsfelder": "07-effekte",
   "regeln-die-tangenta-pr-ft": "07-effekte",
-  "darstellung": "07-effekte",
   "qrbill-steps": "07-effekte",
   "dlg-mosaic": "07-effekte",
   "dlg-photo-mosaic": "07-effekte",
@@ -1251,6 +1408,7 @@
   "varianten-st-rke-und-feinabstimmung": "08-bitmaps",
   "ki-schl-gt-reglerwerte-vor": "08-bitmaps",
   "kosten": "08-bitmaps",
+  "dlg-ai-upscale": "08-bitmaps",
   "dlg-ai-expand": "08-bitmaps",
   "dlg-cutout-assistant": "08-bitmaps",
   "dlg-cutout": "08-bitmaps",
@@ -1272,6 +1430,7 @@
   "dlg-ai-account": "09-ki",
   "kn-pfe-der-liste": "09-ki",
   "claude-ber-das-abo-einrichten": "09-ki",
+  "ai-gpu": "09-ki",
   "dlg-mcp": "09-ki",
   "websuche": "09-ki",
   "bildersuche": "10-bildersuche",
@@ -1374,6 +1533,10 @@
   "effekte-und-bitmaps": "15-tastenkuerzel",
   "text-und-tabelle": "15-tastenkuerzel",
   "extras-und-fenster": "15-tastenkuerzel",
+  "nur-in-einfach": "15-tastenkuerzel",
+  "keys-switchers": "15-tastenkuerzel",
+  "keys-illustrator": "15-tastenkuerzel",
+  "keys-indesign": "15-tastenkuerzel",
   "auf-der-zeichenfl-che": "15-tastenkuerzel",
   "mit-maus-und-tasten": "15-tastenkuerzel",
   "in-dialogen-und-andockfenstern": "15-tastenkuerzel",
@@ -1384,6 +1547,7 @@
   "die-oberfl-che-erscheint-in-der-falschen-sprache": "16-fragen",
   "symbole-und-leisten-sind-zu-klein-oder-zu-gross": "16-fragen",
   "wie-erfahre-ich-von-neuen-versionen": "16-fragen",
+  "wie-ndere-ich-sp-ter-schriften-vorlagen-oder-ki-modelle-windows": "16-fragen",
   "ki": "16-fragen",
   "das-feld-f-r-den-ki-zugang-ist-grau": "16-fragen",
   "der-ki-assistent-meldet-claude-code-sei-nicht-installiert-oder-nicht-angemeldet": "16-fragen",
@@ -1391,9 +1555,11 @@
   "bilder": "16-fragen",
   "lokales-freistellen-meldet-onnx-runtime-wurde-nicht-gefunden": "16-fragen",
   "eps-oder-postscript-dateien-lassen-sich-nicht-ffnen": "16-fragen",
+  "freistellen-oder-aufl-sung-erh-hen-dauert-sehr-lange": "16-fragen",
   "ein-eingef-gtes-bildschirmfoto-ist-kleiner-als-erwartet": "16-fragen",
   "bedienung": "16-fragen",
   "eine-taste-wie-die-leertaste-oder-die-pfeiltasten-wirkt-nicht": "16-fragen",
+  "men-s-werkzeuge-und-andockfenster-fehlen": "16-fragen",
   "ein-andockfenster-ist-verschwunden": "16-fragen",
   "ein-feld-in-den-optionen-ist-grau": "16-fragen",
   "das-hauptfenster-reagiert-nicht-solange-die-optionen-offen-sind": "16-fragen",
@@ -1449,6 +1615,9 @@
   "workflow-trace": "18-ablaeufe",
   "workflow-collect": "18-ablaeufe",
   "workflow-web": "18-ablaeufe",
+  "workflow-flyer-simple": "18-ablaeufe",
+  "workflow-upscale": "18-ablaeufe",
+  "workflow-chart": "18-ablaeufe",
   "workflow-more": "18-ablaeufe",
   "bitmap-effekte-im-einzelnen": "19-bitmap-effekte",
   "so-arbeiten-die-dialoge": "19-bitmap-effekte",
@@ -1571,6 +1740,74 @@
   "opt-color": "20-optionen",
   "opt-image-search": "20-optionen",
   "opt-3d": "20-optionen",
-  "opt-web-search": "20-optionen"
+  "opt-web-search": "20-optionen",
+  "einfach-arbeiten": "21-einfach",
+  "simple-perspectives": "21-einfach",
+  "wechseln": "21-einfach",
+  "die-frage-beim-anlegen-und-ffnen": "21-einfach",
+  "eigene-perspektiven": "21-einfach",
+  "vorgabe-f-r-alle-benutzer-eines-rechners": "21-einfach",
+  "perspective-adobe": "21-einfach",
+  "perspective-adobe-switch": "21-einfach",
+  "perspective-adobe-keys": "21-einfach",
+  "perspective-illustrator": "21-einfach",
+  "perspective-indesign": "21-einfach",
+  "perspective-adobe-trademarks": "21-einfach",
+  "simple-window": "21-einfach",
+  "simple-menus": "21-einfach",
+  "simple-start": "21-einfach",
+  "simple-topbar": "21-einfach",
+  "simple-sidebar": "21-einfach",
+  "simple-vorlagen": "21-einfach",
+  "simple-vorlagen-details": "21-einfach",
+  "simple-layouts": "21-einfach",
+  "simple-layouts-photos": "21-einfach",
+  "simple-layouts-phototext": "21-einfach",
+  "simple-layouts-text": "21-einfach",
+  "simple-layouts-color": "21-einfach",
+  "simple-elemente": "21-einfach",
+  "simple-elemente-shapes": "21-einfach",
+  "simple-elemente-lines": "21-einfach",
+  "simple-elemente-strokes": "21-einfach",
+  "simple-elemente-graphics": "21-einfach",
+  "simple-graphics-colors": "21-einfach",
+  "simple-elemente-icons": "21-einfach",
+  "simple-elemente-stickers": "21-einfach",
+  "simple-elemente-frames": "21-einfach",
+  "simple-elemente-tables": "21-einfach",
+  "simple-elemente-charts": "21-einfach",
+  "simple-elemente-backgrounds": "21-einfach",
+  "simple-elemente-mockups": "21-einfach",
+  "dlg-mockup": "21-einfach",
+  "simple-elemente-more": "21-einfach",
+  "simple-text": "21-einfach",
+  "simple-textfeld": "21-einfach",
+  "simple-fotos": "21-einfach",
+  "simple-bildersuche": "21-einfach",
+  "simple-marke": "21-einfach",
+  "simple-ki": "21-einfach",
+  "simple-ebenen": "21-einfach",
+  "simple-letters": "21-einfach",
+  "simple-context": "21-einfach",
+  "simple-context-text": "21-einfach",
+  "simple-context-lines": "21-einfach",
+  "simple-position": "21-einfach",
+  "simple-format-painter": "21-einfach",
+  "simple-handles": "21-einfach",
+  "simple-contextmenu": "21-einfach",
+  "simple-image": "21-einfach",
+  "simple-image-improve": "21-einfach",
+  "simple-image-expand": "21-einfach",
+  "freistellen": "21-einfach",
+  "simple-image-effects": "21-einfach",
+  "zuschneiden": "21-einfach",
+  "simple-image-straighten": "21-einfach",
+  "simple-image-trace": "21-einfach",
+  "aufl-sung-erh-hen": "21-einfach",
+  "simple-image-draw": "21-einfach",
+  "simple-pages": "21-einfach",
+  "simple-resize": "21-einfach",
+  "simple-download": "21-einfach",
+  "simple-hinweise": "21-einfach"
  }
 }

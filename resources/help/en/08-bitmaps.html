@@ -536,6 +536,55 @@ a { color: #1f5fae; }
 </ol>
 <h3 id="costs"><a name="costs"></a>Costs</h3>
 <p>Billing is by usage with the provider, not by TANGENTA. For image editing, TANGENTA sends the image at a maximum of 1536 pixels; for slider suggestions, a reduced copy.</p>
+<h2 id="dlg-ai-upscale"><a name="dlg-ai-upscale"></a>Increase Resolution with AI</h2>
+<blockquote>
+<p><strong>Workflow:</strong> Step by step under <a href="18-ablaeufe.html#workflow-upscale">Upscaling images for print</a>.</p>
+</blockquote>
+<p>A photo that appears large in print needs many pixels: about 300 dpi at the printed size. If it has too few, it looks blurry or pixelated. <strong>Bitmaps &gt; Increase Resolution with AI …</strong> upscales the image to more pixels. An AI adds fine details that are missing in the original; this looks sharper than ordinary enlarging.</p>
+<ul>
+<li>The size on the page stays exactly the same. Only the pixels are replaced; frame, cropping, rotation and effects stay as they are.</li>
+<li>Everything is computed on your computer. No image leaves the computer, and there are no costs.</li>
+<li>A JPEG stays a JPEG (high quality), an image with transparency is saved as PNG. This keeps the files reasonably small.</li>
+</ul>
+<p>Select an image and open the dialog. In "Simple", you can also use <strong>Increase Resolution</strong> in the context bar or in the <strong>AI</strong> tab.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Image:</strong></td>
+<td>the image's pixels and its size on the page in mm</td>
+</tr>
+<tr>
+<td><strong>Resolution:</strong></td>
+<td>the effective resolution in dpi at this size</td>
+</tr>
+<tr>
+<td><strong>Target:</strong></td>
+<td><strong>For print: 300 dpi</strong> (default), <strong>For large prints: 400 dpi</strong>, <strong>Double size (2 ×)</strong> or <strong>Quadruple size (4 ×)</strong>. Below it you see the new pixels, the factor, the new resolution and the approximate file size. If the image already meets the target, the dialog reports "nothing to do here". TANGENTA does not upscale by more than a factor of eight.</td>
+</tr>
+<tr>
+<td><strong>Quality:</strong></td>
+<td><strong>Best quality (photos)</strong>: model Real-ESRGAN x4plus, for photos. <strong>Fast</strong>: model Real-ESRGAN General x4v3, about ten times faster, slightly softer. Below it you see about how long it takes and whether the processor or the graphics card computes.</td>
+</tr>
+<tr>
+<td><strong>Images:</strong></td>
+<td><strong>Only the selected image</strong> or <strong>All images below … dpi</strong> in the document. The threshold is 300 dpi; the dialog states how many images are below it. All pages, the master page and all languages of a multilingual document are counted, each with its size on the page.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Preview:</strong> On the left, the dialog shows the center of the image at the target resolution, pixel for pixel: on the left without AI (only enlarged), on the right with AI. This way you see what the AI brings before computing.</p>
+<p><strong>Increase Resolution</strong> starts. A progress window shows the status, with several images for example "Increasing resolution with AI: image 2 of 5 …". After <strong>Cancel</strong>, all images stay as they were. All upscaled images together are a single undo step. The status bar then reports how many images have been upscaled.</p>
+<p><strong>Which quality?</strong> If a dedicated graphics card computes (see <a href="09-ki.html#ai-gpu">Graphics card for AI models</a>), <strong>Best quality (photos)</strong> is preselected, otherwise <strong>Fast</strong>. On the processor, "Best quality" can easily take half an hour for a large photo; "Fast" is enough for most print jobs. The time estimate is based on measurements on your computer and becomes more accurate with every run.</p>
+<p><strong>Models:</strong> The typical installation includes the two Real-ESRGAN models (BSD-3-Clause license). If they are missing, the dialog shows <strong>Download Models</strong>: TANGENTA downloads them once from the internet, verifies them and places them in the model folder. Your images are not transferred.</p>
+<blockquote>
+<p><strong>Tip:</strong> Which images are too small is also revealed by the preflight of <strong>Share as PDF</strong> (with CMYK and PDF/X: bitmaps below 150 dpi) and the report of <a href="12-dateien.html#collect-output">Collect for output</a> (images below 200 dpi). Both name <strong>Bitmaps &gt; Increase Resolution with AI …</strong> as the remedy.</p>
+<p><strong>Caution:</strong> The AI invents details. With text in the image, faces and fine patterns, it can get things wrong. Check the result in the preview and at 100% zoom.</p>
+</blockquote>
 <h2 id="dlg-ai-expand"><a name="dlg-ai-expand"></a>Expand Image with AI</h2>
 <p><strong>Bitmaps &gt; Expand Image with AI …</strong> paints a missing border onto a photo, matching the image: more sky, more meadow, the continuation of a wall. This is often needed in layout work: a portrait photo has to fill a landscape frame, or a few millimetres of bleed are missing at the page edge for printing.</p>
 <p>The original is kept pixel for pixel. Only at the expanded edges does it blend softly into the new border in a narrow band. The image grows by the new border and stays in place.</p>
